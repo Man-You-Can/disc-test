@@ -1354,7 +1354,7 @@ function extHooks(sc, cls, H){
 function renderReport(r, opts){
   opts = opts||{};
   var descOff = descHidden(r, opts);   // A/B-тест карточки описания профиля (см. DESC_AB)
-  if(descOff !== null && window.discTrack) window.discTrack(descOff ? 'desc2-hide' : 'desc2-show');
+  if(DESC_AB < 1 && descOff !== null && window.discTrack) window.discTrack(descOff ? 'desc2-hide' : 'desc2-show');
   hideProgress(); setStep(opts.own ? t('report.own') : t('report.other'), true);
   // на экране результата — короткий подвал, чтобы ссылки не уводили от покупки расширенного отчёта (решение заказчика от 2026-10-21)
   if(footEl) footEl.classList.add('short');
