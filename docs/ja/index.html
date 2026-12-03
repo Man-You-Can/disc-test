@@ -1892,6 +1892,10 @@ function renderReport(r, opts){
   var payHere = !!(PB && PB.pay && PAY_ENDPOINT && typeof payForms === 'function' && !opts.fromAdmin);
   var low = KEYS.slice().sort(function(x,y){ return sc.net[y]-sc.net[x]; })[3];
   var XJ = PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
+  var excerpts = {"heading":"詳細レポートからの抜粋","profiles":{"S":"終わったことを1行で知らせましょう。「契約書を送りました。返事は水曜までの予定です」。知られていない確実さは、当たり前のものとして扱われます。1行の報告で、気づかれない習慣が目に見える成果に変わります。","CS":"そうした仕事は中盤で1日、あえて開かずに寝かせましょう。戻ったときに、見慣れてしまったミスが見えます。ここでは新鮮な目が、2人目のチェック役の代わりになります。","DS":"未解決の問題のリストを、関係する人たちから見える場所に置き、片づいたものから消していきましょう。自分は仕事が進んでいればそれで十分でも、周りには進み具合が見える必要があります。そうでないと、進捗は最後になって初めて知られます。","DI":"打ち合わせの前に、2つの限度を書いておきましょう。何を譲らないか、何を約束しないか。話が盛り上がると勢いがつき、余計な約束で同意を買ってしまうことがあります。限度に達したら、翌日まで答えを保留します。","CI":"「わかりましたか」の代わりに、「これを聞いて、ご自分のところで何を変えますか」と聞きましょう。答えを聞けば、相手が何を理解したかがわかり、誤解があればすぐに見えます。","SD":"引き受けたら、すぐに期限と最初の一歩を伝えましょう。「木曜までに対応します。今日は記録を確認します」。それがないと、「対応します」は「口を出さないでほしい」と聞こえます。","IC":"2日前に、Cが高い人一人にプレゼンを見てもらい、いちばん弱いところを探してもらいましょう。弱点を一つふさぐほうが、スライドを10枚磨くより効きます。","I":"最初の面談には、具体的なお願いか次の一歩を一つ持っていきましょう。関係は自然にできます。面談の価値を決めるのは、そこから何を持ち帰るかです。次の一歩がなければ、和やかな面談も1週間で忘れられます。","DC":"計画に分かれ道を書き込みましょう。道筋を変える2、3か所と、それがわかる目安です。分かれ道のある計画は、現実とぶつかっても通用します。分かれ道のない計画は、もう目標につながらなくなっても、そのまま実行され続けます。","C":"確信の度合いを言葉にしましょう。「2つの資料で確認済みです」「これは見積もりで、幅があります」。自分には違いが明らかでも、周りにはこちらの数字がどれも同じように正確に見えています。一言添えるだけで、どこまで安心して頼れるかが伝わります。","IS":"知っているだけでは足りません。伝えることです。相手に「名前は出さずに、上司に伝えてもいいですか」と聞き、その日のうちに要点を一文で伝えます。何が起きていて、放っておくと何が起きるか。自分の中にとどめた情報は、誰の役にも立ちません。","D":"決定と一緒に、結果を確かめる日を伝えましょう。「この方法で進めます。金曜に数字を見直します」。確認の日が決まった素早い決定は、チームには直せる試みとして受け取られます。確認の日がなければ一方的な指示に聞こえ、誤りを知るのはこちらが最後になります。","SI":"打ち合わせの初めに、何を持ち帰るかを口にしましょう。「17時までに、誰が何をするかを書き出しましょう」。これがないと、穏やかな話し合いは何も生まずに終わります。皆が満足して、何も決まっていない状態です。","CD":"確認の結論は、3つの言い方のどれかで伝えましょう。「このまま出せます」「この点を直せば出せます」「出せません。理由はこうです」。結論のない指摘のリストでは、作成者はどれほど悪いのかを推し量るしかありません。","SC":"半年に一度、それぞれの手順がまだ必要かを確かめましょう。報告書を受け取る人に、どこを読んでいるかを聞いてみます。滞りなく回る仕事は、その結果がもう必要とされなくなってからも続いてしまいがちです。","ID":"乗り気になった人には、その日のうちに役割と、期限付きの最初の仕事を任せましょう。やることのない熱意は1週間で冷め、人をもう一度集めるのは最初より難しくなります。"}};
+  var inExcerptTest = payHere && opts.own && r.t >= '2026-12-03T20:05:00.000Z' && r.t < '2026-12-31T20:05:00.000Z' && excerpts.profiles[cls.key];
+  var hasExcerpt = inExcerptTest && new Date(r.t).getUTCMilliseconds() < 500;
+  if(inExcerptTest) statPost({action:'report-excerpt', t:r.t, profile:cls.key});
   function extOffer(){
     if(!PB) return '';
     var X = extTexts(PB, low, pct(sc.net[low]));
@@ -1902,6 +1906,7 @@ function renderReport(r, opts){
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
       '</div>'+
+      (hasExcerpt ? '<aside class="report-excerpt" style="margin:22px 0 16px;padding:16px 20px;background:#faf6f0;border-inline-start:3px solid #b6784c;border-radius:4px;color:#312a26"><strong>'+esc(excerpts.heading)+'</strong><p style="margin:7px 0 0">'+esc(excerpts.profiles[cls.key])+'</p></aside>' : '')+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+

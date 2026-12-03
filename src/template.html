@@ -1393,6 +1393,10 @@ function renderReport(r, opts){
   var payHere = !!(PB && PB.pay && PAY_ENDPOINT && typeof payForms === 'function' && !opts.fromAdmin);
   var low = KEYS.slice().sort(function(x,y){ return sc.net[y]-sc.net[x]; })[3];
   var XJ = PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
+  var excerpts = __REPORT_EXCERPTS__;
+  var inExcerptTest = payHere && opts.own && r.t >= '2026-12-03T20:05:00.000Z' && r.t < '2026-12-31T20:05:00.000Z' && excerpts.profiles[cls.key];
+  var hasExcerpt = inExcerptTest && new Date(r.t).getUTCMilliseconds() < 500;
+  if(inExcerptTest) statPost({action:'report-excerpt', t:r.t, profile:cls.key});
   function extOffer(){
     if(!PB) return '';
     var X = extTexts(PB, low, pct(sc.net[low]));
@@ -1403,6 +1407,7 @@ function renderReport(r, opts){
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
       '</div>'+
+      (hasExcerpt ? '<aside class="report-excerpt" style="margin:22px 0 16px;padding:16px 20px;background:#faf6f0;border-inline-start:3px solid #b6784c;border-radius:4px;color:#312a26"><strong>'+esc(excerpts.heading)+'</strong><p style="margin:7px 0 0">'+esc(excerpts.profiles[cls.key])+'</p></aside>' : '')+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+

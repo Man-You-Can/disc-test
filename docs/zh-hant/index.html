@@ -1892,6 +1892,10 @@ function renderReport(r, opts){
   var payHere = !!(PB && PB.pay && PAY_ENDPOINT && typeof payForms === 'function' && !opts.fromAdmin);
   var low = KEYS.slice().sort(function(x,y){ return sc.net[y]-sc.net[x]; })[3];
   var XJ = PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
+  var excerpts = {"heading":"摘自您的詳細報告","profiles":{"CI":"別問「聽懂了嗎」，改問「聽完之後，你那邊會改什麼？」從對方的回答，看得出對方到底懂了什麼，理解錯了也能馬上發現。","DC":"在計畫裡標出岔路口：兩三個你會改變路線的地方，以及憑什麼訊號來判斷。有岔路口的計畫，經得起現實的考驗；沒有岔路口的計畫，就算已經偏離目標，大家也還在照著執行。","D":"做決定時，同時說出哪天檢查結果：「就這麼辦，週五再對一下數字。」約好檢查的快速決定，團隊會當作可以修正的嘗試。沒有檢查，它聽起來就像命令；出了錯，你也是最後一個知道的。","SD":"接下責任後，一小時內說出期限和第一步：「週四前處理好，今天先查系統紀錄。」不說這些，你的「我來處理」在別人聽來，像是「別來煩我」。","ID":"誰有興趣，當天就給對方一個角色和一個有期限的第一步。沒有任務的熱情，一週就冷掉了，而第二次要把人找回來，比第一次難。","DS":"把未解決問題的清單放在所有相關的人都看得到的地方，解決一項就劃掉一項。對你來說，事情有在推進就夠了。別人卻得看得到，否則要到最後才知道你做了多少。","DI":"見面之前寫下兩條底線：什麼你不讓步，什麼你不承諾。談到興頭上你容易收不住，有時會拿多餘的承諾去換同意。一碰到底線，就說明天再答覆。","CS":"在這類工作的中段，安排一天完全不碰它。回來時，你會看出原本視而不見的錯誤。這時，新鮮的眼光可以代替第二位審核的人。","I":"第一次見面時，帶著一個具體的請求或下一步。關係你自然建立得起來；見面有沒有價值，要看你從中帶走了什麼。沒有下一步，再愉快的見面，一週後也會被忘掉。","SI":"會議一開始就說出要達成的結果：「五點前，我們把誰做什麼寫下來。」否則談得再融洽，散會時也可能什麼都沒定。","CD":"檢查的結論只用三種說法之一：「可以放行」「改完這幾處就可以放行」「不能放行，原因如下」。沒有結論的意見清單，會讓作者去猜情況到底有多糟。","S":"事情做完了，用一句話告訴對方：「合約已經寄出，客戶週三前回覆。」不說出口的可靠，只會被當成理所當然。一句話，就能讓默默的好習慣，變成大家看得見、記得住的成果。","IC":"簡報前兩天，先講給一位 C 得分高的人聽，請對方找出最弱的地方。補上一個弱點，勝過改好十張投影片。","IS":"光是知道還不夠，還要往上報。問問對方：「這件事我可以跟主管說嗎？不會提到你的名字。」當天就用一句話告訴主管：發生了什麼事，可能帶來什麼後果。留在你這裡的消息，發揮不了作用。","C":"說出你有多少把握：「已經和兩個來源核對過」，或者「這是估算，可能有出入」。這個差別你一看就知道，別人卻以為你所有的數字都一樣準。一句說明，就讓人知道哪些可以放心使用。","SC":"每半年檢查一次，每個步驟是否還有必要：問問報表的收件人，實際會看哪些內容。運作順暢的工作，很容易在結果已經用不上時，還一直做下去。"}};
+  var inExcerptTest = payHere && opts.own && r.t >= '2026-12-03T20:05:00.000Z' && r.t < '2026-12-31T20:05:00.000Z' && excerpts.profiles[cls.key];
+  var hasExcerpt = inExcerptTest && new Date(r.t).getUTCMilliseconds() < 500;
+  if(inExcerptTest) statPost({action:'report-excerpt', t:r.t, profile:cls.key});
   function extOffer(){
     if(!PB) return '';
     var X = extTexts(PB, low, pct(sc.net[low]));
@@ -1902,6 +1906,7 @@ function renderReport(r, opts){
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
       '</div>'+
+      (hasExcerpt ? '<aside class="report-excerpt" style="margin:22px 0 16px;padding:16px 20px;background:#faf6f0;border-inline-start:3px solid #b6784c;border-radius:4px;color:#312a26"><strong>'+esc(excerpts.heading)+'</strong><p style="margin:7px 0 0">'+esc(excerpts.profiles[cls.key])+'</p></aside>' : '')+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+

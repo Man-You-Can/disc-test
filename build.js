@@ -5,6 +5,7 @@ const vm = require('vm');
 let qrLib = null;   // src/qr.js для QR-кода на странице /group/ (загружается при сборке один раз)
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
 const ROOT = __dirname, SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'docs');
+const reportExcerpts = require('./src/report-excerpts.json');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 // Цены и срок специальной цены меняются в панели (с 2026-10-25, по просьбе заказчика; private/server/src/prices.js). Перед сборкой — текущие значения
 // с сервера (GET <payEndpoint>/offer): страницы, ядро писем и бот собираются с ними, а site.config.json обновляется, если они другие (в git видно,
@@ -682,6 +683,7 @@ for (const L of locales) {
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
     .replace('__PAY_JS__', () => homePay(L) ? payJs : '')
+    .replace('__REPORT_EXCERPTS__', () => JSON.stringify(reportExcerpts[L.lang]))
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
     .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, pdVersion)
     .replace('__LOCALE_JSON__', () => JSON.stringify(homeLocale(L)).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ''));
