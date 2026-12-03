@@ -557,7 +557,7 @@ const locales = cfg.languages.filter(code => !missing.includes(code) && (!ONLY |
   // число абзацев согласия у всех языков одно (валидатор); здесь он становится последним абзацем первого раздела (страница согласия и текст для сервера)
   const CD = L.content && L.content.consentDoc;
   if (CD && CD.paperForm) { CD.sections[0].p = CD.sections[0].p.concat([CD.paperForm]); delete CD.paperForm; }
-  return typo(L);   // src/typo.js: неразрывные пробелы во французском, знаки чисел в арабском
+  return typo(require("./src/bigfive-guide")(L));   // src/typo.js: неразрывные пробелы во французском, знаки чисел в арабском
 });
 const LANG_ROWS = Math.ceil(locales.length / 2); // меню языков в две колонки: число строк для CSS (--lrows)
 const arrow = L => L.dir === 'rtl' ? '←' : '→';   // стрелка «дальше» у ссылок; в арабском указывает влево
@@ -1554,7 +1554,7 @@ for (const L of locales) {
       // статьи о Большой пятёрке (content.bigfive.articles, с 2026-11-15): /big-five/<slug>/, список — на странице теста, ссылки «Подробнее о черте» — в результате
       const A = B.articles || [], AU = B.articlesUi || {}, artBySlug = Object.fromEntries(A.map(x => [x.slug, x]));
       const bfArtList = (base, skip) => A.length ? `<h2>${escFull(AU.title)}</h2><ul class="bf-arts">` +
-        A.filter(x => x.slug !== skip).map(x => `<li><a href="${base}${x.slug}/"><strong>${escFull(x.h1)}</strong><small>${escFull(x.lead.length > 110 ? x.lead.slice(0, x.lead.lastIndexOf(' ', 108)) + '…' : x.lead)}</small></a></li>`).join('') + `</ul>` : '';
+        A.filter(x => x.slug !== skip).map(x => `<li><a href="${base}${x.slug}/"><strong>${escFull(x.h1)}</strong><small>${escFull(x.lead.length > 110 ? x.lead.slice(0, x.lead.lastIndexOf(' ', 108) > 65 ? x.lead.lastIndexOf(' ', 108) : 108) + '…' : x.lead)}</small></a></li>`).join('') + `</ul>` : '';
       const TRAIT_ART = { O: 'openness', C: 'conscientiousness', E: 'extraversion', A: 'agreeableness', N: 'neuroticism' };
       const BF_TRAITS = [['O', ['IT', 'OP']], ['C', ['IN', 'OR']], ['E', ['EN', 'AS']], ['A', ['CO', 'PO']], ['N', ['VO', 'WI']]];   // порядок OCEAN, как в src/bigfive.js
       const fmtT = (str, v) => String(str).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
@@ -1598,7 +1598,7 @@ for (const L of locales) {
           (x.sections.length ? secs + cta('bf-article-end') + faqHtml : faqHtml + cta('bf-article-end')) +
           (x.sources && x.sources.length ? `<h2>${escFull(AU.sourcesTitle)}</h2><ul class="bf-src">${x.sources.map(z => `<li>${escFull(z)}</li>`).join('')}</ul>` : '') +
           `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${rel.map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}<li><a href="../"><strong>${escFull(B.h1)}</strong></a></li></ul>`;
-        writeContentPage(L, `big-five/${x.slug}/`, { navKey: bfNavKey(L, x.slug), langs: [L], article: true, title: x.title, description: x.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: x.h1 }],
+        writeContentPage(L, `big-five/${x.slug}/`, { navKey: bfNavKey(L, x.slug), langs: locales.filter(locale => locale.content.bigfive?.articles?.some(article => article.slug === x.slug)), article: true, title: x.title, description: x.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: x.h1 }],
           css: bigfiveCss, content, files: ['src/bigfive.css'],
           ldExtra: x.faq && x.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }] : [] });
       }
@@ -1613,7 +1613,7 @@ for (const L of locales) {
         const content = `<div class="eyebrow">${escFull(AU.eyebrow)}</div><h1>${escFull(BP.h1)}</h1><p class="lead">${escFull(BP.lead)}</p>` + dl + sectionsHtml(BP.sections) +
           `<aside class="bf-cta"><p class="bf-ctat">${escFull(AU.ctaTitle)}</p><p>${escFull(BP.onlineNote)}</p><a class="btn" href="../" data-goal="bf-paper-online">${escFull(BP.online)}</a></aside>` +
           `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${['what', 'aspects', 'results'].filter(sl => artBySlug[sl]).map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}<li><a href="../"><strong>${escFull(B.h1)}</strong></a></li></ul>`;
-        writeContentPage(L, 'big-five/pdf/', { navKey: bfNavKey(L, 'pdf'), langs: [L], title: BP.title, description: BP.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: BP.h1 }],
+        writeContentPage(L, 'big-five/pdf/', { navKey: bfNavKey(L, 'pdf'), langs: locales.filter(locale => fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${locale.lang}.pdf`))), title: BP.title, description: BP.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: BP.h1 }],
           css: bigfiveCss, content, files: ['src/bigfive.css', 'src/bigfive-print.js'],
           ldExtra: [{ '@context': 'https://schema.org', '@type': 'DigitalDocument', name: BP.title, url: `${siteUrl}/pdf/${file}`, encodingFormat: 'application/pdf', inLanguage: hl(L.lang), isAccessibleForFree: true }] });
         extraUrls.push({ lang: L.lang, loc: `${siteUrl}/pdf/${file}`, date: contentDate(L.lang + ':bf-pdf-file', buf.toString('base64'), [`src/assets/pdf/${file}`]) });

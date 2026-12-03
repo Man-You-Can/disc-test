@@ -29,7 +29,7 @@ const langs = process.argv.slice(2).length ? process.argv.slice(2) : cfg.languag
 fs.mkdirSync(OUTD, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bf-pdf-'));
 for (const code of langs) {
-  const L = require(path.join(SRC, 'typo.js'))(JSON.parse(fs.readFileSync(path.join(SRC, 'locales', code + '.json'), 'utf8')));
+  const L = require(path.join(SRC, 'typo.js'))(require('../src/bigfive-guide')(JSON.parse(fs.readFileSync(path.join(SRC, 'locales', code + '.json'), 'utf8'))));
   if (!(L.content.bigfive && L.content.bigfive.paper)) { if (process.argv.length > 2) console.warn(code + ': нет content.bigfive.paper'); continue; }
   const url = siteUrl + '/' + (code === def ? '' : code + '/');
   const html = printHTML({ L, K, esc, url, testUrl: url + 'big-five/?ref=pdf', scoreUrl: url + 'big-five/?ref=pdf#paper', qr: qrSVG, fontsCss, fontFamily: "'Golos Text',Helvetica,Arial,sans-serif" });
