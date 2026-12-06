@@ -1142,6 +1142,28 @@ function initCommon(c){
     }
     /* цели Метрики: страница теста вызывает discTrack("start") и discTrack("finish"); params — параметры цели (сумма оплаты: order_price, currency) */
     window.discTrack = function(goal, params){ if(ym && window.ym) window.ym(ym,"reachGoal",goal,params); };
+    /* ID клика Директа для связи с заказом, не часть данных оплаты/чека. */
+    var clickKey = 'disc.direct-click', clickLife = 21 * 86400000, incoming = null;
+    function validClick(v){ return typeof v === 'string' && /^[1-9][0-9]{0,19}$/.test(v); }
+    try{
+      var clickParams = new URLSearchParams(location.search).getAll('yclid');
+      if(clickParams.length === 1 && validClick(clickParams[0])) incoming = clickParams[0];
+    }catch(e){}
+    function attrClick(){
+      if(L.lang !== 'ru' || !ym) return null;
+      var consent = lsGet('disc.consent');
+      if(consent === 'essential'){ try{ localStorage.removeItem(clickKey); }catch(e){} return null; }
+      if(optin && consent !== 'analytics') return null;
+      if(incoming){ lsSet(clickKey, JSON.stringify({id:incoming, at:Date.now()})); return incoming; }
+      try{
+        var v = JSON.parse(lsGet(clickKey)), now = Date.now();
+        if(v && validClick(v.id) && Number.isFinite(v.at) && v.at <= now && now - v.at < clickLife) return v.id;
+        localStorage.removeItem(clickKey);
+      }catch(e){}
+      return null;
+    }
+    window.discOrderAttribution = function(body){ var id = attrClick(); if(id) body.yclid = id; return body; };
+    attrClick();
     var st = lsGet("disc.consent");
     /* отказ «Только необходимое», данный в режиме optin, остаётся в силе и в режиме always: этому посетителю счётчик не загружается */
     if(!optin && st!=="essential") loadYm();
@@ -1159,7 +1181,7 @@ function initCommon(c){
            : "<button class=\"btn small\" type=\"button\" id=\"consentOk\">"+t("consent.ok")+"</button>")+
       "<details><summary>"+t("consent.more")+"</summary><p>"+more+"</p></details></div>";
     document.body.appendChild(el); document.body.classList.add("has-consent");
-    function close(v){ lsSet("disc.consent", v); el.remove(); document.body.classList.remove("has-consent"); }
+    function close(v){ lsSet("disc.consent", v); attrClick(); el.remove(); document.body.classList.remove("has-consent"); }
     $("#consentOk").addEventListener("click", function(){ close(ask ? "analytics" : "noted"); if(ask) loadYm(); });
     /* тест пройден в этом браузере: уведомление было на экране все 24 блока. В режиме always оно только сообщает — считаем его прочитанным
        и убираем, чтобы на телефоне оно не закрывало кнопку отчёта на экране результата. Согласие (режим optin) так не ставится никогда */

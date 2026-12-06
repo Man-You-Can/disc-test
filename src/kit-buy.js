@@ -54,7 +54,7 @@ function initKitBuy(c){
     if(email.length > EMAIL_MAX || !EMAIL_RE.test(email)){ st.textContent = T.badEmail; st.hidden = false; input.focus(); return; }
     st.hidden = true; setBusy(true); track('kit-buy');
     // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
-    fetch(c.endpoint + '/kit/order', {method: 'POST', body: JSON.stringify({email: email, lang: c.L.lang, price: c.price})})
+    fetch(c.endpoint + '/kit/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({email: email, lang: c.L.lang, price: c.price}))})
       .then(function(res){ return res.text(); })
       .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
         if(!j || !j.ok || !j.url || !j.order) throw new Error((j && j.error) || 'bad response');

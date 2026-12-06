@@ -80,7 +80,7 @@ function initBizBuy(c){
     err.hidden = true; setBusy(true); track('biz-buy', {qty: k, team: tm ? 1 : 0});
     var u = unit(k);
     // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
-    fetch(c.endpoint + '/biz/order', {method: 'POST', body: JSON.stringify({lang: c.L.lang, email: em, qty: k, team: tm, org: tm ? og : '', unit: u})})
+    fetch(c.endpoint + '/biz/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: c.L.lang, email: em, qty: k, team: tm, org: tm ? og : '', unit: u}))})
       .then(function(res){ return res.text(); })
       .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
         if(j && !j.ok && j.error === 'price' && j.price > 0){ throw new Error('price'); }

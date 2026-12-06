@@ -7,7 +7,7 @@
    после отказа — на …/extended-report/failed/?order=<номер>. key — ключ заказа: по нему страница «Спасибо» спрашивает статус.
    Заказ, созданный в этом браузере, хранится в localStorage (disc.pay): номер, ключ, e-mail и отметки о сработавших целях.
    Цели Метрики: ext-page-buy (нажата «Купить»), ext-pay-start (заказ создан, переход на оплату), ext-pay-error (сервер оплаты
-   не ответил или отказал), ext-pay-done (страница «Спасибо», с суммой), ext-pay-fail (страница «Оплата не прошла»). */
+   не ответил или отказал), ext-pay-done (старая цель Prodamus на странице «Спасибо», с суммой), ext-pay-fail (страница «Оплата не прошла»). */
 var PAY_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PAY_EMAIL_MAX = 64;   // 64 знака — предел поля e-mail в кассовом чеке
 function payTrack(goal, params){ if(window.discTrack) window.discTrack(goal, params); }
 function payOrderFromUrl(){ var m = /[?&]order=([A-Za-z0-9_-]{4,50})(?:&|$)/.exec(location.search); return m ? m[1] : ''; }
@@ -153,7 +153,7 @@ function payForms(c){
       // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
-      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify(body)})
+      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})(body))})
         .then(function(res){ return res.text(); })
         .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
           if(j && !j.ok && j.error === 'offer expired' && (O || saleOf(f))){ g.forms.forEach(function(x){ x.over = true; }); g.paint(); throw new Error(saleOf(f) ? 'sale over' : 'offer expired'); }
@@ -284,14 +284,14 @@ function payOrder(c){
   return {order: order, rec: rec && rec.order && rec.order === order ? rec : null};
 }
 
-/* «Спасибо»: e-mail покупателя в первом абзаце, номер заказа, статус (оплата получена → отчёт отправлен), цель ext-pay-done один раз на заказ.
+/* «Спасибо»: e-mail покупателя в первом абзаце, номер заказа, статус (оплата получена → отчёт отправлен), старая цель ext-pay-done только у Prodamus.
    c: {T (content.product.pay.thanks), endpoint, price, currency (RUB, USD или EUR — валюта языка), lsGet, lsSet, $} */
 function initPayThanks(c){
   var T = c.T, $ = c.$, o = payOrder(c), rec = o.rec, lead = $('#payLead'), ord = $('#payOrder'), st = $('#payStatus');
   if(rec && rec.email){ lead.textContent = T.leadEmail.replace('{email}', rec.email); lead.classList.add('ym-hide-content'); }
   if(o.order){ ord.textContent = T.order.replace('{order}', o.order); ord.hidden = false; }
   if(!rec) return;
-  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(window.discXbar) window.discXbar.sync(); payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
+  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(window.discXbar) window.discXbar.sync(); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
   if(!rec.key || !c.endpoint) return;
   var TEXT = {'new': T.statusWait, paid: T.statusPaid, sent: T.statusSent}, tries = 0;
   (function ask(){

@@ -187,7 +187,7 @@ function initGift(c){
     err.hidden = true; setBusy(true); track('gift-buy', {qty: k});
     var u = unit(k), body = {lang: c.L.lang, email: email, qty: k, named: nm, each: ea, from: $('#giftFrom').value.trim(), recipients: (nm || ea) ? recips : [], agree: (nm || ea) ? agree.checked : false, unit: u};
     // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
-    fetch(c.endpoint + '/gift/order', {method: 'POST', body: JSON.stringify(body)})
+    fetch(c.endpoint + '/gift/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})(body))})
       .then(function(res){ return res.text(); })
       .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
         if(j && !j.ok && j.error === 'price' && j.price > 0){ base = +j.price; throw new Error('price'); }

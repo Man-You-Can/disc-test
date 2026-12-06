@@ -203,7 +203,7 @@ function initPair(o){
       if(rel === 'boss' && !lead) return say(O.needLead);
       if(!$('#poAgree').checked) return say(O.needAgree);
       btn.disabled = true; btn.textContent = O.wait; track('pair-buy', {rel: rel || 'none'});
-      fetch(o.endpoint + '/pair/order', {method: 'POST', body: JSON.stringify({lang: o.lang, a: ca, b: cb, email: email, copy: copy, rel: rel, lead: lead, agree: true, price: price})})
+      fetch(o.endpoint + '/pair/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: o.lang, a: ca, b: cb, email: email, copy: copy, rel: rel, lead: lead, agree: true, price: price}))})
         .then(function(r){ return r.json(); })
         .then(function(j){
           if(j && j.ok && j.url && (/^https:\/\//.test(j.url) || j.url.indexOf(location.origin) === 0)){
