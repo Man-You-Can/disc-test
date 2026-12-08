@@ -1260,6 +1260,18 @@ function payTrack(goal, params){
   // Аналитика необязательна на каждом этапе оформления заказа.
   try{ if(window.discTrack) window.discTrack(goal, params); }catch(e){}
 }
+// После потери ответа ищем уже созданный заказ DISC. Второго запроса на создание нет.
+function payOrderResponse(endpoint, path, body){
+  var options = {method:'POST', body:JSON.stringify(body)};
+  function request(url){
+    return fetch(url, options).then(function(res){
+      if(!res.ok && res.status >= 500) throw new Error('unavailable');
+      return res.json();
+    });
+  }
+  var result = request(endpoint + path);
+  return path === '/order' ? result.catch(function(){ return request(endpoint + '/order/recover'); }) : result;
+}
 function payOrderFromUrl(){ var m = /[?&]order=([A-Za-z0-9_-]{4,50})(?:&|$)/.exec(location.search); return m ? m[1] : ''; }
 
 /* Источник покупки для таблицы заказов: ?src=… в адресе (ссылки из письма, PDF, бота), иначе отметка экрана результата
@@ -1410,9 +1422,8 @@ function payForms(c){
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
       try{ if(window.discOrderAttribution) window.discOrderAttribution(body); }catch(e){}
-      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify(body)})
-        .then(function(res){ return res.text(); })
-        .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
+      payOrderResponse(c.endpoint, c.orderPath || '/order', body)
+        .then(function(j){
           if(j && !j.ok && j.error === 'offer expired' && (O || saleOf(f))){ g.forms.forEach(function(x){ x.over = true; }); g.paint(); throw new Error(saleOf(f) ? 'sale over' : 'offer expired'); }
           // цену только что сменили в панели: формы спрашивают текущие цены и показывают обычную, покупатель нажимает «Купить» снова
           if(j && !j.ok && j.error === 'price'){ throw new Error('price'); }
