@@ -1281,7 +1281,10 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
    Цели Метрики: ext-page-buy (нажата «Купить»), ext-pay-start (заказ создан, переход на оплату), ext-pay-error (сервер оплаты
    не ответил или отказал), ext-pay-done (старая цель Prodamus на странице «Спасибо», с суммой), ext-pay-fail (страница «Оплата не прошла»). */
 var PAY_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PAY_EMAIL_MAX = 64;   // 64 знака — предел поля e-mail в кассовом чеке
-function payTrack(goal, params){ if(window.discTrack) window.discTrack(goal, params); }
+function payTrack(goal, params){
+  // Аналитика необязательна на каждом этапе оформления заказа.
+  try{ if(window.discTrack) window.discTrack(goal, params); }catch(e){}
+}
 function payOrderFromUrl(){ var m = /[?&]order=([A-Za-z0-9_-]{4,50})(?:&|$)/.exec(location.search); return m ? m[1] : ''; }
 
 /* Источник покупки для таблицы заказов: ?src=… в адресе (ссылки из письма, PDF, бота), иначе отметка экрана результата
@@ -1373,8 +1376,13 @@ function payForms(c){
     if(!any && g.tick){ clearInterval(g.tick); g.tick = 0; }
   };
   g.setBusy = function(on){ g.busy = on; g.forms.forEach(function(f){ f.btn.disabled = on; f.btn.textContent = on ? T.wait : T.button; }); };
+  function clearCheckout(){
+    if(!g.checkout) return;
+    g.checkout.remove(); g.checkout = null;
+    g.setBusy(false);
+  }
   // возврат со страницы банка кнопкой «Назад»: браузер показывает сохранённую страницу с нажатой кнопкой
-  window.addEventListener('pageshow', function(ev){ if(ev.persisted) g.setBusy(false); });
+  window.addEventListener('pageshow', function(ev){ if(ev.persisted){ clearCheckout(); g.setBusy(false); } });
   g.add = function(o){
     var form = document.createElement('form'); form.className = 'xpay'; form.noValidate = true;
     // плашка специальной цены над полем e-mail: призыв «Успейте купить за 490 ₽», пояснение о сроке и крупный обратный отсчёт
@@ -1415,6 +1423,7 @@ function payForms(c){
     input.addEventListener('input', function(){ st.hidden = true; g.forms.forEach(function(x){ if(x.input !== input) x.input.value = input.value; }); });
     if(f.nameInput){ var on = g.forms.filter(function(x){ return x.nameInput && x.nameInput.value; })[0]; if(on) f.nameInput.value = on.nameInput.value;
       f.nameInput.addEventListener('input', function(){ st.hidden = true; g.forms.forEach(function(x){ if(x.nameInput && x !== f) x.nameInput.value = f.nameInput.value; }); }); }
+    form.addEventListener('input', clearCheckout);
     form.addEventListener('submit', function(ev){
       ev.preventDefault(); if(g.busy) return;
       if(f.coding){ f.redeem(); return; }   // форма в режиме кода доступа: Enter в поле — «Получить отчёт»
@@ -1425,7 +1434,8 @@ function payForms(c){
       // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
-      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})(body))})
+      try{ if(window.discOrderAttribution) window.discOrderAttribution(body); }catch(e){}
+      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify(body)})
         .then(function(res){ return res.text(); })
         .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
           if(j && !j.ok && j.error === 'offer expired' && (O || saleOf(f))){ g.forms.forEach(function(x){ x.over = true; }); g.paint(); throw new Error(saleOf(f) ? 'sale over' : 'offer expired'); }
@@ -1436,8 +1446,14 @@ function payForms(c){
           if(!j || !j.ok || !j.url || !j.order) throw new Error((j && j.error) || 'bad response');
           var u = new URL(j.url, location.href);   // платёжная страница: только https (на локальной заглушке — тот же адрес, что у сайта)
           if(u.protocol !== 'https:' && u.origin !== location.origin) throw new Error('bad url');
-          c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0});
-          payTrack(G.start); location.href = u.href; })
+          var link = document.createElement('a');
+          link.href = u.href; link.textContent = T.checkout; link.rel = 'noreferrer';
+          st.before(link); g.checkout = link;
+          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0}); }catch(e){}
+          payTrack(G.start);
+          // Если браузер запретил автоматический переход, остаётся обычная ссылка на тот же заказ.
+          try{ location.assign(link.href); }catch(e){}
+        })
         .catch(function(err){ g.setBusy(false); st.hidden = false;
           if(err && err.message === 'bad email'){ st.textContent = T.badEmail; input.focus(); }
           else if(err && err.message === 'offer expired'){ st.textContent = O.expired; }

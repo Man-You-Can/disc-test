@@ -1256,7 +1256,10 @@ function resultFromUrl(){
    Цели Метрики: ext-page-buy (нажата «Купить»), ext-pay-start (заказ создан, переход на оплату), ext-pay-error (сервер оплаты
    не ответил или отказал), ext-pay-done (старая цель Prodamus на странице «Спасибо», с суммой), ext-pay-fail (страница «Оплата не прошла»). */
 var PAY_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PAY_EMAIL_MAX = 64;   // 64 знака — предел поля e-mail в кассовом чеке
-function payTrack(goal, params){ if(window.discTrack) window.discTrack(goal, params); }
+function payTrack(goal, params){
+  // Аналитика необязательна на каждом этапе оформления заказа.
+  try{ if(window.discTrack) window.discTrack(goal, params); }catch(e){}
+}
 function payOrderFromUrl(){ var m = /[?&]order=([A-Za-z0-9_-]{4,50})(?:&|$)/.exec(location.search); return m ? m[1] : ''; }
 
 /* Источник покупки для таблицы заказов: ?src=… в адресе (ссылки из письма, PDF, бота), иначе отметка экрана результата
@@ -1348,8 +1351,13 @@ function payForms(c){
     if(!any && g.tick){ clearInterval(g.tick); g.tick = 0; }
   };
   g.setBusy = function(on){ g.busy = on; g.forms.forEach(function(f){ f.btn.disabled = on; f.btn.textContent = on ? T.wait : T.button; }); };
+  function clearCheckout(){
+    if(!g.checkout) return;
+    g.checkout.remove(); g.checkout = null;
+    g.setBusy(false);
+  }
   // возврат со страницы банка кнопкой «Назад»: браузер показывает сохранённую страницу с нажатой кнопкой
-  window.addEventListener('pageshow', function(ev){ if(ev.persisted) g.setBusy(false); });
+  window.addEventListener('pageshow', function(ev){ if(ev.persisted){ clearCheckout(); g.setBusy(false); } });
   g.add = function(o){
     var form = document.createElement('form'); form.className = 'xpay'; form.noValidate = true;
     // плашка специальной цены над полем e-mail: призыв «Успейте купить за 490 ₽», пояснение о сроке и крупный обратный отсчёт
@@ -1390,6 +1398,7 @@ function payForms(c){
     input.addEventListener('input', function(){ st.hidden = true; g.forms.forEach(function(x){ if(x.input !== input) x.input.value = input.value; }); });
     if(f.nameInput){ var on = g.forms.filter(function(x){ return x.nameInput && x.nameInput.value; })[0]; if(on) f.nameInput.value = on.nameInput.value;
       f.nameInput.addEventListener('input', function(){ st.hidden = true; g.forms.forEach(function(x){ if(x.nameInput && x !== f) x.nameInput.value = f.nameInput.value; }); }); }
+    form.addEventListener('input', clearCheckout);
     form.addEventListener('submit', function(ev){
       ev.preventDefault(); if(g.busy) return;
       if(f.coding){ f.redeem(); return; }   // форма в режиме кода доступа: Enter в поле — «Получить отчёт»
@@ -1400,7 +1409,8 @@ function payForms(c){
       // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
-      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})(body))})
+      try{ if(window.discOrderAttribution) window.discOrderAttribution(body); }catch(e){}
+      fetch(c.endpoint + (c.orderPath || '/order'), {method:'POST', body: JSON.stringify(body)})
         .then(function(res){ return res.text(); })
         .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
           if(j && !j.ok && j.error === 'offer expired' && (O || saleOf(f))){ g.forms.forEach(function(x){ x.over = true; }); g.paint(); throw new Error(saleOf(f) ? 'sale over' : 'offer expired'); }
@@ -1411,8 +1421,14 @@ function payForms(c){
           if(!j || !j.ok || !j.url || !j.order) throw new Error((j && j.error) || 'bad response');
           var u = new URL(j.url, location.href);   // платёжная страница: только https (на локальной заглушке — тот же адрес, что у сайта)
           if(u.protocol !== 'https:' && u.origin !== location.origin) throw new Error('bad url');
-          c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0});
-          payTrack(G.start); location.href = u.href; })
+          var link = document.createElement('a');
+          link.href = u.href; link.textContent = T.checkout; link.rel = 'noreferrer';
+          st.before(link); g.checkout = link;
+          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0}); }catch(e){}
+          payTrack(G.start);
+          // Если браузер запретил автоматический переход, остаётся обычная ссылка на тот же заказ.
+          try{ location.assign(link.href); }catch(e){}
+        })
         .catch(function(err){ g.setBusy(false); st.hidden = false;
           if(err && err.message === 'bad email'){ st.textContent = T.badEmail; input.focus(); }
           else if(err && err.message === 'offer expired'){ st.textContent = O.expired; }
@@ -1558,7 +1574,7 @@ function initPayFail(c){
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }
 
-initPayBuy({T: {"noteHtml":"「購入する」を押すと、\u003ca href=\"../offer/\">有料サービス利用規約\u003c/a>に同意したことになります。カード情報は、セキュリティで保護された決済ページで入力します。","errorHtml":"現在、決済ページに移動できません。1分ほどおいてからもう一度お試しいただくか、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">ご利用いただけるカード：\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","title":"{date}の診断結果からレポートを作成します","text":"お支払いが済むとすぐに、レポートをPDFの添付ファイルとしてメールでお送りします。領収書も同じアドレスに届きます。","emailLabel":"レポート（PDF）の送付先メールアドレス","emailPlaceholder":"メールアドレス","button":"購入する","badEmail":"メールアドレスをご確認ください。レポートと領収書はこのアドレスに届きます。","wait":"決済ページに移動しています…","nameLabel":"レポートに記載するお名前","nameHint":"お名前はレポートの表紙と各ページに記載されます。","nameRequired":"お名前を入力してください。レポートに記載されます。","offer":{"price":6.99,"regular":9.99,"ms":86400000,"priceText":"⁢6.99⁢米ドル","regularText":"⁣9.99⁣米ドル","regularLabel":"通常価格","cta":"今なら⁢6.99⁢米ドルで購入できます","note":"診断から⁡24 時間⁡は特別価格、その後は⁣9.99⁣米ドルになります","left":"残り時間","expired":"特別価格の期間は終了しました。現在の価格は⁣9.99⁣米ドルです。もう一度「購入する」を押してください。","button":"あなた専用の詳細レポートを購入する（⁢6.99⁢米ドル）"},"sale":{"cta":"{occasion}：レポートが{salePrice}米ドル","note":"セール価格は{day}いっぱい、その後は⁣9.99⁣米ドルになります","expired":"セールは終了しました。現在の価格は⁣9.99⁣米ドルです。もう一度「購入する」を押してください。","regularLabel":"通常価格","regularTpl":"\u0001米ドル","occasions":{"bf":"ブラックフライデー","sale":"セール"},"plain":false},"code":{"link":"コードをお持ちの方","label":"アクセスコード","placeholder":"XXXX-XXXX-XXXX","button":"レポートを受け取る","back":"コードを使わずに購入する","wait":"コードを確認しています…","badEmail":"メールアドレスをご確認ください。レポートはこのアドレスに届きます。","empty":"アクセスコードを入力してください。","done":"コードを確認しました。数分以内に{to}宛てにレポートが届きます。届かない場合は、迷惑メールフォルダをご確認ください。","bad":"このコードは見つかりません。入力に誤りがないかご確認ください。","expired":"このコードは有効期限が切れています。コードを配布した方にお問い合わせください。","noteHtml":"このレポートの料金は、コードを配布した方、またはギフト券を贈った方がすでに支払っています。あなたがお支払いいただく必要はありません。あなたの同意なく、あなたの結果とメールアドレスをその方にお渡しすることはありません。「レポートを受け取る」を押すと、\u003ca href=\"../offer/\">有料サービス利用規約\u003c/a>に同意したことになります。","usedHtml":"このコードはすでに使用されています。ご自身で入力したのにレポートが届いていない場合は、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。","errorHtml":"コードを確認できませんでした。1分ほどおいてからもう一度お試しいただくか、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。","team":{"kicker":"組織から配布されたコード","title":"このコードはチームレポート用に発行されています：{org}","titleNoOrg":"このコードはチームレポート用に発行されています","text":"同意すると、チームの責任者に届くチームレポートに、次の内容が載ります：","list":["あなたの名前","あなたのDISCのタイプ","4つの尺度のパーセント"],"not":"あなたの詳細レポート、診断の回答、メールアドレスはお渡ししません。","share":"結果を共有してレポートを受け取る","skip":"共有せずにレポートを受け取る","doneShared":"あなたの結果はチームレポートに含まれます。","noteHtml":"どちらを選んでもレポートは届きます。同意は、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡いただければいつでも取り消せます。ただし、すでに責任者に送られたチームレポートは取り消せません。ボタンを押すと\u003ca href=\"../offer/\">有料サービス利用規約\u003c/a>に同意したことになり、「結果を共有してレポートを受け取る」を押すと、上記のデータを組織に提供することに同意したことになります。","doneSkipHtml":"あなたの結果はお渡ししません。気が変わった場合は、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。"}}}, endpoint: "https://api.disc-test.org/pay", L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});
+initPayBuy({T: {"checkout":"お支払いを完了する","noteHtml":"「購入する」を押すと、\u003ca href=\"../offer/\">有料サービス利用規約\u003c/a>に同意したことになります。カード情報は、セキュリティで保護された決済ページで入力します。","errorHtml":"現在、決済ページに移動できません。1分ほどおいてからもう一度お試しいただくか、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">ご利用いただけるカード：\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","title":"{date}の診断結果からレポートを作成します","text":"お支払いが済むとすぐに、レポートをPDFの添付ファイルとしてメールでお送りします。領収書も同じアドレスに届きます。","emailLabel":"レポート（PDF）の送付先メールアドレス","emailPlaceholder":"メールアドレス","button":"購入する","badEmail":"メールアドレスをご確認ください。レポートと領収書はこのアドレスに届きます。","wait":"決済ページに移動しています…","nameLabel":"レポートに記載するお名前","nameHint":"お名前はレポートの表紙と各ページに記載されます。","nameRequired":"お名前を入力してください。レポートに記載されます。","offer":{"price":6.99,"regular":9.99,"ms":86400000,"priceText":"⁢6.99⁢米ドル","regularText":"⁣9.99⁣米ドル","regularLabel":"通常価格","cta":"今なら⁢6.99⁢米ドルで購入できます","note":"診断から⁡24 時間⁡は特別価格、その後は⁣9.99⁣米ドルになります","left":"残り時間","expired":"特別価格の期間は終了しました。現在の価格は⁣9.99⁣米ドルです。もう一度「購入する」を押してください。","button":"あなた専用の詳細レポートを購入する（⁢6.99⁢米ドル）"},"sale":{"cta":"{occasion}：レポートが{salePrice}米ドル","note":"セール価格は{day}いっぱい、その後は⁣9.99⁣米ドルになります","expired":"セールは終了しました。現在の価格は⁣9.99⁣米ドルです。もう一度「購入する」を押してください。","regularLabel":"通常価格","regularTpl":"\u0001米ドル","occasions":{"bf":"ブラックフライデー","sale":"セール"},"plain":false},"code":{"link":"コードをお持ちの方","label":"アクセスコード","placeholder":"XXXX-XXXX-XXXX","button":"レポートを受け取る","back":"コードを使わずに購入する","wait":"コードを確認しています…","badEmail":"メールアドレスをご確認ください。レポートはこのアドレスに届きます。","empty":"アクセスコードを入力してください。","done":"コードを確認しました。数分以内に{to}宛てにレポートが届きます。届かない場合は、迷惑メールフォルダをご確認ください。","bad":"このコードは見つかりません。入力に誤りがないかご確認ください。","expired":"このコードは有効期限が切れています。コードを配布した方にお問い合わせください。","noteHtml":"このレポートの料金は、コードを配布した方、またはギフト券を贈った方がすでに支払っています。あなたがお支払いいただく必要はありません。あなたの同意なく、あなたの結果とメールアドレスをその方にお渡しすることはありません。「レポートを受け取る」を押すと、\u003ca href=\"../offer/\">有料サービス利用規約\u003c/a>に同意したことになります。","usedHtml":"このコードはすでに使用されています。ご自身で入力したのにレポートが届いていない場合は、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。","errorHtml":"コードを確認できませんでした。1分ほどおいてからもう一度お試しいただくか、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。","team":{"kicker":"組織から配布されたコード","title":"このコードはチームレポート用に発行されています：{org}","titleNoOrg":"このコードはチームレポート用に発行されています","text":"同意すると、チームの責任者に届くチームレポートに、次の内容が載ります：","list":["あなたの名前","あなたのDISCのタイプ","4つの尺度のパーセント"],"not":"あなたの詳細レポート、診断の回答、メールアドレスはお渡ししません。","share":"結果を共有してレポートを受け取る","skip":"共有せずにレポートを受け取る","doneShared":"あなたの結果はチームレポートに含まれます。","noteHtml":"どちらを選んでもレポートは届きます。同意は、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡いただければいつでも取り消せます。ただし、すでに責任者に送られたチームレポートは取り消せません。ボタンを押すと\u003ca href=\"../offer/\">有料サービス利用規約\u003c/a>に同意したことになり、「結果を共有してレポートを受け取る」を押すと、上記のデータを組織に提供することに同意したことになります。","doneSkipHtml":"あなたの結果はお渡ししません。気が変わった場合は、\u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>までご連絡ください。"}}}, endpoint: "https://api.disc-test.org/pay", L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.
