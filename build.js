@@ -1844,6 +1844,8 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
 // полная сборка переписывает список целиком (удалённые страницы уходят), сборка части языков (LANGS) сохраняет чужие записи
 fs.writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(ONLY ? Object.assign({}, lmOld, lmNew) : lmNew).sort(([a], [b]) => a.localeCompare(b))), null, 0).replace(/\},"/g, '},\n"') + '\n');
 if (cfg.customDomain) fs.writeFileSync(path.join(OUT, 'CNAME'), cfg.customDomain + '\n');
+// Подтверждение домена для платёжной системы.
+fs.writeFileSync(path.join(OUT, 'verification-7d9f7.txt'), '7d9f7bea373751cae6575e3e22d83f');
 // IndexNow (Bing, Яндекс, Seznam, Naver): файл-ключ в корне сайта подтверждает, что уведомления шлёт владелец; отправка — scripts/indexnow.js
 const indexNowKey = String(cfg.indexNowKey || '').replace(/[^A-Za-z0-9-]/g, '');
 if (indexNowKey) fs.writeFileSync(path.join(OUT, indexNowKey + '.txt'), indexNowKey + '\n');
