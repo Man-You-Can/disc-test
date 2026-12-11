@@ -104,3 +104,14 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 
 /* блок покупки: колонка листов образца — по ширине трёх листов, подпись под ними не растягивает её (с 2026-11-16) */
 @media (min-width:641px){.bf-buy .xside{width:304px}}
+/* Keep long compound words, source titles and actions inside narrow screens. */
+.content{overflow-wrap:anywhere}
+:lang(de) .content h1,:lang(de) .bf-arts{hyphens:auto}
+#bfApp .bf-facts li{margin:0}
+.bf-cta .btn,.bf-start .btn,.download .btn{max-width:100%;white-space:normal;text-align:center}
+.bf-arts a:focus-visible,.bf-cta a:focus-visible,#bfApp button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.bf-note{font-size:15px;color:var(--muted)}
+.bf-shortcuts{margin-bottom:24px}
+.bf-src li{unicode-bidi:isolate}
+.bf-src a{color:inherit;text-underline-offset:3px}
+.bf-src a:hover,.bf-src a:focus-visible{color:var(--ink)}

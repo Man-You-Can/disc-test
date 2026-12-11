@@ -37,8 +37,6 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
   // анонсы этого сервиса на сайте (главная, экран результата, профили, «Услуги»; с 2026-10-24, по просьбе заказчика; русская и английская версии) — только вместе с лендингом
   '.content.cvPromo',
   '.content.bigfive',   // тест «Большая пятёрка» (/big-five/, с 2026-11-14): русская версия, с 2026-11-15 — все 13 языков (тест и краткий результат)
-  // Articles and their UI must match the Russian reference. The home promotion is optional.
-  '.content.bigfive.home',
   // выпадающий список «Большая пятёрка» в шапке (с 2026-11-16, пока русская версия): только вместе с ui["nav.bigfive"] и со статьями, на которые он ссылается
   '.content.bigfive.nav', '.ui.nav.bigfive',
   // бланк «Большой пятёрки» для печати (/big-five/pdf/, с 2026-11-16, пока русская версия); в меню раздела — пункт со slug 'pdf'
@@ -48,7 +46,7 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
   // покупка отчёта «Большая пятёрка» на сайте (с 2026-11-16, пока русская версия): документы о нём — только вместе с блоком покупки (content.bigfive.report.block)
   '.content.offer.bfSection', '.content.refund.bfSection', '.content.policy.purchaseBf', '.content.howMade.bigfive',
   // страница «Все тесты» (/tests/) и её пункт в шапке (с 2026-11-15, по просьбе заказчика; все 13 языков); ключи — только вместе
-  '.content.tests', '.ui.nav.tests', '.content.tests.compare',   // compare — ссылка на статью «DISC и „Большая пятёрка“», только где статья есть
+  '.content.tests', '.ui.nav.tests',
   '.content.paper', '.content.kit', '.content.consentDoc.paperForm',   // бумажный бланк: QR, «Что дальше», блок для групп, бланк на e-mail; набор ведущего (с 2026-10-25, пока русская версия)
   // покупка набора ведущего (с 2026-11-06): оплата по счёту для организации — только в русской версии (вне России счетов нет)
   '.content.kit.buy.invoice',
@@ -174,6 +172,16 @@ for (const f of files) {
   if (P.pay && !(C.gift && j.ui && j.ui['nav.gift'] && C.policy && C.policy.purchaseGift)) errs.push('.content.gift, .ui["nav.gift"], .content.policy.purchaseGift: missing — the report is on sale in this language, so gift certificates must be too');
   if (!!C.gift !== !!(j.ui && j.ui['nav.gift'])) errs.push('.content.gift and .ui["nav.gift"] must come together');
   if (!!C.tests !== !!(j.ui && j.ui['nav.tests'])) errs.push('.content.tests and .ui["nav.tests"] must come together');
+  if (C.bigfive) {
+    const articles = C.bigfive.articles || [], expected = ref.content.bigfive.articles;
+    const slugs = new Set(articles.map(a => a.slug));
+    if (slugs.size !== expected.length || articles.some((a,i) => a.slug !== expected[i]?.slug))
+      errs.push('.content.bigfive.articles: unexpected order or duplicate slug');
+    for (const a of articles) {
+      if (!a.related.length || a.related.some(slug => !slugs.has(slug) || slug === a.slug))
+        errs.push('.content.bigfive.articles: invalid related link on ' + a.slug);
+    }
+  }
   { const BN = C.bigfive && C.bigfive.nav; if (!!BN !== !!(j.ui && j.ui['nav.bigfive'])) errs.push('.content.bigfive.nav and .ui["nav.bigfive"] must come together');
     if (BN) { const sl = new Set((C.bigfive.articles || []).map(x => x.slug)); for (const x of BN) if (x.slug && !sl.has(x.slug) && !(x.slug === 'pdf' && C.bigfive.paper)) errs.push('.content.bigfive.nav: no article "' + x.slug + '"'); } }
   // «DISC на двоих» (с 2026-11-14): правило «что сделано для продажи — во все языки с покупкой»; все ключи продукта — только вместе

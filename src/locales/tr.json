@@ -453,8 +453,8 @@
       "title": "Tüm testler: DISC ve Büyük Beşli, ücretsiz ve kayıtsız",
       "description": "Ücretsiz kişilik testleri: DISC davranış stilinizi yaklaşık 10 dakikada, Büyük Beşli ise beş temel kişilik özelliğinizi yaklaşık 15 dakikada ölçer. Kayıt gerekmez, sonuç hemen ekranda.",
       "eyebrow": "Testler",
-      "h1": "Tüm testler",
-      "lead": "Sitede çözebileceğiniz tüm testler burada. Hepsi ücretsiz, kayıt olmadan çevrimiçi çözülüyor ve son soruyu yanıtladığınız anda sonuç ekranda.",
+      "h1": "Hangi kişilik testini seçmeliyim, DISC mi Büyük Beşli mi?",
+      "lead": "İletişim tarzınızı anlamak için DISC ile başlayın. Farklı ortamlarda öne çıkan kişilik özelliklerinizi görmek için Büyük Beşli’yi seçin.",
       "items": [
         { "test": "disc", "name": "DISC testi", "text": "Nasıl davrandığınızı, iletişim kurduğunuzu ve karar verdiğinizi gösterir. Dört stil (D, I, S, C) arasından ana stilinizi, 16 profilden hangisinin size uyduğunu, güçlü yönlerinizi ve gelişim alanlarınızı görürsünüz.", "facts": ["96 ifade · yaklaşık 10 dakika", "4 stil ve 16 profil", "Ücretsiz, kayıt yok"], "button": "DISC testini çözün", "more": "DISC nedir?" },
         { "test": "bigfive", "name": "Büyük Beşli (Big Five) kişilik testi", "text": "Günümüz psikolojisinin incelediği beş temel kişilik özelliği: deneyime açıklık, sorumluluk, dışadönüklük, uyumluluk ve nevrotiklik.", "facts": ["100 ifade · yaklaşık 15 dakika", "5 özellik ve 10 alt boyut", "Ücretsiz, kayıt yok"], "button": "Büyük Beşli testini çözün", "more": "Büyük Beşli nedir?" }
@@ -463,7 +463,7 @@
       "choose": [
         "DISC davranışla ilgilidir: işte, ekipte ve iletişimde nasıl davrandığınızı gösterir. İş görüşmesinden önce, yeni bir ekip birbirini tanırken ya da iş arkadaşlarınızla daha iyi çalışmak istediğinizde işe yarar.",
         "Büyük Beşli ise kişiliğin bütünüyle ilgilidir: iş hayatının çok ötesinde kendini gösteren ve yıllar içinde pek az değişen özellikler.",
-        "İki test birbirini tekrar etmez, bu yüzden ikisini de çözmeye değer: DISC başkalarıyla nasıl çalıştığınızı, Büyük Beşli ise kişiliğinizin genel resmini gösterir."
+        "İnsanlarla vakit geçirmeyi sevip toplantıda dinlemeyi tercih edebilirsiniz. DISC konuşmadaki rolünüzü ele almanıza yardımcı olur. Büyük Beşli ise coşku ve atılganlığı ayrı ayrı ölçer."
       ],
       "formatsTitle": "DISC testinin diğer biçimleri",
       "formats": {
@@ -474,11 +474,47 @@
       "foot": { "title": "Testler", "disc": "DISC testi", "bigfive": "Büyük Beşli" }
     },
     "bigfive": {
+      "paperPage": {
+        "title": "Yazdırılabilir Büyük Beşli kişilik testi (PDF)",
+        "lead": "100 ifadeyi, puanlama anahtarını ve hesaplama tablosunu içeren ücretsiz test formunu indirip kâğıt üzerinde doldurabilirsiniz.",
+        "sections": [
+          {
+            "h": "Form nasıl doldurulur?",
+            "p": [
+              "Formu A4 kâğıda yazdırın. Her satırda 1 ile 5 arasında bir sayıyı daire içine alın. Boş satır kalmadığını kontrol edin."
+            ]
+          },
+          {
+            "h": "Puanlarınızı nasıl girersiniz?",
+            "p": [
+              "Yıldızlı maddelerde verdiğiniz puanı altıdan çıkarın. Her alt boyutun puanlarını toplayın. On toplamı girdiğinizde testi yeniden çözmeden profilinizi görebilirsiniz."
+            ]
+          },
+          {
+            "h": "Kâğıt üzerinde mi, çevrim içi mi?",
+            "p": [
+              "Basılı form için internet gerekmez. Çevrim içi sürümde puanlarınızı araştırma örneklemiyle de karşılaştırabilirsiniz."
+            ]
+          },
+          {
+            "h": "Atölyede kullanabilir miyim?",
+            "p": [
+              "Ücretsiz kullanabilirsiniz. Lütfen site adresini koruyun. İşe alım kararlarında başka bilgilere de ihtiyaç vardır."
+            ]
+          }
+        ]
+      },
+      "home": {
+        "title": "Testler",
+        "name": "Büyük Beşli (Big Five) kişilik testi",
+        "text": "Yeni insanlarla tanışmayı seviyor ama söze pek girmiyor musunuz? Beş kişilik özelliğinizin günlük hayatta nasıl bir araya geldiğini görün. 100 ifade · yaklaşık 15 dakika · Ücretsiz, kayıt yok",
+        "button": "Büyük Beşli testini çözün"
+      },
       "articles": [
         {
           "slug": "what",
           "title": "Kişiliğin beş temel özelliği nedir?",
-          "description": "Büyük Beşli, yani beş faktörlü kişilik modeli: Beş özellik nereden geldi, OCEAN ne anlama geliyor, özelliklerin alt boyutları nelerdir ve bunlar neyi tahmin ediyor?",
+          "description": "OCEAN ne demek? Beş Faktör modelini günlük örneklerle tanıyın ve kişilik sonuçlarından neler çıkarabileceğinizi öğrenin.",
           "h1": "Kişiliğin beş temel özelliği nedir?",
           "lead": "Büyük Beşli, yani OCEAN modeli, kişiliği beş geniş özellikle tanımlar. Bu modelin nereden geldiğini, neyi ölçtüğünü, neden psikologlar tarafından güvenilir olduğunu ve sınırlarını anlamaya çalışalım.",
           "sections": [
@@ -505,11 +541,11 @@
                 "Her bir özellik, iki uç noktaya sahip bir ölçek. Kısa bir açıklama:"
               ],
               "ul": [
-                "Deneyime açıklık – yeni fikirler, deneyimler, sanat ve her şeye açıklık. Tam tersi ise pratiklik ve denenmiş şeylere düşkünlük.",
-                "Sorumluluk – düzen, disiplin ve işleri bitirme yeteneği. Tam tersi ise esneklik ve spontane olma.",
-                "Dışadönüklük – bir insanın insanlardan ve eylemlerden ne kadar enerji aldığını gösterir. Tam tersi ise çekingenlik ve yalnız kalmaya ihtiyaç duymak.",
-                "Uyumluluk – şefkat, naziklik ve anlaşmaya ulaşma isteği. Tam tersi ise dürüstlük, bağımsızlık ve tartışmaya istekli olma.",
-                "Nevrotiklik – bir insanın stres ve olumsuzluklara ne kadar tepki verdiğini gösterir. Tam tersi ise duygusal dayanıklılık. Yüksek nevrotiklik, hassasiyeti değil, bir durumdur."
+                "Deneyime açıklık (Openness). Yeniliklere ne kadar meraklısınız? Tatil gününde seramik yapmayı deneyebilir ya da sevdiğiniz parkurda yürüyebilirsiniz.",
+                "Sorumluluk (Conscientiousness). Planlarınızı nasıl uyguluyorsunuz? Yolculuktan önce bir liste hazırlayıp bavulunuzu tek tek kontrol edebilirsiniz.",
+                "Dışadönüklük (Extraversion). Yeni bir grupta sohbeti siz mi başlatırsınız, önce dinler misiniz? İkisini de yapabilirsiniz.",
+                "Uyumluluk (Agreeableness). Komşunuz taşınırken yardım istiyor. Durumunu dikkate alıp ne kadar zaman ayırabileceğinizi söyleyebilirsiniz.",
+                "Nevrotiklik (Neuroticism). Yanıt geciktiğinde ne kadar çabuk kaygılanırsınız? Mesaj geldiğinde sakinleşmeniz ne kadar sürer?"
               ]
             },
             {
@@ -595,14 +631,15 @@
             "results",
             "disc",
             "openness",
-            "neuroticism"
+            "neuroticism",
+            "mbti"
           ]
         },
         {
           "slug": "aspects",
           "cards": "aspects",
           "title": "Büyük Beşli modelinin on alt boyutu",
-          "description": "10 boyut Büyük Beş (BFAS) modeli: Entelektüellik ve Estetik Açıklık, Çalışkanlık ve Düzenlilik, Coşku ve Atılganlık, Şefkat ve Nezaket, Duygusal Oynaklık ve Kaygı Eğilimi.",
+          "description": "Büyük Beşli’nin on alt boyutunu inceleyin. İnsanlarla olmayı seven biri neden toplantıda pek söz almayabilir?",
           "h1": "Büyük Beşli modelinin on alt boyutu",
           "lead": "Her bir kişilik özelliği, iki ayrı boyutun birleşimidir – daha dar, birbirine bağlı ancak farklılık gösterebilen yönler. Bu 10 boyut, karakterin daha detaylı bir şekilde anlaşılmasını sağlar: Aynı düzeydeki dışadönüklük, eğer biri daha Coşkuluysa ve diğeri daha Atılgan ise, iki farklı kişiliği yansıtabilir.",
           "cardsTitle": "Boyutlar ve kişilik özellikleri",
@@ -678,7 +715,7 @@
         {
           "slug": "results",
           "title": "Büyük Beşli testinin sonuçları nasıl yorumlanır?",
-          "description": "Big Five testi sonuçlarını nasıl yorumlamak: \"100 kişiden N'den daha yüksek\" ne anlama geliyor, beş seviye, özellikler ve bunların kombinasyonları ve sonuçların ne kadar güvenilir olduğu.",
+          "description": "Büyük Beşli sonucunu nasıl yorumlarsınız? Örnek bir profille yüzdelik dilimleri, güçlü yönlerinizi ve sınırlarınızı keşfedin.",
           "h1": "Büyük Beşli testinin sonuçları nasıl yorumlanır?",
           "lead": "Ekrandaki sonuçlar beş özellik, on aspekt ve 1'den 99'a kadar sayılar içeriyor. Bunların ne anlama geldiğini, nasıl yorumlanacağını ve bu bilgilere ne kadar güvenileceğini açıklıyoruz.",
           "sections": [
@@ -740,6 +777,12 @@
               ]
             },
             {
+              "h": "Güçlü bir yön ne zaman engel olur?",
+              "p": [
+                "Düzenlisiniz ama öncelik değiştirmekte zorlanıyorsunuz. Dün listeniz bir siparişi hatırlattı. Bugün listeye dalıp acil bir aramayı kaçırdınız. Bu alışkanlık size ne zaman yardımcı oldu? Hangi durumda farklı davranabilirdiniz?"
+              ]
+            },
+            {
               "h": "Sonucun ne kadar doğru olduğu?",
               "p": [
                 "Testteki 100 ifade, kamuya açık bir madde havuzu olan International Personality Item Pool’dan (IPIP) alınmıştır. BFAS envanteri iyi araştırılmıştır; ancak Türkçe sürüm bizim çevirimizdir ve henüz ayrı bir bilimsel geçerlik çalışmasından geçmemiştir. Başka insanlarla karşılaştırma da İngilizce yapılmış bir araştırmanın (yaklaşık 2.600 kişi) verilerine dayanır. Bu yüzden sonucu yaklaşık bir değerlendirme olarak görmek doğru olur.",
@@ -782,13 +825,14 @@
             "what",
             "neuroticism",
             "extraversion",
-            "conscientiousness"
+            "conscientiousness",
+            "personality-change"
           ]
         },
         {
           "slug": "openness",
           "title": "Deneyime açıklık: merak, hayal gücü ve yeni fikirler",
-          "description": "Deneyime açıklık, Büyük Beşli'de: Zeka ve Estetik açıklık, iş ve ilişkilerdeki yüksek ve düşük puanlar, gerçekler ve ipuçları.",
+          "description": "Deneyime açıklık günlük hayatta nasıl görünür? Merakın, hayal gücünün ve tanıdık olana duyulan ilginin rolünü keşfedin.",
           "h1": "Deneyime açıklık: merak, hayal gücü ve yeni fikirler",
           "lead": "Deneyime açıklık, Büyük Beşli'nin beş temel özelliğinden biridir. İnsanların yeni fikirler, deneyimler ve alışılmadık bakış açılarına ne kadar istekli olduğunu ve ne kadar güvenli ve tanıdık şeylere güdüklü olduklarını tanımlar.",
           "sections": [
@@ -901,7 +945,7 @@
         {
           "slug": "conscientiousness",
           "title": "Sorumluluk: plan yapma ve başladığı işi bitirme eğilimi",
-          "description": "Sorumluluk Büyük Beş'te: Disiplin ve Düzenlilik, çalışma ve eğitimde nasıl kendini gösteriyor, araştırmalar ve tavsiyeler, her iki uç için de.",
+          "description": "İyi plan yapıyor ama işleri bitirmekte zorlanıyor musunuz? Sorumluluk boyutunda düzen ve kararlılığın rolünü inceleyin.",
           "h1": "Sorumluluk: plan yapma ve başladığı işi bitirme eğilimi",
           "lead": "Sorumluluk, Büyük Beş'teki bir özellik, kişinin ne kadar disiplinli, organize ve işlediği şeyleri bitirme yeteneğini tanımlar. Beş kişilikten, özellikle iş başarısı ile en güçlü bağlantısı olanıdır - ancak düşük bir puanın da avantajları vardır.",
           "sections": [
@@ -1008,13 +1052,14 @@
             "what",
             "results",
             "neuroticism",
-            "openness"
+            "openness",
+            "personality-change"
           ]
         },
         {
           "slug": "extraversion",
           "title": "Dışadönüklük: içedönük ve dışadönük kişiler arasındaki fark nedir?",
-          "description": "Dışadönüklük Büyük Beş'te: Coşku ve Atılganlık, dışadönük ve içedönük kişilikler, ve ambivert (her iki kişiliğin özelliklerini taşıyan), neden içedönüklük çekingenlik değildir, her iki kişiliğe yönelik tavsiyeler.",
+          "description": "İçedönük mü, dışadönük mü, yoksa ikisinin arasında mı? Sosyallik ile söz almaya istekli olmanın neden farklı olabileceğini görün.",
           "h1": "Dışadönüklük: içedönük ve dışadönük kişiler arasındaki fark nedir?",
           "lead": "Dışadönüklük, Büyük Beş'te, bir insanın insanlardan, iletişimden ve aktiviteden ne kadar enerji aldığını tanımlayan bir özelliktir. \"Dışadönük\" ve \"içedönük\" kelimeleri herkes tarafından bilinir, ancak psikolojide bunlar, bir ölçeğin iki tarafıdır, ayrı ayrı gruplar değildir.",
           "sections": [
@@ -1122,13 +1167,14 @@
             "what",
             "results",
             "neuroticism",
-            "agreeableness"
+            "agreeableness",
+            "mbti"
           ]
         },
         {
           "slug": "agreeableness",
           "title": "Bir kişilik özelliği olarak uyumluluk",
-          "description": "Uyumluluk (Şefkat ve Saygı) nedir: Büyük Beşli'deki Güçlü ve Zayıf Yönler, Yüksek ve Düşük Puanların Anlamı, Tavsiyeler.",
+          "description": "Anlayış gösterirken karşı çıkmak mümkün mü? Günlük örneklerle uyumluluk puanının iki ucunu tanıyın.",
           "h1": "Bir kişilik özelliği olarak uyumluluk",
           "lead": "Uyumluluk, Büyük Beşli'deki bir özelliktir ve kişinin başkalarıyla nasıl etkileşimde bulunduğunu tanımlar: Ne kadar kolay başkalarına şefkat gösterir, uzlaşmaya girer ve anlaşmaya ulaşır. Yüksek ve düşük puanların ardındaki anlamı ve neden her ikisinin de eşit derecede değerli olduğunu inceleyelim.",
           "sections": [
@@ -1246,7 +1292,7 @@
         {
           "slug": "neuroticism",
           "title": "Nevrotiklik ve duygusal denge",
-          "description": "Nevrotiklik Büyük Beş'te: Duygusal oynaklık ve kaygı eğilimi, yüksek skorun bir hastalık mı olduğunu, her iki uçun güçlü yönlerini ve günlük tavsiyeleri.",
+          "description": "Nevrotiklik ve duygusal denge arasındaki ilişkiyi keşfedin. Puanlar kaygı, öfke ve stres tepkisi hakkında ne söyler?",
           "h1": "Nevrotiklik ve duygusal denge",
           "lead": "Nevrotiklik, Büyük Beş'teki bir özelliktir ve bir kişinin stres ve olumsuzluklara ne kadar tepki verdiğini tanımlar. Yüksek bir skor, hassasiyeti değil, bir durumun belirtisini gösterir ve her iki uçta da kendi güçlü yönleri vardır.",
           "sections": [
@@ -1358,13 +1404,14 @@
             "results",
             "conscientiousness",
             "agreeableness",
-            "disc"
+            "disc",
+            "personality-change"
           ]
         },
         {
           "slug": "work",
           "title": "İş hayatında Büyük Beşli: kişilik ve kariyer",
-          "description": "Beş kişilik özelliği ile iş hayatı arasındaki ilişki: sorumluluk ve başarı, dışadönüklük ve liderlik, nevrotiklik ve stres. Araştırmalar ne diyor ve nasıl bir işe uygun olduğunuzu bulabilirsiniz.",
+          "description": "Hangi çalışma ortamı size uygun? Büyük Beşli profilinizi planlama, müzakere ve ekip çalışması örnekleriyle karşılaştırın.",
           "h1": "İş hayatında Büyük Beşli: kişilik ve kariyer",
           "lead": "Kişilik özelliklerinin iş hayatıyla ilişkisi üzerine yüzlerce araştırma yapılmış. En önemli sonuç ise popüler testlerin vaat ettiği kadar iddialı değil: Kişilik özellikleri sizi otomatik olarak bir meslek seçmenize yardımcı olmasa da, hangi ortamda daha rahat çalışacağınızı ve nerede daha fazla çaba göstermeniz gerektiğini gösterir.",
           "sections": [
@@ -1472,7 +1519,7 @@
         {
           "slug": "relationships",
           "title": "İlişkilerde Büyük Beşli: uyum için benzer olmak gerekir mi?",
-          "description": "Kişilik özellikleri ilişkileri nasıl etkiler: partnerlerin nevrotikliği, uyumluluğu ve sorumluluğu, zıtlıkların çekici olup olmadığı ve çift olarak test sonuçlarını nasıl karşılaştırmak?",
+          "description": "Çiftlerin birbirine benzemesi gerekir mi? Beş kişilik özelliği üzerinden alışkanlıklarınızı, beklentilerinizi ve stres tepkilerinizi konuşun.",
           "h1": "İlişkilerde Büyük Beşli: uyum için benzer olmak gerekir mi?",
           "lead": "İnsanlar genellikle \"uyumlu\" bir partner ararlar - kendilerine benzeyen veya tam tersi, onları tamamlayan. Büyük Beşli araştırmaları bu soruya beklenmedik bir cevap verir: bir çiftin mutluluğu için, her partnerin sahip olduğu kişilik özelliklerinin, ne kadar benzer olduklarının ötesinde önemi vardır.",
           "sections": [
@@ -1563,7 +1610,7 @@
         {
           "slug": "disc",
           "title": "DISC ile Büyük Beşli arasındaki fark nedir?",
-          "description": "DISC, Büyük Beşli'den Nasıl Farklı? Her iki modelin kökenleri, neyi ölçtükleri, ne kadar incelendiği ve her birinin ne zaman daha faydalı olduğu. Dengeli bir karşılaştırma, uç noktalardan kaçınarak.",
+          "description": "DISC mi Büyük Beşli mi? Teslim tarihi değişen bir proje örneği üzerinden testlerin sorularını ve sonuçlarını karşılaştırın.",
           "h1": "DISC ile Büyük Beşli arasındaki fark nedir?",
           "lead": "Her iki model de insanları tanımlasa da, farklı sorulara cevap verir: DISC, iş ve iletişimdeki davranış tarzı hakkında, Büyük Beşli ise genel karakter hakkında. Farklarını ve her birinin ne zaman daha faydalı olduğunu anlamaya çalışalım.",
           "sections": [
@@ -1573,6 +1620,12 @@
                 "DISC, davranışları dört stile ayırır: baskınlık, etkileme, tutarlılık ve sorumluluk ve sizin için en baskın stili gösterir. İş ve iletişimde, özellikle nasıl davrandığınız, kararlar aldığınız ve insanlarla etkileşim kurduğunuz konusunda pratik bir soruya cevap verir.",
                 "Büyük Beşli, karakteri beş geniş özelliğiyle tanımlar ve her ölçeğe göre sizin yerinizi diğer insanlarla karşılaştırır. Bu, kişilik psikolojisinin temel bir modelidir ve sayısız araştırmaya dayanmaktadır.",
                 "Bu modeller rekabet etmiyor. Birincisi, ekip içinde konuşmak için uygundur, ikincisi ise daha kapsamlı ve daha iyi incelenmiş bir profil sunar."
+              ]
+            },
+            {
+              "h": "Teslim tarihi yarına çekildi",
+              "p": [
+                "Hemen işleri paylaştırıp akşam boyunca kaygılanıyorsunuz. DISC ile nasıl inisiyatif aldığınızı ve ekibi nasıl dinlediğinizi konuşabilirsiniz. Büyük Beşli, atılganlığı ve kaygılanma eğilimini ayrı ayrı ölçer. Tek bir toplantıdan puan çıkarılamaz."
               ]
             },
             {
@@ -1664,13 +1717,14 @@
           ],
           "related": [
             "what",
-            "results"
+            "results",
+            "mbti"
           ]
         },
         {
           "slug": "faq",
           "title": "Büyük Beşli hakkında sık sorulan sorular",
-          "description": "Büyük Beşli hakkında sıkça sorulan sorulara cevaplar: OCEAN nedir, neden beş özellik var, kişilik tipleri var mı, özellikler genetik mi, yaşla birlikte değişiyor mu ve test ne kadar doğru?",
+          "description": "Büyük Beşli hakkında 16 soruya yanıt. Beş faktör nasıl bulundu, sonuçlar ne kadar doğru ve özellikler zamanla değişir mi?",
           "h1": "Büyük Beşli hakkında sık sorulan sorular",
           "lead": "Büyük Beşli modeli ve bizim testimiz hakkında en sık sorulan sorulara kısa cevaplar. Her konu hakkında daha fazla bilgi için, bölümdeki makalelere bakın.",
           "sections": [],
@@ -1754,7 +1808,117 @@
           "related": [
             "what",
             "results",
-            "disc"
+            "disc",
+            "personality-change"
+          ]
+        },
+        {
+          "slug": "mbti",
+          "title": "Big Five mı MBTI mı? Kişilik testi seçme rehberi",
+          "description": "Bir ekip toplantısı üzerinden MBTI’ın 16 tipini ve Büyük Beşli’nin beş ölçeğini karşılaştırın. Dört harfin neden puana çevrilemediğini öğrenin.",
+          "h1": "Büyük Beşli ile MBTI arasındaki fark nedir?",
+          "lead": "MBTI, tercihlerinizi kişilik tipleriyle anlatmayı kolaylaştırır. Bir özelliğin ne kadar belirgin olduğunu ve orta düzey bir puanın neleri gizleyebildiğini görmek için Büyük Beşli’yi seçin.",
+          "sections": [
+            {
+              "h": "Sonuç nasıl görünür?",
+              "p": [
+                "MBTI dört tercih çiftinin her birinde hangi tarafa yakın olduğunuzu gösterir. Örneğin I içedönüklüğü belirtir. Dört harf 16 tipten birini oluşturur. Büyük Beşli’de beş puan alırsınız ve her ölçekte ortaya yakın bir yerde olabilirsiniz.",
+                "Diğer üç çift bilgiyi algılama (S/N), karar verme (T/F) ve dış dünyaya yaklaşma (J/P) biçiminizle ilgilidir."
+              ]
+            },
+            {
+              "h": "İlk kim söz alır?",
+              "p": [
+                "Deniz gündemi önceden ister ve tek başına düşünmeyi sever. Toplantıda öneriye ilk itiraz eden de odur. İçedönüklük tanımını kendine yakın bulur. Peki konuşurken nasıl bu kadar kendinden emin olabilir?"
+              ]
+            },
+            {
+              "h": "Bir puanın ardındaki iki boyut",
+              "p": [
+                "Bu testte dışadönüklüğün iki alt boyutu vardır. Deniz fikrini kararlılıkla savunabilir ama sık sık arkadaş ortamı aramayabilir. Yüksek atılganlık ile orta düzeyde coşku arasındaki fark genel puanda kaybolabilir. İki değere ayrı ayrı bakın."
+              ]
+            },
+            {
+              "h": "Neden dönüşüm tablosu yok?",
+              "p": [
+                "McCrae ve Costa bazı tercihlerle kişilik özellikleri arasında ilişkiler buldu. Gruplarda gözlenen ilişkiden bireyin puanı hesaplanamaz. Nevrotikliğin dört çift içinde doğrudan karşılığı da yoktur. Yakın tarihli bir konuşmayı düşünün. Her sonuç hangi ayrıntıyı açıklıyor?"
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Beş puandan tipimi çıkarabilir miyim?",
+              "a": "Hayır. Özellik puanları aynı olan kişilerde bile alt boyutlar farklı olabilir."
+            },
+            {
+              "q": "Burada MBTI testi var mı?",
+              "a": "Bu sitede DISC ve Büyük Beşli testleri var. Kaynaklarda MBTI sonuçlarına ilişkin resmî rehberin bağlantısını bulabilirsiniz."
+            }
+          ],
+          "sources": [
+            "McCrae R. R., Costa P. T. Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40.",
+            "Myers & Briggs Foundation. Understand and Apply the Value of Your MBTI Type.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "disc",
+            "extraversion",
+            "aspects",
+            "results"
+          ]
+        },
+        {
+          "slug": "personality-change",
+          "title": "Yetişkinlikte kişilik değişir mi? Alışkanlıklar ve test sonuçları",
+          "description": "Bir alışkanlık üzerinden kalıcı değişimi anlık ruh hâlinden ayırmayı ve iki Büyük Beşli sonucunu karşılaştırmayı öğrenin.",
+          "h1": "Kişiliğinizin değiştiğini nasıl anlarsınız?",
+          "lead": "Evet, kişilik özellikleri yetişkinlikte de değişebilir. Önce gözlemleyebileceğiniz bir davranış seçin ve farklı ortamlarda tekrarlanıp tekrarlanmadığına bakın.",
+          "sections": [
+            {
+              "h": "Tek bir akşam mı, alışkanlık mı?",
+              "p": [
+                "Gürültülü bir günün ardından arkadaşlarınızın yemek davetini reddettiniz. Bu tek başına içedönüklük hakkında pek az şey söyler. Daha sakin haftalarda kaç kez arkadaşlarınızı çağırmak istediniz?"
+              ]
+            },
+            {
+              "h": "Araştırmalarda neler görüldü?",
+              "p": [
+                "Uzun süreli araştırmalarda yetişkinliğin bazı dönemlerinde ortalama sorumluluk puanı arttı. Stieger ve arkadaşlarının çalışmasında katılımcılar üç ay boyunca bir uygulamayla seçtikleri özellik üzerinde çalıştı. Ortalama olarak istedikleri yönde değişim bildirdiler. Değişimin boyutu kişiden kişiye farklıydı."
+              ]
+            },
+            {
+              "h": "Bir alışkanlığı deneyin",
+              "p": [
+                "İşleri sık sık yarım bırakıyorsanız bir hafta boyunca kaç işe başlayıp kaçını bitirdiğinizi yazın. Ardından her günün son on dakikasını bekleyen bir işi tamamlamaya ayırın. Yoğun günleri ve hafta sonlarını ayrı kaydedin."
+              ]
+            },
+            {
+              "h": "Test ne zaman tekrarlanmalı?",
+              "p": [
+                "Yeni düzenin oturmasına zaman tanıyın. Aynı formu benzer koşullarda, olağan davranışınızı düşünerek doldurun. Küçük farklar ruh hâlinden kaynaklanabilir. Notlarınızı inceleyin ve bir yakınınıza hangi değişiklikleri fark ettiğini sorun."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "En yüksek puanı mı hedeflemeliyim?",
+              "a": "Hayır. İşleri zamanında bitirip akşamı kendinize ayırmak gibi yararlı bir hedef seçin."
+            },
+            {
+              "q": "Ya puanım aynı kalırsa?",
+              "a": "Belirli bir durumda tek bir alışkanlığınız değişmiş olabilir. Tüm faturaları zamanında ödemek de ölçülebilir bir ilerlemedir."
+            }
+          ],
+          "sources": [
+            "Roberts B. W., Walton K. E., Viechtbauer W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25.",
+            "Stieger M. et al. (2021). Changing personality traits with the help of a digital personality change intervention. PNAS, 118, e2017548118.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "results",
+            "conscientiousness",
+            "neuroticism",
+            "what"
           ]
         }
       ],
@@ -1762,12 +1926,23 @@
         "title": "Büyük Beşli hakkında yazılar",
         "eyebrow": "Büyük Beşli",
         "ctaTitle": "Büyük Beşli (Big Five) kişilik testi",
-        "ctaText": "100 ifade · yaklaşık 15 dakika · 5 özellik ve 10 alt boyut · Ücretsiz, kayıt yok · Yanıtlar tarayıcınızda kalır",
-        "ctaButton": "Teste başla",
+        "ctaText": "100 ifade · yaklaşık 15 dakika · Ücretsiz, kayıt yok",
+        "ctaButton": "Büyük Beşli testini çözün",
         "faqTitle": "Sorular",
         "sourcesTitle": "Kaynaklar",
         "relatedTitle": "İlgili yazılar",
-        "traitMore": "Bu özellik hakkında daha fazla bilgi: {name}"
+        "traitMore": "Bu özellik hakkında daha fazla bilgi: {name}",
+        "prompts": {
+          "general": "Beş özelliğiniz bir araya geldiğinde nasıl bir tablo çıkıyor?",
+          "trait": "“{name}” ve diğer dört özellikteki puanlarınızı görün",
+          "work": "Profilinizi sıradan bir iş gününüzle karşılaştırın",
+          "relationships": "Hangi alışkanlıklarınızı birlikte konuşmak istersiniz?",
+          "results": "Profilinizdeki güçlü yönleri keşfedin",
+          "disc": "Beş özellik DISC profilinize ne katıyor?",
+          "mbti": "Kendinizi beş ölçekte değerlendirin",
+          "personality-change": "Daha sonra karşılaştırmak için ilk sonucunuzu kaydedin"
+        },
+        "reportNote": "Kısa sonuç ücretsizdir. Dilerseniz ayrıntılı raporu ayrıca satın alabilirsiniz."
       },
       "report": {
         "name": "Genişletilmiş Büyük Beşli raporu",
@@ -1838,10 +2013,10 @@
         }
       },
       "title": "Büyük Beşli (Big Five) kişilik testi — ücretsiz, 100 soru",
-      "description": "Ücretsiz Büyük Beşli (Big Five, BFAS) kişilik testi: 100 ifade, yaklaşık 15 dakika, kayıt yok. Beş özellik ve on alt boyut, açıklamalar ve karşılaştırmayla.",
+      "description": "Ücretsiz Beş Faktör kişilik testi (Big Five, OCEAN). Yaklaşık 15 dakikada 100 ifadeyi değerlendirin, kayıt olmadan beş özellik ve on alt boyutu inceleyin.",
       "eyebrow": "Kişilik testi",
       "h1": "Büyük Beşli (Big Five) kişilik testi",
-      "lead": "Günümüz psikolojisinin incelediği beş temel kişilik özelliği: deneyime açıklık, sorumluluk, dışadönüklük, uyumluluk ve nevrotiklik. 100 ifade, yaklaşık 15 dakika, kayıt yok — sonuç hemen ekranda.",
+      "lead": "Baskı altında nasıl davranıyor, insanlarla nasıl tanışıyor ve planlarınızı nasıl hayata geçiriyorsunuz? Testi bitirince beş özellik ve on alt boyuttan oluşan profilinizi görebilirsiniz.",
       "facts": [
         "100 ifade · yaklaşık 15 dakika",
         "5 özellik ve 10 alt boyut",
@@ -2117,7 +2292,7 @@
           "h": "Bu test nasıl çalışır",
           "p": [
             "Test, Colin DeYoung, Lena Quilty ve Jordan Peterson’ın 2007’de tanımladığı BFAS (Big Five Aspect Scales) envanterine dayanır. Bu envanterde her özellik iki alt boyuta ayrılır, toplam on alt boyut vardır; böylece sonuç yalnızca beş özelliğe göre olduğundan daha ayrıntılı çıkar.",
-            "Envanterin 100 ifadesi herkese açık IPIP (International Personality Item Pool) havuzundan alınmıştır, Türkçe çeviri bize aittir. Her alt boyutun puanı, yanıtlarınızın 1’den 5’e kadar olan ölçekteki ortalamasıdır; ardından bu puanları yaklaşık 2.600 kişinin katıldığı bir araştırmanın yayımlanmış verileriyle karşılaştırırız."
+            "IPIP sitesinde yayımlanan 100 BFAS maddesini Türkçeye çevirdik. Ters puanlanan maddeleri dönüştürdükten sonra her alt boyutun ortalamasını hesaplıyoruz. Yaklaşık 2.600 kişinin katıldığı bir araştırma, karşılaştırma için kabaca bir fikir verir. Burada Türkiye’ye özgü normlar kullanılmıyor."
           ]
         },
         {

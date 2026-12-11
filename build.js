@@ -433,7 +433,10 @@ const navHtmlFor = (L, base, cur) => {
   const a = ([k, sub, label]) => `<a href="${base + sub}"${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
   const drop = (title, items) => `<details class="navmenu"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
   const menu = NAV_ITEMS.slice(1).concat(hasHowMade(L) ? [['nav.howMade', HOWMADE_SUB]] : []);
-  const bfMenu = hasBfNav(L) ? L.content.bigfive.nav.map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
+  const guide = L.content.bigfive;
+  const bfMenu = hasBfNav(L) ? guide.nav.concat((guide.articles || [])
+    .filter(x => ['mbti', 'personality-change'].includes(x.slug) && !guide.nav.some(n => n.slug === x.slug))
+    .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
   return NAV_ITEMS.slice(0, 1).concat(hasTests(L) ? [['nav.tests', 'tests/']] : []).map(a).join('') +
     drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
@@ -694,6 +697,18 @@ for (const L of locales) {
 const colorVar = k => 'var(--' + k.toLowerCase() + ')';
 const badge = (key, cls) => `<span class="${cls || 'badge'}" style="--kp:${colorVar(key[0])};--ks:${key[1] ? colorVar(key[1]) : 'inherit'}"><span class="p">${key[0]}</span>${key[1] ? `<span class="s">${key[1]}</span>` : ''}</span>`;
 const ul = arr => '<ul>' + arr.map(x => `<li>${escFull(x)}</li>`).join('') + '</ul>';
+// Match the author and year of an existing citation. Never infer a DOI from its position.
+const bfReferences = [
+  [/^DeYoung.*2007/, 'https://pubmed.ncbi.nlm.nih.gov/17983306/'],
+  [/^Weisberg.*2011/, 'https://doi.org/10.3389/fpsyg.2011.00178'],
+  [/IPIP|ipip\.ori\.org/i, 'https://ipip.ori.org/BFASKeys.htm'],
+  [/^Roberts.*2006/, 'https://pubmed.ncbi.nlm.nih.gov/16435954/'],
+  [/^Barrick.*1991/, 'https://doi.org/10.1111/j.1744-6570.1991.tb00688.x'],
+  [/^Malouff.*2010/, 'https://doi.org/10.1016/j.jrp.2009.09.004'],
+  [/^McCrae.*1989/, 'https://pubmed.ncbi.nlm.nih.gov/2709300/'],
+  [/^Myers & Briggs Foundation/, 'https://www.myersbriggs.org/my-mbti-personality-type/my-mbti-results/'],
+  [/^Stieger.*2021/, 'https://pubmed.ncbi.nlm.nih.gov/33558417/']
+];
 // Секция текстовой страницы: {h, p:[абзацы], ul|ol:[пункты], after:[абзацы после списка]}
 const listHtml = (tag, arr) => `<${tag}>` + arr.map(x => `<li>${escFull(x)}</li>`).join('') + `</${tag}>`;
 const sectionsHtml = secs => secs.map(sec => `<h2>${escFull(sec.h)}</h2>` + (sec.p || []).map(par => `<p>${escFull(par)}</p>`).join('') + (sec.ul ? listHtml('ul', sec.ul) : '') + (sec.ol ? listHtml('ol', sec.ol) : '') + (sec.after || []).map(par => `<p>${escFull(par)}</p>`).join('')).join('');
@@ -785,13 +800,16 @@ function writeContentPage(L, sub, opts) {
   const crumbs = [{ name: L.ui['nav.home'], href: homeHref }].concat(opts.crumbs || []);
   const crumbsHtml = crumbs.map((c, i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(c.name)}</span>` : `<a href="${c.href}">${esc(c.name)}</a><span>›</span>`).join('');
   const hreflang = own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}">`)).concat(own.includes(def) ? [`<link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}">`] : []).join('\n');
+  const bf = sub.startsWith('big-five/');
+  const orgId = siteUrl + '/#organization';
+  const orgRef = bf && opts.article ? { '@id': orgId } : null;
   const ld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': opts.ldType || (opts.article ? 'Article' : 'WebPage'), headline: opts.article ? opts.title : undefined, name: opts.title, description: opts.description, url: urlOf(L.lang) + sub, inLanguage: hl(L.lang),
-      datePublished: opts.article ? (published < updated ? published : updated) : undefined, dateModified: opts.article ? updated : undefined, author: opts.article ? { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/' } : undefined,
+      datePublished: opts.article ? (published < updated ? published : updated) : undefined, dateModified: opts.article ? updated : undefined, author: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/' } : undefined,
       image: opts.article ? (opts.ogImage || `${siteUrl}/og/${L.lang}.png`) : undefined,
-      primaryImageOfPage: !opts.article && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
+      primaryImageOfPage: !opts.article && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
       isPartOf: { '@type': 'WebSite', name: 'DISC Test', url: siteUrl + '/' } },
-    ...(opts.article ? [orgLd()] : []),
+    ...(opts.article ? [bf ? { ...orgLd(), '@id': orgId } : orgLd()] : []),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: i === 0 ? urlOf(L.lang) : urlOf(L.lang) + (c.sub || sub) })) }
   ].concat(opts.ldExtra || [])).replace(/</g, '\\u003c');
   const miniL = { lang: L.lang, name: L.name, dir: L.dir, dateLocale: L.dateLocale, ui: Object.fromEntries(Object.entries(L.ui).filter(([k]) => k === 'langLabel' || k === 'root.continue' || k.startsWith('consent.') || (opts.uiKeys && opts.uiKeys.test(k)) || (opts.content.includes('id="embedTest"') && EMBED_UI.test(k)))) };
@@ -799,7 +817,8 @@ function writeContentPage(L, sub, opts) {
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="sitenav no-print">__NAV__<\/nav>/, '').replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
-  const html = tpl.replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+    .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(opts.title)).replace(/__DESC__/g, esc(opts.description))
     .replace('__ROBOTS__', opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
@@ -896,9 +915,15 @@ const pdfInfo = code => { const f = path.join(ASSETS, 'pdf', `disc-test-${code}.
 for (const L of locales) {
   const t = tFor(L), C = L.content;
   const seeAlso = (base, cur) => `<p class="seealso">${MATERIALS.filter(([k]) => k !== cur).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])} ${arrow(L)}</a>`).join(' · ')}</p>`;
+  // Keep the DISC test and its primary action first. The destination page view
+  // identifies a cross-topic visit without adding tracking parameters to URLs.
+  const relatedBigFive = slug => {
+    const article = C.bigfive?.articles?.find(a => a.slug === slug);
+    return article ? `<p class="seealso"><a href="../big-five/${slug}/">${escFull(article.h1)} ${arrow(L)}</a></p>` : '';
+  };
   const d = C.disc;
   writeContentPage(L, 'disc/', { navKey: 'nav.disc', article: true, title: d.title, description: d.description, crumbs: [{ name: t('nav.disc') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(d.h1)}</h1><p class="lead">${escFull(d.lead)}</p>` + embedTest(L, t, '../') + sectionsHtml(d.sections) + sourcesHtml(L, t) + ctaBlock(L, t, '../') + seeAlso('../', 'nav.disc'),
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(d.h1)}</h1><p class="lead">${escFull(d.lead)}</p>` + embedTest(L, t, '../') + sectionsHtml(d.sections) + sourcesHtml(L, t) + ctaBlock(L, t, '../') + relatedBigFive('disc') + seeAlso('../', 'nav.disc'),
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.sourcesTitle, itemListElement: SOURCES.map((sc, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: sc.text, url: sc.url } })) }] });
   const f = C.faq;
   writeContentPage(L, 'faq/', { navKey: 'nav.faq', title: f.title, description: f.description, crumbs: [{ name: t('nav.faq') }],
@@ -962,7 +987,7 @@ for (const L of locales) {
       `</div><p>${escFull(ex.text)}</p>` + (key !== 'flat' ? `<a class="more" href="../profiles/${key.toLowerCase()}/">${t('pages.profile.more', { name: escFull(L.profiles[key].name) })}</a>` : '') + `</div>`; };
   writeContentPage(L, 'results/', { navKey: 'nav.results', article: true, title: rs.title, description: rs.description, crumbs: [{ name: t('nav.results') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(rs.h1)}</h1><p class="lead">${escFull(rs.lead)}</p>` + embedTest(L, t, '../', 'cta.inlineResults') + sectionsHtml(rs.sections.slice(0, 3)) +
-      `<div class="examples">${rs.examples.map(exampleHtml).join('')}</div>` + sectionsHtml(rs.sections.slice(3)) + ctaBlock(L, t, '../') + seeAlso('../', 'nav.results') });
+      `<div class="examples">${rs.examples.map(exampleHtml).join('')}</div>` + sectionsHtml(rs.sections.slice(3)) + ctaBlock(L, t, '../') + relatedBigFive('results') + seeAlso('../', 'nav.results') });
   // /colors/ — DISC по цветам: четыре цветные карточки, подробный разбор каждого цвета, текст и свой призыв «Узнать свой цвет»
   const co = C.colors;
   // Схема четырёх цветов картинкой (docs/img/disc-colors-<язык>.svg) для Google Картинок: D слева вверху, I справа, S справа внизу,
@@ -986,7 +1011,7 @@ for (const L of locales) {
       KEYS.map(k => { const c = co.colors[k]; return `<section class="colorcard" id="${k.toLowerCase()}" style="--k:${colorVar(k)}"><div class="swatch">${k}</div><h2>${escFull(c.name)}</h2><p class="muted">${escFull(c.tagline)}</p><p>${escFull(c.text)}</p><div class="traits">${L.styles[k].traits.map(x => `<span>${escFull(x)}</span>`).join('')}</div><a class="more" href="#type-${k.toLowerCase()}">${escFull(c.h)} ↓</a></section>`; }).join('') +
       `</div>` + `<aside class="cta"><div><h2>${escFull(co.cta.title)}</h2><p>${escFull(co.cta.text)}</p></div><a class="btn" href="../" data-goal="cta-bottom">${escFull(co.cta.button)}</a></aside>` +
       KEYS.map(colorType).join('') + `<figure class="ogfig"><img src="${relRoot(L, 'colors/')}img/disc-colors-${L.lang}.svg" width="1200" height="630" alt="${escFull(co.h1)}" loading="lazy" decoding="async"></figure>` + sectionsHtml(co.sections) +
-      `<aside class="cta"><div><h2>${escFull(co.cta.title)}</h2><p>${escFull(co.cta.text)}</p></div><a class="btn" href="../" data-goal="cta-bottom">${escFull(co.cta.button)}</a></aside>` + seeAlso('../', 'nav.colors') });
+      `<aside class="cta"><div><h2>${escFull(co.cta.title)}</h2><p>${escFull(co.cta.text)}</p></div><a class="btn" href="../" data-goal="cta-bottom">${escFull(co.cta.button)}</a></aside>` + relatedBigFive('disc') + seeAlso('../', 'nav.colors') });
   // /compatibility/ — матрица пар и 10 страниц пар стилей
   const cp = C.compatibility;
   const pairNames = k => k[0] === k[1] ? { a: k[0], b: k[1] } : { a: L.keys[k[0]], b: L.keys[k[1]] };
@@ -997,7 +1022,7 @@ for (const L of locales) {
       return `<td><a href="./${pairSlug(k)}/" style="--kp:${colorVar(k[0])};--ks:${colorVar(k[1])}" aria-label="${escFull(t('pages.compat.pairLink', { a: L.keys[k[0]], b: L.keys[k[1]] }))}"><b>${k[0]}</b><i>${k[1]}</i></a></td>`; }).join('') + `</tr>`).join('') + `</tbody></table></div>`;
   writeContentPage(L, 'compatibility/', { navKey: 'nav.compat', article: true, title: cp.title, description: cp.description, crumbs: [{ name: t('nav.compat') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(cp.h1)}</h1><p class="lead">${escFull(cp.lead)}</p>` + ctaTop(t, '../', 'cta.inlinePair') + matrix + `<div class="pgrid">${PAIRS.map(k => pairCard(k, './')).join('')}</div>` +
-      sectionsHtml(cp.sections) + ctaBlock(L, t, '../') + seeAlso('../', 'nav.compat') });
+      sectionsHtml(cp.sections) + ctaBlock(L, t, '../') + relatedBigFive('relationships') + seeAlso('../', 'nav.compat') });
   for (const k of PAIRS) {
     const a = k[0], b2 = k[1], pr = cp.pairs[k], names = pairNames(k), base = '../../';
     const content = `<div class="eyebrow">${t('nav.compat')} · ${ltr(a + ' + ' + b2)}</div>` +
@@ -1030,7 +1055,7 @@ for (const L of locales) {
   writeContentPage(L, 'teams/', { navKey: 'nav.teams', article: true, title: tm.title, description: tm.description, crumbs: [{ name: t('nav.teams') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
       (hasBusiness(L) ? `<p class="seealso"><a href="../business/">${escFull(C.business.h1)}${bizSep(L)}${escFull(bizLower(L, C.business.packsTitle))} ${arrow(L)}</a></p>` : '') +
-      ctaBlock(L, t, '../') + seeAlso('../', 'nav.teams') });
+      ctaBlock(L, t, '../') + relatedBigFive('work') + seeAlso('../', 'nav.teams') });
   // /group/ — провести тест в группе (с 2026-10-26, по разбору источников: большинство прохождений — по ссылке, которую ведущий разослал группе):
   // готовый текст приглашения, ссылка с меткой ?ref=group и QR-код, как собрать результаты в панели администратора (#admin), материалы для занятия.
   // Тексты — content.group; кнопки «Скопировать» — скрипт страницы (цель group-copy); QR — src/qr.js при сборке
@@ -1233,7 +1258,7 @@ for (const L of locales) {
   const mb = C.mbti;
   writeContentPage(L, 'disc-vs-mbti/', { navKey: 'nav.mbti', article: true, title: mb.title, description: mb.description, crumbs: [{ name: t('nav.mbti') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(mb.h1)}</h1><p class="lead">${escFull(mb.lead)}</p>` + ctaTop(t, '../') + sectionsHtml(mb.sections.slice(0, 2)) + tableHtml(mb.table) + sectionsHtml(mb.sections.slice(2)) +
-      `<p class="seealso"><a href="../disc/#sources">${esc(t('pages.sourcesLink'))} ${arrow(L)}</a></p>` + ctaBlock(L, t, '../') + seeAlso('../', 'nav.mbti') });
+      `<p class="seealso"><a href="../disc/#sources">${esc(t('pages.sourcesLink'))} ${arrow(L)}</a></p>` + ctaBlock(L, t, '../') + relatedBigFive('mbti') + seeAlso('../', 'nav.mbti') });
   // /pdf/ — печатная версия: кнопка скачивания файла из src/assets/pdf (готовится node scripts/make-pdf.js)
   const pd = C.pdf, pi = pdfInfo(L.lang), pdfRoot = relRoot(L, 'pdf/');
   const download = pi ? `<p class="download"><a class="btn" href="${pdfRoot}pdf/${pi.file}" download data-goal="paper-pdf">${t('pages.pdf.download')}</a><span class="muted">${escFull(t('pages.pdf.meta', { pages: pi.pages, size: fmtSize(pi.size) }))}</span></p>` : `<p class="notice">${escFull(t('pages.pdf.missing'))}</p>`;
@@ -1549,24 +1574,32 @@ for (const L of locales) {
     }
     // /big-five/ — тест «Большая пятёрка» (с 2026-11-14, по решению заказчика; русская версия, с 2026-11-15 — все 13 языков; content.bigfive в локали).
     // Новый тест на своих адресах: главная и шапка не трогаются (правила поиска — private/TESTS-PLAN.md, раздел 2.2); hreflang — между языками,
-    // где есть content.bigfive (x-default — английская), язык без него страницы не получает. Статьи (articles) — только там, где они есть в локали, без hreflang.
+    // Для каждой статьи hreflang и переключатель ведут на тот же slug, x-default — английская версия.
     // Тест и результат — в браузере (src/bigfive.js), на сервер ничего не уходит. Стартовый блок (#bfApp) отдаётся в HTML для поисковиков.
     if (L.content.bigfive) {
       const B = L.content.bigfive;
       // статьи о Большой пятёрке (content.bigfive.articles, с 2026-11-15): /big-five/<slug>/, список — на странице теста, ссылки «Подробнее о черте» — в результате
       const A = B.articles || [], AU = B.articlesUi || {}, artBySlug = Object.fromEntries(A.map(x => [x.slug, x]));
-      const bfArtList = (base, skip) => A.length ? `<h2>${escFull(AU.title)}</h2><ul class="bf-arts">` +
-        A.filter(x => x.slug !== skip).map(x => `<li><a href="${base}${x.slug}/"><strong>${escFull(x.h1)}</strong><small>${escFull(x.lead.length > 110 ? x.lead.slice(0, x.lead.lastIndexOf(' ', 108) > 65 ? x.lead.lastIndexOf(' ', 108) : 108) + '…' : x.lead)}</small></a></li>`).join('') + `</ul>` : '';
+      const bfArtList = () => A.length ? `<h2 id="bfGuides">${escFull(AU.title)}</h2><ul class="bf-arts">` +
+        A.map(x => `<li><a href="${x.slug}/"><strong>${escFull(x.h1)}</strong></a></li>`).join('') + '</ul>' : '';
+      const sources = refs => `<ul class="bf-src">${refs.map(ref => {
+        const url = bfReferences.find(([pattern]) => pattern.test(ref))?.[1];
+        const label = escFull(ref);
+        return `<li dir="auto">${url ? `<a href="${url}">${label}</a>` : label}</li>`;
+      }).join('')}</ul>`;
       const TRAIT_ART = { O: 'openness', C: 'conscientiousness', E: 'extraversion', A: 'agreeableness', N: 'neuroticism' };
       const BF_TRAITS = [['O', ['IT', 'OP']], ['C', ['IN', 'OR']], ['E', ['EN', 'AS']], ['A', ['CO', 'PO']], ['N', ['VO', 'WI']]];   // порядок OCEAN, как в src/bigfive.js
       const fmtT = (str, v) => String(str).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
       const more = Object.fromEntries(Object.entries(TRAIT_ART).filter(([, v]) => artBySlug[v]).map(([k, v]) => [k, v + '/']));
+      const bibliography = B.sections.at(-1);
       const content = `<div class="eyebrow">${escFull(B.eyebrow)}</div><h1>${escFull(B.h1)}</h1>` +
-        `<div id="bfApp" class="bf-app"><p class="lead">${escFull(B.lead)}</p><ul class="bf-facts">${B.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
-        `<div class="bf-start" id="bfStartBox"><a class="btn" href="#" onclick="return false">${escFull(B.start)}</a></div></div>` +
-        // латинские ссылки на источники в арабской версии — слева направо, иначе съезжают знаки препинания
-        `<div id="bfAbout">` + (L.dir === 'rtl' ? sectionsHtml(B.sections).replace(/<li>([^<]*)<\/li>/g, (m, x) => /^[A-Za-z]/.test(x) && !/[\u0600-\u06FF]/.test(x) ? `<li dir="ltr">${x}</li>` : m) : sectionsHtml(B.sections)) +
-        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList('./') + `</div>`;
+        `<div id="bfApp" class="bf-app"><p class="lead">${escFull(B.lead)}</p><ul class="bf-facts">${[B.facts[0], B.facts[2]].map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
+        `<div class="bf-start" id="bfStartBox"><button type="button" class="btn" id="bfStart" disabled>${escFull(B.start)}</button>` +
+        (B.paper?.entry ? `<p class="bf-last"><button type="button" class="linkbtn" id="bfPaper" disabled>${escFull(B.paper.entry.introLink)}</button></p>` : '') +
+        '</div></div>' +
+        `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · <a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
+        sectionsHtml(B.sections.slice(0, -1)) + `<h2>${escFull(bibliography.h)}</h2>` + sources(bibliography.ul) +
+        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + `</div>`;
       const BT = { start: B.start, resume: B.resume, restart: B.restart, showLast: B.showLast, step: B.step, count: B.count, hint: B.hint, scale: B.scale,
         next: B.next, back: B.back, finish: B.finish, needAll: B.needAll, items: B.items, result: B.result, traits: B.traits, aspects: B.aspects,
         paper: B.paper && B.paper.entry && fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`)) ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
@@ -1584,7 +1617,9 @@ for (const L of locales) {
           `buy: ${buy ? JSON.stringify(buy).replace(/</g, '\\u003c') : 'null'}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
       // страницы статей: заголовок, вводный абзац, разделы, призыв к тесту после второго раздела и в конце, вопросы (FAQPage), источники, «Читайте также»
       for (const x of A) {
-        const cta = g => `<aside class="bf-cta"><p class="bf-ctat">${escFull(AU.ctaTitle)}</p><p>${escFull(AU.ctaText)}</p><a class="btn" href="../" data-goal="${g}">${escFull(AU.ctaButton)}</a></aside>`;
+        const trait = Object.keys(TRAIT_ART).find(k => TRAIT_ART[k] === x.slug);
+        const prompt = trait ? fmtT(AU.prompts.trait, { name: B.traits[trait].name }) : AU.prompts[x.slug] || AU.prompts.general;
+        const cta = g => `<aside class="bf-cta"><p class="bf-ctat">${escFull(g === 'bf-article' ? prompt : AU.ctaTitle)}</p><p>${escFull(AU.ctaText)}</p><a class="btn" href="../" data-goal="${g}">${escFull(AU.ctaButton)}</a></aside>`;
         // «10 аспектов» (cards: 'aspects', с 2026-11-16): после первого раздела — карточки по чертам (описание черты, высокий и низкий уровень каждого аспекта,
         // ссылка на статью о черте), как сетка «16 профилей» у DISC; тексты — content.bigfive.traits и aspects (те же, что в результате теста)
         const LV = B.result.levels, capF = v => String(v).charAt(0).toUpperCase() + String(v).slice(1);
@@ -1592,27 +1627,29 @@ for (const L of locales) {
           return `<section class="bf-acard"><h3>${escFull(T.name)} <span>(${escFull(T.en)})</span></h3><p class="bf-awhat">${escFull(T.what)}</p><div class="bf-apair">` +
             as.map(a => { const A = B.aspects[a]; return `<div><strong>${escFull(A.name)}</strong><p><b>${escFull(capF(LV[4]))}:</b> ${escFull(A.high)}</p><p><b>${escFull(capF(LV[0]))}:</b> ${escFull(A.low)}</p></div>`; }).join('') +
             `</div>` + (artBySlug[TRAIT_ART[k]] ? `<a class="bf-amore" href="../${TRAIT_ART[k]}/">${escFull(fmtT(AU.traitMore, { name: T.name }))} ${arrow(L)}</a>` : '') + `</section>`; }).join('') + `</div>` : '';
-        const secs = x.sections.map((sec, i) => sectionsHtml([sec]) + (i === 0 ? aspCards : '') + (i === 1 && x.sections.length > 3 ? cta('bf-article') : '')).join('');
+        const secs = x.sections.map((sec, i) => sectionsHtml([sec]) + (i === (aspCards ? 0 : 1) && x.sections.length > 3 ? cta('bf-article') : '') + (i === 0 ? aspCards : '')).join('');
         const rel = (x.related || []).filter(sl => artBySlug[sl] && sl !== x.slug);
         // статья без разделов («Вопросы и ответы», с 2026-11-16): вопросы сразу после вводного абзаца, без заголовка «Вопросы», призыв к тесту — после них
         const faqHtml = (x.faq && x.faq.length ? (x.sections.length ? `<h2>${escFull(AU.faqTitle)}</h2>` : '') + x.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') : '');
         const content = `<div class="eyebrow">${escFull(AU.eyebrow)}</div><h1>${escFull(x.h1)}</h1><p class="lead">${escFull(x.lead)}</p>` +
-          (x.sections.length ? secs + cta('bf-article-end') + faqHtml : faqHtml + cta('bf-article-end')) +
-          (x.sources && x.sources.length ? `<h2>${escFull(AU.sourcesTitle)}</h2><ul class="bf-src">${x.sources.map(z => `<li>${escFull(z)}</li>`).join('')}</ul>` : '') +
-          `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${rel.map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}<li><a href="../"><strong>${escFull(B.h1)}</strong></a></li></ul>`;
+          secs + faqHtml + cta('bf-article-end') +
+          (x.slug === 'disc' ? `<p><a href="../../" data-goal="bf-disc">${escFull(C.tests.items.find(it => it.test === 'disc').button)} ${arrow(L)}</a></p>` : '') +
+          (x.sources && x.sources.length ? `<h2>${escFull(AU.sourcesTitle)}</h2>` + sources(x.sources) : '') +
+          `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${rel.map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}</ul>`;
         writeContentPage(L, `big-five/${x.slug}/`, { navKey: bfNavKey(L, x.slug), langs: locales.filter(locale => locale.content.bigfive?.articles?.some(article => article.slug === x.slug)), article: true, title: x.title, description: x.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: x.h1 }],
           css: bigfiveCss, content, files: ['src/bigfive.css'],
           ldExtra: x.faq && x.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }] : [] });
       }
       // /big-five/pdf/ — бланк теста для печати (с 2026-11-16, по просьбе заказчика; где в локали есть content.bigfive.paper и готов файл
       // src/assets/pdf/big-five-test-<язык>.pdf — node scripts/make-bigfive-pdf.js). Скачивание — цель bf-paper-pdf, тест онлайн — bf-paper-online.
-      const BP = B.paper, bpf = BP && path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`);
+      const BP = B.paper && { ...B.paper, ...B.paperPage, h1: B.paperPage.title, description: B.paperPage.lead, onlineNote: AU.ctaText }, bpf = BP && path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`);
       if (BP && !fs.existsSync(bpf)) console.warn('WARNING: no Big Five PDF for ' + L.lang + ' (run node scripts/make-bigfive-pdf.js)');
       if (BP && fs.existsSync(bpf)) {
         const buf = fs.readFileSync(bpf), ls = buf.toString('latin1'), pm = ls.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/), file = `big-five-test-${L.lang}.pdf`;
         const pages = pm ? +pm[1] : (ls.match(/\/Type\s*\/Page(?!s)/g) || []).length, root = relRoot(L, 'big-five/pdf/');
         const dl = `<p class="download"><a class="btn" href="${root}pdf/${file}" download data-goal="bf-paper-pdf">${escFull(BP.download)}</a><span class="muted">${escFull(fmtT(BP.meta, { pages, size: fmtSize(buf.length) }))}</span></p>`;
-        const content = `<div class="eyebrow">${escFull(AU.eyebrow)}</div><h1>${escFull(BP.h1)}</h1><p class="lead">${escFull(BP.lead)}</p>` + dl + sectionsHtml(BP.sections) +
+        const content = `<div class="eyebrow">${escFull(AU.eyebrow)}</div><h1>${escFull(BP.h1)}</h1><p class="lead">${escFull(BP.lead)}</p>` + dl +
+          sectionsHtml(BP.sections.slice(0, 2)) + `<p><a href="../#paper">${escFull(BP.entry.introLink)} ${arrow(L)}</a></p>` + sectionsHtml(BP.sections.slice(2)) +
           `<aside class="bf-cta"><p class="bf-ctat">${escFull(AU.ctaTitle)}</p><p>${escFull(BP.onlineNote)}</p><a class="btn" href="../" data-goal="bf-paper-online">${escFull(BP.online)}</a></aside>` +
           `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${['what', 'aspects', 'results'].filter(sl => artBySlug[sl]).map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}<li><a href="../"><strong>${escFull(B.h1)}</strong></a></li></ul>`;
         writeContentPage(L, 'big-five/pdf/', { navKey: bfNavKey(L, 'pdf'), langs: locales.filter(locale => fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${locale.lang}.pdf`))), title: BP.title, description: BP.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: BP.h1 }],
@@ -1630,10 +1667,8 @@ for (const L of locales) {
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         return `<section class="tcard"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
           `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + `</p></section>`; }).join('');
-      const cmp = bfArt('disc');
-      // ссылка на статью «DISC и „Большая пятёрка“» (content.tests.compare) — в конце последнего абзаца, только там, где статья есть (пока русская версия)
-      const cmpHtml = cmp && T.compare ? ' ' + escFull(T.compare).replace('{compare}', () => `<a href="../big-five/disc/">«${escFull(cmp.h1)}»</a>`) : '';
-      const choose = T.choose.map((x, i) => `<p>${escFull(x)}${i === T.choose.length - 1 ? cmpHtml : ''}</p>`).join('');
+      const choose = T.choose.map(x => `<p>${escFull(x)}</p>`).join('') +
+        ['disc', 'mbti'].map(slug => bfArt(slug) ? relatedBigFive(slug) : '').join('');
       const fm = [['pdf', 'pdf/', C.pdf && C.pdf.h1], ['group', 'group/', C.group && L.ui['nav.group'] && C.group.h1], ['pair', 'pair/', hasPair(L) && C.pair.h1]].filter(([k, , h]) => h && T.formats[k]);
       const formats = fm.length ? `<h2>${escFull(T.formatsTitle)}</h2><ul class="tformats">` + fm.map(([k, sub2, h]) => `<li><a href="../${sub2}"><strong>${escFull(h)}</strong><small>${escFull(T.formats[k])}</small></a></li>`).join('') + `</ul>` : '';
       const tcss = `.tcards{display:grid;gap:14px;margin:22px 0 8px}.tcard{border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px}.tcard h2{margin:0 0 8px;font-size:21px}.tcard p{margin:0 0 10px}` +

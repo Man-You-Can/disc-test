@@ -453,8 +453,8 @@
       "title": "Alle Tests: DISG und Big Five, kostenlos und ohne Anmeldung",
       "description": "Kostenlose Persönlichkeitstests: Der DISG-Test zeigt Ihren Verhaltensstil in etwa 10 Minuten, der Big-Five-Test misst fünf zentrale Persönlichkeitsmerkmale in etwa 15 Minuten. Ohne Anmeldung, Ergebnis sofort.",
       "eyebrow": "Tests",
-      "h1": "Alle Tests",
-      "lead": "Hier finden Sie alle Tests, die Sie auf dieser Website machen können. Sie sind kostenlos, laufen online ohne Anmeldung, und das Ergebnis erscheint direkt nach der letzten Frage auf dem Bildschirm.",
+      "h1": "Welcher Persönlichkeitstest passt zu mir, DISG oder Big Five?",
+      "lead": "Mit DISG erkunden Sie Ihren Kommunikationsstil. Wenn Sie wissen möchten, was Sie in unterschiedlichen Lebensbereichen auszeichnet, wählen Sie den Big-Five-Test.",
       "items": [
         { "test": "disc", "name": "DISG-Test", "text": "Wie Sie handeln, kommunizieren und entscheiden. Sie sehen Ihren Hauptstil unter den vier Stilen (D, I, S, C), welches der 16 Profile zu Ihnen passt, Ihre Stärken und Ihre Entwicklungsfelder.", "facts": ["96 Aussagen · etwa 10 Minuten", "4 Stile und 16 Profile", "Kostenlos, ohne Anmeldung"], "button": "DISG-Test starten", "more": "Was ist DISG?" },
         { "test": "bigfive", "name": "Big-Five-Persönlichkeitstest", "text": "Die fünf großen Persönlichkeitsmerkmale, mit denen die moderne Psychologie arbeitet: Offenheit für Erfahrungen, Gewissenhaftigkeit, Extraversion, Verträglichkeit und Neurotizismus.", "facts": ["100 Aussagen · etwa 15 Minuten", "5 Merkmale und 10 Aspekte", "Kostenlos, ohne Anmeldung"], "button": "Big-Five-Test starten", "more": "Was sind die Big Five?" }
@@ -463,7 +463,7 @@
       "choose": [
         "Beim DISG-Test geht es um Verhalten: wie Sie im Beruf, im Team und im Gespräch auftreten. Er hilft vor einem Vorstellungsgespräch, wenn sich ein neues Team kennenlernt, oder wenn Sie besser mit Kolleginnen und Kollegen zusammenarbeiten möchten.",
         "Bei den Big Five geht es um die Persönlichkeit insgesamt: um Merkmale, die sich weit über den Beruf hinaus zeigen und sich über die Jahre kaum verändern.",
-        "Die beiden Tests überschneiden sich nicht, es lohnt sich also, beide zu machen: den DISG-Test für Ihre Art der Zusammenarbeit, die Big Five für das große Ganze."
+        "Man kann gesellig sein und sich in Gesprächen zurückhalten. Mit DISG lässt sich die eigene Rolle im Gespräch beschreiben. Bei den Big Five erhalten Sie getrennte Werte für Enthusiasmus und Durchsetzungsvermögen."
       ],
       "formatsTitle": "Der DISG-Test in anderen Formaten",
       "formats": {
@@ -474,11 +474,47 @@
       "foot": { "title": "Tests", "disc": "DISG-Test", "bigfive": "Big Five" }
     },
     "bigfive": {
+      "paperPage": {
+        "title": "Big-Five-Test zum Ausdrucken (PDF)",
+        "lead": "Der kostenlose Fragebogen enthält 100 Aussagen, einen Auswertungsschlüssel und eine Tabelle zum Eintragen Ihrer Ergebnisse.",
+        "sections": [
+          {
+            "h": "Den Bogen ausfüllen",
+            "p": [
+              "Drucken Sie den Bogen auf A4 aus. Kreisen Sie pro Zeile eine Zahl von 1 bis 5 ein und prüfen Sie, ob alle Zeilen ausgefüllt sind."
+            ]
+          },
+          {
+            "h": "So übertragen Sie Ihre Punkte",
+            "p": [
+              "Ziehen Sie bei jeder mit einem Stern markierten Aussage Ihre Antwort von sechs ab. Addieren Sie die Punkte für jeden Aspekt. Mit den zehn Summen können Sie Ihr Profil direkt aufrufen."
+            ]
+          },
+          {
+            "h": "Auf Papier oder online?",
+            "p": [
+              "Auf Papier brauchen Sie keinen Internetzugang. Online können Sie die Werte zusätzlich mit einer Stichprobe aus der Forschung vergleichen."
+            ]
+          },
+          {
+            "h": "Darf ich den Bogen im Kurs nutzen?",
+            "p": [
+              "Die Nutzung ist kostenlos. Bitte lassen Sie die Internetadresse stehen. Eine Personalentscheidung braucht weitere Grundlagen."
+            ]
+          }
+        ]
+      },
+      "home": {
+        "title": "Tests",
+        "name": "Big-Five-Persönlichkeitstest",
+        "text": "Sie sind gern unter Leuten, ergreifen aber selten das Wort? Entdecken Sie, wie Ihre fünf Persönlichkeitsmerkmale zusammenspielen. 100 Aussagen · etwa 15 Minuten · Kostenlos, ohne Anmeldung",
+        "button": "Big-Five-Test starten"
+      },
       "articles": [
         {
           "slug": "what",
           "title": "Was sind die Big Five der Persönlichkeit?",
-          "description": "Was ist die Big Five, oder das fünf-Faktoren-Modell der Persönlichkeit: Woher stammen die fünf Eigenschaften, was bedeutet OCEAN, welche Aspekte haben die Eigenschaften und was können sie vorhersagen?",
+          "description": "Wofür steht OCEAN? Lernen Sie die fünf Persönlichkeitsmerkmale anhand von Alltagssituationen kennen und erfahren Sie, was die Werte aussagen.",
           "h1": "Was sind die Big Five der Persönlichkeit?",
           "lead": "Die Big Five, oder das OCEAN-Modell, beschreibt die Persönlichkeit mit fünf breiten Eigenschaften. Wir klären, woher es kommt, was es misst, warum Psychologen es vertrauen und wo seine Grenzen liegen.",
           "sections": [
@@ -505,11 +541,11 @@
                 "Jede Eigenschaft ist eine Skala mit zwei Polen. Hier eine kurze Beschreibung:"
               ],
               "ul": [
-                "Offenheit für Erfahrungen – Interesse an Ideen, Eindrücken, Kunst und allem Neuen. Auf der anderen Seite: Praktikabilität und Liebe zum Bewährten.",
-                "Gewissenhaftigkeit – Fleiß, Ordnung und die Fähigkeit, Aufgaben zu Ende zu bringen. Auf der anderen Seite: Flexibilität und Spontaneität.",
-                "Extraversion – Wie viel Energie man von Menschen und Aktivitäten bezieht. Auf der anderen Seite: Zurückhaltung und der Bedarf an Zeit allein.",
-                "Verträglichkeit – Mitgefühl, Höflichkeit und der Wunsch nach Einvernehmen. Auf der anderen Seite: Direktheit, Unabhängigkeit und die Bereitschaft zu streiten.",
-                "Neurotizismus – Wie stark eine Person auf Stress und Unannehmlichkeiten reagiert. Auf der anderen Seite: Emotionale Stabilität. Hoher Neurotizismus ist Sensibilität, keine Krankheit."
+                "Offenheit für Erfahrungen (Openness). Wie gern probieren Sie Neues aus? Am Wochenende könnten Sie töpfern lernen oder Ihre Lieblingsstrecke wandern.",
+                "Gewissenhaftigkeit (Conscientiousness). Wie setzen Sie Pläne um? Vor einer Reise schreiben Sie vielleicht eine Packliste und haken alles ab.",
+                "Extraversion (Extraversion). Beginnen Sie in einer neuen Runde ein Gespräch oder hören Sie erst zu? Beides kann zu Ihnen passen.",
+                "Verträglichkeit (Agreeableness). Ein Nachbar zieht um. Sie können auf seine Lage eingehen und zugleich sagen, wie lange Sie helfen können.",
+                "Neurotizismus (Neuroticism). Wenn eine Antwort ausbleibt, wie schnell machen Sie sich Sorgen und wie rasch beruhigen Sie sich danach?"
               ]
             },
             {
@@ -595,14 +631,15 @@
             "results",
             "disc",
             "openness",
-            "neuroticism"
+            "neuroticism",
+            "mbti"
           ]
         },
         {
           "slug": "aspects",
           "cards": "aspects",
           "title": "Die zehn Aspekte der Big Five",
-          "description": "Die zehn Aspekte der Big Five-Modells (BFAS): Intelligenz und Ästhetische Offenheit, Fleiß und Ordentlichkeit, Enthusiasmus und Durchsetzungsvermögen, Mitgefühl und Höflichkeit, Reizbarkeit und Ängstlichkeit.",
+          "description": "Die zehn Aspekte der Big Five im Überblick. Warum melden sich gesellige Menschen manchmal selten zu Wort? Ein Blick hinter den Gesamtwert.",
           "h1": "Die zehn Aspekte der Big Five",
           "lead": "Jedes der fünf Persönlichkeitsmerkmale besteht aus zwei Aspekten – schmaleren Facetten, die normalerweise zusammen auftreten, aber auch voneinander abweichen können. Die zehn Aspekte machen die Charakterbeschreibung präziser: Zwei Personen mit gleicher Extraversion können sehr unterschiedlich sein, wenn bei dem einen der Aspekt Enthusiasmus stärker ausgeprägt ist, während bei dem anderen Durchsetzungsvermögen im Vordergrund steht.",
           "cardsTitle": "Die zehn Aspekte nach den Persönlichkeitsmerkmalen",
@@ -678,7 +715,7 @@
         {
           "slug": "results",
           "title": "So lesen Sie Ihr Big-Five-Ergebnis",
-          "description": "Wie man die Ergebnisse des Big Five-Tests interpretiert: Was bedeutet „höher als bei N von 100“, die fünf Dimensionen, die Aspekte der Eigenschaften und ihre Kombinationen sowie wie genau die Ergebnisse sind.",
+          "description": "Wie lese ich mein Big-Five-Ergebnis? Ein Beispiel zeigt, wie Sie Prozentränge einordnen, Stärken erkennen und Grenzen einschätzen.",
           "h1": "So lesen Sie Ihr Big-Five-Ergebnis",
           "lead": "Auf dem Ergebnisbildschirm stehen fünf Eigenschaften, zehn Aspekte und Zahlen von 1 bis 99. Wir erklären, was sie bedeuten, wie man die Unterschiede und Kombinationen liest und wie man der Gesamtheit vertrauen kann.",
           "sections": [
@@ -740,6 +777,12 @@
               ]
             },
             {
+              "h": "Wann wird eine Stärke zum Hindernis?",
+              "p": [
+                "Sie sind gut organisiert, stellen sich aber nur langsam um. Gestern hat Ihre Liste Sie an eine Bestellung erinnert. Heute haben Sie darüber einen dringenden Anruf verpasst. Wann hat Ihnen Ihre Gewohnheit geholfen? Wann hätten Sie anders handeln können?"
+              ]
+            },
+            {
               "h": "Wie zuverlässig ist das Ergebnis?",
               "p": [
                 "Die 100 Aussagen stammen aus dem öffentlich zugänglichen International Personality Item Pool (IPIP). Der Fragebogen BFAS ist gut erforscht. Die deutsche Fassung auf dieser Seite ist aber unsere eigene Übersetzung und wurde nicht gesondert wissenschaftlich geprüft, und der Vergleich mit anderen Menschen beruht auf Daten einer englischsprachigen Studie mit rund 2.600 Personen. Betrachten Sie das Ergebnis deshalb als Näherungswert.",
@@ -782,13 +825,14 @@
             "what",
             "neuroticism",
             "extraversion",
-            "conscientiousness"
+            "conscientiousness",
+            "personality-change"
           ]
         },
         {
           "slug": "openness",
           "title": "Offenheit für Erfahrungen: Neugier, Fantasie und neue Ideen",
-          "description": "Was bedeutet Offenheit für Erfahrungen im \"Big Five\"-Modell: Intelligenz und Ästhetische Offenheit, hohe und niedrige Werte in Arbeit und Beziehungen, Fakten und Tipps.",
+          "description": "Was bedeutet Offenheit für Erfahrungen? Wie sich Neugier, Fantasie und die Vorliebe für Vertrautes im Alltag zeigen.",
           "h1": "Offenheit für Erfahrungen: Neugier, Fantasie und neue Ideen",
           "lead": "Offenheit für Erfahrungen ist eines der fünf Merkmale der Big Five-Modells. Es beschreibt, wie sehr eine Person zu neuen Ideen, Eindrücken und ungewohnten Perspektiven neigt – und wie viel sie von bewährten und verständlichen Dingen hat.",
           "sections": [
@@ -901,7 +945,7 @@
         {
           "slug": "conscientiousness",
           "title": "Gewissenhaftigkeit: Wie wir planen und Vorhaben zu Ende bringen",
-          "description": "Gewissenhaftigkeit im \"Big Five\": Fleiß und Ordnung als Merkmal, wie es sich im Beruf und in der Schule zeigt, was Studien sagen, Ratschläge für beide Extreme.",
+          "description": "Gut geplant und trotzdem nicht fertig? Erfahren Sie, wie Ordnungsliebe und Ausdauer mit Gewissenhaftigkeit zusammenhängen.",
           "h1": "Gewissenhaftigkeit: Wie wir planen und Vorhaben zu Ende bringen",
           "lead": "Gewissenhaftigkeit – ein Merkmal der Big Five, das beschreibt, wie organisiert und zielorientiert eine Person ist. Von den fünf Merkmalen ist es am stabilsten mit Erfolg im Beruf verbunden – aber auch ein niedriger Wert hat seine Vorteile.",
           "sections": [
@@ -1008,13 +1052,14 @@
             "what",
             "results",
             "neuroticism",
-            "openness"
+            "openness",
+            "personality-change"
           ]
         },
         {
           "slug": "extraversion",
           "title": "Extraversion und Introversion: Was unterscheidet sie?",
-          "description": "Extraversion im \"Big Five\"-Modell: Enthusiasmus und Durchsetzungsvermögen, Extrovert, Introvert und Ambivert – warum Introversion nicht gleich Schüchternheit bedeutet, Tipps für beide Extreme.",
+          "description": "Introvertiert, extravertiert oder dazwischen? Warum Geselligkeit und Durchsetzungsvermögen unterschiedlich ausgeprägt sein können.",
           "h1": "Extraversion und Introversion: Was unterscheidet sie?",
           "lead": "Extraversion ist ein Merkmal der Big Five-Modells, das beschreibt, wie viel Energie eine Person aus sozialen Interaktionen und Aktivitäten bezieht. Die Begriffe \"Extrovert\" und \"Introvert\" sind bekannt, aber in der Psychologie sind sie keine zwei getrennten Gruppen, sondern zwei Seiten derselben Skala.",
           "sections": [
@@ -1122,13 +1167,14 @@
             "what",
             "results",
             "neuroticism",
-            "agreeableness"
+            "agreeableness",
+            "mbti"
           ]
         },
         {
           "slug": "agreeableness",
           "title": "Verträglichkeit als Persönlichkeitsmerkmal",
-          "description": "Was bedeutet Freundlichkeit (Kooperationsbereitschaft) im \"Big Five\"-Modell: Mitgefühl und Höflichkeit, Stärken und Risiken bei hohen und niedrigen Werten, Tipps.",
+          "description": "Wie passen Mitgefühl und klare Worte zusammen? Beispiele zeigen, was hohe und niedrige Verträglichkeit im Alltag bedeuten.",
           "h1": "Verträglichkeit als Persönlichkeitsmerkmal",
           "lead": "Freundlichkeit ist ein Merkmal der Big Five, das beschreibt, wie eine Person mit anderen interagiert: Wie wohlwollend, nachgiebig und auf Zusammenarbeit ausgerichtet sie ist. Wir werden untersuchen, was hohe und niedrige Werte bedeuten und warum keiner von beiden besser ist als der andere.",
           "sections": [
@@ -1246,7 +1292,7 @@
         {
           "slug": "neuroticism",
           "title": "Neurotizismus und emotionale Stabilität",
-          "description": "Was ist Neurotizismus im \"Big Five\"-Modell: Reizbarkeit und Ängstlichkeit, warum ein hoher Wert kein Zeichen von Krankheit ist, die Stärken beider Extremen und Tipps für den Alltag.",
+          "description": "Neurotizismus und emotionale Stabilität verstehen. Was die Skala über Sorgen und Reizbarkeit aussagt und wo ihre Grenzen liegen.",
           "h1": "Neurotizismus und emotionale Stabilität",
           "lead": "Neurotizismus ist eine Eigenschaft der Big Five-Modells, die beschreibt, wie stark eine Person auf Stress und schwierige Situationen reagiert. Ein hoher Wert deutet auf Sensibilität hin, nicht auf Krankheit, und beide Extremen der Skala haben ihre eigenen Stärken.",
           "sections": [
@@ -1358,13 +1404,14 @@
             "results",
             "conscientiousness",
             "agreeableness",
-            "disc"
+            "disc",
+            "personality-change"
           ]
         },
         {
           "slug": "work",
           "title": "Die Big Five im Beruf: Was die Persönlichkeit über die Arbeit verrät",
-          "description": "Wie fünf Persönlichkeitsmerkmale mit der Arbeit zusammenhängen: Gewissenhaftigkeit und Leistung, Extraversion und Führung, Neurotizismus und Stress. Was sagen Studien und wie man die richtige Arbeit findet.",
+          "description": "Welches Arbeitsumfeld passt zu Ihnen? Vergleichen Sie Ihr Big-Five-Profil mit typischen Aufgaben in Planung, Teamarbeit und Verhandlungen.",
           "h1": "Die Big Five im Beruf: Was die Persönlichkeit über die Arbeit verrät",
           "lead": "Es gibt Hunderte von Studien über den Zusammenhang zwischen Persönlichkeitsmerkmalen und der Arbeit. Die Hauptaussage ist jedoch bescheidener als von populären Tests versprochen: Persönlichkeitsmerkmale bestimmen Ihre Berufswahl nicht, sondern geben Hinweise darauf, in welcher Umgebung Sie am besten arbeiten und wo Sie mehr Anstrengung investieren müssen.",
           "sections": [
@@ -1472,7 +1519,7 @@
         {
           "slug": "relationships",
           "title": "Die Big Five in Beziehungen: Wie ähnlich müssen sich Partner sein?",
-          "description": "Wie Persönlichkeitsmerkmale Beziehungen beeinflussen: Neurotizismus, Verträglichkeit und Gewissenhaftigkeit der Partner – stimmen die Gegensätze tatsächlich an und wie man die Testergebnisse im Zweierteam vergleichen kann.",
+          "description": "Wie ähnlich sollten sich Paare sein? Nutzen Sie die Big Five, um über Gewohnheiten, Erwartungen und den Umgang mit Stress zu sprechen.",
           "h1": "Die Big Five in Beziehungen: Wie ähnlich müssen sich Partner sein?",
           "lead": "Menschen suchen oft einen „kompatiblen“ Partner – ähnlich oder, im Gegenteil, ergänzend. Studien zur Big Five beantworten diese Frage überraschend: Für Glück in einer Beziehung ist wichtiger, welche Eigenschaften jeder Partner hat, als wie ähnlich sie sind.",
           "sections": [
@@ -1563,7 +1610,7 @@
         {
           "slug": "disc",
           "title": "DISG und Big Five: Was ist der Unterschied?",
-          "description": "Wie unterscheidet sich DISG von der Big Five: Woher stammen beide Modelle, was messen sie, wie gut sind sie erforscht und wann ist welches Modell nützlicher? Eine ausgewogene Betrachtung ohne Extremstellungen.",
+          "description": "DISG oder Big Five? Ein vorgezogener Termin zeigt, wie beide Tests Verhalten und Persönlichkeit beschreiben. Vergleichen Sie Fragen und Ergebnisse.",
           "h1": "DISG und Big Five: Was ist der Unterschied?",
           "lead": "Beide Modelle beschreiben Menschen, beantworten aber unterschiedliche Fragen: DISG geht auf den Verhaltensstil im Arbeits- und Umgang, während die Big Five den Charakter im Allgemeinen beschreibt. Wir klären, welche Unterschiede es gibt und wann welches Modell nützlicher ist.",
           "sections": [
@@ -1573,6 +1620,12 @@
                 "DISG teilt das Verhalten in vier Stile – Dominanz, Einfluss, Stabilität und Gewissenhaftigkeit – und zeigt, welcher Stil bei Ihnen der Hauptstil ist. Es beantwortet die praktische Frage: Wie handeln Sie normalerweise, treffen Sie Entscheidungen und interagieren Sie mit anderen, insbesondere am Arbeitsplatz?",
                 "Die Big Five beschreibt den Charakter anhand von fünf breiten Persönlichkeitsmerkmalen und zeigt Ihre Position auf jeder Skala im Vergleich zu anderen Menschen. Dies ist das grundlegende Modell der psychologischen Persönlichkeitsforschung, auf dem eine große Anzahl von Studien basiert.",
                 "Die Modelle konkurrieren nicht. Das eine ist für den Gesprächsbedarf im Team geeignet, das andere bietet ein umfassenderes und besser erforschtes Bild."
+              ]
+            },
+            {
+              "h": "Der Abgabetermin wird auf morgen vorgezogen",
+              "p": [
+                "Sie verteilen gleich die Aufgaben und grübeln abends noch lange. Mit DISG können Sie besprechen, wie Sie die Führung übernommen und anderen zugehört haben. Die Big Five erfassen Durchsetzungsvermögen und die Neigung, sich Sorgen zu machen, getrennt. Eine Sitzung reicht für die Einschätzung kaum aus."
               ]
             },
             {
@@ -1664,13 +1717,14 @@
           ],
           "related": [
             "what",
-            "results"
+            "results",
+            "mbti"
           ]
         },
         {
           "slug": "faq",
           "title": "Häufige Fragen zu den Big Five",
-          "description": "Antworten auf häufig gestellte Fragen über die Big Five: Was ist OCEAN, warum gibt es fünf Eigenschaften, gibt es Persönlichkeitstypen, sind Eigenschaften vererblich, verändern sie sich mit dem Alter und wie genau ist der Test?",
+          "description": "16 Antworten zu den Big Five. Woher kommen die fünf Faktoren, wie genau sind die Ergebnisse und verändern sich Merkmale mit der Zeit?",
           "h1": "Häufige Fragen zu den Big Five",
           "lead": "Kurze Antworten auf die häufigsten Fragen über das Modell Big Five und unseren Test. Detailliertere Informationen zu jedem Thema finden Sie in den Artikeln des Abschnitts.",
           "sections": [],
@@ -1754,7 +1808,117 @@
           "related": [
             "what",
             "results",
-            "disc"
+            "disc",
+            "personality-change"
+          ]
+        },
+        {
+          "slug": "mbti",
+          "title": "Big Five oder MBTI – welcher Persönlichkeitstest passt zu mir?",
+          "description": "Was sagen vier Buchstaben und fünf Skalen über Sie aus? Ein Beispiel aus einer Teamsitzung zeigt, warum sich MBTI-Typen nicht in Big-Five-Werte umrechnen lassen.",
+          "h1": "Was unterscheidet die Big Five vom MBTI?",
+          "lead": "Mit dem MBTI können Sie über Ihre Vorlieben sprechen. Wenn Sie wissen möchten, wie ausgeprägt ein Merkmal ist und was hinter einem mittleren Wert steckt, eignen sich die Big Five.",
+          "sections": [
+            {
+              "h": "So sieht das Ergebnis aus",
+              "p": [
+                "Beim MBTI ergibt sich für jedes von vier Gegensatzpaaren eine Präferenz. Das I etwa steht für Introversion. Vier Buchstaben ergeben einen von 16 Typen. Bei den Big Five erhalten Sie fünf Werte. Auf jeder Skala können Sie auch in der Mitte liegen.",
+                "Die weiteren Paare betreffen die Wahrnehmung von Informationen (S/N), Entscheidungen (T/F) und den Umgang mit der Außenwelt (J/P)."
+              ]
+            },
+            {
+              "h": "Wer ergreift zuerst das Wort?",
+              "p": [
+                "Lea lässt sich vor der Besprechung die Tagesordnung schicken und überlegt am liebsten für sich. In der Runde widerspricht sie als Erste einem Vorschlag. Sie findet sich in der Beschreibung der Introversion wieder. Woher kommt ihr selbstsicheres Auftreten?"
+              ]
+            },
+            {
+              "h": "Ein Blick auf die beiden Aspekte",
+              "p": [
+                "In unserem Test hat Extraversion zwei Seiten. Lea vertritt ihre Meinung entschieden, sucht aber selten Gesellschaft. Bei hohem Durchsetzungsvermögen und mäßiger Enthusiasmus fällt der Gesamtwert womöglich kaum auf. Die Einzelwerte zeigen den Unterschied."
+              ]
+            },
+            {
+              "h": "Warum eine Umrechnung scheitert",
+              "p": [
+                "McCrae und Costa fanden Zusammenhänge zwischen einzelnen Präferenzen und Persönlichkeitsmerkmalen. Daraus lässt sich für eine einzelne Person kein Wert berechnen. Für Neurotizismus gibt es keine direkte Entsprechung. Denken Sie an ein Gespräch zurück. Welchen Teil erklärt welches Ergebnis?"
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Kann ich meinen Typ aus fünf Werten ablesen?",
+              "a": "Nein. Selbst bei gleichen Gesamtwerten können die einzelnen Aspekte unterschiedlich ausgeprägt sein."
+            },
+            {
+              "q": "Kann ich hier den MBTI machen?",
+              "a": "Hier finden Sie DISG und den Big-Five-Test. Unter den Quellen ist die offizielle Erläuterung der MBTI-Ergebnisse verlinkt."
+            }
+          ],
+          "sources": [
+            "McCrae R. R., Costa P. T. Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40.",
+            "Myers & Briggs Foundation. Understand and Apply the Value of Your MBTI Type.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "disc",
+            "extraversion",
+            "aspects",
+            "results"
+          ]
+        },
+        {
+          "slug": "personality-change",
+          "title": "Kann man seine Persönlichkeit verändern? Gewohnheiten im Alltag",
+          "description": "Probieren Sie eine kleine Änderung im Alltag aus und erfahren Sie, wie Sie zwei Big-Five-Ergebnisse sinnvoll vergleichen können.",
+          "h1": "Wie verändert sich die Persönlichkeit im Erwachsenenalter?",
+          "lead": "Persönlichkeitsmerkmale können sich auch im Erwachsenenalter verändern. Beobachten Sie zunächst eine konkrete Verhaltensweise in verschiedenen Situationen.",
+          "sections": [
+            {
+              "h": "Ein Abend oder eine Gewohnheit?",
+              "p": [
+                "Nach einem lauten Tag sagen Sie ein Treffen ab. Das allein sagt wenig über Introversion aus. Denken Sie an ruhigere Wochen. Wie oft hatten Sie selbst Lust, Freunde einzuladen?"
+              ]
+            },
+            {
+              "h": "Was Studien zeigen",
+              "p": [
+                "In Langzeitstudien nahm die Gewissenhaftigkeit in manchen Lebensphasen im Durchschnitt zu. Bei Stieger und seinem Team arbeiteten Teilnehmende drei Monate lang mit einer App an einem selbst gewählten Merkmal. Im Mittel berichteten sie von Veränderungen in die gewünschte Richtung. Das Ausmaß war individuell verschieden."
+              ]
+            },
+            {
+              "h": "Ein Versuch für den Alltag",
+              "p": [
+                "Sie lassen öfter Aufgaben liegen? Notieren Sie eine Woche lang, wie viele Sie anfangen und abschließen. Reservieren Sie dann abends zehn Minuten, um eine offene Aufgabe zu erledigen. Vergleichen Sie volle Arbeitstage mit dem Wochenende."
+              ]
+            },
+            {
+              "h": "Den Test wiederholen",
+              "p": [
+                "Geben Sie der neuen Routine Zeit. Nutzen Sie denselben Fragebogen unter ähnlichen Bedingungen und denken Sie an Ihr übliches Verhalten. Kleine Unterschiede können von der Tagesform abhängen. Prüfen Sie Ihre Notizen und fragen Sie eine vertraute Person, was ihr aufgefallen ist."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Ist der höchste Wert das Ziel?",
+              "a": "Nein. Ein persönliches Ziel wäre zum Beispiel, Termine einzuhalten und trotzdem abends freizuhaben."
+            },
+            {
+              "q": "Und wenn der Wert gleich bleibt?",
+              "a": "Vielleicht hat sich eine einzelne Gewohnheit geändert. Wenn Sie alle Rechnungen pünktlich bezahlen, lässt sich der Fortschritt durchaus messen."
+            }
+          ],
+          "sources": [
+            "Roberts B. W., Walton K. E., Viechtbauer W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25.",
+            "Stieger M. et al. (2021). Changing personality traits with the help of a digital personality change intervention. PNAS, 118, e2017548118.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "results",
+            "conscientiousness",
+            "neuroticism",
+            "what"
           ]
         }
       ],
@@ -1762,12 +1926,23 @@
         "title": "Artikel zu den Big Five",
         "eyebrow": "Big Five",
         "ctaTitle": "Big-Five-Persönlichkeitstest",
-        "ctaText": "100 Aussagen · etwa 15 Minuten · 5 Merkmale und 10 Aspekte · Kostenlos, ohne Anmeldung · Antworten bleiben in Ihrem Browser",
-        "ctaButton": "Test starten",
+        "ctaText": "100 Aussagen · etwa 15 Minuten · Kostenlos, ohne Anmeldung",
+        "ctaButton": "Big-Five-Test starten",
         "faqTitle": "Häufige Fragen",
         "sourcesTitle": "Quellen",
         "relatedTitle": "Weitere Artikel",
-        "traitMore": "Mehr zu diesem Merkmal: {name}"
+        "traitMore": "Mehr zu diesem Merkmal: {name}",
+        "prompts": {
+          "general": "Wie spielen Ihre fünf Merkmale zusammen?",
+          "trait": "Wo liegen Sie auf der Skala „{name}“ und den vier weiteren Skalen?",
+          "work": "Vergleichen Sie Ihr Profil mit Ihrem Arbeitsalltag",
+          "relationships": "Über welche Gewohnheiten möchten Sie miteinander sprechen?",
+          "results": "Entdecken Sie Stärken in Ihrem Profil",
+          "disc": "Was ergänzen die fünf Werte an Ihrem DISG-Profil?",
+          "mbti": "Lernen Sie Ihr Profil auf fünf Skalen kennen",
+          "personality-change": "Halten Sie Ihren Ausgangswert für später fest"
+        },
+        "reportNote": "Die Kurzauswertung ist kostenlos. Den ausführlichen Bericht können Sie separat kaufen."
       },
       "report": {
         "name": "Ausführlicher Big-Five-Bericht",
@@ -1838,10 +2013,10 @@
         }
       },
       "title": "Big-Five-Persönlichkeitstest kostenlos online – 100 Fragen",
-      "description": "Kostenloser Big-Five-Test (BFAS): 100 Aussagen, etwa 15 Minuten, ohne Anmeldung. Fünf Merkmale und zehn Aspekte Ihrer Persönlichkeit mit Vergleich.",
+      "description": "Kostenloser Big-Five-Test (OCEAN) mit 100 Aussagen. In rund 15 Minuten erhalten Sie Ihr Profil mit fünf Merkmalen und zehn Aspekten. Ohne Anmeldung.",
       "eyebrow": "Persönlichkeitstest",
       "h1": "Big-Five-Persönlichkeitstest",
-      "lead": "Die fünf großen Persönlichkeitsmerkmale, mit denen die moderne Psychologie arbeitet: Offenheit für Erfahrungen, Gewissenhaftigkeit, Extraversion, Verträglichkeit und Neurotizismus. 100 Aussagen, etwa 15 Minuten, ohne Anmeldung – das Ergebnis erscheint sofort auf dem Bildschirm.",
+      "lead": "Wie gehen Sie mit Stress um, wie knüpfen Sie Kontakte und wie setzen Sie Pläne um? Ihr Profil zeigt Ihnen direkt nach dem Test fünf Persönlichkeitsmerkmale mit je zwei Aspekten.",
       "facts": [
         "100 Aussagen · etwa 15 Minuten",
         "5 Merkmale und 10 Aspekte",
@@ -2117,7 +2292,7 @@
           "h": "Wie dieser Test aufgebaut ist",
           "p": [
             "Der Test beruht auf dem Fragebogen BFAS (Big Five Aspect Scales), den Colin DeYoung, Lena Quilty und Jordan Peterson 2007 beschrieben haben. Darin teilt sich jedes Merkmal in zwei Aspekte, insgesamt zehn – so wird das Ergebnis genauer als mit nur fünf Merkmalen.",
-            "Die 100 Aussagen des Fragebogens stammen aus der frei verfügbaren Sammlung IPIP (International Personality Item Pool), die deutsche Übersetzung auf dieser Seite stammt von uns. Der Wert für jeden Aspekt ist der Durchschnitt Ihrer Antworten auf einer Skala von 1 bis 5; diesen Wert vergleichen wir mit veröffentlichten Daten einer Studie mit rund 2.600 Personen."
+            "Wir haben die 100 auf der IPIP-Website veröffentlichten BFAS-Aussagen ins Deutsche übertragen. Nach dem Umpolen der entsprechenden Antworten berechnen wir für jeden Aspekt den Mittelwert. Die Vergleichswerte aus einer Studie mit rund 2.600 Personen dienen zur Orientierung. Eine eigene deutsche Normstichprobe verwenden wir hier nicht."
           ]
         },
         {

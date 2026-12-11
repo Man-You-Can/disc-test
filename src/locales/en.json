@@ -453,8 +453,8 @@
       "title": "All tests: DISC and the Big Five, free with no sign-up",
       "description": "Free personality tests: DISC shows your behavioral style in about 10 minutes, the Big Five measures five core traits in about 15. No sign-up, results on screen right away.",
       "eyebrow": "Tests",
-      "h1": "All tests",
-      "lead": "Every test you can take on this site, in one place. They are free, run online with no sign-up, and your result appears on screen as soon as you answer the last question.",
+      "h1": "Which personality test should I take, DISC or the Big Five?",
+      "lead": "Start with DISC to explore how you communicate. Choose the Big Five for a closer look at your personality across situations.",
       "items": [
         { "test": "disc", "name": "DISC test", "text": "How you act, communicate and make decisions. You will see your primary style out of four (D, I, S, C), which of the 16 profiles fits you, and your strengths and growth areas.", "facts": ["96 statements · about 10 minutes", "4 styles, 16 profiles", "Free, no sign-up"], "button": "Take the DISC test", "more": "What is DISC?" },
         { "test": "bigfive", "name": "Big Five personality test", "text": "The five core personality traits studied in modern psychology: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.", "facts": ["100 statements · about 15 minutes", "5 traits, 10 aspects", "Free, no sign-up"], "button": "Take the Big Five test", "more": "What is the Big Five?" }
@@ -463,7 +463,7 @@
       "choose": [
         "DISC is about behavior: how you come across at work, on a team and in conversation. It is handy before a job interview, when a new team is getting to know each other, or when you want to work better with colleagues.",
         "The Big Five is about personality as a whole: traits that show up well beyond work and stay fairly stable over the years.",
-        "The two tests do not overlap, so it is worth taking both: DISC for how you work with others, the Big Five for the bigger picture."
+        "You might enjoy company yet rarely take the floor. DISC can help you talk about your role in a conversation. The Big Five gives you separate scores for enthusiasm and assertiveness."
       ],
       "formatsTitle": "Other ways to take the DISC test",
       "formats": {
@@ -474,18 +474,54 @@
       "foot": { "title": "Tests", "disc": "DISC test", "bigfive": "Big Five" }
     },
     "bigfive": {
+      "paperPage": {
+        "title": "Printable Big Five personality test (PDF)",
+        "lead": "Download a free Big Five worksheet with all 100 statements, a scoring key and space to work out your scores by hand.",
+        "sections": [
+          {
+            "h": "Using the answer sheet",
+            "p": [
+              "Print on A4 paper. Circle one rating from 1 to 5 on each line and check for blanks before scoring."
+            ]
+          },
+          {
+            "h": "How to enter your paper scores",
+            "p": [
+              "For each starred item, subtract your rating from six. Add up the points for each aspect. Enter the ten totals to see your profile without answering the questions again."
+            ]
+          },
+          {
+            "h": "Paper or online?",
+            "p": [
+              "The worksheet works offline. The online version also compares scores with a research sample."
+            ]
+          },
+          {
+            "h": "Can I use it in a workshop?",
+            "p": [
+              "You can use the sheet for free. Please keep the site address visible. A hiring decision needs more than a test score."
+            ]
+          }
+        ]
+      },
+      "home": {
+        "title": "Tests",
+        "name": "Big Five personality test",
+        "text": "Do you enjoy meeting people but hesitate to speak up? See how five traits come together in your everyday habits. 100 statements · about 15 minutes · Free, no sign-up",
+        "button": "Take the Big Five test"
+      },
       "articles": [
         {
           "slug": "what",
           "title": "What are the Big Five personality traits?",
-          "description": "What is \"The Big Five,\" or the five-factor model of personality: where did the five traits come from, what does OCEAN mean, what are the aspects of each trait, and what do they predict?",
+          "description": "What does OCEAN stand for? Explore the five personality traits, how they show up in everyday life and what a Big Five score can tell you.",
           "h1": "What are the Big Five personality traits?",
           "lead": "The Big Five, also called the OCEAN model, describes personality in terms of five broad traits. Where did those traits come from, what do they measure, and how far can they take us in understanding a person?",
           "sections": [
             {
               "h": "In a nutshell",
               "p": [
-                "the Big Five (Big Five, five-factor model of personality) is a way to describe personality with five broad traits: openness to experience, conscientiousness, extraversion, agreeableness, and neuroticism. It's the primary model in scientific personality psychology, underpinning a vast amount of research on how personality relates to work, health, and relationships.",
+                "The five-factor model describes personality in terms of openness to experience, conscientiousness, extraversion, agreeableness and neuroticism. Researchers use these traits to study how personality relates to work, health and relationships.",
                 "The key difference from many popular typologies is that this model grew from data, not from a single theory of human nature. Researchers spent years looking for descriptions of personality that consistently went together, and they repeatedly found the same five groups.",
                 "Using the first letters of the English names – Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism – the model is often called OCEAN. This is simply a mnemonic device: the order of the traits doesn't matter, and they can be listed in any order, for example, CANOE."
               ]
@@ -502,14 +538,14 @@
             {
               "h": "The Five Traits",
               "p": [
-                "Each trait is a scale with two poles. Here's a brief description of what they describe:"
+                "Each trait runs along a scale. Think about these everyday choices as you read."
               ],
               "ul": [
-                "Openness to experience – the interest in ideas, impressions, art, and everything new. On the opposite end – practicality and a love for the tried and true.",
-                "Conscientiousness – being organized, orderly, and able to see things through to completion. On the opposite end – flexibility and spontaneity.",
-                "Extraversion – how much energy a person gets from people and activity. On the opposite end – introversion and a need for alone time.",
-                "Agreeableness – compassion, tact, and a desire for harmony. On the opposite end – directness, independence, and a willingness to argue.",
-                "Neuroticism – how strongly a person reacts to stress and unpleasantness. On the opposite end – emotional stability. High neuroticism is sensitivity, not a disease."
+                "Openness to experience (Openness). How much do you seek out novelty? On a free afternoon you might try pottery or return to a favorite trail.",
+                "Conscientiousness (Conscientiousness). How do you follow through? You might write a packing list in advance and check it before leaving.",
+                "Extraversion (Extraversion). Do you strike up a conversation in a new group or listen first? You might do a little of both.",
+                "Agreeableness (Agreeableness). When a neighbor needs help moving, you can take their needs into account while setting limits on what you can do.",
+                "Neuroticism (Neuroticism). When a reply is late, how quickly do you worry and how long does it take to settle once you hear back?"
               ]
             },
             {
@@ -595,14 +631,15 @@
             "results",
             "disc",
             "openness",
-            "neuroticism"
+            "neuroticism",
+            "mbti"
           ]
         },
         {
           "slug": "aspects",
           "cards": "aspects",
           "title": "The ten aspects of the Big Five",
-          "description": "Ten facets of the Big Five (BFAS) model: Intellect and Openness, Industriousness and Orderliness, Enthusiasm and Assertiveness, Compassion and Politeness, Volatility and Withdrawal.",
+          "description": "Explore the ten aspects of the Big Five. Learn why someone who loves company might rarely speak up and what a middle score can hide.",
           "h1": "The ten aspects of the Big Five",
           "lead": "Each Big Five trait has two narrower aspects. They often go together, but they can also diverge. Two people with the same extraversion score may be quite different: one loves getting people together, while the other is more comfortable taking the lead. The ten aspects help explain that difference.",
           "cardsTitle": "Ten facets by traits",
@@ -678,7 +715,7 @@
         {
           "slug": "results",
           "title": "How to read your Big Five results",
-          "description": "How to understand the results of the Big Five test: what \"higher than N out of 100\" means, five levels, aspects of traits and their combinations, and how accurate the results are.",
+          "description": "Read your Big Five scores step by step. Use a sample profile to spot strengths and trade-offs, understand percentiles and decide when to retest.",
           "h1": "How to read your Big Five results",
           "lead": "Your results show five traits, ten aspects and scores from 1 to 99. Here’s how to read those numbers, make sense of aspects that pull in different directions, and judge how much weight to give the results.",
           "sections": [
@@ -740,6 +777,12 @@
               ]
             },
             {
+              "h": "When does a strength get in the way?",
+              "p": [
+                "Suppose you’re highly organized but slow to switch gears. Yesterday your checklist saved an order. Today you stuck to it and missed an urgent call. Think of one example of each. When did the habit help? What would you do differently?"
+              ]
+            },
+            {
               "h": "How accurate is the result?",
               "p": [
                 "The 100 statements come from the International Personality Item Pool (IPIP), a public-domain collection of questionnaire items. The BFAS is well studied. But the statements on this page are lightly edited from the originals, this version hasn’t been separately validated, and the comparison with other people uses data from one study of about 2,600 people. So treat your result as approximate.",
@@ -782,13 +825,14 @@
             "what",
             "neuroticism",
             "extraversion",
-            "conscientiousness"
+            "conscientiousness",
+            "personality-change"
           ]
         },
         {
           "slug": "openness",
           "title": "Openness to experience: curiosity, imagination and ideas",
-          "description": "What is Openness to Experience in the Big Five: Intellect and Openness, high and low scores in work and relationships, facts and tips.",
+          "description": "What does openness to experience look like? Explore curiosity, imagination and the appeal of familiar routines with examples from daily life.",
           "h1": "Openness to experience: curiosity, imagination and ideas",
           "lead": "Openness to experience describes how strongly you seek out unfamiliar ideas, experiences and points of view, and how comfortable you are sticking with what you know.",
           "sections": [
@@ -901,7 +945,7 @@
         {
           "slug": "conscientiousness",
           "title": "Conscientiousness: how we plan and follow through",
-          "description": "Conscientiousness in the Big Five: Industriousness and Orderliness, as traits manifest in work and study, what do studies say, and advice for both extremes.",
+          "description": "Why do some people plan carefully but struggle to finish? Explore orderliness and follow-through in the Big Five.",
           "h1": "Conscientiousness: how we plan and follow through",
           "lead": "Conscientiousness describes how readily you get organized, stay on task and finish what you start. Of the Big Five traits, it has the most consistent link with job performance. There are also situations where a lower score can work in your favor.",
           "sections": [
@@ -1008,14 +1052,15 @@
             "what",
             "results",
             "neuroticism",
-            "openness"
+            "openness",
+            "personality-change"
           ]
         },
         {
           "slug": "extraversion",
           "title": "Extraversion: what puts someone on the introvert–extravert spectrum?",
-          "description": "Extraversion in the Big Five: Enthusiasm and Assertiveness, extrovert, introvert, and ambivert – why introversion isn't shyness, tips for both extremes.",
-          "h1": "Extraversion: what puts someone on the introvert–extravert spectrum?",
+          "description": "Introvert, extravert or somewhere in between? See why enjoying company and speaking up in a group can show up differently in your results.",
+          "h1": "Introvert or extravert? How to read the scale",
           "lead": "Extraversion describes how much energy you draw from social interaction and activity. In everyday conversation we talk about introverts and extraverts. In personality research, those terms describe the two ends of a scale, with plenty of room in between.",
           "sections": [
             {
@@ -1122,13 +1167,14 @@
             "what",
             "results",
             "neuroticism",
-            "agreeableness"
+            "agreeableness",
+            "mbti"
           ]
         },
         {
           "slug": "agreeableness",
           "title": "Agreeableness: compassion, cooperation and standing your ground",
-          "description": "What is Agreeableness in the Big Five: Compassion and Politeness, strengths and risks of high and low scores, tips.",
+          "description": "Can you be compassionate and still disagree? See what high and low agreeableness look like in conversations and at work.",
           "h1": "Agreeableness: compassion, cooperation and standing your ground",
           "lead": "Agreeableness describes how you get along with others: how readily you sympathize, give ground or look for common ground. High and low scores each come with advantages and trade-offs.",
           "sections": [
@@ -1246,7 +1292,7 @@
         {
           "slug": "neuroticism",
           "title": "Neuroticism and emotional stability",
-          "description": "What is neuroticism in the Big Five: Volatility and Withdrawal, why a high score isn't a disease, the strengths of both extremes, and daily tips.",
+          "description": "How does neuroticism relate to emotional stability? Explore worry, irritability and stress responses, and learn the limits of a personality score.",
           "h1": "Neuroticism and emotional stability",
           "lead": "Neuroticism describes how strongly you respond to stress and setbacks. A high score indicates emotional sensitivity and has no diagnostic meaning on its own. Both ends of the scale have strengths.",
           "sections": [
@@ -1358,13 +1404,14 @@
             "results",
             "conscientiousness",
             "agreeableness",
-            "disc"
+            "disc",
+            "personality-change"
           ]
         },
         {
           "slug": "work",
           "title": "The Big Five at work: what personality can tell you about your career",
-          "description": "How the five personality traits relate to work: conscientiousness and results, extraversion and leadership, and neuroticism and stress. What do studies say, and how to find a job that suits you.",
+          "description": "Compare your Big Five profile with everyday tasks, from negotiating to planning. Find questions to ask about your next work environment.",
           "h1": "The Big Five at work: what personality can tell you about your career",
           "lead": "Hundreds of studies have examined personality at work. Their findings are more modest than career quizzes often suggest. Your traits can help you identify working conditions that suit you and tasks that take more effort, even though they can’t choose a profession for you.",
           "sections": [
@@ -1472,7 +1519,7 @@
         {
           "slug": "relationships",
           "title": "The Big Five in relationships: do partners need similar personalities?",
-          "description": "How personality traits affect relationships: the neuroticism, agreeableness, and conscientiousness of partners – do opposites attract, and how to compare test results as a couple.",
+          "description": "Do partners need similar personalities? Use the Big Five to talk about routines, expectations and how each of you responds to stress.",
           "h1": "The Big Five in relationships: do partners need similar personalities?",
           "lead": "Should you look for someone just like you, or someone whose personality complements yours? Big Five research suggests that relationship satisfaction has more to do with the traits each partner brings than with how closely their scores match.",
           "sections": [
@@ -1563,7 +1610,7 @@
         {
           "slug": "disc",
           "title": "DISC and the Big Five: what’s the difference?",
-          "description": "How does DISC differ from the Big Five: Where do both models come from, what do they measure, how well-researched are they, and when is each most useful? A balanced comparison, avoiding extremes.",
+          "description": "DISC or Big Five? See how the two tests describe the same deadline change, compare their questions and choose which one to take.",
           "h1": "DISC and the Big Five: what’s the difference?",
           "lead": "DISC describes patterns of behavior at work and in conversation. The Big Five takes a broader look at personality. How do the models differ, and when is each one useful?",
           "sections": [
@@ -1573,6 +1620,12 @@
                 "DISC divides behavior into four styles – Dominance, Influence, Steadiness, and Conscientiousness – and shows which one is your dominant style. It answers a practical question: how do you typically act, make decisions, and communicate with others, especially at work?",
                 "The Big Five describes personality with five broad traits and shows your position on each scale compared to others. This is the primary model in scientific psychology of personality, and it's the basis for a vast number of studies.",
                 "The models don't compete. DISC is useful for team discussions, while the Big Five provides a more comprehensive and well-researched profile."
+              ]
+            },
+            {
+              "h": "The deadline moves up to tomorrow",
+              "p": [
+                "You start assigning tasks straight away, then worry all evening. DISC gives you a way to discuss how you took the lead and listened to colleagues. The Big Five measures assertiveness and the tendency to worry separately. One meeting can’t establish either score."
               ]
             },
             {
@@ -1664,13 +1717,14 @@
           ],
           "related": [
             "what",
-            "results"
+            "results",
+            "mbti"
           ]
         },
         {
           "slug": "faq",
           "title": "Common questions about the Big Five",
-          "description": "Answers to frequently asked questions about the Big Five: what is OCEAN, why five factors, are there personality types, are traits inherited, do they change with age, and how accurate is the test.",
+          "description": "Get answers to 16 questions about the Big Five, from the origins of the five factors to score accuracy and changes over time.",
           "h1": "Common questions about the Big Five",
           "lead": "Answers to common questions about the Big Five model and the test on this site. The related articles explore each topic in more detail.",
           "sections": [],
@@ -1754,7 +1808,117 @@
           "related": [
             "what",
             "results",
-            "disc"
+            "disc",
+            "personality-change"
+          ]
+        },
+        {
+          "slug": "mbti",
+          "title": "Big Five vs. MBTI — which personality test should you take?",
+          "description": "Compare the 16 MBTI types with the five OCEAN scales in a meeting scenario. Learn what four letters tell you and why they don’t convert to trait scores.",
+          "h1": "How do the Big Five and MBTI compare?",
+          "lead": "MBTI gives you a vocabulary for talking about preferences. Choose the Big Five if you want to know how strongly a trait shows up or what lies behind a middle score.",
+          "sections": [
+            {
+              "h": "What you get back",
+              "p": [
+                "MBTI describes a preference in each of four pairs. For example, I stands for introversion. The four letters form one of 16 types. With the Big Five you get a score on each of five scales, and you can land near the middle of any of them.",
+                "The other pairs concern how you take in information (S/N), make decisions (T/F) and approach the outside world (J/P)."
+              ]
+            },
+            {
+              "h": "Who speaks up first?",
+              "p": [
+                "Sam asks for the agenda in advance and likes to think things through alone. At the meeting, Sam is the first to challenge a proposal. If the description of introversion fits, where does that confidence come from?"
+              ]
+            },
+            {
+              "h": "Look beneath the overall score",
+              "p": [
+                "Our test splits extraversion into two aspects. Sam might readily defend an idea yet seldom seek out company. High assertiveness and moderate enthusiasm could blend into an unremarkable overall score. Reading the two separately makes that pattern easier to spot."
+              ]
+            },
+            {
+              "h": "Why a conversion chart falls short",
+              "p": [
+                "McCrae and Costa found links between some preferences and Big Five traits. A group pattern can’t give you an individual score. Neuroticism has no direct counterpart among the four pairs. Pick a recent conversation and ask what each result helps you explain."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Can I work out my type from five scores?",
+              "a": "No. Even people with identical trait scores can have different combinations of aspects."
+            },
+            {
+              "q": "Can I take the MBTI here?",
+              "a": "This site offers DISC and the Big Five. The sources include the official guide to interpreting MBTI results."
+            }
+          ],
+          "sources": [
+            "McCrae R. R., Costa P. T. Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40.",
+            "Myers & Briggs Foundation. Understand and Apply the Value of Your MBTI Type.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "disc",
+            "extraversion",
+            "aspects",
+            "results"
+          ]
+        },
+        {
+          "slug": "personality-change",
+          "title": "Can you change your personality? How to spot a lasting shift",
+          "description": "Try a small experiment with a daily habit. Learn how to tell a lasting change from a passing mood and compare two Big Five test results.",
+          "h1": "Can your personality change as an adult?",
+          "lead": "Yes. Personality traits can change in adulthood. To spot a change, pick one behavior you can observe and see whether it carries over to different situations.",
+          "sections": [
+            {
+              "h": "One evening or a pattern?",
+              "p": [
+                "You turn down dinner with friends after a noisy day. That tells you little about introversion. Think back to a few quieter weeks. How often did you feel like inviting someone over?"
+              ]
+            },
+            {
+              "h": "What studies have found",
+              "p": [
+                "Long-term studies found that average conscientiousness rose during parts of adulthood. In a three-month study by Stieger and colleagues, participants used an app to work on a trait they chose. On average they reported shifts in the desired direction. Individual experiences varied."
+              ]
+            },
+            {
+              "h": "Try one small change",
+              "p": [
+                "If you tend to leave tasks unfinished, spend a week noting how many you start and finish. Then reserve the last ten minutes of each day to wrap up one loose end. Keep separate notes for busy days and weekends."
+              ]
+            },
+            {
+              "h": "When to take the test again",
+              "p": [
+                "Give the routine time to settle. Use the same questionnaire under similar conditions and rate your usual behavior. Mood can account for a small difference. Check your notes and ask someone close to you what they’ve noticed."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Should I aim for the highest score?",
+              "a": "No. Choose a goal that matters to you, like meeting deadlines while keeping evenings free."
+            },
+            {
+              "q": "What if my score stays the same?",
+              "a": "You may have changed a habit in one setting. Remembering to pay every bill on time is a result you can count."
+            }
+          ],
+          "sources": [
+            "Roberts B. W., Walton K. E., Viechtbauer W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25.",
+            "Stieger M. et al. (2021). Changing personality traits with the help of a digital personality change intervention. PNAS, 118, e2017548118.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "results",
+            "conscientiousness",
+            "neuroticism",
+            "what"
           ]
         }
       ],
@@ -1762,12 +1926,23 @@
         "title": "Big Five articles",
         "eyebrow": "Big Five",
         "ctaTitle": "Big Five personality test",
-        "ctaText": "100 statements · about 15 minutes · Five traits and 10 aspects · Free, no sign-up · Your answers stay in your browser",
-        "ctaButton": "Start the test",
+        "ctaText": "100 statements · about 15 minutes · Free, no sign-up",
+        "ctaButton": "Take the Big Five test",
         "faqTitle": "Questions",
         "sourcesTitle": "Sources",
         "relatedTitle": "Related reading",
-        "traitMore": "More about {name}"
+        "traitMore": "More about {name}",
+        "prompts": {
+          "general": "See how your five traits fit together",
+          "trait": "See where you fall on all five scales, including {name}",
+          "work": "Compare your profile with a typical workday",
+          "relationships": "Which habits would you like to discuss together?",
+          "results": "Look for strengths in your own profile",
+          "disc": "See what five scores can add to your DISC profile",
+          "mbti": "Explore your preferences on five scales",
+          "personality-change": "Get a starting point for tracking change"
+        },
+        "reportNote": "Your summary is free. An optional in-depth report costs extra."
       },
       "report": {
         "name": "In-depth Big Five report",
@@ -1838,10 +2013,10 @@
         }
       },
       "title": "Big Five Personality Test — Free, 100 Questions, No Sign-Up",
-      "description": "Free Big Five personality test (BFAS): 100 statements, about 15 minutes, no sign-up. Your five traits and 10 aspects, explained and compared with others.",
+      "description": "Take the free Big Five personality test (OCEAN). Rate 100 statements in about 15 minutes and see scores for five traits and ten aspects. No sign-up.",
       "eyebrow": "Personality test",
       "h1": "Big Five personality test",
-      "lead": "The five core personality traits studied in modern psychology: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism. The test has 100 statements and takes about 15 minutes, with no sign-up. Your result appears on screen right away.",
+      "lead": "See how you handle stress, connect with people and follow through on plans. Get an instant profile of your five traits and ten aspects.",
       "facts": [
         "100 statements · about 15 minutes",
         "Five traits and 10 aspects",
@@ -2117,7 +2292,7 @@
           "h": "How this test works",
           "p": [
             "The test is based on the BFAS questionnaire (Big Five Aspect Scales), described by Colin DeYoung, Lena Quilty and Jordan Peterson in 2007. It splits each trait into two aspects, 10 in all, so the result is more detailed than five traits alone.",
-            "The questionnaire’s 100 statements come from the public-domain IPIP (International Personality Item Pool); we turned them into full sentences and lightly edited the wording. Your score on each aspect is the average of your answers on a scale of 1 to 5. We then compare it with published data from a study of about 2,600 people."
+            "We adapted the 100 BFAS items published on the IPIP website. After reverse scoring, we average the ratings for each aspect. A study of about 2,600 people provides a rough point of comparison. The sample doesn’t represent everyone who takes this test."
           ]
         },
         {

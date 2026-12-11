@@ -453,8 +453,8 @@
       "title": "Wszystkie testy: DISC i Wielka Piątka, za darmo i bez rejestracji",
       "description": "Darmowe testy osobowości: DISC pokaże twój styl zachowania w około 10 minut, a test Wielkiej Piątki zmierzy pięć głównych cech osobowości w około 15 minut. Bez rejestracji, wynik od razu.",
       "eyebrow": "Testy",
-      "h1": "Wszystkie testy",
-      "lead": "Tu znajdziesz wszystkie testy, które możesz zrobić na tej stronie. Są bezpłatne, rozwiązujesz je online bez rejestracji, a wynik pojawia się na ekranie zaraz po ostatnim pytaniu.",
+      "h1": "Który test osobowości wybrać, DISC czy Wielką Piątkę?",
+      "lead": "Zacznij od DISC, jeśli chcesz poznać swój styl komunikacji. Wybierz Wielką Piątkę, jeśli ciekawi cię, jak twoje cechy ujawniają się w różnych sytuacjach.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Jak działasz, komunikujesz się i podejmujesz decyzje. Zobaczysz swój styl wiodący spośród czterech (D, I, S, C), dowiesz się, który z 16 profili do ciebie pasuje, jakie masz mocne strony i obszary rozwoju.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
         { "test": "bigfive", "name": "Test Wielkiej Piątki (Big Five)", "text": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność.", "facts": ["100 stwierdzeń · około 15 minut", "5 cech i 10 aspektów", "Za darmo, bez rejestracji"], "button": "Zrób test Wielkiej Piątki", "more": "Czym jest Wielka Piątka" }
@@ -463,7 +463,7 @@
       "choose": [
         "DISC dotyczy zachowania: tego, jak działasz w pracy, w zespole i w rozmowach z ludźmi. Przydaje się przed rozmową kwalifikacyjną, gdy nowy zespół się poznaje, albo gdy chcesz lepiej współpracować z innymi.",
         "Wielka Piątka dotyczy osobowości jako całości: cech, które widać nie tylko w pracy i które z wiekiem zmieniają się niewiele.",
-        "Testy się nie powtarzają, więc warto zrobić oba: DISC, żeby zobaczyć, jak współpracujesz z innymi, a Wielką Piątkę, żeby mieć szerszy obraz swojej osobowości."
+        "Można lubić towarzystwo i rzadko zabierać głos. DISC ułatwia rozmowę o twojej roli w dyskusji. Wielka Piątka pokazuje osobno entuzjazm i asertywność."
       ],
       "formatsTitle": "Test DISC w innych formach",
       "formats": {
@@ -474,11 +474,47 @@
       "foot": { "title": "Testy", "disc": "Test DISC", "bigfive": "Wielka Piątka" }
     },
     "bigfive": {
+      "paperPage": {
+        "title": "Test Wielkiej Piątki do druku (PDF)",
+        "lead": "Pobierz bezpłatny arkusz ze 100 stwierdzeniami, kluczem odpowiedzi i tabelą do samodzielnego obliczania wyników.",
+        "sections": [
+          {
+            "h": "Jak wypełnić arkusz",
+            "p": [
+              "Wydrukuj arkusz na papierze A4. W każdym wierszu zakreśl jedną liczbę od 1 do 5 i sprawdź, czy nie ma pustych wierszy."
+            ]
+          },
+          {
+            "h": "Jak wprowadzić wyniki z arkusza",
+            "p": [
+              "Przy pozycjach z gwiazdką odejmij swoją ocenę od sześciu. Dodaj punkty dla każdego aspektu. Wpisz dziesięć sum, a zobaczysz swój profil bez ponownego wypełniania testu."
+            ]
+          },
+          {
+            "h": "Na papierze czy online?",
+            "p": [
+              "Na papierze możesz odpowiadać bez internetu. Wersja online dodatkowo porównuje twoje wyniki z wynikami uczestników badania."
+            ]
+          },
+          {
+            "h": "Czy można użyć arkusza na warsztatach?",
+            "p": [
+              "Korzystanie jest bezpłatne. Zostaw adres strony na arkuszu. Decyzja o zatrudnieniu wymaga też innych informacji."
+            ]
+          }
+        ]
+      },
+      "home": {
+        "title": "Testy",
+        "name": "Test Wielkiej Piątki (Big Five)",
+        "text": "Lubisz poznawać ludzi, ale rzadko zaczynasz rozmowę? Sprawdź, jak łączy się u ciebie pięć cech osobowości. 100 stwierdzeń · około 15 minut · Za darmo, bez rejestracji",
+        "button": "Zrób test Wielkiej Piątki"
+      },
       "articles": [
         {
           "slug": "what",
           "title": "Czym jest Wielka Piątka osobowości?",
-          "description": "Czym jest Wielka Piątka, czyli pięcioczynnikowy model osobowości: skąd się wzięły pięć cech, co oznacza OCEAN, jakie mają aspekty i co przewidują.",
+          "description": "Co oznacza OCEAN? Poznaj pięć cech osobowości na przykładach z życia i sprawdź, jakie wnioski można wyciągnąć z profilu.",
           "h1": "Czym jest Wielka Piątka osobowości?",
           "lead": "Wielka Piątka, czyli model OCEAN, opisuje charakter pięcioma szerokimi cechami. Omówimy, skąd się wzięła, co mierzy, dlaczego psychologowie jej ufają i jakie ma ograniczenia.",
           "sections": [
@@ -505,11 +541,11 @@
                 "Każda cecha to skala z dwoma biegunami. Krótko mówiąc, co opisują:"
               ],
               "ul": [
-                "Otwartość na doświadczenie – zainteresowanie nowymi pomysłami, wrażeniami, sztuką i wszystkim nowym. Na drugim końcu spektrum znajduje się praktyczność i zamiłowanie do sprawdzonych rozwiązań.",
-                "Sumienność – skrupulatność, porządek i umiejętność dopełniania zadań. Na drugim końcu spektrum znajduje się elastyczność i spontaniczność.",
-                "Ekstrawersja – ilość energii, którą człowiek czerpie z interakcji z innymi i z aktywności. Na drugim końcu spektrum znajduje się powściągliwość i potrzeba samotności.",
-                "Ugodowość – współczucie, taktowność i dążenie do porozumienia. Na drugim końcu spektrum znajduje się bezpośredniość, niezależność i gotowość do dyskusji.",
-                "Neurotyczność – stopień, w jakim człowiek reaguje na stres i trudności. Na drugim końcu spektrum znajduje się emocjonalna stabilność. Wysoka neurotyczność oznacza wrażliwość, a nie chorobę."
+                "Otwartość na doświadczenie (Openness). Jak chętnie próbujesz nowych rzeczy? W wolne popołudnie możesz pójść na warsztaty ceramiczne albo wrócić na ulubiony szlak.",
+                "Sumienność (Conscientiousness). Jak realizujesz plany? Przed wyjazdem możesz zrobić listę i odhaczać kolejne rzeczy w walizce.",
+                "Ekstrawersja (Extraversion). W nowym gronie zaczynasz rozmowę czy najpierw słuchasz? Obie odpowiedzi mogą do ciebie pasować.",
+                "Ugodowość (Agreeableness). Sąsiad prosi o pomoc przy przeprowadzce. Możesz uwzględnić jego sytuację i ustalić, ile czasu mu poświęcisz.",
+                "Neurotyczność (Neuroticism). Jak szybko zaczynasz się martwić, gdy ktoś długo nie odpisuje? Kiedy po otrzymaniu wiadomości wraca spokój?"
               ]
             },
             {
@@ -595,14 +631,15 @@
             "results",
             "disc",
             "openness",
-            "neuroticism"
+            "neuroticism",
+            "mbti"
           ]
         },
         {
           "slug": "aspects",
           "cards": "aspects",
           "title": "Dziesięć aspektów Wielkiej Piątki",
-          "description": "Dziesięć aspektów modelu Wielkiej Piątki (BFAS): Inteligencja i Wyobraźnia, Pracowitość i Systematyczność, Entuzjazm i Asertywność, Współczucie i Uprzejmość, Wybuchowość i Lękliwość.",
+          "description": "Dziesięć aspektów Wielkiej Piątki w pięciu parach. Dlaczego ktoś towarzyski może rzadko zabierać głos i czego nie widać w ogólnym wyniku?",
           "h1": "Dziesięć aspektów Wielkiej Piątki",
           "lead": "Każda z pięciu cech osobowości składa się z dwóch aspektów – bardziej szczegółowych stron, które zazwyczaj występują razem, ale mogą również różnić się. Dziesięć aspektów sprawiają, że opis charakteru jest dokładniejszy: dwaj ludzie z podobną ekstrawersją mogą być bardzo różni, jeśli u jednego wyższy jest Entuzjazm, a u drugiego Asertywność.",
           "cardsTitle": "Dziesięć aspektów według cech",
@@ -678,7 +715,7 @@
         {
           "slug": "results",
           "title": "Jak interpretować wyniki testu Wielkiej Piątki?",
-          "description": "Jak interpretować wyniki testu Big Five: co oznacza \"wyżej niż N z 100\", pięć aspektów, ich kombinacje i jak dokładne są wyniki.",
+          "description": "Jak czytać wyniki Wielkiej Piątki? Przykładowy profil pomoże ci zrozumieć centyle oraz znaleźć mocne strony i ograniczenia.",
           "h1": "Jak interpretować wyniki testu Wielkiej Piątki?",
           "lead": "Na ekranie wyników znajdują się pięć cech, dziesięć aspektów i liczby od 1 do 99. Wyjaśniamy, co oznaczają, jak interpretować różnice i kombinacje oraz jak wiarygodne są te wyniki.",
           "sections": [
@@ -740,6 +777,12 @@
               ]
             },
             {
+              "h": "Kiedy mocna strona przeszkadza?",
+              "p": [
+                "Dobrze planujesz, ale trudno ci zmienić priorytety. Wczoraj lista przypomniała ci o zamówieniu. Dziś przez skrupulatne sprawdzanie listy umknął ci pilny telefon. Kiedy nawyk ci pomógł? Co można było zrobić inaczej?"
+              ]
+            },
+            {
               "h": "Jak dokładny jest wynik?",
               "p": [
                 "Wszystkie 100 stwierdzeń pochodzi z ogólnodostępnego zbioru International Personality Item Pool (IPIP). Kwestionariusz BFAS jest dobrze zbadany, ale wersja polska to nasze tłumaczenie, które nie przeszło jeszcze osobnej weryfikacji naukowej, a porównanie z innymi ludźmi opiera się na danych z anglojęzycznego badania (około 2600 osób). Dlatego wynik warto traktować jako przybliżony.",
@@ -782,13 +825,14 @@
             "what",
             "neuroticism",
             "extraversion",
-            "conscientiousness"
+            "conscientiousness",
+            "personality-change"
           ]
         },
         {
           "slug": "openness",
           "title": "Otwartość na doświadczenie: ciekawość, wyobraźnia i nowe pomysły",
-          "description": "Czym jest otwartość na doświadczenie w Wielkiej Piątce: Inteligencja i Wrażliwość, wysoki i niski wynik w pracy i relacjach, fakty i porady.",
+          "description": "Jak otwartość na doświadczenie przejawia się na co dzień? Poznaj rolę ciekawości, wyobraźni i przywiązania do sprawdzonych rozwiązań.",
           "h1": "Otwartość na doświadczenie: ciekawość, wyobraźnia i nowe pomysły",
           "lead": "Otwartość na doświadczenie to jedna z pięciu cech modelu Wielkiej Piątce. Opisuje, jak bardzo dana osoba jest skłonna do nowych pomysłów, wrażeń i nietypowych perspektyw – i jak bardzo ma potrzebę opierania się na sprawdzonych i zrozumiałych rozwiązaniach.",
           "sections": [
@@ -901,7 +945,7 @@
         {
           "slug": "conscientiousness",
           "title": "Sumienność: jak planujemy i doprowadzamy sprawy do końca",
-          "description": "Sumienność w Wielkiej Piątce: Skrupulatność i Systematyczność jako cecha, która objawia się w pracy i nauce – co mówią badania, porady dla obu biegunów.",
+          "description": "Dobry plan, a zadania wciąż niedokończone? Sprawdź, jak zamiłowanie do porządku i wytrwałość wiążą się z sumiennością.",
           "h1": "Sumienność: jak planujemy i doprowadzamy sprawy do końca",
           "lead": "Sumienność – cecha Wielkiej Piątce, która opisuje, w jakim stopniu osoba jest skrupulatna, zorganizowana i realizuje rozpoczęte zadania. Spośród pięciu cech, jest ona najbardziej związana ze sukcesem w pracy – ale niski wynik również ma swoje zalety.",
           "sections": [
@@ -1008,13 +1052,14 @@
             "what",
             "results",
             "neuroticism",
-            "openness"
+            "openness",
+            "personality-change"
           ]
         },
         {
           "slug": "extraversion",
           "title": "Ekstrawersja: czym różni się ekstrawertyk od introwertyka?",
-          "description": "Ekstrawersja w Wielkiej Piątce: Entuzjazm i Asertywność, extrovert, introvert i ambivert, dlaczego introwersja to nie nieśmiałość, porady dla obu stron.",
+          "description": "Introwertyk, ekstrawertyk czy ktoś pośrodku? Sprawdź, dlaczego towarzyskość i gotowość do zabierania głosu mogą się różnić.",
           "h1": "Ekstrawersja: czym różni się ekstrawertyk od introwertyka?",
           "lead": "Ekstrawersja – cecha Wielkiej Piątce, która opisuje, ile energii człowiek czerpie z ludzi, interakcji i aktywności. Słowa „ekstrawert” i „introwert” zna każdy, ale w psychologii to nie dwa odrębne grupy, a dwie strony jednej skali.",
           "sections": [
@@ -1122,13 +1167,14 @@
             "what",
             "results",
             "neuroticism",
-            "agreeableness"
+            "agreeableness",
+            "mbti"
           ]
         },
         {
           "slug": "agreeableness",
           "title": "Ugodowość jako cecha osobowości",
-          "description": "Co to jest ugodowość (empatia) w Wielkiej Piątce: Współczucie i Uprzejmość, zalety i wady wysokich i niskich wyników, porady.",
+          "description": "Czy można okazać zrozumienie i wyrazić sprzeciw? Zobacz, co oznacza wysoka i niska ugodowość w codziennych rozmowach.",
           "h1": "Ugodowość jako cecha osobowości",
           "lead": "Ugodowość to cecha Wielkiej Piątki, która opisuje, jak człowiek zachowuje się wobec innych: jak chętnie współczuje, ustępuje i dąży do porozumienia. Przyjrzymy się, co kryje się za wysokim i niskim wynikiem, oraz dlaczego żaden z nich nie jest lepszy od drugiego.",
           "sections": [
@@ -1246,7 +1292,7 @@
         {
           "slug": "neuroticism",
           "title": "Neurotyczność a stabilność emocjonalna",
-          "description": "Co to jest neurotyczność w Wielkiej Piątce: Wybuchowość i Lękliwość, dlaczego wysoki wynik nie oznacza choroby, mocne strony obu stron i porady na każdy dzień.",
+          "description": "Neurotyczność a stabilność emocjonalna. Co wynik mówi o skłonności do obaw, irytacji i reakcjach na stres? Poznaj ograniczenia testu.",
           "h1": "Neurotyczność a stabilność emocjonalna",
           "lead": "Neurotyczność to cecha Wielkiej Piątki, która opisuje, jak bardzo dana osoba reaguje na stres i trudności. Wysoki wynik oznacza wrażliwość, a nie chorobę, a każda strona skali ma swoje mocne strony.",
           "sections": [
@@ -1358,13 +1404,14 @@
             "results",
             "conscientiousness",
             "agreeableness",
-            "disc"
+            "disc",
+            "personality-change"
           ]
         },
         {
           "slug": "work",
           "title": "Wielka Piątka w pracy: co cechy osobowości mówią o karierze?",
-          "description": "Jak pięć cech osobowości wpływa na pracę: sumienność i wyniki, ekstrawersja i zarządzanie, neurotyczność i stres. Co mówią badania i jak znaleźć pracę, która pasuje do nas.",
+          "description": "Jakie środowisko pracy ci odpowiada? Porównaj swój profil Wielkiej Piątki z przykładami planowania, negocjacji i pracy w zespole.",
           "h1": "Wielka Piątka w pracy: co cechy osobowości mówią o karierze?",
           "lead": "Na temat związku cech osobowości z pracą napisano setki badań. Główny wniosek jest mniej spektakularny niż sugerują popularne testy: cechy nie decydują o wyborze zawodu, ale wskazują, w jakich warunkach będziemy mogli pracować efektywniej i gdzie będziemy musieli się bardziej wysilać.",
           "sections": [
@@ -1472,7 +1519,7 @@
         {
           "slug": "relationships",
           "title": "Wielka Piątka w związku: czy partnerzy muszą być do siebie podobni?",
-          "description": "Jak cechy osobowości wpływają na relacje: neurotyczność, ugodowość i sumienność partnerów, czy faktycznie \"odwrotności się przyciągają\" i jak porównać wyniki testu razem.",
+          "description": "Czy partnerzy muszą być podobni? Wykorzystaj pięć cech do rozmowy o przyzwyczajeniach, oczekiwaniach i reakcjach na stres.",
           "h1": "Wielka Piątka w związku: czy partnerzy muszą być do siebie podobni?",
           "lead": "Ludzie często szukają \"kompatybilnego\" partnera – podobnego do siebie lub, odwrotnie, takiego, który uzupełnia. Badania Wielkiej Piątki odpowiadają na to pytanie w zaskakujący sposób: dla szczęścia w związku ważniejsze są cechy każdego z partnerów, niż to, jak bardzo są podobni.",
           "sections": [
@@ -1563,7 +1610,7 @@
         {
           "slug": "disc",
           "title": "DISC a Wielka Piątka: czym różnią się te modele?",
-          "description": "Jak się różni DISC od Wielkiej Piątki: skąd pochodzą obie modele, co mierzą, jak dobrze są poznane i kiedy każda jest bardziej przydatna. Bez skrajności, spokojne porównanie.",
+          "description": "DISC czy Wielka Piątka? Porównaj pytania i wyniki obu testów na przykładzie zespołu, któremu nagle skrócono termin realizacji zadania.",
           "h1": "DISC a Wielka Piątka: czym różnią się te modele?",
           "lead": "Obie modele opisują ludzi, ale odpowiadają na różne pytania: DISC dotyczy stylu zachowania w pracy i komunikacji, Wielka Piątka dotyczy ogólnego charakteru. Rozważamy, w czym się różnią i kiedy która jest bardziej przydatna.",
           "sections": [
@@ -1573,6 +1620,12 @@
                 "DISC dzieli zachowanie na cztery style – dominację, wpływ, konsekwencję i sumienność – i pokazuje, który z nich jest dla Ciebie dominujący. Odpowiada na praktyczne pytanie: jak zwykle działasz, podejmujesz decyzje i komunikujesz się z ludźmi, szczególnie w pracy.",
                 "Wielka Piątka opisuje charakter pięcioma szerokimi cechami i pokazuje Twoje miejsce na każdej skali w porównaniu z innymi ludźmi. Jest to podstawowy model psychologii naukową osobowości, na którym oparto ogromną liczbę badań.",
                 "Modele nie konkurują. Pierwszy jest wygodny do rozmowy w zespole, drugi daje bardziej kompleksowy i dobrze poznany obraz."
+              ]
+            },
+            {
+              "h": "Termin przesunięto na jutro",
+              "p": [
+                "Od razu rozdzielasz zadania, a wieczorem wciąż się martwisz. DISC pomaga omówić, jak przejmujesz inicjatywę i słuchasz zespołu. Wielka Piątka mierzy osobno asertywność i skłonność do zamartwiania się. Jedno spotkanie nie wystarczy do oceny tych cech."
               ]
             },
             {
@@ -1664,13 +1717,14 @@
           ],
           "related": [
             "what",
-            "results"
+            "results",
+            "mbti"
           ]
         },
         {
           "slug": "faq",
           "title": "Najczęstsze pytania o Wielką Piątkę",
-          "description": "Odpowiedzi na najczęściej zadawane pytania o Wielką Piątkę: czym jest OCEAN, dlaczego pięć cech, czy istnieją typy osobowości, czy cechy są dziedziczone, czy zmieniają się z wiekiem i jak dokładny jest test.",
+          "description": "Odpowiedzi na 16 pytań o Wielką Piątkę. Skąd pochodzi pięć czynników, jak dokładny jest test i czy osobowość zmienia się z wiekiem?",
           "h1": "Najczęstsze pytania o Wielką Piątkę",
           "lead": "Krótkie odpowiedzi na pytania, które najczęściej zadawane są o modelu Wielkiej Piątki i o naszym teście. Szczegółowe informacje o każdej temacie – w artykułach w tej sekcji.",
           "sections": [],
@@ -1754,7 +1808,117 @@
           "related": [
             "what",
             "results",
-            "disc"
+            "disc",
+            "personality-change"
+          ]
+        },
+        {
+          "slug": "mbti",
+          "title": "Big Five czy MBTI? Jak wybrać test osobowości",
+          "description": "Porównaj 16 typów MBTI z pięcioma skalami Big Five na przykładzie spotkania w pracy. Sprawdź, dlaczego czterech liter nie da się przeliczyć na punkty.",
+          "h1": "Czym Wielka Piątka różni się od MBTI?",
+          "lead": "MBTI ułatwia rozmowę o preferencjach za pomocą typów. Wybierz Wielką Piątkę, jeśli chcesz sprawdzić nasilenie cechy i zrozumieć, co kryje się za przeciętnym wynikiem.",
+          "sections": [
+            {
+              "h": "Jak wygląda wynik",
+              "p": [
+                "MBTI opisuje preferencję w każdej z czterech par. Litera I oznacza na przykład introwersję. Cztery litery tworzą jeden z 16 typów. W Wielkiej Piątce dostajesz pięć wyników. Na każdej skali możesz znaleźć się blisko środka.",
+                "Pozostałe pary dotyczą odbioru informacji (S/N), podejmowania decyzji (T/F) i podejścia do świata zewnętrznego (J/P)."
+              ]
+            },
+            {
+              "h": "Kto pierwszy zabiera głos?",
+              "p": [
+                "Ola prosi wcześniej o plan spotkania i lubi przemyśleć sprawy w samotności. Na zebraniu jako pierwsza kwestionuje propozycję. Rozpoznaje siebie w opisie introwersji. Skąd zatem pewność siebie w dyskusji?"
+              ]
+            },
+            {
+              "h": "Dwa aspekty jednej cechy",
+              "p": [
+                "W tym teście ekstrawersja ma dwa aspekty. Ola może zdecydowanie bronić pomysłu i rzadko szukać towarzystwa. Duża asertywność i umiarkowany entuzjazm mogą umknąć w wyniku ogólnym. Warto przyjrzeć się obu wartościom."
+              ]
+            },
+            {
+              "h": "Dlaczego brakuje przelicznika",
+              "p": [
+                "McCrae i Costa zaobserwowali związki niektórych preferencji z cechami Wielkiej Piątki. Zależność w grupie nie pozwala obliczyć wyniku konkretnej osoby. Neurotyczność nie ma bezpośredniego odpowiednika w czterech parach. Przypomnij sobie niedawną rozmowę. Jaki szczegół wyjaśnia każdy wynik?"
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Czy z pięciu wyników odczytam swój typ?",
+              "a": "Nie. Przy takich samych wynikach cech możliwe są różne układy aspektów."
+            },
+            {
+              "q": "Czy zrobię tu test MBTI?",
+              "a": "Na tej stronie znajdziesz DISC i Wielką Piątkę. W źródłach jest odsyłacz do oficjalnego przewodnika po wynikach MBTI."
+            }
+          ],
+          "sources": [
+            "McCrae R. R., Costa P. T. Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40.",
+            "Myers & Briggs Foundation. Understand and Apply the Value of Your MBTI Type.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "disc",
+            "extraversion",
+            "aspects",
+            "results"
+          ]
+        },
+        {
+          "slug": "personality-change",
+          "title": "Czy można zmienić osobowość w dorosłym życiu?",
+          "description": "Wypróbuj zmianę jednego nawyku i sprawdź, jak porównać dwa wyniki testu Wielkiej Piątki z uwzględnieniem chwilowego nastroju.",
+          "h1": "Jak rozpoznać zmianę charakteru?",
+          "lead": "Tak, cechy mogą się zmieniać także w dorosłym życiu. Zacznij od jednej czynności i sprawdź, czy powtarza się w różnych sytuacjach.",
+          "sections": [
+            {
+              "h": "Jeden wieczór czy stały zwyczaj?",
+              "p": [
+                "Po hałaśliwym dniu odmawiasz wspólnej kolacji. Niewiele to mówi o introwersji. Przypomnij sobie spokojniejsze tygodnie. Jak często przychodziło ci do głowy, żeby zaprosić znajomych?"
+              ]
+            },
+            {
+              "h": "Co pokazują badania",
+              "p": [
+                "Badania podłużne wykazały wzrost średniej sumienności w niektórych okresach dorosłości. W badaniu Stiegera i współpracowników uczestnicy przez trzy miesiące pracowali nad wybraną cechą z pomocą aplikacji. Średnio zgłaszali zmiany w pożądanym kierunku, choć ich wielkość była różna."
+              ]
+            },
+            {
+              "h": "Wypróbuj jeden nawyk",
+              "p": [
+                "Często zostawiasz zadania w połowie? Przez tydzień zapisuj, ile spraw zaczynasz i kończysz. Potem przeznacz ostatnie dziesięć minut dnia na zamknięcie jednej zaległej sprawy. Oddzielnie zapisuj wyniki z pracowitych dni i weekendów."
+              ]
+            },
+            {
+              "h": "Kiedy powtórzyć test",
+              "p": [
+                "Daj sobie czas na przyzwyczajenie się do nowej rutyny. Wypełnij ten sam kwestionariusz w podobnych warunkach, myśląc o swoim typowym zachowaniu. Drobna różnica może wynikać z nastroju. Przejrzyj notatki i zapytaj bliską osobę, co zauważyła."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Czy warto dążyć do najwyższego wyniku?",
+              "a": "Nie. Wybierz użyteczny cel, na przykład dotrzymywanie terminów przy zachowaniu wolnych wieczorów."
+            },
+            {
+              "q": "A jeśli wynik się nie zmieni?",
+              "a": "Być może zmienił się jeden nawyk w konkretnej sytuacji. Opłacanie wszystkich rachunków na czas to już wymierny postęp."
+            }
+          ],
+          "sources": [
+            "Roberts B. W., Walton K. E., Viechtbauer W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25.",
+            "Stieger M. et al. (2021). Changing personality traits with the help of a digital personality change intervention. PNAS, 118, e2017548118.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "results",
+            "conscientiousness",
+            "neuroticism",
+            "what"
           ]
         }
       ],
@@ -1762,12 +1926,23 @@
         "title": "Artykuły o Wielkiej Piątce",
         "eyebrow": "Wielka Piątka",
         "ctaTitle": "Test Wielkiej Piątki (Big Five)",
-        "ctaText": "100 stwierdzeń · około 15 minut · 5 cech i 10 aspektów · Za darmo, bez rejestracji · Odpowiedzi zostają w twojej przeglądarce",
-        "ctaButton": "Zacznij test",
+        "ctaText": "100 stwierdzeń · około 15 minut · Za darmo, bez rejestracji",
+        "ctaButton": "Zrób test Wielkiej Piątki",
         "faqTitle": "Pytania",
         "sourcesTitle": "Źródła",
         "relatedTitle": "Przeczytaj także",
-        "traitMore": "Więcej o tej cesze: {name}"
+        "traitMore": "Więcej o tej cesze: {name}",
+        "prompts": {
+          "general": "Zobacz, jak łączą się twoje cechy",
+          "trait": "Sprawdź swój wynik na skali „{name}” i czterech pozostałych",
+          "work": "Porównaj swój profil z typowym dniem pracy",
+          "relationships": "O jakich nawykach chcecie porozmawiać we dwoje?",
+          "results": "Odkryj mocne strony w swoim profilu",
+          "disc": "Co pięć cech wnosi do twojego profilu DISC?",
+          "mbti": "Poznaj siebie na pięciu skalach",
+          "personality-change": "Zapisz pierwszy wynik do późniejszego porównania"
+        },
+        "reportNote": "Podsumowanie jest bezpłatne. Szczegółowy raport można dokupić osobno."
       },
       "report": {
         "name": "Rozszerzony raport Big Five",
@@ -1838,10 +2013,10 @@
         }
       },
       "title": "Test osobowości Big Five (Wielka Piątka) za darmo – 100 pytań",
-      "description": "Darmowy test Wielkiej Piątki (Big Five, BFAS): 100 stwierdzeń, około 15 minut, bez rejestracji. Pięć cech i dziesięć aspektów osobowości z opisem wyniku.",
+      "description": "Zrób bezpłatny test osobowości Big Five (OCEAN). Oceń 100 stwierdzeń w około 15 minut i poznaj wyniki dla pięciu cech i dziesięciu aspektów bez rejestracji.",
       "eyebrow": "Test osobowości",
       "h1": "Test Wielkiej Piątki (Big Five)",
-      "lead": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność. 100 stwierdzeń, około 15 minut, bez rejestracji – wynik od razu na ekranie.",
+      "lead": "Jak reagujesz na stres, nawiązujesz znajomości i realizujesz plany? Zaraz po teście zobaczysz swój profil obejmujący pięć cech i dziesięć aspektów.",
       "facts": [
         "100 stwierdzeń · około 15 minut",
         "5 cech i 10 aspektów",
@@ -2117,7 +2292,7 @@
           "h": "Jak działa ten test",
           "p": [
             "Test opiera się na kwestionariuszu BFAS (Big Five Aspect Scales), który opisali Colin DeYoung, Lena Quilty i Jordan Peterson w 2007 roku. Każda cecha dzieli się w nim na dwa aspekty – razem jest ich dziesięć, więc wynik jest dokładniejszy niż przy samych pięciu cechach.",
-            "100 stwierdzeń kwestionariusza pochodzi z otwartego banku IPIP (International Personality Item Pool), a tłumaczenie na język polski jest nasze. Wynik w każdym aspekcie to średnia twoich odpowiedzi na skali od 1 do 5; następnie porównujemy go z opublikowanymi danymi z badania, w którym wzięło udział około 2600 osób."
+            "Przetłumaczyliśmy 100 stwierdzeń BFAS opublikowanych w serwisie IPIP. Po odwróceniu punktacji wybranych pozycji obliczamy średnią dla każdego aspektu. Wyniki badania około 2600 osób są orientacyjnym punktem odniesienia. Nie stosujemy tu osobnych norm dla polskiej populacji."
           ]
         },
         {

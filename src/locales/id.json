@@ -453,8 +453,8 @@
       "title": "Semua tes: DISC dan Big Five, gratis tanpa pendaftaran",
       "description": "Tes kepribadian gratis: DISC menunjukkan gaya perilaku Anda dalam sekitar 10 menit, Big Five mengukur lima sifat utama kepribadian dalam sekitar 15 menit. Tanpa pendaftaran, hasilnya langsung muncul.",
       "eyebrow": "Tes",
-      "h1": "Semua tes",
-      "lead": "Di sini ada semua tes yang bisa Anda kerjakan di situs ini. Semuanya gratis, dikerjakan secara online tanpa pendaftaran, dan hasilnya langsung muncul di layar setelah pertanyaan terakhir.",
+      "h1": "Pilih tes kepribadian DISC atau Big Five?",
+      "lead": "Untuk mengenali gaya komunikasi Anda, mulailah dengan DISC. Untuk memahami kepribadian Anda dalam berbagai situasi, pilih Big Five.",
       "items": [
         { "test": "disc", "name": "Tes DISC", "text": "Cara Anda bertindak, berkomunikasi, dan mengambil keputusan. Anda akan melihat gaya utama Anda dari empat gaya (D, I, S, C), profil mana dari 16 profil yang paling cocok, serta kekuatan dan area pengembangan Anda.", "facts": ["96 pernyataan · sekitar 10 menit", "4 gaya dan 16 profil", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes DISC", "more": "Apa itu DISC" },
         { "test": "bigfive", "name": "Tes kepribadian Big Five", "text": "Lima sifat utama kepribadian yang diteliti psikologi modern: keterbukaan terhadap pengalaman, kehati-hatian, ekstraversi, keramahan, dan neurotisisme.", "facts": ["100 pernyataan · sekitar 15 menit", "5 sifat dan 10 aspek", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes Big Five", "more": "Apa itu Big Five" }
@@ -463,7 +463,7 @@
       "choose": [
         "DISC membahas perilaku: cara Anda bersikap di tempat kerja, dalam tim, dan saat berkomunikasi. Tes ini berguna sebelum wawancara kerja, saat tim baru saling mengenal, atau ketika Anda ingin bekerja sama lebih baik dengan rekan kerja.",
         "Big Five membahas kepribadian secara keseluruhan: sifat-sifat yang terlihat jauh di luar urusan pekerjaan dan tidak banyak berubah seiring waktu.",
-        "Kedua tes ini tidak saling mengulang, jadi ada baiknya mengerjakan keduanya: DISC untuk melihat cara Anda bekerja dengan orang lain, Big Five untuk gambaran kepribadian yang lebih luas."
+        "Anda bisa senang berkumpul tetapi lebih suka menyimak saat rapat. DISC membantu membahas peran Anda dalam percakapan. Big Five memberi skor tersendiri untuk antusiasme dan ketegasan."
       ],
       "formatsTitle": "Tes DISC dalam format lain",
       "formats": {
@@ -474,18 +474,54 @@
       "foot": { "title": "Tes", "disc": "Tes DISC", "bigfive": "Big Five" }
     },
     "bigfive": {
+      "paperPage": {
+        "title": "Tes Big Five siap cetak (PDF)",
+        "lead": "Unduh gratis lembar tes berisi 100 pernyataan, kunci penskoran, dan tabel untuk menghitung hasil di atas kertas.",
+        "sections": [
+          {
+            "h": "Cara mengisi lembar tes",
+            "p": [
+              "Cetak pada kertas A4. Lingkari satu angka dari 1 hingga 5 di setiap baris. Periksa kembali agar tidak ada yang kosong."
+            ]
+          },
+          {
+            "h": "Cara memasukkan skor dari lembar tes",
+            "p": [
+              "Untuk setiap butir bertanda bintang, kurangi angka enam dengan nilai jawaban Anda. Jumlahkan nilai tiap aspek. Masukkan kesepuluh jumlah itu untuk melihat profil tanpa mengulang tes."
+            ]
+          },
+          {
+            "h": "Di kertas atau secara daring?",
+            "p": [
+              "Anda bisa mengisi lembar cetak tanpa internet. Versi daring juga membandingkan skor dengan sampel penelitian."
+            ]
+          },
+          {
+            "h": "Bolehkah digunakan dalam lokakarya?",
+            "p": [
+              "Boleh, tanpa biaya. Biarkan alamat situs tetap terlihat. Keputusan perekrutan perlu mempertimbangkan informasi lain juga."
+            ]
+          }
+        ]
+      },
+      "home": {
+        "title": "Tes",
+        "name": "Tes kepribadian Big Five",
+        "text": "Senang bertemu orang baru tetapi jarang membuka percakapan? Lihat bagaimana lima sifat Anda berpadu dalam keseharian. 100 pernyataan · sekitar 15 menit · Gratis, tanpa pendaftaran",
+        "button": "Kerjakan tes Big Five"
+      },
       "articles": [
         {
           "slug": "what",
           "title": "Apa saja lima sifat utama dalam model Big Five?",
-          "description": "Apa itu Lima Faktor, atau model kepribadian lima faktor: dari mana lima sifat itu berasal, apa arti OCEAN, apa saja aspek dari sifat-sifat tersebut, dan apa yang dapat mereka prediksi.",
+          "description": "Apa arti OCEAN? Kenali lima sifat utama dalam Big Five lewat contoh sehari-hari dan pahami batas penafsiran hasil tes.",
           "h1": "Apa saja lima sifat utama dalam model Big Five?",
           "lead": "Lima Faktor, atau model OCEAN, menggambarkan kepribadian melalui lima sifat yang luas. Mari kita pahami dari mana model ini berasal, apa yang diukur, mengapa para psikolog mempercayainya, dan apa batasannya.",
           "sections": [
             {
               "h": "Ikhtisar singkat tentang model",
               "p": [
-                "Lima Faktor (Lima Faktor, model kepribadian lima faktor) adalah cara untuk menggambarkan kepribadian melalui lima sifat yang luas: keterbukaan terhadap pengalaman, keteraturan, ekstraversi, keramahan, dan neurotisisme. Saat ini, ini adalah model utama dalam psikologi kepribadian ilmiah: model ini menjadi dasar bagi banyak penelitian tentang bagaimana kepribadian berhubungan dengan pekerjaan, kesehatan, dan hubungan.",
+                "Big Five atau model lima faktor adalah cara untuk menggambarkan kepribadian melalui lima sifat yang luas: keterbukaan terhadap pengalaman, keteraturan, ekstraversi, keramahan, dan neurotisisme. Saat ini, ini adalah model utama dalam psikologi kepribadian ilmiah: model ini menjadi dasar bagi banyak penelitian tentang bagaimana kepribadian berhubungan dengan pekerjaan, kesehatan, dan hubungan.",
                 "Perbedaan utama dari banyak tipologi populer adalah bahwa model ini berkembang, bukan dari teori tentang manusia, tetapi dari data. Para peneliti telah lama mencari deskripsi kepribadian yang saling berhubungan, dan mereka terus menemukan lima kelompok yang sama.",
                 "Berdasarkan huruf pertama dari nama-nama bahasa Inggris - Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism - model ini sering disebut OCEAN. Ini hanyalah mnemonik: urutan sifat tidak berarti apa pun, sifat-sifat tersebut dapat diurutkan dalam urutan yang berbeda, misalnya CANOE."
               ]
@@ -505,11 +541,11 @@
                 "Setiap sifat adalah skala dengan dua kutub. Berikut adalah deskripsi singkat tentang apa yang mereka gambarkan:"
               ],
               "ul": [
-                "Keterbukaan terhadap pengalaman – minat pada ide, pengalaman, seni, dan hal-hal baru. Di sisi lain, ada praktis dan kecintaan pada hal-hal yang sudah teruji.",
-                "Kehati-hatian – ketekunan, keteraturan, dan kemampuan untuk menyelesaikan pekerjaan. Di sisi lain, ada fleksibilitas dan spontanitas.",
-                "Ekstraversi – seberapa banyak energi yang seseorang dapatkan dari interaksi sosial dan aktivitas. Di sisi lain, ada kecenderungan untuk menjadi pendiam dan membutuhkan waktu sendiri.",
-                "Keramahan – empati, kesopanan, dan keinginan untuk mencapai kesepakatan. Di sisi lain, ada ketegasan, kemandirian, dan kesiapan untuk berdebat.",
-                "Neurotisisme – seberapa besar seseorang bereaksi terhadap stres dan kesulitan. Di sisi lain, ada ketahanan emosional. Neurotisisme yang tinggi berarti sensitivitas, bukan penyakit."
+                "Keterbukaan terhadap pengalaman (Openness). Seberapa suka Anda mencoba hal baru? Saat libur Anda bisa belajar membuat keramik atau kembali ke jalur jalan kaki favorit.",
+                "Kehati-hatian (Conscientiousness). Bagaimana Anda menjalankan rencana? Sebelum bepergian, Anda mungkin membuat daftar dan memeriksa isi koper satu per satu.",
+                "Ekstraversi (Extraversion). Di kelompok baru, Anda membuka percakapan atau menyimak dulu? Anda bisa melakukan keduanya.",
+                "Keramahan (Agreeableness). Tetangga meminta bantuan saat pindah rumah. Anda bisa memahami kesulitannya sambil menentukan berapa lama Anda bisa membantu.",
+                "Neurotisisme (Neuroticism). Saat balasan terlambat, seberapa cepat Anda khawatir? Berapa lama sampai Anda tenang setelah pesan masuk?"
               ]
             },
             {
@@ -595,14 +631,15 @@
             "results",
             "disc",
             "openness",
-            "neuroticism"
+            "neuroticism",
+            "mbti"
           ]
         },
         {
           "slug": "aspects",
           "cards": "aspects",
           "title": "Sepuluh aspek dalam model Big Five",
-          "description": "Sepuluh aspek dari model Big Five (BFAS): Kecerdasan dan Sensitivitas Estetis, Ketekunan dan Keteraturan, Antusiasme dan Ketegasan, Kepedulian dan Kesopanan, Gejolak Emosi dan Kecemasan.",
+          "description": "Pelajari sepuluh aspek Big Five. Mengapa orang yang senang bergaul bisa jarang angkat bicara? Lihat apa yang tersembunyi di balik skor umum.",
           "h1": "Sepuluh aspek dalam model Big Five",
           "lead": "Setiap dari lima dimensi kepribadian terdiri dari dua aspek – aspek yang lebih spesifik, yang biasanya muncul bersamaan, tetapi juga bisa berbeda. Sepuluh aspek membuat deskripsi kepribadian menjadi lebih akurat: dua orang dengan tingkat ekstraversi yang sama, bisa sangat berbeda jika satu memiliki tingkat Antusiasme yang lebih tinggi, sementara yang lain memiliki tingkat Ketegasan yang lebih tinggi.",
           "cardsTitle": "Sepuluh aspek berdasarkan dimensi",
@@ -678,7 +715,7 @@
         {
           "slug": "results",
           "title": "Cara membaca hasil tes Big Five",
-          "description": "Bagaimana cara memahami hasil tes Big Five: apa arti \"lebih tinggi dari rata-rata 100 orang\", lima tingkatan, aspek-aspek kepribadian, dan seberapa akurat hasilnya.",
+          "description": "Cara membaca hasil tes Big Five. Gunakan contoh profil untuk memahami persentil serta mengenali kekuatan dan keterbatasan Anda.",
           "h1": "Cara membaca hasil tes Big Five",
           "lead": "Di layar hasil, Anda akan melihat lima aspek kepribadian, sepuluh aspek, dan angka dari 1 hingga 99. Kami akan menjelaskan apa arti angka-angka ini, bagaimana membaca perbedaan dan kombinasi, dan seberapa dapat Anda mempercayai hasilnya.",
           "sections": [
@@ -740,6 +777,12 @@
               ]
             },
             {
+              "h": "Kapan kelebihan bisa menghambat Anda?",
+              "p": [
+                "Anda pandai menyusun rencana tetapi sulit beralih tugas. Kemarin daftar tugas mengingatkan Anda untuk memesan barang. Hari ini Anda terlalu sibuk memeriksanya sehingga melewatkan telepon penting. Kapan kebiasaan itu membantu? Apa yang bisa Anda lakukan dengan cara lain?"
+              ]
+            },
+            {
               "h": "Seberapa akurat hasilnya?",
               "p": [
                 "Seratus pernyataan dalam tes ini berasal dari International Personality Item Pool (IPIP), kumpulan butir kuesioner yang tersedia di ranah publik. Kuesioner BFAS sudah banyak diteliti, tetapi versi bahasa Indonesia ini adalah terjemahan kami dan belum diuji secara ilmiah tersendiri. Perbandingan dengan orang lain juga memakai data dari penelitian berbahasa Inggris dengan sekitar 2.600 peserta. Karena itu, anggaplah hasilnya sebagai gambaran perkiraan.",
@@ -782,13 +825,14 @@
             "what",
             "neuroticism",
             "extraversion",
-            "conscientiousness"
+            "conscientiousness",
+            "personality-change"
           ]
         },
         {
           "slug": "openness",
           "title": "Keterbukaan terhadap pengalaman: rasa ingin tahu, imajinasi, dan gagasan baru",
-          "description": "Apa itu Keterbukaan terhadap pengalaman dalam Big Five: Kecerdasan dan Sensitivitas Estetis, skor tinggi dan rendah dalam pekerjaan dan hubungan, fakta dan tips.",
+          "description": "Bagaimana keterbukaan terhadap pengalaman terlihat dalam keseharian? Pelajari peran rasa ingin tahu, imajinasi, dan kebiasaan yang sudah akrab.",
           "h1": "Keterbukaan terhadap pengalaman: rasa ingin tahu, imajinasi, dan gagasan baru",
           "lead": "Keterbukaan terhadap pengalaman adalah salah satu dari lima sifat dalam model Big Five. Ini menggambarkan seberapa besar seseorang tertarik pada ide-ide baru, pengalaman, dan perspektif yang tidak biasa – dan seberapa besar mereka memiliki kepercayaan pada yang sudah terbukti dan dipahami.",
           "sections": [
@@ -901,7 +945,7 @@
         {
           "slug": "conscientiousness",
           "title": "Kehati-hatian: cara kita membuat rencana dan menuntaskan pekerjaan",
-          "description": "Kehati-hatian dalam Big Five: Ketekunan dan Keteraturan sebagai sifat, bagaimana sifat ini muncul dalam pekerjaan dan belajar, menurut penelitian, serta saran untuk kedua ekstrem.",
+          "description": "Rencana rapi tetapi tugas sulit selesai? Pahami peran keteraturan dan ketekunan dalam sifat kehati-hatian pada Big Five.",
           "h1": "Kehati-hatian: cara kita membuat rencana dan menuntaskan pekerjaan",
           "lead": "Kehati-hatian adalah sifat Big Five yang menggambarkan seberapa teratur dan terorganisir seseorang, serta kemampuan untuk menyelesaikan pekerjaan yang dimulai. Di antara lima sifat, sifat ini paling terkait dengan kesuksesan dalam pekerjaan – tetapi skor rendah juga memiliki keunggulannya.",
           "sections": [
@@ -1008,13 +1052,14 @@
             "what",
             "results",
             "neuroticism",
-            "openness"
+            "openness",
+            "personality-change"
           ]
         },
         {
           "slug": "extraversion",
           "title": "Ekstraversi: apa bedanya introver dan ekstrover?",
-          "description": "Ekstraversi dalam Big Five: Antusiasme dan Ketegasan, ekstravert, introvert, dan ambivert, mengapa introversi bukanlah rasa malu, tips untuk kedua sisi.",
+          "description": "Introver, ekstrover, atau di tengah? Kenali perbedaan antara menikmati kebersamaan dan berani menyampaikan pendapat di kelompok.",
           "h1": "Ekstraversi: apa bedanya introver dan ekstrover?",
           "lead": "Ekstraversi adalah sifat Big Five yang menggambarkan seberapa banyak seseorang mendapatkan energi dari orang lain, interaksi, dan aktivitas. Kata-kata \"ekstravert\" dan \"introvert\" mungkin sudah dikenal, tetapi dalam psikologi, ini bukanlah dua kelompok, melainkan dua sisi dari satu skala.",
           "sections": [
@@ -1122,13 +1167,14 @@
             "what",
             "results",
             "neuroticism",
-            "agreeableness"
+            "agreeableness",
+            "mbti"
           ]
         },
         {
           "slug": "agreeableness",
           "title": "Keramahan sebagai sifat kepribadian",
-          "description": "Apa itu keramahan (kemampuan untuk bekerja sama) dalam Big Five: Empati dan Kesopanan, kekuatan dan risiko skor tinggi dan rendah, tips.",
+          "description": "Bisakah Anda berempati sambil berbeda pendapat? Kenali arti skor keramahan tinggi dan rendah dalam interaksi sehari-hari.",
           "h1": "Keramahan sebagai sifat kepribadian",
           "lead": "Keramahan adalah sifat Big Five yang menggambarkan bagaimana seseorang berinteraksi dengan orang lain: seberapa mudah mereka berempati, bersikap fleksibel, dan mencari persetujuan. Mari kita bahas apa yang mendasari skor tinggi dan rendah, dan mengapa keduanya tidak lebih baik atau lebih buruk.",
           "sections": [
@@ -1246,7 +1292,7 @@
         {
           "slug": "neuroticism",
           "title": "Neurotisisme dan kestabilan emosi",
-          "description": "Apa itu neurotisme dalam Big Five: Kemarahan dan Kecemasan, mengapa skor tinggi bukanlah penyakit, kekuatan dari kedua kutub, dan tips untuk setiap hari.",
+          "description": "Neurotisisme dan kestabilan emosi. Pahami kaitan skor dengan rasa khawatir, mudah marah, dan respons terhadap stres serta batas tes ini.",
           "h1": "Neurotisisme dan kestabilan emosi",
           "lead": "Neurotisme adalah sifat Big Five yang menggambarkan seberapa besar seseorang bereaksi terhadap stres dan kesulitan. Skor tinggi menunjukkan sensitivitas, bukan penyakit, dan setiap kutub dari skala memiliki kekuatan masing-masing.",
           "sections": [
@@ -1358,13 +1404,14 @@
             "results",
             "conscientiousness",
             "agreeableness",
-            "disc"
+            "disc",
+            "personality-change"
           ]
         },
         {
           "slug": "work",
           "title": "Big Five di tempat kerja: kaitan kepribadian dengan karier",
-          "description": "Bagaimana lima sifat kepribadian berhubungan dengan pekerjaan: kejujuran dan hasil, ekstroversi dan kepemimpinan, dan neurotisme dan stres. Apa yang dikatakan penelitian dan bagaimana memilih pekerjaan yang sesuai dengan diri Anda.",
+          "description": "Lingkungan kerja seperti apa yang cocok untuk Anda? Bandingkan profil Big Five dengan tugas perencanaan, negosiasi, dan kerja tim.",
           "h1": "Big Five di tempat kerja: kaitan kepribadian dengan karier",
           "lead": "Ada ratusan penelitian tentang hubungan antara sifat kepribadian dan pekerjaan. Kesimpulan utamanya lebih sederhana daripada yang dijanjikan oleh tes populer: sifat-sifat tidak memilih profesi untuk Anda, tetapi menunjukkan di mana Anda akan lebih mudah bekerja dan di mana Anda harus berusaha lebih keras.",
           "sections": [
@@ -1472,7 +1519,7 @@
         {
           "slug": "relationships",
           "title": "Big Five dalam hubungan: apakah pasangan harus punya sifat yang mirip?",
-          "description": "Bagaimana karakteristik kepribadian memengaruhi hubungan: neurotisisme, keramahan, dan kehati-hatian pada pasangan, apakah \"kesamaan\" itu benar-benar penting, dan bagaimana membandingkan hasil tes untuk pasangan.",
+          "description": "Perlukah pasangan punya kepribadian serupa? Gunakan Big Five untuk membicarakan kebiasaan, harapan, dan cara menghadapi tekanan.",
           "h1": "Big Five dalam hubungan: apakah pasangan harus punya sifat yang mirip?",
           "lead": "Orang sering mencari \"pasangan yang cocok\" – yang mirip atau, sebaliknya, melengkapi. Penelitian Big Five memberikan jawaban yang tak terduga: kebahagiaan dalam hubungan lebih bergantung pada karakteristik masing-masing pasangan, daripada seberapa mirip mereka.",
           "sections": [
@@ -1563,7 +1610,7 @@
         {
           "slug": "disc",
           "title": "Apa perbedaan DISC dan Big Five?",
-          "description": "Apa perbedaan antara DISC dan Big Five: dari mana kedua model ini berasal, apa yang mereka ukur, seberapa banyak mereka dipelajari, dan kapan masing-masing lebih bermanfaat. Perbandingan yang seimbang tanpa ekstrem.",
+          "description": "DISC atau Big Five? Bandingkan pertanyaan dan hasil kedua tes lewat contoh perubahan tenggat kerja dalam tim.",
           "h1": "Apa perbedaan DISC dan Big Five?",
           "lead": "Kedua model menggambarkan orang, tetapi menjawab pertanyaan yang berbeda: DISC tentang gaya perilaku di tempat kerja dan dalam komunikasi, Big Five tentang kepribadian secara keseluruhan. Mari kita pahami perbedaannya dan kapan masing-masing lebih bermanfaat.",
           "sections": [
@@ -1573,6 +1620,12 @@
                 "DISC membagi perilaku menjadi empat gaya – dominasi, pengaruh, konsistensi, dan kehati-hatian – dan menunjukkan gaya mana yang paling dominan pada Anda. Ini menjawab pertanyaan praktis: bagaimana Anda biasanya bertindak, membuat keputusan, dan berinteraksi dengan orang lain, terutama di tempat kerja.",
                 "Big Five menggambarkan kepribadian melalui lima ciri utama dan menunjukkan posisi Anda pada setiap skala dibandingkan dengan orang lain. Ini adalah model utama dalam psikologi ilmiah tentang kepribadian, dan telah menjadi dasar untuk sejumlah besar penelitian.",
                 "Kedua model tidak bersaing. Yang pertama cocok untuk diskusi dalam tim, sedangkan yang kedua memberikan gambaran yang lebih luas dan lebih teruji."
+              ]
+            },
+            {
+              "h": "Tenggat dimajukan menjadi besok",
+              "p": [
+                "Anda langsung membagi tugas, lalu khawatir sepanjang malam. Dengan DISC, Anda bisa membahas cara Anda mengambil inisiatif dan mendengarkan rekan. Big Five mengukur ketegasan dan kecenderungan untuk khawatir secara terpisah. Satu rapat saja belum cukup untuk menaksir skor."
               ]
             },
             {
@@ -1664,13 +1717,14 @@
           ],
           "related": [
             "what",
-            "results"
+            "results",
+            "mbti"
           ]
         },
         {
           "slug": "faq",
           "title": "Pertanyaan umum tentang Big Five",
-          "description": "Jawaban untuk pertanyaan umum tentang Big Five: Apa itu OCEAN, mengapa ada lima sifat, apakah ada tipe kepribadian, apakah sifat-sifat itu diwariskan, apakah sifat-sifat itu berubah seiring bertambahnya usia, dan seberapa akurat tes ini.",
+          "description": "Jawaban atas 16 pertanyaan tentang Big Five. Dari mana lima faktor berasal, seberapa akurat hasil tes, dan bisakah sifat berubah?",
           "h1": "Pertanyaan umum tentang Big Five",
           "lead": "Jawaban singkat untuk pertanyaan yang paling sering diajukan tentang model Big Five dan tes kami. Informasi lebih lanjut tentang setiap topik dapat ditemukan di artikel bagian ini.",
           "sections": [],
@@ -1754,7 +1808,117 @@
           "related": [
             "what",
             "results",
-            "disc"
+            "disc",
+            "personality-change"
+          ]
+        },
+        {
+          "slug": "mbti",
+          "title": "Big Five atau MBTI, tes kepribadian mana yang cocok?",
+          "description": "Bandingkan 16 tipe MBTI dan lima skala Big Five lewat contoh rapat tim. Pahami arti empat huruf dan mengapa hasilnya tidak bisa langsung dikonversi.",
+          "h1": "Apa bedanya Big Five dan MBTI?",
+          "lead": "MBTI memudahkan Anda membicarakan preferensi lewat tipe. Pilih Big Five untuk melihat seberapa kuat suatu sifat dan memahami perbedaan di balik skor sedang.",
+          "sections": [
+            {
+              "h": "Bentuk hasil tes",
+              "p": [
+                "MBTI menunjukkan satu kecenderungan dari masing-masing empat pasang preferensi. Misalnya, huruf I menunjukkan introversi. Empat huruf membentuk satu dari 16 tipe. Big Five memberi lima skor. Pada setiap skala, posisi Anda bisa mendekati tengah.",
+                "Tiga pasangan lainnya berkaitan dengan cara menerima informasi (S/N), mengambil keputusan (T/F), dan menghadapi dunia luar (J/P)."
+              ]
+            },
+            {
+              "h": "Siapa yang pertama angkat bicara?",
+              "p": [
+                "Dina meminta agenda rapat lebih awal dan suka memikirkannya sendiri. Saat rapat, justru Dina yang pertama mempertanyakan usulan tim. Ia merasa cocok dengan gambaran orang introver. Lalu mengapa ia begitu percaya diri saat berbicara?"
+              ]
+            },
+            {
+              "h": "Dua aspek di balik satu skor",
+              "p": [
+                "Tes ini membagi ekstraversi menjadi dua aspek. Dina mungkin tegas mempertahankan ide tetapi jarang mencari teman mengobrol. Ketegasan tinggi dan antusiasme sedang bisa tersamarkan dalam skor keseluruhan. Periksa keduanya secara terpisah."
+              ]
+            },
+            {
+              "h": "Mengapa tidak ada rumus konversi",
+              "p": [
+                "McCrae dan Costa menemukan hubungan antara beberapa preferensi dan sifat Big Five. Pola kelompok tidak menentukan skor seseorang. Neurotisisme pun tidak punya padanan langsung di antara keempat pasangan itu. Ingat percakapan terakhir Anda. Bagian mana yang dijelaskan oleh tiap hasil?"
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Bisakah saya menebak tipe dari lima skor?",
+              "a": "Tidak. Orang dengan skor sifat yang sama bisa memiliki kombinasi aspek yang berbeda."
+            },
+            {
+              "q": "Apakah tes MBTI tersedia di sini?",
+              "a": "Situs ini menyediakan DISC dan Big Five. Tautan ke panduan resmi hasil MBTI ada di bagian sumber."
+            }
+          ],
+          "sources": [
+            "McCrae R. R., Costa P. T. Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40.",
+            "Myers & Briggs Foundation. Understand and Apply the Value of Your MBTI Type.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "disc",
+            "extraversion",
+            "aspects",
+            "results"
+          ]
+        },
+        {
+          "slug": "personality-change",
+          "title": "Bisakah kepribadian berubah setelah dewasa?",
+          "description": "Coba ubah satu kebiasaan sehari-hari dan pelajari cara membandingkan dua hasil Big Five dengan mempertimbangkan suasana hati.",
+          "h1": "Bagaimana mengenali perubahan kepribadian?",
+          "lead": "Ya, sifat bisa berubah saat dewasa. Mulailah dengan satu tindakan yang bisa diamati dan lihat apakah tindakan itu berulang dalam situasi berbeda.",
+          "sections": [
+            {
+              "h": "Satu malam atau pola yang berulang?",
+              "p": [
+                "Setelah seharian berada di tempat ramai, Anda menolak ajakan makan malam. Itu belum cukup untuk menilai introversi. Ingat beberapa minggu yang lebih tenang. Seberapa sering Anda ingin mengajak teman berkumpul?"
+              ]
+            },
+            {
+              "h": "Temuan penelitian",
+              "p": [
+                "Penelitian jangka panjang menemukan bahwa rata-rata kehati-hatian meningkat pada tahap tertentu dalam kehidupan orang dewasa. Dalam penelitian Stieger dan rekan-rekannya, peserta berlatih selama tiga bulan dengan aplikasi untuk mengubah satu sifat pilihan mereka. Rata-rata peserta melaporkan perubahan ke arah yang diinginkan. Besarnya berbeda-beda."
+              ]
+            },
+            {
+              "h": "Coba satu kebiasaan",
+              "p": [
+                "Sering meninggalkan pekerjaan setengah jadi? Selama seminggu catat jumlah tugas yang Anda mulai dan selesaikan. Lalu sisihkan sepuluh menit di pengujung hari untuk menuntaskan satu urusan. Pisahkan catatan hari sibuk dan akhir pekan."
+              ]
+            },
+            {
+              "h": "Kapan mengulang tes?",
+              "p": [
+                "Beri waktu agar rutinitas terbentuk. Gunakan kuesioner yang sama dalam kondisi serupa dan pikirkan perilaku sehari-hari. Suasana hati bisa memengaruhi selisih kecil. Baca kembali catatan dan tanyakan kepada orang terdekat apa yang mereka amati."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Perlukah mengejar skor tertinggi?",
+              "a": "Tidak. Pilih tujuan yang berguna, seperti menyelesaikan pekerjaan tepat waktu sambil tetap punya waktu luang malam hari."
+            },
+            {
+              "q": "Bagaimana jika skor tetap sama?",
+              "a": "Mungkin hanya satu kebiasaan dalam situasi tertentu yang berubah. Membayar semua tagihan tepat waktu sudah merupakan kemajuan yang bisa diukur."
+            }
+          ],
+          "sources": [
+            "Roberts B. W., Walton K. E., Viechtbauer W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25.",
+            "Stieger M. et al. (2021). Changing personality traits with the help of a digital personality change intervention. PNAS, 118, e2017548118.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "results",
+            "conscientiousness",
+            "neuroticism",
+            "what"
           ]
         }
       ],
@@ -1762,12 +1926,23 @@
         "title": "Artikel tentang Big Five",
         "eyebrow": "Big Five",
         "ctaTitle": "Tes kepribadian Big Five",
-        "ctaText": "100 pernyataan · sekitar 15 menit · 5 sifat dan 10 aspek · Gratis, tanpa pendaftaran · Jawaban tetap di browser Anda",
-        "ctaButton": "Mulai tes",
+        "ctaText": "100 pernyataan · sekitar 15 menit · Gratis, tanpa pendaftaran",
+        "ctaButton": "Kerjakan tes Big Five",
         "faqTitle": "Tanya jawab",
         "sourcesTitle": "Sumber",
         "relatedTitle": "Baca juga",
-        "traitMore": "Pelajari sifat ini lebih lanjut: {name}"
+        "traitMore": "Pelajari sifat ini lebih lanjut: {name}",
+        "prompts": {
+          "general": "Lihat perpaduan kelima sifat Anda",
+          "trait": "Lihat skor Anda untuk “{name}” dan empat sifat lainnya",
+          "work": "Bandingkan profil Anda dengan keseharian di tempat kerja",
+          "relationships": "Kebiasaan apa yang ingin Anda bahas bersama pasangan?",
+          "results": "Kenali kekuatan Anda melalui profil ini",
+          "disc": "Apa yang bisa melengkapi hasil DISC Anda?",
+          "mbti": "Kenali diri Anda melalui lima skala",
+          "personality-change": "Catat hasil awal untuk dibandingkan nanti"
+        },
+        "reportNote": "Ringkasan hasil tersedia gratis. Laporan lengkap bisa dibeli secara terpisah."
       },
       "report": {
         "name": "Laporan Big Five mendalam",
@@ -1838,10 +2013,10 @@
         }
       },
       "title": "Tes Kepribadian Big Five Online Gratis — 100 Pernyataan",
-      "description": "Tes kepribadian Big Five (BFAS) gratis: 100 pernyataan, sekitar 15 menit, tanpa pendaftaran. Lima sifat dan sepuluh aspek kepribadian beserta penjelasannya.",
+      "description": "Ikuti tes kepribadian Big Five (OCEAN) gratis. Nilai 100 pernyataan dalam sekitar 15 menit dan lihat hasil lima sifat serta sepuluh aspek tanpa mendaftar.",
       "eyebrow": "Tes kepribadian",
       "h1": "Tes kepribadian Big Five",
-      "lead": "Lima sifat utama kepribadian yang diteliti psikologi modern: keterbukaan terhadap pengalaman, kehati-hatian, ekstraversi, keramahan, dan neurotisisme. 100 pernyataan, sekitar 15 menit, tanpa pendaftaran — hasilnya langsung muncul di layar.",
+      "lead": "Bagaimana Anda menghadapi tekanan, berkenalan dengan orang lain, dan menuntaskan rencana? Begitu selesai, Anda bisa melihat profil lima sifat dan sepuluh aspek kepribadian.",
       "facts": [
         "100 pernyataan · sekitar 15 menit",
         "5 sifat dan 10 aspek",
@@ -2117,7 +2292,7 @@
           "h": "Cara kerja tes ini",
           "p": [
             "Tes ini disusun berdasarkan kuesioner BFAS (Big Five Aspect Scales) yang dikembangkan oleh Colin DeYoung, Lena Quilty, dan Jordan Peterson pada 2007. Di dalamnya, setiap sifat dibagi menjadi dua aspek, sehingga totalnya ada sepuluh — hasilnya pun lebih rinci daripada hanya lima sifat.",
-            "Ke-100 pernyataan kuesioner ini diambil dari bank terbuka IPIP (International Personality Item Pool), dan terjemahannya ke dalam bahasa Indonesia adalah buatan kami. Nilai tiap aspek adalah rata-rata jawaban Anda pada skala 1 sampai 5; nilai itu lalu kami bandingkan dengan data yang telah dipublikasikan dari sebuah penelitian dengan sekitar 2.600 peserta."
+            "Kami menerjemahkan 100 butir BFAS yang dimuat di situs IPIP. Setelah membalik skor butir tertentu, kami menghitung rata-rata tiap aspek. Data dari penelitian terhadap sekitar 2.600 orang memberi gambaran umum sebagai pembanding. Tes ini tidak menggunakan norma khusus penduduk Indonesia."
           ]
         },
         {

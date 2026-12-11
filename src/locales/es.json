@@ -453,17 +453,17 @@
       "title": "Todos los tests: DISC y Big Five, gratis y sin registro",
       "description": "Tests de personalidad gratuitos: DISC muestra su estilo de comportamiento en unos 10 minutos y el Big Five mide cinco grandes rasgos en unos 15. Sin registro y con el resultado al instante.",
       "eyebrow": "Tests",
-      "h1": "Todos los tests",
-      "lead": "Aquí encontrará todos los tests que puede hacer en este sitio. Son gratuitos, se hacen en línea sin registrarse y el resultado aparece en pantalla en cuanto responde la última pregunta.",
+      "h1": "¿Qué test de personalidad elegir, DISC o Big Five?",
+      "lead": "Empieza por DISC para entender cómo te comunicas. Si buscas explorar tu personalidad en distintas situaciones, elige el Big Five.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Cómo actúa, se comunica y toma decisiones. Verá su estilo predominante entre los cuatro (D, I, S, C), cuál de los 16 perfiles es el suyo, sus puntos fuertes y sus áreas de mejora.", "facts": ["96 afirmaciones · unos 10 minutos", "4 estilos y 16 perfiles", "Gratis, sin registro"], "button": "Hacer el test DISC", "more": "Qué es DISC" },
         { "test": "bigfive", "name": "Test Big Five (los cinco grandes)", "text": "Los cinco grandes rasgos de personalidad que estudia la psicología actual: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo.", "facts": ["100 afirmaciones · unos 15 minutos", "5 rasgos y 10 aspectos", "Gratis, sin registro"], "button": "Hacer el test Big Five", "more": "Qué es el Big Five" }
       ],
       "chooseTitle": "¿Qué test elegir?",
       "choose": [
-        "DISC trata del comportamiento: cómo actúa en el trabajo, en equipo y al comunicarse. Resulta útil antes de una entrevista de trabajo, cuando un equipo nuevo empieza a conocerse o si quiere colaborar mejor con sus compañeros.",
+        "DISC describe cómo actúas en el trabajo, en equipo y al comunicarte. Resulta útil al preparar una entrevista o al conocer a tus compañeros.",
         "El Big Five habla de la personalidad en conjunto: de rasgos que se notan mucho más allá del trabajo y que cambian poco con los años.",
-        "Los dos tests no se solapan, así que vale la pena hacer ambos: DISC para ver cómo trabaja con los demás y el Big Five para tener una imagen más amplia de su personalidad."
+        "Puedes disfrutar de la compañía y hablar poco en una reunión. DISC te ayuda a describir tu papel en la conversación. El Big Five mide por separado el entusiasmo y la asertividad."
       ],
       "formatsTitle": "El test DISC en otros formatos",
       "formats": {
@@ -474,11 +474,47 @@
       "foot": { "title": "Tests", "disc": "Test DISC", "bigfive": "Big Five" }
     },
     "bigfive": {
+      "paperPage": {
+        "title": "Test Big Five en PDF para imprimir",
+        "lead": "Descarga gratis el cuestionario con las 100 afirmaciones, la clave de corrección y una tabla para calcular tus puntuaciones en papel.",
+        "sections": [
+          {
+            "h": "Cómo rellenar la hoja",
+            "p": [
+              "Imprime en A4. Marca una opción del 1 al 5 en cada fila y comprueba que no quede ninguna en blanco."
+            ]
+          },
+          {
+            "h": "Cómo introducir las puntuaciones",
+            "p": [
+              "En cada enunciado con asterisco, resta tu respuesta de seis. Suma los puntos de cada aspecto. Introduce los diez totales para ver tu perfil sin repetir el test."
+            ]
+          },
+          {
+            "h": "¿En papel o en línea?",
+            "p": [
+              "En papel puedes trabajar sin conexión. La versión en línea también compara tus puntuaciones con una muestra de investigación."
+            ]
+          },
+          {
+            "h": "¿Puedo usarlo en un taller?",
+            "p": [
+              "Puedes usar la hoja gratis. Conserva la dirección del sitio. Una prueba por sí sola no basta para decidir a quién contratar."
+            ]
+          }
+        ]
+      },
+      "home": {
+        "title": "Tests",
+        "name": "Test de personalidad Big Five (los cinco grandes)",
+        "text": "¿Te gusta conocer gente pero rara vez tomas la palabra? Descubre cómo se combinan los cinco rasgos en tu día a día. 100 afirmaciones · unos 15 minutos · Gratis, sin registro",
+        "button": "Hacer el test Big Five"
+      },
       "articles": [
         {
           "slug": "what",
           "title": "¿Qué son los Cinco Grandes de la personalidad?",
-          "description": "¿Qué son los «Cinco Grandes», o el modelo de personalidad de los cinco factores: ¿de dónde provienen las cinco características, qué significa OCEAN, cuáles son sus aspectos y qué predicen?",
+          "description": "¿Qué significa OCEAN? Descubre los cinco grandes rasgos de personalidad con ejemplos cotidianos y aprende qué se puede deducir de un perfil.",
           "h1": "¿Qué son los Cinco Grandes de la personalidad?",
           "lead": "Los «Cinco Grandes», o el modelo OCEAN, describen la personalidad a través de cinco rasgos amplios. Analizamos de dónde proviene, qué mide, por qué los psicólogos confían en él y cuáles son sus límites.",
           "sections": [
@@ -505,11 +541,11 @@
                 "Cada rasgo es una escala con dos polos. Aquí hay una breve descripción de lo que describen:"
               ],
               "ul": [
-                "Apertura a la experiencia: interés por las ideas, las impresiones, el arte y todo lo nuevo. En el otro extremo, se encuentra la practicidad y el gusto por lo probado.",
-                "Responsabilidad: organización, orden y capacidad para llevar las cosas a término. En el otro extremo, se encuentra la flexibilidad y la espontaneidad.",
-                "Extraversión: la cantidad de energía que una persona obtiene de las personas y de las actividades. En el otro extremo, se encuentra la introversión y la necesidad de tiempo a solas.",
-                "Amabilidad: empatía, tacto y deseo de acuerdo. En el otro extremo, se encuentra la franqueza, la independencia y la disposición a discutir.",
-                "Neuroticismo: en qué medida una persona reacciona al estrés y a las dificultades. En el otro extremo, se encuentra la estabilidad emocional. Un alto neuroticismo es sensibilidad, no una enfermedad."
+                "Apertura a la experiencia (Openness). ¿Te atrae lo nuevo? Una tarde libre puedes probar una clase de cerámica o repetir tu paseo favorito.",
+                "Responsabilidad (Conscientiousness). ¿Cómo llevas tus planes a la práctica? Antes de viajar quizá hagas una lista y compruebes cada cosa que guardas en la maleta.",
+                "Extraversión (Extraversion). En un grupo nuevo, ¿inicias la conversación o escuchas primero? Puedes hacer ambas cosas.",
+                "Amabilidad (Agreeableness). Tu vecino se muda. Puedes tener en cuenta sus dificultades y acordar cuánto tiempo le dedicarás.",
+                "Neuroticismo (Neuroticism). Si tarda en llegar una respuesta, ¿te preocupas enseguida? ¿Cuánto tardas en recuperar la calma cuando llega?"
               ]
             },
             {
@@ -595,14 +631,15 @@
             "results",
             "disc",
             "openness",
-            "neuroticism"
+            "neuroticism",
+            "mbti"
           ]
         },
         {
           "slug": "aspects",
           "cards": "aspects",
           "title": "Las diez facetas del modelo de los Cinco Grandes",
-          "description": "Diez dimensiones del modelo \"Gran Cinco\" (BFAS): Intelecto y Sensibilidad estética, Laboriosidad y Orden, Entusiasmo y Asertividad, Compasión y Cortesía, Volatilidad y Retraimiento.",
+          "description": "Los diez aspectos del Big Five explicados por parejas. ¿Por qué alguien sociable puede intervenir poco en una conversación?",
           "h1": "Las diez facetas del modelo de los Cinco Grandes",
           "lead": "Cada una de las cinco características de la personalidad se compone de dos dimensiones: aspectos más específicos que suelen ir juntos, pero también pueden diferenciarse. Diez dimensiones hacen que la descripción de la personalidad sea más precisa: dos personas con la misma extraversión pueden ser muy diferentes si una tiene un mayor Entusiasmo, mientras que la otra tiene una mayor Asertividad.",
           "cardsTitle": "Diez dimensiones por características",
@@ -678,7 +715,7 @@
         {
           "slug": "results",
           "title": "Cómo interpretar tus resultados en los Cinco Grandes",
-          "description": "¿Cómo interpretar los resultados de la prueba Big Five: qué significa \"superior al N de 100\", los cinco niveles, los aspectos de las características y sus combinaciones, y qué tan fiables son los resultados.",
+          "description": "Aprende a leer tus resultados del Big Five. Un perfil de ejemplo te ayudará a interpretar los percentiles y reconocer tus fortalezas y limitaciones.",
           "h1": "Cómo interpretar tus resultados en los Cinco Grandes",
           "lead": "En la pantalla de resultados, hay cinco características, diez aspectos y números del 1 al 99. Explicamos qué significan, cómo interpretar las diferencias y las combinaciones, y qué tan fiables son todos estos resultados.",
           "sections": [
@@ -740,6 +777,12 @@
               ]
             },
             {
+              "h": "¿Cuándo puede estorbar una fortaleza?",
+              "p": [
+                "Te organizas bien, pero te cuesta cambiar de prioridad. Ayer tu lista te recordó un pedido. Hoy, por seguirla al pie de la letra, perdiste una llamada urgente. ¿Cuándo te ayudó ese hábito? ¿Qué harías de otra manera?"
+              ]
+            },
+            {
               "h": "¿Qué tan preciso es el resultado?",
               "p": [
                 "Las 100 afirmaciones proceden del International Personality Item Pool (IPIP), un banco de preguntas de dominio público. El cuestionario BFAS está bien estudiado, pero la versión en español es una traducción nuestra que aún no ha pasado una validación científica propia, y la comparación con otras personas se basa en los datos de un estudio en inglés con unas 2600 personas. Por eso conviene tomar el resultado como aproximado.",
@@ -782,13 +825,14 @@
             "what",
             "neuroticism",
             "extraversion",
-            "conscientiousness"
+            "conscientiousness",
+            "personality-change"
           ]
         },
         {
           "slug": "openness",
           "title": "Apertura a la experiencia: curiosidad, imaginación e ideas",
-          "description": "¿Qué es la apertura a la experiencia en el modelo de los Cinco Grandes: Intelecto y Sensibilidad estética, puntuaciones altas y bajas en el trabajo y las relaciones, hechos y consejos.",
+          "description": "¿Qué es la apertura a la experiencia? Descubre cómo se manifiestan la curiosidad, la imaginación y el gusto por lo conocido en la vida diaria.",
           "h1": "Apertura a la experiencia: curiosidad, imaginación e ideas",
           "lead": "La apertura a la experiencia es una de las cinco características del modelo de los Cinco Grandes. Describe hasta qué punto una persona se siente atraída por nuevas ideas, experiencias y perspectivas inusuales, y hasta qué punto tiene confianza en lo probado y lo conocido.",
           "sections": [
@@ -901,7 +945,7 @@
         {
           "slug": "conscientiousness",
           "title": "Responsabilidad: cómo nos organizamos y terminamos lo que empezamos",
-          "description": "Responsabilidad en el modelo de los Cinco Grandes: la cualidad de ser organizado y metódico se manifiesta en el trabajo y los estudios, según las investigaciones, consejos para ambos extremos.",
+          "description": "¿Planificas bien pero te cuesta terminar? Explora el papel del orden y la constancia en la responsabilidad según el Big Five.",
           "h1": "Responsabilidad: cómo nos organizamos y terminamos lo que empezamos",
           "lead": "Responsabilidad, una cualidad del modelo de los Cinco Grandes, que describe hasta qué punto una persona es organizada, metódica y completa lo que comienza. De las cinco cualidades, esta está más estrechamente relacionada con el éxito en el trabajo, pero incluso una baja puntuación tiene sus ventajas.",
           "sections": [
@@ -1008,13 +1052,14 @@
             "what",
             "results",
             "neuroticism",
-            "openness"
+            "openness",
+            "personality-change"
           ]
         },
         {
           "slug": "extraversion",
           "title": "Extraversión e introversión: ¿qué las distingue?",
-          "description": "La extraversión en el modelo de los Cinco Grandes (Big Five): Entusiasmo y Asertividad, extrovertido, introvertido y ambivertido, ¿por qué la introversión no es timidez, consejos para ambos extremos.",
+          "description": "¿Introversión, extraversión o un punto intermedio? Descubre por qué disfrutar de la compañía y tomar la palabra pueden dar resultados distintos.",
           "h1": "Extraversión e introversión: ¿qué las distingue?",
           "lead": "La extraversión es una característica del modelo de los Cinco Grandes que describe la cantidad de energía que una persona obtiene de las personas, la interacción y la actividad. Las palabras \"extrovertido\" e \"introvertido\" son conocidas por todos, pero en psicología no son dos grupos, sino dos lados de una misma escala.",
           "sections": [
@@ -1122,13 +1167,14 @@
             "what",
             "results",
             "neuroticism",
-            "agreeableness"
+            "agreeableness",
+            "mbti"
           ]
         },
         {
           "slug": "agreeableness",
           "title": "La amabilidad como rasgo de personalidad",
-          "description": "¿Qué es la amabilidad (cooperación) en las Escalas de Aspectos de la Gran Cinco: Compasión y Cortesía, fortalezas y riesgos de puntuaciones altas y bajas, consejos.",
+          "description": "¿Puedes mostrar empatía y discrepar? Ejemplos cotidianos para entender qué indican las puntuaciones altas y bajas en amabilidad.",
           "h1": "La amabilidad como rasgo de personalidad",
           "lead": "La amabilidad es un rasgo de la Gran Cinco que describe cómo una persona se relaciona con los demás: ¿qué tan dispuesto está a mostrar compasión, ceder y buscar el acuerdo? Analicemos lo que implica una puntuación alta y baja, y por qué ninguna es inherentemente mejor que la otra.",
           "sections": [
@@ -1246,7 +1292,7 @@
         {
           "slug": "neuroticism",
           "title": "Neuroticismo y estabilidad emocional",
-          "description": "¿Qué es el neuroticismo en el modelo de los Cinco Grandes: Irritabilidad y Ansiedad, por qué un alto puntaje no es una enfermedad, las fortalezas de ambos extremos y consejos para el día a día.",
+          "description": "Neuroticismo y estabilidad emocional. Aprende a interpretar la preocupación, la irritabilidad y la respuesta al estrés dentro de los límites del test.",
           "h1": "Neuroticismo y estabilidad emocional",
           "lead": "El neuroticismo es una característica del modelo de los Cinco Grandes que describe hasta qué punto una persona reacciona ante el estrés y las dificultades. Un alto puntaje indica sensibilidad, no una enfermedad, y cada extremo de la escala tiene sus propias fortalezas.",
           "sections": [
@@ -1358,13 +1404,14 @@
             "results",
             "conscientiousness",
             "agreeableness",
-            "disc"
+            "disc",
+            "personality-change"
           ]
         },
         {
           "slug": "work",
           "title": "Los Cinco Grandes en el trabajo: personalidad y carrera profesional",
-          "description": "¿Cómo se relacionan los cinco rasgos de personalidad con el trabajo? Responsabilidad y resultados, extraversión y liderazgo, neuroticismo y estrés. ¿Qué dicen las investigaciones y cómo encontrar el trabajo adecuado para ti.",
+          "description": "¿Qué entorno laboral te conviene? Compara tu perfil Big Five con situaciones de negociación, planificación y trabajo en equipo.",
           "h1": "Los Cinco Grandes en el trabajo: personalidad y carrera profesional",
           "lead": "Hay cientos de investigaciones sobre la relación entre los rasgos de personalidad y el trabajo. La conclusión principal es más modesta de lo que prometen las pruebas populares: los rasgos no eligen tu profesión, pero te indican en qué entorno te resultará más fácil trabajar y dónde tendrás que esforzarte más.",
           "sections": [
@@ -1472,7 +1519,7 @@
         {
           "slug": "relationships",
           "title": "Los Cinco Grandes en pareja: ¿es importante parecerse?",
-          "description": "¿Cómo influyen los rasgos de personalidad en las relaciones: neuroticismo, amabilidad y responsabilidad, ¿la verdad es que lo opuesto se atrae y cómo comparar los resultados de la prueba en pareja?",
+          "description": "¿Es importante parecerse en pareja? Usa los cinco rasgos para hablar de hábitos, expectativas y maneras de afrontar el estrés.",
           "h1": "Los Cinco Grandes en pareja: ¿es importante parecerse?",
           "lead": "Las personas a menudo buscan un \"compañero compatible\" - alguien similar o, por el contrario, que complemente. Las investigaciones sobre los Cinco Grandes responden a esta pregunta de manera inesperada: para la felicidad en una pareja, lo más importante son los rasgos de cada uno, más que lo parecido.",
           "sections": [
@@ -1563,7 +1610,7 @@
         {
           "slug": "disc",
           "title": "DISC y los Cinco Grandes: ¿en qué se diferencian?",
-          "description": "¿En qué se diferencia DISC de los Cinco Grandes: de dónde provienen ambos modelos, qué miden y cuándo es más útil cada uno. Una comparación equilibrada, sin extremos.",
+          "description": "¿DISC o Big Five? Compara cómo describen ambos modelos un cambio de plazo y descubre qué preguntas y resultados ofrece cada test.",
           "h1": "DISC y los Cinco Grandes: ¿en qué se diferencian?",
           "lead": "Ambos modelos describen a las personas, pero responden a diferentes preguntas: DISC se centra en el estilo de comportamiento en el trabajo y en la comunicación, mientras que los Cinco Grandes se centran en el carácter en general. Analizamos las diferencias y cuándo es más útil cada uno.",
           "sections": [
@@ -1573,6 +1620,12 @@
                 "DISC divide el comportamiento en cuatro estilos: dominancia, influencia, constancia y responsabilidad, y muestra cuál es tu estilo predominante. Responde a una pregunta práctica: ¿cómo actúas, tomas decisiones y te comunicas con los demás, especialmente en el trabajo?",
                 "Los Cinco Grandes describen el carácter con cinco rasgos amplios y muestran tu posición en cada escala en comparación con otras personas. Es el modelo principal de la psicología científica de la personalidad, y está basado en una gran cantidad de investigaciones.",
                 "Los modelos no compiten. El primero es útil para la comunicación en equipo, mientras que el segundo proporciona un perfil más amplio y mejor estudiado."
+              ]
+            },
+            {
+              "h": "Adelantan la entrega a mañana",
+              "p": [
+                "Repartes las tareas enseguida y luego pasas la noche dándole vueltas. DISC permite hablar de cómo tomaste la iniciativa y escuchaste al equipo. El Big Five mide por separado la asertividad y la tendencia a preocuparse. Una sola reunión no basta para deducir tus puntuaciones."
               ]
             },
             {
@@ -1664,13 +1717,14 @@
           ],
           "related": [
             "what",
-            "results"
+            "results",
+            "mbti"
           ]
         },
         {
           "slug": "faq",
           "title": "Preguntas frecuentes sobre los Cinco Grandes",
-          "description": "Respuestas a las preguntas más frecuentes sobre el Big Five: ¿qué es el modelo OCEAN, por qué hay cinco rasgos, existen tipos de personalidad, ¿son los rasgos hereditarios, ¿cambian con la edad y qué tan precisa es la prueba?",
+          "description": "Respuestas a 16 preguntas sobre los Cinco Grandes. ¿De dónde vienen los cinco factores? ¿Cambian con la edad? ¿Qué precisión tiene el test?",
           "h1": "Preguntas frecuentes sobre los Cinco Grandes",
           "lead": "Respuestas cortas a las preguntas que se hacen más a menudo sobre el modelo Big Five y sobre nuestra prueba. Para obtener más información sobre cada tema, consulte los artículos de la sección.",
           "sections": [],
@@ -1754,7 +1808,117 @@
           "related": [
             "what",
             "results",
-            "disc"
+            "disc",
+            "personality-change"
+          ]
+        },
+        {
+          "slug": "mbti",
+          "title": "Big Five o MBTI, ¿qué test de personalidad te conviene?",
+          "description": "Compara los 16 tipos del MBTI con las cinco escalas del Big Five en una reunión de equipo y descubre por qué las letras no se traducen en puntuaciones.",
+          "h1": "¿En qué se diferencian el Big Five y el MBTI?",
+          "lead": "El MBTI te da palabras para hablar de tus preferencias. Elige el Big Five si te interesa saber en qué grado se manifiesta cada rasgo o qué hay detrás de una puntuación intermedia.",
+          "sections": [
+            {
+              "h": "Cómo se presenta el resultado",
+              "p": [
+                "El MBTI describe una preferencia en cada uno de cuatro pares. La I indica introversión, por ejemplo. Las cuatro letras forman uno de los 16 tipos. El Big Five ofrece cinco puntuaciones. Puedes quedar cerca del centro en cualquiera de las escalas.",
+                "Los otros pares tratan de cómo percibes la información (S/N), tomas decisiones (T/F) y te organizas en el mundo exterior (J/P)."
+              ]
+            },
+            {
+              "h": "¿Quién habla primero?",
+              "p": [
+                "Clara pide el orden del día con antelación y prefiere reflexionar a solas. En la reunión es la primera en cuestionar una propuesta. Se reconoce en la descripción de la introversión. ¿Cómo se explica esa seguridad?"
+              ]
+            },
+            {
+              "h": "Dos aspectos de un mismo rasgo",
+              "p": [
+                "En nuestro test la extraversión tiene dos aspectos. Clara puede defender sus ideas con firmeza sin buscar compañía a menudo. Una asertividad alta y un entusiasmo moderado pueden pasar inadvertidos en la puntuación global. Conviene mirar ambos valores."
+              ]
+            },
+            {
+              "h": "Por qué falla una tabla de equivalencias",
+              "p": [
+                "McCrae y Costa observaron relaciones entre algunas preferencias y ciertos rasgos. Una tendencia del grupo no permite calcular la puntuación de una persona. El neuroticismo carece de equivalente directo en los cuatro pares. Piensa en una conversación reciente. ¿Qué detalle aclara cada resultado?"
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "¿Puedo deducir mi tipo de los cinco valores?",
+              "a": "No. Incluso con idénticas puntuaciones en los rasgos, los aspectos pueden combinarse de formas distintas."
+            },
+            {
+              "q": "¿Puedo hacer el MBTI aquí?",
+              "a": "Aquí encontrarás DISC y el Big Five. Las fuentes incluyen la guía oficial para interpretar los resultados del MBTI."
+            }
+          ],
+          "sources": [
+            "McCrae R. R., Costa P. T. Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40.",
+            "Myers & Briggs Foundation. Understand and Apply the Value of Your MBTI Type.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "disc",
+            "extraversion",
+            "aspects",
+            "results"
+          ]
+        },
+        {
+          "slug": "personality-change",
+          "title": "¿Se puede cambiar la personalidad en la edad adulta?",
+          "description": "Prueba a cambiar un hábito y aprende a comparar dos resultados del Big Five teniendo en cuenta tu estado de ánimo y tu rutina.",
+          "h1": "¿Cómo saber si está cambiando tu forma de ser?",
+          "lead": "Sí, los rasgos pueden cambiar en la edad adulta. Para detectarlo, elige una conducta concreta y observa si se repite en distintas situaciones.",
+          "sections": [
+            {
+              "h": "¿Una noche o una costumbre?",
+              "p": [
+                "Tras un día de mucho ruido, rechazas una invitación a cenar. Eso dice poco sobre tu introversión. Piensa en semanas más tranquilas. ¿Cuántas veces te apeteció invitar a tus amigos a casa?"
+              ]
+            },
+            {
+              "h": "Qué indican los estudios",
+              "p": [
+                "Los estudios longitudinales muestran que la responsabilidad aumenta de media en algunas etapas de la vida adulta. En un estudio de Stieger y su equipo, los participantes trabajaron tres meses en un rasgo elegido con ayuda de una aplicación. En promedio percibieron cambios en la dirección deseada, con diferencias individuales."
+              ]
+            },
+            {
+              "h": "Prueba con un solo hábito",
+              "p": [
+                "¿Sueles dejar tareas a medias? Durante una semana apunta cuántas empiezas y terminas. Luego reserva diez minutos al final del día para cerrar un asunto pendiente. Distingue los días ajetreados de los fines de semana."
+              ]
+            },
+            {
+              "h": "Cuándo repetir el test",
+              "p": [
+                "Dale tiempo a la nueva rutina. Usa el mismo cuestionario en condiciones parecidas y piensa en tu conducta habitual. Una diferencia pequeña puede deberse al ánimo del día. Revisa tus notas y pregunta a alguien cercano qué ha observado."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "¿Conviene aspirar al máximo?",
+              "a": "No. Elige una meta que te sirva, como cumplir los plazos y tener las tardes libres."
+            },
+            {
+              "q": "¿Y si la puntuación sigue igual?",
+              "a": "Quizá cambió un hábito en un contexto concreto. Pagar todas las facturas a tiempo ya es un avance medible."
+            }
+          ],
+          "sources": [
+            "Roberts B. W., Walton K. E., Viechtbauer W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25.",
+            "Stieger M. et al. (2021). Changing personality traits with the help of a digital personality change intervention. PNAS, 118, e2017548118.",
+            "DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896."
+          ],
+          "related": [
+            "results",
+            "conscientiousness",
+            "neuroticism",
+            "what"
           ]
         }
       ],
@@ -1762,12 +1926,23 @@
         "title": "Artículos sobre los Cinco Grandes",
         "eyebrow": "Big Five",
         "ctaTitle": "Test de personalidad Big Five (los cinco grandes)",
-        "ctaText": "100 afirmaciones · unos 15 minutos · 5 rasgos y 10 aspectos · Gratis, sin registro · Las respuestas se quedan en su navegador",
-        "ctaButton": "Empezar el test",
+        "ctaText": "100 afirmaciones · unos 15 minutos · Gratis, sin registro",
+        "ctaButton": "Hacer el test Big Five",
         "faqTitle": "Preguntas frecuentes",
         "sourcesTitle": "Fuentes",
         "relatedTitle": "También te puede interesar",
-        "traitMore": "Más sobre {name}"
+        "traitMore": "Más sobre {name}",
+        "prompts": {
+          "general": "Descubre cómo se combinan tus cinco rasgos",
+          "trait": "Consulta tu puntuación en «{name}» y en los otros cuatro rasgos",
+          "work": "Compara tu perfil con un día habitual de trabajo",
+          "relationships": "¿De qué hábitos te gustaría hablar con tu pareja?",
+          "results": "Identifica tus puntos fuertes en el perfil",
+          "disc": "Descubre qué aportan los cinco rasgos a tu perfil DISC",
+          "mbti": "Explora tu personalidad en cinco escalas",
+          "personality-change": "Guarda un primer resultado para comparar más adelante"
+        },
+        "reportNote": "El resumen es gratuito. El informe detallado es opcional y se paga aparte."
       },
       "report": {
         "name": "Informe ampliado Big Five",
@@ -1838,15 +2013,15 @@
         }
       },
       "title": "Test Big Five gratis online: test de los cinco grandes",
-      "description": "Test Big Five gratis (BFAS): 100 afirmaciones, unos 15 minutos, sin registro. Cinco rasgos y diez aspectos de su personalidad, comparados con otras personas.",
+      "description": "Test de personalidad Big Five (OCEAN) gratis y sin registro. En unos 15 minutos podrá valorar 100 afirmaciones y conocer sus cinco rasgos y diez aspectos.",
       "eyebrow": "Test de personalidad",
       "h1": "Test de personalidad Big Five (los cinco grandes)",
-      "lead": "Los cinco grandes rasgos de personalidad que estudia la psicología actual: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo. 100 afirmaciones, unos 15 minutos, sin registro; el resultado aparece al instante en pantalla.",
+      "lead": "¿Cómo reacciona ante la presión y cómo se relaciona con otras personas? Al terminar verá su perfil con cinco rasgos y diez aspectos.",
       "facts": [
         "100 afirmaciones · unos 15 minutos",
         "5 rasgos y 10 aspectos",
         "Gratis, sin registro",
-        "Las respuestas se quedan en su navegador"
+        "Las respuestas se guardan en este navegador"
       ],
       "start": "Empezar el test",
       "resume": "Continuar ({n} de {total})",
@@ -2117,7 +2292,7 @@
           "h": "Cómo funciona este test",
           "p": [
             "El test se basa en el cuestionario BFAS (Big Five Aspect Scales), que describieron Colin DeYoung, Lena Quilty y Jordan Peterson en 2007. En él, cada rasgo se divide en dos aspectos, diez en total, así que el resultado es más detallado que con solo cinco rasgos.",
-            "Las 100 afirmaciones del cuestionario proceden del banco abierto IPIP (International Personality Item Pool); la traducción al español es nuestra. La puntuación de cada aspecto es la media de sus respuestas en una escala del 1 al 5; después la comparamos con los datos publicados de un estudio en el que participaron unas 2600 personas."
+            "Tradujimos los 100 enunciados del BFAS publicados en la web del IPIP. Tras invertir las puntuaciones de los ítems que lo requieren, calculamos la media de cada aspecto. La comparación con unas 2600 personas de un estudio es orientativa. Aquí no se aplican baremos específicos para hispanohablantes."
           ]
         },
         {

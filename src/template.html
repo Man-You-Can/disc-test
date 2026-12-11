@@ -130,14 +130,18 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .navmenu .chev{width:12px;height:12px;flex:none}
 .navmenu[open] .chev{transform:rotate(180deg)}
 .navdrop{position:absolute;top:calc(100% + 6px);inset-inline-start:-10px;z-index:24;min-width:230px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.sitenav .navdrop a{color:var(--ink);padding:8px 10px;border:0;border-radius:8px}
+.navdrop{max-height:65vh;max-height:65dvh;overflow-y:auto;width:300px;max-width:100%}
+@media(min-width:641px){.navdrop{max-width:40vw}}
+.sitenav .navdrop a{color:var(--ink);padding:8px 10px;border:0;border-radius:8px;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sitenav .navdrop a:first-child[href$="big-five/"]{background:var(--ink);color:var(--surface);font-weight:600}
+.sitenav .navdrop a:focus-visible,.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sitenav .navdrop a:hover,.sitenav .navdrop a:focus-visible{background:var(--soft)}
 .sitenav .navdrop a[aria-current]{background:var(--line);font-weight:600}
 /* телефон: пять пунктов переносятся на вторую строку; список «О DISC» — во всю ширину колонки под шапкой */
 @media (max-width:640px){
   .sitenav{position:relative;gap:2px 12px}  /* 12 px с «Главной» (2026-11-15): при 14 px арабская шапка на 375 px уходила на вторую строку */
   .navmenu{position:static}
-  .navdrop{inset-inline:0;min-width:0}
+  .navdrop{inset-inline:0;min-width:0;width:auto}
   .sitenav .navdrop a{white-space:normal}
 }
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}

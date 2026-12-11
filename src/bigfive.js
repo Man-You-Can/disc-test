@@ -73,7 +73,7 @@ function initBigFive(o){
     showAbout(true);
     var s = load(), last = lsGet('disc.bfLast'), html = app.getAttribute('data-intro') ? null : app.innerHTML;
     if(html !== null){ app.setAttribute('data-intro', '1'); app._intro = html; }
-    app.innerHTML = app._intro;
+    else app.innerHTML = app._intro;
     var box = $('bfStartBox');
     if(!box) return;
     var n = s ? answered(s) : 0;
@@ -83,7 +83,10 @@ function initBigFive(o){
     else parts.push('<button type="button" class="btn" id="bfStart">' + esc(T.start) + '</button>');
     if(T.paper) parts.push('<p class="bf-last"><button type="button" class="linkbtn" id="bfPaper">' + esc(T.paper.introLink) + '</button></p>');
     if(last && (typeof last.a === 'string' && last.a.length === N || validSums(last.s))) parts.push('<p class="bf-last"><button type="button" class="linkbtn" id="bfShowLast">' + esc(T.showLast) + '</button></p>');
-    box.innerHTML = parts.join('');
+    // On a first visit the server-rendered controls are already in place.
+    // Keep the lead and buttons in the DOM while the rest of the page loads.
+    if(n > 0 || last || !$('bfStart') || !!T.paper !== !!$('bfPaper')) box.innerHTML = parts.join('');
+    else box.querySelectorAll('button').forEach(function(button){ button.disabled = false; });
     var b;
     if((b = $('bfStart'))) b.onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
     if((b = $('bfResume'))) b.onclick = function(){ test(s); };
