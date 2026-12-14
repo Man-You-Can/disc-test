@@ -116,7 +116,10 @@ function homeHTML(c, mid){
     // «Что вы получите» — вернувшемуся посетителю с карточкой результата здесь, остальным — под кнопкой теста (homeGetHTML)
     (c.lastCard ? '<h2>'+esc(H.getTitle)+'</h2><ul>'+H.get.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>' : '')+
     '<h2>'+esc(H.calcTitle)+'</h2><p>'+esc(H.calc)+(links.results ? ' <a href="'+esc(links.results)+'">'+t('nav.results')+' '+arr+'</a>' : '')+'</p>'+
-    '<h2>'+esc(H.faqTitle)+'</h2>'+H.faq.map(function(x){ return '<h3>'+esc(x.q)+'</h3><p>'+esc(x.a)+'</p>'; }).join('')+
+    '<h2>'+esc(H.faqTitle)+'</h2>'+H.faq.concat(H.discName || []).map(function(x){
+      var guide=x.guide && links.teams ? ' <a href="'+esc(links.teams)+'#feedback">'+esc(x.guide)+'</a>' : '';
+      return '<h3>'+esc(x.q)+'</h3><p>'+esc(x.a)+guide+'</p>';
+    }).join('')+
     (links.faq ? '<p><a href="'+esc(links.faq)+'">'+t('nav.faq')+' '+arr+'</a></p>' : '')+
     (mid ? '</section>'+mid+'<section class="home-more">' : '')+
     (links.profile ? '<h2>'+esc(H.profilesTitle)+'</h2><p class="chips">'+P.map(function(k){ var pr=L.profiles[k];

@@ -3680,6 +3680,7 @@
       "description": "Rojo, amarillo, verde y azul según DISC: cómo reconocer cada color, cómo tratarlo y qué tiene que ver «Rodeado de idiotas». Test gratis.",
       "h1": "DISC por colores: rojo, amarillo, verde y azul",
       "lead": "Los cuatro estilos DISC se designan a menudo con colores: rojo, dominancia; amarillo, influencia; verde, estabilidad; azul, cumplimiento. Los colores no añaden nada al modelo, pero ayudan a recordar los estilos con rapidez y a hablar de ellos en el equipo. Veamos qué hay detrás de cada color y cómo saber cuál es el suyo.",
+      "jumpLabel": "Ir a la descripción de un color",
       "colors": {
         "D": {
           "name": "Rojo",
@@ -4538,6 +4539,14 @@
       "description": "Test DISC gratis en PDF: 24 bloques, clave, tabla de cálculo y 16 perfiles. Descargue, imprima y complete en papel. La versión online calcula el resultado.",
       "h1": "Test DISC en PDF: descargar e imprimir",
       "lead": "La misma versión completa del test que online, pero en un archivo para imprimir: 24 bloques de cuatro afirmaciones, la clave de los estilos, la tabla de cálculo y la descripción de los 16 perfiles. El archivo es gratis y no requiere registro.",
+      "entry": "Introducir mis puntuaciones",
+      "exampleTitle": "Ejemplo de puntuación del test DISC",
+      "example": "En el primer bloque, imagine que marca «Decidido/a» como «más» y «Paciente» como «menos». Según la clave, la segunda fila corresponde a D y la cuarta a S. Sume una marca en la columna «más» de D y otra en la columna «menos» de S.",
+      "sumExample": "Si al terminar los 24 bloques tiene 9 marcas «más» y 3 «menos» en D, la puntuación de D es 9 − 3 = 6. Introduzca el 9 y el 3 por separado. Cada columna debe sumar 24.",
+      "exerciseTitle": "Dinámica de equipo de 10 minutos con el test DISC",
+      "exercise": "Una vez calculados los resultados, dediquen dos minutos a anotar qué necesita cada persona si se adelanta una fecha de entrega. En parejas, prueben durante cinco minutos dos maneras de pedir ayuda. En los tres minutos finales, acuerden un cambio para el próximo proyecto. Cada participante puede reservarse sus puntuaciones.",
+      "exerciseLink": "Cuestionario DISC para imprimir y dinámica de 10 minutos",
+      "offline": "¿Van a trabajar en persona y sin ordenador?",
       "compare": {
         "paperTitle": "En papel",
         "paper": ["Imprimirlo y marcar las respuestas con bolígrafo", "Calcular la puntuación a mano con la clave", "El perfil y unas líneas de descripción"],
@@ -4567,7 +4576,7 @@
         },
         {
           "h": "Informe a partir del resultado en papel",
-          "p": ["La versión en papel da el perfil y unas líneas de descripción. Para obtener el informe breve con el gráfico, los puntos fuertes, las áreas de mejora y las recomendaciones de comunicación, abra la página de su perfil en la lista de 16 perfiles o haga el test online: le llevará unos diez minutos."]
+          "p": ["Si ya rellenó el cuestionario, introduzca las ocho cifras de la tabla de cálculo. Para cada estilo, indique cuántas veces lo marcó como «más» y como «menos». Obtendrá el gráfico y el informe breve gratuito sin repetir el test."]
         }
       ]
     },
@@ -5083,7 +5092,7 @@
         "Un gráfico con tres líneas y la intensidad de cada estilo en porcentaje",
         "Puntos fuertes, áreas de mejora, motivación y comportamiento bajo estrés",
         "Consejos sobre cómo comunicarse y trabajar mejor con usted",
-        "Un enlace al informe, sin registro ni versiones de pago"
+        "Un enlace a su informe breve gratuito, sin registro"
       ],
       "calcTitle": "Cómo se calcula el resultado",
       "calc": "En cada uno de los 24 bloques, usted marca la afirmación que más se parece a usted y la que menos. Cada afirmación corresponde a uno de los estilos D, I, S o C. Para cada estilo se calcula la diferencia entre «más» y «menos», de −24 a +24, y se convierte en porcentaje. El estilo predominante es el que tiene el valor más alto; el secundario se cuenta si también está claramente marcado.",

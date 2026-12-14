@@ -4511,6 +4511,7 @@
       "description": "Ücretsiz DISC testi PDF’i: 24 soru, anahtar, puanlama tablosu ve 16 profilin açıklaması. İndirin, yazdırın, kâğıtta doldurun.",
       "h1": "DISC testi PDF: indirin ve yazdırın",
       "lead": "Online testle aynı tam sürüm, ama yazdırılabilir bir dosyada: dörder ifadeli 24 soru, stil anahtarı, puanlama tablosu ve 16 profilin tamamının açıklaması. Dosya ücretsizdir, kayıt gerektirmez.",
+      "entry": "Formdaki puanlarımı gir",
       "compare": {
         "paperTitle": "Kâğıt üzerinde",
         "paper": ["Yazdırıp cevapları kalemle işaretleyin", "Puanları anahtara göre elle hesaplayın", "Profil ve birkaç satırlık açıklama"],
@@ -4540,7 +4541,7 @@
         },
         {
           "h": "Kâğıt sonucunuz için rapor",
-          "p": ["Kâğıt sürüm size profilinizi ve kısa bir açıklama verir. Grafiği, güçlü yönleri, gelişim alanlarını ve iletişim önerilerini içeren özet rapor için 16 profil listesinden kendi profilinizin sayfasını açın ya da testi online çözün; bu yaklaşık on dakikanızı alır."]
+          "p": ["Formdaki puan tablosundan sekiz sayıyı girin. Her stil için “en çok” ve “en az” seçeneklerini kaç kez işaretlediğinizi ayrı ayrı yazın. Testi tekrarlamadan grafiğinizi ve ücretsiz kısa raporunuzu alabilirsiniz."]
         }
       ]
     },
@@ -5056,7 +5057,7 @@
         "Üç çizgili bir grafik ve her stilin yüzde olarak ne kadar belirgin olduğu",
         "Güçlü yönleriniz, gelişim alanlarınız, motivasyonunuz ve stres altındaki davranışınız",
         "Sizinle en iyi nasıl iletişim kurulacağına ve çalışılacağına dair öneriler",
-        "Rapor bağlantısı; kayıt ve ücretli sürüm yok"
+        "Kayıt olmadan erişebileceğiniz ücretsiz kısa raporun bağlantısı"
       ],
       "calcTitle": "Sonuç nasıl hesaplanır",
       "calc": "24 sorunun her birinde size en çok benzeyen bir ifadeyi ve en az benzeyen bir ifadeyi işaretlersiniz. Her ifade D, I, S veya C stillerinden birine aittir. Her stil için “en çok” işaretlerinin sayısından “en az” işaretlerinin sayısı çıkarılır; −24 ile +24 arasındaki bu değer yüzdeye dönüştürülür. Ana stil, değeri en yüksek olan stildir; ikincil stil ise o da belirgin biçimde öne çıkıyorsa sayılır.",

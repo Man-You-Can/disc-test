@@ -5500,6 +5500,14 @@
       "description": "Test DISC gratuit en PDF : 24 blocs d'affirmations, clé, grille de calcul et description des 16 profils. À télécharger, imprimer et remplir sur papier.",
       "h1": "Test DISC en PDF : télécharger et imprimer",
       "lead": "La même version complète du test qu'en ligne, mais dans un fichier à imprimer : 24 blocs de quatre affirmations, la clé des styles, la grille de calcul et la description des 16 profils. Le fichier est gratuit et ne demande aucune inscription.",
+      "entry": "Saisir mes scores",
+      "exampleTitle": "Exemple de calcul du score DISC",
+      "example": "Dans le premier bloc, imaginez que vous cochez « Détermination » dans la colonne « le plus » et « Patience » dans la colonne « le moins ». La clé associe la deuxième ligne au D et la quatrième au S. Ajoutez une marque dans la colonne « le plus » du D et une dans la colonne « le moins » du S.",
+      "sumExample": "Après les 24 blocs, si le D compte 9 réponses « le plus » et 3 réponses « le moins », son score est de 9 − 3 = 6. Saisissez séparément 9 et 3. Le total de chaque colonne doit être égal à 24.",
+      "exerciseTitle": "Un exercice DISC de 10 minutes en équipe",
+      "exercise": "Après le calcul des scores, chacun prend deux minutes pour noter ce dont il a besoin quand une échéance est avancée. En binômes, essayez deux façons de demander de l’aide pendant cinq minutes. Consacrez les trois dernières minutes à convenir d’un changement pour le prochain projet. Chacun peut garder ses scores pour soi.",
+      "exerciseLink": "Questionnaire DISC à imprimer et exercice de 10 minutes",
+      "offline": "Vous animez un atelier sans ordinateur ?",
       "compare": {
         "paperTitle": "Sur papier",
         "paper": ["L'imprimer et cocher les réponses au stylo", "Compter les points à la main avec la clé", "Le profil et quelques lignes de description"],
@@ -5536,7 +5544,7 @@
         },
         {
           "h": "Rapport à partir d'un résultat papier",
-          "p": ["La version papier donne le profil et une brève description. Pour obtenir le rapport de synthèse, avec le graphique, les points forts, les axes de progression et les conseils de communication, ouvrez la page de votre profil dans la liste des 16 profils ou passez le test en ligne : cela prend une dizaine de minutes."]
+          "p": ["Vous avez rempli la version papier ? Reportez les huit nombres de la grille de calcul. Pour chaque style, indiquez le nombre de réponses « le plus » et « le moins ». Vous obtiendrez votre graphique et un rapport de synthèse gratuit sans refaire le test."]
         }
       ]
     },
@@ -6052,7 +6060,7 @@
         "Un graphique à trois courbes et l'intensité de chaque style en pourcentage",
         "Vos points forts, vos axes de progression, votre motivation et votre comportement sous stress",
         "Des conseils pour mieux communiquer et travailler avec vous",
-        "Un lien vers le rapport, sans inscription ni version payante"
+        "Un lien vers votre rapport de synthèse gratuit, sans inscription"
       ],
       "calcTitle": "Comment le résultat est calculé",
       "calc": "Dans chacun des 24 blocs, vous cochez l'affirmation qui vous ressemble le plus et celle qui vous ressemble le moins. Chaque affirmation correspond à l'un des styles D, I, S ou C. Pour chaque style, on calcule la différence entre « le plus » et « le moins », de −24 à +24, puis on la convertit en pourcentage. Le style dominant est celui qui obtient la valeur la plus élevée ; le style secondaire est retenu s'il est lui aussi nettement marqué.",

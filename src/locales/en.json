@@ -4,7 +4,7 @@
   "name": "English",
   "dateLocale": "en-US",
   "title": "Free DISC Personality Test & Assessment — No Sign-Up",
-  "description": "Free online DISC assessment: 24 questions, 10 minutes, no sign-up. Find your primary DISC style, strengths and growth areas. Instant results on screen.",
+  "description": "Take a free DISC personality test in 10 minutes. Get your DISC profile, a chart of all four styles and tips for communicating at work. No sign-up.",
   "brand": "DISC Test",
   "keys": { "D": "Dominance", "I": "Influence", "S": "Steadiness", "C": "Conscientiousness" },
   "short": { "D": "Results and control", "I": "People and enthusiasm", "S": "Support and stability", "C": "Accuracy and quality" },
@@ -4615,6 +4615,7 @@
       "description": "Red, yellow, green and blue DISC personality types: how to spot each color, how to work with it and where Surrounded by Idiots fits in. Free test.",
       "h1": "DISC colors: red, yellow, green, blue",
       "lead": "The four DISC styles are often labeled with colors: red for Dominance, yellow for Influence, green for Steadiness and blue for Conscientiousness. The colors don’t add anything to the model, but they make the styles easy to remember and to talk about as a team. Here’s what each color stands for and how to find yours.",
+      "jumpLabel": "Jump to a DISC color",
       "colors": {
         "D": {
           "name": "Red",
@@ -5471,6 +5472,14 @@
       "description": "Free printable DISC assessment PDF: 24 blocks of statements, an answer key, a scoring table and all 16 profiles. Download it, print it and fill it out.",
       "h1": "DISC test PDF: download and print",
       "lead": "The same full version of the test you take online, in a printable file: 24 blocks of four statements, the style key, a scoring table and descriptions of all 16 profiles. The file is free, and you don’t need to sign up.",
+      "entry": "Enter my scores",
+      "exampleTitle": "How to score a DISC answer sheet",
+      "example": "In block 1, suppose you choose “Decisive” as most like you and “Patient” as least like you. The key maps the second row to D and the fourth to S. Add one mark to D in the “most” column and one to S in the “least” column.",
+      "sumExample": "After 24 blocks, suppose D has 9 “most” and 3 “least” marks. Its score is 9 − 3 = 6. Enter 9 and 3 separately. Check that each column adds up to 24.",
+      "exerciseTitle": "A 10-minute DISC activity for teams",
+      "exercise": "Once everyone has scored their form, give each person two minutes to write down what they need when a deadline moves forward. In pairs, spend five minutes trying two ways to ask for help. Use the final three minutes to agree on one change for the next project. Participants can keep their scores private.",
+      "exerciseLink": "Printable DISC worksheet and 10-minute team activity",
+      "offline": "Meeting in person without laptops?",
       "compare": {
         "paperTitle": "On paper",
         "paper": ["Print it and mark your answers with a pen", "Score it by hand with the key", "Your profile and a few lines about it"],
@@ -5500,7 +5509,7 @@
         },
         {
           "h": "A report for your paper result",
-          "p": ["The paper version gives you a profile and a short description. For the summary report with the chart, strengths, growth areas and communication tips, open your profile’s page from the list of 16 profiles or take the test online. It takes about 10 minutes."]
+          "p": ["Already filled in the form? Enter the eight counts from the scoring table, one “most” and one “least” count for each style. You’ll get your chart and a free summary report without taking the test again."]
         }
       ]
     },
@@ -5553,6 +5562,12 @@
       "description": "How to use DISC with a team: style map, roles, conflict, onboarding, feedback and sales. Run the free test with your whole team and talk through the results.",
       "h1": "DISC for teams and HR",
       "lead": "Most people take DISC with their team, not on their own. Teams use it to understand why colleagues react differently, agree on how they’ll communicate and assign roles sensibly. This page shows how a manager or HR can run the test, read the team map and discuss the results without labeling anyone.",
+      "feedbackTitle": "DISC for managers: giving feedback after a missed deadline",
+      "feedbackIntro": "The client expected a draft on Friday. It’s Monday and they still don’t have it. Start with those facts, then adapt your next question to the person’s preferences. Ask which approach helps them most.",
+      "feedbackD": "“What can you deliver by noon, and what decision do you need from me?”",
+      "feedbackI": "“Who could help you finish the draft? Let’s agree on what to tell the client today.”",
+      "feedbackS": "“Can we walk through what got in the way together? Which step would you like help with?”",
+      "feedbackC": "“Which checks are still open? Let’s agree on what must be verified before we send the draft.”",
       "sections": [
         {
           "h": "Why teams use DISC",
@@ -6011,7 +6026,7 @@
     },
     "home": {
       "getTitle": "What you’ll get",
-      "get": ["Your primary and secondary style and your profile name — one of 16", "A three-line chart showing how strong each style is, in percent", "Your strengths, growth areas, motivation and behavior under stress", "Tips on how best to communicate and work with you", "A link to your report — no sign-up and no paid versions"],
+      "get": ["Your primary and secondary style and your profile name — one of 16", "A three-line chart showing how strong each style is, in percent", "Your strengths, growth areas, motivation and behavior under stress", "Tips on how best to communicate and work with you", "A link to your free summary report, with no sign-up"],
       "calcTitle": "How scoring works",
       "calc": "In each of the 24 blocks, you mark one statement as most like you and one as least like you. Each statement belongs to one of the styles: D, I, S or C. A style’s score is its “most” marks minus its “least” marks, from −24 to +24, and it’s then converted to a percentage. The style with the highest score is your primary style. A secondary style counts if it also clearly stands out.",
       "faqTitle": "The test in brief",
@@ -6019,7 +6034,7 @@
         { "q": "How long does it take?", "a": "About 10 minutes: 24 blocks of four statements each." },
         { "q": "Is it free?", "a": "Yes. The test and the result are free, with no sign-up and no third-party ads. Only the in-depth DISC profile is paid, and it’s optional." },
         { "q": "Are there right answers?", "a": "No. Every profile is normal. Answer the way you usually act at work, not the way you’d like to." },
-        { "q": "Can a whole team take the test?", "a": "Yes. Everyone takes the test from a link, and the results are collected in the admin panel." }
+        { "q": "Can a whole team take the test?", "a": "Yes. Each person takes the test individually and decides whether to share their result with the team.", "guide": "How managers can use DISC for team feedback" }
       ],
       "profilesTitle": "16 DISC profiles"
     },

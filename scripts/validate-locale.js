@@ -60,7 +60,13 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
 // русский текст) и строка о заявке в блоке расширенного отчёта (отчёт на этом языке пока нельзя заказать). Их обязательность — в проверке ниже.
 // строка под «Купить» о странице оплаты Prodamus (на английском, в долларах или евро; с 2026-10-26) — только в языках, которые платят через Prodamus
 // (в русском оплата через Т-Банк на русском — ключа нет)
-const EXTRA = ['.content.offer.note', '.content.refund.note', '.content.product.block.soon', '.content.product.pay.payPage'];
+// Дополнительные примеры и навигация отдельных языковых страниц DISC.
+OPTIONAL.push('.content.home.discName', '.content.styleExample', '.content.results.graphLink',
+  '.content.results.profilesLink', '.content.results.sections[1].id', '.content.colors.jumpLabel');
+const PAPER_EXAMPLE = ['exampleTitle','example','sumExample','exerciseTitle','exercise','exerciseLink','offline'];
+const FEEDBACK = ['feedbackTitle','feedbackIntro','feedbackD','feedbackI','feedbackS','feedbackC'];
+const EXTRA = ['.content.offer.note', '.content.refund.note', '.content.product.block.soon', '.content.product.pay.payPage',
+  '.content.home.faq[3].guide', ...PAPER_EXAMPLE.map(k => '.content.pdf.' + k), ...FEEDBACK.map(k => '.content.teams.' + k)];
 // Лендинг /cv/ на других языках (с 2026-10-24): язык строки сравнения в блоке языков (без ключа — en) и начало имени файлов готового резюме
 // (cvFile.file; пустая строка — файлов нет, кнопки неактивны)
 const EXTRA_RE = [/^\.content\.cv\.english\.compare\[\d+\]\.lang$/, /^\.content\.cv\.example\.profile\.cvFile\.file$/];
@@ -109,6 +115,12 @@ for (const f of files) {
   // Расширенный отчёт: перевод оферты и условий возврата несёт оговорку со ссылкой на русский текст; где отчёт не продаётся (нет product.pay),
   // блок обязан говорить о заявке; листы образца — либо все ключи, либо ни одного; покупка и письмо покупателю появляются только вместе
   const C = j.content || {}, P = C.product || {}, B = P.block || {};
+  for (const [section, fields] of [['pdf', PAPER_EXAMPLE], ['teams', FEEDBACK]]) {
+    const obj = C[section] || {};
+    if (fields.some(k => obj[k])) for (const k of fields) if (!obj[k]) errs.push('.content.' + section + '.' + k + ': missing');
+  }
+  if (C.home?.faq?.some(q => q.guide) && !C.teams?.feedbackTitle) errs.push('Home links to missing feedback example');
+  if (C.results?.graphLink && C.results.sections?.[1]?.id !== 'graph') errs.push('Missing DISC graph anchor');
   // Сведения об ИП (исполнитель, ИНН) на странице «Для организаций», странице команды и в письмах о кодах — только в русской версии (решение заказчика от 2026-11-16)
   if (code !== 'ru' && C.business && /\{seller\}|\{inn\}/.test(JSON.stringify(C.business))) errs.push('.content.business: {seller}/{inn} only in the Russian version');
   for (const d of ['offer', 'refund']) if (C[d] && !/\{original\}/.test(String(C[d].note || ''))) errs.push('.content.' + d + '.note: missing or without {original}');

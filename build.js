@@ -655,7 +655,7 @@ for (const L of locales) {
   const navHtml = navHtmlFor(L, rootRel + pathOf(L.lang), 'nav.home');
   const footHtml = footLinks(L, rootRel + pathOf(L.lang)), footShortHtml = footShort(L, rootRel + pathOf(L.lang));
   const introBuilt = introHTML({ L, t: tFor(L), esc: escFull, KEYS, colorVar: k => 'var(--' + k.toLowerCase() + ')', progDone: 0, lastDate: '', graphSVG,
-    links: { styles: rootRel + pathOf(L.lang) + 'styles/', profiles: rootRel + pathOf(L.lang) + 'profiles/', pdf: rootRel + pathOf(L.lang) + 'pdf/', results: rootRel + pathOf(L.lang) + 'results/', faq: rootRel + pathOf(L.lang) + 'faq/', profile: k => rootRel + pathOf(L.lang) + 'profiles/' + k.toLowerCase() + '/',
+    links: { teams: rootRel + pathOf(L.lang) + 'teams/', styles: rootRel + pathOf(L.lang) + 'styles/', profiles: rootRel + pathOf(L.lang) + 'profiles/', pdf: rootRel + pathOf(L.lang) + 'pdf/', results: rootRel + pathOf(L.lang) + 'results/', faq: rootRel + pathOf(L.lang) + 'faq/', profile: k => rootRel + pathOf(L.lang) + 'profiles/' + k.toLowerCase() + '/',
       cv: hasCvPromo(L) ? rootRel + pathOf(L.lang) + 'cv/' : '', bigfive: L.content.bigfive ? rootRel + pathOf(L.lang) + 'big-five/' : '' } });
   pages.push({ lang: L.lang, sub: '', date: contentDate(L.lang + ':', [L.title, L.description, introBuilt.split(rootRel + pathOf(L.lang)).join('~/')].join('\n'), [`src/locales/${L.lang}.json`, 'src/template.html', 'src/intro.js']) });
   const chevron = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -711,7 +711,7 @@ const bfReferences = [
 ];
 // Секция текстовой страницы: {h, p:[абзацы], ul|ol:[пункты], after:[абзацы после списка]}
 const listHtml = (tag, arr) => `<${tag}>` + arr.map(x => `<li>${escFull(x)}</li>`).join('') + `</${tag}>`;
-const sectionsHtml = secs => secs.map(sec => `<h2>${escFull(sec.h)}</h2>` + (sec.p || []).map(par => `<p>${escFull(par)}</p>`).join('') + (sec.ul ? listHtml('ul', sec.ul) : '') + (sec.ol ? listHtml('ol', sec.ol) : '') + (sec.after || []).map(par => `<p>${escFull(par)}</p>`).join('')).join('');
+const sectionsHtml = secs => secs.map(sec => `<h2${sec.id ? ` id="${escFull(sec.id)}"` : ''}>${escFull(sec.h)}</h2>` + (sec.p || []).map(par => `<p>${escFull(par)}</p>`).join('') + (sec.ul ? listHtml('ul', sec.ul) : '') + (sec.ol ? listHtml('ol', sec.ol) : '') + (sec.after || []).map(par => `<p>${escFull(par)}</p>`).join('')).join('');
 const truncate = (str, n) => str.length <= n ? str : str.slice(0, n).replace(/\s+\S*$/, '') + '…';
 // предел description для шаблонных описаний (профили, пары): в японском и китайском выдача показывает около 95 знаков, и пробелов для обрезки там нет
 const descMax = L => /^(ja|zh)/.test(L.lang) ? 90 : 155;
@@ -847,14 +847,21 @@ function writeContentPage(L, sub, opts) {
 for (const L of locales) {
   const t = tFor(L), base0 = pathOf(L.lang);
   // /styles/
-  const stylesContent = `<div class="eyebrow">DISC</div><h1>${t('pages.styles.h1')}</h1><p class="lead">${escFull(t('pages.styles.lead'))}</p>` + ctaTop(t, '../') +
+  const deadline = L.content.styleExample;
+  const comparison = deadline ? `<h2>${escFull(deadline.title)}</h2>` +
+    `<div class="tablewrap"><table class="cmp deadline"><thead><tr>${deadline.head.map(h => `<th scope="col">${escFull(h)}</th>`).join('')}</tr></thead>` +
+    `<tbody>${KEYS.map(k => `<tr><th scope="row"><a href="#${k.toLowerCase()}">${k}</a></th>` +
+      deadline[k].map(text => `<td>${escFull(text)}</td>`).join('') + '</tr>').join('')}</tbody></table></div>` +
+    `<p class="small muted">${escFull(deadline.note)} <a href="../profiles/">${escFull(L.content.home.profilesTitle)} ${arrow(L)}</a></p>` : '';
+  const stylesContent = `<div class="eyebrow">DISC</div><h1>${t('pages.styles.h1')}</h1><p class="lead">${escFull(t('pages.styles.lead'))}</p>` + ctaTop(t, '../') + comparison +
     `<p class="seealso"><a href="../colors/">${esc(L.ui['nav.colors'])} ${arrow(L)}</a> · <a href="../compatibility/">${esc(L.ui['nav.compat'])} ${arrow(L)}</a> · <a href="../results/">${esc(L.ui['nav.results'])} ${arrow(L)}</a></p>` +
     KEYS.map(k => { const st = L.styles[k], pr = L.profiles[k], b = '../';
       return `<section class="stylefull" id="${k.toLowerCase()}" style="--k:${colorVar(k)}"><h2><span class="k">${k}</span>${escFull(L.keys[k])} · ${escFull(pr.name)}</h2><p class="muted">${escFull(L.short[k])}</p><p>${escFull(pr.summary)}</p>` +
         `<div class="traits">${st.traits.map(x => `<span>${escFull(x)}</span>`).join('')}</div>` + styleSections(L, k, t, true) +
         `<a class="more" href="${b}profiles/${k.toLowerCase()}/">${t('pages.profile.more', { name: escFull(pr.name) })}</a></section>`; }).join('') +
     ctaBlock(L, t, '../') + `<h2>${t('pages.profiles.h1')}</h2><div class="pgrid">${PROFILE_KEYS.map(k => profileCard(L, k, '../')).join('')}</div>`;
-  writeContentPage(L, 'styles/', { navKey: 'nav.styles', title: t('pages.styles.title'), description: t('pages.styles.description'), crumbs: [{ name: t('nav.styles') }], content: stylesContent });
+  writeContentPage(L, 'styles/', { navKey: 'nav.styles', title: t('pages.styles.title'), description: t('pages.styles.description'), crumbs: [{ name: t('nav.styles') }], content: stylesContent,
+    css: deadline ? '.cmp.deadline{min-width:0}.deadline th:first-child{white-space:nowrap;text-align:center}.deadline tbody th{font-size:16px}.deadline a{display:block;padding:7px 3px;color:var(--ink);text-underline-offset:3px}.deadline td{width:44%}@media(max-width:520px){.deadline th,.deadline td{padding:9px 5px;letter-spacing:normal;overflow-wrap:anywhere}.deadline th{font-size:10px}.deadline td{font-size:13px}}' : '' });
   // /profiles/
   const profilesContent = `<div class="eyebrow">DISC</div><h1>${t('pages.profiles.h1')}</h1><p class="lead">${escFull(t('pages.profiles.lead'))}</p>` + ctaTop(t, '../') +
     `<div class="pgrid">${PROFILE_KEYS.map(k => profileCard(L, k, '../')).join('')}</div>` + profilesTable(L, t, '../') + sectionsHtml(L.content.profiles.sections) + ctaBlock(L, t, '../');
@@ -985,8 +992,10 @@ for (const L of locales) {
     return `<div class="example card"><h3>${escFull(title)}</h3><div class="graph">${graphSVG(sc, { net: true }, { label: t('report.graphAria'), colorVar, keys: KEYS })}</div><div class="stats">` +
       KEYS.map(k => `<div class="stat" style="--k:${colorVar(k)}"><span class="k">${k}</span><span class="nm">${escFull(L.keys[k])}</span><span class="v">${pct(sc.net[k])}%</span><div class="bar"><i style="width:${pct(sc.net[k])}%"></i></div></div>`).join('') +
       `</div><p>${escFull(ex.text)}</p>` + (key !== 'flat' ? `<a class="more" href="../profiles/${key.toLowerCase()}/">${t('pages.profile.more', { name: escFull(L.profiles[key].name) })}</a>` : '') + `</div>`; };
+  const resultLinks = rs.graphLink ? `<p class="chips"><a href="#graph">${escFull(rs.graphLink)}</a>` +
+    `<a href="../profiles/">${escFull(rs.profilesLink)} ${arrow(L)}</a></p>` : '';
   writeContentPage(L, 'results/', { navKey: 'nav.results', article: true, title: rs.title, description: rs.description, crumbs: [{ name: t('nav.results') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(rs.h1)}</h1><p class="lead">${escFull(rs.lead)}</p>` + embedTest(L, t, '../', 'cta.inlineResults') + sectionsHtml(rs.sections.slice(0, 3)) +
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(rs.h1)}</h1><p class="lead">${escFull(rs.lead)}</p>` + resultLinks + embedTest(L, t, '../', 'cta.inlineResults') + sectionsHtml(rs.sections.slice(0, 3)) +
       `<div class="examples">${rs.examples.map(exampleHtml).join('')}</div>` + sectionsHtml(rs.sections.slice(3)) + ctaBlock(L, t, '../') + relatedBigFive('results') + seeAlso('../', 'nav.results') });
   // /colors/ — DISC по цветам: четыре цветные карточки, подробный разбор каждого цвета, текст и свой призыв «Узнать свой цвет»
   const co = C.colors;
@@ -1006,8 +1015,11 @@ for (const L of locales) {
     return `<section class="colortype" id="type-${k.toLowerCase()}" style="--k:${colorVar(k)}"><h2><span class="k">${k}</span>${escFull(c.h)}</h2>` +
       `<h3>${escFull(co.labels.signs)}</h3>${ul(c.signs)}<h3>${escFull(co.labels.blind)}</h3><p>${escFull(c.blind)}</p><h3>${escFull(co.labels.talk)}</h3>${ul(c.talk)}` +
       `<a class="more" href="../profiles/${k.toLowerCase()}/">${t('pages.profile.more', { name: escFull(L.profiles[k].name) })}</a></section>`; };
+  const colorLinks = co.jumpLabel ? `<nav class="chips colorlinks" aria-label="${escFull(co.jumpLabel)}">` +
+    KEYS.map(k => `<a href="#type-${k.toLowerCase()}"><i aria-hidden="true" style="background:${colorVar(k)}"></i>${k} · ${escFull(co.colors[k].name)}</a>`).join('') + '</nav>' : '';
   writeContentPage(L, 'colors/', { navKey: 'nav.colors', article: true, title: co.title, description: co.description, crumbs: [{ name: t('nav.colors') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(co.h1)}</h1><p class="lead">${escFull(co.lead)}</p>` + embedTest(L, t, '../', 'cta.inlineColors') + `<div class="colorgrid">` +
+    css: colorLinks ? '.colorlinks i{height:10px;width:10px;border-radius:50%;align-self:center}.colorlinks a{min-height:40px;align-items:center}@media(max-width:520px){.colorlinks a{flex:1 1 43%;padding:6px 9px}}' : '',
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(co.h1)}</h1><p class="lead">${escFull(co.lead)}</p>` + colorLinks + embedTest(L, t, '../', 'cta.inlineColors') + `<div class="colorgrid">` +
       KEYS.map(k => { const c = co.colors[k]; return `<section class="colorcard" id="${k.toLowerCase()}" style="--k:${colorVar(k)}"><div class="swatch">${k}</div><h2>${escFull(c.name)}</h2><p class="muted">${escFull(c.tagline)}</p><p>${escFull(c.text)}</p><div class="traits">${L.styles[k].traits.map(x => `<span>${escFull(x)}</span>`).join('')}</div><a class="more" href="#type-${k.toLowerCase()}">${escFull(c.h)} ↓</a></section>`; }).join('') +
       `</div>` + `<aside class="cta"><div><h2>${escFull(co.cta.title)}</h2><p>${escFull(co.cta.text)}</p></div><a class="btn" href="../" data-goal="cta-bottom">${escFull(co.cta.button)}</a></aside>` +
       KEYS.map(colorType).join('') + `<figure class="ogfig"><img src="${relRoot(L, 'colors/')}img/disc-colors-${L.lang}.svg" width="1200" height="630" alt="${escFull(co.h1)}" loading="lazy" decoding="async"></figure>` + sectionsHtml(co.sections) +
@@ -1052,8 +1064,11 @@ for (const L of locales) {
   }
   // /teams/ — DISC для команды и HR
   const tm = C.teams;
+  const feedback = tm.feedbackTitle ? `<h2 id="feedback">${escFull(tm.feedbackTitle)}</h2><p>${escFull(tm.feedbackIntro)}</p>` +
+    `<ul>${KEYS.map(k => `<li><strong>${k}</strong> ${escFull(tm['feedback' + k])}</li>`).join('')}</ul>` : '';
+  const offline = C.pdf.exerciseLink ? `<p>${escFull(C.pdf.offline)} <a href="../pdf/#workshop">${escFull(C.pdf.exerciseLink)} ${arrow(L)}</a></p>` : '';
   writeContentPage(L, 'teams/', { navKey: 'nav.teams', article: true, title: tm.title, description: tm.description, crumbs: [{ name: t('nav.teams') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + feedback + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + offline + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
       (hasBusiness(L) ? `<p class="seealso"><a href="../business/">${escFull(C.business.h1)}${bizSep(L)}${escFull(bizLower(L, C.business.packsTitle))} ${arrow(L)}</a></p>` : '') +
       ctaBlock(L, t, '../') + relatedBigFive('work') + seeAlso('../', 'nav.teams') });
   // /group/ — провести тест в группе (с 2026-10-26, по разбору источников: большинство прохождений — по ссылке, которую ведущий разослал группе):
@@ -1076,7 +1091,7 @@ for (const L of locales) {
         `<h2>${escFull(G.linkTitle)}</h2><p>${escFull(G.linkLead)}</p>` +
         `<div class="glink"><input type="text" dir="ltr" readonly value="${escFull(gLink)}" aria-label="${escFull(G.linkTitle)}" id="gLink"><button class="btn secondary" type="button" data-copy="link">${escFull(G.copyLink)}</button></div>` +
         `<div class="gqr">${gQr}<p><a href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(gQr)}" download="disc-test-qr.svg" data-goal-copy="qr">${escFull(G.qrDownload)}</a></p></div>` +
-        `<h2>${escFull(G.collectTitle)}</h2><ol>${G.collect.map(x => `<li>${escFull(x).replace('{admin}', `<a href="../#admin">${escFull(G.adminLink)}</a>`)}</li>`).join('')}</ol>` +
+        offline + `<h2>${escFull(G.collectTitle)}</h2><ol>${G.collect.map(x => `<li>${escFull(x).replace('{admin}', `<a href="../#admin">${escFull(G.adminLink)}</a>`)}</li>`).join('')}</ol>` +
         `<h2>${escFull(G.rulesTitle)}</h2>` + listHtml('ul', G.rules) +
         `<h2>${escFull(G.moreTitle)}</h2><ul>${gItems.map(x => `<li>${x}</li>`).join('')}</ul>`,
       css: `.ginvite{white-space:pre-line;background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 12px}` +
@@ -1280,12 +1295,18 @@ for (const L of locales) {
     `<div class="card"><h3>${escFull(PG.kitTitle)}</h3><p>${escFull(PG.kitText)}</p><p class="download"><a class="btn secondary" href="../kit/" data-goal="pdf-kit">${escFull(PG.kitButton)}</a></p></div>` +
     (hasBusiness(L) ? `<div class="card"><h3>${escFull(PG.bizTitle)}</h3><p>${escFull(PG.bizText)}</p><p class="download"><a class="btn secondary" href="../business/" data-goal="pdf-business">${escFull(PG.bizButton)}</a></p></div>` : '') +
     `</div></section>` : '';
-  const pdfCompare = `<div class="pdfcmp"><section class="card"><h2>${escFull(pc.paperTitle)}</h2>${li(pc.paper)}${download}${paperMail}</section>` +
+  const quickEntry = PPR && PPR.score && pi ? `<a class="more" href="../#paper">${escFull(pd.entry)} ${arrow(L)}</a>` : '';
+  const pdfCompare = `<div class="pdfcmp"><section class="card"><h2>${escFull(pc.paperTitle)}</h2>${li(pc.paper)}${download}${quickEntry}${paperMail}</section>` +
     `<section class="card on"><h2>${escFull(pc.onlineTitle)}</h2>${li(pc.online)}` +
     sampleCardHTML({ L, t, esc: escFull, KEYS, colorVar }, { graph: false, cls: 'hgcard flat' }) +
     `<p class="download"><a class="btn" href="../" data-goal="pdf-online">${escFull(pc.button)}</a><span class="muted">${escFull(t('intro.startNote'))}</span></p></section></div>`;
+  // Баллы с бумажного бланка вводятся в существующей форме DISC. Ссылку на скачивание не меняем.
+  const example = pd.example ? `<section class="card"><h3>${escFull(pd.exampleTitle)}</h3><p>${escFull(pd.example)}</p><p>${escFull(pd.sumExample)}</p></section>` : '';
+  const workshop = pd.exercise ? `<section id="workshop"><h2>${escFull(pd.exerciseTitle)}</h2><p>${escFull(pd.exercise)}</p></section>` : '';
   writeContentPage(L, 'pdf/', { navKey: 'nav.pdf', title: pd.title, description: pd.description, crumbs: [{ name: t('nav.pdf') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(pd.h1)}</h1><p class="lead">${escFull(pd.lead)}</p>` + pdfCompare + paperGroup + sectionsHtml(pd.sections) + download + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(pd.h1)}</h1><p class="lead">${escFull(pd.lead)}</p>` + pdfCompare + paperGroup +
+      sectionsHtml(pd.sections.slice(0, -1)) + example + sectionsHtml(pd.sections.slice(-1)) + quickEntry +
+      workshop + download + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
     pageJs: PM ? `(function(){ var f=$('#pmForm'); if(!f) return; var st=$('#pmStatus'), btn=$('#pmSend'), M=${JSON.stringify({ sending: PM.sending, sent: PM.sent, failed: PM.failed, tooMany: PM.tooMany, emailRequired: t('intro.emailRequired'), pdRequired: L.ui['pd.required'] || '' }).replace(/</g, '\\u003c')};
       function show(kind, txt){ st.hidden=false; st.className='small sendstatus'+(kind?' '+kind:''); st.textContent=txt; }
       f.addEventListener('submit', function(e){ e.preventDefault(); var em=$('#pmEm').value.trim();
@@ -1861,8 +1882,9 @@ fs.writeFileSync(path.join(OUT, '404.html'), nfTpl.replace(/__BASE__/g, basePath
   .replace('__NF_LINKS__', () => NF_LINKS.map(([k, sub]) => `<li><a href="${basePath + sub}">${esc(def.ui[k])}</a></li>`).join('')));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 // Clean-param (Яндекс): метка ?ref=<сеть> в ссылках «Поделиться типом» не меняет страницу — робот не обходит такие адреса
-// как отдельные; Google директиву игнорирует, ему хватает canonical (аудит 3, п. 5)
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nSitemap: ${siteUrl}/sitemap.xml\n`);
+// как отдельные. В русском разделе робот также обходит копии с меткой etext.
+// Сохраняем canonical и все параметры, которые влияют на работу теста.
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.
 // В Search Console по каждому файлу видно, сколько адресов языка проиндексировано.
