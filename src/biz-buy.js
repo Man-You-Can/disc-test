@@ -2,6 +2,7 @@
    Разметку формы кладёт сборка (build.js, bizBuyHTML), логику — эта функция. Цена кода — по пакетам businessPacks (как в таблице на странице):
    чем больше кодов, тем дешевле каждый; сервер считает так же и сверяет цену кода (private/server/src/team.js). Запросы к серверу оплаты:
      POST <payEndpoint>/biz/order {lang, email, qty, team, org, unit} → {ok: true, order, key, url} или {ok: false, error, price?}
+     POST <payEndpoint>/biz/workshop (ru) — те же данные плюс kitPrice, total, единая оплата набора и кодов
      GET  <payEndpoint>/status?order=…&key=…  → {ok: true, status: 'new' | 'paid' | 'sent' | 'failed' | 'refunded'} (sent — письмо с кодами ушло)
    После оплаты банк возвращает покупателя сюда же с ?order=<номер>&pay=ok или &pay=fail; номер, ключ и e-mail заказа — в sessionStorage (disc.bizpay).
    Цели системы веб-аналитики: biz-buy (нажата «Купить»), biz-pay-start, biz-pay-error, biz-pay-done (вернулся после оплаты, с суммой), biz-pay-fail.
@@ -11,7 +12,7 @@
 function initBizBuy(c){
   var T = c.T, $ = c.$, esc = c.esc, form = $('#bizBuy'), box = $('#bizStatus');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, EMAIL_MAX = 64;
-  function track(goal, params){ if(window.discTrack) window.discTrack(goal, params); }
+  function track(goal, params){ try{ if(window.discTrack) window.discTrack(goal, params); }catch(e){} }
   function ssGet(){ try{ return JSON.parse(sessionStorage.getItem('disc.bizpay') || 'null'); }catch(e){ return null; } }
   function ssSet(v){ try{ sessionStorage.setItem('disc.bizpay', JSON.stringify(v)); }catch(e){} }
   function fill(s, v){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return k in v ? v[k] : m; }); }
@@ -22,22 +23,32 @@ function initBizBuy(c){
   var packs = (c.packs || []).slice().sort(function(a, b){ return a.from - b.from; });
   function unit(n){ var u = 0; packs.forEach(function(p){ if(n >= p.from) u = p.price; }); return u; }
 
+  var ws = c.workshop && form ? c.workshop(c, money, unit, track) : null;
   /* возврат со страницы оплаты */
   var q = location.search, m = /[?&]order=(BIZ-[A-Z0-9-]{4,40})(?:&|$)/.exec(q), pay = (/[?&]pay=(ok|fail)(?:&|$)/.exec(q) || [])[1];
   if(m && pay === 'fail'){
     var rf = ssGet(); say('err', esc(T.status.failed));
+    if(ws && rf && rf.order === m[1]) ws.restore(rf);
     if(rf && rf.order === m[1] && !rf.fail){ rf.fail = true; ssSet(rf); track('biz-pay-fail'); }
   } else if(m && pay === 'ok'){
     var rec = ssGet();
-    if(!rec || rec.order !== m[1] || !rec.key) say('ok', esc(T.status.thanks));
+    if(!rec || rec.order !== m[1] || !rec.key) say('ok', esc(ws ? ws.unknown : T.status.thanks));
     else {
-      if(!rec.done){ rec.done = true; ssSet(rec); track('biz-pay-done', {order_price: rec.total || 0, currency: cur}); }
       var TEXT = {'new': ['', T.status.wait], paid: ['ok', T.status.paid], sent: ['ok', T.status.sent], failed: ['err', T.status.failed]}, tries = 0;
+      if(!ws && !rec.done){ rec.done = true; ssSet(rec); track('biz-pay-done', {order_price: rec.total || 0, currency: cur}); }
+      if(ws){
+        ws.restore(rec);
+        ws.status(TEXT,rec);
+      }
       say('', esc(T.status.wait));
       (function ask(){
         fetch(c.endpoint + '/status?order=' + encodeURIComponent(rec.order) + '&key=' + encodeURIComponent(rec.key))
           .then(function(res){ return res.json(); })
           .then(function(j){ var s = j && j.ok ? String(j.status) : '', t = TEXT[s];
+            if((s === 'paid' || s === 'sent') && !rec.done){
+              rec.done = true; ssSet(rec);
+              track('biz-pay-done', {order_price: rec.total || 0, currency: cur, kit: rec.kit ? 1 : 0});
+            }
             if(t) say(t[0], esc(t[1]).replace(esc('{email}'), '<span class="ym-hide-content">'+esc(rec.email || '')+'</span>'));
             if((s === 'new' || s === 'paid') && ++tries < 45) setTimeout(ask, 4000); })
           .catch(function(){ if(++tries < 45) setTimeout(ask, 8000); });
@@ -48,14 +59,15 @@ function initBizBuy(c){
 
   if(!form) return;
   var qty = $('#bizQty'), team = $('#bizTeam'), org = $('#bizOrg'), orgRow = $('#bizOrgRow'), email = $('#bizEmail'), btn = $('#bizPay'), err = $('#bizErr'), busy = false;
-  function n(){ var v = parseInt(qty.value, 10); return isNaN(v) ? c.min : Math.max(c.min, Math.min(c.max, v)); }
+  function n(){ var v = ws ? Number(qty.value) : parseInt(qty.value, 10); return isNaN(v) ? c.min : Math.max(c.min, Math.min(c.max, Math.floor(v))); }
   function price(){
-    var k = n(), u = unit(k), t = Math.round(k * u * 100) / 100;
+    var k = n(), u = unit(k), t = Math.round(k * u * 100) / 100 + (ws ? ws.extra() : 0);
     [].forEach.call(form.querySelectorAll('.go-chip'), function(x){ x.setAttribute('aria-pressed', String(+x.getAttribute('data-n') === k)); });
     var line = esc(fill(T.line, {n: k, units: plural(k, T.units), unit: money(u)}));
     var next = packs.filter(function(p){ return p.from > k; })[0];
-    if(next) line += '<br><span class="muted">' + esc(fill(T.addMore, {k: next.from - k, unit: money(next.price)})) + '</span>';
-    if(c.retail > u) line += '<br><span class="ok">' + esc(fill(T.save, {sum: money(Math.round((c.retail - u) * k * 100) / 100)})) + '</span>';
+    if(ws) ws.draw(k,u);
+    if(!ws && next) line += '<br><span class="muted">' + esc(fill(T.addMore, {k: next.from - k, unit: money(next.price)})) + '</span>';
+    if(!ws && c.retail > u) line += '<br><span class="ok">' + esc(fill(T.save, {sum: money(Math.round((c.retail - u) * k * 100) / 100)})) + '</span>';
     $('#bizPrice').innerHTML = line;
     $('#bizTotal').textContent = money(t);
     if(!busy) btn.textContent = fill(T.submit, {total: money(t)});
@@ -63,34 +75,47 @@ function initBizBuy(c){
   function all(){ qty.value = n(); orgRow.hidden = !team.checked; price(); err.hidden = true; }
   form.addEventListener('click', function(ev){ var b = ev.target.closest('.go-pm,.go-chip'); if(!b) return; ev.preventDefault();
     qty.value = b.getAttribute('data-n') ? b.getAttribute('data-n') : n() + (+b.getAttribute('data-d')); all(); });
-  qty.addEventListener('input', function(){ if(qty.value !== '' && +qty.value >= c.min) price(); });
-  qty.addEventListener('blur', all);
-  team.addEventListener('change', all);
+  qty.addEventListener('input', function(){
+    if(ws && !qty.validity.valid){ ws.invalid(); return; }
+    if(qty.value !== '' && +qty.value >= c.min) price();
+  });
+  qty.addEventListener('blur', function(){ if(!ws || qty.validity.valid) all(); });
+  team.addEventListener('change', function(){
+    if(ws && !qty.validity.valid){orgRow.hidden = !team.checked; ws.invalid(); return;}
+    all();
+  });
   [email, org].forEach(function(x){ x.addEventListener('input', function(){ x.classList.remove('go-bad'); err.hidden = true; }); });
-  function setBusy(on){ busy = on; btn.disabled = on; if(on) btn.textContent = T.wait; else price(); }
+  if(ws) ws.bind(all,n);
+  function setBusy(on){ busy = on; btn.disabled = on;
+    if(ws) form.querySelectorAll('input,button:not(#bizPay)').forEach(function(x){x.disabled=on;});
+    if(on) btn.textContent = T.wait; else price(); }
   window.addEventListener('pageshow', function(ev){ if(ev.persisted) setBusy(false); });
 
   form.addEventListener('submit', function(ev){
     ev.preventDefault(); if(busy) return;
+    if(ws && !qty.validity.valid){ qty.reportValidity(); return; }
     var k = n(), em = email.value.trim(), tm = team.checked, og = org.value.trim().replace(/\s+/g, ' '), bad = null;
     qty.value = k;
     if(em.length > EMAIL_MAX || !EMAIL_RE.test(em)){ email.classList.add('go-bad'); bad = bad || [T.checkEmail, email]; }
     if(tm && og.length < 2){ org.classList.add('go-bad'); bad = bad || [T.checkOrg, org]; }
     if(bad){ err.textContent = bad[0]; err.hidden = false; bad[1].focus(); return; }
     err.hidden = true; setBusy(true); track('biz-buy', {qty: k, team: tm ? 1 : 0});
-    var u = unit(k);
+    var u = unit(k), extra = ws ? ws.extra() : 0, total = Math.round(k * u * 100) / 100 + extra;
+    var request = {lang: c.L.lang, email: em, qty: k, team: tm, org: tm ? og : '', unit: u};
+    if(extra){ request.kitPrice = extra; request.total = total; }
+    try{ if(window.discOrderAttribution) request = window.discOrderAttribution(request) || request; }catch(e){}
     // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
-    fetch(c.endpoint + '/biz/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: c.L.lang, email: em, qty: k, team: tm, org: tm ? og : '', unit: u}))})
+    fetch(c.endpoint + (extra ? '/biz/workshop' : '/biz/order'), {method: 'POST', body: JSON.stringify(request)})
       .then(function(res){ return res.text(); })
       .then(function(txt){ var j = null; try{ j = JSON.parse(txt); }catch(e){}
         if(j && !j.ok && j.error === 'price' && j.price > 0){ throw new Error('price'); }
         if(!j || !j.ok || !j.url || !j.order) throw new Error((j && j.error) || 'bad response');
         var url = new URL(j.url, location.href);   // платёжная страница: только https (на локальной заглушке — тот же адрес, что у сайта)
         if(url.protocol !== 'https:' && url.origin !== location.origin) throw new Error('bad url');
-        ssSet({order: String(j.order), key: String(j.key || ''), email: em, total: Math.round(k * u * 100) / 100});
+        ssSet({order: String(j.order), key: String(j.key || ''), email: em, total: total, qty: k, kit: !!extra, team: tm});
         track('biz-pay-start'); location.href = url.href; })
       .catch(function(e){ setBusy(false); err.hidden = false; var m2 = e && e.message;
-        if(m2 === 'price') err.textContent = T.priceChanged;
+        if(m2 === 'price') err.textContent = ws ? ws.priceChanged : T.priceChanged;
         else if(m2 === 'bad email'){ err.textContent = T.checkEmail; email.classList.add('go-bad'); email.focus(); }
         else if(m2 === 'bad org'){ err.textContent = T.checkOrg; org.classList.add('go-bad'); org.focus(); }
         else if(m2 === 'bad qty') err.textContent = fill(T.checkQty, {min: c.min, max: c.max});
