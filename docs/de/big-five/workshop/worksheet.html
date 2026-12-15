@@ -1,0 +1,84 @@
+<!doctype html><html lang="de" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Einsatzplan für die Konferenz · Big Five</title><style>.bfp-offline{margin:0 auto;padding:24px 14px;max-width:760px;background:#f3f5f0;color:#1f3030;--ink:#1f3030;--surface:#fff;--line:#d1ddd6;--line-strong:#91a69c;--soft:#ecf4ef;--muted:#48635a;font:17px/1.6 system-ui,sans-serif}
+.bfp-offline *{box-sizing:border-box}
+.bfp,.bfp-sheet,.bfp-card,.bfp-links{overflow-wrap:anywhere;line-height:1.65}
+.bfp :is(h1,h2,h3),.bfp-sheet :is(h1,h2),.bfp-card h1{line-height:1.3;text-wrap:pretty;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.bfp :is(h2,h3),#worksheet{scroll-margin-block-start:64px}
+.bfp h3{margin-block:24px 8px}
+.bfp a:not(.bfp-btn){text-decoration:underline;text-underline-offset:.18em;text-decoration-color:var(--c);color:var(--ink)}
+.bfp a:hover{text-decoration-thickness:2px}
+.bfp summary{cursor:pointer;font-weight:650}
+.bfp details{padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin:18px 0}
+.bfp details ol{padding-inline-start:24px}
+.bfp blockquote{margin:16px 0;border-inline-start:4px solid var(--s);padding:16px 20px;background:var(--surface);border-radius:6px}
+.bfp table{width:100%;min-width:0;margin:24px 0;border-collapse:collapse;line-height:1.4;font-variant-numeric:tabular-nums}
+.bfp :is(th,td){text-align:start;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top;hyphens:auto;letter-spacing:normal;text-transform:none;white-space:normal}
+.bfp th{font-weight:650}
+.bfp thead{background:var(--soft)}
+.bfp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:18px 10px}
+.bfp-actions .bfp-btn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;border:1px solid var(--line-strong);border-radius:12px;padding:10px 15px;background:var(--surface);font:inherit;font-size:15px;line-height:1.4;font-weight:650;color:var(--ink);text-decoration:none;text-align:center;cursor:pointer}
+.bfp-actions .bfp-btn:first-child{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.bfp-actions .bfp-btn:hover{text-decoration:underline}
+.bfp-actions .bfp-btn:focus-visible,.bfp-sheet textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.bfp-mark{font-size:14px;font-weight:650;color:var(--muted)}
+.bfp-sheet,.bfp-card{margin:36px 0 24px;padding:clamp(16px,4vw,32px);border:1px solid var(--line-strong);border-radius:20px;background:var(--surface);color:var(--ink)}
+.bfp-sheet :is(h1,h2),.bfp-card h1{font-size:clamp(22px,4vw,30px);margin:8px 0}
+.bfp-note{font-size:15px;color:var(--muted)}
+.bfp-field{display:block;line-height:1.4;margin-top:18px}
+.bfp-field b{display:block;font-weight:650}
+.bfp-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.bfp-options label{font-size:15px;color:var(--muted)}
+.bfp-field textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;color:var(--ink);background:var(--soft);border:1px solid var(--line-strong);border-radius:10px;padding:10px;margin-top:6px;font:inherit;font-size:16px;line-height:1.45}
+.bfp-text{display:none}
+@media screen and (max-width:540px){
+  .bfp :is(th,td){padding:9px 5px;font-size:14px}
+  .bfp table{table-layout:fixed}
+  .bfp-options{grid-template-columns:1fr;gap:10px}
+  .bfp-actions .bfp-btn{width:100%}
+}
+@media print{
+  @page{margin:13mm}
+  body,#app,.bfp-offline{margin:0;padding:0;max-width:none;background:white;color:black}
+  .bfp-actions,.bfp-field textarea,.crumbs,.content .updated,.no-print,
+  [data-bfp-mode="sheet"] .bfp,[data-bfp-mode="article"] .bfp-sheet{display:none!important}
+  .bfp :is(h1,h2,h3),.bfp-sheet :is(h1,h2){break-after:avoid}
+  .bfp :is(blockquote,tr),.bfp-field{break-inside:avoid}
+  .bfp,.bfp-sheet,.bfp-card,.bfp-options label,.bfp-mark{color:black;background:white;font-size:10pt;line-height:1.3}
+  .bfp p{margin:7pt 0}
+  .bfp-sheet,.bfp-card{margin:0;border:none;padding:0}
+  .bfp-offline .bfp-card{font-size:14pt;line-height:1.6}
+  body:not([data-bfp-mode]) .bfp + .bfp-sheet{break-before:page}
+  .bfp-sheet :is(h1,h2){font-size:16pt;margin:4pt 0}
+  .bfp-sheet p{margin:4pt 0 8pt}
+  .bfp-field{margin:6pt 0 0;line-height:1.2}
+  .bfp-options{margin:2pt 0 0}
+  .bfp-text{display:block;min-height:15mm;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #888;margin-top:3pt;padding:3pt;box-sizing:border-box}
+}
+</style></head>
+<body class="bfp-offline"><main><section class="bfp-sheet" id="worksheet"><div class="bfp-mark">Big Five · Arbeitsblatt</div>
+      <h1>Einsatzplan für die Konferenz</h1><p>Beide Aufgaben beginnen gleichzeitig. Die Koordination kann nur in den ersten zehn Minuten an einer Stelle helfen. Lassen Sie die Testergebnisse der Gruppe weg.</p>
+      <div class="ym-hide-content"><label class="bfp-field"><b>Was wir über Nina und Timur sicher wissen</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Was wir über Nina und Timur sicher wissen"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Welche erste Vermutung wir prüfen wollen</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Welche erste Vermutung wir prüfen wollen"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Je eine Frage an beide Personen</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Je eine Frage an beide Personen"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Wie sich die Entscheidung nach den Gesprächen geändert hat</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Wie sich die Entscheidung nach den Gesprächen geändert hat"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Wer die Gäste begrüßt und welche Hilfe dabei nötig ist</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Wer die Gäste begrüßt und welche Hilfe dabei nötig ist"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Wer die Diskussion moderiert und wie die Zeit im Blick bleibt</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Wer die Diskussion moderiert und wie die Zeit im Blick bleibt"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Drei Fragen für unser nächstes Teamtreffen</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Drei Fragen für unser nächstes Teamtreffen"></textarea><span class="bfp-text" dir="auto"></span></label><label class="bfp-field"><b>Wo wir es ausprobieren, wer fragt und wann wir Bilanz ziehen</b><textarea class="ym-disable-keys" rows="2" dir="auto" autocomplete="off" spellcheck="false" aria-label="Wo wir es ausprobieren, wer fragt und wann wir Bilanz ziehen"></textarea><span class="bfp-text" dir="auto"></span></label></div>
+      <div class="bfp-actions"><button type="button" class="bfp-btn" data-bfp-print="sheet">Arbeitsblatt drucken</button></div></section></main><script>// Worksheets stay in the document. Mirror the full answer for printing, including long entries.
+(function () {
+  'use strict';
+  function prepare() {
+    document.querySelectorAll('.bfp-sheet textarea').forEach(function (field) {
+      field.nextElementSibling.textContent = field.value;
+    });
+  }
+  window.addEventListener('beforeprint', prepare);
+  window.addEventListener('afterprint', function () {
+    document.body.removeAttribute('data-bfp-mode');
+    document.querySelectorAll('.bfp-text').forEach(function (node) { node.textContent = ''; });
+  });
+  document.querySelectorAll('[data-bfp-print]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.body.setAttribute('data-bfp-mode', button.dataset.bfpPrint);
+      prepare();
+      window.print();
+    });
+  });
+})();
+</script></body></html>
