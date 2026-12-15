@@ -1,0 +1,97 @@
+.wrap{max-width:1100px}
+.content>:not(.ws){max-width:760px;margin-inline:auto}
+.content>.ws+*{margin-top:52px}
+.ws{--accent:light-dark(#196a56,#88d9bb);--tint:light-dark(#e4f2ec,#1d3530)}
+.ws section,#request{scroll-margin:20px}
+.ws-hero,.ws-plan,.ws-map,.ws-calc{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,48px)}
+.ws-hero{align-items:center;padding:20px 0 40px}
+.ws-label{font-size:13px;font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}
+.ws h1{font-size:clamp(36px,4.2vw,52px);line-height:1.12;font-weight:500;letter-spacing:-.018em;margin:15px 0 18px;text-wrap:balance}
+.ws h1 em{font-style:normal;color:var(--accent);white-space:nowrap}
+.ws p{margin:0 0 18px;font-size:16px;line-height:1.55;color:var(--muted)}
+.ws-hero p{font-size:18px;max-width:49ch;margin-bottom:24px;color:var(--ink)}
+.ws-art svg{width:100%;height:auto;display:block}
+.ws-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ws .btn{min-height:48px;white-space:normal;text-align:center}
+.ws a:not(.btn){color:inherit;text-underline-offset:4px}
+.ws .ws-textlink{display:inline-block;margin-top:18px;font-size:15px}
+.ws h2{font-size:clamp(25px,3vw,34px);line-height:1.16;font-weight:500;letter-spacing:-.018em;margin:0 0 12px;text-wrap:balance}
+.ws h3{margin:0 0 12px;font-size:21px;color:var(--ink);letter-spacing:-.01em;text-transform:none;font-family:var(--font-head);font-weight:500}
+.ws .ws-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ws .ws-choice{border-radius:16px;display:grid;gap:4px;padding:18px 20px;text-align:left;background:var(--surface);text-decoration:none;font:inherit;line-height:1.35;color:var(--ink);border:1px solid var(--line);cursor:pointer;position:relative}
+.ws-choice b,.ws-choice strong{font-family:var(--font-head);letter-spacing:-.005em;font-size:19px;font-weight:500}
+.ws-choice strong{font-size:25px;margin-top:10px}
+.ws-choice small{font-size:14px;color:var(--muted)}
+.ws-choice:hover{border-color:var(--accent)}
+.ws .ws-choice[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.ws-choice[aria-pressed=true]:after{content:"✓";position:absolute;top:15px;right:15px;color:var(--surface);background:var(--accent);font-weight:600;width:22px;height:22px;text-align:center;border-radius:50%;line-height:22px}
+.ws-calc{border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:30px;grid-template-columns:1.25fr 1fr}
+.ws-config,.ws-checkout,.ws-plan>*{min-width:0}
+.ws-quantity,.ws-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ws-quantity label{font-weight:600}
+.ws-rates{font-size:14px;margin-top:6px;color:var(--muted)}
+.ws-rates summary{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ws .ws-addon{border-top:1px solid var(--line);padding:18px 0 0;margin-top:18px;font-size:15px;line-height:1.48}
+.ws-addon b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.ws-addon input{margin-top:3px;accent-color:var(--accent)}
+.ws .hint{font-size:14px;margin:6px 0 0}
+.ws .field{margin:18px 0 0}
+.ws .ws-checkout{background:var(--paper);border-radius:14px;padding:24px;align-self:start}
+.ws-row{font-size:15px;margin-bottom:8px}
+.ws .biztotal{margin-top:14px}
+.ws .ws-checkout .btn{width:100%;margin-top:12px}
+.ws-checkout .paym{margin:12px 0 0;font-size:13px}
+.ws #wsSize,.ws #bizErr{color:var(--ink);padding:10px;border-left:3px solid var(--i);margin-top:10px}
+.ws #example{margin:60px 0 32px}
+.ws .ws-label+h2{margin-top:10px}
+.ws #example>p{max-width:75ch;font-size:18px}
+.ws-plan{margin-top:26px}
+.ws-plan ol{list-style:none;padding:0;margin:0}
+.ws-plan li{border-top:1px solid var(--line);display:flex;gap:16px;padding:15px 0;line-height:1.45;margin:0;color:var(--muted);font-size:15px}
+.ws-plan li span{font:500 14px/1.7 var(--font-mono);white-space:nowrap;color:var(--accent)}
+.ws-plan li b{font-size:17px;display:block;color:var(--ink);margin-bottom:3px}
+.ws-exercise img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.ws-exercise h3{margin-top:22px}
+.ws-exercise p{margin-bottom:10px}
+.ws-map{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:32px;margin:32px 0 20px;align-items:center}
+.ws-map ol{margin:0;padding-left:22px}
+.ws-map li{margin:0 0 10px}
+.ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
+.ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}
+.ws-bar i{height:14px;background:var(--tone);width:calc(var(--n) * 25%);border-radius:5px}
+@media(max-width:900px){
+  .ws .ws-choice{padding:14px}
+  .ws-choice small{font-size:13px}
+  .ws-choice b{font-size:17px}
+  .ws-calc,.ws .ws-checkout,.ws-map{padding:18px}
+  .ws-hero{grid-template-columns:1.2fr 1fr}
+  .ws .btn{padding-inline:13px}
+  .ws-hero p{font-size:16px}
+}
+@media(max-width:760px){
+  .ws .ws-options{grid-template-columns:1fr 1fr;gap:9px}
+  .ws-hero,.ws-plan,.ws-map,.ws-calc{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ws-hero{padding:14px 0 30px}
+  .ws-art svg{max-height:248px}
+  .ws .ws-choice[aria-pressed=true]:after{top:9px;right:9px;width:17px;height:17px;font-size:12px;line-height:17px}
+  .ws-choice strong{font-size:22px;margin-top:7px}
+  .ws h1{font-size:clamp(30px,8.7vw,39px);max-width:18ch}
+  .ws-label{font-size:11px}
+  .ws .ws-links .btn{flex:auto;font-size:14px;padding-inline:10px}
+  .ws-links{gap:7px}
+  .ws .ws-textlink{font-size:14px;margin-top:14px}
+  .ws-calc,.ws-map{padding:16px}
+  .ws .ws-checkout{margin:0 -6px;padding:14px}
+  .ws .ws-choice{padding:14px 10px}
+  .ws #example{margin-top:40px}
+  .ws-bar{grid-template-columns:26px 130px 1fr 12px;font-size:14px;gap:6px}
+  .ws-plan li{gap:10px}
+}
+@media(max-width:410px){
+  .ws .ws-choice small{font-size:12px}
+  .ws-choice b{font-size:15px}
+  .ws-choice[aria-pressed=true] small:first-child{padding-right:17px}
+  .ws .ws-links .btn{padding-inline:7px;font-size:13px}
+  .ws .ws-art svg{max-height:240px}
+  .ws .ws-checkout .xbig{font-size:23px}
+}

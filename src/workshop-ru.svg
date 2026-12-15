@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 364" fill="none">
+  <defs>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#6d9991" opacity=".34"/></pattern>
+    <g id="listener">
+      <path d="M-43 38Q-44 4-23 0L25 0Q48 6 42 38L34 50H-34Z" fill="#182f39" opacity=".16"/>
+      <rect x="-45" y="-22" width="90" height="50" rx="22" fill="#243f48"/>
+      <path d="M-38 12Q-32-12 0-5Q35-12 38 12L35 33Q17 46-34 34Z" fill="currentColor"/>
+      <path d="M-26 13Q-51 26-40 56L-24 64M28 13Q48 22 44 43L33 59" stroke="currentColor" stroke-width="19" stroke-linecap="round"/>
+      <path d="M-25 64L-14 68M34 59L29 69" stroke="var(--skin)" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="0" cy="16" rx="22" ry="23" fill="var(--skin)"/>
+      <path d="M-20 27C-31 13-21-9-3-10C14-13 30 1 21 24L16 32L13 18Q-1 32-19 27" fill="var(--hair)"/>
+    </g>
+    <g id="notes">
+      <rect width="43" height="33" rx="2" fill="#cbd9d7"/>
+      <rect width="43" height="33" x="-1" y="-2" rx="2" fill="#fff" stroke="#d4dfdf"/>
+      <path d="M6 6h27M6 11h20M6 16h26M6 21h14" stroke="#7d918f" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M37 9v20" stroke="#e69738" stroke-width="3"/><path d="M37 29v3" stroke="#334751" stroke-width="2"/>
+    </g>
+    <g id="cup"><circle cx="2" cy="3" r="11" fill="#1b3741" opacity=".1"/><circle r="10.5" fill="#fff" stroke="#bdcbc9"/><circle cx="-1" cy="-1" r="7" fill="#814930"/><path d="M10 0h4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+  </defs>
+  <rect x="1" y="1" width="466" height="362" rx="28" fill="#dcece7"/>
+  <rect x="1" y="1" width="466" height="362" rx="28" fill="url(#grid)"/>
+  <g transform="translate(234 182)">
+    <circle cy="9" r="131" fill="#2a5a52" opacity=".13"/>
+    <circle r="129" fill="#b9cdc8"/>
+    <circle cy="-4" r="128" fill="#fffdf7"/>
+    <use href="#listener" transform="rotate(-39) translate(0 -164)" color="#db5348" style="--skin:#f2b48a;--hair:#303139"/>
+    <use href="#listener" transform="rotate(42) translate(0 -164)" color="#f0af31" style="--skin:#a96645;--hair:#2b292a"/>
+    <use href="#listener" transform="rotate(140) translate(0 -164)" color="#3a9d76" style="--skin:#ffc9a0;--hair:#8c5032"/>
+    <use href="#listener" transform="rotate(222) translate(0 -164)" color="#4c7fc4" style="--skin:#be805d;--hair:#452d26"/>
+    <use href="#notes" transform="translate(-51 -34) rotate(144)"/>
+    <use href="#notes" transform="translate(35 -75) rotate(22)"/>
+    <use href="#notes" transform="translate(-79 60) rotate(-35)"/>
+    <use href="#cup" transform="translate(-16 -95) rotate(64)"/>
+    <use href="#cup" transform="translate(91 5) rotate(45)"/>
+    <use href="#cup" transform="translate(-96 16) rotate(160)"/>
+    <use href="#cup" transform="translate(0 96)"/>
+    <path d="M39 54l30-10M38 61l29-10" stroke="#789694" stroke-width="4" stroke-linecap="round"/>
+    <g font-family="Arial,sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#fff">
+      <g transform="translate(-24 -22) rotate(-10)"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#cf4b40"/><text y="8">D</text></g>
+      <g transform="translate(24 -23) rotate(9)"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#edac2c"/><text y="8" fill="#493708">I</text></g>
+      <g transform="translate(24 23) rotate(-6)"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#368963"/><text y="8">S</text></g>
+      <g transform="translate(-24 24) rotate(7)"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#4276bc"/><text y="8">C</text></g>
+    </g>
+  </g>
+  <g transform="translate(28 88)"><path d="M0 16Q0 0 16 0H44Q60 0 60 17V34L69 43L49 39H16Q0 39 0 23Z" fill="#fff"/><path d="M14 15H46M14 24H36" stroke="#cc5044" stroke-width="4" stroke-linecap="round"/></g>
+  <g transform="translate(375 221)"><path d="M0 18Q0 0 18 0H44Q62 0 62 18Q62 38 44 38H19L1 46L5 33Q0 30 0 18" fill="#fff"/><g fill="#31875e"><circle cx="19" cy="19" r="3.5"/><circle cx="31" cy="19" r="3.5"/><circle cx="43" cy="19" r="3.5"/></g></g>
+</svg>
