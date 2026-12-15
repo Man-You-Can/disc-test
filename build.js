@@ -75,6 +75,7 @@ const businessHTML = require(path.join(SRC, 'business.js'));
 const businessJs = fs.readFileSync(path.join(SRC, 'business.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
 const kitBuyJs = fs.readFileSync(path.join(SRC, 'kit-buy.js'), 'utf8');
 const workshopPage = require('./src/workshop');
+const teamGuides = require('./src/team-guides');
 const bizBuyJs = fs.readFileSync(path.join(SRC, 'biz-buy.js'), 'utf8');
 const giftJs = fs.readFileSync(path.join(SRC, 'gift.js'), 'utf8'), giftCss = fs.readFileSync(path.join(SRC, 'gift.css'), 'utf8');
 const pairJs = fs.readFileSync(path.join(SRC, 'pair.js'), 'utf8'), pairCss = fs.readFileSync(path.join(SRC, 'pair.css'), 'utf8');
@@ -793,6 +794,10 @@ const profileCard = (L, key, base) => { const pr = L.profiles[key]; const names 
   return `<a class="pcard" href="${base}profiles/${key.toLowerCase()}/">${badge(key)}<span><strong>${escFull(pr.name)}</strong><small>${key} · ${escFull(names)}</small><p>${escFull(truncate(pr.summary, 110))}</p></span></a>`; };
 
 function writeContentPage(L, sub, opts) {
+  if (teamGuides.sources.has(sub)) {
+    opts = { ...opts, content: opts.content + teamGuides.links(L.content.workshopGuides, '../teams/', escFull, arrow(L)),
+      css: (opts.css || '') + teamGuides.linksCss, files: [...(opts.files || []), 'src/team-guides.js'] };
+  }
   const t = tFor(L), f = FONTS[L.lang] || FONTS.default;
   const depth = (pathOf(L.lang) + sub).split('/').length - 1, rootRel = depth ? '../'.repeat(depth) : './';
   const base = rootRel + pathOf(L.lang), homeHref = base || './';
@@ -932,6 +937,15 @@ const pdfInfo = code => { const f = path.join(ASSETS, 'pdf', `disc-test-${code}.
   const m = s.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/); return { file: `disc-test-${code}.pdf`, size: buf.length, pages: m ? +m[1] : (s.match(/\/Type\s*\/Page(?!s)/g) || []).length }; };
 for (const L of locales) {
   const t = tFor(L), C = L.content;
+  teamGuides.slugs.forEach((slug, index) => {
+    const {title, description} = C.workshopGuides.articles[index];
+    writeContentPage(L, 'teams/' + slug + '/', {
+      title, description, article: true, navKey: 'nav.teams',
+      crumbs: [{ name: t('nav.teams'), href: '../', sub: 'teams/' }, { name: title }],
+      content: teamGuides.render(C.workshopGuides, index, escFull, arrow(L)),
+      css: teamGuides.css, files: ['src/team-guides.js']
+    });
+  });
   const workshopLinks = hasWorkshop(L) ? workshopPage.links(L, escFull, arrow(L)) : {};
   const seeAlso = (base, cur) => `<p class="seealso">${MATERIALS.filter(([k]) => k !== cur).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])} ${arrow(L)}</a>`).join(' · ')}</p>`;
   // Keep the DISC test and its primary action first. The destination page view
