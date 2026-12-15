@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poprowadź warsztat DISC dla zespołu w 60 minut</title>
-<meta name="description" content="Skorzystaj z gotowego planu i 16 slajdów, żeby porozmawiać o informacji zwrotnej. Ustalcie dwie zasady do wypróbowania w przyszłym tygodniu.">
+<title>Warsztat DISC dla zespołu w 60 minut – ćwiczenia i raporty</title>
+<meta name="description" content="Poprowadź warsztat DISC. Zobacz ćwiczenie o informacji zwrotnej i przykładową mapę zespołu. Porównaj ceny raportów indywidualnych z zestawem prowadzącego i bez niego.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
@@ -15,8 +15,8 @@
 <script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Test DISC">
-<meta property="og:title" content="Poprowadź warsztat DISC dla zespołu w 60 minut">
-<meta property="og:description" content="Skorzystaj z gotowego planu i 16 slajdów, żeby porozmawiać o informacji zwrotnej. Ustalcie dwie zasady do wypróbowania w przyszłym tygodniu.">
+<meta property="og:title" content="Warsztat DISC dla zespołu w 60 minut – ćwiczenia i raporty">
+<meta property="og:description" content="Poprowadź warsztat DISC. Zobacz ćwiczenie o informacji zwrotnej i przykładową mapę zespołu. Porównaj ceny raportów indywidualnych z zestawem prowadzącego i bez niego.">
 <meta property="og:url" content="https://disc-test.org/pl/business/">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
@@ -34,7 +34,7 @@
 <meta property="og:image" content="https://disc-test.org/og/pl.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Poprowadź warsztat DISC dla zespołu w 60 minut">
+<meta property="og:image:alt" content="Warsztat DISC dla zespołu w 60 minut – ćwiczenia i raporty">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://disc-test.org/og/pl.png">
 <meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
@@ -61,7 +61,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Poprowadź warsztat DISC dla zespołu w 60 minut","description":"Skorzystaj z gotowego planu i 16 slajdów, żeby porozmawiać o informacji zwrotnej. Ustalcie dwie zasady do wypróbowania w przyszłym tygodniu.","url":"https://disc-test.org/pl/business/","inLanguage":"pl","isPartOf":{"@type":"WebSite","name":"DISC Test","url":"https://disc-test.org/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://disc-test.org/pl/"},{"@type":"ListItem","position":2,"name":"Usługi","item":"https://disc-test.org/pl/services/"},{"@type":"ListItem","position":3,"name":"Dla organizacji","item":"https://disc-test.org/pl/business/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Warsztat DISC dla zespołu w 60 minut – ćwiczenia i raporty","description":"Poprowadź warsztat DISC. Zobacz ćwiczenie o informacji zwrotnej i przykładową mapę zespołu. Porównaj ceny raportów indywidualnych z zestawem prowadzącego i bez niego.","url":"https://disc-test.org/pl/business/","inLanguage":"pl","isPartOf":{"@type":"WebSite","name":"DISC Test","url":"https://disc-test.org/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://disc-test.org/pl/"},{"@type":"ListItem","position":2,"name":"Usługi","item":"https://disc-test.org/pl/services/"},{"@type":"ListItem","position":3,"name":"Dla organizacji","item":"https://disc-test.org/pl/business/"}]}]</script>
 <link rel="preload" href="/fonts/golos-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/golos-text-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
@@ -926,6 +926,19 @@ body.has-consent{padding-bottom:160px}
 .ws-checkout .paym{margin:12px 0 0;font-size:13px}
 .ws #wsSize,.ws #bizErr{color:var(--ink);padding:10px;border-inline-start:3px solid var(--i);margin-top:10px}
 .ws #example{margin:60px 0 32px}
+.ws-cost,.ws-guide{max-width:760px;margin:48px auto 0}
+.ws .ws-cost table{display:table;min-width:0;table-layout:fixed;border-collapse:collapse;inline-size:100%;margin:20px 0 0;font-variant-numeric:tabular-nums}
+.ws-cost :is(td,th){border-bottom:1px solid var(--line);padding:12px 10px;text-align:end;overflow-wrap:anywhere;white-space:normal}
+.ws-cost th{letter-spacing:normal;text-transform:none;font-family:inherit;font-size:14px}
+.ws-cost th:first-child{text-align:start;width:26%}
+.ws-cost td:last-child{font-weight:600;background:var(--tint)}
+.ws .ws-cost .hint{margin:12px 0}
+.ws-guide h3{margin-top:24px}
+@media(max-width:540px){
+  .ws .ws-cost :is(th,td){font-size:13px;padding:10px 4px;line-height:1.45}
+  .ws-cost th:first-child{width:32%}
+  .ws .ws-cost thead th{font-size:12px;hyphens:auto}
+}
 .ws .ws-label+h2{margin-top:10px}
 .ws #example>p{max-width:75ch;font-size:18px}
 .ws-plan{margin-top:26px}
@@ -1000,7 +1013,7 @@ body.has-consent{padding-bottom:160px}
         <p>Skorzystaj z gotowego planu i 16 slajdów, żeby porozmawiać o informacji zwrotnej. Ustalcie dwie zasady do wypróbowania w przyszłym tygodniu.</p>
         <div class="ws-links">
           <a class="btn" href="#buy" data-goal="biz-cta">Wybierz pakiet ↓</a>
-          <a class="btn secondary" href="#example" data-goal="workshop-example">Zobacz przykład</a>
+          <a class="btn secondary" href="#example" id="wsExampleLink">Zobacz przykład</a>
         </div>
         <a class="ws-textlink" href="#buy" id="wsCodes" data-goal="workshop-codes">Same kody do raportów od 17,97 USD →</a>
       </div>
@@ -1094,7 +1107,7 @@ body.has-consent{padding-bottom:160px}
             <p class="hint" id="wsDelivery">Po opłaceniu zamówienia otrzymasz kody i zestaw w dwóch osobnych wiadomościach.</p></div>
             <p id="bizErr" class="small sendstatus err" role="alert" hidden></p>
             <button type="submit" class="btn" id="bizPay">Kup za 72,89 USD</button>
-            <a class="btn secondary" href="#request" id="wsInvoice" data-goal="workshop-invoice">Zapytaj o fakturę</a>
+            <a class="btn secondary" href="#request" id="wsInvoice">Zapytaj o fakturę</a>
             <p class="hint">Klikając „Kup”, akceptujesz warunki <a href="../offer/">regulaminu sprzedaży</a>. Dane karty podajesz na zabezpieczonej stronie płatności.</p><div class="paym"><span class="pml">Akceptujemy:</span><span class="pm pm-visa">VISA</span><span class="pm pm-mc"><svg viewBox="0 0 24 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B"/><path d="M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z" fill="#FF5F00"/></svg><span class="vh">Mastercard</span></span></div>
           </div>
         </div>
@@ -1131,6 +1144,25 @@ body.has-consent{padding-bottom:160px}
       </div>
     </section>
     <div class="ws-links"><a class="btn" href="#buy" data-goal="workshop-after-example">Wybierz pakiet ↑</a><a href="#request">Zadaj pytanie</a></div>
+    <section class="ws-cost" id="workshop-prices">
+      <h2 id="wsCostTitle">Ile kosztuje warsztat DISC dla zespołu?</h2>
+      <table aria-labelledby="wsCostTitle">
+        <thead><tr><th scope="col">Osoby</th><th scope="col">Same kody</th><th scope="col">Kody i zestaw</th></tr></thead>
+        <tbody><tr><th scope="row">5</th><td>29,95 USD</td><td>42,94 USD</td></tr><tr><th scope="row">10</th><td>59,90 USD</td><td>72,89 USD</td></tr><tr><th scope="row">25</th><td>149,75 USD</td><td>162,74 USD</td></tr><tr><th scope="row">50</th><td>249,50 USD</td><td>262,49 USD</td></tr></tbody>
+      </table>
+      <p class="hint">Podziel uczestników na grupy do 30 osób. Jedna osoba prowadząca może używać zestawu wielokrotnie.</p>
+      <p><a href="#buy">Wybierz pakiet ↑</a></p>
+    </section>
+    <section class="ws-guide">
+      <h2>Dla kogo</h2>
+      <ul><li>Dla HR i menedżerów: poznanie zespołu, wdrażanie nowych pracowników, rozmowa o tarciach między współpracownikami.</li><li>Dla akademii korporacyjnych i trenerów biznesu: materiał do programów o komunikacji, przywództwie i pracy zespołowej.</li></ul>
+      <h3>Co otrzyma każda osoba?</h3><p>Bezpłatny test pokazuje profil DISC. Kod odblokowuje szczegółowy raport w PDF. Można omówić sytuację z pracy bez ujawniania swoich wyników.</p>
+      <h3>Czy mogę samodzielnie poprowadzić warsztat?</h3><p>Lider zespołu lub osoba z HR może skorzystać ze scenariusza. Wybierz niedawne zadanie, pokaż slajd z czterema stylami i zapytaj, jak każdy chce otrzymywać uwagi.</p>
+      <p><a href="../group/">Zaproszenie i kod QR dla grupy →</a></p>
+      <h3>Czy warsztat można poprowadzić online?</h3><p>Tak. Scenariusz opisuje wariant online: zamiast narożników sali – osobne pokoje dla grup, zamiast papierowej mapy – wspólna tablica online.</p>
+      <h3>Czy mogę powtórzyć warsztat z innym zespołem?</h3><p>Tak. Ta sama osoba może ponownie wykorzystać materiały. Każdy nowy uczestnik, który chce otrzymać indywidualny raport, potrzebuje niewykorzystanego kodu.</p>
+      <p><a href="../kit/" data-goal="workshop-kit-preview">Zobacz materiały →</a></p>
+    </section>
   </div><h2>Jak to działa</h2><ol><li>Wybierz liczbę kodów. Jeśli masz już zestaw, odznacz go. O fakturę i inne dokumenty zapytaj przez formularz.</li><li>Zaraz po płatności kody przyjdą na twój e-mail: listą w wiadomości i w pliku. Jeśli księgowość potrzebuje faktury lub innych dokumentów, napisz do nas przez formularz na dole strony.</li><li>Wyślij uczestnikom link do testu i każdemu jeden kod. Test trwa około 10 minut i nie wymaga rejestracji.</li><li>Na ekranie wyniku uczestnik klika „Mam kod”, wpisuje kod i swój adres e-mail. Raport przychodzi do niego e-mailem w ciągu kilku minut.</li><li>Raport o zespole: kiedy wszyscy zrobią test, kliknij „Zamów raport o zespole” na stronie zespołu. Link do niej przyjdzie w wiadomości z kodami.</li></ol><h2 id="code">Jak uczestnik wpisuje kod</h2><p>Prześlij uczestnikom tę instrukcję razem z ich kodem i linkiem do testu. Link do instrukcji: <a href="#code">disc-test.org/pl/business/#code</a></p><ol class="bizguide"><li><div class="bg-t"><h3>Zrób test</h3><p>Otwórz link do testu i odpowiedz na 24 pytania. To około 10 minut, bez rejestracji. Wynik od razu pojawi się na ekranie.</p></div></li><li><div class="bg-t"><h3>Kliknij „Mam kod”</h3><p>Na ekranie wyniku przewiń do sekcji z raportem rozszerzonym. Pod przyciskiem „Kup” jest link „Mam kod”: kliknij go. Nic nie płacisz.</p></div><figure><img src="../../business/pl-code-1-link.webp" alt="Sekcja raportu rozszerzonego na ekranie wyniku: pole e-mail, przycisk „Kup” i zaznaczony pod nim link „Mam kod”" loading="lazy" decoding="async"></figure></li><li><div class="bg-t"><h3>Wpisz e-mail i kod</h3><p>Wpisz swój adres e-mail (na niego przyjdzie raport) i kod dostępu z wiadomości od kierownika. Kliknij „Odbierz raport”.</p></div><figure><img src="../../business/pl-code-2-form.webp" alt="Formularz z wypełnionymi polami e-mail i „Kod dostępu” oraz zaznaczonym przyciskiem „Odbierz raport”" loading="lazy" decoding="async"></figure></li><li><div class="bg-t"><h3>Zdecyduj, czy udostępnić wynik</h3><p>Jeśli kod wydano do raportu o zespole, pojawi się pytanie. Po kliknięciu „Odbierz raport i udostępnij wynik” kierownik zobaczy w raporcie o zespole twoje imię, profil DISC i wyniki na czterech skalach. Po kliknięciu „Odbierz raport bez udostępniania” nie zobaczy niczego. Swój raport rozszerzony dostaniesz w obu przypadkach.</p></div><figure><img src="../../business/pl-code-3-consent.webp" alt="Karta „Ten kod wydano do raportu o zespole” z zaznaczonym przyciskiem „Odbierz raport i udostępnij wynik” i linkiem „Odbierz raport bez udostępniania”" loading="lazy" decoding="async"></figure></li><li><div class="bg-t"><h3>Sprawdź pocztę</h3><p>Po kilku minutach raport rozszerzony przyjdzie na twój e-mail w PDF. Jeśli nie widzisz wiadomości, zajrzyj do folderu ze spamem.</p></div><figure><img src="../../business/pl-code-4-done.webp" alt="Komunikat „Kod przyjęty. Raport przyjdzie w ciągu kilku minut”" loading="lazy" decoding="async"></figure></li></ol><p class="small muted">Test był już robiony na tym urządzeniu? Nie trzeba go powtarzać: otwórz swój zapisany wynik albo stronę „<a href="../extended-report/">Rozszerzony raport DISC</a>” i wpisz kod tam.</p><h2 id="team-report">Jak zamówić raport o zespole</h2><p>To instrukcja dla osoby, która kupuje kody: zwykle kierownika albo działu HR. <b>Raport o zespole do pakietu kodów jest za darmo.</b></p><ol class="bizguide"><li><div class="bg-t"><h3>Zaznacz raport przy zakupie</h3><p>W sekcji „Kup kody” zostaw zaznaczone pole „Dodaj raport o zespole (za darmo)” i wpisz nazwę organizacji lub zespołu: uczestnicy zobaczą ją w pytaniu o zgodę.</p></div><figure><img src="../../business/pl-team-1-buy.webp" alt="Formularz zakupu kodów: zaznaczone pole „Dodaj raport o zespole (za darmo)” i pole „Nazwa organizacji lub zespołu”" loading="lazy" decoding="async"></figure></li><li><div class="bg-t"><h3>Przekaż kody</h3><p>Wiadomość z kodami przychodzi zaraz po płatności. Wyślij każdemu uczestnikowi jego kod, link do testu i instrukcję powyżej. Każda osoba sama zdecyduje, czy udostępnić swój wynik.</p></div></li><li><div class="bg-t"><h3>Kliknij „Zamów raport o zespole”</h3><p>Link do strony zespołu jest w wiadomości z kodami, w części „Raport o zespole”. Na stronie widać, ile osób zrobiło test i ile udostępniło wynik, ale nie widać, kto konkretnie. Kiedy wszyscy skończą, kliknij przycisk. Działa, gdy wynik udostępniły co najmniej trzy osoby.</p></div><figure><img src="../../business/pl-team-2-page.webp" alt="Strona zespołu: organizacja, 24 kody, test zrobiło 21 osób, wynik udostępniło 18, zaznaczony przycisk „Zamów raport o zespole”" loading="lazy" decoding="async"></figure></li><li><div class="bg-t"><h3>Poczekaj na wiadomość</h3><p>Raport o zespole przyjdzie w PDF w ciągu trzech dni na ten sam e-mail, na który przyszły kody. Obejmie tylko osoby, które udostępniły wynik. Jeśli później do zespołu dołączą nowe osoby, na tej samej stronie możesz zamówić nowy raport.</p></div><figure><img src="../../business/pl-team-3-requested.webp" alt="Strona zespołu po zamówieniu: „Raport zamówiony. Przyjdzie na e-mail nabywcy kodów w ciągu 3 dni”" loading="lazy" decoding="async"></figure></li></ol><h2>Wyniki zostają u uczestników</h2><p>Raport dostaje tylko osoba, która zrobiła test i wpisała kod. Bez zgody uczestnika nie przekazujemy tym, którzy zapłacili za kody, ani wyników, ani raportów, ani adresów e-mail: tego wymagają przepisy o ochronie danych osobowych. Bez takiej zgody dowiesz się tylko, ile kodów wykorzystano.</p><p>Przy raporcie o zespole uczestnik, wpisując kod, sam decyduje, czy pokazać kierownikowi swoje imię, profil i wyniki na czterech skalach; własny raport dostaje w każdym przypadku. Raport o zespole obejmuje tylko osoby, które się na to zgodziły. Jeśli wolisz zebrać tabelę zespołu samodzielnie, opisujemy to na stronie „<a href="../teams/">DISC dla zespołu</a>”.</p><h2>Do czego DISC się nie nadaje</h2><p>DISC opisuje styl zachowania, a nie zdolności, wiedzę czy uczciwość. Nie służy do selekcji kandydatów ani do decyzji o zatrudnieniu, zwolnieniu czy wynagrodzeniu. Korzystaj z niego, żeby ludzie lepiej rozumieli siebie i innych: przy wdrażaniu nowych osób, w pracy zespołowej, w rozwoju menedżerów.</p><h2>Raport o zespole za darmo do pakietu</h2><p><b>Raport o zespole do pakietu kodów jest za darmo.</b> To raport dla kierownika o całym zespole: mapa stylów, portret zespołu, miejsca, w których mogą pojawić się tarcia, i co z nimi zrobić, kto naturalnie bierze na siebie jakie role i jak pracować z każdą osobą. Powstaje na podstawie wyników osób, które zgodziły się je pokazać. Potrzebne są co najmniej trzy takie osoby. Zamów go na stronie zespołu, kiedy wszyscy zrobią test: raport przyjdzie na twój e-mail w ciągu trzech dni.</p><h2>Płatność i dokumenty</h2><p>Płacisz kartą, także firmową, w serwisie: kwota zależy od liczby kodów i jest w dolarach amerykańskich (USD). Dane karty podajesz na zabezpieczonej stronie płatności, a elektroniczne potwierdzenie płatności przychodzi na e-mail.</p><p>Jeśli księgowość potrzebuje faktury lub innych dokumentów, napisz o tym w zgłoszeniu na dole strony: odpowiemy, co możemy przygotować.</p><h2>Pytania</h2><h3 class="xq">Czy można kupić mniej niż 3 raportów?</h3><p>Cena pakietowa obowiązuje od 3 kodów. Jeden lub kilka raportów każdy może kupić sam na stronie „<a href="../extended-report/">Rozszerzony raport DISC</a>” w zwykłej cenie.</p><h3 class="xq">W jakim języku są raporty?</h3><p>Kod działa w każdej wersji językowej serwisu: test, raport i e-mail są w języku tej wersji, w której uczestnik wpisuje kod. Sam test jest bezpłatnie dostępny w 13 językach.</p><h3 class="xq">A jeśli ktoś już zrobił test?</h3><p>Nie musi go powtarzać: kod można wpisać na ekranie zapisanego wyniku albo na stronie raportu rozszerzonego na tym samym urządzeniu.</p><h3 class="xq">Czy raporty można wykorzystać na szkoleniu?</h3><p>Tak: uczestnicy pracują na zajęciach z własnymi raportami. Nie wolno natomiast kopiować tekstów raportów do własnych materiałów i handoutów: prawa do nich opisuje rozdział 6 <a href="../offer/">regulaminu sprzedaży</a>.</p><h2 id="request">Zgłoszenie</h2><p>Jeśli potrzebujesz faktury albo masz pytania, napisz: odpowiemy w ciągu jednego dnia roboczego na adres e-mail, który podasz.</p><div class="card contactcard bizcard"><form class="form" id="bizForm" novalidate><p class="hint reqnote">Pola oznaczone gwiazdką (<span class="req" aria-hidden="true">*</span>) są wymagane.</p><div class="field"><label for="bName">Imię<span class="req" aria-hidden="true">*</span></label><input type="text" id="bName" class="ym-disable-keys" autocomplete="name" required maxlength="80"></div><div class="field"><label for="bEmail">Adres e-mail do odpowiedzi<span class="req" aria-hidden="true">*</span></label><input type="email" id="bEmail" class="ym-disable-keys" autocomplete="email" inputmode="email" required maxlength="120"></div><div class="field"><label for="bSize">Ile osób</label><select id="bSize"><option value=""></option><option>do 10</option><option>10–50</option><option>50–100</option><option>ponad 100</option></select></div><fieldset class="field bizint"><legend>Co cię interesuje<span class="req" aria-hidden="true">*</span></legend><label class="check"><input type="checkbox" name="interest" value="0"><span>Pakiet raportów rozszerzonych</span></label><label class="check"><input type="checkbox" name="interest" value="1"><span>Raport o zespole</span></label><label class="check"><input type="checkbox" name="interest" value="2"><span>Coś innego</span></label></fieldset><div class="field"><label for="bMsg">Komentarz</label><textarea id="bMsg" class="msgbox ym-disable-keys" maxlength="4000" rows="4" placeholder="Na przykład: dla kogo są raporty, na kiedy i czy księgowość potrzebuje faktury"></textarea></div><div class="hp" aria-hidden="true"><label for="bSite">Website</label><input type="text" id="bSite" tabindex="-1" autocomplete="off"></div><p class="hint">Imię, e-mail i treść zgłoszenia zostaną wysłane e-mailem na adres <a href="mailto:info@disc-test.org">info@disc-test.org</a> i posłużą wyłącznie do udzielenia ci odpowiedzi.</p><div class="subbox"><label class="check"><input type="checkbox" id="bPd"><span>Wyrażam <a href="../consent/" target="_blank" rel="noopener">zgodę na przetwarzanie danych osobowych</a>. Sposób przetwarzania danych opisujemy na stronie „<a href="../privacy/" target="_blank" rel="noopener">Prywatność</a>”.</span></label></div><p class="small sendstatus" id="bStatus" aria-live="polite" hidden></p><div class="actions"><button class="btn" type="submit" id="bSend">Wyślij zgłoszenie</button></div></form></div><p class="seealso"><a href="../extended-report/">Rozszerzony raport DISC →</a> · <a href="../services/">Usługi →</a> · <a href="../offer/">Regulamin sprzedaży →</a></p><p class="updated"><time datetime="2026-12-15">Aktualizacja: 15 grudnia 2026</time></p></main>
   <footer class="foot">
     <div class="row2"><span>24 pytania · około 10 minut · nie ma dobrych ani złych odpowiedzi</span><span class="footlinks"><a href="../../pl/about/">O projekcie</a> · <a href="../../pl/services/">Usługi</a> · <a href="../../pl/business/">Dla organizacji</a> · <a href="../../pl/gift/">Bony podarunkowe</a> · <a href="../../pl/pair/">DISC w duecie</a> · <a href="../../pl/group/">Test dla grupy</a> · <a href="../../pl/offer/">Regulamin sprzedaży</a> · <a href="../../pl/contact/">Kontakt</a> · <a href="../../pl/privacy/">Prywatność</a></span></div>
@@ -1782,6 +1814,7 @@ function initWorkshop(c, money, unit, track, amount, plural) {
     });
     $('#wsInvoice').addEventListener('click', function(e){
       if(!qty.validity.valid){e.preventDefault(); qty.reportValidity(); return;}
+      track('workshop-invoice');
       refresh();
       var k = count(), em = $('#bEmail'), size = $('#bSize'), msg = $('#bMsg');
       var org = team.checked ? $('#bizOrg').value.trim() : '';
@@ -1802,7 +1835,19 @@ function initWorkshop(c, money, unit, track, amount, plural) {
         added = quote; msg.value = quote + '\n\n' + own;
       }
     });
-    if(location.hash === '#example') track('workshop-example');
+    // Считаем один показ за открытие страницы, в том числе при прокрутке без клика.
+    var example = $('#example h2');
+    if(example && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries){
+        if(entries.some(function(entry){ return entry.isIntersecting && entry.intersectionRatio >= 0.5; })){
+          observer.disconnect(); track('workshop-example');
+        }
+      }, {threshold:0.5});
+      observer.observe(example);
+    } else {
+      if(location.hash === '#example') track('workshop-example');
+      else $('#wsExampleLink').addEventListener('click',function(){ track('workshop-example'); },{once:true});
+    }
   }
   function restore(rec) {
     if(rec && rec.qty) {

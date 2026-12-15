@@ -1080,7 +1080,7 @@ for (const L of locales) {
     `<ul>${KEYS.map(k => `<li><strong>${k}</strong> ${escFull(tm['feedback' + k])}</li>`).join('')}</ul>` : '';
   const offline = C.pdf.exerciseLink ? `<p>${escFull(C.pdf.offline)} <a href="../pdf/#workshop">${escFull(C.pdf.exerciseLink)} ${arrow(L)}</a></p>` : '';
   writeContentPage(L, 'teams/', { navKey: 'nav.teams', article: true, title: tm.title, description: tm.description, crumbs: [{ name: t('nav.teams') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + feedback + (hasWorkshop(L) ? workshopLinks.teaser : '') + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + offline + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + feedback + (hasWorkshop(L) ? workshopLinks.teaser : '') + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + (workshopLinks.mapLink || '') + offline + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
       (hasBusiness(L) ? `<p class="seealso"><a href="../business/">${escFull(C.business.h1)}${bizSep(L)}${escFull(bizLower(L, C.business.packsTitle))} ${arrow(L)}</a></p>` : '') +
       ctaBlock(L, t, '../') + relatedBigFive('work') + seeAlso('../', 'nav.teams') });
   // /group/ — провести тест в группе (с 2026-10-26, по разбору источников: большинство прохождений — по ссылке, которую ведущий разослал группе):
@@ -1106,7 +1106,7 @@ for (const L of locales) {
         `<div class="gqr">${gQr}<p><a href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(gQr)}" download="disc-test-qr.svg" data-goal-copy="qr">${escFull(G.qrDownload)}</a></p></div>` +
         offline + `<h2>${escFull(G.collectTitle)}</h2><ol>${G.collect.map(x => `<li>${escFull(x).replace('{admin}', `<a href="../#admin">${escFull(G.adminLink)}</a>`)}</li>`).join('')}</ol>` +
         `<h2>${escFull(G.rulesTitle)}</h2>` + listHtml('ul', G.rules) +
-        `<h2>${escFull(G.moreTitle)}</h2><ul>${gItems.map(x => `<li>${x}</li>`).join('')}</ul>`,
+        `<h2>${escFull(G.moreTitle)}</h2><ul>${gItems.map(x => `<li>${x}</li>`).join('')}</ul>` + (workshopLinks.mapLink || ''),
       css: `.ginvite{white-space:pre-line;background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 12px}` +
         `.glink{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.glink input{flex:1 1 220px;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}` +
         `.gqr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.gqr svg{width:160px;height:160px;border-radius:8px}.gqr p{margin:0}`,
@@ -1319,7 +1319,7 @@ for (const L of locales) {
   writeContentPage(L, 'pdf/', { navKey: 'nav.pdf', title: pd.title, description: pd.description, crumbs: [{ name: t('nav.pdf') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(pd.h1)}</h1><p class="lead">${escFull(pd.lead)}</p>` + pdfCompare + (hasWorkshop(L) ? workshopLinks.teaser : paperGroup) +
       sectionsHtml(pd.sections.slice(0, -1)) + example + sectionsHtml(pd.sections.slice(-1)) + quickEntry +
-      workshop + download + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
+      workshop + (workshopLinks.paperGuide || '') + download + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
     css: hasWorkshop(L) ? workshopPage.afterCss : undefined,
     pageJs: (hasWorkshop(L) ? workshopPage.afterJs : '') + (PM ? `(function(){ var f=$('#pmForm'); if(!f) return; var st=$('#pmStatus'), btn=$('#pmSend'), M=${JSON.stringify({ sending: PM.sending, sent: PM.sent, failed: PM.failed, tooMany: PM.tooMany, emailRequired: t('intro.emailRequired'), pdRequired: L.ui['pd.required'] || '' }).replace(/</g, '\\u003c')};
       function show(kind, txt){ st.hidden=false; st.className='small sendstatus'+(kind?' '+kind:''); st.textContent=txt; }
@@ -1398,7 +1398,7 @@ for (const L of locales) {
         `<h2 class="svcpart" id="org">${escFull(S.org)}</h2>` +
         `<section class="service"><div><h2>${escFull(S.orgName)}</h2><p>${escFull(fillS(S.orgText))}</p></div>` +
         `<p class="price"><small>${escFull(S.orgPriceLabel)}</small>${escFull(fillS(S.orgPrice))}</p>` +
-        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + (hasWorkshop(L) ? workshopLinks.teaser : '') +
+        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + (hasWorkshop(L) ? workshopLinks.teaser + `<p>${workshopLinks.priceLink}</p>` : '') +
         sectionsHtml(sv.sections.slice(-1))) +
         (docs ? `<p class="seealso">${docLink('business/', C.business)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '');
     }
@@ -1469,7 +1469,7 @@ for (const L of locales) {
           `<ul class="xfacts">${KT.facts.map(x => `<li>${escFull(kv(x))}</li>`).join('')}</ul>` +
           (KB ? `<p class="small sendstatus kitstatus" id="kitStatus" aria-live="polite" hidden></p>` : '') +
           `<p><a class="btn" href="${KB ? '#buy' : '#request'}" data-goal="kit-cta">${escFull(KB ? KB.button : KT.button)}</a></p>` +
-          (hasWorkshop(L) ? workshopLinks.kitLink : '') +
+          (hasWorkshop(L) ? workshopLinks.kitLink + `<p>${workshopLinks.priceLink}</p>` : '') +
           `<h2>${escFull(KT.insideTitle)}</h2>` + inside +
           `<h2>${escFull(KT.forTitle)}</h2>` + listHtml('ul', KT.for) +
           `<h2>${escFull(KT.planTitle)}</h2>` + listHtml('ol', KT.plan) +
