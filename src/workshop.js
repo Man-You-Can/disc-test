@@ -38,7 +38,7 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
         <p>${esc(w.lead)}</p>
         <div class="ws-links">
           <a class="btn" href="#buy" data-goal="biz-cta">${esc(w.choose)} ↓</a>
-          <a class="btn secondary" href="#example" data-goal="workshop-example">${esc(w.example)}</a>
+          <a class="btn secondary" href="#example" id="wsExampleLink">${esc(w.example)}</a>
         </div>
         <a class="ws-textlink" href="#buy" id="wsCodes" data-goal="workshop-codes">${esc(w.from).replace('{price}',()=>money(price(min)))} ${arrow}</a>
       </div>
@@ -84,7 +84,7 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
             <p class="hint" id="wsDelivery">${esc(w.delivery)}</p></div>
             <p id="bizErr" class="small sendstatus err" role="alert" hidden></p>
             <button type="submit" class="btn" id="bizPay">${esc(t.submit).replace('{total}',()=>money(price(10,kit)))}</button>
-            <a class="btn secondary" href="#request" id="wsInvoice" data-goal="workshop-invoice">${esc(w.documents)}</a>
+            <a class="btn secondary" href="#request" id="wsInvoice">${esc(w.documents)}</a>
             <p class="hint">${note}</p>${methods}
           </div>
         </div>
@@ -121,6 +121,25 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
       </div>
     </section>
     <div class="ws-links"><a class="btn" href="#buy" data-goal="workshop-after-example">${esc(w.choose)} ↑</a><a href="#request">${esc(w.question)}</a></div>
+    <section class="ws-cost" id="workshop-prices">
+      <h2 id="wsCostTitle">${esc(w.costTitle)}</h2>
+      <table aria-labelledby="wsCostTitle">
+        <thead><tr>${[w.headCount,w.justCodes,w.bundle].map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>
+        <tbody>${[...presets,50].map(n=>`<tr><th scope="row">${n}</th><td>${money(price(n))}</td><td>${money(price(n,kit))}</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="hint">${esc(w.many)}</p>
+      <p><a href="#buy">${esc(w.choose)} ↑</a></p>
+    </section>
+    <section class="ws-guide">
+      <h2>${esc(b.forTitle)}</h2>
+      <ul>${b.for.slice(0,2).map(text=>`<li>${esc(text)}</li>`).join('')}</ul>
+      <h3>${esc(w.participantHead)}</h3><p>${esc(w.participantText)}</p>
+      <h3>${esc(w.hostHead)}</h3><p>${esc(w.hostText)}</p>
+      <p><a href="../group/">${esc(w.qrLink)} ${arrow}</a></p>
+      <h3>${esc(materials.faq[2].q)}</h3><p>${esc(materials.faq[2].a)}</p>
+      <h3>${esc(w.repeatQ)}</h3><p>${esc(w.repeatA)}</p>
+      <p><a href="../kit/" data-goal="workshop-kit-preview">${esc(w.preview)} ${arrow}</a></p>
+    </section>
   </div>`;
 }
 
@@ -136,7 +155,11 @@ function links(L, esc, arrow) {
   </div>`;
   const kitLink = `<p class="seealso">${esc(w.wantCodes)} <a href="../business/#buy" data-goal="kit-workshop">${esc(w.withKit)} ${arrow}</a></p>`;
   const kitHow = `${esc(w.how)} <a href="../business/#buy">${esc(w.withKit)} ${arrow}</a>`;
-  return {teaser, afterDownload, kitLink, kitHow};
+  const mapLink = `<p class="seealso"><a href="../business/#map-example">${esc(w.mapLink)} ${arrow}</a></p>`;
+  const priceLink = `<a href="../business/#workshop-prices">${esc(w.costTitle)} ${arrow}</a>`;
+  const paperGuide = `<section id="paper-group"><h2>${esc(w.paperTitle)}</h2><p>${esc(w.paperTip)}</p>` +
+    (L.content.group ? `<p><a href="../group/">${esc(w.qrLink)} ${arrow}</a></p>` : '') + '</section>';
+  return {teaser, afterDownload, kitLink, kitHow, mapLink, priceLink, paperGuide};
 }
 
 const afterJs = `document.querySelectorAll('a[download][data-goal="paper-pdf"]').forEach(function(link){

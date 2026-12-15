@@ -32,6 +32,7 @@ function initWorkshop(c, money, unit, track, amount, plural) {
     });
     $('#wsInvoice').addEventListener('click', function(e){
       if(!qty.validity.valid){e.preventDefault(); qty.reportValidity(); return;}
+      track('workshop-invoice');
       refresh();
       var k = count(), em = $('#bEmail'), size = $('#bSize'), msg = $('#bMsg');
       var org = team.checked ? $('#bizOrg').value.trim() : '';
@@ -52,7 +53,19 @@ function initWorkshop(c, money, unit, track, amount, plural) {
         added = quote; msg.value = quote + '\n\n' + own;
       }
     });
-    if(location.hash === '#example') track('workshop-example');
+    // Считаем один показ за открытие страницы, в том числе при прокрутке без клика.
+    var example = $('#example h2');
+    if(example && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries){
+        if(entries.some(function(entry){ return entry.isIntersecting && entry.intersectionRatio >= 0.5; })){
+          observer.disconnect(); track('workshop-example');
+        }
+      }, {threshold:0.5});
+      observer.observe(example);
+    } else {
+      if(location.hash === '#example') track('workshop-example');
+      else $('#wsExampleLink').addEventListener('click',function(){ track('workshop-example'); },{once:true});
+    }
   }
   function restore(rec) {
     if(rec && rec.qty) {

@@ -50,6 +50,19 @@
 .ws-checkout .paym{margin:12px 0 0;font-size:13px}
 .ws #wsSize,.ws #bizErr{color:var(--ink);padding:10px;border-inline-start:3px solid var(--i);margin-top:10px}
 .ws #example{margin:60px 0 32px}
+.ws-cost,.ws-guide{max-width:760px;margin:48px auto 0}
+.ws .ws-cost table{display:table;min-width:0;table-layout:fixed;border-collapse:collapse;inline-size:100%;margin:20px 0 0;font-variant-numeric:tabular-nums}
+.ws-cost :is(td,th){border-bottom:1px solid var(--line);padding:12px 10px;text-align:end;overflow-wrap:anywhere;white-space:normal}
+.ws-cost th{letter-spacing:normal;text-transform:none;font-family:inherit;font-size:14px}
+.ws-cost th:first-child{text-align:start;width:26%}
+.ws-cost td:last-child{font-weight:600;background:var(--tint)}
+.ws .ws-cost .hint{margin:12px 0}
+.ws-guide h3{margin-top:24px}
+@media(max-width:540px){
+  .ws .ws-cost :is(th,td){font-size:13px;padding:10px 4px;line-height:1.45}
+  .ws-cost th:first-child{width:32%}
+  .ws .ws-cost thead th{font-size:12px;hyphens:auto}
+}
 .ws .ws-label+h2{margin-top:10px}
 .ws #example>p{max-width:75ch;font-size:18px}
 .ws-plan{margin-top:26px}
