@@ -76,6 +76,7 @@ const businessJs = fs.readFileSync(path.join(SRC, 'business.js'), 'utf8').replac
 const kitBuyJs = fs.readFileSync(path.join(SRC, 'kit-buy.js'), 'utf8');
 const workshopPage = require('./src/workshop');
 const teamGuides = require('./src/team-guides');
+const bfPractice = require('./src/bigfive-practice');
 const bizBuyJs = fs.readFileSync(path.join(SRC, 'biz-buy.js'), 'utf8');
 const giftJs = fs.readFileSync(path.join(SRC, 'gift.js'), 'utf8'), giftCss = fs.readFileSync(path.join(SRC, 'gift.css'), 'utf8');
 const pairJs = fs.readFileSync(path.join(SRC, 'pair.js'), 'utf8'), pairCss = fs.readFileSync(path.join(SRC, 'pair.css'), 'utf8');
@@ -794,6 +795,10 @@ const profileCard = (L, key, base) => { const pr = L.profiles[key]; const names 
   return `<a class="pcard" href="${base}profiles/${key.toLowerCase()}/">${badge(key)}<span><strong>${escFull(pr.name)}</strong><small>${key} · ${escFull(names)}</small><p>${escFull(truncate(pr.summary, 110))}</p></span></a>`; };
 
 function writeContentPage(L, sub, opts) {
+  const parentGuide = /^big-five\/([a-z-]+)\/$/.exec(sub)?.[1];
+  if (L.content.bigfivePractice && bfPractice.related[parentGuide]) {
+    opts = { ...opts, content: opts.content + bfPractice.links(L.content.bigfivePractice, escFull, parentGuide) };
+  }
   if (teamGuides.sources.has(sub)) {
     opts = { ...opts, content: opts.content + teamGuides.links(L.content.workshopGuides, '../teams/', escFull, arrow(L)),
       css: (opts.css || '') + teamGuides.linksCss, files: [...(opts.files || []), 'src/team-guides.js'] };
@@ -853,7 +858,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__LOCALE_JSON__', () => JSON.stringify(miniL).replace(/</g, '\\u003c'))
     .replace(/__SUBPATH__/g, sub).replace('__PAGE_LANGS_JSON__', () => opts.langs ? JSON.stringify(own.map(x => x.lang)) : 'null')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
-    .replace('__COMMON_JS__', () => commonJs).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare ? 'true' : 'false');
+    .replace('__COMMON_JS__', () => opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare ? 'true' : 'false');
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'), finishMarks(html));
   (writtenSubs[L.lang] = writtenSubs[L.lang] || []).push(sub);
@@ -1634,6 +1639,18 @@ for (const L of locales) {
       const B = L.content.bigfive;
       // статьи о Большой пятёрке (content.bigfive.articles, с 2026-11-15): /big-five/<slug>/, список — на странице теста, ссылки «Подробнее о черте» — в результате
       const A = B.articles || [], AU = B.articlesUi || {}, artBySlug = Object.fromEntries(A.map(x => [x.slug, x]));
+      const practice = L.content.bigfivePractice;
+      if (practice) for (const [i, slug] of bfPractice.slugs.entries()) {
+        const a = practice.articles[i], sub = 'big-five/' + slug + '/';
+        const { content, downloads } = bfPractice.render(L, i, hl(L.lang), escFull);
+        writeContentPage(L, sub, { navKey: bfNavKey(L, ''), article: true, title: a.title, description: a.description,
+          langs: locales.filter(x => x.content.bigfivePractice), privateInputs: true,
+          crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: a.h1 }], content,
+          css: bigfiveCss + bfPractice.css, pageJs: bfPractice.pageJs, files: ['src/bigfive.css', ...bfPractice.files] });
+        for (const [file, html] of Object.entries(downloads)) {
+          fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, file), html);
+        }
+      }
       const bfArtList = () => A.length ? `<h2 id="bfGuides">${escFull(AU.title)}</h2><ul class="bf-arts">` +
         A.map(x => `<li><a href="${x.slug}/"><strong>${escFull(x.h1)}</strong></a></li>`).join('') + '</ul>' : '';
       const sources = refs => `<ul class="bf-src">${refs.map(ref => {
@@ -1651,9 +1668,9 @@ for (const L of locales) {
         `<div class="bf-start" id="bfStartBox"><button type="button" class="btn" id="bfStart" disabled>${escFull(B.start)}</button>` +
         (B.paper?.entry ? `<p class="bf-last"><button type="button" class="linkbtn" id="bfPaper" disabled>${escFull(B.paper.entry.introLink)}</button></p>` : '') +
         '</div></div>' +
-        `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · <a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
+        `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · ${practice ? `<a href="#practice">${escFull(practice.heading)}</a> · ` : ''}<a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
         sectionsHtml(B.sections.slice(0, -1)) + `<h2>${escFull(bibliography.h)}</h2>` + sources(bibliography.ul) +
-        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + `</div>`;
+        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + `</div>`;
       const BT = { start: B.start, resume: B.resume, restart: B.restart, showLast: B.showLast, step: B.step, count: B.count, hint: B.hint, scale: B.scale,
         next: B.next, back: B.back, finish: B.finish, needAll: B.needAll, items: B.items, result: B.result, traits: B.traits, aspects: B.aspects,
         paper: B.paper && B.paper.entry && fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`)) ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
