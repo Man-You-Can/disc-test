@@ -2,7 +2,7 @@
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
      POST <payEndpoint>/order   {code, email, source, lang, price} → {ok: true, order, key, url} или {ok: false, error}
                                 (price — цена в рублях, которую показала форма, только в языке со специальной ценой; error 'offer expired' — её срок вышел)
-     GET  <payEndpoint>/status?order=…&key=…               → {ok: true, status: 'new' | 'paid' | 'sent' | 'failed' | 'refunded'}
+     POST <payEndpoint>/status {order,key,proof}               → {ok: true, status: 'new' | 'paid' | 'sent' | 'failed' | 'refunded'}
    url — платёжная страница банка; после оплаты банк возвращает покупателя на …/extended-report/thanks/?order=<номер>,
    после отказа — на …/extended-report/failed/?order=<номер>. key — ключ заказа: по нему страница «Спасибо» спрашивает статус.
    Заказ, созданный в этом браузере, хранится в localStorage (disc.pay): номер, ключ, e-mail и отметки о сработавших целях.
@@ -175,6 +175,7 @@ function payForms(c){
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
       try{ if(window.discOrderAttribution) window.discOrderAttribution(body); }catch(e){}
+      if(window.discReportProof) body.proof=window.discReportProof(true);
       payOrderResponse(c.endpoint, c.orderPath || '/order', body)
         .then(function(j){
           if(j && !j.ok && j.error === 'offer expired' && (O || saleOf(f))){ g.forms.forEach(function(x){ x.over = true; }); g.paint(); throw new Error(saleOf(f) ? 'sale over' : 'offer expired'); }
@@ -322,11 +323,12 @@ function initPayThanks(c){
   if(!rec.key || !c.endpoint) return;
   var TEXT = {'new': T.statusWait, paid: T.statusPaid, sent: T.statusSent}, tries = 0;
   (function ask(){
-    fetch(c.endpoint + '/status?order=' + encodeURIComponent(rec.order) + '&key=' + encodeURIComponent(rec.key))
+    fetch(c.endpoint + '/status', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({order:rec.order,key:rec.key,proof:window.discReportProof && window.discReportProof()})})
       .then(function(res){ return res.json(); })
       .then(function(j){ var s = j && j.ok ? String(j.status) : '';
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
-        if((s === 'new' || s === 'paid') && ++tries < 30) setTimeout(ask, 4000); })
+        if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});
+        if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); })
       .catch(function(){ if(++tries < 30) setTimeout(ask, 8000); });
   })();
 }

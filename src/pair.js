@@ -5,7 +5,7 @@
      сравнение), а если свой результат уже есть — согласие показать его пригласившему и «Сравнить»;
    - #p=<код>~<код> — сравнение: две диаграммы шкал, строка о паре (summary из content.compatibility.pairs), где близки и где самый большой
      разрыв, «Чего нет в бесплатном сравнении» (content.pair.compare.only), листы образца, форма заказа, ссылка для второго;
-   - ?order=PAIR-…&pay=ok|fail — возврат со страницы оплаты (Т-Банк или Prodamus): статус заказа (GET <payEndpoint>/status).
+   - ?order=PAIR-…&pay=ok|fail — возврат со страницы оплаты (Т-Банк или Prodamus): статус заказа (POST <payEndpoint>/status).
    Коды в ссылках — без e-mail (имя и ответы); хэш с ними убирает из адресной строки dataHash() до загрузки счётчика, в разметку коды не пишутся.
    Заказ — POST <payEndpoint>/pair/order (сервер — private/server/src/pair.js). Цели: pair-invite, pair-open, pair-start, pair-compare, pair-buy,
    pair-pay-start, pair-pay-error, pair-pay-done, pair-pay-fail. */
@@ -203,7 +203,7 @@ function initPair(o){
       if(rel === 'boss' && !lead) return say(O.needLead);
       if(!$('#poAgree').checked) return say(O.needAgree);
       btn.disabled = true; btn.textContent = O.wait; track('pair-buy', {rel: rel || 'none'});
-      fetch(o.endpoint + '/pair/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: o.lang, a: ca, b: cb, email: email, copy: copy, rel: rel, lead: lead, agree: true, price: price}))})
+      fetch(o.endpoint + '/pair/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: o.lang, a: ca, b: cb, proof: window.discReportProof && window.discReportProof(true), email: email, copy: copy, rel: rel, lead: lead, agree: true, price: price}))})
         .then(function(r){ return r.json(); })
         .then(function(j){
           if(j && j.ok && j.url && (/^https:\/\//.test(j.url) || j.url.indexOf(location.origin) === 0)){
@@ -231,10 +231,11 @@ function initPair(o){
     show(S.wait);
     var tries = 0;
     (function ask(){
-      fetch(o.endpoint + '/status?order=' + encodeURIComponent(order) + '&key=' + encodeURIComponent(saved.key)).then(function(r){ return r.json(); }).then(function(j){
+      fetch(o.endpoint + '/status', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({order:order,key:saved.key,proof:window.discReportProof && window.discReportProof()})}).then(function(r){ return r.json(); }).then(function(j){
         var st = j && j.status;
         if(st === 'paid' || st === 'sent'){
           show(st === 'sent' ? S.sent : S.ok, 'ok');
+          if(window.discReportAction) window.discReportAction(box,j,order,saved.key,function(){location.reload();});
           if(lsGet('disc.pairDone') !== order){ lsSet('disc.pairDone', order); track('pair-pay-done', {order_price: o.price, currency: o.cur || 'RUB'}); }
           return;
         }

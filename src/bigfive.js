@@ -253,10 +253,11 @@ function initBigFive(o){
     if(!mine.key || !o.buy.endpoint) return;
     var st = el.querySelector('.sendstatus'), TEXT = {'new': X.statusWait, paid: X.statusPaid, sent: X.statusSent}, tries = 0;
     (function ask(){
-      fetch(o.buy.endpoint + '/status?order=' + encodeURIComponent(order) + '&key=' + encodeURIComponent(mine.key)).then(function(res){ return res.json(); }).then(function(j){
+      fetch(o.buy.endpoint + '/status', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({order:order,key:mine.key,proof:window.discReportProof && window.discReportProof()})}).then(function(res){ return res.json(); }).then(function(j){
         var s = j && j.ok ? String(j.status) : '';
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
-        if((s === 'new' || s === 'paid') && ++tries < 45) setTimeout(ask, 4000); }).catch(function(){ if(++tries < 45) setTimeout(ask, 8000); });
+        if(window.discReportAction) window.discReportAction(st,j,order,mine.key,function(){location.reload();});
+        if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); }).catch(function(){ if(++tries < 45) setTimeout(ask, 8000); });
     })();
   }
 

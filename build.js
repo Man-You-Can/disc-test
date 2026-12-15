@@ -38,6 +38,7 @@ const typo = require('./src/typo.js');
 // analyticsAlwaysLangs — языки, где счётчик загружается сразу, даже когда analyticsMode — "optin" (решение заказчика от 2026-10-10:
 // в русской версии сразу, в остальных — после согласия). Текст уведомления в режиме optin — ui["pd.cookieAsk"], в режиме always — ui["consent.text"].
 const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlwaysLangs || []).includes(L.lang) ? "always" : "optin";
+const deliveryUI = fs.readFileSync(path.join(SRC,'delivery-ui.js'),'utf8');
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
   .concat(cfg.yandexMetrikaId ? [`<script>window.DISC_ANALYTICS=${JSON.stringify({ ym: String(cfg.yandexMetrikaId).replace(/\D/g, ""), mode: analyticsMode(L) })};</script>`] : [])
@@ -46,6 +47,7 @@ const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerificati
   // цены и срок из панели (src/common.js, discPriceApply): где спросить, валюта и запись чисел языка; packs — цены пакетов кодов для пересчёта скидок
   .concat(payEndpoint && hasServices(L) ? [`<script>window.DISC_PRICE=${JSON.stringify(Object.assign({ url: payEndpoint + '/offer', cur: L.content.services.currency, lang: L.lang, loc: L.dateLocale },
     hasBusiness(L) ? { packs: packPrices(L) } : {})).replace(/</g, "\\u003c")};</script>`] : [])
+  .concat(payEndpoint ? ['<script src="/delivery-' + L.lang + '.js"></script>'] : [])
   .concat(visitStats ? [`<script>window.DISC_VISIT=${JSON.stringify({ url: String(cfg.sendEndpoint), token: String(cfg.sendToken || ''), host: new URL(cfg.siteUrl).hostname, admin: String(cfg.adminUrl || 'https://admin.disc-test.org/') }).replace(/</g, "\\u003c")};</script>`] : [])
   .join("\n");
 // Персональные данные (план боевого режима, этап Д). pdConsent в site.config.json включает схему «свой сервер в России»:
@@ -649,6 +651,13 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 for (const L of locales) {
+  if (payEndpoint) {
+    const deliveryStrings = L.content.delivery;
+    if (!deliveryStrings || !deliveryStrings.warning || !deliveryStrings.download || !deliveryStrings.check || !deliveryStrings.unavailable)
+      throw Error('Missing delivery text for '+L.lang);
+    fs.writeFileSync(path.join(OUT,'delivery-'+L.lang+'.js'),deliveryUI
+      .replace('__ENDPOINT__',JSON.stringify(payEndpoint)).replace('__STRINGS__',JSON.stringify(deliveryStrings)));
+  }
   const f = FONTS[L.lang] || FONTS.default;
   const isRoot = L.lang === def.lang, rootRel = isRoot ? './' : '../';
   const href = x => rootRel + pathOf(x.lang);

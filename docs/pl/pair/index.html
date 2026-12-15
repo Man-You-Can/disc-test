@@ -11,6 +11,7 @@
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"Kup swój osobisty raport rozszerzony za ⁣7,99⁣ USD","offer":"Kup swój osobisty raport rozszerzony za ⁢4,99⁢ USD","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Ukryj"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"pl","loc":"pl-PL","packs":[5.99,4.99,3.99]};</script>
+<script src="/delivery-pl.js"></script>
 <script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Test DISC">
@@ -1339,7 +1340,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
      сравнение), а если свой результат уже есть — согласие показать его пригласившему и «Сравнить»;
    - #p=<код>~<код> — сравнение: две диаграммы шкал, строка о паре (summary из content.compatibility.pairs), где близки и где самый большой
      разрыв, «Чего нет в бесплатном сравнении» (content.pair.compare.only), листы образца, форма заказа, ссылка для второго;
-   - ?order=PAIR-…&pay=ok|fail — возврат со страницы оплаты (Т-Банк или Prodamus): статус заказа (GET <payEndpoint>/status).
+   - ?order=PAIR-…&pay=ok|fail — возврат со страницы оплаты (Т-Банк или Prodamus): статус заказа (POST <payEndpoint>/status).
    Коды в ссылках — без e-mail (имя и ответы); хэш с ними убирает из адресной строки dataHash() до загрузки счётчика, в разметку коды не пишутся.
    Заказ — POST <payEndpoint>/pair/order (сервер — private/server/src/pair.js). Цели: pair-invite, pair-open, pair-start, pair-compare, pair-buy,
    pair-pay-start, pair-pay-error, pair-pay-done, pair-pay-fail. */
@@ -1537,7 +1538,7 @@ function initPair(o){
       if(rel === 'boss' && !lead) return say(O.needLead);
       if(!$('#poAgree').checked) return say(O.needAgree);
       btn.disabled = true; btn.textContent = O.wait; track('pair-buy', {rel: rel || 'none'});
-      fetch(o.endpoint + '/pair/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: o.lang, a: ca, b: cb, email: email, copy: copy, rel: rel, lead: lead, agree: true, price: price}))})
+      fetch(o.endpoint + '/pair/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})({lang: o.lang, a: ca, b: cb, proof: window.discReportProof && window.discReportProof(true), email: email, copy: copy, rel: rel, lead: lead, agree: true, price: price}))})
         .then(function(r){ return r.json(); })
         .then(function(j){
           if(j && j.ok && j.url && (/^https:\/\//.test(j.url) || j.url.indexOf(location.origin) === 0)){
@@ -1565,10 +1566,11 @@ function initPair(o){
     show(S.wait);
     var tries = 0;
     (function ask(){
-      fetch(o.endpoint + '/status?order=' + encodeURIComponent(order) + '&key=' + encodeURIComponent(saved.key)).then(function(r){ return r.json(); }).then(function(j){
+      fetch(o.endpoint + '/status', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({order:order,key:saved.key,proof:window.discReportProof && window.discReportProof()})}).then(function(r){ return r.json(); }).then(function(j){
         var st = j && j.status;
         if(st === 'paid' || st === 'sent'){
           show(st === 'sent' ? S.sent : S.ok, 'ok');
+          if(window.discReportAction) window.discReportAction(box,j,order,saved.key,function(){location.reload();});
           if(lsGet('disc.pairDone') !== order){ lsSet('disc.pairDone', order); track('pair-pay-done', {order_price: o.price, currency: o.cur || 'RUB'}); }
           return;
         }
