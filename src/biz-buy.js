@@ -2,7 +2,7 @@
    Разметку формы кладёт сборка (build.js, bizBuyHTML), логику — эта функция. Цена кода — по пакетам businessPacks (как в таблице на странице):
    чем больше кодов, тем дешевле каждый; сервер считает так же и сверяет цену кода (private/server/src/team.js). Запросы к серверу оплаты:
      POST <payEndpoint>/biz/order {lang, email, qty, team, org, unit} → {ok: true, order, key, url} или {ok: false, error, price?}
-     POST <payEndpoint>/biz/workshop (ru) — те же данные плюс kitPrice, total, единая оплата набора и кодов
+     POST <payEndpoint>/biz/workshop — те же данные плюс kitPrice, total, единая оплата набора и кодов
      GET  <payEndpoint>/status?order=…&key=…  → {ok: true, status: 'new' | 'paid' | 'sent' | 'failed' | 'refunded'} (sent — письмо с кодами ушло)
    После оплаты банк возвращает покупателя сюда же с ?order=<номер>&pay=ok или &pay=fail; номер, ключ и e-mail заказа — в sessionStorage (disc.bizpay).
    Цели системы веб-аналитики: biz-buy (нажата «Купить»), biz-pay-start, biz-pay-error, biz-pay-done (вернулся после оплаты, с суммой), biz-pay-fail.
@@ -23,7 +23,8 @@ function initBizBuy(c){
   var packs = (c.packs || []).slice().sort(function(a, b){ return a.from - b.from; });
   function unit(n){ var u = 0; packs.forEach(function(p){ if(n >= p.from) u = p.price; }); return u; }
 
-  var ws = c.workshop && form ? c.workshop(c, money, unit, track) : null;
+  function amount(k,u,extra){ return (k*Math.round(u*100) + Math.round(extra*100))/100; }
+  var ws = c.workshop && form ? c.workshop(c, money, unit, track, amount, plural) : null;
   /* возврат со страницы оплаты */
   var q = location.search, m = /[?&]order=(BIZ-[A-Z0-9-]{4,40})(?:&|$)/.exec(q), pay = (/[?&]pay=(ok|fail)(?:&|$)/.exec(q) || [])[1];
   if(m && pay === 'fail'){
@@ -61,7 +62,7 @@ function initBizBuy(c){
   var qty = $('#bizQty'), team = $('#bizTeam'), org = $('#bizOrg'), orgRow = $('#bizOrgRow'), email = $('#bizEmail'), btn = $('#bizPay'), err = $('#bizErr'), busy = false;
   function n(){ var v = ws ? Number(qty.value) : parseInt(qty.value, 10); return isNaN(v) ? c.min : Math.max(c.min, Math.min(c.max, Math.floor(v))); }
   function price(){
-    var k = n(), u = unit(k), t = Math.round(k * u * 100) / 100 + (ws ? ws.extra() : 0);
+    var k = n(), u = unit(k), t = amount(k,u,ws ? ws.extra() : 0);
     [].forEach.call(form.querySelectorAll('.go-chip'), function(x){ x.setAttribute('aria-pressed', String(+x.getAttribute('data-n') === k)); });
     var line = esc(fill(T.line, {n: k, units: plural(k, T.units), unit: money(u)}));
     var next = packs.filter(function(p){ return p.from > k; })[0];
@@ -100,7 +101,7 @@ function initBizBuy(c){
     if(tm && og.length < 2){ org.classList.add('go-bad'); bad = bad || [T.checkOrg, org]; }
     if(bad){ err.textContent = bad[0]; err.hidden = false; bad[1].focus(); return; }
     err.hidden = true; setBusy(true); track('biz-buy', {qty: k, team: tm ? 1 : 0});
-    var u = unit(k), extra = ws ? ws.extra() : 0, total = Math.round(k * u * 100) / 100 + extra;
+    var u = unit(k), extra = ws ? ws.extra() : 0, total = amount(k,u,extra);
     var request = {lang: c.L.lang, email: em, qty: k, team: tm, org: tm ? og : '', unit: u};
     if(extra){ request.kitPrice = extra; request.total = total; }
     try{ if(window.discOrderAttribution) request = window.discOrderAttribution(request) || request; }catch(e){}

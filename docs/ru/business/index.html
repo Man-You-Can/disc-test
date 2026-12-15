@@ -878,10 +878,17 @@ body.has-consent{padding-bottom:160px}
 .ws{--accent:light-dark(#196a56,#88d9bb);--tint:light-dark(#e4f2ec,#1d3530)}
 .ws section,#request{scroll-margin:20px}
 .ws-hero,.ws-plan,.ws-map,.ws-calc{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,48px)}
+.ws :is(h1,h2,h3,.btn,.ws-bar,.ws-addon,.biztotal){overflow-wrap:anywhere}
+.ws :is(.ws-hero,.ws-map)>*{min-width:0}
+.ws .biztotal{flex-wrap:wrap;gap:6px}
+.ws-choice[aria-pressed=true] small:first-child{padding-inline-end:24px}
+.ws:lang(ar) :is(.ws-label,h1,h2,h3,.ws-choice b,.ws-choice strong){letter-spacing:normal;line-height:1.45}
+.ws:lang(ar) .ws-choice strong{font-size:18px}
+.ws-art{direction:ltr}
 .ws-hero{align-items:center;padding:20px 0 40px}
 .ws-label{font-size:13px;font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}
 .ws h1{font-size:clamp(36px,4.2vw,52px);line-height:1.12;font-weight:500;letter-spacing:-.018em;margin:15px 0 18px;text-wrap:balance}
-.ws h1 em{font-style:normal;color:var(--accent);white-space:nowrap}
+.ws h1 em{font-style:normal;color:var(--accent);white-space:normal}
 .ws p{margin:0 0 18px;font-size:16px;line-height:1.55;color:var(--muted)}
 .ws-hero p{font-size:18px;max-width:49ch;margin-bottom:24px;color:var(--ink)}
 .ws-art svg{width:100%;height:auto;display:block}
@@ -892,13 +899,13 @@ body.has-consent{padding-bottom:160px}
 .ws h2{font-size:clamp(25px,3vw,34px);line-height:1.16;font-weight:500;letter-spacing:-.018em;margin:0 0 12px;text-wrap:balance}
 .ws h3{margin:0 0 12px;font-size:21px;color:var(--ink);letter-spacing:-.01em;text-transform:none;font-family:var(--font-head);font-weight:500}
 .ws .ws-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.ws .ws-choice{border-radius:16px;display:grid;gap:4px;padding:18px 20px;text-align:left;background:var(--surface);text-decoration:none;font:inherit;line-height:1.35;color:var(--ink);border:1px solid var(--line);cursor:pointer;position:relative}
+.ws .ws-choice{border-radius:16px;display:grid;gap:4px;padding:18px 20px;text-align:start;min-width:0;overflow-wrap:anywhere;background:var(--surface);text-decoration:none;font:inherit;line-height:1.35;color:var(--ink);border:1px solid var(--line);cursor:pointer;position:relative}
 .ws-choice b,.ws-choice strong{font-family:var(--font-head);letter-spacing:-.005em;font-size:19px;font-weight:500}
 .ws-choice strong{font-size:25px;margin-top:10px}
 .ws-choice small{font-size:14px;color:var(--muted)}
 .ws-choice:hover{border-color:var(--accent)}
 .ws .ws-choice[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
-.ws-choice[aria-pressed=true]:after{content:"✓";position:absolute;top:15px;right:15px;color:var(--surface);background:var(--accent);font-weight:600;width:22px;height:22px;text-align:center;border-radius:50%;line-height:22px}
+.ws-choice[aria-pressed=true]:after{content:"✓";position:absolute;top:15px;inset-inline-end:15px;color:var(--surface);background:var(--accent);font-weight:600;width:22px;height:22px;text-align:center;border-radius:50%;line-height:22px}
 .ws-calc{border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:30px;grid-template-columns:1.25fr 1fr}
 .ws-config,.ws-checkout,.ws-plan>*{min-width:0}
 .ws-quantity,.ws-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -915,7 +922,7 @@ body.has-consent{padding-bottom:160px}
 .ws .biztotal{margin-top:14px}
 .ws .ws-checkout .btn{width:100%;margin-top:12px}
 .ws-checkout .paym{margin:12px 0 0;font-size:13px}
-.ws #wsSize,.ws #bizErr{color:var(--ink);padding:10px;border-left:3px solid var(--i);margin-top:10px}
+.ws #wsSize,.ws #bizErr{color:var(--ink);padding:10px;border-inline-start:3px solid var(--i);margin-top:10px}
 .ws #example{margin:60px 0 32px}
 .ws .ws-label+h2{margin-top:10px}
 .ws #example>p{max-width:75ch;font-size:18px}
@@ -928,7 +935,7 @@ body.has-consent{padding-bottom:160px}
 .ws-exercise h3{margin-top:22px}
 .ws-exercise p{margin-bottom:10px}
 .ws-map{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:32px;margin:32px 0 20px;align-items:center}
-.ws-map ol{margin:0;padding-left:22px}
+.ws-map ol{margin:0;padding-inline-start:22px}
 .ws-map li{margin:0 0 10px}
 .ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}
@@ -947,7 +954,7 @@ body.has-consent{padding-bottom:160px}
   .ws-hero,.ws-plan,.ws-map,.ws-calc{grid-template-columns:minmax(0,1fr);gap:22px}
   .ws-hero{padding:14px 0 30px}
   .ws-art svg{max-height:248px}
-  .ws .ws-choice[aria-pressed=true]:after{top:9px;right:9px;width:17px;height:17px;font-size:12px;line-height:17px}
+  .ws .ws-choice[aria-pressed=true]:after{top:9px;inset-inline-end:9px;width:17px;height:17px;font-size:12px;line-height:17px}
   .ws-choice strong{font-size:22px;margin-top:7px}
   .ws h1{font-size:clamp(30px,8.7vw,39px);max-width:18ch}
   .ws-label{font-size:11px}
@@ -964,7 +971,9 @@ body.has-consent{padding-bottom:160px}
 @media(max-width:410px){
   .ws .ws-choice small{font-size:12px}
   .ws-choice b{font-size:15px}
-  .ws-choice[aria-pressed=true] small:first-child{padding-right:17px}
+  .ws-choice[aria-pressed=true] small:first-child{padding-inline-end:17px}
+  .ws .ws-choice strong{font-size:clamp(16px,5vw,20px)}
+  .ws:lang(ar) .ws-choice strong{font-size:15px}
   .ws .ws-links .btn{padding-inline:7px;font-size:13px}
   .ws .ws-art svg{max-height:240px}
   .ws .ws-checkout .xbig{font-size:23px}
@@ -991,7 +1000,7 @@ body.has-consent{padding-bottom:160px}
           <a class="btn" href="#buy" data-goal="biz-cta">Выбрать комплект ↓</a>
           <a class="btn secondary" href="#example" data-goal="workshop-example">Пример занятия</a>
         </div>
-        <a class="ws-textlink" href="#buy" id="wsCodes" data-goal="workshop-codes">Только коды для отчётов от 1 770 ₽ →</a>
+        <a class="ws-textlink" href="#buy" id="wsCodes" data-goal="workshop-codes">Только коды для отчётов от 1 770 ₽ →</a>
       </div>
       <div class="ws-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 364" fill="none">
   <defs>
@@ -1046,43 +1055,43 @@ body.has-consent{padding-bottom:160px}
     <section id="buy">
       <h2>Что нужно для вашей встречи?</h2>
       <p>Тест бесплатный. Один код открывает подробный PDF-отчёт для одного участника. Набор ведущего можно использовать повторно.</p>
-      <noscript>Для расчёта стоимости включите JavaScript или <a href="#request">оставьте заявку</a>.</noscript>
+      <noscript><a href="#request">Заявка</a></noscript>
       <form class="bizform" id="bizBuy" novalidate>
         <div class="ws-options">
-          <a href="../kit/#buy" data-goal="workshop-kit" class="ws-choice"><small>Самостоятельно ↗</small><b>Только набор</b><strong>990 ₽</strong><small>Без личных отчётов</small></a>
-          <button type="button" class="ws-choice go-chip" data-n="5" aria-pressed="false"><small>Небольшая группа</small><b>5 человек</b><strong>3 940 ₽</strong><small>5 кодов + набор</small></button><button type="button" class="ws-choice go-chip" data-n="10" aria-pressed="true"><small>Команда</small><b>10 человек</b><strong>6 890 ₽</strong><small>10 кодов + набор</small></button><button type="button" class="ws-choice go-chip" data-n="25" aria-pressed="false"><small>Отдел</small><b>25 человек</b><strong>15 740 ₽</strong><small>25 кодов + набор</small></button>
+          <a href="../kit/#buy" data-goal="workshop-kit" class="ws-choice"><small>Самостоятельно ↗</small><b>Только набор</b><strong>990 ₽</strong><small>Без личных отчётов</small></a>
+          <button type="button" class="ws-choice go-chip" data-n="5" aria-pressed="false"><small>Небольшая группа</small><b>5 человек</b><strong>3 940 ₽</strong><small>5 кодов + набор</small></button><button type="button" class="ws-choice go-chip" data-n="10" aria-pressed="true"><small>Команда</small><b>10 человек</b><strong>6 890 ₽</strong><small>10 кодов + набор</small></button><button type="button" class="ws-choice go-chip" data-n="25" aria-pressed="false"><small>Отдел</small><b>25 человек</b><strong>15 740 ₽</strong><small>25 кодов + набор</small></button>
         </div>
         <div class="ws-calc">
           <div class="ws-config">
             <div class="ws-quantity">
-              <label for="bizQty">Количество кодов</label>
-              <div class="go-qty"><button type="button" class="go-pm" data-d="-1" aria-label="На один код меньше">−</button>
+              <label for="bizQty">Сколько кодов</label>
+              <div class="go-qty"><button type="button" class="go-pm" data-d="-1" aria-label="−1">−</button>
               <input type="number" id="bizQty" min="3" max="1000" step="1" value="10" inputmode="numeric" required>
-              <button type="button" class="go-pm" data-d="1" aria-label="На один код больше">+</button></div>
+              <button type="button" class="go-pm" data-d="1" aria-label="+1">+</button></div>
             </div>
-            <p class="hint">От 3 до 1 000. Коды действуют 12 месяцев.</p>
-            <details class="ws-rates"><summary>Цены за один код</summary><div>3–49 шт. · 590 ₽</div><div>50–99 шт. · 490 ₽</div><div>100–1000 шт. · 390 ₽</div></details>
-            <label class="check ws-addon"><input id="bizKit" type="checkbox" checked><span><b>Набор ведущего · 990 ₽</b>
+            <p class="hint">Число кодов: от 3 до 1000. Коды действуют 12 месяцев.</p>
+            <details class="ws-rates"><summary>Цены за один код</summary><div><bdi dir="ltr">3–49</bdi> · 590 ₽</div><div><bdi dir="ltr">50–99</bdi> · 490 ₽</div><div><bdi dir="ltr">100–1000</bdi> · 390 ₽</div></details>
+            <label class="check ws-addon"><input id="bizKit" type="checkbox" checked><span><b>Набор ведущего · 990 ₽</b>
               Два сценария на 60 и 90 минут, 16 слайдов, таблица Excel, карта команды и карточки. Для групп от 4 до 30 человек.</span></label>
             <p class="hint"><a href="../kit/" data-goal="workshop-kit-preview">Посмотреть материалы набора →</a></p>
             <p class="hint" id="wsSize" hidden></p>
-            <label class="check ws-addon"><input id="bizTeam" type="checkbox" checked><span><b>Отчёт о команде · бесплатно</b>
+            <label class="check ws-addon"><input id="bizTeam" type="checkbox" checked><span><b>Добавить отчёт о команде (бесплатно)</b>
               Включим тех, кто разрешит показать вам имя, профиль и четыре шкалы. Нужно согласие минимум трёх участников. Подготовим отчёт в течение трёх дней после запроса.</span></label>
-            <div class="field" id="bizOrgRow"><label for="bizOrg">Название команды или организации</label>
-              <input type="text" id="bizOrg" class="ym-disable-keys" maxlength="80" autocomplete="organization" placeholder="Например, отдел продаж">
-              <p class="hint">Это название участники увидят в вопросе о согласии.</p></div>
+            <div class="field" id="bizOrgRow"><label for="bizOrg">Название организации или команды</label>
+              <input type="text" id="bizOrg" class="ym-disable-keys" maxlength="80" autocomplete="organization">
+              <p class="hint">Его увидят участники в вопросе о согласии.</p></div>
           </div>
           <div class="ws-checkout">
             <h3>Ваш заказ</h3>
-            <div class="ws-row"><span id="bizPrice">10 кодов по 590 ₽</span><b id="wsSubtotal">5 900 ₽</b></div>
-            <div class="ws-row" id="wsKitRow"><span>Набор ведущего</span><b>990 ₽</b></div>
-            <div class="ws-row" id="wsTeamRow"><span>Отчёт о команде</span><b>0 ₽</b></div>
-            <div class="biztotal"><span>Итого</span><span class="xbig" id="bizTotal" aria-live="polite">6 890 ₽</span></div>
-            <div class="field"><label for="bizEmail">Ваша почта</label>
-            <input id="bizEmail" type="email" inputmode="email" autocomplete="email" class="ym-disable-keys" required maxlength="64" placeholder="name@company.ru">
+            <div class="ws-row"><span id="bizPrice">10 кодов × 590 ₽</span><b id="wsSubtotal">5 900 ₽</b></div>
+            <div class="ws-row" id="wsKitRow"><span>Набор ведущего</span><b>990 ₽</b></div>
+            <div class="ws-row" id="wsTeamRow"><span>Отчёт о команде</span><b>0 ₽</b></div>
+            <div class="biztotal"><span>Итого</span><span class="xbig" id="bizTotal" aria-live="polite">6 890 ₽</span></div>
+            <div class="field"><label for="bizEmail">E-mail для кодов</label>
+            <input id="bizEmail" type="email" inputmode="email" autocomplete="email" class="ym-disable-keys" required maxlength="64" placeholder="name@company.com">
             <p class="hint" id="wsDelivery">Коды и материалы придут отдельными письмами после оплаты.</p></div>
             <p id="bizErr" class="small sendstatus err" role="alert" hidden></p>
-            <button type="submit" class="btn" id="bizPay">Купить за 6 890 ₽</button>
+            <button type="submit" class="btn" id="bizPay">Купить за 6 890 ₽</button>
             <a class="btn secondary" href="#request" id="wsInvoice" data-goal="workshop-invoice">Запросить счёт</a>
             <p class="hint">Нажимая «Купить», вы принимаете условия <a href="../offer/">публичной оферты</a>. Данные карты вы вводите на защищённой странице банка.</p><div class="paym"><span class="pml">Принимаем к оплате:</span><span class="pm pm-mir">МИР</span><span class="pm pm-sbp">СБП</span><span class="pm pm-visa">VISA</span><span class="pm pm-mc"><svg viewBox="0 0 24 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B"/><path d="M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z" fill="#FF5F00"/></svg><span class="vh">Mastercard</span></span></div>
           </div>
@@ -1090,14 +1099,14 @@ body.has-consent{padding-bottom:160px}
       </form>
     </section>
     <section id="example">
-      <div class="ws-label">Пример занятия · 60 минут</div>
+      <div class="ws-label">Пример занятия</div>
       <h2>Как давать обратную связь в команде</h2>
       <p>Начните с вопроса «Как вам удобнее узнать, что задачу нужно переделать?» Вернитесь к ответам, когда будете выбирать общие правила.</p>
       <div class="ws-plan">
-        <ol><li><span>00–05</span><div><b>Задаём правила</b>Обсуждаем рабочие ситуации. Каждый сам решает, чем делиться.</div></li><li><span>05–20</span><div><b>Проходим тест</b>На телефоне или на бумаге. У каждого остаётся свой результат.</div></li><li><span>20–30</span><div><b>Разбираем четыре стиля</b>Смотрим, чем отличаются темп работы и подход к решениям.</div></li><li><span>30–45</span><div><b>Играем в «Четыре угла»</b>В группах обсуждаем, что помогает нам договориться.</div></li><li><span>45–55</span><div><b>Собираем карту команды</b>Отмечаем стили желающих и обсуждаем, чей голос мы редко слышим.</div></li><li><span>55–60</span><div><b>Фиксируем два правила</b>Выбираем, что попробуем на следующей рабочей встрече.</div></li></ol>
+        <ol><li><span dir="ltr">00–05</span><div><b>Задаём правила</b>Обсуждаем рабочие ситуации. Каждый сам решает, чем делиться.</div></li><li><span dir="ltr">05–20</span><div><b>Проходим тест</b>На телефоне или на бумаге. У каждого остаётся свой результат.</div></li><li><span dir="ltr">20–30</span><div><b>Разбираем четыре стиля</b>Смотрим, чем отличаются темп работы и подход к решениям.</div></li><li><span dir="ltr">30–45</span><div><b>Играем в «Четыре угла»</b>В группах обсуждаем, что помогает нам договориться.</div></li><li><span dir="ltr">45–55</span><div><b>Собираем карту команды</b>Отмечаем стили желающих и обсуждаем, чей голос мы редко слышим.</div></li><li><span dir="ltr">55–60</span><div><b>Фиксируем два правила</b>Выбираем, что попробуем на следующей рабочей встрече.</div></li></ol>
         <div class="ws-exercise">
-          <a href="../../kit/ru-slide.jpg" target="_blank" rel="noopener" aria-label="Открыть слайд 6 в полном размере"><img src="../../kit/ru-slide.jpg" alt="Две оси и четыре стиля DISC" width="900" height="507" loading="lazy"></a>
-          <p class="hint">Слайд 6 из 16 · <a href="../kit/">Все материалы набора</a></p>
+          <a href="../../kit/ru-slide.jpg" target="_blank" rel="noopener"><img src="../../kit/ru-slide.jpg" alt="Слайд о двух осях и четырёх стилях" width="900" height="507" loading="lazy"></a>
+          <p class="hint">Слайды · <bdi dir="ltr">6 / 16</bdi> · <a href="../kit/">Посмотреть материалы набора</a></p>
           <h3>Упражнение «Четыре угла»</h3>
           <p>Обозначьте углы комнаты буквами D, I, S и C. Предложите выбрать угол по ведущему стилю. Желающие могут остаться наблюдателями.</p>
           <p>Дайте группам пять минут. Что нас заряжает в работе? Что раздражает? Как с нами лучше договариваться?</p>
@@ -1569,7 +1578,7 @@ initBusiness({T: {"name":"Имя","email":"E-mail для ответа","size":"�
    Разметку формы кладёт сборка (build.js, bizBuyHTML), логику — эта функция. Цена кода — по пакетам businessPacks (как в таблице на странице):
    чем больше кодов, тем дешевле каждый; сервер считает так же и сверяет цену кода (private/server/src/team.js). Запросы к серверу оплаты:
      POST <payEndpoint>/biz/order {lang, email, qty, team, org, unit} → {ok: true, order, key, url} или {ok: false, error, price?}
-     POST <payEndpoint>/biz/workshop (ru) — те же данные плюс kitPrice, total, единая оплата набора и кодов
+     POST <payEndpoint>/biz/workshop — те же данные плюс kitPrice, total, единая оплата набора и кодов
      GET  <payEndpoint>/status?order=…&key=…  → {ok: true, status: 'new' | 'paid' | 'sent' | 'failed' | 'refunded'} (sent — письмо с кодами ушло)
    После оплаты банк возвращает покупателя сюда же с ?order=<номер>&pay=ok или &pay=fail; номер, ключ и e-mail заказа — в sessionStorage (disc.bizpay).
    Цели системы веб-аналитики: biz-buy (нажата «Купить»), biz-pay-start, biz-pay-error, biz-pay-done (вернулся после оплаты, с суммой), biz-pay-fail.
@@ -1590,7 +1599,8 @@ function initBizBuy(c){
   var packs = (c.packs || []).slice().sort(function(a, b){ return a.from - b.from; });
   function unit(n){ var u = 0; packs.forEach(function(p){ if(n >= p.from) u = p.price; }); return u; }
 
-  var ws = c.workshop && form ? c.workshop(c, money, unit, track) : null;
+  function amount(k,u,extra){ return (k*Math.round(u*100) + Math.round(extra*100))/100; }
+  var ws = c.workshop && form ? c.workshop(c, money, unit, track, amount, plural) : null;
   /* возврат со страницы оплаты */
   var q = location.search, m = /[?&]order=(BIZ-[A-Z0-9-]{4,40})(?:&|$)/.exec(q), pay = (/[?&]pay=(ok|fail)(?:&|$)/.exec(q) || [])[1];
   if(m && pay === 'fail'){
@@ -1628,7 +1638,7 @@ function initBizBuy(c){
   var qty = $('#bizQty'), team = $('#bizTeam'), org = $('#bizOrg'), orgRow = $('#bizOrgRow'), email = $('#bizEmail'), btn = $('#bizPay'), err = $('#bizErr'), busy = false;
   function n(){ var v = ws ? Number(qty.value) : parseInt(qty.value, 10); return isNaN(v) ? c.min : Math.max(c.min, Math.min(c.max, Math.floor(v))); }
   function price(){
-    var k = n(), u = unit(k), t = Math.round(k * u * 100) / 100 + (ws ? ws.extra() : 0);
+    var k = n(), u = unit(k), t = amount(k,u,ws ? ws.extra() : 0);
     [].forEach.call(form.querySelectorAll('.go-chip'), function(x){ x.setAttribute('aria-pressed', String(+x.getAttribute('data-n') === k)); });
     var line = esc(fill(T.line, {n: k, units: plural(k, T.units), unit: money(u)}));
     var next = packs.filter(function(p){ return p.from > k; })[0];
@@ -1667,7 +1677,7 @@ function initBizBuy(c){
     if(tm && og.length < 2){ org.classList.add('go-bad'); bad = bad || [T.checkOrg, org]; }
     if(bad){ err.textContent = bad[0]; err.hidden = false; bad[1].focus(); return; }
     err.hidden = true; setBusy(true); track('biz-buy', {qty: k, team: tm ? 1 : 0});
-    var u = unit(k), extra = ws ? ws.extra() : 0, total = Math.round(k * u * 100) / 100 + extra;
+    var u = unit(k), extra = ws ? ws.extra() : 0, total = amount(k,u,extra);
     var request = {lang: c.L.lang, email: em, qty: k, team: tm, org: tm ? og : '', unit: u};
     if(extra){ request.kitPrice = extra; request.total = total; }
     try{ if(window.discOrderAttribution) request = window.discOrderAttribution(request) || request; }catch(e){}
@@ -1737,24 +1747,26 @@ function initTeamPage(c){
     .catch(function(){ box.innerHTML = '<p class="small sendstatus err">' + T.errorHtml + '</p>'; });
 }
 // Дополнение к initBizBuy. Цены комплектов пересчитываются при снятии галочки.
-function workshopRu(c, money, unit, track) {
+function initWorkshop(c, money, unit, track, amount, plural) {
+  var w = c.copy, t = c.T;
+  var range = t.checkQty.replace('{min}',c.min).replace('{max}',c.max);
   var $ = c.$, kit = $('#bizKit'), team = $('#bizTeam'), qty = $('#bizQty');
   var added = '', sizeSet = '', interests = $('#bizForm').querySelectorAll('input[name=interest]');
   var emailSet = '', previousInterest = null;
   function extra(){ return kit.checked ? c.kitPrice : 0; }
   function draw(n, u) {
-    var subtotal = n*u;
+    var subtotal = amount(n,u,0);
     $('#wsSubtotal').textContent = money(subtotal);
     $('#wsKitRow').hidden = !kit.checked;
     $('#wsTeamRow').hidden = !team.checked;
     $('#wsSize').hidden = !kit.checked || (n >= 4 && n <= 30);
-    $('#wsSize').textContent = n < 4 ? 'Сценарий рассчитан минимум на четверых. Можно пригласить ещё одного человека с бесплатным результатом.' : 'Для занятия разделите участников на группы до 30 человек. Одного набора хватит на все встречи одного ведущего.';
+    $('#wsSize').textContent = n < 4 ? w.few : w.many;
     $('#bizOrg').required = team.checked;
-    $('#wsDelivery').textContent = kit.checked ? 'Коды и материалы придут отдельными письмами после оплаты.' : 'После оплаты вы получите список кодов и файл для Excel.';
+    $('#wsDelivery').textContent = kit.checked ? w.delivery : w.codesOnly;
     document.querySelectorAll('.ws-choice[data-n]').forEach(function(el) {
       var k = Number(el.dataset.n);
-      el.querySelector('strong').textContent = money(unit(k)*k + extra());
-      el.querySelector('small:last-child').textContent = k + ' кодов' + (kit.checked ? ' + набор' : ' без набора');
+      el.querySelector('strong').textContent = money(amount(k,unit(k),extra()));
+      el.querySelector('small:last-child').textContent = k + (c.L.lang === 'ja' ? '' : ' ') + plural(k,t.units) + (kit.checked ? ' + ' + w.shortKit : '');
     });
     $('#bizBuy [data-d="-1"]').disabled = n <= c.min;
     $('#bizBuy [data-d="1"]').disabled = n >= c.max;
@@ -1771,10 +1783,10 @@ function workshopRu(c, money, unit, track) {
       refresh();
       var k = count(), em = $('#bEmail'), size = $('#bSize'), msg = $('#bMsg');
       var org = team.checked ? $('#bizOrg').value.trim() : '';
-      var quote = 'Прошу выставить счёт. Количество кодов DISC — ' + k + ' по ' + money(unit(k)) + '. ' +
-        (kit.checked ? 'С набором ведущего ('+money(extra())+').' : 'Без набора ведущего.') +
-        (team.checked ? ' Нужен отчёт о команде' + (org ? ' «'+org+'»' : '') + '.' : ' Без отчёта о команде.') +
-        ' Итого ' + money(k*unit(k)+extra()) + '.';
+      var quote = [w.invoice, t.qtyLabel + ' · ' + k + ' × ' + money(unit(k)),
+        kit.checked ? w.kit + ' · ' + money(extra()) : w.withoutKit,
+        team.checked ? w.team + (org ? ' · ' + org : '') : w.withoutReport,
+        t.total + ' · ' + money(amount(k,unit(k),extra()))].join('\n');
       if(!em.value || em.value === emailSet) em.value = emailSet = $('#bizEmail').value.trim();
       if(!size.value || size.value === sizeSet) {
         size.selectedIndex = k <= 10 ? 1 : k <= 50 ? 2 : k <= 100 ? 3 : 4;
@@ -1797,26 +1809,26 @@ function workshopRu(c, money, unit, track) {
     }
   }
   function invalid(){
-    $('#bizPay').textContent = 'Проверьте количество кодов';
+    $('#bizPay').textContent = range;
     $('#bizTotal').textContent = $('#wsSubtotal').textContent = '—';
-    $('#bizPrice').textContent = 'Укажите от ' + c.min + ' до 1 000 кодов';
+    $('#bizPrice').textContent = range;
     $('#wsKitRow').hidden = !kit.checked;
     $('#wsTeamRow').hidden = !team.checked;
     $('#wsSize').hidden = true;
     document.querySelectorAll('.ws-choice[data-n]').forEach(function(el){ el.setAttribute('aria-pressed','false'); });
   }
   function status(text,rec){
-    text.refunded = ['err','Платёж возвращён.'];
+    text.refunded = ['err',w.refund];
     if(rec.kit){
-      text.paid[1] = 'Оплата прошла. Коды и набор придут двумя письмами на {email}.';
-      text.sent[1] = 'Коды и набор ведущего отправлены на {email}. Проверьте оба письма и папку «Спам».';
+      text.paid[1] = w.paid;
+      text.sent[1] = w.sent;
     }
   }
   return {extra:extra, draw:draw, bind:bind, restore:restore, invalid:invalid, status:status,
-    unknown:'Проверьте почту, указанную при оформлении. Если после оплаты письма не пришли, свяжитесь с нами.',
-    priceChanged:'Цена изменилась. Обновите страницу и проверьте новую сумму.'};
+    unknown:w.unknown,
+    priceChanged:w.changed};
 }
-initBizBuy({workshop: workshopRu, kitPrice: 990, T: {"title":"Купить коды","lead":"Оплата картой на сайте. Сразу после оплаты коды придут на ваш e-mail: списком в письме и файлом для Excel.","button":"Купить коды","payName":"Коды доступа к расширенному отчёту DISC, {n} шт.","qtyLabel":"Сколько кодов","qtyHint":"От {min} кодов. Чем больше кодов, тем дешевле каждый.","units":{"one":"код","few":"кода","many":"кодов"},"line":"{n} {units} по {unit}","addMore":"при {k} кодах больше цена кода будет {unit}","save":"экономия {sum} по сравнению с покупкой по одному","teamLabel":"Добавить отчёт о команде (бесплатно)","teamHint":"Отчёт о команде бесплатный. При вводе кода каждый участник сам решит, показать ли вам имя, профиль и четыре шкалы. Когда все пройдут тест, вы запросите отчёт на странице команды, и он придёт на ваш e-mail в течение трёх дней.","orgLabel":"Название организации или команды","orgHint":"Его увидят участники в вопросе о согласии.","emailLabel":"E-mail для кодов","emailHint":"На него придут коды, кассовый чек и отчёт о команде.","total":"Итого","money":"{n} ₽","submit":"Купить за {total}","wait":"Переходим к оплате…","note":"Нажимая «Купить», вы принимаете условия {offer}. Данные карты вы вводите на защищённой странице банка.","invoice":"Нужен счёт на организацию? Оставьте {request}.","invoiceLink":"заявку внизу страницы","checkEmail":"Проверьте e-mail: на него придут коды.","checkOrg":"Впишите название организации: его увидят участники.","checkQty":"Число кодов: от {min} до {max}.","priceChanged":"Цена кода только что изменилась. Проверьте сумму и нажмите «Купить» ещё раз.","error":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: {email}.","status":{"wait":"Проверяем оплату…","paid":"Оплата прошла. Письмо с кодами придёт на {email} в течение нескольких минут.","sent":"Готово: письмо с кодами отправлено на {email}. Если его нет, проверьте папку «Спам».","failed":"Оплата не прошла, деньги не списаны. Можно попробовать ещё раз.","thanks":"Спасибо за оплату! Письмо с кодами придёт на e-mail, который вы указали."},"errorHtml":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>."}, L: L, esc: esc, $: $, endpoint: "https://api.disc-test.org/pay", packs: [{"from":3,"price":590},{"from":50,"price":490},{"from":100,"price":390}], retail: 790, min: 3, max: 1000, cur: "RUB", email: "info@disc-test.org"});
+initBizBuy({workshop: initWorkshop, copy: {"shortKit":"набор","kit":"Набор ведущего","few":"Сценарий рассчитан минимум на четверых. Можно пригласить ещё одного человека с бесплатным результатом.","many":"Для занятия разделите участников на группы до 30 человек. Одного набора хватит на все встречи одного ведущего.","delivery":"Коды и материалы придут отдельными письмами после оплаты.","codesOnly":"После оплаты вы получите список кодов и файл для Excel.","invoice":"Прошу выставить счёт.","withoutKit":"Без набора ведущего","withoutReport":"Без отчёта о команде","paid":"Оплата прошла. Коды и набор придут двумя письмами на {email}.","sent":"Коды и набор ведущего отправлены на {email}. Проверьте оба письма и папку «Спам».","changed":"Цена изменилась. Обновите страницу и проверьте новую сумму.","unknown":"Проверьте почту, указанную при оформлении. Если после оплаты письма не пришли, свяжитесь с нами.","refund":"Платёж возвращён.","team":"Отчёт о команде"}, kitPrice: 990, T: {"title":"Купить коды","lead":"Оплата картой на сайте. Сразу после оплаты коды придут на ваш e-mail: списком в письме и файлом для Excel.","button":"Купить коды","payName":"Коды доступа к расширенному отчёту DISC, {n} шт.","qtyLabel":"Сколько кодов","qtyHint":"От {min} кодов. Чем больше кодов, тем дешевле каждый.","units":{"one":"код","few":"кода","many":"кодов"},"line":"{n} {units} по {unit}","addMore":"при {k} кодах больше цена кода будет {unit}","save":"экономия {sum} по сравнению с покупкой по одному","teamLabel":"Добавить отчёт о команде (бесплатно)","teamHint":"Отчёт о команде бесплатный. При вводе кода каждый участник сам решит, показать ли вам имя, профиль и четыре шкалы. Когда все пройдут тест, вы запросите отчёт на странице команды, и он придёт на ваш e-mail в течение трёх дней.","orgLabel":"Название организации или команды","orgHint":"Его увидят участники в вопросе о согласии.","emailLabel":"E-mail для кодов","emailHint":"На него придут коды, кассовый чек и отчёт о команде.","total":"Итого","money":"{n} ₽","submit":"Купить за {total}","wait":"Переходим к оплате…","note":"Нажимая «Купить», вы принимаете условия {offer}. Данные карты вы вводите на защищённой странице банка.","invoice":"Нужен счёт на организацию? Оставьте {request}.","invoiceLink":"заявку внизу страницы","checkEmail":"Проверьте e-mail: на него придут коды.","checkOrg":"Впишите название организации: его увидят участники.","checkQty":"Число кодов: от {min} до {max}.","priceChanged":"Цена кода только что изменилась. Проверьте сумму и нажмите «Купить» ещё раз.","error":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: {email}.","status":{"wait":"Проверяем оплату…","paid":"Оплата прошла. Письмо с кодами придёт на {email} в течение нескольких минут.","sent":"Готово: письмо с кодами отправлено на {email}. Если его нет, проверьте папку «Спам».","failed":"Оплата не прошла, деньги не списаны. Можно попробовать ещё раз.","thanks":"Спасибо за оплату! Письмо с кодами придёт на e-mail, который вы указали."},"errorHtml":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>."}, L: L, esc: esc, $: $, endpoint: "https://api.disc-test.org/pay", packs: [{"from":3,"price":590},{"from":50,"price":490},{"from":100,"price":390}], retail: 790, min: 3, max: 1000, cur: "RUB", email: "info@disc-test.org"});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

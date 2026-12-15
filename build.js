@@ -74,7 +74,7 @@ const contactJs = fs.readFileSync(path.join(SRC, 'contact.js'), 'utf8').replace(
 const businessHTML = require(path.join(SRC, 'business.js'));
 const businessJs = fs.readFileSync(path.join(SRC, 'business.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
 const kitBuyJs = fs.readFileSync(path.join(SRC, 'kit-buy.js'), 'utf8');
-const workshopRu = require('./src/workshop-ru');
+const workshopPage = require('./src/workshop');
 const bizBuyJs = fs.readFileSync(path.join(SRC, 'biz-buy.js'), 'utf8');
 const giftJs = fs.readFileSync(path.join(SRC, 'gift.js'), 'utf8'), giftCss = fs.readFileSync(path.join(SRC, 'gift.css'), 'utf8');
 const pairJs = fs.readFileSync(path.join(SRC, 'pair.js'), 'utf8'), pairCss = fs.readFileSync(path.join(SRC, 'pair.css'), 'utf8');
@@ -269,7 +269,7 @@ const hasBusiness = L => !!(L.content.business && L.ui['nav.business'] && hasPro
 // язык без них — как раньше, заявка и ссылка из панели. Тот же ключ кладёт в ядро сервера DATA[язык].codes.buy и codes.team: без них сервер заказы
 // пакета не принимает и вопроса о согласии не задаёт (private/server/src/team.js). Сначала выкладка сервера, потом сайт.
 const hasBizBuy = L => { const B = L.content.business; return !!(cfg.bizBuy === true && payEndpoint && B && B.buy && B.teamPage && B.mail && B.teamMail && hasBusiness(L) && ['RUB', 'USD', 'EUR'].includes(L.content.services && L.content.services.currency)); };
-const hasWorkshop = L => L.lang === 'ru' && hasBizBuy(L) && hasKitBuy(L);
+const hasWorkshop = L => !!L.content.workshop && hasBizBuy(L) && hasKitBuy(L);
 const bizNoteHtml = (L, X) => escFull(X).replace('{offer}', `<a href="../offer/">${escFull(L.content.offer.linkText)}</a>`);
 const bizBuyT = L => { const BT = L.content.business.buy;
   return Object.assign({}, BT, { errorHtml: escFull(BT.error).replace('{email}', `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>`) }); };
@@ -932,6 +932,7 @@ const pdfInfo = code => { const f = path.join(ASSETS, 'pdf', `disc-test-${code}.
   const m = s.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/); return { file: `disc-test-${code}.pdf`, size: buf.length, pages: m ? +m[1] : (s.match(/\/Type\s*\/Page(?!s)/g) || []).length }; };
 for (const L of locales) {
   const t = tFor(L), C = L.content;
+  const workshopLinks = hasWorkshop(L) ? workshopPage.links(L, escFull, arrow(L)) : {};
   const seeAlso = (base, cur) => `<p class="seealso">${MATERIALS.filter(([k]) => k !== cur).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])} ${arrow(L)}</a>`).join(' · ')}</p>`;
   // Keep the DISC test and its primary action first. The destination page view
   // identifies a cross-topic visit without adding tracking parameters to URLs.
@@ -1079,7 +1080,7 @@ for (const L of locales) {
     `<ul>${KEYS.map(k => `<li><strong>${k}</strong> ${escFull(tm['feedback' + k])}</li>`).join('')}</ul>` : '';
   const offline = C.pdf.exerciseLink ? `<p>${escFull(C.pdf.offline)} <a href="../pdf/#workshop">${escFull(C.pdf.exerciseLink)} ${arrow(L)}</a></p>` : '';
   writeContentPage(L, 'teams/', { navKey: 'nav.teams', article: true, title: tm.title, description: tm.description, crumbs: [{ name: t('nav.teams') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + feedback + (hasWorkshop(L) ? workshopRu.teaser : '') + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + offline + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(tm.h1)}</h1><p class="lead">${escFull(tm.lead)}</p>` + ctaTop(t, '../') + feedback + (hasWorkshop(L) ? workshopLinks.teaser : '') + (C.group ? sectionsHtml(tm.sections.slice(0, 3)) + offline + `<p class="seealso">${escFull(C.group.teamsLink)} <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a></p>` + sectionsHtml(tm.sections.slice(3)) : sectionsHtml(tm.sections)) +
       (hasBusiness(L) ? `<p class="seealso"><a href="../business/">${escFull(C.business.h1)}${bizSep(L)}${escFull(bizLower(L, C.business.packsTitle))} ${arrow(L)}</a></p>` : '') +
       ctaBlock(L, t, '../') + relatedBigFive('work') + seeAlso('../', 'nav.teams') });
   // /group/ — провести тест в группе (с 2026-10-26, по разбору источников: большинство прохождений — по ссылке, которую ведущий разослал группе):
@@ -1096,7 +1097,7 @@ for (const L of locales) {
     writeContentPage(L, 'group/', { navKey: 'nav.teams', langs: locales.filter(x => x.content.group), title: G.title, description: G.description, crumbs: [{ name: t('nav.teams'), href: '../teams/', sub: 'teams/' }, { name: G.h1.replace(/\u00a0/g, ' ').replace(/\u2060/g, '') }],
       content: `<div class="eyebrow">DISC</div><h1>${escFull(G.h1)}</h1><p class="lead">${escFull(G.lead)}</p>` +
         `<ul class="xfacts">${G.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
-        (hasWorkshop(L) ? workshopRu.teaser : '') +
+        (hasWorkshop(L) ? workshopLinks.teaser : '') +
         `<h2>${escFull(G.inviteTitle)}</h2><p>${escFull(G.inviteLead)}</p>` +
         `<div class="ginvite" id="gInvite">${escFull(gInvite)}</div>` +
         `<p><button class="btn" type="button" data-copy="invite">${escFull(G.copyText)}</button></p>` +
@@ -1288,7 +1289,7 @@ for (const L of locales) {
       `<p class="seealso"><a href="../disc/#sources">${esc(t('pages.sourcesLink'))} ${arrow(L)}</a></p>` + ctaBlock(L, t, '../') + relatedBigFive('mbti') + seeAlso('../', 'nav.mbti') });
   // /pdf/ — печатная версия: кнопка скачивания файла из src/assets/pdf (готовится node scripts/make-pdf.js)
   const pd = C.pdf, pi = pdfInfo(L.lang), pdfRoot = relRoot(L, 'pdf/');
-  const download = pi ? `<p class="download"><a class="btn" href="${pdfRoot}pdf/${pi.file}" download data-goal="paper-pdf">${t('pages.pdf.download')}</a><span class="muted">${escFull(t('pages.pdf.meta', { pages: pi.pages, size: fmtSize(pi.size) }))}</span></p>` + (hasWorkshop(L) ? workshopRu.afterDownload : '') : `<p class="notice">${escFull(t('pages.pdf.missing'))}</p>`;
+  const download = pi ? `<p class="download"><a class="btn" href="${pdfRoot}pdf/${pi.file}" download data-goal="paper-pdf">${t('pages.pdf.download')}</a><span class="muted">${escFull(t('pages.pdf.meta', { pages: pi.pages, size: fmtSize(pi.size) }))}</span></p>` + (hasWorkshop(L) ? workshopLinks.afterDownload : '') : `<p class="notice">${escFull(t('pages.pdf.missing'))}</p>`;
   if (!pi) console.warn('WARNING: no PDF for ' + L.lang + ' (run node scripts/make-pdf.js)');
   // «На бумаге» и «Онлайн» рядом, над текстом страницы (с 2026-10-25, по просьбе заказчика): в первой колонке — скачивание (цель paper-pdf),
   // во второй — пример результата и кнопка теста (цель pdf-online). Тексты — content.pdf.compare
@@ -1316,11 +1317,11 @@ for (const L of locales) {
   const example = pd.example ? `<section class="card"><h3>${escFull(pd.exampleTitle)}</h3><p>${escFull(pd.example)}</p><p>${escFull(pd.sumExample)}</p></section>` : '';
   const workshop = pd.exercise ? `<section id="workshop"><h2>${escFull(pd.exerciseTitle)}</h2><p>${escFull(pd.exercise)}</p></section>` : '';
   writeContentPage(L, 'pdf/', { navKey: 'nav.pdf', title: pd.title, description: pd.description, crumbs: [{ name: t('nav.pdf') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(pd.h1)}</h1><p class="lead">${escFull(pd.lead)}</p>` + pdfCompare + (hasWorkshop(L) ? workshopRu.teaser : paperGroup) +
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(pd.h1)}</h1><p class="lead">${escFull(pd.lead)}</p>` + pdfCompare + (hasWorkshop(L) ? workshopLinks.teaser : paperGroup) +
       sectionsHtml(pd.sections.slice(0, -1)) + example + sectionsHtml(pd.sections.slice(-1)) + quickEntry +
       workshop + download + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
-    css: hasWorkshop(L) ? workshopRu.afterCss : undefined,
-    pageJs: (hasWorkshop(L) ? workshopRu.afterJs : '') + (PM ? `(function(){ var f=$('#pmForm'); if(!f) return; var st=$('#pmStatus'), btn=$('#pmSend'), M=${JSON.stringify({ sending: PM.sending, sent: PM.sent, failed: PM.failed, tooMany: PM.tooMany, emailRequired: t('intro.emailRequired'), pdRequired: L.ui['pd.required'] || '' }).replace(/</g, '\\u003c')};
+    css: hasWorkshop(L) ? workshopPage.afterCss : undefined,
+    pageJs: (hasWorkshop(L) ? workshopPage.afterJs : '') + (PM ? `(function(){ var f=$('#pmForm'); if(!f) return; var st=$('#pmStatus'), btn=$('#pmSend'), M=${JSON.stringify({ sending: PM.sending, sent: PM.sent, failed: PM.failed, tooMany: PM.tooMany, emailRequired: t('intro.emailRequired'), pdRequired: L.ui['pd.required'] || '' }).replace(/</g, '\\u003c')};
       function show(kind, txt){ st.hidden=false; st.className='small sendstatus'+(kind?' '+kind:''); st.textContent=txt; }
       f.addEventListener('submit', function(e){ e.preventDefault(); var em=$('#pmEm').value.trim();
         if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)||em.length>120){ $('#pmEm').focus(); show('err', M.emailRequired); return; }
@@ -1397,7 +1398,7 @@ for (const L of locales) {
         `<h2 class="svcpart" id="org">${escFull(S.org)}</h2>` +
         `<section class="service"><div><h2>${escFull(S.orgName)}</h2><p>${escFull(fillS(S.orgText))}</p></div>` +
         `<p class="price"><small>${escFull(S.orgPriceLabel)}</small>${escFull(fillS(S.orgPrice))}</p>` +
-        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + (hasWorkshop(L) ? workshopRu.teaser : '') +
+        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + (hasWorkshop(L) ? workshopLinks.teaser : '') +
         sectionsHtml(sv.sections.slice(-1))) +
         (docs ? `<p class="seealso">${docLink('business/', C.business)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '');
     }
@@ -1416,9 +1417,9 @@ for (const L of locales) {
         sending: t('contact.sending'), sendFailed: t('contact.sendFailed'), tooMany: t('contact.tooMany'), privacyNote: F.privacy };
       const ws = hasWorkshop(L);
       const wsPacks = businessPacks.map(p => ({from:p.from, price:packPrice(L,p)}));
-      const intro = ws ? workshopRu.landing({packs:wsPacks, kit:kitPrice(L), months:businessMonths, note:bizNoteHtml(L, B.buy.note), methods:payMethodsHtml(L)}) : null;
-      const how = ws ? ['Выберите число кодов. Если у вас уже есть набор ведущего, уберите его из заказа. Для оплаты по счёту нажмите «Запросить счёт».', ...B.how.slice(1)] : B.how;
-      writeContentPage(L, 'business/', { navKey: 'nav.services', langs: locales.filter(hasBusiness), title: ws ? 'Командный тренинг DISC за 60 минут и отчёты для сотрудников' : plainB(B.title), description: ws ? 'Готовый план встречи для HR и тренеров, 16 слайдов и карта команды. Выберите число участников и получите коды на личные отчёты. Оплата картой или по счёту.' : plainB(B.description), crumbs: [svcCrumb, { name: t('nav.business') }],
+      const intro = ws ? workshopPage.landing({L, esc:escFull, root:relRoot(L,'business/'), arrow:arrow(L), packs:wsPacks, kit:kitPrice(L), months:businessMonths, note:bizNoteHtml(L, B.buy.note), methods:payMethodsHtml(L)}) : null;
+      const how = ws ? [C.workshop.how, ...B.how.slice(1)] : B.how;
+      writeContentPage(L, 'business/', { navKey: 'nav.services', langs: locales.filter(hasBusiness), title: ws ? C.workshop.seoTitle : plainB(B.title), description: ws ? C.workshop.seoDescription : plainB(B.description), crumbs: [svcCrumb, { name: t('nav.business') }],
         content: fillB((intro || (`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(B.h1)}</h1><p class="lead">${escFull(B.lead)}</p>` +
           `<ul class="xfacts">${B.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
           (hasBizBuy(L) ? `<p class="small sendstatus kitstatus" id="bizStatus" aria-live="polite" hidden></p><p><a class="btn" href="#buy" data-goal="biz-cta">${escFull(B.buy.button)}</a></p>` : `<p><a class="btn" href="#request">${escFull(F.button)}</a></p>`) +
@@ -1434,9 +1435,9 @@ for (const L of locales) {
           `<h2 id="request">${escFull(F.title)}</h2><p>${escFull(F.lead)}</p>`) +
           businessHTML({ T: BT, esc: escFull, email: feedbackEmail, pdLabel: pdOn ? pdLabelHtml(L, '../') : '' }) +
           `<p class="seealso">${docLink('extended-report/', C.product)} · ${docLink('services/', sv)} · ${docLink('offer/', of)}</p>`,
-        files: ['src/business.js'].concat(ws ? ['src/workshop-ru.js','src/workshop-ru-client.js','src/workshop-ru.css','src/workshop-ru.svg'] : []).concat(hasBizBuy(L) ? ['src/biz-buy.js'].concat(fs.existsSync(path.join(ASSETS, 'business')) ? fs.readdirSync(path.join(ASSETS, 'business')).filter(f => f.startsWith(L.lang + '-')).map(f => 'src/assets/business/' + f) : []) : []), css: hasBizBuy(L) ? bizCss + guideCss + (ws ? workshopRu.css : '') : undefined,
+        files: ['src/business.js'].concat(ws ? ['src/workshop.js','src/workshop-client.js','src/workshop.css','src/workshop.svg'] : []).concat(hasBizBuy(L) ? ['src/biz-buy.js'].concat(fs.existsSync(path.join(ASSETS, 'business')) ? fs.readdirSync(path.join(ASSETS, 'business')).filter(f => f.startsWith(L.lang + '-')).map(f => 'src/assets/business/' + f) : []) : []), css: hasBizBuy(L) ? bizCss + guideCss + (ws ? workshopPage.css : '') : undefined,
         pageJs: businessJs + `initBusiness({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? pdVersion : '')}});` +
-          (hasBizBuy(L) ? bizBuyJs + (ws ? workshopRu.js : '') + `initBizBuy({${ws ? 'workshop: workshopRu, kitPrice: ' + kitPrice(L) + ', ' : ''}T: ${JSON.stringify(bizBuyT(L)).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(payEndpoint)}, packs: ${JSON.stringify(wsPacks)}, retail: ${packRetail(L)}, min: ${businessPacks[0].from}, max: 1000, cur: ${jsStr(L.content.services.currency)}, email: ${jsStr(feedbackEmail)}});` : '') });
+          (hasBizBuy(L) ? bizBuyJs + (ws ? workshopPage.js : '') + `initBizBuy({${ws ? 'workshop: initWorkshop, copy: ' + JSON.stringify(workshopPage.clientCopy(L)).replace(/</g, '\\u003c') + ', kitPrice: ' + kitPrice(L) + ', ' : ''}T: ${JSON.stringify(bizBuyT(L)).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(payEndpoint)}, packs: ${JSON.stringify(wsPacks)}, retail: ${packRetail(L)}, min: ${businessPacks[0].from}, max: 1000, cur: ${jsStr(L.content.services.currency)}, email: ${jsStr(feedbackEmail)}});` : '') });
       // страница команды для покупателя кодов (/business/team/#t=…, ссылка из письма с кодами): только числа и кнопка «Получить отчёт о команде»; в поиск не попадает
       if (hasBizBuy(L)) { const TP = B.teamPage, mailA = `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>`;
         const TT = Object.assign({}, TP, { notFoundHtml: escFull(TP.notFound).replace('{email}', mailA), errorHtml: escFull(TP.error).replace('{email}', mailA) });
@@ -1468,11 +1469,11 @@ for (const L of locales) {
           `<ul class="xfacts">${KT.facts.map(x => `<li>${escFull(kv(x))}</li>`).join('')}</ul>` +
           (KB ? `<p class="small sendstatus kitstatus" id="kitStatus" aria-live="polite" hidden></p>` : '') +
           `<p><a class="btn" href="${KB ? '#buy' : '#request'}" data-goal="kit-cta">${escFull(KB ? KB.button : KT.button)}</a></p>` +
-          (hasWorkshop(L) ? `<p class="seealso">Нужны личные отчёты для участников? <a href="../business/#buy" data-goal="kit-workshop">Выбрать набор с кодами →</a></p>` : '') +
+          (hasWorkshop(L) ? workshopLinks.kitLink : '') +
           `<h2>${escFull(KT.insideTitle)}</h2>` + inside +
           `<h2>${escFull(KT.forTitle)}</h2>` + listHtml('ul', KT.for) +
           `<h2>${escFull(KT.planTitle)}</h2>` + listHtml('ol', KT.plan) +
-          (hasBusiness(L) ? `<h2>${escFull(KT.reportTitle)}</h2><p>${hasWorkshop(L) ? 'Организатор может <a href="../business/#buy">купить коды для личных отчётов</a>. Если набор уже есть, снимите галочку у набора. Оплатить можно картой или по счёту.' : escFull(KT.report).replace('{business}', link('business/', KT.reportLink))}</p>` : '') +
+          (hasBusiness(L) ? `<h2>${escFull(KT.reportTitle)}</h2><p>${hasWorkshop(L) ? workshopLinks.kitHow : escFull(KT.report).replace('{business}', link('business/', KT.reportLink))}</p>` : '') +
           (KB ? `<h2 id="buy" class="kitbuyh">${escFull(KT.priceTitle)}</h2>` + KB.price.map(x => `<p>${escFull(kv(x))}</p>`).join('') + kitBuyHTML(L, KB, kv)
             : `<h2>${escFull(KT.priceTitle)}</h2>` + KT.price.map(x => `<p>${escFull(kv(x))}</p>`).join('')) +
           `<h2>${escFull(KT.faqTitle)}</h2>` + KT.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') +

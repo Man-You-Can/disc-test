@@ -1,22 +1,24 @@
 // Дополнение к initBizBuy. Цены комплектов пересчитываются при снятии галочки.
-function workshopRu(c, money, unit, track) {
+function initWorkshop(c, money, unit, track, amount, plural) {
+  var w = c.copy, t = c.T;
+  var range = t.checkQty.replace('{min}',c.min).replace('{max}',c.max);
   var $ = c.$, kit = $('#bizKit'), team = $('#bizTeam'), qty = $('#bizQty');
   var added = '', sizeSet = '', interests = $('#bizForm').querySelectorAll('input[name=interest]');
   var emailSet = '', previousInterest = null;
   function extra(){ return kit.checked ? c.kitPrice : 0; }
   function draw(n, u) {
-    var subtotal = n*u;
+    var subtotal = amount(n,u,0);
     $('#wsSubtotal').textContent = money(subtotal);
     $('#wsKitRow').hidden = !kit.checked;
     $('#wsTeamRow').hidden = !team.checked;
     $('#wsSize').hidden = !kit.checked || (n >= 4 && n <= 30);
-    $('#wsSize').textContent = n < 4 ? 'Сценарий рассчитан минимум на четверых. Можно пригласить ещё одного человека с бесплатным результатом.' : 'Для занятия разделите участников на группы до 30 человек. Одного набора хватит на все встречи одного ведущего.';
+    $('#wsSize').textContent = n < 4 ? w.few : w.many;
     $('#bizOrg').required = team.checked;
-    $('#wsDelivery').textContent = kit.checked ? 'Коды и материалы придут отдельными письмами после оплаты.' : 'После оплаты вы получите список кодов и файл для Excel.';
+    $('#wsDelivery').textContent = kit.checked ? w.delivery : w.codesOnly;
     document.querySelectorAll('.ws-choice[data-n]').forEach(function(el) {
       var k = Number(el.dataset.n);
-      el.querySelector('strong').textContent = money(unit(k)*k + extra());
-      el.querySelector('small:last-child').textContent = k + ' кодов' + (kit.checked ? ' + набор' : ' без набора');
+      el.querySelector('strong').textContent = money(amount(k,unit(k),extra()));
+      el.querySelector('small:last-child').textContent = k + (c.L.lang === 'ja' ? '' : ' ') + plural(k,t.units) + (kit.checked ? ' + ' + w.shortKit : '');
     });
     $('#bizBuy [data-d="-1"]').disabled = n <= c.min;
     $('#bizBuy [data-d="1"]').disabled = n >= c.max;
@@ -33,10 +35,10 @@ function workshopRu(c, money, unit, track) {
       refresh();
       var k = count(), em = $('#bEmail'), size = $('#bSize'), msg = $('#bMsg');
       var org = team.checked ? $('#bizOrg').value.trim() : '';
-      var quote = 'Прошу выставить счёт. Количество кодов DISC — ' + k + ' по ' + money(unit(k)) + '. ' +
-        (kit.checked ? 'С набором ведущего ('+money(extra())+').' : 'Без набора ведущего.') +
-        (team.checked ? ' Нужен отчёт о команде' + (org ? ' «'+org+'»' : '') + '.' : ' Без отчёта о команде.') +
-        ' Итого ' + money(k*unit(k)+extra()) + '.';
+      var quote = [w.invoice, t.qtyLabel + ' · ' + k + ' × ' + money(unit(k)),
+        kit.checked ? w.kit + ' · ' + money(extra()) : w.withoutKit,
+        team.checked ? w.team + (org ? ' · ' + org : '') : w.withoutReport,
+        t.total + ' · ' + money(amount(k,unit(k),extra()))].join('\n');
       if(!em.value || em.value === emailSet) em.value = emailSet = $('#bizEmail').value.trim();
       if(!size.value || size.value === sizeSet) {
         size.selectedIndex = k <= 10 ? 1 : k <= 50 ? 2 : k <= 100 ? 3 : 4;
@@ -59,22 +61,22 @@ function workshopRu(c, money, unit, track) {
     }
   }
   function invalid(){
-    $('#bizPay').textContent = 'Проверьте количество кодов';
+    $('#bizPay').textContent = range;
     $('#bizTotal').textContent = $('#wsSubtotal').textContent = '—';
-    $('#bizPrice').textContent = 'Укажите от ' + c.min + ' до 1 000 кодов';
+    $('#bizPrice').textContent = range;
     $('#wsKitRow').hidden = !kit.checked;
     $('#wsTeamRow').hidden = !team.checked;
     $('#wsSize').hidden = true;
     document.querySelectorAll('.ws-choice[data-n]').forEach(function(el){ el.setAttribute('aria-pressed','false'); });
   }
   function status(text,rec){
-    text.refunded = ['err','Платёж возвращён.'];
+    text.refunded = ['err',w.refund];
     if(rec.kit){
-      text.paid[1] = 'Оплата прошла. Коды и набор придут двумя письмами на {email}.';
-      text.sent[1] = 'Коды и набор ведущего отправлены на {email}. Проверьте оба письма и папку «Спам».';
+      text.paid[1] = w.paid;
+      text.sent[1] = w.sent;
     }
   }
   return {extra:extra, draw:draw, bind:bind, restore:restore, invalid:invalid, status:status,
-    unknown:'Проверьте почту, указанную при оформлении. Если после оплаты письма не пришли, свяжитесь с нами.',
-    priceChanged:'Цена изменилась. Обновите страницу и проверьте новую сумму.'};
+    unknown:w.unknown,
+    priceChanged:w.changed};
 }
