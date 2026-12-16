@@ -209,6 +209,9 @@ const businessMonths = Number(cfg.businessCodeMonths) || 12;
 // Пункты оферты и абзац политики о кодах доступа (offer.codeTerms: [{section, text}] — пункт в конец раздела; policy.purchaseCode — абзац в конец
 // раздела о покупке): решение заказчика от 2026-10-22 — коды только в русской версии, поэтому эти тексты в отдельных ключах, а не в общих списках,
 // и появляются только там, где коды включены. Когда коды придут в другой язык, его перевод получает те же ключи.
+const facilitator = require('./src/bf-facilitator');
+const facCopy = L => payEndpoint && L.content.bigfive?.facilitatorKit;
+const facCard = (L, prefix) => facCopy(L) ? facilitator.card(L, facilitator.rate(L, cfg), prefix, escFull) : '';
 const careerKit = require('./src/bf-career');
 const careerCopy = L => payEndpoint && L.content.bigfive?.careerKit && careerKit.rate(L, cfg).price > 0 && L.content.bigfive.careerKit;
 const careerCard = (L, prefix) => careerCopy(L) ? careerKit.card(L, careerKit.rate(L, cfg), prefix, escFull) : '';
@@ -220,9 +223,11 @@ const offerSections = L => { const of = L.content.offer; let secs = offerSection
   // расширенный отчёт «Большая пятёрка» (с 2026-11-16; offer.bfSection — только там, где он продаётся, hasBfBuy)
   if (of.bfSection && hasBfBuy(L)) secs = before(of.bfSection, secs);
   if (careerCopy(L)) secs = before(careerCopy(L).offer, secs);
+  if (facCopy(L)) secs = before(facCopy(L).offer, secs);
   return secs; };
 const refundSections = L => { const rf = L.content.refund, add = [].concat(rf.pairSection && hasPair(L) ? [rf.pairSection] : [], rf.bfSection && hasBfBuy(L) ? [rf.bfSection] : []);
   if (careerCopy(L)) add.push(careerCopy(L).refund);
+  if (facCopy(L)) add.push(facCopy(L).refund);
   return add.length ? rf.sections.slice(0, -1).concat(add, rf.sections.slice(-1)) : rf.sections; };
 // Расширенный отчёт «Большая пятёрка» (с 2026-11-16, решение заказчика; русская версия — Т-Банк, с вечера 2026-11-16 английская — Prodamus в долларах):
 // "bfBuy": true в site.config.json и тексты в локали —
@@ -241,6 +246,7 @@ const offerSectionsCode = L => { const of = L.content.offer; if (!of.codeTerms |
 const policyPurchase = L => { const po = L.content.policy, add = [].concat(po.purchaseCode && payCodeT(L, x => x) ? [po.purchaseCode] : [], po.purchaseBiz && hasBizBuy(L) ? [po.purchaseBiz] : [], po.purchaseGift && hasGift(L) ? [po.purchaseGift] : [], po.purchasePair && hasPair(L) ? [po.purchasePair] : [],
     po.purchaseBf && hasBfBuy(L) ? [po.purchaseBf] : []);
   if (careerCopy(L)) add.push(careerCopy(L).privacyNote);
+  if (facCopy(L)) add.push(facCopy(L).privacyNote);
   return add.length ? Object.assign({}, po.purchase, { p: po.purchase.p.concat(add) }) : po.purchase; };
 // Набор ведущего (/kit/, с 2026-10-25; пока только русская версия): сценарий занятия, слайды, таблица группы, карта команды и карточки —
 // платные файлы в private/kit (вне репозитория), на странице — описание, картинки-образцы src/assets/kit/<язык>-*.jpg и заявка через форму
@@ -1381,7 +1387,7 @@ for (const L of locales) {
     // карточка расширенного отчёта для физических лиц: название, описание, ссылка на страницу отчёта, цена
     function personCard() {
       return `<section class="service"><div><h2>${escFull(sv.name)}</h2><p>${escFull(sv.text)}</p>` + (hasProduct(L) ? `<p><a class="more" href="../extended-report/">${escFull(C.product.more)} ${arrow(L)}</a></p>` : '') +
-        `</div><p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(sv.price)}</p></section>` + giftCard() + pairCard() + careerCard(L, '../big-five/');
+        `</div><p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(sv.price)}</p></section>` + giftCard() + pairCard() + careerCard(L, '../big-five/') + facCard(L, '../big-five/');
     }
     // «DISC на двоих» (hasPair, с 2026-11-14): карточка после сертификатов
     function pairCard() {
@@ -1645,6 +1651,12 @@ for (const L of locales) {
     // Тест и результат — в браузере (src/bigfive.js), на сервер ничего не уходит. Стартовый блок (#bfApp) отдаётся в HTML для поисковиков.
     if (L.content.bigfive) {
       const B = L.content.bigfive;
+      if (facCopy(L)) {
+        const sub = 'big-five/facilitator-kit/';
+        const page = facilitator.render(L, facilitator.rate(L, cfg), payEndpoint, feedbackEmail, urlOf(L.lang) + sub, escFull);
+        writeContentPage(L, sub, { ...page, navKey: bfNavKey(L, ''), langs: locales.filter(facCopy), privateInputs: true,
+          crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: B.facilitatorKit.h1 }] });
+      }
       if (careerCopy(L)) {
         const sub = 'big-five/career-kit/';
         const page = careerKit.render(L, careerKit.rate(L, cfg), payEndpoint, feedbackEmail, urlOf(L.lang) + sub, escFull);
@@ -1661,7 +1673,7 @@ for (const L of locales) {
         writeContentPage(L, sub, { navKey: bfNavKey(L, ''), article: true, title: a.title, description: a.description,
           langs: locales.filter(x => x.content.bigfivePractice), privateInputs: true,
           crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: a.h1 }],
-          content: content + (['consultation', 'job-choice'].includes(slug) ? careerCard(L, '../') : ''),
+          content: content + (['consultation', 'job-choice'].includes(slug) ? careerCard(L, '../') : '') + (slug==='workshop' ? facCard(L,'../') : ''),
           css: bigfiveCss + bfPractice.css, pageJs: bfPractice.pageJs, files: ['src/bigfive.css', ...bfPractice.files] });
         for (const [file, html] of Object.entries(downloads)) {
           fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, file), html);
@@ -1686,7 +1698,7 @@ for (const L of locales) {
         '</div></div>' +
         `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · ${practice ? `<a href="#practice">${escFull(practice.heading)}</a> · ` : ''}<a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
         sectionsHtml(B.sections.slice(0, -1)) + `<h2>${escFull(bibliography.h)}</h2>` + sources(bibliography.ul) +
-        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + `</div>`;
+        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + facCard(L, '') + `</div>`;
       const BT = { start: B.start, resume: B.resume, restart: B.restart, showLast: B.showLast, step: B.step, count: B.count, hint: B.hint, scale: B.scale,
         next: B.next, back: B.back, finish: B.finish, needAll: B.needAll, items: B.items, result: B.result, traits: B.traits, aspects: B.aspects,
         paper: B.paper && B.paper.entry && fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`)) ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
