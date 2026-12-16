@@ -930,6 +930,181 @@
       ]
     },
     "bigfive": {
+      "reportPack": {
+        "h1": "10 indywidualnych raportów Big Five",
+        "eyebrow": "Dla zespołów, trenerów i doradców",
+        "lead": "Zapłać raz za raporty dla grupy lub różnych klientów. Przekaż każdej osobie jeden kod. Po teście każdy otrzyma własny PDF na swój adres e-mail.",
+        "more": "Zobacz pakiet",
+        "each": "{each} za raport",
+        "term": "Kody ważne przez 12 miesięcy",
+        "cta": "Kup 10 raportów za {cost}",
+        "prev": "Poprzednia strona",
+        "next": "Następna strona",
+        "pageNames": [
+          "Okładka",
+          "Profil osobisty",
+          "Analiza cechy",
+          "Połączenia cech",
+          "Plan na 30 dni"
+        ],
+        "stepsTitle": "Jak rozdawać raporty",
+        "steps": [
+          [
+            "Odbierz 10 kodów",
+            "Po płatności zobaczysz kody na ekranie i otrzymasz je e-mailem. Pobierz listę lub skopiuj pojedyncze zaproszenie."
+          ],
+          [
+            "Wyślij kody indywidualnie",
+            "Zaproś całą grupę od razu lub przekazuj kody klientom w ciągu roku."
+          ],
+          [
+            "Omów wyniki",
+            "Każda osoba rozwiązuje test, wpisuje kod i otrzymuje PDF. Sama decyduje, czym się z tobą podzieli."
+          ]
+        ],
+        "privacyTitle": "Wyniki są prywatne",
+        "privacyText": "Widzisz tylko status kodów. Imiona, adresy e-mail, odpowiedzi i raporty pozostają poufne.",
+        "invitation": "Twój raport Big Five jest już opłacony. Wejdź na {url}, rozwiąż test lub otwórz zapisany wynik. Wpisz kod {code}, imię i swój adres e-mail. PDF trafi tylko do ciebie.",
+        "free": "Mam kod Big Five",
+        "answers": [
+          [
+            "Czy muszę od razu wykorzystać wszystkie kody?",
+            "Nie. Są ważne 12 miesięcy od płatności. Możesz rozdać sześć teraz, a cztery zachować na później."
+          ],
+          [
+            "Czy mogę użyć wcześniejszego wyniku?",
+            "Tak. Otwórz wynik zapisany w tej przeglądarce i wybierz „Mam kod Big Five”."
+          ],
+          [
+            "Co obejmuje cena?",
+            "Dziesięć indywidualnych raportów rozszerzonych po polsku. Pakiet nie zawiera zestawu prowadzącego, materiałów do doradztwa zawodowego ani raportu grupowego."
+          ],
+          [
+            "Czy raporty nadają się do rekrutacji?",
+            "Wykorzystuj je do dobrowolnych rozmów o rozwoju. Samoocena nie rozstrzyga o przydatności na danym stanowisku."
+          ],
+          [
+            "Co zrobić, jeśli e-mail nie dotarł?",
+            "Sprawdź spam. Po 24 godzinach napisz do nas, podając numer zamówienia lub zgłoszenia. Nie przesyłaj kodów ani wyników."
+          ]
+        ],
+        "reopen": "Masz już pakiet? Otwórz listę kodów",
+        "keyLabel": "Prywatny klucz z e-maila z kodami",
+        "keyHint": "Wklej cały klucz kupującego zaczynający się od BFP. Nie przekazuj go uczestnikom.",
+        "keyCta": "Otwórz listę",
+        "keyError": "Sprawdź klucz i status zamówienia.",
+        "hide": "Zamknij listę",
+        "checkout": "Dokąd wysłać kody?",
+        "delivery": "Jedna płatność za cały pakiet. Wystarczy twój adres e-mail.",
+        "email": "Twój adres e-mail",
+        "accept": "Płacąc przez Prodamus, akceptujesz postanowienia {offer}.",
+        "support": "Pomoc z zamówieniem",
+        "error": "Brak połączenia. Spróbuj ponownie.",
+        "paidTitle": "Twoje 10 kodów Big Five",
+        "paidText": "Skopiuj osobne zaproszenie dla każdej osoby. Nie wklejaj listy na czacie grupowym.",
+        "sent": "Lista i prywatny klucz do ponownego dostępu są już w drodze na twój adres e-mail.",
+        "sending": "Przygotowujemy wiadomość. Możesz już używać kodów.",
+        "until": "Ważne do {date} (czas moskiewski)",
+        "available": "Pozostało {left} z 10",
+        "refresh": "Odśwież status",
+        "csv": "Pobierz CSV",
+        "copy": "Kopiuj zaproszenie",
+        "copied": "Skopiowano",
+        "manual": "Skopiuj tekst ręcznie",
+        "used": "Wykorzystany",
+        "ready": "Dostępny",
+        "expired": "Wygasł",
+        "noAccess": "Wróć do karty płatności lub użyj prywatnego klucza wysłanego e-mailem po opłaceniu zamówienia.",
+        "refunded": "Zwrócono środki. Pozostałe kody są nieaktywne.",
+        "title": "10 indywidualnych raportów Big Five · {cost}",
+        "description": "Zapłać raz za raporty dla grupy lub różnych klientów. Przekaż każdej osobie jeden kod. Po teście każdy otrzyma własny PDF na swój adres e-mail.",
+        "tagline": "Zapłać raz za raporty dla grupy lub różnych klientów. Przekaż każdej osobie jeden kod. Po teście każdy otrzyma własny PDF na swój adres e-mail.",
+        "view": "Zobacz przykładowe strony",
+        "sample": "Zobacz przykładowe strony",
+        "sampleNote": "Przykład dotyczy fikcyjnej osoby. Twój raport powstanie na podstawie twoich wyników.",
+        "contents": "Rozszerzony raport Big Five",
+        "points": [
+          [
+            "Profil osobisty",
+            "Omówienie twoich wyników w pięciu cechach i dziesięciu aspektach."
+          ],
+          [
+            "Analiza cechy",
+            "Zadania i warunki pracy, które mogą ci odpowiadać lub męczyć."
+          ],
+          [
+            "Plan na 30 dni",
+            "Plan na 30 dni oraz podsumowanie na jednej stronie."
+          ]
+        ],
+        "inviteTitle": "Kopiuj zaproszenie",
+        "inviteCaption": "Kod Big Five",
+        "previewCode": "BF5-DEMO-DEMO-DEMO-DEMO",
+        "faq": "Przed zakupem",
+        "legal": "Warunki zwrotu",
+        "privacy": "Polityka prywatności",
+        "again": "Sprawdź status płatności",
+        "noscript": "Włącz JavaScript w przeglądarce, aby zapłacić.",
+        "testLink": "Link do testu",
+        "order": "Zamówienie",
+        "wait": "Otwieranie strony płatności…",
+        "pending": "Oczekiwanie na potwierdzenie. Proszę nie płacić ponownie.",
+        "price": "Cena się zmieniła. Proszę odświeżyć stronę.",
+        "bad": "Proszę sprawdzić swój adres e-mail.",
+        "tooMany": "Zbyt wiele prób. Spróbuj później lub skontaktuj się z nami.",
+        "failed": "Płatność nie została potwierdzona. Jeśli kwota nie została pobrana, możesz spróbować ponownie.",
+        "csvCols": [
+          "№",
+          "Kod Big Five",
+          "Status",
+          "Termin (Moskwa)",
+          "Link do testu"
+        ],
+        "redeem": {
+          "entry": "Jak wykorzystać kod",
+          "before": "Rozwiąż test lub otwórz zapisany wynik. Na końcu wpisz kod z zaproszenia.",
+          "title": "Odbierz raport za pomocą kodu",
+          "subtitle": "Wpisz kod, imię na okładkę i prywatny adres e-mail. Organizator widzi tylko status kodu.",
+          "token": "Kod Big Five",
+          "name": "Imię w raporcie",
+          "email": "E-mail do wysyłki PDF",
+          "send": "Odbierz raport bez dopłaty",
+          "back": "Wróć do zakupu",
+          "accept": "Kontynuując, akceptujesz postanowienia {offer} i przetwarzanie danych w celu przygotowania i wysyłki raportu.",
+          "invalid": "Sprawdź kod. Powinien zaczynać się od BF5.",
+          "used": "Kod został już użyty. Sprawdź pocztę lub napisz do nas.",
+          "expired": "Kod jest nieważny. Skontaktuj się z organizatorem.",
+          "badName": "Wpisz imię literami, maksymalnie 60 znaków.",
+          "done": "Kod przyjęty",
+          "success": "Raport trafi na adres {email} w ciągu 24 godzin. Zachowaj numer zgłoszenia {ref}.",
+          "open": "Mam kod Big Five",
+          "offer": "regulaminu sprzedaży",
+          "privacy": "Polityka prywatności",
+          "link": "Odbierz raport za pomocą kodu",
+          "badEmail": "Proszę sprawdzić swój adres e-mail.",
+          "wait": "…",
+          "busy": "Zbyt wiele prób. Spróbuj później lub skontaktuj się z nami.",
+          "support": "Pomoc z zamówieniem",
+          "error": "Brak połączenia. Spróbuj ponownie."
+        },
+        "offer": {
+          "h": "16. 10 indywidualnych raportów Big Five",
+          "p": [
+            "16.1. Jedna płatność obejmuje 10 jednorazowych kodów na rozszerzone raporty Big Five po polsku. Cena jest podana na stronie pakietu. Płatność oznacza akceptację regulaminu.",
+            "16.2. Kody są dostępne na stronie zamówienia i wysyłane kupującemu e-mailem w ciągu 24 godzin. Są ważne 12 miesięcy od płatności. Kupujący przekazuje kody indywidualnie i chroni niewykorzystane kody.",
+            "16.3. Każdy kod uprawnia do jednego raportu. Uczestnik rozwiązuje test lub otwiera zapisany wynik, podaje kod, imię i e-mail oraz akceptuje regulamin. PDF otrzymuje e-mailem w ciągu 24 godzin od aktywacji. Kontakt pod adresem {email}.",
+            "16.4. Kupujący widzi tylko status kodów. Nie otrzymuje imion, danych kontaktowych, odpowiedzi ani raportów uczestników.",
+            "16.5. Przed upływem ważności poproś o zwrot za wszystkie niewykorzystane kody. Napisz na {email} z adresu użytego przy zakupie i podaj numer zamówienia. Za każdy taki kod zwracamy jedną dziesiątą ceny pakietu i dezaktywujemy kod. Kupujący i odbiorcy mogą zgłaszać problemy z jakością."
+          ]
+        },
+        "refund": {
+          "h": "10 indywidualnych raportów Big Five",
+          "p": [
+            "Przed upływem ważności poproś o zwrot za wszystkie niewykorzystane kody. Napisz na {email} z adresu użytego przy zakupie i podaj numer zamówienia. Za każdy taki kod zwracamy jedną dziesiątą ceny pakietu i dezaktywujemy kod. Kupujący i odbiorcy mogą zgłaszać problemy z jakością."
+          ]
+        },
+        "privacyNote": "W celu realizacji postanowień {offer} przetwarzamy adres e-mail i zamówienie kupującego. Przy aktywacji wykorzystujemy imię, e-mail, sumy punktów dla dziesięciu aspektów i czas testu. Nie otrzymujemy pojedynczych odpowiedzi. Dane osobowe z zapisu aktywacji usuwamy 30 dni po wysyłce lub, w razie niepowodzenia, 30 dni po aktywacji. Kupujący widzi tylko status kodu."
+      },
       "facilitatorKit": {
         "accept": "Kupując zestaw, akceptujesz postanowienia {offer}. Dane do płatności podasz na stronie Prodamus.",
         "email": "Adres e-mail, na który wyślemy link",

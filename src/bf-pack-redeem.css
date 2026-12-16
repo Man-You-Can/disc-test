@@ -1,0 +1,16 @@
+.bf-redeem,.bp-result-link,.bp-before{margin:18px 0;display:block;scroll-margin:20px}
+.bp-before,.bf-redeem form,#bpDone{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);text-align:start}
+.bf-redeem :is(form,button,div)[hidden],#bfPayBox[hidden]{display:none!important}
+.bf-redeem form{max-width:570px}.bf-redeem h3{text-transform:none;color:var(--ink);letter-spacing:-.02em;margin:0 0 8px;font-size:23px}
+.bf-redeem p,.bp-before p{font-size:16px;margin:6px 0 12px}.bf-redeem label{display:block;margin:14px 0 5px}
+.bf-redeem input{box-sizing:border-box;display:block;max-width:100%;width:100%;font-size:16px;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong,#a1abae);border-radius:9px}
+.bf-redeem .btn{width:100%;min-height:48px;color:white;background:#086957;margin:18px 0 10px;white-space:normal}
+.bf-redeem .small{font-size:14px;color:var(--muted)}
+#bpFeedback:not(:empty){font-size:16px;font-weight:600;margin:8px 0}
+#bpToken{font-family:var(--font-mono);text-transform:uppercase}
+#bpDone{overflow-wrap:anywhere;border-inline-start:5px solid #148c79}
+@media(max-width:540px){.bf-redeem form{padding:14px}.bf-redeem .btn{padding-inline:7px}.bf-redeem p{font-size:15px}#bpToken{font-size:15px;padding-inline:6px}}
+#bpEmail,#bpToken{direction:ltr}#bpName{unicode-bidi:plaintext}
+.bf-redeem :is(button,input){max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.bf-redeem form{min-width:0}
+html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
