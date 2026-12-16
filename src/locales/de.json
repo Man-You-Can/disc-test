@@ -930,6 +930,181 @@
       ]
     },
     "bigfive": {
+      "reportPack": {
+        "h1": "10 persönliche Big-Five-Berichte",
+        "eyebrow": "Für Teams, Trainer und Coaches",
+        "lead": "Bezahlen Sie einmal für eine Gruppe oder mehrere Einzelpersonen. Geben Sie jeder Person einen Code. Nach dem Test erhält sie ihr eigenes PDF per E-Mail.",
+        "more": "Paket ansehen",
+        "each": "{each} pro Bericht",
+        "term": "Codes 12 Monate gültig",
+        "cta": "10 Berichte für {cost} kaufen",
+        "prev": "Vorige Seite",
+        "next": "Nächste Seite",
+        "pageNames": [
+          "Deckblatt",
+          "Persönliches Profil",
+          "Ein Merkmal im Detail",
+          "Zusammenspiel",
+          "30-Tage-Plan"
+        ],
+        "stepsTitle": "So verteilen Sie die Berichte",
+        "steps": [
+          [
+            "10 Codes erhalten",
+            "Nach dem Bezahlen sehen Sie alle Codes und erhalten sie per E-Mail. Laden Sie die Liste herunter oder kopieren Sie eine Einladung."
+          ],
+          [
+            "Codes einzeln versenden",
+            "Laden Sie eine ganze Gruppe ein oder vergeben Sie die Codes im Lauf des Jahres in Einzelberatungen."
+          ],
+          [
+            "Ergebnisse besprechen",
+            "Jede Person macht den Test, gibt ihren Code ein und erhält ein PDF. Sie entscheidet selbst, was sie mit Ihnen bespricht."
+          ]
+        ],
+        "privacyTitle": "Die Ergebnisse bleiben privat",
+        "privacyText": "Sie sehen nur den Status der Codes. Namen, E-Mail-Adressen, Antworten und Berichte bleiben vertraulich.",
+        "invitation": "Ihr persönlicher Big-Five-Bericht ist bereits bezahlt. Öffnen Sie {url} und machen Sie den Test oder rufen Sie Ihr gespeichertes Ergebnis auf. Geben Sie den Code {code}, Ihren Namen und Ihre E-Mail-Adresse ein. Nur Sie erhalten das PDF.",
+        "free": "Ich habe einen Big-Five-Code",
+        "answers": [
+          [
+            "Muss ich alle Codes sofort nutzen?",
+            "Nein. Die Codes sind ab Zahlung 12 Monate gültig. Sie können zum Beispiel sechs sofort vergeben und vier für später aufheben."
+          ],
+          [
+            "Kann ich ein früheres Ergebnis verwenden?",
+            "Ja. Öffnen Sie das in diesem Browser gespeicherte Ergebnis und wählen Sie „Ich habe einen Big-Five-Code“."
+          ],
+          [
+            "Was ist im Preis enthalten?",
+            "Zehn ausführliche Einzelberichte auf Deutsch. Materialien für Workshops und Berufsberatung sowie ein Gruppenbericht sind nicht enthalten."
+          ],
+          [
+            "Eignen sich die Berichte zur Personalauswahl?",
+            "Nutzen Sie sie für freiwillige Entwicklungsgespräche. Eine Selbsteinschätzung entscheidet nicht über die Eignung für eine Stelle."
+          ],
+          [
+            "Die E-Mail fehlt. Was kann ich tun?",
+            "Prüfen Sie den Spamordner. Schreiben Sie uns nach 24 Stunden mit Ihrer Bestell- oder Vorgangsnummer. Senden Sie keine Codes oder Ergebnisse mit."
+          ]
+        ],
+        "reopen": "Schon gekauft? Codeliste öffnen",
+        "keyLabel": "Privater Schlüssel aus der E-Mail mit den Codes",
+        "keyHint": "Fügen Sie den vollständigen Käuferschlüssel ein. Er beginnt mit BFP. Geben Sie ihn nicht weiter.",
+        "keyCta": "Liste öffnen",
+        "keyError": "Prüfen Sie Schlüssel und Bestellstatus.",
+        "hide": "Liste schließen",
+        "checkout": "Wohin dürfen wir die Codes senden?",
+        "delivery": "Eine Zahlung für das gesamte Paket. Wir brauchen nur Ihre E-Mail-Adresse.",
+        "email": "Ihre E-Mail-Adresse",
+        "accept": "Mit der Zahlung über Prodamus stimmen Sie den {offer} zu.",
+        "support": "Hilfe zur Bestellung",
+        "error": "Verbindung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+        "paidTitle": "Ihre 10 Big-Five-Codes",
+        "paidText": "Kopieren Sie pro Person eine Einladung. Teilen Sie die Liste nicht im Gruppenchat.",
+        "sent": "Wir haben Ihnen die Liste und den privaten Schlüssel für den späteren Zugriff geschickt.",
+        "sending": "Ihre E-Mail ist unterwegs. Sie können die Codes bereits nutzen.",
+        "until": "Gültig bis {date} (Moskauer Zeit)",
+        "available": "{left} von 10 verfügbar",
+        "refresh": "Aktualisieren",
+        "csv": "CSV herunterladen",
+        "copy": "Einladung kopieren",
+        "copied": "Einladung kopiert",
+        "manual": "Text manuell kopieren",
+        "used": "Eingelöst",
+        "ready": "Verfügbar",
+        "expired": "Abgelaufen",
+        "noAccess": "Öffnen Sie den Tab der Bestellung oder nutzen Sie den privaten Schlüssel aus der E-Mail nach der Zahlung.",
+        "refunded": "Die Erstattung ist erfolgt. Die übrigen Codes wurden deaktiviert.",
+        "title": "10 persönliche Big-Five-Berichte · {cost}",
+        "description": "Bezahlen Sie einmal für eine Gruppe oder mehrere Einzelpersonen. Geben Sie jeder Person einen Code. Nach dem Test erhält sie ihr eigenes PDF per E-Mail.",
+        "tagline": "Bezahlen Sie einmal für eine Gruppe oder mehrere Einzelpersonen. Geben Sie jeder Person einen Code. Nach dem Test erhält sie ihr eigenes PDF per E-Mail.",
+        "view": "Im Beispielbericht blättern",
+        "sample": "Im Beispielbericht blättern",
+        "sampleNote": "Der Beispielbericht ist für eine fiktive Person erstellt. Ihr persönlicher Bericht beruht auf Ihren eigenen Werten.",
+        "contents": "Ausführlicher Big-Five-Bericht",
+        "points": [
+          [
+            "Persönliches Profil",
+            "Was Ihre Werte für die fünf Merkmale und ihre zehn Aspekte bedeuten."
+          ],
+          [
+            "Ein Merkmal im Detail",
+            "Welche Aufgaben und Arbeitsbedingungen Ihnen liegen können und was Sie Kraft kostet."
+          ],
+          [
+            "30-Tage-Plan",
+            "Ein Plan für 30 Tage und eine Seite mit dem Wichtigsten zum Nachschlagen."
+          ]
+        ],
+        "inviteTitle": "Einladung kopieren",
+        "inviteCaption": "Big-Five-Code",
+        "previewCode": "BF5-DEMO-DEMO-DEMO-DEMO",
+        "faq": "Vor dem Kauf",
+        "legal": "Rückgabebestimmungen",
+        "privacy": "Datenschutzrichtlinie",
+        "again": "Zahlungsstatus prüfen",
+        "noscript": "Aktivieren Sie JavaScript in Ihrem Browser, um zu zahlen.",
+        "testLink": "Testlink",
+        "order": "Bestellung",
+        "wait": "Bezahlungsoberfläche öffnen…",
+        "pending": "Warte auf Bestätigung. Bitte zahlen Sie nicht erneut.",
+        "price": "Der Preis hat sich geändert. Bitte aktualisieren Sie die Seite.",
+        "bad": "Bitte überprüfen Sie Ihre E-Mail-Adresse.",
+        "tooMany": "Zu viele Versuche. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns.",
+        "failed": "Die Zahlung wurde nicht bestätigt. Falls nichts abgebucht wurde, können Sie es erneut versuchen.",
+        "csvCols": [
+          "№",
+          "Big-Five-Code",
+          "Status",
+          "Ablauf (Moskau)",
+          "Testlink"
+        ],
+        "redeem": {
+          "entry": "So lösen Sie Ihren Code ein",
+          "before": "Machen Sie den Test oder öffnen Sie ein gespeichertes Ergebnis. Geben Sie am Ende Ihren Einladungscode ein.",
+          "title": "Bericht mit Code erhalten",
+          "subtitle": "Geben Sie Ihren Code, den Namen für das Deckblatt und Ihre private E-Mail-Adresse an. Der Veranstalter sieht nur den Codestatus.",
+          "token": "Big-Five-Code",
+          "name": "Name im Bericht",
+          "email": "E-Mail-Adresse für das PDF",
+          "send": "Bericht ohne Aufpreis erhalten",
+          "back": "Zurück zum Kauf",
+          "accept": "Sie stimmen den {offer} und der Datenverarbeitung zur Erstellung und Zustellung des Berichts zu.",
+          "invalid": "Prüfen Sie den Code. Er beginnt mit BF5.",
+          "used": "Schon eingelöst. Bitte prüfen Sie Ihr Postfach oder kontaktieren Sie uns.",
+          "expired": "Dieser Code ist ungültig. Fragen Sie die einladende Person.",
+          "badName": "Geben Sie den Namen in Buchstaben ein, maximal 60 Zeichen.",
+          "done": "Code eingelöst",
+          "success": "Ihr Bericht geht innerhalb von 24 Stunden an {email}. Bitte notieren Sie die Vorgangsnummer {ref}.",
+          "open": "Ich habe einen Big-Five-Code",
+          "offer": "Allgemeinen Geschäftsbedingungen",
+          "privacy": "Datenschutzrichtlinie",
+          "link": "Bericht mit Code erhalten",
+          "badEmail": "Bitte überprüfen Sie Ihre E-Mail-Adresse.",
+          "wait": "…",
+          "busy": "Zu viele Versuche. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns.",
+          "support": "Hilfe zur Bestellung",
+          "error": "Verbindung fehlgeschlagen. Bitte versuchen Sie es erneut."
+        },
+        "offer": {
+          "h": "16. 10 persönliche Big-Five-Berichte",
+          "p": [
+            "16.1. Das Paket enthält 10 einmal einlösbare Codes für ausführliche Big-Five-Berichte auf Deutsch. Der Preis steht auf der Angebotsseite. Mit der Zahlung werden diese Bedingungen angenommen.",
+            "16.2. Die Codes erscheinen auf der Bestellseite und werden dem Käufer innerhalb von 24 Stunden per E-Mail zugeschickt. Sie gelten 12 Monate ab Zahlung. Der Käufer gibt sie einzeln und vertraulich weiter und schützt ungenutzte Codes.",
+            "16.3. Jeder Code gilt für einen persönlichen Bericht. Die Person macht den Test oder öffnet ein gespeichertes Ergebnis, gibt Code, Namen und E-Mail-Adresse ein und akzeptiert die Bedingungen. Das PDF wird innerhalb von 24 Stunden nach Einlösung per E-Mail versandt. Kontakt über {email}.",
+            "16.4. Der Käufer sieht nur den Status der Codes. Namen, Kontaktdaten, Antworten und Berichte werden nicht an ihn weitergegeben.",
+            "16.5. Fordern Sie vor Ablauf die Erstattung aller ungenutzten Codes per E-Mail an {email} an. Verwenden Sie die Adresse der Bestellung und nennen Sie die Bestellnummer. Pro Code wird ein Zehntel des Preises erstattet. Die Codes werden deaktiviert. Käufer und Empfänger können Qualitätsmängel melden."
+          ]
+        },
+        "refund": {
+          "h": "10 persönliche Big-Five-Berichte",
+          "p": [
+            "Fordern Sie vor Ablauf die Erstattung aller ungenutzten Codes per E-Mail an {email} an. Verwenden Sie die Adresse der Bestellung und nennen Sie die Bestellnummer. Pro Code wird ein Zehntel des Preises erstattet. Die Codes werden deaktiviert. Käufer und Empfänger können Qualitätsmängel melden."
+          ]
+        },
+        "privacyNote": "Gemäß den {offer} verarbeiten wir die E-Mail-Adresse und Bestellung des Käufers. Bei Einlösung verarbeiten wir Namen, E-Mail-Adresse, zehn Aspektwerte und Testzeitpunkt. Einzelantworten erhalten wir nicht. Die personenbezogenen Einlösedaten werden 30 Tage nach Versand oder bei Fehlschlag 30 Tage nach Einlösung gelöscht. Der Käufer sieht nur den Codestatus."
+      },
       "facilitatorKit": {
         "accept": "Mit dem Kauf stimmen Sie den {offer} zu. Ihre Zahlungsdaten geben Sie auf der Zahlungsseite von Prodamus ein.",
         "email": "E-Mail-Adresse für den Downloadlink",

@@ -930,6 +930,181 @@
       ]
     },
     "bigfive": {
+      "reportPack": {
+        "h1": "10 personal Big Five reports",
+        "eyebrow": "For teams, trainers and coaches",
+        "lead": "Pay once for a group or for individual clients. Give each person a code. They take the test and get their own PDF by email.",
+        "more": "Explore the pack",
+        "each": "{each} per report",
+        "term": "Codes are valid for 12 months",
+        "cta": "Buy 10 reports for {cost}",
+        "prev": "Previous page",
+        "next": "Next page",
+        "pageNames": [
+          "Cover",
+          "Personal profile",
+          "Trait analysis",
+          "Trait combinations",
+          "30-day plan"
+        ],
+        "stepsTitle": "How to share the reports",
+        "steps": [
+          [
+            "Get 10 codes",
+            "Your codes appear after payment and arrive by email. Download the list or copy a single invitation."
+          ],
+          [
+            "Send each code privately",
+            "Invite everyone together or use the codes over several months with different clients."
+          ],
+          [
+            "Discuss the results",
+            "Each person takes the test, enters their code and gets a PDF. They choose what to share with you."
+          ]
+        ],
+        "privacyTitle": "Results stay private",
+        "privacyText": "You can see which codes were used. You won’t see anyone’s name, email, answers or report.",
+        "invitation": "Your personal Big Five report is prepaid. Visit {url}, take the test or open your saved results. Enter {code}, your name and your email. Only you will receive the PDF.",
+        "free": "I have a Big Five code",
+        "answers": [
+          [
+            "Do I need all 10 people now?",
+            "No. Codes expire 12 months after purchase. Use six now and keep four for later, for example."
+          ],
+          [
+            "Can someone use an earlier result?",
+            "Yes. If their result is saved in this browser, they can open it and choose “I have a Big Five code”."
+          ],
+          [
+            "What does the price cover?",
+            "Ten individual in-depth reports in English. The facilitator kit, career coaching materials and a group report are not included."
+          ],
+          [
+            "Can I use the reports for hiring?",
+            "Use them for voluntary conversations about development. A self-assessment cannot decide whether someone is right for a role."
+          ],
+          [
+            "What if an email is missing?",
+            "Check spam. After 24 hours, contact us with your order or reference number. Keep codes and results private."
+          ]
+        ],
+        "reopen": "Already purchased? View codes",
+        "keyLabel": "Private key from the email with your codes",
+        "keyHint": "Paste the entire buyer key starting with BFP. Never share it with participants.",
+        "keyCta": "View codes",
+        "keyError": "Check your key and order status.",
+        "hide": "Close list",
+        "checkout": "Where should we send your codes?",
+        "delivery": "One payment covers the whole pack. We only need your email, not the participants’ addresses.",
+        "email": "Your email",
+        "accept": "By paying via Prodamus, you accept the {offer}.",
+        "support": "Order support",
+        "error": "Couldn’t connect. Check your connection and try again.",
+        "paidTitle": "Your 10 Big Five codes",
+        "paidText": "Copy one invitation per person. Never post the code list in a group chat.",
+        "sent": "We emailed your list and private key for future access.",
+        "sending": "Your email is on its way. The codes are ready to use.",
+        "until": "Valid until {date} (Moscow time)",
+        "available": "{left} of 10 left",
+        "refresh": "Refresh status",
+        "csv": "Download CSV",
+        "copy": "Copy invitation",
+        "copied": "Invitation copied",
+        "manual": "Copy the text manually",
+        "used": "Used",
+        "ready": "Available",
+        "expired": "Expired",
+        "noAccess": "Check the tab where you paid or use the private key emailed to you after payment.",
+        "refunded": "Refund issued. Remaining codes have been deactivated.",
+        "title": "10 personal Big Five reports · {cost}",
+        "description": "Pay once for a group or for individual clients. Give each person a code. They take the test and get their own PDF by email.",
+        "tagline": "Pay once for a group or for individual clients. Give each person a code. They take the test and get their own PDF by email.",
+        "view": "What the report looks like",
+        "sample": "What the report looks like",
+        "sampleNote": "Sample pages for a made-up participant. Your report is built from your own scores.",
+        "contents": "In-depth Big Five report",
+        "points": [
+          [
+            "Personal profile",
+            "What your level means for each of the five traits and each of the ten aspects"
+          ],
+          [
+            "Trait analysis",
+            "Work and career: the setting that suits you, the tasks that fit and what wears you out"
+          ],
+          [
+            "30-day plan",
+            "A 30-day plan and the essentials on one page"
+          ]
+        ],
+        "inviteTitle": "Copy invitation",
+        "inviteCaption": "Big Five code",
+        "previewCode": "BF5-DEMO-DEMO-DEMO-DEMO",
+        "faq": "Before you buy",
+        "legal": "Refund terms",
+        "privacy": "Privacy policy",
+        "again": "Check payment status",
+        "noscript": "Enable JavaScript in your browser to pay.",
+        "testLink": "Test link",
+        "order": "Order",
+        "wait": "Opening the payment page…",
+        "pending": "Waiting for confirmation. Please do not pay again.",
+        "price": "The price has changed. Please refresh the page.",
+        "bad": "Please check your email address.",
+        "tooMany": "Too many attempts. Please try later or contact us.",
+        "failed": "Payment was not confirmed. If you were not charged, you can try again.",
+        "csvCols": [
+          "№",
+          "Big Five code",
+          "Status",
+          "Expires (Moscow)",
+          "Test link"
+        ],
+        "redeem": {
+          "entry": "How to redeem a code",
+          "before": "Take the test or open a saved result. Enter the code from your invitation at the end.",
+          "title": "Get your report with a code",
+          "subtitle": "Enter your invitation code, the name for the cover and a private email address. The organizer sees only the code status.",
+          "token": "Big Five code",
+          "name": "Name on the report",
+          "email": "Email for the PDF",
+          "send": "Get my prepaid report",
+          "back": "Back to purchase",
+          "accept": "By continuing, you accept the {offer} and agree to the processing of your data to create and send your report.",
+          "invalid": "Check your code. It must start with BF5.",
+          "used": "Already used. Check your inbox or contact support.",
+          "expired": "This code is no longer valid. Contact the organizer.",
+          "badName": "Use letters for your name, up to 60 characters.",
+          "done": "Code accepted",
+          "success": "Your report will arrive at {email} within 24 hours. Save your reference number {ref}.",
+          "open": "I have a Big Five code",
+          "offer": "terms of sale",
+          "privacy": "Privacy policy",
+          "link": "Get your report with a code",
+          "badEmail": "Please check your email address.",
+          "wait": "…",
+          "busy": "Too many attempts. Please try later or contact us.",
+          "support": "Order support",
+          "error": "Couldn’t connect. Check your connection and try again."
+        },
+        "offer": {
+          "h": "16. 10 personal Big Five reports",
+          "p": [
+            "16.1. One payment covers 10 single-use codes for in-depth Big Five reports in English. The price is displayed on the pack page. Payment constitutes acceptance of these terms.",
+            "16.2. Codes are displayed on the order page and emailed to the buyer within 24 hours. They are valid for 12 months from payment. The buyer must distribute codes privately and protect unused codes.",
+            "16.3. Each code covers one personal report. The recipient takes the test or opens saved results, enters a code, name and email and accepts these terms. The PDF is emailed within 24 hours of redemption. For help, contact {email}.",
+            "16.4. The buyer sees only code status. Names, contact details, answers and reports remain private.",
+            "16.5. Before expiry, email {email} from the buyer’s address with the order number to request a refund for all unused codes. Each is refunded at one tenth of the pack price and disabled. Buyers and recipients may report quality issues."
+          ]
+        },
+        "refund": {
+          "h": "10 personal Big Five reports",
+          "p": [
+            "Before expiry, email {email} from the buyer’s address with the order number to request a refund for all unused codes. Each is refunded at one tenth of the pack price and disabled. Buyers and recipients may report quality issues."
+          ]
+        },
+        "privacyNote": "Under the {offer}, we use the buyer’s email and order details. Redeeming a code requires the recipient’s name, email, ten aspect totals and the test time. We do not receive individual answers. We erase personal data from the redemption record 30 days after sending the report or, if delivery fails, 30 days after redemption. Buyers see only code status."
+      },
       "facilitatorKit": {
         "accept": "By buying the toolkit you accept {offer}. You enter your payment details on the Prodamus payment page.",
         "email": "Email for your download link",

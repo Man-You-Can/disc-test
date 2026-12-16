@@ -88,6 +88,11 @@ function initBigFive(o){
     if(n > 0 || last || !$('bfStart') || !!T.paper !== !!$('bfPaper')) box.innerHTML = parts.join('');
     else box.querySelectorAll('button').forEach(function(button){ button.disabled = false; });
     var b;
+    if(T.redeem && location.hash==='#code'){
+      var notice=document.createElement('div');notice.className='bp-before';
+      notice.innerHTML='<strong>'+esc(T.redeem.entry)+'</strong><p>'+esc(T.redeem.before)+'</p>';
+      box.before(notice);
+    }
     if((b = $('bfStart'))) b.onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
     if((b = $('bfResume'))) b.onclick = function(){ test(s); };
     if((b = $('bfRestart'))) b.onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
@@ -237,6 +242,7 @@ function initBigFive(o){
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
     box.appendChild(f.form);
+    if(T.redeem) mountBfPack({t:T.redeem,box:box,code:code,endpoint:o.buy.endpoint,lang:o.buy.L.lang,esc:esc});
   }
   /* ---- возврат с оплаты (?order=…&pay=ok|fail): карточка над тестом ---- */
   function payReturn(kind, order){
