@@ -1,4 +1,4 @@
-function initCareerKit({endpoint, price, status:t}) {
+function initCareerKit({endpoint, price, currency, lang, status:t}) {
   const el=id=>document.getElementById(id);
   const form=el('ckForm'), submit=form.querySelector('button'), input=el('ckEmail');
   const box=el('ckReturn'), message=el('ckState'), retry=el('ckRetry'), get=el('ckGet');
@@ -7,7 +7,8 @@ function initCareerKit({endpoint, price, status:t}) {
   const write=(k,value)=>{try {sessionStorage.setItem('bf.career.'+k,JSON.stringify(value));} catch {}};
   const valid=no=>/^BFC-\d{6}-[A-Z0-9]{6}$/.test(no);
   const query=new URLSearchParams(location.search);
-  const order=query.get('order'), record=valid(order)?read(order):null;
+  const order=query.get('order'), saved=valid(order)?read(order):null;
+  const record=saved && (saved.lang||'ru')===lang ? saved : null;
   const post=async(path,data)=>{
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),25000);
     try {
@@ -36,10 +37,10 @@ function initCareerKit({endpoint, price, status:t}) {
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)||email.length>64){error.textContent=t.bad;input.focus();return;}
     busy(true);track('buy');error.textContent=t.wait;
     try {
-      const data={email,lang:'ru',currency:'RUB',price,proof:proof()};
+      const data={email,lang,currency,price,proof:proof()};
       const j=await post('/bf-career/order',window.discOrderAttribution?.(data)||data);
       if(!j.ok||!valid(j.order)||!/^[a-zA-Z0-9_-]{24}$/.test(j.key)||new URL(j.url).protocol!=='https:')throw Error(j.error||'payment');
-      write(j.order,{key:j.key});write('last',j.order);
+      write(j.order,{key:j.key,lang,price,currency});write('last.'+lang,j.order);
       track('start');location.assign(j.url);
     } catch (e) {
       busy(false);
@@ -53,7 +54,7 @@ function initCareerKit({endpoint, price, status:t}) {
       const j=await post('/status',{order,key:record.key});
       if(!j.ok)throw Error();
       if(j.status==='sent'||j.status==='paid'){
-        if(!record.counted){track('paid',{order_price:price,currency:'RUB'});record.counted=true;write(order,record);}
+        if(!record.counted){track('paid',{order_price:record.price||price,currency:record.currency||currency});record.counted=true;write(order,record);}
         message.textContent=t[j.status];get.hidden=false;
         return;
       }
@@ -74,14 +75,14 @@ function initCareerKit({endpoint, price, status:t}) {
     try {
       const data=await post('/bf-career/file',{order,key:record.key});
       const a=document.createElement('a');
-      a.href=URL.createObjectURL(data);a.download='Big-Five-career-ru.zip';document.body.appendChild(a);a.click();a.remove();
+      a.href=URL.createObjectURL(data);a.download='Big-Five-career-'+lang+'.zip';document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);track('download');
     }catch{message.textContent=t.noFile;}finally{get.disabled=false;}
   };
   if(valid(order)||query.get('access')==='expired'){
     box.hidden=false;
     el('buy').hidden=true;document.querySelector('.ck-cta').hidden=true;
-    if(valid(order))el('ckOrder').textContent=t.order+order;
+    if(valid(order))el('ckOrder').textContent=t.order.trim()+' \u2066'+order+'\u2069';
     if(record?.key)check();
     else message.textContent=valid(order)?t.missing:t.expired;
     box.focus();
@@ -89,7 +90,7 @@ function initCareerKit({endpoint, price, status:t}) {
   window.addEventListener('pageshow',e=>{
     if(!e.persisted)return;
     busy(false);el('ckError').textContent='';
-    const last=read('last');
+    const last=read('last.'+lang);
     if(!order&&valid(last)&&read(last)?.key)location.replace('?order='+last+'&pay=fail');
   });
 }

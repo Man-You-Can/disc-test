@@ -930,6 +930,106 @@
       ]
     },
     "bigfive": {
+      "careerKit": {
+        "title": "Paket Big Five untuk konselor karier dengan harga {cost}",
+        "h1": "Paket Big Five untuk konselor karier",
+        "description": "Tiga panduan sesi individual berdurasi 60 menit, 20 kartu percakapan, 8 lembar kerja siap cetak dan buku kerja luring untuk membandingkan tawaran kerja.",
+        "eyebrow": "Konseling karier satu lawan satu",
+        "lead": "Bantu klien membandingkan dua tawaran kerja, mencoba peran sebagai manajer atau merundingkan perubahan di tempat kerja. Setiap panduan berisi pertanyaan dan kegiatan selama satu jam untuk membahas satu keputusan.",
+        "sample": "Lihat contoh halaman panduan",
+        "sampleAlt": "Membandingkan dua pekerjaan. Rencana sesi enam langkah dengan contoh pertanyaan dan catatan konseling.",
+        "cta": "Beli paket seharga {cost}",
+        "license": "Sekali bayar untuk satu konselor. Gunakan dalam sesi sebanyak yang Anda perlukan.",
+        "tagline": "Tiga panduan sesi, kartu percakapan, lembar kerja siap cetak dan buku kerja luring untuk membandingkan tawaran kerja.",
+        "more": "Lihat isi dan contoh",
+        "scenarios": "Apa yang dibawa pulang oleh klien",
+        "cases": [
+          [
+            "Dua tawaran kerja",
+            "Dua pertanyaan untuk ditanyakan kepada pemberi kerja dan satu syarat yang akan menghilangkan tawaran tersebut.",
+            "Apa yang Anda akan pertahankan bahkan dengan gaji lebih tinggi? Bagaimana cara Anda memeriksa apakah pekerjaan tersebut memenuhi persyaratan itu?"
+          ],
+          [
+            "Spesialis atau manajer?",
+            "Sebuah tugas manajerial kecil untuk dicoba, dengan tenggat waktu dan cara menilai hasilnya.",
+            "Bagian dari pekerjaan manajer apa yang sudah Anda coba sebelumnya dengan gelar pekerjaan berbeda?"
+          ],
+          [
+            "Pindah atau ubah pekerjaan?",
+            "Satu perubahan untuk dicoba selama satu minggu dan tanggal untuk meninjau kembali keputusan tersebut.",
+            "Jika Anda membatalkan satu pertemuan rutin tetapi mempertahankan tugas yang sama, apa yang akan berbeda pada Jumat?"
+          ]
+        ],
+        "inside": "Di dalam unduhan",
+        "items": [
+          [
+            "Panduan 11 halaman",
+            "Rencana sesi berjangka waktu, dialog contoh, dan pesan untuk sebelum dan sesudah sesi."
+          ],
+          [
+            "20 kartu percakapan",
+            "Pertanyaan mencakup sepuluh aspek Big Five, contoh kontra, dan percakapan latihan dengan pemberi kerja."
+          ],
+          [
+            "8 lembar kerja",
+            "Cetak lembar A4 untuk setiap klien untuk mencatat contoh dari pekerjaan, kriteria keputusan, dan langkah selanjutnya."
+          ],
+          [
+            "Buku kerja luring",
+            "Buka file HTML di browser desktop. Ia membandingkan opsi menggunakan bobot yang Anda atur dan menyoroti informasi yang hilang. Simpan catatan Anda dan cetak ringkasan tanpa perlu terhubung ke internet."
+          ]
+        ],
+        "test": "Hasil Big Five gratis sudah cukup. Toolkit ini tidak mencakup laporan pribadi berbayar atau layanan konseling.",
+        "testLink": "Ikuti tes Big Five gratis",
+        "before": "Sebelum sesi",
+        "prep": "Minta klien mengikuti tes dan mengingat dua hari di tempat kerja yang terasa berbeda. Jelajahi kapan deskripsi tersebut cocok dengan pengalaman mereka dan kapan tidak. Nilai saja tidak dapat memberitahu seseorang karier mana yang harus dipilih.",
+        "checkout": "Dapatkan paket",
+        "delivery": "Setelah pembayaran dikonfirmasi, unduh file ZIP di sini. Kami juga akan mengirim tautan melalui email yang berlaku selama 30 hari. Simpan file agar dapat digunakan tanpa batas waktu.",
+        "usage": "Anda dapat memberikan lembar kerja dan ringkasan individu kepada klien. Simpan panduan, kartu, dan buku kerja untuk praktik pribadi Anda.",
+        "email": "Email untuk tautan unduhan Anda",
+        "accept": "Dengan membeli paket ini, Anda menyetujui {offer}. Masukkan data pembayaran di halaman Prodamus.",
+        "data": "Kami menggunakan email dan detail pesanan Anda untuk mengirimkan toolkit. Catatan buku kerja tetap berada di perangkat Anda.",
+        "privacy": "Kebijakan privasi",
+        "returns": "Syarat pengembalian dana",
+        "contact": "Untuk bantuan, kirim email ke {email} dan sertakan nomor pesanan jika tersedia.",
+        "download": "Unduh file ZIP",
+        "again": "Periksa status pembayaran",
+        "noscript": "Aktifkan JavaScript di browser Anda untuk membayar.",
+        "status": {
+          "wait": "Membuka halaman pembayaran…",
+          "bad": "Harap periksa alamat email Anda.",
+          "limit": "Terlalu banyak percobaan. Silakan coba lagi nanti atau hubungi kami.",
+          "error": "Tidak dapat membuka halaman pembayaran. Silakan coba lagi atau hubungi kami.",
+          "price": "Harga telah berubah. Silakan refresh halaman.",
+          "pending": "Menunggu konfirmasi. Mohon jangan membayar lagi.",
+          "unknown": "Kami tidak dapat mengkonfirmasi pembayaran. Jika Anda telah dikenakan biaya, periksa email dan status pesanan Anda. Mohon jangan membayar lagi.",
+          "paid": "Pembayaran dikonfirmasi. Unduh file ZIP dan mulai dengan 01-guide.pdf. Email Anda sedang dikirim.",
+          "sent": "Pembayaran dikonfirmasi. Kami telah mengirim tautan via email. Ekstrak file dan mulai dengan 01-guide.pdf.",
+          "failed": "Pembayaran tidak dikonfirmasi. Jika Anda belum dikenakan biaya, Anda dapat mencoba lagi.",
+          "refunded": "Pesanan ini telah dikembalikan. Tautan unduh tidak aktif lagi.",
+          "expired": "Tautan tidak valid atau telah kadaluarsa. Silakan hubungi kami untuk memeriksa pesanan Anda.",
+          "missing": "Kami akan mengirim tautan Anda via email setelah pembayaran dikonfirmasi. Jika Anda telah membayar, mohon jangan membayar lagi.",
+          "noFile": "Gagal mengunduh. Silakan coba tautan di email Anda atau hubungi kami.",
+          "order": "Pesanan"
+        },
+        "offer": {
+          "h": "14. Paket Big Five untuk konselor karier",
+          "p": [
+            "14.1. Penyedia menyediakan materi digital untuk konseling karier individu berdasarkan Big Five. Arsip berisi panduan, kartu, lembar kerja, dan buku kerja offline. Sesi konseling dan laporan pribadi tidak disertakan.",
+            "14.2. Pelanggan menerima syarat ini dengan membayar harga penuh yang ditampilkan di halaman paket. Ini adalah pembayaran sekali bayar. Penyedia mengirim tautan unduh ke alamat yang disediakan saat checkout dalam waktu 24 jam setelah pembayaran. Tautan berlaku selama 30 hari kalender sejak pembayaran. Untuk bantuan akses, hubungi {email}.",
+            "14.3. Satu praktisi dapat menggunakan file disimpan untuk jumlah sesi individu tanpa batas tanpa batas waktu. Mereka dapat mencetak dan membagikan lembar kerja dan ringkasan pribadi kepada klien mereka. Mereka tidak boleh menerbitkan, menjual ulang, atau mendistribusikan file lainnya.",
+            "14.4. Pengembalian dana penuh tersedia jika pelanggan membatalkan sebelum tautan dikirim, penyedia melewatkan batas waktu pengiriman, atau file tidak dapat dibuka dan penyedia gagal memperbaikinya dalam tiga hari kerja sejak pemberitahuan. Bagian 5.5–5.7 dan syarat pengembalian umum berlaku.",
+            "14.5. Penyedia memproses alamat email dan detail pesanan Anda di bawah bagian 8 untuk memenuhi pesanan. Anda tidak perlu menyediakan informasi klien untuk membeli toolkit ini."
+          ]
+        },
+        "refund": {
+          "h": "Paket Big Five untuk konselor karier",
+          "p": [
+            "Kami akan memberikan pengembalian dana penuh jika Anda membatalkan sebelum kami mengirimkan tautan, jika kami gagal mengirimnya dalam waktu 24 jam setelah pembayaran, atau jika kami gagal menyelesaikan masalah membuka file dalam tiga hari kerja dari permintaan Anda. Kirimkan email ke {email} dengan alamat yang digunakan untuk pesanan Anda, tanggal, jumlah, dan alasan permintaan Anda."
+          ]
+        },
+        "privacyNote": "Perbarui 16 Desember 2026. Ketika Anda membeli Paket Big Five untuk konselor karier, kami memproses alamat email Anda, nomor pesanan, tanggal, jumlah, dan status pembayaran untuk memenuhi kontrak di bawah {offer} dan mengirimkan file Anda. Kami menyimpan detail pesanan dengan dasar yang sama seperti untuk laporan diperpanjang. Workbook berjalan di perangkat Anda dan tidak mengirimkan catatan klien kepada kami."
+      },
       "paperPage": {
         "title": "Tes Big Five siap cetak (PDF)",
         "lead": "Unduh gratis lembar tes berisi 100 pernyataan, kunci penskoran, dan tabel untuk menghitung hasil di atas kertas.",
@@ -3720,7 +3820,7 @@
           "text": "5.9. Pembeli Kode berhak membatalkan Kode Akses yang dibeli di Situs dan belum digunakan selama Kode Akses tersebut masih berlaku: dalam hal itu, harga yang dibayar untuk setiap Kode Akses yang belum digunakan dikembalikan, dan Kode Akses tersebut tidak berlaku lagi. Pembayaran untuk Kode Akses yang sudah diterima oleh Situs tidak dikembalikan. Pengembalian dana diproses sesuai dengan butir 5.5–5.7; permohonan harus mencantumkan nomor pesanan."
         }
       ],
-      "edition": "Versi tanggal 16 November 2026. Terjemahan bahasa Indonesia diperbarui pada 16 November 2026.",
+      "edition": "Versi tanggal 16 Desember 2026. Terjemahan bahasa Indonesia diperbarui pada 16 Desember 2026.",
       "note": "Teks ini adalah terjemahan bahasa Indonesia dari syarat dan ketentuan asli yang diterbitkan di {original}. Jika kedua teks berbeda, yang berlaku adalah teks asli, kecuali mengenai harga dan cara pembayaran: untuk Situs versi bahasa Indonesia, yang berlaku adalah bagian 1 dan 3 terjemahan ini.",
       "seller": "pengusaha perorangan Manukyan Armen, Nomor identitas wajib pajak (INN) {inn}",
       "lead": "Dokumen ini adalah penawaran resmi yang terbuka bagi siapa pun (penawaran terbuka) untuk mengadakan perjanjian penyediaan layanan berbayar “Profil DISC lengkap”, serta perjanjian penyerahan Paket Fasilitator DISC (bagian 10), dengan syarat dan ketentuan di bawah ini. Penawaran ini diajukan oleh {seller} (selanjutnya disebut “Penyedia”). Membayar layanan atau Paket berarti menerima syarat dan ketentuan ini sepenuhnya dan tanpa syarat (penerimaan penawaran).",

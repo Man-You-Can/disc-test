@@ -209,8 +209,9 @@ const businessMonths = Number(cfg.businessCodeMonths) || 12;
 // Пункты оферты и абзац политики о кодах доступа (offer.codeTerms: [{section, text}] — пункт в конец раздела; policy.purchaseCode — абзац в конец
 // раздела о покупке): решение заказчика от 2026-10-22 — коды только в русской версии, поэтому эти тексты в отдельных ключах, а не в общих списках,
 // и появляются только там, где коды включены. Когда коды придут в другой язык, его перевод получает те же ключи.
-const careerCopy = L => L.lang === 'ru' && cfg.bfCareerPriceRub > 0 && payEndpoint && L.content.bigfive?.careerKit;
-const careerCard = (L, prefix) => careerCopy(L) ? require('./src/bf-career').card(careerCopy(L), cfg.bfCareerPriceRub, prefix, escFull) : '';
+const careerKit = require('./src/bf-career');
+const careerCopy = L => payEndpoint && L.content.bigfive?.careerKit && careerKit.rate(L, cfg).price > 0 && L.content.bigfive.careerKit;
+const careerCard = (L, prefix) => careerCopy(L) ? careerKit.card(L, careerKit.rate(L, cfg), prefix, escFull) : '';
 const offerSections = L => { const of = L.content.offer; let secs = offerSectionsCode(L);
   // раздел перед реквизитами: номер раздела и его пунктов — по месту (реквизиты сдвигаются на один)
   const before = (sec, secs) => { const last = secs[secs.length - 1], n = +(/^(\d+)\./.exec(last.h) || [])[1], num = t => String(t).replace(/^\d+\./, n + '.');
@@ -1646,10 +1647,10 @@ for (const L of locales) {
       const B = L.content.bigfive;
       if (careerCopy(L)) {
         const sub = 'big-five/career-kit/';
-        const page = require('./src/bf-career').render(L, cfg.bfCareerPriceRub, payEndpoint, feedbackEmail, urlOf(L.lang) + sub, escFull);
-        writeContentPage(L, sub, { ...page, navKey: bfNavKey(L, ''), langs: [L], privateInputs: true,
+        const page = careerKit.render(L, careerKit.rate(L, cfg), payEndpoint, feedbackEmail, urlOf(L.lang) + sub, escFull);
+        writeContentPage(L, sub, { ...page, navKey: bfNavKey(L, ''), langs: locales.filter(careerCopy), privateInputs: true,
           crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: B.careerKit.h1 }] });
-        fs.copyFileSync(path.join(ASSETS, 'bf-career/guide.jpg'), path.join(OUT, pathOf(L.lang), sub, 'guide.jpg'));
+        fs.copyFileSync(path.join(SRC, careerKit.sample(L)), path.join(OUT, pathOf(L.lang), sub, 'guide.jpg'));
       }
       // статьи о Большой пятёрке (content.bigfive.articles, с 2026-11-15): /big-five/<slug>/, список — на странице теста, ссылки «Подробнее о черте» — в результате
       const A = B.articles || [], AU = B.articlesUi || {}, artBySlug = Object.fromEntries(A.map(x => [x.slug, x]));

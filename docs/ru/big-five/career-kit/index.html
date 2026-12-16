@@ -19,7 +19,18 @@
 <meta property="og:description" content="Материалы для индивидуальных консультаций по Большой пятёрке. Три сценария на 60 минут, 20 карточек, 8 рабочих листов и электронная тетрадь для сравнения вакансий.">
 <meta property="og:url" content="https://disc-test.org/ru/big-five/career-kit/">
 <meta property="og:locale" content="ru_RU">
-
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:image" content="https://disc-test.org/og/ru.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +40,23 @@
 <meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://disc-test.org/ru/big-five/career-kit/">
-
+<link rel="alternate" hreflang="en" href="https://disc-test.org/big-five/career-kit/">
+<link rel="alternate" hreflang="es" href="https://disc-test.org/es/big-five/career-kit/">
+<link rel="alternate" hreflang="zh-Hans" href="https://disc-test.org/zh/big-five/career-kit/">
+<link rel="alternate" hreflang="zh-Hant" href="https://disc-test.org/zh-hant/big-five/career-kit/">
+<link rel="alternate" hreflang="zh-TW" href="https://disc-test.org/zh-hant/big-five/career-kit/">
+<link rel="alternate" hreflang="zh-HK" href="https://disc-test.org/zh-hant/big-five/career-kit/">
+<link rel="alternate" hreflang="ru" href="https://disc-test.org/ru/big-five/career-kit/">
+<link rel="alternate" hreflang="ar" href="https://disc-test.org/ar/big-five/career-kit/">
+<link rel="alternate" hreflang="pt" href="https://disc-test.org/pt/big-five/career-kit/">
+<link rel="alternate" hreflang="pt-BR" href="https://disc-test.org/pt/big-five/career-kit/">
+<link rel="alternate" hreflang="fr" href="https://disc-test.org/fr/big-five/career-kit/">
+<link rel="alternate" hreflang="de" href="https://disc-test.org/de/big-five/career-kit/">
+<link rel="alternate" hreflang="ja" href="https://disc-test.org/ja/big-five/career-kit/">
+<link rel="alternate" hreflang="id" href="https://disc-test.org/id/big-five/career-kit/">
+<link rel="alternate" hreflang="tr" href="https://disc-test.org/tr/big-five/career-kit/">
+<link rel="alternate" hreflang="pl" href="https://disc-test.org/pl/big-five/career-kit/">
+<link rel="alternate" hreflang="x-default" href="https://disc-test.org/big-five/career-kit/">
 <link rel="icon" href="../../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
@@ -846,7 +873,11 @@ body.has-consent{padding-bottom:160px}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
 <style>.wrap{max-width:970px}
-.career{--ck:#096b62;font-size:17px;line-height:1.55;overflow-wrap:break-word}
+.career{--ck:#096b62;font-size:17px;line-height:1.55;overflow-wrap:anywhere;hyphens:auto}
+.career .btn{max-width:100%}
+.career :is(.ck-hero,.ck-cases,.ck-row)>*{min-width:0}
+.ck-row button{max-width:55%}
+[dir=rtl] .career :is(h1,h2,.eyebrow){letter-spacing:normal;line-height:1.5}
 .career [hidden]{display:none!important}
 .ck-hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:6%;padding:20px 0}
 .ck-hero h1{font-size:clamp(24px,3.8vw,40px);line-height:1.16;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
@@ -882,7 +913,7 @@ body.has-consent{padding-bottom:160px}
 @media(max-width:780px){
  .ck-cases{grid-template-columns:1fr}
  .ck-cases section{display:block}
- .ck-cases h3{display:inline;margin-left:10px}
+ .ck-cases h3{display:inline;margin-inline-start:10px}
  .ck-cases p{margin:10px 0}
  .ck-hero{grid-template-columns:1.5fr 1fr;gap:20px}
 }
@@ -893,7 +924,7 @@ body.has-consent{padding-bottom:160px}
  .ck-hero h1{font-size:clamp(21px,6.1vw,32px)}
  .career .ck-preview{display:flex;gap:20px;padding:12px 20px;margin-top:18px}
  .ck-preview img{width:68px}
- .ck-preview span{text-align:left}
+ .ck-preview span{text-align:start}
  .ck-row{flex-direction:column}
  .career .btn{width:100%;padding:14px 10px}
  #ckEmail{width:100%}
@@ -907,7 +938,7 @@ body.has-consent{padding-bottom:160px}
 <div class="wrap" id="app">
   <header class="topbar">
     <a class="brand" href="../../../ru/" aria-label="Тест DISC"><span class="dots"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--s)"></i><i style="background:var(--c)"></i></span>Тест DISC</a>
-    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык: Русский"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span class="langname">Русский</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="Язык" style="--lrows:7" hidden><li role="none"><a role="option" href="../../../" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../../es/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../../ru/big-five/career-kit/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../../ar/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../../pt/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../../fr/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../../de/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../../id/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../../tr/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../../pl/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
+    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык: Русский"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span class="langname">Русский</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="Язык" style="--lrows:7" hidden><li role="none"><a role="option" href="../../../big-five/career-kit/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../../es/big-five/career-kit/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../../zh/big-five/career-kit/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../../zh-hant/big-five/career-kit/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../../ru/big-five/career-kit/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../../ar/big-five/career-kit/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../../pt/big-five/career-kit/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../../fr/big-five/career-kit/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../../de/big-five/career-kit/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../../ja/big-five/career-kit/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../../id/big-five/career-kit/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../../tr/big-five/career-kit/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../../pl/big-five/career-kit/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
   </header>
   <nav class="sitenav no-print"><a href="../../../ru/">Главная</a><a href="../../../ru/tests/">Все тесты</a><details class="navmenu"><summary>DISC<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ru/disc/">Что такое DISC</a><a href="../../../ru/styles/">Четыре стиля</a><a href="../../../ru/pdf/">Тест в PDF</a><a href="../../../ru/profiles/">16 профилей</a><a href="../../../ru/results/">Расшифровка результатов</a><a href="../../../ru/compatibility/">Совместимость стилей</a><a href="../../../ru/faq/">Вопросы и ответы</a><a href="../../../ru/how-reports-are-made/">Как готовятся отчёты</a></div></details><details class="navmenu"><summary class="cur">Большая пятёрка<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ru/big-five/" aria-current="page">Пройти тест</a><a href="../../../ru/big-five/pdf/">Тест в PDF</a><a href="../../../ru/big-five/what/">Что такое «Большая пятёрка»</a><a href="../../../ru/big-five/aspects/">10 аспектов</a><a href="../../../ru/big-five/openness/">Открытость опыту</a><a href="../../../ru/big-five/conscientiousness/">Добросовестность</a><a href="../../../ru/big-five/extraversion/">Экстраверсия</a><a href="../../../ru/big-five/agreeableness/">Доброжелательность</a><a href="../../../ru/big-five/neuroticism/">Нейротизм</a><a href="../../../ru/big-five/results/">Расшифровка результатов</a><a href="../../../ru/big-five/work/">Работа и карьера</a><a href="../../../ru/big-five/relationships/">Отношения и совместимость</a><a href="../../../ru/big-five/disc/">DISC и «Большая пятёрка»</a><a href="../../../ru/big-five/faq/">Вопросы и ответы</a><a href="../../../ru/big-five/mbti/">Чем «Большая пятёрка» отличается от MBTI?</a><a href="../../../ru/big-five/personality-change/">Меняется ли характер у взрослого человека?</a></div></details><a href="../../../ru/services/">Услуги</a><a href="../../../ru/contact/">Обратная связь</a></nav>
   <nav class="crumbs"><a href="../../../ru/">Главная</a><span>›</span><a href="../">Тест «Большая пятёрка» (Big Five)</a><span>›</span><span aria-current="page">Набор карьерного консультанта Big Five</span></nav>
@@ -948,7 +979,7 @@ body.has-consent{padding-bottom:160px}
       <form class="ym-disable-keys" id="ckForm" method="post">
         <label for="ckEmail">Электронная почта для получения набора</label>
         <div class="ck-row">
-          <input type="email" inputmode="email" autocomplete="email" id="ckEmail" maxlength="64" required placeholder="name@example.com">
+          <input type="email" dir="ltr" inputmode="email" autocomplete="email" id="ckEmail" maxlength="64" required placeholder="name@example.com">
           <button type="submit" class="btn" disabled>Купить набор за 1 490 ₽</button>
         </div>
         <noscript>Для перехода к оплате включите JavaScript в браузере.</noscript>
@@ -964,7 +995,7 @@ body.has-consent{padding-bottom:160px}
     <nav class="materials" aria-label="Тесты"><span class="mlabel">Тесты</span><a href="../../../ru/">Тест DISC</a><a href="../../../ru/big-five/">«Большая пятёрка»</a><a href="../../../ru/tests/">Все тесты</a></nav><nav class="materials" aria-label="Материалы о DISC"><span class="mlabel">Материалы о DISC</span><a href="../../../ru/disc/">Что такое DISC</a><a href="../../../ru/styles/">Четыре стиля</a><a href="../../../ru/profiles/">16 профилей</a><a href="../../../ru/results/">Расшифровка результатов</a><a href="../../../ru/compatibility/">Совместимость стилей</a><a href="../../../ru/colors/">DISC по цветам</a><a href="../../../ru/teams/">DISC для команды</a><a href="../../../ru/disc-vs-mbti/">DISC и MBTI</a><a href="../../../ru/pdf/">Тест в PDF</a><a href="../../../ru/faq/">Вопросы и ответы</a></nav>
     <div class="privacy">Ответы остаются в вашем браузере; для общей статистики сервер сайта получает только отметки о посещении сайта и о начале теста и получившийся профиль — без имени и ответов. Если вы укажете e-mail, результат будет отправлен на него и сохранён в базе результатов владельца сайта. Если вы подпишетесь на рассылку на главной странице, в этой базе сохраняются ваш e-mail и язык версии сайта. Если вы попросите прислать бланк теста на e-mail на странице «Тест в PDF», сервер сайта отправит письмо с бланком и сохранит отметку о согласии с вашим e-mail; с согласием на рассылку адрес и язык версии сайта сохраняются и в списке подписчиков. Когда вы нажимаете «Сохранить в PDF», ответы и дата прохождения — без имени и e-mail — передаются на сервер сайта: он собирает из них файл с кратким отчётом, возвращает его вам и ничего не сохраняет.</div>
     <div class="paym"><span class="pml">Принимаем к оплате:</span><span class="pm pm-mir">МИР</span><span class="pm pm-sbp">СБП</span><span class="pm pm-visa">VISA</span><span class="pm pm-mc"><svg viewBox="0 0 24 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B"/><path d="M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z" fill="#FF5F00"/></svg><span class="vh">Mastercard</span></span></div><div class="rights">© 2026 disc-test.org. Копирование текстов сайта и отчётов без письменного разрешения запрещено.</div>
-    <nav class="langs" aria-label="Язык"><a href="../../../" hreflang="en" lang="en" data-lang="en"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a><a href="../../../es/" hreflang="es" lang="es" data-lang="es"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a><a href="../../../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a><a href="../../../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a><a href="../../../ru/big-five/career-kit/" hreflang="ru" lang="ru" data-lang="ru" aria-current="page"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a><a href="../../../ar/" hreflang="ar" lang="ar" data-lang="ar"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a><a href="../../../pt/" hreflang="pt" lang="pt" data-lang="pt"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a><a href="../../../fr/" hreflang="fr" lang="fr" data-lang="fr"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a><a href="../../../de/" hreflang="de" lang="de" data-lang="de"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a><a href="../../../ja/" hreflang="ja" lang="ja" data-lang="ja"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a><a href="../../../id/" hreflang="id" lang="id" data-lang="id"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a><a href="../../../tr/" hreflang="tr" lang="tr" data-lang="tr"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a><a href="../../../pl/" hreflang="pl" lang="pl" data-lang="pl"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></nav>
+    <nav class="langs" aria-label="Язык"><a href="../../../big-five/career-kit/" hreflang="en" lang="en" data-lang="en"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a><a href="../../../es/big-five/career-kit/" hreflang="es" lang="es" data-lang="es"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a><a href="../../../zh/big-five/career-kit/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a><a href="../../../zh-hant/big-five/career-kit/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a><a href="../../../ru/big-five/career-kit/" hreflang="ru" lang="ru" data-lang="ru" aria-current="page"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a><a href="../../../ar/big-five/career-kit/" hreflang="ar" lang="ar" data-lang="ar"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a><a href="../../../pt/big-five/career-kit/" hreflang="pt" lang="pt" data-lang="pt"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a><a href="../../../fr/big-five/career-kit/" hreflang="fr" lang="fr" data-lang="fr"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a><a href="../../../de/big-five/career-kit/" hreflang="de" lang="de" data-lang="de"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a><a href="../../../ja/big-five/career-kit/" hreflang="ja" lang="ja" data-lang="ja"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a><a href="../../../id/big-five/career-kit/" hreflang="id" lang="id" data-lang="id"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a><a href="../../../tr/big-five/career-kit/" hreflang="tr" lang="tr" data-lang="tr"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a><a href="../../../pl/big-five/career-kit/" hreflang="pl" lang="pl" data-lang="pl"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></nav>
   </footer>
 </div>
 
@@ -981,7 +1012,7 @@ function t(key, vars){ var s = L.ui[key]; if(s==null) s = key; if(vars) s = s.re
 var MEM = {};
 function lsGet(k){ try{ var v = localStorage.getItem(k); if(v!=null) return JSON.parse(v); }catch(e){} return Object.prototype.hasOwnProperty.call(MEM,k) ? MEM[k] : null; }
 function lsSet(k,v){ MEM[k]=v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-var PAGE_LANGS = ["ru"]; /* языки, в которых есть эта страница (null — во всех); в остальных ссылка ведёт на главную языка */
+var PAGE_LANGS = ["en","es","zh","zh-hant","ru","ar","pt","fr","de","ja","id","tr","pl"]; /* языки, в которых есть эта страница (null — во всех); в остальных ссылка ведёт на главную языка */
 function langHref(code){ return ROOT_REL + (LANG_PATH[code]||'') + (PAGE_LANGS && PAGE_LANGS.indexOf(code)<0 ? '' : SUBPATH) + location.hash; }
 /* Общие элементы всех страниц сайта (тест и контентные страницы): выпадающий список языков,
    запоминание выбранного языка, подсказка «Продолжить на …», уведомление о cookie и загрузка Яндекс.Метрики после согласия.
@@ -1343,7 +1374,7 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/', noXbar:false});
-function initCareerKit({endpoint, price, status:t}) {
+function initCareerKit({endpoint, price, currency, lang, status:t}) {
   const el=id=>document.getElementById(id);
   const form=el('ckForm'), submit=form.querySelector('button'), input=el('ckEmail');
   const box=el('ckReturn'), message=el('ckState'), retry=el('ckRetry'), get=el('ckGet');
@@ -1352,7 +1383,8 @@ function initCareerKit({endpoint, price, status:t}) {
   const write=(k,value)=>{try {sessionStorage.setItem('bf.career.'+k,JSON.stringify(value));} catch {}};
   const valid=no=>/^BFC-\d{6}-[A-Z0-9]{6}$/.test(no);
   const query=new URLSearchParams(location.search);
-  const order=query.get('order'), record=valid(order)?read(order):null;
+  const order=query.get('order'), saved=valid(order)?read(order):null;
+  const record=saved && (saved.lang||'ru')===lang ? saved : null;
   const post=async(path,data)=>{
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),25000);
     try {
@@ -1381,10 +1413,10 @@ function initCareerKit({endpoint, price, status:t}) {
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)||email.length>64){error.textContent=t.bad;input.focus();return;}
     busy(true);track('buy');error.textContent=t.wait;
     try {
-      const data={email,lang:'ru',currency:'RUB',price,proof:proof()};
+      const data={email,lang,currency,price,proof:proof()};
       const j=await post('/bf-career/order',window.discOrderAttribution?.(data)||data);
       if(!j.ok||!valid(j.order)||!/^[a-zA-Z0-9_-]{24}$/.test(j.key)||new URL(j.url).protocol!=='https:')throw Error(j.error||'payment');
-      write(j.order,{key:j.key});write('last',j.order);
+      write(j.order,{key:j.key,lang,price,currency});write('last.'+lang,j.order);
       track('start');location.assign(j.url);
     } catch (e) {
       busy(false);
@@ -1398,7 +1430,7 @@ function initCareerKit({endpoint, price, status:t}) {
       const j=await post('/status',{order,key:record.key});
       if(!j.ok)throw Error();
       if(j.status==='sent'||j.status==='paid'){
-        if(!record.counted){track('paid',{order_price:price,currency:'RUB'});record.counted=true;write(order,record);}
+        if(!record.counted){track('paid',{order_price:record.price||price,currency:record.currency||currency});record.counted=true;write(order,record);}
         message.textContent=t[j.status];get.hidden=false;
         return;
       }
@@ -1419,14 +1451,14 @@ function initCareerKit({endpoint, price, status:t}) {
     try {
       const data=await post('/bf-career/file',{order,key:record.key});
       const a=document.createElement('a');
-      a.href=URL.createObjectURL(data);a.download='Big-Five-career-ru.zip';document.body.appendChild(a);a.click();a.remove();
+      a.href=URL.createObjectURL(data);a.download='Big-Five-career-'+lang+'.zip';document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);track('download');
     }catch{message.textContent=t.noFile;}finally{get.disabled=false;}
   };
   if(valid(order)||query.get('access')==='expired'){
     box.hidden=false;
     el('buy').hidden=true;document.querySelector('.ck-cta').hidden=true;
-    if(valid(order))el('ckOrder').textContent=t.order+order;
+    if(valid(order))el('ckOrder').textContent=t.order.trim()+' \u2066'+order+'\u2069';
     if(record?.key)check();
     else message.textContent=valid(order)?t.missing:t.expired;
     box.focus();
@@ -1434,12 +1466,12 @@ function initCareerKit({endpoint, price, status:t}) {
   window.addEventListener('pageshow',e=>{
     if(!e.persisted)return;
     busy(false);el('ckError').textContent='';
-    const last=read('last');
+    const last=read('last.'+lang);
     if(!order&&valid(last)&&read(last)?.key)location.replace('?order='+last+'&pay=fail');
   });
 }
 
-initCareerKit({"endpoint":"https://api.disc-test.org/pay","price":1490,"status":{"wait":"Открываем страницу оплаты…","bad":"Проверьте адрес электронной почты.","limit":"Слишком много попыток. Попробуйте позже или напишите нам.","error":"Не удалось открыть оплату. Повторите попытку или напишите нам.","price":"Условия покупки изменились. Обновите страницу.","pending":"Ждём подтверждения от банка. Повторно платить не нужно.","unknown":"Не удалось подтвердить оплату. Если деньги списались, проверьте почту и статус заказа. Повторно платить не нужно.","paid":"Оплата подтверждена. Скачайте архив и начните с файла 01-guide.pdf. Готовим письмо со ссылкой.","sent":"Оплата подтверждена. Ссылку отправили на почту. Распакуйте архив и начните с файла 01-guide.pdf.","failed":"Банк не подтвердил оплату. Если деньги не списаны, можно попробовать ещё раз.","refunded":"По этому заказу оформлен возврат. Ссылка на файлы больше не действует.","expired":"Ссылка недействительна или срок скачивания истёк. Напишите нам, чтобы проверить заказ.","missing":"После подтверждения оплаты ссылка придёт на почту. Если вы уже оплатили заказ, повторно платить не нужно.","noFile":"Не удалось скачать архив. Попробуйте ссылку из письма или напишите нам.","order":"Заказ "}});
+initCareerKit({"endpoint":"https://api.disc-test.org/pay","price":1490,"currency":"RUB","lang":"ru","status":{"wait":"Открываем страницу оплаты…","bad":"Проверьте адрес электронной почты.","limit":"Слишком много попыток. Попробуйте позже или напишите нам.","error":"Не удалось открыть оплату. Повторите попытку или напишите нам.","price":"Условия покупки изменились. Обновите страницу.","pending":"Ждём подтверждения от банка. Повторно платить не нужно.","unknown":"Не удалось подтвердить оплату. Если деньги списались, проверьте почту и статус заказа. Повторно платить не нужно.","paid":"Оплата подтверждена. Скачайте архив и начните с файла 01-guide.pdf. Готовим письмо со ссылкой.","sent":"Оплата подтверждена. Ссылку отправили на почту. Распакуйте архив и начните с файла 01-guide.pdf.","failed":"Банк не подтвердил оплату. Если деньги не списаны, можно попробовать ещё раз.","refunded":"По этому заказу оформлен возврат. Ссылка на файлы больше не действует.","expired":"Ссылка недействительна или срок скачивания истёк. Напишите нам, чтобы проверить заказ.","missing":"После подтверждения оплаты ссылка придёт на почту. Если вы уже оплатили заказ, повторно платить не нужно.","noFile":"Не удалось скачать архив. Попробуйте ссылку из письма или напишите нам.","order":"Заказ "}});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

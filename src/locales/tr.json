@@ -930,6 +930,106 @@
       ]
     },
     "bigfive": {
+      "careerKit": {
+        "title": "Kariyer danışmanları için Big Five seti · {cost}",
+        "h1": "Kariyer danışmanları için Big Five seti",
+        "description": "Her biri 60 dakikalık üç bireysel görüşme planı, 20 konuşma kartı, 8 yazdırılabilir çalışma sayfası ve iş tekliflerini karşılaştırmak için çevrimdışı çalışma defteri.",
+        "eyebrow": "Birebir kariyer danışmanlığı",
+        "lead": "Danışanınızın iki iş teklifini karşılaştırmasına, yöneticiliği denemesine veya mevcut işinde değişiklik talep etmesine yardımcı olun. Her plan, tek bir karar için bir saatlik soru ve etkinlik içerir.",
+        "sample": "Kılavuzdan örnek bir sayfa görün",
+        "sampleAlt": "İki işi karşılaştırma. Örnek sorular ve danışmanlık notları içeren altı adımlı oturum planı.",
+        "cta": "Seti satın alın · {cost}",
+        "license": "Tek seferlik ödeme ile bir danışman bu seti sınırsız sayıda görüşmede kullanabilir.",
+        "tagline": "Üç görüşme planı, konuşma kartları, yazdırılabilir çalışma sayfaları ve iş tekliflerini karşılaştırmak için çevrimdışı çalışma defteri.",
+        "more": "İçeriği ve örneği inceleyin",
+        "scenarios": "Müşteriler neye sahip oluyor",
+        "cases": [
+          [
+            "İki iş teklifi",
+            "İşverenle sorulacak iki soru ve teklifi elenmeye neden olacak tek bir koşul.",
+            "Daha yüksek maaş olsa bile neyi tutardınız? İşin bu koşulu karşıladığını nasıl kontrol ederdiniz?"
+          ],
+          [
+            "Uzman mı yoksa yönetici mi?",
+            "Denenecek küçük bir yönetim görevi, bir son tarih ve sonucu nasıl değerlendirileceğine dair bir yol.",
+            "Yönetici işinin hangi kısmını farklı bir iş unvanıyla zaten denediniz?"
+          ],
+          [
+            "İşi bırakmak mı yoksa değiştirmek mi?",
+            "Bir hafta boyunca test edilecek tek bir değişiklik ve kararı yeniden gözden geçirmek için bir tarih.",
+            "Eğer tekrarlayan bir toplantıyı bırakıp aynı görevleri korursanız, Cuma günü ne değişirdi?"
+          ]
+        ],
+        "inside": "İndirilen içerik içinde",
+        "items": [
+          [
+            "11 sayfalık kılavuz",
+            "Sesli oturum planları, oturum öncesi ve sonrası için örnek diyaloglar ve mesajlar."
+          ],
+          [
+            "20 konuşma kartı",
+            "Big Five'ün on boyutunu kapsayan sorular, çelişkili örnekler ve işverenle pratik konuşmalar."
+          ],
+          [
+            "8 çalışma kağıdı",
+            "Her müşteri için A4 kağıtları yazdırın; iş örneğini kaydedmeleri, karar kriterlerini belirlemeleri ve sonraki adımları not etmeleri için."
+          ],
+          [
+            "Çevrimdışı çalışma defteri",
+            "HTML dosyasını masaüstü tarayıcınızda açın. Ayarladığınız ağırlıklara göre seçenekleri karşılaştırır ve eksik bilgileri vurgular. Notlarınızı kaydedin ve çevrimiçi olmadan özeti yazdırın."
+          ]
+        ],
+        "test": "Ücretsiz Big Five sonuçları yeterlidir. Araç kitine ücretli kişisel raporlar veya danışmanlık hizmetleri dahil değildir.",
+        "testLink": "Ücretsiz Big Five testini çözün",
+        "before": "Oturum öncesi",
+        "prep": "Müşteriye testi yapmalarını ve iş hayatında farklı hissettikleri iki gün hatırlamalarını söyleyin. Açıklamanın deneyimlerine ne zaman uydugunu, ne zaman uymadığını inceleyin. Sadece bir puan, kişinin hangi kariyere gideceğini söyleyemez.",
+        "checkout": "Seti satın alın",
+        "delivery": "Ödeme onaylandığında ZIP dosyasını buradan indirebilirsiniz. Ayrıca e-posta adresinize 30 gün geçerli bir bağlantı göndeririz. Kaydettiğiniz dosyaları süresiz kullanabilirsiniz.",
+        "usage": "Müşterilere çalışma kağıtlarını ve bireysel özetleri verebilirsiniz. Rehber, kartları ve çalışma defterini kendi pratiğiniz için saklayın.",
+        "email": "İndirme bağlantınız için e-posta",
+        "accept": "Satın alma işlemiyle {offer} metnini kabul edersiniz. Ödeme bilgilerinizi Prodamus sayfasına girersiniz.",
+        "data": "Araç kitini teslim etmek için e-posta adresinizi ve sipariş detaylarınızı kullanırız. Çalışma defteri notları cihazınızda kalır.",
+        "privacy": "Gizlilik politikası",
+        "returns": "İade koşulları",
+        "contact": "Yardım için {email} adresine e-posta gönderin; varsa sipariş numaranızı ekleyin.",
+        "download": "ZIP dosyasını indir",
+        "again": "Ödeme durumunu kontrol et",
+        "noscript": "Ödemeyi tamamlamak için tarayıcınızda JavaScript'i etkinleştirin.",
+        "status": {
+          "wait": "Ödeme sayfası açılıyor...",
+          "bad": "Lütfen e-posta adresinizi kontrol edin.",
+          "limit": "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin veya bize ulaşın.",
+          "error": "Ödeme sayfası açılamadı. Lütfen tekrar deneyin veya bize ulaşın.",
+          "price": "Fiyat değişti. Lütfen sayfayı yenileyin.",
+          "pending": "Onay bekleniyor. Lütfen tekrar ödeme yapmayın.",
+          "unknown": "Ödeme onaylanamadı. Ödeme yapıldıysanız, e-postanızı ve sipariş durumunu kontrol edin. Lütfen tekrar ödeme yapmayın.",
+          "paid": "Ödeme onaylandı. ZIP dosyasını indirin ve 01-guide.pdf ile başlayın. E-postanız yakında ulaşacak.",
+          "sent": "Ödeme onaylandı. Bağlantıyı e-posta ile gönderdik. Dosyaları çözüntü (unzip) edin ve 01-guide.pdf ile başlayın.",
+          "failed": "Ödeme onaylanmadı. Eğer ödeme yapılmadıysa, tekrar deneyebilirsiniz.",
+          "refunded": "Bu sipariş iade edildi. İndirme bağlantısı artık aktif değil.",
+          "expired": "Bağlantı geçersiz veya süresi dolmuş. Siparişinizi kontrol etmek için lütfen bize ulaşın.",
+          "missing": "Ödeme onaylandığında bağlantınızı e-posta ile göndereceğiz. Ödeme yaptınızsa, lütfen tekrar ödeme yapmayın.",
+          "noFile": "İndirme başarısız oldu. Lütfen e-postanızdaki bağlantıyı deneyin veya bize ulaşın.",
+          "order": "Sipariş"
+        },
+        "offer": {
+          "h": "14. Kariyer danışmanları için Big Five seti",
+          "p": [
+            "14.1. Sağlayıcı, Big Five'e dayalı bireysel kariyer danışmanlığı için dijital materyaller sağlar. Arşivde bir rehber, kartlar, çalışma kağıtları ve çevrimdışı bir çalışma defteri bulunur. Danışmanlık oturumları ve kişisel raporlar dahil değildir.",
+            "14.2. Müşteri, setin sayfasında belirtilen tutarın tamamını ödeyerek koşulları kabul eder. Ödeme tek seferliktir. Sağlayıcı, ödeme yapıldıktan sonra 24 saat içinde müşterinin belirttiği e-posta adresine indirme bağlantısını gönderir. Bağlantı ödeme tarihinden itibaren 30 takvim günü geçerlidir. Erişim için {email} adresine yazabilirsiniz.",
+            "14.3. Bir uzman, zaman sınırı olmadan sınırsız sayıda bireysel oturum için kaydedilen dosyaları kullanabilir. Çalışma kağıtları ve kişisel özetleri müşterileriyle basıp paylaşabilir. Diğer dosyaları yayınlamamalı, yeniden satamamalı veya dağıtamaz.",
+            "14.4. Müşteri bağlantının gönderilmesinden önce iptal ederse, sağlayıcı teslimat son tarihini kaçırsaydı veya dosyalar açılamazsa ve bildirimden itibaren üç iş günü içinde düzeltmeyi başaramazsa tam iade sağlanabilir. 5.5–5.7 bölümleri ve genel iade koşulları uygulanır.",
+            "14.5. Sağlayıcı, siparişi yerine getirmek amacıyla müşterinin e-posta adresini ve sipariş detaylarını 8. madde kapsamında işler. Kitapçığı satın almak için müşteriye müşteri bilgisi vermesi gerekmez."
+          ]
+        },
+        "refund": {
+          "h": "Kariyer danışmanları için Big Five seti",
+          "p": [
+            "Bağlantıyı göndermeden önce siparişi iptal ederseniz, bağlantıyı ödemeden sonraki 24 saat içinde göndermezsek veya dosyaları açma sorununu bildiriminizden itibaren üç iş günü içinde çözemezsek ücretin tamamını iade ederiz. Siparişte kullandığınız e-posta adresini, ödeme tarihini, tutarı ve iade nedenini {email} adresine gönderin."
+          ]
+        },
+        "privacyNote": "16 Aralık 2026 Güncellemesi. Big Five kariyer danışmanlığı kitapçığını satın aldığınızda, sözleşmeyi {offer} kapsamında yerine getirmek ve dosyalarınızı teslim etmek için e-posta adresinizi, sipariş numaranızı, tarihi, tutarınızı ve ödeme durumunuzu işleriz. Sipariş detaylarını, genişletilmiş rapor için geçerli olan aynı esaslar çerçevesinde saklıyoruz. Çalışma kağıdı cihazınızda çalışır ve müşteri notlarını bize göndermez."
+      },
       "paperPage": {
         "title": "Yazdırılabilir Büyük Beşli kişilik testi (PDF)",
         "lead": "100 ifadeyi, puanlama anahtarını ve hesaplama tablosunu içeren ücretsiz test formunu indirip kâğıt üzerinde doldurabilirsiniz.",
@@ -3713,7 +3813,7 @@
           "text": "5.9. Kodları Satın Alan, Site’de satın aldığı ve kullanılmamış Erişim Kodlarından geçerlilik süreleri içinde vazgeçebilir: bu durumda kullanılmamış her Erişim Kodu için satın alındığı ücret iade edilir ve o Erişim Kodu geçersiz olur. Site tarafından kabul edilmiş bir Erişim Kodu’nun ücreti iade edilmez. İade 5.5–5.7. maddelerde belirtilen şekilde yapılır; başvuruda sipariş numarası belirtilmelidir."
         }
       ],
-      "edition": "16 Kasım 2026 tarihli sürüm. Türkçe çevirisi 16 Kasım 2026’da güncellenmiştir.",
+      "edition": "16 Aralık 2026 tarihli sürüm. Türkçe çevirisi 16 Aralık 2026’da güncellenmiştir.",
       "note": "Bu metin, teklifin {original} adresinde yayımlanan asıl metninin Türkçe çevirisidir. İki metin arasında fark olması hâlinde asıl metin esas alınır; bunun istisnası ücret ve ödeme yöntemidir: Site’nin Türkçe sürümü için bu çevirinin 1. ve 3. bölümleri geçerlidir.",
       "seller": "bireysel girişimci Manukyan Armen, vergi kimlik numarası (INN) {inn}",
       "lead": "Bu belge, ücretli “Genişletilmiş DISC profili” hizmetine ilişkin sözleşmenin ve DISC Atölye Kiti’nin teslimine ilişkin sözleşmenin (10. bölüm) aşağıdaki koşullarla kurulması için yapılmış resmî bir tekliftir (kamuya açık teklif). Teklifi yapan: {seller} (bundan böyle “Hizmet Sağlayıcı” olarak anılır). Hizmetin ya da Kit’in ücretinin ödenmesi, bu koşulların tamamen ve kayıtsız şartsız kabul edildiği anlamına gelir (teklifin kabulü).",

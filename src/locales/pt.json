@@ -930,6 +930,106 @@
       ]
     },
     "bigfive": {
+      "careerKit": {
+        "title": "Kit Big Five para orientação de carreira por {cost}",
+        "h1": "Kit Big Five para orientação de carreira",
+        "description": "Três roteiros de 60 minutos para atendimentos individuais, 20 cartões de conversa, 8 fichas para imprimir e um caderno digital offline para comparar vagas.",
+        "eyebrow": "Orientação de carreira individual",
+        "lead": "Ajude seu cliente a escolher entre duas propostas, experimentar uma função de liderança ou negociar mudanças no trabalho atual. Cada roteiro traz perguntas e atividades para uma hora de conversa sobre uma decisão.",
+        "sample": "Ver uma página do guia",
+        "sampleAlt": "Comparando dois empregos. Um plano de sessão de seis etapas com perguntas de exemplo e notas de coaching.",
+        "cta": "Comprar o kit por {cost}",
+        "license": "Pagamento único para um profissional. Use o material em quantas sessões quiser.",
+        "tagline": "Três roteiros de atendimento, cartões de conversa, fichas para imprimir e um caderno digital offline para comparar vagas.",
+        "more": "Ver conteúdo e exemplo",
+        "scenarios": "O que os clientes levam",
+        "cases": [
+          [
+            "Duas ofertas de emprego",
+            "Duas perguntas para fazer ao empregador e uma condição que eliminaria a oferta.",
+            "O que você mantitaria mesmo com um salário mais alto? Como você verificaria se o emprego atende a esse requisito?"
+          ],
+          [
+            "Especialista ou gestor?",
+            "Uma pequena tarefa de gestão para tentar, com prazo e uma forma de julgar como foi.",
+            "Qual parte do trabalho de um gestor você já tentou sob outro título de cargo?"
+          ],
+          [
+            "Saia ou mude o emprego?",
+            "Uma mudança para testar por uma semana e uma data para revisar a decisão.",
+            "Se você cancelasse uma reunião recorrente mas mantivesse as mesmas tarefas, o que seria diferente até sexta-feira?"
+          ]
+        ],
+        "inside": "Dentro do download",
+        "items": [
+          [
+            "Guia de 11 páginas",
+            "Planes de sessão com tempo definido, diálogos de exemplo e mensagens para antes e depois da sessão."
+          ],
+          [
+            "20 cartões de conversa",
+            "Perguntas cobrindo os dez aspectos do Big Five, contra-exemplos e conversações de prática com um empregador."
+          ],
+          [
+            "8 planilhas",
+            "Imprima as folhas A4 para cada cliente para registrar exemplos do trabalho, critérios para uma decisão e próximos passos."
+          ],
+          [
+            "Caderno digital offline",
+            "Abra o arquivo HTML em um navegador de desktop. Ele compara opções usando pesos que você define e destaca informações faltantes. Salve suas anotações e imprima um resumo sem precisar ir online."
+          ]
+        ],
+        "test": "Os resultados gratuitos do Big Five são suficientes. O kit não inclui relatórios pessoais pagos ou serviços de coaching.",
+        "testLink": "Fazer o teste Big Five gratuito",
+        "before": "Antes da sessão",
+        "prep": "Peça ao cliente para fazer o teste e lembrar de dois dias no trabalho que se sentiram diferentes. Explore quando a descrição se encaixa na experiência deles e quando não. Uma pontuação sozinha não pode dizer a alguém qual carreira escolher.",
+        "checkout": "Obter o kit",
+        "delivery": "Assim que o pagamento for confirmado, você poderá baixar o arquivo ZIP aqui. Também enviaremos por e-mail um link válido por 30 dias. Guarde os arquivos e use-os por tempo indeterminado.",
+        "usage": "Você pode entregar planilhas e resumos individuais aos clientes. Mantenha o guia, os cartões e o caderno de trabalho para sua própria prática.",
+        "email": "E-mail para seu link de download",
+        "accept": "Ao comprar o kit, você aceita os {offer}. Os dados de pagamento são inseridos na página da Prodamus.",
+        "data": "Usamos seu e-mail e detalhes do pedido para entregar o kit. As anotações do caderno de trabalho permanecem no seu dispositivo.",
+        "privacy": "Política de privacidade",
+        "returns": "Termos de reembolso",
+        "contact": "Para ajuda, envie um e-mail para {email} e inclua o número do pedido, se disponível.",
+        "download": "Baixe o arquivo ZIP",
+        "again": "Verifique o status do pagamento",
+        "noscript": "Ative o JavaScript no seu navegador para pagar.",
+        "status": {
+          "wait": "Abrindo a página de pagamento…",
+          "bad": "Por favor, verifique seu endereço de e-mail.",
+          "limit": "Muitas tentativas. Tente novamente mais tarde ou entre em contato conosco.",
+          "error": "Não foi possível abrir a página de pagamento. Tente novamente ou entre em contato conosco.",
+          "price": "O preço mudou. Por favor, atualize a página.",
+          "pending": "Aguardando confirmação. Por favor, não pague novamente.",
+          "unknown": "Não foi possível confirmar o pagamento. Se você foi cobrado, verifique seu e-mail e o status do pedido. Por favor, não pague novamente.",
+          "paid": "Pagamento confirmado. Baixe o arquivo ZIP e comece com 01-guide.pdf. Seu e-mail está em caminho.",
+          "sent": "Pagamento confirmado. Enviamos o link por e-mail. Descompacte os arquivos e comece com 01-guide.pdf.",
+          "failed": "O pagamento não foi confirmado. Se você não foi cobrado, pode tentar novamente.",
+          "refunded": "Este pedido foi reembolsado. O link de download não está mais ativo.",
+          "expired": "O link é inválido ou expirou. Entre em contato conosco para verificar seu pedido.",
+          "missing": "Enviamos seu link por e-mail assim que o pagamento for confirmado. Se você já pagou, por favor, não pague novamente.",
+          "noFile": "Falha no download. Por favor, tente o link em seu e-mail ou entre em contato conosco.",
+          "order": "Pedido"
+        },
+        "offer": {
+          "h": "14. Kit Big Five para orientação de carreira",
+          "p": [
+            "14.1. O fornecedor fornece materiais digitais para coaching de carreira individual baseado no Big Five. O arquivo contém um guia, cartões, planilhas e um caderno de trabalho offline. Sessões de coaching e relatórios pessoais não estão incluídos.",
+            "14.2. O cliente aceita estes termos ao pagar o preço integral indicado na página do kit. O pagamento é único. O fornecedor envia um link para download ao e-mail informado na compra em até 24 horas após o pagamento. O link é válido por 30 dias corridos a partir do pagamento. Em caso de dificuldade de acesso, escreva para {email}.",
+            "14.3. Um profissional pode usar os arquivos salvos para um número ilimitado de sessões individuais sem limite de tempo. Eles podem imprimir e compartilhar planilhas e resumos pessoais com seus clientes. Eles não podem publicar, revender ou distribuir os outros arquivos.",
+            "14.4. Um reembolso total está disponível se o cliente cancelar antes do envio do link, o fornecedor perder o prazo de entrega ou os arquivos não puderem ser abertos e o fornecedor não consertar isso dentro de três dias úteis após notificação. Seções 5.5–5.7 e os termos gerais de reembolso aplicam-se.",
+            "14.5. O provedor processa o endereço de e-mail e os detalhes do pedido do cliente conforme o item 8 para cumprir o pedido. O cliente não precisa fornecer informações do cliente para adquirir o kit."
+          ]
+        },
+        "refund": {
+          "h": "Kit Big Five para orientação de carreira",
+          "p": [
+            "Emitimos reembolso integral se você cancelar antes de enviarmos o link, se falharmos em enviá-lo dentro de 24 horas do pagamento ou se falharmos em resolver um problema de abertura dos arquivos dentro de três dias úteis do seu pedido. Envie e-mail para {email} com o endereço utilizado para seu pedido, a data, o valor e o motivo do seu pedido."
+          ]
+        },
+        "privacyNote": "Atualização de 16 de dezembro de 2026. Ao comprar o Kit Big Five para orientação de carreira, processamos seu endereço de e-mail, número do pedido, data, valor e status de pagamento para cumprir o contrato conforme {offer} e entregar seus arquivos. Retemos os detalhes do pedido na mesma base utilizada para o relatório estendido. O caderno de exercícios roda no seu dispositivo e não envia notas do cliente a nós."
+      },
       "paperPage": {
         "title": "Teste Big Five em PDF para imprimir",
         "lead": "Baixe grátis o questionário com as 100 afirmações, o gabarito de pontuação e uma tabela para calcular os resultados à mão.",
@@ -3713,7 +3813,7 @@
           "text": "5.9. O Comprador de Códigos pode desistir dos Códigos de Acesso não usados que comprou no Site, dentro do prazo de validade deles: o valor de cada Código de Acesso não usado é devolvido pelo preço pelo qual foi comprado, e o próprio Código de Acesso deixa de valer. O valor pago por um Código de Acesso já aceito pelo Site não é devolvido. O reembolso é feito na forma das cláusulas 5.5 a 5.7; a solicitação deve informar o número do pedido."
         }
       ],
-      "edition": "Versão de 16 de novembro de 2026. Tradução para o português atualizada em 16 de novembro de 2026.",
+      "edition": "Versão de 16 de dezembro de 2026. Tradução para o português atualizada em 16 de dezembro de 2026.",
       "note": "Este texto é a tradução para o português da oferta original publicada em {original}. Em caso de divergência entre os dois textos, prevalece o original, exceto quanto ao preço e à forma de pagamento: na versão em português do Site, eles estão definidos nas seções 1 e 3.",
       "seller": "empresário individual Manukyan Armen, N.º de identificação fiscal (INN) {inn}",
       "lead": "Este documento é uma proposta formal (oferta ao público) para celebrar um contrato de prestação do serviço pago “Perfil DISC ampliado” e também um contrato de fornecimento do Kit do facilitador DISC (seção 10), nas condições descritas abaixo. A oferta é feita por {seller} (doravante, o Prestador). O pagamento do serviço ou do Kit implica concordância integral e incondicional com estas condições (aceitação da oferta).",
