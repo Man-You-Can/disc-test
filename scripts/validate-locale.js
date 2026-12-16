@@ -41,7 +41,7 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
   '.content.bigfive.nav', '.ui.nav.bigfive',
   // бланк «Большой пятёрки» для печати (/big-five/pdf/, с 2026-11-16, пока русская версия); в меню раздела — пункт со slug 'pdf'
   '.content.bigfive.paper',
-  '.content.bigfive.careerKit', '.content.bigfive.facilitatorKit', '.content.bigfive.reportPack',
+  '.content.bigfive.careerKit', '.content.bigfive.facilitatorKit', '.content.bigfive.reportPack', '.content.bigfive.duo',
   // расширенный отчёт «Большая пятёрка» (платный, с 2026-11-16, пока русская версия): название для банка и чека, письмо покупателю; позже — блок покупки на экране результата
   '.content.bigfive.report',
   // покупка отчёта «Большая пятёрка» на сайте (с 2026-11-16, пока русская версия): документы о нём — только вместе с блоком покупки (content.bigfive.report.block)
