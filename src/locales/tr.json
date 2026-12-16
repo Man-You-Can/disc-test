@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "Satın alma işlemiyle {offer} metnini kabul edersiniz. Ödeme bilgilerinizi Prodamus sayfasına girersiniz.",
+        "email": "İndirme bağlantınız için e-posta",
+        "contact": "Yardım için {email} adresine e-posta gönderin; varsa sipariş numaranızı ekleyin.",
+        "privacy": "Gizlilik politikası",
+        "returns": "İade koşulları",
+        "noscript": "Ödemeyi tamamlamak için tarayıcınızda JavaScript'i etkinleştirin.",
+        "again": "Ödeme durumunu kontrol et",
+        "status": {
+          "wait": "Ödeme sayfası açılıyor...",
+          "bad": "Lütfen e-posta adresinizi kontrol edin.",
+          "limit": "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin veya bize ulaşın.",
+          "error": "Ödeme sayfası açılamadı. Lütfen tekrar deneyin veya bize ulaşın.",
+          "price": "Fiyat değişti. Lütfen sayfayı yenileyin.",
+          "pending": "Onay bekleniyor. Lütfen tekrar ödeme yapmayın.",
+          "unknown": "Ödeme onaylanamadı. Ödeme yapıldıysanız, e-postanızı ve sipariş durumunu kontrol edin. Lütfen tekrar ödeme yapmayın.",
+          "paid": "Ödeme onaylandı. ZIP dosyasını indirin ve 01-guide.pdf ile başlayın. E-postanız yakında ulaşacak.",
+          "sent": "Ödeme onaylandı. Bağlantıyı e-posta ile gönderdik. Dosyaları çözüntü (unzip) edin ve 01-guide.pdf ile başlayın.",
+          "failed": "Ödeme onaylanmadı. Eğer ödeme yapılmadıysa, tekrar deneyebilirsiniz.",
+          "refunded": "Bu sipariş iade edildi. İndirme bağlantısı artık aktif değil.",
+          "expired": "Bağlantı geçersiz veya süresi dolmuş. Siparişinizi kontrol etmek için lütfen bize ulaşın.",
+          "missing": "Ödeme onaylandığında bağlantınızı e-posta ile göndereceğiz. Ödeme yaptınızsa, lütfen tekrar ödeme yapmayın.",
+          "noFile": "İndirme başarısız oldu. Lütfen e-postanızdaki bağlantıyı deneyin veya bize ulaşın.",
+          "order": "Sipariş"
+        },
+        "title": "Big Five atölye yürütücüsü seti · {cost}",
+        "description": "45 ve 90 dakikalık iki akış, 10 tartışma kartı, 4 çalışma kâğıdı ve çevrimdışı zamanlayıcı. 4–16 kişilik gruplar için.",
+        "tagline": "10 iş örneği, tartışma soruları ve zamanlayıcıyla 45 veya 90 dakikalık bir ekip atölyesi düzenleyin.",
+        "eyebrow": "Eğitmenler ve ekip liderleri için",
+        "lead": "45 veya 90 dakikada ekibinizle iş yerinden bir örneği beş kişilik özelliği açısından ele alın. Bir hafta boyunca deneyeceğiniz bir değişiklik üzerinde anlaşın.",
+        "meta": "4–16 kişi · Yüz yüze veya çevrimiçi",
+        "cta": "Seti satın al · {cost}",
+        "license": "Tek yürütücü için tek ödeme. Dilediğiniz kadar atölye düzenleyin.",
+        "more": "Seti incele",
+        "insideLink": "İçerik",
+        "sample": "Örnek kartlar",
+        "prev": "Önceki kart",
+        "next": "Sonraki kart",
+        "result": "Tartışmadan karara",
+        "method": "Neyi tartışalım?",
+        "action": "Neyi deneyelim?",
+        "check": "Sonucu nasıl ölçelim?",
+        "schedule": "Atölye akışı",
+        "duration": "Süre seçin",
+        "inside": "İndireceğiniz dosyalar",
+        "items": [
+          [
+            "Yürütücü kılavuzu",
+            "11 sayfa",
+            "Süreleri belirtilen iki akış, örnek ifadeler, zor anlara yönelik ipuçları ve bir hafta sonraki değerlendirme görüşmesi."
+          ],
+          [
+            "10 tartışma kartı",
+            "5 sayfa",
+            "Her özellik için iki durum. Her kartta iki bakış açısı ve gruba yönelteceğiniz bir soru var."
+          ],
+          [
+            "4 çalışma sayfası",
+            "4 sayfa",
+            "Kişisel notlar, ikili alıştırma, ekip mutabakatı ve bir hafta sonra değerlendirme."
+          ],
+          [
+            "Atölye ekranı",
+            "HTML",
+            "Adımları, kartları ve zamanlayıcıyı tarayıcıda gösterin. Mutabakatı yazın ve oturum sonunda indirin. Çevrimdışı çalışır."
+          ]
+        ],
+        "faq": "Satın almadan önce",
+        "answers": [
+          [
+            "Herkesin teste girmesi gerekir mi?",
+            "Ücretsiz Big Five testi isteğe bağlıdır. Katılımcılar sonuçlarını paylaşmadan kartlardaki durumlar üzerinden çalışabilir. Ücretli rapor gerekmez."
+          ],
+          [
+            "Atölyeler için ücret alabilir miyim?",
+            "Evet. Bir yürütücü farklı gruplara ücretli veya ücretsiz, sınırsız sayıda atölye düzenleyebilir. Oturumda kartları ve ekranı gösterebilir, çalışma sayfalarını ve ortak kararı paylaşabilirsiniz. Setin tamamını iş arkadaşlarınıza göndermeyin veya herhangi bir bölümünü yeniden satmayın."
+          ],
+          [
+            "Çevrimiçi atölyeyi nasıl yürütürüm?",
+            "Bilgisayarda 04-room.html dosyasını açın ve tarayıcı penceresini paylaşın. Çalışma sayfalarını katılımcılara gönderin. Program kurmanız veya test sonuçlarını yüklemeniz gerekmez."
+          ],
+          [
+            "Kariyer danışmanlığı setinden farkı nedir?",
+            "Bu set grupların kararlar, riskler ve geri bildirim üzerine konuşmasını sağlar. Bireysel kariyer danışmanlığı için ayrı bir set vardır."
+          ],
+          [
+            "Ücretsiz yazıda neler var?",
+            "Yazıda bir konferansta görev dağılımını ele alan bir saatlik atölye var. Bu sette farklı etkinlikler yer alıyor. 10 durumdan birini seçin, ekiple bir kural üzerinde anlaşın ve bir hafta sonra sonucu değerlendirin."
+          ]
+        ],
+        "testLink": "Ücretsiz testi çözün",
+        "freeLink": "Ücretsiz atölyeyi inceleyin",
+        "checkout": "Yürütücü setini alın",
+        "delivery": "Ödeme yaptıktan sonra ZIP dosyasını buradan indirin. Bağlantıyı 24 saat içinde e-postayla da göndereceğiz. Bağlantı 30 gün geçerlidir. Dosyaları sonraki atölyeler için saklayın.",
+        "data": "Seti teslim etmek için e-posta adresinizi ve sipariş bilgilerinizi kullanırız. Atölye notları cihazınızda kalır.",
+        "download": "Yürütücü setini indirin",
+        "privacyNote": "Big Five atölye yürütücüsü setini satın aldığınızda arşivi {offer} uyarınca teslim etmek için e-posta adresinizi, sipariş numaranızı, tarihi, tutarı ve sipariş durumunu işleriz. Sipariş bilgilerini ayrıntılı raporla aynı koşullarda saklarız. Atölye notları sitemize gönderilmez.",
+        "h1": "Big Five atölye yürütücüsü seti",
+        "offer": {
+          "h": "15. Big Five atölye yürütücüsü seti",
+          "p": [
+            "15.1. Sağlayıcı, müşteriye Big Five modeline dayalı grup atölyeleri için dijital materyaller sunar. Arşivde kılavuz, kartlar, çalışma sayfaları ve çevrimdışı çalışan bir atölye ekranı bulunur. Atölyenin yürütülmesi ve bireysel raporlar fiyata dâhil değildir.",
+            "15.2. Müşteri, setin sayfasında belirtilen tutarın tamamını ödeyerek koşulları kabul eder. Ödeme tek seferliktir. Sağlayıcı, ödeme yapıldıktan sonra 24 saat içinde müşterinin belirttiği e-posta adresine indirme bağlantısını gönderir. Bağlantı ödeme tarihinden itibaren 30 takvim günü geçerlidir. Erişim için {email} adresine yazabilirsiniz.",
+            "15.3. Tek bir yürütücü, kaydettiği materyalleri süre ve sayı sınırı olmaksızın ücretli atölyeler dâhil tüm atölyelerinde kullanabilir. Ekranı ve kartları gösterebilir, basılı kartları oturum süresince ödünç verebilir, çalışma sayfalarını ve üzerinde anlaşılan sonucu katılımcılarla paylaşabilir. Diğer materyaller yayımlanamaz, yeniden satılamaz veya başkalarına verilemez.",
+            "15.4. Müşteri bağlantının gönderilmesinden önce iptal ederse, sağlayıcı teslimat son tarihini kaçırsaydı veya dosyalar açılamazsa ve bildirimden itibaren üç iş günü içinde düzeltmeyi başaramazsa tam iade sağlanabilir. 5.5–5.7 bölümleri ve genel iade koşulları uygulanır.",
+            "15.5. Sağlayıcı, siparişi yerine getirmek için müşterinin e-posta adresini ve sipariş bilgilerini 8. madde uyarınca işler. Katılımcı bilgileri gerekmez."
+          ]
+        },
+        "refund": {
+          "h": "Big Five atölye yürütücüsü seti",
+          "p": [
+            "Bağlantıyı göndermeden önce siparişi iptal ederseniz, bağlantıyı ödemeden sonraki 24 saat içinde göndermezsek veya dosyaları açma sorununu bildiriminizden itibaren üç iş günü içinde çözemezsek ücretin tamamını iade ederiz. Siparişte kullandığınız e-posta adresini, ödeme tarihini, tutarı ve iade nedenini {email} adresine gönderin."
+          ]
+        },
+        "careerLink": "Kariyer danışmanları için Big Five seti",
+        "example": "Örnek kartlar",
+        "prompt": "Neyi tartışalım?",
+        "minute": "dk",
+        "samples": [
+          {
+            "n": "01",
+            "title": "Toplantıdan sonra",
+            "story": "Toplantıda herkes planı onayladı. Bir saat sonra ekip sohbetinde üç itiraz dile getirildi. Bunlardan biri yüzünden lansman ertelendi.",
+            "a": "“Çekincesi olan var mı diye sormuştum.”",
+            "b": "“Ben daha ne söyleyeceğimi düşünürken oylama başlamıştı.”",
+            "ask": "Toplantıyı uzatmadan karar öncesinde itirazları nasıl duyabiliriz?",
+            "hint": "Oylamadan önce riskleri sessizce yazmak için iki dakika ayırın. Karar vermeden önce notları okuyup tartışın.",
+            "measure": "Sonraki iki toplantıda önceden bilinen kaç riskin ilk kez oylamadan sonra dile getirildiğini sayın.",
+            "trait": "Dışadönüklük",
+            "angle": "Böyle tartıştığımızda kimin yanıt vermek için yeterli zamanı kalmıyor?"
+          },
+          {
+            "n": "03",
+            "title": "“Bitti” ne demek?",
+            "story": "Cuma günü tasarımcı görevi tamamlandı olarak işaretledi ve bir taslak ekledi. Pazartesi geliştirici görevi geri gönderdi. Hata ekranı eksikti.",
+            "a": "“Ana kullanıcı akışı üzerinde anlaşmıştık.”",
+            "b": "“İşi bitirmek için ekranın diğer durumlarını da görmem gerek.”",
+            "ask": "Hangi iki ölçüt görevin geri gönderilmesini önlerdi?",
+            "hint": "Başta hangi ekran durumlarının gerekli olduğunu kararlaştırın. Teslim sırasında bağlantıyı ve kontrol edilen sürümlerin listesini paylaşın.",
+            "measure": "Sonraki üç görevden kaçının eksik bir ekran durumu yüzünden geri gönderildiğini sayın.",
+            "trait": "Sorumluluk",
+            "angle": "Neleri önceden kararlaştıralım, nerede seçim hakkı bırakalım?"
+          },
+          {
+            "n": "09",
+            "title": "Kaygı verici bir mesaj",
+            "story": "Birisi ekip sohbetine “Sanırım müşteriyi kaybediyoruz” yazdı. Üç kişi işini bıraktı. Meğer müşteri iki gündür yanıt vermiyormuş.",
+            "a": "“Hâlâ bir şeyler yapabilecekken herkesi uyarmak istedim.”",
+            "b": "“Sözleşme çoktan iptal edildi sandım.”",
+            "ask": "Bir riski nasıl bildirirsek herkes harekete geçmesi gerekip gerekmediğini anlar?",
+            "hint": "Olguları, varsayımları ve sonraki adımları ayırın. Kimin ne zaman bilgi vereceğini belirtin.",
+            "measure": "Bir hafta boyunca kaç risk bildiriminde en baştan bir sonraki adımın belirtildiğini sayın.",
+            "trait": "Nevrotiklik",
+            "angle": "Riski fark edip işimize devam etmemizi ne kolaylaştırır?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 dakika",
+            "intro": "Ekip toplantısı için. İkişerli gruplar hâlinde bir kartı tartışın ve bir değişiklik üzerinde anlaşın.",
+            "steps": [
+              [
+                5,
+                "Temel kuralları belirleyin",
+                "Kişisel sonuçlarınızı paylaşmayın. Davranışlar hakkında konuşun. İstediğiniz soruyu atlayabilirsiniz."
+              ],
+              [
+                5,
+                "Bir bakış açısı seçin",
+                "Bir özelliğin açıklamasını okuyun. Alıştığınızdan farklı davrandığınız bir anı hatırlayın. İsterseniz paylaşın."
+              ],
+              [
+                12,
+                "Durumu tartışın",
+                "İkişerli gruplar hâlinde iki yorumu da okuyun. Gerçekleri varsayımlardan ayırın. İki taraf için de uygun bir isteği dile getirin."
+              ],
+              [
+                10,
+                "Bir eylem seçin",
+                "Her ikili bir fikir sunsun. Benzer önerileri birleştirin ve küçük bir değişiklik seçin."
+              ],
+              [
+                10,
+                "Bir haftalık denemede anlaşın",
+                "Bir eylem, bir istisna ve sonucu nasıl kontrol edeceğiniz üzerinde anlaşın. Bir tarih belirleyin ve kimin gönüllü olduğunu sorun. Plan kime zor gelebilir?"
+              ],
+              [
+                3,
+                "Atölyeyi tamamlayın",
+                "Sonucu sesli okuyun. Mutabakatı kaydedin ve gelecek hafta için bir değerlendirme buluşması planlayın."
+              ]
+            ]
+          },
+          {
+            "label": "90 dakika",
+            "intro": "Tam atölye için. Rolleri değiştirin ve önerilen kuralı ikinci bir durumda sınayın.",
+            "steps": [
+              [
+                8,
+                "Temel kuralları belirleyin",
+                "Bir iş sürecini tek kelimeyle ifade edin. Sıranızı geçebilirsiniz. Kişisel sonuçlarınızı kendinize saklayın."
+              ],
+              [
+                12,
+                "Beş özelliği inceleyin",
+                "Beş özellikten birini seçin. Farklı koşulların size uygun geldiği iki olayı hatırlayın. Kendiniz için not alın."
+              ],
+              [
+                15,
+                "Durumu tartışın",
+                "İki yorumu da okuyun. İkişerli gruplar hâlinde gözlemlenebilir bir olgu ve iki olası açıklama belirleyin. Açıklamalardan birini çalışma koşullarıyla ilişkilendirin."
+              ],
+              [
+                15,
+                "Rolleri değiştirin",
+                "Biri ilk yorumu okusun, diğeri bir istekte bulunarak karşılık versin. Rolleri değiştirin. Karşınızdakinin yanıt verebileceği bir cümle yazın."
+              ],
+              [
+                20,
+                "Bir kural önerin",
+                "Her grup bir kural önersin. Tüm fikirleri dinleyin, birini seçin ve aynı ikilideki diğer kart üzerinde deneyin."
+              ],
+              [
+                15,
+                "Bir haftalık denemede anlaşın",
+                "Eylemi, istisnayı, sorumlu kişiyi ve neyi ölçeceğinizi yazın. İşi üstlenenlerin kabul ettiğinden emin olun. Bir değerlendirme tarihi belirleyin."
+              ],
+              [
+                5,
+                "Atölyeyi tamamlayın",
+                "Mutabakatı sesli okuyun. Herkes ilk adımını söyleyebilir, değişiklik önerebilir veya sırasını geçebilir."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Kariyer danışmanları için Big Five seti · {cost}",
         "h1": "Kariyer danışmanları için Big Five seti",

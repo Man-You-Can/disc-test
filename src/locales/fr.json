@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "En achetant le kit, vous acceptez les {offer}. Vous saisissez vos coordonnées de paiement sur la page de Prodamus.",
+        "email": "Adresse e-mail pour recevoir le lien",
+        "contact": "Pour obtenir de l'aide, envoyez un e-mail à {email} et incluez votre numéro de commande si disponible.",
+        "privacy": "Politique de confidentialité",
+        "returns": "Conditions de remboursement",
+        "noscript": "Activez JavaScript dans votre navigateur pour payer.",
+        "again": "Vérifier le statut du paiement",
+        "status": {
+          "wait": "Ouverture de la page de paiement…",
+          "bad": "Veuillez vérifier votre adresse e-mail.",
+          "limit": "Trop d'essais. Veuillez réessayer plus tard ou nous contacter.",
+          "error": "Impossible d'ouvrir la page de paiement. Veuillez réessayer ou nous contacter.",
+          "price": "Le prix a changé. Veuillez rafraîchir la page.",
+          "pending": "En attente de confirmation. Veuillez ne pas payer à nouveau.",
+          "unknown": "Nous n'avons pas pu confirmer le paiement. Si vous avez été débité, vérifiez votre e-mail et l'état de la commande. Veuillez ne pas payer à nouveau.",
+          "paid": "Paiement confirmé. Téléchargez le fichier ZIP et commencez par 01-guide.pdf. Votre e-mail est en route.",
+          "sent": "Paiement confirmé. Nous avons envoyé le lien par e-mail. Décompressez les fichiers et commencez par 01-guide.pdf.",
+          "failed": "Le paiement n'a pas été confirmé. Si vous n'avez pas été débité, vous pouvez réessayer.",
+          "refunded": "Cette commande a fait l'objet d'un remboursement. Le lien de téléchargement n'est plus actif.",
+          "expired": "Le lien est invalide ou a expiré. Veuillez nous contacter pour vérifier votre commande.",
+          "missing": "Nous vous enverrons votre lien une fois le paiement confirmé. Si vous avez déjà payé, veuillez ne pas payer à nouveau.",
+          "noFile": "Échec du téléchargement. Veuillez essayer le lien de votre e-mail ou nous contacter.",
+          "order": "Commande"
+        },
+        "title": "Kit d’animation d’un atelier Big Five · {cost}",
+        "description": "Deux déroulés de 45 ou 90 minutes, 10 cartes, 4 fiches et un minuteur hors ligne. Pour des groupes de 4 à 16 personnes.",
+        "tagline": "Animez un atelier de 45 ou 90 minutes avec 10 situations de travail, des questions pour guider les échanges et un minuteur.",
+        "eyebrow": "Pour les formateurs et les responsables d’équipe",
+        "lead": "En 45 ou 90 minutes, explorez une situation de travail à la lumière des cinq traits de personnalité. L’équipe choisit ensuite une pratique à tester pendant une semaine.",
+        "meta": "4 à 16 personnes · Sur place ou à distance",
+        "cta": "Acheter le kit pour {cost}",
+        "license": "Un seul paiement pour une personne qui anime autant d’ateliers qu’elle le souhaite.",
+        "more": "Découvrir le kit",
+        "insideLink": "Contenu",
+        "sample": "Exemples de cartes",
+        "prev": "Carte précédente",
+        "next": "Carte suivante",
+        "result": "De la discussion à la décision",
+        "method": "Question à poser",
+        "action": "Piste à essayer",
+        "check": "Comment faire le bilan",
+        "schedule": "Déroulé de l’atelier",
+        "duration": "Choisir la durée",
+        "inside": "Contenu du téléchargement",
+        "items": [
+          [
+            "Guide d’animation",
+            "11 pages",
+            "Deux déroulés minutés, des exemples de formulation, des conseils pour les moments délicats et un bilan une semaine plus tard."
+          ],
+          [
+            "10 cartes de discussion",
+            "5 pages",
+            "Deux situations par trait. Chaque carte présente deux points de vue et une question pour le groupe."
+          ],
+          [
+            "4 fiches de travail",
+            "4 pages",
+            "Notes personnelles, exercice en binôme, accord d’équipe et bilan après une semaine."
+          ],
+          [
+            "Écran de l’atelier",
+            "HTML",
+            "Affichez les étapes, les cartes et le minuteur dans le navigateur. Saisissez l’accord et téléchargez-le à la fin. Fonctionne hors ligne."
+          ]
+        ],
+        "faq": "Avant l’achat",
+        "answers": [
+          [
+            "Tout le monde doit-il passer le test ?",
+            "Le test Big Five gratuit est facultatif. Chacun peut garder ses résultats pour soi et travailler sur les situations proposées. Aucun rapport payant n’est nécessaire."
+          ],
+          [
+            "Puis-je facturer mes ateliers ?",
+            "Oui. Une personne peut animer un nombre illimité d’ateliers pour différents groupes, y compris des ateliers payants. Vous pouvez montrer les cartes et l’écran, puis partager les fiches et le compte rendu convenu. Ne transmettez pas le kit complet à vos collègues et ne revendez aucun de ses éléments."
+          ],
+          [
+            "Comment animer un atelier à distance ?",
+            "Ouvrez 04-room.html sur un ordinateur et partagez la fenêtre du navigateur. Envoyez les fiches aux participants. Vous n’avez rien à installer et aucun résultat de test à importer."
+          ],
+          [
+            "En quoi ce kit diffère-t-il de celui destiné à l’accompagnement professionnel ?",
+            "Ce kit aide les groupes à discuter des décisions, des risques et des retours entre collègues. Un kit distinct est proposé pour les entretiens individuels d’orientation professionnelle."
+          ],
+          [
+            "Que propose l’article gratuit ?",
+            "L’article propose un atelier d’une heure sur la répartition des rôles lors d’une conférence. Ce kit propose d’autres activités. Choisissez une situation parmi 10, convenez d’une règle et faites le point après une semaine."
+          ]
+        ],
+        "testLink": "Passer le test gratuit",
+        "freeLink": "Découvrir l’atelier gratuit",
+        "checkout": "Obtenir le kit d’animation",
+        "delivery": "Téléchargez le fichier ZIP ici après paiement. Nous vous enverrons aussi le lien par e-mail sous 24 heures. Il sera valable 30 jours. Gardez les fichiers pour vos prochains ateliers.",
+        "data": "Nous utilisons votre adresse e-mail et les données de votre commande pour vous livrer le kit. Vos notes restent sur votre appareil.",
+        "download": "Télécharger le kit d’animation",
+        "privacyNote": "Lors de l’achat du kit d’animation Big Five, nous utilisons votre adresse e-mail ainsi que le numéro, la date, le montant et le statut de la commande pour livrer l’archive conformément aux {offer}. Les règles de conservation sont les mêmes que pour le rapport détaillé. Les notes de l’atelier ne sont pas envoyées à notre site.",
+        "h1": "Kit d’animation d’un atelier Big Five",
+        "offer": {
+          "h": "15. Kit d’animation d’un atelier Big Five",
+          "p": [
+            "15.1. Le prestataire fournit au client des supports numériques pour animer des ateliers en groupe selon le modèle Big Five. L’archive comprend un guide, des cartes, des fiches de travail et un écran d’atelier utilisable hors ligne. Le prix ne comprend ni l’animation ni les rapports individuels.",
+            "15.2. Le client accepte ces conditions en payant le prix complet affiché sur la page du kit. Il s'agit d'un paiement unique. Le fournisseur envoie un lien de téléchargement par e-mail à l'adresse fournie lors du paiement dans les 24 heures suivant le paiement. Le lien est valable 30 jours calendaires à compter du paiement. Pour toute aide concernant l'accès, contactez {email}.",
+            "15.3. Une personne peut utiliser les fichiers enregistrés sans limite de durée ni de nombre d’ateliers, même payants. Elle peut montrer l’écran et les cartes, prêter les cartes imprimées pendant l’atelier et remettre aux participants les fiches et le compte rendu convenu. Toute publication, revente ou transmission des autres documents est interdite.",
+            "15.4. Un remboursement intégral est disponible si le client annule avant l'envoi du lien, si le fournisseur manque le délai de livraison ou si les fichiers ne peuvent pas être ouverts et que le fournisseur ne parvient pas à corriger cela dans les trois jours ouvrables suivant la notification. Les sections 5.5 à 5.7 et les conditions générales de remboursement s'appliquent.",
+            "15.5. Le prestataire traite l’adresse e-mail du client et les données de commande conformément à la section 8 pour exécuter la commande. Aucune information sur les participants n’est requise."
+          ]
+        },
+        "refund": {
+          "h": "Kit d’animation d’un atelier Big Five",
+          "p": [
+            "Nous accordons un remboursement intégral si vous annulez avant que nous n'envoyons le lien, si nous n'envoyons pas ce lien dans les 24 heures suivant le paiement, ou si nous ne résolvons pas le problème d'ouverture des fichiers dans les trois jours ouvrables suivant votre demande. Envoyez un e‑mail à {email} avec l'adresse utilisée pour votre commande, la date, le montant et la raison de votre demande."
+          ]
+        },
+        "careerLink": "Kit Big Five pour le conseil en évolution professionnelle",
+        "example": "Exemples de cartes",
+        "prompt": "Question à poser",
+        "minute": "min",
+        "samples": [
+          {
+            "n": "01",
+            "title": "Après la réunion",
+            "story": "En réunion, tout le monde a approuvé le plan. Une heure plus tard, trois objections sont apparues dans la messagerie. L’une d’elles a retardé le lancement.",
+            "a": "« J’ai pourtant demandé si quelqu’un avait des réserves. »",
+            "b": "« Le temps de trouver mes mots, le vote avait déjà commencé. »",
+            "ask": "Comment recueillir les objections avant de décider sans prolonger la réunion ?",
+            "hint": "Avant le vote, laissez deux minutes de silence pour noter les risques. Lisez-les à voix haute et discutez-en avant de trancher.",
+            "measure": "Sur deux réunions, comptez les risques déjà connus qui n’ont été évoqués qu’après le vote.",
+            "trait": "Extraversion",
+            "angle": "À qui cette façon de discuter laisse-t-elle trop peu de temps pour répondre ?"
+          },
+          {
+            "n": "03",
+            "title": "Que veut dire « terminé » ?",
+            "story": "Vendredi, une designer a joint une maquette et indiqué que sa tâche était terminée. Lundi, le développeur lui a renvoyé le dossier. Il manquait l’écran d’erreur.",
+            "a": "« Nous avions convenu du parcours principal. »",
+            "b": "« Pour terminer, il me faut aussi les autres états de l’écran. »",
+            "ask": "Quels sont les deux critères qui auraient évité ce retour ?",
+            "hint": "Définissez dès le départ les états de l’écran à prévoir. Lors de la livraison, transmettez le lien et la liste des variantes vérifiées.",
+            "measure": "Sur les trois tâches suivantes, comptez les retours dus à un état d’écran manquant.",
+            "trait": "Conscienciosité",
+            "angle": "Que faut-il décider à l’avance et où garder une marge de choix ?"
+          },
+          {
+            "n": "09",
+            "title": "Un message inquiétant",
+            "story": "« Je crois qu’on va perdre le client », a écrit un collègue dans la messagerie. Trois personnes ont interrompu leur travail. En fait, le client n’avait pas répondu depuis deux jours.",
+            "a": "« Je voulais prévenir tout le monde tant qu’on pouvait encore agir. »",
+            "b": "« Je pensais que le contrat était déjà résilié. »",
+            "ask": "Comment signaler un risque en précisant si les autres doivent intervenir ?",
+            "hint": "Distinguez les faits, les hypothèses et la suite à donner. Précisez qui fera le point et quand.",
+            "measure": "Pendant une semaine, comptez les alertes qui précisent dès le départ la prochaine étape.",
+            "trait": "Névrosisme",
+            "angle": "Comment repérer un risque tout en poursuivant le travail ?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 minutes",
+            "intro": "Pour une réunion d’équipe. Discutez d’une carte en binôme et convenez d’un changement.",
+            "steps": [
+              [
+                5,
+                "Poser le cadre",
+                "Gardez vos résultats pour vous. Parlons des actions. Vous pouvez passer n’importe quelle question."
+              ],
+              [
+                5,
+                "Choisir un angle de vue",
+                "Lisez la description d’un trait. Repensez à une situation où vous avez agi autrement que d’habitude. Libre à vous d’en parler."
+              ],
+              [
+                12,
+                "Discuter de la situation",
+                "En binôme, lisez les deux répliques. Distinguez les faits des suppositions. Formulez une demande qui convienne aux deux personnes."
+              ],
+              [
+                10,
+                "Choisir une action",
+                "Chaque binôme propose une idée. Regroupez les propositions similaires et choisissez un petit changement."
+              ],
+              [
+                10,
+                "Prévoir un essai d’une semaine",
+                "Convenez d’une action, d’une exception et d’un moyen d’en évaluer l’effet. Fixez une date et cherchez un volontaire. À qui ce plan pourrait-il poser problème ?"
+              ],
+              [
+                3,
+                "Clore l’atelier",
+                "Lisez le résultat à voix haute. Enregistrez l’accord et prévoyez un bilan la semaine prochaine."
+              ]
+            ]
+          },
+          {
+            "label": "90 minutes",
+            "intro": "Pour un atelier complet. Inversez les rôles puis testez la règle proposée sur une deuxième situation.",
+            "steps": [
+              [
+                8,
+                "Poser le cadre",
+                "Décrivez une activité en un mot. Vous pouvez passer votre tour. Gardez vos résultats pour vous."
+              ],
+              [
+                12,
+                "Explorer les cinq traits",
+                "Choisissez l’un des cinq traits. Repensez à deux situations dans lesquelles des conditions différentes vous convenaient. Prenez une note personnelle."
+              ],
+              [
+                15,
+                "Discuter de la situation",
+                "Lisez les deux répliques. En binôme, relevez un fait observable et deux explications possibles, dont une liée aux conditions de travail."
+              ],
+              [
+                15,
+                "Inverser les rôles",
+                "Une personne lit la première réplique. L’autre répond par une demande. Inversez les rôles. Notez une formulation à laquelle l’autre pourrait répondre."
+              ],
+              [
+                20,
+                "Proposer une règle",
+                "Chaque groupe propose une règle. Écoutez toutes les idées, choisissez-en une et testez-la sur la seconde carte de la même paire."
+              ],
+              [
+                15,
+                "Prévoir un essai d’une semaine",
+                "Précisez l’action, l’exception, la personne responsable et la mesure à suivre. Vérifiez que les personnes concernées sont d’accord. Fixez la date du bilan."
+              ],
+              [
+                5,
+                "Clore l’atelier",
+                "Lisez l’accord à voix haute. Chacun peut indiquer une première étape, proposer une correction ou passer son tour."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Kit Big Five pour le conseil en évolution professionnelle à {cost}",
         "h1": "Kit Big Five pour le conseil en évolution professionnelle",

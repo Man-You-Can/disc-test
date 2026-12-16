@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "Ao comprar o kit, você aceita os {offer}. Os dados de pagamento são inseridos na página da Prodamus.",
+        "email": "E-mail para seu link de download",
+        "contact": "Para ajuda, envie um e-mail para {email} e inclua o número do pedido, se disponível.",
+        "privacy": "Política de privacidade",
+        "returns": "Termos de reembolso",
+        "noscript": "Ative o JavaScript no seu navegador para pagar.",
+        "again": "Verifique o status do pagamento",
+        "status": {
+          "wait": "Abrindo a página de pagamento…",
+          "bad": "Por favor, verifique seu endereço de e-mail.",
+          "limit": "Muitas tentativas. Tente novamente mais tarde ou entre em contato conosco.",
+          "error": "Não foi possível abrir a página de pagamento. Tente novamente ou entre em contato conosco.",
+          "price": "O preço mudou. Por favor, atualize a página.",
+          "pending": "Aguardando confirmação. Por favor, não pague novamente.",
+          "unknown": "Não foi possível confirmar o pagamento. Se você foi cobrado, verifique seu e-mail e o status do pedido. Por favor, não pague novamente.",
+          "paid": "Pagamento confirmado. Baixe o arquivo ZIP e comece com 01-guide.pdf. Seu e-mail está em caminho.",
+          "sent": "Pagamento confirmado. Enviamos o link por e-mail. Descompacte os arquivos e comece com 01-guide.pdf.",
+          "failed": "O pagamento não foi confirmado. Se você não foi cobrado, pode tentar novamente.",
+          "refunded": "Este pedido foi reembolsado. O link de download não está mais ativo.",
+          "expired": "O link é inválido ou expirou. Entre em contato conosco para verificar seu pedido.",
+          "missing": "Enviamos seu link por e-mail assim que o pagamento for confirmado. Se você já pagou, por favor, não pague novamente.",
+          "noFile": "Falha no download. Por favor, tente o link em seu e-mail ou entre em contato conosco.",
+          "order": "Pedido"
+        },
+        "title": "Kit do facilitador Big Five · {cost}",
+        "description": "Roteiros de 45 e 90 minutos, 10 cartões, 4 fichas de atividades e um cronômetro que funciona offline. Para grupos de 4 a 16 pessoas.",
+        "tagline": "Conduza uma oficina de 45 ou 90 minutos com 10 situações de trabalho, perguntas para o grupo e um cronômetro.",
+        "eyebrow": "Para facilitadores e líderes de equipe",
+        "lead": "Em 45 ou 90 minutos, a equipe analisa uma situação de trabalho com base nos cinco traços de personalidade e combina uma mudança para testar durante uma semana.",
+        "meta": "De 4 a 16 pessoas · Presencial ou online",
+        "cta": "Comprar o kit por {cost}",
+        "license": "Pagamento único para um facilitador. Conduza quantas oficinas quiser.",
+        "more": "Conhecer o kit",
+        "insideLink": "O que vem no kit",
+        "sample": "Exemplos de cartões",
+        "prev": "Cartão anterior",
+        "next": "Próximo cartão",
+        "result": "Da conversa à decisão",
+        "method": "O que discutir",
+        "action": "O que testar",
+        "check": "Como avaliar",
+        "schedule": "Roteiro da oficina",
+        "duration": "Escolher a duração",
+        "inside": "O que vem no arquivo",
+        "items": [
+          [
+            "Guia do facilitador",
+            "11 páginas",
+            "Dois roteiros com duração de cada etapa, sugestões de falas, dicas para lidar com dificuldades e um encontro de acompanhamento após uma semana."
+          ],
+          [
+            "10 cartões de discussão",
+            "5 páginas",
+            "Duas situações por traço. Cada cartão traz dois pontos de vista e uma pergunta para o grupo."
+          ],
+          [
+            "4 folhas de atividades",
+            "4 páginas",
+            "Anotações individuais, exercício em dupla, acordo da equipe e avaliação depois de uma semana."
+          ],
+          [
+            "Tela da oficina",
+            "HTML",
+            "Mostre as etapas, os cartões e o cronômetro no navegador. Registre o acordo e baixe o documento ao final. Funciona sem internet."
+          ]
+        ],
+        "faq": "Antes de comprar",
+        "answers": [
+          [
+            "Todos precisam fazer o teste?",
+            "O teste gratuito Big Five é opcional. Cada participante pode manter o resultado em sigilo e trabalhar com as situações dos cartões. Não é preciso comprar relatórios."
+          ],
+          [
+            "Posso cobrar pelas oficinas?",
+            "Sim. Um facilitador pode conduzir quantas oficinas quiser para diferentes grupos, inclusive pagas. Você pode mostrar os cartões e a tela durante a sessão e compartilhar as folhas de atividades e o acordo do grupo. Não envie o kit completo a colegas nem revenda qualquer parte dele."
+          ],
+          [
+            "Como conduzir uma oficina on-line?",
+            "Abra 04-room.html no computador e compartilhe a janela do navegador. Envie as folhas de atividades aos participantes. Não é necessário instalar nada nem enviar os resultados do teste."
+          ],
+          [
+            "Qual a diferença em relação ao kit de orientação de carreira?",
+            "Este kit ajuda grupos a discutir decisões, riscos e feedback. Há um kit separado para orientação individual de carreira."
+          ],
+          [
+            "O que o artigo gratuito oferece?",
+            "O artigo apresenta uma oficina de uma hora sobre a distribuição de funções em uma conferência. Este kit propõe outras atividades. Escolha uma das 10 situações, combine uma regra com a equipe e avalie o resultado depois de uma semana."
+          ]
+        ],
+        "testLink": "Fazer o teste gratuito",
+        "freeLink": "Ver a oficina gratuita",
+        "checkout": "Adquirir o kit do facilitador",
+        "delivery": "Baixe o ZIP aqui após o pagamento. Também enviaremos o link por e-mail em até 24 horas. O link é válido por 30 dias. Guarde os arquivos para as próximas oficinas.",
+        "data": "Usamos seu e-mail e os dados do pedido para entregar o kit. As anotações ficam no seu dispositivo.",
+        "download": "Baixar o kit do facilitador",
+        "privacyNote": "Na compra do kit do facilitador Big Five, usamos seu e-mail e o número, a data, o valor e o status do pedido para entregar o arquivo conforme os {offer}. Os dados são armazenados nas mesmas condições do relatório ampliado. As anotações da oficina não são enviadas ao nosso site.",
+        "h1": "Kit do facilitador Big Five",
+        "offer": {
+          "h": "15. Kit do facilitador Big Five",
+          "p": [
+            "15.1. O fornecedor entrega ao cliente materiais digitais para oficinas em grupo com base no modelo Big Five. O arquivo inclui guia, cartões, folhas de atividades e tela da oficina para uso sem internet. O preço não inclui a condução da oficina nem relatórios individuais.",
+            "15.2. O cliente aceita estes termos ao pagar o preço integral indicado na página do kit. O pagamento é único. O fornecedor envia um link para download ao e-mail informado na compra em até 24 horas após o pagamento. O link é válido por 30 dias corridos a partir do pagamento. Em caso de dificuldade de acesso, escreva para {email}.",
+            "15.3. Um único facilitador pode usar os arquivos salvos por tempo indeterminado em quantas oficinas quiser, inclusive pagas. Pode exibir a tela e os cartões, emprestar os cartões impressos durante a oficina e entregar aos participantes as folhas de atividades e o acordo do grupo. É proibido publicar, revender ou distribuir os demais materiais.",
+            "15.4. Um reembolso total está disponível se o cliente cancelar antes do envio do link, o fornecedor perder o prazo de entrega ou os arquivos não puderem ser abertos e o fornecedor não consertar isso dentro de três dias úteis após notificação. Seções 5.5–5.7 e os termos gerais de reembolso aplicam-se.",
+            "15.5. O fornecedor trata o e-mail do cliente e os dados do pedido para processá-lo conforme a seção 8. Não são necessários dados dos participantes."
+          ]
+        },
+        "refund": {
+          "h": "Kit do facilitador Big Five",
+          "p": [
+            "Emitimos reembolso integral se você cancelar antes de enviarmos o link, se falharmos em enviá-lo dentro de 24 horas do pagamento ou se falharmos em resolver um problema de abertura dos arquivos dentro de três dias úteis do seu pedido. Envie e-mail para {email} com o endereço utilizado para seu pedido, a data, o valor e o motivo do seu pedido."
+          ]
+        },
+        "careerLink": "Kit Big Five para orientação de carreira",
+        "example": "Exemplos de cartões",
+        "prompt": "O que discutir",
+        "minute": "min",
+        "samples": [
+          {
+            "n": "01",
+            "title": "Depois da reunião",
+            "story": "Na reunião, todos concordaram com o plano. Uma hora depois, surgiram três objeções no chat. Uma delas atrasou o lançamento.",
+            "a": "“Eu perguntei se alguém tinha alguma ressalva.”",
+            "b": "“Quando consegui formular a resposta, já estávamos votando.”",
+            "ask": "Como ouvir as objeções antes de decidir sem prolongar a reunião?",
+            "hint": "Reserve dois minutos de silêncio para anotar riscos antes da votação. Leia as anotações e discuta os pontos com a equipe antes de decidir.",
+            "measure": "Nas duas próximas reuniões, conte quantos riscos já conhecidos só foram mencionados depois da votação.",
+            "trait": "Extroversão",
+            "angle": "Quem fica com pouco tempo para responder quando discutimos assim?"
+          },
+          {
+            "n": "03",
+            "title": "O que significa “pronto”?",
+            "story": "Na sexta-feira, uma designer marcou uma tarefa como concluída e anexou um protótipo. Na segunda, o desenvolvedor devolveu a tarefa. Faltava a tela de erro.",
+            "a": "“Combinamos o fluxo principal do usuário.”",
+            "b": "“Para terminar, preciso dos outros estados da tela.”",
+            "ask": "Quais dois critérios evitariam a devolução da tarefa?",
+            "hint": "Combinem no início quais estados da tela serão necessários. Na entrega, compartilhem o link e a lista de versões verificadas.",
+            "measure": "Das três tarefas seguintes, conte quantas foram devolvidas por falta de um estado da tela.",
+            "trait": "Conscienciosidade",
+            "angle": "O que devemos combinar antes e onde há espaço para escolher?"
+          },
+          {
+            "n": "09",
+            "title": "Uma mensagem preocupante",
+            "story": "“Acho que estamos perdendo o cliente”, escreveu alguém no chat da equipe. Três pessoas interromperam o trabalho. Na verdade, o cliente estava há dois dias sem responder.",
+            "a": "“Quis avisar enquanto ainda dava para fazer algo.”",
+            "b": "“Achei que o contrato já tinha sido cancelado.”",
+            "ask": "Como avisar sobre um risco para que todos saibam se precisam agir?",
+            "hint": "Separe fatos, suposições e próximos passos. Indique quem dará notícias e quando.",
+            "measure": "Durante uma semana, conte quantos avisos de risco já incluíam o próximo passo na primeira mensagem.",
+            "trait": "Neuroticismo",
+            "angle": "Como podemos perceber um risco e seguir com o trabalho?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 minutos",
+            "intro": "Para uma reunião de equipe. Peça que as duplas discutam um cartão e combinem uma mudança.",
+            "steps": [
+              [
+                5,
+                "Combine as regras básicas",
+                "Mantenham os resultados individuais em sigilo. Conversem sobre ações. Qualquer pergunta pode ser pulada."
+              ],
+              [
+                5,
+                "Escolha uma perspectiva",
+                "Leia a descrição de um traço. Lembre-se de uma ocasião em que você agiu de maneira diferente da habitual. Só compartilhe se quiser."
+              ],
+              [
+                12,
+                "Discuta a situação",
+                "Em dupla, leiam os dois comentários. Separem fatos de suposições. Façam um pedido que funcione para as duas pessoas."
+              ],
+              [
+                10,
+                "Escolha uma ação",
+                "Cada dupla propõe uma ideia. Agrupe as propostas parecidas e escolha uma pequena mudança com a equipe."
+              ],
+              [
+                10,
+                "Combine um teste de uma semana",
+                "Combinem uma ação, uma exceção e uma forma de verificar o resultado. Marquem uma data e perguntem quem quer assumir a tarefa. Para quem o plano pode ser difícil?"
+              ],
+              [
+                3,
+                "Encerre a oficina",
+                "Leia o resultado em voz alta. Salve o acordo e marque uma conversa para a próxima semana."
+              ]
+            ]
+          },
+          {
+            "label": "90 minutos",
+            "intro": "Para uma oficina completa. Inverta os papéis e teste a regra proposta em uma segunda situação.",
+            "steps": [
+              [
+                8,
+                "Combine as regras básicas",
+                "Peça que cada pessoa cite um processo em uma palavra. Quem preferir pode passar a vez. Os resultados individuais são privados."
+              ],
+              [
+                12,
+                "Explore os cinco traços",
+                "Escolha um dos cinco traços. Lembre-se de duas situações em que condições diferentes funcionaram bem para você. Faça uma anotação pessoal."
+              ],
+              [
+                15,
+                "Discuta a situação",
+                "Leia os dois comentários. Peça a cada dupla um fato observável e duas explicações possíveis. Uma delas deve estar ligada às condições de trabalho."
+              ],
+              [
+                15,
+                "Troque os papéis",
+                "Uma pessoa lê o primeiro comentário e a outra responde com um pedido. Troquem os papéis e anotem uma frase à qual a outra pessoa possa responder."
+              ],
+              [
+                20,
+                "Proponha uma regra",
+                "Cada grupo propõe uma regra. Ouça todas as ideias, escolha uma com o grupo e teste a proposta no outro cartão do mesmo par."
+              ],
+              [
+                15,
+                "Combine um teste de uma semana",
+                "Registre a ação, a exceção, quem fica responsável e o que medir. Confirme se as pessoas que vão executar a tarefa concordam. Marque uma data para avaliar o resultado."
+              ],
+              [
+                5,
+                "Encerre a oficina",
+                "Leia o acordo em voz alta. Cada pessoa pode indicar um primeiro passo, sugerir um ajuste ou passar a vez."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Kit Big Five para orientação de carreira por {cost}",
         "h1": "Kit Big Five para orientação de carreira",

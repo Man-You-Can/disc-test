@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "Mit dem Kauf stimmen Sie den {offer} zu. Ihre Zahlungsdaten geben Sie auf der Zahlungsseite von Prodamus ein.",
+        "email": "E-Mail-Adresse für den Downloadlink",
+        "contact": "Für Hilfe per E-Mail an {email} schreiben und falls vorhanden Ihre Bestellnummer angeben.",
+        "privacy": "Datenschutzrichtlinie",
+        "returns": "Rückgabebestimmungen",
+        "noscript": "Aktivieren Sie JavaScript in Ihrem Browser, um zu zahlen.",
+        "again": "Zahlungsstatus prüfen",
+        "status": {
+          "wait": "Bezahlungsoberfläche öffnen…",
+          "bad": "Bitte überprüfen Sie Ihre E-Mail-Adresse.",
+          "limit": "Zu viele Versuche. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns.",
+          "error": "Bezahlungsoberfläche konnte nicht geöffnet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns.",
+          "price": "Der Preis hat sich geändert. Bitte aktualisieren Sie die Seite.",
+          "pending": "Warte auf Bestätigung. Bitte zahlen Sie nicht erneut.",
+          "unknown": "Die Zahlung konnte nicht bestätigt werden. Falls der Betrag bereits abgebucht wurde, prüfen Sie Ihr Postfach und den Bestellstatus. Bitte zahlen Sie nicht erneut.",
+          "paid": "Zahlung bestätigt. Laden Sie die ZIP-Datei herunter und beginnen Sie mit 01-guide.pdf. Ihre E-Mail ist unterwegs.",
+          "sent": "Zahlung bestätigt. Wir haben den Link per E-Mail gesendet. Entpacken Sie die Dateien und beginnen Sie mit 01-guide.pdf.",
+          "failed": "Die Zahlung wurde nicht bestätigt. Falls nichts abgebucht wurde, können Sie es erneut versuchen.",
+          "refunded": "Diese Bestellung wurde erstattet. Der Download-Link ist nicht mehr aktiv.",
+          "expired": "Der Link ist ungültig oder abgelaufen. Bitte kontaktieren Sie uns, um Ihre Bestellung zu prüfen.",
+          "missing": "Wir senden Ihnen den Link per E-Mail, sobald die Zahlung bestätigt ist. Falls Sie bereits bezahlt haben, bitte zahlen Sie nicht erneut.",
+          "noFile": "Download fehlgeschlagen. Bitte versuchen Sie den Link in Ihrer E-Mail erneut oder kontaktieren Sie uns.",
+          "order": "Bestellung"
+        },
+        "title": "Big Five für die Workshop-Moderation · {cost}",
+        "description": "Zwei Ablaufpläne für 45 oder 90 Minuten, 10 Gesprächskarten, 4 Arbeitsblätter und ein Offline-Timer. Für Teams mit 4 bis 16 Personen.",
+        "tagline": "Moderieren Sie einen Workshop von 45 oder 90 Minuten mit 10 Situationen aus dem Arbeitsalltag, Leitfragen und Timer.",
+        "eyebrow": "Für Moderation und Teamleitung",
+        "lead": "Wie lässt sich die Zusammenarbeit verbessern? In 45 oder 90 Minuten beleuchten Sie eine Alltagssituation anhand der fünf Persönlichkeitsmerkmale. Das Team vereinbart eine Änderung und testet sie eine Woche lang.",
+        "meta": "4–16 Personen · Vor Ort oder online",
+        "cta": "Paket für {cost} kaufen",
+        "license": "Einmal zahlen und als Einzelperson beliebig viele Workshops leiten.",
+        "more": "Paket ansehen",
+        "insideLink": "Inhalt",
+        "sample": "Beispielkarten",
+        "prev": "Vorherige Karte",
+        "next": "Nächste Karte",
+        "result": "Vom Gespräch zur Entscheidung",
+        "method": "Gesprächsfrage",
+        "action": "Vorschlag zum Ausprobieren",
+        "check": "Ergebnis prüfen",
+        "schedule": "Ablauf des Workshops",
+        "duration": "Dauer auswählen",
+        "inside": "Das steckt im Download",
+        "items": [
+          [
+            "Leitfaden für die Moderation",
+            "11 Seiten",
+            "Zwei Zeitpläne, Formulierungshilfen, Tipps für schwierige Momente und eine Nachbesprechung nach einer Woche."
+          ],
+          [
+            "10 Gesprächskarten",
+            "5 Seiten",
+            "Zwei Situationen pro Merkmal, jeweils mit zwei Sichtweisen und einer Frage an die Gruppe."
+          ],
+          [
+            "4 Arbeitsblätter",
+            "4 Seiten",
+            "Persönliche Notizen, Partnerübung, Teamvereinbarung und Rückblick nach einer Woche."
+          ],
+          [
+            "Workshop-Ansicht",
+            "HTML",
+            "Zeigen Sie Schritte, Karten und Timer im Browser. Halten Sie die Vereinbarung fest und laden Sie sie am Ende herunter. Funktioniert offline."
+          ]
+        ],
+        "faq": "Vor dem Kauf",
+        "answers": [
+          [
+            "Müssen alle den Test machen?",
+            "Der kostenlose Big Five-Test ist freiwillig. Alle können ihre Ergebnisse für sich behalten und mit den Beispielen auf den Karten arbeiten. Kostenpflichtige Berichte sind nicht erforderlich."
+          ],
+          [
+            "Darf ich kostenpflichtige Workshops anbieten?",
+            "Ja. Eine Person darf beliebig viele Workshops für unterschiedliche Gruppen leiten, auch gegen Honorar. Sie dürfen die Karten und die Workshop-Ansicht zeigen und die Arbeitsblätter sowie das gemeinsame Ergebnis weitergeben. Das komplette Set darf nicht an andere weitergegeben werden. Auch einzelne Teile dürfen nicht weiterverkauft werden."
+          ],
+          [
+            "Wie leite ich einen Online-Workshop?",
+            "Öffnen Sie 04-room.html am Computer und teilen Sie das Browserfenster. Schicken Sie der Gruppe die Arbeitsblätter. Sie müssen weder Software installieren noch Testergebnisse hochladen."
+          ],
+          [
+            "Was unterscheidet dieses Set vom Set für die Karriereberatung?",
+            "Hier geht es um Entscheidungen, Risiken und Feedback in der Gruppe. Für die individuelle Karriereberatung gibt es ein eigenes Set."
+          ],
+          [
+            "Was steht im kostenlosen Artikel?",
+            "Der Artikel beschreibt einen einstündigen Workshop zur Rollenverteilung bei einer Konferenz. Dieses Set enthält andere Übungen. Wählen Sie eine von 10 Situationen, vereinbaren Sie eine Regel und prüfen Sie nach einer Woche, wie sie sich bewährt hat."
+          ]
+        ],
+        "testLink": "Zum kostenlosen Test",
+        "freeLink": "Zum kostenlosen Workshop",
+        "checkout": "Moderationsset kaufen",
+        "delivery": "Nach der Zahlung können Sie die ZIP-Datei hier herunterladen. Wir senden Ihnen den Link innerhalb von 24 Stunden auch per E-Mail. Er gilt 30 Tage. Speichern Sie die Dateien für spätere Workshops.",
+        "data": "Zur Bereitstellung verwenden wir Ihre E-Mail-Adresse und die Bestelldaten. Ihre Notizen bleiben auf Ihrem Gerät.",
+        "download": "Moderationsset herunterladen",
+        "privacyNote": "Beim Kauf des Big Five-Moderationssets verarbeiten wir Ihre E-Mail-Adresse sowie Nummer, Datum, Betrag und Status der Bestellung, um das Archiv gemäß {offer} bereitzustellen. Wir speichern die Bestelldaten nach denselben Regeln wie beim ausführlichen Bericht. Workshop-Notizen werden nicht an unsere Website gesendet.",
+        "h1": "Big Five für die Workshop-Moderation",
+        "offer": {
+          "h": "15. Big Five für die Workshop-Moderation",
+          "p": [
+            "15.1. Der Anbieter stellt dem Kunden digitale Materialien für Gruppenworkshops nach dem Big Five-Modell zur Verfügung. Das Archiv enthält einen Leitfaden, Karten, Arbeitsblätter und eine offline nutzbare Workshop-Ansicht. Moderation und individuelle Berichte sind nicht im Preis enthalten.",
+            "15.2. Mit der vollständigen Zahlung des auf der Produktseite angegebenen Preises nimmt der Kunde diese Bedingungen an. Die Zahlung erfolgt einmalig. Innerhalb von 24 Stunden nach Zahlung sendet der Anbieter den Downloadlink an die bei der Bestellung angegebene E-Mail-Adresse. Der Link ist ab Zahlung 30 Kalendertage gültig. Bei Fragen zum Zugriff wenden Sie sich an {email}.",
+            "15.3. Eine Person darf mit den gespeicherten Materialien zeitlich unbegrenzt beliebig viele Workshops leiten, auch gegen Honorar. Sie darf den Bildschirm und die Karten zeigen, gedruckte Karten während der Sitzung ausleihen und Arbeitsblätter sowie das vereinbarte Ergebnis an die Teilnehmenden weitergeben. Die übrigen Materialien dürfen weder veröffentlicht noch verkauft oder weitergegeben werden.",
+            "15.4. Eine vollständige Rückerstattung ist möglich, wenn der Kunde vor dem Versand des Links storniert, der Anbieter die Lieferfrist verpasst oder die Dateien nicht geöffnet werden können und der Anbieter dies innerhalb von drei Werktagen nach Benachrichtigung nicht behebt. Die Abschnitte 5.5–5.7 und die allgemeinen Rückgabebestimmungen gelten.",
+            "15.5. Zur Auftragsabwicklung verarbeitet der Anbieter gemäß Abschnitt 8 die E-Mail-Adresse und die Bestelldaten des Kunden. Angaben zu den Teilnehmenden sind nicht erforderlich."
+          ]
+        },
+        "refund": {
+          "h": "Big Five für die Workshop-Moderation",
+          "p": [
+            "Wir gewähren eine vollständige Rückerstattung, wenn Sie vor dem Versand des Links kündigen, wenn wir den Link innerhalb von 24 Stunden nach Zahlung nicht versenden oder wenn wir ein Problem beim Öffnen der Dateien innerhalb von drei Geschäftstagen nach Ihrer Anfrage nicht lösen. Schreiben Sie {email} mit der für Ihre Bestellung verwendeten Adresse, dem Datum, dem Betrag und dem Grund Ihrer Anfrage."
+          ]
+        },
+        "careerLink": "Big Five für die Karriereberatung",
+        "example": "Beispielkarten",
+        "prompt": "Gesprächsfrage",
+        "minute": "Min.",
+        "samples": [
+          {
+            "n": "01",
+            "title": "Nach dem Meeting",
+            "story": "Im Meeting waren alle mit dem Plan einverstanden. Eine Stunde später kamen im Chat drei Einwände. Wegen eines dieser Einwände verschob sich der Start.",
+            "a": "„Ich habe doch gefragt, ob jemand Bedenken hat.“",
+            "b": "„Als ich die richtigen Worte gefunden hatte, lief schon die Abstimmung.“",
+            "ask": "Wie hören wir Einwände vor der Entscheidung, ohne das Meeting zu verlängern?",
+            "hint": "Vor der Abstimmung schreiben alle zwei Minuten lang in Ruhe Risiken auf. Lesen Sie die Punkte vor und besprechen Sie sie vor der Entscheidung.",
+            "measure": "Zählen Sie bei den nächsten beiden Treffen, wie viele bereits bekannte Risiken erst nach der Abstimmung zur Sprache kommen.",
+            "trait": "Extraversion",
+            "angle": "Wer hat bei dieser Art von Diskussion zu wenig Zeit zum Antworten?"
+          },
+          {
+            "n": "03",
+            "title": "Wann ist eine Aufgabe fertig?",
+            "story": "Am Freitag markierte ein Designer eine Aufgabe als erledigt und fügte einen Entwurf bei. Am Montag gab der Entwickler sie zurück. Die Ansicht für den Fehlerfall fehlte.",
+            "a": "„Wir hatten uns auf den üblichen Ablauf geeinigt.“",
+            "b": "„Um fertig zu werden, brauche ich auch die anderen Ansichten.“",
+            "ask": "Welche zwei Kriterien könnten verhindern, dass die Aufgabe zurückkommt?",
+            "hint": "Legen Sie vorab fest, welche Ansichten nötig sind. Teilen Sie bei der Übergabe den Link und eine Liste der geprüften Varianten.",
+            "measure": "Wie viele der nächsten drei Aufgaben kommen wegen einer fehlenden Ansicht zurück?",
+            "trait": "Gewissenhaftigkeit",
+            "angle": "Was sollten wir vorab festlegen, wo lassen wir Spielraum?"
+          },
+          {
+            "n": "09",
+            "title": "Eine beunruhigende Nachricht",
+            "story": "„Ich glaube, wir verlieren den Kunden“, stand im Teamchat. Drei Personen ließen alles stehen und liegen. Dabei hatte der Kunde seit zwei Tagen nicht geantwortet.",
+            "a": "„Ich wollte alle warnen, solange wir noch handeln konnten.“",
+            "b": "„Ich dachte, der Vertrag wäre schon gekündigt.“",
+            "ask": "Wie weisen wir auf ein Risiko hin, damit alle wissen, ob sie handeln müssen?",
+            "hint": "Trennen Sie Fakten, Vermutungen und nächste Schritte. Sagen Sie, wer sich wann wieder meldet.",
+            "measure": "Zählen Sie eine Woche lang, wie viele Risikomeldungen von Anfang an einen nächsten Schritt enthalten.",
+            "trait": "Neurotizismus",
+            "angle": "Wie können wir ein Risiko erkennen und trotzdem weiterarbeiten?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 Minuten",
+            "intro": "Für ein Teammeeting. Besprechen Sie eine Karte zu zweit und vereinbaren Sie eine Änderung.",
+            "steps": [
+              [
+                5,
+                "Spielregeln klären",
+                "Die persönlichen Ergebnisse bleiben privat. Wir sprechen über Handlungen. Jede Frage darf ausgelassen werden."
+              ],
+              [
+                5,
+                "Eine Perspektive wählen",
+                "Lesen Sie die Beschreibung eines Merkmals. Wann haben Sie sich anders als sonst verhalten? Sie entscheiden, ob Sie davon erzählen."
+              ],
+              [
+                12,
+                "Die Situation besprechen",
+                "Lesen Sie beide Aussagen zu zweit. Trennen Sie Fakten von Annahmen und formulieren Sie eine Bitte, die für beide passt."
+              ],
+              [
+                10,
+                "Eine Handlung auswählen",
+                "Jedes Paar nennt eine Idee. Fassen Sie ähnliche Vorschläge zusammen und wählen Sie eine kleine Änderung."
+              ],
+              [
+                10,
+                "Eine Woche zum Testen vereinbaren",
+                "Vereinbaren Sie eine Handlung, eine Ausnahme und eine Möglichkeit, die Wirkung zu prüfen. Legen Sie einen Termin fest und fragen Sie, wer die Aufgabe übernehmen möchte. Für wen wäre der Plan schwierig?"
+              ],
+              [
+                3,
+                "Workshop abschließen",
+                "Lesen Sie das Ergebnis vor. Speichern Sie die Vereinbarung und verabreden Sie sich für nächste Woche."
+              ]
+            ]
+          },
+          {
+            "label": "90 Minuten",
+            "intro": "Für einen ausführlichen Workshop. Tauschen Sie die Rollen und prüfen Sie die vorgeschlagene Regel an einer zweiten Situation.",
+            "steps": [
+              [
+                8,
+                "Spielregeln klären",
+                "Jede Person nennt einen Arbeitsablauf in einem Wort oder setzt aus. Persönliche Ergebnisse bleiben privat."
+              ],
+              [
+                12,
+                "Die fünf Merkmale erkunden",
+                "Wählen Sie eines der fünf Merkmale. Erinnern Sie sich an zwei Situationen, in denen Ihnen unterschiedliche Bedingungen lagen. Machen Sie sich eine private Notiz."
+              ],
+              [
+                15,
+                "Die Situation besprechen",
+                "Lesen Sie beide Aussagen. Halten Sie zu zweit eine Beobachtung und zwei mögliche Erklärungen fest. Eine davon soll mit den Arbeitsbedingungen zu tun haben."
+              ],
+              [
+                15,
+                "Rollen tauschen",
+                "Eine Person liest die erste Aussage, die andere antwortet mit einer Bitte. Wechseln Sie dann die Rollen. Notieren Sie eine Formulierung, auf die Ihr Gegenüber eingehen kann."
+              ],
+              [
+                20,
+                "Eine Regel vorschlagen",
+                "Jede Gruppe schlägt eine Regel vor. Hören Sie alle Ideen an, wählen Sie eine aus und prüfen Sie sie anhand der zweiten Karte desselben Paars."
+              ],
+              [
+                15,
+                "Eine Woche zum Testen vereinbaren",
+                "Notieren Sie die Handlung, die Ausnahme, die Zuständigkeit und den Maßstab. Prüfen Sie, ob alle Beteiligten einverstanden sind. Legen Sie einen Termin für den Rückblick fest."
+              ],
+              [
+                5,
+                "Workshop abschließen",
+                "Lesen Sie die Vereinbarung vor. Jede Person kann einen ersten Schritt nennen, eine Änderung vorschlagen oder passen."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Karriereberatung mit den Big Five · Set für {cost}",
         "h1": "Big Five für die Karriereberatung",

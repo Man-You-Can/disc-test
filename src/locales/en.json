@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "By buying the toolkit you accept {offer}. You enter your payment details on the Prodamus payment page.",
+        "email": "Email for your download link",
+        "contact": "For help, email {email} and include your order number if available.",
+        "privacy": "Privacy policy",
+        "returns": "Refund terms",
+        "noscript": "Enable JavaScript in your browser to pay.",
+        "again": "Check payment status",
+        "status": {
+          "wait": "Opening the payment page…",
+          "bad": "Please check your email address.",
+          "limit": "Too many attempts. Please try later or contact us.",
+          "error": "Unable to open the payment page. Please try again or contact us.",
+          "price": "The price has changed. Please refresh the page.",
+          "pending": "Waiting for confirmation. Please do not pay again.",
+          "unknown": "We could not confirm payment. If you were charged, check your email and order status. Please do not pay again.",
+          "paid": "Payment confirmed. Download the ZIP file and start with 01-guide.pdf. Your email is on its way.",
+          "sent": "Payment confirmed. We emailed the link. Unzip the files and start with 01-guide.pdf.",
+          "failed": "Payment was not confirmed. If you were not charged, you can try again.",
+          "refunded": "This order was refunded. The download link is no longer active.",
+          "expired": "The link is invalid or has expired. Please contact us to check your order.",
+          "missing": "We will email your link once payment is confirmed. If you have paid, please do not pay again.",
+          "noFile": "Download failed. Please try the link in your email or contact us.",
+          "order": "Order"
+        },
+        "title": "Big Five facilitator kit for team workshops | {cost}",
+        "description": "Run a team workshop in 45 or 90 minutes with 10 discussion cards, 4 worksheets and an offline timer. For groups of 4 to 16.",
+        "tagline": "Run a 45- or 90-minute team workshop with 10 workplace scenarios, discussion prompts and a built-in timer.",
+        "eyebrow": "For facilitators and team leaders",
+        "lead": "Lead a team workshop in 45 or 90 minutes. Explore a workplace situation through the five personality traits, then agree on one change to try for a week.",
+        "meta": "4–16 participants · In person or online",
+        "cta": "Buy the kit for {cost}",
+        "license": "One payment for one facilitator. Run as many workshops as you like.",
+        "more": "Explore the kit",
+        "insideLink": "What's included",
+        "sample": "Sample cards",
+        "prev": "Previous card",
+        "next": "Next card",
+        "result": "From discussion to a decision",
+        "method": "What to discuss",
+        "action": "What to try",
+        "check": "How to check",
+        "schedule": "Workshop plan",
+        "duration": "Choose duration",
+        "inside": "Inside the download",
+        "items": [
+          [
+            "Facilitator’s guide",
+            "11 pages",
+            "Two timed agendas, sample phrases, tips for tricky moments and a follow-up discussion a week later."
+          ],
+          [
+            "10 discussion cards",
+            "5 pages",
+            "Two workplace situations per trait. Each card includes two perspectives and a question for the group."
+          ],
+          [
+            "4 worksheets",
+            "4 pages",
+            "Private notes, a pair exercise, a team agreement and a review after one week."
+          ],
+          [
+            "Workshop screen",
+            "HTML",
+            "Show the steps, cards and timer in your browser. Fill in the agreement and download it at the end. Works offline."
+          ]
+        ],
+        "faq": "Before you buy",
+        "answers": [
+          [
+            "Does everyone need to take the test?",
+            "The free Big Five test is optional. Participants can keep their results private and work with the situations on the cards. No paid reports are needed."
+          ],
+          [
+            "Can I charge for workshops?",
+            "Yes. One facilitator may run unlimited workshops for different groups, including paid sessions. Show the cards and screen during the session and share the worksheets and the agreed outcome. Do not send the full kit to colleagues or resell any part of it."
+          ],
+          [
+            "How do I run an online workshop?",
+            "Open 04-room.html on a computer and share the browser window. Send participants the worksheets. No installation or uploading of test results is required."
+          ],
+          [
+            "How does this differ from the career coaching kit?",
+            "This kit helps groups explore decisions, risks and feedback. There is a separate kit for individual career counselling."
+          ],
+          [
+            "What does the free article cover?",
+            "The article offers a one-hour workshop on assigning roles at a conference. This kit offers different activities. Pick one of 10 situations, agree on a team rule and review how it went after a week."
+          ]
+        ],
+        "testLink": "Take the free test",
+        "freeLink": "View the free workshop",
+        "checkout": "Get the facilitator kit",
+        "delivery": "Download the ZIP here after payment. We will also email the link within 24 hours. The link is valid for 30 days. Keep the files for future sessions.",
+        "data": "We use your email and order details to deliver the kit. Workshop notes stay on your device.",
+        "download": "Download the facilitator kit",
+        "privacyNote": "When you buy the Big Five facilitator kit, we process your email address and order number, date, amount and status to deliver the archive under the {offer}. We retain order information on the same basis as for the extended report. Workshop notes are not sent to our site.",
+        "h1": "Big Five facilitator kit",
+        "offer": {
+          "h": "15. Big Five facilitator kit",
+          "p": [
+            "15.1. The provider supplies the customer with digital materials for group workshops based on the Big Five model. The archive includes a guide, cards, worksheets and an offline workshop screen. The price does not include facilitation or individual reports.",
+            "15.2. The customer accepts these terms by paying the full price shown on the toolkit page. This is a one-time payment. The provider emails a download link to the address supplied at checkout within 24 hours of payment. The link is valid for 30 calendar days from payment. For help with access, contact {email}.",
+            "15.3. One facilitator may use the saved materials indefinitely for unlimited workshops, including paid sessions. The facilitator may display the screen and cards, lend printed cards during a session and give participants the worksheets and the agreed outcome. The remaining materials may not be published, resold or shared with others.",
+            "15.4. A full refund is available if the customer cancels before the link is sent, the provider misses the delivery deadline or the files cannot be opened and the provider fails to fix this within three business days of notification. Sections 5.5–5.7 and the general refund terms apply.",
+            "15.5. The provider processes the customer’s email address and order details to fulfil the order under section 8. No information about workshop participants is required."
+          ]
+        },
+        "refund": {
+          "h": "Big Five facilitator kit",
+          "p": [
+            "We issue a full refund if you cancel before we send the link, we fail to send it within 24 hours of payment or we fail to resolve a problem opening the files within three business days of your request. Email {email} with the address used for your order, the date, amount and reason for your request."
+          ]
+        },
+        "careerLink": "Big Five career coaching toolkit",
+        "example": "Sample cards",
+        "prompt": "What to discuss",
+        "minute": "min",
+        "samples": [
+          {
+            "n": "01",
+            "title": "After the call",
+            "story": "Everyone agreed on the plan during the meeting. An hour later, three objections appeared in the chat. One of them delayed the launch.",
+            "a": "“I did ask if anyone had concerns.”",
+            "b": "“By the time I had the words, we were already voting.”",
+            "ask": "How could we hear objections before deciding without making the meeting longer?",
+            "hint": "Allow two quiet minutes to write down risks before voting. Read them out and discuss them before deciding.",
+            "measure": "After two meetings, count how many risks people already knew about first came up after the vote.",
+            "trait": "Extraversion",
+            "angle": "Who gets too little time to respond when we discuss things this way?"
+          },
+          {
+            "n": "03",
+            "title": "What does ‘done’ mean?",
+            "story": "On Friday a designer marked a task complete and attached a mock-up. On Monday the developer sent it back. The error screen was missing.",
+            "a": "“We agreed on the main user journey.”",
+            "b": "“I need the other screen states to finish the job.”",
+            "ask": "Which two criteria would prevent this task from being returned?",
+            "hint": "Agree on the required screen states at the start. At handover, share the link and list the versions checked.",
+            "measure": "Over the next three tasks, count how many are returned because a screen state is missing.",
+            "trait": "Conscientiousness",
+            "angle": "What should we agree on in advance and where could we leave room for choice?"
+          },
+          {
+            "n": "09",
+            "title": "An alarming message",
+            "story": "Someone wrote “I think we’re losing the client” in the group chat. Three people dropped their work. It turned out the client had not replied for two days.",
+            "a": "“I wanted to warn everyone while we could still act.”",
+            "b": "“I thought the contract had already been cancelled.”",
+            "ask": "How can you flag a risk so that people know whether they need to act?",
+            "hint": "Separate facts, assumptions and next steps. Say who will report back and when.",
+            "measure": "Over a week, check how many messages about risks included a next step from the start.",
+            "trait": "Neuroticism",
+            "angle": "What would help us notice a risk and still get on with our work?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 minutes",
+            "intro": "For a team meeting. Discuss one card in pairs and agree on a change.",
+            "steps": [
+              [
+                5,
+                "Set the ground rules",
+                "Keep personal results private. Discuss actions. You can skip any question."
+              ],
+              [
+                5,
+                "Choose a perspective",
+                "Read about one trait. Recall a time when you acted differently than usual. Sharing is optional."
+              ],
+              [
+                12,
+                "Discuss the situation",
+                "Read both comments in pairs. Separate fact from guesswork. Make one request that works for both people."
+              ],
+              [
+                10,
+                "Choose an action",
+                "Each pair offers one idea. Combine similar proposals and choose a small change."
+              ],
+              [
+                10,
+                "Agree on a week-long trial",
+                "Agree on an action, an exception and a way to check the outcome. Set a date and name a volunteer. Ask who might find the plan difficult."
+              ],
+              [
+                3,
+                "Close the workshop",
+                "Read the outcome aloud. Save the agreement and arrange a follow-up for next week."
+              ]
+            ]
+          },
+          {
+            "label": "90 minutes",
+            "intro": "For a full workshop. Swap roles, then test the proposed rule against a second situation.",
+            "steps": [
+              [
+                8,
+                "Set the ground rules",
+                "Name a process in one word. You can pass. Keep personal results private."
+              ],
+              [
+                12,
+                "Explore the five traits",
+                "Choose one of the five traits. Recall two occasions when different conditions suited you. Make a private note."
+              ],
+              [
+                15,
+                "Discuss the situation",
+                "Read both comments. In pairs, identify an observable fact and two possible explanations. Link one explanation to the working conditions."
+              ],
+              [
+                15,
+                "Swap roles",
+                "One person reads the first comment. The other responds with a request. Swap roles. Write down a phrase the other person could respond to."
+              ],
+              [
+                20,
+                "Propose a rule",
+                "Each group proposes one rule. Hear all the ideas, choose one and test it on the other card in the same pair."
+              ],
+              [
+                15,
+                "Agree on a week-long trial",
+                "Record the action, the exception, who is responsible and what to measure. Check that the people doing the work agree. Set a review date."
+              ],
+              [
+                5,
+                "Close the workshop",
+                "Read the agreement aloud. Each person can name a first step, suggest an edit or pass."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Big Five career coaching toolkit for {cost}",
         "h1": "Big Five career coaching toolkit",

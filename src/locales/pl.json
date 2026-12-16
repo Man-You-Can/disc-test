@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "Kupując zestaw, akceptujesz postanowienia {offer}. Dane do płatności podasz na stronie Prodamus.",
+        "email": "Adres e-mail, na który wyślemy link",
+        "contact": "W przypadku problemów, napisz do {email} i podaj numer zamówienia, jeśli jest dostępny.",
+        "privacy": "Polityka prywatności",
+        "returns": "Warunki zwrotu",
+        "noscript": "Włącz JavaScript w przeglądarce, aby zapłacić.",
+        "again": "Sprawdź status płatności",
+        "status": {
+          "wait": "Otwieranie strony płatności…",
+          "bad": "Proszę sprawdzić swój adres e-mail.",
+          "limit": "Zbyt wiele prób. Spróbuj później lub skontaktuj się z nami.",
+          "error": "Nie udało się otworzyć strony płatności. Spróbuj ponownie lub skontaktuj się z nami.",
+          "price": "Cena się zmieniła. Proszę odświeżyć stronę.",
+          "pending": "Oczekiwanie na potwierdzenie. Proszę nie płacić ponownie.",
+          "unknown": "Nie udało się potwierdzić płatności. Jeśli kwota została pobrana, sprawdź pocztę i status zamówienia. Nie płać ponownie.",
+          "paid": "Płatność potwierdzona. Pobierz plik ZIP i zacznij od 01-guide.pdf. Twój e-mail jest w drodze.",
+          "sent": "Płatność potwierdzona. Link wysłaliśmy e-mailem. Rozpakuj pliki i zacznij od 01-guide.pdf.",
+          "failed": "Płatność nie została potwierdzona. Jeśli kwota nie została pobrana, możesz spróbować ponownie.",
+          "refunded": "To zamówienie zostało zwrotne. Link do pobrania nie jest już aktywny.",
+          "expired": "Link jest nieprawidłowy lub wygasł. Skontaktuj się z nami, aby sprawdzić Twoje zamówienie.",
+          "missing": "Gdy potwierdzimy płatność, wyślemy link e-mailem. Jeśli kwota została pobrana, nie płać ponownie.",
+          "noFile": "Pobieranie nie powiodło się. Spróbuj linku w swoim e-mailu lub skontaktuj się z nami.",
+          "order": "Zamówienie"
+        },
+        "title": "Zestaw prowadzącego warsztaty Big Five · {cost}",
+        "description": "Scenariusze na 45 i 90 minut, 10 kart, 4 arkusze ćwiczeń i minutnik działający offline. Dla grup od 4 do 16 osób.",
+        "tagline": "Poprowadź warsztaty trwające 45 lub 90 minut. Do dyspozycji masz 10 sytuacji z pracy, pytania do dyskusji i minutnik.",
+        "eyebrow": "Dla trenerów i liderów zespołów",
+        "lead": "W ciągu 45 lub 90 minut zespół przyjrzy się sytuacji z pracy z perspektywy pięciu cech osobowości. Wspólnie ustalicie jedną zmianę, którą wypróbujecie przez tydzień.",
+        "meta": "4–16 osób · Stacjonarnie lub online",
+        "cta": "Kup zestaw za {cost}",
+        "license": "Jednorazowa opłata dla jednej osoby prowadzącej. Bez limitu spotkań.",
+        "more": "Zobacz zestaw",
+        "insideLink": "Zawartość",
+        "sample": "Przykładowe karty",
+        "prev": "Poprzednia karta",
+        "next": "Następna karta",
+        "result": "Od rozmowy do decyzji",
+        "method": "Co omówić",
+        "action": "Co wypróbować",
+        "check": "Jak sprawdzić efekt",
+        "schedule": "Plan warsztatów",
+        "duration": "Wybierz czas trwania",
+        "inside": "Zawartość zestawu",
+        "items": [
+          [
+            "Poradnik dla prowadzącego",
+            "11 stron",
+            "Dwa scenariusze z podziałem czasu, przykładowe wypowiedzi, wskazówki na trudne momenty i plan rozmowy po tygodniu."
+          ],
+          [
+            "10 kart do dyskusji",
+            "5 stron",
+            "Dwie sytuacje dla każdej cechy. Na każdej karcie dwa punkty widzenia i pytanie do grupy."
+          ],
+          [
+            "4 arkusze ćwiczeń",
+            "4 strony",
+            "Prywatne notatki, ćwiczenie w parach, ustalenia zespołu i podsumowanie po tygodniu."
+          ],
+          [
+            "Ekran warsztatów",
+            "HTML",
+            "Wyświetl etapy, karty i minutnik w przeglądarce. Zapisz ustalenia i pobierz je na koniec. Działa bez internetu."
+          ]
+        ],
+        "faq": "Przed zakupem",
+        "answers": [
+          [
+            "Czy wszyscy muszą wykonać test?",
+            "Bezpłatny test Big Five jest opcjonalny. Uczestnicy mogą zachować wyniki dla siebie i korzystać z sytuacji na kartach. Płatne raporty nie są potrzebne."
+          ],
+          [
+            "Czy mogę pobierać opłaty za warsztaty?",
+            "Tak. Jedna osoba może prowadzić dowolną liczbę warsztatów dla różnych grup, również odpłatnie. Podczas spotkania możesz pokazywać karty i ekran, a uczestnikom przekazać arkusze ćwiczeń i wspólne ustalenia. Nie przekazuj całego zestawu innym osobom ani nie odsprzedawaj jego części."
+          ],
+          [
+            "Jak poprowadzić warsztaty online?",
+            "Otwórz 04-room.html na komputerze i udostępnij okno przeglądarki. Wyślij uczestnikom arkusze ćwiczeń. Nie musisz niczego instalować ani przesyłać wyników testu."
+          ],
+          [
+            "Czym różni się ten zestaw od zestawu dla doradcy zawodowego?",
+            "Ten zestaw pomaga grupom rozmawiać o decyzjach, ryzyku i informacji zwrotnej. Do indywidualnych konsultacji zawodowych służy osobny zestaw."
+          ],
+          [
+            "Co zawiera bezpłatny artykuł?",
+            "Artykuł opisuje godzinne warsztaty o podziale ról na konferencji. Tutaj znajdziesz inne ćwiczenia. Wybierz jedną z 10 sytuacji, uzgodnij z zespołem zasadę i po tygodniu sprawdźcie, jak się sprawdziła."
+          ]
+        ],
+        "testLink": "Wykonaj bezpłatny test",
+        "freeLink": "Zobacz bezpłatne warsztaty",
+        "checkout": "Kup zestaw prowadzącego",
+        "delivery": "Po opłaceniu zamówienia pobierz tutaj plik ZIP. W ciągu 24 godzin wyślemy Ci link również e-mailem. Link jest ważny przez 30 dni. Zachowaj pliki na kolejne warsztaty.",
+        "data": "Adres e-mail i dane zamówienia służą do dostarczenia zestawu. Notatki z warsztatów pozostają na Twoim urządzeniu.",
+        "download": "Pobierz zestaw prowadzącego",
+        "privacyNote": "Przy zakupie zestawu prowadzącego warsztaty Big Five wykorzystujemy adres e-mail oraz numer, datę, kwotę i status zamówienia, aby dostarczyć archiwum zgodnie z dokumentem {offer}. Dane przechowujemy na takich samych zasadach jak w przypadku raportu rozszerzonego. Notatki z warsztatów nie są przesyłane do naszego serwisu.",
+        "h1": "Zestaw prowadzącego warsztaty Big Five",
+        "offer": {
+          "h": "15. Zestaw prowadzącego warsztaty Big Five",
+          "p": [
+            "15.1. Dostawca przekazuje klientowi materiały cyfrowe do prowadzenia warsztatów grupowych w oparciu o model Big Five. Archiwum zawiera poradnik, karty, arkusze ćwiczeń i ekran warsztatów działający offline. Cena nie obejmuje prowadzenia zajęć ani raportów indywidualnych.",
+            "15.2. Klient akceptuje te warunki poprzez zapłatę pełnej ceny wyświetlanej na stronie zestawu. Jest to jednorazowa płatność. Dostawca wysyła link do pobrania na podany przy finalizacji kupna adres e-mail w ciągu 24 godzin od płatności. Link jest ważny przez 30 dni kalendarzowych od płatności. W przypadku problemów z dostępem, skontaktuj się z {email}.",
+            "15.3. Jedna osoba może bezterminowo korzystać z zapisanych plików podczas dowolnej liczby warsztatów, również odpłatnych. Może wyświetlać ekran i karty, wypożyczać wydrukowane karty na czas zajęć oraz przekazywać uczestnikom arkusze ćwiczeń i wspólne ustalenia. Pozostałych materiałów nie wolno publikować, odsprzedawać ani udostępniać innym osobom.",
+            "15.4. Pełny zwrot pieniędzy jest dostępny, jeśli klient anuluje zamówienie przed wysłaniem linka, dostawca przegapił termin dostawy lub pliki nie można otworzyć i dostawca nie naprawi tego w ciągu trzech dni roboczych od powiadomienia. Stosują się sekcje 5.5–5.7 oraz ogólne warunki zwrotu pieniędzy.",
+            "15.5. W celu realizacji zamówienia dostawca przetwarza adres e-mail klienta i dane zamówienia zgodnie z pkt 8. Dane uczestników nie są wymagane."
+          ]
+        },
+        "refund": {
+          "h": "Zestaw prowadzącego warsztaty Big Five",
+          "p": [
+            "Przypisujemy pełną zwrot środków, jeśli anulujesz zamówienie przed wysłaniem linka, jeśli nie wysyłamy go w ciągu 24 godzin od płatności lub jeśli nie rozwiążemy problemu z otwieraniem plików w ciągu trzech dni roboczych od Twojego zgłoszenia. Napisz do {email} podając adres użyty do zamówienia, datę, kwotę oraz powód Twojego żądania."
+          ]
+        },
+        "careerLink": "Zestaw Big Five dla doradców zawodowych",
+        "example": "Przykładowe karty",
+        "prompt": "Co omówić",
+        "minute": "min",
+        "samples": [
+          {
+            "n": "01",
+            "title": "Po spotkaniu",
+            "story": "Na spotkaniu wszyscy zaakceptowali plan. Godzinę później na czacie pojawiły się trzy zastrzeżenia. Jedno z nich opóźniło start.",
+            "a": "„Przecież pytałam, czy ktoś ma zastrzeżenia”.",
+            "b": "„Zanim zebrałem myśli, już głosowaliśmy”.",
+            "ask": "Jak poznać zastrzeżenia przed decyzją, nie przedłużając spotkania?",
+            "hint": "Przed głosowaniem daj wszystkim dwie minuty ciszy na zapisanie zagrożeń. Odczytajcie je i omówcie przed podjęciem decyzji.",
+            "measure": "Podczas dwóch kolejnych spotkań policz, ile znanych wcześniej zagrożeń zgłoszono dopiero po głosowaniu.",
+            "trait": "Ekstrawersja",
+            "angle": "Komu przy takim sposobie dyskusji brakuje czasu na odpowiedź?"
+          },
+          {
+            "n": "03",
+            "title": "Co znaczy „gotowe”?",
+            "story": "W piątek projektant oznaczył zadanie jako gotowe i dołączył makietę. W poniedziałek programista zwrócił zadanie. Brakowało ekranu błędu.",
+            "a": "„Uzgodniliśmy główną ścieżkę użytkownika”.",
+            "b": "„Żeby skończyć pracę, potrzebuję pozostałych stanów ekranu”.",
+            "ask": "Jakie dwa kryteria pozwoliłyby uniknąć zwrotu zadania?",
+            "hint": "Ustalcie na początku, jakie stany ekranu są wymagane. Przy przekazaniu pracy udostępnijcie link i listę sprawdzonych wersji.",
+            "measure": "Policz, ile z trzech kolejnych zadań wróci z powodu brakującego stanu ekranu.",
+            "trait": "Sumienność",
+            "angle": "Co powinniśmy ustalić z góry, a gdzie zostawić swobodę wyboru?"
+          },
+          {
+            "n": "09",
+            "title": "Niepokojąca wiadomość",
+            "story": "Na czacie ktoś napisał „Chyba tracimy klienta”. Trzy osoby przerwały pracę. Okazało się, że klient od dwóch dni nie odpowiadał.",
+            "a": "„Chciałam wszystkich ostrzec, póki mogliśmy coś zrobić”.",
+            "b": "„Myślałem, że umowa została już rozwiązana”.",
+            "ask": "Jak zgłosić ryzyko, żeby inni wiedzieli, czy muszą działać?",
+            "hint": "Oddziel fakty od przypuszczeń i określ następny krok. Powiedz, kto i kiedy przekaże nowe informacje.",
+            "measure": "Przez tydzień licz zgłoszenia ryzyka, które od razu wskazywały następny krok.",
+            "trait": "Neurotyczność",
+            "angle": "Co pomoże nam dostrzec ryzyko i nadal pracować?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 minut",
+            "intro": "Na spotkanie zespołu. Omówcie jedną kartę w parach i uzgodnijcie zmianę.",
+            "steps": [
+              [
+                5,
+                "Ustal zasady spotkania",
+                "Zachowajcie wyniki dla siebie. Rozmawiamy o działaniach. Można pominąć dowolne pytanie."
+              ],
+              [
+                5,
+                "Wybierz perspektywę",
+                "Przeczytaj opis jednej cechy. Przypomnij sobie sytuację, w której Twoje zachowanie odbiegało od normy. Możesz o tym opowiedzieć, jeśli chcesz."
+              ],
+              [
+                12,
+                "Omów sytuację",
+                "W parach przeczytajcie obie wypowiedzi. Oddzielcie fakty od przypuszczeń i sformułujcie prośbę odpowiednią dla obu osób."
+              ],
+              [
+                10,
+                "Wybierz działanie",
+                "Każda para przedstawia jeden pomysł. Połącz podobne propozycje i wybierzcie jedną drobną zmianę."
+              ],
+              [
+                10,
+                "Ustalcie próbę na tydzień",
+                "Ustalcie działanie, wyjątek i sposób sprawdzenia wyniku. Wybierzcie termin i zapytajcie, kto się zgłosi. Komu realizacja planu może sprawić trudność?"
+              ],
+              [
+                3,
+                "Zakończ warsztaty",
+                "Odczytaj i zapisz ustalenia. Umówcie się na krótkie podsumowanie w przyszłym tygodniu."
+              ]
+            ]
+          },
+          {
+            "label": "90 minut",
+            "intro": "Na pełne warsztaty. Zamieńcie się rolami i sprawdźcie, czy proponowana zasada pasuje do drugiej sytuacji.",
+            "steps": [
+              [
+                8,
+                "Ustal zasady spotkania",
+                "Poproś o nazwanie czynności jednym słowem. Można pominąć swoją kolej. Wyniki zostają prywatne."
+              ],
+              [
+                12,
+                "Poznaj pięć cech",
+                "Wybierz jedną z pięciu cech. Przypomnij sobie dwie sytuacje, w których sprzyjały Ci różne warunki. Zrób notatkę dla siebie."
+              ],
+              [
+                15,
+                "Omów sytuację",
+                "Przeczytajcie obie wypowiedzi. W parach wskażcie jeden zaobserwowany fakt i dwa możliwe wyjaśnienia. Jedno powiążcie z warunkami pracy."
+              ],
+              [
+                15,
+                "Zamieńcie się rolami",
+                "Jedna osoba czyta pierwszą wypowiedź, druga odpowiada prośbą. Zamieńcie się rolami. Zapiszcie zdanie, na które druga osoba mogłaby odpowiedzieć."
+              ],
+              [
+                20,
+                "Zaproponuj zasadę",
+                "Każda grupa proponuje jedną zasadę. Wysłuchajcie wszystkich pomysłów, wybierzcie jeden i sprawdźcie go na drugiej karcie z tej samej pary."
+              ],
+              [
+                15,
+                "Ustalcie próbę na tydzień",
+                "Zapisz działanie, wyjątek, osobę odpowiedzialną i sposób pomiaru. Sprawdź, czy wykonawcy się zgadzają. Ustal termin podsumowania."
+              ],
+              [
+                5,
+                "Zakończ warsztaty",
+                "Przeczytaj ustalenia na głos. Każdy może wskazać pierwszy krok, zaproponować poprawkę lub pominąć swoją kolej."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Zestaw Big Five dla doradców zawodowych za {cost}",
         "h1": "Zestaw Big Five dla doradców zawodowych",

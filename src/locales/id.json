@@ -930,6 +930,242 @@
       ]
     },
     "bigfive": {
+      "facilitatorKit": {
+        "accept": "Dengan membeli paket ini, Anda menyetujui {offer}. Masukkan data pembayaran di halaman Prodamus.",
+        "email": "Email untuk tautan unduhan Anda",
+        "contact": "Untuk bantuan, kirim email ke {email} dan sertakan nomor pesanan jika tersedia.",
+        "privacy": "Kebijakan privasi",
+        "returns": "Syarat pengembalian dana",
+        "noscript": "Aktifkan JavaScript di browser Anda untuk membayar.",
+        "again": "Periksa status pembayaran",
+        "status": {
+          "wait": "Membuka halaman pembayaran…",
+          "bad": "Harap periksa alamat email Anda.",
+          "limit": "Terlalu banyak percobaan. Silakan coba lagi nanti atau hubungi kami.",
+          "error": "Tidak dapat membuka halaman pembayaran. Silakan coba lagi atau hubungi kami.",
+          "price": "Harga telah berubah. Silakan refresh halaman.",
+          "pending": "Menunggu konfirmasi. Mohon jangan membayar lagi.",
+          "unknown": "Kami tidak dapat mengkonfirmasi pembayaran. Jika Anda telah dikenakan biaya, periksa email dan status pesanan Anda. Mohon jangan membayar lagi.",
+          "paid": "Pembayaran dikonfirmasi. Unduh file ZIP dan mulai dengan 01-guide.pdf. Email Anda sedang dikirim.",
+          "sent": "Pembayaran dikonfirmasi. Kami telah mengirim tautan via email. Ekstrak file dan mulai dengan 01-guide.pdf.",
+          "failed": "Pembayaran tidak dikonfirmasi. Jika Anda belum dikenakan biaya, Anda dapat mencoba lagi.",
+          "refunded": "Pesanan ini telah dikembalikan. Tautan unduh tidak aktif lagi.",
+          "expired": "Tautan tidak valid atau telah kadaluarsa. Silakan hubungi kami untuk memeriksa pesanan Anda.",
+          "missing": "Kami akan mengirim tautan Anda via email setelah pembayaran dikonfirmasi. Jika Anda telah membayar, mohon jangan membayar lagi.",
+          "noFile": "Gagal mengunduh. Silakan coba tautan di email Anda atau hubungi kami.",
+          "order": "Pesanan"
+        },
+        "title": "Paket fasilitator Big Five · {cost}",
+        "description": "Panduan sesi 45 dan 90 menit, 10 kartu diskusi, 4 lembar kerja, dan pengatur waktu luring. Untuk kelompok berisi 4 hingga 16 orang.",
+        "tagline": "Pandu lokakarya selama 45 atau 90 menit dengan 10 situasi kerja, pertanyaan diskusi, dan pengatur waktu.",
+        "eyebrow": "Untuk fasilitator dan pemimpin tim",
+        "lead": "Dalam 45 atau 90 menit, ajak tim membahas situasi kerja berdasarkan lima ciri kepribadian. Sepakati satu perubahan untuk dicoba selama seminggu.",
+        "meta": "4–16 orang · Tatap muka atau daring",
+        "cta": "Beli paket seharga {cost}",
+        "license": "Bayar sekali untuk satu fasilitator. Jumlah lokakarya tidak terbatas.",
+        "more": "Lihat paket",
+        "insideLink": "Isi paket",
+        "sample": "Contoh kartu",
+        "prev": "Kartu sebelumnya",
+        "next": "Kartu berikutnya",
+        "result": "Dari diskusi ke keputusan",
+        "method": "Bahan diskusi",
+        "action": "Yang bisa dicoba",
+        "check": "Cara menilai hasil",
+        "schedule": "Agenda lokakarya",
+        "duration": "Pilih durasi",
+        "inside": "Isi paket unduhan",
+        "items": [
+          [
+            "Panduan fasilitator",
+            "11 halaman",
+            "Dua agenda beserta alokasi waktu, contoh kalimat, kiat untuk situasi sulit, dan pembahasan lanjutan setelah seminggu."
+          ],
+          [
+            "10 kartu diskusi",
+            "5 halaman",
+            "Dua situasi untuk setiap ciri kepribadian. Tiap kartu memuat dua sudut pandang dan satu pertanyaan untuk kelompok."
+          ],
+          [
+            "4 lembar kerja",
+            "4 halaman",
+            "Catatan pribadi, latihan berpasangan, kesepakatan tim, dan evaluasi setelah seminggu."
+          ],
+          [
+            "Layar lokakarya",
+            "HTML",
+            "Tampilkan langkah, kartu, dan pengatur waktu di peramban. Catat kesepakatan lalu unduh di akhir sesi. Bisa digunakan tanpa internet."
+          ]
+        ],
+        "faq": "Sebelum membeli",
+        "answers": [
+          [
+            "Apakah semua peserta harus mengikuti tes?",
+            "Tes Big Five gratis bersifat opsional. Peserta boleh merahasiakan hasilnya dan menggunakan situasi pada kartu. Laporan berbayar tidak diperlukan."
+          ],
+          [
+            "Bolehkah saya memungut biaya lokakarya?",
+            "Ya. Satu fasilitator boleh memandu lokakarya tanpa batas untuk berbagai kelompok, termasuk sesi berbayar. Anda boleh menampilkan kartu dan layar selama sesi serta membagikan lembar kerja dan hasil kesepakatan. Jangan mengirim paket lengkap kepada rekan kerja atau menjual kembali bagian mana pun."
+          ],
+          [
+            "Bagaimana cara memandu lokakarya daring?",
+            "Buka 04-room.html di komputer dan bagikan jendela peramban. Kirim lembar kerja kepada peserta. Tidak perlu memasang aplikasi atau mengunggah hasil tes."
+          ],
+          [
+            "Apa bedanya dengan paket konseling karier?",
+            "Paket ini membantu kelompok membahas keputusan, risiko, dan umpan balik. Tersedia paket terpisah untuk konseling karier perorangan."
+          ],
+          [
+            "Apa isi artikel gratis?",
+            "Artikel tersebut memuat lokakarya satu jam tentang pembagian peran dalam konferensi. Paket ini berisi kegiatan lain. Pilih satu dari 10 situasi, sepakati satu aturan tim, lalu tinjau hasilnya setelah seminggu."
+          ]
+        ],
+        "testLink": "Ikuti tes gratis",
+        "freeLink": "Lihat lokakarya gratis",
+        "checkout": "Dapatkan paket fasilitator",
+        "delivery": "Unduh ZIP di sini setelah membayar. Kami juga akan mengirim tautan melalui email dalam 24 jam. Tautan berlaku selama 30 hari. Simpan berkas untuk lokakarya berikutnya.",
+        "data": "Kami menggunakan email dan rincian pesanan Anda untuk mengirim paket. Catatan lokakarya tetap di perangkat Anda.",
+        "download": "Unduh paket fasilitator",
+        "privacyNote": "Saat Anda membeli paket fasilitator Big Five, kami memproses alamat email serta nomor, tanggal, nilai, dan status pesanan untuk mengirim arsip sesuai {offer}. Ketentuan penyimpanan data pesanan sama dengan ketentuan untuk laporan lengkap. Catatan lokakarya tidak dikirim ke situs kami.",
+        "h1": "Paket fasilitator Big Five",
+        "offer": {
+          "h": "15. Paket fasilitator Big Five",
+          "p": [
+            "15.1. Penyedia memberikan materi digital kepada pelanggan untuk lokakarya kelompok berdasarkan model Big Five. Arsip mencakup panduan, kartu, lembar kerja, dan layar lokakarya yang dapat digunakan tanpa internet. Harga tidak mencakup jasa fasilitator maupun laporan individu.",
+            "15.2. Pelanggan menerima syarat ini dengan membayar harga penuh yang ditampilkan di halaman paket. Ini adalah pembayaran sekali bayar. Penyedia mengirim tautan unduh ke alamat yang disediakan saat checkout dalam waktu 24 jam setelah pembayaran. Tautan berlaku selama 30 hari kalender sejak pembayaran. Untuk bantuan akses, hubungi {email}.",
+            "15.3. Satu fasilitator boleh menggunakan materi yang disimpan tanpa batas waktu dan jumlah lokakarya, termasuk lokakarya berbayar. Fasilitator boleh menampilkan layar dan kartu, meminjamkan kartu cetak selama sesi, serta membagikan lembar kerja dan hasil kesepakatan kepada peserta. Materi lain tidak boleh diterbitkan, dijual kembali, atau dibagikan kepada pihak lain.",
+            "15.4. Pengembalian dana penuh tersedia jika pelanggan membatalkan sebelum tautan dikirim, penyedia melewatkan batas waktu pengiriman, atau file tidak dapat dibuka dan penyedia gagal memperbaikinya dalam tiga hari kerja sejak pemberitahuan. Bagian 5.5–5.7 dan syarat pengembalian umum berlaku.",
+            "15.5. Penyedia memproses alamat email pelanggan dan rincian pesanan sesuai pasal 8 untuk memenuhi pesanan. Data peserta tidak diperlukan."
+          ]
+        },
+        "refund": {
+          "h": "Paket fasilitator Big Five",
+          "p": [
+            "Kami akan memberikan pengembalian dana penuh jika Anda membatalkan sebelum kami mengirimkan tautan, jika kami gagal mengirimnya dalam waktu 24 jam setelah pembayaran, atau jika kami gagal menyelesaikan masalah membuka file dalam tiga hari kerja dari permintaan Anda. Kirimkan email ke {email} dengan alamat yang digunakan untuk pesanan Anda, tanggal, jumlah, dan alasan permintaan Anda."
+          ]
+        },
+        "careerLink": "Paket Big Five untuk konselor karier",
+        "example": "Contoh kartu",
+        "prompt": "Bahan diskusi",
+        "minute": "menit",
+        "samples": [
+          {
+            "n": "01",
+            "title": "Setelah rapat",
+            "story": "Semua orang menyetujui rencana saat rapat. Satu jam kemudian muncul tiga keberatan di grup percakapan. Salah satunya menunda peluncuran.",
+            "a": "“Saya sudah bertanya apakah ada yang keberatan.”",
+            "b": "“Saat saya menemukan kata-kata yang tepat, pemungutan suara sudah dimulai.”",
+            "ask": "Bagaimana kita bisa mendengar keberatan sebelum memutuskan tanpa memperpanjang rapat?",
+            "hint": "Sediakan dua menit untuk menulis risiko dalam diam sebelum pemungutan suara. Bacakan dan bahas catatan itu sebelum memutuskan.",
+            "measure": "Dalam dua rapat berikutnya, hitung berapa risiko yang sudah diketahui tetapi baru disampaikan setelah pemungutan suara.",
+            "trait": "Ekstraversi",
+            "angle": "Siapa yang kekurangan waktu untuk menjawab jika kita berdiskusi seperti ini?"
+          },
+          {
+            "n": "03",
+            "title": "Apa arti “selesai”?",
+            "story": "Pada hari Jumat, desainer menandai tugas sebagai selesai dan melampirkan rancangan. Hari Senin, pengembang mengembalikannya karena tampilan pesan kesalahan belum ada.",
+            "a": "“Kita sepakat untuk membuat alur utama pengguna.”",
+            "b": "“Saya juga perlu tampilan layar dalam kondisi lain untuk menyelesaikan tugas.”",
+            "ask": "Dua kriteria apa yang bisa mencegah tugas ini dikembalikan?",
+            "hint": "Sepakati sejak awal kondisi layar yang perlu ditampilkan. Saat serah terima, bagikan tautan dan daftar versi yang sudah diperiksa.",
+            "measure": "Dari tiga tugas berikutnya, hitung berapa yang dikembalikan karena ada tampilan layar yang belum dibuat.",
+            "trait": "Kehati-hatian",
+            "angle": "Apa yang perlu kita sepakati di awal dan apa yang bisa kita biarkan terbuka?"
+          },
+          {
+            "n": "09",
+            "title": "Pesan yang mengkhawatirkan",
+            "story": "Seseorang menulis di grup tim, “Sepertinya kita akan kehilangan klien ini.” Tiga orang menghentikan pekerjaan. Ternyata klien belum membalas selama dua hari.",
+            "a": "“Saya ingin memperingatkan semua orang selagi kita masih bisa bertindak.”",
+            "b": "“Saya pikir kontraknya sudah dibatalkan.”",
+            "ask": "Bagaimana menyampaikan risiko agar orang tahu apakah mereka perlu bertindak?",
+            "hint": "Pisahkan fakta, dugaan, dan langkah berikutnya. Sebutkan siapa yang akan memberi kabar dan kapan.",
+            "measure": "Selama seminggu, hitung berapa pesan tentang risiko yang sejak awal menyertakan langkah berikutnya.",
+            "trait": "Neurotisisme",
+            "angle": "Apa yang membantu kita mengenali risiko sambil tetap bekerja?"
+          }
+        ],
+        "agenda": [
+          {
+            "label": "45 menit",
+            "intro": "Untuk rapat tim. Bahas satu kartu secara berpasangan lalu sepakati satu perubahan.",
+            "steps": [
+              [
+                5,
+                "Sepakati aturan dasar",
+                "Simpan hasil tes untuk diri sendiri. Bahas tindakan. Anda boleh melewatkan pertanyaan apa pun."
+              ],
+              [
+                5,
+                "Pilih sudut pandang",
+                "Baca uraian satu ciri. Ingat situasi ketika Anda bertindak di luar kebiasaan. Anda bebas memilih apakah ingin bercerita."
+              ],
+              [
+                12,
+                "Bahas situasi",
+                "Baca kedua komentar secara berpasangan. Pisahkan fakta dari dugaan. Susun permintaan yang cocok bagi kedua pihak."
+              ],
+              [
+                10,
+                "Pilih tindakan",
+                "Setiap pasangan mengusulkan satu ide. Gabungkan usulan serupa dan pilih satu perubahan kecil."
+              ],
+              [
+                10,
+                "Sepakati uji coba satu minggu",
+                "Sepakati tindakan, pengecualian, dan cara memeriksa hasilnya. Tentukan tanggal dan tanyakan siapa yang bersedia melakukannya. Siapa yang mungkin mengalami kesulitan?"
+              ],
+              [
+                3,
+                "Tutup lokakarya",
+                "Bacakan hasilnya. Simpan kesepakatan dan jadwalkan pertemuan lanjutan minggu depan."
+              ]
+            ]
+          },
+          {
+            "label": "90 menit",
+            "intro": "Untuk lokakarya lengkap. Tukar peran lalu uji usulan aturan dalam situasi kedua.",
+            "steps": [
+              [
+                8,
+                "Sepakati aturan dasar",
+                "Sebutkan satu proses dengan satu kata. Anda boleh melewatkan giliran. Simpan hasil pribadi untuk diri sendiri."
+              ],
+              [
+                12,
+                "Kenali lima ciri kepribadian",
+                "Pilih satu dari lima ciri. Ingat dua kejadian saat kondisi yang berbeda cocok bagi Anda. Buat catatan pribadi."
+              ],
+              [
+                15,
+                "Bahas situasi",
+                "Baca kedua komentar. Secara berpasangan, identifikasi satu fakta yang dapat diamati dan dua kemungkinan penjelasan. Kaitkan salah satunya dengan kondisi kerja."
+              ],
+              [
+                15,
+                "Tukar peran",
+                "Satu orang membaca komentar pertama dan yang lain menanggapi dengan permintaan. Tukar peran. Tuliskan satu kalimat yang bisa ditanggapi lawan bicara."
+              ],
+              [
+                20,
+                "Usulkan aturan",
+                "Setiap kelompok mengusulkan satu aturan. Dengarkan semua ide, pilih satu, lalu uji dengan kartu kedua dari pasangan yang sama."
+              ],
+              [
+                15,
+                "Sepakati uji coba satu minggu",
+                "Catat tindakan, pengecualian, penanggung jawab, dan apa yang akan diukur. Pastikan pelaksana tugas setuju. Tentukan tanggal evaluasi."
+              ],
+              [
+                5,
+                "Tutup lokakarya",
+                "Bacakan kesepakatan. Setiap orang boleh menyebut langkah pertama, mengusulkan perbaikan, atau melewatkan giliran."
+              ]
+            ]
+          }
+        ]
+      },
       "careerKit": {
         "title": "Paket Big Five untuk konselor karier dengan harga {cost}",
         "h1": "Paket Big Five untuk konselor karier",
