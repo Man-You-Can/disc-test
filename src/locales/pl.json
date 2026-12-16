@@ -930,6 +930,106 @@
       ]
     },
     "bigfive": {
+      "careerKit": {
+        "title": "Zestaw Big Five dla doradców zawodowych za {cost}",
+        "h1": "Zestaw Big Five dla doradców zawodowych",
+        "description": "Trzy scenariusze indywidualnych spotkań po 60 minut, 20 kart do rozmowy, 8 arkuszy do wydruku i zeszyt ćwiczeń do porównywania ofert pracy bez dostępu do internetu.",
+        "eyebrow": "Sesje indywidualne dla doradców zawodowych",
+        "lead": "Pomóż klientowi porównać dwie oferty, spróbować swoich sił w zarządzaniu lub wynegocjować zmiany w obecnej pracy. Każdy scenariusz zawiera pytania i ćwiczenia na godzinę rozmowy o jednej decyzji.",
+        "sample": "Zobacz stronę z poradnika",
+        "sampleAlt": "Porównanie dwóch ofert pracy. Plan sesji w sześć kroków ze wzorowymi pytaniami i notatkami dla doradcy.",
+        "cta": "Kup zestaw za {cost}",
+        "license": "Jednorazowa opłata dla jednej osoby prowadzącej konsultacje. Liczba spotkań jest nieograniczona.",
+        "tagline": "Trzy scenariusze konsultacji, karty do rozmowy, arkusze do wydruku i elektroniczny zeszyt ćwiczeń do porównywania ofert pracy.",
+        "more": "Zobacz zawartość i przykład",
+        "scenarios": "Co klient zabiera z siebie",
+        "cases": [
+          [
+            "Dwie oferty pracy",
+            "Dwa pytania do zadania pracodawcy i jedna warunek, który wykluczyłby ofertę.",
+            "Czego byś się trzymał nawet przy wyższej płacy? Jak sprawdziłbyś, czy oferta spełnia ten wymóg?"
+          ],
+          [
+            "Specjalista czy menedżer?",
+            "Małe zadanie menedżerskie do wykonania z terminem i sposobem na ocenę jego efektowności.",
+            "Jaką część pracy menedżerskiej już próbowałeś pod inną nazwą stanowiska?"
+          ],
+          [
+            "Rozwiedź się czy zmień pracę?",
+            "Jedna zmiana do przetestowania przez tydzień i data na ponowne rozważenie decyzji.",
+            "Jeśli zrezygnowałeśbyś z jednej regularnej spotkania, ale zachowałeś te same zadania, co by się różniło do piątku?"
+          ]
+        ],
+        "inside": "Wewnątrz pobrania",
+        "items": [
+          [
+            "Poradnik na 11 stronach",
+            "Plan sesji z czasem, przykładowe dialogi i wiadomości przed oraz po sesji."
+          ],
+          [
+            "20 kart rozmów",
+            "Pytania dotyczące dziesięciu aspektów Big Five, przeciwprzykłady i praktyczne rozmowy z pracodawcą."
+          ],
+          [
+            "8 arkuszy roboczych",
+            "Drukuj arkusze A4 dla każdego klienta do rejestracji przykładów z pracy, kryteriów decyzji oraz kolejnych kroków."
+          ],
+          [
+            "Elektroniczny zeszyt ćwiczeń offline",
+            "Otwórz plik HTML w przeglądarce komputerowej. Porównuje opcje na podstawie wag, które ustawiłeś, i wyróżnia brakujące informacje. Zapisz swoje notatki i wydrukuj podsumowanie bez konieczności korzystania z internetu."
+          ]
+        ],
+        "test": "Darmowe wyniki Big Five są wystarczające. Zestaw nie zawiera płatnych raportów osobistych ani usług coachingowych.",
+        "testLink": "Wykonaj bezpłatny test Big Five",
+        "before": "Przed sesją",
+        "prep": "Poproś klienta o wykonanie testu i przypomnienie sobie dwóch dni pracy, które się różniły. Przeanalizuj, kiedy opis pasuje do jego doświadczenia, a kiedy nie. Sam wynik nie może powiedzieć kogoś, którą karierę wybrać.",
+        "checkout": "Kup zestaw",
+        "delivery": "Po potwierdzeniu płatności pobierzesz tutaj plik ZIP. Na podany adres e-mail wyślemy też link ważny przez 30 dni. Zapisane pliki możesz wykorzystywać bezterminowo.",
+        "usage": "Możesz przekazać klientom swoje arkusze robocze i indywidualne podsumowania. Zachowaj przewodnik, karty i przewodnik offline do własnej praktyki.",
+        "email": "Adres e-mail, na który wyślemy link",
+        "accept": "Kupując zestaw, akceptujesz postanowienia {offer}. Dane do płatności podasz na stronie Prodamus.",
+        "data": "Używamy Twojego adresu e-mail i danych zamówienia do dostarczenia zestawu. Notatki z przewodnika pozostają na Twoim urządzeniu.",
+        "privacy": "Polityka prywatności",
+        "returns": "Warunki zwrotu",
+        "contact": "W przypadku problemów, napisz do {email} i podaj numer zamówienia, jeśli jest dostępny.",
+        "download": "Pobierz plik ZIP",
+        "again": "Sprawdź status płatności",
+        "noscript": "Włącz JavaScript w przeglądarce, aby zapłacić.",
+        "status": {
+          "wait": "Otwieranie strony płatności…",
+          "bad": "Proszę sprawdzić swój adres e-mail.",
+          "limit": "Zbyt wiele prób. Spróbuj później lub skontaktuj się z nami.",
+          "error": "Nie udało się otworzyć strony płatności. Spróbuj ponownie lub skontaktuj się z nami.",
+          "price": "Cena się zmieniła. Proszę odświeżyć stronę.",
+          "pending": "Oczekiwanie na potwierdzenie. Proszę nie płacić ponownie.",
+          "unknown": "Nie udało się potwierdzić płatności. Jeśli kwota została pobrana, sprawdź pocztę i status zamówienia. Nie płać ponownie.",
+          "paid": "Płatność potwierdzona. Pobierz plik ZIP i zacznij od 01-guide.pdf. Twój e-mail jest w drodze.",
+          "sent": "Płatność potwierdzona. Link wysłaliśmy e-mailem. Rozpakuj pliki i zacznij od 01-guide.pdf.",
+          "failed": "Płatność nie została potwierdzona. Jeśli kwota nie została pobrana, możesz spróbować ponownie.",
+          "refunded": "To zamówienie zostało zwrotne. Link do pobrania nie jest już aktywny.",
+          "expired": "Link jest nieprawidłowy lub wygasł. Skontaktuj się z nami, aby sprawdzić Twoje zamówienie.",
+          "missing": "Gdy potwierdzimy płatność, wyślemy link e-mailem. Jeśli kwota została pobrana, nie płać ponownie.",
+          "noFile": "Pobieranie nie powiodło się. Spróbuj linku w swoim e-mailu lub skontaktuj się z nami.",
+          "order": "Zamówienie"
+        },
+        "offer": {
+          "h": "14. Zestaw Big Five dla doradców zawodowych",
+          "p": [
+            "14.1. Dostawca dostarcza materiały cyfrowe do indywidualnego doradztwa zawodowego opartego na Big Five. Archiwum zawiera poradnik, karty, arkusze pracy i zeszyt ćwiczeń offline. Sesje doradcze i osobiste raporty nie są uwzględnione.",
+            "14.2. Klient akceptuje te warunki poprzez zapłatę pełnej ceny wyświetlanej na stronie zestawu. Jest to jednorazowa płatność. Dostawca wysyła link do pobrania na podany przy finalizacji kupna adres e-mail w ciągu 24 godzin od płatności. Link jest ważny przez 30 dni kalendarzowych od płatności. W przypadku problemów z dostępem, skontaktuj się z {email}.",
+            "14.3. Jeden praktyk może użyć zapisanych plików do nieograniczonej liczby indywidualnych sesji bez limitu czasu. Mogą drukować i udostępniać klientom arkusze pracy i podsumowania osobiste. Nie mogą publikować, sprzedawać ponownie ani dystrybuować innych plików.",
+            "14.4. Pełny zwrot pieniędzy jest dostępny, jeśli klient anuluje zamówienie przed wysłaniem linka, dostawca przegapił termin dostawy lub pliki nie można otworzyć i dostawca nie naprawi tego w ciągu trzech dni roboczych od powiadomienia. Stosują się sekcje 5.5–5.7 oraz ogólne warunki zwrotu pieniędzy.",
+            "14.5. Dostawca przetwarza adres e-mail klienta oraz szczegóły zamówienia zgodnie z rozdziałem 8 w celu realizacji zamówienia. Klient nie musi dostarczać danych o klientach w celu zakupu zestawu."
+          ]
+        },
+        "refund": {
+          "h": "Zestaw Big Five dla doradców zawodowych",
+          "p": [
+            "Przypisujemy pełną zwrot środków, jeśli anulujesz zamówienie przed wysłaniem linka, jeśli nie wysyłamy go w ciągu 24 godzin od płatności lub jeśli nie rozwiążemy problemu z otwieraniem plików w ciągu trzech dni roboczych od Twojego zgłoszenia. Napisz do {email} podając adres użyty do zamówienia, datę, kwotę oraz powód Twojego żądania."
+          ]
+        },
+        "privacyNote": "Aktualizacja z 16 grudnia 2026 roku. Przy zakupie zestawu Big Five dla doradców zawodowych przetwarzamy Twój adres e-mail, numer zamówienia, datę, kwotę oraz status płatności w celu realizacji umowy zgodnie z {offer} oraz dostarczania plików. Zachowujemy szczegóły zamówienia na tych samych zasadach co dla rozszerzonego raportu. Pracownik pracuje na Twoim urządzeniu i nie wysyła do nas notatek o klientach."
+      },
       "paperPage": {
         "title": "Test Wielkiej Piątki do druku (PDF)",
         "lead": "Pobierz bezpłatny arkusz ze 100 stwierdzeniami, kluczem odpowiedzi i tabelą do samodzielnego obliczania wyników.",
@@ -3743,7 +3843,7 @@
           "text": "5.9. Nabywca Kodów może zrezygnować z niewykorzystanych Kodów Dostępu kupionych w Serwisie w okresie ich ważności: kwota za każdy niewykorzystany Kod Dostępu jest zwracana według ceny, po której został kupiony, a sam Kod Dostępu traci ważność. Płatność za Kod Dostępu, który Serwis już przyjął, nie podlega zwrotowi. Zwrot odbywa się w sposób określony w punktach 5.5–5.7; we wniosku należy podać numer zamówienia."
         }
       ],
-      "edition": "Wersja z 16 listopada 2026 r. Tłumaczenie na język polski zaktualizowano 16 listopada 2026 r.",
+      "edition": "Wersja z 16 grudnia 2026 r. Tłumaczenie na język polski zaktualizowano 16 grudnia 2026 r.",
       "note": "Niniejszy tekst jest tłumaczeniem na język polski oryginalnej oferty opublikowanej pod adresem {original}. W razie rozbieżności między tekstami pierwszeństwo ma oryginał – z wyjątkiem ceny i sposobu płatności: w polskiej wersji Serwisu obowiązują rozdziały 1 i 3 niniejszego tłumaczenia.",
       "seller": "przedsiębiorca indywidualny Manukyan Armen, numer identyfikacji podatkowej (INN) {inn}",
       "lead": "Niniejszy regulamin (dalej: Regulamin) jest oficjalną propozycją (ofertą publiczną) zawarcia umowy o świadczenie płatnej usługi „Rozszerzony profil DISC”, a także umowy o dostarczenie Zestawu prowadzącego DISC (rozdział 10), na warunkach określonych poniżej. Ofertę składa {seller} (dalej: Usługodawca). Opłacenie usługi lub Zestawu oznacza pełną i bezwarunkową akceptację tych warunków (przyjęcie oferty).",

@@ -1,5 +1,9 @@
 .wrap{max-width:970px}
-.career{--ck:#096b62;font-size:17px;line-height:1.55;overflow-wrap:break-word}
+.career{--ck:#096b62;font-size:17px;line-height:1.55;overflow-wrap:anywhere;hyphens:auto}
+.career .btn{max-width:100%}
+.career :is(.ck-hero,.ck-cases,.ck-row)>*{min-width:0}
+.ck-row button{max-width:55%}
+[dir=rtl] .career :is(h1,h2,.eyebrow){letter-spacing:normal;line-height:1.5}
 .career [hidden]{display:none!important}
 .ck-hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:6%;padding:20px 0}
 .ck-hero h1{font-size:clamp(24px,3.8vw,40px);line-height:1.16;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
@@ -35,7 +39,7 @@
 @media(max-width:780px){
  .ck-cases{grid-template-columns:1fr}
  .ck-cases section{display:block}
- .ck-cases h3{display:inline;margin-left:10px}
+ .ck-cases h3{display:inline;margin-inline-start:10px}
  .ck-cases p{margin:10px 0}
  .ck-hero{grid-template-columns:1.5fr 1fr;gap:20px}
 }
@@ -46,7 +50,7 @@
  .ck-hero h1{font-size:clamp(21px,6.1vw,32px)}
  .career .ck-preview{display:flex;gap:20px;padding:12px 20px;margin-top:18px}
  .ck-preview img{width:68px}
- .ck-preview span{text-align:left}
+ .ck-preview span{text-align:start}
  .ck-row{flex-direction:column}
  .career .btn{width:100%;padding:14px 10px}
  #ckEmail{width:100%}
