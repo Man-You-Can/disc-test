@@ -872,6 +872,55 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
+<style>#afterDisc{
+  --violet:#6042a8;
+  position:relative;margin:26px 0 30px;padding:26px 28px 20px;
+  background:var(--surface);background-image:radial-gradient(ellipse at 99% 7%,rgba(142,110,221,.15),transparent 54%);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+}
+#afterDisc .bf-next-label{color:var(--violet);font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+#afterDisc h2{margin:10px 0;font-size:clamp(22px,3.8vw,27px);line-height:1.18;text-wrap:balance}
+.bf-next-intro{font-size:16px;line-height:1.5;margin:0;text-wrap:pretty}
+.bf-next-sheets{position:relative;pointer-events:none}
+.bf-next-sheets img{position:absolute;top:0;width:76%;height:auto;border-radius:4px;border:1px solid #e6e5ed;background:white;box-shadow:0 12px 24px -8px #3a2a6036,0 1px 5px #392d5a12}
+.bf-next-sheets img:first-child{right:0;transform:rotate(11deg)}
+.bf-next-sheets img:last-child{top:12px;left:0;transform:rotate(-6deg)}
+.bf-next-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:20px 0 18px}
+.bf-next-actions .btn{max-width:100%;background:var(--violet);color:#fff;white-space:normal;text-align:center;min-height:46px}
+.bf-next-actions .btn span{min-width:0;overflow-wrap:anywhere}
+.bf-next-actions svg{flex:none}
+[dir=rtl] .bf-next-actions svg{transform:scaleX(-1)}
+[dir=rtl] #afterDisc h2,[dir=rtl] .bf-next-actions .btn{line-height:1.45}
+:is(:lang(zh),:lang(ja)) #afterDisc h2{line-height:1.35}
+.bf-next-time,.bf-next-details{font-size:14px;line-height:1.5;color:var(--muted)}
+.bf-next-details{margin:0;border-top:1px solid var(--line);padding-top:14px;text-wrap:pretty}
+.bf-next-free{font-weight:600;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #afterDisc .bf-next-label{color:#c7afff}}
+:root[data-theme=dark] #afterDisc .bf-next-label{color:#c7afff}
+@media(min-width:681px){
+  #afterDisc{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr)}
+  .bf-next-sheets{grid-column:2;grid-row:1/5;place-self:center;width:80%;aspect-ratio:3/4;margin:12px 0 10px}
+  .bf-next-details{grid-column:1/-1}
+}
+@media(max-width:680px){
+  #afterDisc{padding:20px;margin:22px 0;border-radius:16px}
+  #afterDisc h2{margin:8px 0 14px;padding-inline-end:92px;min-height:66px}
+  .bf-next-sheets{position:absolute;width:72px;top:20px;inset-inline-end:24px}
+  .bf-next-sheets img:last-child{top:6px}
+  .bf-next-actions{gap:9px;margin:16px 0 14px}
+  .bf-next-intro{font-size:15px}
+}
+@media(max-width:480px){
+  .bf-next-actions{justify-content:center;gap:7px}
+  .bf-next-actions .btn{width:100%;padding-inline:10px}
+  .bf-next-time{font-size:13px}
+}
+@media(max-width:370px){
+  #afterDisc{padding:17px}
+  #afterDisc h2{min-height:0;padding:0}
+  .bf-next-sheets{display:none}
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.6"/></symbol><symbol id="flag-es" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></symbol><symbol id="flag-zh" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07" fill="#FFDE00"/><polygon points="10.00,1.00 10.22,1.69 10.95,1.69 10.36,2.12 10.59,2.81 10.00,2.38 9.41,2.81 9.64,2.12 9.05,1.69 9.78,1.69" fill="#FFDE00"/><polygon points="12.00,3.20 12.22,3.89 12.95,3.89 12.36,4.32 12.59,5.01 12.00,4.58 11.41,5.01 11.64,4.32 11.05,3.89 11.78,3.89" fill="#FFDE00"/><polygon points="12.00,6.00 12.22,6.69 12.95,6.69 12.36,7.12 12.59,7.81 12.00,7.38 11.41,7.81 11.64,7.12 11.05,6.69 11.78,6.69" fill="#FFDE00"/><polygon points="10.00,8.00 10.22,8.69 10.95,8.69 10.36,9.12 10.59,9.81 10.00,9.38 9.41,9.81 9.64,9.12 9.05,8.69 9.78,8.69" fill="#FFDE00"/></symbol><symbol id="flag-zh-hant" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><polygon points="7.50,1.40 8.08,2.84 9.30,1.88 9.08,3.42 10.62,3.20 9.66,4.42 11.10,5.00 9.66,5.58 10.62,6.80 9.08,6.58 9.30,8.12 8.08,7.16 7.50,8.60 6.92,7.16 5.70,8.12 5.92,6.58 4.38,6.80 5.34,5.58 3.90,5.00 5.34,4.42 4.38,3.20 5.92,3.42 5.70,1.88 6.92,2.84" fill="#fff"/><circle cx="7.5" cy="5" r="2.48" fill="#000095"/><circle cx="7.5" cy="5" r="2.1" fill="#fff"/></symbol><symbol id="flag-ru" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/></symbol><symbol id="flag-ar" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><path d="M7 8.5c1.5-2.2 3-2.2 4 0s2.5 2.2 4 0 3-2.2 4 0 2.5 2.2 4 0" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M7.5 13.5H21.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M21.2 12.2v2.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.5 27,10 15,17.5 3,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.7 9.3c2.9-1.5 5.9-1.3 8.6.4" fill="none" stroke="#fff" stroke-width=".9"/></symbol><symbol id="flag-fr" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></symbol><symbol id="flag-de" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></symbol><symbol id="flag-ja" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></symbol><symbol id="flag-id" viewBox="0 0 30 20"><rect width="30" height="10" fill="#FF0000"/><rect y="10" width="30" height="10" fill="#fff"/></symbol><symbol id="flag-tr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon points="14.70,10.00 16.43,9.44 16.43,7.62 17.50,9.09 19.22,8.53 18.16,10.00 19.22,11.47 17.50,10.91 16.43,12.38 16.43,10.56" fill="#fff"/></symbol><symbol id="flag-pl" viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/></symbol></svg>
@@ -882,7 +931,15 @@ body.has-consent{padding-bottom:160px}
   </header>
   <nav class="sitenav no-print"><a href="../../../ru/">Главная</a><a href="../../../ru/tests/">Все тесты</a><details class="navmenu"><summary>DISC<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ru/disc/">Что такое DISC</a><a href="../../../ru/styles/">Четыре стиля</a><a href="../../../ru/pdf/">Тест в PDF</a><a href="../../../ru/profiles/">16 профилей</a><a href="../../../ru/results/">Расшифровка результатов</a><a href="../../../ru/compatibility/">Совместимость стилей</a><a href="../../../ru/faq/">Вопросы и ответы</a><a href="../../../ru/how-reports-are-made/">Как готовятся отчёты</a></div></details><details class="navmenu"><summary>Большая пятёрка<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ru/big-five/">Пройти тест</a><a href="../../../ru/big-five/pdf/">Тест в PDF</a><a href="../../../ru/big-five/what/">Что такое «Большая пятёрка»</a><a href="../../../ru/big-five/aspects/">10 аспектов</a><a href="../../../ru/big-five/openness/">Открытость опыту</a><a href="../../../ru/big-five/conscientiousness/">Добросовестность</a><a href="../../../ru/big-five/extraversion/">Экстраверсия</a><a href="../../../ru/big-five/agreeableness/">Доброжелательность</a><a href="../../../ru/big-five/neuroticism/">Нейротизм</a><a href="../../../ru/big-five/results/">Расшифровка результатов</a><a href="../../../ru/big-five/work/">Работа и карьера</a><a href="../../../ru/big-five/relationships/">Отношения и совместимость</a><a href="../../../ru/big-five/disc/">DISC и «Большая пятёрка»</a><a href="../../../ru/big-five/faq/">Вопросы и ответы</a><a href="../../../ru/big-five/mbti/">Чем «Большая пятёрка» отличается от MBTI?</a><a href="../../../ru/big-five/personality-change/">Меняется ли характер у взрослого человека?</a></div></details><a href="../../../ru/services/" aria-current="page">Услуги</a><a href="../../../ru/contact/">Обратная связь</a></nav>
   <nav class="crumbs"><a href="../../../ru/">Главная</a><span>›</span><a href="../../services/">Услуги</a><span>›</span><a href="../">Расширенный отчёт DISC</a><span>›</span><span aria-current="page">Спасибо! Оплата прошла</span></nav>
-  <main class="content"><svg class="paymark ok" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="currentColor"/><path d="M18 33.5l9.5 9.5L46 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="eyebrow">Расширенный отчёт DISC</div><h1>Спасибо! Оплата прошла</h1><p class="lead" id="payLead">Отчёт придёт письмом на e-mail, который вы указали при покупке, сразу после оплаты: файл PDF во вложении.</p><p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p><h2>Что дальше</h2><ul><li>Письмо придёт с адреса <a href="mailto:info@disc-test.org">info@disc-test.org</a>. Его тема начинается словами «Ваш расширенный отчёт DISC».</li><li>Кассовый чек придёт отдельным письмом на ваш e-mail.</li><li>В отчёте 13 разделов. Начните с раздела 1: в нём сказано, как читать остальные.</li></ul><h2>Если письма нет</h2><p>Проверьте папки «Спам» и «Промоакции».</p><p>Если письмо не нашлось, напишите нам на <a href="mailto:info@disc-test.org">info@disc-test.org</a> или через форму «<a href="../../contact/">Обратная связь</a>» и укажите номер заказа. Мы отправим отчёт повторно.</p><p class="seealso"><a href="../../">Вернуться на сайт →</a> · <a href="../../gift/">Подарочные сертификаты на расширенный отчёт DISC →</a> · <a href="../../refund/">Условия возврата →</a></p></main>
+  <main class="content"><svg class="paymark ok" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="currentColor"/><path d="M18 33.5l9.5 9.5L46 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="eyebrow">Расширенный отчёт DISC</div><h1>Спасибо! Оплата прошла</h1><p class="lead" id="payLead">Отчёт придёт письмом на e-mail, который вы указали при покупке, сразу после оплаты: файл PDF во вложении.</p><p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p><aside id="afterDisc" class="no-print" aria-labelledby="afterDiscTitle" hidden>
+          <div class="bf-next-sheets" aria-hidden="true"><img src="../../../bigfive/ru-2-s.webp" loading="lazy" width="132" height="187" alt=""><img src="../../../bigfive/ru-1-s.webp" loading="lazy" width="132" height="187" alt=""></div>
+          <div class="bf-next-label"><bdi lang="en">DISC + Big Five</bdi></div>
+          <h2 id="afterDiscTitle"></h2><p class="bf-next-intro"></p>
+          <div class="bf-next-actions"><a class="btn" href="../../big-five/?src=disc-thanks" target="_blank" rel="noopener noreferrer"><span></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="bf-next-time"></span></div>
+          <p class="bf-next-details"><span class="bf-next-free">Тест и краткий результат бесплатны. </span>Расширенный отчёт Big Five с планом на 30 дней <span class="bf-next-cost">можно купить отдельно.</span></p>
+        </aside><h2>Что дальше</h2><ul><li>Письмо придёт с адреса <a href="mailto:info@disc-test.org">info@disc-test.org</a>. Его тема начинается словами «Ваш расширенный отчёт DISC».</li><li>Кассовый чек придёт отдельным письмом на ваш e-mail.</li><li>В отчёте 13 разделов. Начните с раздела 1: в нём сказано, как читать остальные.</li></ul><h2>Если письма нет</h2><p>Проверьте папки «Спам» и «Промоакции».</p><p>Если письмо не нашлось, напишите нам на <a href="mailto:info@disc-test.org">info@disc-test.org</a> или через форму «<a href="../../contact/">Обратная связь</a>» и укажите номер заказа. Мы отправим отчёт повторно.</p><p class="seealso"><a href="../../">Вернуться на сайт →</a> · <a href="../../gift/">Подарочные сертификаты на расширенный отчёт DISC →</a> · <a href="../../refund/">Условия возврата →</a></p></main>
   <footer class="foot">
     <div class="row2"><span>24 блока · около 10 минут · нет правильных и неправильных ответов</span><span class="footlinks"><a href="../../../ru/about/">О проекте</a> · <a href="../../../ru/services/">Услуги</a> · <a href="../../../ru/business/">Для организаций</a> · <a href="../../../ru/gift/">Подарочные сертификаты</a> · <a href="../../../ru/pair/">DISC на двоих</a> · <a href="../../../ru/group/">Тест для группы</a> · <a href="../../../ru/offer/">Оферта</a> · <a href="../../../ru/contact/">Обратная связь</a> · <a href="../../../ru/privacy/">Конфиденциальность</a></span></div>
     <nav class="materials" aria-label="Тесты"><span class="mlabel">Тесты</span><a href="../../../ru/">Тест DISC</a><a href="../../../ru/big-five/">«Большая пятёрка»</a><a href="../../../ru/tests/">Все тесты</a></nav><nav class="materials" aria-label="Материалы о DISC"><span class="mlabel">Материалы о DISC</span><a href="../../../ru/disc/">Что такое DISC</a><a href="../../../ru/styles/">Четыре стиля</a><a href="../../../ru/profiles/">16 профилей</a><a href="../../../ru/results/">Расшифровка результатов</a><a href="../../../ru/compatibility/">Совместимость стилей</a><a href="../../../ru/colors/">DISC по цветам</a><a href="../../../ru/teams/">DISC для команды</a><a href="../../../ru/disc-vs-mbti/">DISC и MBTI</a><a href="../../../ru/pdf/">Тест в PDF</a><a href="../../../ru/faq/">Вопросы и ответы</a></nav>
@@ -1597,6 +1654,7 @@ function initPayThanks(c){
       .then(function(j){ var s = j && j.ok ? String(j.status) : '';
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
         if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});
+        try{ c.onStatus(s); }catch(e){}
         if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); })
       .catch(function(){ if(++tries < 30) setTimeout(ask, 8000); });
   })();
@@ -1608,8 +1666,67 @@ function initPayFail(c){
   if(o.order){ ord.textContent = c.T.order.replace('{order}', o.order); ord.hidden = false; }
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }
+/* Только страница «Спасибо» за личный DISC. Состояние оплаты сообщает initPayThanks.
+   Данные заказа DISC не нужны. Срок для Big Five считается от самого теста, как в buyMount. */
+function afterDiscStatus(T){
+  var box = $('#afterDisc'), paid = false, watching = false, completedAt = 0, timer;
+  function part(name){ return box.querySelector('.bf-next-' + name); }
+  function showPrice(){
+    clearTimeout(timer);
+    if(box.hidden) return;
+    var n = discPriceNow(), text = T.separate;
+    if(n){
+      var remaining = n.minutes * 60000 - (completedAt ? Math.max(0, Date.now() - completedAt) : 0);
+      var promo = discOffer.on === true && n.offer > 0 && remaining > 0;
+      text = discPriceStr(promo ? T.standard : T.regular);
+      if(promo && completedAt) timer = setTimeout(showPrice, Math.min(remaining, 2147483647));
+    }
+    part('cost').textContent = text;
+  }
+  function trackView(){
+    if(watching) return;
+    watching = true;
+    box.querySelector('a').addEventListener('click', function(){ payTrack('bf-after-disc-click'); });
+    if(!window.IntersectionObserver){ payTrack('bf-after-disc-view'); return; }
+    var io = new IntersectionObserver(function(entries){
+      if(!box.hidden && entries.some(function(e){return e.isIntersecting && e.intersectionRatio >= 0.5;})){
+        io.disconnect();
+        payTrack('bf-after-disc-view');
+      }
+    }, {threshold:0.5});
+    io.observe(box);
+  }
+  function render(){
+    var purchase = lsGet('disc.bfpay');
+    if(!paid || (purchase && purchase.done)){ box.hidden = true; clearTimeout(timer); return; }
+    var progress = lsGet('disc.bf'), last = lsGet('disc.bfLast');
+    var resume = progress && progress.v === 1 && /^[0-5]{100}$/.test(progress.a) && /[1-5]/.test(progress.a) && /0/.test(progress.a);
+    var ready = !resume && last && (/^[1-5]{100}$/.test(last.a) || (last.s &&
+      'IT OP IN OR EN AS CO PO VO WI'.split(' ').every(function(k){ var v = last.s[k]; return Number.isInteger(v) && v >= 10 && v <= 50; })));
+    var link = box.querySelector('a');
+    completedAt = ready ? +last.d : 0;
+    link.hash = ready ? 'last' : '';
+    $('#afterDiscTitle').textContent = ready ? T.lastTitle : T.title;
+    part('intro').textContent = ready ? T.lastIntro : T.intro;
+    link.querySelector('span').textContent = ready ? T.open : resume ? T.resume : T.start;
+    part('time').textContent = ready ? '' : resume ? T.saved : T.time;
+    part('time').hidden = part('free').hidden = !!ready;
+    box.hidden = false;
+    discOffer(null, showPrice);
+    trackView();
+  }
+  // Тест открывается отдельно, чтобы здесь осталась кнопка скачивания DISC.
+  window.addEventListener('storage', function(e){
+    if(!e.key || e.key === 'disc.bfpay' || e.key === 'disc.bfLast' || e.key === 'disc.bf') render();
+  });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) render(); });
+  return function(status){
+    paid = status === 'paid' || status === 'sent';
+    render();
+  };
+}
 
-initPayThanks({T: {"leadEmail":"Отчёт придёт письмом на {email} сразу после оплаты: файл PDF во вложении.","order":"Номер заказа: {order}","statusWait":"Ждём подтверждения оплаты от банка.","statusPaid":"Оплата получена, отчёт готовится.","statusSent":"Отчёт отправлен. Проверьте почту."}, endpoint: "https://api.disc-test.org/pay", price: 790, currency: "RUB", lsGet: lsGet, lsSet: lsSet, $: $});
+initPayThanks({T: {"leadEmail":"Отчёт придёт письмом на {email} сразу после оплаты: файл PDF во вложении.","order":"Номер заказа: {order}","statusWait":"Ждём подтверждения оплаты от банка.","statusPaid":"Оплата получена, отчёт готовится.","statusSent":"Отчёт отправлен. Проверьте почту."}, endpoint: "https://api.disc-test.org/pay", price: 790, currency: "RUB", lsGet: lsGet, lsSet: lsSet, $: $, onStatus: afterDiscStatus({"title":"Что даёт вам энергию на работе?","intro":"DISC описывает ваш стиль общения. «Большая пятёрка» поможет понять, какие задачи вам подходят и как вы реагируете на стресс.","start":"Пройти Big Five бесплатно","time":"Около 15 минут","resume":"Продолжить тест Big Five","saved":"Ответы сохранены","lastTitle":"Ваш результат Big Five сохранён","lastIntro":"Теперь вы можете сравнить свой стиль общения по DISC с пятью чертами личности. Проходить тест заново не нужно.","open":"Открыть результат Big Five","separate":"можно купить отдельно.","regular":"стоит ⁣790⁣ ₽.","standard":"стоит ⁢490⁢ ₽ в первые ⁡24 часа⁡ после теста, затем ⁣790⁣ ₽."})});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

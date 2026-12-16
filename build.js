@@ -388,7 +388,9 @@ const visitStats = !!(cfg.visitStats && cfg.sendEndpoint);
 // отчёта остаётся заявка через форму обратной связи, страниц «Спасибо» и «Оплата не прошла» нет. Для локальной проверки адрес можно
 // задать переменной PAY_ENDPOINT, не трогая site.config.json: PAY_ENDPOINT=http://localhost:8765/mock-pay LANGS=ru node build.js
 const payEndpoint = String(process.env.PAY_ENDPOINT || cfg.payEndpoint || '').trim().replace(/\/+$/, '');
-const payJs = fs.readFileSync(path.join(SRC, 'pay.js'), 'utf8');
+const payTemplate = fs.readFileSync(path.join(SRC, 'pay.js'), 'utf8');
+// Код дополнительного предложения нужен только на «Спасибо» с соответствующей локализацией.
+const payJs = payTemplate.replace('/*__ON_PAY_STATUS__*/', '');
 // Результат из адреса страницы отчёта: ссылка из PDF краткого отчёта и из письма несёт код результата (…/extended-report/?src=pdf#r=DISC1.…).
 // Так страница знает результат и на устройстве, где тест не проходили (PDF открыт на телефоне, тест пройден на компьютере); без кода — результат,
 // сохранённый на устройстве (disc.last). Разбор тот же, что у decodeResult в src/template.html.
@@ -1803,12 +1805,35 @@ for (const L of locales) {
         // знак над заголовком: зелёная галочка на «Спасибо», красный «кирпич» на «Оплата не прошла» — исход виден сразу, до чтения текста
         const payMark = kind => `<svg class="paymark ${kind}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="currentColor"/>` +
           (kind === 'ok' ? '<path d="M18 33.5l9.5 9.5L46 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' : '<rect x="13" y="26" width="38" height="12" rx="2" fill="#fff"/>') + '</svg>';
+        // Предложение отдельного отчёта после оплаты личного DISC. Включается текстами в локали.
+        const bf = hasBfBuy(L) && th.bigFive;
+        // Используем запись цены из формы Big Five, включая валюту и метки для обновления из панели.
+        const bfOffer = bf && payOffer(L);
+        const bfCost = str => str.replace(/\{(regular|special)\}/g, (_, key) =>
+          (key === 'regular' ? pr.price : bfOffer.priceText).replace(/ /g, '\u00a0'));
+        const gap = ['zh', 'zh-hant', 'ja'].includes(L.lang) ? '' : ' ';
+        const afterDisc = bf ? `<aside id="afterDisc" class="no-print" aria-labelledby="afterDiscTitle" hidden>
+          <div class="bf-next-sheets" aria-hidden="true">${[2, 1].map(n => `<img src="${relRoot(L, 'extended-report/thanks/')}bigfive/${L.lang}-${n}-s.webp" loading="lazy" width="132" height="187" alt="">`).join('')}</div>
+          <div class="bf-next-label"><bdi lang="en">${escFull(bf.label)}</bdi></div>
+          <h2 id="afterDiscTitle"></h2><p class="bf-next-intro"></p>
+          <div class="bf-next-actions"><a class="btn" href="../../big-five/?src=disc-thanks" target="_blank" rel="noopener noreferrer"><span></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="bf-next-time"></span></div>
+          <p class="bf-next-details"><span class="bf-next-free">${escFull(bf.free)}${gap}</span>${escFull(bf.report)}${gap}<span class="bf-next-cost">${escFull(bf.separate)}</span></p>
+        </aside>` : '';
+        const thanksJs = bf ? payTemplate.replace('/*__ON_PAY_STATUS__*/', '\n        try{ c.onStatus(s); }catch(e){}') +
+          fs.readFileSync(path.join(SRC, 'after-disc.js'), 'utf8') : payJs;
+        const bfText = bf && { ...bf, regular: bfCost(bf.regular), standard: bfCost(bfOffer ? bf.standard : bf.regular) };
+        const bfStatus = bf ? `, onStatus: afterDiscStatus(${pick(bfText, ['title','intro','start','time','resume','saved','lastTitle','lastIntro','open','separate','regular','standard'])})` : '';
         writeContentPage(L, 'extended-report/thanks/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: th.title, description: th.description, crumbs: crumbs2(th.h1),
+          css: bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '',
           content: payMark('ok') + `<div class="eyebrow">${escFull(pr.h1)}</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p>` +
+            afterDisc +
             fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
             `<p class="seealso"><a href="../../">${escFull(th.back)} ${arrow(L)}</a>${hasGift(L) ? ` · <a href="../../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a>` : ''} · <a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a></p>`,
-          pageJs: payJs + `\ninitPayThanks({T: ${pick(th, ['leadEmail', 'order', 'statusWait', 'statusPaid', 'statusSent'])}, endpoint: ${jsStr(payEndpoint)}, price: ${langPair(L)[0]}, currency: ${jsStr(sv.currency)}, lsGet: lsGet, lsSet: lsSet, $: $});` });
+          pageJs: thanksJs +
+            `\ninitPayThanks({T: ${pick(th, ['leadEmail', 'order', 'statusWait', 'statusPaid', 'statusSent'])}, endpoint: ${jsStr(payEndpoint)}, price: ${langPair(L)[0]}, currency: ${jsStr(sv.currency)}, lsGet: lsGet, lsSet: lsSet, $: $${bfStatus}});` });
         writeContentPage(L, 'extended-report/failed/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: fl.title, description: fl.description, crumbs: crumbs2(fl.h1),
           content: payMark('fail') + `<div class="eyebrow">${escFull(pr.h1)}</div><h1>${escFull(fl.h1)}</h1><p class="lead">${escFull(fl.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p>` +

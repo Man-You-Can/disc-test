@@ -20,7 +20,25 @@ for (const lang of langs) {
   assert.deepEqual(B.articles.map(shape), reference, lang);
   const sm = read('sitemap-'+lang+'.xml');
   assert(index.includes(cfg.siteUrl+'/sitemap-'+lang+'.xml'));
-  const landing = read(prefix(lang)+'big-five/index.html').split('<main')[1].split('</main>')[0];
+  const testPage = read(prefix(lang)+'big-five/index.html');
+  const landing = testPage.split('<main')[1].split('</main>')[0];
+  if (cfg.bfBuy && cfg.payEndpoint && L.content.product?.pay && B.report?.block) {
+    const here = prefix(lang)+'extended-report/', thanks = read(here+'thanks/index.html');
+    const url = cfg.siteUrl+'/'+here+'thanks/';
+    assert(!sm.includes('<loc>'+url+'</loc>') && thanks.includes('name="robots" content="noindex'),url);
+    const card = thanks.match(/<aside id="afterDisc" [^>]*hidden>[\s\S]*?<\/aside>/)?.[0];
+    assert(card && thanks.indexOf(card) > thanks.indexOf('id="payStatus"'),url);
+    assert.equal(new URL(card.match(/href="([^"]+)"/)[1],url).href,cfg.siteUrl+'/'+prefix(lang)+'big-five/?src=disc-thanks');
+    assert(thanks.includes('c.onStatus(s)') && !thanks.includes('__ON_PAY_STATUS__'),url);
+    for (const p of ['index.html','failed/index.html']) assert(!read(here+p).includes('id="afterDisc"'),here+p);
+    const config = JSON.parse(thanks.match(/onStatus: afterDiscStatus\((\{[^\n]+\})\)\}\);/)[1]);
+    assert.equal(config.start,L.content.product.pay.thanks.bigFive.start,url);
+    const display = s => text(s.replace(/[\u2061-\u2063]/g,''));
+    const [,special,regular] = testPage.match(/"priceText":"([^"]+)","regularText":"([^"]+)"/);
+    assert(display(config.standard).includes(display(special)),url);
+    assert(display(config.standard).includes(display(regular)),url);
+    assert(display(config.regular).includes(display(regular)),url);
+  }
   for (const slug of ['', 'pdf', ...B.articles.map(a => a.slug)]) {
     const sub = 'big-five/' + (slug ? slug+'/' : '');
     const file = prefix(lang)+sub, url = cfg.siteUrl+'/'+file;

@@ -327,7 +327,7 @@ function initPayThanks(c){
       .then(function(res){ return res.json(); })
       .then(function(j){ var s = j && j.ok ? String(j.status) : '';
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
-        if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});
+        if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});/*__ON_PAY_STATUS__*/
         if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); })
       .catch(function(){ if(++tries < 30) setTimeout(ask, 8000); });
   })();
