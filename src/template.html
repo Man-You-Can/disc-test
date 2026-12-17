@@ -1079,7 +1079,7 @@ function bfHomeCard(){
   var r = lsGet('disc.bfLast'), rec = lsGet('disc.bfpay'); if(!r || !r.d || (rec && rec.done)) return;
   var H = X.home, base = ROOT_REL+LANG_PATH[L.lang], href = base+'big-five/#last', tr = r.tr && typeof r.tr === 'object' ? r.tr : null, top = null;
   if(tr) Object.keys(BF_COLORS).forEach(function(k){ if(typeof tr[k] === 'number' && (!top || Math.abs(tr[k]-50) > Math.abs(tr[top]-50))) top = k; });
-  var hook = top ? H.hook.replace('{trait}', String(X.traits[top]||top).toLowerCase()).replace('{pos}', (tr[top] <= 35 ? H.below : H.above).replace('{n}', tr[top] <= 35 ? 100-tr[top] : tr[top])) : H.hookNone;
+  var hook = top ? H.hook.replace('{trait}', (L.lang==='de'?X.traits[top]:String(X.traits[top]||top).toLocaleLowerCase(L.dateLocale))).replace('{pos}', (tr[top] <= 35 ? H.below : H.above).replace('{n}', tr[top] <= 35 ? 100-tr[top] : tr[top])) : H.hookNone;
   var pay = !!(r.code && /^BF1\.\d{20}\.\d{12}$/.test(r.code) && PAY_ENDPOINT && typeof payForms === 'function');
   var html = '<section class="share xoffer lastcard bflast" id="bfLastOffer" style="--k:'+(top ? BF_COLORS[top] : 'var(--ink)')+'"><div class="lchead">'+esc(H.label.replace('{date}', fmtDate(new Date(r.d).toISOString())))+
       '<span class="lastname"><b>'+esc(H.name)+'</b><a class="link" href="'+esc(href)+'" id="bfShowLast">'+esc(H.open)+'</a></span></div>'+
@@ -1096,6 +1096,7 @@ function bfHomeCard(){
     body: function(name, email, x){ return {lang: L.lang, code: r.code, name: name, email: email, from: x.source}; }});
   var f = g.add({id: 'bfPayHome', code: r.code, t: new Date(Math.min(+r.d, Date.now())).toISOString(), source: 'home', email: who.email || '', price: X.price, withName: function(n){ return n; }});
   if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
+  editionForms(g,X.editions,esc);
   var w = document.createElement('div'); w.className = 'xinline'; w.appendChild(f.form); $('#bfLastOffer').appendChild(w);
 }
 

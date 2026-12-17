@@ -5,7 +5,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const cfg = require('../site.config.json');
-const checkPrice = require('./check-result-price');
 const root = path.resolve(__dirname, '../docs');
 const keys = ['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'];
 const topics = ['interview','load','space'];
@@ -39,19 +38,20 @@ async function check(browser,lang){
   };
   page.setDefaultTimeout(5000);
   await page.addInitScript(()=>localStorage.setItem('disc.consent',JSON.stringify('essential')));
-  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('pageerror',e=>{errors.push(String(e));console.error(e.message)});
   await page.route('**/*',async r=>{
     const req=r.request(), u=new URL(req.url());
     if(u.origin===cfg.siteUrl){
       const file=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
       if(file.startsWith(root+path.sep) && fs.existsSync(file)) return r.fulfill({path:file});
     }
-    if(req.url()===cfg.payEndpoint+'/offer') return r.fulfill({json:offer});
-    if(req.url()===cfg.payEndpoint+'/bigfive/order'){
+    const api=req.url().replace(/^https:\/\/api[12]\.disc-test\.org\//,'https://api.disc-test.org/');
+    if(api===cfg.payEndpoint+'/offer') return r.fulfill({json:offer});
+    if(api===cfg.payEndpoint+'/bigfive/order'){
       orders.push(req.postDataJSON());
       return r.fulfill({json:expired?{ok:false,error:'offer expired'}:{ok:true,url:'https://checkout.invalid/',order:'TEST',key:'test'}});
     }
-    if(req.url()===cfg.payEndpoint+'/bf-pack/redeem'){
+    if(api===cfg.payEndpoint+'/bf-pack/redeem'){
       codes.push(req.postDataJSON());
       return r.fulfill({json:{ok:true,ref:'TEST'}});
     }
@@ -101,7 +101,11 @@ async function check(browser,lang){
     await page.evaluate(()=>document.fonts.ready.then(()=>true));
     if(idx===0){
       await el('.report-discount').waitFor();
-      await checkPrice(page,L,pair,'#bfCheckout');
+      for(const [card,checkout] of [['.basic bdi','.xnew'],['.report-regular','.xold']]){
+        const price=await el('#bfCheckout .xbig '+checkout).evaluate(n=>n.lastChild.textContent);
+        assert.equal(clean(await el(card).textContent()),clean(price));
+      }
+      assert(!/\{\w+\}/.test(await el('.report-discount').textContent()));
       assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.explore);
       await shot('phone');
     }
@@ -124,18 +128,36 @@ async function check(browser,lang){
       const match=Q[k][answers[j]];
       assert.equal(await el('#bfReply p').textContent(),match.advice,lang+' '+k+' '+answers[j]);
       assert.equal(await el('#bfReply blockquote').textContent(),match.example);
-      assert.equal(await el('#bfBenefit').textContent(),Q[k].offer);
+      assert((await el('#bfBenefit').textContent()).endsWith(Q[k].offer));
       await checkWidth();
       if(idx===0 && j===0)await shot('answer');
       if(width<=680)await el('#bfAll').click();
     }
     if(width>680)await el('.bf-topic').last().click();
-    assert.equal(await el('#bfBenefit').textContent(),Q.summary);
-    await el('.bf-samples summary').click();
-    assert.equal(await el('.bf-samples img:visible').count(),5);
-    await checkWidth();
-    if(lang==='ru'&&idx===3)await shot('sample');
-    await el('.bf-samples summary').click();
+    assert((await el('#bfBenefit').textContent()).endsWith(Q.summary));
+    if(process.env.SHOTS && [0,4].includes(idx)) await el('#bfPayBox').screenshot({path:path.join(process.env.SHOTS,lang+'-plans-'+idx+'.png')});
+    if(idx===0 || idx===4){
+      for(const key of ['standard','premium']){
+        await el('[data-sample='+key+']').click();
+        const thumbs=el('#sample .thumbnails button');
+        assert.equal(await thumbs.count(),key==='premium'?4:3);
+        for(const button of await thumbs.all()){
+          await button.click();
+          await el('#sample .viewer img').evaluate(img=>img.decode());
+        }
+        await el('#sample .zoomBtn').click();
+        await el('#sample .viewer.zoom').waitFor();
+        await el('#sample .exit').click();
+      }
+    }
+    await el('.seeAll').click();
+    assert.equal(await el('#compare li').count(),14);
+    await el('#compare [data-pick=premium]').click();
+    const premium=clean(await el('.more bdi').textContent());
+    assert(clean(await el('#bfPurchase').textContent()).includes(premium));
+    assert.equal(clean(await el('#bfCheckout .xbig .xnew').textContent()),premium);
+    await el('.basic strong').click();
+    assert(clean(await el('#bfPurchase').textContent()).includes(amount));
     await el('#bfPurchase').click();
     if(idx===1)await shot('narrow');
     await checkWidth();
@@ -163,14 +185,14 @@ async function check(browser,lang){
     await page.goto(base+'?src=sale#last');
     await el('.report-discount').waitFor();
     assert(clean(await el('#bfPurchase').textContent()).includes('370₽'));
-    assert.equal(await el('.report-discount strong').textContent(),await el('#bfCheckout .xdeal-t small').textContent());
+    assert.equal(await el('.report-discount').textContent(),await el('#bfCheckout .xdeal-t small').textContent());
     delete offer.sale;
     await setLast(paper(fixtures[0][0],Date.now()));
     offer.prices={...prices,RUB:{regular:935,offer:555}};
     offer.minutes=120;
     await page.goto(base+'?case=price#last');
     await el('.report-discount').waitFor();
-    assert.equal(await el('.report-discount strong').innerText(),'Скидка 380 ₽ в течение 2 часов после теста');
+    assert.equal(await el('.report-discount').innerText(),'Скидка 380 ₽ в течение 2 часов после теста');
     assert(clean(await el('#bfPurchase').textContent()).includes('555₽'));
     offer.prices=prices;
     offer.minutes=cfg.offerMinutes;
@@ -211,6 +233,27 @@ async function check(browser,lang){
   assert.equal(orders[0].from,'retry');
   assert.equal(orders[0].lang,lang);
   assert.equal(orders[0].code,code);
+  assert.equal(orders[0].edition,'standard');
+  await page.goto(base+'?edition=premium#last');
+  await el('#bfPurchase').click();
+  await el('#bfPayEmailn').fill('Test Example');
+  await el('#bfPayEmail').fill('preview@example.com');
+  await submit.click();
+  await page.waitForURL('https://checkout.invalid/');
+  assert.equal(orders.at(-1).edition,'premium');
+  assert.equal(orders.at(-1).price,require('../src/report-editions.json')[lang].price);
+  assert.equal(orders.at(-1).code,code);
+  const premiumPrice=orders.at(-1).price;
+  await page.goto(new URL('../',base).href);
+  await el('#bfLastOffer input[value=standard]').waitFor();
+  await el('#bfLastOffer input[value=premium]').check();
+  await el('#bfPayHomen').fill('Test Example');
+  await el('#bfPayHome').fill('preview@example.com');
+  await el('#bfLastOffer button[type=submit]').click();
+  await page.waitForURL('https://checkout.invalid/');
+  assert.equal(orders.at(-1).from,'home');
+  assert.equal(orders.at(-1).edition,'premium');
+  assert.equal(orders.at(-1).price,premiumPrice);
   assert.deepEqual(errors,[]);
   console.log(lang,'OK',pair.offer,pair.regular);
   await page.close();

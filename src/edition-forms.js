@@ -37,7 +37,7 @@ function editionForms(group, e, esc){
       tmp.innerHTML=html;
       var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');
       if(line.textContent!==amount) line.textContent=amount;
-      if(window.discXbar && f.form.isConnected){
+      if(!e.sampleName && window.discXbar && f.form.isConnected){
         window.discXbar.text(f.edition==='premium' ? e.premiumName+' · '+e.priceText : e.standardName+' · '+amount);
       }
       if(f.edition==='standard') return html;

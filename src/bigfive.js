@@ -237,7 +237,7 @@ function initBigFive(o){
       buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b===button)); });
       panel.classList.toggle('bf-picked',!!k);
       reply.parentNode.hidden=!k;
-      if(o.buy) $('bfBenefit').textContent=k ? Q[k].offer : Q.summary;
+      if(o.buy) $('bfBenefit').textContent=o.buy.choice.editions.premium+' · '+(k ? Q[k].offer : Q.summary);
       if(!k) return;
       reply.querySelector('h3').textContent=Q[k].question;
       reply.querySelector('p').textContent=advice[k].advice;
@@ -295,15 +295,10 @@ function initBigFive(o){
 
   /* ---- расширенный отчёт: можно купить и без выбора вопроса ---- */
   function buyHTML(){
-    var B = o.buy.block, C = o.buy.captions;
-    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><div><h3>'+esc(C.inside)+'</h3><p id="bfBenefit">'+esc(Q.summary)+'</p></div>'+
-      '<div class="bf-cta-price report-price">'+reportPriceHTML(C,esc,
-        '<button type="button" class="btn" id="bfPurchase" aria-expanded="false" aria-controls="bfCheckout"><span></span> <b aria-hidden="true">'+ARR+'</b></button>')+'</div></div>'+
-      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(C.close)+'</button></div></div>'+
-      '<details class="bf-samples"><summary>'+esc(B.samplesTitle)+'</summary><h3>' + esc(B.title) + '</h3><p>' + esc(B.lead) + '</p>' +
-      '<div class="xgrid"><div><p class="xonly">' + esc(B.listTitle) + '</p><ul class="pairpts">' + B.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="xside"><div class="xthumbs">' + o.buy.sheets.map(function(x, i){ return '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener"><img src="' + esc(x[1]) + '" width="96" height="136" alt="' + esc(B.sampleAlt[i] || '') + '" loading="lazy" decoding="async"></a>'; }).join('') +
-      '</div><p>' + esc(B.sampleNote) + '</p></div></div></details></div>';
+    var choice=o.buy.choice;
+    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><h3>'+esc(choice.editions.choose)+'</h3>'+
+      '<p id="bfBenefit">'+esc(choice.editions.premium+' · '+Q.summary)+'</p>'+editionOffer(choice,{pay:{}},false)+'</div>'+
+      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(choice.close)+'</button></div></div></div>';
   }
   function buyMount(r){
     var box = $('bfPayBox'); if(!box || typeof payForms !== 'function') return;
@@ -317,9 +312,13 @@ function initBigFive(o){
     var f = g.add({id: 'bfPayEmail', code: code, t: new Date(Math.min(+r.d || Date.now(), Date.now())).toISOString(), source: m ? m[1] : 'result', email: who.email,
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
-    var checkout=$('bfCheckout'), buy=$('bfPurchase'), close=$('bfClose');
+    var checkout=$('bfCheckout'), buy=box.querySelector('.get'), close=$('bfClose');
+    buy.id='bfPurchase';
+    buy.setAttribute('aria-controls','bfCheckout');
+    var initial=new URLSearchParams(location.search).get('edition');
+    if(initial==='premium') box.querySelector('input[value=premium]').checked=true;
     checkout.appendChild(f.form);
-    bindReportPrice(box.querySelector('.bf-cta-price'),o.buy.captions,o.buy.T,g,f);
+    bindEditions(box.querySelector('.sit-offer'),o.buy.choice,g);
     if(window.IntersectionObserver){
       var visible=new IntersectionObserver(function(entries){
         if(entries[0].intersectionRatio < .9)return;
@@ -339,7 +338,7 @@ function initBigFive(o){
     buy.onclick=function(){
       toggle(true);
       var selected=app.querySelector('.bf-topic[aria-pressed="true"]');
-      payTrack('bf-situation-buy',{topic:selected ? selected.dataset.topic : 'direct'});
+      payTrack('bf-situation-buy',{topic:selected ? selected.dataset.topic : 'direct',edition:f.edition});
     };
     close.onclick=function(){toggle(false);};
     if(T.redeem) mountBfPack({t:T.redeem,box:box,code:code,endpoint:o.buy.endpoint,lang:o.buy.L.lang,esc:esc});
@@ -351,6 +350,12 @@ function initBigFive(o){
     el.innerHTML = '<h2>' + esc(X.title) + '</h2><p>' + esc(kind === 'ok' ? (mine && mine.email ? fmt(X.text, {email: mine.email}) : X.textNoEmail) : X.text) + '</p>' +
       (order ? '<p class="muted small">' + esc(fmt(X.order, {order: order})) + '</p>' : '') + '<p class="small sendstatus" hidden></p>' +
       (kind !== 'ok' && lsGet('disc.bfLast') ? '<p><button type="button" class="btn" id="bfPayAgain">' + esc(X.button) + '</button></p>' : '');
+    var edition=(mine && mine.edition) || new URLSearchParams(location.search).get('edition');
+    if(edition==='standard'||edition==='premium'){
+      var label=document.createElement('p');
+      label.textContent=o.buy.choice.editions[edition+'Name'];
+      el.insertBefore(label,el.children[1]);
+    }
     app.parentNode.insertBefore(el, app);
     var again = $('bfPayAgain'); if(again) again.onclick = function(){ el.parentNode.removeChild(el); result(lsGet('disc.bfLast')); var b = $('bfBuy'); if(b) try{ b.scrollIntoView({block: 'start'}); }catch(e){} };
     if(!mine) return;

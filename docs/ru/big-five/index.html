@@ -1103,6 +1103,17 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
   #bfCheckout .xclock{text-align:center}
 }
 
+/* Big Five shares the report cards and the full-screen sample viewer with DISC. */
+#bfPayBox .bf-offer{display:block}
+#bfPayBox .bf-offer>.sit-offer{margin:24px auto 0}
+#bfPayBox .dr{--green:#247c50;--blue:#2456a6}
+#bfPayBox .dr .primary{min-height:48px}
+#bfPayBox .dr .select.more{margin:0;border-bottom:0;font-weight:400}
+#bfPayBox .dr .heading{margin-block:0}
+#bfPayBox .dr .heading{display:flex}
+#bfPayBox .dr #compare li b{font-size:12px;text-align:center}
+#bfCheckout .edition-name{font-size:18px;margin:0 0 14px}
+
 .report-price{text-align:center;min-width:0}
 .report-price .report-discount{margin:0 0 10px;line-height:1.38;text-wrap:balance}
 .report-price .report-regular{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--muted)}
@@ -1113,6 +1124,605 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 .report-price .report-payment{margin-top:8px;font-weight:500;color:var(--ink)}
 .report-price .report-delivery{margin-top:2px;color:var(--muted)}
 .report-price [hidden]{display:none!important}
+
+/* Общие стили экрана результата. Остальные экраны и печатная версия используют свои размеры. */
+@media screen{
+  .wrap:has(.sit-profile){max-width:924px;padding-inline:24px}
+  .wrap:has(.sit-profile) .topbar{padding-block:13px}
+  .sit-profile{margin:0 0 14px}
+  .sit-profile .rhead{grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:16px;margin:0}
+  .sit-profile .badge{font-size:43px;padding:9px 14px;min-width:54px;justify-content:center}
+  .sit-profile .badge .s{font-size:27px}
+  .sit-profile h1{font-size:35px;line-height:1.18;letter-spacing:-.018em;margin:0}
+  .sit-profile .eyebrow{margin-bottom:4px}
+  .sit-profile .lead{max-width:none;margin:8px 0 0;font-size:16px;line-height:1.48;text-wrap:pretty}
+  .sit-profile .notice{margin:10px 0 0}
+  #resultProfile~#extOffer{margin-top:17px}
+  #restart{min-height:44px}
+}
+@media screen and (max-width:700px){
+  .wrap:has(.sit-profile){padding-inline:16px;max-width:520px}
+  .wrap:has(.sit-profile) .topbar{padding-block:10px}
+  .sit-profile .rhead{gap:11px}
+  .sit-profile .badge{font-size:36px;padding:7px 10px;min-width:42px;border-radius:11px}
+  .sit-profile .badge .s{font-size:22px}
+  .sit-profile h1{font-size:clamp(20px,6.65vw,30px)}
+  .sit-profile .lead{font-size:15px;line-height:1.4}
+  .sit-profile{margin-bottom:12px}
+  #resultProfile~#extOffer{margin-top:14px}
+  #extOffer~.share{padding:16px 14px}
+}
+@media screen and (max-width:370px){.wrap:has(.sit-profile){padding-inline:12px}}
+.dr{
+  --green:var(--most);--blue:var(--c);--gold:#915e06;--body-copy:color-mix(in srgb,var(--ink) 70%,var(--muted));
+  line-height:1.48;overflow-wrap:anywhere
+}
+:root[data-theme=dark] .dr{--green:#73c9a2;--blue:#96bbfa;--gold:#f1bf68}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .dr{--green:#73c9a2;--blue:#96bbfa;--gold:#f1bf68}
+}
+.dr h3{letter-spacing:normal;color:inherit;text-transform:none}
+.dr :is(button,input){min-width:0}
+.dr button{overflow-wrap:anywhere}
+.dr .substyle{grid-column:1/-1;font-size:14px;margin-top:12px}
+[dir=rtl] .dr .dr-right{transform:scaleX(-1)}
+.dr button{appearance:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:none;font:inherit;color:inherit;border:0;padding:0;gap:7px;touch-action:manipulation}
+.dr button:hover{color:var(--ink)}
+.dr button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.dr h2,.dr h3,.dr p,.dr ul{margin:0;padding:0}
+.dr ul{list-style:none}
+.dr h2{font:500 22px/1.27 var(--font-head);letter-spacing:-.03em}
+.dr strong,.dr h3{font-weight:600}
+.dr h3{font-size:16px}
+.dr .icon{width:18px;height:18px;flex:none}
+.dr .head,.dr .switches,.dr .qualities,.dr .qualities>div,.dr .dhead,.dr .pager,.dr .buttons{display:flex;align-items:center}
+.dr .label{font:600 12px/1.3 var(--font-body);letter-spacing:.115em;text-transform:uppercase;color:var(--muted)}
+.dr .card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.dr .profile{display:grid;grid-template-columns:1.28fr 1fr;column-gap:40px;padding:20px 24px}
+.dr .chart,.dr .scales{min-width:0}
+.dr .head{justify-content:space-between;min-height:20px}
+.dr .hint{font:400 13px var(--font-body);gap:5px;color:var(--muted)}
+.dr .hint .icon{width:16px;height:16px}
+.dr .plot{margin:19px 3px 33px 26px;position:relative;height:122px}
+.dr .gridline{position:absolute;height:1px;left:0;right:0;background:var(--line)}
+.dr .gridline span{white-space:nowrap;position:absolute;right:calc(100% + 9px);top:0;transform:translateY(-50%);font:11px var(--font-mono);color:var(--muted)}
+.dr .v12{background:repeating-linear-gradient(90deg,var(--line-strong) 0 4px,transparent 4px 7px)}
+.dr .letter{white-space:nowrap;position:absolute;top:calc(100% + 7px);transform:translateX(-50%);font:500 14px/1.1 var(--font-head);text-align:center}
+.dr .letter span{display:none}
+.dr .series,.dr .series svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dr .series svg{fill:none;stroke:var(--muted);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.dr .series.l1 svg{stroke-dasharray:5 5}
+.dr .series.l2 svg{stroke-dasharray:1.2 4.2}
+.dr .series.l0 svg{stroke:var(--ink);stroke-width:2.5}
+.dr .series i{position:absolute;width:8px;height:8px;border:1.5px solid var(--muted);transform:translate(-50%,-50%);border-radius:50%;background:var(--surface)}
+.dr .series.l0 i{width:12px;height:12px;border:2px solid var(--surface);background:var(--col)}
+.dr .switches{justify-content:space-between;gap:3px}
+.dr .switch{font-size:12px;gap:6px;min-height:24px}
+.dr .switch b{display:none}
+.dr .switch i{width:18px;border-top:2px solid var(--ink)}
+.dr .switch.l1 i{border-top:2px dashed var(--muted)}
+.dr .switch.l2 i{border-top:2px dotted var(--muted)}
+.dr .switch[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.dr .scales{display:grid;gap:9px;align-content:space-between;padding:2px 0 6px}
+.dr .score{display:grid;grid-template-columns:20px 1fr auto;align-items:baseline;gap:6px 8px;font-size:15px}
+.dr .score>span{font:500 16px var(--font-head);color:var(--col)}
+.dr .score strong{font:500 16px var(--font-mono)}
+.dr .score i{grid-column:1/-1;height:5px;background:linear-gradient(90deg,var(--col) var(--v),var(--soft) var(--v));border-radius:8px}
+.dr .qualities{grid-column:1/-1;border-top:1px solid var(--line);margin-top:15px;padding-top:16px;gap:18px;flex-wrap:wrap}
+.dr .qualities>div{flex-wrap:wrap;gap:7px}
+.dr .qualities span{font-size:13px;background:var(--soft);border-radius:20px;padding:4px 11px}
+@media(min-width:701px){
+.dr .profile{padding-block:18px}
+}
+@media(min-width:900px) and (max-height:800px){
+.dr .profile{padding-block:14px}
+.dr .qualities{margin-top:12px;padding-top:12px}
+}
+@media(max-width:890px){
+.dr .qualities{gap:10px}
+.dr .qualities span{padding-inline:8px;font-size:12px}
+.dr .profile{column-gap:24px;padding:18px}
+.dr .switch{font-size:11px}
+.dr .switch i{width:14px}
+}
+@media(max-width:795px){
+.dr .qualities .label{width:100%}
+.dr .switch span{display:none}
+.dr .switch b{display:inline;font-weight:400}
+}
+@media(max-width:700px){
+.dr .card{border-radius:14px}
+.dr .profile{display:block;padding:12px 15px 13px}
+.dr .profile .scales{display:none}
+.dr .label{font-size:11px;letter-spacing:.095em}
+.dr .hint{font-size:12px}
+.dr .hint .icon{width:15px;height:15px}
+.dr .plot{height:101px;margin:13px 0 45px 20px}
+.dr .gridline span{font-size:10px;right:calc(100% + 6px)}
+.dr .letter{font-size:13px;line-height:1.2;top:calc(100% + 5px)}
+.dr .letter span{display:block;color:var(--ink);font:500 13px/1.3 var(--font-mono);margin-top:2px}
+.dr .switch{font-size:12px;gap:5px;min-height:26px}
+.dr .switch i{width:16px}
+.dr .qualities{margin-top:7px;padding-top:10px;gap:7px}
+.dr .qualities>div{gap:6px}
+.dr .qualities span{padding:4px 9px;font-size:12px;line-height:1.4}
+}
+@media(max-width:390px){
+.dr .qualities span{font-size:11.5px;padding-inline:8px}
+}
+@media(max-width:370px){
+.dr .profile{padding-inline:12px}
+.dr .switch{font-size:10.7px;gap:4px}
+.dr .switch i{width:12px}
+.dr .label{font-size:10px}
+.dr .qualities span{font-size:11px;padding-inline:7px}
+.dr .qualities>div{gap:4px}
+}
+@media(max-width:340px){
+.dr .qualities span{font-size:10.5px}
+.dr .switch{font-size:10px}
+.dr .score{font-size:13px}
+}
+.dr .switch i{flex:none}
+.dr .head{gap:8px}
+.dr .switch,.dr .hint{line-height:1.25}
+@media(min-width:900px){
+.dr .profile{padding-block:15px}
+.dr .plot{height:102px;margin-top:16px;margin-bottom:32px}
+.dr .qualities{margin-top:12px;padding-top:12px}
+}
+
+/* Рекомендации */
+.dr .nextsteps{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.dr .related h2{font-size:19px;letter-spacing:-.02em;text-wrap:pretty}
+.dr .recgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0 18px}
+.dr .rec{color:inherit;text-decoration:none}
+.dr .rec{--tone:var(--green);display:grid;grid-template-columns:35px 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:10px;padding:17px 17px 15px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.dr .rec.big-five{--tone:var(--blue)}
+.dr .rec.business{--tone:var(--gold)}
+.dr .recicon{width:35px;height:35px;background:color-mix(in srgb,var(--tone) 11%,var(--surface));color:var(--tone);display:grid;place-items:center;border-radius:10px}
+.dr .recicon .icon{width:23px;height:23px}
+.dr .rec h3{font-size:17px;line-height:1.18;letter-spacing:-.016em}
+.dr .rec p{grid-column:1/-1;color:var(--body-copy);font-size:14px;line-height:1.46;align-self:start;text-wrap:pretty}
+.dr .reclink{grid-column:1/-1;align-self:end;color:var(--tone);font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:3px}
+.dr .reclink .icon{width:17px;height:17px}
+.dr .rec:hover,.dr .rec:focus-visible{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 4%,var(--surface))}
+.dr .rec:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media(min-width:701px) and (max-width:835px){
+.dr .recgrid{gap:10px}
+.dr .rec{padding:14px 12px;gap:8px}
+.dr .rec h3{font-size:15px}
+.dr .rec p{font-size:13px}
+.dr .rec .reclink{font-size:13px}
+.dr .rec{grid-template-columns:30px 1fr}
+.dr .recicon{width:30px;height:30px}
+}
+@media(max-width:700px){
+.dr .nextsteps{margin-top:14px;padding-top:18px}
+.dr .related h2{font-size:17px;letter-spacing:-.025em;text-wrap:balance}
+.dr .recgrid{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:12px 0 14px;overflow:hidden}
+.dr .rec{grid-template-columns:34px minmax(0,1fr) 16px;grid-template-rows:auto auto;gap:4px 11px;background:none;border:0;border-radius:0;padding:14px 13px;margin:0}
+.dr .rec:focus-visible{outline-offset:-2px}
+.dr .rec:first-child{border-radius:13px 13px 0 0}
+.dr .rec:last-child{border-radius:0 0 13px 13px}
+.dr .rec:hover,.dr .rec:focus-visible,.dr .rec:active{background:color-mix(in srgb,var(--tone) 7%,var(--surface))}
+.dr .rec+.rec{border-top:1px solid var(--line)}
+.dr .rec h3{font-size:15.5px;line-height:1.25}
+.dr .recicon{width:34px;height:34px;grid-column:1;grid-row:1/3;align-self:start;margin-top:1px}
+.dr .recicon .icon{width:21px;height:21px}
+.dr .rec p{grid-column:2;grid-row:2;font-size:13.4px;line-height:1.39}
+.dr .reclink{grid-column:3;grid-row:1/3;align-self:center;justify-content:center;margin-top:0}
+.dr .reclink span{display:none}
+}
+
+@media screen and (max-width:600px){
+  .wrap:has(.sit-profile) .topbar .tools{display:flex;gap:8px}
+  .wrap:has(.sit-profile) .topbar .step{order:0;flex:auto;font-size:12px}
+  .wrap:has(.sit-profile) .langname{display:none}
+  .wrap:has(.sit-profile) .langbtn{gap:5px;padding:6px 8px}
+  .wrap:has(.sit-profile) .brand{font-size:14px}
+}
+#resultProfile~.share>.small{color:var(--ink);font-size:14px}
+#resultProfile~.share>.actions .btn{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;min-height:44px}
+#resultProfile~.share>.actions .icon{width:17px;height:17px;flex:none}
+@media(max-width:700px){
+  #resultProfile~.share>.actions{display:grid;grid-template-columns:1fr}
+  #resultProfile~.share>.actions .btn{white-space:normal}
+}
+
+/* Выбор отчёта, сравнение и просмотр фрагментов */
+.dr .sheets{width:125px;height:100px;position:relative;display:block}
+.dr .sheets img{width:62px;border-radius:3px;background:white;box-shadow:0 2px 12px #0005;position:absolute;top:9px;right:9px;transform:rotate(12deg);transition:transform .2s}
+.dr .sheets img:nth-child(2){top:3px;right:28px;transform:rotate(2deg)}
+.dr .sheets img:last-child{top:7px;left:11px;transform:rotate(-9deg)}
+.dr .primary{display:flex;width:100%;background:#efba59;color:#1b1812;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;gap:10px;border-radius:10px;min-height:48px;padding:12px 8px;margin-top:8px}
+.dr .primary:hover{color:#141414;background:#f8cb74}
+.dr .primary .icon{width:20px;height:20px}
+.dr dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(94vw,560px);max-width:96vw;padding:22px;max-height:92dvh;font-size:15px}
+.dr dialog::backdrop{background:#06090dcc}
+.dr .dhead{justify-content:space-between;gap:6px;margin-bottom:12px}
+.dr .dhead h2{font-size:19px}
+.dr .dhead button,.dr .pager button{width:32px;height:32px;border-radius:50%;background:var(--soft);flex:none}
+.dr dialog p,.dr dialog .scales{margin-top:12px}
+.dr .pager,.dr .buttons{margin-top:14px;justify-content:center;gap:14px}
+.dr .pager button:first-child .icon{transform:rotate(180deg)}
+.dr #compare{width:min(96vw,650px)}
+.dr #compare li,.dr .columns{display:grid;grid-template-columns:1.3fr 1fr 1fr;font-size:14px;gap:6px;align-items:center;text-align:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dr #compare li>:first-child,.dr .columns>span{text-align:start}
+.dr .columns{color:var(--muted)}
+.dr #compare .dr-check{justify-self:center;color:var(--s)}
+.dr .dash{color:var(--muted)}
+.dr .buttons button{flex:1;flex-direction:column;border:1px solid var(--line-strong);border-radius:10px;padding:10px 5px;gap:3px}
+.dr .buttons button[aria-pressed=true]{border-color:var(--i);color:var(--i)}
+@media(max-width:700px){
+.dr dialog{padding:14px}
+.dr .dhead h2{font-size:16px}
+.dr #compare li,.dr .columns{font-size:12px;gap:2px}
+.dr .columns strong{font-size:11px}
+.dr .buttons{gap:6px}
+.dr .buttons button{font-size:13px}
+}
+.dr .short{display:none}
+.dr .under,.dr .footnote,.dr .sub,.dr .heading,.dr .rates,.dr .features>span,.dr .look,.dr .thumbnails{display:flex;align-items:center}
+.dr .sub{justify-content:space-between;gap:12px}
+.dr .compare{color:var(--body-copy);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.dr .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dr .plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;}
+.dr .plan:has(input:checked){background:color-mix(in srgb,var(--s) 10%,var(--surface));border-color:#3aae78;box-shadow:inset 0 0 0 .6px #3aae78}
+.dr .select{display:block;cursor:pointer;flex:1;padding:17px 19px 0;min-width:0}
+.dr .heading{position:relative;gap:8px;font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.dr .count,.dr .detail{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.dr .count{margin:3px 0 9px}
+.dr .rates{gap:10px;align-items:baseline}
+.dr .rates b{font:500 26px/1.2 var(--font-head);letter-spacing:-.04em}
+.dr .rates s{color:var(--muted);font-size:15px}
+.dr .detail{margin-top:4px}
+.dr .standard .detail{color:var(--body-copy)}
+.dr .standard .report-discount{color:var(--green)}
+.dr .features{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.32}
+.dr .features>span{gap:8px;align-items:flex-start;text-wrap:pretty}
+.dr .features .icon,.dr .features i{margin-top:1px;width:16px;height:16px;flex:none;color:var(--green);stroke-width:2.6}
+.dr .features i{font:400 20px/14px var(--font-body);text-align:center;color:var(--muted)}
+.dr .samples{align-self:stretch;margin:8px 18px 9px;font-size:13px;color:var(--body-copy);justify-content:start}
+.dr .sheets{display:block;position:absolute;right:9px;top:11px;width:112px;height:90px;transform:scale(.82);transform-origin:top right}
+.dr .sheets img{width:55px;top:5px}
+.dr .sheets img:last-child{left:10px;top:4px}
+.dr .sheets img:nth-child(2){right:28px;top:1px}
+.dr .samples:hover .sheets img:last-child{transform:translate(-3px,-2px) rotate(-13deg)}
+.dr .look{gap:6px;min-height:32px}
+.dr .look i,.dr .footnote i{font-style:normal;color:var(--muted)}
+.dr .look .icon{width:16px;height:16px}
+.dr .look>span:first-of-type{text-decoration:underline;text-underline-offset:3px}
+.dr .sit-buy .primary{margin-top:15px;min-height:49px}
+.dr .footnote{justify-content:center;gap:8px;color:var(--muted);font-size:13px;margin:9px auto 0}
+.dr .under{justify-content:space-between;margin-top:8px;gap:10px}
+.dr dialog h2{color:var(--ink)}
+.dr #sample{width:min(95vw,650px);padding:19px 22px 13px;font-size:14px;max-height:96dvh}
+.dr #sample .dhead{margin-bottom:5px}
+.dr .sub{color:var(--muted);font-size:13px;line-height:1.3;flex-wrap:wrap;gap:5px}
+.dr .previewExtent{font-weight:600;color:var(--gold)}
+.dr .pager{justify-content:center;gap:20px;margin:12px auto}
+.dr .pager>button{width:40px;height:40px;border:1px solid var(--line-strong)}
+.dr .pager>button:hover{background:var(--soft)}
+.dr .pager .icon{width:22px;height:22px}
+.dr .thumbnails{gap:10px}
+.dr .thumbnails button{padding:3px;border-radius:5px;border:1.5px solid transparent;opacity:.72}
+.dr .thumbnails button[aria-current=page]{border-color:#f0bb58;box-shadow:0 0 0 .5px #f0bb58;opacity:1}
+.dr .thumbnails button:hover{opacity:1}
+.dr .thumbnails img{width:35px;display:block;border-radius:2px}
+.dr .viewer{margin:0 auto;overflow:auto;max-height:min(65dvh,calc(96dvh - 252px));touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+.dr .viewer img{display:block;margin:auto;max-width:100%;max-height:min(65dvh,calc(96dvh - 252px));border-radius:4px;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.dr .viewer.zoom{touch-action:auto}
+.dr .viewer.zoom img{max-height:none;max-width:none;width:max(100%,800px);cursor:zoom-out}
+.dr .zoomBtn{font-size:13px;color:var(--body-copy);display:flex;margin:8px auto 0;min-height:32px}
+.dr .zoomBtn .icon{width:15px;height:15px}
+@media(min-width:701px) and (max-width:889px){
+.dr .select{padding-inline:15px}
+.dr .sheets{transform:scale(.69)}
+.dr .features{font-size:14px}
+.dr .heading{font-size:17px}
+.dr .detail{font-size:12px}
+}
+@media(max-width:700px){
+.dr .long,.dr .sheets{display:none}
+.dr .short{display:inline}
+.dr .offers{gap:9px}
+.dr .plan{border-radius:12px}
+.dr .select{padding:12px 10px 0}
+.dr .heading{gap:6px;font-size:clamp(13px,3.8vw,16px);letter-spacing:-.025em}
+.dr .count{margin:2px 0 7px;font-size:12px}
+.dr .detail{font-size:11.5px;line-height:1.28;margin-top:3px}
+.dr .rates b{font-size:21px}
+.dr .rates s{font-size:13px}
+.dr .features{font-size:12.5px;line-height:1.23;gap:6px;padding-top:9px;margin-top:9px;letter-spacing:-.01em}
+.dr .features>span{gap:4px}
+.dr .features .icon,.dr .features i{width:13px;height:13px;font-size:16px;line-height:12px}
+.dr .samples{margin:5px 4px 3px;justify-content:center;font-size:12.5px}
+.dr .look{min-height:34px;gap:4px}
+.dr .sit-buy .primary{margin-top:11px;min-height:46px}
+.dr .footnote{font-size:11.5px;gap:5px}
+.dr .under{justify-content:space-between;margin-top:7px}
+.dr .compare{font-size:12.5px;min-height:30px}
+.dr #sample{padding:13px 12px 8px;width:min(96vw,480px)}
+.dr .sub{font-size:12px}
+.dr .sub span:first-child{width:100%}
+.dr .pager{gap:10px;margin:10px auto}
+.dr .pager>button{width:35px;height:35px}
+.dr .thumbnails{gap:5px}
+.dr .thumbnails img{width:32px}
+}
+@media(max-width:380px){
+.dr .select{padding-inline:8px}
+.dr .detail{font-size:11.2px}
+.dr .features{font-size:12px}
+.dr .offers{gap:7px}
+.dr .heading{gap:4px}
+.dr .samples{font-size:12px}
+.dr .footnote{font-size:11px}
+.dr .rates b{font-size:19px}
+}
+@media(max-width:355px){
+.dr .detail{font-size:10.7px}
+.dr .select{padding-inline:7px}
+.dr .features{font-size:11.4px}
+.dr .features>span{gap:3px}
+.dr .heading{font-size:12.8px}
+.dr .thumbnails img{width:26px}
+.dr .pager{gap:5px}
+.dr .footnote{font-size:10.5px}
+.dr .look .icon{width:14px;height:14px}
+}
+@media(min-width:900px){
+.dr .count{margin-bottom:6px}
+.dr .features{gap:7px;margin-top:10px;padding-top:10px}
+.dr .samples{margin:6px 19px 6px}
+.dr .sit-buy .primary{margin-top:12px;min-height:47px}
+}
+@media(max-width:700px){
+.dr .sit-buy .primary{margin-top:10px}
+}
+@media(max-height:460px){
+.dr .viewer,.dr .viewer img{max-height:60dvh}
+.dr .pager{margin-block:4px}
+.dr .sub span:first-child{display:none}
+}
+.dr .meaning{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;margin-bottom:16px;padding:18px 22px;gap:22px;border-color:var(--line)}
+.dr .copy p{margin-top:11px;color:var(--body-copy);font-size:15px;text-wrap:balance}
+.dr .copy strong{color:var(--ink)}
+.dr .points{border-inline-start:1px solid var(--line);padding-inline-start:22px}
+.dr .points h3{margin:0 0 9px}
+.dr .points ul{display:grid;gap:8px}
+.dr .points li{display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.35;text-wrap:pretty}
+.dr .points .dr-check{color:var(--i);stroke-width:2.4;margin-top:1px}
+@media(min-width:701px) and (max-width:899px){
+.dr .meaning{padding:16px;gap:16px;grid-template-columns:1.13fr 1fr}
+.dr .points{padding-inline-start:16px}
+.dr .points li{font-size:14px}
+.dr .copy p{font-size:15px}
+.dr .copy h2{font-size:20px}
+}
+@media(max-width:700px){
+.dr .meaning{display:block;padding:15px;margin-bottom:12px}
+.dr .copy h2{font-size:clamp(15px,4.13vw,20px);letter-spacing:-.036em;line-height:1.28;text-wrap:balance}
+.dr .copy p{font-size:14.5px;line-height:1.4;margin-top:8px;text-wrap:pretty}
+.dr .points{border:0;padding:0}
+.dr .points h3{font-size:14.5px;margin:12px 0 7px}
+.dr .points ul{gap:6px}
+.dr .points li{font-size:14px;gap:7px}
+.dr .points .dr-check{width:16px;height:16px}
+}
+@media(min-width:355px) and (max-width:380px){
+.dr .meaning{padding:12px;margin-bottom:10px}
+.dr .copy p{font-size:14px}
+.dr .points{margin-top:0}
+.dr .points h3{margin-top:9px}
+.dr .points ul{gap:5px}
+}
+@media(max-width:355px){
+.dr .meaning{padding:12px}
+.dr .points li{font-size:13px}
+}
+.dr .heading input{position:absolute;inset-inline-start:0;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
+.dr .radio{display:block;width:20px;height:20px;flex:none;color:var(--muted)}
+.dr .radio .dot{display:none}
+.dr .heading input:checked+.radio{color:var(--green)}
+.dr .heading input:checked+.radio .dot{display:block}
+.dr .heading input:focus-visible+.radio{outline:2px solid var(--focus);outline-offset:3px;border-radius:50%}
+.dr .best{position:absolute;z-index:2;pointer-events:none;top:-12px;inset-inline-start:17px;font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.01em;color:white;background:#16764e;border-radius:6px;padding:4px 10px 5px}
+.dr .meaning{margin-bottom:24px}
+.dr .select{padding-top:19px}
+.dr .count{margin-inline-start:28px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;letter-spacing:-.01em}
+.dr .count .divide{color:var(--muted)}
+.dr .page-estimate{color:var(--body-copy)}
+@media(max-width:700px){
+.dr .radio,.dr .heading input{width:16px;height:16px}
+.dr .heading{gap:5px}
+.dr .count{margin-inline-start:21px;gap:4px;font-size:12px}
+.dr .best{inset-inline-start:10px;top:-10px;padding:3px 8px;font-size:11px;line-height:1.2;border-radius:5px}
+.dr .select{padding-top:15px}
+.dr .meaning{margin-bottom:18px;padding-block:13px}
+}
+@media(min-width:355px) and (max-width:380px){
+.dr .heading{gap:4px}
+.dr .count{margin-inline-start:20px;font-size:11.5px;gap:3px}
+.dr .meaning{padding-block:11px}
+}
+@media(max-width:355px){
+.dr .radio,.dr .heading input{width:14px;height:14px}
+.dr .heading{gap:4px}
+.dr .count{margin-inline-start:18px;font-size:11px;gap:3px}
+.dr .rec{gap:5px 8px;padding-inline:10px}
+.dr .rec p{font-size:13px}
+}
+@media(max-width:345px){
+.dr .plan .count{margin-inline-start:0;gap:4px}
+}
+.dr #sample .pager{margin-bottom:7px}
+.dr .fragmentTitle{font-size:14px;color:var(--body-copy);text-align:center;line-height:1.35;margin:0 0 9px;font-weight:500}
+@media(max-width:700px){
+.dr .fragmentTitle{font-size:13px}
+.dr .samples .look .icon{display:block}
+}
+@media(max-width:355px){
+.dr .samples .look{font-size:11.5px}
+.dr .samples{margin-inline:2px}
+.dr .look .icon{width:14px}
+}
+
+.dr .pager .thumbnails button{width:auto;height:auto;flex:0 1 auto;background:transparent}
+.dr .pager .thumbnails img{max-width:100%}
+.dr .rates{flex-wrap:wrap;row-gap:2px}
+.dr .rates b,.dr .rates s{white-space:nowrap}
+.dr .heading{padding-inline-end:74px}
+.dr .count{padding-inline-end:66px;row-gap:2px}
+.dr .page-estimate{white-space:nowrap}
+.dr .look{line-height:1.35}
+.dr .footnote{flex-wrap:wrap;row-gap:2px;text-align:center}
+.dr .compare{min-height:36px}
+.dr .compare:hover,.dr .samples:hover,.dr .hint:hover{color:var(--ink)}
+.dr .sheets{direction:ltr}
+[dir=rtl] .dr .sheets{left:9px;right:auto;transform-origin:top left}
+#sitCheckout{scroll-margin-top:12px;padding:0 20px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#sitCheckout .sit-close{display:block;margin-inline-start:auto;min-height:44px;font-size:14px}
+#sitCheckout:has(.xcodelink[hidden]) .sit-close{display:none}
+#sitCheckout .edition-name{font:600 17px/1.35 var(--font-body);letter-spacing:normal;text-transform:none;color:var(--ink);margin:0 0 14px}
+@media(max-width:820px){
+.dr .sheets{display:none}
+.dr .heading,.dr .count{padding-inline-end:0}
+}
+@media(max-width:700px){
+.dr .count{margin-inline-start:0;gap:3px;justify-content:flex-start}
+.dr .count .divide{display:none}
+.dr .page-estimate{display:block;flex-basis:100%}
+.dr .heading strong{hyphens:auto}
+.dr .heading{align-items:flex-start}
+.dr .heading .radio{margin-top:1px}
+.dr .plan{min-width:0}
+.dr .rates b{font-size:clamp(17px,5.25vw,21px)}
+.dr .footnote{font-size:12px}
+.dr .sit-buy .primary{font-size:15px}
+#sitCheckout{padding-inline:12px}
+}
+@media(max-width:355px){
+.dr .heading{font-size:12px}
+.dr .features{font-size:12px}
+.dr .footnote i{display:none}
+.dr .footnote{flex-direction:column}
+}
+
+@media(min-width:350px) and (max-width:700px){
+  .dr:lang(ru) .count{margin-inline-start:clamp(0px,calc(50vw - 175px),21px);font-size:clamp(11px,3vw,12px)}
+  .dr:lang(ru) .count .divide{display:inline}
+  .dr:lang(ru) .page-estimate{flex-basis:auto}
+}
+
+/* Заголовки, цены и списки преимуществ на общей высоте, включая локализованные строки в несколько строк. */
+@supports(grid-template-rows:subgrid){
+  .dr .offers{grid-template-rows:repeat(6,auto);row-gap:0}
+  .dr .plan{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid}
+  .dr .select{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 5;grid-template-rows:subgrid}
+  .dr .features{align-content:start}
+}
+.dr:lang(ar) .rates b,.dr:lang(ar) .rates s{font-family:var(--font-body);white-space:normal}
+@media(max-width:700px){
+  .dr:lang(ar) .rates b{font-size:clamp(15px,4.35vw,19px)}
+}
+
+
+/* Сохранённый результат на главной. Карточки занимают прежнюю ширину страницы. */
+.home-offer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:21px 22px 10px;margin:4px 0 22px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.home-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px}
+.home-profile .badge{justify-content:center;min-width:45px;padding:9px 10px;font-size:34px;background:var(--paper);border-radius:11px}
+.home-profile .badge .s{font-size:21px}
+.home-date{font-size:13px;color:var(--muted);line-height:1.35}
+.home-profile h2{margin:3px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.036em}
+.home-profile #showLast{display:flex;align-items:center;gap:7px;min-height:42px;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid var(--line-strong);padding:9px 13px;border-radius:9px;text-decoration:none}
+.home-profile #showLast:hover{background:var(--soft)}
+.home-profile .icon{width:17px;height:17px;flex:none}
+[dir=rtl] .home-profile .icon{transform:scaleX(-1)}
+.home-offer .home-pitch{font-size:15px;line-height:1.48;margin:15px 0 25px;color:color-mix(in srgb,var(--ink) 75%,var(--muted));text-wrap:pretty}
+.home-offer .plan{background:color-mix(in srgb,var(--surface) 44%,var(--paper))}
+.home-offer .under{margin-top:4px}
+.home-offer #sitCheckout{padding-inline:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.home-offer #sitCheckout .xmore{margin-bottom:0}
+@media(min-width:701px){
+  .home-offer .offers{column-gap:14px}
+  .home-offer .select{padding-inline:16px}
+  .home-offer .heading{font-size:18px;gap:7px}
+  .home-offer .count{margin-inline-start:27px}
+  .home-offer .rates b{font-size:24px}
+  .home-offer .features{font-size:14px;line-height:1.34}
+  .home-offer .samples{margin:6px 16px}
+  .home-offer .sheets{transform:scale(.72)}
+  .home-offer .footnote{font-size:12.5px}
+}
+@media(min-width:701px) and (max-width:750px){
+  .home-offer .count{margin-inline-start:0}
+}
+@media(max-width:700px){
+  .home-offer{max-width:520px;margin-inline:auto;padding:15px 13px 7px}
+  .home-profile{gap:9px}
+  .home-profile .badge{min-width:39px;font-size:29px;padding:8px 7px;border-radius:9px}
+  .home-profile .badge .s{font-size:18px}
+  .home-date{font-size:12px}
+  .home-profile h2{font-size:18px}
+  .home-profile #showLast{font-size:12.5px;padding:0;gap:3px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .home-profile .icon{width:14px;height:14px}
+  .home-offer .home-pitch{margin:13px 0 22px;font-size:14px;line-height:1.42}
+  .home-offer .features{line-height:1.31}
+  .home-offer .samples{font-size:12px;margin-inline:2px;min-height:38px}
+  .home-offer .footnote{font-size:11.5px}
+  .home-offer .under{gap:6px}
+  .home-offer .under .compare{min-height:42px}
+}
+@media(max-width:560px){
+  .home-offer{margin-inline:-4px}
+  .home-profile{grid-template-columns:auto minmax(0,1fr) fit-content(40%);gap:2px 9px}
+  .home-profile .badge{grid-row:1/3}
+  .home-identity{display:contents}
+  .home-date{grid-column:2/4}
+  .home-profile h2{margin:0;font-size:clamp(15px,4.35vw,18px)}
+  .home-profile #showLast{min-height:36px;margin-block:-5px;font-size:12px}
+  .home-profile .icon{display:none}
+  .home-offer .dr:lang(ru) .count{margin-inline-start:0}
+  .home-offer .heading{font-size:clamp(12.5px,3.55vw,16px)}
+  .home-offer .rates b{font-size:clamp(16px,5.1vw,20px)}
+}
+@media(max-width:395px){
+  .home-offer{padding-inline:10px}
+  .home-offer .select{padding-inline:8px}
+  .home-offer .offers{column-gap:7px}
+  .home-offer .samples{font-size:11.5px}
+  .home-offer .samples .look .icon{width:14px}
+  .home-offer .features{font-size:12px}
+}
+@media(max-width:370px){
+  .home-offer{margin-inline:-8px}
+  .home-profile .badge{min-width:33px;font-size:25px;padding-inline:5px}
+  .home-profile h2{font-size:14px}
+  .home-profile #showLast{font-size:11.5px}
+  .home-offer .select{padding-inline:6px}
+  .home-offer .heading{gap:4px}
+  .home-offer .count,.home-offer .detail,.home-offer .samples .look{font-size:11px}
+  .home-offer .samples .look .icon{display:none}
+  .home-offer .features{font-size:11.5px}
+  .home-offer .under .compare{font-size:12px}
+  .home-offer .sit-buy .get{font-size:14px}
+}
+@media(max-width:345px){
+  .home-offer .heading{font-size:12px}
+  .home-offer .radio{width:14px;height:14px}
+  .home-offer .rates{gap:4px}
+  .home-offer .rates s{font-size:12px}
+  .home-profile{column-gap:5px}
+  .home-profile #showLast{font-size:11px}
+}
+
+/* На телефоне у обоих русских отчётов достаточно места для полных описаний. */
+@media(max-width:700px){
+  .dr:lang(ru) .basic .features .long{display:inline}
+  .dr:lang(ru) .basic .features .short{display:none}
+}
 </style>
 </head>
 <body>
@@ -1668,6 +2278,7 @@ function payForms(c){
         var occ = (T.sale.occasions || {})[S.occasion] || (T.sale.occasions || {}).sale || '';
         if(f.dealB){ f.dealB.textContent = T.sale.cta.replace('{salePrice}', num(+S.price)).replace('{occasion}', occ); f.dealS.textContent = pstr(T.sale.note).replace('{day}', saleDay(S)); f.saleMode = true; } }
       else if(f.saleMode){ f.saleMode = false; f.dealB.textContent = pstr(O.cta); f.dealS.textContent = pstr(O.note); }   // распродажа кончилась — плашка снова о специальной цене
+      /*DISC_EDITION*/ if(f.editionPrice){ html=f.editionPrice(html,on,N.regular,N.ms/60000); if(f.edition==='premium') on=false; }
       if(f.big && html !== null && f.big.innerHTML !== html){ f.big.innerHTML = html; f.big.classList.toggle('xdual', on && !(sOn && T.sale.plain)); }
       f.deal.hidden = !on; if(on){ f.clock.textContent = payClock(f.until - now); f.clock.classList.toggle('xlong', f.until - now >= 3600000); }
     });
@@ -1676,7 +2287,9 @@ function payForms(c){
     if(any && !g.tick) g.tick = setInterval(g.paint, 1000);
     if(!any && g.tick){ clearInterval(g.tick); g.tick = 0; }
   };
-  g.setBusy = function(on){ g.busy = on; g.forms.forEach(function(f){ f.btn.disabled = on; f.btn.textContent = on ? T.wait : T.button; }); };
+  g.setBusy = function(on){ g.busy = on;
+    /*DISC_EDITION*/ g.forms.forEach(function(f){ if(f.edition) { var box=f.form.querySelector('.edition-form'); if(box) box.disabled=on; } });
+    g.forms.forEach(function(f){ f.btn.disabled = on; f.btn.textContent = on ? T.wait : T.button; }); };
   function clearCheckout(){
     if(!g.checkout) return;
     g.checkout.remove(); g.checkout = null;
@@ -1736,6 +2349,7 @@ function payForms(c){
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
       try{ if(window.discOrderAttribution) window.discOrderAttribution(body); }catch(e){}
+      /*DISC_EDITION*/ if(f.edition) body.edition=f.edition;
       if(window.discReportProof) body.proof=window.discReportProof(true);
       payOrderResponse(c.endpoint, c.orderPath || '/order', body)
         .then(function(j){
@@ -1865,6 +2479,7 @@ function initPayBuy(c){
     if(guar) guar.parentNode.removeChild(guar);   // строка гарантии без формы (сборка) — в форме она своя
     box.appendChild(f.form);
   });
+  /*DISC_EDITION*/ if(c.editions) editionForms(g,c.editions,c.esc);
 }
 
 /* Заказ для страниц «Спасибо» и «Оплата не прошла»: номер из адреса; mine — заказ создан в этом браузере (тогда известны e-mail и ключ) */
@@ -1909,6 +2524,65 @@ function initPayFail(c){
   if(o.order){ ord.textContent = c.T.order.replace('{order}', o.order); ord.hidden = false; }
   reportOrderLabel(c, (rec && rec.edition) || new URLSearchParams(location.search).get('edition'));
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
+}
+
+// The two forms on /extended-report/ share the selected edition, just like the email field.
+function editionForms(group, e, esc){
+  // The original links explicitly advertised all 13 sections at the old price.
+  var query=new URLSearchParams(location.search);
+  if(document.querySelector('.edition-facts') && query.get('v')!=='2' && /^(mail|pdf|nl|sale2?)$/.test(query.get('src')||'') && resultFromUrl()){
+    document.querySelectorAll('.edition-detail').forEach(function(node){node.hidden=true;});
+    document.querySelector('.edition-facts').textContent=e.standardName+' · '+e.large;
+    document.getElementById('editionCompare').hidden=true;
+    document.getElementById('legacyCompare').hidden=false;
+    var cover=document.querySelector('.xsample a');
+    if(cover){
+      cover.href=cover.href.replace('-i-premium.', '-i-1.');
+      var img=cover.querySelector('img');
+      img.src=img.src.replace('-i-premium-', '-i-1-');
+    }
+    return;
+  }
+  var displayedPrice, priceNodes=document.querySelectorAll('[data-report-price]');
+  var selected = query.get('edition') === 'premium' ? 'premium' : 'standard';
+  group.forms.forEach(function(f){
+    var box=document.createElement('fieldset');
+    box.className='edition-form';
+    box.innerHTML='<legend>'+esc(e.choose)+'</legend>'+['standard','premium'].map(function(key,index){
+      var items=(e.compact||e.items).slice(index*3,index*3+3).join(' · ');
+      return '<label><input type="radio" name="edition" value="'+key+'"'+(key===selected?' checked':'')+'>'+
+        '<span><strong>'+esc(e[key])+'</strong> · '+esc(index?e.large:e.small)+'</span>'+
+        '<bdi>'+esc(index?e.priceText:'')+'</bdi><small>'+esc(index?e.includes+' + '+items:items)+'</small></label>';
+    }).join('');
+    f.form.prepend(box);
+    f.edition=selected;
+    f.editionPrice=function(html){
+      if(displayedPrice!==html){
+        displayedPrice=html;
+        priceNodes.forEach(function(el){ el.innerHTML=html; });
+      }
+      var tmp=document.createElement('span');
+      tmp.innerHTML=html;
+      var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');
+      if(line.textContent!==amount) line.textContent=amount;
+      if(!e.sampleName && window.discXbar && f.form.isConnected){
+        window.discXbar.text(f.edition==='premium' ? e.premiumName+' · '+e.priceText : e.standardName+' · '+amount);
+      }
+      if(f.edition==='standard') return html;
+      f.price=e.price;
+      f.until=0;
+      return '<span class="xnew">'+esc(e.priceText)+'</span>';
+    };
+    box.addEventListener('change',function(ev){
+      group.forms.forEach(function(other){
+        other.edition=ev.target.value;
+        other.form.querySelector('input[value="'+other.edition+'"]').checked=true;
+        other.st.hidden=true;
+      });
+      group.paint();
+    });
+  });
+  group.paint();
 }
 
 // Одинаковое предложение под вопросами DISC и Big Five. Меняется только пояснение
@@ -1962,6 +2636,360 @@ function bindReportPrice(box, labels, pay, group, f){
   // При смене сумм или срока в панели сама скидка может остаться включённой.
   discOfferWatch(render);
   new MutationObserver(render).observe(f.big,{childList:true,subtree:true,characterData:true});
+}
+
+// The approximate length describes the full report. Only the viewer counts sample pages.
+function editionVolume(e,key){
+  var basic=key==='standard';
+  return esc(basic?e.small:e.large).replace(/ /g,'&nbsp;')+' <span class="divide" aria-hidden="true">·</span> '+
+    '<span class="page-estimate">≈&nbsp;'+esc(e.sampleLength[basic?0:1]).replace(/ /g,'&nbsp;')+'</span>';
+}
+
+// The same two editions and checkout serve the saved result and the result screen.
+function homeEditionHTML(card,cls,T,PB){
+  return '<section id="lastOffer" class="home-offer" aria-labelledby="lastProfile">'+
+    '<div class="home-profile">'+badgeHTML(cls)+
+    '<div class="home-identity"><div class="home-date">'+esc(card.label)+'</div><h2 id="lastProfile">'+esc(card.name)+'</h2></div>'+
+    '<button id="showLast" type="button" class="link">'+esc(card.open)+situationIcon('upRight')+'</button></div>'+
+    '<p class="home-pitch">'+esc(T.homePitch[cls.flat?'flat':cls.p])+'</p>'+
+    editionOffer(T,PB,true)+'</section>';
+}
+
+function editionOffer(T,PB,home){
+  var e=T.editions, D=T.display;
+  function text(long,short){
+    if(long===short) return esc(long);
+    return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
+  }
+  function card(key){
+    var basic=key==='standard', start=basic?0:3;
+    var sheets=[basic?3:4,2,key].map(function(n){
+      return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
+    }).join('');
+    return '<article class="plan '+key+'">'+(basic?'<span class="best" id="best">'+esc(e.recommended)+'</span>':'')+
+      '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
+      '<input type="radio" name="discEdition" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?'best ':'')+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
+      '<svg class="radio" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><circle class="dot" cx="10" cy="10" r="5" fill="currentColor"/></svg>'+
+      '<strong>'+esc(e[key])+'</strong></span><span class="count" id="'+key+'-count">'+editionVolume(e,key)+'</span>'+
+      '<span class="rates"><b><bdi>'+(basic?'':esc(e.priceText))+'</bdi></b>'+(basic?'<s class="report-regular" hidden></s>':'')+'</span>'+
+      '<span class="detail">'+(basic?'<span class="overview">'+esc(D.overview)+'</span><span class="report-discount" hidden></span>':text(e.includes,D.includes))+'</span>'+
+      '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
+        return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
+      }).join('')+'</span></label>'+
+      '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
+  }
+  return '<div class="sit-offer dr" id="choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
+    '<div class="sit-buy"><button type="button" class="primary get" aria-controls="sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
+    '<div class="footnote"><span>'+(home?esc(D.delivery):text(T.delivery,D.delivery))+'</span><i>·</i><span>'+esc(T.payment)+'</span></div>'+
+    '<div class="under"><button type="button" class="compare seeAll" aria-haspopup="dialog">'+esc(e.compare)+'</button>'+
+    (PB.pay.code?'<button type="button" class="compare sit-code">'+esc(PB.pay.code.link)+'</button>':'')+'</div></div>';
+}
+
+function resultDialog(parent,T,id,title,body){
+  var d=document.createElement('dialog');
+  d.id=id;
+  d.setAttribute('aria-label',title);
+  d.innerHTML='<div class="dhead"><h2>'+esc(title)+'</h2><button class="exit" type="button" aria-label="'+esc(T.editions.close)+'">'+situationIcon('close')+'</button></div>'+body;
+  d.querySelector('.exit').onclick=function(){d.close();};
+  d.onclick=function(ev){
+    if(ev.target!==d) return;
+    var r=d.getBoundingClientRect();
+    if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) d.close();
+  };
+  d.onclose=function(){d.remove();};
+  parent.appendChild(d);
+  d.showModal();
+  return d;
+}
+
+function viewFragments(offer,T,key){
+  var e=T.editions, D=T.display, premium=key==='premium';
+  var pages=[key,2,3].concat(premium?[4]:[]), index=0;
+  var captions=T.captions.slice();
+  if(e.sampleName) captions[0]=e[key+'Name'];
+  var total=e.sampleLength[premium?1:0].match(/\d+/)[0];
+  var d=resultDialog(offer,T,'sample',e[key+'Name'],
+    '<div class="sub"><span>'+esc(e.sampleName || D.preview.replace('{name}',L.profiles.I.name))+'</span>'+
+    '<span class="previewExtent">'+esc(D.visible.replace('{shown}',pages.length).replace('{total}',total))+'</span></div>'+
+    '<div class="pager" dir="ltr"><button type="button" aria-label="'+esc(e.prev)+'">'+situationIcon('chev')+'</button>'+
+    '<div class="thumbnails">'+pages.map(function(n,i){
+      return '<button type="button" aria-label="'+esc(captions[i])+'"><img src="'+e.path+n+'-s.webp" alt=""></button>';
+    }).join('')+'</div><button type="button" aria-label="'+esc(e.next)+'">'+situationIcon('chev')+'</button></div>'+
+    '<div class="fragmentTitle" aria-live="polite"></div><div class="viewer"><img alt="" draggable="false"></div>'+
+    '<button type="button" class="zoomBtn">'+situationIcon('open')+'<span></span></button>');
+  var viewer=d.querySelector('.viewer'), picture=viewer.querySelector('img'), zoomBtn=d.querySelector('.zoomBtn');
+  var thumbs=d.querySelectorAll('.thumbnails button'), arrows=d.querySelectorAll('.pager>button');
+  function zoom(on){
+    viewer.classList.toggle('zoom',on);
+    viewer.scrollTop=viewer.scrollLeft=0;
+    zoomBtn.querySelector('span').textContent=on?D.fit:D.zoom;
+  }
+  function draw(i){
+    index=(i+pages.length)%pages.length;
+    zoom(false);
+    picture.src=e.path+pages[index]+'.webp';
+    picture.alt=captions[index];
+    d.querySelector('.fragmentTitle').textContent=picture.alt;
+    thumbs.forEach(function(el,k){el.setAttribute('aria-current',k===index?'page':'false');});
+  }
+  thumbs.forEach(function(el,i){el.onclick=function(){draw(i);};});
+  arrows[0].onclick=function(){draw(index-1);};
+  arrows[1].onclick=function(){draw(index+1);};
+  d.onkeydown=function(ev){
+    if(ev.key!=='ArrowLeft' && ev.key!=='ArrowRight') return;
+    ev.preventDefault();
+    draw(index+(ev.key==='ArrowRight'?1:-1));
+  };
+  var start=null,skipUntil=0;
+  viewer.addEventListener('touchstart',function(ev){start=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
+  viewer.addEventListener('touchend',function(ev){
+    if(!start || viewer.classList.contains('zoom')) return;
+    var end=ev.changedTouches[0], dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5){
+      skipUntil=Date.now()+400;
+      draw(index+(dx<0?1:-1));
+    }
+  },{passive:true});
+  zoomBtn.onclick=function(){zoom(!viewer.classList.contains('zoom'));};
+  picture.onclick=function(){if(Date.now()>skipUntil) zoomBtn.click();};
+  draw(0);
+}
+
+
+function bindEditions(offer,T,group,onPrice){
+  var e=T.editions, f=group.forms[0], price=offer.querySelector('.basic bdi'), old=offer.querySelector('.report-regular');
+  var note=offer.querySelector('.report-discount'), action=offer.querySelector('.get span');
+  var name=document.createElement('h3');
+  name.className='edition-name';
+  f.form.prepend(name);
+  function write(node,value){ if(node.textContent!==value) node.textContent=value; }
+  // The standard card must continue to follow live prices and expiry even with Premium selected.
+  f.editionPrice=function(html,on,regular,minutes){
+    var tmp=document.createElement('span');
+    tmp.innerHTML=html;
+    var prior=tmp.querySelector('.xold'), amount=(tmp.querySelector('.xnew')||tmp).textContent;
+    var saved=Math.round(regular*100)-Math.round(f.price*100);
+    write(price,amount);
+    old.hidden=!prior;
+    if(prior) write(old,prior.lastChild.textContent);
+    note.hidden=!on;
+    offer.querySelector('.overview').hidden=on;
+    var compared=offer.querySelector('[data-pick=standard] bdi');
+    if(compared) write(compared,amount);
+    if(on) write(note,f.saleMode?f.dealS.textContent:T.priceNote.replace('{saving}',discNum(saved/100)).replace('{period}',reportPeriod(T,minutes).replace(/ /g,'\u00a0')));
+    var premium=f.edition==='premium';
+    if(premium){ amount=e.priceText; f.price=e.price; f.until=0; }
+    write(action,T.buy.replace('{amount}',function(){return amount.replace(/ /g,'\u00a0');}));
+    if(onPrice && offer.isConnected) onPrice(e[f.edition+'Name']+' · '+amount);
+    return premium?'<span class="xnew">'+esc(amount)+'</span>':html;
+  };
+  function select(){
+    f.edition=offer.querySelector('input:checked').value;
+    name.innerHTML=esc(e[f.edition+'Name'])+' · '+editionVolume(e,f.edition);
+    group.paint();
+  }
+  offer.addEventListener('change',select);
+  select();
+  offer.querySelectorAll('.samples').forEach(function(button){
+    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+  });
+  offer.querySelector('.seeAll').onclick=function(){
+    var d=resultDialog(offer,T,'compare',e.compare,
+      '<div class="columns"><span></span><strong>'+esc(e.standard)+'</strong><strong>'+esc(e.premium)+'</strong></div>'+
+      '<ul>'+e.sections.map(function(section,i){
+        return '<li><span>'+esc(section)+'</span>'+(i<8?situationIcon('check'):'<span class="dash">—</span>')+situationIcon('check')+'</li>';
+      }).join('')+(e.num?'<li><span></span><b>'+esc(e.num[0])+'</b><b>'+esc(e.num[1])+'</b></li>':'')+'</ul><div class="buttons">'+['standard','premium'].map(function(key){
+        return '<button type="button" data-pick="'+key+'" aria-pressed="'+(key===f.edition)+'">'+esc(e[key])+'<bdi>'+esc(key==='standard'?price.textContent:e.priceText)+'</bdi></button>';
+      }).join('')+'</div>');
+    d.querySelectorAll('[data-pick]').forEach(function(b){
+      b.onclick=function(){
+        offer.querySelector('input[value="'+b.dataset.pick+'"]').checked=true;
+        select();
+        d.close();
+        offer.querySelector('.get').focus();
+      };
+    });
+  };
+}
+
+function bindHomeEditions(box,T,pf,form){
+  var buy=box.querySelector('.get'), barText='';
+  if(new URLSearchParams(location.search).get('edition')==='premium'){
+    box.querySelector('input[value=premium]').checked=true;
+  }
+  bindEditionCheckout(box,T,pf,form,null,function(text){
+    barText=text;
+    if(window.discXbar) window.discXbar.text(text);
+  });
+  // Не перекрываем карточки и форму второй кнопкой. Напоминание появляется после прокрутки блока.
+  if(window.IntersectionObserver && window.discXbar){
+    var observer=new IntersectionObserver(function(entries){
+      if(!box.isConnected){ observer.disconnect(); return; }
+      var entry=entries[entries.length-1];
+      xbar({show:!entry.isIntersecting && entry.boundingClientRect.bottom<=0,go:function(){
+        if(form.hidden) buy.click();
+        else form.scrollIntoView({block:'center'});
+        var email=form.querySelector('input[type=email]');
+        if(email) email.focus({preventScroll:true});
+      }});
+      window.discXbar.text(barText);
+    });
+    observer.observe(box);
+  }
+}
+
+function bindEditionCheckout(box,T,pf,form,onBuy,onPrice){
+  var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), code=offer.querySelector('.sit-code');
+  bindEditions(offer,T,pf,onPrice);
+  form.id = 'sitCheckout';
+  form.hidden = true;
+  var close = document.createElement('button');
+  close.className = 'link sit-close';
+  close.type = 'button';
+  close.textContent = T.close;
+  form.insertBefore(close, form.firstChild);
+  var opener = buy;
+  function openForm(button){
+    opener = button;
+    offer.hidden = true;
+    form.hidden = false;
+    if(code) code.hidden = true;
+    buy.setAttribute('aria-expanded','true');
+    var toggle = form.querySelector('.xcodelink');
+    if(toggle && !toggle.hidden && (toggle.getAttribute('aria-expanded') === 'true') !== (button === code)) toggle.click();
+    if(button === buy){
+      if(onBuy) onBuy();
+      close.focus({preventScroll:true});
+    }
+    form.scrollIntoView({block:'start'});
+  }
+  buy.addEventListener('click', function(){ openForm(buy); });
+  if(code) code.addEventListener('click', function(){ openForm(code); });
+  close.addEventListener('click', function(){
+    var codeLink = form.querySelector('.xcodelink');
+    if(pf.busy || (codeLink && codeLink.hidden)) return;
+    if(code) code.hidden = false;
+    offer.hidden = false;
+    form.hidden = true;
+    buy.setAttribute('aria-expanded','false');
+    opener.focus();
+  });
+}
+
+// Result screen. The printable report and admin view keep the full breakdown in template.html.
+function situationIcon(key){
+  var paths={
+    share:'m8 10.5 7.6-4.1M8 13.5l7.6 4.1M8.45 12a2.85 2.85 0 1 1-5.7 0 2.85 2.85 0 1 1 5.7 0M20.85 5a2.85 2.85 0 1 1-5.7 0 2.85 2.85 0 1 1 5.7 0M20.85 19a2.85 2.85 0 1 1-5.7 0 2.85 2.85 0 1 1 5.7 0',
+    mail:'M5 5h14q2.5 0 2.5 2.5v9Q21.5 19 19 19H5q-2.5 0-2.5-2.5v-9Q2.5 5 5 5Zm-2 2 9 6.5L21 7',
+    upRight:'M5 19 19 5M6 5h13v13',right:'M5 12h14M13 6l6 6-6 6',chev:'m9 6 6 6-6 6',check:'m4 12 5 5L20 6',
+    info:'M12 16v-5M12 7.5h.02M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+    close:'m6 6 12 12M6 18 18 6',open:'M3 3h7M3 3v7M14 3h7v7M21 14v7h-7M3 14v7h7',
+    eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+    pair:'M7.5 15 3 18V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2zM20 9a2 2 0 0 1 1 2v10l-4-3h-6',
+    five:'m12 2 10 7.3L18.2 21H5.8L2 9.3ZM12 5.7l5.8 5-2 7.1L8.3 16 6 10.5Z',
+    team:'M15.3 7.5a3.3 3.3 0 1 1-6.6 0 3.3 3.3 0 1 1 6.6 0M6 20v-1a6 5.4 0 0 1 12 0v1M5.2 5.5a3 3 0 0 0 0 5.7M18.8 5.5a3 3 0 0 1 0 5.7M1.5 19v-1.6a4 4 0 0 1 2.8-3.8M22.5 19v-1.6a4 4 0 0 0-2.8-3.8'
+  };
+  return '<svg class="icon dr-'+key+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
+}
+
+function resultScales(sc){
+  return '<div class="scales"><h2 class="label">'+t('report.statsTitle')+'</h2>'+KEYS.map(function(k){
+    var v=pct(sc.net[k])+'%';
+    return '<div class="score" style="--col:'+colorVar(k)+';--v:'+v+'"><span>'+k+'</span><div>'+esc(L.keys[k])+'</div><strong dir="ltr">'+v+'</strong><i></i></div>';
+  }).join('')+'</div>';
+}
+
+function resultProfile(T,sc,st,cls){
+  var labels=[t('report.legendNet'),t('report.legendMost'),t('report.legendLeast')];
+  var values=[
+    function(k){return (sc.net[k]+24)/2;},
+    function(k){return sc.most[k];},
+    function(k){return 24-sc.least[k];}
+  ];
+  function x(i){return 12.5+25*i;}
+  function y(v){return (24-v)*100/24;}
+  var plot='<div class="plot" role="img" dir="ltr" aria-label="'+esc(t('report.graphAria')+'. '+KEYS.map(function(k){return L.keys[k]+' '+pct(sc.net[k])+'%';}).join(', '))+'">';
+  for(var v=0;v<=24;v+=6) plot+='<div class="gridline v'+v+'" style="top:'+y(v)+'%"><span>'+v+'</span></div>';
+  [2,1,0].forEach(function(n){
+    var points=KEYS.map(function(k,i){return x(i)+','+y(values[n](k));});
+    plot+='<div class="series l'+n+'"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+points.join(' ')+'" vector-effect="non-scaling-stroke"/></svg>'+
+      KEYS.map(function(k,i){return '<i style="left:'+x(i)+'%;top:'+y(values[n](k))+'%;--col:'+colorVar(k)+'"></i>';}).join('')+'</div>';
+  });
+  plot+=KEYS.map(function(k,i){
+    return '<div class="letter" style="left:'+x(i)+'%;color:'+colorVar(k)+'">'+k+'<span>'+pct(sc.net[k])+'%</span></div>';
+  }).join('')+'</div>';
+  var legend=labels.map(function(title,i){
+    return '<button type="button" aria-pressed="true" class="switch l'+i+'" aria-label="'+esc(title)+'"><i></i><span>'+esc(title)+'</span><b>'+esc(i?title:T.display.net)+'</b></button>';
+  }).join('');
+  return '<div class="dr no-print" id="resultProfile"><section class="profile card"><div class="chart">'+
+    '<div class="head"><h2 class="label">'+t('report.graphTitle')+'</h2><button class="hint" id="sitGraph" type="button" aria-haspopup="dialog">'+situationIcon('info')+esc(T.display.how)+'</button></div>'+
+    plot+'<div class="switches">'+legend+'</div></div>'+resultScales(sc)+
+    '<div class="qualities"><h2 class="label">'+t('report.traits')+'</h2><div>'+st.traits.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div></div>'+
+    (cls.s?'<div class="substyle" style="--ks:'+colorVar(cls.s)+'"><b>'+t('report.secondary',{k:cls.s,name:esc(L.keys[cls.s])})+'</b> '+t('report.secondaryAddon',{addon:esc(L.addon[cls.s])})+'</div>':'')+
+    '</section></div>';
+}
+
+function resultSummary(D,sc){
+  var keys=KEYS.slice().sort(function(a,b){return sc.net[b]-sc.net[a];});
+  var scores=keys.map(function(k){return pct(sc.net[k]);});
+  function value(i){return '<strong dir="ltr">'+scores[i]+'%</strong>';}
+  if(scores[0]>scores[1] && scores[1]===scores[2] && scores[2]>scores[3]){
+    var fields={a:esc(L.keys[keys[0]]),b:esc(L.keys[keys[1]]),c:esc(L.keys[keys[2]]),x:value(0),y:value(1)};
+    return esc(D.equal).replace(/\{([abcxy])\}/g,function(_,k){return fields[k];});
+  }
+  return keys.map(function(k,i){return esc(L.keys[k])+'&nbsp;'+value(i);}).join(' · ')+'.';
+}
+
+function situationHTML(T,PB,sc,cls){
+  var D=T.display, benefits=[D.others,D.risk[cls.flat?'flat':cls.p],D.energy];
+  return '<section id="extOffer" class="no-print" aria-labelledby="meaningTitle"><div class="dr">'+
+    '<div class="meaning card"><div class="copy"><h2 id="meaningTitle">'+esc(D.heading)+'</h2>'+
+    '<p>'+resultSummary(D,sc)+' '+esc(D.question)+'</p></div>'+
+    '<div class="points"><h3>'+esc(D.inside)+'</h3><ul>'+benefits.map(function(b){
+      return '<li>'+situationIcon('check')+'<span>'+esc(b)+'</span></li>';
+    }).join('')+'</ul></div></div></div>'+editionOffer(T,PB)+'</section>';
+}
+
+function resultRecommendations(T,base){
+  var D=T.display;
+  function link(path,icon,title){
+    return '<a class="rec '+path+'" href="'+base+path+'/"><span class="recicon">'+situationIcon(icon)+'</span><h3>'+esc(title)+'</h3>'+
+      '<p>'+esc(D[icon])+'</p><span class="reclink"><span>'+esc(D[icon+'Go'])+'</span>'+situationIcon('right')+'</span></a>';
+  }
+  return '<div class="dr no-print"><section class="nextsteps related" aria-labelledby="moreTitle"><h2 id="moreTitle">'+esc(D.related)+'</h2><div class="recgrid">'+
+    (L.content.pair?link('pair','pair',L.content.pair.result.eyebrow):'')+link('big-five','five','Big Five')+link('business','team',D.teamTitle)+'</div></section></div>';
+}
+
+function bindSituations(box,T,pf,form){
+  var profile=$('#resultProfile');
+  $('#shareOpen').insertAdjacentHTML('afterbegin',situationIcon('share'));
+  if($('#mailOpen')) $('#mailOpen').insertAdjacentHTML('afterbegin',situationIcon('mail'));
+  profile.querySelectorAll('.switch').forEach(function(button,i){
+    button.onclick=function(){
+      var on=button.getAttribute('aria-pressed')==='true';
+      if(on && profile.querySelectorAll('.switch[aria-pressed=true]').length===1) return;
+      button.setAttribute('aria-pressed',String(!on));
+      profile.querySelector('.series.l'+i).hidden=on;
+    };
+  });
+  $('#sitGraph').onclick=function(){
+    resultDialog(profile,T,'graphHelp',T.display.how,profile.querySelector('.scales').outerHTML+'<p>'+t('report.howto')+'</p>');
+  };
+
+  var buy = box.querySelector('.get');
+  bindEditionCheckout(box,T,pf,form,function(){
+    payTrack('ext-click');
+    payTrack('situation-buy', {topic:'direct', edition:pf.forms[0].edition});
+  });
+  if(window.IntersectionObserver){
+    var visibility = new IntersectionObserver(function(entries){
+      if(!entries[0].isIntersecting || entries[0].intersectionRatio < .9) return;
+      visibility.disconnect();
+      payTrack('situation-price-view');
+    }, {threshold:.9});
+    visibility.observe(buy);
+  }
 }
 
 function mountBfPack({t,box,code,endpoint,lang,esc:e}){
@@ -2248,7 +3276,7 @@ function initBigFive(o){
       buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b===button)); });
       panel.classList.toggle('bf-picked',!!k);
       reply.parentNode.hidden=!k;
-      if(o.buy) $('bfBenefit').textContent=k ? Q[k].offer : Q.summary;
+      if(o.buy) $('bfBenefit').textContent=o.buy.choice.editions.premium+' · '+(k ? Q[k].offer : Q.summary);
       if(!k) return;
       reply.querySelector('h3').textContent=Q[k].question;
       reply.querySelector('p').textContent=advice[k].advice;
@@ -2306,15 +3334,10 @@ function initBigFive(o){
 
   /* ---- расширенный отчёт: можно купить и без выбора вопроса ---- */
   function buyHTML(){
-    var B = o.buy.block, C = o.buy.captions;
-    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><div><h3>'+esc(C.inside)+'</h3><p id="bfBenefit">'+esc(Q.summary)+'</p></div>'+
-      '<div class="bf-cta-price report-price">'+reportPriceHTML(C,esc,
-        '<button type="button" class="btn" id="bfPurchase" aria-expanded="false" aria-controls="bfCheckout"><span></span> <b aria-hidden="true">'+ARR+'</b></button>')+'</div></div>'+
-      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(C.close)+'</button></div></div>'+
-      '<details class="bf-samples"><summary>'+esc(B.samplesTitle)+'</summary><h3>' + esc(B.title) + '</h3><p>' + esc(B.lead) + '</p>' +
-      '<div class="xgrid"><div><p class="xonly">' + esc(B.listTitle) + '</p><ul class="pairpts">' + B.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="xside"><div class="xthumbs">' + o.buy.sheets.map(function(x, i){ return '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener"><img src="' + esc(x[1]) + '" width="96" height="136" alt="' + esc(B.sampleAlt[i] || '') + '" loading="lazy" decoding="async"></a>'; }).join('') +
-      '</div><p>' + esc(B.sampleNote) + '</p></div></div></details></div>';
+    var choice=o.buy.choice;
+    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><h3>'+esc(choice.editions.choose)+'</h3>'+
+      '<p id="bfBenefit">'+esc(choice.editions.premium+' · '+Q.summary)+'</p>'+editionOffer(choice,{pay:{}},false)+'</div>'+
+      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(choice.close)+'</button></div></div></div>';
   }
   function buyMount(r){
     var box = $('bfPayBox'); if(!box || typeof payForms !== 'function') return;
@@ -2328,9 +3351,13 @@ function initBigFive(o){
     var f = g.add({id: 'bfPayEmail', code: code, t: new Date(Math.min(+r.d || Date.now(), Date.now())).toISOString(), source: m ? m[1] : 'result', email: who.email,
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
-    var checkout=$('bfCheckout'), buy=$('bfPurchase'), close=$('bfClose');
+    var checkout=$('bfCheckout'), buy=box.querySelector('.get'), close=$('bfClose');
+    buy.id='bfPurchase';
+    buy.setAttribute('aria-controls','bfCheckout');
+    var initial=new URLSearchParams(location.search).get('edition');
+    if(initial==='premium') box.querySelector('input[value=premium]').checked=true;
     checkout.appendChild(f.form);
-    bindReportPrice(box.querySelector('.bf-cta-price'),o.buy.captions,o.buy.T,g,f);
+    bindEditions(box.querySelector('.sit-offer'),o.buy.choice,g);
     if(window.IntersectionObserver){
       var visible=new IntersectionObserver(function(entries){
         if(entries[0].intersectionRatio < .9)return;
@@ -2350,7 +3377,7 @@ function initBigFive(o){
     buy.onclick=function(){
       toggle(true);
       var selected=app.querySelector('.bf-topic[aria-pressed="true"]');
-      payTrack('bf-situation-buy',{topic:selected ? selected.dataset.topic : 'direct'});
+      payTrack('bf-situation-buy',{topic:selected ? selected.dataset.topic : 'direct',edition:f.edition});
     };
     close.onclick=function(){toggle(false);};
     if(T.redeem) mountBfPack({t:T.redeem,box:box,code:code,endpoint:o.buy.endpoint,lang:o.buy.L.lang,esc:esc});
@@ -2362,6 +3389,12 @@ function initBigFive(o){
     el.innerHTML = '<h2>' + esc(X.title) + '</h2><p>' + esc(kind === 'ok' ? (mine && mine.email ? fmt(X.text, {email: mine.email}) : X.textNoEmail) : X.text) + '</p>' +
       (order ? '<p class="muted small">' + esc(fmt(X.order, {order: order})) + '</p>' : '') + '<p class="small sendstatus" hidden></p>' +
       (kind !== 'ok' && lsGet('disc.bfLast') ? '<p><button type="button" class="btn" id="bfPayAgain">' + esc(X.button) + '</button></p>' : '');
+    var edition=(mine && mine.edition) || new URLSearchParams(location.search).get('edition');
+    if(edition==='standard'||edition==='premium'){
+      var label=document.createElement('p');
+      label.textContent=o.buy.choice.editions[edition+'Name'];
+      el.insertBefore(label,el.children[1]);
+    }
     app.parentNode.insertBefore(el, app);
     var again = $('bfPayAgain'); if(again) again.onclick = function(){ el.parentNode.removeChild(el); result(lsGet('disc.bfLast')); var b = $('bfBuy'); if(b) try{ b.scrollIntoView({block: 'start'}); }catch(e){} };
     if(!mine) return;
@@ -2410,7 +3443,7 @@ function initDuoEntry([title,note,body,back,start,cost,arrow]){
 }
 
 initDuoEntry(["Big Five на двоих","После теста вернитесь к сравнению. Результат останется личным, пока вы не дадите согласие.","Сравните пять черт с партнёром, другом или коллегой бесплатно. Один общий PDF по желанию","Вернуться к сравнению","Сравнить результаты","690 ₽","→"]);
-initBigFive({T: {"situations":{"title":"Что для вас сейчас важно?","hint":"Выберите вопрос и получите бесплатный совет по вашему профилю.","back":"Все вопросы","details":"Подробнее о пяти чертах","summary":"Как сочетаются ваши черты, где они помогают в работе и отношениях и что попробовать в ближайшие 30 дней.","intro":{"explore":"Вам интересно разбираться в новых задачах. Проще всего сосредоточиться, когда можно поработать в тишине, а потом обсудить результат с командой.","social":"Вы легко вступаете в разговор и любите решать вопросы на ходу. Когда идей много, бывает трудно выбрать, за какую взяться первой.","Ohigh":"Вам нравится разбираться в незнакомом. Даже в привычном деле вы можете увлечься поиском нового способа его сделать.","Olow":"Вам проще оценить идею на конкретном примере. Если привычный способ работает, для перемен нужен веский повод.","Chigh":"Вы стараетесь выполнять обещания. Даже когда интерес к задаче уже прошёл, вам важно довести её до конца.","Clow":"Вам удобно решать по ходу дела, что делать дальше. Когда задач много, часть мелких договорённостей может потеряться.","Ehigh":"Вам часто проще разобраться в вопросе, обсуждая его с кем-то. Живой отклик помогает развить мысль.","Elow":"Вам бывает легче сначала обдумать идею самостоятельно, а потом обсудить её с одним-двумя людьми.","Ahigh":"Вы быстро замечаете, кому нужна поддержка. Порой проще согласиться помочь, чем попросить время на свои дела.","Alow":"Вы готовы прямо сказать, с чем не согласны, даже если остальные уже приняли решение.","Nhigh":"После трудного разговора вы можете ещё долго обдумывать, что произошло и стоило ли ответить иначе.","Nlow":"Когда что-то идёт не по плану, вам обычно удаётся сохранить спокойствие и переключиться на следующий шаг.","balanced":"По всем пяти чертам ваши показатели близки к середине шкалы. Внутри одной черты различия могут быть заметнее."},"interview":{"question":"Что спросить на собеседовании?","offer":"Какие задачи вам подходят, что может утомлять и в какой рабочей обстановке вам проще сосредоточиться.","quiet":{"advice":"Если вам важно подолгу работать без перерыва, уточните, как в команде принято отвечать на сообщения.","example":"«Как часто у вас получается выделить пару часов подряд на одну задачу, без встреч и звонков?»"},"team":{"advice":"Вам может не хватать живого обсуждения, особенно на удалёнке. Спросите, как здесь принято делиться идеями, пока они ещё в работе.","example":"«Если я хочу обсудить черновик, к кому могу обратиться и как быстро мы сможем созвониться?»"},"learn":{"advice":"Вас может привлечь обещание разнообразных задач. Узнайте, чему на этой должности действительно приходится учиться.","example":"«Что нового освоил человек на этой позиции за последние полгода?»"},"order":{"advice":"Вам проще планировать работу, когда приоритеты понятны. Расспросите о последнем случае, когда планы пришлось менять.","example":"«Когда появляется срочная задача, кто решает, что можно отложить?»"},"typical":{"advice":"Чтобы представить себя на этом месте, попросите описать недавний рабочий день. Так проще заметить то, о чём в вакансии не пишут.","example":"«Чем человек на этой должности занимался вчера и что заняло больше всего времени?»"}},"load":{"question":"Как понять, что я беру на себя слишком много?","offer":"По каким признакам вы можете заметить перегрузку и какие способы восстановления стоит попробовать.","help":{"advice":"Вы охотно помогаете и стараетесь держать слово. Присмотритесь, как часто из-за чужих просьб ваши дела сдвигаются на вечер.","example":"Перед следующим «да» откройте календарь. Какое дело придётся отложить? Когда вы сможете к нему вернуться?"},"worry":{"advice":"Если вы мысленно возвращаетесь к работе даже за ужином, проверьте, сколько незакрытых вопросов приходится держать в голове.","example":"Выпишите три дела, которые не дают покоя. Для каждого решите, когда к нему вернётесь."},"finish":{"advice":"Вам важно доводить начатое до конца. Обратите внимание, не уходит ли время отдыха на последние мелкие правки.","example":"Перед началом работы запишите, что будет считаться готовым результатом. В конце дня сверьтесь с этой записью."},"scatter":{"advice":"Когда планы часто меняются, легко упустить небольшие обещания. Если о них всё чаще напоминают другие, проверьте нагрузку.","example":"Соберите в один список всё, что пообещали за неделю. Какие сроки стоит пересогласовать уже сегодня?"},"check":{"advice":"Сравните планы на прошлую неделю с тем, на что в итоге ушло время. Что пришлось отменять несколько раз подряд?","example":"Если из календаря первым исчезает отдых, попробуйте заранее оставить один вечер свободным."}},"space":{"question":"Как объяснить близким, что мне нужна тишина?","offer":"Как близкие могут понимать ваши поступки и о чём стоит договориться, чтобы реже обижать друг друга.","gentle":{"advice":"Если вы боитесь обидеть близкого человека, скажите, когда сможете уделить ему внимание. Так паузу проще понять.","example":"«Я хочу тебя выслушать. Можно мне полчаса тишины, а потом мы спокойно поговорим?»"},"quiet":{"advice":"Даже после приятной встречи вам может хотеться побыть наедине с собой. Объясните, как вы обычно отдыхаете после общения.","example":"«Мне было хорошо в гостях. Сейчас хочется немного помолчать. Давай за чаем обсудим, как всё прошло?»"},"social":{"advice":"Если обычно вы сами предлагаете встретиться, внезапная отмена планов может удивить близких. Предложите другой день.","example":"«Сегодня хочется провести вечер дома в тишине. Давай перенесём прогулку на субботу?»"},"tense":{"advice":"Если замечаете, что начинаете отвечать резче, попросите о короткой паузе, пока разговор не перерос в ссору.","example":"«Я начинаю злиться и могу сказать лишнее. Давай прервёмся на десять минут и продолжим?»"},"pause":{"advice":"Попробуйте объяснить, что именно вам сейчас нужно. В тишине можно побыть и вдвоём.","example":"«Давай немного посидим рядом без музыки и разговоров? Мне так будет легче отдохнуть»."}}},"redeem":{"open":"У меня есть код Big Five","entry":"Как получить отчёт по коду","before":"Пройдите тест или откройте свой сохранённый результат. В конце введите код из приглашения.","title":"Получите отчёт по коду","subtitle":"Введите код из приглашения. Укажите имя для обложки и личную почту для PDF. Организатор увидит только статус кода.","token":"Код Big Five","name":"Имя в отчёте","email":"Куда прислать PDF","send":"Получить отчёт без доплаты","back":"Вернуться к покупке","accept":"Нажимая кнопку, вы принимаете {offer} и соглашаетесь на обработку данных для подготовки и отправки отчёта.","offer":"условия оферты","privacy":"Политика конфиденциальности","link":"К форме получения отчёта","invalid":"Проверьте код. Нужен код из приглашения Big Five, начинающийся с BF5.","used":"Этот код уже использован. Проверьте почту или обратитесь в поддержку.","expired":"Код больше не действует. Свяжитесь с организатором.","badName":"Укажите имя буквами, не более 60 знаков.","badEmail":"Проверьте адрес электронной почты.","wait":"Проверяем код…","error":"Не удалось подтвердить активацию. Повторите с теми же данными или обратитесь в поддержку.","busy":"Слишком много попыток. Попробуйте позже.","done":"Код принят","success":"Отчёт придёт на {email} в течение 24 часов. Сохраните номер обращения {ref}.","support":"Помощь с отчётом"},"start":"Начать тест","resume":"Продолжить ({n} из {total})","restart":"Начать заново","showLast":"Показать мой прошлый результат","step":"Шаг {n} из {total}","count":"Ответов: {n} из {total}","hint":"Оцените, насколько каждое утверждение про вас. Отвечайте так, как бывает обычно, а не как хотелось бы. Правильных ответов нет.","scale":["Совсем не про меня","Скорее не про меня","Наполовину","Скорее про меня","Точно про меня"],"next":"Далее","back":"Назад","finish":"Показать результат","needAll":"Ответьте на все утверждения на этой странице.","items":{"VO1":"Я легко злюсь.","VO2":"Я легко расстраиваюсь.","VO3":"Моё настроение часто меняется.","VO4":"Настроение у меня легко скачет то вверх, то вниз.","VO5":"Меня легко взвинтить.","VO6":"Я быстро вспыхиваю.","VO7":"Я редко раздражаюсь.","VO8":"Я держу свои эмоции под контролем.","VO9":"Я редко теряю самообладание.","VO10":"Меня трудно вывести из себя.","WI1":"Меня часто одолевают сомнения.","WI2":"Я легко ощущаю угрозу.","WI3":"Я часто тревожусь о разных вещах.","WI4":"Я легко падаю духом.","WI5":"Когда происходит много всего, я легко теряюсь.","WI6":"Я многого боюсь.","WI7":"Мне редко бывает грустно.","WI8":"Я в ладу с собой.","WI9":"Я редко бываю в подавленном настроении.","WI10":"Меня трудно смутить.","CO1":"Я чувствую эмоции других людей.","CO2":"Я интересуюсь, как дела у других.","CO3":"Я сочувствую переживаниям других людей.","CO4":"Мне не безразлично, как живут другие люди.","CO5":"Мне нравится что-то делать для других.","CO6":"Чужие проблемы мне неинтересны.","CO7":"Чужие нужды меня не волнуют.","CO8":"Я равнодушно отношусь к чувствам других.","CO9":"Я не нахожу времени для других людей.","CO10":"Мягкость — это не про меня.","PO1":"Я уважаю авторитеты.","PO2":"Мне неприятно выглядеть навязчиво.","PO3":"Я стараюсь не навязывать свою волю другим.","PO4":"Я редко давлю на людей.","PO5":"Я задеваю людей обидными словами.","PO6":"Я считаю, что я лучше других.","PO7":"Я использую других в своих интересах.","PO8":"Я ищу конфликтов.","PO9":"Мне нравятся стычки и жаркие споры.","PO10":"Для меня важнее всего личная выгода.","IN1":"Я выполняю свои планы.","IN2":"Я довожу начатое до конца.","IN3":"Я быстро справляюсь с делами.","IN4":"Я всегда знаю, что делаю.","IN5":"Я трачу время впустую.","IN6":"Мне трудно взяться за работу.","IN7":"Я часто что-нибудь порчу или путаю.","IN8":"Мне трудно сосредоточиться на текущем деле.","IN9":"Я откладываю решения.","IN10":"Я легко отвлекаюсь.","OR1":"Я люблю порядок.","OR2":"У меня всё лежит на своих местах.","OR3":"Я живу по расписанию.","OR4":"Я хочу, чтобы всё было сделано как следует.","OR5":"Я слежу, чтобы правила соблюдались.","OR6":"Мне важно, чтобы ни одна мелочь не была упущена.","OR7":"Я оставляю свои вещи где попало.","OR8":"Неаккуратные люди меня не раздражают.","OR9":"Беспорядок меня не беспокоит.","OR10":"Я не люблю рутину.","EN1":"Я легко завожу друзей.","EN2":"Я быстро сближаюсь с людьми.","EN3":"Когда мне радостно, я этого не скрываю.","EN4":"Я умею весело проводить время.","EN5":"Я много смеюсь.","EN6":"Меня трудно узнать по-настоящему.","EN7":"Я держу людей на расстоянии.","EN8":"Я мало рассказываю о себе.","EN9":"Меня редко заражает общий азарт.","EN10":"Я не из тех, кто легко загорается.","AS1":"Я беру руководство на себя.","AS2":"У меня сильный характер.","AS3":"Я умею увлечь людей.","AS4":"Я вижу в себе хорошего лидера.","AS5":"Я умею уговорить других что-то сделать.","AS6":"Я начинаю действовать раньше других.","AS7":"Напористость — не моя черта.","AS8":"У меня нет таланта влиять на людей.","AS9":"Я жду, пока другие возьмут инициативу.","AS10":"Я держу своё мнение при себе.","IT1":"Я быстро всё схватываю.","IT2":"Я справляюсь с большим объёмом информации.","IT3":"Мне нравится решать сложные задачи.","IT4":"У меня богатый словарный запас.","IT5":"Я быстро соображаю.","IT6":"Я ясно формулирую мысли.","IT7":"Мне трудно понимать абстрактные идеи.","IT8":"Я избегаю философских разговоров.","IT9":"Я не берусь за сложные книги и тексты.","IT10":"Я медленно осваиваю новое.","OP1":"Я наслаждаюсь красотой природы.","OP2":"Я считаю искусство важным.","OP3":"Я люблю поразмышлять.","OP4":"Я глубоко погружаюсь в музыку.","OP5":"Я замечаю красоту там, где другие её не видят.","OP6":"Мне нужно творчество, чтобы выразить себя.","OP7":"Я не люблю стихи.","OP8":"Я редко погружаюсь в свои мысли.","OP9":"Я редко витаю в облаках.","OP10":"Я редко замечаю, какое настроение передают картины и фотографии."},"result":{"eyebrow":"Большая пятёрка","title":"Ваш профиль","date":"Тест пройден {date}","lead":"У каждой черты — число от 1 до 99: сколько человек из 100 набирают меньше вас. 50 — ровно середина. Ни высокий, ни низкий балл не лучше другого: у каждого полюса свои сильные стороны и свои риски.","summary":"Пять черт","scaleCap":"Число — сколько человек из 100 набирают меньше вас.","above":"Выше, чем у {n} из 100","aboveShort":"выше, чем у {n} из 100","levels":["низкий уровень","ниже среднего","средний уровень","выше среднего","высокий уровень"],"disc":{"title":"Теперь — ваш стиль в работе и общении","text":"Большая пятёрка описывает характер в целом. Тест DISC показывает, как вы действуете в работе и общении: ваш ведущий стиль, сильные стороны и как договариваться с людьми других стилей. 10 минут, бесплатно.","button":"Пройти тест DISC"},"again":"Пройти тест заново"},"traits":{"O":{"name":"Открытость опыту","en":"Openness","what":"Насколько вас тянет к новым идеям, впечатлениям, искусству и сложным вопросам.","high":"Вам интересно новое: идеи, книги, места, необычные взгляды. Вы легко замечаете связи, любите разобраться, как всё устроено, и цените красоту. Рутина и «так принято» быстро утомляют — в работе вам важно место для поиска.","mid":"Вы открыты новому, когда в нём есть смысл, но не гонитесь за новизной ради новизны. Можете увлечься идеей или книгой, а можете спокойно работать по проверенной схеме — по обстоятельствам.","low":"Вы человек практики: цените проверенное, понятное и полезное. Абстрактные рассуждения и эксперименты вам интересны, когда из них есть прямой толк. Зато на вас можно положиться там, где нужны здравый смысл и устойчивость."},"C":{"name":"Добросовестность","en":"Conscientiousness","what":"Насколько вы собраны, организованы и доводите дела до конца.","high":"Вы держите слово, планируете и доводите начатое до конца. Порядок в делах для вас естественен, на вас полагаются. Обратная сторона — трудно расслабиться и отпустить контроль, а чужая небрежность может сильно раздражать.","mid":"Вы собираетесь, когда дело важно, и позволяете себе гибкость, когда нет. Планы у вас есть, но не железные; порядок — по необходимости.","low":"Вы действуете гибко и по настроению, легко меняете планы и не любите жёстких рамок. Это помогает импровизировать, но сроки, рутина и мелочи даются труднее — выручают внешние напоминания и простые договорённости с собой."},"E":{"name":"Экстраверсия","en":"Extraversion","what":"Сколько энергии вы получаете от людей, общения и действия.","high":"Вы заряжаетесь от людей и событий: легко знакомитесь, много говорите, берёте инициативу. Долгая тишина и одиночество быстро надоедают. Стоит оставлять место и тем, кто говорит тише.","mid":"Вам хорошо и в компании, и наедине с собой. Можете вести разговор, а можете слушать — смотря по ситуации и людям.","low":"Вы бережёте энергию: предпочитаете узкий круг, глубокие разговоры и время наедине с собой. Не стремитесь в центр внимания и не торопитесь брать слово — зато обдумываете, прежде чем сказать."},"A":{"name":"Доброжелательность","en":"Agreeableness","what":"Насколько вы ориентированы на других людей, сотрудничество и мир в отношениях.","high":"Вам важны люди и отношения: вы сочувствуете, помогаете, ищете согласие и избегаете резкости. С вами легко работать. Риск — уступать там, где стоило бы отстоять своё.","mid":"Вы внимательны к людям, но умеете и настоять на своём. Помогаете охотно, хотя не в ущерб себе.","low":"Вы прямолинейны и независимы: говорите, что думаете, спокойно идёте на спор и ставите дело выше чужих чувств. Это помогает в переговорах и жёстких решениях, но в отношениях может восприниматься как резкость."},"N":{"name":"Нейротизм","en":"Neuroticism","what":"Насколько сильно вы реагируете на стресс, неудачи и неприятности. Высокий балл здесь — чувствительность, а не болезнь.","high":"Вы остро чувствуете стресс: переживаете, сомневаетесь, долго отходите от неприятностей. Такая чувствительность помогает заранее замечать риски, но отнимает силы — важно знать, что вас восстанавливает, и не оставаться с тревогой один на один.","mid":"Вы реагируете на стресс как большинство людей: можете переживать и злиться, но обычно быстро возвращаетесь в равновесие.","low":"Вы эмоционально устойчивы: спокойно переносите давление, редко тревожитесь и быстро восстанавливаетесь. Обратная сторона — можно недооценить реальный риск или чужие переживания."}},"aspects":{"IT":{"name":"Интеллектуальность","high":"Любите сложные задачи и быстро разбираетесь в новом.","mid":"Охотно думаете над сложным, если задача того стоит.","low":"Предпочитаете ясные задачи без лишней теории."},"OP":{"name":"Восприимчивость","high":"Тонко чувствуете искусство, музыку и природу, много размышляете и фантазируете.","mid":"Искусство и фантазия занимают в жизни своё место, но не главное.","low":"Вас больше занимает реальное и конкретное, чем фантазии и искусство."},"IN":{"name":"Собранность","high":"Быстро берётесь за дело и доводите его до конца.","mid":"Работаете стабильно, хотя неприятное иногда откладываете.","low":"Бывает трудно начать и не отвлекаться."},"OR":{"name":"Упорядоченность","high":"Любите порядок, расписание и чтобы всё было по правилам.","mid":"Порядок поддерживаете, но без педантизма.","low":"Беспорядок и отступления от правил вас мало беспокоят."},"EN":{"name":"Энтузиазм","high":"Легко сходитесь с людьми и открыто показываете радость.","mid":"Дружелюбны, но открываетесь не всем сразу.","low":"Сдержанны и раскрываетесь не сразу и не перед всеми."},"AS":{"name":"Напористость","high":"Берёте руководство на себя и умеете вести за собой.","mid":"Можете взять слово и повести, когда нужно.","low":"Охотнее даёте вести другим и держите мнение при себе."},"CO":{"name":"Сочувствие","high":"Тонко чувствуете других и охотно помогаете.","mid":"Сочувствуете, но не растворяетесь в чужих проблемах.","low":"Чужие переживания трогают вас меньше, чем дело."},"PO":{"name":"Уважительность","high":"Избегаете давления и конфликтов, уважаете правила и других.","mid":"Обычно тактичны, но можете и надавить.","low":"Не боитесь конфликта и прямо добиваетесь своего."},"VO":{"name":"Вспыльчивость","high":"Быстро раздражаетесь, настроение легко меняется.","mid":"Иногда вспыхиваете, но быстро отходите.","low":"Редко раздражаетесь и держите эмоции под контролем."},"WI":{"name":"Тревожность","high":"Часто тревожитесь, сомневаетесь и легко падаете духом.","mid":"Тревожитесь по делу, но не постоянно.","low":"Редко тревожитесь и спокойно переносите неудачи."}},"paper":{"eyebrow":"Бумажный бланк","title":"Введите результат с бланка","lead":"Перенесите суммы аспектов из таблицы «Подсчёт результата» на четвёртой странице бланка — сайт покажет обычный результат: место среди других людей по каждой черте и аспекту и описание черт.","colAspect":"Черта и аспект","colSum":"Сумма аспекта (10–50)","traitSum":"Сумма черты","note":"Суммы черт вписывать не нужно — сайт посчитает их сам. Результат считается прямо на странице и сохраняется только в вашем браузере.","errEmpty":"Впишите все десять сумм аспектов — целые числа от 10 до 50.","button":"Показать результат","alt":"Нет бланка под рукой?","altButton":"Пройти тест онлайн — около 15 минут","introLink":"Прошли тест на бумаге? Введите результат с бланка"}}, loc: "ru-RU", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "Подробнее о черте «{name}»", buy: {"T":{"checkout":"Перейти к оплате","noteHtml":"Нажимая «Купить», вы принимаете условия \u003ca href=\"../../ru/offer/\">публичной оферты\u003c/a>. Данные карты вы вводите на защищённой странице банка.","errorHtml":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Принимаем к оплате:\u003c/span>\u003cspan class=\"pm pm-mir\">МИР\u003c/span>\u003cspan class=\"pm pm-sbp\">СБП\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"Что входит в расширенный отчёт","offer":{"price":490,"regular":790,"ms":86400000,"priceText":"⁢490⁢ ₽","regularText":"⁣790⁣ ₽","regularLabel":"Обычная цена","cta":"Отчёт за ⁢490⁢ ₽","note":"Скидка действует ⁡24 часа⁡ после теста. Разовая оплата без подписки.","left":"Осталось","expired":"Срок специальной цены истёк: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","button":"Купить персональный расширенный отчёт за ⁢490⁢ ₽"},"sale":{"cta":"{occasion}: отчёт за {salePrice} ₽","note":"Скидка действует до конца дня {day}.","expired":"Распродажа закончилась: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","regularLabel":"Обычная цена","regularTpl":"\u0001 ₽","occasions":{"bf":"Чёрная пятница","sale":"Распродажа"},"plain":false},"code":null,"text":"Отчёт придёт письмом на ваш e-mail сразу после оплаты: файл PDF во вложении. На тот же адрес придёт кассовый чек.","emailLabel":"E-mail для получения отчёта в формате PDF","emailPlaceholder":"Введите свой e-mail","button":"Купить","badEmail":"Проверьте адрес: на него придут отчёт и чек.","wait":"Переходим к оплате…","guarantee":"","payPage":"","nameLabel":"Имя для отчёта","nameHint":"Имя будет на обложке и на каждом листе отчёта.","nameRequired":"Укажите имя: оно будет в отчёте."},"captions":{"inside":"В расширенном отчёте","buy":"Получить отчёт за {amount}","close":"Свернуть форму","payment":"Разовая оплата · Без подписки","delivery":"PDF-отчёт придёт на почту","priceNote":"Скидка {saving} ₽ в течение {period} после теста","periodUnits":{"hour":["часа","часов","часов"],"minute":["минуты","минут","минут"]}},"block":{"eyebrow":"Расширенный отчёт","title":"Ваш расширенный отчёт «Большая пятёрка»","lead":"Выше краткий результат. В именном отчёте около 28 листов о вас: что значат ваши числа в работе и в отношениях, какие сочетания черт у вас заметнее всего, что помогает при стрессе и с чего начать в ближайший месяц.","listTitle":"Чего нет в кратком результате, но есть в отчёте","list":["Что значит ваш уровень каждой из пяти черт и каждого из десяти аспектов","Как черты проявляются в работе и в отношениях: сильные стороны и риски","Сочетания черт, которые заметнее всего в вашем профиле","Работа и карьера: подходящая среда, задачи и то, что выматывает","Как вас видят окружающие и что им полезно сказать о себе","Ранние признаки перегрузки и то, что помогает восстановиться","План на 30 дней и главное на одном листе"],"samplesTitle":"Как выглядит отчёт","sampleAlt":["Обложка расширенного отчёта «Большая пятёрка» с именем и пятью чертами","Лист «Ваш профиль»: пять черт и десять аспектов на одной схеме","Лист главы о черте: два аспекта, работа и отношения","Лист «Сочетания черт» с советом","Лист «План на 30 дней»"],"sampleNote":"Листы образца условного участника. Ваш отчёт собирается по вашим числам.","nameHint":"Имя будет на обложке и на каждом листе отчёта."},"thanks":{"title":"Оплата получена","text":"Отчёт «Большая пятёрка» собирается и придёт на {email} в течение нескольких минут. Если письма нет, загляните в папку «Спам».","textNoEmail":"Отчёт «Большая пятёрка» собирается и придёт на e-mail, указанный при оплате, в течение нескольких минут. Если письма нет, загляните в папку «Спам».","order":"Номер заказа: {order}","statusWait":"Ждём подтверждения оплаты от банка…","statusPaid":"Оплата подтверждена, отчёт собирается…","statusSent":"Отчёт отправлен на e-mail."},"fail":{"title":"Оплата не прошла","text":"Деньги не списаны. Можно попробовать ещё раз: откройте свой результат, форма покупки под ним.","button":"Открыть результат","order":"Номер заказа: {order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"ru","dateLocale":"ru-RU"},"price":"⁣790⁣ ₽","currency":"RUB","sheets":[["../../bigfive/ru-1.webp","../../bigfive/ru-1-s.webp"],["../../bigfive/ru-2.webp","../../bigfive/ru-2-s.webp"],["../../bigfive/ru-3.webp","../../bigfive/ru-3-s.webp"],["../../bigfive/ru-4.webp","../../bigfive/ru-4-s.webp"],["../../bigfive/ru-5.webp","../../bigfive/ru-5-s.webp"]]}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
+initBigFive({T: {"situations":{"title":"Что для вас сейчас важно?","hint":"Выберите вопрос и получите бесплатный совет по вашему профилю.","back":"Все вопросы","details":"Подробнее о пяти чертах","summary":"Как сочетаются ваши черты, где они помогают в работе и отношениях и что попробовать в ближайшие 30 дней.","intro":{"explore":"Вам интересно разбираться в новых задачах. Проще всего сосредоточиться, когда можно поработать в тишине, а потом обсудить результат с командой.","social":"Вы легко вступаете в разговор и любите решать вопросы на ходу. Когда идей много, бывает трудно выбрать, за какую взяться первой.","Ohigh":"Вам нравится разбираться в незнакомом. Даже в привычном деле вы можете увлечься поиском нового способа его сделать.","Olow":"Вам проще оценить идею на конкретном примере. Если привычный способ работает, для перемен нужен веский повод.","Chigh":"Вы стараетесь выполнять обещания. Даже когда интерес к задаче уже прошёл, вам важно довести её до конца.","Clow":"Вам удобно решать по ходу дела, что делать дальше. Когда задач много, часть мелких договорённостей может потеряться.","Ehigh":"Вам часто проще разобраться в вопросе, обсуждая его с кем-то. Живой отклик помогает развить мысль.","Elow":"Вам бывает легче сначала обдумать идею самостоятельно, а потом обсудить её с одним-двумя людьми.","Ahigh":"Вы быстро замечаете, кому нужна поддержка. Порой проще согласиться помочь, чем попросить время на свои дела.","Alow":"Вы готовы прямо сказать, с чем не согласны, даже если остальные уже приняли решение.","Nhigh":"После трудного разговора вы можете ещё долго обдумывать, что произошло и стоило ли ответить иначе.","Nlow":"Когда что-то идёт не по плану, вам обычно удаётся сохранить спокойствие и переключиться на следующий шаг.","balanced":"По всем пяти чертам ваши показатели близки к середине шкалы. Внутри одной черты различия могут быть заметнее."},"interview":{"question":"Что спросить на собеседовании?","offer":"Какие задачи вам подходят, что может утомлять и в какой рабочей обстановке вам проще сосредоточиться.","quiet":{"advice":"Если вам важно подолгу работать без перерыва, уточните, как в команде принято отвечать на сообщения.","example":"«Как часто у вас получается выделить пару часов подряд на одну задачу, без встреч и звонков?»"},"team":{"advice":"Вам может не хватать живого обсуждения, особенно на удалёнке. Спросите, как здесь принято делиться идеями, пока они ещё в работе.","example":"«Если я хочу обсудить черновик, к кому могу обратиться и как быстро мы сможем созвониться?»"},"learn":{"advice":"Вас может привлечь обещание разнообразных задач. Узнайте, чему на этой должности действительно приходится учиться.","example":"«Что нового освоил человек на этой позиции за последние полгода?»"},"order":{"advice":"Вам проще планировать работу, когда приоритеты понятны. Расспросите о последнем случае, когда планы пришлось менять.","example":"«Когда появляется срочная задача, кто решает, что можно отложить?»"},"typical":{"advice":"Чтобы представить себя на этом месте, попросите описать недавний рабочий день. Так проще заметить то, о чём в вакансии не пишут.","example":"«Чем человек на этой должности занимался вчера и что заняло больше всего времени?»"}},"load":{"question":"Как понять, что я беру на себя слишком много?","offer":"По каким признакам вы можете заметить перегрузку и какие способы восстановления стоит попробовать.","help":{"advice":"Вы охотно помогаете и стараетесь держать слово. Присмотритесь, как часто из-за чужих просьб ваши дела сдвигаются на вечер.","example":"Перед следующим «да» откройте календарь. Какое дело придётся отложить? Когда вы сможете к нему вернуться?"},"worry":{"advice":"Если вы мысленно возвращаетесь к работе даже за ужином, проверьте, сколько незакрытых вопросов приходится держать в голове.","example":"Выпишите три дела, которые не дают покоя. Для каждого решите, когда к нему вернётесь."},"finish":{"advice":"Вам важно доводить начатое до конца. Обратите внимание, не уходит ли время отдыха на последние мелкие правки.","example":"Перед началом работы запишите, что будет считаться готовым результатом. В конце дня сверьтесь с этой записью."},"scatter":{"advice":"Когда планы часто меняются, легко упустить небольшие обещания. Если о них всё чаще напоминают другие, проверьте нагрузку.","example":"Соберите в один список всё, что пообещали за неделю. Какие сроки стоит пересогласовать уже сегодня?"},"check":{"advice":"Сравните планы на прошлую неделю с тем, на что в итоге ушло время. Что пришлось отменять несколько раз подряд?","example":"Если из календаря первым исчезает отдых, попробуйте заранее оставить один вечер свободным."}},"space":{"question":"Как объяснить близким, что мне нужна тишина?","offer":"Как близкие могут понимать ваши поступки и о чём стоит договориться, чтобы реже обижать друг друга.","gentle":{"advice":"Если вы боитесь обидеть близкого человека, скажите, когда сможете уделить ему внимание. Так паузу проще понять.","example":"«Я хочу тебя выслушать. Можно мне полчаса тишины, а потом мы спокойно поговорим?»"},"quiet":{"advice":"Даже после приятной встречи вам может хотеться побыть наедине с собой. Объясните, как вы обычно отдыхаете после общения.","example":"«Мне было хорошо в гостях. Сейчас хочется немного помолчать. Давай за чаем обсудим, как всё прошло?»"},"social":{"advice":"Если обычно вы сами предлагаете встретиться, внезапная отмена планов может удивить близких. Предложите другой день.","example":"«Сегодня хочется провести вечер дома в тишине. Давай перенесём прогулку на субботу?»"},"tense":{"advice":"Если замечаете, что начинаете отвечать резче, попросите о короткой паузе, пока разговор не перерос в ссору.","example":"«Я начинаю злиться и могу сказать лишнее. Давай прервёмся на десять минут и продолжим?»"},"pause":{"advice":"Попробуйте объяснить, что именно вам сейчас нужно. В тишине можно побыть и вдвоём.","example":"«Давай немного посидим рядом без музыки и разговоров? Мне так будет легче отдохнуть»."}}},"redeem":{"open":"У меня есть код Big Five","entry":"Как получить отчёт по коду","before":"Пройдите тест или откройте свой сохранённый результат. В конце введите код из приглашения.","title":"Получите отчёт по коду","subtitle":"Введите код из приглашения. Укажите имя для обложки и личную почту для PDF. Организатор увидит только статус кода.","token":"Код Big Five","name":"Имя в отчёте","email":"Куда прислать PDF","send":"Получить отчёт без доплаты","back":"Вернуться к покупке","accept":"Нажимая кнопку, вы принимаете {offer} и соглашаетесь на обработку данных для подготовки и отправки отчёта.","offer":"условия оферты","privacy":"Политика конфиденциальности","link":"К форме получения отчёта","invalid":"Проверьте код. Нужен код из приглашения Big Five, начинающийся с BF5.","used":"Этот код уже использован. Проверьте почту или обратитесь в поддержку.","expired":"Код больше не действует. Свяжитесь с организатором.","badName":"Укажите имя буквами, не более 60 знаков.","badEmail":"Проверьте адрес электронной почты.","wait":"Проверяем код…","error":"Не удалось подтвердить активацию. Повторите с теми же данными или обратитесь в поддержку.","busy":"Слишком много попыток. Попробуйте позже.","done":"Код принят","success":"Отчёт придёт на {email} в течение 24 часов. Сохраните номер обращения {ref}.","support":"Помощь с отчётом"},"start":"Начать тест","resume":"Продолжить ({n} из {total})","restart":"Начать заново","showLast":"Показать мой прошлый результат","step":"Шаг {n} из {total}","count":"Ответов: {n} из {total}","hint":"Оцените, насколько каждое утверждение про вас. Отвечайте так, как бывает обычно, а не как хотелось бы. Правильных ответов нет.","scale":["Совсем не про меня","Скорее не про меня","Наполовину","Скорее про меня","Точно про меня"],"next":"Далее","back":"Назад","finish":"Показать результат","needAll":"Ответьте на все утверждения на этой странице.","items":{"VO1":"Я легко злюсь.","VO2":"Я легко расстраиваюсь.","VO3":"Моё настроение часто меняется.","VO4":"Настроение у меня легко скачет то вверх, то вниз.","VO5":"Меня легко взвинтить.","VO6":"Я быстро вспыхиваю.","VO7":"Я редко раздражаюсь.","VO8":"Я держу свои эмоции под контролем.","VO9":"Я редко теряю самообладание.","VO10":"Меня трудно вывести из себя.","WI1":"Меня часто одолевают сомнения.","WI2":"Я легко ощущаю угрозу.","WI3":"Я часто тревожусь о разных вещах.","WI4":"Я легко падаю духом.","WI5":"Когда происходит много всего, я легко теряюсь.","WI6":"Я многого боюсь.","WI7":"Мне редко бывает грустно.","WI8":"Я в ладу с собой.","WI9":"Я редко бываю в подавленном настроении.","WI10":"Меня трудно смутить.","CO1":"Я чувствую эмоции других людей.","CO2":"Я интересуюсь, как дела у других.","CO3":"Я сочувствую переживаниям других людей.","CO4":"Мне не безразлично, как живут другие люди.","CO5":"Мне нравится что-то делать для других.","CO6":"Чужие проблемы мне неинтересны.","CO7":"Чужие нужды меня не волнуют.","CO8":"Я равнодушно отношусь к чувствам других.","CO9":"Я не нахожу времени для других людей.","CO10":"Мягкость — это не про меня.","PO1":"Я уважаю авторитеты.","PO2":"Мне неприятно выглядеть навязчиво.","PO3":"Я стараюсь не навязывать свою волю другим.","PO4":"Я редко давлю на людей.","PO5":"Я задеваю людей обидными словами.","PO6":"Я считаю, что я лучше других.","PO7":"Я использую других в своих интересах.","PO8":"Я ищу конфликтов.","PO9":"Мне нравятся стычки и жаркие споры.","PO10":"Для меня важнее всего личная выгода.","IN1":"Я выполняю свои планы.","IN2":"Я довожу начатое до конца.","IN3":"Я быстро справляюсь с делами.","IN4":"Я всегда знаю, что делаю.","IN5":"Я трачу время впустую.","IN6":"Мне трудно взяться за работу.","IN7":"Я часто что-нибудь порчу или путаю.","IN8":"Мне трудно сосредоточиться на текущем деле.","IN9":"Я откладываю решения.","IN10":"Я легко отвлекаюсь.","OR1":"Я люблю порядок.","OR2":"У меня всё лежит на своих местах.","OR3":"Я живу по расписанию.","OR4":"Я хочу, чтобы всё было сделано как следует.","OR5":"Я слежу, чтобы правила соблюдались.","OR6":"Мне важно, чтобы ни одна мелочь не была упущена.","OR7":"Я оставляю свои вещи где попало.","OR8":"Неаккуратные люди меня не раздражают.","OR9":"Беспорядок меня не беспокоит.","OR10":"Я не люблю рутину.","EN1":"Я легко завожу друзей.","EN2":"Я быстро сближаюсь с людьми.","EN3":"Когда мне радостно, я этого не скрываю.","EN4":"Я умею весело проводить время.","EN5":"Я много смеюсь.","EN6":"Меня трудно узнать по-настоящему.","EN7":"Я держу людей на расстоянии.","EN8":"Я мало рассказываю о себе.","EN9":"Меня редко заражает общий азарт.","EN10":"Я не из тех, кто легко загорается.","AS1":"Я беру руководство на себя.","AS2":"У меня сильный характер.","AS3":"Я умею увлечь людей.","AS4":"Я вижу в себе хорошего лидера.","AS5":"Я умею уговорить других что-то сделать.","AS6":"Я начинаю действовать раньше других.","AS7":"Напористость — не моя черта.","AS8":"У меня нет таланта влиять на людей.","AS9":"Я жду, пока другие возьмут инициативу.","AS10":"Я держу своё мнение при себе.","IT1":"Я быстро всё схватываю.","IT2":"Я справляюсь с большим объёмом информации.","IT3":"Мне нравится решать сложные задачи.","IT4":"У меня богатый словарный запас.","IT5":"Я быстро соображаю.","IT6":"Я ясно формулирую мысли.","IT7":"Мне трудно понимать абстрактные идеи.","IT8":"Я избегаю философских разговоров.","IT9":"Я не берусь за сложные книги и тексты.","IT10":"Я медленно осваиваю новое.","OP1":"Я наслаждаюсь красотой природы.","OP2":"Я считаю искусство важным.","OP3":"Я люблю поразмышлять.","OP4":"Я глубоко погружаюсь в музыку.","OP5":"Я замечаю красоту там, где другие её не видят.","OP6":"Мне нужно творчество, чтобы выразить себя.","OP7":"Я не люблю стихи.","OP8":"Я редко погружаюсь в свои мысли.","OP9":"Я редко витаю в облаках.","OP10":"Я редко замечаю, какое настроение передают картины и фотографии."},"result":{"eyebrow":"Большая пятёрка","title":"Ваш профиль","date":"Тест пройден {date}","lead":"У каждой черты — число от 1 до 99: сколько человек из 100 набирают меньше вас. 50 — ровно середина. Ни высокий, ни низкий балл не лучше другого: у каждого полюса свои сильные стороны и свои риски.","summary":"Пять черт","scaleCap":"Число — сколько человек из 100 набирают меньше вас.","above":"Выше, чем у {n} из 100","aboveShort":"выше, чем у {n} из 100","levels":["низкий уровень","ниже среднего","средний уровень","выше среднего","высокий уровень"],"disc":{"title":"Теперь — ваш стиль в работе и общении","text":"Большая пятёрка описывает характер в целом. Тест DISC показывает, как вы действуете в работе и общении: ваш ведущий стиль, сильные стороны и как договариваться с людьми других стилей. 10 минут, бесплатно.","button":"Пройти тест DISC"},"again":"Пройти тест заново"},"traits":{"O":{"name":"Открытость опыту","en":"Openness","what":"Насколько вас тянет к новым идеям, впечатлениям, искусству и сложным вопросам.","high":"Вам интересно новое: идеи, книги, места, необычные взгляды. Вы легко замечаете связи, любите разобраться, как всё устроено, и цените красоту. Рутина и «так принято» быстро утомляют — в работе вам важно место для поиска.","mid":"Вы открыты новому, когда в нём есть смысл, но не гонитесь за новизной ради новизны. Можете увлечься идеей или книгой, а можете спокойно работать по проверенной схеме — по обстоятельствам.","low":"Вы человек практики: цените проверенное, понятное и полезное. Абстрактные рассуждения и эксперименты вам интересны, когда из них есть прямой толк. Зато на вас можно положиться там, где нужны здравый смысл и устойчивость."},"C":{"name":"Добросовестность","en":"Conscientiousness","what":"Насколько вы собраны, организованы и доводите дела до конца.","high":"Вы держите слово, планируете и доводите начатое до конца. Порядок в делах для вас естественен, на вас полагаются. Обратная сторона — трудно расслабиться и отпустить контроль, а чужая небрежность может сильно раздражать.","mid":"Вы собираетесь, когда дело важно, и позволяете себе гибкость, когда нет. Планы у вас есть, но не железные; порядок — по необходимости.","low":"Вы действуете гибко и по настроению, легко меняете планы и не любите жёстких рамок. Это помогает импровизировать, но сроки, рутина и мелочи даются труднее — выручают внешние напоминания и простые договорённости с собой."},"E":{"name":"Экстраверсия","en":"Extraversion","what":"Сколько энергии вы получаете от людей, общения и действия.","high":"Вы заряжаетесь от людей и событий: легко знакомитесь, много говорите, берёте инициативу. Долгая тишина и одиночество быстро надоедают. Стоит оставлять место и тем, кто говорит тише.","mid":"Вам хорошо и в компании, и наедине с собой. Можете вести разговор, а можете слушать — смотря по ситуации и людям.","low":"Вы бережёте энергию: предпочитаете узкий круг, глубокие разговоры и время наедине с собой. Не стремитесь в центр внимания и не торопитесь брать слово — зато обдумываете, прежде чем сказать."},"A":{"name":"Доброжелательность","en":"Agreeableness","what":"Насколько вы ориентированы на других людей, сотрудничество и мир в отношениях.","high":"Вам важны люди и отношения: вы сочувствуете, помогаете, ищете согласие и избегаете резкости. С вами легко работать. Риск — уступать там, где стоило бы отстоять своё.","mid":"Вы внимательны к людям, но умеете и настоять на своём. Помогаете охотно, хотя не в ущерб себе.","low":"Вы прямолинейны и независимы: говорите, что думаете, спокойно идёте на спор и ставите дело выше чужих чувств. Это помогает в переговорах и жёстких решениях, но в отношениях может восприниматься как резкость."},"N":{"name":"Нейротизм","en":"Neuroticism","what":"Насколько сильно вы реагируете на стресс, неудачи и неприятности. Высокий балл здесь — чувствительность, а не болезнь.","high":"Вы остро чувствуете стресс: переживаете, сомневаетесь, долго отходите от неприятностей. Такая чувствительность помогает заранее замечать риски, но отнимает силы — важно знать, что вас восстанавливает, и не оставаться с тревогой один на один.","mid":"Вы реагируете на стресс как большинство людей: можете переживать и злиться, но обычно быстро возвращаетесь в равновесие.","low":"Вы эмоционально устойчивы: спокойно переносите давление, редко тревожитесь и быстро восстанавливаетесь. Обратная сторона — можно недооценить реальный риск или чужие переживания."}},"aspects":{"IT":{"name":"Интеллектуальность","high":"Любите сложные задачи и быстро разбираетесь в новом.","mid":"Охотно думаете над сложным, если задача того стоит.","low":"Предпочитаете ясные задачи без лишней теории."},"OP":{"name":"Восприимчивость","high":"Тонко чувствуете искусство, музыку и природу, много размышляете и фантазируете.","mid":"Искусство и фантазия занимают в жизни своё место, но не главное.","low":"Вас больше занимает реальное и конкретное, чем фантазии и искусство."},"IN":{"name":"Собранность","high":"Быстро берётесь за дело и доводите его до конца.","mid":"Работаете стабильно, хотя неприятное иногда откладываете.","low":"Бывает трудно начать и не отвлекаться."},"OR":{"name":"Упорядоченность","high":"Любите порядок, расписание и чтобы всё было по правилам.","mid":"Порядок поддерживаете, но без педантизма.","low":"Беспорядок и отступления от правил вас мало беспокоят."},"EN":{"name":"Энтузиазм","high":"Легко сходитесь с людьми и открыто показываете радость.","mid":"Дружелюбны, но открываетесь не всем сразу.","low":"Сдержанны и раскрываетесь не сразу и не перед всеми."},"AS":{"name":"Напористость","high":"Берёте руководство на себя и умеете вести за собой.","mid":"Можете взять слово и повести, когда нужно.","low":"Охотнее даёте вести другим и держите мнение при себе."},"CO":{"name":"Сочувствие","high":"Тонко чувствуете других и охотно помогаете.","mid":"Сочувствуете, но не растворяетесь в чужих проблемах.","low":"Чужие переживания трогают вас меньше, чем дело."},"PO":{"name":"Уважительность","high":"Избегаете давления и конфликтов, уважаете правила и других.","mid":"Обычно тактичны, но можете и надавить.","low":"Не боитесь конфликта и прямо добиваетесь своего."},"VO":{"name":"Вспыльчивость","high":"Быстро раздражаетесь, настроение легко меняется.","mid":"Иногда вспыхиваете, но быстро отходите.","low":"Редко раздражаетесь и держите эмоции под контролем."},"WI":{"name":"Тревожность","high":"Часто тревожитесь, сомневаетесь и легко падаете духом.","mid":"Тревожитесь по делу, но не постоянно.","low":"Редко тревожитесь и спокойно переносите неудачи."}},"paper":{"eyebrow":"Бумажный бланк","title":"Введите результат с бланка","lead":"Перенесите суммы аспектов из таблицы «Подсчёт результата» на четвёртой странице бланка — сайт покажет обычный результат: место среди других людей по каждой черте и аспекту и описание черт.","colAspect":"Черта и аспект","colSum":"Сумма аспекта (10–50)","traitSum":"Сумма черты","note":"Суммы черт вписывать не нужно — сайт посчитает их сам. Результат считается прямо на странице и сохраняется только в вашем браузере.","errEmpty":"Впишите все десять сумм аспектов — целые числа от 10 до 50.","button":"Показать результат","alt":"Нет бланка под рукой?","altButton":"Пройти тест онлайн — около 15 минут","introLink":"Прошли тест на бумаге? Введите результат с бланка"}}, loc: "ru-RU", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "Подробнее о черте «{name}»", buy: {"T":{"checkout":"Перейти к оплате","noteHtml":"Нажимая «Купить», вы принимаете условия \u003ca href=\"../../ru/offer/\">публичной оферты\u003c/a>. Данные карты вы вводите на защищённой странице банка.","errorHtml":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Принимаем к оплате:\u003c/span>\u003cspan class=\"pm pm-mir\">МИР\u003c/span>\u003cspan class=\"pm pm-sbp\">СБП\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"Что входит в расширенный отчёт","offer":{"price":490,"regular":790,"ms":86400000,"priceText":"⁢490⁢ ₽","regularText":"⁣790⁣ ₽","regularLabel":"Обычная цена","cta":"Отчёт за ⁢490⁢ ₽","note":"Скидка действует ⁡24 часа⁡ после теста. Разовая оплата без подписки.","left":"Осталось","expired":"Срок специальной цены истёк: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","button":"Купить персональный расширенный отчёт за ⁢490⁢ ₽"},"sale":{"cta":"{occasion}: отчёт за {salePrice} ₽","note":"Скидка действует до конца дня {day}.","expired":"Распродажа закончилась: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","regularLabel":"Обычная цена","regularTpl":"\u0001 ₽","occasions":{"bf":"Чёрная пятница","sale":"Распродажа"},"plain":false},"code":null,"text":"Отчёт придёт письмом на ваш e-mail сразу после оплаты: файл PDF во вложении. На тот же адрес придёт кассовый чек.","emailLabel":"E-mail для получения отчёта в формате PDF","emailPlaceholder":"Введите свой e-mail","button":"Купить","badEmail":"Проверьте адрес: на него придут отчёт и чек.","wait":"Переходим к оплате…","guarantee":"","payPage":"","nameLabel":"Имя для отчёта","nameHint":"Имя будет на обложке и на каждом листе отчёта.","nameRequired":"Укажите имя: оно будет в отчёте."},"choice":{"buy":"Получить отчёт за {amount}","close":"Свернуть форму","payment":"Разовая оплата · Без подписки","delivery":"PDF-отчёт придёт на почту","priceNote":"Скидка {saving} ₽ в течение {period} после теста","periodUnits":{"hour":["часа","часов","часов"],"minute":["минуты","минут","минут"]},"captions":["Анна Лебедева","Ваш профиль","Открытость опыту","План на 30 дней"],"editions":{"choose":"Выберите отчёт","compare":"Сравнить разделы","recommended":"Выгодно","standard":"Расширенный","premium":"Премиальный","premiumName":"Премиальный отчёт «Большая пятёрка»","small":"8 разделов","large":"13 разделов","includes":"Всё из расширенного отчёта","standardName":"Расширенный отчёт «Большая пятёрка»","items":["5 черт и 10 аспектов личности","Сильные стороны и риски в работе и отношениях","Сочетания черт и 5 упражнений","Выбор работы и задачи, которые вам подходят","Как договариваться и справляться с нагрузкой","15 упражнений, план на 30 дней и памятка"],"currency":"RUB","price":1490,"sampleLength":["17 стр.","27 стр."],"compact":["5 черт и 10 аспектов личности","Сильные стороны и риски в работе и отношениях","Сочетания черт и 5 упражнений","Выбор работы и задачи, которые вам подходят","Как договариваться и справляться с нагрузкой","15 упражнений, план на 30 дней и памятка"],"sections":["Как читать этот отчёт","Ваш профиль","Открытость опыту","Добросовестность","Экстраверсия","Доброжелательность","Нейротизм","Сочетания черт","Работа и карьера","Как вас видят и как с вами договориться","Стресс и восстановление","План на 30 дней","Главное на одном листе"],"priceText":"1 490 ₽","path":"../../bigfive/ru-v2-","sampleCaption":"Листы из отчёта условного участника","sample":"Посмотреть образец","close":"Закрыть","prev":"Назад","next":"Далее","sampleName":"Анна Лебедева","num":["5 упражнений","15 упражнений"]},"display":{"preview":"Образец для профиля «{name}»","visible":"Показаны {shown} страницы из {total}","zoom":"Увеличить страницу","fit":"Уместить страницу","excerpt":"Посмотреть фрагменты отчёта","excerptShort":"Фрагменты отчёта","includes":"Всё из расширенного","delivery":"PDF на почту","compact":["5 черт и 10 аспектов личности","Сильные стороны и риски в работе и отношениях","Сочетания черт и 5 упражнений","Выбор работы и задачи, которые вам подходят","Как договариваться и справляться с нагрузкой","15 упражнений, план на 30 дней и памятка"],"overview":"Разбор вашего профиля"}},"thanks":{"title":"Оплата получена","text":"Отчёт «Большая пятёрка» собирается и придёт на {email} в течение нескольких минут. Если письма нет, загляните в папку «Спам».","textNoEmail":"Отчёт «Большая пятёрка» собирается и придёт на e-mail, указанный при оплате, в течение нескольких минут. Если письма нет, загляните в папку «Спам».","order":"Номер заказа: {order}","statusWait":"Ждём подтверждения оплаты от банка…","statusPaid":"Оплата подтверждена, отчёт собирается…","statusSent":"Отчёт отправлен на e-mail."},"fail":{"title":"Оплата не прошла","text":"Деньги не списаны. Можно попробовать ещё раз: откройте свой результат, форма покупки под ним.","button":"Открыть результат","order":"Номер заказа: {order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"ru","dateLocale":"ru-RU"},"price":"⁣790⁣ ₽","currency":"RUB"}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

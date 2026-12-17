@@ -66,13 +66,15 @@ function resultDialog(parent,T,id,title,body){
 function viewFragments(offer,T,key){
   var e=T.editions, D=T.display, premium=key==='premium';
   var pages=[key,2,3].concat(premium?[4]:[]), index=0;
+  var captions=T.captions.slice();
+  if(e.sampleName) captions[0]=e[key+'Name'];
   var total=e.sampleLength[premium?1:0].match(/\d+/)[0];
   var d=resultDialog(offer,T,'sample',e[key+'Name'],
-    '<div class="sub"><span>'+esc(D.preview.replace('{name}',L.profiles.I.name))+'</span>'+
+    '<div class="sub"><span>'+esc(e.sampleName || D.preview.replace('{name}',L.profiles.I.name))+'</span>'+
     '<span class="previewExtent">'+esc(D.visible.replace('{shown}',pages.length).replace('{total}',total))+'</span></div>'+
     '<div class="pager" dir="ltr"><button type="button" aria-label="'+esc(e.prev)+'">'+situationIcon('chev')+'</button>'+
     '<div class="thumbnails">'+pages.map(function(n,i){
-      return '<button type="button" aria-label="'+esc(T.captions[i])+'"><img src="'+e.path+n+'-s.webp" alt=""></button>';
+      return '<button type="button" aria-label="'+esc(captions[i])+'"><img src="'+e.path+n+'-s.webp" alt=""></button>';
     }).join('')+'</div><button type="button" aria-label="'+esc(e.next)+'">'+situationIcon('chev')+'</button></div>'+
     '<div class="fragmentTitle" aria-live="polite"></div><div class="viewer"><img alt="" draggable="false"></div>'+
     '<button type="button" class="zoomBtn">'+situationIcon('open')+'<span></span></button>');
@@ -87,7 +89,7 @@ function viewFragments(offer,T,key){
     index=(i+pages.length)%pages.length;
     zoom(false);
     picture.src=e.path+pages[index]+'.webp';
-    picture.alt=T.captions[index];
+    picture.alt=captions[index];
     d.querySelector('.fragmentTitle').textContent=picture.alt;
     thumbs.forEach(function(el,k){el.setAttribute('aria-current',k===index?'page':'false');});
   }
@@ -157,7 +159,7 @@ function bindEditions(offer,T,group,onPrice){
       '<div class="columns"><span></span><strong>'+esc(e.standard)+'</strong><strong>'+esc(e.premium)+'</strong></div>'+
       '<ul>'+e.sections.map(function(section,i){
         return '<li><span>'+esc(section)+'</span>'+(i<8?situationIcon('check'):'<span class="dash">—</span>')+situationIcon('check')+'</li>';
-      }).join('')+'</ul><div class="buttons">'+['standard','premium'].map(function(key){
+      }).join('')+(e.num?'<li><span></span><b>'+esc(e.num[0])+'</b><b>'+esc(e.num[1])+'</b></li>':'')+'</ul><div class="buttons">'+['standard','premium'].map(function(key){
         return '<button type="button" data-pick="'+key+'" aria-pressed="'+(key===f.edition)+'">'+esc(e[key])+'<bdi>'+esc(key==='standard'?price.textContent:e.priceText)+'</bdi></button>';
       }).join('')+'</div>');
     d.querySelectorAll('[data-pick]').forEach(function(b){

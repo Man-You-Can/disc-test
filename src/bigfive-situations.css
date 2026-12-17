@@ -93,3 +93,14 @@
   #bfCheckout .xbig{font-size:23px}
   #bfCheckout .xclock{text-align:center}
 }
+
+/* Big Five shares the report cards and the full-screen sample viewer with DISC. */
+#bfPayBox .bf-offer{display:block}
+#bfPayBox .bf-offer>.sit-offer{margin:24px auto 0}
+#bfPayBox .dr{--green:#247c50;--blue:#2456a6}
+#bfPayBox .dr .primary{min-height:48px}
+#bfPayBox .dr .select.more{margin:0;border-bottom:0;font-weight:400}
+#bfPayBox .dr .heading{margin-block:0}
+#bfPayBox .dr .heading{display:flex}
+#bfPayBox .dr #compare li b{font-size:12px;text-align:center}
+#bfCheckout .edition-name{font-size:18px;margin:0 0 14px}
