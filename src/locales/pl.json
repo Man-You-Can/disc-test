@@ -3828,7 +3828,7 @@
           "h": "Gdzie dane są przechowywane i komu są przekazywane",
           "p": [
             "Baza wyników znajduje się na serwerze, który właściciel serwisu wynajmuje od dostawcy hostingu. E-maile wysyła usługa poczty elektronicznej. Firmy te przetwarzają dane na nasze zlecenie i wyłącznie na potrzeby działania serwisu. E-mail trafia na adres, który podajesz samodzielnie. Dane nie są przekazywane ani sprzedawane osobom trzecim do ich własnych celów.",
-            "Newsletter otrzymują tylko osoby, które zaznaczyły odrębną zgodę – w formularzu wysyłki wyniku, w formularzu zapisu do newslettera na stronie głównej albo w formularzu „Wyślij mi arkusz e-mailem” na stronie „Test w PDF”. Po wysłaniu formularza zapisu na stronie głównej przychodzi wiadomość z linkiem potwierdzającym: bez potwierdzenia newsletter nie jest wysyłany, a adres zostaje usunięty po 7 dniach. W formularzu „Wyślij mi arkusz e-mailem” subskrypcja zaczyna obowiązywać od razu po wysłaniu formularza, a w wiadomości z arkuszem jest link do rezygnacji. W bazie zapisywane są zgoda, jej data i treść, a twój adres e-mail, imię (jeśli je podano), język i wynik testu (jeśli wysłano go na e-mail) służą do wysyłania e-maili od disc-test.org: materiałów o DISC, nowych testów, porad dotyczących rozwoju kariery i szukania pracy, nowości z serwisu i ofert promocyjnych. Linki w wiadomościach newslettera prowadzą przez serwer serwisu: każda wiadomość ma własny znacznik, a serwer odnotowuje, czy i kiedy kliknięto link z tej wiadomości. Dzięki temu przypomnienie wysyłamy tylko osobom, które zainteresowała dana wiadomość, i wiemy, które wiadomości są przydatne. Te informacje przechowujemy do czasu rezygnacji z subskrypcji, ale nie dłużej niż rok. W każdej chwili możesz zrezygnować: klikając link w dowolnej wiadomości albo pisząc na {email}.",
+            "Newsletter otrzymują tylko osoby, które zaznaczyły odrębną zgodę – w formularzu wysyłki wyniku, w formularzu zapisu do newslettera na stronie głównej albo w formularzu „Wyślij mi arkusz e-mailem” na stronie „Test w PDF”. Po wysłaniu formularza zapisu na stronie głównej przychodzi wiadomość z linkiem potwierdzającym: bez potwierdzenia newsletter nie jest wysyłany, a adres zostaje usunięty po 7 dniach. Kwestionariusze DISC i Big Five. Podaję e-mail, rolę, test i język, aby otrzymać link. Dane o prośbie i pobraniu są przechowywane przez 7 dni, a e-mail w rejestrze zgód przez 3 lata. Tylko po odrębnej zgodzie i potwierdzeniu przy pobieraniu moje dane trafiają na listę według roli do czasu rezygnacji. W bazie zapisywane są zgoda, jej data i treść, a twój adres e-mail, imię (jeśli je podano), język i wynik testu (jeśli wysłano go na e-mail) służą do wysyłania e-maili od disc-test.org: materiałów o DISC, nowych testów, porad dotyczących rozwoju kariery i szukania pracy, nowości z serwisu i ofert promocyjnych. Linki w wiadomościach newslettera prowadzą przez serwer serwisu: każda wiadomość ma własny znacznik, a serwer odnotowuje, czy i kiedy kliknięto link z tej wiadomości. Dzięki temu przypomnienie wysyłamy tylko osobom, które zainteresowała dana wiadomość, i wiemy, które wiadomości są przydatne. Te informacje przechowujemy do czasu rezygnacji z subskrypcji, ale nie dłużej niż rok. W każdej chwili możesz zrezygnować: klikając link w dowolnej wiadomości albo pisząc na {email}.",
             "Dostawca hostingu otrzymuje standardowe dane techniczne żądania: adres IP, typ przeglądarki, adres strony. Czcionki są przechowywane w samym serwisie. Statystyki odwiedzin zbiera system analityki internetowej: otrzymuje dane o wizycie – adres strony, źródło wejścia, typ urządzenia i przeglądarki – oraz zapis działań na stronie; pola z imieniem i adresem e-mail są z tego zapisu wyłączone. Na ekranie wyniku adres strony zawiera kod wyniku: odpowiedzi, datę testu i imię, jeśli je podano – bez adresu e-mail. Zbieranie danych można wyłączyć w ustawieniach przeglądarki albo za pomocą narzędzia blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane."
           ]
         },
@@ -3899,7 +3899,7 @@
       "description": "Treść zgody na przetwarzanie danych osobowych, której udzielasz, wysyłając formularze w serwisie disc-test.org.",
       "h1": "Zgoda na przetwarzanie danych osobowych",
       "lead": "Zaznaczając w formularzu w serwisie disc-test.org pole zgody na przetwarzanie danych osobowych i wysyłając ten formularz, dobrowolnie, z własnej woli i we własnym interesie wyrażam zgodę na to, aby administrator danych – {owner} – przetwarzał moje dane osobowe na warunkach określonych poniżej.",
-      "paperForm": "Formularz „Wyślij mi arkusz e-mailem” na stronie „Test w PDF”: adres e-mail i wersja językowa serwisu. Cel: wysłanie mi wiadomości z arkuszem testu i ściągawką dla prowadzącego, a jeśli zaznaczę zgodę na newsletter – także prowadzenie listy subskrybentów newslettera.",
+      "paperForm": "Kwestionariusze DISC i Big Five. Podaję e-mail, rolę, test i język, aby otrzymać link. Dane o prośbie i pobraniu są przechowywane przez 7 dni, a e-mail w rejestrze zgód przez 3 lata. Tylko po odrębnej zgodzie i potwierdzeniu przy pobieraniu moje dane trafiają na listę według roli do czasu rezygnacji.",
       "sections": [
         {
           "h": "Cele przetwarzania i zakres danych",
@@ -6099,21 +6099,32 @@
         "bizButton": "Dla organizacji"
       },
       "mail": {
-        "toggle": "Wyślij mi arkusz e-mailem",
-        "lead": "Wyślemy arkusz testu w załączniku i krótką ściągawkę, jak przeprowadzić test w grupie.",
+        "role": "Twoja rola",
+        "roles": {
+          "personal": "Do użytku własnego",
+          "hr": "Specjalista HR",
+          "coach": "Coach",
+          "psychologist": "Psycholog",
+          "trainer": "Trener biznesu",
+          "manager": "Kierownik",
+          "other": "Inna"
+        },
+        "choose": "Wybierz rolę",
+        "button": "Wyślij mi link e-mailem",
+        "lead": "Wyślemy link do PDF ważny przez 7 dni. Subskrypcja jest dobrowolna.",
+        "newsletter": "Chcę otrzymywać od disc-test.org materiały i oferty dopasowane do mojej roli. Potwierdzę zapis podczas pobierania. Mogę zrezygnować w każdym e-mailu.",
+        "confirm": "Pobierz PDF i potwierdź zapis",
+        "skip": "Pobierz bez zapisu",
+        "expired": "Link wygasł lub jest nieprawidłowy. Poproś o nowy.",
+        "failed": "Nie udało się wykonać tej czynności. Spróbuj ponownie.",
+        "subject": "Kwestionariusz {test} do druku",
+        "intro": "Oto zamówiony kwestionariusz {test}. Link do pobrania jest ważny przez 7 dni.",
         "emailLabel": "Twój adres e-mail",
-        "button": "Wyślij",
         "sending": "Wysyłamy…",
         "sent": "Wiadomość wysłana na {email}. Jeśli nie ma jej w odebranych, zajrzyj do folderu „Spam”.",
-        "failed": "Nie udało się wysłać wiadomości ({error}). Pobierz arkusz przyciskiem powyżej.",
-        "tooMany": "Na ten adres wysłano już kilka wiadomości. Spróbuj później albo pobierz arkusz przyciskiem powyżej."
+        "unsubscribe": "Zrezygnuj z subskrypcji"
       },
       "letter": {
-        "subject": "Arkusz testu DISC i ściągawka dla prowadzącego",
-        "intro": "Cześć! Ten adres podano na stronie {site} z prośbą o przesłanie arkusza testu DISC.",
-        "attachNote": "Arkusz testu jest w załączniku do tej wiadomości. Jeśli załącznik się nie otwiera, pobierz go przyciskiem:",
-        "pdfButton": "Pobierz arkusz (PDF)",
-        "pdfNote": "Plik zawiera 24 pytania po cztery stwierdzenia, klucz, tabelę do obliczania wyniku i opis 16 profili. Można go drukować w czerni i bieli.",
         "guideTitle": "Jak przeprowadzić test w grupie",
         "guide": [
           "Wydrukuj arkusz dla każdego uczestnika albo podaj link do wersji online: {online} – tam wynik liczy się sam.",
@@ -6121,12 +6132,7 @@
           "Na papierze dla każdego stylu liczy się zaznaczenia „najbardziej” minus zaznaczenia „najmniej”. Klucz jest na czwartej stronie arkusza, a kod QR obok tabeli „Obliczanie wyniku” prowadzi do strony, na której można wpisać wyniki i otrzymać szczegółowy opis profilu.",
           "Omawiajcie wyniki bez etykiet: styl pokazuje, co komuś przychodzi łatwiej, a nie co potrafi. Dzielenie się wynikiem jest dobrowolne.",
           "Na koniec poproś każdego, żeby powiedział, jak najlepiej się z nim dogadywać, i zapiszcie 2–3 wspólne zasady pracy."
-        ],
-        "kitText": "Gotowy scenariusz warsztatu na 60 lub 90 minut, slajdy, tabelę do liczenia wyników grupy, mapę zespołu i karty znajdziesz w zestawie prowadzącego:",
-        "kitButton": "Zestaw prowadzącego DISC",
-        "subscribed": "Ten adres został zapisany do newslettera {site}: nowe testy, porady dotyczące rozwoju kariery i szukania pracy, nowości z serwisu i oferty promocyjne. W każdej chwili możesz zrezygnować:",
-        "unsubscribe": "Zrezygnuj z subskrypcji",
-        "footer": "Otrzymujesz tę wiadomość, ponieważ na stronie „Test w PDF” serwisu {site} poproszono o przesłanie arkusza na ten adres. W związku z tą prośbą nie wyślemy kolejnych wiadomości."
+        ]
       },
       "score": {
         "eyebrow": "Papierowy arkusz",
@@ -6754,7 +6760,7 @@
   "ui": {
     "langLabel": "Język",
     "footer": "24 pytania · około 10 minut · nie ma dobrych ani złych odpowiedzi",
-    "privacy": "Odpowiedzi pozostają w twojej przeglądarce; na potrzeby ogólnej statystyki serwer serwisu otrzymuje wyłącznie informacje o wizycie i rozpoczęciu testu oraz uzyskany profil – bez imienia i bez odpowiedzi. Jeśli podasz adres e-mail, wynik zostanie na niego wysłany i zapisany w bazie wyników właściciela serwisu. Jeśli zapiszesz się do newslettera na stronie głównej, w tej bazie zostaną zapisane twój adres e-mail i wersja językowa serwisu. Jeśli na stronie „Test w PDF” poprosisz o przesłanie arkusza testu e-mailem, serwer serwisu wyśle wiadomość z arkuszem i zapisze informację o zgodzie razem z twoim adresem e-mail; jeśli zgodzisz się na newsletter, adres i wersja językowa serwisu zostaną zapisane także na liście subskrybentów. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer serwisu, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje.",
+    "privacy": "Odpowiedzi pozostają w twojej przeglądarce; na potrzeby ogólnej statystyki serwer serwisu otrzymuje wyłącznie informacje o wizycie i rozpoczęciu testu oraz uzyskany profil – bez imienia i bez odpowiedzi. Jeśli podasz adres e-mail, wynik zostanie na niego wysłany i zapisany w bazie wyników właściciela serwisu. Jeśli zapiszesz się do newslettera na stronie głównej, w tej bazie zostaną zapisane twój adres e-mail i wersja językowa serwisu. Aby przesłać link, zapisujemy adres e-mail, rolę, test, język i zgodę. Subskrypcję według roli potwierdzasz oddzielnie przy pobieraniu. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer serwisu, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje.",
     "legal": "Manukyan Armen · Numer identyfikacji podatkowej (INN) {inn}",
     "rights": "© {year} disc-test.org. Kopiowanie tekstów serwisu i raportów bez pisemnej zgody jest zabronione.",
     "foot.pay": "Akceptujemy:",
@@ -7063,7 +7069,7 @@
     "pd.consentLink": "zgodę na przetwarzanie danych osobowych",
     "pd.required": "Zaznacz zgodę na przetwarzanie danych osobowych: bez niej nie możemy przyjąć twoich danych.",
     "pd.cookieAsk": "Serwis przechowuje twoje postępy, wynik i wybrany język w pamięci lokalnej przeglądarki. Za twoją zgodą system analityki internetowej będzie zbierać zanonimizowane statystyki odwiedzin oraz zapis działań na stronie, abyśmy mogli ulepszać serwis. Imię, e-mail i wynik nie są przekazywane do systemu analitycznego.",
-    "pd.cookieDetails": "W przeglądarce przechowywane są: imię i e-mail, jeśli je podano; odpowiedzi i nieukończone postępy; ostatni wynik; czas pierwszego ukończenia testu, do liczenia terminu ceny specjalnej raportu; kod bonu podarunkowego, jeśli otworzysz serwis z linku na bonie; zaproszenie „DISC w duecie” – imię i wynik osoby zapraszającej, jeśli otworzysz serwis z jej linku; wybrany język; informacja, że ten komunikat został już wyświetlony. Te dane pozostają na twoim urządzeniu i są usuwane przy czyszczeniu danych witryny. Dostawca hostingu otrzymuje standardowe dane techniczne żądania. Gdy pierwszy raz danego dnia otwierasz serwis, na serwer serwisu trafia anonimowa informacja o wizycie: tylko wersja językowa serwisu; serwer zapisuje ją z godziną otrzymania, a przeglądarka zapamiętuje datę, żeby tego samego dnia nie wysyłać jej ponownie. Na tej podstawie liczymy, ile osób odwiedza serwis. Gdy zaczynasz test, na serwer serwisu trafia anonimowa informacja o rozpoczęciu: tylko wersja językowa serwisu. Po ukończeniu testu na serwer serwisu trafia anonimowy zapis do ogólnej statystyki: uzyskany profil i wersja językowa serwisu – bez imienia, adresu e-mail i odpowiedzi. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer serwisu, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje. Gdy wysyłasz wynik na e-mail, imię, e-mail i odpowiedzi są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z wynikiem i zapisuje imię, e-mail, datę oraz wynik w bazie wyników właściciela serwisu. Gdy zapisujesz się do newslettera na stronie głównej, e-mail i wersja językowa serwisu są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z linkiem potwierdzającym i zapisuje adres w tej samej bazie; jeśli subskrypcja nie zostanie potwierdzona, adres jest usuwany po 7 dniach. Gdy na stronie „Test w PDF” prosisz o przesłanie arkusza testu e-mailem, e-mail i wersja językowa serwisu są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z arkuszem i zapisuje informację o zgodzie razem z adresem; jeśli zaznaczysz zgodę na newsletter, adres od razu trafia na listę subskrybentów, a w wiadomości znajdzie się link do rezygnacji. Gdy zamawiasz bony podarunkowe, twój e-mail, podpis „Od kogo” oraz – jeśli je podasz – imiona i adresy e-mail odbiorców są przekazywane na serwer serwisu: tworzy on zamówienie, a po płatności wysyła bony; imiona i adresy odbiorców są usuwane po 30 dniach od wysłania. System analityki internetowej otrzymuje adres strony (na ekranie wyniku – razem z kodem wyniku: odpowiedziami, datą testu i imieniem, jeśli je podano, ale bez adresu e-mail), źródło wejścia, typ urządzenia i przeglądarki, zapis działań na stronie (pola z imieniem i e-mailem są z zapisu wyłączone) i zapisuje własne pliki cookie. Możesz go zablokować w ustawieniach przeglądarki lub za pomocą programu blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane.",
+    "pd.cookieDetails": "W przeglądarce przechowywane są: imię i e-mail, jeśli je podano; odpowiedzi i nieukończone postępy; ostatni wynik; czas pierwszego ukończenia testu, do liczenia terminu ceny specjalnej raportu; kod bonu podarunkowego, jeśli otworzysz serwis z linku na bonie; zaproszenie „DISC w duecie” – imię i wynik osoby zapraszającej, jeśli otworzysz serwis z jej linku; wybrany język; informacja, że ten komunikat został już wyświetlony. Te dane pozostają na twoim urządzeniu i są usuwane przy czyszczeniu danych witryny. Dostawca hostingu otrzymuje standardowe dane techniczne żądania. Gdy pierwszy raz danego dnia otwierasz serwis, na serwer serwisu trafia anonimowa informacja o wizycie: tylko wersja językowa serwisu; serwer zapisuje ją z godziną otrzymania, a przeglądarka zapamiętuje datę, żeby tego samego dnia nie wysyłać jej ponownie. Na tej podstawie liczymy, ile osób odwiedza serwis. Gdy zaczynasz test, na serwer serwisu trafia anonimowa informacja o rozpoczęciu: tylko wersja językowa serwisu. Po ukończeniu testu na serwer serwisu trafia anonimowy zapis do ogólnej statystyki: uzyskany profil i wersja językowa serwisu – bez imienia, adresu e-mail i odpowiedzi. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer serwisu, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje. Gdy wysyłasz wynik na e-mail, imię, e-mail i odpowiedzi są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z wynikiem i zapisuje imię, e-mail, datę oraz wynik w bazie wyników właściciela serwisu. Gdy zapisujesz się do newslettera na stronie głównej, e-mail i wersja językowa serwisu są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z linkiem potwierdzającym i zapisuje adres w tej samej bazie; jeśli subskrypcja nie zostanie potwierdzona, adres jest usuwany po 7 dniach. Aby przesłać link, zapisujemy adres e-mail, rolę, test, język i zgodę. Subskrypcję według roli potwierdzasz oddzielnie przy pobieraniu. Gdy zamawiasz bony podarunkowe, twój e-mail, podpis „Od kogo” oraz – jeśli je podasz – imiona i adresy e-mail odbiorców są przekazywane na serwer serwisu: tworzy on zamówienie, a po płatności wysyła bony; imiona i adresy odbiorców są usuwane po 30 dniach od wysłania. System analityki internetowej otrzymuje adres strony (na ekranie wyniku – razem z kodem wyniku: odpowiedziami, datą testu i imieniem, jeśli je podano, ale bez adresu e-mail), źródło wejścia, typ urządzenia i przeglądarki, zapis działań na stronie (pola z imieniem i e-mailem są z zapisu wyłączone) i zapisuje własne pliki cookie. Możesz go zablokować w ustawieniach przeglądarki lub za pomocą programu blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane.",
     "pd.cookieChange": "Zmień wybór dotyczący plików cookie",
 
     "print.title": "Test DISC do druku: kwestionariusz z kluczem i interpretacją",

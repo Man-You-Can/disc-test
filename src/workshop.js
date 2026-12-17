@@ -162,10 +162,9 @@ function links(L, esc, arrow) {
   return {teaser, afterDownload, kitLink, kitHow, mapLink, priceLink, paperGuide};
 }
 
-const afterJs = `document.querySelectorAll('a[download][data-goal="paper-pdf"]').forEach(function(link){
-  var box = link.closest('p').nextElementSibling;
+const afterJs = `document.querySelectorAll('.ws-next').forEach(function(box){
   if (!box || !box.classList.contains('ws-next')) return;
-  link.addEventListener('click',function(){
+  document.addEventListener('paper-downloaded',function(){
     box.hidden=false;
     if(box.getBoundingClientRect().bottom > window.innerHeight) box.scrollIntoView({block:'nearest'});
   });

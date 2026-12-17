@@ -3827,7 +3827,7 @@
           "h": "Where the data is stored and who receives it",
           "p": [
             "The results database is on a server that the site owner rents from a hosting provider. Emails are sent by a mail service. These companies process the data on our instructions and only to keep the site running. The email goes to the address you entered yourself. The data is not passed or sold to third parties for their own purposes.",
-            "Only people who ticked the separate consent box — in the result form, in the newsletter sign-up form on the home page or in the “Email me the test form” form on the “PDF test” page — receive our newsletter. After the sign-up form on the home page, you receive an email with a confirmation link: without confirmation no newsletter is sent, and the address is deleted after 7 days. With the “Email me the test form” form, the subscription starts as soon as you submit the form, and the email with the test form contains an unsubscribe link. The database stores the fact of consent, its date and its wording, and your email address, name (if you entered it), language and test result (if you sent it to yourself by email) are used to send you emails from disc-test.org: DISC materials, new tests, career growth and job-search tips, site news and promotional offers. Links in our newsletter emails go through the site’s server: each email has its own tag, and the server records whether and when you clicked a link in that email. This lets us send a reminder only to people who found an email interesting and see which emails are useful. These records are kept until you unsubscribe, but for no longer than one year. You can unsubscribe at any time, using the link in any email or by writing to {email}.",
+            "Only people who ticked the separate consent box — in the result form, in the newsletter sign-up form on the home page or in the “Email me the test form” form on the “PDF test” page — receive our newsletter. After the sign-up form on the home page, you receive an email with a confirmation link: without confirmation no newsletter is sent, and the address is deleted after 7 days. DISC and Big Five questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe. The database stores the fact of consent, its date and its wording, and your email address, name (if you entered it), language and test result (if you sent it to yourself by email) are used to send you emails from disc-test.org: DISC materials, new tests, career growth and job-search tips, site news and promotional offers. Links in our newsletter emails go through the site’s server: each email has its own tag, and the server records whether and when you clicked a link in that email. This lets us send a reminder only to people who found an email interesting and see which emails are useful. These records are kept until you unsubscribe, but for no longer than one year. You can unsubscribe at any time, using the link in any email or by writing to {email}.",
             "The hosting provider receives standard technical request data: IP address, browser type, page address. Fonts are served from this site itself. Visit statistics are collected by a web analytics system: it receives visit data, namely the page address, the referrer, device and browser type, and a recording of on-page actions; the name and email fields are excluded from the recording. On the result screen, the page address contains the result code: your answers, the test date and your name if you entered it, but not your email. You can stop the collection in your browser settings or with a tracker blocker. No advertising trackers are used."
           ]
         },
@@ -3899,7 +3899,7 @@
       "description": "The text of the consent to personal data processing that you give when you submit forms on disc-test.org.",
       "h1": "Consent to the Processing of Personal Data",
       "lead": "By ticking the box for consent to the processing of personal data in a form on disc-test.org and submitting that form, I freely, of my own will and in my own interest consent to the processing of my personal data, on the terms set out below, by the operator: {owner}.",
-      "paperForm": "The “Email me the test form” form on the “PDF test” page: email address and language version of the site. The purpose is to email me the test form and tips for facilitators and, if I tick the newsletter consent box, to keep the newsletter subscriber list.",
+      "paperForm": "DISC and Big Five questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe.",
       "sections": [
         {
           "h": "Purposes of processing and the data involved",
@@ -7019,21 +7019,32 @@
         "bizButton": "For organizations"
       },
       "mail": {
-        "toggle": "Email me the test form",
-        "lead": "We’ll send the form as an attachment, plus a short guide to running the test with a group.",
+        "role": "Your role",
+        "roles": {
+          "personal": "Personal use",
+          "hr": "HR professional",
+          "coach": "Coach",
+          "psychologist": "Psychologist",
+          "trainer": "Corporate trainer",
+          "manager": "Manager",
+          "other": "Other"
+        },
+        "choose": "Select a role",
+        "button": "Email me the link",
+        "lead": "We’ll email you a PDF link valid for 7 days. Subscribing is optional.",
+        "newsletter": "I agree to receive resources and offers from disc-test.org based on my role. I’ll confirm when I download. I can unsubscribe in any email.",
+        "confirm": "Download PDF and confirm subscription",
+        "skip": "Download without subscribing",
+        "expired": "This link has expired or is invalid. Request a new one.",
+        "failed": "Something went wrong. Please try again.",
+        "subject": "Printable {test} questionnaire",
+        "intro": "You requested the {test} questionnaire. Your download link is valid for 7 days.",
         "emailLabel": "Your email",
-        "button": "Send",
         "sending": "Sending…",
         "sent": "Email sent to {email}. If you don’t see it in your inbox, check your spam folder.",
-        "failed": "Couldn’t send the email ({error}). Download the form with the button above.",
-        "tooMany": "Several emails have already been sent to this address. Try again later or download the form with the button above."
+        "unsubscribe": "Unsubscribe"
       },
       "letter": {
-        "subject": "Your DISC test form and facilitator tips",
-        "intro": "Hello! You requested the DISC test form on {site}.",
-        "attachNote": "The test form is attached to this email. If the attachment won’t open, download it here:",
-        "pdfButton": "Download the form (PDF)",
-        "pdfNote": "The file has 24 blocks of statements, the answer key, a scoring table and descriptions of the 16 profiles. It prints fine in black and white.",
         "guideTitle": "How to run the test with a group",
         "guide": [
           "Print a form for each participant, or share the link to the online version: {online} — it scores the result automatically.",
@@ -7041,12 +7052,7 @@
           "On paper, each style’s total is the number of “most like me” marks minus the number of “least like me” marks. The key is on page 4 of the form, and the QR code next to the scoring table opens a page where people enter their counts and get a detailed profile description.",
           "Discuss results without labels: a style shows what comes more easily to a person, not what they’re capable of. Sharing a result is always optional.",
           "To wrap up, ask everyone how others can best work with them, and write down 2–3 shared ground rules."
-        ],
-        "kitText": "A ready-made 60- or 90-minute session plan, slides, a workbook that scores the whole group, a team map and cards are all in the facilitator kit:",
-        "kitButton": "DISC facilitator kit",
-        "subscribed": "You’ve subscribed to the {site} newsletter: new tests, career growth and job-search tips, site news and promotional offers. You can unsubscribe at any time:",
-        "unsubscribe": "Unsubscribe",
-        "footer": "You received this email because you requested the test form on the “PDF test” page of {site}. You won’t receive any other emails about this request."
+        ]
       },
       "score": {
         "eyebrow": "Paper test form",
@@ -7687,7 +7693,7 @@
   "ui": {
     "langLabel": "Language",
     "footer": "24 blocks · about 10 minutes · no right or wrong answers",
-    "privacy": "Your answers stay in your browser; for overall statistics the site’s server receives only notes that you visited the site and started the test, and your resulting profile — no name and no answers. If you enter your email address, your result is sent to it and stored in the site owner’s results database. If you subscribe to the newsletter on the home page, your email and the site language are stored in that database. If you ask for the test form to be emailed to you on the “PDF test” page, the site’s server sends you an email with the form and stores a record of your consent together with your email; with newsletter consent, your address and the site language are also added to the subscriber list. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing.",
+    "privacy": "Your answers stay in your browser; for overall statistics the site’s server receives only notes that you visited the site and started the test, and your resulting profile — no name and no answers. If you enter your email address, your result is sent to it and stored in the site owner’s results database. If you subscribe to the newsletter on the home page, your email and the site language are stored in that database. For a questionnaire link, we collect your email, role, test and language and record your consent. You can separately confirm a role-based subscription when downloading. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing.",
     "legal": "Manukyan Armen · Taxpayer ID (INN) {inn}",
     "rights": "© {year} disc-test.org. Copying text from this site or its reports without written permission is prohibited.",
     "foot.pay": "We accept:",
@@ -7996,7 +8002,7 @@
     "pd.consentLink": "consent to the processing of personal data",
     "pd.required": "Please tick the consent to the processing of personal data: without it we cannot accept your data.",
     "pd.cookieAsk": "This site keeps your progress, result and chosen language in your browser’s local storage. With your consent, a web analytics system will collect anonymized visit statistics and a recording of on-page actions to help us improve the site. Your name, email and result are not sent to the analytics system.",
-    "pd.cookieDetails": "Stored in your browser: your name and email, if you entered them; your answers and unfinished progress; your latest result; the time you first finished the test, for the deadline of the special report price; the gift certificate code, if you opened the site from a certificate link; a DISC for Two invitation: the name and result of the person who invited you, if you opened the site from their link; your chosen language; a note that you have seen this notice. This data stays on your device and is removed when you clear the site’s data. The hosting provider receives standard technical request data. When you first open the site on a given day, an anonymous visit note goes to the site’s server: the site language only; the server records it with the time it arrived, and your browser remembers the date so the note is not sent again that day. We use these notes to count how many people visit the site. When you start the test, an anonymous start note goes to the site’s server: the site language only. When you finish the test, an anonymous record for overall statistics goes to the site’s server: your resulting profile and the site language — without your name, email or answers. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing. When you send your result by email, your name, email and answers are passed to the site’s server, which emails you your result and stores your name, email, date and result in the site owner’s results database. When you subscribe to the newsletter on the home page, your email and the site language are passed to the site’s server, which sends you an email with a confirmation link and stores the address in the same database; if you don’t confirm the subscription, the address is deleted after 7 days. When you ask for the test form to be emailed to you on the “PDF test” page, your email and the site language are passed to the site’s server, which sends you an email with the form and stores a record of your consent together with the address; if you ticked the newsletter consent box, the address is added to the subscriber list right away, and the email contains an unsubscribe link. When you order gift certificates, your email, the “From” line and, if you entered them, the recipients’ names and email addresses are passed to the site’s server, which creates the order and sends the certificates after payment; recipients’ names and email addresses are deleted 30 days after the certificates are sent. The web analytics system receives the page address (on the result screen, together with the result code: your answers, the test date and your name if you entered it, but not your email), the referrer, device and browser type, a recording of on-page actions (the name and email fields are excluded), and sets its own cookies. You can block it in your browser settings or with a tracker blocker. No advertising trackers are used.",
+    "pd.cookieDetails": "Stored in your browser: your name and email, if you entered them; your answers and unfinished progress; your latest result; the time you first finished the test, for the deadline of the special report price; the gift certificate code, if you opened the site from a certificate link; a DISC for Two invitation: the name and result of the person who invited you, if you opened the site from their link; your chosen language; a note that you have seen this notice. This data stays on your device and is removed when you clear the site’s data. The hosting provider receives standard technical request data. When you first open the site on a given day, an anonymous visit note goes to the site’s server: the site language only; the server records it with the time it arrived, and your browser remembers the date so the note is not sent again that day. We use these notes to count how many people visit the site. When you start the test, an anonymous start note goes to the site’s server: the site language only. When you finish the test, an anonymous record for overall statistics goes to the site’s server: your resulting profile and the site language — without your name, email or answers. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing. When you send your result by email, your name, email and answers are passed to the site’s server, which emails you your result and stores your name, email, date and result in the site owner’s results database. When you subscribe to the newsletter on the home page, your email and the site language are passed to the site’s server, which sends you an email with a confirmation link and stores the address in the same database; if you don’t confirm the subscription, the address is deleted after 7 days. For a questionnaire link, we collect your email, role, test and language and record your consent. You can separately confirm a role-based subscription when downloading. When you order gift certificates, your email, the “From” line and, if you entered them, the recipients’ names and email addresses are passed to the site’s server, which creates the order and sends the certificates after payment; recipients’ names and email addresses are deleted 30 days after the certificates are sent. The web analytics system receives the page address (on the result screen, together with the result code: your answers, the test date and your name if you entered it, but not your email), the referrer, device and browser type, a recording of on-page actions (the name and email fields are excluded), and sets its own cookies. You can block it in your browser settings or with a tracker blocker. No advertising trackers are used.",
     "pd.cookieChange": "Change cookie choice",
 
     "print.title": "Printable DISC Test: Questionnaire, Answer Key and Scoring",

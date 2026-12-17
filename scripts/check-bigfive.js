@@ -97,7 +97,7 @@ for (const lang of langs) {
       for(const ref of a.sources) assert(text(bib).includes(text(ref)),url);
       refs+=a.sources.length; articles++;
     } else if(slug){
-      assert.equal(entity('DigitalDocument')[0].url,cfg.siteUrl+'/pdf/big-five-test-'+lang+'.pdf',url);
+      assert(!entity('DigitalDocument').length && body.includes('id="pmForm"') && !body.includes('/pdf/big-five-test-'),url);
       assert(body.includes('href="../#paper"') && body.includes('data-goal="bf-paper-online"'),url);
     } else assert(body.includes('id="bfStartBox"') && body.includes('id="bfAbout"'),url);
     if(slug!=='pdf'){

@@ -613,7 +613,7 @@ const ONLY = process.env.LANGS ? process.env.LANGS.split(',') : null; // лок�
 const locales = cfg.languages.filter(code => !missing.includes(code) && (!ONLY || ONLY.includes(code))).map(code => {
   const L = JSON.parse(fs.readFileSync(path.join(SRC, 'locales', code + '.json'), 'utf8'));
   if (L.lang !== code) throw new Error(code + '.json: lang mismatch');
-  // форма «Прислать бланк на e-mail» (с 2026-10-25, пока русская версия): её абзац в согласии лежит отдельным ключом consentDoc.paperForm —
+  // форма запроса бланка по почте: её абзац в согласии лежит отдельным ключом consentDoc.paperForm —
   // число абзацев согласия у всех языков одно (валидатор); здесь он становится последним абзацем первого раздела (страница согласия и текст для сервера)
   const CD = L.content && L.content.consentDoc;
   if (CD && CD.paperForm) { CD.sections[0].p = CD.sections[0].p.concat([CD.paperForm]); delete CD.paperForm; }
@@ -992,8 +992,9 @@ for (const L of locales) {
 // ---------- Текстовые страницы: что такое DISC, FAQ, о проекте, конфиденциальность ----------
 const tableHtml = tb => `<div class="tablewrap"><table class="cmp"><thead><tr>${tb.head.map(h => `<th>${escFull(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${escFull(c)}</td>` : `<th scope="row">${escFull(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
-const pdfInfo = code => { const f = path.join(ASSETS, 'pdf', `disc-test-${code}.pdf`); if (!fs.existsSync(f)) return null; const buf = fs.readFileSync(f), s = buf.toString('latin1');
-  const m = s.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/); return { file: `disc-test-${code}.pdf`, size: buf.length, pages: m ? +m[1] : (s.match(/\/Type\s*\/Page(?!s)/g) || []).length }; };
+const paperForm = require('./src/paper-form');
+const paperFiles = require('./src/paper-files.json');
+const pdfInfo = code => paperFiles['disc-test-' + code + '.pdf'];
 for (const L of locales) {
   const t = tFor(L), C = L.content;
   teamGuides.slugs.forEach((slug, index) => {
@@ -1360,52 +1361,34 @@ for (const L of locales) {
   writeContentPage(L, 'disc-vs-mbti/', { navKey: 'nav.mbti', article: true, title: mb.title, description: mb.description, crumbs: [{ name: t('nav.mbti') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(mb.h1)}</h1><p class="lead">${escFull(mb.lead)}</p>` + ctaTop(t, '../') + sectionsHtml(mb.sections.slice(0, 2)) + tableHtml(mb.table) + sectionsHtml(mb.sections.slice(2)) +
       `<p class="seealso"><a href="../disc/#sources">${esc(t('pages.sourcesLink'))} ${arrow(L)}</a></p>` + ctaBlock(L, t, '../') + relatedBigFive('mbti') + seeAlso('../', 'nav.mbti') });
-  // /pdf/ — печатная версия: кнопка скачивания файла из src/assets/pdf (готовится node scripts/make-pdf.js)
-  const pd = C.pdf, pi = pdfInfo(L.lang), pdfRoot = relRoot(L, 'pdf/');
-  const download = pi ? `<p class="download"><a class="btn" href="${pdfRoot}pdf/${pi.file}" download data-goal="paper-pdf">${t('pages.pdf.download')}</a><span class="muted">${escFull(t('pages.pdf.meta', { pages: pi.pages, size: fmtSize(pi.size) }))}</span></p>` + (hasWorkshop(L) ? workshopLinks.afterDownload : '') : `<p class="notice">${escFull(t('pages.pdf.missing'))}</p>`;
-  if (!pi) console.warn('WARNING: no PDF for ' + L.lang + ' (run node scripts/make-pdf.js)');
-  // «На бумаге» и «Онлайн» рядом, над текстом страницы (с 2026-10-25, по просьбе заказчика): в первой колонке — скачивание (цель paper-pdf),
-  // во второй — пример результата и кнопка теста (цель pdf-online). Тексты — content.pdf.compare
-  const pc = pd.compare, li = a => `<ul>${a.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>`;
-  // бумажный бланк на e-mail и блок «Проводите тест в группе?» (с 2026-10-25; там, где в локали content.paper и есть набор ведущего — пока русская версия)
-  const PPR = L.content.paper, paperOn = !!(PPR && PPR.mail && hasKit(L) && pi && pdOn);
-  const PM = paperOn ? PPR.mail : null;
-  const paperMail = PM ? `<details class="pmail"><summary>${escFull(PM.toggle)}</summary><form class="form" id="pmForm" novalidate><p class="small muted">${escFull(PM.lead)}</p>` +
-    `<div class="nlrow"><input type="email" id="pmEm" class="ym-disable-keys" autocomplete="email" inputmode="email" required maxlength="120" placeholder="${escFull(PM.emailLabel)}" aria-label="${escFull(PM.emailLabel)}">` +
-    `<button class="btn" type="submit" id="pmSend">${escFull(PM.button)}</button></div>` +
-    `<label class="check"><input type="checkbox" id="pmPd"><span>${pdLabelHtml(L, '../')}</span></label>` +
-    `<label class="check"><input type="checkbox" id="pmNl"><span>${escFull(t('nl.consent'))}</span></label>` +
-    `<p class="small sendstatus" id="pmStatus" aria-live="polite" hidden></p></form></details>` : '';
-  const PG = paperOn && PPR.group ? PPR.group : null;
+  // Обе страницы выдают ссылки только по почте. Публичная сборка читает лишь размеры и число страниц.
+  const pd = C.pdf, pi = pdfInfo(L.lang), PPR = C.paper;
+  const pc = pd.compare, li = a => '<ul>' + a.map(x => `<li>${escFull(x)}</li>`).join('') + '</ul>';
+  const makePaper = (product, base, meta) => paperForm.render({L, product, esc:escFull, pd:pdLabelHtml(L,base),meta,
+    endpoint:cfg.sendEndpoint,token:cfg.sendToken,version:pdVersion});
+  const discForm = makePaper('disc','../',t('pages.pdf.meta',{pages:pi.pages,size:fmtSize(pi.size)}));
+  const paperMail = discForm.html + (hasWorkshop(L) ? workshopLinks.afterDownload : '');
+  const PG = PPR.group ? PPR.group : null;
   const paperGroup = PG ? `<section class="pdfgroup"><h2>${escFull(PG.title)}</h2><div class="pdfcmp">` +
     `<div class="card"><h3>${escFull(PG.kitTitle)}</h3><p>${escFull(PG.kitText)}</p><p class="download"><a class="btn secondary" href="../kit/" data-goal="pdf-kit">${escFull(PG.kitButton)}</a></p></div>` +
     (hasBusiness(L) ? `<div class="card"><h3>${escFull(PG.bizTitle)}</h3><p>${escFull(PG.bizText)}</p><p class="download"><a class="btn secondary" href="../business/" data-goal="pdf-business">${escFull(PG.bizButton)}</a></p></div>` : '') +
     `</div></section>` : '';
   const quickEntry = PPR && PPR.score && pi ? `<a class="more" href="../#paper">${escFull(pd.entry)} ${arrow(L)}</a>` : '';
-  const pdfCompare = `<div class="pdfcmp"><section class="card"><h2>${escFull(pc.paperTitle)}</h2>${li(pc.paper)}${download}${quickEntry}${paperMail}</section>` +
+  const pdfCompare = `<div class="pdfcmp"><section class="card"><h2>${escFull(pc.paperTitle)}</h2>${li(pc.paper)}${paperMail}${quickEntry}</section>` +
     `<section class="card on"><h2>${escFull(pc.onlineTitle)}</h2>${li(pc.online)}` +
     sampleCardHTML({ L, t, esc: escFull, KEYS, colorVar }, { graph: false, cls: 'hgcard flat' }) +
     `<p class="download"><a class="btn" href="../" data-goal="pdf-online">${escFull(pc.button)}</a><span class="muted">${escFull(t('intro.startNote'))}</span></p></section></div>`;
-  // Баллы с бумажного бланка вводятся в существующей форме DISC. Ссылку на скачивание не меняем.
+  // Баллы с бумажного бланка вводятся в существующей форме DISC. После скачивания можно вернуться к вводу баллов.
   const example = pd.example ? `<section class="card"><h3>${escFull(pd.exampleTitle)}</h3><p>${escFull(pd.example)}</p><p>${escFull(pd.sumExample)}</p></section>` : '';
   const workshop = pd.exercise ? `<section id="workshop"><h2>${escFull(pd.exerciseTitle)}</h2><p>${escFull(pd.exercise)}</p></section>` : '';
   writeContentPage(L, 'pdf/', { navKey: 'nav.pdf', title: pd.title, description: pd.description, crumbs: [{ name: t('nav.pdf') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(pd.h1)}</h1><p class="lead">${escFull(pd.lead)}</p>` + pdfCompare + (hasWorkshop(L) ? workshopLinks.teaser : paperGroup) +
       sectionsHtml(pd.sections.slice(0, -1)) + example + sectionsHtml(pd.sections.slice(-1)) + quickEntry +
-      workshop + (workshopLinks.paperGuide || '') + download + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
-    css: hasWorkshop(L) ? workshopPage.afterCss : undefined,
-    pageJs: (hasWorkshop(L) ? workshopPage.afterJs : '') + (PM ? `(function(){ var f=$('#pmForm'); if(!f) return; var st=$('#pmStatus'), btn=$('#pmSend'), M=${JSON.stringify({ sending: PM.sending, sent: PM.sent, failed: PM.failed, tooMany: PM.tooMany, emailRequired: t('intro.emailRequired'), pdRequired: L.ui['pd.required'] || '' }).replace(/</g, '\\u003c')};
-      function show(kind, txt){ st.hidden=false; st.className='small sendstatus'+(kind?' '+kind:''); st.textContent=txt; }
-      f.addEventListener('submit', function(e){ e.preventDefault(); var em=$('#pmEm').value.trim();
-        if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)||em.length>120){ $('#pmEm').focus(); show('err', M.emailRequired); return; }
-        if(!$('#pmPd').checked){ $('#pmPd').focus(); show('err', M.pdRequired); return; }
-        btn.disabled=true; show('muted', M.sending);
-        fetch(${jsStr(cfg.sendEndpoint)}, {method:'POST', body:JSON.stringify({action:'paperMail', token:${jsStr(cfg.sendToken)}, lang:L.lang, to:em, consent:true, consentV:${jsStr(pdVersion)}, subscribe:$('#pmNl').checked})})
-          .then(function(r){ return r.json(); }).then(function(j){ if(!j||!j.ok) throw new Error((j&&j.error)||'bad response'); show('ok', M.sent.replace('{email}', em)); if(window.discOkToast) window.discOkToast(M.sent.replace('{email}', em)); if(window.discTrack) window.discTrack('paper-mail'); })
-          .catch(function(err){ var m=String((err&&err.message)||err); show('err', /too many|daily limit/.test(m) ? M.tooMany : M.failed.replace('{error}', m)); })
-          .then(function(){ btn.disabled=false; }); }); })();` : ''),
-    ldExtra: pi ? [{ '@context': 'https://schema.org', '@type': 'DigitalDocument', name: pd.title, url: `${siteUrl}/pdf/${pi.file}`, encodingFormat: 'application/pdf', inLanguage: hl(L.lang), isAccessibleForFree: true }] : [] });
-  if (pi) extraUrls.push({ lang: L.lang, loc: `${siteUrl}/pdf/${pi.file}`, date: contentDate(L.lang + ':pdf-file', fs.readFileSync(path.join(ASSETS, 'pdf', pi.file)).toString('base64'), [`src/assets/pdf/${pi.file}`]) });
+      workshop + (workshopLinks.paperGuide || '') + `<p><a class="btn" href="#paper-request">${escFull(PPR.mail.button)}</a></p>` + ctaBlock(L, t, '../') + seeAlso('../', 'nav.pdf'),
+    files:['src/paper-form.js','src/paper-files.json'],
+    css:discForm.css + (hasWorkshop(L) ? workshopPage.afterCss : ''),
+    pageJs:discForm.js + (hasWorkshop(L) ? workshopPage.afterJs : '') });
+
   // /services/ — платная услуга (все языки); /offer/ и /refund/ — публичная оферта и условия возврата, только в языках, где эти разделы есть (hasOffer).
   // В текстах подставляются {price}, {inn}, {seller} (исполнитель с ИНН), {email}, {site} и ссылки {contact}, {privacy}, {offer}, {refund}
   if (hasServices(L)) {
@@ -1754,7 +1737,7 @@ for (const L of locales) {
         `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + facCard(L, '') + packCard(L, '') + duoCard(L, '') + `</div>`;
       const BT = { situations: B.situations, redeem:packCopy(L)?B.reportPack.redeem:undefined, start: B.start, resume: B.resume, restart: B.restart, showLast: B.showLast, step: B.step, count: B.count, hint: B.hint, scale: B.scale,
         next: B.next, back: B.back, finish: B.finish, needAll: B.needAll, items: B.items, result: B.result, traits: B.traits, aspects: B.aspects,
-        paper: B.paper && B.paper.entry && fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`)) ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
+        paper: B.paper && B.paper.entry && paperFiles[`big-five-test-${L.lang}.pdf`] ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
       // покупка расширенного отчёта под результатом (hasBfBuy): тексты формы — те же, что у отчёта DISC (homePay), имя — своя подсказка; листы образца — /bigfive/
       const BR = B.report, bfSheets = hasBfBuy(L) ? [1, 2, 3, 4, 5].filter(i => fs.existsSync(path.join(ASSETS, 'bigfive', `${L.lang}-${i}.webp`))) : [];
       const buy = hasBfBuy(L) ? (() => { const HP = homePay(L), base = '../../' + pathOf(L.lang);
@@ -1793,22 +1776,18 @@ for (const L of locales) {
           css: bigfiveCss, content, files: ['src/bigfive.css'],
           ldExtra: x.faq && x.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }] : [] });
       }
-      // /big-five/pdf/ — бланк теста для печати (с 2026-11-16, по просьбе заказчика; где в локали есть content.bigfive.paper и готов файл
-      // src/assets/pdf/big-five-test-<язык>.pdf — node scripts/make-bigfive-pdf.js). Скачивание — цель bf-paper-pdf, тест онлайн — bf-paper-online.
-      const BP = B.paper && { ...B.paper, ...B.paperPage, h1: B.paperPage.title, description: B.paperPage.lead, onlineNote: AU.ctaText }, bpf = BP && path.join(ASSETS, 'pdf', `big-five-test-${L.lang}.pdf`);
-      if (BP && !fs.existsSync(bpf)) console.warn('WARNING: no Big Five PDF for ' + L.lang + ' (run node scripts/make-bigfive-pdf.js)');
-      if (BP && fs.existsSync(bpf)) {
-        const buf = fs.readFileSync(bpf), ls = buf.toString('latin1'), pm = ls.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/), file = `big-five-test-${L.lang}.pdf`;
-        const pages = pm ? +pm[1] : (ls.match(/\/Type\s*\/Page(?!s)/g) || []).length, root = relRoot(L, 'big-five/pdf/');
-        const dl = `<p class="download"><a class="btn" href="${root}pdf/${file}" download data-goal="bf-paper-pdf">${escFull(BP.download)}</a><span class="muted">${escFull(fmtT(BP.meta, { pages, size: fmtSize(buf.length) }))}</span></p>`;
+      // /big-five/pdf/ — тот же путь, отдельная цель для выдачи файла.
+      const BP = B.paper && { ...B.paper, ...B.paperPage, h1: B.paperPage.title, description: B.paperPage.lead, onlineNote: AU.ctaText };
+      if (BP) {
+        const {pages,size} = paperFiles[`big-five-test-${L.lang}.pdf`];
+        const form = makePaper('bigfive','../../',fmtT(BP.meta,{pages,size:fmtSize(size)}));
+        const dl = '<div class="card">' + form.html + '</div>';
         const content = `<div class="eyebrow">${escFull(AU.eyebrow)}</div><h1>${escFull(BP.h1)}</h1><p class="lead">${escFull(BP.lead)}</p>` + dl +
           sectionsHtml(BP.sections.slice(0, 2)) + `<p><a href="../#paper">${escFull(BP.entry.introLink)} ${arrow(L)}</a></p>` + sectionsHtml(BP.sections.slice(2)) +
           `<aside class="bf-cta"><p class="bf-ctat">${escFull(AU.ctaTitle)}</p><p>${escFull(BP.onlineNote)}</p><a class="btn" href="../" data-goal="bf-paper-online">${escFull(BP.online)}</a></aside>` +
           `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${['what', 'aspects', 'results'].filter(sl => artBySlug[sl]).map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}<li><a href="../"><strong>${escFull(B.h1)}</strong></a></li></ul>`;
-        writeContentPage(L, 'big-five/pdf/', { navKey: bfNavKey(L, 'pdf'), langs: locales.filter(locale => fs.existsSync(path.join(ASSETS, 'pdf', `big-five-test-${locale.lang}.pdf`))), title: BP.title, description: BP.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: BP.h1 }],
-          css: bigfiveCss, content, files: ['src/bigfive.css', 'src/bigfive-print.js'],
-          ldExtra: [{ '@context': 'https://schema.org', '@type': 'DigitalDocument', name: BP.title, url: `${siteUrl}/pdf/${file}`, encodingFormat: 'application/pdf', inLanguage: hl(L.lang), isAccessibleForFree: true }] });
-        extraUrls.push({ lang: L.lang, loc: `${siteUrl}/pdf/${file}`, date: contentDate(L.lang + ':bf-pdf-file', buf.toString('base64'), [`src/assets/pdf/${file}`]) });
+        writeContentPage(L, 'big-five/pdf/', { navKey: bfNavKey(L, 'pdf'), langs: locales, title: BP.title, description: BP.description, crumbs: [{ name: B.h1, href: '../', sub: 'big-five/' }, { name: BP.h1 }],
+          css:bigfiveCss + form.css, content, files:['src/bigfive.css','src/paper-form.js','src/paper-files.json'], pageJs:form.js });
       }
     }
     // /tests/ — «Все тесты» (с 2026-11-15, по просьбе заказчика; где hasTests): карточки тестов сайта (content.tests.items, test — disc или bigfive;
@@ -2107,7 +2086,7 @@ if (fs.existsSync(path.join(ASSETS, 'files'))) { fs.mkdirSync(path.join(OUT, 'fi
 if (fs.existsSync(path.join(ASSETS, 'img'))) { fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
   for (const f of fs.readdirSync(path.join(ASSETS, 'img'))) if (/\.(webp|png|jpe?g)$/.test(f)) fs.copyFileSync(path.join(ASSETS, 'img', f), path.join(OUT, 'img', f)); }
 fs.mkdirSync(path.join(OUT, 'pdf'), { recursive: true });
-for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf')) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
+for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf') && !/^(?:disc|big-five)-test-/.test(f)) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
 fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
 for (const L of locales) {
   const src = path.join(ASSETS, 'og', L.lang + '.png');
@@ -2141,9 +2120,10 @@ for (const L of locales) {
     cta: { title: L.ui['cta.title'], text: L.ui['cta.text'], desc: L.ui['pages.profile.descCta'] },
     // подписка с главной: текст у галочки согласия (сервер сохраняет его с отметкой о согласии) и письмо со ссылкой подтверждения
     nl: { consent: L.ui['nl.consent'], mail: L.content.subscribeMail } };
-  // письмо с бумажным бланком (форма «Прислать бланк на e-mail» на «Тест в PDF», с 2026-10-25): тексты и адреса бланка, онлайн-теста и набора ведущего
-  if (L.content.paper && L.content.paper.letter && hasKit(L)) { const home = urlOf(L.lang), pi = pdfInfo(L.lang);
-    if (pi) mailData[L.lang].paper = { letter: L.content.paper.letter, pdf: siteUrl + '/pdf/' + pi.file, online: home + '?ref=mail', kit: home + 'kit/?ref=mail' }; }
+  // Письмо с временной ссылкой. Ссылка создаётся только на сервере.
+  const paper = L.content.paper, bfGuide = L.content.bigfive.paperPage.sections[0];
+  mailData[L.lang].paper = {copy:paper.mail, letter:paper.letter, online:urlOf(L.lang)+'?ref=mail',
+    bigfive:{guideTitle:bfGuide.h,guide:bfGuide.p}, download:L.ui['pages.pdf.download']};
   // покупка набора ведущего на сайте (hasKitBuy, с 2026-11-06): название и цена для платёжной страницы и чека, письмо со ссылками на файлы и адреса страниц для него
   if (hasKitBuy(L)) { const home = urlOf(L.lang);
     mailData[L.lang].kit = { name: L.content.kit.h1, price: kitPrice(L), currency: (L.content.services && L.content.services.currency) || 'USD', dateLocale: L.dateLocale, mail: L.content.kit.mail,

@@ -1,6 +1,6 @@
 /* Печатная версия теста (PDF): опросник на 24 блока, ключ к стилям, таблица подсчёта, правило
    определения профиля и описание 16 профилей. Используется scripts/make-pdf.js: HTML печатается
-   headless Chrome в src/assets/pdf/disc-test-<язык>.pdf, а сборка кладёт файлы в docs/pdf/. */
+   headless Chrome в src/assets/pdf/disc-test-<язык>.pdf, файлы доступны через сервер. */
 function printHTML(c){
   var L=c.L, t=c.t, esc=c.esc, KEYS=c.KEYS, PROFILE_KEYS=c.PROFILE_KEYS, BLOCK_KEYS=c.BLOCK_KEYS, url=c.url, fontsCss=c.fontsCss||'', fontFamily=c.fontFamily||'sans-serif';
   // QR-код у подсчёта и страница «Что дальше» (с 2026-10-25; пока только русская версия): тексты content.paper.print, адреса — c.links

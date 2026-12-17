@@ -3830,7 +3830,7 @@
           "h": "Di mana data disimpan dan kepada siapa data diteruskan",
           "p": [
             "Basis data hasil berada di server yang disewa pemilik situs dari penyedia hosting. Email dikirim oleh layanan email. Perusahaan-perusahaan ini memproses data atas perintah kami dan hanya untuk keperluan operasional situs. Email dikirim ke alamat yang Anda isi sendiri. Data tidak diteruskan ataupun dijual kepada pihak ketiga untuk tujuan mereka sendiri.",
-            "Buletin hanya dikirim kepada orang yang mencentang persetujuan terpisah — di formulir pengiriman hasil, di formulir langganan di halaman utama, atau di formulir “Kirim lembar tes ke email” di halaman “Tes DISC PDF”. Setelah formulir langganan di halaman utama dikirim, Anda akan menerima email berisi tautan konfirmasi: tanpa konfirmasi, buletin tidak dikirim, dan alamat Anda dihapus setelah 7 hari. Di formulir “Kirim lembar tes ke email”, langganan berlaku segera setelah formulir dikirim, dan email berisi lembar tes memuat tautan untuk berhenti berlangganan. Basis data menyimpan penanda persetujuan, tanggalnya, dan teksnya, sedangkan email, nama (jika Anda mengisinya), bahasa, dan hasil tes Anda (jika Anda mengirimkannya ke email) digunakan untuk mengirim email dari disc-test.org: materi tentang DISC, tes baru, tips pengembangan karier dan mencari kerja, kabar situs, dan penawaran promosi. Tautan di email buletin melewati server situs: setiap email memiliki penanda sendiri, dan server mencatat apakah Anda mengeklik tautan dari email tersebut dan kapan. Dengan begitu, kami mengirim pengingat hanya kepada orang yang tertarik dengan email itu dan mengetahui email mana yang bermanfaat. Catatan ini disimpan sampai Anda berhenti berlangganan, tetapi tidak lebih dari satu tahun. Anda dapat berhenti berlangganan kapan saja — melalui tautan di email atau dengan menulis ke {email}.",
+            "Buletin hanya dikirim kepada orang yang mencentang persetujuan terpisah — di formulir pengiriman hasil, di formulir langganan di halaman utama, atau di formulir “Kirim lembar tes ke email” di halaman “Tes DISC PDF”. Setelah formulir langganan di halaman utama dikirim, Anda akan menerima email berisi tautan konfirmasi: tanpa konfirmasi, buletin tidak dikirim, dan alamat Anda dihapus setelah 7 hari. Formulir DISC dan Big Five. Saya memberikan email, peran, tes, dan bahasa untuk menerima tautan. Data permintaan dan unduhan disimpan 7 hari, sedangkan email pada bukti persetujuan disimpan 3 tahun. Hanya jika saya secara terpisah setuju dan mengonfirmasi saat mengunduh, data saya disimpan dalam daftar sesuai peran hingga saya berhenti berlangganan. Basis data menyimpan penanda persetujuan, tanggalnya, dan teksnya, sedangkan email, nama (jika Anda mengisinya), bahasa, dan hasil tes Anda (jika Anda mengirimkannya ke email) digunakan untuk mengirim email dari disc-test.org: materi tentang DISC, tes baru, tips pengembangan karier dan mencari kerja, kabar situs, dan penawaran promosi. Tautan di email buletin melewati server situs: setiap email memiliki penanda sendiri, dan server mencatat apakah Anda mengeklik tautan dari email tersebut dan kapan. Dengan begitu, kami mengirim pengingat hanya kepada orang yang tertarik dengan email itu dan mengetahui email mana yang bermanfaat. Catatan ini disimpan sampai Anda berhenti berlangganan, tetapi tidak lebih dari satu tahun. Anda dapat berhenti berlangganan kapan saja — melalui tautan di email atau dengan menulis ke {email}.",
             "Layanan hosting menerima data teknis standar dari setiap permintaan: alamat IP, jenis browser, alamat halaman. Font disimpan di situs ini sendiri. Statistik kunjungan dikumpulkan oleh layanan analitik web: layanan ini menerima data kunjungan — alamat halaman, sumber kunjungan, jenis perangkat dan browser — serta rekaman tindakan di halaman; kolom isian nama dan email dikecualikan dari rekaman tersebut. Di layar hasil, alamat halaman memuat kode hasil: jawaban Anda, tanggal tes, dan nama Anda jika Anda mengisinya, tetapi tidak memuat email Anda. Pengumpulan data dapat dinonaktifkan melalui pengaturan browser atau dengan pemblokir pelacak. Pelacak iklan tidak digunakan."
           ]
         },
@@ -3901,7 +3901,7 @@
       "description": "Teks persetujuan atas pemrosesan data pribadi yang Anda berikan saat mengirim formulir di disc-test.org.",
       "h1": "Persetujuan atas pemrosesan data pribadi",
       "lead": "Dengan mencentang kotak persetujuan atas pemrosesan data pribadi pada formulir di situs disc-test.org dan mengirimkan formulir tersebut, saya secara bebas, atas kehendak sendiri, dan demi kepentingan saya sendiri memberikan persetujuan atas pemrosesan data pribadi saya, dengan ketentuan di bawah ini, kepada pengendali data, yaitu: {owner}.",
-      "paperForm": "Formulir “Kirim lembar tes ke email” di halaman “Tes DISC PDF”: alamat email dan bahasa versi situs. Tujuannya: mengirimkan email berisi lembar tes dan panduan singkat untuk fasilitator kepada saya; jika saya mencentang persetujuan buletin, juga mengelola daftar pelanggan buletin.",
+      "paperForm": "Formulir DISC dan Big Five. Saya memberikan email, peran, tes, dan bahasa untuk menerima tautan. Data permintaan dan unduhan disimpan 7 hari, sedangkan email pada bukti persetujuan disimpan 3 tahun. Hanya jika saya secara terpisah setuju dan mengonfirmasi saat mengunduh, data saya disimpan dalam daftar sesuai peran hingga saya berhenti berlangganan.",
       "sections": [
         {
           "h": "Tujuan pemrosesan dan data yang diproses",
@@ -6065,21 +6065,32 @@
         "bizButton": "Untuk organisasi"
       },
       "mail": {
-        "toggle": "Kirim lembar tes ke email",
-        "lead": "Kami akan mengirimkan lembar tes sebagai lampiran, beserta panduan singkat cara mengadakan tes untuk kelompok.",
+        "role": "Peran Anda",
+        "roles": {
+          "personal": "Untuk pribadi",
+          "hr": "Staf SDM",
+          "coach": "Coach",
+          "psychologist": "Psikolog",
+          "trainer": "Pelatih perusahaan",
+          "manager": "Manajer",
+          "other": "Lainnya"
+        },
+        "choose": "Pilih peran",
+        "button": "Kirim tautan lewat email",
+        "lead": "Kami akan mengirim tautan PDF yang berlaku 7 hari. Anda bebas memilih untuk berlangganan.",
+        "newsletter": "Saya setuju menerima materi dan penawaran dari disc-test.org sesuai peran saya. Saya akan mengonfirmasi saat mengunduh. Saya bisa berhenti melalui setiap email.",
+        "confirm": "Unduh PDF dan konfirmasi langganan",
+        "skip": "Unduh tanpa berlangganan",
+        "expired": "Tautan tidak valid atau kedaluwarsa. Minta tautan baru.",
+        "failed": "Permintaan gagal. Silakan coba lagi.",
+        "subject": "Formulir {test} untuk dicetak",
+        "intro": "Anda meminta formulir {test}. Tautan unduhan berlaku selama 7 hari.",
         "emailLabel": "Email Anda",
-        "button": "Kirim",
         "sending": "Mengirim…",
         "sent": "Email sudah dikirim ke {email}. Jika tidak ada di Kotak Masuk, periksa folder Spam.",
-        "failed": "Email tidak dapat dikirim ({error}). Unduh lembar tes dengan tombol di atas.",
-        "tooMany": "Beberapa email sudah dikirim ke alamat ini. Coba lagi nanti atau unduh lembar tes dengan tombol di atas."
+        "unsubscribe": "Berhenti berlangganan"
       },
       "letter": {
-        "subject": "Lembar tes DISC dan panduan untuk fasilitator",
-        "intro": "Halo! Anda meminta lembar tes DISC di situs {site}.",
-        "attachNote": "Lembar tes terlampir pada email ini. Jika lampiran tidak bisa dibuka, unduh lewat tombol ini:",
-        "pdfButton": "Unduh lembar tes (PDF)",
-        "pdfNote": "File ini berisi 24 soal, kunci jawaban, tabel penghitungan, dan uraian 16 profil. File dapat dicetak hitam-putih.",
         "guideTitle": "Cara mengadakan tes untuk kelompok",
         "guide": [
           "Cetak lembar tes untuk setiap peserta atau bagikan tautan versi online: {online} — di sana hasilnya dihitung otomatis.",
@@ -6087,12 +6098,7 @@
           "Di kertas, skor setiap gaya adalah jumlah tanda “paling menggambarkan saya” dikurangi jumlah tanda “paling tidak menggambarkan saya”. Kunci jawaban ada di halaman keempat lembar tes, dan lewat kode QR di samping tabel penghitungan, angka hasil bisa dimasukkan di situs untuk mendapatkan uraian profil yang terperinci.",
           "Bahas hasil tanpa memberi label: gaya menunjukkan apa yang lebih mudah dilakukan seseorang, bukan apa yang mampu ia lakukan. Berbagi hasil bersifat sukarela.",
           "Di akhir, minta setiap orang menyebutkan cara terbaik bersepakat dengannya, lalu catat 2–3 aturan kerja bersama."
-        ],
-        "kitText": "Panduan sesi siap pakai untuk 60 atau 90 menit, slide, tabel untuk menghitung hasil kelompok, peta tim, dan kartu — semuanya ada di Paket Fasilitator:",
-        "kitButton": "Paket Fasilitator DISC",
-        "subscribed": "Anda telah berlangganan buletin {site}: tes baru, tips pengembangan karier dan mencari kerja, kabar situs, dan penawaran promosi. Anda dapat berhenti berlangganan kapan saja:",
-        "unsubscribe": "Berhenti berlangganan",
-        "footer": "Anda menerima email ini karena meminta lembar tes di halaman “Tes DISC PDF” situs {site}. Tidak akan ada email lain terkait permintaan ini."
+        ]
       },
       "score": {
         "eyebrow": "Lembar tes kertas",
@@ -6729,7 +6735,7 @@
   "ui": {
     "langLabel": "Bahasa",
     "footer": "24 soal · sekitar 10 menit · tidak ada jawaban benar atau salah",
-    "privacy": "Jawaban Anda tetap berada di browser; untuk statistik umum, server situs hanya menerima penanda kunjungan dan penanda bahwa tes dimulai, serta profil yang Anda peroleh, tanpa nama dan tanpa jawaban. Jika Anda mengisi email, hasil akan dikirim ke alamat itu dan disimpan di basis data hasil milik pemilik situs. Jika Anda berlangganan buletin di halaman utama, email Anda dan bahasa versi situs disimpan di basis data yang sama. Jika Anda meminta lembar tes dikirim ke email di halaman “Tes DISC PDF”, server situs mengirimkan email berisi lembar tes dan menyimpan penanda persetujuan beserta email Anda; jika Anda menyetujui buletin, alamat dan bahasa versi situs juga disimpan di daftar pelanggan. Saat Anda menekan “Simpan sebagai PDF”, jawaban dan tanggal tes — tanpa nama dan email — dikirim ke server situs, yang membuat file laporan ringkas, mengembalikannya kepada Anda, dan tidak menyimpan apa pun.",
+    "privacy": "Jawaban Anda tetap berada di browser; untuk statistik umum, server situs hanya menerima penanda kunjungan dan penanda bahwa tes dimulai, serta profil yang Anda peroleh, tanpa nama dan tanpa jawaban. Jika Anda mengisi email, hasil akan dikirim ke alamat itu dan disimpan di basis data hasil milik pemilik situs. Jika Anda berlangganan buletin di halaman utama, email Anda dan bahasa versi situs disimpan di basis data yang sama. Untuk mengirim tautan, kami mencatat email, peran, tes, bahasa, dan persetujuan Anda. Langganan sesuai peran dikonfirmasi secara terpisah saat mengunduh. Saat Anda menekan “Simpan sebagai PDF”, jawaban dan tanggal tes — tanpa nama dan email — dikirim ke server situs, yang membuat file laporan ringkas, mengembalikannya kepada Anda, dan tidak menyimpan apa pun.",
     "legal": "Manukyan Armen · Nomor identitas wajib pajak (INN) {inn}",
     "rights": "© {year} disc-test.org. Dilarang menyalin teks situs dan laporan tanpa izin tertulis.",
     "foot.pay": "Kami menerima:",
@@ -7038,7 +7044,7 @@
     "pd.consentLink": "persetujuan atas pemrosesan data pribadi",
     "pd.required": "Centang persetujuan atas pemrosesan data pribadi: tanpa persetujuan itu, kami tidak dapat menerima data Anda.",
     "pd.cookieAsk": "Situs ini menyimpan progres, hasil, dan bahasa pilihan Anda di penyimpanan lokal browser. Dengan persetujuan Anda, layanan analitik web akan mengumpulkan statistik kunjungan yang dianonimkan dan rekaman aktivitas di halaman agar kami dapat menyempurnakan situs. Nama, email, dan hasil Anda tidak dikirim ke layanan analitik.",
-    "pd.cookieDetails": "Yang disimpan di browser: nama dan email, jika Anda mengisinya; jawaban dan progres yang belum selesai; hasil terakhir; waktu Anda pertama kali menyelesaikan tes, untuk batas waktu harga khusus laporan; kode voucher hadiah, jika Anda membuka situs melalui tautan dari voucher; undangan “DISC Berdua” — nama dan hasil pengundang, jika Anda membuka situs melalui tautannya; bahasa yang dipilih; penanda bahwa Anda sudah melihat pemberitahuan ini. Data ini tetap berada di perangkat Anda dan terhapus saat Anda menghapus data situs. Layanan hosting menerima data teknis standar dari setiap permintaan. Saat Anda membuka situs untuk pertama kalinya dalam sehari, satu penanda kunjungan anonim dikirim ke server situs: hanya bahasa versi situs; server mencatatnya beserta waktu diterimanya, dan browser Anda menyimpan tanggalnya agar penanda itu tidak dikirim lagi pada hari yang sama. Dengan penanda ini kami menghitung berapa banyak orang yang mengunjungi situs. Saat Anda memulai tes, satu penanda mulai anonim dikirim ke server situs: hanya bahasa versi situs. Saat tes selesai, satu catatan anonim untuk statistik umum dikirim ke server situs: profil yang Anda peroleh dan bahasa versi situs, tanpa nama, email, maupun jawaban. Saat Anda menekan “Simpan sebagai PDF”, jawaban dan tanggal tes — tanpa nama dan email — dikirim ke server situs, yang membuat file laporan ringkas, mengembalikannya kepada Anda, dan tidak menyimpan apa pun. Saat Anda mengirim hasil ke email, nama, email, dan jawaban diteruskan ke server situs: server mengirimkan email berisi hasil kepada Anda dan menyimpan nama, email, tanggal, dan hasil di basis data hasil milik pemilik situs. Saat Anda berlangganan buletin di halaman utama, email dan bahasa versi situs dikirim ke server situs: server mengirimkan email berisi tautan konfirmasi dan menyimpan alamat itu di basis data yang sama; jika langganan tidak dikonfirmasi, alamat itu dihapus setelah 7 hari. Saat Anda meminta lembar tes dikirim ke email di halaman “Tes DISC PDF”, email dan bahasa versi situs dikirim ke server situs: server mengirimkan email berisi lembar tes dan menyimpan penanda persetujuan beserta alamat itu; jika Anda mencentang persetujuan buletin, alamat itu langsung disimpan di daftar pelanggan, dan email tersebut memuat tautan untuk berhenti berlangganan. Saat Anda memesan voucher hadiah, email Anda, baris “Dari”, serta — jika Anda mengisinya — nama dan alamat email penerima dikirim ke server situs: server membuat pesanan dan, setelah pembayaran, mengirimkan voucher; nama dan alamat email penerima dihapus 30 hari setelah voucher dikirim. Layanan analitik web menerima alamat halaman (di layar hasil, bersama kode hasil: jawaban Anda, tanggal tes, dan nama Anda jika Anda mengisinya, tetapi tanpa email Anda), sumber kunjungan, jenis perangkat dan browser, serta rekaman aktivitas di halaman (kolom nama dan email dikecualikan dari rekaman); layanan ini juga memasang cookie miliknya sendiri. Anda dapat memblokirnya melalui pengaturan browser atau dengan pemblokir pelacak. Pelacak iklan tidak digunakan.",
+    "pd.cookieDetails": "Yang disimpan di browser: nama dan email, jika Anda mengisinya; jawaban dan progres yang belum selesai; hasil terakhir; waktu Anda pertama kali menyelesaikan tes, untuk batas waktu harga khusus laporan; kode voucher hadiah, jika Anda membuka situs melalui tautan dari voucher; undangan “DISC Berdua” — nama dan hasil pengundang, jika Anda membuka situs melalui tautannya; bahasa yang dipilih; penanda bahwa Anda sudah melihat pemberitahuan ini. Data ini tetap berada di perangkat Anda dan terhapus saat Anda menghapus data situs. Layanan hosting menerima data teknis standar dari setiap permintaan. Saat Anda membuka situs untuk pertama kalinya dalam sehari, satu penanda kunjungan anonim dikirim ke server situs: hanya bahasa versi situs; server mencatatnya beserta waktu diterimanya, dan browser Anda menyimpan tanggalnya agar penanda itu tidak dikirim lagi pada hari yang sama. Dengan penanda ini kami menghitung berapa banyak orang yang mengunjungi situs. Saat Anda memulai tes, satu penanda mulai anonim dikirim ke server situs: hanya bahasa versi situs. Saat tes selesai, satu catatan anonim untuk statistik umum dikirim ke server situs: profil yang Anda peroleh dan bahasa versi situs, tanpa nama, email, maupun jawaban. Saat Anda menekan “Simpan sebagai PDF”, jawaban dan tanggal tes — tanpa nama dan email — dikirim ke server situs, yang membuat file laporan ringkas, mengembalikannya kepada Anda, dan tidak menyimpan apa pun. Saat Anda mengirim hasil ke email, nama, email, dan jawaban diteruskan ke server situs: server mengirimkan email berisi hasil kepada Anda dan menyimpan nama, email, tanggal, dan hasil di basis data hasil milik pemilik situs. Saat Anda berlangganan buletin di halaman utama, email dan bahasa versi situs dikirim ke server situs: server mengirimkan email berisi tautan konfirmasi dan menyimpan alamat itu di basis data yang sama; jika langganan tidak dikonfirmasi, alamat itu dihapus setelah 7 hari. Untuk mengirim tautan, kami mencatat email, peran, tes, bahasa, dan persetujuan Anda. Langganan sesuai peran dikonfirmasi secara terpisah saat mengunduh. Saat Anda memesan voucher hadiah, email Anda, baris “Dari”, serta — jika Anda mengisinya — nama dan alamat email penerima dikirim ke server situs: server membuat pesanan dan, setelah pembayaran, mengirimkan voucher; nama dan alamat email penerima dihapus 30 hari setelah voucher dikirim. Layanan analitik web menerima alamat halaman (di layar hasil, bersama kode hasil: jawaban Anda, tanggal tes, dan nama Anda jika Anda mengisinya, tetapi tanpa email Anda), sumber kunjungan, jenis perangkat dan browser, serta rekaman aktivitas di halaman (kolom nama dan email dikecualikan dari rekaman); layanan ini juga memasang cookie miliknya sendiri. Anda dapat memblokirnya melalui pengaturan browser atau dengan pemblokir pelacak. Pelacak iklan tidak digunakan.",
     "pd.cookieChange": "Ubah pilihan cookie",
 
     "print.title": "Tes DISC untuk Dicetak: Soal, Kunci Jawaban, dan Cara Menghitung Skor",

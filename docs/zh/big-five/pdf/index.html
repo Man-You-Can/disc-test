@@ -61,7 +61,7 @@
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../manifest.webmanifest">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"大五人格测试打印版（PDF）","description":"免费下载包含 100 道题的大五人格问卷，附计分说明和汇总表，方便在纸上作答和计算。","url":"https://disc-test.org/zh/big-five/pdf/","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"DISC Test","url":"https://disc-test.org/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://disc-test.org/zh/"},{"@type":"ListItem","position":2,"name":"大五人格测试（Big Five）","item":"https://disc-test.org/zh/big-five/"},{"@type":"ListItem","position":3,"name":"大五人格测试打印版（PDF）","item":"https://disc-test.org/zh/big-five/pdf/"}]},{"@context":"https://schema.org","@type":"DigitalDocument","name":"大五人格测试打印版（PDF）","url":"https://disc-test.org/pdf/big-five-test-zh.pdf","encodingFormat":"application/pdf","inLanguage":"zh-Hans","isAccessibleForFree":true}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"大五人格测试打印版（PDF）","description":"免费下载包含 100 道题的大五人格问卷，附计分说明和汇总表，方便在纸上作答和计算。","url":"https://disc-test.org/zh/big-five/pdf/","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"DISC Test","url":"https://disc-test.org/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://disc-test.org/zh/"},{"@type":"ListItem","position":2,"name":"大五人格测试（Big Five）","item":"https://disc-test.org/zh/big-five/"},{"@type":"ListItem","position":3,"name":"大五人格测试打印版（PDF）","item":"https://disc-test.org/zh/big-five/pdf/"}]}]</script>
 
 <style>
 :root{
@@ -960,6 +960,20 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .bf-src li{unicode-bidi:isolate}
 .bf-src a{color:inherit;text-underline-offset:3px}
 .bf-src a:hover,.bf-src a:focus-visible{color:var(--ink)}
+
+.paper-form{margin:18px 0;max-width:640px;min-width:0;scroll-margin-top:16px}
+.paper-form form:not([hidden]),.paper-form #pmFile:not([hidden]){display:grid;gap:14px}
+.paper-form [hidden]{display:none!important}
+.paper-form .small{margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.paper-form .pm-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:12px}
+.pm-fields label{min-width:0;display:grid;gap:6px;color:var(--ink);font-weight:600;font-size:14px}
+.pm-fields input,.pm-fields select{box-sizing:border-box;min-width:0;width:100%;height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-weight:400;font-size:16px}
+.paper-form .check{font-size:14px;line-height:1.45}
+.paper-form .btn{width:fit-content;max-width:100%;min-height:44px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.paper-form .sendstatus:not([hidden]){margin-top:12px}
+.paper-form .pm-meta{font-size:13px;margin:9px 0 0}
+.paper-form #pmSkip{justify-self:start;text-align:start;white-space:normal}
+@media(max-width:480px){.paper-form .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -971,11 +985,25 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
   </header>
   <nav class="sitenav no-print"><a href="../../../zh/">首页</a><a href="../../../zh/tests/">全部测试</a><details class="navmenu"><summary>DISC<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh/">开始测试</a><a href="../../../zh/disc/">什么是 DISC</a><a href="../../../zh/styles/">四种风格</a><a href="../../../zh/pdf/">PDF 打印版</a><a href="../../../zh/profiles/">16 种类型</a><a href="../../../zh/results/">结果解读</a><a href="../../../zh/compatibility/">风格搭配</a><a href="../../../zh/colors/">DISC 性格色彩</a><a href="../../../zh/teams/">DISC 团队应用</a><a href="../../../zh/disc-vs-mbti/">DISC 与 MBTI</a><a href="../../../zh/faq/">常见问题</a><a href="../../../zh/how-reports-are-made/">报告制作方式</a></div></details><details class="navmenu"><summary class="cur">大五人格<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh/big-five/">开始测试</a><a href="../../../zh/big-five/pdf/" aria-current="page">大五人格 (PDF)</a><a href="../../../zh/big-five/what/">什么是大五人格</a><a href="../../../zh/big-five/aspects/">十个方面</a><a href="../../../zh/big-five/openness/">开放性</a><a href="../../../zh/big-five/conscientiousness/">尽责性</a><a href="../../../zh/big-five/extraversion/">外向性</a><a href="../../../zh/big-five/agreeableness/">宜人性</a><a href="../../../zh/big-five/neuroticism/">神经质</a><a href="../../../zh/big-five/results/">如何解读结果</a><a href="../../../zh/big-five/work/">工作与职业</a><a href="../../../zh/big-five/relationships/">人际关系与契合度</a><a href="../../../zh/big-five/disc/">大五人格与 DISC 有什么不同</a><a href="../../../zh/big-five/faq/">常见问题</a><a href="../../../zh/big-five/mbti/">大五人格和 MBTI 有什么区别？</a><a href="../../../zh/big-five/personality-change/">性格会变吗？怎样看出自己变了？</a></div></details><a href="../../../zh/services/">服务</a><a href="../../../zh/contact/">联系我们</a></nav>
   <nav class="crumbs"><a href="../../../zh/">首页</a><span>›</span><a href="../">大五人格测试（Big Five）</a><span>›</span><span aria-current="page">大五人格测试打印版（PDF）</span></nav>
-  <main class="content"><div class="eyebrow">大五人格</div><h1>大五人格测试打印版（PDF）</h1><p class="lead">免费下载包含 100 道题的大五人格问卷，附计分说明和汇总表，方便在纸上作答和计算。</p><p class="download"><a class="btn" href="../../../pdf/big-five-test-zh.pdf" download data-goal="bf-paper-pdf">下载 PDF</a><span class="muted">PDF · 1.6 MB</span></p><h2>如何填写问卷</h2><p>用 A4 纸打印，每行从 1 到 5 圈出一个数字，计分前检查有没有漏答。</p><h2>如何录入纸质问卷的分数</h2><p>带星号的题目用 6 减去所选分数。分别算出十个侧面的总分，输入这十个数字就能查看结果，无需重新答题。</p><p><a href="../#paper">输入问卷上的结果 →</a></p><h2>纸质版和在线版怎么选？</h2><p>纸质版可以离线填写。在线版还会把你的得分与研究样本作比较。</p><h2>可以在课堂上使用吗？</h2><p>可以免费使用，请保留网址。招聘时还需要考虑其他信息。</p><aside class="bf-cta"><p class="bf-ctat">大五人格测试（Big Five）</p><p>100 条陈述 · 约 15 分钟 · 免费，无需注册</p><a class="btn" href="../" data-goal="bf-paper-online">开始测试</a></aside><h2>延伸阅读</h2><ul class="bf-arts"><li><a href="../what/"><strong>什么是大五人格模型？</strong></a></li><li><a href="../aspects/"><strong>大五人格的十个方面</strong></a></li><li><a href="../results/"><strong>如何解读大五人格测试结果</strong></a></li><li><a href="../"><strong>大五人格测试（Big Five）</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">大五人格实用指南</h2><ul class="bf-arts"><li><a href="../workshop/"><strong>如何带领一场 60 分钟的大五人格团体培训</strong></a></li></ul></nav><p class="updated"><time datetime="2026-12-16">更新于 2026年12月16日</time></p></main>
+  <main class="content"><div class="eyebrow">大五人格</div><h1>大五人格测试打印版（PDF）</h1><p class="lead">免费下载包含 100 道题的大五人格问卷，附计分说明和汇总表，方便在纸上作答和计算。</p><div class="card"><div id="paper-request" class="paper-form no-print">
+    <form id="pmForm" class="ym-hide-content" method="post">
+      <p class="small">PDF 下载链接将发送到您的邮箱，7 天内有效。订阅完全自愿。</p>
+      <div class="pm-fields">
+        <label>你的邮箱<input class="ym-disable-keys" id="pmEm" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120" pattern=".+@.+[.].{2,}" required></label>
+        <label>您的身份<select class="ym-disable-keys" id="pmRole" required><option value="" selected disabled>请选择身份</option><option value="personal">个人使用</option><option value="hr">人力资源专员</option><option value="coach">教练</option><option value="psychologist">心理咨询师</option><option value="trainer">企业培训师</option><option value="manager">管理者</option><option value="other">其他</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" required id="pmPd"><span>我<a href="../../consent/" target="_blank" rel="noopener">同意处理我的个人数据</a>。我们如何处理数据，详见“<a href="../../privacy/" target="_blank" rel="noopener">隐私政策</a>”页面。</span></label>
+      <label class="check"><input type="checkbox" id="pmNl"><span>我同意接收 disc-test.org 根据我的身份发送的资料和推广邮件，并在下载时确认订阅。每封邮件都可退订。</span></label>
+      <button class="btn" type="submit" id="pmSend">通过邮件获取链接</button>
+    </form>
+    <div id="pmFile" hidden><button class="btn" type="button" id="pmGet">下载 PDF</button><button type="button" class="link" id="pmSkip" hidden>仅下载，不订阅</button></div>
+    <p class="small muted pm-meta">PDF · 1.6 MB</p>
+    <p class="small sendstatus ym-hide-content" id="pmStatus" role="status" aria-live="polite" hidden></p>
+  </div></div><h2>如何填写问卷</h2><p>用 A4 纸打印，每行从 1 到 5 圈出一个数字，计分前检查有没有漏答。</p><h2>如何录入纸质问卷的分数</h2><p>带星号的题目用 6 减去所选分数。分别算出十个侧面的总分，输入这十个数字就能查看结果，无需重新答题。</p><p><a href="../#paper">输入问卷上的结果 →</a></p><h2>纸质版和在线版怎么选？</h2><p>纸质版可以离线填写。在线版还会把你的得分与研究样本作比较。</p><h2>可以在课堂上使用吗？</h2><p>可以免费使用，请保留网址。招聘时还需要考虑其他信息。</p><aside class="bf-cta"><p class="bf-ctat">大五人格测试（Big Five）</p><p>100 条陈述 · 约 15 分钟 · 免费，无需注册</p><a class="btn" href="../" data-goal="bf-paper-online">开始测试</a></aside><h2>延伸阅读</h2><ul class="bf-arts"><li><a href="../what/"><strong>什么是大五人格模型？</strong></a></li><li><a href="../aspects/"><strong>大五人格的十个方面</strong></a></li><li><a href="../results/"><strong>如何解读大五人格测试结果</strong></a></li><li><a href="../"><strong>大五人格测试（Big Five）</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">大五人格实用指南</h2><ul class="bf-arts"><li><a href="../workshop/"><strong>如何带领一场 60 分钟的大五人格团体培训</strong></a></li></ul></nav><p class="updated"><time datetime="2026-12-17">更新于 2026年12月17日</time></p></main>
   <footer class="foot">
     <div class="row2"><span>24 组题 · 约 10 分钟 · 没有对错之分</span><span class="footlinks"><a href="../../../zh/about/">关于本站</a> · <a href="../../../zh/services/">服务</a> · <a href="../../../zh/business/">企业与机构</a> · <a href="../../../zh/gift/">礼品卡</a> · <a href="../../../zh/pair/">DISC 双人报告</a> · <a href="../../../zh/group/">团体测试</a> · <a href="../../../zh/offer/">付费服务协议</a> · <a href="../../../zh/contact/">联系我们</a> · <a href="../../../zh/privacy/">隐私政策</a></span></div>
     <nav class="materials" aria-label="测试"><span class="mlabel">测试</span><a href="../../../zh/">DISC 测试</a><a href="../../../zh/big-five/">大五人格</a><a href="../../../zh/tests/">全部测试</a></nav><nav class="materials" aria-label="DISC 资料"><span class="mlabel">DISC 资料</span><a href="../../../zh/disc/">什么是 DISC</a><a href="../../../zh/styles/">四种风格</a><a href="../../../zh/profiles/">16 种类型</a><a href="../../../zh/results/">结果解读</a><a href="../../../zh/compatibility/">风格搭配</a><a href="../../../zh/colors/">DISC 性格色彩</a><a href="../../../zh/teams/">DISC 团队应用</a><a href="../../../zh/disc-vs-mbti/">DISC 与 MBTI</a><a href="../../../zh/pdf/">PDF 打印版</a><a href="../../../zh/faq/">常见问题</a></nav>
-    <div class="privacy">你的答案保存在浏览器中；为了做总体统计，网站服务器只会收到访问网站和开始测试的记录以及你测出的类型，不含姓名和答案。如果你填写邮箱，结果会发送至该邮箱，并保存在网站所有者的结果数据库中。如果你在首页订阅邮件，你的邮箱和网站语言版本会保存在该数据库中。如果你在“PDF 打印版”页面申请把测试问卷发到邮箱，网站服务器会发送附有问卷的邮件，并保存你的同意记录和邮箱地址；如果你同时同意接收订阅邮件，邮箱地址和网站语言版本还会保存到订阅者名单中。点击“保存为 PDF”时，你的答案和测试日期（不含姓名和电子邮箱）会传送到网站服务器，服务器据此生成简版报告文件并返回给你，不保存任何内容。</div>
+    <div class="privacy">你的答案保存在浏览器中；为了做总体统计，网站服务器只会收到访问网站和开始测试的记录以及你测出的类型，不含姓名和答案。如果你填写邮箱，结果会发送至该邮箱，并保存在网站所有者的结果数据库中。如果你在首页订阅邮件，你的邮箱和网站语言版本会保存在该数据库中。为发送问卷链接，我们会记录邮箱、身份、测试、语言和同意信息。按身份订阅邮件需在下载时另行确认。点击“保存为 PDF”时，你的答案和测试日期（不含姓名和电子邮箱）会传送到网站服务器，服务器据此生成简版报告文件并返回给你，不保存任何内容。</div>
     <div class="paym"><span class="pml">我们接受：</span><span class="pm pm-visa">VISA</span><span class="pm pm-mc"><svg viewBox="0 0 24 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B"/><path d="M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z" fill="#FF5F00"/></svg><span class="vh">Mastercard</span></span></div><div class="rights">© 2026 disc-test.org。未经书面许可，禁止复制本站及报告中的文字内容。</div>
     <nav class="langs" aria-label="语言"><a href="../../../big-five/pdf/" hreflang="en" lang="en" data-lang="en"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a><a href="../../../es/big-five/pdf/" hreflang="es" lang="es" data-lang="es"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a><a href="../../../zh/big-five/pdf/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a><a href="../../../zh-hant/big-five/pdf/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a><a href="../../../ru/big-five/pdf/" hreflang="ru" lang="ru" data-lang="ru"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a><a href="../../../ar/big-five/pdf/" hreflang="ar" lang="ar" data-lang="ar"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a><a href="../../../pt/big-five/pdf/" hreflang="pt" lang="pt" data-lang="pt"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a><a href="../../../fr/big-five/pdf/" hreflang="fr" lang="fr" data-lang="fr"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a><a href="../../../de/big-five/pdf/" hreflang="de" lang="de" data-lang="de"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a><a href="../../../ja/big-five/pdf/" hreflang="ja" lang="ja" data-lang="ja"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a><a href="../../../id/big-five/pdf/" hreflang="id" lang="id" data-lang="id"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a><a href="../../../tr/big-five/pdf/" hreflang="tr" lang="tr" data-lang="tr"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a><a href="../../../pl/big-five/pdf/" hreflang="pl" lang="pl" data-lang="pl"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></nav>
   </footer>
@@ -985,7 +1013,7 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 <script>
 (function(){
 'use strict';
-var L = {"lang":"zh","name":"简体中文","dir":"ltr","dateLocale":"zh-CN","ui":{"langLabel":"语言","consent.label":"Cookie 提示","consent.text":"本网站将你的进度、结果和所选语言保存在浏览器的本地存储中；一项网站分析服务会收集匿名访问统计和页面操作记录，帮助我们改进网站。你的姓名、电子邮箱和结果不会发送给该分析服务。","consent.more":"了解详情","consent.details":"浏览器中保存的内容：你填写的姓名和电子邮箱（如有）；你的答案和未完成的进度；最近一次结果；首次完成测试的时间（用于计算详细版报告特价的期限）；如果你通过礼品卡上的链接打开网站，还有礼品卡兑换码；如果你通过 DISC 双人报告的邀请链接打开网站，还有这份邀请：邀请人的姓名和结果；所选语言；你已看过本提示的标记。这些数据仅保留在你的设备上，清除网站数据后即被删除。网站托管服务会收到标准的技术请求数据。每天第一次打开网站时，会有一条匿名的访问记录传送到网站服务器，仅包含网站语言版本；服务器会连同收到的时间一起保存，浏览器会记下日期，以免当天重复发送。我们用这些记录统计有多少人访问网站。开始测试时，会有一条匿名的开始记录传送到网站服务器，仅包含网站语言版本。完成测试时，会有一条用于总体统计的匿名记录传送到网站服务器：你测出的类型和网站语言版本，不含姓名、电子邮箱和答案。点击“保存为 PDF”时，你的答案和测试日期（不含姓名和电子邮箱）会传送到网站服务器，服务器据此生成简版报告文件并返回给你，不保存任何内容。当你把结果发送到邮箱时，姓名、电子邮箱和答案会传送到网站服务器：服务器向你发送结果邮件，并将姓名、邮箱、日期和结果保存到网站所有者的结果数据库中。当你在首页订阅邮件时，电子邮箱和网站语言版本会传送到网站服务器：服务器发送带有确认链接的邮件，并将该地址保存在同一数据库中；如果未确认订阅，该地址会在 7 天后删除。当你在“PDF 打印版”页面申请把测试问卷发到邮箱时，电子邮箱和网站语言版本会传送到网站服务器：服务器发送附有问卷的邮件，并保存同意记录和该地址；如果你勾选了接收订阅邮件，该地址会立即保存到订阅者名单中，邮件里会附有退订链接。当你订购礼品卡时，你的电子邮箱、“赠送人”署名，以及你填写的收卡人姓名和电子邮箱（如有）会传送到网站服务器：服务器创建订单，并在付款后发送礼品卡；收卡人的姓名和邮箱在礼品卡发出 30 天后删除。网站分析服务会收到页面地址（在结果页面上包含结果代码：你的答案、测试日期，以及你填写过的姓名，但不含电子邮箱）、来源、设备和浏览器类型、页面操作记录（姓名和邮箱输入框不在记录范围内），并设置自己的 Cookie。你可以在浏览器设置中或使用跟踪拦截器将其屏蔽。不使用广告跟踪器。","consent.accept":"接受","consent.decline":"仅必要项","consent.ok":"知道了","root.continue":"继续"}};
+var L = {"lang":"zh","name":"简体中文","dir":"ltr","dateLocale":"zh-CN","ui":{"langLabel":"语言","consent.label":"Cookie 提示","consent.text":"本网站将你的进度、结果和所选语言保存在浏览器的本地存储中；一项网站分析服务会收集匿名访问统计和页面操作记录，帮助我们改进网站。你的姓名、电子邮箱和结果不会发送给该分析服务。","consent.more":"了解详情","consent.details":"浏览器中保存的内容：你填写的姓名和电子邮箱（如有）；你的答案和未完成的进度；最近一次结果；首次完成测试的时间（用于计算详细版报告特价的期限）；如果你通过礼品卡上的链接打开网站，还有礼品卡兑换码；如果你通过 DISC 双人报告的邀请链接打开网站，还有这份邀请：邀请人的姓名和结果；所选语言；你已看过本提示的标记。这些数据仅保留在你的设备上，清除网站数据后即被删除。网站托管服务会收到标准的技术请求数据。每天第一次打开网站时，会有一条匿名的访问记录传送到网站服务器，仅包含网站语言版本；服务器会连同收到的时间一起保存，浏览器会记下日期，以免当天重复发送。我们用这些记录统计有多少人访问网站。开始测试时，会有一条匿名的开始记录传送到网站服务器，仅包含网站语言版本。完成测试时，会有一条用于总体统计的匿名记录传送到网站服务器：你测出的类型和网站语言版本，不含姓名、电子邮箱和答案。点击“保存为 PDF”时，你的答案和测试日期（不含姓名和电子邮箱）会传送到网站服务器，服务器据此生成简版报告文件并返回给你，不保存任何内容。当你把结果发送到邮箱时，姓名、电子邮箱和答案会传送到网站服务器：服务器向你发送结果邮件，并将姓名、邮箱、日期和结果保存到网站所有者的结果数据库中。当你在首页订阅邮件时，电子邮箱和网站语言版本会传送到网站服务器：服务器发送带有确认链接的邮件，并将该地址保存在同一数据库中；如果未确认订阅，该地址会在 7 天后删除。为发送问卷链接，我们会记录邮箱、身份、测试、语言和同意信息。按身份订阅邮件需在下载时另行确认。当你订购礼品卡时，你的电子邮箱、“赠送人”署名，以及你填写的收卡人姓名和电子邮箱（如有）会传送到网站服务器：服务器创建订单，并在付款后发送礼品卡；收卡人的姓名和邮箱在礼品卡发出 30 天后删除。网站分析服务会收到页面地址（在结果页面上包含结果代码：你的答案、测试日期，以及你填写过的姓名，但不含电子邮箱）、来源、设备和浏览器类型、页面操作记录（姓名和邮箱输入框不在记录范围内），并设置自己的 Cookie。你可以在浏览器设置中或使用跟踪拦截器将其屏蔽。不使用广告跟踪器。","consent.accept":"接受","consent.decline":"仅必要项","consent.ok":"知道了","root.continue":"继续"}};
 var ROOT_REL = '../../../', SUBPATH = 'big-five/pdf/';
 var LANG_PATH = {"en":"","es":"es/","zh":"zh/","zh-hant":"zh-hant/","ru":"ru/","ar":"ar/","pt":"pt/","fr":"fr/","de":"de/","ja":"ja/","id":"id/","tr":"tr/","pl":"pl/"}, LANG_META = {"en":{"name":"English","cont":"Continue","dir":"ltr"},"es":{"name":"Español","cont":"Continuar","dir":"ltr"},"zh":{"name":"简体中文","cont":"继续","dir":"ltr"},"zh-hant":{"name":"繁體中文","cont":"繼續","dir":"ltr"},"ru":{"name":"Русский","cont":"Продолжить","dir":"ltr"},"ar":{"name":"العربية","cont":"متابعة","dir":"rtl"},"pt":{"name":"Português","cont":"Continuar","dir":"ltr"},"fr":{"name":"Français","cont":"Continuer","dir":"ltr"},"de":{"name":"Deutsch","cont":"Weiter","dir":"ltr"},"ja":{"name":"日本語","cont":"続ける","dir":"ltr"},"id":{"name":"Bahasa Indonesia","cont":"Lanjutkan","dir":"ltr"},"tr":{"name":"Türkçe","cont":"Devam et","dir":"ltr"},"pl":{"name":"Polski","cont":"Kontynuuj","dir":"ltr"}};
 function $(s){ return document.querySelector(s); }
@@ -1356,6 +1384,73 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/', noXbar:false});
+(function initPaper(c) {
+  const el = id => document.getElementById(id);
+  const form = el('pmForm'), file = el('pmFile'), status = el('pmStatus'), send = el('pmSend');
+  const message = (text,kind) => {
+    status.textContent = text;
+    status.className = 'small sendstatus ym-hide-content ' + kind;
+    status.hidden = !text;
+  };
+  const track = name => { try { if (window.discTrack) window.discTrack(name); } catch {} };
+  const post = (path, body) => fetch(c.endpoint+path, {method:'POST',cache:'no-store',credentials:'omit',
+    referrerPolicy:'no-referrer',body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});
+  let link;
+  function openLink(){
+    const match = /^#t=([01])\.([\w-]{43})$/.exec(pageHash());
+    if (!match) return;
+    link = match[2];
+    form.hidden = true;
+    file.hidden = false;
+    el('pmGet').textContent = match[1]==='1' ? c.confirm : c.download;
+    el('pmSkip').hidden = match[1]!=='1';
+    message('','');
+  }
+  openLink();
+  window.addEventListener('hashchange',openLink);
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if (send.disabled || !form.reportValidity()) return;
+    const to=el('pmEm').value.trim(), role=el('pmRole').value, subscribe=el('pmNl').checked;
+    if (!role || !el('pmPd').checked) return;
+    send.disabled=true;
+    message(c.sending,'muted');
+    try {
+      const r=await post('',{action:'paperMail',token:c.token,product:c.product,lang:c.lang,to,role,
+        consent:true,consentV:c.version,subscribe});
+      const j=await r.json();
+      if(!r.ok||!j.ok) throw Error();
+      message(c.sent.replace('{email}',()=>to),'ok');
+      track(c.prefix+'paper-mail');
+      form.reset();
+    } catch { message(c.failed,'err'); }
+    finally { send.disabled=false; }
+  });
+  async function get(confirm){
+    if (!link || el('pmGet').disabled) return;
+    const btn=el('pmGet'), skip=el('pmSkip');
+    btn.disabled=skip.disabled=true;
+    message('','');
+    try {
+      const r=await post('paper/download',{product:c.product,lang:c.lang,key:link,confirm});
+      if(r.status===404){
+        file.hidden=true; form.hidden=false; dropHash();
+        message(c.expired,'err'); return;
+      }
+      if (!r.ok || !/^application\/pdf\b/.test(r.headers.get('Content-Type')||'')) throw Error();
+      const url=URL.createObjectURL(await r.blob()), a=document.createElement('a');
+      a.download=c.name; a.href=url; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      track(c.prefix+'paper-pdf');
+      btn.textContent=c.download;
+      skip.hidden=true;
+      document.dispatchEvent(new Event('paper-downloaded'));
+    } catch { message(c.failed,'err'); }
+    finally { btn.disabled=skip.disabled=false; }
+  }
+  el('pmGet').addEventListener('click',()=>get(!el('pmSkip').hidden));
+  el('pmSkip').addEventListener('click',()=>get(false));
+})({"product":"bigfive","lang":"zh","endpoint":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","version":"2026-12-17","prefix":"bf-","name":"big-five-test-zh.pdf","download":"下载 PDF","confirm":"下载 PDF 并确认订阅","expired":"链接无效或已过期，请重新申请。","sending":"正在发送……","sent":"邮件已发送至 {email}。如果收件箱里没有，请查看垃圾邮件文件夹。","failed":"操作失败，请重试。"});
 
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,

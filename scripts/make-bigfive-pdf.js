@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Бланк теста «Большая пятёрка» в PDF → src/assets/pdf/big-five-test-<язык>.pdf (сборка копирует в docs/pdf/), с 2026-11-16.
+// Бланк теста «Большая пятёрка» в PDF → src/assets/pdf/big-five-test-<язык>.pdf (доступ только через сервер), с 2026-11-16.
 // Только языки, где в локали есть content.bigfive.paper (пока русская версия). Разметка — src/bigfive-print.js.
 // Порядок утверждений, обратные утверждения, нормы и границы уровней берутся из src/bigfive.js — тем же расчётом, что онлайн.
 // Нужен Google Chrome или Chromium (путь — CHROME_PATH). Запуск: node scripts/make-bigfive-pdf.js [язык …]

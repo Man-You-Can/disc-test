@@ -1,6 +1,6 @@
 /* Бланк теста «Большая пятёрка» для печати (с 2026-11-16, по просьбе заказчика; пока русская версия): 100 утверждений в порядке онлайн-теста,
    таблица подсчёта (номера утверждений по аспектам, обратные — со звёздочкой), таблица уровней и описание черт и аспектов.
-   Используется scripts/make-bigfive-pdf.js: HTML печатается headless Chrome в src/assets/pdf/big-five-test-<язык>.pdf, сборка кладёт файл в docs/pdf/.
+   Используется scripts/make-bigfive-pdf.js: HTML печатается headless Chrome в src/assets/pdf/big-five-test-<язык>.pdf, файл доступен через сервер.
    QR у таблицы подсчёта (c.scoreUrl) — ввод сумм на сайте (#paper). Тексты — content.bigfive.paper.print, утверждения и описания — content.bigfive; порядок, ключи и нормы — из src/bigfive.js (c.K). */
 function bigfivePrintHTML(c){
   var L=c.L, B=L.content.bigfive, P=B.paper.print, K=c.K, esc=c.esc, url=c.url, testUrl=c.testUrl, qr=c.qr, fontsCss=c.fontsCss||'', fontFamily=c.fontFamily||'sans-serif';

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Печатная версия теста в PDF на каждом языке → src/assets/pdf/disc-test-<язык>.pdf (сборка копирует в docs/pdf/).
+// Печатная версия теста в PDF на каждом языке → src/assets/pdf/disc-test-<язык>.pdf (доступ только через сервер).
 // Нужен Google Chrome или Chromium (путь можно задать переменной CHROME_PATH). Разметка — src/print.js.
 // Запуск: node scripts/make-pdf.js [язык …]   (после изменения блоков, названий профилей или текстов print.* в локалях)
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
