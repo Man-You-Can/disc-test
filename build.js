@@ -629,7 +629,7 @@ const locales = cfg.languages.filter(code => !missing.includes(code) && (!ONLY |
   // число абзацев согласия у всех языков одно (валидатор); здесь он становится последним абзацем первого раздела (страница согласия и текст для сервера)
   const CD = L.content && L.content.consentDoc;
   if (CD && CD.paperForm) { CD.sections[0].p = CD.sections[0].p.concat([CD.paperForm]); delete CD.paperForm; }
-  return typo(require("./src/bigfive-guide")(L));   // src/typo.js: неразрывные пробелы во французском, знаки чисел в арабском
+  return typo(require("./src/report-offers")(require("./src/bigfive-guide")(L)));   // src/typo.js: неразрывные пробелы во французском, знаки чисел в арабском
 });
 const LANG_ROWS = Math.ceil(locales.length / 2); // меню языков в две колонки: число строк для CSS (--lrows)
 const arrow = L => L.dir === 'rtl' ? '←' : '→';   // стрелка «дальше» у ссылок; в арабском указывает влево
@@ -1410,17 +1410,25 @@ for (const L of locales) {
       contact: feedbackEmail ? link('contact/', t('nav.contact')) : escFull(t('nav.contact')), privacy: link('privacy/', t('nav.privacy')) },
       docs ? { inn: legalInn, seller: escFull(of.seller.replace('{inn}', legalInn)), offer: link('offer/', of.linkText), refund: link('refund/', rf.linkText) } : {});
     const fillHtml = html => html.replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+    const retailOffer = hasProduct(L) && reportChoices(L);
     const svcCrumb = { name: t('nav.services'), href: '../services/', sub: 'services/' }, docLink = (sub2, d) => `<a href="../${sub2}">${escFull(d.h1)} ${arrow(L)}</a>`;
     // раздел «Поиск работы» (cvPart ниже)
     const CP = hasCvPromo(L) ? C.cvPromo.services : null, cvPlans = CP ? C.cv.plans : [], cvFrom = CP ? CP.price.replace('{price}', cvPlans[0].price) : '';
-    writeContentPage(L, 'services/', { navKey: 'nav.services', langs: locales.filter(hasServices), title: fill(sv.title), description: fill(sv.description), crumbs: [{ name: t('nav.services') }],
+    writeContentPage(L, 'services/', { navKey: 'nav.services', langs: locales.filter(hasServices),
+      css: '.service .price{max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.28}.service>div,.svcpick{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.service .price{font-size:21px}}', title: fill(sv.title), description: fill(sv.description), crumbs: [{ name: t('nav.services') }],
       content: hasBusiness(L) ? servicesSplit() : fillHtml(`<div class="eyebrow">DISC</div><h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` + personCard() +
         sectionsHtml(sv.sections.slice(0, 1)) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') + sectionsHtml(sv.sections.slice(1)) + cvPart()) +
         (docs ? `<p class="seealso">${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '') });
     // карточка расширенного отчёта для физических лиц: название, описание, ссылка на страницу отчёта, цена
     function personCard() {
-      return `<section class="service"><div><h2>${escFull(sv.name)}</h2><p>${escFull(sv.text)}</p>` + (hasProduct(L) ? `<p><a class="more" href="../extended-report/">${escFull(C.product.more)} ${arrow(L)}</a></p>` : '') +
-        `</div><p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(sv.price)}</p></section>` + giftCard() + pairCard() + careerCard(L, '../big-five/') + facCard(L, '../big-five/') + packCard(L, '../big-five/') + duoCard(L, '../big-five/');
+      const e = retailOffer;
+      const card = (name, detail, amount, edition) =>
+        `<section class="service"><div><h2>${escFull(name)}</h2><p>${escFull(detail)}</p>` +
+        (e ? `<p><a class="more" href="../extended-report/?edition=${edition}#buy">${escFull(e.compare)} ${arrow(L)}</a></p>` : '') +
+        `</div><p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(amount)}</p></section>`;
+      return (e ? card(e.standardName, [e.small,...e.items.slice(0,3)].join(' · '), sv.price, 'standard') +
+        card(e.premiumName, [e.large,e.includes,...e.items.slice(3)].join(' · '), e.priceText, 'premium')
+        : card(sv.name, sv.text, sv.price)) + giftCard() + pairCard() + careerCard(L, '../big-five/') + facCard(L, '../big-five/') + packCard(L, '../big-five/') + duoCard(L, '../big-five/');
     }
     // «DISC на двоих» (hasPair, с 2026-11-14): карточка после сертификатов
     function pairCard() {
@@ -1457,7 +1465,7 @@ for (const L of locales) {
       const h3 = secs => sectionsHtml(secs).replace(/<h2>/g, '<h3 class="svch3">').replace(/<\/h2>/g, '</h3>');
       const pick = (id, title, text, price) => `<a class="svcpick" href="#${id}"><strong>${escFull(title)}</strong><span>${escFull(text)}</span><b>${escFull(price)}</b></a>`;
       return fillHtml(`<div class="eyebrow">DISC</div><h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` +
-        `<nav class="svcpicks${CP ? ' three' : ''}" aria-label="${escFull(sv.h1)}">` + pick('person', S.person, S.personPick, sv.price) +
+        `<nav class="svcpicks${CP ? ' three' : ''}" aria-label="${escFull(sv.h1)}">` + pick('person', S.person, retailOffer.standard + ' / ' + retailOffer.premium, sv.price + ' / ' + retailOffer.priceText) +
           (CP ? pick('cv', CP.part, CP.pick, cvFrom) : '') + pick('org', S.org, S.orgPick, fillS(S.orgPrice)) + `</nav>` +
         `<h2 class="svcpart" id="person">${escFull(S.person)}</h2>` + personCard() +
         h3(sv.sections.slice(0, 1)) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') + h3(sv.sections.slice(1, -1)) + cvPart() +
@@ -1564,7 +1572,7 @@ for (const L of locales) {
       const sampleCert = certOf(CT, { name: GT.sampleName, from: GT.sampleFrom, code: SAMPLE.replace(/(.{4})(?=.)/g, '$1-'), url: sampleUrl, qr: gqr, until, sample: true, home, site: gsite, email: feedbackEmail, lang: L.lang });
       const pdfs = ['named', 'plain'].filter(k => fs.existsSync(path.join(ASSETS, 'gift', `${L.lang}-${k}.pdf`)));
       const pair = (b, tx) => `<li><b>${escFull(b)}</b> ${escFull(gv(tx))}</li>`;
-      const M = GT.mock, only = C.product.block && C.product.block.screen ? C.product.block.screen.only : [];
+      const M = GT.mock, only = retailOffer.items.slice(0,3);
       const pdfLink = k => `<a href="${relRoot(L, 'gift/')}gift/${L.lang}-${k}.pdf" target="_blank" rel="noopener">${escFull(k === 'named' ? GT.samplePdfNamed : GT.samplePdfPlain)}</a>`;
       const opt = (name, value, x, checked) => `<label class="go-opt"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span><b>${escFull(x[0])}</b><small>${escFull(x[1])}</small></span></label>`;
       const email = `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>`;
@@ -1588,10 +1596,10 @@ for (const L of locales) {
               : i === 1 ? `<div class="ghm-h">${escFull(M.block)}</div><div class="ghm-row"><span class="ghm-in">${escFull(M.email)}</span><span class="ghm-btn">${escFull(M.buy)}</span></div><span class="ghm-a">${escFull(M.code)}</span>`
               : `<div class="ghm-lb">${escFull(M.codeLabel)}</div><span class="ghm-in mono">${SAMPLE.replace(/(.{4})(?=.)/g, '$1-')}</span><div class="ghm-lb">${escFull(M.email)}</div><span class="ghm-in">${escFull(M.emailSample)}</span><span class="ghm-btn">${escFull(M.get)}</span>`) +
             `</div></div></li>`).join('') + `</ol><p class="small muted">${escFull(GT.howNote)}</p>` +
-        `<h2>${escFull(GT.getTitle)}</h2><p>${escFull(GT.getLead)}</p><ul class="gift-only">${only.map(x => `<li><b>${escFull(x[0])}</b> — ${escFull(x[1])}</li>`).join('')}</ul>` +
-        (sampleCount(L) >= 4 ? `<div class="gift-sheets">${[1, 2, 3, 4].map(i => `<img src="${relRoot(L, 'gift/')}extended/${L.lang}-i-${i}-s.webp" alt="${escFull(GT.sheetAlt.replace('{n}', i))}" loading="lazy" decoding="async">`).join('')}</div>` : '') +
+        `<h2>${escFull(GT.getTitle)}</h2><p>${escFull(GT.getLead)}</p><ul class="gift-only">${only.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
+        (sampleCount(L) >= 4 ? `<div class="gift-sheets">${[2, 3].map(i => `<img src="${relRoot(L, 'gift/')}extended/${L.lang}-i-${i}-s.webp" alt="${escFull(GT.sheetAlt.replace('{n}', i))}" loading="lazy" decoding="async">`).join('')}</div>` : '') +
         `<p class="small"><a href="../extended-report/">${escFull(GT.more)} ${arrow(L)}</a></p>` +
-        `<h2 id="order">${escFull(GO.title)}</h2><form class="gift-order" id="giftOrder" novalidate>` +
+        `<h2 id="order">${escFull(GO.title)}</h2><p>${escFull(GT.getLead)}</p><form class="gift-order" id="giftOrder" novalidate>` +
           `<section class="go-step"><div class="go-n">1</div><div class="go-b"><h3>${escFull(GO.qtyTitle)}</h3><div class="go-qty">` +
             `<button type="button" class="go-pm" data-d="-1" aria-label="${escFull(GO.less)}">−</button><input type="number" id="giftQty" min="1" max="${GIFT.max}" value="${GIFT.offFrom}" inputmode="numeric" aria-label="${escFull(GO.qtyLabel)}">` +
             `<button type="button" class="go-pm" data-d="1" aria-label="${escFull(GO.moreBtn)}">+</button><span class="go-chips">${[1, 3, 5, 10, 20].filter(k => k <= GIFT.max).map(k => `<button type="button" class="go-chip" data-n="${k}">${k}</button>`).join('')}</span></div>` +
@@ -1833,9 +1841,10 @@ for (const L of locales) {
     if (hasProduct(L)) {
       const pr = withPrice(L, C.product), root = '../' + (pathOf(L.lang) ? '../' : ''), rich = str => escFull(str).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
       const pay = payEndpoint && C.product.pay ? pr.pay : null;
-      const choices = reportChoices(L);
+      const choices = retailOffer;
       const full = escFull(choices.premiumName), basic = escFull(choices.standardName);
-      const variants = [choices.standardName+' · '+choices.small+' · '+pr.price,choices.premiumName+' · '+choices.large+' · '+choices.priceText];
+      const variants = [`${basic} · ${escFull(choices.small)} · <bdi data-report-price>${escFull(pr.price)}</bdi>`,
+        `${full} · ${escFull(choices.large)} · <bdi>${escFull(choices.priceText)}</bdi>`];
       const offerHeading = (heading, edition) => `<h2>${escFull(heading)}<span class="edition-detail"> · ${edition}</span></h2>`;
       const buyBox = id => `<section class="service xbuy"${pay && id ? ` id="${id}"` : ''}><div><h2>${escFull(pr.buy.testTitle)}</h2><p>${escFull(pr.buy.testText)}</p></div><p class="price"><small>${escFull(pr.priceLabel)}</small>${escFull(pr.price)}</p>` +
         `<a class="btn" href="../" data-goal="ext-page-test">${escFull(pr.buy.testButton)}</a>` + (pay && pay.guarantee ? `<p class="xguar">${escFull(pay.guarantee)}</p>` : '') + `</section>`;
@@ -1849,21 +1858,32 @@ for (const L of locales) {
   ${discResultFor(L)}
   $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(classify(score(r)).key));
 })();\n`;
-      const sample = !samples ? '' : pr.sampleAlt.map((alt, i) => `<figure><a href="${root}extended/${L.lang}-i-${i + 1}.webp" target="_blank" rel="noopener" data-goal="ext-page-sample">` +
-        `<img src="${root}extended/${L.lang}-i-${i + 1}-s.webp" width="440" height="623" alt="${escFull(alt)}" loading="lazy" decoding="async"></a><figcaption>${escFull(pr.sampleCaption[i])}</figcaption></figure>`).join('');
-      const compare = `<div class="tablewrap"><table class="cmp"><thead><tr>${pr.compareHead.map((h, i) => i===2 ? `<th class="edition-comparison" scope="col">${full}</th>` : `<th scope="col">${escFull(h)}</th>`).join('')}</tr></thead><tbody>` +
+      const sample = !samples ? '' : pr.sampleAlt.map((alt, i) => `<figure><a href="${root}extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp" target="_blank" rel="noopener" data-goal="ext-page-sample">` +
+        `<img src="${root}extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}-s.webp" width="440" height="623" alt="${escFull(alt)}" loading="lazy" decoding="async"></a><figcaption>${escFull(pr.sampleCaption[i])}</figcaption></figure>`).join('');
+      // Only old links may display the original 13-section report at the standard price.
+      const legacyCompare = `<div class="tablewrap" id="legacyCompare" hidden><table class="cmp"><thead><tr>${pr.compareHead.map((h, i) => i===2 ? `<th scope="col">${basic}</th>` : `<th scope="col">${escFull(h)}</th>`).join('')}</tr></thead><tbody>` +
         pr.compare.map(r => `<tr><th scope="row">${escFull(r[0])}</th><td>${escFull(r[1])}</td><td>${escFull(r[2])}</td></tr>`).join('') + `</tbody></table></div>`;
+      const columns = [pr.compareHead[1],choices.standard,choices.premium];
+      const compareRows = pr.compare.map(([topic, free, paid], i) => {
+        const values = [
+          [paid, paid], [paid, paid], [choices.small, choices.large],
+          [choices.items.slice(0,3).join(' · '), [choices.includes,...choices.items.slice(3)].join(' · ')],
+          ['—',paid], [pr.price,choices.priceText]
+        ][i];
+        return `<tr><th scope="row">${escFull(topic)}</th>${[free,...values].map((v,n)=>`<td data-edition="${escFull(columns[n])}"><span${i===5 && n===1?' data-report-price':''}>${escFull(v)}</span></td>`).join('')}</tr>`;
+      });
+      const compare = `<div class="tablewrap" id="editionCompare"><table class="cmp"><thead><tr><th></th><th scope="col">${escFull(pr.compareHead[1])}</th><th scope="col">${basic}</th><th scope="col">${full}</th></tr></thead><tbody>${compareRows.join('')}</tbody></table></div>`;
       writeContentPage(L, 'extended-report/', { navKey: 'nav.services', langs: locales.filter(hasProduct), title: choices.standardName + ' / ' + choices.premiumName, description: [choices.standardName, choices.small, choices.premiumName, choices.large].join(' · '), crumbs: [svcCrumb, { name: pr.h1 }],
-        content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(pr.h1)}</h1><p class="lead">${escFull(pr.lead)}</p>` +
-          `<ul class="xfacts edition-facts">${variants.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` + buyBox('buy') +
+        content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(pr.h1)}<span class="edition-detail"> / ${full}</span></h1><p class="lead">${escFull(pr.lead)}</p>` +
+          `<ul class="xfacts edition-facts">${variants.map(x => `<li>${x}</li>`).join('')}</ul>` + buyBox('buy') +
           (samples ? `<h2 id="sample">${escFull(pr.sampleTitle)}<span class="edition-detail"> · ${full}</span></h2><p>${escFull(pr.sampleNote)}</p><div class="xsample">${sample}</div>` : '') +
           `${offerHeading(pr.forTitle,full)}` + listHtml('ul', pr.for) +
           `<h2>${escFull(pr.insideTitle)}</h2><p>${escFull(pr.insideLead)}</p><h3 class="edition-detail">${basic} · ${escFull(choices.small)}</h3><ol>${pr.inside.slice(0,8).map(x => `<li>${rich(x)}</li>`).join('')}</ol><h3 class="edition-detail">${full} · ${escFull(choices.large)}</h3><p class="edition-detail">${escFull(choices.includes)}</p><ol start="9">${pr.inside.slice(8).map(x => `<li>${rich(x)}</li>`).join('')}</ol>` +
-          `<h2>${escFull(pr.compareTitle)}</h2>` + compare + `<p class="small muted">${escFull(pr.compareNote)}</p>` +
+          `<h2>${escFull(choices.compare)}</h2>` + compare + legacyCompare + `<p class="small muted">${escFull(pr.compareNote)}</p>` +
           `<h2>${escFull(pr.howTitle)}</h2>` + listHtml('ol', pay ? pay.how : pr.how) + buyBox() +
           `${offerHeading(pr.faqTitle,full)}` + pr.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + `<p class="small muted">${escFull(pr.docs)}</p>`) +
           `<p class="seealso">${hasGift(L) ? `<a href="../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a> · ` : ''}${docLink('services/', sv)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>`,
-        files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i + 1}.webp`) : [],
+        files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp`) : [],
         css: excerptCss + '\n' + editionFormsCss + '\n.xbuy>p.price{display:none}',
         pageJs: resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
           Object.fromEntries(['title', 'text', 'emailLabel', 'emailPlaceholder', 'button', 'badEmail', 'wait', 'guarantee', 'payPage', 'nameLabel', 'nameHint', 'nameRequired'].map(k => [k, pay[k]])), { offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fillHtml) })).replace(/</g, '\\u003c')}, endpoint: ${jsStr(payEndpoint)}, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});` : `(function(){
@@ -1882,7 +1902,8 @@ for (const L of locales) {
       // Служебные страницы: закрыты от индексации, в sitemap не идут. Номер заказа, e-mail и статус подставляет скрипт (src/pay.js)
       if (pay) {
         const th = pay.thanks, fl = pay.fail, own2 = locales.filter(x => hasProduct(x) && x.content.product.pay);   // страницы есть только в языках с покупкой
-        const crumbs2 = h1 => [{ name: t('nav.services'), href: '../../services/', sub: 'services/' }, { name: pr.h1, href: '../', sub: 'extended-report/' }, { name: h1 }];
+        const orderLabels = JSON.stringify({standard:choices.standardName + ' · ' + choices.small, premium:choices.premiumName + ' · ' + choices.large});
+        const crumbs2 = h1 => [{ name: t('nav.services'), href: '../../services/', sub: 'services/' }, { name: 'DISC', href: '../', sub: 'extended-report/' }, { name: h1 }];
         const fill2 = html => html.replace(/\{contact\}/g, () => `<a href="../../contact/">${escFull(t('nav.contact'))}</a>`).replace(/\{email\}/g, () => vars.email);
         const pick = (o, keys) => JSON.stringify(Object.fromEntries(keys.map(k => [k, o[k]]))).replace(/</g, '\\u003c');
         // знак над заголовком: зелёная галочка на «Спасибо», красный «кирпич» на «Оплата не прошла» — исход виден сразу, до чтения текста
@@ -1908,32 +1929,33 @@ for (const L of locales) {
           fs.readFileSync(path.join(SRC, 'after-disc.js'), 'utf8') : payJs;
         const bfText = bf && { ...bf, regular: bfCost(bf.regular), standard: bfCost(bfOffer ? bf.standard : bf.regular) };
         const bfStatus = bf ? `, onStatus: afterDiscStatus(${pick(bfText, ['title','intro','start','time','resume','saved','lastTitle','lastIntro','open','separate','regular','standard'])})` : '';
-        writeContentPage(L, 'extended-report/thanks/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: th.title, description: th.description, crumbs: crumbs2(th.h1),
+        writeContentPage(L, 'extended-report/thanks/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: 'DISC · ' + th.h1, description: th.lead, crumbs: crumbs2(th.h1),
           css: bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '',
-          content: payMark('ok') + `<div class="eyebrow">${escFull(pr.h1)}</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
+          content: payMark('ok') + `<div class="eyebrow" id="orderedReport">DISC</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p>` +
             afterDisc +
-            fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next.filter(line => !line.includes('13'))) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
+            fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
             `<p class="seealso"><a href="../../">${escFull(th.back)} ${arrow(L)}</a>${hasGift(L) ? ` · <a href="../../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a>` : ''} · <a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a></p>`,
           pageJs: thanksJs +
-            `\ninitPayThanks({T: ${pick(th, ['leadEmail', 'order', 'statusWait', 'statusPaid', 'statusSent'])}, endpoint: ${jsStr(payEndpoint)}, price: ${langPair(L)[0]}, currency: ${jsStr(sv.currency)}, lsGet: lsGet, lsSet: lsSet, $: $${bfStatus}});` });
-        writeContentPage(L, 'extended-report/failed/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: fl.title, description: fl.description, crumbs: crumbs2(fl.h1),
-          content: payMark('fail') + `<div class="eyebrow">${escFull(pr.h1)}</div><h1>${escFull(fl.h1)}</h1><p class="lead">${escFull(fl.lead)}</p>` +
+            `\ninitPayThanks({labels: ${orderLabels}, T: ${pick(th, ['leadEmail', 'order', 'statusWait', 'statusPaid', 'statusSent'])}, endpoint: ${jsStr(payEndpoint)}, price: ${langPair(L)[0]}, currency: ${jsStr(sv.currency)}, lsGet: lsGet, lsSet: lsSet, $: $${bfStatus}});` });
+        writeContentPage(L, 'extended-report/failed/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: 'DISC · ' + fl.h1, description: fl.lead, crumbs: crumbs2(fl.h1),
+          content: payMark('fail') + `<div class="eyebrow" id="orderedReport">DISC</div><h1>${escFull(fl.h1)}</h1><p class="lead">${escFull(fl.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p>` +
             `<h2>${escFull(fl.tryTitle)}</h2>` + listHtml('ul', fl.try) + `<p class="payretry"><a class="btn" href="../#buy">${escFull(fl.button)}</a></p>` +
             fill2(`<p class="small muted">${escFull(fl.charged)}</p>`) +
             `<p class="seealso"><a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a> · <a href="../../contact/">${escFull(t('nav.contact'))} ${arrow(L)}</a></p>`,
-          pageJs: payJs + `\ninitPayFail({T: ${pick(fl, ['order'])}, lsGet: lsGet, lsSet: lsSet, $: $});` });
+          pageJs: payJs + `\ninitPayFail({labels: ${orderLabels}, T: ${pick(fl, ['order'])}, lsGet: lsGet, lsSet: lsSet, $: $});` });
       }
     }
     if (docs) {
     // note — оговорка в переводах оферты и условий возврата: при расхождении действует русский текст; {original} — ссылка на него
+    const reportTerms = retailOffer ? `<p class="notice">${escFull(C.reportTerms)} <a href="../extended-report/">${escFull(retailOffer.standardName)} · ${escFull(retailOffer.small)} / ${escFull(retailOffer.premiumName)} · ${escFull(retailOffer.large)}</a></p>` : '';
     const docNote = (d, sub2) => d.note ? `<p class="notice">${escFull(d.note).replace(/\{original\}/g, () => `<a href="${'../' + (pathOf(L.lang) ? '../' : '')}ru/${sub2}" hreflang="ru" dir="ltr">${escFull(siteUrl.replace(/^https?:\/\//, ''))}/ru/${sub2}</a>`)}</p>` : '';
     writeContentPage(L, 'offer/', { navKey: 'nav.services', langs: own, title: of.title, description: of.description, crumbs: [svcCrumb, { name: of.h1 }],
-      content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(of.h1)}</h1><p class="muted">${escFull(of.edition)}</p>${docNote(of, 'offer/')}<p>${escFull(of.lead)}</p>` + sectionsHtml(offerSections(L))) +
+      content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(of.h1)}</h1><p class="muted">${escFull(of.edition)}</p>${docNote(of, 'offer/')}<p>${escFull(of.lead)}</p>` + reportTerms + sectionsHtml(offerSections(L))) +
         `<p class="seealso">${docLink('refund/', rf)} · ${docLink('services/', sv)}</p>` });
     writeContentPage(L, 'refund/', { navKey: 'nav.services', langs: own, title: rf.title, description: rf.description, crumbs: [svcCrumb, { name: rf.h1 }],
-      content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(rf.h1)}</h1><p class="lead">${escFull(rf.lead)}</p>${docNote(rf, 'refund/')}` + sectionsHtml(refundSections(L))) +
+      content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(rf.h1)}</h1><p class="lead">${escFull(rf.lead)}</p>${docNote(rf, 'refund/')}` + reportTerms + sectionsHtml(refundSections(L))) +
         `<p class="seealso">${docLink('offer/', of)} · ${docLink('services/', sv)}</p>` });
     }
   }
@@ -2147,7 +2169,7 @@ for (const L of locales) {
   // подарочные сертификаты (hasGift, с 2026-11-14): название для платёжной страницы и чека, порог и размер скидки, предел, срок кода, тексты сертификата
   // и писем (покупателю и получателю), адреса страницы сертификатов (на неё ведут код и QR-код сертификата) и главной версии
   if (hasGift(L)) { const home = urlOf(L.lang), GT = L.content.gift;
-    mailData[L.lang].gift = Object.assign({ name: GT.name, page: home + 'gift/', home, dateLocale: L.dateLocale, dir: L.dir, cert: GT.cert, mail: GT.mail, rmail: GT.rmail, sampleName: GT.sampleName, sampleFrom: GT.sampleFrom }, GIFT); }
+    mailData[L.lang].gift = Object.assign({ name: GT.name, page: home + 'gift/', home, dateLocale: L.dateLocale, dir: L.dir, cert: GT.cert, mail: GT.mail, rmail: GT.rmail, original: L.content.giftOriginal, sampleName: GT.sampleName, sampleFrom: GT.sampleFrom }, GIFT); }
   // «DISC на двоих» (hasPair, с 2026-11-14): название для платёжной страницы и чека, цены, адрес страницы (возврат с оплаты), тексты писем
   if (hasPair(L)) { const PP = pairPrice(L);
     mailData[L.lang].pair = { name: L.content.pair.name, brand: L.content.pair.h1, price: PP.price, owner: PP.owner, currency: PP.cur, page: urlOf(L.lang) + 'pair/', home: urlOf(L.lang), dateLocale: L.dateLocale, dir: L.dir, mail: L.content.pair.mail,
@@ -2169,16 +2191,16 @@ for (const L of locales) {
       page: home + 'business/', teamPage: home + 'business/team/', home, group: L.content.group ? home + 'group/' : home, mail: B.mail, teamMail: B.teamMail };
     if (X && X.team) mailData[L.lang].codes.team = { v: X.team.v }; }
   // письмо с расширенным отчётом (платная услуга): тексты есть только в языках, где отчёт написан
-  if (L.content.extendedMail) mailData[L.lang].extended = L.content.extendedMail;
+  if (L.content.extendedMail) mailData[L.lang].extended = Object.assign({editions:L.content.reportMail}, L.content.extendedMail);
   // оплата расширенного отчёта на своём сервере: название услуги для платёжной страницы и чека, письмо-напоминание о неоконченной оплате, валюта заказа (USD или EUR через Prodamus)
   if (L.content.product && L.content.product.pay && L.content.product.pay.remind) mailData[L.lang].pay = { name: L.content.services.name, remind: L.content.product.pay.remind, dateLocale: L.dateLocale, currency: L.content.services.currency };
   // письмо подписчикам с призывом купить расширенный отчёт (с 2026-10-25; отправляет свой сервер, src/promo.js): только где отчёт продаётся и есть тексты письма.
   // Тезисы, подпись к листам, кнопка и «бесплатно» — из блока «Расширенный отчёт» (product.block); цена — обычная (servicePrice).
   // image — есть ли картинка листов образца для писем (src/assets/extended/<язык>-mail.jpg; сайт отдаёт её по адресу /extended/<язык>-mail.jpg)
   const MP = L.content.mailing && L.content.mailing.promo, PP = L.content.product;
-  if (MP && PP && PP.pay && PP.block) mailData[L.lang].promo = Object.assign({}, MP, { list: PP.block.list, sample: PP.block.sample || '', button: PP.block.button, free: PP.block.free,
+  if (MP && PP && PP.pay && PP.block) mailData[L.lang].promo = Object.assign({}, MP, { list: MP.list, sample: '', button: MP.button, free: PP.block.free,
     price: MP.price, cur: L.content.services.currency, dateLocale: L.dateLocale,   // {price} подставляет ядро (extPriceText): цены меняются в панели
-    image: fs.existsSync(path.join(SRC, 'assets', 'extended', L.lang + '-mail.jpg')) });
+    image: false });
   // письмо распродажи для подписчиков и вечернее напоминание (с 2026-11-08; отправляет свой сервер, src/sale.js): тексты content.mailing.sale, остальное — из письма подписчикам
   const MS = L.content.mailing && L.content.mailing.sale;
   if (MS && mailData[L.lang].promo) mailData[L.lang].sale = MS;

@@ -867,6 +867,22 @@ body.has-consent{padding-bottom:160px}
  .xpay .edition-form bdi{grid-column:2}
  .xpay .edition-form small{grid-column:1/-1}
 }
+.xbuy .xpay,.xbuy .price,.xbuy .xdeal,.xbuy .xpay>div{min-width:0;max-width:100%}
+.xbuy .price{white-space:normal;overflow-wrap:anywhere}
+.xbuy .xpay .edition-form{flex:1 1 100%}
+@media(max-width:560px){
+  .xbuy .price{font-size:22px}
+  .xbuy .xdeal{flex-wrap:wrap}
+  .xbuy .xdeal-t{flex:1 1 150px}
+  .xbuy .price .xnew,.xbuy .price s.xold{white-space:normal}
+}
+@media(max-width:700px){
+  #editionCompare .cmp{min-width:0;display:block}
+  #editionCompare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #editionCompare tbody,#editionCompare tr,#editionCompare th[scope=row]{display:block}
+  #editionCompare td{display:grid;grid-template-columns:36% minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+  #editionCompare td::before{content:attr(data-edition);font-weight:600;color:var(--muted);font-size:13px}
+}
 
 #choice{display:block;padding:21px 22px 4px;border-top:1px solid var(--line);--main:color-mix(in srgb,#219566 68%,var(--ink));--frame:#2a9064;--light:color-mix(in srgb,#42bb79 8%,var(--surface))}
 #choice .pickTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:27px}
@@ -1947,7 +1963,7 @@ function payForms(c){
           var link = document.createElement('a');
           link.href = u.href; link.textContent = T.checkout; link.rel = 'noreferrer';
           st.before(link); g.checkout = link;
-          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0}); }catch(e){}
+          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0, edition:f.edition}); }catch(e){}
           payTrack(G.start);
           // Если браузер запретил автоматический переход, остаётся обычная ссылка на тот же заказ.
           try{ location.assign(link.href); }catch(e){}
@@ -2073,8 +2089,16 @@ function payOrder(c){
 
 /* «Спасибо»: e-mail покупателя в первом абзаце, номер заказа, статус (оплата получена → отчёт отправлен), старая цель ext-pay-done только у Prodamus.
    c: {T (content.product.pay.thanks), endpoint, price, currency (RUB, USD или EUR — валюта языка), lsGet, lsSet, $} */
+function reportOrderLabel(c, edition){
+  if(!c.labels || !/^(standard|premium)$/.test(edition)) return;
+  var el=c.$('#orderedReport');
+  if(el) el.textContent=c.labels[edition];
+  var retry=document.querySelector('.payretry a');
+  if(retry) retry.href='../?edition='+edition+'#buy';
+}
 function initPayThanks(c){
   var T = c.T, $ = c.$, o = payOrder(c), rec = o.rec, lead = $('#payLead'), ord = $('#payOrder'), st = $('#payStatus');
+  reportOrderLabel(c, (rec && rec.edition) || new URLSearchParams(location.search).get('edition'));
   if(rec && rec.email){ lead.textContent = T.leadEmail.replace('{email}', rec.email); lead.classList.add('ym-hide-content'); }
   if(o.order){ ord.textContent = T.order.replace('{order}', o.order); ord.hidden = false; }
   if(!rec) return;
@@ -2085,6 +2109,7 @@ function initPayThanks(c){
     fetch(c.endpoint + '/status', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({order:rec.order,key:rec.key,proof:window.discReportProof && window.discReportProof()})})
       .then(function(res){ return res.json(); })
       .then(function(j){ var s = j && j.ok ? String(j.status) : '';
+        if(j && j.ok && j.edition) reportOrderLabel(c, j.edition);
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
         if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});
         if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); })
@@ -2096,6 +2121,7 @@ function initPayThanks(c){
 function initPayFail(c){
   var o = payOrder(c), rec = o.rec, ord = c.$('#payOrder');
   if(o.order){ ord.textContent = c.T.order.replace('{order}', o.order); ord.hidden = false; }
+  reportOrderLabel(c, (rec && rec.edition) || new URLSearchParams(location.search).get('edition'));
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }
 
@@ -2106,21 +2132,34 @@ function editionForms(group, e, esc){
   if(document.querySelector('.edition-facts') && query.get('v')!=='2' && /^(mail|pdf|nl|sale2?)$/.test(query.get('src')||'') && resultFromUrl()){
     document.querySelectorAll('.edition-detail').forEach(function(node){node.hidden=true;});
     document.querySelector('.edition-facts').textContent=e.standardName+' · '+e.large;
-    document.querySelector('.edition-comparison').textContent=e.standardName;
+    document.getElementById('editionCompare').hidden=true;
+    document.getElementById('legacyCompare').hidden=false;
+    var cover=document.querySelector('.xsample a');
+    if(cover){
+      cover.href=cover.href.replace('-i-premium.', '-i-1.');
+      var img=cover.querySelector('img');
+      img.src=img.src.replace('-i-premium-', '-i-1-');
+    }
     return;
   }
+  var displayedPrice, priceNodes=document.querySelectorAll('[data-report-price]');
+  var selected = query.get('edition') === 'premium' ? 'premium' : 'standard';
   group.forms.forEach(function(f){
     var box=document.createElement('fieldset');
     box.className='edition-form';
     box.innerHTML='<legend>'+esc(e.choose)+'</legend>'+['standard','premium'].map(function(key,index){
       var items=(e.compact||e.items).slice(index*3,index*3+3).join(' · ');
-      return '<label><input type="radio" name="edition" value="'+key+'"'+(index?'':' checked')+'>'+
+      return '<label><input type="radio" name="edition" value="'+key+'"'+(key===selected?' checked':'')+'>'+
         '<span><strong>'+esc(e[key])+'</strong> · '+esc(index?e.large:e.small)+'</span>'+
         '<bdi>'+esc(index?e.priceText:'')+'</bdi><small>'+esc(index?e.includes+' + '+items:items)+'</small></label>';
     }).join('');
     f.form.prepend(box);
-    f.edition='standard';
+    f.edition=selected;
     f.editionPrice=function(html){
+      if(displayedPrice!==html){
+        displayedPrice=html;
+        priceNodes.forEach(function(el){ el.innerHTML=html; });
+      }
       var tmp=document.createElement('span');
       tmp.innerHTML=html;
       var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');

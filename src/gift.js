@@ -185,7 +185,7 @@ function initGift(c){
     var list = bad.join(', '); try{ list = new Intl.ListFormat(c.L.dateLocale, {style: 'long', type: 'conjunction'}).format(bad); }catch(e){}
     if(bad.length){ err.textContent = fill(O.check, {what: list}); err.hidden = false; if(first) first.focus(); return; }
     err.hidden = true; setBusy(true); track('gift-buy', {qty: k});
-    var u = unit(k), body = {lang: c.L.lang, email: email, qty: k, named: nm, each: ea, from: $('#giftFrom').value.trim(), recipients: (nm || ea) ? recips : [], agree: (nm || ea) ? agree.checked : false, unit: u};
+    var u = unit(k), body = {lang: c.L.lang, edition: 'standard', email: email, qty: k, named: nm, each: ea, from: $('#giftFrom').value.trim(), recipients: (nm || ea) ? recips : [], agree: (nm || ea) ? agree.checked : false, unit: u};
     // Content-Type не задаём: «простой» запрос без предварительного OPTIONS
     fetch(c.endpoint + '/gift/order', {method: 'POST', body: JSON.stringify((window.discOrderAttribution || function(x){return x;})(body))})
       .then(function(res){ return res.text(); })

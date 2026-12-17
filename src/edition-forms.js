@@ -5,21 +5,34 @@ function editionForms(group, e, esc){
   if(document.querySelector('.edition-facts') && query.get('v')!=='2' && /^(mail|pdf|nl|sale2?)$/.test(query.get('src')||'') && resultFromUrl()){
     document.querySelectorAll('.edition-detail').forEach(function(node){node.hidden=true;});
     document.querySelector('.edition-facts').textContent=e.standardName+' · '+e.large;
-    document.querySelector('.edition-comparison').textContent=e.standardName;
+    document.getElementById('editionCompare').hidden=true;
+    document.getElementById('legacyCompare').hidden=false;
+    var cover=document.querySelector('.xsample a');
+    if(cover){
+      cover.href=cover.href.replace('-i-premium.', '-i-1.');
+      var img=cover.querySelector('img');
+      img.src=img.src.replace('-i-premium-', '-i-1-');
+    }
     return;
   }
+  var displayedPrice, priceNodes=document.querySelectorAll('[data-report-price]');
+  var selected = query.get('edition') === 'premium' ? 'premium' : 'standard';
   group.forms.forEach(function(f){
     var box=document.createElement('fieldset');
     box.className='edition-form';
     box.innerHTML='<legend>'+esc(e.choose)+'</legend>'+['standard','premium'].map(function(key,index){
       var items=(e.compact||e.items).slice(index*3,index*3+3).join(' · ');
-      return '<label><input type="radio" name="edition" value="'+key+'"'+(index?'':' checked')+'>'+
+      return '<label><input type="radio" name="edition" value="'+key+'"'+(key===selected?' checked':'')+'>'+
         '<span><strong>'+esc(e[key])+'</strong> · '+esc(index?e.large:e.small)+'</span>'+
         '<bdi>'+esc(index?e.priceText:'')+'</bdi><small>'+esc(index?e.includes+' + '+items:items)+'</small></label>';
     }).join('');
     f.form.prepend(box);
-    f.edition='standard';
+    f.edition=selected;
     f.editionPrice=function(html){
+      if(displayedPrice!==html){
+        displayedPrice=html;
+        priceNodes.forEach(function(el){ el.innerHTML=html; });
+      }
       var tmp=document.createElement('span');
       tmp.innerHTML=html;
       var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');

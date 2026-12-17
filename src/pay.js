@@ -193,7 +193,7 @@ function payForms(c){
           var link = document.createElement('a');
           link.href = u.href; link.textContent = T.checkout; link.rel = 'noreferrer';
           st.before(link); g.checkout = link;
-          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0}); }catch(e){}
+          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0, edition:f.edition}); }catch(e){}
           payTrack(G.start);
           // Если браузер запретил автоматический переход, остаётся обычная ссылка на тот же заказ.
           try{ location.assign(link.href); }catch(e){}
@@ -319,8 +319,16 @@ function payOrder(c){
 
 /* «Спасибо»: e-mail покупателя в первом абзаце, номер заказа, статус (оплата получена → отчёт отправлен), старая цель ext-pay-done только у Prodamus.
    c: {T (content.product.pay.thanks), endpoint, price, currency (RUB, USD или EUR — валюта языка), lsGet, lsSet, $} */
+function reportOrderLabel(c, edition){
+  if(!c.labels || !/^(standard|premium)$/.test(edition)) return;
+  var el=c.$('#orderedReport');
+  if(el) el.textContent=c.labels[edition];
+  var retry=document.querySelector('.payretry a');
+  if(retry) retry.href='../?edition='+edition+'#buy';
+}
 function initPayThanks(c){
   var T = c.T, $ = c.$, o = payOrder(c), rec = o.rec, lead = $('#payLead'), ord = $('#payOrder'), st = $('#payStatus');
+  reportOrderLabel(c, (rec && rec.edition) || new URLSearchParams(location.search).get('edition'));
   if(rec && rec.email){ lead.textContent = T.leadEmail.replace('{email}', rec.email); lead.classList.add('ym-hide-content'); }
   if(o.order){ ord.textContent = T.order.replace('{order}', o.order); ord.hidden = false; }
   if(!rec) return;
@@ -331,6 +339,7 @@ function initPayThanks(c){
     fetch(c.endpoint + '/status', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({order:rec.order,key:rec.key,proof:window.discReportProof && window.discReportProof()})})
       .then(function(res){ return res.json(); })
       .then(function(j){ var s = j && j.ok ? String(j.status) : '';
+        if(j && j.ok && j.edition) reportOrderLabel(c, j.edition);
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
         if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});/*__ON_PAY_STATUS__*/
         if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); })
@@ -342,5 +351,6 @@ function initPayThanks(c){
 function initPayFail(c){
   var o = payOrder(c), rec = o.rec, ord = c.$('#payOrder');
   if(o.order){ ord.textContent = c.T.order.replace('{order}', o.order); ord.hidden = false; }
+  reportOrderLabel(c, (rec && rec.edition) || new URLSearchParams(location.search).get('edition'));
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }

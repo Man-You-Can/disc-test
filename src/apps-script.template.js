@@ -297,6 +297,8 @@ function extendedColumn(sheet) {
  */
 function composePayRemindMail(r, lang, o) {
   var L = DATA[lang], X = L.pay.remind;
+  var version = L.extended && L.extended.editions && L.extended.editions[o.edition];
+  if (version) X = Object.assign({}, X, version.remind);
   var c = classify(score(r)), prof = L.profiles[c.key];
   var styleName = c.s ? L.keys[c.p] + ' + ' + L.keys[c.s] : L.keys[c.p];
   var site = SITE_URL.replace(/^https?:\/\//, '');
@@ -419,7 +421,7 @@ function composePromoMail(r, lang, o) {
   var sc = score(r), c = classify(sc), prof = L.profiles[c.key];
   var low = KEYS.slice().sort(function (x, y) { return sc.net[y] - sc.net[x]; })[3];
   var site = SITE_URL.replace(/^https?:\/\//, ''), home = langHome(lang);
-  var href = (o.clickUrl || home + 'extended-report/?src=nl') + '#r=' + o.code;   // код после «#» до сервера не доходит: браузер переносит его на адрес переадресации
+  var href = (o.clickUrl || home + 'extended-report/?src=nl&v=2') + '#r=' + o.code;   // код после «#» до сервера не доходит: браузер переносит его на адрес переадресации
   // специальная цена со сроком: зачёркнутая обычная, крупно специальная и строка о сроке (promo.offerNote); {untilMsk} — день и время конца срока по Москве
   // (только в русском письме: в нерусских версиях Россия не называется; имя с заглавной буквой проверка локалей не сверяет между языками)
   var F = o.offer && X.offerNote && X.offerVs ? o.offer : null, offerNote = '', regularText = '', offerText = '';
@@ -657,7 +659,7 @@ function composeSaleMail(r, lang, o) {
     '<p style="margin:0 0 14px">' + esc(intro) + '</p>' +
     '<p style="margin:0 0 2px;font-size:34px;font-weight:bold;line-height:1">' + badge + '&nbsp; ' + esc(prof.name) + '</p>' +
     '<p style="margin:0 0 18px;font-size:13px;color:#5B6470">' + esc(styleName) + '</p>';
-  var body = o.remind ? head + card :
+  var body = o.remind ? head + '<p>' + esc(P.upgrade) + '</p>' + card :
     head + '<p style="margin:0 0 18px;padding:8px 12px;background:#F3F4F6;border-' + start + ':3px solid ' + COLORS[low] + '">' + esc(hook) + '</p>' +
     '<p style="margin:0 0 6px;font-weight:bold">' + esc(P.listTitle) + '</p>' +
     '<ul style="margin:0 0 14px;padding-' + start + ':20px">' + P.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
@@ -674,7 +676,7 @@ function composeSaleMail(r, lang, o) {
     body + '<p style="margin:0 0 22px;font-size:13px;color:#5B6470">' + esc(P.free) + '</p>' + footer +
     '</td></tr></table></td></tr></table></body></html>';
   var text = greeting + '\n\n' + intro + '\n' + c.key + ' · ' + prof.name + ' (' + styleName + ')\n\n' +
-    (o.remind ? '' : hook + '\n\n' + P.listTitle + '\n' + P.list.map(function (t) { return '— ' + t; }).join('\n') + '\n\n' + P.size + '\n\n') +
+    (o.remind ? P.upgrade + '\n\n' : hook + '\n\n' + P.listTitle + '\n' + P.list.map(function (t) { return '— ' + t; }).join('\n') + '\n\n' + P.size + '\n\n') +
     occ + '\n' + fmt(P.priceLine, { price: plain ? saleText : fmt(P.offerVs || '{offerPrice} / {price}', { offerPrice: saleText, price: priceText }) }) + '\n' + until + '\n' +
     P.button + ': ' + href + '\n' + P.delivery + '\n' + P.free + '\n\n' +
     fmt(P.footer, { date: day(o.consentAt), site: site }) + '\n' + L.email.unsubscribe + ': ' + o.unsubUrl + '\n';
@@ -692,6 +694,7 @@ function noteExtended(saved, text) {
 
 function composeExtendedMail(r, lang, o) {
   var L = DATA[lang], X = L.extended;
+  if (o && o.edition && X.editions) X = Object.assign({}, X, X.editions[o.edition]);
   // отчёт по коду доступа (o.code, с 2026-10-22): платил не получатель — вступление и строка внизу свои (codeIntro, codeFooter), если они есть в языке
   var intro = o && o.code && X.codeIntro ? X.codeIntro : X.intro, footer = o && o.code && X.codeFooter ? X.codeFooter : X.footer;
   var c = classify(score(r)), prof = L.profiles[c.key];

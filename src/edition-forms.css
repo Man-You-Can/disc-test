@@ -10,3 +10,19 @@
  .xpay .edition-form bdi{grid-column:2}
  .xpay .edition-form small{grid-column:1/-1}
 }
+.xbuy .xpay,.xbuy .price,.xbuy .xdeal,.xbuy .xpay>div{min-width:0;max-width:100%}
+.xbuy .price{white-space:normal;overflow-wrap:anywhere}
+.xbuy .xpay .edition-form{flex:1 1 100%}
+@media(max-width:560px){
+  .xbuy .price{font-size:22px}
+  .xbuy .xdeal{flex-wrap:wrap}
+  .xbuy .xdeal-t{flex:1 1 150px}
+  .xbuy .price .xnew,.xbuy .price s.xold{white-space:normal}
+}
+@media(max-width:700px){
+  #editionCompare .cmp{min-width:0;display:block}
+  #editionCompare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #editionCompare tbody,#editionCompare tr,#editionCompare th[scope=row]{display:block}
+  #editionCompare td{display:grid;grid-template-columns:36% minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+  #editionCompare td::before{content:attr(data-edition);font-weight:600;color:var(--muted);font-size:13px}
+}
