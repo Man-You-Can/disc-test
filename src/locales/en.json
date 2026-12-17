@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "What would you like help with?",
+        "hint": "Pick a question for a free tip based on your results.",
+        "back": "All questions",
+        "details": "Explore all five traits",
+        "summary": "See how your traits work together on the job and at home, with a plan for what to try over the next 30 days.",
+        "intro": {
+          "explore": "You enjoy getting to grips with something new. You may do your best thinking alone, then bring your ideas to the team.",
+          "social": "You like talking things through and making plans as you go. After a lively discussion, it can be hard to pick one idea to start with.",
+          "Ohigh": "You enjoy unfamiliar problems. Even on a routine job, you may find yourself wondering how else you could do it.",
+          "Olow": "A concrete example helps you judge an idea. If the current approach works, you want a good reason to change it.",
+          "Chigh": "People can usually count on you to follow through, even after the interesting part of a project is over.",
+          "Clow": "You like to leave room for a change of plan. When things get busy, small commitments can slip your mind.",
+          "Ehigh": "Ideas often take shape as you talk. A question from someone else can help you see where to go next.",
+          "Elow": "You may prefer to think an idea through on your own before sharing it with one or two people.",
+          "Ahigh": "You’re quick to spot when someone needs a hand. Sometimes it’s easier to say yes than to protect time for your own plans.",
+          "Alow": "You’re willing to say where you disagree, even when everyone else seems ready to move on.",
+          "Nhigh": "You may replay a difficult conversation long after it ends, wondering what you could have said differently.",
+          "Nlow": "When plans fall through, you can usually keep your cool and turn your attention to what comes next.",
+          "balanced": "All five scores fall near the middle of the scale. You may see more variation between the two aspects of each trait."
+        },
+        "interview": {
+          "question": "What should I ask in a job interview?",
+          "offer": "The tasks you’re likely to enjoy, what can wear you out and the conditions that help you focus.",
+          "quiet": {
+            "advice": "If you like long stretches of uninterrupted work, find out how quickly people are expected to reply to messages.",
+            "example": "“How often do you get a couple of hours to work on one thing without meetings or calls?”"
+          },
+          "team": {
+            "advice": "You may miss the chance to bounce ideas off people, especially in a remote job. Ask how the team shares work in progress.",
+            "example": "“If I wanted a second opinion on a rough draft, who could I ask? How soon could we talk?”"
+          },
+          "learn": {
+            "advice": "A job that promises variety may catch your eye. Find out what you’d actually get to learn.",
+            "example": "“What’s something the person in this role had to learn in the last six months?”"
+          },
+          "order": {
+            "advice": "Clear priorities help you plan. Ask about the last time the team had to change course at short notice.",
+            "example": "“When something urgent comes in, who decides what can wait?”"
+          },
+          "typical": {
+            "advice": "Ask about a recent workday. The answer can tell you more about the day-to-day routine than the job description does.",
+            "example": "“What did someone in this role do yesterday? What took up most of their time?”"
+          }
+        },
+        "load": {
+          "question": "How can I tell if I’m taking on too much?",
+          "offer": "Early signs that you’re stretched too thin and ways to recharge that fit your habits.",
+          "help": {
+            "advice": "You like helping out and keeping your word. Notice how often someone else’s request pushes your own work into the evening.",
+            "example": "Before you say yes, check your calendar. What would you have to move, and where would it go?"
+          },
+          "worry": {
+            "advice": "If you’re still thinking about work over dinner, take stock of how many loose ends you’re trying to keep track of.",
+            "example": "Write down three things that are on your mind. Decide when you’ll come back to each one."
+          },
+          "finish": {
+            "advice": "Finishing a job matters to you. Watch for evenings that disappear into one last round of edits.",
+            "example": "Before you start, write down what “done” looks like. Check that note before you make another change."
+          },
+          "scatter": {
+            "advice": "When plans keep shifting, small promises can get lost. If people keep chasing you for updates, check what’s on your plate.",
+            "example": "List everything you agreed to this week. Which deadlines do you need to renegotiate today?"
+          },
+          "check": {
+            "advice": "Compare last week’s plans with what actually happened. What did you end up cancelling more than once?",
+            "example": "If downtime is always the first thing to go, try keeping one evening free this week."
+          }
+        },
+        "space": {
+          "question": "How do I tell people I need some quiet?",
+          "offer": "How people close to you might read your behavior and what’s worth talking through together.",
+          "gentle": {
+            "advice": "If you’re worried about hurting someone’s feelings, let them know when you’ll be ready to give them your full attention.",
+            "example": "“I want to hear about your day. Could I have half an hour to unwind first?”"
+          },
+          "quiet": {
+            "advice": "Even after a great time with friends, you may need a little time to yourself. Explain how you like to unwind.",
+            "example": "“I loved seeing everyone. I’m going to enjoy the quiet for a bit. Let’s catch up over tea later.”"
+          },
+          "social": {
+            "advice": "If you’re usually the one making plans, a last-minute change may surprise people. Suggest a time to get together instead.",
+            "example": "“I could really use a quiet night in. How about a walk on Saturday?”"
+          },
+          "tense": {
+            "advice": "If you can hear yourself getting sharp, ask for a break before the conversation gets heated.",
+            "example": "“I’m getting frustrated and I don’t want to snap at you. Can we pick this up in ten minutes?”"
+          },
+          "pause": {
+            "advice": "Be specific about the kind of quiet you need. You might still want company.",
+            "example": "“Could we sit together for a while with the music off? I’d love a few minutes of quiet.”"
+          }
+        }
+      },
       "duo": {
         "h1": "Big Five for Two",
         "lines": [

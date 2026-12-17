@@ -3,7 +3,7 @@ function initDuoEntry([title,note,body,back,start,cost,arrow]){
  if(!app)return;
  const from=location.hash==='#duo';
  function link(){
-  const target=app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
+  const target=app.querySelector(from?'.bf-profile':'#bfDetails')||app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
   if(from&&box&&!app.querySelector('#duoNote')){
    const p=document.createElement('p');p.id='duoNote';p.className='bp-before';
    p.textContent=title+' · '+note;

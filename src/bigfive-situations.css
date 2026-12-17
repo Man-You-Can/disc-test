@@ -1,0 +1,97 @@
+/* Только страница теста. Числа на шкалах — процентили, как в подробном разборе. */
+.bf-profile{display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);gap:22px;align-items:center;margin-bottom:16px}
+.bf-profile .bf-h{font-size:30px;line-height:1.12;margin:5px 0 10px}
+.bf-profile p{font-size:16px;line-height:1.46;margin:0}
+.bf-profile .bf-sum{padding:16px;margin:0}
+.bf-profile .bf-srow{grid-template-columns:minmax(0,48%) minmax(0,1fr) 21px;gap:10px;line-height:1.26}
+.bf-profile .bf-srow:first-of-type{margin-top:0}
+.bf-profile .bf-srow .nm{font-weight:500;grid-column:auto;font-size:13px}
+.bf-profile .bf-srow .v{font-size:13px}
+.bf-profile .bf-bar{height:6px}
+.bf-profile .bf-bar b{width:12px;height:12px;margin:-6px 0 0 -6px}
+[dir=rtl] .bf-profile .bf-bar b{margin:-6px -6px 0 0}
+.bf-profile .bf-scalecap{margin-top:12px;font-size:12px;line-height:1.36}
+.bf-choices,.bf-expand{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.bf-choices{--tint:color-mix(in srgb,var(--s) 10%,var(--surface));--accent:color-mix(in srgb,var(--s) 61%,var(--ink))}
+.bf-choices [hidden]{display:none!important}
+.bf-questions{padding:20px}
+.bf-questions h3,.bf-offer h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.bf-prompt p,.bf-offer p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.bf-answers{display:grid;gap:20px;align-items:start;margin-top:16px}
+.bf-picked .bf-answers{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.bf-options{display:grid;gap:8px}
+.bf-topic{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:11px;font:inherit;font-weight:600;font-size:15px;line-height:1.33;cursor:pointer;text-align:start}
+.bf-topic:hover,.bf-topic[aria-pressed=true]{border-color:var(--s);background:var(--tint)}
+.bf-topic[aria-pressed=true],#bfAll{color:var(--accent)}
+.bf-symbol{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;color:var(--accent);background:var(--tint)}
+.bf-topic[aria-pressed=true] .bf-symbol{background:var(--accent);color:var(--surface)}
+.bf-mark{width:16px;text-align:center;color:var(--muted);font:20px/1 sans-serif}
+.bf-mark::after{content:'›'}
+[dir=rtl] .bf-mark{transform:scaleX(-1)}
+.bf-topic[aria-pressed=true] .bf-mark{transform:none;color:var(--accent)}
+.bf-topic[aria-pressed=true] .bf-mark::after{content:'✓';font-size:16px}
+#bfAll,#bfReply h3{display:none}
+#bfReply p,#bfReply blockquote{margin:0;font-size:16px;line-height:1.46}
+#bfReply blockquote{margin-top:12px;border-inline-start:3px solid var(--s);padding:11px 13px;background:var(--tint);font-weight:500;border-start-end-radius:9px;border-end-end-radius:9px}
+.bf-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);gap:20px;align-items:center}
+.bf-offer h3{font-size:17px}
+.bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){border-top:1px solid var(--line);padding:18px 20px 10px}
+.bf-cta-price .btn{width:100%;min-height:46px;padding:12px;white-space:normal;line-height:1.35;text-align:center;text-wrap:balance;font-size:15px}
+.bf-cta-price .btn span{min-width:0}
+.bf-cta-price p{margin-top:7px;text-wrap:balance;text-align:center;line-height:1.4;font-size:12.5px}
+#bfTerms{margin-top:2px}
+.bf-buy{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;column-gap:8px;padding:0 20px 5px}
+#bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex:0 0 calc(100% + 40px);margin:0 -20px;min-width:0}
+.bf-choices .bf-redeem{margin:0;max-width:100%}
+.bf-choices .bf-redeem:has(#bpOpen[hidden]){max-width:none}
+.bf-samples{max-width:100%;min-width:0}
+.bf-samples[open]{flex-basis:100%}
+.bf-samples summary,#bfClose,.bf-choices #bpOpen{display:flex;align-items:center;min-height:44px;text-align:start;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;line-height:1.33;cursor:pointer;list-style:none}
+.bf-samples summary::-webkit-details-marker{display:none}
+.bf-samples .xgrid{margin-bottom:14px}
+.bf-samples .xgrid>*{min-width:0}
+.bf-buy:has(#bfCheckout:not([hidden])) #bpOpen{display:none}
+#bfCheckout{scroll-margin-block:16px;padding-top:5px}
+#bfCheckout .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.35}
+#bfCheckout .xbuyact{max-width:100%;min-width:0}
+#bfCheckout .xbig{white-space:normal;text-wrap:balance}
+.bf-expand{display:flex;align-items:center;text-align:start;justify-content:space-between;width:100%;gap:10px;padding:14px 18px;font:inherit;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;margin:14px 0}
+.bf-expand[aria-expanded=true] span{transform:rotate(180deg)}
+#bfDetails + .card,#duoNext + .bf-disc{margin-top:16px}
+#duoNext .btn,.bf-res .bf-disc .btn{white-space:normal;text-align:center;max-width:100%}
+@media screen{#bfDetails.bf-folded{display:none}}
+@media print{.bf-choices,.bf-expand{display:none}.bf-profile{display:block}}
+@media(max-width:680px){
+  .bf-profile,.bf-picked .bf-answers,.bf-offer{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bf-profile{margin-bottom:13px}
+  .bf-profile .bf-h{font-size:25px;margin:4px 0 7px}
+  .bf-profile p{font-size:15px}
+  .bf-profile .bf-sum{padding:13px}
+  .bf-profile .bf-srow{grid-template-columns:minmax(0,52%) minmax(0,1fr) 21px;gap:8px}
+  .bf-profile .bf-srow .nm{font-size:12.5px}
+  .bf-questions{padding:15px}
+  .bf-questions h3{font-size:20px}
+  .bf-answers{margin-top:13px}
+  .bf-picked .bf-prompt,.bf-picked .bf-options{display:none}
+  .bf-picked .bf-answers{margin:0}
+  #bfAll{display:block;min-height:44px;font-size:14px;font-weight:600;margin:-6px 0 4px;scroll-margin-top:12px;text-decoration:none}
+  #bfReply h3{display:block;font-size:19px;margin-bottom:10px}
+  #bfReply p,#bfReply blockquote,.bf-expand{font-size:15px}
+  .bf-topic{font-size:14px;gap:8px;padding:9px;min-height:51px}
+  .bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){padding-inline:15px}
+  .bf-offer{padding-block:15px 7px}
+  .bf-buy{padding-inline:15px}
+  #bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex-basis:calc(100% + 30px);margin-inline:-15px}
+  .bf-samples .xgrid{grid-template-columns:minmax(0,1fr)}
+  .bf-samples .xside{max-width:100%}
+  .bf-samples .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:365px){
+  .bf-questions,.bf-profile .bf-sum,.bf-offer,#bfCheckout{padding-inline:11px}
+  .bf-profile .bf-srow{grid-template-columns:minmax(0,56%) minmax(0,1fr) 18px;gap:6px}
+  .bf-profile .bf-srow .nm{font-size:12px}
+  .bf-cta-price .btn{padding-inline:8px;font-size:14px}
+  #bfCheckout .xdeal{flex-direction:column;align-items:stretch;gap:8px}
+  #bfCheckout .xbig{font-size:23px}
+  #bfCheckout .xclock{text-align:center}
+}

@@ -1,0 +1,214 @@
+// После build.js. Нужен Playwright. Браузер получает только файлы из docs и ответы заглушек.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {chromium} = require('playwright');
+const cfg = require('../site.config.json');
+const root = path.resolve(__dirname, '../docs');
+const keys = ['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'];
+const topics = ['interview','load','space'];
+// Покрываем все 15 пар из совета и примера, в том числе середину всех пяти шкал.
+const fixtures = [
+  [[40,42,37,38,29,32,44,40,28,30], 'quiet','help','quiet'],
+  [[35,35,26,28,43,41,38,36,24,28], 'team','scatter','social'],
+  [[44,42,38,39,34,34,34,34,36,27], 'learn','finish','tense'],
+  [[35,37,30,40,39,29,43,37,28,38], 'order','worry','gentle'],
+  [[35,37,32,34,35,33,39,36,27,29], 'typical','check','pause']
+];
+const prices = {
+  RUB: {regular:cfg.servicePriceRub, offer:cfg.offerPriceRub},
+  USD: {regular:cfg.servicePriceUsd, offer:cfg.offerPriceUsd},
+  EUR: {regular:cfg.servicePriceEur, offer:cfg.offerPriceEur}
+};
+const langs = Object.fromEntries(Object.entries(cfg.langPrices).map(([k,[regular,offer]])=>[k,{regular,offer}]));
+const clean = str => str.replace(/[\u2061-\u2063\s]/g,'');
+async function check(browser,lang){
+  const L = require('../src/typo')(require('../src/locales/'+lang+'.json'));
+  const Q = L.content.bigfive.situations;
+  const pair = langs[lang] || prices[L.content.services.currency];
+  const base = cfg.siteUrl + (lang === cfg.defaultLang ? '/' : '/'+lang+'/') + 'big-five/';
+  const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',locale:L.dateLocale});
+  const errors = [], orders = [], codes = [];
+  let expired = false;
+  const offer = {ok:true,offer:true,prices,langs,minutes:cfg.offerMinutes};
+  const el = s => page.locator(s);
+  const shot = async name => {
+    if(process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS,lang+'-'+name+'.png')});
+  };
+  page.setDefaultTimeout(5000);
+  await page.addInitScript(()=>localStorage.setItem('disc.consent',JSON.stringify('essential')));
+  page.on('pageerror',e=>errors.push(String(e)));
+  await page.route('**/*',async r=>{
+    const req=r.request(), u=new URL(req.url());
+    if(u.origin===cfg.siteUrl){
+      const file=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
+      if(file.startsWith(root+path.sep) && fs.existsSync(file)) return r.fulfill({path:file});
+    }
+    if(req.url()===cfg.payEndpoint+'/offer') return r.fulfill({json:offer});
+    if(req.url()===cfg.payEndpoint+'/bigfive/order'){
+      orders.push(req.postDataJSON());
+      return r.fulfill({json:expired?{ok:false,error:'offer expired'}:{ok:true,url:'https://checkout.invalid/',order:'TEST',key:'test'}});
+    }
+    if(req.url()===cfg.payEndpoint+'/bf-pack/redeem'){
+      codes.push(req.postDataJSON());
+      return r.fulfill({json:{ok:true,ref:'TEST'}});
+    }
+    if(req.url()==='https://checkout.invalid/')return r.fulfill({body:'mock'});
+    if(req.resourceType()==='script')return r.fulfill({body:'',contentType:'text/javascript'});
+    if(req.method()==='POST' && req.postData()?.includes('BF1.'))errors.push('Unexpected request with scores');
+    return r.fulfill({json:{ok:true}});
+  });
+  await page.goto(base);
+  await el('#bfStart').click();
+  await page.evaluate(()=>{
+    for(let i=0;i<10;i++){
+      document.querySelectorAll('.bf-scale input[value="3"]').forEach(b=>b.click());
+      document.getElementById('bfNext').click();
+    }
+  });
+  await el('#bfPurchase').waitFor();
+  const read = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('disc.bfLast')));
+  const online=await read();
+  assert.equal(online.a,'3'.repeat(100));
+  assert.match(online.code,/^BF1\.(30){10}\.\d{12}$/);
+  const old=Date.UTC(2026,10,19,10,20);
+  const setLast=r=>page.evaluate(r=>localStorage.setItem('disc.bfLast',JSON.stringify(r)),r);
+  await setLast({a:online.a,d:old});
+  await page.reload();
+  await el('#bfShowLast').click();
+  assert.equal((await read()).code,'BF1.'+'30'.repeat(10)+'.202611191320');
+  assert.equal(await el('#bfTerms').isVisible(),false);
+  await el('#bfPurchase').click();
+  await el('#bfPayEmail').waitFor();
+  await el('#bfClose').click();
+  await el('#bfExpand').click();
+  assert.equal(await el('.bf-trait:visible').count(),5);
+  assert.equal(await el('.bf-asp:visible').count(),10);
+  await el('#bfExpand').click();
+  await page.emulateMedia({media:'print'});
+  assert.equal(await el('.bf-trait:visible').count(),5);
+  assert.equal(await el('.bf-choices').isVisible(),false);
+  await page.emulateMedia({media:'screen'});
+  const paper=(scores,d)=>({s:Object.fromEntries(keys.map((k,i)=>[k,scores[i]])),d});
+  for(const [idx,[scores,...answers]] of fixtures.entries()){
+    const width=[390,320,680,681,1280][idx];
+    await page.setViewportSize({width,height:width>680?950:844});
+    await setLast(paper(scores,idx?old:Date.now()));
+    await page.goto(base+'?case='+idx+'#last');
+    await el('#bfPurchase').waitFor();
+    await page.evaluate(()=>document.fonts.ready.then(()=>true));
+    if(idx===0){
+      await el('#bfTerms').waitFor();
+      assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.explore);
+      await shot('phone');
+    }
+    if(idx===4)assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.balanced);
+    assert.equal(await el('.bf-topic').count(),3);
+    assert.equal(await el('.bf-srow').count(),5);
+    assert.equal(await el('#duoNext a').getAttribute('href'),'duo/');
+    assert.equal(await el('#bfTerms').isVisible(),idx===0);
+    const amount=clean(await el('#bfCheckout .xbig .xnew').textContent());
+    assert(clean(await el('#bfPurchase').textContent()).includes(amount));
+    const checkWidth=async()=>{
+      const overflow=await el('.bf-res').evaluate(res=>[res,...res.querySelectorAll('.bf-profile *, .bf-choices *, #duoNext, #bfExpand')].filter(n=>
+        !n.closest('details:not([open]) .xgrid') && n.clientWidth>0 && n.scrollWidth>n.clientWidth+2 &&
+        !n.matches('.sr,.vh,.bf-bar,.bf-bar *')).map(n=>n.id||n.className||n.tagName));
+      if(overflow.length) errors.push({lang,idx,width,overflow});
+    };
+    await checkWidth();
+    for(const [j,k] of topics.entries()){
+      await el('.bf-topic').nth(j).click();
+      const match=Q[k][answers[j]];
+      assert.equal(await el('#bfReply p').textContent(),match.advice,lang+' '+k+' '+answers[j]);
+      assert.equal(await el('#bfReply blockquote').textContent(),match.example);
+      assert.equal(await el('#bfBenefit').textContent(),Q[k].offer);
+      await checkWidth();
+      if(idx===0 && j===0)await shot('answer');
+      if(width<=680)await el('#bfAll').click();
+    }
+    if(width>680)await el('.bf-topic').last().click();
+    assert.equal(await el('#bfBenefit').textContent(),Q.summary);
+    await el('.bf-samples summary').click();
+    assert.equal(await el('.bf-samples img:visible').count(),5);
+    await checkWidth();
+    if(lang==='ru'&&idx===3)await shot('sample');
+    await el('.bf-samples summary').click();
+    await el('#bfPurchase').click();
+    if(idx===1)await shot('narrow');
+    await checkWidth();
+    await el('#bfClose').click();
+  }
+  await page.goto(base+'?from=pair#duo');
+  await el('#bfShowLast').click();
+  await el('#duoNext + .bf-profile').waitFor();
+  await page.goto(base+'?from=code#code');
+  await el('#bfShowLast').click();
+  await el('#bpToken').waitFor();
+  await el('#bpClose').click();
+  await el('#bpOpen').click();
+  await el('#bpToken').fill('BF5-ABCD-EFGH-ABCD-EFGH');
+  await el('#bpName').fill('Test Example');
+  await el('#bpEmail').fill('test@example.com');
+  await el('#bpRedeem button[type=submit]').click();
+  await el('#bpDone').waitFor();
+  assert.equal(codes[0].code,(await read()).code);
+  assert.equal(await el('#bfPurchase').isVisible(),false);
+  if(lang==='ru'){
+    const now=Date.now();
+    offer.sale={ru:{start:new Date(now-60000).toISOString(),end:new Date(now+3600000).toISOString(),
+      price:370,regular:790,day:new Date(now).toISOString().slice(0,10)}};
+    await page.goto(base+'?src=sale#last');
+    await el('#bfTerms').waitFor();
+    assert(clean(await el('#bfPurchase').textContent()).includes('370₽'));
+    assert.equal(await el('#bfTerms').textContent(),await el('#bfCheckout .xdeal-t small').textContent());
+    delete offer.sale;
+  }
+  await page.goto(base+'?src=test#paper');
+  await el('#bfPForm').evaluate((form,scores)=>{
+    form.querySelectorAll('input').forEach((e,i)=>{e.value=scores[i]});
+    form.requestSubmit();
+  },fixtures[0][0]);
+  await el('#bfTerms').waitFor();
+  await el('.bf-topic').first().click();
+  await page.mouse.move(0,0);
+  await shot('desktop');
+  await page.goto(base+'?pay=fail&order=TEST&src=retry');
+  await el('#bfPayAgain').click();
+  await page.setViewportSize({width:390,height:844});
+  await el('#bfPurchase').click();
+  await shot('checkout');
+  await el('#bfPayEmailn').fill('Test Example');
+  await el('#bfPayEmail').fill('preview@example.com');
+  const submit=el('#bfCheckout button[type=submit]');
+  assert.equal(orders.length,0);
+  if(lang==='ru'){
+    expired=true;
+    await submit.click();
+    await el('#bfCheckout .sendstatus.err').waitFor();
+    await el('#bfClose').click();
+    assert.equal(await el('#bfTerms').isVisible(),false);
+    assert(clean(await el('#bfPurchase').textContent()).includes(pair.regular));
+    await el('#bfPurchase').click();
+    expired=false;
+  }
+  const code=(await read()).code;
+  await submit.click();
+  await page.waitForURL('https://checkout.invalid/');
+  assert.equal(orders[0].price,pair.offer);
+  assert.equal(orders.at(-1).price,lang==='ru'?pair.regular:pair.offer);
+  assert.equal(orders[0].from,'retry');
+  assert.equal(orders[0].lang,lang);
+  assert.equal(orders[0].code,code);
+  assert.deepEqual(errors,[]);
+  console.log(lang,'OK',pair.offer,pair.regular);
+  await page.close();
+}
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN || undefined,headless:true});
+  try{
+    for(const lang of process.argv.length>2?process.argv.slice(2):cfg.languages){
+      try{await check(browser,lang)}catch(e){console.error(lang,e);process.exitCode=1}
+    }
+  }finally{await browser.close()}
+})();

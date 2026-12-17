@@ -994,6 +994,104 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .bf-redeem :is(button,input){max-width:100%;overflow-wrap:anywhere;white-space:normal}
 .bf-redeem form{min-width:0}
 html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
+
+/* Только страница теста. Числа на шкалах — процентили, как в подробном разборе. */
+.bf-profile{display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);gap:22px;align-items:center;margin-bottom:16px}
+.bf-profile .bf-h{font-size:30px;line-height:1.12;margin:5px 0 10px}
+.bf-profile p{font-size:16px;line-height:1.46;margin:0}
+.bf-profile .bf-sum{padding:16px;margin:0}
+.bf-profile .bf-srow{grid-template-columns:minmax(0,48%) minmax(0,1fr) 21px;gap:10px;line-height:1.26}
+.bf-profile .bf-srow:first-of-type{margin-top:0}
+.bf-profile .bf-srow .nm{font-weight:500;grid-column:auto;font-size:13px}
+.bf-profile .bf-srow .v{font-size:13px}
+.bf-profile .bf-bar{height:6px}
+.bf-profile .bf-bar b{width:12px;height:12px;margin:-6px 0 0 -6px}
+[dir=rtl] .bf-profile .bf-bar b{margin:-6px -6px 0 0}
+.bf-profile .bf-scalecap{margin-top:12px;font-size:12px;line-height:1.36}
+.bf-choices,.bf-expand{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.bf-choices{--tint:color-mix(in srgb,var(--s) 10%,var(--surface));--accent:color-mix(in srgb,var(--s) 61%,var(--ink))}
+.bf-choices [hidden]{display:none!important}
+.bf-questions{padding:20px}
+.bf-questions h3,.bf-offer h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.bf-prompt p,.bf-offer p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.bf-answers{display:grid;gap:20px;align-items:start;margin-top:16px}
+.bf-picked .bf-answers{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.bf-options{display:grid;gap:8px}
+.bf-topic{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:11px;font:inherit;font-weight:600;font-size:15px;line-height:1.33;cursor:pointer;text-align:start}
+.bf-topic:hover,.bf-topic[aria-pressed=true]{border-color:var(--s);background:var(--tint)}
+.bf-topic[aria-pressed=true],#bfAll{color:var(--accent)}
+.bf-symbol{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;color:var(--accent);background:var(--tint)}
+.bf-topic[aria-pressed=true] .bf-symbol{background:var(--accent);color:var(--surface)}
+.bf-mark{width:16px;text-align:center;color:var(--muted);font:20px/1 sans-serif}
+.bf-mark::after{content:'›'}
+[dir=rtl] .bf-mark{transform:scaleX(-1)}
+.bf-topic[aria-pressed=true] .bf-mark{transform:none;color:var(--accent)}
+.bf-topic[aria-pressed=true] .bf-mark::after{content:'✓';font-size:16px}
+#bfAll,#bfReply h3{display:none}
+#bfReply p,#bfReply blockquote{margin:0;font-size:16px;line-height:1.46}
+#bfReply blockquote{margin-top:12px;border-inline-start:3px solid var(--s);padding:11px 13px;background:var(--tint);font-weight:500;border-start-end-radius:9px;border-end-end-radius:9px}
+.bf-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);gap:20px;align-items:center}
+.bf-offer h3{font-size:17px}
+.bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){border-top:1px solid var(--line);padding:18px 20px 10px}
+.bf-cta-price .btn{width:100%;min-height:46px;padding:12px;white-space:normal;line-height:1.35;text-align:center;text-wrap:balance;font-size:15px}
+.bf-cta-price .btn span{min-width:0}
+.bf-cta-price p{margin-top:7px;text-wrap:balance;text-align:center;line-height:1.4;font-size:12.5px}
+#bfTerms{margin-top:2px}
+.bf-buy{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;column-gap:8px;padding:0 20px 5px}
+#bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex:0 0 calc(100% + 40px);margin:0 -20px;min-width:0}
+.bf-choices .bf-redeem{margin:0;max-width:100%}
+.bf-choices .bf-redeem:has(#bpOpen[hidden]){max-width:none}
+.bf-samples{max-width:100%;min-width:0}
+.bf-samples[open]{flex-basis:100%}
+.bf-samples summary,#bfClose,.bf-choices #bpOpen{display:flex;align-items:center;min-height:44px;text-align:start;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;line-height:1.33;cursor:pointer;list-style:none}
+.bf-samples summary::-webkit-details-marker{display:none}
+.bf-samples .xgrid{margin-bottom:14px}
+.bf-samples .xgrid>*{min-width:0}
+.bf-buy:has(#bfCheckout:not([hidden])) #bpOpen{display:none}
+#bfCheckout{scroll-margin-block:16px;padding-top:5px}
+#bfCheckout .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.35}
+#bfCheckout .xbuyact{max-width:100%;min-width:0}
+#bfCheckout .xbig{white-space:normal;text-wrap:balance}
+.bf-expand{display:flex;align-items:center;text-align:start;justify-content:space-between;width:100%;gap:10px;padding:14px 18px;font:inherit;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;margin:14px 0}
+.bf-expand[aria-expanded=true] span{transform:rotate(180deg)}
+#bfDetails + .card,#duoNext + .bf-disc{margin-top:16px}
+#duoNext .btn,.bf-res .bf-disc .btn{white-space:normal;text-align:center;max-width:100%}
+@media screen{#bfDetails.bf-folded{display:none}}
+@media print{.bf-choices,.bf-expand{display:none}.bf-profile{display:block}}
+@media(max-width:680px){
+  .bf-profile,.bf-picked .bf-answers,.bf-offer{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bf-profile{margin-bottom:13px}
+  .bf-profile .bf-h{font-size:25px;margin:4px 0 7px}
+  .bf-profile p{font-size:15px}
+  .bf-profile .bf-sum{padding:13px}
+  .bf-profile .bf-srow{grid-template-columns:minmax(0,52%) minmax(0,1fr) 21px;gap:8px}
+  .bf-profile .bf-srow .nm{font-size:12.5px}
+  .bf-questions{padding:15px}
+  .bf-questions h3{font-size:20px}
+  .bf-answers{margin-top:13px}
+  .bf-picked .bf-prompt,.bf-picked .bf-options{display:none}
+  .bf-picked .bf-answers{margin:0}
+  #bfAll{display:block;min-height:44px;font-size:14px;font-weight:600;margin:-6px 0 4px;scroll-margin-top:12px;text-decoration:none}
+  #bfReply h3{display:block;font-size:19px;margin-bottom:10px}
+  #bfReply p,#bfReply blockquote,.bf-expand{font-size:15px}
+  .bf-topic{font-size:14px;gap:8px;padding:9px;min-height:51px}
+  .bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){padding-inline:15px}
+  .bf-offer{padding-block:15px 7px}
+  .bf-buy{padding-inline:15px}
+  #bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex-basis:calc(100% + 30px);margin-inline:-15px}
+  .bf-samples .xgrid{grid-template-columns:minmax(0,1fr)}
+  .bf-samples .xside{max-width:100%}
+  .bf-samples .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:365px){
+  .bf-questions,.bf-profile .bf-sum,.bf-offer,#bfCheckout{padding-inline:11px}
+  .bf-profile .bf-srow{grid-template-columns:minmax(0,56%) minmax(0,1fr) 18px;gap:6px}
+  .bf-profile .bf-srow .nm{font-size:12px}
+  .bf-cta-price .btn{padding-inline:8px;font-size:14px}
+  #bfCheckout .xdeal{flex-direction:column;align-items:stretch;gap:8px}
+  #bfCheckout .xbig{font-size:23px}
+  #bfCheckout .xclock{text-align:center}
+}
 </style>
 </head>
 <body>
@@ -1746,18 +1844,13 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  <p class="small">${e(t.accept).replace('{offer}',`<a href="../offer/">${e(t.offer)}</a>`)} <a href="../privacy/">${e(t.privacy)}</a></p>
  <button type="button" class="linkbtn" id="bpClose">${e(t.back)}</button></form>
  <div role="status" id="bpDone" hidden tabindex="-1"><h3>${e(t.done)}</h3><p></p></div>`;
- const sum=document.querySelector('.bf-res .bf-sum');
- box.before(section);
+ box.after(section);
  const $=s=>section.querySelector(s),form=$('form'),open=$('#bpOpen'),send=$('button[type=submit]'),err=$('#bpFeedback');
- const note=document.createElement('a');note.className='bp-result-link';note.href='#bpRedeem';
- note.textContent=location.hash==='#code'?t.link:t.open;
- if(sum)sum.after(note);
  function toggle(on,focus){
   box.hidden=on;form.hidden=!on;open.hidden=on;open.setAttribute('aria-expanded',String(on));
-  note.textContent=on?t.link:t.open;
   if(focus){section.scrollIntoView({block:'start'});(on?$('#bpToken'):open).focus({preventScroll:true})}
  }
- open.onclick=note.onclick=event=>{event.preventDefault();toggle(true,true)};
+ open.onclick=()=>toggle(true,true);
  $('#bpClose').onclick=()=>toggle(false,true);
  if(location.hash==='#code')toggle(true,false);
  form.onsubmit=async ev=>{
@@ -1772,7 +1865,7 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
   try{
    const r=await fetch(endpoint+'/bf-pack/redeem',{method:'POST',body:JSON.stringify({lang,token,name,email,code}),cache:'no-store',signal:c.signal,referrerPolicy:'no-referrer'});
    const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'invalid');
-   const done=$('#bpDone');form.reset();form.hidden=true;note.remove();
+   const done=$('#bpDone');form.reset();form.hidden=true;
    done.querySelector('p').textContent=t.success.replace('{email}',()=>email).replace('{ref}',j.ref);
    done.hidden=false;done.focus();
    try{window.discTrack?.('bf-pack-redeem')}catch{}
@@ -1791,7 +1884,7 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
    женщин поровну (около 2600 англоязычных участников): приблизительно (об этом — вопрос в FAQ страницы; оговорку под результатом заказчик убрал 2026-11-15).
    Всё считается в браузере; на сервер ничего не уходит. Ответы и прогресс — в disc.bf, последний результат — в disc.bfLast
    (тексты о данных говорят о хранении ответов, прогресса и последнего результата в браузере). Цели: bf-start, bf-finish, bf-disc.
-   Расширенный отчёт (с 2026-11-16, o.buy — где он продаётся; пока русская версия): блок под результатом с формой покупки (payForms из src/pay.js —
+   Расширенный отчёт (с 2026-11-16, o.buy — где он продаётся): выбор ситуации и форма покупки (payForms из src/pay.js —
    те же цены, специальная цена и распродажа, что у отчёта DISC). На сервер оплаты уходят только при нажатии «Купить»: код BF1.<суммы десяти аспектов>.<дата и
    время прохождения по Москве>, имя для отчёта и e-mail. После оплаты банк возвращает на эту страницу с ?order=…&pay=ok|fail — карточка с состоянием заказа.
    Цели: bf-ext-buy, bf-ext-start, bf-ext-error (форма), bf-ext-done, bf-ext-fail (возврат с оплаты). Заказ в браузере — disc.bfpay. */
@@ -1850,7 +1943,7 @@ function initBigFive(o){
   }
   function level(p){ return p <= 15 ? 0 : p <= 35 ? 1 : p <= 64 ? 2 : p <= 84 ? 3 : 4; }
   function tier(p){ return p <= 35 ? 'low' : p >= 65 ? 'high' : 'mid'; }
-  function top(){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - 70)); }catch(e){} }
+  function top(offset){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - (offset || 70))); }catch(e){} }
   function showAbout(on){ if(about) about.hidden = !on; }
 
   /* ---- стартовый экран: продолжить / прошлый результат ---- */
@@ -1973,20 +2066,85 @@ function initBigFive(o){
     };
   }
 
+  // Для старых результатов, онлайн-теста и бумажного бланка используем одни и те же
+  // процентили. Выбор вопроса не меняет баллы, код BF1 или содержание платного PDF.
+  var topics = ['interview', 'load', 'space'], Q = T.situations;
+  function adviceFor(sc){
+    var t = sc.tr, a = sc.asp, key = 'balanced', distance = 0;
+    TRAITS.forEach(function(pair){
+      var k = pair[0], band = tier(t[k]), delta = Math.abs(t[k] - 50);
+      if(band !== 'mid' && delta > distance){ key = k + band; distance = delta; }
+    });
+    var quiet = tier(t.E) === 'low', social = tier(t.E) === 'high';
+    var curious = tier(t.O) === 'high', flexible = tier(t.C) === 'low';
+    if(quiet && curious) key = 'explore';
+    if(social && flexible) key = 'social';
+    var talk = quiet ? 'quiet' : social ? 'team' : curious || tier(a.IT) === 'high' ? 'learn' :
+      tier(a.OR) === 'high' ? 'order' : 'typical';
+    var helpful = tier(t.A) === 'high' || tier(a.CO) === 'high';
+    var thorough = tier(t.C) === 'high' || tier(a.IN) === 'high';
+    var load = helpful && thorough ? 'help' : tier(a.WI) === 'high' ? 'worry' :
+      thorough ? 'finish' : flexible || tier(a.IN) === 'low' ? 'scatter' : 'check';
+    var space = tier(a.VO) === 'high' ? 'tense' : tier(a.AS) === 'low' && helpful ? 'gentle' :
+      quiet || tier(a.EN) === 'low' ? 'quiet' : social ? 'social' : 'pause';
+    return { intro: Q.intro[key], interview: Q.interview[talk], load: Q.load[load], space: Q.space[space] };
+  }
+  function questionsHTML(){
+    var paths = {
+      interview:'M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 5 18 0M12 12v4',
+      load:'M3 12h4l3-8 4 16 3-8h4',
+      space:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5'
+    };
+    return '<section class="bf-choices no-print" aria-labelledby="bfAsk"><div class="bf-questions"><div class="bf-prompt"><h3 id="bfAsk">'+esc(Q.title)+'</h3><p>'+esc(Q.hint)+'</p></div>'+
+      '<div class="bf-answers"><div class="bf-options" role="group" aria-labelledby="bfAsk">'+topics.map(function(k){
+        return '<button type="button" class="bf-topic" data-topic="'+k+'" aria-pressed="false" aria-controls="bfReply">'+
+          '<span class="bf-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg></span>'+
+          '<span>'+esc(Q[k].question)+'</span><span class="bf-mark" aria-hidden="true"></span></button>';
+      }).join('')+'</div><div class="bf-answer" hidden><button type="button" class="linkbtn" id="bfAll">'+(RTL?'→':'←')+' '+esc(Q.back)+'</button>'+
+      '<div id="bfReply" aria-live="polite" aria-atomic="true"><h3></h3><p></p><blockquote></blockquote></div></div></div></div>'+
+      (o.buy ? buyHTML() : '')+'</section>';
+  }
+  function bindQuestions(advice){
+    var panel=app.querySelector('.bf-questions'), buttons=panel.querySelectorAll('.bf-topic'), reply=$('bfReply'), back=$('bfAll'), current;
+    function choose(button){
+      current=button;
+      var k=button && button.dataset.topic;
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b===button)); });
+      panel.classList.toggle('bf-picked',!!k);
+      reply.parentNode.hidden=!k;
+      if(o.buy) $('bfBenefit').textContent=k ? Q[k].offer : Q.summary;
+      if(!k) return;
+      reply.querySelector('h3').textContent=Q[k].question;
+      reply.querySelector('p').textContent=advice[k].advice;
+      reply.querySelector('blockquote').textContent=advice[k].example;
+      if(back.getClientRects().length){
+        back.focus({preventScroll:true});
+        if(back.getBoundingClientRect().top<0) back.scrollIntoView({block:'start'});
+      }
+      track('bf-situation-'+k);
+    }
+    buttons.forEach(function(b){ b.onclick=function(){ choose(current===b ? null : b); }; });
+    back.onclick=function(){ var last=current; choose(null); if(last)last.focus({preventScroll:true}); };
+    $('bfExpand').onclick=function(){
+      this.setAttribute('aria-expanded',String(!$('bfDetails').classList.toggle('bf-folded')));
+    };
+  }
+
   /* ---- результат ---- */
   function bar(p){ return '<span class="bf-bar" aria-hidden="true"><i style="width:' + p + '%"></i><b style="' + (RTL ? 'right:' : 'left:') + p + '%"></b></span>'; }
   function result(r){
     showAbout(false);
-    var sc = score(r), R = T.result, d = '';
+    var sc = score(r), R = T.result, advice = adviceFor(sc), d = '';
     // для карточки на главной DISC (с 2026-11-16): числа черт и код для покупки отчёта — рядом с последним результатом в этом браузере
     if(o.buy) try{ var lr = lsGet('disc.bfLast'); if(lr && lr.d === r.d && !(lr.tr && lr.code)){ lr.tr = sc.tr; lr.code = bfCode(r); lsSet('disc.bfLast', lr); } }catch(e){}
     try{ d = new Date(r.d).toLocaleDateString(o.loc || 'ru-RU', {day: 'numeric', month: 'long', year: 'numeric'}); }catch(e){}
-    var h = '<div class="bf-res"><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2 class="bf-h">' + esc(R.title) + '</h2>' +
-      (d ? '<p class="muted small">' + esc(fmt(R.date, {date: d})) + '</p>' : '') + '<p>' + esc(R.lead) + '</p>' +
+    var h = '<div class="bf-res"><div class="bf-profile"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2 class="bf-h">' + esc(R.title) + '</h2><p>' + esc(advice.intro) + '</p></div>' +
       // сводка: пять черт на одной диаграмме
-      '<div class="card bf-sum"><h3>' + esc(R.summary) + '</h3>' + TRAITS.map(function(t){ var k = t[0], p = sc.tr[k];
+      '<div class="card bf-sum"><h3 class="sr">' + esc(R.summary) + '</h3>' + TRAITS.map(function(t){ var k = t[0], p = sc.tr[k];
         return '<div class="bf-srow"><span class="nm">' + esc(T.traits[k].name) + '</span>' + bar(p) + '<span class="v">' + p + '</span></div>'; }).join('') +
-      '<p class="muted small bf-scalecap">' + esc(R.scaleCap) + '</p></div>';
+      '<p class="muted small bf-scalecap">' + esc(R.scaleCap) + '</p></div></div>' + questionsHTML() +
+      '<button class="bf-expand no-print" id="bfExpand" type="button" aria-expanded="false" aria-controls="bfDetails">'+esc(Q.details)+'<span aria-hidden="true">⌄</span></button>'+
+      '<div id="bfDetails" class="bf-folded">'+(d ? '<p class="muted small">' + esc(fmt(R.date, {date: d})) + '</p>' : '') + '<p>' + esc(R.lead) + '</p>';
     TRAITS.forEach(function(t){ var k = t[0], p = sc.tr[k], TR = T.traits[k];
       // английское название черты после своего — кроме английской версии, где оно уже есть в названии
       h += '<section class="card bf-trait"><h3>' + esc(TR.name) + (TR.en && TR.name.indexOf(TR.en) < 0 ? ' <span class="muted">· ' + esc(TR.en) + '</span>' : '') + '</h3>' +
@@ -1998,24 +2156,29 @@ function initBigFive(o){
         // ссылка на статью о черте (с 2026-11-15; o.more — {O: 'openness/', …} и текст ссылки, где статьи есть)
         (o.more && o.more[k] ? '<p class="bf-more"><a href="' + esc(o.more[k]) + '">' + esc(fmt(o.moreText, {name: TR.name})) + ' ' + ARR + '</a></p>' : '') + '</section>';
     });
-    if(o.buy) h += buyHTML();
+    h += '</div>';
     h += '<aside class="card bf-disc"><h3>' + esc(R.disc.title) + '</h3><p>' + esc(R.disc.text) + '</p><p><a class="btn" href="' + esc(o.home) + '" data-goal="bf-disc">' + esc(R.disc.button) + '</a></p></aside>' +
       '<p class="bf-again"><button type="button" class="linkbtn" id="bfAgain">' + esc(R.again) + '</button></p></div>';
     app.innerHTML = h;
-    top();
+    top(14);
     // цель ссылки на тест DISC: page.html вешает data-goal только на ссылки, которые есть при загрузке
     var dl = app.querySelector('a[data-goal="bf-disc"]'); if(dl) dl.addEventListener('click', function(){ track('bf-disc'); });
     $('bfAgain').onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
+    bindQuestions(advice);
     if(o.buy) buyMount(r);
   }
 
-  /* ---- расширенный отчёт: блок под результатом ---- */
+  /* ---- расширенный отчёт: можно купить и без выбора вопроса ---- */
   function buyHTML(){
-    var B = o.buy.block;
-    return '<section class="card pairad bf-buy" id="bfBuy"><div class="eyebrow">' + esc(B.eyebrow) + '</div><h2>' + esc(B.title) + '</h2><p>' + esc(B.lead) + '</p>' +
+    var B = o.buy.block, C = o.buy.captions;
+    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><div><h3>'+esc(C.inside)+'</h3><p id="bfBenefit">'+esc(Q.summary)+'</p></div>'+
+      '<div class="bf-cta-price"><button type="button" class="btn" id="bfPurchase" aria-expanded="false" aria-controls="bfCheckout"><span></span> <b aria-hidden="true">'+ARR+'</b></button>'+
+      '<p>'+esc(C.delivery)+'</p><p id="bfTerms" hidden></p></div></div>'+
+      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(C.close)+'</button></div></div>'+
+      '<details class="bf-samples"><summary>'+esc(B.samplesTitle)+'</summary><h3>' + esc(B.title) + '</h3><p>' + esc(B.lead) + '</p>' +
       '<div class="xgrid"><div><p class="xonly">' + esc(B.listTitle) + '</p><ul class="pairpts">' + B.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="xside"><div class="xthumbs">' + o.buy.sheets.map(function(x, i){ return '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener"><img src="' + esc(x[1]) + '" width="96" height="136" alt="' + esc(B.sampleAlt[i] || '') + '" loading="lazy" decoding="async"></a>'; }).join('') +
-      '</div><p>' + esc(B.sampleNote) + '</p></div></div><div class="bf-paybox" id="bfPayBox"></div></section>';
+      '</div><p>' + esc(B.sampleNote) + '</p></div></div></details></div>';
   }
   function buyMount(r){
     var box = $('bfPayBox'); if(!box || typeof payForms !== 'function') return;
@@ -2026,7 +2189,41 @@ function initBigFive(o){
     var f = g.add({id: 'bfPayEmail', code: code, t: new Date(Math.min(+r.d || Date.now(), Date.now())).toISOString(), source: m ? m[1] : 'result', email: who.email,
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
-    box.appendChild(f.form);
+    var checkout=$('bfCheckout'), buy=$('bfPurchase'), terms=$('bfTerms'), close=$('bfClose'), captions=o.buy.captions;
+    checkout.appendChild(f.form);
+    // Включая персональную распродажу из письма: цена на кнопке всегда из действующей формы.
+    function price(){
+      var amount=f.big.querySelector('.xnew') || f.big;
+      buy.querySelector('span').textContent=fmt(captions.buy,{amount:amount.textContent.replace(/ /g,'\u00a0')});
+      terms.hidden=f.deal.hidden;
+      if(!terms.hidden) terms.textContent=f.saleMode ? f.dealS.textContent :
+        discPriceStr(fmt(captions.priceNote,{amount:o.buy.T.offer.regularText.replace(/ /g,'\u00a0')}));
+    }
+    var changes=new MutationObserver(price);
+    changes.observe(f.big,{childList:true,subtree:true,characterData:true});
+    g.onOffer(price);
+    if(window.IntersectionObserver){
+      var visible=new IntersectionObserver(function(entries){
+        if(entries[0].intersectionRatio < .9)return;
+        visible.disconnect();
+        payTrack('bf-situation-price-view');
+      },{threshold:.9});
+      visible.observe(buy);
+    }
+    function toggle(on){
+      if(g.busy)return;
+      checkout.hidden=!on;
+      box.querySelector('.bf-offer').hidden=on;
+      buy.setAttribute('aria-expanded',String(on));
+      (on?close:buy).focus({preventScroll:true});
+      (on?checkout:box).scrollIntoView({block:'nearest'});
+    }
+    buy.onclick=function(){
+      toggle(true);
+      var selected=app.querySelector('.bf-topic[aria-pressed="true"]');
+      payTrack('bf-situation-buy',{topic:selected ? selected.dataset.topic : 'direct'});
+    };
+    close.onclick=function(){toggle(false);};
     if(T.redeem) mountBfPack({t:T.redeem,box:box,code:code,endpoint:o.buy.endpoint,lang:o.buy.L.lang,esc:esc});
   }
   /* ---- возврат с оплаты (?order=…&pay=ok|fail): карточка над тестом ---- */
@@ -2065,7 +2262,7 @@ function initDuoEntry([title,note,body,back,start,cost,arrow]){
  if(!app)return;
  const from=location.hash==='#duo';
  function link(){
-  const target=app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
+  const target=app.querySelector(from?'.bf-profile':'#bfDetails')||app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
   if(from&&box&&!app.querySelector('#duoNote')){
    const p=document.createElement('p');p.id='duoNote';p.className='bp-before';
    p.textContent=title+' · '+note;
@@ -2084,7 +2281,7 @@ function initDuoEntry([title,note,body,back,start,cost,arrow]){
 }
 
 initDuoEntry(["İki kişilik Big Five","Testten sonra karşılaştırma sayfasına dönün. Sonuçlarınız paylaşmaya onay verene kadar gizli kalır.","Bir partner, arkadaş veya kolega ile beş kişilik özelliği ücretsiz olarak karşılaştırın. İsteğe bağlı ortak PDF.","Karşılaştırmaya dön","Sonuçları karşılaştırın","4,49 USD","→"]);
-initBigFive({T: {"redeem":{"entry":"Kodu nasıl kullanırsınız?","before":"Testi çözün veya kayıtlı sonucunuzu açın. Sonunda davet kodunuzu girin.","title":"Kodla raporunuzu alın","subtitle":"Davet kodunu, kapakta yer alacak adı ve kişisel e-posta adresinizi girin. Düzenleyen kişi yalnızca kodun durumunu görür.","token":"Big Five kodu","name":"Rapordaki ad","email":"PDF için e-posta adresi","send":"Ek ücret ödemeden raporu al","back":"Satın almaya dön","accept":"Devam ederek {offer} metnini ve raporu hazırlayıp göndermek için verilerinizin işlenmesini kabul edersiniz.","invalid":"BF5 ile başlayan kodu kontrol edin.","used":"Kod kullanılmış. E-postanızı kontrol edin veya bize ulaşın.","expired":"Kod artık geçerli değil. Sizi davet eden kişiye ulaşın.","badName":"Adınızı en fazla 60 karakterle ve harflerle girin.","done":"Kod kabul edildi","success":"Raporunuz 24 saat içinde {email} adresine gönderilecek. Başvuru numaranızı saklayın. {ref}","open":"Big Five kodum var","offer":"satış koşulları","privacy":"Gizlilik politikası","link":"Kodla raporunuzu alın","badEmail":"Lütfen e-posta adresinizi kontrol edin.","wait":"…","busy":"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin veya bize ulaşın.","support":"Sipariş desteği","error":"Bağlantı kurulamadı. Lütfen tekrar deneyin."},"start":"Teste başla","resume":"Devam et ({n} / {total})","restart":"Baştan başla","showLast":"Önceki sonucumu göster","step":"Adım {n} / {total}","count":"Yanıtlanan: {n} / {total}","hint":"Her ifadenin sizi ne kadar anlattığını işaretleyin. Olmak istediğiniz gibi değil, genellikle olduğunuz gibi yanıtlayın. Doğru ya da yanlış yanıt yoktur.","scale":["Hiç bana uymuyor","Pek bana uymuyor","Yarı yarıya","Çoğunlukla bana uyuyor","Tam bana uyuyor"],"next":"İleri","back":"Geri","finish":"Sonucu göster","needAll":"Bu sayfadaki tüm ifadeleri yanıtlayın.","items":{"VO1":"Kolayca öfkelenirim.","VO2":"Kolayca üzülürüm.","VO3":"Ruh hâlim sık sık değişir.","VO4":"Ruh hâlim kolayca inişli çıkışlı olur.","VO5":"Çabuk gerilirim.","VO6":"Çabuk parlarım.","VO7":"Nadiren sinirlenirim.","VO8":"Duygularımı kontrol altında tutarım.","VO9":"Soğukkanlılığımı nadiren kaybederim.","VO10":"Kolay kolay kızmam.","WI1":"Pek çok konuda tereddüde düşerim.","WI2":"Kendimi kolayca tehdit altında hissederim.","WI3":"Pek çok şey için endişelenirim.","WI4":"Çabuk cesaretim kırılır.","WI5":"Olaylar karşısında kolayca bunalırım.","WI6":"Pek çok şeyden korkarım.","WI7":"Nadiren kendimi hüzünlü hissederim.","WI8":"Kendimle barışığım.","WI9":"Nadiren moralim yerlerde olur.","WI10":"Kolay kolay utanmam.","CO1":"Başkalarının duygularını hissederim.","CO2":"Başkalarının iyi olup olmadığını sorarım.","CO3":"Başkalarının dertlerine ortak olurum.","CO4":"Başka insanların hayatlarına içten ilgi duyarım.","CO5":"Başkaları için bir şeyler yapmayı severim.","CO6":"Başkalarının sorunları ilgimi çekmez.","CO7":"Başkalarının ihtiyaçlarını dert etmem.","CO8":"Başkalarının duygularına kayıtsızım.","CO9":"Başkalarına vakit ayırmam.","CO10":"Yumuşak bir yanım yoktur.","PO1":"Otoriteye saygı duyarım.","PO2":"Israrcı görünmekten nefret ederim.","PO3":"İsteklerimi başkalarına dayatmaktan kaçınırım.","PO4":"İnsanları nadiren baskı altına alırım.","PO5":"İnsanlara hakaret ederim.","PO6":"Başkalarından üstün olduğuma inanırım.","PO7":"Başkalarını kendi çıkarım için kullanırım.","PO8":"Çatışma ararım.","PO9":"Sıkı bir tartışmayı çok severim.","PO10":"Her şeyde kendi çıkarımı gözetirim.","IN1":"Planlarımı hayata geçiririm.","IN2":"Başladığım işi bitiririm.","IN3":"İşleri hızlı hallederim.","IN4":"Ne yaptığımı her zaman bilirim.","IN5":"Vaktimi boşa harcarım.","IN6":"İşe koyulmakta zorlanırım.","IN7":"İşleri yüzüme gözüme bulaştırırım.","IN8":"Elimdeki işe kafamı veremem.","IN9":"Kararları ertelerim.","IN10":"Dikkatim kolayca dağılır.","OR1":"Düzeni severim.","OR2":"Eşyalarımı derli toplu tutarım.","OR3":"Bir programa göre hareket ederim.","OR4":"Her şeyin dört dörtlük olmasını isterim.","OR5":"Kurallara herkesin uymasına dikkat ederim.","OR6":"Hiçbir ayrıntının atlanmamasını isterim.","OR7":"Eşyalarımı ortalıkta bırakırım.","OR8":"Dağınık insanlar beni rahatsız etmez.","OR9":"Düzensizlik beni rahatsız etmez.","OR10":"Rutinden hoşlanmam.","EN1":"Kolayca arkadaş edinirim.","EN2":"İnsanlara çabuk ısınırım.","EN3":"Mutlu olduğumda bunu belli ederim.","EN4":"Çok eğlenirim.","EN5":"Çok gülerim.","EN6":"Beni tanımak zordur.","EN7":"İnsanları belli bir mesafede tutarım.","EN8":"Kendimle ilgili pek az şey anlatırım.","EN9":"Ortamdaki heyecana nadiren kapılırım.","EN10":"Çok coşkulu biri değilim.","AS1":"Liderliği üstlenirim.","AS2":"Güçlü bir kişiliğim var.","AS3":"İnsanların ilgisini kendime çekmeyi bilirim.","AS4":"Kendimi iyi bir lider olarak görürüm.","AS5":"Başkalarını bir şey yapmaya ikna edebilirim.","AS6":"Harekete ilk geçen ben olurum.","AS7":"Sözümü geçiren biri değilim.","AS8":"İnsanları etkileme yeteneğim yoktur.","AS9":"Başkalarının öncülük etmesini beklerim.","AS10":"Görüşlerimi kendime saklarım.","IT1":"Konuları çabuk kavrarım.","IT2":"Çok fazla bilgiyle başa çıkabilirim.","IT3":"Karmaşık sorunları çözmeyi severim.","IT4":"Kelime dağarcığım zengindir.","IT5":"Hızlı düşünürüm.","IT6":"Fikirlerimi net biçimde ortaya koyarım.","IT7":"Soyut fikirleri anlamakta zorlanırım.","IT8":"Felsefi tartışmalardan kaçınırım.","IT9":"Okuması ağır kitap ve yazılardan kaçınırım.","IT10":"Yeni şeyleri yavaş öğrenirim.","OP1":"Doğanın güzelliğinden keyif alırım.","OP2":"Sanatın önemli olduğuna inanırım.","OP3":"Bir şeyler üzerine derin derin düşünmeyi çok severim.","OP4":"Kendimi müziğe derinden kaptırırım.","OP5":"Başkalarının fark etmeyebileceği şeylerde güzellik görürüm.","OP6":"Yaratıcılığımı ortaya koyabileceğim bir alana ihtiyaç duyarım.","OP7":"Şiirden hoşlanmam.","OP8":"Nadiren düşüncelere dalarım.","OP9":"Nadiren hayal kurarım.","OP10":"Resim ve fotoğrafların duygusal yanını nadiren fark ederim."},"result":{"eyebrow":"Büyük Beşli","title":"Profiliniz","date":"Test tarihi: {date}","lead":"Her özellik için 1 ile 99 arasında bir sayı görürsünüz: 100 kişiden kaçının sizden düşük puan aldığını gösterir. 50 tam ortadır. Yüksek puan düşükten, düşük puan da yüksekten daha iyi değildir: her iki ucun kendi güçlü yanları ve riskleri vardır.","summary":"Beş özellik","scaleCap":"Sayı, 100 kişiden kaçının sizden düşük puan aldığını gösterir.","above":"100 kişiden {n} kişinin üzerinde","aboveShort":"100 kişiden {n} kişinin üzerinde","levels":["düşük düzey","ortalamanın altında","orta düzey","ortalamanın üstünde","yüksek düzey"],"disc":{"title":"Şimdi de iş ve iletişim tarzınız","text":"Büyük Beşli kişiliği bütün olarak anlatır. DISC testi ise işte ve iletişimde nasıl davrandığınızı gösterir: ana stilinizi, güçlü yönlerinizi ve farklı stildeki insanlarla nasıl anlaşacağınızı. 10 dakika, ücretsiz.","button":"DISC testini çöz"},"again":"Testi yeniden çöz"},"traits":{"O":{"name":"Deneyime açıklık","en":"Openness","what":"Yeni fikirlere, izlenimlere, sanata ve zor sorulara ne kadar ilgi duyduğunuz.","high":"Yeni olan her şey ilginizi çeker: fikirler, kitaplar, yerler, alışılmadık bakış açıları. Bağlantıları kolayca fark eder, işlerin nasıl yürüdüğünü çözmeyi sever, güzelliğe değer verirsiniz. Rutin ve “hep böyle yapılır” sizi çabuk yorar; işte arayışa yer olması sizin için önemlidir.","mid":"Yeniliğe, bir anlamı olduğunda açıksınız; ama yenilik olsun diye yeniliğin peşinden koşmazsınız. Bir fikre ya da kitaba kendinizi kaptırabilir, gerektiğinde de denenmiş bir yöntemle rahatça çalışabilirsiniz.","low":"Pratik birisiniz: denenmiş, anlaşılır ve işe yarayan şeylere değer verirsiniz. Soyut tartışmalar ve deneyler, somut bir faydası olduğunda ilginizi çeker. Buna karşılık sağduyu ve istikrar gereken yerlerde size güvenilebilir."},"C":{"name":"Sorumluluk","en":"Conscientiousness","what":"Ne kadar derli toplu ve düzenli olduğunuz, işleri ne ölçüde sonuna kadar götürdüğünüz.","high":"Sözünüzü tutar, plan yapar ve başladığınız işi bitirirsiniz. İşlerde düzen size doğal gelir, insanlar size güvenir. Madalyonun öbür yüzü: gevşemek ve kontrolü bırakmak zor gelir, başkalarının özensizliği sizi epey sinirlendirebilir.","mid":"İş önemli olduğunda toparlanır, olmadığında kendinize esneklik tanırsınız. Planlarınız vardır ama demirden kurallar değildir; düzen gerektiği kadardır.","low":"Esnek ve o anki hâlinize göre hareket eder, planları kolayca değiştirir, katı çerçevelerden hoşlanmazsınız. Bu, doğaçlamayı kolaylaştırır; ama son tarihler, rutin ve ayrıntılar daha zor gelir. Dışarıdan hatırlatmalar ve kendinizle yaptığınız basit anlaşmalar işe yarar."},"E":{"name":"Dışadönüklük","en":"Extraversion","what":"İnsanlardan, sohbetten ve hareketten ne kadar enerji aldığınız.","high":"İnsanlardan ve olaylardan enerji alırsınız: kolayca tanışır, çok konuşur, inisiyatif alırsınız. Uzun süren sessizlik ve yalnızlık sizi çabuk sıkar. Daha sessiz konuşanlara da yer bırakmak iyi olur.","mid":"Hem kalabalıkta hem de kendi başınıza kendinizi iyi hissedersiniz. Duruma ve insanlara göre sohbeti yönetebilir ya da dinlemeyi seçebilirsiniz.","low":"Enerjinizi korursunuz: küçük bir çevreyi, derin sohbetleri ve kendinize ayırdığınız zamanı tercih edersiniz. İlgi odağı olmaya çalışmaz, söz almak için acele etmezsiniz; buna karşılık konuşmadan önce düşünürsünüz."},"A":{"name":"Uyumluluk","en":"Agreeableness","what":"Başka insanlara, iş birliğine ve ilişkilerde huzura ne kadar yöneldiğiniz.","high":"İnsanlar ve ilişkiler sizin için önemlidir: anlayış gösterir, yardım eder, uzlaşma arar ve sertlikten kaçınırsınız. Sizinle çalışmak kolaydır. Risk: kendi görüşünüzü savunmanız gereken yerde geri adım atmak.","mid":"İnsanlara karşı özenlisiniz ama gerektiğinde kendi bildiğinizi de savunabilirsiniz. Seve seve yardım edersiniz, ancak kendinizden ödün vermeden.","low":"Dolaysız ve bağımsızsınız: düşündüğünüzü söyler, tartışmaya rahatça girer ve işi başkalarının duygularının önüne koyarsınız. Bu, pazarlıklarda ve zor kararlarda işe yarar; ama ilişkilerde sertlik gibi algılanabilir."},"N":{"name":"Nevrotiklik","en":"Neuroticism","what":"Strese, başarısızlıklara ve tatsız olaylara ne kadar güçlü tepki verdiğiniz. Burada yüksek puan bir hastalık değil, duyarlılık anlamına gelir.","high":"Stresi yoğun hissedersiniz: endişelenir, kuşkuya düşer, tatsız olayların etkisinden geç kurtulursunuz. Bu duyarlılık riskleri önceden fark etmenize yardım eder ama enerjinizi tüketir. Sizi neyin toparladığını bilmek ve kaygıyla tek başınıza kalmamak önemlidir.","mid":"Strese çoğu insan gibi tepki verirsiniz: endişelenebilir, sinirlenebilirsiniz ama genellikle dengenizi çabuk yeniden bulursunuz.","low":"Duygusal olarak dengelisiniz: baskıya sakin dayanır, nadiren endişelenir ve çabuk toparlanırsınız. Madalyonun öbür yüzü: gerçek bir riski ya da başkalarının yaşadıklarını küçümseyebilirsiniz."}},"aspects":{"IT":{"name":"Entelektüellik","high":"Karmaşık görevleri sever, yeni konuları hızla kavrarsınız.","mid":"Değdiğinde zor sorular üzerine seve seve kafa yorarsınız.","low":"Gereksiz teori içermeyen, net görevleri tercih edersiniz."},"OP":{"name":"Estetik açıklık","high":"Sanatı, müziği ve doğayı derinden hisseder, çok düşünür ve hayal kurarsınız.","mid":"Sanat ve hayal gücü hayatınızda yer tutar ama baş köşede değildir.","low":"Hayallerden ve sanattan çok gerçek ve somut olan ilginizi çeker."},"IN":{"name":"Çalışkanlık","high":"İşe çabuk koyulur ve sonuna kadar götürürsünüz.","mid":"İstikrarlı çalışırsınız, ama hoş olmayan işleri bazen ertelersiniz.","low":"Başlamak ve dikkatinizi dağıtmamak bazen zor gelir."},"OR":{"name":"Düzenlilik","high":"Düzeni, programı ve her şeyin kurallara uygun olmasını seversiniz.","mid":"Düzeni korursunuz ama titizliğe kaçmadan.","low":"Dağınıklık ve kurallardan sapmalar sizi pek rahatsız etmez."},"EN":{"name":"Coşku","high":"İnsanlarla kolayca yakınlaşır, sevincinizi açıkça gösterirsiniz.","mid":"Arkadaş canlısısınız ama herkese hemen açılmazsınız.","low":"Mesafelisiniz; açılmanız zaman alır ve herkese açılmazsınız."},"AS":{"name":"Atılganlık","high":"Yönetimi üstlenir, insanları peşinizden sürüklemeyi bilirsiniz.","mid":"Gerektiğinde söz alıp yönlendirebilirsiniz.","low":"Yönetimi başkalarına bırakmayı ve fikirlerinizi kendinize saklamayı tercih edersiniz."},"CO":{"name":"Şefkat","high":"Başkalarını derinden hisseder, seve seve yardım edersiniz.","mid":"Anlayış gösterirsiniz ama başkalarının sorunlarında kaybolmazsınız.","low":"Başkalarının yaşadıkları sizi işin kendisinden daha az etkiler."},"PO":{"name":"Nezaket","high":"Baskıdan ve çatışmadan kaçınır, kurallara ve insanlara saygı duyarsınız.","mid":"Genellikle düşünceli davranırsınız ama baskı da kurabilirsiniz.","low":"Çatışmadan çekinmez, istediğinizi doğrudan elde etmeye çalışırsınız."},"VO":{"name":"Duygusal oynaklık","high":"Çabuk sinirlenirsiniz, ruh hâliniz kolayca değişir.","mid":"Bazen parlarsınız ama çabuk sakinleşirsiniz.","low":"Nadiren sinirlenir, duygularınızı kontrol altında tutarsınız."},"WI":{"name":"Kaygı eğilimi","high":"Sık sık endişelenir, kuşkuya düşer ve çabuk cesaretiniz kırılır.","mid":"Gerekçe olduğunda endişelenirsiniz, ama sürekli değil.","low":"Nadiren endişelenir, başarısızlıkları sakin karşılarsınız."}},"paper":{"eyebrow":"Büyük Beşli (PDF)","title":"Kâğıt testteki sonucunuzu girin","lead":"Yıldızlı maddelerde 6’dan yanıtınızı çıkarıp yazın. Her satırdaki on değeri toplayın. Ardından her özellik için iki alt boyutun toplamlarını birleştirin.","colAspect":"On alt boyut","colSum":"On alt boyut (10–50)","traitSum":"Toplam","note":"Sayı, 100 kişiden kaçının sizden düşük puan aldığını gösterir.","errEmpty":"On alt boyut (10–50)","button":"Sonucu göster","alt":"Test kâğıdı yanınızda değil mi?","altButton":"Teste başla","introLink":"Kâğıt testteki sonucunuzu girin"}}, loc: "tr-TR", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "Bu özellik hakkında daha fazla bilgi: {name}", buy: {"T":{"checkout":"Ödemeyi tamamla","noteHtml":"“Satın al” düğmesine bastığınızda \u003ca href=\"../../tr/offer/\">satış koşulları\u003c/a> kabul edilmiş olur. Kart bilgilerinizi güvenli bir ödeme sayfasında girersiniz.","errorHtml":"Ödeme sayfası şu anda açılamadı. Birkaç dakika sonra yeniden deneyin ya da \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a> adresine yazın.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Kabul edilen kartlar:\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"Genişletilmiş raporda neler var","offer":{"price":2.99,"regular":4.99,"ms":86400000,"priceText":"⁢2,99⁢ USD","regularText":"⁣4,99⁣ USD","regularLabel":"Normal fiyat","cta":"Hemen satın al — ⁢2,99⁢ USD","note":"Testten sonraki ⁡24 saat⁡ için özel fiyat; ardından ⁣4,99⁣ USD","left":"Kalan süre","expired":"Özel fiyatın süresi doldu: rapor artık ⁣4,99⁣ USD. “Satın al” düğmesine yeniden basın.","button":"Kişiye özel genişletilmiş raporu satın al — ⁢2,99⁢ USD"},"sale":{"cta":"{occasion}: rapor yalnızca {salePrice} USD","note":"İndirimli fiyat {day} günü sonuna kadar geçerli; ardından ⁣4,99⁣ USD","expired":"İndirim sona erdi: rapor artık ⁣4,99⁣ USD. “Satın al” düğmesine yeniden basın.","regularLabel":"Normal fiyat","regularTpl":"\u0001 USD","occasions":{"bf":"Black Friday","sale":"İndirim"},"plain":false},"code":null,"text":"Rapor, ödemenin hemen ardından PDF eki olarak e-postanıza gelir. Ödeme makbuzu da aynı adrese gönderilir.","emailLabel":"Rapor ve makbuz için e-posta adresi","emailPlaceholder":"E-posta adresinizi yazın","button":"Satın al","badEmail":"E-posta adresinizi kontrol edin: rapor ve makbuz bu adrese gönderilecek.","wait":"Ödeme sayfası açılıyor…","guarantee":"","payPage":"","nameLabel":"Rapordaki adınız","nameHint":"Girdiğiniz isim raporun kapağında ve sayfalarında yer alır.","nameRequired":"Lütfen adınızı yazın: raporda yer alacak."},"block":{"eyebrow":"Genişletilmiş rapor","title":"Genişletilmiş Büyük Beşli raporunuz","lead":"İsminize hazırlanan PDF, puanlarınızın işte, ilişkilerde ve stresli anlarda nasıl görünebileceğini açıklar. 13 bölümde günlük hayattan örnekler, uygulanabilir egzersizler ve 30 günlük bir plan bulabilirsiniz.","listTitle":"Raporun içeriği","list":["Beş özellik ve on alt boyuttaki puanlarınızın yorumu.","Güçlü yanlarınız ve dikkat etmek isteyebileceğiniz durumlar.","Profilinizde öne çıkan özellik eşleşmeleri.","Size uygun gelebilecek ve sizi yorabilecek iş koşulları.","Başkalarının sizi nasıl görebileceği ve ihtiyaçlarınızı söylemek için örnek cümleler.","Yükün arttığını gösteren ilk işaretler ve dinlenme yolları.","30 günlük plan ve tek sayfalık özet."],"samplesTitle":"Örnek sayfalara bakın","sampleAlt":["İsim ve beş özellik grafiği bulunan kapak","Beş özellik ve on alt boyutun profil grafiği","Sorumluluk bölümünden bir sayfa","Bir özellik eşleşmesi ve egzersiz önerisi","30 günlük plan sayfası"],"sampleNote":"Örnekte kurgusal bir isim kullanılmıştır. Raporunuz kendi puanlarınıza göre hazırlanır.","nameHint":"Girdiğiniz isim raporun kapağında ve sayfalarında yer alır."},"thanks":{"title":"Siparişinizi aldık","text":"Ödemeniz onaylanınca raporunuzu hazırlayıp {email} adresine göndereceğiz. Birkaç dakika içinde ulaşmazsa istenmeyen e-posta klasörünü de kontrol edin.","textNoEmail":"Ödemeniz onaylanınca raporunuzu siparişte belirttiğiniz adrese göndereceğiz. Birkaç dakika içinde ulaşmazsa istenmeyen e-posta klasörünü de kontrol edin.","order":"Sipariş numarası: {order}","statusWait":"Prodamus’tan ödeme onayını bekliyoruz.","statusPaid":"Ödeme onaylandı. Raporunuz hazırlanıyor.","statusSent":"Rapor gönderildi. Gelen kutunuzu kontrol edin."},"fail":{"title":"Ödeme tamamlanmadı","text":"Sonucunuzun altındaki formdan yeniden deneyebilirsiniz. Tutar hesabınızdan çekildiyse sipariş numarasını belirterek bize yazın.","button":"Sonuca dön","order":"Sipariş numarası: {order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"tr","dateLocale":"tr-TR"},"price":"⁣4,99⁣ USD","currency":"USD","sheets":[["../../bigfive/tr-1.webp","../../bigfive/tr-1-s.webp"],["../../bigfive/tr-2.webp","../../bigfive/tr-2-s.webp"],["../../bigfive/tr-3.webp","../../bigfive/tr-3-s.webp"],["../../bigfive/tr-4.webp","../../bigfive/tr-4-s.webp"],["../../bigfive/tr-5.webp","../../bigfive/tr-5-s.webp"]]}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
+initBigFive({T: {"situations":{"title":"Şu sıralar aklınızda ne var?","hint":"Bir soru seçin, sonuçlarınıza göre ücretsiz bir öneri alın.","back":"Tüm sorular","details":"Beş özelliğin ayrıntıları","summary":"Özelliklerinizin iş ve özel hayatınıza birlikte nasıl yansıdığını görebilir, 30 günlük planı deneyebilirsiniz.","intro":{"explore":"Yeni konuları araştırmak hoşunuza gidiyor. Önce sakin bir ortamda kendi başınıza düşünüp sonra fikirlerinizi ekiple paylaşmak size iyi gelebilir.","social":"Kolayca sohbet başlatıyor, kararları yol aldıkça vermeyi seviyorsunuz. Bazen konuşma bitince hangi fikirden başlayacağınızı seçmek zor olabiliyor.","Ohigh":"Yeni konular merakınızı uyandırıyor. Alıştığınız bir işi bile başka nasıl yapabileceğinizi düşünüyorsunuz.","Olow":"Somut bir örnek, bir fikri değerlendirmenizi kolaylaştırıyor. İşe yarayan bir yöntemi değiştirmek için iyi bir gerekçe arıyorsunuz.","Chigh":"Verdiğiniz sözleri önemsiyorsunuz. İşin en ilginç kısmı geride kalsa bile başladığınız işi bitirmek istiyorsunuz.","Clow":"Planlarınızı değiştirebilmek sizin için önemli. Yoğun günlerde ufak bir sözünüz aklınızdan çıkabiliyor.","Ehigh":"Fikirleriniz çoğu zaman konuşurken netleşiyor. Karşınızdakinin bir sorusu size yeni bir yol gösterebiliyor.","Elow":"Bir fikri önce kendi başınıza düşünüp ardından birkaç kişiyle konuşmayı tercih edebilirsiniz.","Ahigh":"Kimin yardıma ihtiyacı olduğunu çabuk fark ediyorsunuz. Bazen kendi işlerinize zaman ayırmaktansa bir ricayı kabul etmek daha kolay geliyor.","Alow":"Herkes kararını vermiş görünse bile katılmadığınız noktaları açıkça dile getirebiliyorsunuz.","Nhigh":"Zor bir konuşmanın ardından aklınız bir süre daha söyleyebileceğiniz başka şeylerde kalabiliyor.","Nlow":"Planlar aksadığında genellikle sakin kalıp bir sonraki adıma odaklanabiliyorsunuz.","balanced":"Beş puanınız da ölçeğin ortalarına yakın. Bir özelliğin iki alt boyutunda daha belirgin farklar görebilirsiniz."},"interview":{"question":"İş görüşmesinde ne sorabilirim?","offer":"Size uygun görevler, sizi yorabilecek işler ve daha rahat odaklanabileceğiniz çalışma koşulları.","quiet":{"advice":"Bölünmeden çalışmak sizin için önemliyse ekipte mesajlara ne kadar hızlı yanıt beklendiğini öğrenin.","example":"“Toplantı veya telefon araya girmeden tek bir işe iki saat ayırabildiğiniz günler ne kadar sık oluyor?”"},"team":{"advice":"Özellikle uzaktan çalışırken fikir alışverişini özleyebilirsiniz. Ekiptekilerin henüz bitmemiş işleri nasıl değerlendirdiğini sorun.","example":"“Bir taslak hakkında görüş almak istesem kiminle konuşabilirim? Aynı gün görüşebilir miyiz?”"},"learn":{"advice":"Farklı işlerle uğraşma fikri size cazip gelebilir. Bu görevde gerçekten neler öğrenebileceğinizi sorun.","example":"“Bu pozisyonda çalışan kişinin son altı ayda neleri öğrenmesi gerekti?”"},"order":{"advice":"Önceliklerin net olması plan yapmanızı kolaylaştırıyor. Ekibin son anda değişen bir plana nasıl uyum sağladığını sorun.","example":"“Acil bir iş çıktığında hangi işin bekleyebileceğine kim karar veriyor?”"},"typical":{"advice":"Sıradan bir iş gününü gözünüzde canlandırmak için yakın zamandan bir örnek isteyin.","example":"“Bu pozisyondaki biri dün neler yaptı? En çok hangi işe zaman ayırdı?”"}},"load":{"question":"Üstüme fazla iş aldığımı nasıl anlarım?","offer":"Yükünüzün arttığını hangi işaretlerden anlayabileceğiniz ve dinlenmek için neler deneyebileceğiniz.","help":{"advice":"Yardım etmeyi seviyor, sözünüzü tutmaya çalışıyorsunuz. Başkalarının ricaları yüzünden kendi işiniz ne sıklıkla akşama kalıyor?","example":"Bir sonraki ricaya “evet” demeden önce takviminize bakın. Hangi işi ne zamana ertelemeniz gerekecek?"},"worry":{"advice":"Akşam yemeğinde bile aklınız işteyse kaç yarım işi aynı anda hatırlamaya çalıştığınıza bakın.","example":"Aklınızı kurcalayan üç konuyu yazın. Her birine ne zaman döneceğinizi belirleyin."},"finish":{"advice":"Başladığınız işi bitirmek sizin için önemli. Son düzeltmelerin dinlenme zamanınızdan ne kadar aldığını izleyin.","example":"Başlamadan önce işi hangi noktada bitmiş sayacağınızı yazın. Günün sonunda bu nota tekrar bakın."},"scatter":{"advice":"Planlar sık değişince küçük sözler unutulabiliyor. Son zamanlarda başkaları size daha sık hatırlatma yapıyor mu?","example":"Bu hafta yapmayı kabul ettiğiniz işleri listeleyin. Hangi teslim tarihlerini bugün yeniden konuşmanız gerekiyor?"},"check":{"advice":"Geçen hafta planladıklarınızla gerçekte yaptıklarınızı karşılaştırın. Neyi birkaç kez iptal ettiniz?","example":"İlk vazgeçtiğiniz şey dinlenmek oluyorsa bu hafta bir akşamınızı boş bırakmayı deneyin."}},"space":{"question":"Biraz sessizlik istediğimi yakınlarıma nasıl söylerim?","offer":"Yakınlarınızın davranışlarınızı nasıl yorumlayabileceği ve yanlış anlaşılmaları önlemek için neleri konuşabileceğiniz.","gentle":{"advice":"Karşınızdakini kırmaktan çekiniyorsanız onu ne zaman rahatça dinleyebileceğinizi söyleyin.","example":"“Seni dinlemek istiyorum. Yarım saat dinlenip öyle konuşsak olur mu?”"},"quiet":{"advice":"Keyifli bir buluşmadan sonra bile kendi başınıza kalmaya ihtiyaç duyabilirsiniz. Nasıl dinlendiğinizi anlatın.","example":"“Herkesi görmek çok güzeldi. Şimdi biraz sessizlik istiyorum. Sonra çay içerken konuşalım mı?”"},"social":{"advice":"Buluşmayı genellikle siz öneriyorsanız birden plan değiştirmeniz şaşırtabilir. Başka bir gün önerin.","example":"“Bu akşam evde sessiz sakin oturmak istiyorum. Yürüyüşü cumartesiye alsak olur mu?”"},"tense":{"advice":"Ses tonunuzun sertleştiğini fark ederseniz konuşma tartışmaya dönüşmeden mola isteyin.","example":"“Sinirlenmeye başladım, seni kırmak istemiyorum. On dakika sonra devam edelim mi?”"},"pause":{"advice":"Şu anda tam olarak neye ihtiyacınız olduğunu söyleyin. Belki de birlikte sessizce oturmak istiyorsunuz.","example":"“Müziği kapatıp biraz konuşmadan yan yana oturalım mı? Bana iyi gelir.”"}}},"redeem":{"entry":"Kodu nasıl kullanırsınız?","before":"Testi çözün veya kayıtlı sonucunuzu açın. Sonunda davet kodunuzu girin.","title":"Kodla raporunuzu alın","subtitle":"Davet kodunu, kapakta yer alacak adı ve kişisel e-posta adresinizi girin. Düzenleyen kişi yalnızca kodun durumunu görür.","token":"Big Five kodu","name":"Rapordaki ad","email":"PDF için e-posta adresi","send":"Ek ücret ödemeden raporu al","back":"Satın almaya dön","accept":"Devam ederek {offer} metnini ve raporu hazırlayıp göndermek için verilerinizin işlenmesini kabul edersiniz.","invalid":"BF5 ile başlayan kodu kontrol edin.","used":"Kod kullanılmış. E-postanızı kontrol edin veya bize ulaşın.","expired":"Kod artık geçerli değil. Sizi davet eden kişiye ulaşın.","badName":"Adınızı en fazla 60 karakterle ve harflerle girin.","done":"Kod kabul edildi","success":"Raporunuz 24 saat içinde {email} adresine gönderilecek. Başvuru numaranızı saklayın. {ref}","open":"Big Five kodum var","offer":"satış koşulları","privacy":"Gizlilik politikası","link":"Kodla raporunuzu alın","badEmail":"Lütfen e-posta adresinizi kontrol edin.","wait":"…","busy":"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin veya bize ulaşın.","support":"Sipariş desteği","error":"Bağlantı kurulamadı. Lütfen tekrar deneyin."},"start":"Teste başla","resume":"Devam et ({n} / {total})","restart":"Baştan başla","showLast":"Önceki sonucumu göster","step":"Adım {n} / {total}","count":"Yanıtlanan: {n} / {total}","hint":"Her ifadenin sizi ne kadar anlattığını işaretleyin. Olmak istediğiniz gibi değil, genellikle olduğunuz gibi yanıtlayın. Doğru ya da yanlış yanıt yoktur.","scale":["Hiç bana uymuyor","Pek bana uymuyor","Yarı yarıya","Çoğunlukla bana uyuyor","Tam bana uyuyor"],"next":"İleri","back":"Geri","finish":"Sonucu göster","needAll":"Bu sayfadaki tüm ifadeleri yanıtlayın.","items":{"VO1":"Kolayca öfkelenirim.","VO2":"Kolayca üzülürüm.","VO3":"Ruh hâlim sık sık değişir.","VO4":"Ruh hâlim kolayca inişli çıkışlı olur.","VO5":"Çabuk gerilirim.","VO6":"Çabuk parlarım.","VO7":"Nadiren sinirlenirim.","VO8":"Duygularımı kontrol altında tutarım.","VO9":"Soğukkanlılığımı nadiren kaybederim.","VO10":"Kolay kolay kızmam.","WI1":"Pek çok konuda tereddüde düşerim.","WI2":"Kendimi kolayca tehdit altında hissederim.","WI3":"Pek çok şey için endişelenirim.","WI4":"Çabuk cesaretim kırılır.","WI5":"Olaylar karşısında kolayca bunalırım.","WI6":"Pek çok şeyden korkarım.","WI7":"Nadiren kendimi hüzünlü hissederim.","WI8":"Kendimle barışığım.","WI9":"Nadiren moralim yerlerde olur.","WI10":"Kolay kolay utanmam.","CO1":"Başkalarının duygularını hissederim.","CO2":"Başkalarının iyi olup olmadığını sorarım.","CO3":"Başkalarının dertlerine ortak olurum.","CO4":"Başka insanların hayatlarına içten ilgi duyarım.","CO5":"Başkaları için bir şeyler yapmayı severim.","CO6":"Başkalarının sorunları ilgimi çekmez.","CO7":"Başkalarının ihtiyaçlarını dert etmem.","CO8":"Başkalarının duygularına kayıtsızım.","CO9":"Başkalarına vakit ayırmam.","CO10":"Yumuşak bir yanım yoktur.","PO1":"Otoriteye saygı duyarım.","PO2":"Israrcı görünmekten nefret ederim.","PO3":"İsteklerimi başkalarına dayatmaktan kaçınırım.","PO4":"İnsanları nadiren baskı altına alırım.","PO5":"İnsanlara hakaret ederim.","PO6":"Başkalarından üstün olduğuma inanırım.","PO7":"Başkalarını kendi çıkarım için kullanırım.","PO8":"Çatışma ararım.","PO9":"Sıkı bir tartışmayı çok severim.","PO10":"Her şeyde kendi çıkarımı gözetirim.","IN1":"Planlarımı hayata geçiririm.","IN2":"Başladığım işi bitiririm.","IN3":"İşleri hızlı hallederim.","IN4":"Ne yaptığımı her zaman bilirim.","IN5":"Vaktimi boşa harcarım.","IN6":"İşe koyulmakta zorlanırım.","IN7":"İşleri yüzüme gözüme bulaştırırım.","IN8":"Elimdeki işe kafamı veremem.","IN9":"Kararları ertelerim.","IN10":"Dikkatim kolayca dağılır.","OR1":"Düzeni severim.","OR2":"Eşyalarımı derli toplu tutarım.","OR3":"Bir programa göre hareket ederim.","OR4":"Her şeyin dört dörtlük olmasını isterim.","OR5":"Kurallara herkesin uymasına dikkat ederim.","OR6":"Hiçbir ayrıntının atlanmamasını isterim.","OR7":"Eşyalarımı ortalıkta bırakırım.","OR8":"Dağınık insanlar beni rahatsız etmez.","OR9":"Düzensizlik beni rahatsız etmez.","OR10":"Rutinden hoşlanmam.","EN1":"Kolayca arkadaş edinirim.","EN2":"İnsanlara çabuk ısınırım.","EN3":"Mutlu olduğumda bunu belli ederim.","EN4":"Çok eğlenirim.","EN5":"Çok gülerim.","EN6":"Beni tanımak zordur.","EN7":"İnsanları belli bir mesafede tutarım.","EN8":"Kendimle ilgili pek az şey anlatırım.","EN9":"Ortamdaki heyecana nadiren kapılırım.","EN10":"Çok coşkulu biri değilim.","AS1":"Liderliği üstlenirim.","AS2":"Güçlü bir kişiliğim var.","AS3":"İnsanların ilgisini kendime çekmeyi bilirim.","AS4":"Kendimi iyi bir lider olarak görürüm.","AS5":"Başkalarını bir şey yapmaya ikna edebilirim.","AS6":"Harekete ilk geçen ben olurum.","AS7":"Sözümü geçiren biri değilim.","AS8":"İnsanları etkileme yeteneğim yoktur.","AS9":"Başkalarının öncülük etmesini beklerim.","AS10":"Görüşlerimi kendime saklarım.","IT1":"Konuları çabuk kavrarım.","IT2":"Çok fazla bilgiyle başa çıkabilirim.","IT3":"Karmaşık sorunları çözmeyi severim.","IT4":"Kelime dağarcığım zengindir.","IT5":"Hızlı düşünürüm.","IT6":"Fikirlerimi net biçimde ortaya koyarım.","IT7":"Soyut fikirleri anlamakta zorlanırım.","IT8":"Felsefi tartışmalardan kaçınırım.","IT9":"Okuması ağır kitap ve yazılardan kaçınırım.","IT10":"Yeni şeyleri yavaş öğrenirim.","OP1":"Doğanın güzelliğinden keyif alırım.","OP2":"Sanatın önemli olduğuna inanırım.","OP3":"Bir şeyler üzerine derin derin düşünmeyi çok severim.","OP4":"Kendimi müziğe derinden kaptırırım.","OP5":"Başkalarının fark etmeyebileceği şeylerde güzellik görürüm.","OP6":"Yaratıcılığımı ortaya koyabileceğim bir alana ihtiyaç duyarım.","OP7":"Şiirden hoşlanmam.","OP8":"Nadiren düşüncelere dalarım.","OP9":"Nadiren hayal kurarım.","OP10":"Resim ve fotoğrafların duygusal yanını nadiren fark ederim."},"result":{"eyebrow":"Büyük Beşli","title":"Profiliniz","date":"Test tarihi: {date}","lead":"Her özellik için 1 ile 99 arasında bir sayı görürsünüz: 100 kişiden kaçının sizden düşük puan aldığını gösterir. 50 tam ortadır. Yüksek puan düşükten, düşük puan da yüksekten daha iyi değildir: her iki ucun kendi güçlü yanları ve riskleri vardır.","summary":"Beş özellik","scaleCap":"Sayı, 100 kişiden kaçının sizden düşük puan aldığını gösterir.","above":"100 kişiden {n} kişinin üzerinde","aboveShort":"100 kişiden {n} kişinin üzerinde","levels":["düşük düzey","ortalamanın altında","orta düzey","ortalamanın üstünde","yüksek düzey"],"disc":{"title":"Şimdi de iş ve iletişim tarzınız","text":"Büyük Beşli kişiliği bütün olarak anlatır. DISC testi ise işte ve iletişimde nasıl davrandığınızı gösterir: ana stilinizi, güçlü yönlerinizi ve farklı stildeki insanlarla nasıl anlaşacağınızı. 10 dakika, ücretsiz.","button":"DISC testini çöz"},"again":"Testi yeniden çöz"},"traits":{"O":{"name":"Deneyime açıklık","en":"Openness","what":"Yeni fikirlere, izlenimlere, sanata ve zor sorulara ne kadar ilgi duyduğunuz.","high":"Yeni olan her şey ilginizi çeker: fikirler, kitaplar, yerler, alışılmadık bakış açıları. Bağlantıları kolayca fark eder, işlerin nasıl yürüdüğünü çözmeyi sever, güzelliğe değer verirsiniz. Rutin ve “hep böyle yapılır” sizi çabuk yorar; işte arayışa yer olması sizin için önemlidir.","mid":"Yeniliğe, bir anlamı olduğunda açıksınız; ama yenilik olsun diye yeniliğin peşinden koşmazsınız. Bir fikre ya da kitaba kendinizi kaptırabilir, gerektiğinde de denenmiş bir yöntemle rahatça çalışabilirsiniz.","low":"Pratik birisiniz: denenmiş, anlaşılır ve işe yarayan şeylere değer verirsiniz. Soyut tartışmalar ve deneyler, somut bir faydası olduğunda ilginizi çeker. Buna karşılık sağduyu ve istikrar gereken yerlerde size güvenilebilir."},"C":{"name":"Sorumluluk","en":"Conscientiousness","what":"Ne kadar derli toplu ve düzenli olduğunuz, işleri ne ölçüde sonuna kadar götürdüğünüz.","high":"Sözünüzü tutar, plan yapar ve başladığınız işi bitirirsiniz. İşlerde düzen size doğal gelir, insanlar size güvenir. Madalyonun öbür yüzü: gevşemek ve kontrolü bırakmak zor gelir, başkalarının özensizliği sizi epey sinirlendirebilir.","mid":"İş önemli olduğunda toparlanır, olmadığında kendinize esneklik tanırsınız. Planlarınız vardır ama demirden kurallar değildir; düzen gerektiği kadardır.","low":"Esnek ve o anki hâlinize göre hareket eder, planları kolayca değiştirir, katı çerçevelerden hoşlanmazsınız. Bu, doğaçlamayı kolaylaştırır; ama son tarihler, rutin ve ayrıntılar daha zor gelir. Dışarıdan hatırlatmalar ve kendinizle yaptığınız basit anlaşmalar işe yarar."},"E":{"name":"Dışadönüklük","en":"Extraversion","what":"İnsanlardan, sohbetten ve hareketten ne kadar enerji aldığınız.","high":"İnsanlardan ve olaylardan enerji alırsınız: kolayca tanışır, çok konuşur, inisiyatif alırsınız. Uzun süren sessizlik ve yalnızlık sizi çabuk sıkar. Daha sessiz konuşanlara da yer bırakmak iyi olur.","mid":"Hem kalabalıkta hem de kendi başınıza kendinizi iyi hissedersiniz. Duruma ve insanlara göre sohbeti yönetebilir ya da dinlemeyi seçebilirsiniz.","low":"Enerjinizi korursunuz: küçük bir çevreyi, derin sohbetleri ve kendinize ayırdığınız zamanı tercih edersiniz. İlgi odağı olmaya çalışmaz, söz almak için acele etmezsiniz; buna karşılık konuşmadan önce düşünürsünüz."},"A":{"name":"Uyumluluk","en":"Agreeableness","what":"Başka insanlara, iş birliğine ve ilişkilerde huzura ne kadar yöneldiğiniz.","high":"İnsanlar ve ilişkiler sizin için önemlidir: anlayış gösterir, yardım eder, uzlaşma arar ve sertlikten kaçınırsınız. Sizinle çalışmak kolaydır. Risk: kendi görüşünüzü savunmanız gereken yerde geri adım atmak.","mid":"İnsanlara karşı özenlisiniz ama gerektiğinde kendi bildiğinizi de savunabilirsiniz. Seve seve yardım edersiniz, ancak kendinizden ödün vermeden.","low":"Dolaysız ve bağımsızsınız: düşündüğünüzü söyler, tartışmaya rahatça girer ve işi başkalarının duygularının önüne koyarsınız. Bu, pazarlıklarda ve zor kararlarda işe yarar; ama ilişkilerde sertlik gibi algılanabilir."},"N":{"name":"Nevrotiklik","en":"Neuroticism","what":"Strese, başarısızlıklara ve tatsız olaylara ne kadar güçlü tepki verdiğiniz. Burada yüksek puan bir hastalık değil, duyarlılık anlamına gelir.","high":"Stresi yoğun hissedersiniz: endişelenir, kuşkuya düşer, tatsız olayların etkisinden geç kurtulursunuz. Bu duyarlılık riskleri önceden fark etmenize yardım eder ama enerjinizi tüketir. Sizi neyin toparladığını bilmek ve kaygıyla tek başınıza kalmamak önemlidir.","mid":"Strese çoğu insan gibi tepki verirsiniz: endişelenebilir, sinirlenebilirsiniz ama genellikle dengenizi çabuk yeniden bulursunuz.","low":"Duygusal olarak dengelisiniz: baskıya sakin dayanır, nadiren endişelenir ve çabuk toparlanırsınız. Madalyonun öbür yüzü: gerçek bir riski ya da başkalarının yaşadıklarını küçümseyebilirsiniz."}},"aspects":{"IT":{"name":"Entelektüellik","high":"Karmaşık görevleri sever, yeni konuları hızla kavrarsınız.","mid":"Değdiğinde zor sorular üzerine seve seve kafa yorarsınız.","low":"Gereksiz teori içermeyen, net görevleri tercih edersiniz."},"OP":{"name":"Estetik açıklık","high":"Sanatı, müziği ve doğayı derinden hisseder, çok düşünür ve hayal kurarsınız.","mid":"Sanat ve hayal gücü hayatınızda yer tutar ama baş köşede değildir.","low":"Hayallerden ve sanattan çok gerçek ve somut olan ilginizi çeker."},"IN":{"name":"Çalışkanlık","high":"İşe çabuk koyulur ve sonuna kadar götürürsünüz.","mid":"İstikrarlı çalışırsınız, ama hoş olmayan işleri bazen ertelersiniz.","low":"Başlamak ve dikkatinizi dağıtmamak bazen zor gelir."},"OR":{"name":"Düzenlilik","high":"Düzeni, programı ve her şeyin kurallara uygun olmasını seversiniz.","mid":"Düzeni korursunuz ama titizliğe kaçmadan.","low":"Dağınıklık ve kurallardan sapmalar sizi pek rahatsız etmez."},"EN":{"name":"Coşku","high":"İnsanlarla kolayca yakınlaşır, sevincinizi açıkça gösterirsiniz.","mid":"Arkadaş canlısısınız ama herkese hemen açılmazsınız.","low":"Mesafelisiniz; açılmanız zaman alır ve herkese açılmazsınız."},"AS":{"name":"Atılganlık","high":"Yönetimi üstlenir, insanları peşinizden sürüklemeyi bilirsiniz.","mid":"Gerektiğinde söz alıp yönlendirebilirsiniz.","low":"Yönetimi başkalarına bırakmayı ve fikirlerinizi kendinize saklamayı tercih edersiniz."},"CO":{"name":"Şefkat","high":"Başkalarını derinden hisseder, seve seve yardım edersiniz.","mid":"Anlayış gösterirsiniz ama başkalarının sorunlarında kaybolmazsınız.","low":"Başkalarının yaşadıkları sizi işin kendisinden daha az etkiler."},"PO":{"name":"Nezaket","high":"Baskıdan ve çatışmadan kaçınır, kurallara ve insanlara saygı duyarsınız.","mid":"Genellikle düşünceli davranırsınız ama baskı da kurabilirsiniz.","low":"Çatışmadan çekinmez, istediğinizi doğrudan elde etmeye çalışırsınız."},"VO":{"name":"Duygusal oynaklık","high":"Çabuk sinirlenirsiniz, ruh hâliniz kolayca değişir.","mid":"Bazen parlarsınız ama çabuk sakinleşirsiniz.","low":"Nadiren sinirlenir, duygularınızı kontrol altında tutarsınız."},"WI":{"name":"Kaygı eğilimi","high":"Sık sık endişelenir, kuşkuya düşer ve çabuk cesaretiniz kırılır.","mid":"Gerekçe olduğunda endişelenirsiniz, ama sürekli değil.","low":"Nadiren endişelenir, başarısızlıkları sakin karşılarsınız."}},"paper":{"eyebrow":"Büyük Beşli (PDF)","title":"Kâğıt testteki sonucunuzu girin","lead":"Yıldızlı maddelerde 6’dan yanıtınızı çıkarıp yazın. Her satırdaki on değeri toplayın. Ardından her özellik için iki alt boyutun toplamlarını birleştirin.","colAspect":"On alt boyut","colSum":"On alt boyut (10–50)","traitSum":"Toplam","note":"Sayı, 100 kişiden kaçının sizden düşük puan aldığını gösterir.","errEmpty":"On alt boyut (10–50)","button":"Sonucu göster","alt":"Test kâğıdı yanınızda değil mi?","altButton":"Teste başla","introLink":"Kâğıt testteki sonucunuzu girin"}}, loc: "tr-TR", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "Bu özellik hakkında daha fazla bilgi: {name}", buy: {"T":{"checkout":"Ödemeyi tamamla","noteHtml":"“Satın al” düğmesine bastığınızda \u003ca href=\"../../tr/offer/\">satış koşulları\u003c/a> kabul edilmiş olur. Kart bilgilerinizi güvenli bir ödeme sayfasında girersiniz.","errorHtml":"Ödeme sayfası şu anda açılamadı. Birkaç dakika sonra yeniden deneyin ya da \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a> adresine yazın.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Kabul edilen kartlar:\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"Genişletilmiş raporda neler var","offer":{"price":2.99,"regular":4.99,"ms":86400000,"priceText":"⁢2,99⁢ USD","regularText":"⁣4,99⁣ USD","regularLabel":"Normal fiyat","cta":"Hemen satın al — ⁢2,99⁢ USD","note":"Testten sonraki ⁡24 saat⁡ için özel fiyat; ardından ⁣4,99⁣ USD","left":"Kalan süre","expired":"Özel fiyatın süresi doldu: rapor artık ⁣4,99⁣ USD. “Satın al” düğmesine yeniden basın.","button":"Kişiye özel genişletilmiş raporu satın al — ⁢2,99⁢ USD"},"sale":{"cta":"{occasion}: rapor yalnızca {salePrice} USD","note":"İndirimli fiyat {day} günü sonuna kadar geçerli; ardından ⁣4,99⁣ USD","expired":"İndirim sona erdi: rapor artık ⁣4,99⁣ USD. “Satın al” düğmesine yeniden basın.","regularLabel":"Normal fiyat","regularTpl":"\u0001 USD","occasions":{"bf":"Black Friday","sale":"İndirim"},"plain":false},"code":null,"text":"Rapor, ödemenin hemen ardından PDF eki olarak e-postanıza gelir. Ödeme makbuzu da aynı adrese gönderilir.","emailLabel":"Rapor ve makbuz için e-posta adresi","emailPlaceholder":"E-posta adresinizi yazın","button":"Satın al","badEmail":"E-posta adresinizi kontrol edin: rapor ve makbuz bu adrese gönderilecek.","wait":"Ödeme sayfası açılıyor…","guarantee":"","payPage":"","nameLabel":"Rapordaki adınız","nameHint":"Girdiğiniz isim raporun kapağında ve sayfalarında yer alır.","nameRequired":"Lütfen adınızı yazın: raporda yer alacak."},"captions":{"inside":"Ayrıntılı raporda","buy":"Raporu al · {amount}","close":"Formu kapat","delivery":"Tek seferlik ödeme · E-postayla PDF","priceNote":"Testten sonra ⁡24 saat⁡ boyunca geçerli. Sonraki fiyat {amount}"},"block":{"eyebrow":"Genişletilmiş rapor","title":"Genişletilmiş Büyük Beşli raporunuz","lead":"İsminize hazırlanan PDF, puanlarınızın işte, ilişkilerde ve stresli anlarda nasıl görünebileceğini açıklar. 13 bölümde günlük hayattan örnekler, uygulanabilir egzersizler ve 30 günlük bir plan bulabilirsiniz.","listTitle":"Raporun içeriği","list":["Beş özellik ve on alt boyuttaki puanlarınızın yorumu.","Güçlü yanlarınız ve dikkat etmek isteyebileceğiniz durumlar.","Profilinizde öne çıkan özellik eşleşmeleri.","Size uygun gelebilecek ve sizi yorabilecek iş koşulları.","Başkalarının sizi nasıl görebileceği ve ihtiyaçlarınızı söylemek için örnek cümleler.","Yükün arttığını gösteren ilk işaretler ve dinlenme yolları.","30 günlük plan ve tek sayfalık özet."],"samplesTitle":"Örnek sayfalara bakın","sampleAlt":["İsim ve beş özellik grafiği bulunan kapak","Beş özellik ve on alt boyutun profil grafiği","Sorumluluk bölümünden bir sayfa","Bir özellik eşleşmesi ve egzersiz önerisi","30 günlük plan sayfası"],"sampleNote":"Örnekte kurgusal bir isim kullanılmıştır. Raporunuz kendi puanlarınıza göre hazırlanır.","nameHint":"Girdiğiniz isim raporun kapağında ve sayfalarında yer alır."},"thanks":{"title":"Siparişinizi aldık","text":"Ödemeniz onaylanınca raporunuzu hazırlayıp {email} adresine göndereceğiz. Birkaç dakika içinde ulaşmazsa istenmeyen e-posta klasörünü de kontrol edin.","textNoEmail":"Ödemeniz onaylanınca raporunuzu siparişte belirttiğiniz adrese göndereceğiz. Birkaç dakika içinde ulaşmazsa istenmeyen e-posta klasörünü de kontrol edin.","order":"Sipariş numarası: {order}","statusWait":"Prodamus’tan ödeme onayını bekliyoruz.","statusPaid":"Ödeme onaylandı. Raporunuz hazırlanıyor.","statusSent":"Rapor gönderildi. Gelen kutunuzu kontrol edin."},"fail":{"title":"Ödeme tamamlanmadı","text":"Sonucunuzun altındaki formdan yeniden deneyebilirsiniz. Tutar hesabınızdan çekildiyse sipariş numarasını belirterek bize yazın.","button":"Sonuca dön","order":"Sipariş numarası: {order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"tr","dateLocale":"tr-TR"},"price":"⁣4,99⁣ USD","currency":"USD","sheets":[["../../bigfive/tr-1.webp","../../bigfive/tr-1-s.webp"],["../../bigfive/tr-2.webp","../../bigfive/tr-2-s.webp"],["../../bigfive/tr-3.webp","../../bigfive/tr-3-s.webp"],["../../bigfive/tr-4.webp","../../bigfive/tr-4-s.webp"],["../../bigfive/tr-5.webp","../../bigfive/tr-5-s.webp"]]}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.
