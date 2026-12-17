@@ -812,6 +812,7 @@ body.has-consent{padding-bottom:160px}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
 <style>
+__SITUATIONS_CSS__
 #bfLastOffer .xgrid{grid-template-columns:minmax(0,1fr);gap:14px}
 #bfLastOffer .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}
 #bfLastOffer .xside{margin-bottom:16px}
@@ -1310,6 +1311,7 @@ __GRAPH_JS__
 /* ====== экран 3: отчёт ====== */
 /* покупка расширенного отчёта: общий код форм (src/pay.js), вставляется только там, где отчёт продаётся */
 __PAY_JS__
+__SITUATIONS_JS__
 // отчёт в этом браузере уже куплен (страница «Спасибо» отметила заказ): закреплённую кнопку и кнопку на главной не показываем
 function extBought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
 // закреплённая кнопка отчёта (общая для всех страниц, src/common.js): каждый экран говорит, видна ли она и что делает её нажатие
@@ -1392,17 +1394,14 @@ function renderReport(r, opts){
   // PB.sample — подпись к листам образца: сборка оставляет её только там, где листы есть (отчёт на этом языке написан);
   // PB.soon — строка о заявке в языках, где отчёт пока нельзя заказать
   var PB = L.content && L.content.product, PM = PB && PB.promo, extHref = base+'extended-report/';
-  // покупка прямо в блоке отчёта (там, где отчёт продаётся и задан сервер оплаты): форма открыта сразу, кнопки-раскрывашки,
-  // строки «PDF на e-mail» у цены и «Тест и краткий отчёт остаются бесплатными» нет (решение заказчика от 2026-10-21)
+  // Свои и открытые по ссылке результаты используют одну форму покупки. Панель не продаёт отчёт.
   var payHere = !!(PB && PB.pay && PAY_ENDPOINT && typeof payForms === 'function' && !opts.fromAdmin);
+  var topics = payHere && L.content.situations;
   var low = KEYS.slice().sort(function(x,y){ return sc.net[y]-sc.net[x]; })[3];
-  var XJ = PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
-  var excerpts = __REPORT_EXCERPTS__;
-  var inExcerptTest = payHere && opts.own && r.t >= '2026-12-03T20:05:00.000Z' && r.t < '2026-12-31T20:05:00.000Z' && excerpts.profiles[cls.key];
-  var hasExcerpt = inExcerptTest && new Date(r.t).getUTCMilliseconds() < 500;
-  if(inExcerptTest) statPost({action:'report-excerpt', t:r.t, profile:cls.key});
+  var XJ = !topics && PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
   function extOffer(){
     if(!PB) return '';
+    if(topics) return situationHTML(topics, PB, extHref);
     var X = extTexts(PB, low, pct(sc.net[low]));
     return '<section class="share xoffer no-print" id="extOffer" style="margin-top:16px;--k:'+colorVar(cls.p)+'">'+
       '<div class="eyebrow">'+esc(PB.eyebrow)+'</div><h2>'+esc(X.title)+'</h2>'+
@@ -1411,7 +1410,6 @@ function renderReport(r, opts){
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
       '</div>'+
-      (hasExcerpt ? '<aside class="report-excerpt" style="margin:22px 0 16px;padding:16px 20px;background:#faf6f0;border-inline-start:3px solid #b6784c;border-radius:4px;color:#312a26"><strong>'+esc(excerpts.heading)+'</strong><p style="margin:7px 0 0">'+esc(excerpts.profiles[cls.key])+'</p></aside>' : '')+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+
@@ -1422,14 +1420,18 @@ function renderReport(r, opts){
     (opts.fromAdmin ? '<p class="no-print"><button class="link" id="backAdmin" type="button">'+t('report.backAdmin')+'</button></p>' : '')+
     // только в печати («Сохранить в PDF»): адрес сайта сверху и призыв пройти тест под описанием — PDF с результатом пересылают другим
     '<div class="print-only printhead"><b>'+esc(L.brand)+'</b><span>'+esc(t('pages.profile.descCta'))+' <b>'+esc(homeURL)+'</b></span></div>'+
+    (topics ? '<div class="sit-profile"><div>' : '')+
     '<div class="rhead">'+
       badgeHTML(cls)+
       '<div class="rtitle"><div class="eyebrow">'+esc(cls.s ? L.keys[cls.p]+' + '+L.keys[cls.s] : L.keys[cls.p])+'</div>'+
         '<h1>'+esc(prof.name)+'</h1>'+
-        '<div class="meta ym-hide-content">'+meta+'</div></div>'+
+        (topics ? '' : '<div class="meta ym-hide-content">'+meta+'</div>')+'</div>'+
     '</div>'+
-    '<p class="lead">'+esc(prof.summary)+'</p>'+
+    (topics && cls.flat ? '' : '<p class="lead">'+esc(topics ? topics.intro[cls.key] : prof.summary)+'</p>')+
     (cls.flat ? '<p class="notice">'+t('report.flat')+'</p>' : '')+
+    (topics ? '</div>'+situationScores(sc)+
+      '<button class="link sit-graph no-print" id="sitGraph" type="button" aria-expanded="false" aria-controls="sitDetails">'+esc(topics.graph)+situationIcon('down')+'</button></div>'+
+      '<div id="sitDetails" class="sit-folded"><p class="small muted ym-hide-content">'+meta+'</p>' : '')+
     '<div class="card graphcard">'+
       '<div class="graph"><h3>'+t('report.graphTitle')+'</h3><div id="graph">'+graphSVG(sc, show, {label:t('report.graphAria'), colorVar:colorVar, keys:KEYS})+'</div>'+
         '<div class="legend no-print">'+
@@ -1453,8 +1455,11 @@ function renderReport(r, opts){
     // и до него доходят не все). Тексты — product.block.screen.jump; кнопка прокручивает к блоку, заказ записывается с источником result-top
     (XJ ? '<div class="xjump no-print"><p>'+esc(XJ.text)+'</p><a class="btn secondary small" id="xJump" href="#extOffer">'+esc(XJ.button)+' ↓</a></div>' : '')+
     '</div>'+
+    (topics ? '</div>' : '')+
     // «DISC на двоих»: пришедшему по приглашению — «Сравнить с …» (с 2026-11-14), сразу после «Ключевых черт»
     (opts.own && !opts.fromAdmin ? pairBoxHTML(r, base, 'top') : '')+
+    // У старых и открытых по ссылке результатов сохраняем полное описание после выбора ситуации.
+    (topics ? extOffer() : '')+
     (descOff ? '' : '<div class="card" id="secCard" style="margin-top:16px"><div class="sections">'+
       '<div class="sec"><h3>'+t('report.strengths')+'</h3>'+list(st.strengths)+'</div>'+
       '<div class="sec"><h3>'+t('report.growth')+'</h3>'+list(st.growth)+'</div>'+
@@ -1463,9 +1468,7 @@ function renderReport(r, opts){
       '<div class="sec"><h3>'+t('report.stress')+'</h3><p>'+esc(st.stress)+'</p></div>'+
       '<div class="sec"><h3>'+t('report.environment')+'</h3><p>'+esc(st.environment)+'</p></div>'+
     '</div></div>')+
-    // блок «Расширенный отчёт» — сразу после описания профиля (карточки с «Ключевыми чертами», «Сильными сторонами» и т. д.):
-    // с 2026-10-25 по решению заказчика; с 2026-10-22 до 2026-10-25 стоял сразу под графиком
-    extOffer()+
+    (topics ? '' : extOffer())+
     // анонс сервиса «Резюме под каждую вакансию» (content.cvPromo, с 2026-10-24) — после описания профиля; в панели администратора его нет
     (opts.fromAdmin ? '' : cvPromoHTML({P: L.content && L.content.cvPromo, esc: esc, href: base+'cv/', kind: 'result'}))+
     // «DISC на двоих»: «Пригласить» — в конце экрана, прямо над «Сохраните результат» (с 2026-11-14, по просьбе заказчика; днём того же дня
@@ -1526,9 +1529,11 @@ function renderReport(r, opts){
       var i = w.querySelector('input'); if(!quiet && !i.value){ try{ i.focus({preventScroll:true}); }catch(e){ i.focus(); } }
       return w;
     };
-    // в блоке отчёта форма покупки (поле e-mail и «Купить») видна сразу, без кнопки, которая её раскрывает (решение заказчика от 2026-10-21);
-    // фокус в поле не ставим, чтобы страница не прыгала к блоку и на телефоне не открывалась клавиатура
-    if(PP) buyOpen(xo, xb.parentNode, 'result-block', xb, true);
+    // Одна и та же форма задаёт цену на кнопке и принимает заказ, даже если вопрос не выбирали.
+    if(PP){
+      var inlinePay = buyOpen(xo, topics ? xo.querySelector('.sit-offer') : xb.parentNode, 'result-block', xb, true);
+      if(topics) bindSituations(xo, topics, cls, PB, pf, inlinePay);
+    }
     xo.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(ev){ src('result-block'); if(window.discTrack) window.discTrack('ext-click');
       if(PP && a === xb){ ev.preventDefault(); buyOpen(xo, xb.parentNode, 'result-block', xb); } }); });
     // строка под «Ключевыми чертами»: прокрутка к блоку; форма покупки в блоке записывает заказ на эту кнопку (result-top, цель ext-top)
@@ -1539,9 +1544,9 @@ function renderReport(r, opts){
     if('IntersectionObserver' in window){ var xio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ xio.disconnect(); if(window.discTrack) window.discTrack('ext-show'); } }, {threshold:.4}); xio.observe(xo); }
     // закреплённая кнопка (общая для всех страниц, src/common.js): на экране результата видна и у чужого результата, пока её не закроют крестиком;
     // с формой на месте нажатие раскрывает её в блоке отчёта и прокручивает к ней (источник покупки result-bar), без формы — ведёт на страницу отчёта
-    xbar({show: !!PM && !opts.fromAdmin, src: 'result-bar', go: PP ? function(){ buyOpen(xo, xb.parentNode, 'result-bar', xb).scrollIntoView({behavior:'smooth', block:'center'}); } : null});
+    xbar({show: !!PM && !opts.fromAdmin && !topics, src: 'result-bar', go: PP && !topics ? function(){ buyOpen(xo, xb.parentNode, 'result-bar', xb).scrollIntoView({behavior:'smooth', block:'center'}); } : null});
     // пока действует специальная цена, на закреплённой кнопке — она (PP.offer.button), потом — обычная (PM.button)
-    if(PM && pf && PP.offer && PP.offer.button) pf.onOffer(function(on){ if(window.discXbar) window.discXbar.text(on ? PP.offer.button : PM.button); });
+    if(!topics && PM && pf && PP.offer && PP.offer.button) pf.onOffer(function(on){ if(window.discXbar) window.discXbar.text(on ? PP.offer.button : PM.button); });
   }
   // «Поделиться профилем» — окно со ссылкой и соцсетями; адреса соцсетей собираются только при нажатии (ссылку с кодом в разметку не пишем)
   // ссылка для знакомых (с 2026-11-08): адрес страницы без меток визита того, кто делится (utm_source=chatgpt.com и т. п. — иначе

@@ -4642,6 +4642,87 @@
       "codeIntro": "Laporan DISC mendalam Anda sudah siap. Laporan ini dibayar oleh pihak yang memberi Anda kode akses. Laporan disusun untuk profil:",
       "codeFooter": "Anda menerima email ini karena telah memasukkan kode akses untuk layanan “Profil DISC lengkap” di disc-test.org. Laporan ini tidak kami teruskan kepada pihak yang memberikan kode. Hasil Anda hanya kami bagikan jika kode diberikan untuk laporan tim dan Anda memilih untuk membagikannya: dalam hal itu, laporan tim memuat nama, profil DISC, dan persentase Anda pada empat skala. Laporan ini bersifat pribadi dan hanya untuk dipakai sendiri."
     },
+    "situations": {
+      "intro": {
+        "D": "Anda cepat menentukan langkah pertama dan mengambil inisiatif. Anda ingin melihat hasilnya dan leluasa mengubah rencana bila perlu.",
+        "I": "Anda mudah berkenalan dan pandai membuat orang tertarik pada suatu ide. Percakapan yang seru memberi Anda energi, sedangkan rutinitas cepat membuat Anda bosan.",
+        "S": "Anda menepati janji, menuntaskan pekerjaan, dan membantu orang lain mencapai kesepakatan. Anda menghargai rasa saling percaya dan kepastian.",
+        "C": "Sebelum memutuskan, Anda memeriksa fakta dan memperjelas apa yang diminta. Anda ingin tahu bagaimana pekerjaan Anda akan dinilai.",
+        "DI": "Anda cepat menentukan arah dan mengajak orang lain ikut bergerak. Saat bersemangat, Anda bisa menjanjikan lebih dari yang sanggup dikerjakan tim.",
+        "DC": "Anda mengurai masalah rumit dan menguji asumsi di balik rencana. Pertanyaan Anda terkadang terdengar lebih tajam dari yang Anda maksud.",
+        "DS": "Anda lebih suka memilih cara sendiri untuk mencapai tujuan. Kalau prioritasnya jelas, Anda tekun bekerja sampai tuntas.",
+        "ID": "Anda pandai menarik minat orang dan sering menawarkan diri untuk memimpin proyek. Kadang waktu untuk mengurus detail jadi terlalu sedikit.",
+        "IS": "Anda peka saat ada rekan yang perlu bantuan. Namun, meminta orang itu mengulang pekerjaannya bisa terasa berat.",
+        "IC": "Anda tahu cara menyampaikan ide agar mudah diingat dan mendukungnya dengan fakta. Kadang Anda ingin memeriksa semuanya sekali lagi sebelum bicara.",
+        "SI": "Anda mendengarkan kedua pihak dan membantu mereka menemukan titik temu. Kadang Anda menyimpan keberatan sendiri.",
+        "SC": "Anda suka bekerja dengan urutan yang jelas sambil memeriksa rincian. Perubahan mendadak bisa mengganggu ritme kerja Anda.",
+        "SD": "Anda sabar mengerjakan satu tugas dalam waktu lama. Kalau sudah yakin dengan suatu rencana, Anda sulit berubah pikiran.",
+        "CD": "Anda cepat melihat kesalahan dan membicarakannya secara terus terang. Rekan kerja lebih mudah menerima masukan jika Anda menjelaskan dampaknya.",
+        "CS": "Anda teliti dan mengandalkan cara yang sudah terbukti. Anda lebih mudah memulai kalau tahu seperti apa hasil yang diharapkan.",
+        "CI": "Anda mendalami persoalan rumit dan bisa menjelaskannya dengan bahasa sederhana. Kadang Anda menunggu hingga semua detail diperiksa sebelum berbagi temuan."
+      },
+      "graph": "Grafik dan ciri utama",
+      "title": "Apa yang ingin Anda bahas?",
+      "hint": "Pilih satu situasi untuk membaca saran gratis sesuai profil Anda.",
+      "back": "Semua situasi",
+      "inside": "Dalam laporan lengkap",
+      "summary": "13 bagian tentang profil Anda, contoh kalimat untuk percakapan sulit, dan rencana pengembangan diri selama 30 hari.",
+      "buy": "Beli laporan · {amount}",
+      "delivery": "Sekali bayar · PDF dikirim lewat email",
+      "priceNote": "Berlaku selama {duration} setelah tes, lalu {amount}",
+      "close": "Tutup formulir",
+      "decline": {
+        "question": "Bagaimana menolak permintaan rekan kerja?",
+        "offer": "Cara menolak permintaan, membahas beban kerja dengan atasan, dan menyepakati tugas yang perlu didahulukan.",
+        "advice": {
+          "D": "Anda biasanya cepat memutuskan apakah bisa menerima tugas. Kalau harus menolak, sampaikan alasannya secara singkat agar rekan Anda bisa segera mencari cara lain.",
+          "I": "Saat rekan kerja bercerita dengan antusias, Anda mungkin ikut bersemangat dan menjanjikan terlalu banyak. Cek jadwal dulu sebelum menawarkan bantuan.",
+          "S": "Anda ingin menjadi rekan yang bisa diandalkan. Jika jadwal sudah penuh, beri tahu sejak awal dan tawarkan waktu yang benar-benar bisa Anda sisihkan.",
+          "C": "Anda tidak perlu merinci berapa jam yang dibutuhkan untuk membenarkan penolakan. Tanyakan bagian mana yang perlu dibantu, lalu jelaskan batas kemampuan Anda.",
+          "flat": "Tanyakan apa yang dibutuhkan dan kapan harus selesai. Setelah itu, sepakati pembagian tugas dengan rekan Anda."
+        },
+        "example": {
+          "D": "“Hari ini aku harus mengejar tenggat, jadi aku nggak bisa bikin presentasi. Besok aku bisa cek angkanya.”",
+          "I": "“Aku nggak bisa memimpin rapat. Mau kita bahas cara membuka rapatnya sambil makan siang?”",
+          "S": "“Hari ini aku harus menyelesaikan proyek. Kalau aku bantu cek hari Kamis, masih sempat?”",
+          "C": "“Saya tidak bisa memeriksa seluruh laporan sebelum Jumat. Saya bisa cek hitungan di dua tabel terakhir.”"
+        }
+      },
+      "disagree": {
+        "question": "Bagaimana menyampaikan keberatan kepada atasan?",
+        "offer": "Cara menyatakan ketidaksetujuan, meminta dukungan, dan menyampaikan hasil kerja sesuai gaya DISC atasan Anda.",
+        "advice": {
+          "D": "Jika sudah melihat solusinya, Anda mungkin ingin langsung menunjukkan letak kesalahan. Mulailah dari tujuan yang sama, lalu usulkan cara lain untuk mencapainya.",
+          "I": "Ada banyak alasan yang ingin Anda sampaikan? Pilih satu risiko yang paling penting bagi atasan, lalu beri kesempatan untuk menanggapi.",
+          "S": "Anda mungkin memilih diam untuk menghindari perdebatan. Atasan bisa mengartikannya sebagai tanda setuju. Sampaikan risikonya sejak awal dan usulkan jalan keluar.",
+          "C": "Menemukan kesalahan hitung? Jelaskan dulu dampaknya pada keputusan yang akan diambil. Siapkan rincian hitungan jika ditanya.",
+          "flat": "Cari tahu apa yang sudah diputuskan dan apa yang masih bisa diubah. Pilih satu hal yang Anda kurang setujui dan tawarkan pilihan lain."
+        },
+        "example": {
+          "D": "“Saya setuju kita mulai hari Jumat. Usul saya, mulai dari satu tim dulu supaya kita sempat mengecek pesanan pertama.”",
+          "I": "“Menurut saya, ide demonya bagus. Bagaimana kalau kita coba dulu dengan dua klien untuk melihat bagian mana yang masih membingungkan?”",
+          "S": "“Kita bisa selesai hari Jumat kalau dua tugas ditunda. Mana yang perlu kita dahulukan?”",
+          "C": "“Jadwalnya hanya memberi waktu satu hari untuk pemeriksaan. Terakhir kita perlu tiga hari. Bisa kita tambah dua hari?”"
+        }
+      },
+      "work": {
+        "question": "Pekerjaan apa yang cocok untuk saya?",
+        "offer": "Peran yang sesuai dengan kelebihan Anda, tugas yang bisa menguras tenaga, dan hal yang perlu dicari tahu tentang calon tim Anda.",
+        "advice": {
+          "D": "Anda mungkin menyukai peran yang memberi keleluasaan mengambil keputusan dan melihat hasilnya dengan cepat, seperti memimpin proyek. Tanyakan sejauh mana wewenang Anda.",
+          "I": "Ingat saat Anda berhasil membuat orang lain tertarik pada suatu ide. Kemampuan itu berguna dalam penjualan, pelatihan, dan layanan pelanggan. Tanyakan seperti apa kegiatan sehari-harinya.",
+          "S": "Anda mungkin cocok mendampingi rekan baru atau menangani pelanggan tetap. Jika ritme kerja yang teratur penting bagi Anda, tanyakan bagaimana tim menyusun jadwal.",
+          "C": "Kalau Anda suka mencari penyebab kesalahan dan memperbaiki cara kerja, pertimbangkan analisis data atau pengendalian mutu. Tanyakan bagaimana tim memeriksa hasil kerja.",
+          "flat": "Tidak ada satu gaya yang sangat menonjol. Ingat dua tugas yang Anda sukai. Apa persamaannya dari segi tempo, kebebasan mengambil keputusan, dan interaksi dengan orang lain?"
+        },
+        "example": {
+          "D": "“Keputusan apa saja yang bisa saya ambil sendiri pada bulan pertama?”",
+          "I": "“Saya akan paling sering bekerja dengan siapa dan apa yang akan kami kerjakan bersama?”",
+          "S": "“Seberapa sering prioritas tim berubah? Siapa yang menentukan tugas mana yang bisa ditunda?”",
+          "C": "“Boleh saya lihat contoh hasil kerja yang dianggap sangat baik oleh tim?”"
+        }
+      }
+    },
     "product": {
       "title": "Laporan DISC Mendalam — 13 Bagian dari Hasil Tes Anda",
       "description": "Laporan DISC mendalam dari hasil tes Anda: ulasan tiap skala, lima latihan, rencana 30 hari, dan lembar untuk tim Anda. PDF lewat email, US${price}.",
