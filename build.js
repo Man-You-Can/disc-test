@@ -1035,7 +1035,14 @@ for (const L of locales) {
     content: `<div class="eyebrow">DISC</div><h1>${escFull(f.h1)}</h1><p class="lead">${escFull(f.lead)}</p>` + ctaTop(t, '../') + f.items.map(it => `<h2>${escFull(it.q)}</h2><p>${escFull(it.a).replace('{pdf}', `<a href="../pdf/">${escFull(t('nav.pdf'))}</a>`)}</p>`).join('') + ctaBlock(L, t, '../') + seeAlso('../', 'nav.faq'),
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.items.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
   const a = C.about;
-  writeContentPage(L, 'about/', { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }],
+  const aboutMeta = { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }] };
+  if (L.lang === 'ru') {
+    // У русской версии свои шапка и подвал, адрес и языковые альтернативы общие.
+    const aboutFile = ext => fs.readFileSync(path.join(SRC, 'about-ru.' + ext), 'utf8').trim();
+    writeContentPage(L, 'about/', { ...aboutMeta, bare: true, noDate: true, ldType: 'AboutPage',
+      content: aboutFile('html'), css: aboutFile('css'), pageJs: aboutFile('js'),
+      files: ['src/about-ru.html', 'src/about-ru.css', 'src/about-ru.js'] });
+  } else writeContentPage(L, 'about/', { ...aboutMeta,
     content: (`<div class="eyebrow">DISC</div><h1>${escFull(a.h1)}</h1>` +
       sectionsHtml(a.sections.slice(0, 2)) + sectionsHtml(C.editorial.sections) + sectionsHtml(a.sections.slice(2)))
       .replace('{contact}', feedbackEmail ? `<a href="../contact/">${escFull(t('nav.contact'))}</a>` : escFull(t('nav.contact')))
