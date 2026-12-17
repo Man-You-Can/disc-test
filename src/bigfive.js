@@ -10,15 +10,8 @@
    те же цены, специальная цена и распродажа, что у отчёта DISC). На сервер оплаты уходят только при нажатии «Купить»: код BF1.<суммы десяти аспектов>.<дата и
    время прохождения по Москве>, имя для отчёта и e-mail. После оплаты банк возвращает на эту страницу с ?order=…&pay=ok|fail — карточка с состоянием заказа.
    Цели: bf-ext-buy, bf-ext-start, bf-ext-error (форма), bf-ext-done, bf-ext-fail (возврат с оплаты). Заказ в браузере — disc.bfpay. */
-function initBigFive(o){
-  // rtl (арабский): полоса заполняется справа, маркер ставится от правого края, стрелки — влево
-  var RTL = document.documentElement.dir === 'rtl', ARR = RTL ? '←' : '→';
-  var T = o.T, esc = o.esc, lsGet = o.lsGet, lsSet = o.lsSet, $ = function(id){ return document.getElementById(id); };
-  var track = function(g){
-    if(typeof bfInvite !== "undefined" && bfInvite && (g==='bf-start' || g==='bf-finish')) bfInvite.signal(g.slice(3));
-    if(window.discTrack) window.discTrack(g);
-  };
-  var fmt = function(s, v){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return v && k in v ? v[k] : m; }); };
+// Один расчёт для самого теста и старых результатов без готового кода на главной.
+function bfScoring(){
   // аспекты по чертам; POS — сколько первых утверждений аспекта прямые (остальные — обратные), как на странице BFAS
   var TRAITS = [['O', ['IT','OP']], ['C', ['IN','OR']], ['E', ['EN','AS']], ['A', ['CO','PO']], ['N', ['VO','WI']]];   // порядок OCEAN
   var POS = {VO:6, WI:6, CO:5, PO:4, IN:4, OR:6, EN:5, AS:6, IT:6, OP:6};
@@ -36,14 +29,6 @@ function initBigFive(o){
     "IT10","OP7","PO2","OP9","PO10","VO3","CO9","VO6","WI7","IT6","CO1","WI1","OP2","VO10","EN7","AS2","WI6","CO7","OR5","PO3",
     "IT3","AS6","CO3","IN8","PO6","EN6","VO1","IT4","PO5","OR3","AS7","IN2","EN2","IT2","OR6","WI2","VO4","OR8","OP1","IN9"];
   var PER = 10, PAGES = ORDER.length / PER, N = ORDER.length;
-  var app = $('bfApp'), about = $('bfAbout');
-  if(!app) return;
-
-  function blank(){ return {v: 1, a: new Array(N + 1).join('0'), p: 0}; }
-  function load(){ var s = lsGet('disc.bf'); return s && s.v === 1 && typeof s.a === 'string' && s.a.length === N && /^[0-5]+$/.test(s.a) ? s : null; }
-  function answered(s){ return s.a.replace(/0/g, '').length; }
-  function setAns(s, i, v){ s.a = s.a.slice(0, i) + v + s.a.slice(i + 1); }
-
   // норм. распределение: доля людей ниже z (Абрамовиц — Стиган, 7.1.26)
   function cdf(z){ var t = 1 / (1 + .3275911 * Math.abs(z) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-z * z / 2);
     return z < 0 ? (1 - y) / 2 : (1 + y) / 2; }
@@ -66,6 +51,29 @@ function initBigFive(o){
     TRAITS.forEach(function(t){ tr[t[0]] = pctl(t[0], (raw[t[1][0]] + raw[t[1][1]]) / 2); });
     return {tr: tr, asp: asp};
   }
+  function validSums(s){ return !!s && Object.keys(POS).every(function(k){ var v = s[k]; return typeof v === 'number' && v >= 10 && v <= 50 && v === Math.round(v); }); }
+  return {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode};
+}
+if(typeof module !== 'undefined') module.exports = bfScoring;
+
+function initBigFive(o){
+  // rtl (арабский): полоса заполняется справа, маркер ставится от правого края, стрелки — влево
+  var RTL = document.documentElement.dir === 'rtl', ARR = RTL ? '←' : '→';
+  var T = o.T, esc = o.esc, lsGet = o.lsGet, lsSet = o.lsSet, $ = function(id){ return document.getElementById(id); };
+  var track = function(g){
+    if(typeof bfInvite !== "undefined" && bfInvite && (g==='bf-start' || g==='bf-finish')) bfInvite.signal(g.slice(3));
+    if(window.discTrack) window.discTrack(g);
+  };
+  var fmt = function(s, v){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return v && k in v ? v[k] : m; }); };
+  var {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode} = bfScoring();
+  var app = $('bfApp'), about = $('bfAbout');
+  if(!app) return;
+
+  function blank(){ return {v: 1, a: new Array(N + 1).join('0'), p: 0}; }
+  function load(){ var s = lsGet('disc.bf'); return s && s.v === 1 && typeof s.a === 'string' && s.a.length === N && /^[0-5]+$/.test(s.a) ? s : null; }
+  function answered(s){ return s.a.replace(/0/g, '').length; }
+  function setAns(s, i, v){ s.a = s.a.slice(0, i) + v + s.a.slice(i + 1); }
+
   function level(p){ return p <= 15 ? 0 : p <= 35 ? 1 : p <= 64 ? 2 : p <= 84 ? 3 : 4; }
   function tier(p){ return p <= 35 ? 'low' : p >= 65 ? 'high' : 'mid'; }
   function top(offset){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - (offset || 70))); }catch(e){} }
@@ -106,7 +114,6 @@ function initBigFive(o){
   /* ---- ввод результата с бумажного бланка (#paper, с 2026-11-16; тексты T.paper = content.bigfive.paper.entry — пока русская версия) ----
      QR-код у таблицы подсчёта в PDF ведёт сюда (?ref=pdf#paper). Человек вводит суммы десяти аспектов (10–50), сайт открывает обычный экран результата;
      ничего не отправляется, результат сохраняется в браузере, как после онлайн-теста. */
-  function validSums(s){ return !!s && Object.keys(POS).every(function(k){ var v = s[k]; return typeof v === 'number' && v >= 10 && v <= 50 && v === Math.round(v); }); }
   function paper(){
     var P = T.paper; if(!P) return intro();
     showAbout(false);

@@ -20,6 +20,7 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  open.onclick=()=>toggle(true,true);
  $('#bpClose').onclick=()=>toggle(false,true);
  if(location.hash==='#code')toggle(true,false);
+ else if(location.hash==='#last' && new URLSearchParams(location.search).get('redeem')==='1')toggle(true,true);
  form.onsubmit=async ev=>{
   ev.preventDefault();if(send.disabled)return;
   const token=$('#bpToken').value.trim().toUpperCase().replace(/[\s-]/g,''),name=$('#bpName').value.trim(),email=$('#bpEmail').value.trim();

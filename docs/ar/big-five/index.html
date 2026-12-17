@@ -1590,10 +1590,10 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 .dr .compare:hover,.dr .samples:hover,.dr .hint:hover{color:var(--ink)}
 .dr .sheets{direction:ltr}
 [dir=rtl] .dr .sheets{left:9px;right:auto;transform-origin:top left}
-#sitCheckout{scroll-margin-top:12px;padding:0 20px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-#sitCheckout .sit-close{display:block;margin-inline-start:auto;min-height:44px;font-size:14px}
-#sitCheckout:has(.xcodelink[hidden]) .sit-close{display:none}
-#sitCheckout .edition-name{font:600 17px/1.35 var(--font-body);letter-spacing:normal;text-transform:none;color:var(--ink);margin:0 0 14px}
+.sit-checkout{scroll-margin-top:12px;padding:0 20px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sit-checkout .sit-close{display:block;margin-inline-start:auto;min-height:44px;font-size:14px}
+.sit-checkout:has(.xcodelink[hidden]) .sit-close{display:none}
+.sit-checkout .edition-name{font:600 17px/1.35 var(--font-body);letter-spacing:normal;text-transform:none;color:var(--ink);margin:0 0 14px}
 @media(max-width:820px){
 .dr .sheets{display:none}
 .dr .heading,.dr .count{padding-inline-end:0}
@@ -1609,7 +1609,7 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 .dr .rates b{font-size:clamp(17px,5.25vw,21px)}
 .dr .footnote{font-size:12px}
 .dr .sit-buy .primary{font-size:15px}
-#sitCheckout{padding-inline:12px}
+.sit-checkout{padding-inline:12px}
 }
 @media(max-width:355px){
 .dr .heading{font-size:12px}
@@ -1642,17 +1642,21 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 .home-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px}
 .home-profile .badge{justify-content:center;min-width:45px;padding:9px 10px;font-size:34px;background:var(--paper);border-radius:11px}
 .home-profile .badge .s{font-size:21px}
+.home-profile .bf-bars{align-items:flex-end;gap:.07em;height:calc(1em + 20px)}
+.home-profile .bf-bars i{width:.13em;min-height:3px;border-radius:3px}
 .home-date{font-size:13px;color:var(--muted);line-height:1.35}
+#bfLastProfile{hyphens:none;text-wrap:balance}
+.home-offer .under a.compare{display:inline-flex;align-items:center;text-align:end}
 .home-profile h2{margin:3px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.036em}
-.home-profile #showLast{display:flex;align-items:center;gap:7px;min-height:42px;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid var(--line-strong);padding:9px 13px;border-radius:9px;text-decoration:none}
-.home-profile #showLast:hover{background:var(--soft)}
+.home-profile .home-open{display:flex;align-items:center;gap:7px;min-height:42px;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid var(--line-strong);padding:9px 13px;border-radius:9px;text-decoration:none}
+.home-profile .home-open:hover{background:var(--soft)}
 .home-profile .icon{width:17px;height:17px;flex:none}
 [dir=rtl] .home-profile .icon{transform:scaleX(-1)}
 .home-offer .home-pitch{font-size:15px;line-height:1.48;margin:15px 0 25px;color:color-mix(in srgb,var(--ink) 75%,var(--muted));text-wrap:pretty}
 .home-offer .plan{background:color-mix(in srgb,var(--surface) 44%,var(--paper))}
 .home-offer .under{margin-top:4px}
-.home-offer #sitCheckout{padding-inline:0;border:0;border-top:1px solid var(--line);border-radius:0}
-.home-offer #sitCheckout .xmore{margin-bottom:0}
+.home-offer .sit-checkout{padding-inline:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.home-offer .sit-checkout .xmore{margin-bottom:0}
 @media(min-width:701px){
   .home-offer .offers{column-gap:14px}
   .home-offer .select{padding-inline:16px}
@@ -1672,9 +1676,10 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
   .home-profile{gap:9px}
   .home-profile .badge{min-width:39px;font-size:29px;padding:8px 7px;border-radius:9px}
   .home-profile .badge .s{font-size:18px}
+  .home-profile .bf-bars{height:calc(1em + 18px)}
   .home-date{font-size:12px}
   .home-profile h2{font-size:18px}
-  .home-profile #showLast{font-size:12.5px;padding:0;gap:3px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .home-profile .home-open{font-size:12.5px;padding:0;gap:3px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .home-profile .icon{width:14px;height:14px}
   .home-offer .home-pitch{margin:13px 0 22px;font-size:14px;line-height:1.42}
   .home-offer .features{line-height:1.31}
@@ -1690,7 +1695,8 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
   .home-identity{display:contents}
   .home-date{grid-column:2/4}
   .home-profile h2{margin:0;font-size:clamp(15px,4.35vw,18px)}
-  .home-profile #showLast{min-height:36px;margin-block:-5px;font-size:12px}
+  #bfLastProfile:lang(ru){font-size:clamp(14px,3.8vw,18px)}
+  .home-profile .home-open{min-height:36px;margin-block:-5px;font-size:12px}
   .home-profile .icon{display:none}
   .home-offer .dr:lang(ru) .count{margin-inline-start:0}
   .home-offer .heading{font-size:clamp(12.5px,3.55vw,16px)}
@@ -1708,7 +1714,7 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
   .home-offer{margin-inline:-8px}
   .home-profile .badge{min-width:33px;font-size:25px;padding-inline:5px}
   .home-profile h2{font-size:14px}
-  .home-profile #showLast{font-size:11.5px}
+  .home-profile .home-open{font-size:11.5px}
   .home-offer .select{padding-inline:6px}
   .home-offer .heading{gap:4px}
   .home-offer .count,.home-offer .detail,.home-offer .samples .look{font-size:11px}
@@ -1723,7 +1729,7 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
   .home-offer .rates{gap:4px}
   .home-offer .rates s{font-size:12px}
   .home-profile{column-gap:5px}
-  .home-profile #showLast{font-size:11px}
+  .home-profile .home-open{font-size:11px}
 }
 
 /* На телефоне у обоих русских отчётов достаточно места для полных описаний. */
@@ -2654,16 +2660,21 @@ function editionVolume(e,key){
 }
 
 // The same two editions and checkout serve the saved result and the result screen.
-function homeEditionHTML(card,cls,T,PB){
-  return '<section id="lastOffer" class="home-offer" aria-labelledby="lastProfile">'+
-    '<div class="home-profile">'+badgeHTML(cls)+
-    '<div class="home-identity"><div class="home-date">'+esc(card.label)+'</div><h2 id="lastProfile">'+esc(card.name)+'</h2></div>'+
-    '<button id="showLast" type="button" class="link">'+esc(card.open)+situationIcon('upRight')+'</button></div>'+
-    '<p class="home-pitch">'+esc(T.homePitch[cls.flat?'flat':cls.p])+'</p>'+
-    editionOffer(T,PB,true)+'</section>';
+function homeEditionHTML(card,T,pay){
+  var bf=!!card.resultHref, profile=bf?'bfLastProfile':'lastProfile';
+  var open=esc(card.open)+situationIcon('upRight');
+  return '<section id="'+(bf?'bfLastOffer':'lastOffer')+'" class="home-offer" aria-labelledby="'+profile+'">'+
+    '<div class="home-profile">'+card.badge+
+    '<div class="home-identity"><div class="home-date">'+esc(card.label)+'</div><h2 id="'+profile+'">'+esc(card.name)+'</h2></div>'+
+    (bf?'<a id="bfShowLast" class="link home-open" href="'+esc(card.resultHref)+'">'+open+'</a>':
+        '<button id="showLast" type="button" class="link home-open">'+open+'</button>')+'</div>'+
+    '<p class="home-pitch">'+esc(card.pitch)+'</p>'+
+    editionOffer(T,{pay:pay},true,bf?'bf-':'')+'</section>';
 }
 
-function editionOffer(T,PB,home){
+function editionOffer(T,PB,home,prefix){
+  // Both saved results can be on the same page. Keep radio groups and ARIA references independent.
+  prefix=prefix || '';
   var e=T.editions, D=T.display;
   function text(long,short){
     if(long===short) return esc(long);
@@ -2674,11 +2685,11 @@ function editionOffer(T,PB,home){
     var sheets=[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
-    return '<article class="plan '+key+'">'+(basic?'<span class="best" id="best">'+esc(e.recommended)+'</span>':'')+
+    return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
       '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
-      '<input type="radio" name="discEdition" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?'best ':'')+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
+      '<input type="radio" name="'+(prefix?'bfEdition':'discEdition')+'" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?prefix+'best ':'')+prefix+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
       '<svg class="radio" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><circle class="dot" cx="10" cy="10" r="5" fill="currentColor"/></svg>'+
-      '<strong>'+esc(e[key])+'</strong></span><span class="count" id="'+key+'-count">'+editionVolume(e,key)+'</span>'+
+      '<strong>'+esc(e[key])+'</strong></span><span class="count" id="'+prefix+key+'-count">'+editionVolume(e,key)+'</span>'+
       '<span class="rates"><b><bdi>'+(basic?'':esc(e.priceText))+'</bdi></b>'+(basic?'<s class="report-regular" hidden></s>':'')+'</span>'+
       '<span class="detail">'+(basic?'<span class="overview">'+esc(D.overview)+'</span><span class="report-discount" hidden></span>':text(e.includes,D.includes))+'</span>'+
       '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
@@ -2687,8 +2698,8 @@ function editionOffer(T,PB,home){
       '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
       '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
   }
-  return '<div class="sit-offer dr" id="choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
-    '<div class="sit-buy"><button type="button" class="primary get" aria-controls="sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
+  return '<div class="sit-offer dr" id="'+prefix+'choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
+    '<div class="sit-buy"><button type="button" class="primary get" aria-controls="'+prefix+'sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
     '<div class="footnote"><span>'+(home?esc(D.delivery):text(T.delivery,D.delivery))+'</span><i>·</i><span>'+esc(T.payment)+'</span></div>'+
     '<div class="under"><button type="button" class="compare seeAll" aria-haspopup="dialog">'+esc(e.compare)+'</button>'+
     (PB.pay.code?'<button type="button" class="compare sit-code">'+esc(PB.pay.code.link)+'</button>':'')+'</div></div>';
@@ -2843,14 +2854,15 @@ function bindHomeEditions(box,T,pf,form){
       }});
       window.discXbar.text(barText);
     });
-    observer.observe(box);
+    observer.observe(document.getElementById('bfLastOffer') || box);
   }
 }
 
 function bindEditionCheckout(box,T,pf,form,onBuy,onPrice){
   var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), code=offer.querySelector('.sit-code');
   bindEditions(offer,T,pf,onPrice);
-  form.id = 'sitCheckout';
+  form.id = buy.getAttribute('aria-controls');
+  form.classList.add('sit-checkout');
   form.hidden = true;
   var close = document.createElement('button');
   close.className = 'link sit-close';
@@ -3022,6 +3034,7 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  open.onclick=()=>toggle(true,true);
  $('#bpClose').onclick=()=>toggle(false,true);
  if(location.hash==='#code')toggle(true,false);
+ else if(location.hash==='#last' && new URLSearchParams(location.search).get('redeem')==='1')toggle(true,true);
  form.onsubmit=async ev=>{
   ev.preventDefault();if(send.disabled)return;
   const token=$('#bpToken').value.trim().toUpperCase().replace(/[\s-]/g,''),name=$('#bpName').value.trim(),email=$('#bpEmail').value.trim();
@@ -3057,15 +3070,8 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
    те же цены, специальная цена и распродажа, что у отчёта DISC). На сервер оплаты уходят только при нажатии «Купить»: код BF1.<суммы десяти аспектов>.<дата и
    время прохождения по Москве>, имя для отчёта и e-mail. После оплаты банк возвращает на эту страницу с ?order=…&pay=ok|fail — карточка с состоянием заказа.
    Цели: bf-ext-buy, bf-ext-start, bf-ext-error (форма), bf-ext-done, bf-ext-fail (возврат с оплаты). Заказ в браузере — disc.bfpay. */
-function initBigFive(o){
-  // rtl (арабский): полоса заполняется справа, маркер ставится от правого края, стрелки — влево
-  var RTL = document.documentElement.dir === 'rtl', ARR = RTL ? '←' : '→';
-  var T = o.T, esc = o.esc, lsGet = o.lsGet, lsSet = o.lsSet, $ = function(id){ return document.getElementById(id); };
-  var track = function(g){
-    if(typeof bfInvite !== "undefined" && bfInvite && (g==='bf-start' || g==='bf-finish')) bfInvite.signal(g.slice(3));
-    if(window.discTrack) window.discTrack(g);
-  };
-  var fmt = function(s, v){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return v && k in v ? v[k] : m; }); };
+// Один расчёт для самого теста и старых результатов без готового кода на главной.
+function bfScoring(){
   // аспекты по чертам; POS — сколько первых утверждений аспекта прямые (остальные — обратные), как на странице BFAS
   var TRAITS = [['O', ['IT','OP']], ['C', ['IN','OR']], ['E', ['EN','AS']], ['A', ['CO','PO']], ['N', ['VO','WI']]];   // порядок OCEAN
   var POS = {VO:6, WI:6, CO:5, PO:4, IN:4, OR:6, EN:5, AS:6, IT:6, OP:6};
@@ -3083,14 +3089,6 @@ function initBigFive(o){
     "IT10","OP7","PO2","OP9","PO10","VO3","CO9","VO6","WI7","IT6","CO1","WI1","OP2","VO10","EN7","AS2","WI6","CO7","OR5","PO3",
     "IT3","AS6","CO3","IN8","PO6","EN6","VO1","IT4","PO5","OR3","AS7","IN2","EN2","IT2","OR6","WI2","VO4","OR8","OP1","IN9"];
   var PER = 10, PAGES = ORDER.length / PER, N = ORDER.length;
-  var app = $('bfApp'), about = $('bfAbout');
-  if(!app) return;
-
-  function blank(){ return {v: 1, a: new Array(N + 1).join('0'), p: 0}; }
-  function load(){ var s = lsGet('disc.bf'); return s && s.v === 1 && typeof s.a === 'string' && s.a.length === N && /^[0-5]+$/.test(s.a) ? s : null; }
-  function answered(s){ return s.a.replace(/0/g, '').length; }
-  function setAns(s, i, v){ s.a = s.a.slice(0, i) + v + s.a.slice(i + 1); }
-
   // норм. распределение: доля людей ниже z (Абрамовиц — Стиган, 7.1.26)
   function cdf(z){ var t = 1 / (1 + .3275911 * Math.abs(z) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-z * z / 2);
     return z < 0 ? (1 - y) / 2 : (1 + y) / 2; }
@@ -3113,6 +3111,29 @@ function initBigFive(o){
     TRAITS.forEach(function(t){ tr[t[0]] = pctl(t[0], (raw[t[1][0]] + raw[t[1][1]]) / 2); });
     return {tr: tr, asp: asp};
   }
+  function validSums(s){ return !!s && Object.keys(POS).every(function(k){ var v = s[k]; return typeof v === 'number' && v >= 10 && v <= 50 && v === Math.round(v); }); }
+  return {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode};
+}
+if(typeof module !== 'undefined') module.exports = bfScoring;
+
+function initBigFive(o){
+  // rtl (арабский): полоса заполняется справа, маркер ставится от правого края, стрелки — влево
+  var RTL = document.documentElement.dir === 'rtl', ARR = RTL ? '←' : '→';
+  var T = o.T, esc = o.esc, lsGet = o.lsGet, lsSet = o.lsSet, $ = function(id){ return document.getElementById(id); };
+  var track = function(g){
+    if(typeof bfInvite !== "undefined" && bfInvite && (g==='bf-start' || g==='bf-finish')) bfInvite.signal(g.slice(3));
+    if(window.discTrack) window.discTrack(g);
+  };
+  var fmt = function(s, v){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return v && k in v ? v[k] : m; }); };
+  var {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode} = bfScoring();
+  var app = $('bfApp'), about = $('bfAbout');
+  if(!app) return;
+
+  function blank(){ return {v: 1, a: new Array(N + 1).join('0'), p: 0}; }
+  function load(){ var s = lsGet('disc.bf'); return s && s.v === 1 && typeof s.a === 'string' && s.a.length === N && /^[0-5]+$/.test(s.a) ? s : null; }
+  function answered(s){ return s.a.replace(/0/g, '').length; }
+  function setAns(s, i, v){ s.a = s.a.slice(0, i) + v + s.a.slice(i + 1); }
+
   function level(p){ return p <= 15 ? 0 : p <= 35 ? 1 : p <= 64 ? 2 : p <= 84 ? 3 : 4; }
   function tier(p){ return p <= 35 ? 'low' : p >= 65 ? 'high' : 'mid'; }
   function top(offset){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - (offset || 70))); }catch(e){} }
@@ -3153,7 +3174,6 @@ function initBigFive(o){
   /* ---- ввод результата с бумажного бланка (#paper, с 2026-11-16; тексты T.paper = content.bigfive.paper.entry — пока русская версия) ----
      QR-код у таблицы подсчёта в PDF ведёт сюда (?ref=pdf#paper). Человек вводит суммы десяти аспектов (10–50), сайт открывает обычный экран результата;
      ничего не отправляется, результат сохраняется в браузере, как после онлайн-теста. */
-  function validSums(s){ return !!s && Object.keys(POS).every(function(k){ var v = s[k]; return typeof v === 'number' && v >= 10 && v <= 50 && v === Math.round(v); }); }
   function paper(){
     var P = T.paper; if(!P) return intro();
     showAbout(false);

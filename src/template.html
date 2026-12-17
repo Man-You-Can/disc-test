@@ -814,9 +814,6 @@ body.has-consent{padding-bottom:160px}
 <style>
 __REPORT_EXCERPT_CSS__
 __SITUATIONS_CSS__
-#bfLastOffer .xgrid{grid-template-columns:minmax(0,1fr);gap:14px}
-#bfLastOffer .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}
-#bfLastOffer .xside{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -1023,7 +1020,9 @@ function renderIntro(){
       lastCard = {k:la.cls.p, name:la.profile.name, label:PM.homeLabel.replace('{date}', fmtDate(last.t)),
         open:PM.homeOpen, retake:PM.homeRetake, href:ROOT_REL+LANG_PATH[L.lang]+'extended-report/'};
       if(PB.pay && PAY_ENDPOINT && L.content.situations && typeof payForms === 'function'){
-        lastCard.offer = homeEditionHTML(lastCard, la.cls, L.content.situations, PB);
+        lastCard.badge = badgeHTML(la.cls);
+        lastCard.pitch = L.content.situations.homePitch[la.cls.flat?'flat':la.cls.p];
+        lastCard.offer = homeEditionHTML(lastCard, L.content.situations, PB.pay);
       }else{
         var lowK = KEYS.slice().sort(function(x,y){ return la.sc.net[y]-la.sc.net[x]; })[3];
         lastCard.badge = badgeHTML(la.cls,'pill');
@@ -1047,6 +1046,7 @@ function renderIntro(){
   $('#start2').addEventListener('click', start);
   if($('#resume')) $('#resume').addEventListener('click', function(){ S = prog; var first = S.m.findIndex(function(x,i){ return x<0 || S.l[i]<0; }); S.i = first<0 ? 23 : first; renderTest(); window.scrollTo(0,0); });
   if($('#showLast')) $('#showLast').addEventListener('click', function(){ renderReport(last, {own:true}); window.scrollTo(0,0); });
+  bfHomeCard();
   // Источник заказа и цель отправки формы на главной остаются прежними.
   if(lastCard && lastCard.offer){
     var PP = PB.pay, base = ROOT_REL+LANG_PATH[L.lang], who = lsGet('disc.who')||{};
@@ -1062,42 +1062,72 @@ function renderIntro(){
   }else if(lastCard){
     xbar({show:true});
   }
-  bfHomeCard();
   if(nlOn) initHomeSub();
   showPasses();
   ['#lastExt', '#lastSample', '#lastMore'].forEach(function(id){ if($(id)) $(id).addEventListener('click', function(){ try{ sessionStorage.setItem('disc.src', 'home'); }catch(e){} if(id==='#lastExt' && window.discTrack) window.discTrack('ext-home'); }); });
 }
 
-/* Карточка «Большой пятёрки» вернувшемуся посетителю (с 2026-11-16, по просьбе заказчика; L.content.bfHome — build.js, где отчёт продаётся):
-   прошёл тест «Большая пятёрка» в этом браузере (disc.bfLast) и не купил отчёт (disc.bfpay.done) — под карточкой результата DISC (без неё — сразу под
-   заголовком) такая же карточка: дата результата и «Открыть результат» (/big-five/#last), самая заметная черта, тезисы и листы отчёта, форма покупки
-   (payForms: те же цены и скидки, что у отчёта DISC; заказ — /bigfive/order, источник home). Числа черт и код результата для заказа (tr, code) кладёт
-   в disc.bfLast страница теста при показе результата: без них — кнопка на страницу результата вместо формы. */
-var BF_COLORS = {O:'#7A4FC4', C:'#1D7E8F', E:'#E07A1F', A:'#3A9A5B', N:'#D0456A'};   // цвета черт — как в отчёте (private/extended-report/bigfive/report.css)
+__BF_SCORING_JS__
+/* Под сохранённым DISC (или сразу под заголовком) предлагаем отчёты по своему результату
+   Big Five. Старые записи содержат только ответы или суммы с бумажного бланка. */
+var BF_COLORS = {O:'#7A4FC4', C:'#1D7E8F', E:'#E07A1F', A:'#3A9A5B', N:'#D0456A'};
 function bfHomeCard(){
-  var X = L.content && L.content.bfHome; if(!X || !$('h1')) return;
-  var r = lsGet('disc.bfLast'), rec = lsGet('disc.bfpay'); if(!r || !r.d || (rec && rec.done)) return;
-  var H = X.home, base = ROOT_REL+LANG_PATH[L.lang], href = base+'big-five/#last', tr = r.tr && typeof r.tr === 'object' ? r.tr : null, top = null;
-  if(tr) Object.keys(BF_COLORS).forEach(function(k){ if(typeof tr[k] === 'number' && (!top || Math.abs(tr[k]-50) > Math.abs(tr[top]-50))) top = k; });
-  var hook = top ? H.hook.replace('{trait}', (L.lang==='de'?X.traits[top]:String(X.traits[top]||top).toLocaleLowerCase(L.dateLocale))).replace('{pos}', (tr[top] <= 35 ? H.below : H.above).replace('{n}', tr[top] <= 35 ? 100-tr[top] : tr[top])) : H.hookNone;
-  var pay = !!(r.code && /^BF1\.\d{20}\.\d{12}$/.test(r.code) && PAY_ENDPOINT && typeof payForms === 'function');
-  var html = '<section class="share xoffer lastcard bflast" id="bfLastOffer" style="--k:'+(top ? BF_COLORS[top] : 'var(--ink)')+'"><div class="lchead">'+esc(H.label.replace('{date}', fmtDate(new Date(r.d).toISOString())))+
-      '<span class="lastname"><b>'+esc(H.name)+'</b><a class="link" href="'+esc(href)+'" id="bfShowLast">'+esc(H.open)+'</a></span></div>'+
-    '<h2>'+esc(H.title)+'</h2><p class="xhook">'+esc(hook)+'</p>'+
-    '<div class="xgrid"><div><p class="xonly">'+esc(X.listTitle)+'</p><ul class="xonlyl">'+X.list.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>'+
-      (X.thumbs.length ? '<div class="xside"><a class="xthumbs" href="'+esc(href)+'">'+X.thumbs.map(function(u){ return '<img src="'+esc(ROOT_REL+u)+'" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a><p>'+esc(X.sampleNote)+'</p></div>' : '')+'</div>'+
-    (pay ? '' : '<a class="btn big" href="'+esc(href)+'">'+esc(H.button)+'</a>')+'</section>';
-  var after = $('#lastOffer');
-  if(after) after.insertAdjacentHTML('afterend', html); else $('h1').insertAdjacentHTML('afterend', html);
-  if(!pay) return;
-  var who = lsGet('disc.who')||{};
+  var X = L.content && L.content.bfHome, r = lsGet('disc.bfLast'), rec = lsGet('disc.bfpay');
+  if(!X || !$('h1') || !r || !r.d || (rec && rec.done)) return;
+  var date = new Date(r.d);
+  if(!isFinite(date.getTime())) return;
+  var H = X.home, base = ROOT_REL+LANG_PATH[L.lang], href = base+'big-five/';
+  var code = /^BF1\.\d{20}\.\d{12}$/.test(r.code) ? r.code : null, tr = r.tr;
+  if(!code || !tr){
+    var calc = bfScoring();
+    if(r.s ? calc.validSums(r.s) : typeof r.a === 'string' && /^[1-5]{100}$/.test(r.a)){
+      var saved = {d:date.getTime(), a:r.a, s:r.s};
+      if(!code) code = calc.bfCode(saved);
+      if(!tr) tr = calc.score(saved).tr;
+    }
+  }
+  var keys = Object.keys(BF_COLORS), top = null, pitch = H.hookNone;
+  if(tr) keys.forEach(function(k){
+    if(Number.isFinite(tr[k]) && (!top || Math.abs(tr[k]-50) > Math.abs(tr[top]-50))) top = k;
+  });
+  if(top){
+    var trait = L.lang==='de' ? X.traits[top] : X.traits[top].toLocaleLowerCase(L.dateLocale);
+    var pos = tr[top] <= 35 ? H.below.replace('{n}',100-tr[top]) : H.above.replace('{n}',tr[top]);
+    pitch = H.hook.replace('{trait}',trait).replace('{pos}',pos);
+  }
+  var bars = keys.map(function(k){
+    var value = tr && Number.isFinite(tr[k]) ? Math.min(100,Math.max(0,tr[k])) : 50;
+    return '<i style="height:'+value+'%;background:'+BF_COLORS[k]+'"></i>';
+  }).join('');
+  var card = {label:H.label.replace('{date}',fmtDate(date.toISOString())), name:H.name, open:H.open,
+    resultHref:href+'#last', pitch:pitch, badge:'<span class="badge bf-bars" aria-hidden="true">'+bars+'</span>'};
+  var html = homeEditionHTML(card,X.choice,X.T);
+  ($('#lastOffer') || $('h1')).insertAdjacentHTML('afterend',html);
+  var box = $('#bfLastOffer'), who = lsGet('disc.who')||{};
   var g = payForms({T: Object.assign({}, X.T, {noteHtml: X.T.noteHtml.replace(/\{base\}/g, base), errorHtml: X.T.errorHtml.replace(/\{base\}/g, base)}), endpoint: PAY_ENDPOINT, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet,
     orderPath: '/bigfive/order', payKey: 'disc.bfpay', ownOffer: true, goals: {buy: 'bf-ext-buy', start: 'bf-ext-start', error: 'bf-ext-error'},
-    body: function(name, email, x){ return {lang: L.lang, code: r.code, name: name, email: email, from: x.source}; }});
-  var f = g.add({id: 'bfPayHome', code: r.code, t: new Date(Math.min(+r.d, Date.now())).toISOString(), source: 'home', email: who.email || '', price: X.price, withName: function(n){ return n; }});
+    body: function(name, email, x){ return {lang: L.lang, code: code, name: name, email: email, from: x.source}; }});
+  var f = g.add({id: 'bfPayHome', code: code, t: new Date(Math.min(date.getTime(), Date.now())).toISOString(), source: 'home', email: who.email || '', price: X.price, withName: function(n){ return n; }});
+  if(new URLSearchParams(location.search).get('edition')==='premium') box.querySelector('input[value=premium]').checked=true;
+  if(!code){
+    // Неполная запись: можно сравнить отчёты, но нельзя отправить заказ без результата.
+    var buy = box.querySelector('.get');
+    bindEditions(box.querySelector('.sit-offer'),Object.assign({},X.choice,{buy:H.button}),g);
+    buy.removeAttribute('aria-controls');
+    buy.removeAttribute('aria-expanded');
+    buy.onclick = function(){ location.href = href+'?edition='+f.edition+'#last'; };
+    return;
+  }
+  if(X.redeem && (r.a || r.s)){
+    var redeem = document.createElement('a');
+    redeem.className = 'compare';
+    redeem.href = href+'?redeem=1#last';
+    redeem.textContent = X.redeem;
+    box.querySelector('.under').appendChild(redeem);
+  }
   if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
-  editionForms(g,X.editions,esc);
-  var w = document.createElement('div'); w.className = 'xinline'; w.appendChild(f.form); $('#bfLastOffer').appendChild(w);
+  var w = document.createElement('div'); w.className = 'xinline'; w.appendChild(f.form); box.appendChild(w);
+  bindEditionCheckout(box,X.choice,g,w);
 }
 
 /* Подписка на рассылку со стартового экрана (с 2026-10-22): сервер записывает адрес в базу результатов строкой «подписка с главной»

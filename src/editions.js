@@ -6,16 +6,21 @@ function editionVolume(e,key){
 }
 
 // The same two editions and checkout serve the saved result and the result screen.
-function homeEditionHTML(card,cls,T,PB){
-  return '<section id="lastOffer" class="home-offer" aria-labelledby="lastProfile">'+
-    '<div class="home-profile">'+badgeHTML(cls)+
-    '<div class="home-identity"><div class="home-date">'+esc(card.label)+'</div><h2 id="lastProfile">'+esc(card.name)+'</h2></div>'+
-    '<button id="showLast" type="button" class="link">'+esc(card.open)+situationIcon('upRight')+'</button></div>'+
-    '<p class="home-pitch">'+esc(T.homePitch[cls.flat?'flat':cls.p])+'</p>'+
-    editionOffer(T,PB,true)+'</section>';
+function homeEditionHTML(card,T,pay){
+  var bf=!!card.resultHref, profile=bf?'bfLastProfile':'lastProfile';
+  var open=esc(card.open)+situationIcon('upRight');
+  return '<section id="'+(bf?'bfLastOffer':'lastOffer')+'" class="home-offer" aria-labelledby="'+profile+'">'+
+    '<div class="home-profile">'+card.badge+
+    '<div class="home-identity"><div class="home-date">'+esc(card.label)+'</div><h2 id="'+profile+'">'+esc(card.name)+'</h2></div>'+
+    (bf?'<a id="bfShowLast" class="link home-open" href="'+esc(card.resultHref)+'">'+open+'</a>':
+        '<button id="showLast" type="button" class="link home-open">'+open+'</button>')+'</div>'+
+    '<p class="home-pitch">'+esc(card.pitch)+'</p>'+
+    editionOffer(T,{pay:pay},true,bf?'bf-':'')+'</section>';
 }
 
-function editionOffer(T,PB,home){
+function editionOffer(T,PB,home,prefix){
+  // Both saved results can be on the same page. Keep radio groups and ARIA references independent.
+  prefix=prefix || '';
   var e=T.editions, D=T.display;
   function text(long,short){
     if(long===short) return esc(long);
@@ -26,11 +31,11 @@ function editionOffer(T,PB,home){
     var sheets=[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
-    return '<article class="plan '+key+'">'+(basic?'<span class="best" id="best">'+esc(e.recommended)+'</span>':'')+
+    return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
       '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
-      '<input type="radio" name="discEdition" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?'best ':'')+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
+      '<input type="radio" name="'+(prefix?'bfEdition':'discEdition')+'" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?prefix+'best ':'')+prefix+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
       '<svg class="radio" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><circle class="dot" cx="10" cy="10" r="5" fill="currentColor"/></svg>'+
-      '<strong>'+esc(e[key])+'</strong></span><span class="count" id="'+key+'-count">'+editionVolume(e,key)+'</span>'+
+      '<strong>'+esc(e[key])+'</strong></span><span class="count" id="'+prefix+key+'-count">'+editionVolume(e,key)+'</span>'+
       '<span class="rates"><b><bdi>'+(basic?'':esc(e.priceText))+'</bdi></b>'+(basic?'<s class="report-regular" hidden></s>':'')+'</span>'+
       '<span class="detail">'+(basic?'<span class="overview">'+esc(D.overview)+'</span><span class="report-discount" hidden></span>':text(e.includes,D.includes))+'</span>'+
       '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
@@ -39,8 +44,8 @@ function editionOffer(T,PB,home){
       '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
       '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
   }
-  return '<div class="sit-offer dr" id="choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
-    '<div class="sit-buy"><button type="button" class="primary get" aria-controls="sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
+  return '<div class="sit-offer dr" id="'+prefix+'choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
+    '<div class="sit-buy"><button type="button" class="primary get" aria-controls="'+prefix+'sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
     '<div class="footnote"><span>'+(home?esc(D.delivery):text(T.delivery,D.delivery))+'</span><i>·</i><span>'+esc(T.payment)+'</span></div>'+
     '<div class="under"><button type="button" class="compare seeAll" aria-haspopup="dialog">'+esc(e.compare)+'</button>'+
     (PB.pay.code?'<button type="button" class="compare sit-code">'+esc(PB.pay.code.link)+'</button>':'')+'</div></div>';
@@ -195,14 +200,15 @@ function bindHomeEditions(box,T,pf,form){
       }});
       window.discXbar.text(barText);
     });
-    observer.observe(box);
+    observer.observe(document.getElementById('bfLastOffer') || box);
   }
 }
 
 function bindEditionCheckout(box,T,pf,form,onBuy,onPrice){
   var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), code=offer.querySelector('.sit-code');
   bindEditions(offer,T,pf,onPrice);
-  form.id = 'sitCheckout';
+  form.id = buy.getAttribute('aria-controls');
+  form.classList.add('sit-checkout');
   form.hidden = true;
   var close = document.createElement('button');
   close.className = 'link sit-close';

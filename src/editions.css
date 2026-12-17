@@ -250,10 +250,10 @@
 .dr .compare:hover,.dr .samples:hover,.dr .hint:hover{color:var(--ink)}
 .dr .sheets{direction:ltr}
 [dir=rtl] .dr .sheets{left:9px;right:auto;transform-origin:top left}
-#sitCheckout{scroll-margin-top:12px;padding:0 20px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-#sitCheckout .sit-close{display:block;margin-inline-start:auto;min-height:44px;font-size:14px}
-#sitCheckout:has(.xcodelink[hidden]) .sit-close{display:none}
-#sitCheckout .edition-name{font:600 17px/1.35 var(--font-body);letter-spacing:normal;text-transform:none;color:var(--ink);margin:0 0 14px}
+.sit-checkout{scroll-margin-top:12px;padding:0 20px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sit-checkout .sit-close{display:block;margin-inline-start:auto;min-height:44px;font-size:14px}
+.sit-checkout:has(.xcodelink[hidden]) .sit-close{display:none}
+.sit-checkout .edition-name{font:600 17px/1.35 var(--font-body);letter-spacing:normal;text-transform:none;color:var(--ink);margin:0 0 14px}
 @media(max-width:820px){
 .dr .sheets{display:none}
 .dr .heading,.dr .count{padding-inline-end:0}
@@ -269,7 +269,7 @@
 .dr .rates b{font-size:clamp(17px,5.25vw,21px)}
 .dr .footnote{font-size:12px}
 .dr .sit-buy .primary{font-size:15px}
-#sitCheckout{padding-inline:12px}
+.sit-checkout{padding-inline:12px}
 }
 @media(max-width:355px){
 .dr .heading{font-size:12px}
@@ -302,17 +302,21 @@
 .home-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px}
 .home-profile .badge{justify-content:center;min-width:45px;padding:9px 10px;font-size:34px;background:var(--paper);border-radius:11px}
 .home-profile .badge .s{font-size:21px}
+.home-profile .bf-bars{align-items:flex-end;gap:.07em;height:calc(1em + 20px)}
+.home-profile .bf-bars i{width:.13em;min-height:3px;border-radius:3px}
 .home-date{font-size:13px;color:var(--muted);line-height:1.35}
+#bfLastProfile{hyphens:none;text-wrap:balance}
+.home-offer .under a.compare{display:inline-flex;align-items:center;text-align:end}
 .home-profile h2{margin:3px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.036em}
-.home-profile #showLast{display:flex;align-items:center;gap:7px;min-height:42px;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid var(--line-strong);padding:9px 13px;border-radius:9px;text-decoration:none}
-.home-profile #showLast:hover{background:var(--soft)}
+.home-profile .home-open{display:flex;align-items:center;gap:7px;min-height:42px;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid var(--line-strong);padding:9px 13px;border-radius:9px;text-decoration:none}
+.home-profile .home-open:hover{background:var(--soft)}
 .home-profile .icon{width:17px;height:17px;flex:none}
 [dir=rtl] .home-profile .icon{transform:scaleX(-1)}
 .home-offer .home-pitch{font-size:15px;line-height:1.48;margin:15px 0 25px;color:color-mix(in srgb,var(--ink) 75%,var(--muted));text-wrap:pretty}
 .home-offer .plan{background:color-mix(in srgb,var(--surface) 44%,var(--paper))}
 .home-offer .under{margin-top:4px}
-.home-offer #sitCheckout{padding-inline:0;border:0;border-top:1px solid var(--line);border-radius:0}
-.home-offer #sitCheckout .xmore{margin-bottom:0}
+.home-offer .sit-checkout{padding-inline:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.home-offer .sit-checkout .xmore{margin-bottom:0}
 @media(min-width:701px){
   .home-offer .offers{column-gap:14px}
   .home-offer .select{padding-inline:16px}
@@ -332,9 +336,10 @@
   .home-profile{gap:9px}
   .home-profile .badge{min-width:39px;font-size:29px;padding:8px 7px;border-radius:9px}
   .home-profile .badge .s{font-size:18px}
+  .home-profile .bf-bars{height:calc(1em + 18px)}
   .home-date{font-size:12px}
   .home-profile h2{font-size:18px}
-  .home-profile #showLast{font-size:12.5px;padding:0;gap:3px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .home-profile .home-open{font-size:12.5px;padding:0;gap:3px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .home-profile .icon{width:14px;height:14px}
   .home-offer .home-pitch{margin:13px 0 22px;font-size:14px;line-height:1.42}
   .home-offer .features{line-height:1.31}
@@ -350,7 +355,8 @@
   .home-identity{display:contents}
   .home-date{grid-column:2/4}
   .home-profile h2{margin:0;font-size:clamp(15px,4.35vw,18px)}
-  .home-profile #showLast{min-height:36px;margin-block:-5px;font-size:12px}
+  #bfLastProfile:lang(ru){font-size:clamp(14px,3.8vw,18px)}
+  .home-profile .home-open{min-height:36px;margin-block:-5px;font-size:12px}
   .home-profile .icon{display:none}
   .home-offer .dr:lang(ru) .count{margin-inline-start:0}
   .home-offer .heading{font-size:clamp(12.5px,3.55vw,16px)}
@@ -368,7 +374,7 @@
   .home-offer{margin-inline:-8px}
   .home-profile .badge{min-width:33px;font-size:25px;padding-inline:5px}
   .home-profile h2{font-size:14px}
-  .home-profile #showLast{font-size:11.5px}
+  .home-profile .home-open{font-size:11.5px}
   .home-offer .select{padding-inline:6px}
   .home-offer .heading{gap:4px}
   .home-offer .count,.home-offer .detail,.home-offer .samples .look{font-size:11px}
@@ -383,7 +389,7 @@
   .home-offer .rates{gap:4px}
   .home-offer .rates s{font-size:12px}
   .home-profile{column-gap:5px}
-  .home-profile #showLast{font-size:11px}
+  .home-profile .home-open{font-size:11px}
 }
 
 /* На телефоне у обоих русских отчётов достаточно места для полных описаний. */

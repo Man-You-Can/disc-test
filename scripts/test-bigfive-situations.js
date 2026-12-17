@@ -244,16 +244,69 @@ async function check(browser,lang){
   assert.equal(orders.at(-1).price,require('../src/report-editions.json')[lang].price);
   assert.equal(orders.at(-1).code,code);
   const premiumPrice=orders.at(-1).price;
-  await page.goto(new URL('../',base).href);
-  await el('#bfLastOffer input[value=standard]').waitFor();
-  await el('#bfLastOffer input[value=premium]').check();
+  // Оба сохранённых результата могут присутствовать на одной главной.
+  const homeUrl=new URL('../',base).href, home=el('#bfLastOffer'), disc=el('#lastOffer');
+  await page.goto(homeUrl);
+  await home.locator('.report-discount').waitFor();
+  assert.equal(await home.locator('.plan').count(),2);
+  assert.equal(await home.locator('.edition-form,.xhook,.xthumbs').count(),0);
+  assert.equal(await home.locator('form').isVisible(),false);
+  assert.equal(await home.locator('#bfShowLast').evaluate(a=>a.href),base+'#last');
+  await home.locator('.under a').click();
+  await el('#bpToken').waitFor();
+  assert(await el('#bpToken').evaluate(input=>document.activeElement===input));
+  await page.evaluate(()=>localStorage.setItem('disc.last', JSON.stringify({
+    m:Array(24).fill(0),l:Array(24).fill(1),t:new Date().toISOString()
+  })));
+  await page.goto(homeUrl);
+  await disc.waitFor();
+  assert(await disc.locator('.standard input').isChecked());
+  assert(await home.locator('.standard input').isChecked());
+  assert(await home.evaluate(box=>[...box.querySelectorAll('[id]')].every(el=>document.getElementById(el.id)===el)));
+  for(const [key,n] of [['standard',3],['premium',4]]){
+    await home.locator('.'+key+' .samples').click();
+    assert.equal(await home.locator('dialog[open] .thumbnails button').count(),n);
+    const img=home.locator('.viewer img');
+    await img.evaluate(i=>i.decode());
+    assert.equal(await img.evaluate(i=>i.src),cfg.siteUrl+'/bigfive/'+lang+'-v2-'+key+'.webp');
+    await page.keyboard.press('Escape');
+  }
+  await home.locator('.seeAll').click();
+  assert.equal(await home.locator('dialog[open] li').count(),14);
+  await home.locator('[data-pick=premium]').click();
+  assert(await disc.locator('.standard input').isChecked());
+  assert(await home.locator('.premium input').isChecked());
+  await home.locator('.get').click();
+  assert.equal(await disc.locator('form').isVisible(),false);
+  await home.locator('.sit-close').click();
+  assert(await home.locator('.premium input').isChecked());
+  await home.locator('.get').click();
   await el('#bfPayHomen').fill('Test Example');
   await el('#bfPayHome').fill('preview@example.com');
-  await el('#bfLastOffer button[type=submit]').click();
+  await home.locator('button[type=submit]').click();
   await page.waitForURL('https://checkout.invalid/');
   assert.equal(orders.at(-1).from,'home');
   assert.equal(orders.at(-1).edition,'premium');
   assert.equal(orders.at(-1).price,premiumPrice);
+  assert.equal(orders.at(-1).code,code);
+  // В записях до появления отчётов нет готового кода. Срок скидки не начинается заново.
+  await page.goto(homeUrl);
+  await setLast({a:online.a,d:old});
+  await page.reload();
+  await home.locator('.get').click();
+  assert.equal(await home.locator('.xdeal').isVisible(),false);
+  await el('#bfPayHomen').fill('Test Example');
+  await el('#bfPayHome').fill('preview@example.com');
+  await home.locator('button[type=submit]').click();
+  await page.waitForURL('https://checkout.invalid/');
+  assert.equal(orders.at(-1).code,'BF1.'+'30'.repeat(10)+'.202611191320');
+  assert.equal(orders.at(-1).edition,'standard');
+  assert.equal(orders.at(-1).price,pair.regular);
+  await page.goto(homeUrl);
+  await page.evaluate(()=>localStorage.setItem('disc.bfpay',JSON.stringify({done:true})));
+  await page.reload();
+  assert.equal(await home.count(),0);
+  assert(await disc.isVisible());
   assert.deepEqual(errors,[]);
   console.log(lang,'OK',pair.offer,pair.regular);
   await page.close();

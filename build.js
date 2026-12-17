@@ -27,14 +27,24 @@ function reportChoices(L){
     sampleCaption: p.block.sample, sample: L.lang === 'ru' ? 'Посмотреть образец' : p.sampleTitle, close: L.ui['share.close'], prev: L.ui['test.prev'], next: L.ui['test.next'] });
 }
 const bfCatalog = require('./src/bf-editions.json');
-function bfChoices(L){
+function bfChoices(L, sub = 'big-five/'){
   const disc = reportChoices(L), e = bfCatalog[L.lang];
   if (!e || e.sections.length !== 13 || e.items.length !== 6) throw Error('Big Five editions: '+L.lang);
   const {standardName,premiumName,items,sections,sampleName,num} = e;
   const [small,large] = e.sectionCounts || [disc.small,disc.large];
   return {...disc, small,large,standardName,premiumName,items,compact:items,sections,sampleName,num,
     sampleLength:disc.sampleLength.map((x,i)=>x.replace(/\d+/,i?'27':'17')),
-    path:relRoot(L,'big-five/')+'bigfive/'+L.lang+'-v2-'};
+    path:relRoot(L,sub)+'bigfive/'+L.lang+'-v2-'};
+}
+// Одинаковые карточки и фрагменты на главной и под результатом Big Five.
+function bfReportChoice(L, sub){
+  const {buy, close, payment, delivery, priceNote, periodUnits, display} = L.content.situations;
+  const {preview, visible, zoom, fit, excerpt, excerptShort, overview, includes} = display;
+  const ed = bfChoices(L, sub);
+  return {buy, close, payment, delivery, priceNote, periodUnits,
+    captions:[ed.sampleName, ed.sections[1], ed.sections[2], ed.sections[11]], editions:ed,
+    display:{preview, visible, zoom, fit, excerpt, excerptShort, includes, delivery:display.delivery, compact:ed.items,
+      overview:L.lang==='es'?'Su perfil en detalle':overview}};
 }
 const situationsJs = fs.readFileSync(path.join(SRC,'editions.js'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
 const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC,'editions.css'),'utf8');
@@ -459,7 +469,8 @@ const allPay = fs.readFileSync(path.join(SRC, 'pay.js'), 'utf8');
 const payTemplate = allPay.replace(/^ *\/\*DISC_EDITION\*\/.*\n/gm, '').replace('g.busy = on;\n    g.forms', 'g.busy = on; g.forms');
 // Код дополнительного предложения нужен только на «Спасибо» с соответствующей локализацией.
 const editionFormsCss = fs.readFileSync(path.join(SRC,'edition-forms.css'),'utf8');
-const discPayJs = allPay.replace('/*__ON_PAY_STATUS__*/','') + '\n' + fs.readFileSync(path.join(SRC,'edition-forms.js'),'utf8');
+const editionPayJs = allPay.replace('/*__ON_PAY_STATUS__*/','');
+const discPayJs = editionPayJs + '\n' + fs.readFileSync(path.join(SRC,'edition-forms.js'),'utf8');
 const payJs = payTemplate.replace('/*__ON_PAY_STATUS__*/', '');
 // Результат из адреса страницы отчёта: ссылка из PDF краткого отчёта и из письма несёт код результата (…/extended-report/?src=pdf#r=DISC1.…).
 // Так страница знает результат и на устройстве, где тест не проходили (PDF открыт на телефоне, тест пройден на компьютере); без кода — результат,
@@ -690,12 +701,13 @@ const homeLocale = L => Object.assign({}, L, {
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
     L.content.bigfive && L.content.bigfive.home ? { bigfive: { home: L.content.bigfive.home } } : {},
-    // карточка «Большой пятёрки» вернувшемуся посетителю (с 2026-11-16, по просьбе заказчика; hasBfBuy): под карточкой результата DISC — прошлый результат теста,
-    // самая заметная черта, тезисы и листы отчёта, форма покупки (те же тексты, что у отчёта DISC; {base} подставляет страница)
-    hasBfBuy(L) ? { bfHome: (() => { const B = L.content.bigfive, R = B.report, HP = homePay(L);
-      return { editions:bfChoices(L), T: Object.assign({}, HP, { code: null, guarantee: '', payPage: '', nameHint: R.block.nameHint || HP.nameHint }), home: {...R.home,title:editions[L.lang].choose,hook:bfCatalog[L.lang].hook,hookNone:bfCatalog[L.lang].intro}, listTitle: bfCatalog[L.lang].standardName, list: bfCatalog[L.lang].items.slice(0,3),
-        sampleNote: R.block.sampleNote, price: withPrice(L, L.content.product.price), traits: Object.fromEntries(Object.keys(B.traits).map(k => [k, B.traits[k].name])),
-        thumbs: ["standard", 2, "premium"].map(i => `bigfive/${L.lang}-v2-${i}-s.webp`) }; })() } : {},
+    // Сохранённый результат Big Five на главной. Пути к образцам считаем от страницы языка.
+    hasBfBuy(L) ? { bfHome: (() => { const B = L.content.bigfive, R = B.report, HP = homePay(L), copy = bfCatalog[L.lang];
+      const {name, open, above, below, button} = R.home;
+      const label = L.content.product.promo?.homeLabel || R.home.label;
+      return { choice: bfReportChoice(L, ''), redeem: packCopy(L)?.redeem?.open, T: {...HP, code: null, guarantee: '', payPage: '', nameHint: R.block.nameHint || HP.nameHint},
+        home: {label, name, open, above, below, button, hook:copy.hook, hookNone:copy.intro},
+        price: withPrice(L, L.content.product.price), traits: Object.fromEntries(Object.keys(B.traits).map(k => [k, B.traits[k].name])) }; })() } : {},
     // подсказка пришедшему по QR-коду с бумажного бланка (?ref=pdf) и экран ввода чисел с бланка (#paper), с 2026-10-25: только они, без остального content.paper
     L.content.paper && L.content.paper.fromPdf ? { paper: { fromPdf: L.content.paper.fromPdf, score: L.content.paper.score } } : {},
     // строка на экране своего результата о странице «Провести тест в группе» (с 2026-10-26, content.group.resultLine)
@@ -775,10 +787,11 @@ for (const L of locales) {
     .replace(/__FOOTER__/g, esc(L.ui.footer)).replace(/__ADMIN_LINK__/g, esc(L.ui.adminLink)).replace(/__PRIVACY__/g, esc(L.ui.privacy)).replace('__LEGAL__', () => payMethodsHtml(L) + rightsHtml(L))
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
-    .replace('__PAY_JS__', () => homePay(L) ? discPayJs : '')
+    .replace('__BF_SCORING_JS__', () => hasBfBuy(L) ? require('./src/bigfive').toString() : '')
+    .replace('__PAY_JS__', () => homePay(L) ? editionPayJs : '')
     .replace('__DISC_RESULT_JS__', () => discResultFor(L))
     .replace('__REPORT_EXCERPT_CSS__', () => excerptCss)
-    .replace('__SITUATIONS_CSS__', () => homePay(L) ? editionFormsCss + '\n' + situationsCss + '\n' + resultPriceCss : '')
+    .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + resultPriceCss : '')
     .replace('__SITUATIONS_JS__', () => homePay(L) ? resultPriceJs + '\n' + situationsJs : '')
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
     .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, pdVersion)
@@ -1780,14 +1793,10 @@ for (const L of locales) {
       const BR = B.report, bfSheets = ['standard','premium',2,3,4];
       const buy = hasBfBuy(L) ? (() => { const HP = homePay(L), base = '../../' + pathOf(L.lang);
         const T = Object.assign({}, HP, { code: null, guarantee: '', payPage: '', noteHtml: HP.noteHtml.replace(/\{base\}/g, base), errorHtml: HP.errorHtml.replace(/\{base\}/g, base), nameHint: BR.block.nameHint || HP.nameHint });
-        const { buy, close, payment, delivery, priceNote, periodUnits, display } = L.content.situations;
-        const {preview,visible,zoom,fit,excerpt,excerptShort,overview,includes} = display, ed = bfChoices(L);
-        const captions = [ed.sampleName, ed.sections[1], ed.sections[2], ed.sections[11]];
-        return { T, choice:{buy,close,payment,delivery,priceNote,periodUnits,captions,editions:ed,
-            display:{preview,visible,zoom,fit,excerpt,excerptShort,includes,delivery:display.delivery,compact:ed.items,
-              overview:L.lang==='es'?'Su perfil en detalle':overview}},
+        const choice = bfReportChoice(L);
+        return { T, choice,
           thanks: BR.thanks, fail: BR.fail, endpoint: payEndpoint, L: { lang: L.lang, dateLocale: L.dateLocale },
-          price: withPrice(L, L.content.product.price), currency:ed.currency }; })() : null;
+          price: withPrice(L, L.content.product.price), currency:choice.editions.currency }; })() : null;
       writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
         privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss+'\n'+situationsCss, content, files: ['src/bigfive.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js','src/bf-editions.json','src/editions.js','src/editions.css'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-v2-${i}.webp`)) : []),
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: B.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }],
