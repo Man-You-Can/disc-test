@@ -887,7 +887,7 @@ body.has-consent{padding-bottom:160px}
 .sit-offer h2{margin:0 0 5px;font-size:17px}
 .sit-buy .btn{width:100%;line-height:1.35;min-height:46px;padding:12px;white-space:normal;text-wrap:balance}
 .sit-buy .btn span{min-width:0}
-.sit-buy p{font-size:12.5px;text-align:center;margin-top:7px}
+.sit-buy p{font-size:12.5px;text-align:center;text-wrap:balance;margin-top:7px}
 .sit-buy .sit-price{margin-top:2px}
 .sit-extras{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;padding:0 22px 7px}
 .sit-extras a,.sit-extras .link,.sit-panel .sit-close{color:var(--muted);display:flex;align-items:center;min-height:44px;line-height:1.35;font-size:13px;border:0;text-decoration:underline;text-underline-offset:3px}
@@ -2005,11 +2005,14 @@ function bindSituations(box, T, cls, PB, pf, form){
   // обновления цены из панели, в том числе если срок изменён без смены тарифа.
   var O = PB.pay.offer, offer = box.querySelector('.sit-offer'), buy = offer.querySelector('button');
   var note = offer.querySelector('.sit-price'), code = box.querySelector('.sit-code');
+  function withAmount(label, amount){
+    return discPriceStr(label.replace('{amount}', function(){ return amount.replace(/ /g, '\u00a0'); }));
+  }
   pf.onOffer(function(on){
     var normal = O ? O.regularText : PB.price.split(' · ')[0];
     var amount = O && on ? O.priceText : normal;
-    buy.querySelector('span').textContent = discPriceStr(T.buy.replace('{amount}', function(){ return amount; }));
-    note.textContent = discPriceStr(T.priceNote.replace('{amount}', function(){ return normal; }));
+    buy.querySelector('span').textContent = withAmount(T.buy, amount);
+    note.textContent = withAmount(T.priceNote, normal);
     note.hidden = !on;
   });
   if(window.IntersectionObserver){
