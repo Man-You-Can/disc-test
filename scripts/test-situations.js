@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const cfg = require('../site.config.json');
-const checkPrice = require('./check-result-price');
+const editions = require('../src/report-editions.json');
 const root = path.join(__dirname, '..', 'docs');
 const template = fs.readFileSync(path.join(__dirname, '../src/template.html'), 'utf8');
 const blocks = JSON.parse(template.match(/var BLOCK_KEYS = (\[.*?\]);/)[1].replace(/'/g, '"'));
@@ -48,6 +48,7 @@ async function check(browser,lang) {
     if(req.url()===cfg.payEndpoint+'/offer') return route.fulfill({json:offer});
     if(req.url()===cfg.payEndpoint+'/order') {
       orders.push(req.postDataJSON());
+      if(orders.at(-1).edition==='premium') return route.fulfill({json:{ok:false,error:'bank'}});
       if(rejectOffer) return route.fulfill({json:{ok:false,error:'offer expired'}});
       return route.fulfill({json:{ok:true,url:'https://checkout.invalid/',order:'TEST',key:'mock'}});
     }
@@ -88,6 +89,9 @@ async function check(browser,lang) {
   await checkExcerpt('S');
   await page.locator('#brand').click();
   await checkExcerpt('S','#lastOffer');
+  await page.locator('#lastOffer .edition-form input[value=premium]').check();
+  assert.equal(await page.locator('#lastOffer .xdeal').isVisible(),false);
+  assert.equal(await page.locator('#lastOffer .xbig').innerText(),await page.locator('#lastOffer .edition-form bdi').last().innerText());
   await page.locator('#showLast').click();
   await page.locator('#sitGraph').waitFor();
   await checkExcerpt('S');
@@ -95,9 +99,19 @@ async function check(browser,lang) {
   await checkExcerpt('S','body');
   assert.equal(await page.locator('.report-excerpt + #buy').count(),1);
   assert.equal(await page.locator('.xbuy form').count(),2);
+  await page.locator('.xbuy .edition-form input[value=premium]').first().check();
+  assert.equal(await page.locator('.xbuy .edition-form input[value=premium]:checked').count(),2);
+  assert.equal(await page.locator('.xbuy .xdeal:visible').count(),0);
+  assert.equal(await page.locator('.xbuy .price .xnew').last().innerText(),await page.locator('.xbuy .edition-form bdi').last().innerText());
+  if(await page.locator('#extBarGo').isVisible()) assert((await page.locator('#extBarGo').innerText()).includes(editions[lang].premiumName));
+  if(process.env.SHOTS) await page.locator('#buy').screenshot({path:path.join(process.env.SHOTS,lang+'-product.png')});
   // Ссылка из письма или PDF может вести на другой результат, чем последний в этом браузере.
   await page.goto(reportUrl+'?src=pdf#r='+code(result('CD',now)));
   await checkExcerpt('CD','body');
+  assert.equal(await page.locator('.edition-form').count(),0);
+  assert((await page.locator('.edition-facts').innerText()).includes(editions[lang].large));
+  await page.goto(reportUrl+'?src=pdf&v=2#r='+code(result('CD',now)));
+  assert.equal(await page.locator('.edition-form').count(),2);
   await page.goto(url+'#paper');
   await page.locator('#paperForm').evaluate(form=>{
     for (const input of form.querySelectorAll('input')){
@@ -126,6 +140,13 @@ async function check(browser,lang) {
   await load('S');
   await page.evaluate(()=>document.fonts.ready.then(()=>true));
   await shot('list');
+  if(process.env.SHOTS){
+    for (const width of [390,1250,320]){
+      await page.setViewportSize({width,height:940});
+      await page.locator('#choice').screenshot({path:path.join(process.env.SHOTS,lang+'-'+width+'.png')});
+    }
+    await page.setViewportSize({width:390,height:844});
+  }
   assert.equal(await page.locator('#sitDetails').isVisible(),false);
   await page.locator('#sitGraph').click();
   assert.equal(await page.locator('#graph svg').isVisible(),true);
@@ -165,7 +186,7 @@ async function check(browser,lang) {
       for (const b of document.querySelectorAll('.sit-topic')){
         b.click();
         const reply=q('#sitReply');
-        out.answers.push([reply.querySelector('p').textContent,reply.querySelector('blockquote').textContent,q('#sitBenefit').textContent]);
+        out.answers.push([reply.querySelector('p').textContent,reply.querySelector('blockquote').textContent]);
         out.raw ||= /\{\w+\}|undefined|__SITUATIONS/.test(q('#extOffer').innerText);
         const excerpt=q('.report-excerpt');
         out.ok &&= fits() && reply.offsetWidth>0 && excerpt.offsetWidth>0 && excerpt.querySelector('p').textContent===expected;
@@ -181,7 +202,7 @@ async function check(browser,lang) {
       console.error(lang,key,width,values.overflow);
       process.exitCode=1;
     }
-    assert.deepEqual(values.answers,topics.map(k=>[T[k].advice[key==='flat'?'flat':key[0]],T[k].example[key==='flat'?'S':key.at(-1)],T[k].offer]));
+    assert.deepEqual(values.answers,topics.map(k=>[T[k].advice[key==='flat'?'flat':key[0]],T[k].example[key==='flat'?'S':key.at(-1)]]));
     await page.locator('#brand').click();
     await checkExcerpt(key==='flat'?'D':key,'#lastOffer');
     await page.goto(reportUrl);
@@ -204,7 +225,37 @@ async function check(browser,lang) {
   await page.setViewportSize({width:390,height:844});
   await load('S');
   await page.locator('.report-discount').waitFor();
-  await checkPrice(page,L,pair,'#sitCheckout');
+  const e=editions[lang], choice=page.locator('#choice');
+  const get=choice.locator('.get'), clean=s=>s.replace(/[\s\u2061-\u2063]/g,'');
+  const formatted=n=>clean(new Intl.NumberFormat(L.dateLocale,n%1?{minimumFractionDigits:2}:{}).format(n));
+  assert(clean(await choice.locator('.report-discount').innerText()).includes(formatted((Math.round(pair.regular*100)-Math.round(pair.offer*100))/100)));
+  assert(clean(await choice.locator('.report-regular').innerText()).includes(formatted(pair.regular)));
+  assert(clean(await get.innerText()).includes(formatted(pair.offer)));
+  await choice.locator('.seeAll').click();
+  assert.equal(await page.locator('dialog[open] li').count(),13);
+  await page.keyboard.press('Escape');
+  for(const key of ['standard','premium']){
+    await choice.locator('.'+(key==='standard'?'basic':'more')).click();
+    await choice.locator('.samples').click();
+    await page.waitForFunction(()=>document.querySelector('dialog[open] img')?.naturalWidth>0);
+    assert((await page.locator('dialog[open] img').getAttribute('src')).endsWith(key+'.webp'));
+    await page.keyboard.press('Escape');
+  }
+  assert(clean(await get.innerText()).includes(formatted(e.price)));
+  await get.click();
+  const premium=page.locator('#sitCheckout');
+  assert.equal(await premium.locator('.xdeal').isVisible(),false);
+  assert(clean(await premium.locator('.xbig').innerText()).includes(formatted(e.price)));
+  await premium.locator('input[type=text]').first().fill('Test Example');
+  await premium.locator('input[type=email]').fill('preview@example.com');
+  await premium.locator('button[type=submit]').click();
+  await premium.locator('.sendstatus.err').first().waitFor();
+  assert.equal(orders[0].edition,'premium');
+  assert.equal(orders[0].price,e.price);
+  orders.length=0;
+  await page.locator('.sit-close').click();
+  await choice.locator('.basic').click();
+  assert(clean(await get.innerText()).includes(formatted(pair.offer)));
   await page.locator('.sit-buy button').click();
   const f=page.locator('#sitCheckout');
   await shot('checkout');
@@ -226,6 +277,7 @@ async function check(browser,lang) {
   await page.waitForURL('https://checkout.invalid/');
   assert.equal(orders.length,lang==='ru'?2:1);
   assert.equal(orders.at(-1).price,lang==='ru'?pair.regular:pair.offer);
+  assert.equal(orders[0].edition,'standard');
   assert.equal(orders[0].lang,lang);
   assert.equal(orders[0].source,'result-block');
   assert.deepEqual(errors,[]);

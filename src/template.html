@@ -1053,6 +1053,7 @@ function renderIntro(){
     var hw = document.createElement('div'); hw.className = 'xinline'; hw.appendChild(hf.form);
     var hm = document.createElement('p'); hm.className = 'xmore'; hm.innerHTML = '<a href="'+lastCard.href+'" id="lastMore">'+esc(PP.more)+' '+arrowR()+'</a>'; hw.appendChild(hm);
     $('#lastOffer').appendChild(hw);
+    editionForms(pf,L.content.situations.editions,esc);
   }
   bfHomeCard();
   if(nlOn) initHomeSub();
@@ -1511,7 +1512,7 @@ function renderReport(r, opts){
         w.appendChild(f.form);
         var more = document.createElement('p'); more.className = 'xmore'; more.innerHTML = '<a href="'+extHref+'">'+esc(PP.more)+' '+arrowR()+'</a>';
         more.querySelector('a').addEventListener('click', function(){ src(source); });
-        w.appendChild(more);
+        if(!topics) w.appendChild(more);
         after.parentNode.insertBefore(w, after.nextSibling);
       }
       // форма уже открыта, а человек нажал кнопку (закреплённую на телефоне): заказ записывается на эту кнопку

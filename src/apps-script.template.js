@@ -957,7 +957,7 @@ function mailAd(L, r, lang, code, sc) {
   var A = withExtPrice(L.reportAd, lang);
   if (!A) return { html: '', text: '' };
   var low = KEYS.slice().sort(function (x, y) { return sc.net[y] - sc.net[x]; })[3];
-  var page = langHome(lang) + 'extended-report/', href = page + '?src=mail#r=' + code, rtl = L.dir === 'rtl';
+  var page = langHome(lang) + 'extended-report/', href = page + '?src=mail&v=2#r=' + code, rtl = L.dir === 'rtl';
   var hook = fmt(A.hook, { k: low, name: L.keys[low], pct: pct(sc.net[low]) });
   var stripe = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' + KEYS.map(function (k) { return '<td width="25%" bgcolor="' + COLORS[k] + '" style="height:4px;font-size:1px;line-height:1px">&nbsp;</td>'; }).join('') + '</tr></table>';
   var facts = (A.facts || []).map(function (f, n) {
@@ -1056,7 +1056,7 @@ function reportAdHtml(L, r, lang, sc, start, end) {
   // В ссылке — код результата без адреса почты: PDF пересылают другим (в нём рамка «Узнайте свой профиль»), а в исходном коде зашит e-mail участника.
   // Имя и ответы в PDF и так видны. Страница отчёта по такому коду знает результат и на устройстве, где тест не проходили.
   var safe = VERSION + '.' + Utilities.base64EncodeWebSafe(JSON.stringify({ n: r.name, e: '', p: '', t: r.t, m: r.m.join(''), l: r.l.join('') })).replace(/=+$/, '');
-  var page = langHome(lang) + 'extended-report/', href = page + '?src=pdf#r=' + safe, dir = L.dir || 'ltr';
+  var page = langHome(lang) + 'extended-report/', href = page + '?src=pdf&v=2#r=' + safe, dir = L.dir || 'ltr';
   var stripe = '<table width="100%" cellpadding="0" cellspacing="0"><tr>' + KEYS.map(function (k) { return '<td width="25%" bgcolor="' + COLORS[k] + '" style="height:4px;font-size:1px;line-height:1px">&nbsp;</td>'; }).join('') + '</tr></table>';
   var items = A.list.map(function (t) {
     return '<tr><td valign="top" style="padding:' + (dir === 'rtl' ? '6px 0 6px 9px' : '6px 9px 6px 0') + ';font-size:12pt;font-weight:bold;color:#3A9A69">✓</td><td valign="top" style="padding:6px 0;font-size:12pt;line-height:1.35">' + esc(t) + '</td></tr>';

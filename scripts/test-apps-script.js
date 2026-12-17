@@ -426,7 +426,7 @@ delete ctx.DATA.ru.reportAd;
 const hNoAd = ctx.reportHtml(ctx.decodeResult(cM), 'ru');
 ctx.DATA.ru.reportAd = { eyebrow: 'Расширенный отчёт DISC', title: 'Заголовок блока', lead: 'Вопрос «какой у меня тип».', facts: [['28', 'листов A4'], ['13', 'разделов']], hook: 'Ваша самая низкая шкала — {k}, {name}: {pct} %.', list: ['один', 'два', 'три'], sample: 'Листы образца', captions: ['а', 'б'], price: '490 ₽ · PDF на e-mail', button: 'Получить', free: 'Бесплатно', where: 'Подробности:', images: ['data:image/jpeg;base64,AAAA', 'data:image/jpeg;base64,BBBB'] };
 const hAd = ctx.reportHtml(ctx.decodeResult(cM), 'ru'), scM = ctx.score(ctx.decodeResult(cM)), lowM = ['D', 'I', 'S', 'C'].slice().sort((x, y) => scM.net[y] - scM.net[x])[3];
-const linkM = (/href="https:\/\/disc-test\.org\/ru\/extended-report\/\?src=pdf#r=(DISC1\.[A-Za-z0-9_-]+)"/.exec(hAd) || [])[1], rM = ctx.decodeResult(linkM), r0 = ctx.decodeResult(cM);
+const linkM = (/href="https:\/\/disc-test\.org\/ru\/extended-report\/\?src=pdf&amp;v=2#r=(DISC1\.[A-Za-z0-9_-]+)"/.exec(hAd) || [])[1], rM = ctx.decodeResult(linkM), r0 = ctx.decodeResult(cM);
 // тот же блок в теле письма с результатом: с данными reportAd — после ссылки на краткий отчёт, перед подписью; без них письмо прежнее
 const mailAdOn = ctx.composeMail(r0, 'ru', cM, true, '');
 delete ctx.DATA.ru.reportAd;
@@ -439,7 +439,7 @@ check('short report with the block: link carries the result without the e-mail',
 check('result mail without the block data: no word about the extended report', !/extended-report/.test(mailAdOff.html + mailAdOff.text) && mailAdOff.subject === mailAdOn.subject);
 check('result mail with the block: lowest scale, volume, three points, price, button link with source mark and the result code; no images', [mailAdOn.html, mailAdOn.text].every(x => x.includes('Ваша самая низкая шкала — ' + lowM + ', ' + ctx.DATA.ru.keys[lowM] + ': ' + ctx.pct(scM.net[lowM]) + ' %.') &&
   x.includes('листов A4') && x.includes('один') && x.includes('три') && x.includes('490 ₽ · PDF на e-mail') && x.includes('Получить') && !/\{\w+\}|undefined/.test(x)) &&
-  mailAdOn.html.includes('href="https://disc-test.org/ru/extended-report/?src=mail#r=' + cM + '"') && mailAdOn.text.includes('https://disc-test.org/ru/extended-report/?src=mail#r=' + cM) && !/<img /.test(mailAdOn.html) &&
+  mailAdOn.html.includes('href="https://disc-test.org/ru/extended-report/?src=mail&amp;v=2#r=' + cM + '"') && mailAdOn.text.includes('https://disc-test.org/ru/extended-report/?src=mail&v=2#r=' + cM) && !/<img /.test(mailAdOn.html) &&
   mailAdOn.html.indexOf('extended-report') > mailAdOn.html.indexOf('/ru/#r=' + cM) && mailAdOn.html.indexOf('extended-report') < mailAdOn.html.indexOf(ctx.DATA.ru.email.footer.slice(0, 20)));
 // Блок по языкам. Листы образца, покупка и письмо покупателю — только там, где расширенный отчёт написан (сейчас русский). В языках, где есть
 // страница отчёта, но самого отчёта ещё нет, блок строится без листов: на их месте строка о заявке, цена в валюте языка, ссылка на страницу отчёта
@@ -456,16 +456,16 @@ if (realAd) {
     soonLangs.every(lg => { const A = ctx.DATA[lg].reportAd; return typeof A.soon === 'string' && A.soon.trim() && !A.sample && !A.captions && !ctx.DATA[lg].pay && !ctx.DATA[lg].extended; }) &&
     sheetLangs.every(lg => !ctx.DATA[lg].reportAd.soon));
   check('report block without sheets: PDF and mail carry the request line, the price of the language, no images, nothing unfilled; link to the report page of the language', soonLangs.every(lg => {
-    const A = ctx.withExtPrice(ctx.DATA[lg].reportAd), h = ctx.reportHtml(r0, lg), m = ctx.composeMail(r0, lg, cM, true, ''), link = (new RegExp('href="' + pageOf(lg).replace(/[.\/]/g, '\\$&') + '\\?src=pdf#r=(DISC1\\.[A-Za-z0-9_-]+)"').exec(h) || [])[1], rL = link && ctx.decodeResult(link);
+    const A = ctx.withExtPrice(ctx.DATA[lg].reportAd), h = ctx.reportHtml(r0, lg), m = ctx.composeMail(r0, lg, cM, true, ''), link = (new RegExp('href="' + pageOf(lg).replace(/[.\/]/g, '\\$&') + '\\?src=pdf&amp;v=2#r=(DISC1\\.[A-Za-z0-9_-]+)"').exec(h) || [])[1], rL = link && ctx.decodeResult(link);
     return !/<img /.test(h) && !/<img /.test(m.html) && [h, m.html].every(x => x.includes(ctx.esc(A.soon)) && x.includes(ctx.esc(A.price)) && x.includes(ctx.esc(A.button)) && !/\{\w+\}|undefined/.test(x)) && m.text.includes(A.soon) &&
       !!rL && rL.email === '' && rL.name === r0.name && !h.includes(cM) && !h.includes('maria@example.com') &&
-      m.html.includes('href="' + pageOf(lg) + '?src=mail#r=' + cM + '"') && m.text.includes(pageOf(lg) + '?src=mail#r=' + cM) && !/₽|[А-Яа-яЁё]/.test(JSON.stringify(A)) && !/\/en\/extended-report/.test(h + m.html + m.text);
+      m.html.includes('href="' + pageOf(lg) + '?src=mail&amp;v=2#r=' + cM + '"') && m.text.includes(pageOf(lg) + '?src=mail&v=2#r=' + cM) && !/₽|[А-Яа-яЁё]/.test(JSON.stringify(A)) && !/\/en\/extended-report/.test(h + m.html + m.text);
   }));
 }
 if (realAd) check('report block on sale without sheets: no request line, no empty column, price and button of the language, link to the report page', bareLangs.every(lg => {
   const A = ctx.withExtPrice(ctx.DATA[lg].reportAd), h = ctx.reportHtml(r0, lg), m = ctx.composeMail(r0, lg, cM, true, '');
   return !/<img /.test(h) && !/border:1px dashed/.test(h) && h.includes('<td width="100%" valign="middle"') && [h, m.html].every(x => x.includes(ctx.esc(A.price)) && x.includes(ctx.esc(A.button)) && !/\{\w+\}|undefined/.test(x)) &&
-    h.includes('href="' + pageOf(lg) + '?src=pdf#r=') && m.html.includes('href="' + pageOf(lg) + '?src=mail#r=' + cM + '"') && !/₽|[А-Яа-яЁё]/.test(JSON.stringify(A)) && !/\/en\/extended-report/.test(h + m.html + m.text);
+    h.includes('href="' + pageOf(lg) + '?src=pdf&amp;v=2#r=') && m.html.includes('href="' + pageOf(lg) + '?src=mail&amp;v=2#r=' + cM + '"') && !/₽|[А-Яа-яЁё]/.test(JSON.stringify(A)) && !/\/en\/extended-report/.test(h + m.html + m.text);
 }));
 check('result mail in a language without the report page: no block', Object.keys(ctx.DATA).filter(lg => !ctx.DATA[lg].reportAd).every(lg => !/extended-report/.test(ctx.composeMail(r0, lg, cM, true, '').html + ctx.reportHtml(r0, lg))));
 // заявка на расширенный отчёт с формы обратной связи: своя тема письма с языком страницы; обычное сообщение — с прежней темой

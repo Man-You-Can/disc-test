@@ -1,0 +1,12 @@
+.xpay .edition-form{display:grid;gap:8px;min-width:0;margin:0 0 16px;padding:0;border:0;text-align:start}
+.xpay .edition-form legend{padding:0 0 10px;font-size:17px;font-weight:600;color:var(--ink)}
+.xpay .edition-form label{cursor:pointer;display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:5px 10px;margin:0;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:15px;line-height:1.35;color:var(--ink);font-weight:400;align-items:baseline;overflow-wrap:anywhere}
+.xpay .edition-form label:has(:checked){background:color-mix(in srgb,#42bb79 8%,var(--surface));border-color:#2a9064}
+.xpay .edition-form input[type=radio]{appearance:auto;accent-color:#20744e;width:17px;height:17px;min-height:0;margin:0;padding:0;align-self:start;margin-top:2px}
+.xpay .edition-form small{grid-column:2/-1;color:var(--muted);font-size:13px;line-height:1.45}
+.xpay .edition-form bdi{font-weight:600;white-space:nowrap}
+@media(max-width:520px){
+ .xpay .edition-form label{grid-template-columns:17px minmax(0,1fr);padding:11px;gap:4px 8px}
+ .xpay .edition-form bdi{grid-column:2}
+ .xpay .edition-form small{grid-column:1/-1}
+}

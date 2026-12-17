@@ -107,6 +107,7 @@ function payForms(c){
         var occ = (T.sale.occasions || {})[S.occasion] || (T.sale.occasions || {}).sale || '';
         if(f.dealB){ f.dealB.textContent = T.sale.cta.replace('{salePrice}', num(+S.price)).replace('{occasion}', occ); f.dealS.textContent = pstr(T.sale.note).replace('{day}', saleDay(S)); f.saleMode = true; } }
       else if(f.saleMode){ f.saleMode = false; f.dealB.textContent = pstr(O.cta); f.dealS.textContent = pstr(O.note); }   // распродажа кончилась — плашка снова о специальной цене
+      /*DISC_EDITION*/ if(f.editionPrice){ html=f.editionPrice(html,on,N.regular,N.ms/60000); if(f.edition==='premium') on=false; }
       if(f.big && html !== null && f.big.innerHTML !== html){ f.big.innerHTML = html; f.big.classList.toggle('xdual', on && !(sOn && T.sale.plain)); }
       f.deal.hidden = !on; if(on){ f.clock.textContent = payClock(f.until - now); f.clock.classList.toggle('xlong', f.until - now >= 3600000); }
     });
@@ -115,7 +116,9 @@ function payForms(c){
     if(any && !g.tick) g.tick = setInterval(g.paint, 1000);
     if(!any && g.tick){ clearInterval(g.tick); g.tick = 0; }
   };
-  g.setBusy = function(on){ g.busy = on; g.forms.forEach(function(f){ f.btn.disabled = on; f.btn.textContent = on ? T.wait : T.button; }); };
+  g.setBusy = function(on){ g.busy = on;
+    /*DISC_EDITION*/ g.forms.forEach(function(f){ if(f.edition) { var box=f.form.querySelector('.edition-form'); if(box) box.disabled=on; } });
+    g.forms.forEach(function(f){ f.btn.disabled = on; f.btn.textContent = on ? T.wait : T.button; }); };
   function clearCheckout(){
     if(!g.checkout) return;
     g.checkout.remove(); g.checkout = null;
@@ -175,6 +178,7 @@ function payForms(c){
       g.paint(); var price = f.price;
       var body = c.body ? c.body(code, email, o, price) : {code:code, email:email, source:o.source, lang:c.L.lang}; if(price) body.price = price;
       try{ if(window.discOrderAttribution) window.discOrderAttribution(body); }catch(e){}
+      /*DISC_EDITION*/ if(f.edition) body.edition=f.edition;
       if(window.discReportProof) body.proof=window.discReportProof(true);
       payOrderResponse(c.endpoint, c.orderPath || '/order', body)
         .then(function(j){
@@ -304,6 +308,7 @@ function initPayBuy(c){
     if(guar) guar.parentNode.removeChild(guar);   // строка гарантии без формы (сборка) — в форме она своя
     box.appendChild(f.form);
   });
+  /*DISC_EDITION*/ if(c.editions) editionForms(g,c.editions,c.esc);
 }
 
 /* Заказ для страниц «Спасибо» и «Оплата не прошла»: номер из адреса; mine — заказ создан в этом браузере (тогда известны e-mail и ключ) */

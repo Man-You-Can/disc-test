@@ -30,11 +30,7 @@ function situationHTML(T, PB, href, excerpt){
     '<div class="sit-result" hidden><button type="button" class="link sit-all">'+situationIcon('back')+esc(T.back)+'</button>'+
     '<div id="sitReply" aria-live="polite" aria-atomic="true"><h2></h2><p></p><blockquote></blockquote></div></div></div></div>'+
     excerpt+
-    '<div class="sit-offer"><div><h2>'+esc(T.inside)+'</h2><p id="sitBenefit">'+esc(T.summary)+'</p></div>'+
-    '<div class="sit-buy report-price">'+reportPriceHTML(T,esc,
-      '<button type="button" class="btn" aria-controls="sitCheckout" aria-expanded="false"><span></span>'+situationIcon('forward')+'</button>')+'</div></div>'+
-    '<div class="sit-extras">'+(PB.sample ? '<a href="'+href+'#sample">'+esc(PB.sample)+'</a>' : '')+
-    (PB.pay.code ? '<button type="button" class="link sit-code">'+esc(PB.pay.code.link)+'</button>' : '')+'</div></section>';
+    editionOffer(T,PB)+'</section>';
 }
 
 function bindSituations(box, T, cls, PB, pf, form){
@@ -50,7 +46,6 @@ function bindSituations(box, T, cls, PB, pf, form){
     options.forEach(function(el){ el.setAttribute('aria-pressed', String(el === button)); });
     box.classList.toggle('sit-chosen', !!key);
     reply.hidden = !key;
-    $('#sitBenefit').textContent = key ? T[key].offer : T.summary;
     if(!key) return;
     var q = T[key];
     reply.querySelector('h2').textContent = q.question;
@@ -71,8 +66,8 @@ function bindSituations(box, T, cls, PB, pf, form){
     if(last) last.focus({preventScroll:true});
   });
 
-  var offer = box.querySelector('.sit-offer'), buy = offer.querySelector('button'), code = box.querySelector('.sit-code');
-  bindReportPrice(offer.querySelector('.sit-buy'),T,PB.pay,pf,pf.forms[0]);
+  var offer = box.querySelector('.sit-offer'), buy = offer.querySelector('.get'), code = box.querySelector('.sit-code');
+  bindEditions(offer,T,pf);
   if(window.IntersectionObserver){
     var visibility = new IntersectionObserver(function(entries){
       if(!entries[0].isIntersecting || entries[0].intersectionRatio < .9) return;
@@ -99,7 +94,7 @@ function bindSituations(box, T, cls, PB, pf, form){
     if(toggle && !toggle.hidden && (toggle.getAttribute('aria-expanded') === 'true') !== (button === code)) toggle.click();
     if(button === buy){
       payTrack('ext-click');
-      payTrack('situation-buy', {topic:current ? current.dataset.topic : 'direct'});
+      payTrack('situation-buy', {topic:current ? current.dataset.topic : 'direct', edition:pf.forms[0].edition});
       close.focus({preventScroll:true});
     }
     form.scrollIntoView({block:'start'});

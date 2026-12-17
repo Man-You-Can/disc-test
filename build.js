@@ -17,8 +17,17 @@ function discResultFor(L) {
   }
   return 'var REPORT_EXCERPTS = ' + JSON.stringify(copy).replace(/</g, '\\u003c') + ';\n' + discResultJs;
 }
-const situationsJs = fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
-const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8');
+const editions = require('./src/report-editions.json');
+function reportChoices(L){
+  const e = editions[L.lang], p = L.content.product;
+  const sections = p.inside.map(line => line.split('</b>')[0].replace(/<[^>]*>/g, '').replace(/[.。]$/, ''));
+  if (!e || e.currency !== L.content.services.currency || !(e.price > langPair(L)[0]) || sections.length !== 13) throw Error('DISC editions: ' + L.lang);
+  return Object.assign({}, e, { sections, priceText: p.price.replace('{price}', fmtPrice(L, e.price)),
+    path: (L.lang === cfg.defaultLang ? '' : '../') + 'extended/' + L.lang + '-i-',
+    sampleCaption: p.block.sample, sample: L.lang === 'ru' ? 'Посмотреть образец' : p.sampleTitle, close: L.ui['share.close'], prev: L.ui['test.prev'], next: L.ui['test.next'] });
+}
+const situationsJs = fs.readFileSync(path.join(SRC,'editions.js'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
+const situationsCss = fs.readFileSync(path.join(SRC,'editions.css'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8');
 const resultPriceJs = fs.readFileSync(path.join(SRC, 'result-price.js'), 'utf8');
 const resultPriceCss = fs.readFileSync(path.join(SRC, 'result-price.css'), 'utf8');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
@@ -432,8 +441,11 @@ const visitStats = !!(cfg.visitStats && cfg.sendEndpoint);
 // отчёта остаётся заявка через форму обратной связи, страниц «Спасибо» и «Оплата не прошла» нет. Для локальной проверки адрес можно
 // задать переменной PAY_ENDPOINT, не трогая site.config.json: PAY_ENDPOINT=http://localhost:8765/mock-pay LANGS=ru node build.js
 const payEndpoint = String(process.env.PAY_ENDPOINT || cfg.payEndpoint || '').trim().replace(/\/+$/, '');
-const payTemplate = fs.readFileSync(path.join(SRC, 'pay.js'), 'utf8');
+const allPay = fs.readFileSync(path.join(SRC, 'pay.js'), 'utf8');
+const payTemplate = allPay.replace(/^ *\/\*DISC_EDITION\*\/.*\n/gm, '').replace('g.busy = on;\n    g.forms', 'g.busy = on; g.forms');
 // Код дополнительного предложения нужен только на «Спасибо» с соответствующей локализацией.
+const editionFormsCss = fs.readFileSync(path.join(SRC,'edition-forms.css'),'utf8');
+const discPayJs = allPay.replace('/*__ON_PAY_STATUS__*/','') + '\n' + fs.readFileSync(path.join(SRC,'edition-forms.js'),'utf8');
 const payJs = payTemplate.replace('/*__ON_PAY_STATUS__*/', '');
 // Результат из адреса страницы отчёта: ссылка из PDF краткого отчёта и из письма несёт код результата (…/extended-report/?src=pdf#r=DISC1.…).
 // Так страница знает результат и на устройстве, где тест не проходили (PDF открыт на телефоне, тест пройден на компьютере); без кода — результат,
@@ -678,7 +690,7 @@ const homeLocale = L => Object.assign({}, L, {
     hasPair(L) ? { pair: { result: L.content.pair.result, invite: { consent: L.content.pair.invite.consent, consentNoName: L.content.pair.invite.consentNoName, needConsent: L.content.pair.invite.needConsent }, inviteMsg: L.content.pair.inviteMsg,
       inviteBtn: L.content.pair.inviteBtn, yourName: L.content.pair.yourName, yourNameHint: L.content.pair.yourNameHint, needYourName: L.content.pair.needYourName,   // имя для результата без имени — с 2026-11-15
       copy: L.content.pair.compare.copy, copied: L.content.pair.compare.copied, share: L.content.pair.compare.share } } : {},
-    homePay(L) ? { situations: withPrice(L, L.content.situations) } : {},
+    homePay(L) ? { situations: Object.assign(withPrice(L, L.content.situations), { editions: reportChoices(L) }) } : {},
     hasProduct(L) ? { product: Object.assign(withPrice(L, L.content.product.block), hasSamples(L) ? {} : { sample: '' },
       L.content.product.promo ? { promo: withPrice(L, L.content.product.promo) } : {}, homePay(L) ? { pay: homePay(L) } : {}) } : {})
 });
@@ -749,10 +761,10 @@ for (const L of locales) {
     .replace(/__FOOTER__/g, esc(L.ui.footer)).replace(/__ADMIN_LINK__/g, esc(L.ui.adminLink)).replace(/__PRIVACY__/g, esc(L.ui.privacy)).replace('__LEGAL__', () => payMethodsHtml(L) + rightsHtml(L))
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
-    .replace('__PAY_JS__', () => homePay(L) ? payJs : '')
+    .replace('__PAY_JS__', () => homePay(L) ? discPayJs : '')
     .replace('__DISC_RESULT_JS__', () => discResultFor(L))
     .replace('__REPORT_EXCERPT_CSS__', () => excerptCss)
-    .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + resultPriceCss : '')
+    .replace('__SITUATIONS_CSS__', () => homePay(L) ? editionFormsCss + '\n' + situationsCss + '\n' + resultPriceCss : '')
     .replace('__SITUATIONS_JS__', () => homePay(L) ? resultPriceJs + '\n' + situationsJs : '')
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
     .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, pdVersion)
@@ -1823,6 +1835,10 @@ for (const L of locales) {
     if (hasProduct(L)) {
       const pr = withPrice(L, C.product), root = '../' + (pathOf(L.lang) ? '../' : ''), rich = str => escFull(str).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
       const pay = payEndpoint && C.product.pay ? pr.pay : null;
+      const choices = reportChoices(L);
+      const full = escFull(choices.premiumName), basic = escFull(choices.standardName);
+      const variants = [choices.standardName+' · '+choices.small+' · '+pr.price,choices.premiumName+' · '+choices.large+' · '+choices.priceText];
+      const offerHeading = (heading, edition) => `<h2>${escFull(heading)}<span class="edition-detail"> · ${edition}</span></h2>`;
       const buyBox = id => `<section class="service xbuy"${pay && id ? ` id="${id}"` : ''}><div><h2>${escFull(pr.buy.testTitle)}</h2><p>${escFull(pr.buy.testText)}</p></div><p class="price"><small>${escFull(pr.priceLabel)}</small>${escFull(pr.price)}</p>` +
         `<a class="btn" href="../" data-goal="ext-page-test">${escFull(pr.buy.testButton)}</a>` + (pay && pay.guarantee ? `<p class="xguar">${escFull(pay.guarantee)}</p>` : '') + `</section>`;
       const samples = hasSamples(L);
@@ -1837,21 +1853,21 @@ for (const L of locales) {
 })();\n`;
       const sample = !samples ? '' : pr.sampleAlt.map((alt, i) => `<figure><a href="${root}extended/${L.lang}-i-${i + 1}.webp" target="_blank" rel="noopener" data-goal="ext-page-sample">` +
         `<img src="${root}extended/${L.lang}-i-${i + 1}-s.webp" width="440" height="623" alt="${escFull(alt)}" loading="lazy" decoding="async"></a><figcaption>${escFull(pr.sampleCaption[i])}</figcaption></figure>`).join('');
-      const compare = `<div class="tablewrap"><table class="cmp"><thead><tr>${pr.compareHead.map(h => `<th scope="col">${escFull(h)}</th>`).join('')}</tr></thead><tbody>` +
+      const compare = `<div class="tablewrap"><table class="cmp"><thead><tr>${pr.compareHead.map((h, i) => i===2 ? `<th class="edition-comparison" scope="col">${full}</th>` : `<th scope="col">${escFull(h)}</th>`).join('')}</tr></thead><tbody>` +
         pr.compare.map(r => `<tr><th scope="row">${escFull(r[0])}</th><td>${escFull(r[1])}</td><td>${escFull(r[2])}</td></tr>`).join('') + `</tbody></table></div>`;
-      writeContentPage(L, 'extended-report/', { navKey: 'nav.services', langs: locales.filter(hasProduct), title: pr.title, description: pr.description, crumbs: [svcCrumb, { name: pr.h1 }],
+      writeContentPage(L, 'extended-report/', { navKey: 'nav.services', langs: locales.filter(hasProduct), title: choices.standardName + ' / ' + choices.premiumName, description: [choices.standardName, choices.small, choices.premiumName, choices.large].join(' · '), crumbs: [svcCrumb, { name: pr.h1 }],
         content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(pr.h1)}</h1><p class="lead">${escFull(pr.lead)}</p>` +
-          `<ul class="xfacts">${pr.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` + buyBox('buy') +
-          (samples ? `<h2 id="sample">${escFull(pr.sampleTitle)}</h2><p>${escFull(pr.sampleNote)}</p><div class="xsample">${sample}</div>` : '') +
-          `<h2>${escFull(pr.forTitle)}</h2>` + listHtml('ul', pr.for) +
-          `<h2>${escFull(pr.insideTitle)}</h2><p>${escFull(pr.insideLead)}</p><ol>${pr.inside.map(x => `<li>${rich(x)}</li>`).join('')}</ol>` +
+          `<ul class="xfacts edition-facts">${variants.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` + buyBox('buy') +
+          (samples ? `<h2 id="sample">${escFull(pr.sampleTitle)}<span class="edition-detail"> · ${full}</span></h2><p>${escFull(pr.sampleNote)}</p><div class="xsample">${sample}</div>` : '') +
+          `${offerHeading(pr.forTitle,full)}` + listHtml('ul', pr.for) +
+          `<h2>${escFull(pr.insideTitle)}</h2><p>${escFull(pr.insideLead)}</p><h3 class="edition-detail">${basic} · ${escFull(choices.small)}</h3><ol>${pr.inside.slice(0,8).map(x => `<li>${rich(x)}</li>`).join('')}</ol><h3 class="edition-detail">${full} · ${escFull(choices.large)}</h3><p class="edition-detail">${escFull(choices.includes)}</p><ol start="9">${pr.inside.slice(8).map(x => `<li>${rich(x)}</li>`).join('')}</ol>` +
           `<h2>${escFull(pr.compareTitle)}</h2>` + compare + `<p class="small muted">${escFull(pr.compareNote)}</p>` +
           `<h2>${escFull(pr.howTitle)}</h2>` + listHtml('ol', pay ? pay.how : pr.how) + buyBox() +
-          `<h2>${escFull(pr.faqTitle)}</h2>` + pr.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + `<p class="small muted">${escFull(pr.docs)}</p>`) +
+          `${offerHeading(pr.faqTitle,full)}` + pr.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + `<p class="small muted">${escFull(pr.docs)}</p>`) +
           `<p class="seealso">${hasGift(L) ? `<a href="../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a> · ` : ''}${docLink('services/', sv)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>`,
         files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i + 1}.webp`) : [],
-        css: excerptCss,
-        pageJs: resultFromUrlJs + excerptJs + (pay ? payJs + `\ninitPayBuy({T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
+        css: excerptCss + '\n' + editionFormsCss + '\n.xbuy>p.price{display:none}',
+        pageJs: resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
           Object.fromEntries(['title', 'text', 'emailLabel', 'emailPlaceholder', 'button', 'badEmail', 'wait', 'guarantee', 'payPage', 'nameLabel', 'nameHint', 'nameRequired'].map(k => [k, pay[k]])), { offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fillHtml) })).replace(/</g, '\\u003c')}, endpoint: ${jsStr(payEndpoint)}, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});` : `(function(){
   var r = resultFromUrl() || lsGet('disc.last'); if(!r || !r.t || !r.m || !r.l || !r.m.join) return;
   var B = ${JSON.stringify(pr.buy).replace(/</g, '\\u003c')}, d = new Date(r.t), date = isNaN(d) ? '' : d.toLocaleDateString(L.dateLocale, {day:'numeric', month:'long', year:'numeric'});
@@ -1899,7 +1915,7 @@ for (const L of locales) {
           content: payMark('ok') + `<div class="eyebrow">${escFull(pr.h1)}</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p>` +
             afterDisc +
-            fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
+            fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next.filter(line => !line.includes('13'))) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
             `<p class="seealso"><a href="../../">${escFull(th.back)} ${arrow(L)}</a>${hasGift(L) ? ` · <a href="../../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a>` : ''} · <a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a></p>`,
           pageJs: thanksJs +
             `\ninitPayThanks({T: ${pick(th, ['leadEmail', 'order', 'statusWait', 'statusPaid', 'statusSent'])}, endpoint: ${jsStr(payEndpoint)}, price: ${langPair(L)[0]}, currency: ${jsStr(sv.currency)}, lsGet: lsGet, lsSet: lsSet, $: $${bfStatus}});` });
@@ -2178,12 +2194,13 @@ if (cfg.reportAd === true || process.env.REPORT_AD === '1') {
     // Именно JPEG: его Chrome кладёт в PDF как есть, а WebP разворачивает в несжатую картинку — файл выходил втрое тяжелее
     // какие листы образца показать в блоке — content.product.pdf.sheets (номера листов образца со страницы отчёта)
     if (!hasProduct(L) || !P.pdf || !P.block) continue;
-    const sheets = hasSamples(L) ? (Array.isArray(P.pdf.sheets) ? P.pdf.sheets : [1, 2, 3, 4]) : [];
+    const sheets = hasSamples(L) ? [2,3] : [];
     const files = sheets.map(n => path.join(dir, L.lang + '-i-' + n + '-p.jpg'));
     const withSheets = sheets.length > 0 && files.every(f => fs.existsSync(f));
     // ни листов, ни строки о заявке — блок не строим; там, где отчёт продаётся (product.pay), он строится и без листов образца
     if (!withSheets && !P.block.soon && !P.pay) continue;
-    mailData[L.lang].reportAd = Object.assign({ eyebrow: P.h1, title: P.block.title, lead: P.pdf.lead, facts: P.pdf.facts, hook: P.block.hook, list: P.pdf.list || P.block.list },
+    mailData[L.lang].reportAd = Object.assign({ eyebrow: L.brand, title: editions[L.lang].standardName + ' · ' + editions[L.lang].small,
+      lead: P.pdf.lead, facts: [], hook: P.block.hook, list: P.pdf.list || editions[L.lang].items.slice(0,3) },
       withSheets ? { sample: P.block.sample, captions: sheets.map(n => P.sampleCaption[n - 1]) } : {},
       { price: P.block.price, cur: L.content.services && L.content.services.currency, dateLocale: L.dateLocale, button: P.block.button, free: P.block.free, where: P.pdf.where },   // {price} — ядро, extPriceText
       withSheets ? { images: files.map(f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64')) } : P.block.soon ? { soon: P.block.soon } : {});

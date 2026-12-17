@@ -14,9 +14,9 @@ function introHTML(c){
     (lc ? '<section class="share xoffer lastcard" id="lastOffer" style="--k:'+colorVar(lc.k)+'"><div class="lchead">'+esc(lc.label)+
         '<span class="lastname"><b>'+lc.badge+' '+esc(lc.name)+'</b><button class="link" type="button" id="showLast">'+esc(lc.open)+'</button></span></div>'+
       '<h2>'+esc(lc.x.title)+'</h2><p class="xhook">'+esc(lc.x.hook)+'</p>'+
-      '<div class="xgrid">'+c.extListHTML(lc.x)+
+      (lc.pay ? '' : '<div class="xgrid">'+c.extListHTML(lc.x)+
         (lc.thumbs ? '<div class="xside"><a class="xthumbs" id="lastSample" href="'+esc(lc.href)+'#sample" aria-label="'+esc(lc.sample)+'">'+lc.thumbs.map(function(u){ return '<img src="'+esc(u)+'" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
-          '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>'+
+          '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>')+
       lc.excerpt+
       (lc.soon ? '<p class="xsoon">'+esc(lc.soon)+'</p>' : '')+
       (lc.pay ? '' : '<a class="btn big" id="lastExt" href="'+esc(lc.href)+'">'+esc(lc.button)+'</a>')+'</section>' : '')+
