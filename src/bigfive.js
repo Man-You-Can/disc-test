@@ -294,8 +294,8 @@ function initBigFive(o){
   function buyHTML(){
     var B = o.buy.block, C = o.buy.captions;
     return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><div><h3>'+esc(C.inside)+'</h3><p id="bfBenefit">'+esc(Q.summary)+'</p></div>'+
-      '<div class="bf-cta-price"><button type="button" class="btn" id="bfPurchase" aria-expanded="false" aria-controls="bfCheckout"><span></span> <b aria-hidden="true">'+ARR+'</b></button>'+
-      '<p>'+esc(C.delivery)+'</p><p id="bfTerms" hidden></p></div></div>'+
+      '<div class="bf-cta-price report-price">'+reportPriceHTML(C,esc,
+        '<button type="button" class="btn" id="bfPurchase" aria-expanded="false" aria-controls="bfCheckout"><span></span> <b aria-hidden="true">'+ARR+'</b></button>')+'</div></div>'+
       '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(C.close)+'</button></div></div>'+
       '<details class="bf-samples"><summary>'+esc(B.samplesTitle)+'</summary><h3>' + esc(B.title) + '</h3><p>' + esc(B.lead) + '</p>' +
       '<div class="xgrid"><div><p class="xonly">' + esc(B.listTitle) + '</p><ul class="pairpts">' + B.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
@@ -311,19 +311,9 @@ function initBigFive(o){
     var f = g.add({id: 'bfPayEmail', code: code, t: new Date(Math.min(+r.d || Date.now(), Date.now())).toISOString(), source: m ? m[1] : 'result', email: who.email,
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
-    var checkout=$('bfCheckout'), buy=$('bfPurchase'), terms=$('bfTerms'), close=$('bfClose'), captions=o.buy.captions;
+    var checkout=$('bfCheckout'), buy=$('bfPurchase'), close=$('bfClose');
     checkout.appendChild(f.form);
-    // Включая персональную распродажу из письма: цена на кнопке всегда из действующей формы.
-    function price(){
-      var amount=f.big.querySelector('.xnew') || f.big;
-      buy.querySelector('span').textContent=fmt(captions.buy,{amount:amount.textContent.replace(/ /g,'\u00a0')});
-      terms.hidden=f.deal.hidden;
-      if(!terms.hidden) terms.textContent=f.saleMode ? f.dealS.textContent :
-        discPriceStr(fmt(captions.priceNote,{amount:o.buy.T.offer.regularText.replace(/ /g,'\u00a0')}));
-    }
-    var changes=new MutationObserver(price);
-    changes.observe(f.big,{childList:true,subtree:true,characterData:true});
-    g.onOffer(price);
+    bindReportPrice(box.querySelector('.bf-cta-price'),o.buy.captions,o.buy.T,g,f);
     if(window.IntersectionObserver){
       var visible=new IntersectionObserver(function(entries){
         if(entries[0].intersectionRatio < .9)return;

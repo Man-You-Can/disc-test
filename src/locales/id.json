@@ -4761,9 +4761,10 @@
       "back": "Semua situasi",
       "inside": "Dalam laporan lengkap",
       "summary": "13 bagian tentang profil Anda, contoh kalimat untuk percakapan sulit, dan rencana pengembangan diri selama 30 hari.",
-      "buy": "Beli laporan · {amount}",
-      "delivery": "Sekali bayar · PDF dikirim lewat email",
-      "priceNote": "Berlaku selama {duration} setelah tes, lalu {amount}",
+      "buy": "Beli laporan seharga {amount}",
+      "payment": "Bayar sekali · Tanpa langganan",
+      "delivery": "Laporan PDF akan dikirim ke email Anda",
+      "priceNote": "Hemat US${saving} jika membeli dalam {period} setelah tes",
       "close": "Tutup formulir",
       "decline": {
         "question": "Bagaimana menolak permintaan rekan kerja?",
@@ -4892,14 +4893,14 @@
         "text": "Laporan dikirim lewat email sebagai lampiran PDF, segera setelah pembayaran. Bukti pembayaran dikirim ke alamat yang sama.",
         "offer": {
           "regular": "Harga normal",
-          "cta": "Beli sekarang seharga US${offerPrice}",
-          "note": "Harga khusus selama {duration} setelah tes, lalu US${price}",
+          "cta": "Laporan Anda seharga US${offerPrice}",
+          "note": "Diskon berlaku selama {duration} setelah tes. Cukup bayar sekali, tanpa langganan.",
           "left": "Sisa waktu",
           "expired": "Harga khusus sudah berakhir: harga laporan sekarang US${price}. Tekan “Beli” sekali lagi."
         },
         "sale": {
           "cta": "{occasion}: laporan hanya US${salePrice}",
-          "note": "Harga promo berlaku hingga akhir hari {day}, lalu US${price}",
+          "note": "Diskon berlaku hingga akhir hari {day}.",
           "expired": "Promo sudah berakhir: harga laporan sekarang US${price}. Tekan “Beli” sekali lagi."
         },
         "emailLabel": "Email untuk menerima laporan dalam format PDF",
@@ -4976,7 +4977,7 @@
             "report": "Laporan Big Five mendalam mencakup rencana 30 hari.",
             "separate": "Anda dapat membeli laporan ini secara terpisah.",
             "regular": "Harganya {regular}.",
-            "standard": "Harganya {special} selama {duration} pertama setelah tes, lalu {regular}."
+            "standard": "Harga normalnya {regular}. Jika dibeli dalam {duration} setelah tes, harganya {special}."
           },
           "nextTitle": "Langkah selanjutnya",
           "next": ["Email dikirim dari alamat {email}; subjeknya diawali “Laporan DISC mendalam Anda”.", "Bukti pembayaran dikirim dalam email terpisah dari bePaid, perusahaan yang memproses pembayaran kartu untuk Prodamus. Di mutasi rekening, pembayaran bisa tercatat atas nama simpleway.by.", "Laporan terdiri dari 13 bagian. Mulailah dari bagian 1: bagian ini menjelaskan cara membaca bagian lainnya."],

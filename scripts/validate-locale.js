@@ -62,7 +62,7 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
 // строка под «Купить» о странице оплаты Prodamus (на английском, в долларах или евро; с 2026-10-26) — только в языках, которые платят через Prodamus
 // (в русском оплата через Т-Банк на русском — ключа нет)
 // Дополнительные примеры и навигация отдельных языковых страниц DISC.
-OPTIONAL.push('.content.home.discName', '.content.styleExample', '.content.results.graphLink',
+OPTIONAL.push('.content.situations.periodUnits', '.content.home.discName', '.content.styleExample', '.content.results.graphLink',
   '.content.results.profilesLink', '.content.results.sections[1].id', '.content.colors.jumpLabel');
 const PAPER_EXAMPLE = ['exampleTitle','example','sumExample','exerciseTitle','exercise','exerciseLink','offline'];
 const FEEDBACK = ['feedbackTitle','feedbackIntro','feedbackD','feedbackI','feedbackS','feedbackC'];

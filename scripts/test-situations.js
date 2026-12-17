@@ -4,6 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const cfg = require('../site.config.json');
+const checkPrice = require('./check-result-price');
 const root = path.join(__dirname, '..', 'docs');
 const template = fs.readFileSync(path.join(__dirname, '../src/template.html'), 'utf8');
 const blocks = JSON.parse(template.match(/var BLOCK_KEYS = (\[.*?\]);/)[1].replace(/'/g, '"'));
@@ -32,6 +33,7 @@ async function check(browser,lang) {
   const page = await browser.newPage({viewport:{width:390,height:844},locale:L.dateLocale,serviceWorkers:'block'});
   const errors = [], orders = [];
   let rejectOffer = false;
+  await page.addInitScript(()=>localStorage.setItem('disc.consent',JSON.stringify('essential')));
   page.on('pageerror', e=>errors.push(String(e)));
   page.setDefaultTimeout(4500);
   await page.route('**/*',async route=>{
@@ -145,27 +147,19 @@ async function check(browser,lang) {
   }
   await page.setViewportSize({width:1280,height:960});
   await load('DI','2026-12-05T05:10:33.135Z');
-  assert.equal(await page.locator('.sit-price').isVisible(),false);
+  assert.equal(await page.locator('.report-discount').isVisible(),false);
   await page.locator('.sit-topic').nth(1).click();
   await page.evaluate(()=>window.scrollTo(0,0));
   await shot('desktop');
   await load('SC','2026-11-01T04:18:00.555Z',false);
   assert.equal(await page.locator('#secCard').isVisible(),true);
   assert.equal(await page.locator('.sit-topic').count(),3);
-  assert.equal(await page.locator('.sit-price').isVisible(),false);
+  assert.equal(await page.locator('.report-discount').isVisible(),false);
   assert.equal(await page.locator('#extOffer + #secCard').count(),1);
   await page.setViewportSize({width:390,height:844});
   await load('S');
-  await page.locator('.sit-price').waitFor();
-  const clean = s=>s.replace(/[\u2061-\u2063\s]/g,'');
-  const expected = clean(await page.locator('#sitCheckout .xbig .xnew').textContent());
-  assert(expected && clean(await page.locator('.sit-buy button').innerText()).includes(expected),lang+' price');
-  for (const [label, price] of [['.sit-buy button','.xnew'],['.sit-price','.xold']]) {
-    const amount = await page.locator('#sitCheckout .xbig '+price).evaluate(el =>
-      Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim());
-    const caption = await page.locator(label).textContent();
-    assert(amount && caption.includes(amount.replace(/ /g,'\u00a0')),lang+' currency stays with amount in '+label);
-  }
+  await page.locator('.report-discount').waitFor();
+  await checkPrice(page,L,pair,'#sitCheckout');
   await page.locator('.sit-buy button').click();
   const f=page.locator('#sitCheckout');
   await shot('checkout');
@@ -177,8 +171,8 @@ async function check(browser,lang) {
     await f.locator('.sendstatus.err').first().waitFor();
     assert.equal(orders[0].price,pair.offer);
     await page.locator('.sit-close').click();
-    assert.equal(await page.locator('.sit-price').isVisible(),false);
-    assert(clean(await page.locator('.sit-buy button').innerText()).includes(pair.regular));
+    assert.equal(await page.locator('.report-discount').isVisible(),false);
+    assert((await page.locator('.sit-buy button').innerText()).includes(pair.regular));
     await page.locator('.sit-topic').last().click();
     await page.locator('.sit-buy button').click();
     rejectOffer=false;
@@ -190,7 +184,7 @@ async function check(browser,lang) {
   assert.equal(orders[0].lang,lang);
   assert.equal(orders[0].source,'result-block');
   assert.deepEqual(errors,[]);
-  console.log(lang,'OK',expected);
+  console.log(lang,'OK',pair.offer,pair.regular);
   await page.close();
 }
 (async()=>{

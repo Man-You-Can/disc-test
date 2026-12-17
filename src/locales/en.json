@@ -5699,8 +5699,9 @@
       "inside": "In your full report",
       "summary": "13 sections on your profile, phrases to try in difficult conversations and a 30-day development plan.",
       "buy": "Get my report for {amount}",
-      "delivery": "One-time payment · PDF by email",
-      "priceNote": "For {duration} after the test, then {amount}",
+      "payment": "One-time payment · No subscription",
+      "delivery": "We’ll email you the PDF report",
+      "priceNote": "Save US${saving} if you buy within {period} of finishing the test",
       "close": "Close checkout",
       "decline": {
         "question": "How do I say no to a colleague?",
@@ -5834,14 +5835,14 @@
         "text": "Your report arrives by email right after you pay, attached as a PDF. Your payment receipt goes to the same address.",
         "offer": {
           "regular": "Regular price",
-          "cta": "Get it now for US${offerPrice}",
-          "note": "Special price for {duration} after the test, then US${price}",
+          "cta": "Your report for US${offerPrice}",
+          "note": "Your discount is valid for {duration} after the test. Pay once, no subscription.",
           "left": "Time left",
           "expired": "The special price has ended: the report now costs US${price}. Click “Buy” again."
         },
         "sale": {
           "cta": "{occasion}: your report for US${salePrice}",
-          "note": "Sale price until the end of {day}, then US${price}",
+          "note": "Offer ends {day}.",
           "expired": "The sale has ended: the report now costs US${price}. Click “Buy” again."
         },
         "emailLabel": "Email for your PDF report",
@@ -5918,7 +5919,7 @@
             "report": "The in-depth Big Five report with a 30-day plan",
             "separate": "is available separately.",
             "regular": "costs {regular}.",
-            "standard": "costs {special} for the first {duration} after the test, then {regular}."
+            "standard": "normally costs {regular}. Buy it within {duration} of taking the test for {special}."
           },
           "nextTitle": "What happens next",
           "next": [

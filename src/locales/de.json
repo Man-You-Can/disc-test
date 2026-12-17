@@ -5708,9 +5708,10 @@
       "back": "Alle Situationen",
       "inside": "Im ausführlichen Bericht",
       "summary": "13 Kapitel zu Ihrem Profil, Formulierungen für schwierige Gespräche und ein Plan für 30 Tage.",
-      "buy": "Bericht für {amount} erhalten",
-      "delivery": "Einmalzahlung · PDF per E-Mail",
-      "priceNote": "Für {duration} nach dem Test, danach {amount}",
+      "buy": "Bericht für {amount} kaufen",
+      "payment": "Einmalzahlung · Kein Abo",
+      "delivery": "Sie erhalten den Bericht als PDF per E-Mail",
+      "priceNote": "Sie sparen {saving} € beim Kauf innerhalb von {period} nach dem Test",
       "close": "Formular schließen",
       "decline": {
         "question": "Wie sage ich im Team Nein?",
@@ -5849,14 +5850,14 @@
         "text": "Der Bericht kommt direkt nach der Zahlung per E-Mail, als PDF im Anhang. Der Kaufbeleg geht an dieselbe Adresse.",
         "offer": {
           "regular": "Regulärer Preis",
-          "cta": "Jetzt für {offerPrice} € sichern",
-          "note": "Sonderpreis für {duration} nach dem Test, danach {price} €",
+          "cta": "Ihr Bericht für {offerPrice} €",
+          "note": "Der Rabatt gilt {duration} ab Testende. Sie zahlen einmal und schließen kein Abo ab.",
           "left": "Noch",
           "expired": "Der Sonderpreis ist abgelaufen: Der Bericht kostet jetzt {price} €. Klicken Sie erneut auf „Kaufen“."
         },
         "sale": {
           "cta": "{occasion}: Bericht für {salePrice} €",
-          "note": "Preis gilt bis einschließlich {day}",
+          "note": "Der Rabatt gilt bis einschließlich {day}.",
           "expired": "Die Aktion ist vorbei: Der Bericht kostet jetzt {price} €. Klicken Sie erneut auf „Kaufen“."
         },
         "emailLabel": "E-Mail-Adresse für den Bericht als PDF",
@@ -5933,7 +5934,7 @@
             "report": "Den ausführlichen Big-Five-Bericht mit einem 30-Tage-Plan",
             "separate": "können Sie separat kaufen.",
             "regular": "erhalten Sie für {regular}.",
-            "standard": "erhalten Sie in den ersten {duration} nach dem Test für {special}, danach für {regular}."
+            "standard": "erhalten Sie regulär für {regular}. In den ersten {duration} nach dem Test zahlen Sie nur {special}."
           },
           "nextTitle": "Wie es weitergeht",
           "next": [

@@ -30,8 +30,8 @@ function situationHTML(T, PB, href){
     '<div class="sit-result" hidden><button type="button" class="link sit-all">'+situationIcon('back')+esc(T.back)+'</button>'+
     '<div id="sitReply" aria-live="polite" aria-atomic="true"><h2></h2><p></p><blockquote></blockquote></div></div></div></div>'+
     '<div class="sit-offer"><div><h2>'+esc(T.inside)+'</h2><p id="sitBenefit">'+esc(T.summary)+'</p></div>'+
-    '<div class="sit-buy"><button type="button" class="btn" aria-controls="sitCheckout" aria-expanded="false"><span></span>'+situationIcon('forward')+'</button>'+
-    '<p>'+esc(T.delivery)+'</p><p class="sit-price" hidden></p></div></div>'+
+    '<div class="sit-buy report-price">'+reportPriceHTML(T,esc,
+      '<button type="button" class="btn" aria-controls="sitCheckout" aria-expanded="false"><span></span>'+situationIcon('forward')+'</button>')+'</div></div>'+
     '<div class="sit-extras">'+(PB.sample ? '<a href="'+href+'#sample">'+esc(PB.sample)+'</a>' : '')+
     (PB.pay.code ? '<button type="button" class="link sit-code">'+esc(PB.pay.code.link)+'</button>' : '')+'</div></section>';
 }
@@ -70,20 +70,8 @@ function bindSituations(box, T, cls, PB, pf, form){
     if(last) last.focus({preventScroll:true});
   });
 
-  // Источник цен тот же, что в payForms. Метки discPriceStr сохраняются для
-  // обновления цены из панели, в том числе если срок изменён без смены тарифа.
-  var O = PB.pay.offer, offer = box.querySelector('.sit-offer'), buy = offer.querySelector('button');
-  var note = offer.querySelector('.sit-price'), code = box.querySelector('.sit-code');
-  function withAmount(label, amount){
-    return discPriceStr(label.replace('{amount}', function(){ return amount.replace(/ /g, '\u00a0'); }));
-  }
-  pf.onOffer(function(on){
-    var normal = O ? O.regularText : PB.price.split(' · ')[0];
-    var amount = O && on ? O.priceText : normal;
-    buy.querySelector('span').textContent = withAmount(T.buy, amount);
-    note.textContent = withAmount(T.priceNote, normal);
-    note.hidden = !on;
-  });
+  var offer = box.querySelector('.sit-offer'), buy = offer.querySelector('button'), code = box.querySelector('.sit-code');
+  bindReportPrice(offer.querySelector('.sit-buy'),T,PB.pay,pf,pf.forms[0]);
   if(window.IntersectionObserver){
     var visibility = new IntersectionObserver(function(entries){
       if(!entries[0].isIntersecting || entries[0].intersectionRatio < .9) return;

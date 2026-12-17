@@ -7,6 +7,8 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto'), { 
 const ROOT = __dirname, SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'docs');
 const situationsJs = fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
 const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8');
+const resultPriceJs = fs.readFileSync(path.join(SRC, 'result-price.js'), 'utf8');
+const resultPriceCss = fs.readFileSync(path.join(SRC, 'result-price.css'), 'utf8');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 // Цены и срок специальной цены меняются в панели (с 2026-10-25, по просьбе заказчика; private/server/src/prices.js). Перед сборкой — текущие значения
 // с сервера (GET <payEndpoint>/offer): страницы, ядро писем и бот собираются с ними, а site.config.json обновляется, если они другие (в git видно,
@@ -728,8 +730,8 @@ for (const L of locales) {
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
     .replace('__PAY_JS__', () => homePay(L) ? payJs : '')
-    .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss : '')
-    .replace('__SITUATIONS_JS__', () => homePay(L) ? situationsJs : '')
+    .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + resultPriceCss : '')
+    .replace('__SITUATIONS_JS__', () => homePay(L) ? resultPriceJs + '\n' + situationsJs : '')
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
     .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, pdVersion)
     .replace('__LOCALE_JSON__', () => JSON.stringify(homeLocale(L)).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ''));
@@ -1735,14 +1737,14 @@ for (const L of locales) {
       const BR = B.report, bfSheets = hasBfBuy(L) ? [1, 2, 3, 4, 5].filter(i => fs.existsSync(path.join(ASSETS, 'bigfive', `${L.lang}-${i}.webp`))) : [];
       const buy = hasBfBuy(L) ? (() => { const HP = homePay(L), base = '../../' + pathOf(L.lang);
         const T = Object.assign({}, HP, { code: null, guarantee: '', payPage: '', noteHtml: HP.noteHtml.replace(/\{base\}/g, base), errorHtml: HP.errorHtml.replace(/\{base\}/g, base), nameHint: BR.block.nameHint || HP.nameHint });
-        const { inside, buy, close, delivery, priceNote } = L.content.situations;
-        return { T, captions: withPrice(L, { inside, buy, close, delivery, priceNote }), block: BR.block, thanks: BR.thanks, fail: BR.fail, endpoint: payEndpoint, L: { lang: L.lang, dateLocale: L.dateLocale }, price: withPrice(L, L.content.product.price),
+        const { inside, buy, close, payment, delivery, priceNote, periodUnits } = L.content.situations;
+        return { T, captions: { inside, buy, close, payment, delivery, priceNote, periodUnits }, block: BR.block, thanks: BR.thanks, fail: BR.fail, endpoint: payEndpoint, L: { lang: L.lang, dateLocale: L.dateLocale }, price: withPrice(L, L.content.product.price),
           currency: L.lang === 'ru' ? 'RUB' : (L.content.services && L.content.services.currency) || 'USD',
           sheets: bfSheets.map(i => [`../../bigfive/${L.lang}-${i}.webp`, `../../bigfive/${L.lang}-${i}-s.webp`]) }; })() : null;
       writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
-        privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss, content, files: ['src/bigfive.js', 'src/bigfive.css', 'src/bigfive-situations.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-${i}.webp`)) : []),
+        privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss, content, files: ['src/bigfive.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-${i}.webp`)) : []),
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: B.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }],
-        pageJs: (buy ? payJs + '\n' : '') + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
+        pageJs: (buy ? payJs + '\n' + resultPriceJs + '\n' : '') + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
           `buy: ${buy ? JSON.stringify(buy).replace(/</g, '\\u003c') : 'null'}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
       // страницы статей: заголовок, вводный абзац, разделы, призыв к тесту после второго раздела и в конце, вопросы (FAQPage), источники, «Читайте также»
       for (const x of A) {

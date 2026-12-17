@@ -4755,8 +4755,9 @@
       "inside": "Ayrıntılı raporda",
       "summary": "Profilinizi anlatan 13 bölüm, zor konuşmalarda kullanabileceğiniz örnek cümleler ve 30 günlük gelişim planı.",
       "buy": "Raporu al · {amount}",
-      "delivery": "Tek seferlik ödeme · E-postayla PDF",
-      "priceNote": "Testten sonra {duration} boyunca geçerli. Sonraki fiyat {amount}",
+      "payment": "Tek seferlik ödeme · Abonelik yok",
+      "delivery": "Raporunuz e-posta adresinize PDF olarak gönderilir",
+      "priceNote": "Testten sonraki ilk {period} içinde {saving} USD indirim",
       "close": "Formu kapat",
       "decline": {
         "question": "İş arkadaşıma nasıl hayır derim?",
@@ -4891,14 +4892,14 @@
         "button": "Satın al",
         "offer": {
           "regular": "Normal fiyat",
-          "cta": "Hemen satın al — {offerPrice} USD",
-          "note": "Testten sonraki {duration} için özel fiyat; ardından {price} USD",
+          "cta": "İndirimli fiyat {offerPrice} USD",
+          "note": "İndirim, testi bitirdikten sonra {duration} boyunca geçerli. Yalnızca bir kez ödeme yaparsınız.",
           "left": "Kalan süre",
           "expired": "Özel fiyatın süresi doldu: rapor artık {price} USD. “Satın al” düğmesine yeniden basın."
         },
         "sale": {
           "cta": "{occasion}: rapor yalnızca {salePrice} USD",
-          "note": "İndirimli fiyat {day} günü sonuna kadar geçerli; ardından {price} USD",
+          "note": "İndirim {day} günü sonuna kadar geçerli.",
           "expired": "İndirim sona erdi: rapor artık {price} USD. “Satın al” düğmesine yeniden basın."
         },
         "note": "“Satın al” düğmesine bastığınızda {offer} kabul edilmiş olur. Kart bilgilerinizi güvenli bir ödeme sayfasında girersiniz.",
@@ -4969,7 +4970,7 @@
             "report": "Genişletilmiş Büyük Beşli raporu 30 günlük bir plan içerir.",
             "separate": "Raporu ayrıca satın alabilirsiniz.",
             "regular": "Raporun fiyatı {regular}.",
-            "standard": "Raporun fiyatı testten sonraki ilk {duration} boyunca {special}, ardından {regular}."
+            "standard": "Raporun normal fiyatı {regular}. Testi bitirdikten sonra {duration} içinde alırsanız yalnızca {special} ödersiniz."
           },
           "nextTitle": "Sırada ne var",
           "next": ["E-posta {email} adresinden gelir; konusu “Genişletilmiş DISC raporunuz” diye başlar.", "Ödeme makbuzu, Prodamus için kart ödemelerini işleyen bePaid şirketinden ayrı bir e-postayla gelir. Hesap ekstrenizde ödeme simpleway.by adıyla görünebilir.", "Rapor 13 bölümden oluşur. 1. bölümden başlayın: geri kalanının nasıl okunacağını o anlatır."],
