@@ -4588,8 +4588,9 @@
       "inside": "完整報告有哪些內容？",
       "summary": "全書共 13 章，帶你了解自己的行事風格，附上難開口時可以參考的說法，以及 30 天行動計畫。",
       "buy": "購買完整報告 · {amount}",
-      "delivery": "單次付費 · PDF 寄到電子信箱",
-      "priceNote": "測驗後{duration}內享優惠價，之後恢復為{amount}",
+      "payment": "一次付清，無須訂閱",
+      "delivery": "PDF 報告會寄到你的電子信箱",
+      "priceNote": "完成測驗後 {period}內購買，現省 {saving} 美元",
       "close": "收起表單",
       "decline": {
         "question": "怎麼開口拒絕同事？",
@@ -4720,14 +4721,14 @@
         "button": "購買",
         "offer": {
           "regular": "原價",
-          "cta": "現在購買，只要 {offerPrice} 美元",
-          "note": "測驗後 {duration}內享特價，之後恢復為 {price} 美元",
+          "cta": "報告優惠價 {offerPrice} 美元",
+          "note": "完成測驗後 {duration}內可享優惠。只需付款一次，無須訂閱。",
           "left": "剩餘時間",
           "expired": "特價時間已過，報告現在的價格是 {price} 美元。請再點選一次「購買」。"
         },
         "sale": {
           "cta": "{occasion}：報告只要 {salePrice} 美元",
-          "note": "特價到{day}當天結束為止，之後恢復為 {price} 美元",
+          "note": "優惠至{day}當天結束為止。",
           "expired": "特價已結束，報告現在的價格是 {price} 美元。請再點選一次「購買」。"
         },
         "note": "點選「購買」，即表示你同意{offer}。卡片資料是在安全的付款頁面上填寫。",
@@ -4798,7 +4799,7 @@
             "report": "五大人格特質進階版報告含 30 天行動計畫。",
             "separate": "你可以另外購買這份報告。",
             "regular": "報告售價為 {regular}。",
-            "standard": "完成測驗後 {duration}內，報告售價為 {special}，之後為 {regular}。"
+            "standard": "報告原價 {regular}，完成測驗後 {duration}內購買只要 {special}。"
           },
           "nextTitle": "接下來",
           "next": [

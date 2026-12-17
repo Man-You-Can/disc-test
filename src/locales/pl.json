@@ -4789,9 +4789,11 @@
       "back": "Wszystkie sytuacje",
       "inside": "W pełnym raporcie",
       "summary": "13 rozdziałów o Twoim profilu, przykładowe wypowiedzi na trudne rozmowy i plan rozwoju na 30 dni.",
-      "buy": "Zamawiam raport za {amount}",
-      "delivery": "Płatność jednorazowa · PDF na e-mail",
-      "priceNote": "Przez {duration} od testu, później {amount}",
+      "buy": "Kup raport za {amount}",
+      "payment": "Jednorazowa płatność · Bez subskrypcji",
+      "delivery": "Raport w PDF otrzymasz e-mailem",
+      "priceNote": "Rabat {saving} USD przez {period} od ukończenia testu",
+      "periodUnits": {"hour": ["godzinę", "godziny", "godzin"], "minute": ["minutę", "minuty", "minut"]},
       "close": "Zamknij formularz",
       "decline": {
         "question": "Jak odmówić komuś z zespołu?",
@@ -4926,14 +4928,14 @@
         "button": "Kup",
         "offer": {
           "regular": "Cena regularna",
-          "cta": "Kup teraz za {offerPrice} USD",
-          "note": "Czas ceny specjalnej po teście: {duration}; potem {price} USD",
+          "cta": "Raport za {offerPrice} USD",
+          "note": "Od ukończenia testu masz {duration} na zakup ze zniżką. Płacisz raz, bez subskrypcji.",
           "left": "Zostało",
           "expired": "Cena specjalna już nie obowiązuje: raport kosztuje teraz {price} USD. Kliknij „Kup” jeszcze raz."
         },
         "sale": {
           "cta": "{occasion}: raport za {salePrice} USD",
-          "note": "Cena obowiązuje do końca dnia {day}",
+          "note": "Zniżka obowiązuje do końca dnia {day}.",
           "expired": "Promocja już się zakończyła: raport kosztuje teraz {price} USD. Kliknij „Kup” jeszcze raz."
         },
         "note": "Klikając „Kup”, akceptujesz warunki {offer}. Dane karty podajesz na zabezpieczonej stronie płatności.",
@@ -5004,7 +5006,7 @@
             "report": "Rozszerzony raport Big Five z planem na 30 dni",
             "separate": "możesz kupić osobno.",
             "regular": "kosztuje {regular}.",
-            "standard": "kosztuje {special} przez pierwsze {duration} po teście, a później {regular}."
+            "standard": "zwykle kosztuje {regular}. Przez pierwsze {duration} po teście kupisz go za {special}."
           },
           "nextTitle": "Co dalej",
           "next": ["E-mail przyjdzie z adresu {email}; temat zaczyna się od słów „Twój rozszerzony raport DISC”.", "Dowód zakupu przyjdzie w osobnym e-mailu od bePaid, firmy, która obsługuje płatności kartą dla Prodamus. Na wyciągu z konta płatność może być widoczna jako simpleway.by.", "Raport ma 13 rozdziałów. Zacznij od rozdziału 1: wyjaśnia, jak czytać pozostałe."],

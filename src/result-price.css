@@ -1,0 +1,10 @@
+.report-price{text-align:center;min-width:0}
+.report-price .report-discount{margin:0 0 10px;line-height:1.38;text-wrap:balance}
+.report-price .report-regular{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--muted)}
+.report-regular:lang(ru) span::after{content:" —"}
+.report-regular s{white-space:nowrap;unicode-bidi:isolate;text-decoration-thickness:1.5px}
+.report-discount strong{display:block;color:var(--accent);font-size:14px;font-weight:600;margin-top:3px}
+.report-price .report-payment,.report-price .report-delivery{font-size:13px;line-height:1.4;margin:0;text-wrap:balance}
+.report-price .report-payment{margin-top:8px;font-weight:500;color:var(--ink)}
+.report-price .report-delivery{margin-top:2px;color:var(--muted)}
+.report-price [hidden]{display:none!important}

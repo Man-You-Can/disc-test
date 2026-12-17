@@ -5504,8 +5504,9 @@
       "inside": "完整报告包含哪些内容？",
       "summary": "全 13 章，解读你的行为特点，提供棘手对话的说法示例和 30 天行动计划。",
       "buy": "购买完整报告 · {amount}",
-      "delivery": "一次付费 · PDF 发送至邮箱",
-      "priceNote": "测试后{duration}内享受优惠，之后为{amount}",
+      "payment": "一次性付款，无需订阅",
+      "delivery": "PDF 报告将发送到你的邮箱",
+      "priceNote": "完成测试后{period}内购买，可省 {saving} 美元",
       "close": "收起表单",
       "decline": {
         "question": "怎么拒绝同事的请求？",
@@ -5636,14 +5637,14 @@
         "button": "购买",
         "offer": {
           "regular": "原价",
-          "cta": "现在购买，只需 {offerPrice} 美元",
-          "note": "测试后{duration}内享受特价，之后恢复为 {price} 美元",
+          "cta": "报告优惠价 {offerPrice} 美元",
+          "note": "完成测试后{duration}内可享优惠。只需支付一次，无需订阅。",
           "left": "剩余时间",
           "expired": "特价时间已过，报告现价 {price} 美元。请再点一次“购买”。"
         },
         "sale": {
           "cta": "{occasion}：报告只需 {salePrice} 美元",
-          "note": "特惠价有效至{day}当天结束，之后恢复为 {price} 美元",
+          "note": "优惠截至{day}当天结束。",
           "expired": "特惠已结束，报告现价 {price} 美元。请再点一次“购买”。"
         },
         "note": "点击“购买”，即表示你接受《{offer}》。银行卡信息在安全的支付页面上填写。",
@@ -5710,7 +5711,7 @@
             "report": "大五人格扩展报告包含 30 天行动计划。",
             "separate": "你可以单独购买这份报告。",
             "regular": "报告售价为 {regular}。",
-            "standard": "完成测试后 {duration}内，报告售价为 {special}，之后为 {regular}。"
+            "standard": "报告原价 {regular}，完成测试后{duration}内购买只需 {special}。"
           },
           "nextTitle": "接下来",
           "next": [

@@ -5707,9 +5707,10 @@
       "back": "Toutes les situations",
       "inside": "Dans le rapport complet",
       "summary": "13 rubriques pour comprendre votre profil, des exemples de formulations et un programme sur 30 jours.",
-      "buy": "Mon rapport pour {amount}",
-      "delivery": "Paiement unique · PDF par e-mail",
-      "priceNote": "Tarif valable {duration} après le test, puis {amount}",
+      "buy": "Recevoir mon rapport pour {amount}",
+      "payment": "Paiement unique · Sans abonnement",
+      "delivery": "Vous recevrez le rapport en PDF par e-mail",
+      "priceNote": "Économisez {saving} € pendant les {period} qui suivent le test",
       "close": "Fermer le formulaire",
       "decline": {
         "question": "Comment dire non à un collègue ?",
@@ -5852,14 +5853,14 @@
         "text": "Le rapport arrive par e-mail juste après le paiement, en pièce jointe au format PDF. Le reçu de paiement est envoyé à la même adresse.",
         "offer": {
           "regular": "Prix habituel",
-          "cta": "Achetez maintenant à {offerPrice} €",
-          "note": "Prix spécial pendant {duration} après le test, puis {price} €",
+          "cta": "Votre rapport à {offerPrice} €",
+          "note": "La réduction est valable pendant {duration} après le test. Paiement unique, sans abonnement.",
           "left": "Il reste",
           "expired": "Le prix spécial a pris fin : le rapport coûte désormais {price} €. Cliquez de nouveau sur « Acheter »."
         },
         "sale": {
           "cta": "{occasion} : le rapport à {salePrice} €",
-          "note": "Prix valable jusqu’au {day} inclus",
+          "note": "Réduction valable jusqu’au {day} inclus.",
           "expired": "L’offre a pris fin : le rapport coûte désormais {price} €. Cliquez de nouveau sur « Acheter »."
         },
         "emailLabel": "E-mail pour recevoir le rapport en PDF",
@@ -5936,7 +5937,7 @@
             "report": "Le rapport Big Five détaillé avec un plan sur 30 jours",
             "separate": "peut être acheté séparément.",
             "regular": "coûte {regular}.",
-            "standard": "coûte {special} pendant les {duration} qui suivent le test, puis {regular}."
+            "standard": "coûte habituellement {regular}. Il vous revient à {special} si vous l’achetez dans les {duration} qui suivent le test."
           },
           "nextTitle": "Et maintenant ?",
           "next": [

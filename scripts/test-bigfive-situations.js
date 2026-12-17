@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const cfg = require('../site.config.json');
+const checkPrice = require('./check-result-price');
 const root = path.resolve(__dirname, '../docs');
 const keys = ['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'];
 const topics = ['interview','load','space'];
@@ -78,7 +79,7 @@ async function check(browser,lang){
   await page.reload();
   await el('#bfShowLast').click();
   assert.equal((await read()).code,'BF1.'+'30'.repeat(10)+'.202611191320');
-  assert.equal(await el('#bfTerms').isVisible(),false);
+  assert.equal(await el('.report-discount').isVisible(),false);
   await el('#bfPurchase').click();
   await el('#bfPayEmail').waitFor();
   await el('#bfClose').click();
@@ -99,7 +100,8 @@ async function check(browser,lang){
     await el('#bfPurchase').waitFor();
     await page.evaluate(()=>document.fonts.ready.then(()=>true));
     if(idx===0){
-      await el('#bfTerms').waitFor();
+      await el('.report-discount').waitFor();
+      await checkPrice(page,L,pair,'#bfCheckout');
       assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.explore);
       await shot('phone');
     }
@@ -107,7 +109,7 @@ async function check(browser,lang){
     assert.equal(await el('.bf-topic').count(),3);
     assert.equal(await el('.bf-srow').count(),5);
     assert.equal(await el('#duoNext a').getAttribute('href'),'duo/');
-    assert.equal(await el('#bfTerms').isVisible(),idx===0);
+    assert.equal(await el('.report-discount').isVisible(),idx===0);
     const amount=clean(await el('#bfCheckout .xbig .xnew').textContent());
     assert(clean(await el('#bfPurchase').textContent()).includes(amount));
     const checkWidth=async()=>{
@@ -159,17 +161,26 @@ async function check(browser,lang){
     offer.sale={ru:{start:new Date(now-60000).toISOString(),end:new Date(now+3600000).toISOString(),
       price:370,regular:790,day:new Date(now).toISOString().slice(0,10)}};
     await page.goto(base+'?src=sale#last');
-    await el('#bfTerms').waitFor();
+    await el('.report-discount').waitFor();
     assert(clean(await el('#bfPurchase').textContent()).includes('370₽'));
-    assert.equal(await el('#bfTerms').textContent(),await el('#bfCheckout .xdeal-t small').textContent());
+    assert.equal(await el('.report-discount strong').textContent(),await el('#bfCheckout .xdeal-t small').textContent());
     delete offer.sale;
+    await setLast(paper(fixtures[0][0],Date.now()));
+    offer.prices={...prices,RUB:{regular:935,offer:555}};
+    offer.minutes=120;
+    await page.goto(base+'?case=price#last');
+    await el('.report-discount').waitFor();
+    assert.equal(await el('.report-discount strong').innerText(),'Скидка 380 ₽ в течение 2 часов после теста');
+    assert(clean(await el('#bfPurchase').textContent()).includes('555₽'));
+    offer.prices=prices;
+    offer.minutes=cfg.offerMinutes;
   }
   await page.goto(base+'?src=test#paper');
   await el('#bfPForm').evaluate((form,scores)=>{
     form.querySelectorAll('input').forEach((e,i)=>{e.value=scores[i]});
     form.requestSubmit();
   },fixtures[0][0]);
-  await el('#bfTerms').waitFor();
+  await el('.report-discount').waitFor();
   await el('.bf-topic').first().click();
   await page.mouse.move(0,0);
   await shot('desktop');
@@ -187,7 +198,7 @@ async function check(browser,lang){
     await submit.click();
     await el('#bfCheckout .sendstatus.err').waitFor();
     await el('#bfClose').click();
-    assert.equal(await el('#bfTerms').isVisible(),false);
+    assert.equal(await el('.report-discount').isVisible(),false);
     assert(clean(await el('#bfPurchase').textContent()).includes(pair.regular));
     await el('#bfPurchase').click();
     expired=false;

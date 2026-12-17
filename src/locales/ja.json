@@ -4561,8 +4561,9 @@
       "inside": "詳細レポートでわかること",
       "summary": "あなたの行動の特徴を全13章で解説。伝えにくいことを話すときの言い回しや、30日間の実践プランも紹介します。",
       "buy": "{amount}でレポートを購入",
-      "delivery": "お支払いは1回のみ · PDFをメールでお届け",
-      "priceNote": "診断後{duration}限定。通常価格は{amount}です",
+      "payment": "お支払いは1回のみ · 定期購入なし",
+      "delivery": "PDFレポートをメールでお届けします",
+      "priceNote": "診断後{period}以内の購入で{saving}米ドル引き",
       "close": "フォームを閉じる",
       "decline": {
         "question": "同僚の頼みを上手に断るには？",
@@ -4697,14 +4698,14 @@
         "button": "購入する",
         "offer": {
           "regular": "通常価格",
-          "cta": "今なら{offerPrice}米ドルで購入できます",
-          "note": "診断から{duration}は特別価格、その後は{price}米ドルになります",
+          "cta": "割引価格 {offerPrice}米ドル",
+          "note": "割引は診断後{duration}有効です。お支払いは1回限りです。",
           "left": "残り時間",
           "expired": "特別価格の期間は終了しました。現在の価格は{price}米ドルです。もう一度「購入する」を押してください。"
         },
         "sale": {
           "cta": "{occasion}：レポートが{salePrice}米ドル",
-          "note": "セール価格は{day}いっぱい、その後は{price}米ドルになります",
+          "note": "割引は{day}まで有効です。",
           "expired": "セールは終了しました。現在の価格は{price}米ドルです。もう一度「購入する」を押してください。"
         },
         "note": "「購入する」を押すと、{offer}に同意したことになります。カード情報は、セキュリティで保護された決済ページで入力します。",
@@ -4771,7 +4772,7 @@
             "report": "ビッグファイブ詳細レポートには30日間の実践プランが含まれます。",
             "separate": "レポートは別途購入できます。",
             "regular": "価格は{regular}です。",
-            "standard": "診断後{duration}以内は{special}、その後は{regular}です。"
+            "standard": "通常価格は{regular}です。診断後{duration}以内なら{special}で購入できます。"
           },
           "nextTitle": "このあとの流れ",
           "next": [

@@ -4754,9 +4754,10 @@
       "back": "Ver todas as situações",
       "inside": "No relatório completo",
       "summary": "13 seções sobre o seu perfil, sugestões do que dizer em conversas difíceis e um plano de 30 dias.",
-      "buy": "Quero o relatório · {amount}",
-      "delivery": "Pagamento único · PDF por e-mail",
-      "priceNote": "Por {duration} após o teste. Depois, {amount}",
+      "buy": "Comprar relatório por {amount}",
+      "payment": "Pagamento único · Sem assinatura",
+      "delivery": "Você recebe o relatório em PDF por e-mail",
+      "priceNote": "Economize US$ {saving} na compra em até {period} após o teste",
       "close": "Fechar formulário",
       "decline": {
         "question": "Como dizer não a um colega?",
@@ -4895,14 +4896,14 @@
         "text": "O relatório chega ao seu e-mail logo após o pagamento, em PDF, como anexo. O comprovante de pagamento vai para o mesmo endereço.",
         "offer": {
           "regular": "Preço normal",
-          "cta": "Garanta já por US$ {offerPrice}",
-          "note": "Preço especial por {duration} após o teste; depois, US$ {price}",
+          "cta": "Seu relatório por US$ {offerPrice}",
+          "note": "O desconto vale por {duration} após o teste. Você paga uma única vez, sem assinatura.",
           "left": "Restam",
           "expired": "O preço especial já terminou: agora o relatório custa US$ {price}. Clique em “Comprar” de novo."
         },
         "sale": {
           "cta": "{occasion}: relatório por US$ {salePrice}",
-          "note": "Preço promocional até o fim do dia {day}; depois, US$ {price}",
+          "note": "Desconto válido até o fim do dia {day}.",
           "expired": "A promoção já terminou: agora o relatório custa US$ {price}. Clique em “Comprar” de novo."
         },
         "emailLabel": "E-mail para receber o relatório em PDF",
@@ -4975,7 +4976,7 @@
             "report": "O relatório ampliado Big Five com um plano de 30 dias",
             "separate": "pode ser comprado à parte.",
             "regular": "custa {regular}.",
-            "standard": "custa {special} nas primeiras {duration} após o teste e {regular} depois desse período."
+            "standard": "custa {regular}. Se você comprar em até {duration} após o teste, paga {special}."
           },
           "nextTitle": "O que acontece agora",
           "next": [

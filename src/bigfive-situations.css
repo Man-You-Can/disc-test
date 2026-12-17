@@ -38,8 +38,6 @@
 .bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){border-top:1px solid var(--line);padding:18px 20px 10px}
 .bf-cta-price .btn{width:100%;min-height:46px;padding:12px;white-space:normal;line-height:1.35;text-align:center;text-wrap:balance;font-size:15px}
 .bf-cta-price .btn span{min-width:0}
-.bf-cta-price p{margin-top:7px;text-wrap:balance;text-align:center;line-height:1.4;font-size:12.5px}
-#bfTerms{margin-top:2px}
 .bf-buy{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;column-gap:8px;padding:0 20px 5px}
 #bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex:0 0 calc(100% + 40px);margin:0 -20px;min-width:0}
 .bf-choices .bf-redeem{margin:0;max-width:100%}
