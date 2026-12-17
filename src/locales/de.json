@@ -5589,6 +5589,87 @@
       "codeIntro": "Ihr ausführlicher DISG-Bericht ist fertig. Bezahlt hat ihn die Person oder Organisation, die Ihnen den Zugangscode gegeben hat. Der Bericht wurde für dieses Profil erstellt:",
       "codeFooter": "Sie erhalten diese E-Mail, weil Sie auf disc-test.org einen Zugangscode für die Leistung „Ausführliches DISG-Profil“ eingegeben haben. Diesen Bericht geben wir nicht an die Person oder Organisation weiter, die Ihnen den Code gegeben hat. Ihr Ergebnis geben wir nur weiter, wenn der Code für einen Teambericht ausgegeben wurde und Sie sich entschieden haben, es zu teilen: Dann enthält der Teambericht Ihren Namen, Ihr DISG-Profil und Ihre Prozentwerte auf den vier Skalen. Der Bericht ist persönlich und nur für Ihren eigenen Gebrauch bestimmt."
     },
+    "situations": {
+      "intro": {
+        "D": "Sie entscheiden schnell, wo Sie anfangen, und übernehmen die Führung. Sie möchten Ergebnisse sehen und bei Bedarf den Kurs ändern können.",
+        "I": "Sie kommen leicht ins Gespräch und können andere für eine Idee begeistern. Der Austausch gibt Ihnen Energie, Routine ermüdet Sie schnell.",
+        "S": "Sie halten Wort, bringen Aufgaben zu Ende und helfen anderen, sich zu einigen. Vertrauen und ein planbarer Alltag sind Ihnen wichtig.",
+        "C": "Bevor Sie entscheiden, prüfen Sie die Fakten und klären die Anforderungen. Sie möchten wissen, woran Ihre Arbeit gemessen wird.",
+        "DI": "Sie geben schnell eine Richtung vor und ziehen andere mit. Im Eifer des Gefechts versprechen Sie mitunter mehr, als das Team schaffen kann.",
+        "DC": "Sie zerlegen schwierige Aufgaben in einzelne Schritte und prüfen die Annahmen hinter dem Plan. Ihre Fragen klingen manchmal schärfer als beabsichtigt.",
+        "DS": "Sie entscheiden gern selbst, wie Sie ans Ziel kommen. Sind die Prioritäten klar, bleiben Sie dran, bis die Arbeit erledigt ist.",
+        "ID": "Sie wecken Interesse für ein Vorhaben und bieten oft an, die Leitung zu übernehmen. Für Einzelheiten bleibt dann manchmal wenig Zeit.",
+        "IS": "Sie merken, wer im Team Unterstützung braucht. Es fällt Ihnen womöglich schwer, jemanden um eine Überarbeitung zu bitten.",
+        "IC": "Sie präsentieren Ideen einprägsam und stützen sie mit Fakten. Vor einem Auftritt prüfen Sie die Zahlen gern noch einmal.",
+        "SI": "Sie hören beiden Seiten zu und finden Gemeinsamkeiten. Dabei behalten Sie Ihre eigenen Einwände manchmal für sich.",
+        "SC": "Sie gehen gern nach einem klaren Plan vor und prüfen unterwegs die Details. Kurzfristige Änderungen können Sie aus dem Takt bringen.",
+        "SD": "Sie haben die Geduld, lange an einer Sache zu arbeiten. Halten Sie einen Plan für richtig, lassen Sie sich nur schwer umstimmen.",
+        "CD": "Sie bemerken Fehler schnell und sprechen sie direkt an. Ihre Hinweise kommen besser an, wenn Sie die Folgen eines Fehlers erklären.",
+        "CS": "Sie prüfen Einzelheiten sorgfältig und setzen auf bewährte Methoden. Der Einstieg fällt Ihnen leichter, wenn das Ziel klar beschrieben ist.",
+        "CI": "Sie durchdringen komplexe Themen und erklären sie verständlich. Manchmal warten Sie mit der Rückmeldung, bis Sie auch das letzte Detail geprüft haben."
+      },
+      "graph": "Diagramm und wichtigste Merkmale",
+      "title": "Wobei wünschen Sie sich Rat?",
+      "hint": "Wählen Sie eine Situation. Sie erhalten kostenlos einen Tipp zu Ihrem Profil.",
+      "back": "Alle Situationen",
+      "inside": "Im ausführlichen Bericht",
+      "summary": "13 Kapitel zu Ihrem Profil, Formulierungen für schwierige Gespräche und ein Plan für 30 Tage.",
+      "buy": "Bericht für {amount} erhalten",
+      "delivery": "Einmalzahlung · PDF per E-Mail",
+      "priceNote": "Für {duration} nach dem Test, danach {amount}",
+      "close": "Formular schließen",
+      "decline": {
+        "question": "Wie sage ich im Team Nein?",
+        "offer": "Wie Sie eine Bitte ablehnen, Ihre Arbeitsbelastung ansprechen und mit Ihrer Führungskraft Prioritäten setzen.",
+        "advice": {
+          "D": "Sie wissen meist schnell, ob Sie eine Aufgabe übernehmen können. Begründen Sie eine Absage kurz. So kann Ihr Gegenüber gleich weiterplanen.",
+          "I": "Sie lassen sich leicht von einer guten Idee anstecken. Schauen Sie vor einer Zusage in den Kalender. Wie viel Zeit haben Sie wirklich?",
+          "S": "Sie möchten, dass andere sich auf Sie verlassen können. Wenn Sie schon ausgelastet sind, sagen Sie früh Bescheid und nennen Sie einen Termin, den Sie einhalten können.",
+          "C": "Sie brauchen keine genaue Aufwandsrechnung, um Nein zu sagen. Fragen Sie, was genau Sie übernehmen sollen, und sagen Sie, welchen Teil Sie schaffen.",
+          "flat": "Fragen Sie nach der Aufgabe und dem Termin. Vereinbaren Sie dann, wer welchen Teil übernimmt."
+        },
+        "example": {
+          "D": "„Ich muss heute noch etwas abgeben und schaffe die Präsentation nicht. Morgen kann ich die Zahlen prüfen.“",
+          "I": "„Ich kann die Besprechung nicht leiten. Wollen wir in der Mittagspause zusammen den Einstieg vorbereiten?“",
+          "S": "„Heute muss ich ein Projekt abschließen. Ich kann es mir am Donnerstag ansehen. Reicht dir das?“",
+          "C": "„Den ganzen Bericht schaffe ich bis Freitag nicht. Die letzten beiden Tabellen kann ich nachrechnen.“"
+        }
+      },
+      "disagree": {
+        "question": "Wie widerspreche ich meiner Führungskraft?",
+        "offer": "Wie Sie Bedenken äußern, um Unterstützung bitten und Ergebnisse präsentieren, je nach DISC-Stil Ihrer Führungskraft.",
+        "advice": {
+          "D": "Wenn Sie schon eine Lösung sehen, sprechen Sie womöglich zuerst den Fehler an. Nennen Sie das gemeinsame Ziel und schlagen Sie einen anderen Weg dorthin vor.",
+          "I": "Ihnen fallen gleich mehrere Argumente ein? Greifen Sie das Risiko heraus, das für Ihre Führungskraft am meisten zählt. Warten Sie die Antwort ab.",
+          "S": "Um Streit zu vermeiden, sagen Sie vielleicht erst einmal nichts. Das kann wie Zustimmung wirken. Sprechen Sie das Risiko früh an und bieten Sie eine Lösung an.",
+          "C": "Sie haben einen Rechenfehler entdeckt? Erklären Sie zuerst, was sich dadurch an der Entscheidung ändert. Halten Sie die Zahlen für Rückfragen bereit.",
+          "flat": "Klären Sie, was schon feststeht und wo noch Spielraum ist. Greifen Sie einen strittigen Punkt auf und schlagen Sie eine Alternative vor."
+        },
+        "example": {
+          "D": "„Freitag passt. Ich würde mit einem Team anfangen, damit wir die ersten Bestellungen prüfen können.“",
+          "I": "„Die Idee mit der Demo gefällt mir. Wollen wir sie erst zwei Kunden zeigen und schauen, wo es noch hakt?“",
+          "S": "„Wir schaffen es bis Freitag, wenn wir zwei Aufgaben verschieben. Welche haben Vorrang?“",
+          "C": "„Für die Prüfung ist ein Tag eingeplant. Letztes Mal haben wir drei gebraucht. Können wir zwei Tage mehr einplanen?“"
+        }
+      },
+      "work": {
+        "question": "Welche Arbeit passt zu mir?",
+        "offer": "Wo Ihre Stärken gefragt sind, welche Aufgaben auf Dauer anstrengend werden können und worauf Sie bei einem neuen Team achten sollten.",
+        "advice": {
+          "D": "Vielleicht entscheiden Sie gern selbst und sehen schnell, was daraus wird. Das ist etwa bei einer Produkteinführung oder in der Projektleitung gefragt. Erkundigen Sie sich nach Ihrem Entscheidungsspielraum.",
+          "I": "Wann haben Sie zuletzt andere für eine Idee begeistert? Dieses Talent hilft im Vertrieb, in Schulungen oder in der Kundenberatung. Fragen Sie, wie ein typischer Arbeitstag aussieht.",
+          "S": "Es könnte Ihnen liegen, neue Mitarbeitende einzuarbeiten oder Kunden über längere Zeit zu betreuen. Wenn Ihnen Planbarkeit wichtig ist, fragen Sie nach den Abläufen im Team.",
+          "C": "Gehen Sie Fehlern gern auf den Grund und verbessern Abläufe? Dann lohnt sich ein Blick auf Datenanalyse oder Qualitätssicherung. Fragen Sie, wie das Team Ergebnisse prüft.",
+          "flat": "Kein Stil überwiegt deutlich. Denken Sie an zwei Aufgaben, die Ihnen Spaß gemacht haben. Was war bei Tempo, Freiraum und Kontakt zu anderen ähnlich?"
+        },
+        "example": {
+          "D": "„Was darf ich schon im ersten Monat selbst entscheiden?“",
+          "I": "„Mit wem arbeite ich am häufigsten zusammen und woran?“",
+          "S": "„Wie oft ändern sich die Prioritäten? Wer entscheidet, was warten kann?“",
+          "C": "„Können Sie mir ein Beispiel für eine Arbeit zeigen, die das Team besonders gelungen findet?“"
+        }
+      }
+    },
     "product": {
       "title": "Ausführlicher DISG-Bericht – 13 Kapitel zu Ihrem Ergebnis",
       "description": "Ausführlicher DISG-Bericht zu Ihrem Testergebnis: jede Skala erklärt, fünf Übungen, ein 30-Tage-Plan und ein Blatt für Ihr Team. PDF per E-Mail, {price} €.",

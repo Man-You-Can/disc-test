@@ -5579,6 +5579,87 @@
       "codeIntro": "Your in-depth DISC report is ready. It was paid for by whoever gave you the access code. It was prepared for this profile:",
       "codeFooter": "You’re receiving this email because you entered an access code for the “In-depth DISC profile” service on disc-test.org. We don’t pass this report on to whoever gave you the code. Your result is shared only if the code was issued for a team report and you chose to share it: the team report then includes your name, your DISC profile and your percentages on the four scales. The report is personalized and intended for your personal use only."
     },
+    "situations": {
+      "intro": {
+        "D": "You’re quick to pick a starting point and take charge. You like to see results and have room to change course.",
+        "I": "You make connections easily and get people excited about ideas. You thrive on a lively exchange and tire of routine.",
+        "S": "You keep your word, follow through and help people find common ground. Trust and a predictable pace matter to you.",
+        "C": "You check the facts and clarify the brief before deciding. You like to know how people will judge the work.",
+        "DI": "You set a direction quickly and bring people along. In the moment, it’s easy to promise more than the team can deliver.",
+        "DC": "You break down complex problems and test the assumptions behind a plan. Your questions can sound sharper than you intend.",
+        "DS": "You like to choose your own route to a goal. Once priorities are clear, you keep things moving until the job is done.",
+        "ID": "You get people interested in a project and often volunteer to lead it. You may leave yourself too little time for the details.",
+        "IS": "You notice when someone on the team could use a hand. Telling them their work needs another pass can be harder.",
+        "IC": "You know how to make a point stick and back it up with facts. You may want one last check before you speak up.",
+        "SI": "You hear both sides out and help people agree. Sometimes that means keeping your own objections to yourself.",
+        "SC": "You like a clear routine and check the details as you go. A sudden change of plan can throw you off your stride.",
+        "SD": "You have the patience to stick with a task for the long haul. Once you trust a plan, it takes a lot to change your mind.",
+        "CD": "You spot mistakes quickly and speak up about them. It helps to explain why an error matters before asking for a fix.",
+        "CS": "You check the details carefully and prefer methods you can rely on. You work best when you know what a good result looks like.",
+        "CI": "You get to the bottom of complex questions and explain them in plain language. You may hold off sharing a finding until you’ve checked every detail."
+      },
+      "graph": "Graph and key traits",
+      "title": "What would you like help with?",
+      "hint": "Choose a situation for a free tip based on your profile.",
+      "back": "All situations",
+      "inside": "In your full report",
+      "summary": "13 sections on your profile, phrases to try in difficult conversations and a 30-day development plan.",
+      "buy": "Get my report for {amount}",
+      "delivery": "One-time payment · PDF by email",
+      "priceNote": "For {duration} after the test, then {amount}",
+      "close": "Close checkout",
+      "decline": {
+        "question": "How do I say no to a colleague?",
+        "offer": "How to turn down requests, talk to your manager about your workload and agree on what comes first.",
+        "advice": {
+          "D": "You tend to decide quickly. If your answer is no, give a brief reason so your colleague can work out their next move.",
+          "I": "It’s easy to get caught up in someone else’s enthusiasm. Check your calendar before you commit and be specific about what you have time for.",
+          "S": "You want people to know they can count on you. If you’re already stretched, say so early and offer a time you can stick to.",
+          "C": "You don’t need a detailed estimate to justify saying no. Find out which part they want you to handle and be clear about how much you can take on.",
+          "flat": "Ask what they need and when. Then agree on which parts you can cover and which ones they’ll handle."
+        },
+        "example": {
+          "D": "“I’m on a deadline today, so I can’t do the slides. I can check the numbers tomorrow.”",
+          "I": "“I can’t lead the session. Want to run through the opening together over lunch?”",
+          "S": "“I’m up against a deadline today. I could look at it on Thursday. Would that work?”",
+          "C": "“I can’t review the whole report by Friday. I can check the figures in the last two tables.”"
+        }
+      },
+      "disagree": {
+        "question": "How do I disagree with my manager?",
+        "offer": "How to raise concerns, ask for support and present results to managers with each of the four DISC styles.",
+        "advice": {
+          "D": "When you can see a better way, you may be quick to point out what’s wrong. Start with the goal you share, then suggest a different way to get there.",
+          "I": "You may have plenty of arguments. Pick the one risk your manager cares about most, then pause and hear what they think.",
+          "S": "Keeping quiet can feel like the best way to avoid a clash. Your manager might hear it as agreement. Flag the risk early and suggest a way forward.",
+          "C": "Spotted a mistake in the figures? Lead with what it means for the decision. Have the calculations handy in case your manager asks.",
+          "flat": "Check what’s already settled and what’s still open. Pick one point you’d change and offer an alternative."
+        },
+        "example": {
+          "D": "“Friday works for me. Let’s start with one team so we can check the first few orders.”",
+          "I": "“I like the idea of a demo. Could we try it with two clients first and see where they get stuck?”",
+          "S": "“We can make Friday if we move two tasks to next week. Which ones do you want to keep?”",
+          "C": "“We’ve allowed one day for review. Last time it took three. Can we build in two more days?”"
+        }
+      },
+      "work": {
+        "question": "What kind of work would suit me?",
+        "offer": "Which roles draw on your strengths, what might wear you out and what to look for in a team.",
+        "advice": {
+          "D": "You might enjoy owning decisions and seeing the results quickly, for instance on a product launch or as a project lead. Ask how much say you’d have.",
+          "I": "Think of a time you got people excited about an idea. That skill can come in handy in sales, training or client work. Ask what a typical day looks like.",
+          "S": "Mentoring or looking after long-term clients could be a good fit. If a steady pace matters to you, ask how the team plans its work.",
+          "C": "If you enjoy tracking down errors and improving how things work, consider data analysis or quality assurance. Ask how the team reviews its work.",
+          "flat": "No single style stands out. Think of two tasks you enjoyed. What did they have in common in terms of pace, independence and time spent with others?"
+        },
+        "example": {
+          "D": "“Which decisions would be mine to make in the first month?”",
+          "I": "“Who would I work with most often, and what would we work on together?”",
+          "S": "“How often do priorities change here? Who decides what can wait?”",
+          "C": "“Could you show me an example of work your team considers excellent?”"
+        }
+      }
+    },
     "product": {
       "title": "In-Depth DISC Report — 13 Sections Built From Your Result",
       "description": "An in-depth DISC report built from your test result: every scale explained, five practices, a 30-day plan, a sheet for your colleagues. PDF by email, US${price}.",

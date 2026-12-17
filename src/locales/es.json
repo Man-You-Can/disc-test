@@ -4642,6 +4642,87 @@
       "codeIntro": "Su informe DISC ampliado está listo. Lo ha pagado quien le dio el código de acceso. Se ha elaborado para este perfil:",
       "codeFooter": "Ha recibido este correo porque introdujo un código de acceso al servicio «Perfil DISC ampliado» en disc-test.org. No facilitamos este informe a quien le dio el código. Su resultado solo se comparte si el código se emitió para un informe del equipo y usted eligió compartirlo: en ese caso, el informe del equipo incluye su nombre, su perfil DISC y sus porcentajes en las cuatro escalas. El informe es personalizado y está destinado únicamente a su uso privado."
     },
+    "situations": {
+      "intro": {
+        "D": "Decide pronto por dónde empezar y toma la iniciativa. Le gusta ver resultados y tener margen para cambiar de rumbo.",
+        "I": "Le resulta fácil conocer gente y despertar interés por una idea. Disfruta del intercambio de opiniones y se cansa de la rutina.",
+        "S": "Cumple su palabra, termina lo que empieza y ayuda a los demás a ponerse de acuerdo. Valora la confianza y saber qué esperar.",
+        "C": "Antes de decidir, comprueba los datos y aclara qué se espera del trabajo. Le importa saber cómo se evaluará el resultado.",
+        "DI": "Marca el rumbo enseguida y consigue que otros se sumen. Con el entusiasmo del momento puede prometer más de lo que el equipo puede hacer.",
+        "DC": "Divide los problemas complejos en partes y examina en qué se basa el plan. A veces sus preguntas suenan más duras de lo que pretendía.",
+        "DS": "Prefiere decidir cómo alcanzar la meta. Con las prioridades claras, avanza con constancia hasta terminar.",
+        "ID": "Sabe despertar el interés de los demás y suele ofrecerse para dirigir el proyecto. A veces le falta tiempo para los detalles.",
+        "IS": "Se da cuenta de quién necesita ayuda en el equipo. Puede costarle decirle a alguien que tiene que rehacer su trabajo.",
+        "IC": "Sabe presentar una idea de forma memorable y respaldarla con datos. Antes de hablar, quizá prefiera comprobarlos una vez más.",
+        "SI": "Escucha a ambas partes y encuentra puntos de acuerdo. A veces se guarda sus propias objeciones.",
+        "SC": "Le gusta seguir un orden claro y revisar los detalles sobre la marcha. Los cambios de última hora pueden romperle el ritmo.",
+        "SD": "Tiene paciencia para trabajar mucho tiempo en una misma tarea. Cuando confía en un plan, cuesta hacerle cambiar de opinión.",
+        "CD": "Detecta enseguida los errores y los señala sin rodeos. A sus colegas les ayuda saber qué consecuencias tendría el fallo.",
+        "CS": "Revisa los detalles con cuidado y confía en métodos que ya han dado resultado. Le resulta más fácil arrancar con una meta bien definida.",
+        "CI": "Sabe analizar temas complejos y explicarlos con palabras sencillas. A veces espera a comprobar hasta el último detalle antes de compartir sus conclusiones."
+      },
+      "graph": "Gráfico y rasgos principales",
+      "title": "¿Qué le gustaría resolver?",
+      "hint": "Elija una situación para ver un consejo gratuito según su perfil.",
+      "back": "Ver todas las situaciones",
+      "inside": "En el informe completo",
+      "summary": "13 apartados sobre su perfil, ejemplos de qué decir en conversaciones difíciles y un plan de 30 días.",
+      "buy": "Obtener el informe por {amount}",
+      "delivery": "Pago único · PDF por correo electrónico",
+      "priceNote": "Durante {duration} tras el test. Después, {amount}",
+      "close": "Cerrar el formulario",
+      "decline": {
+        "question": "¿Cómo le digo que no a un compañero?",
+        "offer": "Cómo rechazar una petición, hablar de la carga de trabajo con su jefe y acordar qué tiene prioridad.",
+        "advice": {
+          "D": "Suele decidir enseguida si puede hacerse cargo de algo. Si la respuesta es no, explique brevemente el motivo. Así su compañero podrá buscar otra solución.",
+          "I": "Es fácil contagiarse del entusiasmo ajeno y comprometerse de más. Antes de responder, revise la agenda y piense cuánto tiempo puede dedicarle.",
+          "S": "Le importa que los demás puedan contar con usted. Si ya tiene demasiado trabajo, dígalo cuanto antes y proponga una fecha que pueda cumplir.",
+          "C": "No hace falta calcular cada hora de trabajo para justificar un no. Pregunte qué parte necesita que haga usted y aclare hasta dónde puede llegar.",
+          "flat": "Pregunte qué se necesita y para cuándo. Acuerden qué parte puede hacer usted y de qué se ocupará su compañero."
+        },
+        "example": {
+          "D": "«Hoy tengo una entrega y no puedo preparar la presentación. Mañana puedo revisar las cifras».",
+          "I": "«No puedo dirigir la reunión. ¿Vemos juntos cómo empezar mientras almorzamos?»",
+          "S": "«Hoy no llego, tengo que entregar un proyecto. ¿Te sirve si lo miro el jueves?»",
+          "C": "«No puedo revisar todo el informe para el viernes. Sí puedo comprobar los cálculos de las dos últimas tablas»."
+        }
+      },
+      "disagree": {
+        "question": "¿Cómo discrepar de mi jefe?",
+        "offer": "Cómo expresar desacuerdo, pedir ayuda y presentar resultados según el estilo DISC de su jefe.",
+        "advice": {
+          "D": "Si ya ve una solución, quizá le salga señalar el fallo de entrada. Empiece por el objetivo que comparten y proponga otra forma de alcanzarlo.",
+          "I": "Aunque se le ocurran muchos argumentos, elija el riesgo que más le preocupe a su jefe. Haga una pausa para escuchar su respuesta.",
+          "S": "Puede que prefiera callarse para evitar una discusión. Su jefe podría interpretar ese silencio como un sí. Señale el riesgo a tiempo y proponga una salida.",
+          "C": "¿Ha visto un error en las cifras? Explique primero cómo afecta a la decisión. Tenga los cálculos a mano por si le piden más detalles.",
+          "flat": "Averigüe qué se ha decidido y qué se puede cambiar todavía. Elija un punto en el que discrepe y ofrezca una alternativa."
+        },
+        "example": {
+          "D": "«Me parece bien empezar el viernes. Propongo hacerlo con un solo equipo para poder revisar los primeros pedidos».",
+          "I": "«Me gusta la idea de la demostración. ¿Y si la probamos con dos clientes para ver qué dudas les surgen?»",
+          "S": "«Llegamos al viernes si aplazamos dos tareas. ¿Cuáles tienen prioridad?»",
+          "C": "«Hemos previsto un día para la revisión. La última vez nos llevó tres. ¿Podemos añadir dos días?»"
+        }
+      },
+      "work": {
+        "question": "¿Qué tipo de trabajo encaja conmigo?",
+        "offer": "En qué puestos puede aprovechar sus puntos fuertes, qué tareas podrían agotarle y cómo conocer mejor al futuro equipo.",
+        "advice": {
+          "D": "Quizá disfrute de un trabajo en el que pueda decidir y ver pronto los resultados, por ejemplo, dirigir un proyecto o lanzar un producto. Pregunte qué margen de decisión tendría.",
+          "I": "Piense en una ocasión en que logró entusiasmar a otros con una idea. Esa facilidad puede ser útil en ventas, formación o atención al cliente. Pregunte cómo es un día habitual.",
+          "S": "Puede sentirse a gusto orientando a compañeros o atendiendo a clientes habituales. Si valora un ritmo estable, pregunte cómo organiza el equipo su trabajo.",
+          "C": "Si disfruta buscando la causa de los errores y mejorando procesos, explore el análisis de datos o el control de calidad. Pregunte cómo revisan el trabajo.",
+          "flat": "No predomina un solo estilo. Piense en dos tareas que le gusten. ¿Qué tienen en común en cuanto a ritmo, autonomía y trato con otras personas?"
+        },
+        "example": {
+          "D": "«¿Qué decisiones podría tomar por mi cuenta durante el primer mes?»",
+          "I": "«¿Con quién trabajaría más a menudo y qué haríamos juntos?»",
+          "S": "«¿Con qué frecuencia cambian las prioridades? ¿Quién decide qué puede esperar?»",
+          "C": "«¿Podría enseñarme un ejemplo de un trabajo que el equipo considere excelente?»"
+        }
+      }
+    },
     "product": {
       "title": "Informe DISC ampliado: 13 secciones sobre su resultado",
       "description": "Informe DISC ampliado sobre su resultado: análisis de cada escala, cinco prácticas, un plan de 30 días y una hoja para sus compañeros. PDF por correo, {price} USD.",

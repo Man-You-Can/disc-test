@@ -4670,6 +4670,87 @@
       "codeIntro": "Twój rozszerzony raport DISC jest gotowy. Zapłaciła za niego osoba lub organizacja, która dała ci kod dostępu. Przygotowaliśmy go dla profilu:",
       "codeFooter": "Otrzymujesz tę wiadomość, ponieważ w serwisie disc-test.org wpisano kod dostępu do usługi „Rozszerzony profil DISC” z tym adresem e-mail. Tego raportu nie przekazujemy osobie, która wydała kod. Twój wynik trafia do raportu o zespole (imię, profil DISC i wyniki w procentach na czterech skalach) tylko wtedy, gdy kod wydano do takiego raportu, a przy wpisywaniu kodu wybrano „Odbierz raport i udostępnij wynik”. Raport jest imienny i przeznaczony wyłącznie do użytku własnego."
     },
+    "situations": {
+      "intro": {
+        "D": "Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla Ciebie widoczne efekty i swoboda zmiany planu.",
+        "I": "Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje Ci energii, a rutyna szybko męczy.",
+        "S": "Dotrzymujesz słowa, kończysz rozpoczęte sprawy i pomagasz innym się porozumieć. Cenisz zaufanie i przewidywalność.",
+        "C": "Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana Twoja praca.",
+        "DI": "Szybko wyznaczasz kierunek i pociągasz za sobą innych. W przypływie entuzjazmu możesz obiecać więcej, niż zespół zdąży zrobić.",
+        "DC": "Dzielisz złożony problem na części i sprawdzasz założenia planu. Twoje pytania czasem brzmią ostrzej, niż zamierzasz.",
+        "DS": "Lubisz samodzielnie wybierać drogę do celu. Gdy priorytety są jasne, konsekwentnie doprowadzasz sprawy do końca.",
+        "ID": "Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje Ci czasu na szczegóły.",
+        "IS": "Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa Ci powiedzieć komuś, że musi poprawić swoją pracę.",
+        "IC": "Umiesz przedstawić pomysł tak, że zapada w pamięć, i poprzeć go faktami. Przed wystąpieniem lubisz jeszcze raz wszystko sprawdzić.",
+        "SI": "Wysłuchujesz obu stron i znajdujesz wspólny punkt widzenia. Czasami zachowujesz własne zastrzeżenia dla siebie.",
+        "SC": "Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może Cię wybić z rytmu.",
+        "SD": "Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno Cię przekonać do zmiany zdania.",
+        "CD": "Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć Twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.",
+        "CS": "Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej Ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.",
+        "CI": "Zgłębiasz trudne tematy i potrafisz je prosto wyjaśnić. Czasem czekasz z przedstawieniem wniosków, aż sprawdzisz ostatni szczegół."
+      },
+      "graph": "Wykres i główne cechy",
+      "title": "Co chcesz teraz omówić?",
+      "hint": "Wybierz sytuację, a otrzymasz bezpłatną wskazówkę dopasowaną do Twojego profilu.",
+      "back": "Wszystkie sytuacje",
+      "inside": "W pełnym raporcie",
+      "summary": "13 rozdziałów o Twoim profilu, przykładowe wypowiedzi na trudne rozmowy i plan rozwoju na 30 dni.",
+      "buy": "Zamawiam raport za {amount}",
+      "delivery": "Płatność jednorazowa · PDF na e-mail",
+      "priceNote": "Przez {duration} od testu, później {amount}",
+      "close": "Zamknij formularz",
+      "decline": {
+        "question": "Jak odmówić komuś z zespołu?",
+        "offer": "Jak odmawiać bez długich wyjaśnień, rozmawiać o nadmiarze pracy i ustalać priorytety z przełożonym.",
+        "advice": {
+          "D": "Zwykle szybko wiesz, czy możesz wziąć na siebie zadanie. Jeśli odmawiasz, krótko wyjaśnij dlaczego. Drugiej osobie łatwiej będzie znaleźć inne rozwiązanie.",
+          "I": "Łatwo Ci się zarazić czyimś entuzjazmem i obiecać za dużo. Zanim odpowiesz, zajrzyj do kalendarza i sprawdź, ile czasu możesz poświęcić na pomoc.",
+          "S": "Zależy Ci na tym, żeby inni mogli na Tobie polegać. Jeśli masz już za dużo pracy, powiedz o tym od razu i zaproponuj realny termin.",
+          "C": "Nie musisz wyliczać każdej godziny pracy, żeby uzasadnić odmowę. Zapytaj, o którą część zadania chodzi, i powiedz, ile zdążysz zrobić.",
+          "flat": "Zapytaj, co trzeba zrobić i na kiedy. Potem uzgodnijcie, którą część zadania bierzesz na siebie."
+        },
+        "example": {
+          "D": "„Dziś mam termin oddania projektu, więc nie przygotuję prezentacji. Jutro mogę sprawdzić liczby”.",
+          "I": "„Nie dam rady poprowadzić spotkania. Może przy obiedzie omówimy, jak je zacząć?”",
+          "S": "„Dziś muszę skończyć projekt. Mogę na to zerknąć w czwartek. Pasuje Ci?”",
+          "C": "„Do piątku nie przeczytam całego raportu. Mogę sprawdzić obliczenia w dwóch ostatnich tabelach”."
+        }
+      },
+      "disagree": {
+        "question": "Jak się nie zgodzić z szefem?",
+        "offer": "Jak zgłaszać zastrzeżenia, prosić o wsparcie i przedstawiać wyniki w zależności od stylu DISC przełożonego.",
+        "advice": {
+          "D": "Gdy widzisz rozwiązanie, możesz odruchowo zacząć od wskazania błędu. Przypomnij, co chcecie osiągnąć, i zaproponuj inną drogę do celu.",
+          "I": "Masz w zanadrzu kilka argumentów? Wybierz to ryzyko, które najbardziej interesuje szefa. Zrób przerwę i wysłuchaj odpowiedzi.",
+          "S": "Czasem milczysz, żeby uniknąć sporu. Szef może to odebrać jako zgodę. Uprzedź go o ryzyku i zaproponuj rozwiązanie.",
+          "C": "W obliczeniach jest błąd? Najpierw powiedz, co to zmienia w decyzji, którą macie podjąć. Szczegóły zachowaj na wypadek pytań.",
+          "flat": "Ustal, co już postanowiono, a co jeszcze można zmienić. Wybierz jedną kwestię sporną i przedstaw inny pomysł."
+        },
+        "example": {
+          "D": "„Piątek mi odpowiada. Zacznijmy od jednego zespołu, żebyśmy zdążyli sprawdzić pierwsze zamówienia”.",
+          "I": "„Podoba mi się pomysł z prezentacją. Może pokażemy ją najpierw dwóm klientom i zobaczymy, o co zapytają?”",
+          "S": "„Zdążymy do piątku, jeśli przesuniemy dwa zadania. Które są najważniejsze?”",
+          "C": "„Na sprawdzenie mamy jeden dzień. Ostatnio zajęło to trzy. Czy możemy dodać dwa dni?”"
+        }
+      },
+      "work": {
+        "question": "Jaka praca do mnie pasuje?",
+        "offer": "W jakich rolach wykorzystasz swoje mocne strony, co może Cię męczyć i o co warto zapytać przyszły zespół.",
+        "advice": {
+          "D": "Może Ci odpowiadać praca, w której samodzielnie podejmujesz decyzje i szybko widzisz efekty, np. przy wprowadzaniu produktu na rynek. Zapytaj o zakres odpowiedzialności.",
+          "I": "Przypomnij sobie, kiedy udało Ci się zarazić innych swoim pomysłem. To przydatne w sprzedaży, szkoleniach i kontakcie z klientami. Zapytaj, jak wygląda zwykły dzień pracy.",
+          "S": "Możesz dobrze się czuć w roli mentora lub w stałej obsłudze klientów. Jeśli cenisz przewidywalność, zapytaj, jak zespół planuje pracę.",
+          "C": "Jeśli lubisz szukać przyczyn błędów i usprawniać pracę, rozważ analizę danych lub kontrolę jakości. Zapytaj, jak zespół sprawdza wyniki.",
+          "flat": "Żaden styl wyraźnie nie dominuje. Przypomnij sobie dwa zadania, które lubisz. Co je łączy pod względem tempa, samodzielności i kontaktu z ludźmi?"
+        },
+        "example": {
+          "D": "„Jakie decyzje mogę podejmować samodzielnie już w pierwszym miesiącu?”",
+          "I": "„Z kim będę najczęściej pracować i nad czym?”",
+          "S": "„Jak często zmieniają się priorytety? Kto decyduje, co może poczekać?”",
+          "C": "„Czy mogę zobaczyć przykład pracy, którą zespół uważa za szczególnie udaną?”"
+        }
+      }
+    },
     "product": {
       "title": "Rozszerzony raport DISC – 13 rozdziałów o twoim wyniku",
       "description": "Rozszerzony raport DISC na podstawie twojego wyniku: skala po skali, pięć ćwiczeń, plan na 30 dni i karta dla współpracowników. PDF na e-mail, {price} USD.",

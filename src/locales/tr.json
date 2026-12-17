@@ -4635,6 +4635,87 @@
       "codeIntro": "Genişletilmiş DISC raporunuz hazır. Ücretini, size erişim kodunu verenler ödedi. Rapor şu profil için hazırlandı:",
       "codeFooter": "Bu e-postayı, disc-test.org sitesinde “Genişletilmiş DISC profili” hizmeti için bir erişim kodu girdiğiniz için aldınız. Bu raporu kodu verenlere iletmeyiz. Sonucunuz yalnızca kod ekip raporu için verildiyse ve paylaşmayı siz seçtiyseniz iletilir: bu durumda ekip raporunda adınız, DISC profiliniz ve dört ölçekteki yüzdeleriniz yer alır. Rapor kişiye özeldir ve yalnızca kişisel kullanım içindir."
     },
+    "situations": {
+      "intro": {
+        "D": "Nereden başlayacağınıza çabuk karar verir, sorumluluk alırsınız. Sonucu görmek ve gerektiğinde planı değiştirebilmek istersiniz.",
+        "I": "Kolayca sohbet başlatır, insanları bir fikre ısındırırsınız. Fikir alışverişi size enerji verirken tekdüze işler sizi çabuk yorar.",
+        "S": "Sözünüzü tutar, başladığınız işi bitirir ve insanların uzlaşmasına yardımcı olursunuz. Güven duymak ve önünüzü görebilmek sizin için önemlidir.",
+        "C": "Karar vermeden önce bilgileri kontrol eder, sizden ne beklendiğini netleştirirsiniz. İşinizin nasıl değerlendirileceğini bilmek istersiniz.",
+        "DI": "Yönünüzü çabuk belirler, başkalarını da peşinizden sürüklersiniz. Heyecanla ekibin yetiştirebileceğinden fazlasına söz verebilirsiniz.",
+        "DC": "Karmaşık işleri parçalara ayırır, planın dayandığı varsayımları incelersiniz. Sorularınız bazen istediğinizden daha sert duyulabilir.",
+        "DS": "Hedefe nasıl ulaşacağınızı kendiniz belirlemek istersiniz. Öncelikler belli olduğunda istikrarlı bir şekilde ilerleyip işi bitirirsiniz.",
+        "ID": "İnsanların ilgisini çeker, çoğu zaman projeye öncülük etmeye gönüllü olursunuz. Bazen ayrıntılara yeterince zaman kalmaz.",
+        "IS": "Ekipte kimin desteğe ihtiyacı olduğunu fark edersiniz. Birine yaptığı işi yeniden ele alması gerektiğini söylemek size zor gelebilir.",
+        "IC": "Fikirlerinizi akılda kalacak şekilde anlatır, verilerle desteklersiniz. Bazen söz almadan önce her şeyi bir kez daha kontrol etmek istersiniz.",
+        "SI": "İki tarafı da dinler, ortak bir nokta bulursunuz. Bazen kendi itirazlarınızı dile getirmeyebilirsiniz.",
+        "SC": "Belli bir sırayla çalışır, ilerledikçe ayrıntıları kontrol edersiniz. Son dakika değişiklikleri temponuzu bozabilir.",
+        "SD": "Bir iş üzerinde uzun süre sabırla çalışabilirsiniz. Planın doğru olduğuna inanıyorsanız fikrinizi değiştirmek kolay olmaz.",
+        "CD": "Hataları çabuk fark eder, açıkça dile getirirsiniz. Bir hatanın neyi etkilediğini anlattığınızda ekip arkadaşlarınız sizi daha iyi anlar.",
+        "CS": "Ayrıntıları dikkatle inceler, daha önce işe yaramış yöntemlere güvenirsiniz. Beklenen sonuç belli olduğunda işe başlamak kolaylaşır.",
+        "CI": "Karmaşık konuları derinlemesine inceler ve sade bir dille anlatırsınız. Bazen son ayrıntıyı da kontrol edene kadar bulgularınızı paylaşmayı ertelersiniz."
+      },
+      "graph": "Grafik ve öne çıkan özellikler",
+      "title": "Hangi konuda öneri istersiniz?",
+      "hint": "Bir durum seçin, profilinize uygun öneriyi ücretsiz okuyun.",
+      "back": "Tüm durumlar",
+      "inside": "Ayrıntılı raporda",
+      "summary": "Profilinizi anlatan 13 bölüm, zor konuşmalarda kullanabileceğiniz örnek cümleler ve 30 günlük gelişim planı.",
+      "buy": "Raporu al · {amount}",
+      "delivery": "Tek seferlik ödeme · E-postayla PDF",
+      "priceNote": "Testten sonra {duration} boyunca geçerli. Sonraki fiyat {amount}",
+      "close": "Formu kapat",
+      "decline": {
+        "question": "İş arkadaşıma nasıl hayır derim?",
+        "offer": "Bir isteği nasıl geri çevirebileceğiniz, iş yükünüzü yöneticinizle nasıl konuşacağınız ve öncelikleri nasıl belirleyeceğiniz.",
+        "advice": {
+          "D": "Bir işi üstlenip üstlenemeyeceğinize genellikle çabuk karar verirsiniz. Yanıtınız hayırsa nedenini kısaca söyleyin. Böylece arkadaşınız başka bir çözüm arayabilir.",
+          "I": "Birinin heyecanına kapılıp yapabileceğinizden fazlasına söz verebilirsiniz. Yanıt vermeden önce takviminize bakın ve ne kadar zaman ayırabileceğinizi söyleyin.",
+          "S": "İnsanların size güvenmesi sizin için önemli. Programınız doluysa bunu en başta söyleyin ve tutabileceğiniz bir tarih verin.",
+          "C": "Hayır demek için işin kaç saat süreceğini tek tek hesaplamanız gerekmez. Sizden hangi kısmı üstlenmenizin beklendiğini sorun ve ne kadarını yapabileceğinizi belirtin.",
+          "flat": "Neye, ne zamana kadar ihtiyaç olduğunu sorun. Ardından işin hangi kısmını kimin yapacağını netleştirin."
+        },
+        "example": {
+          "D": "“Bugün bir teslimim var, sunumu hazırlayamam. Yarın rakamları kontrol edebilirim.”",
+          "I": "“Toplantıyı yönetemem. Öğle arasında nasıl başlayacağını birlikte konuşalım mı?”",
+          "S": "“Bugün projeyi teslim etmem gerekiyor. Perşembe günü bakabilirim. Sana uyar mı?”",
+          "C": "“Cuma gününe kadar raporun tamamına bakamam. Son iki tablodaki hesapları kontrol edebilirim.”"
+        }
+      },
+      "disagree": {
+        "question": "Yöneticime nasıl itiraz ederim?",
+        "offer": "Dört DISC stiline göre yöneticinize itiraz etmenin, destek istemenin ve sonuçları sunmanın yolları.",
+        "advice": {
+          "D": "Çözümü gördüğünüzde önce hatayı söylemek isteyebilirsiniz. Önce ortak hedefinizi hatırlatın, ardından o hedefe ulaşmak için başka bir yol önerin.",
+          "I": "Aklınızda pek çok gerekçe olabilir. Yöneticiniz için en önemli riski seçin. Ardından durup yanıtını dinleyin.",
+          "S": "Tartışma çıkmasın diye sessiz kalabilirsiniz. Yöneticiniz bunu onay olarak yorumlayabilir. Riski erkenden dile getirip bir çözüm önerin.",
+          "C": "Hesapta bir hata mı fark ettiniz? Önce bunun kararı nasıl etkileyeceğini anlatın. Sorulursa göstermek için hesapları hazır tutun.",
+          "flat": "Hangi kararların kesinleştiğini, nelerin hâlâ değişebileceğini sorun. Katılmadığınız bir noktayı seçip bir alternatif sunun."
+        },
+        "example": {
+          "D": "“Cuma günü başlayalım. İlk siparişleri kontrol etmeye zaman kalsın diye tek bir ekiple başlamayı öneriyorum.”",
+          "I": "“Demo fikri hoşuma gitti. Önce iki müşteriye gösterip nerede takıldıklarını görsek nasıl olur?”",
+          "S": "“İki işi ertelersek cumaya yetişiriz. Hangilerine öncelik verelim?”",
+          "C": "“Kontrol için bir gün ayırdık. Geçen sefer üç gün sürmüştü. İki gün daha ekleyebilir miyiz?”"
+        }
+      },
+      "work": {
+        "question": "Bana nasıl bir iş uygun?",
+        "offer": "Güçlü yönlerinizi kullanabileceğiniz roller, sizi yorabilecek işler ve yeni bir ekibe katılmadan önce sorabileceğiniz sorular.",
+        "advice": {
+          "D": "Kararları kendiniz verip sonuçlarını kısa sürede görebileceğiniz işler size uygun olabilir. Örneğin bir ürünün piyasaya çıkışını yönetirken hangi konularda yetkili olacağınızı sorun.",
+          "I": "Bir fikre insanları nasıl ortak ettiğinizi hatırlayın. Bu beceri satışta, eğitimde ve müşteri ilişkilerinde işinize yarayabilir. Sıradan bir iş gününün nasıl geçtiğini sorun.",
+          "S": "Yeni çalışanlara yol göstermek veya aynı müşterilerle uzun süre çalışmak size uygun olabilir. Düzenli bir çalışma temposu sizin için önemliyse ekibin işlerini nasıl planladığını sorun.",
+          "C": "Hataların kaynağını bulmayı ve işleyişi iyileştirmeyi seviyorsanız veri analizi veya kalite kontrolü ilginizi çekebilir. Ekibin sonuçları nasıl değerlendirdiğini sorun.",
+          "flat": "Tek bir stil belirgin biçimde öne çıkmıyor. Sevdiğiniz iki işi düşünün. Tempo, karar özgürlüğü ve insanlarla iletişim açısından ortak noktaları neler?"
+        },
+        "example": {
+          "D": "“İlk ayda hangi kararları kendi başıma verebilirim?”",
+          "I": "“En sık kimlerle çalışacağım, birlikte neler yapacağız?”",
+          "S": "“Öncelikler ne sıklıkla değişiyor? Hangi işlerin bekleyebileceğine kim karar veriyor?”",
+          "C": "“Ekibin çok başarılı bulduğu bir işe örnek gösterebilir misiniz?”"
+        }
+      }
+    },
     "product": {
       "title": "Genişletilmiş DISC raporu — sonucunuza özel 13 bölüm",
       "description": "Test sonucunuza özel genişletilmiş DISC raporu: her ölçeğin yorumu, beş alıştırma, 30 günlük plan ve ekibiniz için bir sayfa. E-postayla PDF, {price} USD.",

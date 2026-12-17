@@ -5588,6 +5588,87 @@
       "codeIntro": "Votre rapport DISC détaillé est prêt. Il a été payé par la personne ou l'organisation qui vous a remis le code d'accès. Le rapport a été établi pour ce profil :",
       "codeFooter": "Vous recevez cet e-mail parce que vous avez saisi un code d'accès au service « Profil DISC détaillé » sur disc-test.org. Nous ne transmettons pas ce rapport à la personne qui vous a remis le code. Votre résultat n'est transmis que si le code a été émis pour un rapport d'équipe et que vous avez choisi de le partager : le rapport d'équipe comprend alors votre nom, votre profil DISC et vos pourcentages sur les quatre échelles. Le rapport est nominatif et réservé à votre usage personnel."
     },
+    "situations": {
+      "intro": {
+        "D": "Vous décidez vite par où commencer et prenez les choses en main. Vous aimez voir les résultats et garder la liberté de changer de cap.",
+        "I": "Vous allez facilement vers les autres et savez leur donner envie de vous suivre. Les échanges vous stimulent, la routine vous lasse vite.",
+        "S": "Vous tenez parole, allez au bout des choses et aidez les gens à s’entendre. Vous aimez pouvoir compter sur les autres et prévoir la suite.",
+        "C": "Avant de décider, vous vérifiez les faits et précisez ce qu’on attend de vous. Vous aimez connaître les critères d’évaluation.",
+        "DI": "Vous donnez vite une direction et entraînez les autres avec vous. Dans l’élan, vous pouvez promettre plus que ce que l’équipe pourra livrer.",
+        "DC": "Vous décomposez les problèmes complexes et examinez les hypothèses de départ. Vos questions peuvent paraître plus sèches que vous ne le souhaitez.",
+        "DS": "Vous aimez choisir la façon d’atteindre l’objectif. Une fois les priorités claires, vous avancez d’un pas régulier jusqu’au bout.",
+        "ID": "Vous savez intéresser les autres à un projet et vous proposez souvent de le piloter. Il vous reste parfois peu de temps pour les détails.",
+        "IS": "Vous voyez qui a besoin d’un coup de main. Dire à quelqu’un qu’il faut reprendre son travail peut être plus délicat pour vous.",
+        "IC": "Vous savez marquer les esprits et étayer vos propos par des faits. Vous hésitez parfois à prendre la parole avant une dernière vérification.",
+        "SI": "Vous écoutez les deux points de vue et trouvez un terrain d’entente. Il vous arrive de garder vos propres réserves pour vous.",
+        "SC": "Vous aimez suivre une méthode claire et vérifier les détails au fur et à mesure. Les changements de dernière minute peuvent vous déstabiliser.",
+        "SD": "Vous avez la patience de mener à bien un travail de longue haleine. Une fois le cap choisi, il en faut beaucoup pour vous faire changer d’avis.",
+        "CD": "Vous repérez vite les erreurs et les signalez franchement. Vos collègues accueillent mieux vos remarques quand vous en expliquez les enjeux.",
+        "CS": "Vous vérifiez les détails avec soin et privilégiez les méthodes éprouvées. Vous démarrez plus facilement quand le résultat attendu est clair.",
+        "CI": "Vous savez démêler un sujet complexe et l’expliquer simplement. Il vous arrive d’attendre d’avoir tout vérifié avant d’en parler."
+      },
+      "graph": "Graphique et traits dominants",
+      "title": "Quelle question vous posez-vous ?",
+      "hint": "Choisissez une situation pour découvrir gratuitement un conseil adapté à votre profil.",
+      "back": "Toutes les situations",
+      "inside": "Dans le rapport complet",
+      "summary": "13 rubriques pour comprendre votre profil, des exemples de formulations et un programme sur 30 jours.",
+      "buy": "Mon rapport pour {amount}",
+      "delivery": "Paiement unique · PDF par e-mail",
+      "priceNote": "Tarif valable {duration} après le test, puis {amount}",
+      "close": "Fermer le formulaire",
+      "decline": {
+        "question": "Comment dire non à un collègue ?",
+        "offer": "Comment décliner une demande, parler de votre charge de travail à votre responsable et fixer des priorités ensemble.",
+        "advice": {
+          "D": "Vous savez vite si vous pouvez prendre un dossier. Si vous refusez, donnez la raison en quelques mots. Votre collègue pourra ainsi s’organiser.",
+          "I": "L’enthousiasme d’un collègue peut vous donner envie de dire oui tout de suite. Consultez votre agenda avant de lui proposer un créneau.",
+          "S": "Vous tenez à ce qu’on puisse compter sur vous. Si votre semaine est déjà chargée, dites-le sans attendre et proposez une date que vous pourrez tenir.",
+          "C": "Inutile de chiffrer chaque heure de travail pour justifier un refus. Demandez à votre collègue sur quelle partie il compte sur vous, puis précisez ce que vous pouvez faire.",
+          "flat": "Demandez ce qu’il faut faire et pour quand. Mettez-vous ensuite d’accord sur la répartition des tâches."
+        },
+        "example": {
+          "D": "« J’ai un dossier à rendre aujourd’hui, je ne pourrai pas préparer les slides. Demain, je peux vérifier les chiffres. »",
+          "I": "« Je ne pourrai pas animer la réunion. On peut en reparler à midi si tu veux qu’on prépare l’intro ensemble. »",
+          "S": "« Je dois boucler un projet aujourd’hui. Si je regarde ça jeudi, ça te va ? »",
+          "C": "« Je ne pourrai pas relire tout le rapport d’ici vendredi. Je peux vérifier les calculs des deux derniers tableaux. »"
+        }
+      },
+      "disagree": {
+        "question": "Comment exprimer un désaccord avec mon responsable ?",
+        "offer": "Comment exprimer un désaccord, demander du soutien et présenter vos résultats selon le style DISC de votre responsable.",
+        "advice": {
+          "D": "Quand vous avez déjà une solution en tête, vous risquez de commencer par ce qui ne va pas. Rappelez d’abord l’objectif commun, puis proposez une autre façon de l’atteindre.",
+          "I": "Vous avez plusieurs arguments en tête ? Retenez le risque qui préoccupe le plus votre responsable et laissez-lui le temps de réagir.",
+          "S": "Pour éviter une discussion tendue, vous gardez parfois le silence. Votre responsable peut y voir un accord. Signalez le risque assez tôt pour proposer une solution.",
+          "C": "Vous avez repéré une erreur de calcul ? Commencez par expliquer ce qu’elle change pour la décision à prendre. Gardez les chiffres sous la main.",
+          "flat": "Vérifiez ce qui est déjà décidé et ce qui reste à discuter. Choisissez un point de désaccord et proposez une autre option."
+        },
+        "example": {
+          "D": "« D’accord pour vendredi. Je propose qu’on commence avec une seule équipe pour pouvoir vérifier les premières commandes. »",
+          "I": "« L’idée de la démo me plaît. Et si on la montrait à deux clients pour voir ce qui leur pose question ? »",
+          "S": "« On peut livrer vendredi si on décale deux tâches. Lesquelles sont prioritaires ? »",
+          "C": "« On a prévu une journée de relecture. La dernière fois, il en a fallu trois. Peut-on en prévoir deux de plus ? »"
+        }
+      },
+      "work": {
+        "question": "Quel type de poste me conviendrait ?",
+        "offer": "Les rôles où vos points forts seront utiles, les tâches qui risquent de vous peser et les questions à poser avant de rejoindre une équipe.",
+        "advice": {
+          "D": "Vous pourriez apprécier de prendre des décisions et d’en voir rapidement les effets, par exemple lors d’un lancement de produit. En entretien, renseignez-vous sur votre marge de manœuvre.",
+          "I": "Repensez à une idée autour de laquelle vous avez su rassembler des gens. Ce talent peut vous servir dans la vente, la formation ou la relation client. Demandez comment se passe une journée type.",
+          "S": "Accompagner de nouvelles recrues ou suivre des clients sur la durée pourrait vous convenir. Si vous aimez pouvoir anticiper, demandez comment l’équipe planifie son travail.",
+          "C": "Si vous aimez remonter à la source d’une erreur et revoir les méthodes de travail, explorez l’analyse de données ou le contrôle qualité. Demandez comment l’équipe vérifie les résultats.",
+          "flat": "Aucun style ne domine nettement. Pensez à deux missions que vous avez aimées. Qu’avaient-elles en commun en termes de rythme, d’autonomie et de contacts ?"
+        },
+        "example": {
+          "D": "« Quelles décisions pourrai-je prendre en toute autonomie dès le premier mois ? »",
+          "I": "« Avec qui travaillerai-je le plus souvent et sur quels sujets ? »",
+          "S": "« À quelle fréquence les priorités changent-elles ? Qui décide de ce qui peut attendre ? »",
+          "C": "« Auriez-vous un exemple de travail particulièrement réussi aux yeux de l’équipe ? »"
+        }
+      }
+    },
     "product": {
       "title": "Rapport DISC détaillé — 13 sections fondées sur vos réponses",
       "description": "Rapport DISC détaillé fondé sur vos réponses : chaque échelle expliquée, cinq exercices, un plan sur 30 jours et une fiche pour vos collègues. PDF par e-mail, {price} €.",

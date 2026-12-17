@@ -1,0 +1,86 @@
+/* Только экран результата. Основной график и ключевые черты всегда доступны при печати. */
+.sit-profile{display:grid;grid-template-columns:1.08fr 1fr;gap:8px 24px;align-items:center;margin-bottom:8px}
+.sit-profile>*{min-width:0}
+.sit-profile .rhead{gap:16px;margin-bottom:12px}
+.sit-profile .badge{font-size:52px;padding:10px 16px}
+.sit-profile .rtitle{min-width:0;overflow-wrap:anywhere}
+.sit-profile h1{margin:0;font-size:34px}
+.sit-profile .lead{font-size:16px;line-height:1.48;margin-bottom:0}
+.sit-scores{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sit-scores>div{display:grid;grid-template-columns:16px 1fr auto;align-items:baseline;gap:5px 8px;line-height:1.2;font-size:14px;overflow-wrap:anywhere}
+.sit-scores b{font-size:16px;color:var(--mark);color:color-mix(in srgb,var(--mark) 80%,var(--ink))}
+.sit-scores strong{font:500 15px var(--font-mono)}
+.sit-scores i{display:block;height:5px;border-radius:4px;background:var(--soft);grid-column:1/-1}
+.sit-scores i i{background:var(--mark)}
+.sit-profile .sit-graph,.sit-panel .sit-all{display:flex;align-items:center;gap:5px;border:0;min-height:44px;font-size:14px;text-decoration:none}
+.sit-profile .sit-graph{color:var(--muted);justify-self:start;grid-column:1/-1}
+.sit-graph[aria-expanded=true] svg{transform:rotate(180deg)}
+@media screen{#sitDetails.sit-folded{display:none}}
+@media print{.sit-profile{display:block}}
+.sit-panel{--tint:color-mix(in srgb,var(--s) 10%,var(--surface));--accent:color-mix(in srgb,var(--s) 61%,var(--ink));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+#sitDetails:not(.sit-folded)+.sit-panel,.card+.sit-panel,.sit-panel+.card{margin-top:16px}
+.sit-questions{padding:22px}
+.sit-questions h2{margin-bottom:6px;line-height:1.25;font-size:23px}
+.sit-header p,.sit-offer p{color:var(--muted);font-size:14px;line-height:1.45;margin:0}
+.sit-body{display:grid;gap:22px;margin-top:16px;align-items:start}
+.sit-chosen .sit-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.sit-options{display:grid;gap:9px}
+.sit-topic{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px;text-align:start;font:inherit;font-weight:600;font-size:15px;line-height:1.34;cursor:pointer}
+.sit-topic:hover,.sit-topic[aria-pressed=true]{border-color:var(--s);background:var(--tint)}
+.sit-topic[aria-pressed=true],.sit-panel .sit-all{color:var(--accent)}
+.sit-icon{display:block;flex-shrink:0}
+.sit-symbol{display:grid;place-items:center;width:34px;height:34px;background:var(--tint);color:var(--accent);border-radius:9px}
+.sit-topic[aria-pressed=true] .sit-symbol{background:var(--accent);color:var(--surface)}
+.sit-next{color:var(--muted)}
+.sit-topic[aria-pressed=true] .sit-next,.sit-topic[aria-pressed=false] .sit-tick,.sit-panel .sit-all,.sit-result h2{display:none}
+[dir=rtl] :is(.sit-forward,.sit-next,.sit-back){transform:scaleX(-1)}
+.sit-result p{font-size:16px;line-height:1.5;margin:0}
+.sit-result blockquote{margin:12px 0 0;padding:12px 14px;border-inline-start:3px solid var(--s);background:var(--tint);font-size:16px;font-weight:500;line-height:1.45;border-start-end-radius:9px;border-end-end-radius:9px}
+.sit-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,43%);align-items:center;border-top:1px solid var(--line);padding:18px 22px 10px;gap:20px}
+.sit-offer h2{margin:0 0 5px;font-size:17px}
+.sit-buy .btn{width:100%;line-height:1.35;min-height:46px;padding:12px;white-space:normal;text-wrap:balance}
+.sit-buy .btn span{min-width:0}
+.sit-buy p{font-size:12.5px;text-align:center;margin-top:7px}
+.sit-buy .sit-price{margin-top:2px}
+.sit-extras{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;padding:0 22px 7px}
+.sit-extras a,.sit-extras .link,.sit-panel .sit-close{color:var(--muted);display:flex;align-items:center;min-height:44px;line-height:1.35;font-size:13px;border:0;text-decoration:underline;text-underline-offset:3px}
+.sit-extras:empty{padding:0 0 6px}
+.sit-panel .xinline{padding:0 22px 12px;scroll-margin-top:12px}
+.sit-close{margin-inline-start:auto}
+.sit-panel .sit-all{scroll-margin-top:10px}
+.sit-panel .xinline:has(.xcodelink[hidden]) .sit-close{display:none}
+.sit-panel :is(button,a):focus-visible,.sit-profile button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:670px){
+  .sit-profile{grid-template-columns:1fr;gap:4px;margin:0 2px 6px}
+  .sit-profile .rhead{grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:12px;margin-bottom:10px}
+  .sit-profile .rhead .badge{font-size:40px;padding:8px 13px;border-radius:12px}
+  .sit-profile .rtitle .eyebrow{font-size:11px;letter-spacing:.08em;margin-bottom:2px}
+  .sit-profile h1{font-size:27px}
+  .sit-profile .lead{font-size:15px;line-height:1.43}
+  .sit-scores{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:10px 0 0;background:none;border:0}
+  .sit-scores>div{grid-template-columns:auto 1fr;gap:5px 2px;align-items:center}
+  .sit-scores>div>span{display:none}
+  .sit-scores strong{justify-self:end;font-size:13px}
+  .sit-scores>div>i{background:var(--line)}
+  .sit-questions{padding:16px}
+  .sit-questions h2{font-size:20px;text-wrap:pretty}
+  .sit-body{margin-top:14px}
+  .sit-topic{padding:10px;gap:8px;min-height:51px}
+  .sit-symbol{width:30px;height:30px}
+  .sit-chosen .sit-body{display:block;margin:0}
+  .sit-chosen .sit-options,.sit-chosen .sit-header{display:none}
+  .sit-panel .sit-all{display:flex;font-weight:600;margin:-11px 0 3px}
+  .sit-result h2{display:block;margin-bottom:10px}
+  .sit-result p,.sit-result blockquote{font-size:15px;line-height:1.44}
+  .sit-result blockquote{padding:10px 12px}
+  .sit-offer{grid-template-columns:minmax(0,1fr);gap:13px;padding:15px 16px 7px}
+  .sit-offer h2{font-size:16px}
+  .sit-extras{padding:0 16px 5px;justify-content:space-evenly}
+  .sit-panel .xinline{padding:0 14px 12px}
+}
+@media(max-width:360px){
+  .sit-questions,.sit-offer,.sit-extras{padding-inline:12px}
+  .sit-scores{gap:9px}
+  .sit-topic{padding-inline:8px;font-size:14px}
+  .sit-buy .btn{padding-inline:8px;font-size:14px}
+}
