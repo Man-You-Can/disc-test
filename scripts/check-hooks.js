@@ -7,7 +7,8 @@
 const fs = require('fs'), os = require('os'), path = require('path'), { spawnSync } = require('child_process');
 const root = path.join(__dirname, '..'), builder = path.join(root, 'private', 'extended-report', 'build-report.py');
 if (!fs.existsSync(builder)) { console.log('private/extended-report/build-report.py не найден — сверять не с чем, проверка пропущена'); process.exit(0); }
-const tpl = fs.readFileSync(path.join(root, 'src', 'template.html'), 'utf8');
+const tpl = fs.readFileSync(path.join(root, 'src', 'template.html'), 'utf8') +
+  fs.readFileSync(path.join(root, 'src', 'disc-result.js'), 'utf8');
 function fn(name) { // текст функции из шаблона, по парным скобкам
   const i = tpl.indexOf('function ' + name + '('); if (i < 0) throw new Error('в шаблоне нет функции ' + name);
   for (let k = tpl.indexOf('{', i), d = 0; k < tpl.length; k++) { if (tpl[k] === '{') d++; else if (tpl[k] === '}' && !--d) return tpl.slice(i, k + 1); }

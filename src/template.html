@@ -812,6 +812,7 @@ body.has-consent{padding-bottom:160px}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
 <style>
+__REPORT_EXCERPT_CSS__
 __SITUATIONS_CSS__
 #bfLastOffer .xgrid{grid-template-columns:minmax(0,1fr);gap:14px}
 #bfLastOffer .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}
@@ -940,18 +941,7 @@ function decodeResult(str){
   }catch(e){ return null; }
 }
 function findCodes(text){ return String(text||'').match(new RegExp(VERSION+'\\.[A-Za-z0-9_-]+','g')) || []; }
-function score(r){
-  var most={D:0,I:0,S:0,C:0}, least={D:0,I:0,S:0,C:0}, net={};
-  for(var i=0;i<24;i++){ most[BLOCKS[i][r.m[i]].k]++; least[BLOCKS[i][r.l[i]].k]++; }
-  KEYS.forEach(function(k){ net[k]=most[k]-least[k]; });
-  return {most:most, least:least, net:net};
-}
-function classify(sc){
-  var ord = KEYS.slice().sort(function(a,b){ return sc.net[b]-sc.net[a]; });
-  var p=ord[0], s=ord[1];
-  var sec = sc.net[s]>0 && sc.net[s] >= Math.max(3, Math.round(sc.net[p]*0.4));
-  return {p:p, s:sec?s:null, key:p+(sec?s:''), flat: sc.net[p]<=2};
-}
+__DISC_RESULT_JS__
 function analyze(r){ var sc=score(r); var c=classify(sc); return {sc:sc, cls:c, profile:L.profiles[c.key]}; }
 function colorVar(k){ return 'var(--'+k.toLowerCase()+')'; }
 function badgeHTML(cls, cssClass){
@@ -1036,7 +1026,7 @@ function renderIntro(){
   var PB = L.content && L.content.product, PM = PB && PB.promo, lastCard = null;
   if(last && PM && !extBought()){ try{ var la = analyze(last), lowK = KEYS.slice().sort(function(x,y){ return la.sc.net[y]-la.sc.net[x]; })[3];
     lastCard = {k:la.cls.p, badge:badgeHTML(la.cls, 'pill'), name:la.profile.name, label:PM.homeLabel.replace('{date}', fmtDate(last.t)), open:PM.homeOpen, button:PM.button, href:ROOT_REL+LANG_PATH[L.lang]+'extended-report/',
-      x:extTexts(PB, lowK, pct(la.sc.net[lowK])),
+      x:extTexts(PB, lowK, pct(la.sc.net[lowK])), excerpt:reportExcerptHTML(la.cls.key),
       thumbs: PB.sample ? [1,2,4].map(function(n){ return ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp'; }) : null, sample:PB.sample, soon:PB.soon,
       pay: !!(PB.pay && PAY_ENDPOINT && typeof payForms === 'function'), retake:PM.homeRetake}; }catch(e){ lastCard = null; } }
   var nlOn = HOME_SUB && NEWSLETTER && !!SEND_ENDPOINT;
@@ -1401,7 +1391,8 @@ function renderReport(r, opts){
   var XJ = !topics && PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
   function extOffer(){
     if(!PB) return '';
-    if(topics) return situationHTML(topics, PB, extHref);
+    var excerpt = reportExcerptHTML(cls.key);
+    if(topics) return situationHTML(topics, PB, extHref, excerpt);
     var X = extTexts(PB, low, pct(sc.net[low]));
     return '<section class="share xoffer no-print" id="extOffer" style="margin-top:16px;--k:'+colorVar(cls.p)+'">'+
       '<div class="eyebrow">'+esc(PB.eyebrow)+'</div><h2>'+esc(X.title)+'</h2>'+
@@ -1409,7 +1400,7 @@ function renderReport(r, opts){
       '<div class="xgrid">'+extListHTML(X)+
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
-      '</div>'+
+      '</div>'+excerpt+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+

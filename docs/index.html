@@ -874,6 +874,16 @@ body.has-consent{padding-bottom:160px}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
 <style>
+.report-excerpt{margin:16px 0;padding:14px 18px;border-inline-start:3px solid #b6784c;border-radius:6px;background:var(--soft);background:color-mix(in srgb,#b6784c 8%,var(--surface));color:var(--ink);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.report-excerpt strong{display:block;font-weight:600}
+.report-excerpt p{margin:5px 0 0}
+.sit-panel .report-excerpt{margin:0 22px 20px}
+@media(max-width:670px){
+  .report-excerpt{padding:12px 14px}
+  .sit-panel .report-excerpt{margin:0 16px 16px}
+}
+@media(max-width:360px){.sit-panel .report-excerpt{margin-inline:12px}}
+
 /* Только экран результата. Основной график и ключевые черты всегда доступны при печати. */
 .sit-profile{display:grid;grid-template-columns:1.08fr 1fr;gap:8px 24px;align-items:center;margin-bottom:8px}
 .sit-profile>*{min-width:0}
@@ -1097,9 +1107,11 @@ function decodeResult(str){
   }catch(e){ return null; }
 }
 function findCodes(text){ return String(text||'').match(new RegExp(VERSION+'\\.[A-Za-z0-9_-]+','g')) || []; }
+var REPORT_EXCERPTS = {"heading":"From your extended report","profiles":{"C":"State your level of confidence: “Verified against two sources” or “This is an estimate. It could be off.” To you the difference is obvious; to everyone else all your numbers look equally solid. One caveat shows which ones can be fully relied on.","DC":"Mark the checkpoints in the plan: two or three points where you’d change course, and the sign that will tell you it’s time. A plan with checkpoints survives contact with reality. A plan without them gets followed even after it has stopped leading to the goal.","IS":"Knowing isn’t enough; it has to be passed on. Ask the person, “Can I mention this to our manager, without your name?” Then pass on the gist that day, in one sentence: what’s happening and where it could lead. Kept to yourself, it helps nobody.","CS":"Midway through work like that, schedule a day when you don’t open it. When you come back, you see the errors you’d gotten used to. Fresh eyes replace a second reviewer.","DS":"Keep the list of open problems where everyone involved can see it, and cross off the resolved ones. It’s enough for you that things are moving. Everyone else needs to see it, or they’ll learn about your progress only at the end.","S":"Report what’s done in one line: “Contract’s sent. Should hear back by Wednesday.” Reliability nobody hears about gets taken for granted. One line turns a habit nobody notices into a result people can see.","I":"Walk into a first meeting with one specific request or next step. The rapport will be there anyway; what the meeting is worth depends on what you take away from it. Without a next step, a warm meeting is forgotten within a week.","SD":"When you take ownership, name a date and a first step within the hour: “I’ll have it fixed by Thursday. I’m pulling the log now.” Without that, people hear your “I’ll handle it” as a request to be left alone.","IC":"Two days ahead, show the presentation to one high-C colleague and ask them to find the weakest spot. One weak spot fixed is worth more than 10 improved slides.","DI":"Before the meeting, write down two red lines: what you won’t give up and what you won’t promise. In a live conversation you get carried away and sometimes buy a yes with one promise too many. When you hit one, take a break until tomorrow.","CI":"Don’t ask “Does that make sense?” Ask “What will you change on your end after this?” The answer shows exactly what the person understood, and any misunderstanding surfaces right away.","SC":"Every six months, check whether each step is still needed: ask the person who gets the report what they read in it. Work that runs without a hitch can keep running long after anyone needs the result.","ID":"Give everyone who got excited a role and a first step with a date, the same day. Enthusiasm without a task cools in a week, and people are harder to rally twice.","CD":"Give the result of every review as one of three verdicts: “ready to go,” “ready after these fixes” or “not ready, and here’s why.” A list of comments without a verdict leaves the author guessing how bad it is.","SI":"Open the meeting by naming its outcome: “By five we’ll have it in writing who does what.” Otherwise a calm conversation ends with everyone pleased and nothing decided.","D":"When you announce a decision, name the day you’ll review it: “We’ll do it this way and check the numbers on Friday.” A fast decision with a review date looks to the team like a test run they can adjust. Without one it looks like an order, and you’re often the last to hear about the mistake."}};
+// Один расчёт профиля для результата теста, карточки на главной и страницы расширенного отчёта.
 function score(r){
   var most={D:0,I:0,S:0,C:0}, least={D:0,I:0,S:0,C:0}, net={};
-  for(var i=0;i<24;i++){ most[BLOCKS[i][r.m[i]].k]++; least[BLOCKS[i][r.l[i]].k]++; }
+  for(var i=0;i<24;i++){ most[BLOCK_KEYS[i][r.m[i]]]++; least[BLOCK_KEYS[i][r.l[i]]]++; }
   KEYS.forEach(function(k){ net[k]=most[k]-least[k]; });
   return {most:most, least:least, net:net};
 }
@@ -1109,6 +1121,12 @@ function classify(sc){
   var sec = sc.net[s]>0 && sc.net[s] >= Math.max(3, Math.round(sc.net[p]*0.4));
   return {p:p, s:sec?s:null, key:p+(sec?s:''), flat: sc.net[p]<=2};
 }
+function reportExcerptHTML(key){
+  var text = REPORT_EXCERPTS.profiles[key];
+  if(!text) return '';
+  return '<aside class="report-excerpt no-print"><strong>'+esc(REPORT_EXCERPTS.heading)+'</strong><p>'+esc(text)+'</p></aside>';
+}
+
 function analyze(r){ var sc=score(r); var c=classify(sc); return {sc:sc, cls:c, profile:L.profiles[c.key]}; }
 function colorVar(k){ return 'var(--'+k.toLowerCase()+')'; }
 function badgeHTML(cls, cssClass){
@@ -1194,6 +1212,7 @@ function introHTML(c){
       '<div class="xgrid">'+c.extListHTML(lc.x)+
         (lc.thumbs ? '<div class="xside"><a class="xthumbs" id="lastSample" href="'+esc(lc.href)+'#sample" aria-label="'+esc(lc.sample)+'">'+lc.thumbs.map(function(u){ return '<img src="'+esc(u)+'" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>'+
+      lc.excerpt+
       (lc.soon ? '<p class="xsoon">'+esc(lc.soon)+'</p>' : '')+
       (lc.pay ? '' : '<a class="btn big" id="lastExt" href="'+esc(lc.href)+'">'+esc(lc.button)+'</a>')+'</section>' : '')+
     '<p class="lead">'+t('intro.lead')+'</p>'+
@@ -1321,7 +1340,7 @@ function renderIntro(){
   var PB = L.content && L.content.product, PM = PB && PB.promo, lastCard = null;
   if(last && PM && !extBought()){ try{ var la = analyze(last), lowK = KEYS.slice().sort(function(x,y){ return la.sc.net[y]-la.sc.net[x]; })[3];
     lastCard = {k:la.cls.p, badge:badgeHTML(la.cls, 'pill'), name:la.profile.name, label:PM.homeLabel.replace('{date}', fmtDate(last.t)), open:PM.homeOpen, button:PM.button, href:ROOT_REL+LANG_PATH[L.lang]+'extended-report/',
-      x:extTexts(PB, lowK, pct(la.sc.net[lowK])),
+      x:extTexts(PB, lowK, pct(la.sc.net[lowK])), excerpt:reportExcerptHTML(la.cls.key),
       thumbs: PB.sample ? [1,2,4].map(function(n){ return ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp'; }) : null, sample:PB.sample, soon:PB.soon,
       pay: !!(PB.pay && PAY_ENDPOINT && typeof payForms === 'function'), retake:PM.homeRetake}; }catch(e){ lastCard = null; } }
   var nlOn = HOME_SUB && NEWSLETTER && !!SEND_ENDPOINT;
@@ -2041,7 +2060,7 @@ function situationScores(sc){
   }).join('')+'</div>';
 }
 
-function situationHTML(T, PB, href){
+function situationHTML(T, PB, href, excerpt){
   var options = ['decline','disagree','work'].map(function(key){
     return '<button class="sit-topic" type="button" data-topic="'+key+'" aria-controls="sitReply" aria-pressed="false">'+
       '<span class="sit-symbol">'+situationIcon(key)+'</span><span>'+esc(T[key].question)+'</span>'+situationIcon('next')+situationIcon('tick')+'</button>';
@@ -2051,6 +2070,7 @@ function situationHTML(T, PB, href){
     '<div class="sit-body"><div class="sit-options" role="group" aria-labelledby="sitTitle">'+options+'</div>'+
     '<div class="sit-result" hidden><button type="button" class="link sit-all">'+situationIcon('back')+esc(T.back)+'</button>'+
     '<div id="sitReply" aria-live="polite" aria-atomic="true"><h2></h2><p></p><blockquote></blockquote></div></div></div></div>'+
+    excerpt+
     '<div class="sit-offer"><div><h2>'+esc(T.inside)+'</h2><p id="sitBenefit">'+esc(T.summary)+'</p></div>'+
     '<div class="sit-buy report-price">'+reportPriceHTML(T,esc,
       '<button type="button" class="btn" aria-controls="sitCheckout" aria-expanded="false"><span></span>'+situationIcon('forward')+'</button>')+'</div></div>'+
@@ -2227,7 +2247,8 @@ function renderReport(r, opts){
   var XJ = !topics && PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
   function extOffer(){
     if(!PB) return '';
-    if(topics) return situationHTML(topics, PB, extHref);
+    var excerpt = reportExcerptHTML(cls.key);
+    if(topics) return situationHTML(topics, PB, extHref, excerpt);
     var X = extTexts(PB, low, pct(sc.net[low]));
     return '<section class="share xoffer no-print" id="extOffer" style="margin-top:16px;--k:'+colorVar(cls.p)+'">'+
       '<div class="eyebrow">'+esc(PB.eyebrow)+'</div><h2>'+esc(X.title)+'</h2>'+
@@ -2235,7 +2256,7 @@ function renderReport(r, opts){
       '<div class="xgrid">'+extListHTML(X)+
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
-      '</div>'+
+      '</div>'+excerpt+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+

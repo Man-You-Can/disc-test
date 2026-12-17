@@ -874,6 +874,16 @@ body.has-consent{padding-bottom:160px}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
 <style>
+.report-excerpt{margin:16px 0;padding:14px 18px;border-inline-start:3px solid #b6784c;border-radius:6px;background:var(--soft);background:color-mix(in srgb,#b6784c 8%,var(--surface));color:var(--ink);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.report-excerpt strong{display:block;font-weight:600}
+.report-excerpt p{margin:5px 0 0}
+.sit-panel .report-excerpt{margin:0 22px 20px}
+@media(max-width:670px){
+  .report-excerpt{padding:12px 14px}
+  .sit-panel .report-excerpt{margin:0 16px 16px}
+}
+@media(max-width:360px){.sit-panel .report-excerpt{margin-inline:12px}}
+
 /* Только экран результата. Основной график и ключевые черты всегда доступны при печати. */
 .sit-profile{display:grid;grid-template-columns:1.08fr 1fr;gap:8px 24px;align-items:center;margin-bottom:8px}
 .sit-profile>*{min-width:0}
@@ -1097,9 +1107,11 @@ function decodeResult(str){
   }catch(e){ return null; }
 }
 function findCodes(text){ return String(text||'').match(new RegExp(VERSION+'\\.[A-Za-z0-9_-]+','g')) || []; }
+var REPORT_EXCERPTS = {"heading":"De tu informe ampliado","profiles":{"SC":"Cada seis meses, compruebe si cada paso sigue haciendo falta: pregunte a quien recibe el informe qué lee de él. Un trabajo que funciona sin fallos sigue haciéndose con facilidad incluso cuando su resultado ya no le sirve a nadie.","ID":"A cada persona que se entusiasme, dele ese mismo día un papel y un primer paso con plazo. El entusiasmo sin tarea se enfría en una semana, y reunir a la gente por segunda vez cuesta más que la primera.","CD":"Cierre cada revisión con una de tres fórmulas: «se puede entregar», «se puede entregar con estos cambios» o «no se puede, por esto». Una lista de comentarios sin esa conclusión deja al autor adivinando hasta qué punto está mal.","D":"Junto con la decisión, diga qué día revisará el resultado: «Lo hacemos así y el viernes miramos las cifras». El equipo acepta una decisión rápida con fecha de revisión como una prueba que se puede corregir. Sin revisión parece una orden, y del error se entera usted el último.","SI":"Al empezar la reunión, diga qué tiene que salir de ella: «A las cinco tendremos por escrito quién hace qué». Sin eso, una conversación tranquila termina en nada: todos quedan contentos, y no se ha decidido nada.","C":"Diga cuánta seguridad tiene: «Comprobado con dos fuentes» o «Es una estimación; puede variar». Para usted la diferencia es evidente; para los demás, todas sus cifras parecen igual de exactas. Una salvedad les dice en qué pueden apoyarse sin volver a comprobarlo.","DC":"Marque en el plan las bifurcaciones: dos o tres puntos en los que cambiará de rumbo y la señal que lo dejará claro. Un plan con bifurcaciones sobrevive al choque con la realidad. Sin ellas, la gente sigue el plan incluso cuando ya no lleva a la meta.","IS":"Saberlo no basta: hay que transmitirlo. Pregunte a la persona: «¿Puedo comentárselo al jefe, sin decir tu nombre?». Y transmita lo esencial ese mismo día en una frase: qué está pasando y qué riesgo supone. Una información que se queda en usted no ayuda a nadie.","CS":"A mitad de un trabajo así, fije un día en que no lo abra. Al volver, verá los errores a los que ya se había acostumbrado: aquí una mirada fresca sustituye a un segundo revisor.","DS":"Tenga la lista de problemas abiertos a la vista de todos los afectados y tache los que se cierran. A usted le basta con que el asunto avance. Los demás necesitan verlo: si no, su progreso solo se conoce al final.","S":"Comunique lo hecho en una línea: «Contrato enviado; espero respuesta antes del miércoles». La fiabilidad que nadie ve se da por supuesta. Con una sola línea deja de ser una costumbre invisible y pasa a ser un resultado.","SD":"Al asumir la responsabilidad, diga en ese mismo momento el plazo y el primer paso: «Lo resuelvo para el jueves; hoy reviso el registro». Sin eso, su «yo me encargo» suena a «no me molesten».","IC":"Dos días antes, enseñe la presentación a una persona con la C alta y pídale que encuentre el punto más débil. Un punto débil resuelto vale más que diez diapositivas mejoradas.","I":"Vaya a cada primera reunión con una petición concreta o un siguiente paso. La conexión la va a tener de todos modos; el valor de la reunión está en lo que saque de ella. Sin un siguiente paso, un encuentro cordial se olvida en una semana.","DI":"Antes de la reunión, escriba dos líneas rojas: qué no va a ceder y qué no va a prometer. En plena conversación se deja llevar, y a veces compra el acuerdo con una promesa de más. Cuando llegue a una línea roja, pida tiempo hasta mañana.","CI":"No pregunte «¿se entiende?», sino «¿qué va a cambiar usted después de esto?». La respuesta muestra qué ha entendido exactamente la persona, y un malentendido se ve enseguida."}};
+// Один расчёт профиля для результата теста, карточки на главной и страницы расширенного отчёта.
 function score(r){
   var most={D:0,I:0,S:0,C:0}, least={D:0,I:0,S:0,C:0}, net={};
-  for(var i=0;i<24;i++){ most[BLOCKS[i][r.m[i]].k]++; least[BLOCKS[i][r.l[i]].k]++; }
+  for(var i=0;i<24;i++){ most[BLOCK_KEYS[i][r.m[i]]]++; least[BLOCK_KEYS[i][r.l[i]]]++; }
   KEYS.forEach(function(k){ net[k]=most[k]-least[k]; });
   return {most:most, least:least, net:net};
 }
@@ -1109,6 +1121,12 @@ function classify(sc){
   var sec = sc.net[s]>0 && sc.net[s] >= Math.max(3, Math.round(sc.net[p]*0.4));
   return {p:p, s:sec?s:null, key:p+(sec?s:''), flat: sc.net[p]<=2};
 }
+function reportExcerptHTML(key){
+  var text = REPORT_EXCERPTS.profiles[key];
+  if(!text) return '';
+  return '<aside class="report-excerpt no-print"><strong>'+esc(REPORT_EXCERPTS.heading)+'</strong><p>'+esc(text)+'</p></aside>';
+}
+
 function analyze(r){ var sc=score(r); var c=classify(sc); return {sc:sc, cls:c, profile:L.profiles[c.key]}; }
 function colorVar(k){ return 'var(--'+k.toLowerCase()+')'; }
 function badgeHTML(cls, cssClass){
@@ -1194,6 +1212,7 @@ function introHTML(c){
       '<div class="xgrid">'+c.extListHTML(lc.x)+
         (lc.thumbs ? '<div class="xside"><a class="xthumbs" id="lastSample" href="'+esc(lc.href)+'#sample" aria-label="'+esc(lc.sample)+'">'+lc.thumbs.map(function(u){ return '<img src="'+esc(u)+'" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>'+
+      lc.excerpt+
       (lc.soon ? '<p class="xsoon">'+esc(lc.soon)+'</p>' : '')+
       (lc.pay ? '' : '<a class="btn big" id="lastExt" href="'+esc(lc.href)+'">'+esc(lc.button)+'</a>')+'</section>' : '')+
     '<p class="lead">'+t('intro.lead')+'</p>'+
@@ -1321,7 +1340,7 @@ function renderIntro(){
   var PB = L.content && L.content.product, PM = PB && PB.promo, lastCard = null;
   if(last && PM && !extBought()){ try{ var la = analyze(last), lowK = KEYS.slice().sort(function(x,y){ return la.sc.net[y]-la.sc.net[x]; })[3];
     lastCard = {k:la.cls.p, badge:badgeHTML(la.cls, 'pill'), name:la.profile.name, label:PM.homeLabel.replace('{date}', fmtDate(last.t)), open:PM.homeOpen, button:PM.button, href:ROOT_REL+LANG_PATH[L.lang]+'extended-report/',
-      x:extTexts(PB, lowK, pct(la.sc.net[lowK])),
+      x:extTexts(PB, lowK, pct(la.sc.net[lowK])), excerpt:reportExcerptHTML(la.cls.key),
       thumbs: PB.sample ? [1,2,4].map(function(n){ return ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp'; }) : null, sample:PB.sample, soon:PB.soon,
       pay: !!(PB.pay && PAY_ENDPOINT && typeof payForms === 'function'), retake:PM.homeRetake}; }catch(e){ lastCard = null; } }
   var nlOn = HOME_SUB && NEWSLETTER && !!SEND_ENDPOINT;
@@ -2041,7 +2060,7 @@ function situationScores(sc){
   }).join('')+'</div>';
 }
 
-function situationHTML(T, PB, href){
+function situationHTML(T, PB, href, excerpt){
   var options = ['decline','disagree','work'].map(function(key){
     return '<button class="sit-topic" type="button" data-topic="'+key+'" aria-controls="sitReply" aria-pressed="false">'+
       '<span class="sit-symbol">'+situationIcon(key)+'</span><span>'+esc(T[key].question)+'</span>'+situationIcon('next')+situationIcon('tick')+'</button>';
@@ -2051,6 +2070,7 @@ function situationHTML(T, PB, href){
     '<div class="sit-body"><div class="sit-options" role="group" aria-labelledby="sitTitle">'+options+'</div>'+
     '<div class="sit-result" hidden><button type="button" class="link sit-all">'+situationIcon('back')+esc(T.back)+'</button>'+
     '<div id="sitReply" aria-live="polite" aria-atomic="true"><h2></h2><p></p><blockquote></blockquote></div></div></div></div>'+
+    excerpt+
     '<div class="sit-offer"><div><h2>'+esc(T.inside)+'</h2><p id="sitBenefit">'+esc(T.summary)+'</p></div>'+
     '<div class="sit-buy report-price">'+reportPriceHTML(T,esc,
       '<button type="button" class="btn" aria-controls="sitCheckout" aria-expanded="false"><span></span>'+situationIcon('forward')+'</button>')+'</div></div>'+
@@ -2227,7 +2247,8 @@ function renderReport(r, opts){
   var XJ = !topics && PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
   function extOffer(){
     if(!PB) return '';
-    if(topics) return situationHTML(topics, PB, extHref);
+    var excerpt = reportExcerptHTML(cls.key);
+    if(topics) return situationHTML(topics, PB, extHref, excerpt);
     var X = extTexts(PB, low, pct(sc.net[low]));
     return '<section class="share xoffer no-print" id="extOffer" style="margin-top:16px;--k:'+colorVar(cls.p)+'">'+
       '<div class="eyebrow">'+esc(PB.eyebrow)+'</div><h2>'+esc(X.title)+'</h2>'+
@@ -2235,7 +2256,7 @@ function renderReport(r, opts){
       '<div class="xgrid">'+extListHTML(X)+
         (PB.sample ? '<div class="xside"><a class="xthumbs" href="'+extHref+'#sample" aria-label="'+esc(PB.sample)+'">'+[1,2,4].map(function(n){ return '<img src="'+ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(PB.sample)+'</p></div>' : '')+
-      '</div>'+
+      '</div>'+excerpt+
       (PB.soon ? '<p class="xsoon">'+esc(PB.soon)+'</p>' : '')+
       '<div class="actions xact"'+(payHere ? ' hidden' : '')+'><a class="btn" href="'+extHref+'">'+esc(PB.button)+'</a><span class="xprice">'+esc(PB.price)+'</span></div>'+
       (payHere ? '' : '<p class="xfree">'+esc(PB.free)+'</p>')+

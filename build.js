@@ -5,6 +5,18 @@ const vm = require('vm');
 let qrLib = null;   // src/qr.js для QR-кода на странице /group/ (загружается при сборке один раз)
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
 const ROOT = __dirname, SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'docs');
+const reportExcerpts = require('./src/report-excerpts.json');
+const excerptCss = fs.readFileSync(path.join(SRC, 'report-excerpt.css'), 'utf8');
+const discResultJs = fs.readFileSync(path.join(SRC, 'disc-result.js'), 'utf8');
+function discResultFor(L) {
+  const copy = reportExcerpts[L.lang];
+  const hasText = s => typeof s === 'string' && s.trim();
+  if (!hasText(copy?.heading)) throw new Error(L.lang + ': нет заголовка фрагмента отчёта');
+  for (const key of PROFILE_KEYS) {
+    if (!hasText(copy.profiles?.[key])) throw new Error(L.lang + ': нет фрагмента отчёта ' + key);
+  }
+  return 'var REPORT_EXCERPTS = ' + JSON.stringify(copy).replace(/</g, '\\u003c') + ';\n' + discResultJs;
+}
 const situationsJs = fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
 const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8');
 const resultPriceJs = fs.readFileSync(path.join(SRC, 'result-price.js'), 'utf8');
@@ -68,6 +80,8 @@ const noticeUi = L => ({ 'consent.text': cfg.yandexMetrikaId && analyticsMode(L)
 const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
 const basePath = new URL(siteUrl + '/').pathname; // например "/disc-test/" или "/"
 const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8');
+const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
+if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const introJs = fs.readFileSync(path.join(SRC, 'intro.js'), 'utf8');
 const introHTML = require(path.join(SRC, 'intro.js')), cvPromoHTML = introHTML.cvPromoHTML, sampleCardHTML = introHTML.sampleCardHTML;
 const commonJs = fs.readFileSync(path.join(SRC, 'common.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
@@ -730,6 +744,8 @@ for (const L of locales) {
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
     .replace('__PAY_JS__', () => homePay(L) ? payJs : '')
+    .replace('__DISC_RESULT_JS__', () => discResultFor(L))
+    .replace('__REPORT_EXCERPT_CSS__', () => excerptCss)
     .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + resultPriceCss : '')
     .replace('__SITUATIONS_JS__', () => homePay(L) ? resultPriceJs + '\n' + situationsJs : '')
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
@@ -789,7 +805,6 @@ const ctaTop = (t, homeHref, key, btn) => `<aside class="cta cta-top no-print"><
 // (порядок — BLOCK_KEYS[0] из template.html: от него зависят номера ответов). Скрипт страницы (src/page.html) кладёт ответ в disc.progress
 // и ведёт на главную с меткой #test — тест открывается сразу на блоке 2. Без скрипта кнопка — обычная ссылка на тест.
 const FIRST_BLOCK = (tpl.match(/var BLOCK_KEYS = \['([DISC]{4})'/) || [])[1];
-const PAIR_BK = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];   // порядок стилей в блоках: страница /pair/ считает профили из кодов (src/pair.js)
 if (!FIRST_BLOCK) throw new Error('BLOCK_KEYS не найден в src/template.html');
 const EMBED_UI = /^(embed\.|test\.(ask1|ask2|askDone|mostTag|leastTag)$|intro\.resume$)/;
 const embedTest = (L, t, homeHref, key) => {
@@ -1661,7 +1676,7 @@ for (const L of locales) {
       writeContentPage(L, 'pair/', { navKey: 'nav.services', langs: locales.filter(hasPair), title: pv(PT.title), description: pv(PT.description), crumbs: [{ name: t('nav.services'), href: '../services/', sub: 'services/' }, { name: PT.h1 }],
         css: pairCss, content, files: ['src/pair.js', 'src/pair.css'].concat(sheets.map(i => `src/assets/pair/${L.lang}-${i}.webp`)),
         pageJs: pairJs + `\ninitPair({T: ${JSON.stringify(PTjs).replace(/</g, '\\u003c')}, pairs: ${JSON.stringify(pairsJs).replace(/</g, '\\u003c')}, profiles: ${JSON.stringify(profJs).replace(/</g, '\\u003c')}, ` +
-          `BK: ${PAIR_BK}, price: ${PP.price}, cur: ${jsStr(PP.cur)}, money: ${jsStr(L.content.services.price)}, loc: ${jsStr(L.dateLocale)}, endpoint: ${jsStr(payEndpoint)}, lang: ${jsStr(L.lang)}, home: '../', email: ${jsStr(feedbackEmail)}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
+          `BK: ${BLOCK_KEYS}, price: ${PP.price}, cur: ${jsStr(PP.cur)}, money: ${jsStr(L.content.services.price)}, loc: ${jsStr(L.dateLocale)}, endpoint: ${jsStr(payEndpoint)}, lang: ${jsStr(L.lang)}, home: '../', email: ${jsStr(feedbackEmail)}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
     }
     // /big-five/ — тест «Большая пятёрка» (с 2026-11-14, по решению заказчика; русская версия, с 2026-11-15 — все 13 языков; content.bigfive в локали).
     // Новый тест на своих адресах: главная и шапка не трогаются (правила поиска — private/TESTS-PLAN.md, раздел 2.2); hreflang — между языками,
@@ -1825,6 +1840,15 @@ for (const L of locales) {
       const buyBox = id => `<section class="service xbuy"${pay && id ? ` id="${id}"` : ''}><div><h2>${escFull(pr.buy.testTitle)}</h2><p>${escFull(pr.buy.testText)}</p></div><p class="price"><small>${escFull(pr.priceLabel)}</small>${escFull(pr.price)}</p>` +
         `<a class="btn" href="../" data-goal="ext-page-test">${escFull(pr.buy.testButton)}</a>` + (pay && pay.guarantee ? `<p class="xguar">${escFull(pay.guarantee)}</p>` : '') + `</section>`;
       const samples = hasSamples(L);
+      // Как и у формы заказа, результат из ссылки имеет приоритет над сохранённым на устройстве.
+      const excerptJs = `(function(){
+  var r = resultFromUrl() || lsGet('disc.last');
+  if(!r || !r.t || !Array.isArray(r.m) || !Array.isArray(r.l) || r.m.length !== 24 || r.l.length !== 24) return;
+  var KEYS = ${JSON.stringify(KEYS)}, BLOCK_KEYS = ${BLOCK_KEYS};
+  if(r.m.some(function(m,i){ return !BLOCK_KEYS[i][m] || !BLOCK_KEYS[i][r.l[i]] || m === r.l[i]; })) return;
+  ${discResultFor(L)}
+  $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(classify(score(r)).key));
+})();\n`;
       const sample = !samples ? '' : pr.sampleAlt.map((alt, i) => `<figure><a href="${root}extended/${L.lang}-i-${i + 1}.webp" target="_blank" rel="noopener" data-goal="ext-page-sample">` +
         `<img src="${root}extended/${L.lang}-i-${i + 1}-s.webp" width="440" height="623" alt="${escFull(alt)}" loading="lazy" decoding="async"></a><figcaption>${escFull(pr.sampleCaption[i])}</figcaption></figure>`).join('');
       const compare = `<div class="tablewrap"><table class="cmp"><thead><tr>${pr.compareHead.map(h => `<th scope="col">${escFull(h)}</th>`).join('')}</tr></thead><tbody>` +
@@ -1840,7 +1864,8 @@ for (const L of locales) {
           `<h2>${escFull(pr.faqTitle)}</h2>` + pr.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + `<p class="small muted">${escFull(pr.docs)}</p>`) +
           `<p class="seealso">${hasGift(L) ? `<a href="../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a> · ` : ''}${docLink('services/', sv)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>`,
         files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i + 1}.webp`) : [],
-        pageJs: resultFromUrlJs + (pay ? payJs + `\ninitPayBuy({T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
+        css: excerptCss,
+        pageJs: resultFromUrlJs + excerptJs + (pay ? payJs + `\ninitPayBuy({T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
           Object.fromEntries(['title', 'text', 'emailLabel', 'emailPlaceholder', 'button', 'badEmail', 'wait', 'guarantee', 'payPage', 'nameLabel', 'nameHint', 'nameRequired'].map(k => [k, pay[k]])), { offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fillHtml) })).replace(/</g, '\\u003c')}, endpoint: ${jsStr(payEndpoint)}, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});` : `(function(){
   var r = resultFromUrl() || lsGet('disc.last'); if(!r || !r.t || !r.m || !r.l || !r.m.join) return;
   var B = ${JSON.stringify(pr.buy).replace(/</g, '\\u003c')}, d = new Date(r.t), date = isNaN(d) ? '' : d.toLocaleDateString(L.dateLocale, {day:'numeric', month:'long', year:'numeric'});
@@ -2093,8 +2118,6 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 
   icons: [{ src: basePath + 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: basePath + 'icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2) + '\n');
 
 // Google Apps Script для отправки писем: шаблон + данные из локалей (названия стилей, профили, тексты письма)
-const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
-if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const mailData = {};
 for (const L of locales) {
   const email = {};
