@@ -14,7 +14,10 @@ function initBigFive(o){
   // rtl (арабский): полоса заполняется справа, маркер ставится от правого края, стрелки — влево
   var RTL = document.documentElement.dir === 'rtl', ARR = RTL ? '←' : '→';
   var T = o.T, esc = o.esc, lsGet = o.lsGet, lsSet = o.lsSet, $ = function(id){ return document.getElementById(id); };
-  var track = function(g){ if(window.discTrack) window.discTrack(g); };
+  var track = function(g){
+    if(typeof bfInvite !== "undefined" && bfInvite && (g==='bf-start' || g==='bf-finish')) bfInvite.signal(g.slice(3));
+    if(window.discTrack) window.discTrack(g);
+  };
   var fmt = function(s, v){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return v && k in v ? v[k] : m; }); };
   // аспекты по чертам; POS — сколько первых утверждений аспекта прямые (остальные — обратные), как на странице BFAS
   var TRAITS = [['O', ['IT','OP']], ['C', ['IN','OR']], ['E', ['EN','AS']], ['A', ['CO','PO']], ['N', ['VO','WI']]];   // порядок OCEAN
@@ -307,7 +310,10 @@ function initBigFive(o){
     var code = bfCode(r), who = lsGet('disc.who') || {}, m = /[?&]src=([a-z0-9-]{1,20})(?:&|$)/.exec(location.search);
     var g = payForms({T: o.buy.T, endpoint: o.buy.endpoint, L: o.buy.L, esc: esc, lsGet: lsGet, lsSet: lsSet, orderPath: '/bigfive/order', payKey: 'disc.bfpay', ownOffer: true,
       goals: {buy: 'bf-ext-buy', start: 'bf-ext-start', error: 'bf-ext-error'},
-      body: function(name, email, x){ return {lang: o.buy.L.lang, code: code, name: name, email: email, from: x.source}; }});
+      body: function(name, email, x){
+        var invite=typeof bfInvite !== "undefined" && bfInvite ? bfInvite.current() : undefined;
+        return {lang:o.buy.L.lang,code:code,name:name,email:email,from:invite?'bfmail':x.source,bfInvite:invite};
+      }});
     var f = g.add({id: 'bfPayEmail', code: code, t: new Date(Math.min(+r.d || Date.now(), Date.now())).toISOString(), source: m ? m[1] : 'result', email: who.email,
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
