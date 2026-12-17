@@ -160,6 +160,12 @@ async function check(browser,lang) {
   const clean = s=>s.replace(/[\u2061-\u2063\s]/g,'');
   const expected = clean(await page.locator('#sitCheckout .xbig .xnew').textContent());
   assert(expected && clean(await page.locator('.sit-buy button').innerText()).includes(expected),lang+' price');
+  for (const [label, price] of [['.sit-buy button','.xnew'],['.sit-price','.xold']]) {
+    const amount = await page.locator('#sitCheckout .xbig '+price).evaluate(el =>
+      Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim());
+    const caption = await page.locator(label).textContent();
+    assert(amount && caption.includes(amount.replace(/ /g,'\u00a0')),lang+' currency stays with amount in '+label);
+  }
   await page.locator('.sit-buy button').click();
   const f=page.locator('#sitCheckout');
   await shot('checkout');
