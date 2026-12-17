@@ -31,7 +31,8 @@ function bfChoices(L){
   const disc = reportChoices(L), e = bfCatalog[L.lang];
   if (!e || e.sections.length !== 13 || e.items.length !== 6) throw Error('Big Five editions: '+L.lang);
   const {standardName,premiumName,items,sections,sampleName,num} = e;
-  return {...disc, standardName,premiumName,items,compact:items,sections,sampleName,num,
+  const [small,large] = e.sectionCounts || [disc.small,disc.large];
+  return {...disc, small,large,standardName,premiumName,items,compact:items,sections,sampleName,num,
     sampleLength:disc.sampleLength.map((x,i)=>x.replace(/\d+/,i?'27':'17')),
     path:relRoot(L,'big-five/')+'bigfive/'+L.lang+'-v2-'};
 }
