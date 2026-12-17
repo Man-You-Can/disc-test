@@ -460,11 +460,12 @@ const sampleScore = net => { const most = {}, least = {}; const pos = Object.val
 const pct = net => Math.round((net + 24) / 48 * 100);
 const pageTpl = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8');
 const styleBlock = (tpl.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
-// «Тест в PDF» — после «Четыре стиля» (с 2026-10-26, по просьбе заказчика)
-// Первый пункт — «Главная» (ui['nav.home'], с 2026-11-15, решение заказчика: главная станет страницей о компании и всех тестах; до того — «Тест», ui['nav.test'])
-const NAV_ITEMS = [['nav.home', ''], ['nav.disc', 'disc/'], ['nav.styles', 'styles/'], ['nav.pdf', 'pdf/'], ['nav.profiles', 'profiles/'], ['nav.results', 'results/'], ['nav.compat', 'compatibility/'], ['nav.faq', 'faq/']];
-// Подвал: ссылки на все материалы о DISC (сквозная перелинковка контентных страниц)
-const MATERIALS = [['nav.disc', 'disc/'], ['nav.styles', 'styles/'], ['nav.profiles', 'profiles/'], ['nav.results', 'results/'], ['nav.compat', 'compatibility/'], ['nav.colors', 'colors/'], ['nav.teams', 'teams/'], ['nav.mbti', 'disc-vs-mbti/'], ['nav.pdf', 'pdf/'], ['nav.faq', 'faq/']];
+// Общие ссылки меню и подвала. В меню бланк идёт после четырёх стилей, в подвале — перед вопросами.
+const DISC_BASICS = [['nav.disc', 'disc/'], ['nav.styles', 'styles/']];
+const DISC_TOPICS = [['nav.profiles', 'profiles/'], ['nav.results', 'results/'], ['nav.compat', 'compatibility/'],
+  ['nav.colors', 'colors/'], ['nav.teams', 'teams/'], ['nav.mbti', 'disc-vs-mbti/']];
+const DISC_PDF = ['nav.pdf', 'pdf/'], DISC_FAQ = ['nav.faq', 'faq/'];
+const MATERIALS = [...DISC_BASICS, ...DISC_TOPICS, DISC_PDF, DISC_FAQ];
 // «Как готовятся отчёты» (/how-reports-are-made/): страница и пункт в шапке есть в языках, где в локали есть content.howMade и ui['nav.howMade'] (с 2026-10-14 — во всех 14: валидатор требует оба ключа)
 const HOWMADE_SUB = 'how-reports-are-made/', hasHowMade = L => !!(L.content.howMade && L.ui['nav.howMade']);
 // «Все тесты» (/tests/, с 2026-11-15, по просьбе заказчика; русская версия, тем же днём — все 13 языков): страница со всеми тестами сайта и пункт в шапке сразу после «Тест» —
@@ -482,12 +483,15 @@ const bfNavKey = (L, slug) => hasBfNav(L) ? 'bf:' + slug : 'nav.tests';
 const navHtmlFor = (L, base, cur) => {
   const a = ([k, sub, label]) => `<a href="${base + sub}"${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
   const drop = (title, items) => `<details class="navmenu"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
-  const menu = NAV_ITEMS.slice(1).concat(hasHowMade(L) ? [['nav.howMade', HOWMADE_SUB]] : []);
   const guide = L.content.bigfive;
+  // Одинаковая подпись у обоих тестов. Старт DISC остаётся на главной выбранного языка.
+  const testLabel = guide?.nav?.find(x => x.slug === '')?.label || L.ui['intro.start'];
+  const menu = [['nav.test', '', testLabel], ...DISC_BASICS, DISC_PDF, ...DISC_TOPICS, DISC_FAQ];
+  if (hasHowMade(L)) menu.push(['nav.howMade', HOWMADE_SUB]);
   const bfMenu = hasBfNav(L) ? guide.nav.concat((guide.articles || [])
     .filter(x => ['mbti', 'personality-change'].includes(x.slug) && !guide.nav.some(n => n.slug === x.slug))
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
-  return NAV_ITEMS.slice(0, 1).concat(hasTests(L) ? [['nav.tests', 'tests/']] : []).map(a).join('') +
+  return a(['nav.home', '']) + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
     drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
