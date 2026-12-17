@@ -1007,25 +1007,61 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .bf-redeem form{min-width:0}
 html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 
-/* Только страница теста. Числа на шкалах — процентили, как в подробном разборе. */
-.bf-profile{display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);gap:22px;align-items:center;margin-bottom:16px}
-.bf-profile .bf-h{font-size:30px;line-height:1.12;margin:5px 0 10px}
-.bf-profile p{font-size:16px;line-height:1.46;margin:0}
-.bf-profile .bf-sum{padding:16px;margin:0}
-.bf-profile .bf-srow{grid-template-columns:minmax(0,48%) minmax(0,1fr) 21px;gap:10px;line-height:1.26}
-.bf-profile .bf-srow:first-of-type{margin-top:0}
-.bf-profile .bf-srow .nm{font-weight:500;grid-column:auto;font-size:13px}
-.bf-profile .bf-srow .v{font-size:13px}
-.bf-profile .bf-bar{height:6px}
-.bf-profile .bf-bar b{width:12px;height:12px;margin:-6px 0 0 -6px}
-[dir=rtl] .bf-profile .bf-bar b{margin:-6px -6px 0 0}
-.bf-profile .bf-scalecap{margin-top:12px;font-size:12px;line-height:1.36}
-.bf-choices,.bf-expand{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+/* Меняем обрамление только после завершения теста. Ширина, график, отчёты
+   и рекомендации используют общую вёрстку DISC в situations.css и editions.css. */
+.bf-result-mode>.sitenav,.bf-result-mode>.crumbs,.bf-result-mode>.content>:is(h1,.eyebrow,.updated),
+.wrap:not(.bf-result-mode) .bf-step,.bf-res [hidden]{display:none!important}
+.bf-res{--bf-O:#7852bc;--bf-C:#13848d;--bf-E:#c26710;--bf-A:#26845a;--bf-N:#c54570;overflow-wrap:anywhere}
+:root[data-theme=dark] .bf-res{--bf-O:#ad90ed;--bf-C:#52bec6;--bf-E:#f1a043;--bf-A:#55b382;--bf-N:#ed759a}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .bf-res{--bf-O:#ad90ed;--bf-C:#52bec6;--bf-E:#f1a043;--bf-A:#55b382;--bf-N:#ed759a}
+}
+#bfTitle{outline:none;text-wrap:balance}
+#resultProfile .bf-sum polyline{vector-effect:non-scaling-stroke}
+#resultProfile .bf-sum .plot{margin-left:31px}
+#bfGraphHelp{max-height:90dvh}
+#bfGraphHelp .dhead{position:sticky;top:0;background:var(--surface);padding-bottom:8px}
+.bf-result-mode .footshort a{color:inherit;text-underline-offset:3px}
+.bf-profile .rhead .bf-emblem{align-items:flex-end;gap:.07em;height:calc(1em + 20px);padding-inline:.25em}
+.bf-emblem i{width:.13em;min-height:3px;border-radius:4px}
+#resultProfile .bf-srow{margin:0;gap:4px 8px;grid-template-columns:18px minmax(0,1fr) auto;line-height:1.28}
+#resultProfile .bf-scale-note{grid-column:1/-1;font-size:12.5px;line-height:1.35;color:var(--muted);margin:9px 0 0}
+#resultProfile .bf-sum .scales{gap:7px;padding:0}
+#resultProfile .bf-sum .qualities{margin-top:11px;padding-top:11px;gap:10px 16px}
+#resultProfile .bf-sum .switches{gap:6px;flex-wrap:wrap}
+#resultProfile .bf-sum .switch{min-height:30px}
+#resultProfile .bf-sum .switch i{display:block}
+#resultProfile .qualities bdi{font-size:13px}
+#resultProfile .qualities strong{font-family:var(--font-mono);font-weight:500}
+[dir=rtl] #resultProfile .bf-srow i{transform:scaleX(-1)}
+.bf-graph-key{display:grid;gap:9px;margin-top:12px}
+.bf-graph-key>div{border-top:1px solid var(--line);padding-top:8px}
+.bf-graph-key>div>div{font-size:14px;color:var(--body-copy);margin-top:3px}
+.bf-graph-key b{margin-inline-end:7px}
+.bf-res .meaning{margin-top:17px}
+.bf-res .dr .points li{margin:0}
+.bf-res .dr .select.more{margin:0;border-bottom:0;font-weight:400}
+.bf-res .dr #compare li b{font-size:12px;text-align:center}
+.bf-buy{margin-bottom:16px}
+.bf-buy .bf-redeem{margin:0}
+.bf-buy .bf-redeem form{max-width:none}
+#bpOpen{line-height:1.35;text-align:end}
+#bfCheckout .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.35}
+#bfCheckout .xbuyact{max-width:100%;min-width:0}
+#bfCheckout .xbig{white-space:normal;text-wrap:balance}
+.bf-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.bf-highlights ul{padding-inline-start:19px;margin:0}
+.bf-highlights li{margin:0 0 6px}
+.bf-highlights li:last-child,.bf-highlights p{margin:0}
+.bf-choices,.bf-expand{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow-wrap:anywhere}
+.bf-expand{display:flex;align-items:center;text-align:start;justify-content:space-between;width:100%;gap:10px;padding:14px 18px;font:inherit;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;margin:14px 0}
+.bf-expand[aria-expanded=true] span{transform:rotate(180deg)}
 .bf-choices{--tint:color-mix(in srgb,var(--s) 10%,var(--surface));--accent:color-mix(in srgb,var(--s) 61%,var(--ink))}
-.bf-choices [hidden]{display:none!important}
+#bfDetails{margin-bottom:18px}
+#bfBenefit{padding:0 20px 16px;color:var(--muted);font-size:14px;margin:0}
 .bf-questions{padding:20px}
-.bf-questions h3,.bf-offer h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-transform:none}
-.bf-prompt p,.bf-offer p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.bf-questions h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.bf-prompt p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .bf-answers{display:grid;gap:20px;align-items:start;margin-top:16px}
 .bf-picked .bf-answers{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .bf-options{display:grid;gap:8px}
@@ -1042,77 +1078,59 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 #bfAll,#bfReply h3{display:none}
 #bfReply p,#bfReply blockquote{margin:0;font-size:16px;line-height:1.46}
 #bfReply blockquote{margin-top:12px;border-inline-start:3px solid var(--s);padding:11px 13px;background:var(--tint);font-weight:500;border-start-end-radius:9px;border-end-end-radius:9px}
-.bf-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);gap:20px;align-items:center}
-.bf-offer h3{font-size:17px}
-.bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){border-top:1px solid var(--line);padding:18px 20px 10px}
-.bf-cta-price .btn{width:100%;min-height:46px;padding:12px;white-space:normal;line-height:1.35;text-align:center;text-wrap:balance;font-size:15px}
-.bf-cta-price .btn span{min-width:0}
-.bf-buy{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;column-gap:8px;padding:0 20px 5px}
-#bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex:0 0 calc(100% + 40px);margin:0 -20px;min-width:0}
-.bf-choices .bf-redeem{margin:0;max-width:100%}
-.bf-choices .bf-redeem:has(#bpOpen[hidden]){max-width:none}
-.bf-samples{max-width:100%;min-width:0}
-.bf-samples[open]{flex-basis:100%}
-.bf-samples summary,#bfClose,.bf-choices #bpOpen{display:flex;align-items:center;min-height:44px;text-align:start;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;line-height:1.33;cursor:pointer;list-style:none}
-.bf-samples summary::-webkit-details-marker{display:none}
-.bf-samples .xgrid{margin-bottom:14px}
-.bf-samples .xgrid>*{min-width:0}
-.bf-buy:has(#bfCheckout:not([hidden])) #bpOpen{display:none}
-#bfCheckout{scroll-margin-block:16px;padding-top:5px}
-#bfCheckout .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.35}
-#bfCheckout .xbuyact{max-width:100%;min-width:0}
-#bfCheckout .xbig{white-space:normal;text-wrap:balance}
-.bf-expand{display:flex;align-items:center;text-align:start;justify-content:space-between;width:100%;gap:10px;padding:14px 18px;font:inherit;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;margin:14px 0}
-.bf-expand[aria-expanded=true] span{transform:rotate(180deg)}
-#bfDetails + .card,#duoNext + .bf-disc{margin-top:16px}
-#duoNext .btn,.bf-res .bf-disc .btn{white-space:normal;text-align:center;max-width:100%}
+.bf-res #bfRelated #duoNext{display:contents}
+.bf-res #bfRelated .rec{min-width:0}
+.bf-res #duoNext.card{margin-bottom:16px}
+.bf-res #duoNext .btn{white-space:normal;text-align:center;max-width:100%}
+.bf-res #bfSave h2{margin:0 0 12px;font-size:18px}
+#bfSave .btn{font:600 14px/1.35 var(--font-body);letter-spacing:normal;white-space:normal;text-align:center}
+#bfSave textarea{display:block;width:100%;min-height:180px;color:var(--ink);background:var(--paper);font:inherit}
+#bfStatus{margin:10px 0}
+#bfStatus:empty{display:none}
 @media screen{#bfDetails.bf-folded{display:none}}
-@media print{.bf-choices,.bf-expand{display:none}.bf-profile{display:block}}
-@media(max-width:680px){
-  .bf-profile,.bf-picked .bf-answers,.bf-offer{grid-template-columns:minmax(0,1fr);gap:12px}
-  .bf-profile{margin-bottom:13px}
-  .bf-profile .bf-h{font-size:25px;margin:4px 0 7px}
-  .bf-profile p{font-size:15px}
-  .bf-profile .bf-sum{padding:13px}
-  .bf-profile .bf-srow{grid-template-columns:minmax(0,52%) minmax(0,1fr) 21px;gap:8px}
-  .bf-profile .bf-srow .nm{font-size:12.5px}
+@media(max-width:700px){
+  #resultProfile .bf-sum .scales{display:grid;margin-top:9px;gap:5px}
+  #resultProfile .bf-sum .scales h2{display:none}
+  #resultProfile .bf-sum .plot{margin-bottom:25px;height:86px;margin-left:26px}
+  .bf-profile #bfTitle{font-size:clamp(19px,5.9vw,29px)}
+  #resultProfile .bf-srow{grid-template-columns:13px minmax(0,1.8fr) minmax(0,1fr) 22px;gap:6px;font-size:13px;align-items:center}
+  #resultProfile .bf-srow i{grid-column:3;grid-row:1;height:4px}
+  #resultProfile .bf-srow strong{grid-column:4;text-align:end;font-size:13px}
+  #resultProfile .bf-srow>span{font-size:13px}
+  #resultProfile .bf-sum .qualities{display:none}
+  #resultProfile .bf-scale-note{font-size:11.5px}
+  .bf-res .meaning{margin-top:12px}
+  .bf-highlights{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px;font-size:15px}
   .bf-questions{padding:15px}
   .bf-questions h3{font-size:20px}
   .bf-answers{margin-top:13px}
+  #bfBenefit{padding:0 15px 14px}
+  .bf-topic{font-size:14px;gap:8px;padding:9px;min-height:51px}
+  #bfReply p,#bfReply blockquote,.bf-expand{font-size:15px}
+  .bf-res #bfRelated .rec+.rec,.bf-res #bfRelated #duoNext+.rec{border-top:1px solid var(--line)}
+  .bf-res #bfRelated .rec:not(.pair){border-start-start-radius:0;border-start-end-radius:0}
+  .bf-res #bfRelated .rec.pair{border-end-start-radius:0;border-end-end-radius:0}
+  .bf-res #bfSave{padding:16px}
+}
+@media(max-width:680px){
+  .bf-picked .bf-answers{grid-template-columns:minmax(0,1fr);margin:0}
   .bf-picked .bf-prompt,.bf-picked .bf-options{display:none}
-  .bf-picked .bf-answers{margin:0}
   #bfAll{display:block;min-height:44px;font-size:14px;font-weight:600;margin:-6px 0 4px;scroll-margin-top:12px;text-decoration:none}
   #bfReply h3{display:block;font-size:19px;margin-bottom:10px}
-  #bfReply p,#bfReply blockquote,.bf-expand{font-size:15px}
-  .bf-topic{font-size:14px;gap:8px;padding:9px;min-height:51px}
-  .bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){padding-inline:15px}
-  .bf-offer{padding-block:15px 7px}
-  .bf-buy{padding-inline:15px}
-  #bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex-basis:calc(100% + 30px);margin-inline:-15px}
-  .bf-samples .xgrid{grid-template-columns:minmax(0,1fr)}
-  .bf-samples .xside{max-width:100%}
-  .bf-samples .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:365px){
-  .bf-questions,.bf-profile .bf-sum,.bf-offer,#bfCheckout{padding-inline:11px}
-  .bf-profile .bf-srow{grid-template-columns:minmax(0,56%) minmax(0,1fr) 18px;gap:6px}
-  .bf-profile .bf-srow .nm{font-size:12px}
-  .bf-cta-price .btn{padding-inline:8px;font-size:14px}
+  .bf-questions{padding-inline:11px}
   #bfCheckout .xdeal{flex-direction:column;align-items:stretch;gap:8px}
   #bfCheckout .xbig{font-size:23px}
   #bfCheckout .xclock{text-align:center}
 }
-
-/* Big Five shares the report cards and the full-screen sample viewer with DISC. */
-#bfPayBox .bf-offer{display:block}
-#bfPayBox .bf-offer>.sit-offer{margin:24px auto 0}
-#bfPayBox .dr{--green:#247c50;--blue:#2456a6}
-#bfPayBox .dr .primary{min-height:48px}
-#bfPayBox .dr .select.more{margin:0;border-bottom:0;font-weight:400}
-#bfPayBox .dr .heading{margin-block:0}
-#bfPayBox .dr .heading{display:flex}
-#bfPayBox .dr #compare li b{font-size:12px;text-align:center}
-#bfCheckout .edition-name{font-size:18px;margin:0 0 14px}
+@media print{
+  .bf-res .no-print,.bf-res .bf-more,.bf-res .switches,.bf-res .plot{display:none!important}
+  #resultProfile .bf-sum,#resultProfile .bf-sum .scales{display:grid;grid-template-columns:auto}
+  .bf-res .bf-trait,.bf-res .bf-sum{break-inside:avoid}
+  .bf-res .bf-trait{padding:12px}
+  .bf-res .bf-trait p{font-size:12px;line-height:1.4}
+}
 
 .report-price{text-align:center;min-width:0}
 .report-price .report-discount{margin:0 0 10px;line-height:1.38;text-wrap:balance}
@@ -2532,65 +2550,6 @@ function initPayFail(c){
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }
 
-// The two forms on /extended-report/ share the selected edition, just like the email field.
-function editionForms(group, e, esc){
-  // The original links explicitly advertised all 13 sections at the old price.
-  var query=new URLSearchParams(location.search);
-  if(document.querySelector('.edition-facts') && query.get('v')!=='2' && /^(mail|pdf|nl|sale2?)$/.test(query.get('src')||'') && resultFromUrl()){
-    document.querySelectorAll('.edition-detail').forEach(function(node){node.hidden=true;});
-    document.querySelector('.edition-facts').textContent=e.standardName+' · '+e.large;
-    document.getElementById('editionCompare').hidden=true;
-    document.getElementById('legacyCompare').hidden=false;
-    var cover=document.querySelector('.xsample a');
-    if(cover){
-      cover.href=cover.href.replace('-i-premium.', '-i-1.');
-      var img=cover.querySelector('img');
-      img.src=img.src.replace('-i-premium-', '-i-1-');
-    }
-    return;
-  }
-  var displayedPrice, priceNodes=document.querySelectorAll('[data-report-price]');
-  var selected = query.get('edition') === 'premium' ? 'premium' : 'standard';
-  group.forms.forEach(function(f){
-    var box=document.createElement('fieldset');
-    box.className='edition-form';
-    box.innerHTML='<legend>'+esc(e.choose)+'</legend>'+['standard','premium'].map(function(key,index){
-      var items=(e.compact||e.items).slice(index*3,index*3+3).join(' · ');
-      return '<label><input type="radio" name="edition" value="'+key+'"'+(key===selected?' checked':'')+'>'+
-        '<span><strong>'+esc(e[key])+'</strong> · '+esc(index?e.large:e.small)+'</span>'+
-        '<bdi>'+esc(index?e.priceText:'')+'</bdi><small>'+esc(index?e.includes+' + '+items:items)+'</small></label>';
-    }).join('');
-    f.form.prepend(box);
-    f.edition=selected;
-    f.editionPrice=function(html){
-      if(displayedPrice!==html){
-        displayedPrice=html;
-        priceNodes.forEach(function(el){ el.innerHTML=html; });
-      }
-      var tmp=document.createElement('span');
-      tmp.innerHTML=html;
-      var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');
-      if(line.textContent!==amount) line.textContent=amount;
-      if(!e.sampleName && window.discXbar && f.form.isConnected){
-        window.discXbar.text(f.edition==='premium' ? e.premiumName+' · '+e.priceText : e.standardName+' · '+amount);
-      }
-      if(f.edition==='standard') return html;
-      f.price=e.price;
-      f.until=0;
-      return '<span class="xnew">'+esc(e.priceText)+'</span>';
-    };
-    box.addEventListener('change',function(ev){
-      group.forms.forEach(function(other){
-        other.edition=ev.target.value;
-        other.form.querySelector('input[value="'+other.edition+'"]').checked=true;
-        other.st.hidden=true;
-      });
-      group.paint();
-    });
-  });
-  group.paint();
-}
-
 // Одинаковое предложение под вопросами DISC и Big Five. Меняется только пояснение
 // к цене, срок и сумму платежа по-прежнему определяет форма заказа (payForms).
 function reportPriceHTML(labels, esc, button){
@@ -3004,6 +2963,112 @@ function bindSituations(box,T,pf,form){
   }
 }
 
+// Каркас страницы DISC, данные Big Five. Все числа на графике и в тексте — процентили.
+function bfResultView(T, traits, sc, advice, tier, date){
+  const R=T.result, V=R.view, U=T.ui, title=V.headlines[advice.key] || R.title;
+  const keys=traits.map(t=>t[0]), icon=situationIcon;
+  const name=k=>T.traits[k].name, label=k=>T.aspects[k].name;
+  const farthest=values=>Object.keys(values).sort((a,b)=>Math.abs(values[b]-50)-Math.abs(values[a]-50));
+  const series=[keys.map(k=>sc.tr[k]), ...[0,1].map(i=>traits.map(t=>sc.asp[t[1][i]]))];
+  const x=i=>10+20*i;
+  const color=k=>'var(--bf-'+k+')';
+  const score=(k,v)=>'<bdi>'+esc(k)+'&nbsp;<strong>'+v+'</strong></bdi>';
+  const badge=keys.map(k=>'<i style="background:'+color(k)+';height:'+sc.tr[k]+'%"></i>').join('');
+  const header='<header class="bf-profile sit-profile"><div><div class="rhead">'+
+    '<span class="badge bf-emblem" aria-hidden="true">'+badge+'</span><div class="rtitle">'+
+    '<div class="eyebrow">'+esc(R.eyebrow)+'</div><h1 tabindex="-1" id="bfTitle">'+esc(title)+'</h1></div></div>'+
+    '<p class="lead">'+esc(advice.intro)+'</p></div></header>';
+
+  function graph(){
+    const grid=[0,25,50,75,100].map(v=>'<div class="gridline'+(v===50?' v12':'')+'" style="top:'+(100-v)+'%"><span>'+v+'</span></div>').join('');
+    const lines=[2,1,0].map(n=>{
+      const points=series[n].map((v,i)=>x(i)+','+(100-v)).join(' ');
+      return '<div class="series l'+n+'"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+points+'"/></svg>'+
+        series[n].map((v,i)=>{
+          const k=keys[i], text=n?label(traits[i][1][n-1]):name(k);
+          return '<i title="'+esc(text)+' · '+v+'" style="left:'+x(i)+'%;top:'+(100-v)+'%;--col:'+color(k)+'"></i>';
+        }).join('')+'</div>';
+    }).join('');
+    const letters=keys.map((k,i)=>'<div class="letter" style="left:'+x(i)+'%;color:'+color(k)+'">'+k+'</div>').join('');
+    const legend=V.series.map((s,n)=>'<button type="button" class="switch l'+n+'" aria-pressed="true"><i></i>'+esc(s)+'</button>').join('');
+    const scales=keys.map(k=>'<div class="score bf-srow" style="--col:'+color(k)+';--v:'+sc.tr[k]+'%"><span>'+k+'</span><div>'+
+      esc(name(k))+'</div><strong dir="ltr">'+sc.tr[k]+'</strong><i></i></div>').join('');
+    const notable=farthest(sc.asp).filter(k=>tier(sc.asp[k])!=='mid').slice(0,3).map(k=>'<span>'+score(label(k),sc.asp[k])+'</span>').join('');
+    return '<div class="dr" id="resultProfile"><section class="profile card bf-sum"><div class="chart">'+
+      '<div class="head"><h2 class="label">'+esc(R.title)+'</h2><button class="hint no-print" id="bfGraph" type="button" aria-haspopup="dialog">'+icon('info')+esc(U.how)+'</button></div>'+
+      '<div dir="ltr" class="plot" aria-hidden="true">'+grid+lines+letters+'</div><div class="switches">'+legend+'</div></div>'+
+      '<div class="scales"><h2 class="label">'+esc(R.summary)+'</h2>'+scales+'</div>'+
+      (notable?'<div class="qualities"><h2 class="label">'+esc(V.notable)+'</h2><div>'+notable+'</div></div>':'')+
+      '<p class="bf-scale-note">'+esc(R.scaleCap)+'</p></section></div>';
+  }
+
+  function meaning(){
+    const pair=farthest(sc.tr).slice(0,2).map(k=>score(name(k),sc.tr[k])).join(' · ');
+    return '<div class="dr no-print"><section class="meaning card"><div class="copy"><h2>'+esc(U.heading)+'</h2>'+
+      '<p>'+pair+'. '+esc(U.question)+'</p></div><div class="points"><h3>'+esc(U.inside)+'</h3><ul>'+
+      V.points.map(p=>'<li>'+icon('check')+'<span>'+esc(p)+'</span></li>').join('')+'</ul></div></section></div>';
+  }
+
+  function highlights(){
+    const items=traits.map(([k,aspects])=>'<section><h3>'+esc(name(k))+'</h3><ul>'+
+      aspects.map(a=>'<li>'+esc(T.aspects[a][tier(sc.asp[a])])+'</li>').join('')+'</ul></section>').join('');
+    return '<div class="card bf-highlights no-print">'+items+'<section><h3>'+esc(R.title)+'</h3><p>'+
+      esc(R.lead)+'</p></section></div>';
+  }
+
+  function recommendations(){
+    function card(path,kind,symbol,title,copy,button){
+      return '<a class="rec '+kind+'" href="'+path+'"'+(kind==='big-five'?' data-goal="bf-disc"':'')+'>'+
+        '<span class="recicon">'+icon(symbol)+'</span><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p>'+
+        '<span class="reclink"><span>'+esc(button)+'</span>'+icon('right')+'</span></a>';
+    }
+    return '<div class="dr no-print"><section class="nextsteps related"><h2>'+esc(U.related)+'</h2><div class="recgrid" id="bfRelated">'+
+      card('../','big-five','five',U.discName,V.disc,R.disc.button)+
+      (U.kit?card('facilitator-kit/','business','team',U.kit.h1,U.kit.text,U.kit.more):'')+'</div></section></div>';
+  }
+
+  const text=[R.eyebrow+' · '+title,date,'', ...keys.map(k=>name(k)+' — '+sc.tr[k]),'',R.scaleCap].join('\n');
+  const save='<section class="share no-print" id="bfSave"><h2>'+esc(U.save)+'</h2><p class="small">'+esc(V.note)+'</p>'+
+    '<div class="actions"><button type="button" class="btn secondary" id="bfShare">'+icon('share')+esc(navigator.share?U.share:U.copy)+'</button>'+
+    '<button type="button" class="btn secondary" id="bfEmail">'+icon('mail')+esc(V.mail)+'</button>'+
+    '<button type="button" class="btn secondary" id="bfPrint">'+'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>'+esc(V.print)+'</button></div>'+
+    '<p role="status" id="bfStatus"></p><textarea hidden readonly dir="auto" aria-label="'+esc(R.title)+'"></textarea></section>';
+
+  function bind(app){
+    const profile=app.querySelector('#resultProfile');
+    profile.querySelectorAll('.switch').forEach((button,n)=>{
+      button.onclick=()=>{
+        const on=button.getAttribute('aria-pressed')==='true';
+        if(on && profile.querySelectorAll('.switch[aria-pressed=true]').length===1) return;
+        button.setAttribute('aria-pressed',String(!on));
+        profile.querySelector('.series.l'+n).hidden=on;
+      };
+    });
+    app.querySelector('#bfGraph').onclick=()=>{
+      const rows=traits.map(([k,aspects])=>'<div><b style="color:'+color(k)+'">'+k+'</b> '+score(name(k),sc.tr[k])+
+        '<div>'+aspects.map((a,i)=>esc(V.series[i+1])+' · '+score(label(a),sc.asp[a])).join('<br>')+'</div></div>').join('');
+      resultDialog(profile,{editions:{close:U.close}},'bfGraphHelp',U.how,'<p>'+esc(V.graphHelp)+'</p><p>'+esc(R.lead)+'</p><div class="bf-graph-key">'+rows+'</div>');
+    };
+    const status=app.querySelector('#bfStatus');
+    // В URL страницы и разметку не помещаем ни код BF1, ни текст письма.
+    app.querySelector('#bfEmail').onclick=()=>{
+      location.href='mailto:?subject='+encodeURIComponent(R.eyebrow)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
+    };
+    app.querySelector('#bfPrint').onclick=()=>{try{window.print();}catch(e){status.textContent=U.printNA;}};
+    app.querySelector('#bfShare').onclick=async()=>{
+      if(navigator.share){
+        try{await navigator.share({title:R.eyebrow,text});return;}catch(e){if(e.name==='AbortError')return;}
+      }
+      try{await navigator.clipboard.writeText(text);status.textContent=U.copied;}
+      catch(e){
+        const field=app.querySelector('#bfSave textarea');
+        field.hidden=false;field.value=text;field.focus();field.select();status.textContent=U.manual;
+      }
+    };
+  }
+  return {profile:header+graph(),meaning,highlights:highlights(),end:recommendations()+save,bind};
+}
+
 function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  const section=document.createElement('section');
  section.className='bf-redeem ym-disable-keys';
@@ -3019,6 +3084,9 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  <div role="status" id="bpDone" hidden tabindex="-1"><h3>${e(t.done)}</h3><p></p></div>`;
  box.after(section);
  const $=s=>section.querySelector(s),form=$('form'),open=$('#bpOpen'),send=$('button[type=submit]'),err=$('#bpFeedback');
+ // Код Big Five открывается рядом со сравнением разделов, как у DISC.
+ open.className='compare';
+ box.querySelector('.under').appendChild(open);
  function toggle(on,focus){
   box.hidden=on;form.hidden=!on;open.hidden=on;open.setAttribute('aria-expanded',String(on));
   if(focus){section.scrollIntoView({block:'start'});(on?$('#bpToken'):open).focus({preventScroll:true})}
@@ -3271,7 +3339,7 @@ function initBigFive(o){
       thorough ? 'finish' : flexible || tier(a.IN) === 'low' ? 'scatter' : 'check';
     var space = tier(a.VO) === 'high' ? 'tense' : tier(a.AS) === 'low' && helpful ? 'gentle' :
       quiet || tier(a.EN) === 'low' ? 'quiet' : social ? 'social' : 'pause';
-    return { intro: Q.intro[key], interview: Q.interview[talk], load: Q.load[load], space: Q.space[space] };
+    return { key: key, intro: Q.intro[key], interview: Q.interview[talk], load: Q.load[load], space: Q.space[space] };
   }
   function questionsHTML(){
     var paths = {
@@ -3286,7 +3354,7 @@ function initBigFive(o){
           '<span>'+esc(Q[k].question)+'</span><span class="bf-mark" aria-hidden="true"></span></button>';
       }).join('')+'</div><div class="bf-answer" hidden><button type="button" class="linkbtn" id="bfAll">'+(RTL?'→':'←')+' '+esc(Q.back)+'</button>'+
       '<div id="bfReply" aria-live="polite" aria-atomic="true"><h3></h3><p></p><blockquote></blockquote></div></div></div></div>'+
-      (o.buy ? buyHTML() : '')+'</section>';
+      (o.buy ? '<p id="bfBenefit" hidden></p>' : '')+'</section>';
   }
   function bindQuestions(advice){
     var panel=app.querySelector('.bf-questions'), buttons=panel.querySelectorAll('.bf-topic'), reply=$('bfReply'), back=$('bfAll'), current;
@@ -3296,7 +3364,10 @@ function initBigFive(o){
       buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b===button)); });
       panel.classList.toggle('bf-picked',!!k);
       reply.parentNode.hidden=!k;
-      if(o.buy) $('bfBenefit').textContent=o.buy.choice.editions.premium+' · '+(k ? Q[k].offer : Q.summary);
+      if(o.buy){
+        $('bfBenefit').hidden=!k;
+        $('bfBenefit').textContent=o.buy.choice.editions.premium+' · '+(k ? Q[k].offer : Q.summary);
+      }
       if(!k) return;
       reply.querySelector('h3').textContent=Q[k].question;
       reply.querySelector('p').textContent=advice[k].advice;
@@ -3316,17 +3387,29 @@ function initBigFive(o){
 
   /* ---- результат ---- */
   function bar(p){ return '<span class="bf-bar" aria-hidden="true"><i style="width:' + p + '%"></i><b style="' + (RTL ? 'right:' : 'left:') + p + '%"></b></span>'; }
+  // Только экран результата получает широкую колонку и короткую навигацию DISC.
+  function resultMode(on){
+    var wrap = $('app'), foot = wrap.querySelector('.foot');
+    wrap.classList.toggle('bf-result-mode',on);
+    foot.classList.toggle('short',on);
+    if(!wrap.querySelector('.bf-step')){
+      var step=document.createElement('span');
+      step.className='step bf-step';
+      step.textContent=T.ui.own;
+      wrap.querySelector('.tools').prepend(step);
+      foot.insertAdjacentHTML('afterbegin','<div class="footshort">'+T.ui.footer+'</div>');
+    }
+    if(window.discXbar) window.discXbar.set(on ? {show:false} : null);
+  }
   function result(r){
     showAbout(false);
     var sc = score(r), R = T.result, advice = adviceFor(sc), d = '';
     // для карточки на главной DISC (с 2026-11-16): числа черт и код для покупки отчёта — рядом с последним результатом в этом браузере
     if(o.buy) try{ var lr = lsGet('disc.bfLast'); if(lr && lr.d === r.d && !(lr.tr && lr.code)){ lr.tr = sc.tr; lr.code = bfCode(r); lsSet('disc.bfLast', lr); } }catch(e){}
     try{ d = new Date(r.d).toLocaleDateString(o.loc || 'ru-RU', {day: 'numeric', month: 'long', year: 'numeric'}); }catch(e){}
-    var h = '<div class="bf-res"><div class="bf-profile"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2 class="bf-h">' + esc(R.title) + '</h2><p>' + esc(advice.intro) + '</p></div>' +
-      // сводка: пять черт на одной диаграмме
-      '<div class="card bf-sum"><h3 class="sr">' + esc(R.summary) + '</h3>' + TRAITS.map(function(t){ var k = t[0], p = sc.tr[k];
-        return '<div class="bf-srow"><span class="nm">' + esc(T.traits[k].name) + '</span>' + bar(p) + '<span class="v">' + p + '</span></div>'; }).join('') +
-      '<p class="muted small bf-scalecap">' + esc(R.scaleCap) + '</p></div></div>' + questionsHTML() +
+    var view = bfResultView(T, TRAITS, sc, advice, tier, d ? fmt(R.date, {date:d}) : '');
+    var h = '<div class="bf-res">'+view.profile+
+      (o.buy ? view.meaning()+buyHTML() : '')+view.highlights+
       '<button class="bf-expand no-print" id="bfExpand" type="button" aria-expanded="false" aria-controls="bfDetails">'+esc(Q.details)+'<span aria-hidden="true">⌄</span></button>'+
       '<div id="bfDetails" class="bf-folded">'+(d ? '<p class="muted small">' + esc(fmt(R.date, {date: d})) + '</p>' : '') + '<p>' + esc(R.lead) + '</p>';
     TRAITS.forEach(function(t){ var k = t[0], p = sc.tr[k], TR = T.traits[k];
@@ -3341,13 +3424,16 @@ function initBigFive(o){
         (o.more && o.more[k] ? '<p class="bf-more"><a href="' + esc(o.more[k]) + '">' + esc(fmt(o.moreText, {name: TR.name})) + ' ' + ARR + '</a></p>' : '') + '</section>';
     });
     h += '</div>';
-    h += '<aside class="card bf-disc"><h3>' + esc(R.disc.title) + '</h3><p>' + esc(R.disc.text) + '</p><p><a class="btn" href="' + esc(o.home) + '" data-goal="bf-disc">' + esc(R.disc.button) + '</a></p></aside>' +
-      '<p class="bf-again"><button type="button" class="linkbtn" id="bfAgain">' + esc(R.again) + '</button></p></div>';
+    h += questionsHTML()+view.end+
+      '<p class="bf-again no-print"><button type="button" class="linkbtn" id="bfAgain">' + esc(R.again) + '</button></p></div>';
     app.innerHTML = h;
-    top(14);
+    resultMode(true);
+    view.bind(app);
+    $('bfTitle').focus({preventScroll:true});
+    window.scrollTo(0,0);
     // цель ссылки на тест DISC: page.html вешает data-goal только на ссылки, которые есть при загрузке
     var dl = app.querySelector('a[data-goal="bf-disc"]'); if(dl) dl.addEventListener('click', function(){ track('bf-disc'); });
-    $('bfAgain').onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
+    $('bfAgain').onclick = function(){ resultMode(false); var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
     bindQuestions(advice);
     if(o.buy) buyMount(r);
   }
@@ -3355,9 +3441,9 @@ function initBigFive(o){
   /* ---- расширенный отчёт: можно купить и без выбора вопроса ---- */
   function buyHTML(){
     var choice=o.buy.choice;
-    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><h3>'+esc(choice.editions.choose)+'</h3>'+
-      '<p id="bfBenefit">'+esc(choice.editions.premium+' · '+Q.summary)+'</p>'+editionOffer(choice,{pay:{}},false)+'</div>'+
-      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(choice.close)+'</button></div></div></div>';
+    return '<div class="bf-buy no-print" id="bfBuy"><div id="bfPayBox"><div class="bf-offer">'+
+      editionOffer(choice,{pay:{}},false)+'</div>'+
+      '<div class="bf-paybox sit-checkout" id="bfCheckout" hidden><button type="button" class="linkbtn sit-close" id="bfClose">'+esc(choice.close)+'</button></div></div></div>';
   }
   function buyMount(r){
     var box = $('bfPayBox'); if(!box || typeof payForms !== 'function') return;
@@ -3444,26 +3530,39 @@ function initDuoEntry([title,note,body,back,start,cost,arrow]){
  if(!app)return;
  const from=location.hash==='#duo';
  function link(){
-  const target=app.querySelector(from?'.bf-profile':'#bfDetails')||app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
+  const target=app.querySelector(from?'.bf-profile':'#bfRelated')||app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
   if(from&&box&&!app.querySelector('#duoNote')){
    const p=document.createElement('p');p.id='duoNote';p.className='bp-before';
    p.textContent=title+' · '+note;
    box.before(p);
   }
   if(!target||document.getElementById('duoNext'))return;
-  const entry=document.createElement('aside');entry.id='duoNext';entry.className='card no-print';
+  const entry=document.createElement('aside');entry.id='duoNext';
   const heading=document.createElement('h3'),copy=document.createElement('p'),a=document.createElement('a');
-  heading.textContent=title;copy.textContent=body+' · '+cost;
+  heading.textContent=title;copy.textContent=body+'\u00a0·\u00a0'+cost;
   a.href='duo/';a.className='btn';a.textContent=(from?back:start)+' '+arrow;
-  entry.append(heading,copy,a);
-  if(from)target.before(entry);else target.after(entry);
+  if(from){
+   entry.className='card no-print';
+   entry.append(heading,copy,a);
+   target.before(entry);
+  }else{
+   a.className='rec pair';
+   a.innerHTML='<span class="recicon">'+situationIcon('pair')+'</span>';
+   const action=document.createElement('span');
+   action.className='reclink';
+   action.innerHTML='<span></span>'+situationIcon('right');
+   action.firstChild.textContent=start;
+   a.append(heading,copy,action);
+   entry.append(a);
+   target.prepend(entry);
+  }
  }
  new MutationObserver(link).observe(app,{childList:true});
  link();
 }
 
 initDuoEntry(["Big Five a dois","Após o teste, retorne à comparação. Seus resultados permanecem privados até que você concorde em compartilhar.","Compare cinco traços com um parceiro, amigo ou colega gratuitamente. PDF compartilhável opcional","Voltar à comparação","Compare os resultados","US$ 4,49","→"]);
-initBigFive({T: {"situations":{"title":"O que você quer entender melhor?","hint":"Escolha uma pergunta e receba uma dica gratuita com base no seu perfil.","back":"Todas as perguntas","details":"Conheça os cinco traços","summary":"Como seus traços se combinam no trabalho e nas relações, com um plano para os próximos 30 dias.","intro":{"explore":"Você gosta de explorar assuntos novos. Talvez prefira pensar com calma por conta própria e depois trocar ideias com a equipe.","social":"Você puxa conversa com facilidade e gosta de decidir na hora. Depois de uma boa troca de ideias, pode ser difícil escolher por onde começar.","Ohigh":"Você tem curiosidade por assuntos novos. Mesmo numa tarefa de rotina, gosta de experimentar outros jeitos de fazer as coisas.","Olow":"Um exemplo prático ajuda você a avaliar uma ideia. Se algo funciona bem, você quer um bom motivo para mudar.","Chigh":"Você leva a sério o que combina. Mesmo depois que passa a parte mais interessante, faz questão de concluir o trabalho.","Clow":"Você gosta de ter liberdade para mudar de planos. Nos dias corridos, pode acabar esquecendo algum combinado.","Ehigh":"Muitas vezes, suas ideias ganham forma durante uma conversa. Uma pergunta de alguém pode ajudar você a avançar.","Elow":"Você pode preferir pensar um pouco antes de conversar sobre uma ideia com uma ou duas pessoas.","Ahigh":"Você percebe logo quando alguém precisa de ajuda. Às vezes, é mais fácil dizer sim do que reservar tempo para suas coisas.","Alow":"Você costuma dizer do que discorda, mesmo quando o resto do grupo já parece ter chegado a um acordo.","Nhigh":"Depois de uma conversa difícil, você pode passar um bom tempo pensando no que poderia ter dito.","Nlow":"Quando os planos mudam de repente, você costuma manter a calma e pensar no próximo passo.","balanced":"Seus cinco resultados ficaram perto do meio da escala. As diferenças podem aparecer com mais clareza nas duas facetas de cada traço."},"interview":{"question":"O que perguntar na entrevista de emprego?","offer":"Quais tarefas combinam com você, o que pode causar desgaste e em que ambiente fica mais fácil se concentrar.","quiet":{"advice":"Se você precisa de um tempo sem interrupções, descubra se a equipe espera respostas imediatas às mensagens.","example":"“Com que frequência dá para passar duas horas numa tarefa sem reuniões nem ligações?”"},"team":{"advice":"No trabalho remoto, você pode sentir falta de trocar ideias. Pergunte como a equipe discute um trabalho em andamento.","example":"“Se eu quiser uma opinião sobre um rascunho, com quem posso falar? Dá para conversar no mesmo dia?”"},"learn":{"advice":"A promessa de uma rotina variada pode chamar sua atenção. Procure saber o que você vai aprender na prática.","example":"“O que a pessoa que ocupa essa vaga precisou aprender nos últimos seis meses?”"},"order":{"advice":"Saber o que vem primeiro ajuda você a se organizar. Pergunte sobre a última vez que a equipe mudou os planos.","example":"“Quando surge uma urgência, quem decide o que pode ficar para depois?”"},"typical":{"advice":"Peça um exemplo de um dia recente. Isso ajuda a imaginar a rotina que a descrição da vaga deixa de fora.","example":"“O que alguém nessa função fez ontem? O que tomou mais tempo?”"}},"load":{"question":"Como saber se estou assumindo coisas demais?","offer":"Os primeiros sinais de sobrecarga e formas de recuperar as energias que combinam com você.","help":{"advice":"Você gosta de ajudar e de cumprir o que promete. Repare quantas vezes acaba trabalhando à noite para atender pedidos dos outros.","example":"Antes de dizer sim, olhe a agenda. O que vai ter que mudar de horário? Para quando?"},"worry":{"advice":"Se ainda está pensando no trabalho na hora do jantar, veja quantas pendências está tentando guardar de cabeça.","example":"Anote três coisas que estão preocupando você e decida quando vai retomar cada uma."},"finish":{"advice":"Você gosta de concluir o que começa. Veja se os últimos ajustes estão tomando o seu tempo de descanso.","example":"Antes de começar, anote o que precisa estar pronto para encerrar a tarefa. Confira a lista no fim do dia."},"scatter":{"advice":"Quando os planos mudam, é fácil esquecer pequenos compromissos. As pessoas têm cobrado mais respostas ultimamente?","example":"Liste o que você combinou de fazer esta semana. Quais prazos já vale a pena renegociar?"},"check":{"advice":"Compare os planos da semana passada com o que de fato aconteceu. O que você precisou cancelar várias vezes?","example":"Se o descanso é sempre a primeira coisa que fica de fora, experimente reservar uma noite livre."}},"space":{"question":"Como dizer a quem eu amo que preciso de silêncio?","offer":"Como as pessoas próximas podem interpretar suas atitudes e o que vale a pena combinar para evitar mal-entendidos.","gentle":{"advice":"Se a ideia de magoar alguém preocupa você, diga quando vai poder dar atenção à conversa.","example":"“Quero ouvir como foi seu dia. Posso tirar meia hora para descansar antes?”"},"quiet":{"advice":"Mesmo depois de um encontro gostoso, você pode precisar de um tempo só seu. Conte como costuma descansar.","example":"“Adorei ver o pessoal. Agora quero ficar um pouco em silêncio. A gente conversa depois do jantar?”"},"social":{"advice":"Se você costuma chamar o pessoal para sair, mudar de ideia pode causar surpresa. Sugira outra data.","example":"“Hoje eu queria uma noite tranquila em casa. Que tal a gente caminhar no sábado?”"},"tense":{"advice":"Se perceber que está respondendo de forma ríspida, peça um tempo antes que a conversa vire briga.","example":"“Estou começando a perder a calma e não quero te magoar. Podemos continuar daqui a dez minutos?”"},"pause":{"advice":"Diga do que precisa agora. Talvez você queira silêncio e companhia ao mesmo tempo.","example":"“Vamos ficar um pouco aqui, sem música e sem conversar? Acho que vai me fazer bem.”"}}},"redeem":{"entry":"Como usar seu código","before":"Faça o teste ou abra o resultado salvo. No final, digite o código do convite.","title":"Receba o relatório com seu código","subtitle":"Digite o código, o nome para a capa e seu e-mail pessoal. Quem organizou o teste só vê o status do código.","token":"Código Big Five","name":"Nome no relatório","email":"E-mail para o PDF","send":"Receber relatório sem custo adicional","back":"Voltar à compra","accept":"Ao continuar, você aceita os {offer} e o tratamento de seus dados para elaborar e enviar o relatório.","invalid":"Verifique o código. Ele começa com BF5.","used":"Código já usado. Confira seu e-mail ou fale conosco.","expired":"Código sem validade. Fale com quem fez o convite.","badName":"Use letras para o nome, até 60 caracteres.","done":"Código aceito","success":"Enviaremos o relatório para {email} em até 24 horas. Guarde o protocolo {ref}.","open":"Tenho um código Big Five","offer":"termos de venda","privacy":"Política de privacidade","link":"Receba o relatório com seu código","badEmail":"Por favor, verifique seu endereço de e-mail.","wait":"…","busy":"Muitas tentativas. Tente novamente mais tarde ou entre em contato conosco.","support":"Ajuda com o pedido","error":"Não foi possível conectar. Tente novamente."},"start":"Começar o teste","resume":"Continuar ({n} de {total})","restart":"Recomeçar","showLast":"Ver meu resultado anterior","step":"Etapa {n} de {total}","count":"Respostas: {n} de {total}","hint":"Avalie o quanto cada afirmação tem a ver com você. Responda pensando em como você costuma ser, e não em como gostaria de ser. Não há respostas certas.","scale":["Nada a ver comigo","Pouco a ver comigo","Mais ou menos","Muito a ver comigo","Tem tudo a ver comigo"],"next":"Avançar","back":"Voltar","finish":"Ver o resultado","needAll":"Responda a todas as afirmações desta página.","items":{"VO1":"Fico com raiva facilmente.","VO2":"Me abalo com facilidade.","VO3":"Meu humor muda muito.","VO4":"Passo do bom ao mau humor com facilidade.","VO5":"Me altero com facilidade.","VO6":"Tenho pavio curto.","VO7":"Raramente me irrito.","VO8":"Mantenho minhas emoções sob controle.","VO9":"Raramente perco a calma.","VO10":"Não é fácil me tirar do sério.","WI1":"Muitas vezes as dúvidas tomam conta de mim.","WI2":"Me sinto sob ameaça com facilidade.","WI3":"Costumo me preocupar com as coisas.","WI4":"Desanimo com facilidade.","WI5":"Os acontecimentos do dia a dia me sobrecarregam.","WI6":"Tenho medo de muitas coisas.","WI7":"Raramente fico triste.","WI8":"Me sinto bem do jeito que sou.","WI9":"Raramente me sinto para baixo.","WI10":"Não sinto vergonha com facilidade.","CO1":"Sinto as emoções das outras pessoas.","CO2":"Pergunto aos outros como eles estão.","CO3":"Me solidarizo com o que os outros sentem.","CO4":"Me interesso pela vida das outras pessoas.","CO5":"Gosto de fazer coisas pelos outros.","CO6":"Os problemas dos outros não me interessam.","CO7":"Não tenho paciência para as necessidades dos outros.","CO8":"Sou indiferente aos sentimentos dos outros.","CO9":"Não reservo tempo para os outros.","CO10":"Não tenho um lado sensível.","PO1":"Respeito a autoridade.","PO2":"Detesto parecer insistente.","PO3":"Evito impor minha vontade aos outros.","PO4":"Raramente pressiono as pessoas.","PO5":"Ofendo as pessoas.","PO6":"Acho que sou melhor que os outros.","PO7":"Tiro vantagem dos outros.","PO8":"Procuro conflito.","PO9":"Adoro uma boa discussão acalorada.","PO10":"O que mais me importa é o meu próprio ganho.","IN1":"Coloco meus planos em prática.","IN2":"Termino o que começo.","IN3":"Resolvo minhas tarefas rapidamente.","IN4":"Sempre sei o que estou fazendo.","IN5":"Desperdiço meu tempo.","IN6":"Tenho dificuldade para pôr mãos à obra.","IN7":"Costumo fazer besteira.","IN8":"Não mantenho o foco na tarefa do momento.","IN9":"Adio decisões.","IN10":"Me distraio com facilidade.","OR1":"Gosto de ordem.","OR2":"Mantenho tudo arrumado.","OR3":"Sigo horários definidos.","OR4":"Quero que tudo fique exatamente como deve ser.","OR5":"Cuido para que as regras sejam cumpridas.","OR6":"Quero que nenhum detalhe fique de fora.","OR7":"Deixo minhas coisas espalhadas por aí.","OR8":"Pessoas bagunceiras não me incomodam.","OR9":"A desordem não me incomoda.","OR10":"Não gosto de rotina.","EN1":"Faço amigos com facilidade.","EN2":"Logo fico à vontade com pessoas novas.","EN3":"Quando estou feliz, demonstro isso.","EN4":"Me divirto muito.","EN5":"Dou muita risada.","EN6":"É difícil me conhecer de verdade.","EN7":"Mantenho as pessoas à distância.","EN8":"Falo pouco sobre mim.","EN9":"Raramente me deixo levar pela empolgação.","EN10":"Não sou uma pessoa muito entusiasmada.","AS1":"Assumo o comando.","AS2":"Tenho uma personalidade forte.","AS3":"Sei cativar as pessoas.","AS4":"Me vejo como alguém que lidera bem.","AS5":"Consigo convencer os outros a fazer coisas.","AS6":"Costumo agir antes dos outros.","AS7":"Não sou de me impor.","AS8":"Não tenho talento para influenciar as pessoas.","AS9":"Fico esperando que os outros tomem a frente.","AS10":"Guardo minhas opiniões para mim.","IT1":"Entendo as coisas rapidamente.","IT2":"Consigo lidar com muita informação.","IT3":"Gosto de resolver problemas complexos.","IT4":"Tenho um vocabulário rico.","IT5":"Tenho raciocínio rápido.","IT6":"Formulo ideias com clareza.","IT7":"Tenho dificuldade para entender ideias abstratas.","IT8":"Evito conversas filosóficas.","IT9":"Evito leituras difíceis.","IT10":"Aprendo as coisas devagar.","OP1":"Aprecio a beleza da natureza.","OP2":"Acredito na importância da arte.","OP3":"Adoro refletir sobre as coisas.","OP4":"Mergulho fundo na música.","OP5":"Vejo beleza em coisas que os outros talvez nem percebam.","OP6":"Preciso de uma forma de expressar minha criatividade.","OP7":"Não gosto de poesia.","OP8":"Raramente me perco em pensamentos.","OP9":"Raramente fico sonhando de olhos abertos.","OP10":"Raramente percebo as emoções que quadros e fotografias transmitem."},"result":{"eyebrow":"Big Five","title":"Seu perfil","date":"Teste feito em {date}","lead":"Cada traço recebe um número de 1 a 99: quantas pessoas em cada 100 têm pontuação menor que a sua. O 50 fica exatamente no meio. Pontuação alta não é melhor que baixa, nem o contrário: cada extremo tem seus pontos fortes e seus riscos.","summary":"Os cinco traços","scaleCap":"O número indica quantas pessoas em cada 100 têm pontuação menor que a sua.","above":"Acima de {n} em cada 100 pessoas","aboveShort":"acima de {n} em cada 100","levels":["nível baixo","abaixo da média","nível médio","acima da média","nível alto"],"disc":{"title":"Agora, o seu estilo no trabalho e na comunicação","text":"O Big Five descreve a personalidade como um todo. O teste DISC mostra como você age no trabalho e na comunicação: seu estilo predominante, seus pontos fortes e como se entender com pessoas de outros estilos. 10 minutos, grátis.","button":"Fazer o teste DISC"},"again":"Refazer o teste"},"traits":{"O":{"name":"Abertura à experiência","en":"Openness","what":"O quanto ideias novas, experiências, arte e questões complexas atraem você.","high":"O novo desperta seu interesse: ideias, livros, lugares, pontos de vista incomuns. Você percebe conexões com facilidade, gosta de entender como as coisas funcionam e valoriza a beleza. A rotina e o “sempre foi assim” cansam você rápido — no trabalho, você precisa de espaço para explorar.","mid":"Você se abre ao novo quando ele faz sentido, mas não busca novidade só pela novidade. Pode se envolver com uma ideia ou um livro, ou trabalhar com calma com um método já testado — depende da situação.","low":"Você é uma pessoa prática: valoriza o que é testado, claro e útil. Raciocínios abstratos e experimentos interessam a você quando trazem um resultado concreto. Em compensação, é possível contar com você quando o que se precisa é bom senso e estabilidade."},"C":{"name":"Conscienciosidade","en":"Conscientiousness","what":"O quanto você tem foco, organização e leva as tarefas até o fim.","high":"Você cumpre o que promete, planeja e termina o que começa. Ter as tarefas em ordem é natural para você, e as pessoas contam com isso. O outro lado: é difícil relaxar e abrir mão do controle, e o descuido dos outros pode irritar bastante.","mid":"Você se concentra quando a tarefa é importante e se permite flexibilidade quando não é. Tem planos, mas não inflexíveis; mantém a ordem quando é preciso.","low":"Você age com flexibilidade e conforme o momento, muda de planos com facilidade e não gosta de regras rígidas. Isso ajuda a improvisar, mas prazos, rotina e detalhes custam mais — lembretes externos e combinados simples ajudam."},"E":{"name":"Extroversão","en":"Extraversion","what":"Quanta energia você tira das pessoas, das conversas e da ação.","high":"Você ganha energia com pessoas e acontecimentos: conhece gente nova com facilidade, fala bastante, toma a iniciativa. Silêncio e solidão por muito tempo logo cansam você. Vale deixar espaço também para quem fala mais baixo.","mid":"Você se sente bem tanto em grupo quanto em momentos só seus. Pode conduzir a conversa ou ouvir — depende da situação e das pessoas.","low":"Você poupa energia: prefere um círculo pequeno, conversas profundas e tempo só seu. Não busca o centro das atenções nem tem pressa de tomar a palavra — em compensação, pensa antes de falar."},"A":{"name":"Amabilidade","en":"Agreeableness","what":"O quanto você se orienta pelas outras pessoas, pela cooperação e pela harmonia nas relações.","high":"Pessoas e relações importam para você: você se solidariza, ajuda, busca o acordo e evita a aspereza. É fácil trabalhar com você. O risco é ceder onde valeria a pena defender sua posição.","mid":"Você presta atenção nas pessoas, mas também sabe defender seu ponto de vista. Ajuda de boa vontade, mas não à custa de si.","low":"Você fala com franqueza e age com independência: diz o que pensa, entra numa discussão sem receio e coloca a tarefa acima dos sentimentos alheios. Isso ajuda em negociações e decisões difíceis, mas nas relações pode soar como aspereza."},"N":{"name":"Neuroticismo","en":"Neuroticism","what":"Com que intensidade você reage ao estresse, aos fracassos e aos contratempos. Aqui, uma pontuação alta indica sensibilidade, não doença.","high":"Você sente o estresse com intensidade: se preocupa, duvida e demora a se recuperar dos contratempos. Essa sensibilidade ajuda a perceber riscos com antecedência, mas consome energia — é importante saber o que recupera suas forças e não carregar a preocupação sem apoio.","mid":"Você reage ao estresse como a maioria das pessoas: pode se preocupar e sentir raiva, mas em geral recupera o equilíbrio rápido.","low":"Você tem estabilidade emocional: lida com a pressão com calma, raramente se preocupa e se recupera rápido. O outro lado: pode subestimar um risco real ou o que os outros estão sentindo."}},"aspects":{"IT":{"name":"Intelecto","high":"Gosta de problemas complexos e entende rápido o que é novo.","mid":"Pensa com gosto em questões complexas, quando vale a pena.","low":"Prefere tarefas claras, sem teoria demais."},"OP":{"name":"Sensibilidade estética","high":"Sente com intensidade a arte, a música e a natureza; reflete e imagina muito.","mid":"Arte e imaginação têm seu lugar na sua vida, mas não o principal.","low":"O real e o concreto interessam mais do que a fantasia e a arte."},"IN":{"name":"Diligência","high":"Começa as tarefas logo e as leva até o fim.","mid":"Trabalha com regularidade, embora às vezes adie o que é desagradável.","low":"Às vezes é difícil começar e não se distrair."},"OR":{"name":"Organização","high":"Gosta de ordem, de horários e de que tudo siga as regras.","mid":"Mantém a ordem, mas sem perfeccionismo.","low":"Bagunça e desvios das regras incomodam pouco."},"EN":{"name":"Entusiasmo","high":"Se aproxima das pessoas com facilidade e mostra a alegria abertamente.","mid":"Tem um jeito amistoso, mas não se abre com qualquer pessoa logo de cara.","low":"Tem um jeito reservado e se abre aos poucos, e não com qualquer pessoa."},"AS":{"name":"Assertividade","high":"Assume o comando e sabe conduzir os outros.","mid":"Consegue tomar a palavra e liderar quando é preciso.","low":"Prefere deixar a condução com os outros e guarda a opinião para si."},"CO":{"name":"Compaixão","high":"Percebe com sensibilidade o que os outros sentem e ajuda de boa vontade.","mid":"Se solidariza, mas não se deixa absorver pelos problemas alheios.","low":"O que os outros sentem mexe menos com você do que a tarefa."},"PO":{"name":"Polidez","high":"Evita pressão e conflitos, respeita as regras e as outras pessoas.","mid":"Em geral age com tato, mas também sabe pressionar.","low":"Não tem receio de conflito e vai atrás do que quer de forma direta."},"VO":{"name":"Volatilidade","high":"Se irrita rápido, e o humor muda com facilidade.","mid":"Às vezes perde a paciência, mas logo passa.","low":"Raramente se irrita e mantém as emoções sob controle."},"WI":{"name":"Ansiedade","high":"Costuma se preocupar, duvidar e desanimar com facilidade.","mid":"Se preocupa quando há motivo, mas não o tempo todo.","low":"Raramente se preocupa e lida com calma com os fracassos."}},"paper":{"eyebrow":"Big Five (PDF)","title":"Digite o resultado do questionário","lead":"Nos itens com asterisco, escreva 6 menos a sua resposta. Some os dez valores de cada linha e depois os dois aspectos de cada traço.","colAspect":"Dez aspectos","colSum":"Dez aspectos (10–50)","traitSum":"Soma","note":"O número indica quantas pessoas em cada 100 têm pontuação menor que a sua.","errEmpty":"Dez aspectos (10–50)","button":"Ver o resultado","alt":"Não está com o questionário em mãos?","altButton":"Começar o teste","introLink":"Digite o resultado do questionário"}}, loc: "pt-BR", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "Saiba mais sobre este traço: {name}", buy: {"T":{"checkout":"Concluir o pagamento","noteHtml":"Ao clicar em “Comprar”, você aceita os \u003ca href=\"../../pt/offer/\">termos de venda\u003c/a>. Você informa os dados do cartão em uma página de pagamento segura.","errorHtml":"Não foi possível abrir a página de pagamento. Tente de novo em instantes ou escreva para \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Aceitamos:\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"O que o relatório ampliado traz","offer":{"price":2.99,"regular":4.99,"ms":86400000,"priceText":"US$ ⁢2,99⁢","regularText":"US$ ⁣4,99⁣","regularLabel":"Preço normal","cta":"Seu relatório por US$ ⁢2,99⁢","note":"O desconto vale por ⁡24 horas⁡ após o teste. Você paga uma única vez, sem assinatura.","left":"Restam","expired":"O preço especial já terminou: agora o relatório custa US$ ⁣4,99⁣. Clique em “Comprar” de novo.","button":"Compre seu relatório ampliado personalizado por US$ ⁢2,99⁢"},"sale":{"cta":"{occasion}: relatório por US$ {salePrice}","note":"Desconto válido até o fim do dia {day}.","expired":"A promoção já terminou: agora o relatório custa US$ ⁣4,99⁣. Clique em “Comprar” de novo.","regularLabel":"Preço normal","regularTpl":"US$ \u0001","occasions":{"bf":"Black Friday","sale":"Promoção"},"plain":false},"code":null,"text":"O relatório chega ao seu e-mail logo após o pagamento, em PDF, como anexo. O comprovante de pagamento vai para o mesmo endereço.","emailLabel":"E-mail para receber o relatório em PDF","emailPlaceholder":"Digite seu e-mail","button":"Comprar","badEmail":"Confira o endereço: o relatório e o comprovante serão enviados para ele.","wait":"Redirecionando para o pagamento…","guarantee":"","payPage":"","nameLabel":"Nome para o relatório","nameHint":"Este nome aparece na capa e nas páginas do relatório.","nameRequired":"Informe seu nome: ele aparecerá no relatório."},"choice":{"buy":"Comprar relatório por {amount}","close":"Fechar formulário","payment":"Pagamento único · Sem assinatura","delivery":"Você recebe o relatório em PDF por e-mail","priceNote":"Economize US$ {saving} na compra em até {period} após o teste","captions":["Mariana Ribeiro","Seu perfil","Abertura à experiência","Seu plano de 30 dias"],"editions":{"choose":"Escolha seu relatório","compare":"Comparar seções","recommended":"Bom preço","standard":"Ampliado","premium":"Premium","premiumName":"Relatório premium Big Five","small":"8 capítulos","large":"13 capítulos","includes":"Tudo do relatório ampliado","standardName":"Relatório ampliado Big Five","items":["5 traços e 10 aspectos","Pontos fortes e desafios no trabalho e nas relações","Combinações de traços e 5 exercícios","Tarefas e ambientes de trabalho que combinam com você","Como conversar e lidar com o estresse","15 exercícios, plano de 30 dias e resumo"],"currency":"USD","price":9.49,"sampleLength":["17 páginas","27 páginas"],"sections":["Como ler seu relatório","Seu perfil","Abertura à experiência","Conscienciosidade","Extroversão","Amabilidade","Neuroticismo","Como seus traços se combinam","Trabalho e carreira","Como as pessoas podem perceber você","Estresse e recuperação","Seu plano de 30 dias","O essencial em uma página"],"priceText":"US$ 9,49","path":"../../bigfive/pt-v2-","sampleCaption":"Páginas do relatório de uma participante fictícia","sample":"Como é o relatório","close":"Fechar","prev":"Voltar","next":"Avançar","compact":["5 traços e 10 aspectos","Pontos fortes e desafios no trabalho e nas relações","Combinações de traços e 5 exercícios","Tarefas e ambientes de trabalho que combinam com você","Como conversar e lidar com o estresse","15 exercícios, plano de 30 dias e resumo"],"sampleName":"Mariana Ribeiro","num":["5 exercícios","15 exercícios"]},"display":{"preview":"Exemplo de perfil “{name}”","visible":"Prévia de {shown} das {total} páginas","zoom":"Ampliar","fit":"Ajustar à página","excerpt":"Ver trechos do relatório","excerptShort":"Ver trechos","includes":"Tudo do relatório ampliado","delivery":"PDF por e-mail","compact":["5 traços e 10 aspectos","Pontos fortes e desafios no trabalho e nas relações","Combinações de traços e 5 exercícios","Tarefas e ambientes de trabalho que combinam com você","Como conversar e lidar com o estresse","15 exercícios, plano de 30 dias e resumo"],"overview":"Seu perfil em detalhes"}},"thanks":{"title":"Recebemos seu pedido","text":"Assim que o pagamento for confirmado, vamos preparar seu relatório e enviá-lo para {email}. Se a mensagem não aparecer nos próximos minutos, confira também a pasta de spam.","textNoEmail":"Após a confirmação do pagamento, o relatório será enviado para o e-mail informado na compra. Se a mensagem não aparecer nos próximos minutos, confira também a pasta de spam.","order":"Número do pedido: {order}","statusWait":"Aguardando a confirmação do pagamento pela Prodamus.","statusPaid":"Pagamento confirmado. Estamos preparando seu relatório.","statusSent":"Relatório enviado. Confira sua caixa de entrada."},"fail":{"title":"Pagamento não concluído","text":"Você pode tentar de novo no formulário abaixo do seu resultado. Se houve cobrança, escreva para a gente com o número do pedido.","button":"Voltar ao resultado","order":"Número do pedido: {order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"pt","dateLocale":"pt-BR"},"price":"US$ ⁣4,99⁣","currency":"USD"}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
+initBigFive({T: {"ui":{"how":"Como ler o gráfico","heading":"O que significam seus resultados?","question":"Como essa combinação aparece no seu trabalho e na sua comunicação?","inside":"No relatório ampliado, você descobre","related":"Você também pode gostar","own":"Seu resultado","close":"Fechar","save":"Guarde seu resultado","share":"Compartilhar perfil","copy":"Copiar texto","copied":"Copiado","manual":"Selecione o texto e copie manualmente (Ctrl+C / ⌘C)","printNA":"A impressão não está disponível nesta janela","discName":"Teste DISC","footer":"\u003ca href=\"../offer/\">Termos de venda\u003c/a> · \u003ca href=\"../privacy/\">Privacidade\u003c/a> · \u003ca href=\"../contact/\">Contato\u003c/a>","kit":{"h1":"Kit do facilitador Big Five","text":"Conduza uma oficina de 45 ou 90 minutos com 10 situações de trabalho, perguntas para o grupo e um cronômetro.","more":"Conhecer o kit"}},"situations":{"title":"O que você quer entender melhor?","hint":"Escolha uma pergunta e receba uma dica gratuita com base no seu perfil.","back":"Todas as perguntas","details":"Conheça os cinco traços","summary":"Como seus traços se combinam no trabalho e nas relações, com um plano para os próximos 30 dias.","intro":{"explore":"Você gosta de explorar assuntos novos. Talvez prefira pensar com calma por conta própria e depois trocar ideias com a equipe.","social":"Você puxa conversa com facilidade e gosta de decidir na hora. Depois de uma boa troca de ideias, pode ser difícil escolher por onde começar.","Ohigh":"Você tem curiosidade por assuntos novos. Mesmo numa tarefa de rotina, gosta de experimentar outros jeitos de fazer as coisas.","Olow":"Um exemplo prático ajuda você a avaliar uma ideia. Se algo funciona bem, você quer um bom motivo para mudar.","Chigh":"Você leva a sério o que combina. Mesmo depois que passa a parte mais interessante, faz questão de concluir o trabalho.","Clow":"Você gosta de ter liberdade para mudar de planos. Nos dias corridos, pode acabar esquecendo algum combinado.","Ehigh":"Muitas vezes, suas ideias ganham forma durante uma conversa. Uma pergunta de alguém pode ajudar você a avançar.","Elow":"Você pode preferir pensar um pouco antes de conversar sobre uma ideia com uma ou duas pessoas.","Ahigh":"Você percebe logo quando alguém precisa de ajuda. Às vezes, é mais fácil dizer sim do que reservar tempo para suas coisas.","Alow":"Você costuma dizer do que discorda, mesmo quando o resto do grupo já parece ter chegado a um acordo.","Nhigh":"Depois de uma conversa difícil, você pode passar um bom tempo pensando no que poderia ter dito.","Nlow":"Quando os planos mudam de repente, você costuma manter a calma e pensar no próximo passo.","balanced":"Seus cinco resultados ficaram perto do meio da escala. As diferenças podem aparecer com mais clareza nas duas facetas de cada traço."},"interview":{"question":"O que perguntar na entrevista de emprego?","offer":"Quais tarefas combinam com você, o que pode causar desgaste e em que ambiente fica mais fácil se concentrar.","quiet":{"advice":"Se você precisa de um tempo sem interrupções, descubra se a equipe espera respostas imediatas às mensagens.","example":"“Com que frequência dá para passar duas horas numa tarefa sem reuniões nem ligações?”"},"team":{"advice":"No trabalho remoto, você pode sentir falta de trocar ideias. Pergunte como a equipe discute um trabalho em andamento.","example":"“Se eu quiser uma opinião sobre um rascunho, com quem posso falar? Dá para conversar no mesmo dia?”"},"learn":{"advice":"A promessa de uma rotina variada pode chamar sua atenção. Procure saber o que você vai aprender na prática.","example":"“O que a pessoa que ocupa essa vaga precisou aprender nos últimos seis meses?”"},"order":{"advice":"Saber o que vem primeiro ajuda você a se organizar. Pergunte sobre a última vez que a equipe mudou os planos.","example":"“Quando surge uma urgência, quem decide o que pode ficar para depois?”"},"typical":{"advice":"Peça um exemplo de um dia recente. Isso ajuda a imaginar a rotina que a descrição da vaga deixa de fora.","example":"“O que alguém nessa função fez ontem? O que tomou mais tempo?”"}},"load":{"question":"Como saber se estou assumindo coisas demais?","offer":"Os primeiros sinais de sobrecarga e formas de recuperar as energias que combinam com você.","help":{"advice":"Você gosta de ajudar e de cumprir o que promete. Repare quantas vezes acaba trabalhando à noite para atender pedidos dos outros.","example":"Antes de dizer sim, olhe a agenda. O que vai ter que mudar de horário? Para quando?"},"worry":{"advice":"Se ainda está pensando no trabalho na hora do jantar, veja quantas pendências está tentando guardar de cabeça.","example":"Anote três coisas que estão preocupando você e decida quando vai retomar cada uma."},"finish":{"advice":"Você gosta de concluir o que começa. Veja se os últimos ajustes estão tomando o seu tempo de descanso.","example":"Antes de começar, anote o que precisa estar pronto para encerrar a tarefa. Confira a lista no fim do dia."},"scatter":{"advice":"Quando os planos mudam, é fácil esquecer pequenos compromissos. As pessoas têm cobrado mais respostas ultimamente?","example":"Liste o que você combinou de fazer esta semana. Quais prazos já vale a pena renegociar?"},"check":{"advice":"Compare os planos da semana passada com o que de fato aconteceu. O que você precisou cancelar várias vezes?","example":"Se o descanso é sempre a primeira coisa que fica de fora, experimente reservar uma noite livre."}},"space":{"question":"Como dizer a quem eu amo que preciso de silêncio?","offer":"Como as pessoas próximas podem interpretar suas atitudes e o que vale a pena combinar para evitar mal-entendidos.","gentle":{"advice":"Se a ideia de magoar alguém preocupa você, diga quando vai poder dar atenção à conversa.","example":"“Quero ouvir como foi seu dia. Posso tirar meia hora para descansar antes?”"},"quiet":{"advice":"Mesmo depois de um encontro gostoso, você pode precisar de um tempo só seu. Conte como costuma descansar.","example":"“Adorei ver o pessoal. Agora quero ficar um pouco em silêncio. A gente conversa depois do jantar?”"},"social":{"advice":"Se você costuma chamar o pessoal para sair, mudar de ideia pode causar surpresa. Sugira outra data.","example":"“Hoje eu queria uma noite tranquila em casa. Que tal a gente caminhar no sábado?”"},"tense":{"advice":"Se perceber que está respondendo de forma ríspida, peça um tempo antes que a conversa vire briga.","example":"“Estou começando a perder a calma e não quero te magoar. Podemos continuar daqui a dez minutos?”"},"pause":{"advice":"Diga do que precisa agora. Talvez você queira silêncio e companhia ao mesmo tempo.","example":"“Vamos ficar um pouco aqui, sem música e sem conversar? Acho que vai me fazer bem.”"}}},"redeem":{"entry":"Como usar seu código","before":"Faça o teste ou abra o resultado salvo. No final, digite o código do convite.","title":"Receba o relatório com seu código","subtitle":"Digite o código, o nome para a capa e seu e-mail pessoal. Quem organizou o teste só vê o status do código.","token":"Código Big Five","name":"Nome no relatório","email":"E-mail para o PDF","send":"Receber relatório sem custo adicional","back":"Voltar à compra","accept":"Ao continuar, você aceita os {offer} e o tratamento de seus dados para elaborar e enviar o relatório.","invalid":"Verifique o código. Ele começa com BF5.","used":"Código já usado. Confira seu e-mail ou fale conosco.","expired":"Código sem validade. Fale com quem fez o convite.","badName":"Use letras para o nome, até 60 caracteres.","done":"Código aceito","success":"Enviaremos o relatório para {email} em até 24 horas. Guarde o protocolo {ref}.","open":"Tenho um código Big Five","offer":"termos de venda","privacy":"Política de privacidade","link":"Receba o relatório com seu código","badEmail":"Por favor, verifique seu endereço de e-mail.","wait":"…","busy":"Muitas tentativas. Tente novamente mais tarde ou entre em contato conosco.","support":"Ajuda com o pedido","error":"Não foi possível conectar. Tente novamente."},"start":"Começar o teste","resume":"Continuar ({n} de {total})","restart":"Recomeçar","showLast":"Ver meu resultado anterior","step":"Etapa {n} de {total}","count":"Respostas: {n} de {total}","hint":"Avalie o quanto cada afirmação tem a ver com você. Responda pensando em como você costuma ser, e não em como gostaria de ser. Não há respostas certas.","scale":["Nada a ver comigo","Pouco a ver comigo","Mais ou menos","Muito a ver comigo","Tem tudo a ver comigo"],"next":"Avançar","back":"Voltar","finish":"Ver o resultado","needAll":"Responda a todas as afirmações desta página.","items":{"VO1":"Fico com raiva facilmente.","VO2":"Me abalo com facilidade.","VO3":"Meu humor muda muito.","VO4":"Passo do bom ao mau humor com facilidade.","VO5":"Me altero com facilidade.","VO6":"Tenho pavio curto.","VO7":"Raramente me irrito.","VO8":"Mantenho minhas emoções sob controle.","VO9":"Raramente perco a calma.","VO10":"Não é fácil me tirar do sério.","WI1":"Muitas vezes as dúvidas tomam conta de mim.","WI2":"Me sinto sob ameaça com facilidade.","WI3":"Costumo me preocupar com as coisas.","WI4":"Desanimo com facilidade.","WI5":"Os acontecimentos do dia a dia me sobrecarregam.","WI6":"Tenho medo de muitas coisas.","WI7":"Raramente fico triste.","WI8":"Me sinto bem do jeito que sou.","WI9":"Raramente me sinto para baixo.","WI10":"Não sinto vergonha com facilidade.","CO1":"Sinto as emoções das outras pessoas.","CO2":"Pergunto aos outros como eles estão.","CO3":"Me solidarizo com o que os outros sentem.","CO4":"Me interesso pela vida das outras pessoas.","CO5":"Gosto de fazer coisas pelos outros.","CO6":"Os problemas dos outros não me interessam.","CO7":"Não tenho paciência para as necessidades dos outros.","CO8":"Sou indiferente aos sentimentos dos outros.","CO9":"Não reservo tempo para os outros.","CO10":"Não tenho um lado sensível.","PO1":"Respeito a autoridade.","PO2":"Detesto parecer insistente.","PO3":"Evito impor minha vontade aos outros.","PO4":"Raramente pressiono as pessoas.","PO5":"Ofendo as pessoas.","PO6":"Acho que sou melhor que os outros.","PO7":"Tiro vantagem dos outros.","PO8":"Procuro conflito.","PO9":"Adoro uma boa discussão acalorada.","PO10":"O que mais me importa é o meu próprio ganho.","IN1":"Coloco meus planos em prática.","IN2":"Termino o que começo.","IN3":"Resolvo minhas tarefas rapidamente.","IN4":"Sempre sei o que estou fazendo.","IN5":"Desperdiço meu tempo.","IN6":"Tenho dificuldade para pôr mãos à obra.","IN7":"Costumo fazer besteira.","IN8":"Não mantenho o foco na tarefa do momento.","IN9":"Adio decisões.","IN10":"Me distraio com facilidade.","OR1":"Gosto de ordem.","OR2":"Mantenho tudo arrumado.","OR3":"Sigo horários definidos.","OR4":"Quero que tudo fique exatamente como deve ser.","OR5":"Cuido para que as regras sejam cumpridas.","OR6":"Quero que nenhum detalhe fique de fora.","OR7":"Deixo minhas coisas espalhadas por aí.","OR8":"Pessoas bagunceiras não me incomodam.","OR9":"A desordem não me incomoda.","OR10":"Não gosto de rotina.","EN1":"Faço amigos com facilidade.","EN2":"Logo fico à vontade com pessoas novas.","EN3":"Quando estou feliz, demonstro isso.","EN4":"Me divirto muito.","EN5":"Dou muita risada.","EN6":"É difícil me conhecer de verdade.","EN7":"Mantenho as pessoas à distância.","EN8":"Falo pouco sobre mim.","EN9":"Raramente me deixo levar pela empolgação.","EN10":"Não sou uma pessoa muito entusiasmada.","AS1":"Assumo o comando.","AS2":"Tenho uma personalidade forte.","AS3":"Sei cativar as pessoas.","AS4":"Me vejo como alguém que lidera bem.","AS5":"Consigo convencer os outros a fazer coisas.","AS6":"Costumo agir antes dos outros.","AS7":"Não sou de me impor.","AS8":"Não tenho talento para influenciar as pessoas.","AS9":"Fico esperando que os outros tomem a frente.","AS10":"Guardo minhas opiniões para mim.","IT1":"Entendo as coisas rapidamente.","IT2":"Consigo lidar com muita informação.","IT3":"Gosto de resolver problemas complexos.","IT4":"Tenho um vocabulário rico.","IT5":"Tenho raciocínio rápido.","IT6":"Formulo ideias com clareza.","IT7":"Tenho dificuldade para entender ideias abstratas.","IT8":"Evito conversas filosóficas.","IT9":"Evito leituras difíceis.","IT10":"Aprendo as coisas devagar.","OP1":"Aprecio a beleza da natureza.","OP2":"Acredito na importância da arte.","OP3":"Adoro refletir sobre as coisas.","OP4":"Mergulho fundo na música.","OP5":"Vejo beleza em coisas que os outros talvez nem percebam.","OP6":"Preciso de uma forma de expressar minha criatividade.","OP7":"Não gosto de poesia.","OP8":"Raramente me perco em pensamentos.","OP9":"Raramente fico sonhando de olhos abertos.","OP10":"Raramente percebo as emoções que quadros e fotografias transmitem."},"result":{"view":{"headlines":{"Ohigh":"Interesse pelo novo","Olow":"Senso prático","Chigh":"Persistência","Clow":"Flexibilidade no dia a dia","Ehigh":"Energia nas conversas","Elow":"Tempo para refletir","Ahigh":"Atenção aos outros","Alow":"Franqueza ao falar","Nhigh":"Sensibilidade emocional","Nlow":"Calma sob pressão","explore":"Curiosidade e sossego","social":"Sociabilidade e espontaneidade","balanced":"Perfil equilibrado"},"graphHelp":"A linha contínua mostra os cinco traços. Cada traço tem dois aspectos. A linha tracejada mostra o primeiro e a pontilhada, o segundo. Selecione uma legenda para ocultar ou exibir a linha.","series":["Traços","Aspecto 1","Aspecto 2"],"notable":"Aspectos em destaque","points":["Quais traços se reforçam entre si","O que ajuda você no trabalho e nas relações","Quais exercícios combinam com seu perfil"],"disc":"Entenda como você trabalha em equipe e chega a acordos com outras pessoas.","note":"Copie ou compartilhe suas cinco pontuações. Na janela de impressão, você pode imprimir o resultado detalhado ou salvá-lo em PDF.","print":"Imprimir ou salvar em PDF","mail":"Abrir no e-mail"},"eyebrow":"Big Five","title":"Seu perfil","date":"Teste feito em {date}","lead":"Cada traço recebe um número de 1 a 99: quantas pessoas em cada 100 têm pontuação menor que a sua. O 50 fica exatamente no meio. Pontuação alta não é melhor que baixa, nem o contrário: cada extremo tem seus pontos fortes e seus riscos.","summary":"Os cinco traços","scaleCap":"O número indica quantas pessoas em cada 100 têm pontuação menor que a sua.","above":"Acima de {n} em cada 100 pessoas","aboveShort":"acima de {n} em cada 100","levels":["nível baixo","abaixo da média","nível médio","acima da média","nível alto"],"disc":{"title":"Agora, o seu estilo no trabalho e na comunicação","text":"O Big Five descreve a personalidade como um todo. O teste DISC mostra como você age no trabalho e na comunicação: seu estilo predominante, seus pontos fortes e como se entender com pessoas de outros estilos. 10 minutos, grátis.","button":"Fazer o teste DISC"},"again":"Refazer o teste"},"traits":{"O":{"name":"Abertura à experiência","en":"Openness","what":"O quanto ideias novas, experiências, arte e questões complexas atraem você.","high":"O novo desperta seu interesse: ideias, livros, lugares, pontos de vista incomuns. Você percebe conexões com facilidade, gosta de entender como as coisas funcionam e valoriza a beleza. A rotina e o “sempre foi assim” cansam você rápido — no trabalho, você precisa de espaço para explorar.","mid":"Você se abre ao novo quando ele faz sentido, mas não busca novidade só pela novidade. Pode se envolver com uma ideia ou um livro, ou trabalhar com calma com um método já testado — depende da situação.","low":"Você é uma pessoa prática: valoriza o que é testado, claro e útil. Raciocínios abstratos e experimentos interessam a você quando trazem um resultado concreto. Em compensação, é possível contar com você quando o que se precisa é bom senso e estabilidade."},"C":{"name":"Conscienciosidade","en":"Conscientiousness","what":"O quanto você tem foco, organização e leva as tarefas até o fim.","high":"Você cumpre o que promete, planeja e termina o que começa. Ter as tarefas em ordem é natural para você, e as pessoas contam com isso. O outro lado: é difícil relaxar e abrir mão do controle, e o descuido dos outros pode irritar bastante.","mid":"Você se concentra quando a tarefa é importante e se permite flexibilidade quando não é. Tem planos, mas não inflexíveis; mantém a ordem quando é preciso.","low":"Você age com flexibilidade e conforme o momento, muda de planos com facilidade e não gosta de regras rígidas. Isso ajuda a improvisar, mas prazos, rotina e detalhes custam mais — lembretes externos e combinados simples ajudam."},"E":{"name":"Extroversão","en":"Extraversion","what":"Quanta energia você tira das pessoas, das conversas e da ação.","high":"Você ganha energia com pessoas e acontecimentos: conhece gente nova com facilidade, fala bastante, toma a iniciativa. Silêncio e solidão por muito tempo logo cansam você. Vale deixar espaço também para quem fala mais baixo.","mid":"Você se sente bem tanto em grupo quanto em momentos só seus. Pode conduzir a conversa ou ouvir — depende da situação e das pessoas.","low":"Você poupa energia: prefere um círculo pequeno, conversas profundas e tempo só seu. Não busca o centro das atenções nem tem pressa de tomar a palavra — em compensação, pensa antes de falar."},"A":{"name":"Amabilidade","en":"Agreeableness","what":"O quanto você se orienta pelas outras pessoas, pela cooperação e pela harmonia nas relações.","high":"Pessoas e relações importam para você: você se solidariza, ajuda, busca o acordo e evita a aspereza. É fácil trabalhar com você. O risco é ceder onde valeria a pena defender sua posição.","mid":"Você presta atenção nas pessoas, mas também sabe defender seu ponto de vista. Ajuda de boa vontade, mas não à custa de si.","low":"Você fala com franqueza e age com independência: diz o que pensa, entra numa discussão sem receio e coloca a tarefa acima dos sentimentos alheios. Isso ajuda em negociações e decisões difíceis, mas nas relações pode soar como aspereza."},"N":{"name":"Neuroticismo","en":"Neuroticism","what":"Com que intensidade você reage ao estresse, aos fracassos e aos contratempos. Aqui, uma pontuação alta indica sensibilidade, não doença.","high":"Você sente o estresse com intensidade: se preocupa, duvida e demora a se recuperar dos contratempos. Essa sensibilidade ajuda a perceber riscos com antecedência, mas consome energia — é importante saber o que recupera suas forças e não carregar a preocupação sem apoio.","mid":"Você reage ao estresse como a maioria das pessoas: pode se preocupar e sentir raiva, mas em geral recupera o equilíbrio rápido.","low":"Você tem estabilidade emocional: lida com a pressão com calma, raramente se preocupa e se recupera rápido. O outro lado: pode subestimar um risco real ou o que os outros estão sentindo."}},"aspects":{"IT":{"name":"Intelecto","high":"Gosta de problemas complexos e entende rápido o que é novo.","mid":"Pensa com gosto em questões complexas, quando vale a pena.","low":"Prefere tarefas claras, sem teoria demais."},"OP":{"name":"Sensibilidade estética","high":"Sente com intensidade a arte, a música e a natureza; reflete e imagina muito.","mid":"Arte e imaginação têm seu lugar na sua vida, mas não o principal.","low":"O real e o concreto interessam mais do que a fantasia e a arte."},"IN":{"name":"Diligência","high":"Começa as tarefas logo e as leva até o fim.","mid":"Trabalha com regularidade, embora às vezes adie o que é desagradável.","low":"Às vezes é difícil começar e não se distrair."},"OR":{"name":"Organização","high":"Gosta de ordem, de horários e de que tudo siga as regras.","mid":"Mantém a ordem, mas sem perfeccionismo.","low":"Bagunça e desvios das regras incomodam pouco."},"EN":{"name":"Entusiasmo","high":"Se aproxima das pessoas com facilidade e mostra a alegria abertamente.","mid":"Tem um jeito amistoso, mas não se abre com qualquer pessoa logo de cara.","low":"Tem um jeito reservado e se abre aos poucos, e não com qualquer pessoa."},"AS":{"name":"Assertividade","high":"Assume o comando e sabe conduzir os outros.","mid":"Consegue tomar a palavra e liderar quando é preciso.","low":"Prefere deixar a condução com os outros e guarda a opinião para si."},"CO":{"name":"Compaixão","high":"Percebe com sensibilidade o que os outros sentem e ajuda de boa vontade.","mid":"Se solidariza, mas não se deixa absorver pelos problemas alheios.","low":"O que os outros sentem mexe menos com você do que a tarefa."},"PO":{"name":"Polidez","high":"Evita pressão e conflitos, respeita as regras e as outras pessoas.","mid":"Em geral age com tato, mas também sabe pressionar.","low":"Não tem receio de conflito e vai atrás do que quer de forma direta."},"VO":{"name":"Volatilidade","high":"Se irrita rápido, e o humor muda com facilidade.","mid":"Às vezes perde a paciência, mas logo passa.","low":"Raramente se irrita e mantém as emoções sob controle."},"WI":{"name":"Ansiedade","high":"Costuma se preocupar, duvidar e desanimar com facilidade.","mid":"Se preocupa quando há motivo, mas não o tempo todo.","low":"Raramente se preocupa e lida com calma com os fracassos."}},"paper":{"eyebrow":"Big Five (PDF)","title":"Digite o resultado do questionário","lead":"Nos itens com asterisco, escreva 6 menos a sua resposta. Some os dez valores de cada linha e depois os dois aspectos de cada traço.","colAspect":"Dez aspectos","colSum":"Dez aspectos (10–50)","traitSum":"Soma","note":"O número indica quantas pessoas em cada 100 têm pontuação menor que a sua.","errEmpty":"Dez aspectos (10–50)","button":"Ver o resultado","alt":"Não está com o questionário em mãos?","altButton":"Começar o teste","introLink":"Digite o resultado do questionário"}}, loc: "pt-BR", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "Saiba mais sobre este traço: {name}", buy: {"T":{"checkout":"Concluir o pagamento","noteHtml":"Ao clicar em “Comprar”, você aceita os \u003ca href=\"../../pt/offer/\">termos de venda\u003c/a>. Você informa os dados do cartão em uma página de pagamento segura.","errorHtml":"Não foi possível abrir a página de pagamento. Tente de novo em instantes ou escreva para \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Aceitamos:\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"O que o relatório ampliado traz","offer":{"price":2.99,"regular":4.99,"ms":86400000,"priceText":"US$ ⁢2,99⁢","regularText":"US$ ⁣4,99⁣","regularLabel":"Preço normal","cta":"Seu relatório por US$ ⁢2,99⁢","note":"O desconto vale por ⁡24 horas⁡ após o teste. Você paga uma única vez, sem assinatura.","left":"Restam","expired":"O preço especial já terminou: agora o relatório custa US$ ⁣4,99⁣. Clique em “Comprar” de novo.","button":"Compre seu relatório ampliado personalizado por US$ ⁢2,99⁢"},"sale":{"cta":"{occasion}: relatório por US$ {salePrice}","note":"Desconto válido até o fim do dia {day}.","expired":"A promoção já terminou: agora o relatório custa US$ ⁣4,99⁣. Clique em “Comprar” de novo.","regularLabel":"Preço normal","regularTpl":"US$ \u0001","occasions":{"bf":"Black Friday","sale":"Promoção"},"plain":false},"code":null,"text":"O relatório chega ao seu e-mail logo após o pagamento, em PDF, como anexo. O comprovante de pagamento vai para o mesmo endereço.","emailLabel":"E-mail para receber o relatório em PDF","emailPlaceholder":"Digite seu e-mail","button":"Comprar","badEmail":"Confira o endereço: o relatório e o comprovante serão enviados para ele.","wait":"Redirecionando para o pagamento…","guarantee":"","payPage":"","nameLabel":"Nome para o relatório","nameHint":"Este nome aparece na capa e nas páginas do relatório.","nameRequired":"Informe seu nome: ele aparecerá no relatório."},"choice":{"buy":"Comprar relatório por {amount}","close":"Fechar formulário","payment":"Pagamento único · Sem assinatura","delivery":"Você recebe o relatório em PDF por e-mail","priceNote":"Economize US$ {saving} na compra em até {period} após o teste","captions":["Mariana Ribeiro","Seu perfil","Abertura à experiência","Seu plano de 30 dias"],"editions":{"choose":"Escolha seu relatório","compare":"Comparar seções","recommended":"Bom preço","standard":"Ampliado","premium":"Premium","premiumName":"Relatório premium Big Five","small":"8 capítulos","large":"13 capítulos","includes":"Tudo do relatório ampliado","standardName":"Relatório ampliado Big Five","items":["5 traços e 10 aspectos","Pontos fortes e desafios no trabalho e nas relações","Combinações de traços e 5 exercícios","Tarefas e ambientes de trabalho que combinam com você","Como conversar e lidar com o estresse","15 exercícios, plano de 30 dias e resumo"],"currency":"USD","price":9.49,"sampleLength":["17 páginas","27 páginas"],"sections":["Como ler seu relatório","Seu perfil","Abertura à experiência","Conscienciosidade","Extroversão","Amabilidade","Neuroticismo","Como seus traços se combinam","Trabalho e carreira","Como as pessoas podem perceber você","Estresse e recuperação","Seu plano de 30 dias","O essencial em uma página"],"priceText":"US$ 9,49","path":"../../bigfive/pt-v2-","sampleCaption":"Páginas do relatório de uma participante fictícia","sample":"Como é o relatório","close":"Fechar","prev":"Voltar","next":"Avançar","compact":["5 traços e 10 aspectos","Pontos fortes e desafios no trabalho e nas relações","Combinações de traços e 5 exercícios","Tarefas e ambientes de trabalho que combinam com você","Como conversar e lidar com o estresse","15 exercícios, plano de 30 dias e resumo"],"sampleName":"Mariana Ribeiro","num":["5 exercícios","15 exercícios"]},"display":{"preview":"Exemplo de perfil “{name}”","visible":"Prévia de {shown} das {total} páginas","zoom":"Ampliar","fit":"Ajustar à página","excerpt":"Ver trechos do relatório","excerptShort":"Ver trechos","includes":"Tudo do relatório ampliado","delivery":"PDF por e-mail","compact":["5 traços e 10 aspectos","Pontos fortes e desafios no trabalho e nas relações","Combinações de traços e 5 exercícios","Tarefas e ambientes de trabalho que combinam com você","Como conversar e lidar com o estresse","15 exercícios, plano de 30 dias e resumo"],"overview":"Seu perfil em detalhes"}},"thanks":{"title":"Recebemos seu pedido","text":"Assim que o pagamento for confirmado, vamos preparar seu relatório e enviá-lo para {email}. Se a mensagem não aparecer nos próximos minutos, confira também a pasta de spam.","textNoEmail":"Após a confirmação do pagamento, o relatório será enviado para o e-mail informado na compra. Se a mensagem não aparecer nos próximos minutos, confira também a pasta de spam.","order":"Número do pedido: {order}","statusWait":"Aguardando a confirmação do pagamento pela Prodamus.","statusPaid":"Pagamento confirmado. Estamos preparando seu relatório.","statusSent":"Relatório enviado. Confira sua caixa de entrada."},"fail":{"title":"Pagamento não concluído","text":"Você pode tentar de novo no formulário abaixo do seu resultado. Se houve cobrança, escreva para a gente com o número do pedido.","button":"Voltar ao resultado","order":"Número do pedido: {order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"pt","dateLocale":"pt-BR"},"price":"US$ ⁣4,99⁣","currency":"USD"}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

@@ -978,25 +978,61 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .bf-redeem form{min-width:0}
 html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 
-/* Только страница теста. Числа на шкалах — процентили, как в подробном разборе. */
-.bf-profile{display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);gap:22px;align-items:center;margin-bottom:16px}
-.bf-profile .bf-h{font-size:30px;line-height:1.12;margin:5px 0 10px}
-.bf-profile p{font-size:16px;line-height:1.46;margin:0}
-.bf-profile .bf-sum{padding:16px;margin:0}
-.bf-profile .bf-srow{grid-template-columns:minmax(0,48%) minmax(0,1fr) 21px;gap:10px;line-height:1.26}
-.bf-profile .bf-srow:first-of-type{margin-top:0}
-.bf-profile .bf-srow .nm{font-weight:500;grid-column:auto;font-size:13px}
-.bf-profile .bf-srow .v{font-size:13px}
-.bf-profile .bf-bar{height:6px}
-.bf-profile .bf-bar b{width:12px;height:12px;margin:-6px 0 0 -6px}
-[dir=rtl] .bf-profile .bf-bar b{margin:-6px -6px 0 0}
-.bf-profile .bf-scalecap{margin-top:12px;font-size:12px;line-height:1.36}
-.bf-choices,.bf-expand{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+/* Меняем обрамление только после завершения теста. Ширина, график, отчёты
+   и рекомендации используют общую вёрстку DISC в situations.css и editions.css. */
+.bf-result-mode>.sitenav,.bf-result-mode>.crumbs,.bf-result-mode>.content>:is(h1,.eyebrow,.updated),
+.wrap:not(.bf-result-mode) .bf-step,.bf-res [hidden]{display:none!important}
+.bf-res{--bf-O:#7852bc;--bf-C:#13848d;--bf-E:#c26710;--bf-A:#26845a;--bf-N:#c54570;overflow-wrap:anywhere}
+:root[data-theme=dark] .bf-res{--bf-O:#ad90ed;--bf-C:#52bec6;--bf-E:#f1a043;--bf-A:#55b382;--bf-N:#ed759a}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .bf-res{--bf-O:#ad90ed;--bf-C:#52bec6;--bf-E:#f1a043;--bf-A:#55b382;--bf-N:#ed759a}
+}
+#bfTitle{outline:none;text-wrap:balance}
+#resultProfile .bf-sum polyline{vector-effect:non-scaling-stroke}
+#resultProfile .bf-sum .plot{margin-left:31px}
+#bfGraphHelp{max-height:90dvh}
+#bfGraphHelp .dhead{position:sticky;top:0;background:var(--surface);padding-bottom:8px}
+.bf-result-mode .footshort a{color:inherit;text-underline-offset:3px}
+.bf-profile .rhead .bf-emblem{align-items:flex-end;gap:.07em;height:calc(1em + 20px);padding-inline:.25em}
+.bf-emblem i{width:.13em;min-height:3px;border-radius:4px}
+#resultProfile .bf-srow{margin:0;gap:4px 8px;grid-template-columns:18px minmax(0,1fr) auto;line-height:1.28}
+#resultProfile .bf-scale-note{grid-column:1/-1;font-size:12.5px;line-height:1.35;color:var(--muted);margin:9px 0 0}
+#resultProfile .bf-sum .scales{gap:7px;padding:0}
+#resultProfile .bf-sum .qualities{margin-top:11px;padding-top:11px;gap:10px 16px}
+#resultProfile .bf-sum .switches{gap:6px;flex-wrap:wrap}
+#resultProfile .bf-sum .switch{min-height:30px}
+#resultProfile .bf-sum .switch i{display:block}
+#resultProfile .qualities bdi{font-size:13px}
+#resultProfile .qualities strong{font-family:var(--font-mono);font-weight:500}
+[dir=rtl] #resultProfile .bf-srow i{transform:scaleX(-1)}
+.bf-graph-key{display:grid;gap:9px;margin-top:12px}
+.bf-graph-key>div{border-top:1px solid var(--line);padding-top:8px}
+.bf-graph-key>div>div{font-size:14px;color:var(--body-copy);margin-top:3px}
+.bf-graph-key b{margin-inline-end:7px}
+.bf-res .meaning{margin-top:17px}
+.bf-res .dr .points li{margin:0}
+.bf-res .dr .select.more{margin:0;border-bottom:0;font-weight:400}
+.bf-res .dr #compare li b{font-size:12px;text-align:center}
+.bf-buy{margin-bottom:16px}
+.bf-buy .bf-redeem{margin:0}
+.bf-buy .bf-redeem form{max-width:none}
+#bpOpen{line-height:1.35;text-align:end}
+#bfCheckout .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.35}
+#bfCheckout .xbuyact{max-width:100%;min-width:0}
+#bfCheckout .xbig{white-space:normal;text-wrap:balance}
+.bf-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.bf-highlights ul{padding-inline-start:19px;margin:0}
+.bf-highlights li{margin:0 0 6px}
+.bf-highlights li:last-child,.bf-highlights p{margin:0}
+.bf-choices,.bf-expand{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow-wrap:anywhere}
+.bf-expand{display:flex;align-items:center;text-align:start;justify-content:space-between;width:100%;gap:10px;padding:14px 18px;font:inherit;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;margin:14px 0}
+.bf-expand[aria-expanded=true] span{transform:rotate(180deg)}
 .bf-choices{--tint:color-mix(in srgb,var(--s) 10%,var(--surface));--accent:color-mix(in srgb,var(--s) 61%,var(--ink))}
-.bf-choices [hidden]{display:none!important}
+#bfDetails{margin-bottom:18px}
+#bfBenefit{padding:0 20px 16px;color:var(--muted);font-size:14px;margin:0}
 .bf-questions{padding:20px}
-.bf-questions h3,.bf-offer h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-transform:none}
-.bf-prompt p,.bf-offer p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.bf-questions h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.bf-prompt p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .bf-answers{display:grid;gap:20px;align-items:start;margin-top:16px}
 .bf-picked .bf-answers{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .bf-options{display:grid;gap:8px}
@@ -1013,77 +1049,59 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 #bfAll,#bfReply h3{display:none}
 #bfReply p,#bfReply blockquote{margin:0;font-size:16px;line-height:1.46}
 #bfReply blockquote{margin-top:12px;border-inline-start:3px solid var(--s);padding:11px 13px;background:var(--tint);font-weight:500;border-start-end-radius:9px;border-end-end-radius:9px}
-.bf-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);gap:20px;align-items:center}
-.bf-offer h3{font-size:17px}
-.bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){border-top:1px solid var(--line);padding:18px 20px 10px}
-.bf-cta-price .btn{width:100%;min-height:46px;padding:12px;white-space:normal;line-height:1.35;text-align:center;text-wrap:balance;font-size:15px}
-.bf-cta-price .btn span{min-width:0}
-.bf-buy{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;column-gap:8px;padding:0 20px 5px}
-#bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex:0 0 calc(100% + 40px);margin:0 -20px;min-width:0}
-.bf-choices .bf-redeem{margin:0;max-width:100%}
-.bf-choices .bf-redeem:has(#bpOpen[hidden]){max-width:none}
-.bf-samples{max-width:100%;min-width:0}
-.bf-samples[open]{flex-basis:100%}
-.bf-samples summary,#bfClose,.bf-choices #bpOpen{display:flex;align-items:center;min-height:44px;text-align:start;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;line-height:1.33;cursor:pointer;list-style:none}
-.bf-samples summary::-webkit-details-marker{display:none}
-.bf-samples .xgrid{margin-bottom:14px}
-.bf-samples .xgrid>*{min-width:0}
-.bf-buy:has(#bfCheckout:not([hidden])) #bpOpen{display:none}
-#bfCheckout{scroll-margin-block:16px;padding-top:5px}
-#bfCheckout .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.35}
-#bfCheckout .xbuyact{max-width:100%;min-width:0}
-#bfCheckout .xbig{white-space:normal;text-wrap:balance}
-.bf-expand{display:flex;align-items:center;text-align:start;justify-content:space-between;width:100%;gap:10px;padding:14px 18px;font:inherit;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;margin:14px 0}
-.bf-expand[aria-expanded=true] span{transform:rotate(180deg)}
-#bfDetails + .card,#duoNext + .bf-disc{margin-top:16px}
-#duoNext .btn,.bf-res .bf-disc .btn{white-space:normal;text-align:center;max-width:100%}
+.bf-res #bfRelated #duoNext{display:contents}
+.bf-res #bfRelated .rec{min-width:0}
+.bf-res #duoNext.card{margin-bottom:16px}
+.bf-res #duoNext .btn{white-space:normal;text-align:center;max-width:100%}
+.bf-res #bfSave h2{margin:0 0 12px;font-size:18px}
+#bfSave .btn{font:600 14px/1.35 var(--font-body);letter-spacing:normal;white-space:normal;text-align:center}
+#bfSave textarea{display:block;width:100%;min-height:180px;color:var(--ink);background:var(--paper);font:inherit}
+#bfStatus{margin:10px 0}
+#bfStatus:empty{display:none}
 @media screen{#bfDetails.bf-folded{display:none}}
-@media print{.bf-choices,.bf-expand{display:none}.bf-profile{display:block}}
-@media(max-width:680px){
-  .bf-profile,.bf-picked .bf-answers,.bf-offer{grid-template-columns:minmax(0,1fr);gap:12px}
-  .bf-profile{margin-bottom:13px}
-  .bf-profile .bf-h{font-size:25px;margin:4px 0 7px}
-  .bf-profile p{font-size:15px}
-  .bf-profile .bf-sum{padding:13px}
-  .bf-profile .bf-srow{grid-template-columns:minmax(0,52%) minmax(0,1fr) 21px;gap:8px}
-  .bf-profile .bf-srow .nm{font-size:12.5px}
+@media(max-width:700px){
+  #resultProfile .bf-sum .scales{display:grid;margin-top:9px;gap:5px}
+  #resultProfile .bf-sum .scales h2{display:none}
+  #resultProfile .bf-sum .plot{margin-bottom:25px;height:86px;margin-left:26px}
+  .bf-profile #bfTitle{font-size:clamp(19px,5.9vw,29px)}
+  #resultProfile .bf-srow{grid-template-columns:13px minmax(0,1.8fr) minmax(0,1fr) 22px;gap:6px;font-size:13px;align-items:center}
+  #resultProfile .bf-srow i{grid-column:3;grid-row:1;height:4px}
+  #resultProfile .bf-srow strong{grid-column:4;text-align:end;font-size:13px}
+  #resultProfile .bf-srow>span{font-size:13px}
+  #resultProfile .bf-sum .qualities{display:none}
+  #resultProfile .bf-scale-note{font-size:11.5px}
+  .bf-res .meaning{margin-top:12px}
+  .bf-highlights{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px;font-size:15px}
   .bf-questions{padding:15px}
   .bf-questions h3{font-size:20px}
   .bf-answers{margin-top:13px}
+  #bfBenefit{padding:0 15px 14px}
+  .bf-topic{font-size:14px;gap:8px;padding:9px;min-height:51px}
+  #bfReply p,#bfReply blockquote,.bf-expand{font-size:15px}
+  .bf-res #bfRelated .rec+.rec,.bf-res #bfRelated #duoNext+.rec{border-top:1px solid var(--line)}
+  .bf-res #bfRelated .rec:not(.pair){border-start-start-radius:0;border-start-end-radius:0}
+  .bf-res #bfRelated .rec.pair{border-end-start-radius:0;border-end-end-radius:0}
+  .bf-res #bfSave{padding:16px}
+}
+@media(max-width:680px){
+  .bf-picked .bf-answers{grid-template-columns:minmax(0,1fr);margin:0}
   .bf-picked .bf-prompt,.bf-picked .bf-options{display:none}
-  .bf-picked .bf-answers{margin:0}
   #bfAll{display:block;min-height:44px;font-size:14px;font-weight:600;margin:-6px 0 4px;scroll-margin-top:12px;text-decoration:none}
   #bfReply h3{display:block;font-size:19px;margin-bottom:10px}
-  #bfReply p,#bfReply blockquote,.bf-expand{font-size:15px}
-  .bf-topic{font-size:14px;gap:8px;padding:9px;min-height:51px}
-  .bf-offer,#bfCheckout,.bf-choices .bf-redeem:has(#bpOpen[hidden]){padding-inline:15px}
-  .bf-offer{padding-block:15px 7px}
-  .bf-buy{padding-inline:15px}
-  #bfPayBox,.bf-choices .bf-redeem:has(#bpOpen[hidden]){flex-basis:calc(100% + 30px);margin-inline:-15px}
-  .bf-samples .xgrid{grid-template-columns:minmax(0,1fr)}
-  .bf-samples .xside{max-width:100%}
-  .bf-samples .xthumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:365px){
-  .bf-questions,.bf-profile .bf-sum,.bf-offer,#bfCheckout{padding-inline:11px}
-  .bf-profile .bf-srow{grid-template-columns:minmax(0,56%) minmax(0,1fr) 18px;gap:6px}
-  .bf-profile .bf-srow .nm{font-size:12px}
-  .bf-cta-price .btn{padding-inline:8px;font-size:14px}
+  .bf-questions{padding-inline:11px}
   #bfCheckout .xdeal{flex-direction:column;align-items:stretch;gap:8px}
   #bfCheckout .xbig{font-size:23px}
   #bfCheckout .xclock{text-align:center}
 }
-
-/* Big Five shares the report cards and the full-screen sample viewer with DISC. */
-#bfPayBox .bf-offer{display:block}
-#bfPayBox .bf-offer>.sit-offer{margin:24px auto 0}
-#bfPayBox .dr{--green:#247c50;--blue:#2456a6}
-#bfPayBox .dr .primary{min-height:48px}
-#bfPayBox .dr .select.more{margin:0;border-bottom:0;font-weight:400}
-#bfPayBox .dr .heading{margin-block:0}
-#bfPayBox .dr .heading{display:flex}
-#bfPayBox .dr #compare li b{font-size:12px;text-align:center}
-#bfCheckout .edition-name{font-size:18px;margin:0 0 14px}
+@media print{
+  .bf-res .no-print,.bf-res .bf-more,.bf-res .switches,.bf-res .plot{display:none!important}
+  #resultProfile .bf-sum,#resultProfile .bf-sum .scales{display:grid;grid-template-columns:auto}
+  .bf-res .bf-trait,.bf-res .bf-sum{break-inside:avoid}
+  .bf-res .bf-trait{padding:12px}
+  .bf-res .bf-trait p{font-size:12px;line-height:1.4}
+}
 
 .report-price{text-align:center;min-width:0}
 .report-price .report-discount{margin:0 0 10px;line-height:1.38;text-wrap:balance}
@@ -2503,65 +2521,6 @@ function initPayFail(c){
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }
 
-// The two forms on /extended-report/ share the selected edition, just like the email field.
-function editionForms(group, e, esc){
-  // The original links explicitly advertised all 13 sections at the old price.
-  var query=new URLSearchParams(location.search);
-  if(document.querySelector('.edition-facts') && query.get('v')!=='2' && /^(mail|pdf|nl|sale2?)$/.test(query.get('src')||'') && resultFromUrl()){
-    document.querySelectorAll('.edition-detail').forEach(function(node){node.hidden=true;});
-    document.querySelector('.edition-facts').textContent=e.standardName+' · '+e.large;
-    document.getElementById('editionCompare').hidden=true;
-    document.getElementById('legacyCompare').hidden=false;
-    var cover=document.querySelector('.xsample a');
-    if(cover){
-      cover.href=cover.href.replace('-i-premium.', '-i-1.');
-      var img=cover.querySelector('img');
-      img.src=img.src.replace('-i-premium-', '-i-1-');
-    }
-    return;
-  }
-  var displayedPrice, priceNodes=document.querySelectorAll('[data-report-price]');
-  var selected = query.get('edition') === 'premium' ? 'premium' : 'standard';
-  group.forms.forEach(function(f){
-    var box=document.createElement('fieldset');
-    box.className='edition-form';
-    box.innerHTML='<legend>'+esc(e.choose)+'</legend>'+['standard','premium'].map(function(key,index){
-      var items=(e.compact||e.items).slice(index*3,index*3+3).join(' · ');
-      return '<label><input type="radio" name="edition" value="'+key+'"'+(key===selected?' checked':'')+'>'+
-        '<span><strong>'+esc(e[key])+'</strong> · '+esc(index?e.large:e.small)+'</span>'+
-        '<bdi>'+esc(index?e.priceText:'')+'</bdi><small>'+esc(index?e.includes+' + '+items:items)+'</small></label>';
-    }).join('');
-    f.form.prepend(box);
-    f.edition=selected;
-    f.editionPrice=function(html){
-      if(displayedPrice!==html){
-        displayedPrice=html;
-        priceNodes.forEach(function(el){ el.innerHTML=html; });
-      }
-      var tmp=document.createElement('span');
-      tmp.innerHTML=html;
-      var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');
-      if(line.textContent!==amount) line.textContent=amount;
-      if(!e.sampleName && window.discXbar && f.form.isConnected){
-        window.discXbar.text(f.edition==='premium' ? e.premiumName+' · '+e.priceText : e.standardName+' · '+amount);
-      }
-      if(f.edition==='standard') return html;
-      f.price=e.price;
-      f.until=0;
-      return '<span class="xnew">'+esc(e.priceText)+'</span>';
-    };
-    box.addEventListener('change',function(ev){
-      group.forms.forEach(function(other){
-        other.edition=ev.target.value;
-        other.form.querySelector('input[value="'+other.edition+'"]').checked=true;
-        other.st.hidden=true;
-      });
-      group.paint();
-    });
-  });
-  group.paint();
-}
-
 // Одинаковое предложение под вопросами DISC и Big Five. Меняется только пояснение
 // к цене, срок и сумму платежа по-прежнему определяет форма заказа (payForms).
 function reportPriceHTML(labels, esc, button){
@@ -2975,6 +2934,112 @@ function bindSituations(box,T,pf,form){
   }
 }
 
+// Каркас страницы DISC, данные Big Five. Все числа на графике и в тексте — процентили.
+function bfResultView(T, traits, sc, advice, tier, date){
+  const R=T.result, V=R.view, U=T.ui, title=V.headlines[advice.key] || R.title;
+  const keys=traits.map(t=>t[0]), icon=situationIcon;
+  const name=k=>T.traits[k].name, label=k=>T.aspects[k].name;
+  const farthest=values=>Object.keys(values).sort((a,b)=>Math.abs(values[b]-50)-Math.abs(values[a]-50));
+  const series=[keys.map(k=>sc.tr[k]), ...[0,1].map(i=>traits.map(t=>sc.asp[t[1][i]]))];
+  const x=i=>10+20*i;
+  const color=k=>'var(--bf-'+k+')';
+  const score=(k,v)=>'<bdi>'+esc(k)+'&nbsp;<strong>'+v+'</strong></bdi>';
+  const badge=keys.map(k=>'<i style="background:'+color(k)+';height:'+sc.tr[k]+'%"></i>').join('');
+  const header='<header class="bf-profile sit-profile"><div><div class="rhead">'+
+    '<span class="badge bf-emblem" aria-hidden="true">'+badge+'</span><div class="rtitle">'+
+    '<div class="eyebrow">'+esc(R.eyebrow)+'</div><h1 tabindex="-1" id="bfTitle">'+esc(title)+'</h1></div></div>'+
+    '<p class="lead">'+esc(advice.intro)+'</p></div></header>';
+
+  function graph(){
+    const grid=[0,25,50,75,100].map(v=>'<div class="gridline'+(v===50?' v12':'')+'" style="top:'+(100-v)+'%"><span>'+v+'</span></div>').join('');
+    const lines=[2,1,0].map(n=>{
+      const points=series[n].map((v,i)=>x(i)+','+(100-v)).join(' ');
+      return '<div class="series l'+n+'"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+points+'"/></svg>'+
+        series[n].map((v,i)=>{
+          const k=keys[i], text=n?label(traits[i][1][n-1]):name(k);
+          return '<i title="'+esc(text)+' · '+v+'" style="left:'+x(i)+'%;top:'+(100-v)+'%;--col:'+color(k)+'"></i>';
+        }).join('')+'</div>';
+    }).join('');
+    const letters=keys.map((k,i)=>'<div class="letter" style="left:'+x(i)+'%;color:'+color(k)+'">'+k+'</div>').join('');
+    const legend=V.series.map((s,n)=>'<button type="button" class="switch l'+n+'" aria-pressed="true"><i></i>'+esc(s)+'</button>').join('');
+    const scales=keys.map(k=>'<div class="score bf-srow" style="--col:'+color(k)+';--v:'+sc.tr[k]+'%"><span>'+k+'</span><div>'+
+      esc(name(k))+'</div><strong dir="ltr">'+sc.tr[k]+'</strong><i></i></div>').join('');
+    const notable=farthest(sc.asp).filter(k=>tier(sc.asp[k])!=='mid').slice(0,3).map(k=>'<span>'+score(label(k),sc.asp[k])+'</span>').join('');
+    return '<div class="dr" id="resultProfile"><section class="profile card bf-sum"><div class="chart">'+
+      '<div class="head"><h2 class="label">'+esc(R.title)+'</h2><button class="hint no-print" id="bfGraph" type="button" aria-haspopup="dialog">'+icon('info')+esc(U.how)+'</button></div>'+
+      '<div dir="ltr" class="plot" aria-hidden="true">'+grid+lines+letters+'</div><div class="switches">'+legend+'</div></div>'+
+      '<div class="scales"><h2 class="label">'+esc(R.summary)+'</h2>'+scales+'</div>'+
+      (notable?'<div class="qualities"><h2 class="label">'+esc(V.notable)+'</h2><div>'+notable+'</div></div>':'')+
+      '<p class="bf-scale-note">'+esc(R.scaleCap)+'</p></section></div>';
+  }
+
+  function meaning(){
+    const pair=farthest(sc.tr).slice(0,2).map(k=>score(name(k),sc.tr[k])).join(' · ');
+    return '<div class="dr no-print"><section class="meaning card"><div class="copy"><h2>'+esc(U.heading)+'</h2>'+
+      '<p>'+pair+'. '+esc(U.question)+'</p></div><div class="points"><h3>'+esc(U.inside)+'</h3><ul>'+
+      V.points.map(p=>'<li>'+icon('check')+'<span>'+esc(p)+'</span></li>').join('')+'</ul></div></section></div>';
+  }
+
+  function highlights(){
+    const items=traits.map(([k,aspects])=>'<section><h3>'+esc(name(k))+'</h3><ul>'+
+      aspects.map(a=>'<li>'+esc(T.aspects[a][tier(sc.asp[a])])+'</li>').join('')+'</ul></section>').join('');
+    return '<div class="card bf-highlights no-print">'+items+'<section><h3>'+esc(R.title)+'</h3><p>'+
+      esc(R.lead)+'</p></section></div>';
+  }
+
+  function recommendations(){
+    function card(path,kind,symbol,title,copy,button){
+      return '<a class="rec '+kind+'" href="'+path+'"'+(kind==='big-five'?' data-goal="bf-disc"':'')+'>'+
+        '<span class="recicon">'+icon(symbol)+'</span><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p>'+
+        '<span class="reclink"><span>'+esc(button)+'</span>'+icon('right')+'</span></a>';
+    }
+    return '<div class="dr no-print"><section class="nextsteps related"><h2>'+esc(U.related)+'</h2><div class="recgrid" id="bfRelated">'+
+      card('../','big-five','five',U.discName,V.disc,R.disc.button)+
+      (U.kit?card('facilitator-kit/','business','team',U.kit.h1,U.kit.text,U.kit.more):'')+'</div></section></div>';
+  }
+
+  const text=[R.eyebrow+' · '+title,date,'', ...keys.map(k=>name(k)+' — '+sc.tr[k]),'',R.scaleCap].join('\n');
+  const save='<section class="share no-print" id="bfSave"><h2>'+esc(U.save)+'</h2><p class="small">'+esc(V.note)+'</p>'+
+    '<div class="actions"><button type="button" class="btn secondary" id="bfShare">'+icon('share')+esc(navigator.share?U.share:U.copy)+'</button>'+
+    '<button type="button" class="btn secondary" id="bfEmail">'+icon('mail')+esc(V.mail)+'</button>'+
+    '<button type="button" class="btn secondary" id="bfPrint">'+'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>'+esc(V.print)+'</button></div>'+
+    '<p role="status" id="bfStatus"></p><textarea hidden readonly dir="auto" aria-label="'+esc(R.title)+'"></textarea></section>';
+
+  function bind(app){
+    const profile=app.querySelector('#resultProfile');
+    profile.querySelectorAll('.switch').forEach((button,n)=>{
+      button.onclick=()=>{
+        const on=button.getAttribute('aria-pressed')==='true';
+        if(on && profile.querySelectorAll('.switch[aria-pressed=true]').length===1) return;
+        button.setAttribute('aria-pressed',String(!on));
+        profile.querySelector('.series.l'+n).hidden=on;
+      };
+    });
+    app.querySelector('#bfGraph').onclick=()=>{
+      const rows=traits.map(([k,aspects])=>'<div><b style="color:'+color(k)+'">'+k+'</b> '+score(name(k),sc.tr[k])+
+        '<div>'+aspects.map((a,i)=>esc(V.series[i+1])+' · '+score(label(a),sc.asp[a])).join('<br>')+'</div></div>').join('');
+      resultDialog(profile,{editions:{close:U.close}},'bfGraphHelp',U.how,'<p>'+esc(V.graphHelp)+'</p><p>'+esc(R.lead)+'</p><div class="bf-graph-key">'+rows+'</div>');
+    };
+    const status=app.querySelector('#bfStatus');
+    // В URL страницы и разметку не помещаем ни код BF1, ни текст письма.
+    app.querySelector('#bfEmail').onclick=()=>{
+      location.href='mailto:?subject='+encodeURIComponent(R.eyebrow)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
+    };
+    app.querySelector('#bfPrint').onclick=()=>{try{window.print();}catch(e){status.textContent=U.printNA;}};
+    app.querySelector('#bfShare').onclick=async()=>{
+      if(navigator.share){
+        try{await navigator.share({title:R.eyebrow,text});return;}catch(e){if(e.name==='AbortError')return;}
+      }
+      try{await navigator.clipboard.writeText(text);status.textContent=U.copied;}
+      catch(e){
+        const field=app.querySelector('#bfSave textarea');
+        field.hidden=false;field.value=text;field.focus();field.select();status.textContent=U.manual;
+      }
+    };
+  }
+  return {profile:header+graph(),meaning,highlights:highlights(),end:recommendations()+save,bind};
+}
+
 function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  const section=document.createElement('section');
  section.className='bf-redeem ym-disable-keys';
@@ -2990,6 +3055,9 @@ function mountBfPack({t,box,code,endpoint,lang,esc:e}){
  <div role="status" id="bpDone" hidden tabindex="-1"><h3>${e(t.done)}</h3><p></p></div>`;
  box.after(section);
  const $=s=>section.querySelector(s),form=$('form'),open=$('#bpOpen'),send=$('button[type=submit]'),err=$('#bpFeedback');
+ // Код Big Five открывается рядом со сравнением разделов, как у DISC.
+ open.className='compare';
+ box.querySelector('.under').appendChild(open);
  function toggle(on,focus){
   box.hidden=on;form.hidden=!on;open.hidden=on;open.setAttribute('aria-expanded',String(on));
   if(focus){section.scrollIntoView({block:'start'});(on?$('#bpToken'):open).focus({preventScroll:true})}
@@ -3242,7 +3310,7 @@ function initBigFive(o){
       thorough ? 'finish' : flexible || tier(a.IN) === 'low' ? 'scatter' : 'check';
     var space = tier(a.VO) === 'high' ? 'tense' : tier(a.AS) === 'low' && helpful ? 'gentle' :
       quiet || tier(a.EN) === 'low' ? 'quiet' : social ? 'social' : 'pause';
-    return { intro: Q.intro[key], interview: Q.interview[talk], load: Q.load[load], space: Q.space[space] };
+    return { key: key, intro: Q.intro[key], interview: Q.interview[talk], load: Q.load[load], space: Q.space[space] };
   }
   function questionsHTML(){
     var paths = {
@@ -3257,7 +3325,7 @@ function initBigFive(o){
           '<span>'+esc(Q[k].question)+'</span><span class="bf-mark" aria-hidden="true"></span></button>';
       }).join('')+'</div><div class="bf-answer" hidden><button type="button" class="linkbtn" id="bfAll">'+(RTL?'→':'←')+' '+esc(Q.back)+'</button>'+
       '<div id="bfReply" aria-live="polite" aria-atomic="true"><h3></h3><p></p><blockquote></blockquote></div></div></div></div>'+
-      (o.buy ? buyHTML() : '')+'</section>';
+      (o.buy ? '<p id="bfBenefit" hidden></p>' : '')+'</section>';
   }
   function bindQuestions(advice){
     var panel=app.querySelector('.bf-questions'), buttons=panel.querySelectorAll('.bf-topic'), reply=$('bfReply'), back=$('bfAll'), current;
@@ -3267,7 +3335,10 @@ function initBigFive(o){
       buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b===button)); });
       panel.classList.toggle('bf-picked',!!k);
       reply.parentNode.hidden=!k;
-      if(o.buy) $('bfBenefit').textContent=o.buy.choice.editions.premium+' · '+(k ? Q[k].offer : Q.summary);
+      if(o.buy){
+        $('bfBenefit').hidden=!k;
+        $('bfBenefit').textContent=o.buy.choice.editions.premium+' · '+(k ? Q[k].offer : Q.summary);
+      }
       if(!k) return;
       reply.querySelector('h3').textContent=Q[k].question;
       reply.querySelector('p').textContent=advice[k].advice;
@@ -3287,17 +3358,29 @@ function initBigFive(o){
 
   /* ---- результат ---- */
   function bar(p){ return '<span class="bf-bar" aria-hidden="true"><i style="width:' + p + '%"></i><b style="' + (RTL ? 'right:' : 'left:') + p + '%"></b></span>'; }
+  // Только экран результата получает широкую колонку и короткую навигацию DISC.
+  function resultMode(on){
+    var wrap = $('app'), foot = wrap.querySelector('.foot');
+    wrap.classList.toggle('bf-result-mode',on);
+    foot.classList.toggle('short',on);
+    if(!wrap.querySelector('.bf-step')){
+      var step=document.createElement('span');
+      step.className='step bf-step';
+      step.textContent=T.ui.own;
+      wrap.querySelector('.tools').prepend(step);
+      foot.insertAdjacentHTML('afterbegin','<div class="footshort">'+T.ui.footer+'</div>');
+    }
+    if(window.discXbar) window.discXbar.set(on ? {show:false} : null);
+  }
   function result(r){
     showAbout(false);
     var sc = score(r), R = T.result, advice = adviceFor(sc), d = '';
     // для карточки на главной DISC (с 2026-11-16): числа черт и код для покупки отчёта — рядом с последним результатом в этом браузере
     if(o.buy) try{ var lr = lsGet('disc.bfLast'); if(lr && lr.d === r.d && !(lr.tr && lr.code)){ lr.tr = sc.tr; lr.code = bfCode(r); lsSet('disc.bfLast', lr); } }catch(e){}
     try{ d = new Date(r.d).toLocaleDateString(o.loc || 'ru-RU', {day: 'numeric', month: 'long', year: 'numeric'}); }catch(e){}
-    var h = '<div class="bf-res"><div class="bf-profile"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2 class="bf-h">' + esc(R.title) + '</h2><p>' + esc(advice.intro) + '</p></div>' +
-      // сводка: пять черт на одной диаграмме
-      '<div class="card bf-sum"><h3 class="sr">' + esc(R.summary) + '</h3>' + TRAITS.map(function(t){ var k = t[0], p = sc.tr[k];
-        return '<div class="bf-srow"><span class="nm">' + esc(T.traits[k].name) + '</span>' + bar(p) + '<span class="v">' + p + '</span></div>'; }).join('') +
-      '<p class="muted small bf-scalecap">' + esc(R.scaleCap) + '</p></div></div>' + questionsHTML() +
+    var view = bfResultView(T, TRAITS, sc, advice, tier, d ? fmt(R.date, {date:d}) : '');
+    var h = '<div class="bf-res">'+view.profile+
+      (o.buy ? view.meaning()+buyHTML() : '')+view.highlights+
       '<button class="bf-expand no-print" id="bfExpand" type="button" aria-expanded="false" aria-controls="bfDetails">'+esc(Q.details)+'<span aria-hidden="true">⌄</span></button>'+
       '<div id="bfDetails" class="bf-folded">'+(d ? '<p class="muted small">' + esc(fmt(R.date, {date: d})) + '</p>' : '') + '<p>' + esc(R.lead) + '</p>';
     TRAITS.forEach(function(t){ var k = t[0], p = sc.tr[k], TR = T.traits[k];
@@ -3312,13 +3395,16 @@ function initBigFive(o){
         (o.more && o.more[k] ? '<p class="bf-more"><a href="' + esc(o.more[k]) + '">' + esc(fmt(o.moreText, {name: TR.name})) + ' ' + ARR + '</a></p>' : '') + '</section>';
     });
     h += '</div>';
-    h += '<aside class="card bf-disc"><h3>' + esc(R.disc.title) + '</h3><p>' + esc(R.disc.text) + '</p><p><a class="btn" href="' + esc(o.home) + '" data-goal="bf-disc">' + esc(R.disc.button) + '</a></p></aside>' +
-      '<p class="bf-again"><button type="button" class="linkbtn" id="bfAgain">' + esc(R.again) + '</button></p></div>';
+    h += questionsHTML()+view.end+
+      '<p class="bf-again no-print"><button type="button" class="linkbtn" id="bfAgain">' + esc(R.again) + '</button></p></div>';
     app.innerHTML = h;
-    top(14);
+    resultMode(true);
+    view.bind(app);
+    $('bfTitle').focus({preventScroll:true});
+    window.scrollTo(0,0);
     // цель ссылки на тест DISC: page.html вешает data-goal только на ссылки, которые есть при загрузке
     var dl = app.querySelector('a[data-goal="bf-disc"]'); if(dl) dl.addEventListener('click', function(){ track('bf-disc'); });
-    $('bfAgain').onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
+    $('bfAgain').onclick = function(){ resultMode(false); var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
     bindQuestions(advice);
     if(o.buy) buyMount(r);
   }
@@ -3326,9 +3412,9 @@ function initBigFive(o){
   /* ---- расширенный отчёт: можно купить и без выбора вопроса ---- */
   function buyHTML(){
     var choice=o.buy.choice;
-    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><h3>'+esc(choice.editions.choose)+'</h3>'+
-      '<p id="bfBenefit">'+esc(choice.editions.premium+' · '+Q.summary)+'</p>'+editionOffer(choice,{pay:{}},false)+'</div>'+
-      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(choice.close)+'</button></div></div></div>';
+    return '<div class="bf-buy no-print" id="bfBuy"><div id="bfPayBox"><div class="bf-offer">'+
+      editionOffer(choice,{pay:{}},false)+'</div>'+
+      '<div class="bf-paybox sit-checkout" id="bfCheckout" hidden><button type="button" class="linkbtn sit-close" id="bfClose">'+esc(choice.close)+'</button></div></div></div>';
   }
   function buyMount(r){
     var box = $('bfPayBox'); if(!box || typeof payForms !== 'function') return;
@@ -3415,26 +3501,39 @@ function initDuoEntry([title,note,body,back,start,cost,arrow]){
  if(!app)return;
  const from=location.hash==='#duo';
  function link(){
-  const target=app.querySelector(from?'.bf-profile':'#bfDetails')||app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
+  const target=app.querySelector(from?'.bf-profile':'#bfRelated')||app.querySelector('.bf-sum'),box=document.getElementById('bfStartBox');
   if(from&&box&&!app.querySelector('#duoNote')){
    const p=document.createElement('p');p.id='duoNote';p.className='bp-before';
    p.textContent=title+' · '+note;
    box.before(p);
   }
   if(!target||document.getElementById('duoNext'))return;
-  const entry=document.createElement('aside');entry.id='duoNext';entry.className='card no-print';
+  const entry=document.createElement('aside');entry.id='duoNext';
   const heading=document.createElement('h3'),copy=document.createElement('p'),a=document.createElement('a');
-  heading.textContent=title;copy.textContent=body+' · '+cost;
+  heading.textContent=title;copy.textContent=body+'\u00a0·\u00a0'+cost;
   a.href='duo/';a.className='btn';a.textContent=(from?back:start)+' '+arrow;
-  entry.append(heading,copy,a);
-  if(from)target.before(entry);else target.after(entry);
+  if(from){
+   entry.className='card no-print';
+   entry.append(heading,copy,a);
+   target.before(entry);
+  }else{
+   a.className='rec pair';
+   a.innerHTML='<span class="recicon">'+situationIcon('pair')+'</span>';
+   const action=document.createElement('span');
+   action.className='reclink';
+   action.innerHTML='<span></span>'+situationIcon('right');
+   action.firstChild.textContent=start;
+   a.append(heading,copy,action);
+   entry.append(a);
+   target.prepend(entry);
+  }
  }
  new MutationObserver(link).observe(app,{childList:true});
  link();
 }
 
 initDuoEntry(["双人大五人格报告","测试后返回比较页面。您的结果在同意分享前保持私密。","免费与伴侣、朋友或同事比较五项人格特质。可选共享 PDF。","返回比较","比较结果","4.49 美元","→"]);
-initBigFive({T: {"situations":{"title":"你现在最关心什么？","hint":"选一个问题，免费获取一条适合你的建议。","back":"全部问题","details":"详细了解五项特质","summary":"看看各项特质如何共同影响你的工作和人际关系，试试为期 30 天的行动计划。","intro":{"explore":"你喜欢钻研新问题。先安静地独立思考，再和团队交流，可能更适合你。","social":"你很容易和人聊起来，也习惯边做边决定。讨论一番后，点子很多，反倒不容易选出先试哪一个。","Ohigh":"新鲜事物容易引起你的好奇心。即使是熟悉的任务，你也喜欢琢磨有没有别的做法。","Olow":"看到具体的例子，你更容易判断一个想法是否可行。如果现有方法管用，你希望先弄清楚为什么要改。","Chigh":"你很看重自己的承诺。即使最有趣的部分已经做完了，你也会尽量把事情做到底。","Clow":"你喜欢给计划留些余地。事情一多，随口答应的小事就容易忘记。","Ehigh":"你常常一边说一边理清思路。别人随口一问，可能就让你有了新想法。","Elow":"你可能更愿意先自己想清楚，再找一两个人聊聊。","Ahigh":"你很快就能看出谁需要帮忙。有时，答应别人的请求比给自己留点时间更容易。","Alow":"即使其他人似乎已经达成一致，你也愿意直接说出自己的不同意见。","Nhigh":"一次不太愉快的谈话过后，你可能还会反复回想当时的情形，琢磨换个说法会不会更好。","Nlow":"计划临时有变时，你通常能稳住心态，考虑接下来该怎么做。","balanced":"你的五项得分都在中间范围。同一特质下的两个方面，差异可能会更明显。"},"interview":{"question":"面试时该问些什么？","offer":"哪些任务适合你，哪些容易让你疲惫，以及什么样的工作环境更有利于你集中注意力。","quiet":{"advice":"如果你喜欢一口气把事情做完，可以问问团队平时对回复消息的速度有什么要求。","example":"“大家平时有多少机会能连续两小时专心做一件事，中间不用开会、接电话？”"},"team":{"advice":"远程办公时，你可能会想念随时找人聊想法的便利。可以问问团队习惯怎么交流还没成形的方案。","example":"“如果我想找人看看初稿，一般可以找谁？当天能聊上吗？”"},"learn":{"advice":"“工作内容丰富”可能很吸引你。不妨问得具体些，看看这个岗位到底能学到什么。","example":"“过去半年，做这个岗位的同事学了哪些新东西？”"},"order":{"advice":"分清轻重缓急有助于你安排工作。不妨请对方说说上次临时调整计划的情况。","example":"“突然来了急活，谁来决定手头哪些事可以往后放？”"},"typical":{"advice":"请对方举一个最近的例子，帮你了解职位描述里没写出来的日常工作。","example":"“昨天这个岗位的同事都做了些什么？哪件事花的时间最多？”"}},"load":{"question":"怎么判断自己是不是揽了太多事？","offer":"忙不过来之前，你可能会有哪些表现，以及哪些休息方式适合你。","help":{"advice":"你乐于帮忙，也看重承诺。回想一下，最近有几次为了帮别人，自己的事只好留到晚上做？","example":"下次答应之前，先看看日程。手头哪件事得挪一挪？能挪到什么时候？"},"worry":{"advice":"如果吃晚饭时还在想工作，看看自己脑子里一直惦记着多少件没做完的事。","example":"写下最让你挂心的三件事，分别定个时间再去处理。"},"finish":{"advice":"你希望做事有始有终。留意一下，原本用来休息的时间，是不是常花在最后几处小修改上？","example":"动手之前先写下做到什么程度就算完成。准备再改一遍时，回头看看这句话。"},"scatter":{"advice":"计划经常变动时，答应过的小事容易漏掉。最近是不是常要别人提醒你？","example":"列出这周答应做的事。哪些事的截止时间需要今天就找人重新商量？"},"check":{"advice":"对照上周的计划，看看时间实际上花在了哪里。有没有什么安排一再被取消？","example":"如果每次最先放弃的都是休息，不妨试着给自己留出一个空闲的晚上。"}},"space":{"question":"怎么跟亲近的人说我想安静一会儿？","offer":"亲近的人可能会怎样理解你的举动，有哪些事提前说好能减少误会。","gentle":{"advice":"如果担心对方觉得受了冷落，可以告诉对方什么时候你能专心听。","example":"“我想好好听你说。先让我安静半小时，然后我们再聊，好吗？”"},"quiet":{"advice":"即使聚会很开心，回家后你也可能想独处一会儿。告诉身边的人，你习惯怎么放松。","example":"“今天见到大家很开心。现在我想安静一会儿，晚点喝茶的时候咱们再聊吧。”"},"social":{"advice":"如果平常总是你主动约人，突然改计划可能会让对方意外。可以顺便约个别的时间。","example":"“我今晚想在家安静地待着。我们改到周六再去散步，行吗？”"},"tense":{"advice":"察觉到自己说话越来越冲时，可以趁还没吵起来，先提议停一停。","example":"“我现在有点生气，怕说重了。我们过十分钟再接着聊，好吗？”"},"pause":{"advice":"说清楚你想要的是什么。有时候，想安静一会儿也可以有人陪。","example":"“咱们把音乐关了，先不说话，一起坐一会儿好吗？这样我会放松些。”"}}},"redeem":{"entry":"如何兑换报告","before":"完成测试或打开已保存的结果，然后输入邀请中的兑换码。","title":"使用兑换码获取报告","subtitle":"请输入兑换码、显示在封面上的姓名和个人邮箱。组织者只能查看兑换码状态。","token":"大五人格兑换码","name":"报告上的姓名","email":"接收 PDF 的邮箱","send":"领取报告，无需额外付费","back":"返回购买页面","accept":"继续即表示您同意《{offer}》，并允许我们为制作和发送报告而处理您的数据。","invalid":"请检查兑换码，开头应为 BF5。","used":"兑换码已使用。请检查邮箱或联系我们。","expired":"兑换码已失效，请联系邀请人。","badName":"请输入姓名，最多 60 个字符。","done":"兑换成功","success":"报告将在 24 小时内发至 {email}。请保存查询编号 {ref}。","open":"我有大五人格兑换码","offer":"付费服务协议","privacy":"隐私政策。","link":"使用兑换码获取报告","badEmail":"请检查您的电子邮件地址。","wait":"…","busy":"尝试次数过多。请稍后再试或联系我们。","support":"订单帮助","error":"连接失败，请检查网络后重试。"},"start":"开始测试","resume":"继续答题（{n}/{total}）","restart":"重新开始","showLast":"查看我上次的结果","step":"第 {n} 页，共 {total} 页","count":"已作答：{n}/{total}","hint":"判断每条陈述在多大程度上符合你。按平时的真实情况作答，而不是你希望的样子。答案没有对错之分。","scale":["完全不像我","不太像我","一半一半","比较像我","完全像我"],"next":"下一页","back":"上一页","finish":"查看结果","needAll":"请先回答本页的所有陈述。","items":{"VO1":"我很容易生气。","VO2":"我很容易心烦。","VO3":"我的心情变化很频繁。","VO4":"我是个情绪容易起伏的人。","VO5":"我很容易焦躁起来。","VO6":"我的情绪很容易被挑起来。","VO7":"我很少感到烦躁。","VO8":"我能把情绪控制住。","VO9":"我很少失去冷静。","VO10":"我不容易被惹恼。","WI1":"我对很多事情都没有把握。","WI2":"我很容易感到受威胁。","WI3":"我常为各种事情担心。","WI4":"我很容易灰心。","WI5":"事情一多，我就容易手足无措。","WI6":"我害怕的东西很多。","WI7":"我很少感到闷闷不乐。","WI8":"我和自己相处得很自在。","WI9":"我很少感到意志消沉。","WI10":"我不容易感到难为情。","CO1":"我能感受到别人的情绪。","CO2":"我会主动问别人过得好不好。","CO3":"我能体谅别人的心情。","CO4":"我对别人的生活感兴趣。","CO5":"我喜欢为别人做些事情。","CO6":"我对别人的烦恼不感兴趣。","CO7":"别人的需要，我懒得去管。","CO8":"我对别人的感受漠不关心。","CO9":"我不愿为别人花时间。","CO10":"我没有心软的一面。","PO1":"我尊重权威。","PO2":"我很不愿意显得咄咄逼人。","PO3":"我避免把自己的意志强加给别人。","PO4":"我很少给别人施加压力。","PO5":"我会出口伤人。","PO6":"我认为自己比别人强。","PO7":"我会占别人的便宜。","PO8":"我会主动寻找冲突。","PO9":"我喜欢跟人争得面红耳赤。","PO10":"我一心只顾自己的利益。","IN1":"我会把自己的计划付诸实施。","IN2":"我做事有始有终。","IN3":"我办事很快。","IN4":"我总是清楚自己在做什么。","IN5":"我经常浪费时间。","IN6":"我很难着手开始工作。","IN7":"我常把事情搞砸。","IN8":"我常常没法把心思放在手头的事情上。","IN9":"我常把决定往后拖。","IN10":"我很容易分心。","OR1":"我喜欢井井有条。","OR2":"我把东西收拾得整整齐齐。","OR3":"我按日程安排做事。","OR4":"我希望每件事都恰到好处。","OR5":"我会确保规则得到遵守。","OR6":"我希望每个细节都处理到位。","OR7":"我的东西随手乱放。","OR8":"邋遢的人不会让我心烦。","OR9":"杂乱无章不会让我困扰。","OR10":"我不喜欢一成不变的例行事务。","EN1":"我很容易交到朋友。","EN2":"我和别人很快就能熟络起来。","EN3":"我开心时会表现出来。","EN4":"我常常玩得很开心。","EN5":"我经常笑。","EN6":"别人很难真正了解我。","EN7":"我和别人保持距离。","EN8":"我很少透露自己的事。","EN9":"我很少被热烈的气氛感染。","EN10":"我不是一个容易热情高涨的人。","AS1":"我会主动掌控局面。","AS2":"我是个很有气场的人。","AS3":"我懂得怎样吸引住别人。","AS4":"我认为自己是个好的领导者。","AS5":"我能说服别人去做事。","AS6":"我常常第一个采取行动。","AS7":"我不是一个强势的人。","AS8":"我缺乏影响别人的才能。","AS9":"我等别人来带头。","AS10":"我不轻易说出自己的看法。","IT1":"我理解事情很快。","IT2":"我能处理大量信息。","IT3":"我喜欢解决复杂的问题。","IT4":"我的词汇量很丰富。","IT5":"我思维敏捷。","IT6":"我能把想法表达得很清楚。","IT7":"我很难理解抽象的概念。","IT8":"我回避哲学性的讨论。","IT9":"我回避难读的书和文章。","IT10":"我学东西很慢。","OP1":"我喜欢欣赏大自然的美。","OP2":"我认为艺术很重要。","OP3":"我喜欢对事情深入思考。","OP4":"我会深深沉浸在音乐中。","OP5":"我能在别人可能注意不到的事物中看到美。","OP6":"我需要通过创作来表达自己。","OP7":"我不喜欢诗歌。","OP8":"我很少陷入沉思。","OP9":"我很少做白日梦。","OP10":"我很少留意绘画和照片传达的情感。"},"result":{"eyebrow":"大五人格","title":"你的人格画像","date":"测试日期：{date}","lead":"每种特质都有一个 1 到 99 之间的数字：100 个人中有多少人得分比你低。50 正好是中间。分数高或低没有好坏之分：每一端都有自己的优势和风险。","summary":"五种特质","scaleCap":"数字表示 100 个人中有多少人得分比你低。","above":"超过 100 人中的 {n} 人","aboveShort":"超过 100 人中的 {n} 人","levels":["低","中等偏低","中等","中等偏高","高"],"disc":{"title":"接下来，看看你在工作和沟通中的风格","text":"大五人格描述的是整体性格。DISC 测试则展示你在工作和沟通中的做法：你的主导风格、优势，以及如何与不同风格的人达成共识。约 10 分钟，免费。","button":"开始 DISC 测试"},"again":"重新测试"},"traits":{"O":{"name":"开放性","en":"Openness","what":"你在多大程度上被新想法、新体验、艺术和复杂问题吸引。","high":"你对新事物充满兴趣：新想法、新书、新地方、与众不同的观点。你善于发现事物之间的联系，喜欢弄清楚事情的来龙去脉，也懂得欣赏美。一成不变和“向来如此”很快会让你厌倦，在工作中你需要探索的空间。","mid":"新事物有意义时，你乐于接受，但不会为了新鲜而追求新鲜。你可以被一个想法或一本书吸引，也可以踏踏实实按成熟的办法做事，视情况而定。","low":"你重视实际：看重经过检验的、清楚明白的、有用的东西。抽象的讨论和各种尝试，只有在能带来直接用处时才吸引你。在需要常识和稳定的地方，大家可以放心依靠你。"},"C":{"name":"尽责性","en":"Conscientiousness","what":"你做事在多大程度上专注、有条理、有始有终。","high":"你说到做到，会提前计划，开了头就做完。做事有条理对你来说很自然，别人也信得过你。另一面是：你不容易放松、放手，别人的马虎可能让你很恼火。","mid":"事情重要时，你会认真投入；不那么重要时，你也允许自己灵活一些。你有计划，但不死板；秩序按需要来。","low":"你做事灵活，常凭心情，计划说改就改，不喜欢条条框框。这有助于随机应变，但截止日期、例行事务和细节会让你吃力一些。外部提醒和给自己定的简单约定会有帮助。"},"E":{"name":"外向性","en":"Extraversion","what":"你从人、交流和行动中获得多少能量。","high":"人和活动让你充满活力：你容易结识新朋友，话多，愿意主动。长时间的安静和独处很快会让你闷得慌。也要记得给说话轻声的人留些空间。","mid":"热闹的场合和独处的时光你都能享受。你可以主导谈话，也可以安静倾听，看场合和对象而定。","low":"你懂得节省精力：更喜欢小圈子、深入的交谈和独处的时间。你不追求成为焦点，也不急着发言，但开口之前会先想清楚。"},"A":{"name":"宜人性","en":"Agreeableness","what":"你在多大程度上关注他人、重视合作和关系和谐。","high":"你看重人和关系：富有同情心，乐于帮忙，寻求共识，避免言辞尖锐。和你共事很轻松。风险在于：在本该坚持立场的时候让步。","mid":"你在意别人，但也能坚持自己的主张。你乐于助人，但不会委屈自己。","low":"你直率而独立：有话直说，不怕争论，把事情放在别人的情绪之前。这在谈判和需要果断决策时很有用，但在人际关系中可能显得生硬。"},"N":{"name":"神经质","en":"Neuroticism","what":"你对压力、挫折和不顺心的事反应有多强烈。这里得分高代表敏感，而不是疾病。","high":"你对压力感受很深：容易担心、怀疑，遇到不顺心的事要很久才能缓过来。这种敏感能帮你提前发现风险，但也很耗精力。重要的是知道什么能让你恢复，不要独自扛着焦虑。","mid":"你对压力的反应和大多数人一样：会担心、会生气，但通常很快就能恢复平静。","low":"你情绪稳定：能从容承受压力，很少焦虑，恢复得也快。另一面是：可能会低估真实的风险，或低估别人的感受。"}},"aspects":{"IT":{"name":"智识","high":"喜欢复杂的问题，能很快弄懂新事物。","mid":"问题值得时，愿意动脑钻研复杂的东西。","low":"更喜欢清楚明确的任务，不爱多余的理论。"},"OP":{"name":"感受力","high":"对艺术、音乐和自然感受细腻，常常沉思和想象。","mid":"艺术和想象在你生活中有一席之地，但不是最重要的。","low":"比起想象和艺术，你更关注现实和具体的事物。"},"IN":{"name":"勤奋","high":"很快着手做事，并把它做完。","mid":"做事稳定，但不喜欢的事有时会往后拖。","low":"有时难以开始，也容易分心。"},"OR":{"name":"有序","high":"喜欢秩序、日程安排和按规矩办事。","mid":"会保持秩序，但不吹毛求疵。","low":"杂乱和不按规矩来，都不太会困扰你。"},"EN":{"name":"热情","high":"和人很快熟起来，开心时毫不掩饰。","mid":"待人友好，但不会一下子对所有人敞开心扉。","low":"比较内敛，慢慢才会向少数人敞开心扉。"},"AS":{"name":"果断","high":"会主动担起领导责任，能带动别人。","mid":"需要时，能站出来发言并带头。","low":"更愿意让别人带头，自己的看法常常不说出来。"},"CO":{"name":"同情心","high":"能细腻地体会别人的感受，乐于帮忙。","mid":"会同情别人，但不会陷在别人的烦恼里。","low":"比起别人的感受，你更关注事情本身。"},"PO":{"name":"礼貌","high":"避免施压和冲突，尊重规则，也尊重别人。","mid":"通常很得体，但必要时也会施加压力。","low":"不怕冲突，会直截了当地争取自己想要的。"},"VO":{"name":"情绪易变","high":"容易烦躁，心情变化快。","mid":"偶尔会发火，但很快就能平复。","low":"很少烦躁，能控制住自己的情绪。"},"WI":{"name":"退缩","high":"常常担心、怀疑，容易灰心。","mid":"有事时会担心，但不会一直焦虑。","low":"很少焦虑，能平静地面对挫折。"}},"paper":{"eyebrow":"大五人格 (PDF)","title":"输入问卷上的结果","lead":"带星号的题目用6减去原来的回答分数。将每行十个分数相加，再将每项特质下两个方面的总分相加。","colAspect":"十个方面","colSum":"十个方面 (10–50)","traitSum":"合计","note":"数字表示 100 个人中有多少人得分比你低。","errEmpty":"十个方面 (10–50)","button":"显示结果","alt":"手边没有问卷？","altButton":"开始测试","introLink":"输入问卷上的结果"}}, loc: "zh-CN", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "进一步了解：{name}", buy: {"T":{"checkout":"完成付款","noteHtml":"点击“购买”，即表示你接受《\u003ca href=\"../../zh/offer/\">付费服务协议\u003c/a>》。银行卡信息在安全的支付页面上填写。","errorHtml":"暂时无法跳转到付款页面。请过一分钟再试，或写信至 \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>。","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">我们接受：\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"详细版报告包含哪些内容","offer":{"price":2.99,"regular":4.99,"ms":86400000,"priceText":"⁢2.99⁢ 美元","regularText":"⁣4.99⁣ 美元","regularLabel":"原价","cta":"报告优惠价 ⁢2.99⁢ 美元","note":"完成测试后⁡24小时⁡内可享优惠。只需支付一次，无需订阅。","left":"剩余时间","expired":"特价时间已过，报告现价 ⁣4.99⁣ 美元。请再点一次“购买”。","button":"购买你的专属详细版报告，⁢2.99⁢ 美元"},"sale":{"cta":"{occasion}：报告只需 {salePrice} 美元","note":"优惠截至{day}当天结束。","expired":"特惠已结束，报告现价 ⁣4.99⁣ 美元。请再点一次“购买”。","regularLabel":"原价","regularTpl":"\u0001 美元","occasions":{"bf":"黑色星期五","sale":"特惠"},"plain":false},"code":null,"text":"付款后，报告会立即以 PDF 附件的形式发送到你的邮箱，付款收据也发到同一个邮箱。","emailLabel":"接收报告（PDF）的邮箱","emailPlaceholder":"请输入你的邮箱","button":"购买","badEmail":"请检查邮箱地址：报告和收据都会发到这个地址。","wait":"正在跳转到付款页面……","guarantee":"","payPage":"","nameLabel":"报告上的姓名","nameHint":"你填写的姓名会印在封面和各页上。","nameRequired":"请填写姓名：它会显示在报告中。"},"choice":{"buy":"购买完整报告 · {amount}","close":"收起表单","payment":"一次性付款，无需订阅","delivery":"PDF 报告将发送到你的邮箱","priceNote":"完成测试后{period}内购买，可省 {saving} 美元","captions":["林晓宁","你的人格画像","开放性","30 天行动计划"],"editions":{"choose":"选择报告","compare":"对比章节","recommended":"划算","standard":"详细版","premium":"高级版","premiumName":"大五人格高级版报告","small":"共 8 章","large":"共 13 章","includes":"包含详细版的全部内容","standardName":"大五人格扩展报告","items":["5 种特质和 10 个方面","工作和人际关系中的优势与盲点","特质组合与 5 个练习","适合你的任务和工作环境","沟通技巧与压力管理","15 个练习、30 天行动计划和一页总结"],"currency":"USD","price":9.49,"sampleLength":["17 页","27 页"],"sections":["如何阅读报告","你的人格画像","开放性","尽责性","外向性","宜人性","神经质","特质的组合","工作与职业","别人怎么看你，怎样和你沟通","压力与恢复","30 天行动计划","一页要点"],"priceText":"9.49 美元","path":"../../bigfive/zh-v2-","sampleCaption":"虚拟测试者的报告样页","sample":"报告样页","close":"关闭","prev":"上一组","next":"下一组","compact":["5 种特质和 10 个方面","工作和人际关系中的优势与盲点","特质组合与 5 个练习","适合你的任务和工作环境","沟通技巧与压力管理","15 个练习、30 天行动计划和一页总结"],"sampleName":"林晓宁","num":["5 个练习","15 个练习"]},"display":{"preview":"“{name}”样本","visible":"共{total}页，展示其中{shown}页","zoom":"放大","fit":"显示整页","excerpt":"查看报告节选","excerptShort":"查看报告节选","includes":"包含详细版的全部内容","delivery":"PDF 发送至邮箱","compact":["5 种特质和 10 个方面","工作和人际关系中的优势与盲点","特质组合与 5 个练习","适合你的任务和工作环境","沟通技巧与压力管理","15 个练习、30 天行动计划和一页总结"],"overview":"个人画像详解"}},"thanks":{"title":"已收到你的订单","text":"确认付款后，我们会制作报告并发送至 {email}。几分钟后还没看到，可以查看垃圾邮件文件夹。","textNoEmail":"确认付款后，我们会将报告发到下单时填写的邮箱。几分钟后还没看到，可以查看垃圾邮件文件夹。","order":"订单号：{order}","statusWait":"正在等待 Prodamus 确认付款。","statusPaid":"付款已确认，正在制作报告。","statusSent":"报告已发送，请查看收件箱。"},"fail":{"title":"付款未完成","text":"可以回到测试结果，在下方的表单里再试一次。如果账户已扣款，请写信告诉我们订单号。","button":"返回测试结果","order":"订单号：{order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"zh","dateLocale":"zh-CN"},"price":"⁣4.99⁣ 美元","currency":"USD"}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
+initBigFive({T: {"ui":{"how":"如何读图","heading":"你的结果意味着什么？","question":"这些特点在工作和沟通中如何体现？","inside":"深入报告将为你解读","related":"你可能还感兴趣","own":"你的结果","close":"关闭","save":"保存你的结果","share":"分享类型","copy":"复制文案","copied":"已复制","manual":"请选中文本后手动复制（Ctrl+C / ⌘C）","printNA":"此窗口不支持打印","discName":"DISC 测试","footer":"\u003ca href=\"../offer/\">付费服务协议\u003c/a> · \u003ca href=\"../privacy/\">隐私政策\u003c/a> · \u003ca href=\"../contact/\">联系我们\u003c/a>","kit":{"h1":"大五人格工作坊引导师工具包","text":"用10个职场情境、讨论问题和计时器，带领团队完成45分钟或90分钟的工作坊。","more":"查看工具包"}},"situations":{"title":"你现在最关心什么？","hint":"选一个问题，免费获取一条适合你的建议。","back":"全部问题","details":"详细了解五项特质","summary":"看看各项特质如何共同影响你的工作和人际关系，试试为期 30 天的行动计划。","intro":{"explore":"你喜欢钻研新问题。先安静地独立思考，再和团队交流，可能更适合你。","social":"你很容易和人聊起来，也习惯边做边决定。讨论一番后，点子很多，反倒不容易选出先试哪一个。","Ohigh":"新鲜事物容易引起你的好奇心。即使是熟悉的任务，你也喜欢琢磨有没有别的做法。","Olow":"看到具体的例子，你更容易判断一个想法是否可行。如果现有方法管用，你希望先弄清楚为什么要改。","Chigh":"你很看重自己的承诺。即使最有趣的部分已经做完了，你也会尽量把事情做到底。","Clow":"你喜欢给计划留些余地。事情一多，随口答应的小事就容易忘记。","Ehigh":"你常常一边说一边理清思路。别人随口一问，可能就让你有了新想法。","Elow":"你可能更愿意先自己想清楚，再找一两个人聊聊。","Ahigh":"你很快就能看出谁需要帮忙。有时，答应别人的请求比给自己留点时间更容易。","Alow":"即使其他人似乎已经达成一致，你也愿意直接说出自己的不同意见。","Nhigh":"一次不太愉快的谈话过后，你可能还会反复回想当时的情形，琢磨换个说法会不会更好。","Nlow":"计划临时有变时，你通常能稳住心态，考虑接下来该怎么做。","balanced":"你的五项得分都在中间范围。同一特质下的两个方面，差异可能会更明显。"},"interview":{"question":"面试时该问些什么？","offer":"哪些任务适合你，哪些容易让你疲惫，以及什么样的工作环境更有利于你集中注意力。","quiet":{"advice":"如果你喜欢一口气把事情做完，可以问问团队平时对回复消息的速度有什么要求。","example":"“大家平时有多少机会能连续两小时专心做一件事，中间不用开会、接电话？”"},"team":{"advice":"远程办公时，你可能会想念随时找人聊想法的便利。可以问问团队习惯怎么交流还没成形的方案。","example":"“如果我想找人看看初稿，一般可以找谁？当天能聊上吗？”"},"learn":{"advice":"“工作内容丰富”可能很吸引你。不妨问得具体些，看看这个岗位到底能学到什么。","example":"“过去半年，做这个岗位的同事学了哪些新东西？”"},"order":{"advice":"分清轻重缓急有助于你安排工作。不妨请对方说说上次临时调整计划的情况。","example":"“突然来了急活，谁来决定手头哪些事可以往后放？”"},"typical":{"advice":"请对方举一个最近的例子，帮你了解职位描述里没写出来的日常工作。","example":"“昨天这个岗位的同事都做了些什么？哪件事花的时间最多？”"}},"load":{"question":"怎么判断自己是不是揽了太多事？","offer":"忙不过来之前，你可能会有哪些表现，以及哪些休息方式适合你。","help":{"advice":"你乐于帮忙，也看重承诺。回想一下，最近有几次为了帮别人，自己的事只好留到晚上做？","example":"下次答应之前，先看看日程。手头哪件事得挪一挪？能挪到什么时候？"},"worry":{"advice":"如果吃晚饭时还在想工作，看看自己脑子里一直惦记着多少件没做完的事。","example":"写下最让你挂心的三件事，分别定个时间再去处理。"},"finish":{"advice":"你希望做事有始有终。留意一下，原本用来休息的时间，是不是常花在最后几处小修改上？","example":"动手之前先写下做到什么程度就算完成。准备再改一遍时，回头看看这句话。"},"scatter":{"advice":"计划经常变动时，答应过的小事容易漏掉。最近是不是常要别人提醒你？","example":"列出这周答应做的事。哪些事的截止时间需要今天就找人重新商量？"},"check":{"advice":"对照上周的计划，看看时间实际上花在了哪里。有没有什么安排一再被取消？","example":"如果每次最先放弃的都是休息，不妨试着给自己留出一个空闲的晚上。"}},"space":{"question":"怎么跟亲近的人说我想安静一会儿？","offer":"亲近的人可能会怎样理解你的举动，有哪些事提前说好能减少误会。","gentle":{"advice":"如果担心对方觉得受了冷落，可以告诉对方什么时候你能专心听。","example":"“我想好好听你说。先让我安静半小时，然后我们再聊，好吗？”"},"quiet":{"advice":"即使聚会很开心，回家后你也可能想独处一会儿。告诉身边的人，你习惯怎么放松。","example":"“今天见到大家很开心。现在我想安静一会儿，晚点喝茶的时候咱们再聊吧。”"},"social":{"advice":"如果平常总是你主动约人，突然改计划可能会让对方意外。可以顺便约个别的时间。","example":"“我今晚想在家安静地待着。我们改到周六再去散步，行吗？”"},"tense":{"advice":"察觉到自己说话越来越冲时，可以趁还没吵起来，先提议停一停。","example":"“我现在有点生气，怕说重了。我们过十分钟再接着聊，好吗？”"},"pause":{"advice":"说清楚你想要的是什么。有时候，想安静一会儿也可以有人陪。","example":"“咱们把音乐关了，先不说话，一起坐一会儿好吗？这样我会放松些。”"}}},"redeem":{"entry":"如何兑换报告","before":"完成测试或打开已保存的结果，然后输入邀请中的兑换码。","title":"使用兑换码获取报告","subtitle":"请输入兑换码、显示在封面上的姓名和个人邮箱。组织者只能查看兑换码状态。","token":"大五人格兑换码","name":"报告上的姓名","email":"接收 PDF 的邮箱","send":"领取报告，无需额外付费","back":"返回购买页面","accept":"继续即表示您同意《{offer}》，并允许我们为制作和发送报告而处理您的数据。","invalid":"请检查兑换码，开头应为 BF5。","used":"兑换码已使用。请检查邮箱或联系我们。","expired":"兑换码已失效，请联系邀请人。","badName":"请输入姓名，最多 60 个字符。","done":"兑换成功","success":"报告将在 24 小时内发至 {email}。请保存查询编号 {ref}。","open":"我有大五人格兑换码","offer":"付费服务协议","privacy":"隐私政策。","link":"使用兑换码获取报告","badEmail":"请检查您的电子邮件地址。","wait":"…","busy":"尝试次数过多。请稍后再试或联系我们。","support":"订单帮助","error":"连接失败，请检查网络后重试。"},"start":"开始测试","resume":"继续答题（{n}/{total}）","restart":"重新开始","showLast":"查看我上次的结果","step":"第 {n} 页，共 {total} 页","count":"已作答：{n}/{total}","hint":"判断每条陈述在多大程度上符合你。按平时的真实情况作答，而不是你希望的样子。答案没有对错之分。","scale":["完全不像我","不太像我","一半一半","比较像我","完全像我"],"next":"下一页","back":"上一页","finish":"查看结果","needAll":"请先回答本页的所有陈述。","items":{"VO1":"我很容易生气。","VO2":"我很容易心烦。","VO3":"我的心情变化很频繁。","VO4":"我是个情绪容易起伏的人。","VO5":"我很容易焦躁起来。","VO6":"我的情绪很容易被挑起来。","VO7":"我很少感到烦躁。","VO8":"我能把情绪控制住。","VO9":"我很少失去冷静。","VO10":"我不容易被惹恼。","WI1":"我对很多事情都没有把握。","WI2":"我很容易感到受威胁。","WI3":"我常为各种事情担心。","WI4":"我很容易灰心。","WI5":"事情一多，我就容易手足无措。","WI6":"我害怕的东西很多。","WI7":"我很少感到闷闷不乐。","WI8":"我和自己相处得很自在。","WI9":"我很少感到意志消沉。","WI10":"我不容易感到难为情。","CO1":"我能感受到别人的情绪。","CO2":"我会主动问别人过得好不好。","CO3":"我能体谅别人的心情。","CO4":"我对别人的生活感兴趣。","CO5":"我喜欢为别人做些事情。","CO6":"我对别人的烦恼不感兴趣。","CO7":"别人的需要，我懒得去管。","CO8":"我对别人的感受漠不关心。","CO9":"我不愿为别人花时间。","CO10":"我没有心软的一面。","PO1":"我尊重权威。","PO2":"我很不愿意显得咄咄逼人。","PO3":"我避免把自己的意志强加给别人。","PO4":"我很少给别人施加压力。","PO5":"我会出口伤人。","PO6":"我认为自己比别人强。","PO7":"我会占别人的便宜。","PO8":"我会主动寻找冲突。","PO9":"我喜欢跟人争得面红耳赤。","PO10":"我一心只顾自己的利益。","IN1":"我会把自己的计划付诸实施。","IN2":"我做事有始有终。","IN3":"我办事很快。","IN4":"我总是清楚自己在做什么。","IN5":"我经常浪费时间。","IN6":"我很难着手开始工作。","IN7":"我常把事情搞砸。","IN8":"我常常没法把心思放在手头的事情上。","IN9":"我常把决定往后拖。","IN10":"我很容易分心。","OR1":"我喜欢井井有条。","OR2":"我把东西收拾得整整齐齐。","OR3":"我按日程安排做事。","OR4":"我希望每件事都恰到好处。","OR5":"我会确保规则得到遵守。","OR6":"我希望每个细节都处理到位。","OR7":"我的东西随手乱放。","OR8":"邋遢的人不会让我心烦。","OR9":"杂乱无章不会让我困扰。","OR10":"我不喜欢一成不变的例行事务。","EN1":"我很容易交到朋友。","EN2":"我和别人很快就能熟络起来。","EN3":"我开心时会表现出来。","EN4":"我常常玩得很开心。","EN5":"我经常笑。","EN6":"别人很难真正了解我。","EN7":"我和别人保持距离。","EN8":"我很少透露自己的事。","EN9":"我很少被热烈的气氛感染。","EN10":"我不是一个容易热情高涨的人。","AS1":"我会主动掌控局面。","AS2":"我是个很有气场的人。","AS3":"我懂得怎样吸引住别人。","AS4":"我认为自己是个好的领导者。","AS5":"我能说服别人去做事。","AS6":"我常常第一个采取行动。","AS7":"我不是一个强势的人。","AS8":"我缺乏影响别人的才能。","AS9":"我等别人来带头。","AS10":"我不轻易说出自己的看法。","IT1":"我理解事情很快。","IT2":"我能处理大量信息。","IT3":"我喜欢解决复杂的问题。","IT4":"我的词汇量很丰富。","IT5":"我思维敏捷。","IT6":"我能把想法表达得很清楚。","IT7":"我很难理解抽象的概念。","IT8":"我回避哲学性的讨论。","IT9":"我回避难读的书和文章。","IT10":"我学东西很慢。","OP1":"我喜欢欣赏大自然的美。","OP2":"我认为艺术很重要。","OP3":"我喜欢对事情深入思考。","OP4":"我会深深沉浸在音乐中。","OP5":"我能在别人可能注意不到的事物中看到美。","OP6":"我需要通过创作来表达自己。","OP7":"我不喜欢诗歌。","OP8":"我很少陷入沉思。","OP9":"我很少做白日梦。","OP10":"我很少留意绘画和照片传达的情感。"},"result":{"view":{"headlines":{"Ohigh":"乐于探索新事物","Olow":"注重实际","Chigh":"坚持到底","Clow":"灵活应变","Ehigh":"从交流中获得活力","Elow":"独处与思考","Ahigh":"体察他人","Alow":"坦率表达","Nhigh":"情绪敏感度","Nlow":"压力下保持冷静","explore":"在安静中探索","social":"乐于交流，随性而行","balanced":"均衡的人格倾向"},"graphHelp":"实线表示五种特质。每种特质包含两个侧面，虚线表示第一个侧面，点线表示第二个侧面。点击图表下方的标签可隐藏或显示相应的线条。","series":["特质","侧面一","侧面二"],"notable":"突出的侧面","points":["哪些特质会相互增强","哪些特点有助于工作和人际交往","哪些练习适合你"],"disc":"了解你在团队中的做事风格，以及如何更顺畅地与他人达成共识。","note":"你可以复制或分享五项得分摘要。在打印窗口中，你可以打印详细结果或另存为 PDF。","print":"打印或保存为 PDF","mail":"在邮件中打开"},"eyebrow":"大五人格","title":"你的人格画像","date":"测试日期：{date}","lead":"每种特质都有一个 1 到 99 之间的数字：100 个人中有多少人得分比你低。50 正好是中间。分数高或低没有好坏之分：每一端都有自己的优势和风险。","summary":"五种特质","scaleCap":"数字表示 100 个人中有多少人得分比你低。","above":"超过 100 人中的 {n} 人","aboveShort":"超过 100 人中的 {n} 人","levels":["低","中等偏低","中等","中等偏高","高"],"disc":{"title":"接下来，看看你在工作和沟通中的风格","text":"大五人格描述的是整体性格。DISC 测试则展示你在工作和沟通中的做法：你的主导风格、优势，以及如何与不同风格的人达成共识。约 10 分钟，免费。","button":"开始 DISC 测试"},"again":"重新测试"},"traits":{"O":{"name":"开放性","en":"Openness","what":"你在多大程度上被新想法、新体验、艺术和复杂问题吸引。","high":"你对新事物充满兴趣：新想法、新书、新地方、与众不同的观点。你善于发现事物之间的联系，喜欢弄清楚事情的来龙去脉，也懂得欣赏美。一成不变和“向来如此”很快会让你厌倦，在工作中你需要探索的空间。","mid":"新事物有意义时，你乐于接受，但不会为了新鲜而追求新鲜。你可以被一个想法或一本书吸引，也可以踏踏实实按成熟的办法做事，视情况而定。","low":"你重视实际：看重经过检验的、清楚明白的、有用的东西。抽象的讨论和各种尝试，只有在能带来直接用处时才吸引你。在需要常识和稳定的地方，大家可以放心依靠你。"},"C":{"name":"尽责性","en":"Conscientiousness","what":"你做事在多大程度上专注、有条理、有始有终。","high":"你说到做到，会提前计划，开了头就做完。做事有条理对你来说很自然，别人也信得过你。另一面是：你不容易放松、放手，别人的马虎可能让你很恼火。","mid":"事情重要时，你会认真投入；不那么重要时，你也允许自己灵活一些。你有计划，但不死板；秩序按需要来。","low":"你做事灵活，常凭心情，计划说改就改，不喜欢条条框框。这有助于随机应变，但截止日期、例行事务和细节会让你吃力一些。外部提醒和给自己定的简单约定会有帮助。"},"E":{"name":"外向性","en":"Extraversion","what":"你从人、交流和行动中获得多少能量。","high":"人和活动让你充满活力：你容易结识新朋友，话多，愿意主动。长时间的安静和独处很快会让你闷得慌。也要记得给说话轻声的人留些空间。","mid":"热闹的场合和独处的时光你都能享受。你可以主导谈话，也可以安静倾听，看场合和对象而定。","low":"你懂得节省精力：更喜欢小圈子、深入的交谈和独处的时间。你不追求成为焦点，也不急着发言，但开口之前会先想清楚。"},"A":{"name":"宜人性","en":"Agreeableness","what":"你在多大程度上关注他人、重视合作和关系和谐。","high":"你看重人和关系：富有同情心，乐于帮忙，寻求共识，避免言辞尖锐。和你共事很轻松。风险在于：在本该坚持立场的时候让步。","mid":"你在意别人，但也能坚持自己的主张。你乐于助人，但不会委屈自己。","low":"你直率而独立：有话直说，不怕争论，把事情放在别人的情绪之前。这在谈判和需要果断决策时很有用，但在人际关系中可能显得生硬。"},"N":{"name":"神经质","en":"Neuroticism","what":"你对压力、挫折和不顺心的事反应有多强烈。这里得分高代表敏感，而不是疾病。","high":"你对压力感受很深：容易担心、怀疑，遇到不顺心的事要很久才能缓过来。这种敏感能帮你提前发现风险，但也很耗精力。重要的是知道什么能让你恢复，不要独自扛着焦虑。","mid":"你对压力的反应和大多数人一样：会担心、会生气，但通常很快就能恢复平静。","low":"你情绪稳定：能从容承受压力，很少焦虑，恢复得也快。另一面是：可能会低估真实的风险，或低估别人的感受。"}},"aspects":{"IT":{"name":"智识","high":"喜欢复杂的问题，能很快弄懂新事物。","mid":"问题值得时，愿意动脑钻研复杂的东西。","low":"更喜欢清楚明确的任务，不爱多余的理论。"},"OP":{"name":"感受力","high":"对艺术、音乐和自然感受细腻，常常沉思和想象。","mid":"艺术和想象在你生活中有一席之地，但不是最重要的。","low":"比起想象和艺术，你更关注现实和具体的事物。"},"IN":{"name":"勤奋","high":"很快着手做事，并把它做完。","mid":"做事稳定，但不喜欢的事有时会往后拖。","low":"有时难以开始，也容易分心。"},"OR":{"name":"有序","high":"喜欢秩序、日程安排和按规矩办事。","mid":"会保持秩序，但不吹毛求疵。","low":"杂乱和不按规矩来，都不太会困扰你。"},"EN":{"name":"热情","high":"和人很快熟起来，开心时毫不掩饰。","mid":"待人友好，但不会一下子对所有人敞开心扉。","low":"比较内敛，慢慢才会向少数人敞开心扉。"},"AS":{"name":"果断","high":"会主动担起领导责任，能带动别人。","mid":"需要时，能站出来发言并带头。","low":"更愿意让别人带头，自己的看法常常不说出来。"},"CO":{"name":"同情心","high":"能细腻地体会别人的感受，乐于帮忙。","mid":"会同情别人，但不会陷在别人的烦恼里。","low":"比起别人的感受，你更关注事情本身。"},"PO":{"name":"礼貌","high":"避免施压和冲突，尊重规则，也尊重别人。","mid":"通常很得体，但必要时也会施加压力。","low":"不怕冲突，会直截了当地争取自己想要的。"},"VO":{"name":"情绪易变","high":"容易烦躁，心情变化快。","mid":"偶尔会发火，但很快就能平复。","low":"很少烦躁，能控制住自己的情绪。"},"WI":{"name":"退缩","high":"常常担心、怀疑，容易灰心。","mid":"有事时会担心，但不会一直焦虑。","low":"很少焦虑，能平静地面对挫折。"}},"paper":{"eyebrow":"大五人格 (PDF)","title":"输入问卷上的结果","lead":"带星号的题目用6减去原来的回答分数。将每行十个分数相加，再将每项特质下两个方面的总分相加。","colAspect":"十个方面","colSum":"十个方面 (10–50)","traitSum":"合计","note":"数字表示 100 个人中有多少人得分比你低。","errEmpty":"十个方面 (10–50)","button":"显示结果","alt":"手边没有问卷？","altButton":"开始测试","introLink":"输入问卷上的结果"}}, loc: "zh-CN", home: '../', more: {"O":"openness/","C":"conscientiousness/","E":"extraversion/","A":"agreeableness/","N":"neuroticism/"}, moreText: "进一步了解：{name}", buy: {"T":{"checkout":"完成付款","noteHtml":"点击“购买”，即表示你接受《\u003ca href=\"../../zh/offer/\">付费服务协议\u003c/a>》。银行卡信息在安全的支付页面上填写。","errorHtml":"暂时无法跳转到付款页面。请过一分钟再试，或写信至 \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>。","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">我们接受：\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","more":"详细版报告包含哪些内容","offer":{"price":2.99,"regular":4.99,"ms":86400000,"priceText":"⁢2.99⁢ 美元","regularText":"⁣4.99⁣ 美元","regularLabel":"原价","cta":"报告优惠价 ⁢2.99⁢ 美元","note":"完成测试后⁡24小时⁡内可享优惠。只需支付一次，无需订阅。","left":"剩余时间","expired":"特价时间已过，报告现价 ⁣4.99⁣ 美元。请再点一次“购买”。","button":"购买你的专属详细版报告，⁢2.99⁢ 美元"},"sale":{"cta":"{occasion}：报告只需 {salePrice} 美元","note":"优惠截至{day}当天结束。","expired":"特惠已结束，报告现价 ⁣4.99⁣ 美元。请再点一次“购买”。","regularLabel":"原价","regularTpl":"\u0001 美元","occasions":{"bf":"黑色星期五","sale":"特惠"},"plain":false},"code":null,"text":"付款后，报告会立即以 PDF 附件的形式发送到你的邮箱，付款收据也发到同一个邮箱。","emailLabel":"接收报告（PDF）的邮箱","emailPlaceholder":"请输入你的邮箱","button":"购买","badEmail":"请检查邮箱地址：报告和收据都会发到这个地址。","wait":"正在跳转到付款页面……","guarantee":"","payPage":"","nameLabel":"报告上的姓名","nameHint":"你填写的姓名会印在封面和各页上。","nameRequired":"请填写姓名：它会显示在报告中。"},"choice":{"buy":"购买完整报告 · {amount}","close":"收起表单","payment":"一次性付款，无需订阅","delivery":"PDF 报告将发送到你的邮箱","priceNote":"完成测试后{period}内购买，可省 {saving} 美元","captions":["林晓宁","你的人格画像","开放性","30 天行动计划"],"editions":{"choose":"选择报告","compare":"对比章节","recommended":"划算","standard":"详细版","premium":"高级版","premiumName":"大五人格高级版报告","small":"共 8 章","large":"共 13 章","includes":"包含详细版的全部内容","standardName":"大五人格扩展报告","items":["5 种特质和 10 个方面","工作和人际关系中的优势与盲点","特质组合与 5 个练习","适合你的任务和工作环境","沟通技巧与压力管理","15 个练习、30 天行动计划和一页总结"],"currency":"USD","price":9.49,"sampleLength":["17 页","27 页"],"sections":["如何阅读报告","你的人格画像","开放性","尽责性","外向性","宜人性","神经质","特质的组合","工作与职业","别人怎么看你，怎样和你沟通","压力与恢复","30 天行动计划","一页要点"],"priceText":"9.49 美元","path":"../../bigfive/zh-v2-","sampleCaption":"虚拟测试者的报告样页","sample":"报告样页","close":"关闭","prev":"上一组","next":"下一组","compact":["5 种特质和 10 个方面","工作和人际关系中的优势与盲点","特质组合与 5 个练习","适合你的任务和工作环境","沟通技巧与压力管理","15 个练习、30 天行动计划和一页总结"],"sampleName":"林晓宁","num":["5 个练习","15 个练习"]},"display":{"preview":"“{name}”样本","visible":"共{total}页，展示其中{shown}页","zoom":"放大","fit":"显示整页","excerpt":"查看报告节选","excerptShort":"查看报告节选","includes":"包含详细版的全部内容","delivery":"PDF 发送至邮箱","compact":["5 种特质和 10 个方面","工作和人际关系中的优势与盲点","特质组合与 5 个练习","适合你的任务和工作环境","沟通技巧与压力管理","15 个练习、30 天行动计划和一页总结"],"overview":"个人画像详解"}},"thanks":{"title":"已收到你的订单","text":"确认付款后，我们会制作报告并发送至 {email}。几分钟后还没看到，可以查看垃圾邮件文件夹。","textNoEmail":"确认付款后，我们会将报告发到下单时填写的邮箱。几分钟后还没看到，可以查看垃圾邮件文件夹。","order":"订单号：{order}","statusWait":"正在等待 Prodamus 确认付款。","statusPaid":"付款已确认，正在制作报告。","statusSent":"报告已发送，请查看收件箱。"},"fail":{"title":"付款未完成","text":"可以回到测试结果，在下方的表单里再试一次。如果账户已扣款，请写信告诉我们订单号。","button":"返回测试结果","order":"订单号：{order}"},"endpoint":"https://api.disc-test.org/pay","L":{"lang":"zh","dateLocale":"zh-CN"},"price":"⁣4.99⁣ 美元","currency":"USD"}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

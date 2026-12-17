@@ -73,6 +73,41 @@ async function check(browser,lang){
   const online=await read();
   assert.equal(online.a,'3'.repeat(100));
   assert.match(online.code,/^BF1\.(30){10}\.\d{12}$/);
+  // График, шкалы и заметки используют тот же результат, что и отчёт.
+  const R=L.content.bigfive.result;
+  assert.equal(await el('h1:visible').count(),1);
+  assert.equal(await el('.sitenav').isVisible(),false);
+  assert.equal(await el('.crumbs').isVisible(),false);
+  assert.equal(await el('.foot .privacy').isVisible(),false);
+  assert.equal(await el('.footshort').isVisible(),true);
+  assert.equal(await el('.series').count(),3);
+  assert.equal(await el('#bfRelated .rec').count(),3);
+  assert.equal(await el('.bf-highlights li').count(),10);
+  assert.deepEqual(await el('.bf-srow strong').allTextContents(),[...'OCEAN'].map(k=>String(online.tr[k])));
+  await el('#bfGraph').click();
+  assert.equal(await el('#bfGraphHelp .bf-graph-key strong').count(),15);
+  await page.keyboard.press('Escape');
+  await el('.switch.l2').click();
+  await el('.switch.l1').click();
+  await el('.switch.l0').click();
+  assert(await el('.series.l0').isVisible());
+  assert.equal(await el('.series.l1').isVisible(),false);
+  // При сохранении в сводке только пять оценок. Системные диалоги заменены заглушками.
+  await page.evaluate(()=>{
+    Object.defineProperty(navigator,'share',{configurable:true,value:async({text})=>{window.shared=text}});
+    window.print=()=>{window.printed=true};
+  });
+  await el('#bfShare').click();
+  const summary=await page.evaluate(()=>window.shared);
+  assert(summary.includes(R.eyebrow) && !summary.includes('BF1.') && !summary.includes(online.a));
+  for(const k of 'OCEAN')assert(summary.includes(L.content.bigfive.traits[k].name+' — '+online.tr[k]));
+  await el('#bfPrint').click();
+  assert(await page.evaluate(()=>window.printed));
+  await el('#bfAgain').click();
+  assert(await el('.sitenav').isVisible());
+  assert(await el('#bfNext').isVisible());
+  assert.equal(await el('.bf-step').isVisible(),false);
+  await page.evaluate(()=>localStorage.removeItem('disc.bf'));
   const old=Date.UTC(2026,10,19,10,20);
   const setLast=r=>page.evaluate(r=>localStorage.setItem('disc.bfLast',JSON.stringify(r)),r);
   await setLast({a:online.a,d:old});
@@ -90,6 +125,9 @@ async function check(browser,lang){
   await page.emulateMedia({media:'print'});
   assert.equal(await el('.bf-trait:visible').count(),5);
   assert.equal(await el('.bf-choices').isVisible(),false);
+  assert.equal(await el('#bfBuy').isVisible(),false);
+  assert.equal(await el('#bfSave').isVisible(),false);
+  assert.equal(await el('.bf-asp:visible').count(),10);
   await page.emulateMedia({media:'screen'});
   const paper=(scores,d)=>({s:Object.fromEntries(keys.map((k,i)=>[k,scores[i]])),d});
   for(const [idx,[scores,...answers]] of fixtures.entries()){
@@ -110,16 +148,18 @@ async function check(browser,lang){
       await shot('phone');
     }
     if(idx===4)assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.balanced);
+    if(idx===0 || idx===4)assert.equal(await el('#bfTitle').textContent(),R.view.headlines[idx===0?'explore':'balanced']);
     assert.equal(await el('.bf-topic').count(),3);
+    assert(await el('#bfBuy').evaluate(b=>b.getBoundingClientRect().bottom<=document.querySelector('.bf-choices').getBoundingClientRect().top));
     assert.equal(await el('.bf-srow').count(),5);
     assert.equal(await el('#duoNext a').getAttribute('href'),'duo/');
     assert.equal(await el('.report-discount').isVisible(),idx===0);
     const amount=clean(await el('#bfCheckout .xbig .xnew').textContent());
     assert(clean(await el('#bfPurchase').textContent()).includes(amount));
     const checkWidth=async()=>{
-      const overflow=await el('.bf-res').evaluate(res=>[res,...res.querySelectorAll('.bf-profile *, .bf-choices *, #duoNext, #bfExpand')].filter(n=>
+      const overflow=await el('.bf-res').evaluate(res=>[res,...res.querySelectorAll('.bf-profile *, .bf-choices *, #resultProfile *, #bfBuy *, #bfRelated *, #bfExpand, #bfSave *')].filter(n=>
         !n.closest('details:not([open]) .xgrid') && n.clientWidth>0 && n.scrollWidth>n.clientWidth+2 &&
-        !n.matches('.sr,.vh,.bf-bar,.bf-bar *')).map(n=>n.id||n.className||n.tagName));
+        !n.matches('.sr,.vh,.bf-bar,.bf-bar *') && !n.closest('svg,.series,.vh')).map(n=>n.id||n.className||n.tagName));
       if(overflow.length) errors.push({lang,idx,width,overflow});
     };
     await checkWidth();
