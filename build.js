@@ -62,7 +62,7 @@ const typo = require('./src/typo.js');
 // analyticsAlwaysLangs — языки, где счётчик загружается сразу, даже когда analyticsMode — "optin" (решение заказчика от 2026-10-10:
 // в русской версии сразу, в остальных — после согласия). Текст уведомления в режиме optin — ui["pd.cookieAsk"], в режиме always — ui["consent.text"].
 const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlwaysLangs || []).includes(L.lang) ? "always" : "optin";
-const deliveryUI = fs.readFileSync(path.join(SRC,'delivery-ui.js'),'utf8');
+const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
   .concat(cfg.yandexMetrikaId ? [`<script>window.DISC_ANALYTICS=${JSON.stringify({ ym: String(cfg.yandexMetrikaId).replace(/\D/g, ""), mode: analyticsMode(L) })};</script>`] : [])
