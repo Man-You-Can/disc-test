@@ -5,9 +5,20 @@ function editionVolume(e,key){
     '<span class="page-estimate">≈&nbsp;'+esc(e.sampleLength[basic?0:1]).replace(/ /g,'&nbsp;')+'</span>';
 }
 
-function editionOffer(T,PB){
+// The same two editions and checkout serve the saved result and the result screen.
+function homeEditionHTML(card,cls,T,PB){
+  return '<section id="lastOffer" class="home-offer" aria-labelledby="lastProfile">'+
+    '<div class="home-profile">'+badgeHTML(cls)+
+    '<div class="home-identity"><div class="home-date">'+esc(card.label)+'</div><h2 id="lastProfile">'+esc(card.name)+'</h2></div>'+
+    '<button id="showLast" type="button" class="link">'+esc(card.open)+situationIcon('upRight')+'</button></div>'+
+    '<p class="home-pitch">'+esc(T.homePitch[cls.flat?'flat':cls.p])+'</p>'+
+    editionOffer(T,PB,true)+'</section>';
+}
+
+function editionOffer(T,PB,home){
   var e=T.editions, D=T.display;
   function text(long,short){
+    if(long===short) return esc(long);
     return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
   }
   function card(key){
@@ -26,11 +37,11 @@ function editionOffer(T,PB){
         return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
       }).join('')+'</span></label>'+
       '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
-      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+text(D.excerpt,D.excerptShort)+'</span></span></button></article>';
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
   }
   return '<div class="sit-offer dr" id="choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
     '<div class="sit-buy"><button type="button" class="primary get" aria-controls="sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
-    '<div class="footnote"><span>'+text(T.delivery,D.delivery)+'</span><i>·</i><span>'+esc(T.payment)+'</span></div>'+
+    '<div class="footnote"><span>'+(home?esc(D.delivery):text(T.delivery,D.delivery))+'</span><i>·</i><span>'+esc(T.payment)+'</span></div>'+
     '<div class="under"><button type="button" class="compare seeAll" aria-haspopup="dialog">'+esc(e.compare)+'</button>'+
     (PB.pay.code?'<button type="button" class="compare sit-code">'+esc(PB.pay.code.link)+'</button>':'')+'</div></div>';
 }
@@ -104,7 +115,7 @@ function viewFragments(offer,T,key){
 }
 
 
-function bindEditions(offer,T,group){
+function bindEditions(offer,T,group,onPrice){
   var e=T.editions, f=group.forms[0], price=offer.querySelector('.basic bdi'), old=offer.querySelector('.report-regular');
   var note=offer.querySelector('.report-discount'), action=offer.querySelector('.get span');
   var name=document.createElement('h3');
@@ -128,6 +139,7 @@ function bindEditions(offer,T,group){
     var premium=f.edition==='premium';
     if(premium){ amount=e.priceText; f.price=e.price; f.until=0; }
     write(action,T.buy.replace('{amount}',function(){return amount.replace(/ /g,'\u00a0');}));
+    if(onPrice && offer.isConnected) onPrice(e[f.edition+'Name']+' · '+amount);
     return premium?'<span class="xnew">'+esc(amount)+'</span>':html;
   };
   function select(){
@@ -157,4 +169,68 @@ function bindEditions(offer,T,group){
       };
     });
   };
+}
+
+function bindHomeEditions(box,T,pf,form){
+  var buy=box.querySelector('.get'), barText='';
+  if(new URLSearchParams(location.search).get('edition')==='premium'){
+    box.querySelector('input[value=premium]').checked=true;
+  }
+  bindEditionCheckout(box,T,pf,form,null,function(text){
+    barText=text;
+    if(window.discXbar) window.discXbar.text(text);
+  });
+  // Не перекрываем карточки и форму второй кнопкой. Напоминание появляется после прокрутки блока.
+  if(window.IntersectionObserver && window.discXbar){
+    var observer=new IntersectionObserver(function(entries){
+      if(!box.isConnected){ observer.disconnect(); return; }
+      var entry=entries[entries.length-1];
+      xbar({show:!entry.isIntersecting && entry.boundingClientRect.bottom<=0,go:function(){
+        if(form.hidden) buy.click();
+        else form.scrollIntoView({block:'center'});
+        var email=form.querySelector('input[type=email]');
+        if(email) email.focus({preventScroll:true});
+      }});
+      window.discXbar.text(barText);
+    });
+    observer.observe(box);
+  }
+}
+
+function bindEditionCheckout(box,T,pf,form,onBuy,onPrice){
+  var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), code=offer.querySelector('.sit-code');
+  bindEditions(offer,T,pf,onPrice);
+  form.id = 'sitCheckout';
+  form.hidden = true;
+  var close = document.createElement('button');
+  close.className = 'link sit-close';
+  close.type = 'button';
+  close.textContent = T.close;
+  form.insertBefore(close, form.firstChild);
+  var opener = buy;
+  function openForm(button){
+    opener = button;
+    offer.hidden = true;
+    form.hidden = false;
+    if(code) code.hidden = true;
+    buy.setAttribute('aria-expanded','true');
+    var toggle = form.querySelector('.xcodelink');
+    if(toggle && !toggle.hidden && (toggle.getAttribute('aria-expanded') === 'true') !== (button === code)) toggle.click();
+    if(button === buy){
+      if(onBuy) onBuy();
+      close.focus({preventScroll:true});
+    }
+    form.scrollIntoView({block:'start'});
+  }
+  buy.addEventListener('click', function(){ openForm(buy); });
+  if(code) code.addEventListener('click', function(){ openForm(code); });
+  close.addEventListener('click', function(){
+    var codeLink = form.querySelector('.xcodelink');
+    if(pf.busy || (codeLink && codeLink.hidden)) return;
+    if(code) code.hidden = false;
+    offer.hidden = false;
+    form.hidden = true;
+    buy.setAttribute('aria-expanded','false');
+    opener.focus();
+  });
 }

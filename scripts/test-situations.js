@@ -45,8 +45,10 @@ async function check(browser,lang) {
       const file=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
       if(file.startsWith(root+path.sep) && fs.existsSync(file)) return route.fulfill({path:file});
     }
-    if(req.url()===cfg.payEndpoint+'/offer') return route.fulfill({json:offer});
-    if(req.url()===cfg.payEndpoint+'/order') {
+    // delivery-*.js также направляет заказ на резервные хосты.
+    const api=req.url().replace(/^https:\/\/api[12]\./,'https://api.');
+    if(api===cfg.payEndpoint+'/offer') return route.fulfill({json:offer});
+    if(api===cfg.payEndpoint+'/order') {
       orders.push(req.postDataJSON());
       if(orders.at(-1).edition==='premium') return route.fulfill({json:{ok:false,error:'bank'}});
       if(rejectOffer) return route.fulfill({json:{ok:false,error:'offer expired'}});
@@ -58,7 +60,29 @@ async function check(browser,lang) {
     return route.fulfill({json:{ok:true}});
   });
   const now=new Date().toISOString();
+  async function checkPremium(){
+    if(lang!=='ru') return;
+    const benefits=(await page.locator('#choice .premium .features').innerText()).replace(/\s+/g,' ');
+    assert(benefits.includes('Как справляться со стрессом и разрешать конфликты'),benefits);
+    assert(benefits.includes('Методика эффективной постановки задач и защиты позиции перед руководством'),benefits);
+  }
+  async function checkHome(key){
+    const box=page.locator('#lastOffer');
+    assert(await box.isVisible());
+    assert.equal(await box.locator('.report-excerpt,.edition-form,.xhook').count(),0);
+    assert.equal(await box.locator('.plan').count(),2);
+    assert.equal(await box.locator('.home-pitch').textContent(),T.homePitch[key==='flat'?'flat':key[0]]);
+    assert.equal(await box.locator('#lastProfile').textContent(),L.profiles[key==='flat'?'D':key].name);
+    assert.equal(await box.locator('#sitCheckout').isVisible(),false);
+    assert(await box.locator('.standard input').isChecked());
+    await checkPremium();
+    const overflow=await box.evaluate(el=>[el,...el.querySelectorAll('*')].filter(n=>
+      n.clientWidth && n.scrollWidth>n.clientWidth+2 && !n.closest('.vh')
+    ).map(n=>n.tagName+'.'+n.className+' '+n.scrollWidth+'/'+n.clientWidth));
+    if(overflow.length){ console.error(lang,key,page.viewportSize().width,overflow); process.exitCode=1; }
+  }
   async function checkResult(){
+    await checkPremium();
     assert.equal(await page.locator('.report-excerpt,.sit-topic,#pairInviteCard').count(),0);
     assert(await page.locator('#resultProfile .plot').isVisible());
     assert(await page.locator('.qualities').isVisible());
@@ -82,6 +106,7 @@ async function check(browser,lang) {
   assert.equal(await page.locator('.report-excerpt').count(),0);
   await page.goto(url);
   assert.equal(await page.locator('.report-excerpt').count(),0);
+  assert.equal(await page.locator('#lastOffer').count(),0);
   const fresh = result('S',now);
   await page.locator('#start').click();
   await page.evaluate(r=>{
@@ -99,10 +124,39 @@ async function check(browser,lang) {
   await page.locator('#sitGraph').waitFor();
   await checkResult();
   await page.locator('#brand').click();
-  await checkExcerpt('S','#lastOffer');
-  await page.locator('#lastOffer .edition-form input[value=premium]').check();
-  assert.equal(await page.locator('#lastOffer .xdeal').isVisible(),false);
-  assert.equal(await page.locator('#lastOffer .xbig').innerText(),await page.locator('#lastOffer .edition-form bdi').last().innerText());
+  await checkHome('S');
+  const home=page.locator('#lastOffer');
+  await home.locator('.report-discount').waitFor();
+  await home.locator('.sit-code').click();
+  assert(await home.locator('.xcodebox').isVisible());
+  await home.locator('.sit-close').click();
+  await home.locator('.seeAll').click();
+  assert.equal(await page.locator('dialog[open] li').count(),13);
+  await page.locator('[data-pick=premium]').click();
+  await home.locator('.standard .samples').click();
+  assert.equal(await page.locator('dialog[open] .thumbnails button').count(),3);
+  await page.keyboard.press('Escape');
+  assert(await home.locator('.premium input').isChecked());
+  const amountText=s=>s.replace(/[\s\u2061-\u2063]/g,'');
+  assert(amountText(await home.locator('.get').innerText()).includes(amountText(await home.locator('.premium bdi').innerText())));
+  await home.locator('.get').click();
+  assert.equal(await home.locator('.xdeal').isVisible(),false);
+  assert.equal(await home.locator('.xcodebox').isVisible(),false);
+  assert.equal(amountText(await home.locator('.xbig').innerText()),amountText(await home.locator('.premium bdi').textContent()));
+  await home.locator('.xpay input[type=text]').first().fill('Test Example');
+  await home.locator('input[type=email]').fill('preview@example.com');
+  await home.locator('button[type=submit]').click();
+  await home.locator('.sendstatus.err').first().waitFor();
+  assert.equal(orders[0].edition,'premium');
+  assert.equal(orders[0].source,'home');
+  assert.equal(orders[0].price,editions[lang].price);
+  orders.length=0;
+  await home.locator('.sit-close').click();
+  await home.locator('.basic').click();
+  await home.locator('.get').click();
+  assert(await home.locator('.xdeal').isVisible());
+  assert.equal(amountText(await home.locator('.xbig .xnew').innerText()),amountText(await home.locator('.basic bdi').textContent()));
+  await home.locator('.sit-close').click();
   await page.locator('#showLast').click();
   await page.locator('#sitGraph').waitFor();
   await checkResult();
@@ -208,7 +262,7 @@ async function check(browser,lang) {
     }
     assert.equal(values.risk,T.display.risk[key==='flat'?'flat':key[0]]);
     await page.locator('#brand').click();
-    await checkExcerpt(key==='flat'?'D':key,'#lastOffer');
+    await checkHome(key);
     await page.goto(reportUrl);
     await checkExcerpt(key==='flat'?'D':key,'body');
     if(key==='DI') await shot('report');

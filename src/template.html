@@ -1011,24 +1011,30 @@ function openTest(){
 __INTRO_JS__
 function renderIntro(){
   setStep(''); hideProgress();
-  // закреплённая кнопка — как на любой странице (видна, если результат сохранён); нажатие прокручивает к форме покупки в карточке прошлого результата
-  xbar({show: !!lsGet('disc.last'), go: function(){ var f = $('#lastOffer input[type=email]'); if(!f){ location.href = ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/'; return; }
-    f.scrollIntoView({behavior:'smooth', block:'center'}); try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } }});
+  xbar({show:false});
   var last = lsGet('disc.last'), prog = lsGet('disc.progress');
   var progDone = prog && prog.m && prog.m.filter(function(x){return x>=0;}).length;
-  // вернувшемуся посетителю — карточка с прошлым результатом, личными зацепками (те же, что в верхнем призыве экрана результата)
-  // и крупной кнопкой расширенного отчёта (только там, где отчёт продаётся: content.product.promo;
-  // купившему отчёт в этом браузере — прежняя строка-ссылка)
-  // С 2026-10-22 (по просьбе заказчика) карточка устроена как блок «Расширенный отчёт» экрана результата: те же заголовок, строка о самой низкой
-  // шкале и тезисы (content.product.block), листы образца и сразу форма с e-mail, крупной ценой и «Купить» (источник заказа home).
-  // Личные зацепки (extHooks, promo.hooks) на стартовом экране больше не показываются. С 2026-10-26 — те же тексты, что в блоке экрана результата
-  // (extTexts: product.block.screen, «Чего нет в бесплатном отчёте, но есть в расширенном»)
+  // После покупки остаётся ссылка на результат. Для первого визита разметка главной не меняется.
   var PB = L.content && L.content.product, PM = PB && PB.promo, lastCard = null;
-  if(last && PM && !extBought()){ try{ var la = analyze(last), lowK = KEYS.slice().sort(function(x,y){ return la.sc.net[y]-la.sc.net[x]; })[3];
-    lastCard = {k:la.cls.p, badge:badgeHTML(la.cls, 'pill'), name:la.profile.name, label:PM.homeLabel.replace('{date}', fmtDate(last.t)), open:PM.homeOpen, button:PM.button, href:ROOT_REL+LANG_PATH[L.lang]+'extended-report/',
-      x:extTexts(PB, lowK, pct(la.sc.net[lowK])), excerpt:reportExcerptHTML(la.cls.key),
-      thumbs: PB.sample ? [1,2,4].map(function(n){ return ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp'; }) : null, sample:PB.sample, soon:PB.soon,
-      pay: !!(PB.pay && PAY_ENDPOINT && typeof payForms === 'function'), retake:PM.homeRetake}; }catch(e){ lastCard = null; } }
+  if(last && PM && !extBought()){
+    var la;
+    try{ la = analyze(last); }catch(e){ la = null; }
+    if(la){
+      lastCard = {k:la.cls.p, name:la.profile.name, label:PM.homeLabel.replace('{date}', fmtDate(last.t)),
+        open:PM.homeOpen, retake:PM.homeRetake, href:ROOT_REL+LANG_PATH[L.lang]+'extended-report/'};
+      if(PB.pay && PAY_ENDPOINT && L.content.situations && typeof payForms === 'function'){
+        lastCard.offer = homeEditionHTML(lastCard, la.cls, L.content.situations, PB);
+      }else{
+        var lowK = KEYS.slice().sort(function(x,y){ return la.sc.net[y]-la.sc.net[x]; })[3];
+        lastCard.badge = badgeHTML(la.cls,'pill');
+        lastCard.x = extTexts(PB, lowK, pct(la.sc.net[lowK]));
+        lastCard.thumbs = PB.sample ? [1,2,4].map(function(n){ return ROOT_REL+'extended/'+L.lang+'-i-'+n+'-s.webp'; }) : null;
+        lastCard.sample = PB.sample;
+        lastCard.soon = PB.soon;
+        lastCard.button = PM.button;
+      }
+    }
+  }
   var nlOn = HOME_SUB && NEWSLETTER && !!SEND_ENDPOINT;
   // пришёл по QR-коду с бумажного бланка (метка ?ref=pdf): подсказка, как перенести отметки; помнится до конца сеанса — экран перерисовывается
   var PF = L.content && L.content.paper && L.content.paper.fromPdf, fromPdf = null;
@@ -1041,10 +1047,8 @@ function renderIntro(){
   $('#start2').addEventListener('click', start);
   if($('#resume')) $('#resume').addEventListener('click', function(){ S = prog; var first = S.m.findIndex(function(x,i){ return x<0 || S.l[i]<0; }); S.i = first<0 ? 23 : first; renderTest(); window.scrollTo(0,0); });
   if($('#showLast')) $('#showLast').addEventListener('click', function(){ renderReport(last, {own:true}); window.scrollTo(0,0); });
-  // источник покупки home и цель ext-home: кнопка отчёта в карточке прошлого результата
-  // ссылка на образец в той же карточке — тот же источник покупки, без цели
-  // форма покупки в карточке — та же, что на экране результата (payForms, src/pay.js): поле e-mail, крупная цена, «Купить»; цель ext-home — отправка формы
-  if(lastCard && lastCard.pay){
+  // Источник заказа и цель отправки формы на главной остаются прежними.
+  if(lastCard && lastCard.offer){
     var PP = PB.pay, base = ROOT_REL+LANG_PATH[L.lang], who = lsGet('disc.who')||{};
     var pf = payForms({T: Object.assign({}, PP, {guarantee: '', noteHtml: PP.noteHtml.replace(/\{base\}/g, base)}), endpoint: PAY_ENDPOINT, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});
     var hf = pf.add({id: 'xpayHome', code: encodeResult(last), t: last.t, source: 'home', price: String(PB.price).split(' · ')[0], email: last.email || who.email || '',
@@ -1052,8 +1056,11 @@ function renderIntro(){
     hf.form.addEventListener('submit', function(){ try{ sessionStorage.setItem('disc.src', 'home'); }catch(e){} if(window.discTrack) window.discTrack('ext-home'); });
     var hw = document.createElement('div'); hw.className = 'xinline'; hw.appendChild(hf.form);
     var hm = document.createElement('p'); hm.className = 'xmore'; hm.innerHTML = '<a href="'+lastCard.href+'" id="lastMore">'+esc(PP.more)+' '+arrowR()+'</a>'; hw.appendChild(hm);
-    $('#lastOffer').appendChild(hw);
-    editionForms(pf,L.content.situations.editions,esc);
+    var box = $('#lastOffer');
+    box.appendChild(hw);
+    bindHomeEditions(box,L.content.situations,pf,hw);
+  }else if(lastCard){
+    xbar({show:true});
   }
   bfHomeCard();
   if(nlOn) initHomeSub();

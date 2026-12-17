@@ -5,21 +5,19 @@
 function introHTML(c){
   var L=c.L, t=c.t, esc=c.esc, KEYS=c.KEYS, colorVar=c.colorVar, progDone=c.progDone||0, lastDate=c.lastDate||'';
   var links=c.links||{}, arr=L.dir==='rtl'?'←':'→';
-  // lc — карточка вернувшегося посетителя (её собирает сама страница, в сборке её нет): прошлый результат и под ним блок расширенного отчёта,
-  // как на экране результата (заголовок, строка о самой низкой шкале, тезисы, листы образца; форму покупки страница добавляет сама, где lc.pay;
-  // без неё — крупная кнопка отчёта) — сразу под заголовком; «Начать тест» становится неброской ссылкой «Пройти тест заново» под вводным абзацем
+  // Карточку с выбором отчёта формируем только в браузере для сохранённого результата.
+  // Без встроенной оплаты оставляем переход на страницу отчёта.
   var lc=c.lastCard||null;
   return '<div class="eyebrow">'+t('intro.eyebrow')+'</div>'+
     '<h1>'+t('intro.h1')+'</h1>'+
-    (lc ? '<section class="share xoffer lastcard" id="lastOffer" style="--k:'+colorVar(lc.k)+'"><div class="lchead">'+esc(lc.label)+
+    (lc ? lc.offer || '<section class="share xoffer lastcard" id="lastOffer" style="--k:'+colorVar(lc.k)+'"><div class="lchead">'+esc(lc.label)+
         '<span class="lastname"><b>'+lc.badge+' '+esc(lc.name)+'</b><button class="link" type="button" id="showLast">'+esc(lc.open)+'</button></span></div>'+
       '<h2>'+esc(lc.x.title)+'</h2><p class="xhook">'+esc(lc.x.hook)+'</p>'+
-      (lc.pay ? '' : '<div class="xgrid">'+c.extListHTML(lc.x)+
+      '<div class="xgrid">'+c.extListHTML(lc.x)+
         (lc.thumbs ? '<div class="xside"><a class="xthumbs" id="lastSample" href="'+esc(lc.href)+'#sample" aria-label="'+esc(lc.sample)+'">'+lc.thumbs.map(function(u){ return '<img src="'+esc(u)+'" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
-          '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>')+
-      lc.excerpt+
+          '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>'+
       (lc.soon ? '<p class="xsoon">'+esc(lc.soon)+'</p>' : '')+
-      (lc.pay ? '' : '<a class="btn big" id="lastExt" href="'+esc(lc.href)+'">'+esc(lc.button)+'</a>')+'</section>' : '')+
+      '<a class="btn big" id="lastExt" href="'+esc(lc.href)+'">'+esc(lc.button)+'</a></section>' : '')+
     '<p class="lead">'+t('intro.lead')+'</p>'+
     // пришёл по QR-коду с бумажного бланка (?ref=pdf, с 2026-10-25; тексты content.paper.fromPdf): как перенести отметки
     (c.fromPdf ? '<div class="frompdf"><b>'+esc(c.fromPdf.title)+'</b><p>'+esc(c.fromPdf.text)+'</p>'+(c.fromPdf.scoreLink ? '<a href="#paper">'+esc(c.fromPdf.scoreLink)+' '+arr+'</a>' : '')+'</div>' : '')+

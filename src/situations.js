@@ -3,7 +3,7 @@ function situationIcon(key){
   var paths={
     share:'m8 10.5 7.6-4.1M8 13.5l7.6 4.1M8.45 12a2.85 2.85 0 1 1-5.7 0 2.85 2.85 0 1 1 5.7 0M20.85 5a2.85 2.85 0 1 1-5.7 0 2.85 2.85 0 1 1 5.7 0M20.85 19a2.85 2.85 0 1 1-5.7 0 2.85 2.85 0 1 1 5.7 0',
     mail:'M5 5h14q2.5 0 2.5 2.5v9Q21.5 19 19 19H5q-2.5 0-2.5-2.5v-9Q2.5 5 5 5Zm-2 2 9 6.5L21 7',
-    right:'M5 12h14M13 6l6 6-6 6',chev:'m9 6 6 6-6 6',check:'m4 12 5 5L20 6',
+    upRight:'M5 19 19 5M6 5h13v13',right:'M5 12h14M13 6l6 6-6 6',chev:'m9 6 6 6-6 6',check:'m4 12 5 5L20 6',
     info:'M12 16v-5M12 7.5h.02M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
     close:'m6 6 12 12M6 18 18 6',open:'M3 3h7M3 3v7M14 3h7v7M21 14v7h-7M3 14v7h7',
     eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
@@ -98,8 +98,11 @@ function bindSituations(box,T,pf,form){
     resultDialog(profile,T,'graphHelp',T.display.how,profile.querySelector('.scales').outerHTML+'<p>'+t('report.howto')+'</p>');
   };
 
-  var offer = box.querySelector('.sit-offer'), buy = offer.querySelector('.get'), code = box.querySelector('.sit-code');
-  bindEditions(offer,T,pf);
+  var buy = box.querySelector('.get');
+  bindEditionCheckout(box,T,pf,form,function(){
+    payTrack('ext-click');
+    payTrack('situation-buy', {topic:'direct', edition:pf.forms[0].edition});
+  });
   if(window.IntersectionObserver){
     var visibility = new IntersectionObserver(function(entries){
       if(!entries[0].isIntersecting || entries[0].intersectionRatio < .9) return;
@@ -108,38 +111,4 @@ function bindSituations(box,T,pf,form){
     }, {threshold:.9});
     visibility.observe(buy);
   }
-  form.id = 'sitCheckout';
-  form.hidden = true;
-  var close = document.createElement('button');
-  close.className = 'link sit-close';
-  close.type = 'button';
-  close.textContent = T.close;
-  form.insertBefore(close, form.firstChild);
-  var opener = buy;
-  function openForm(button){
-    opener = button;
-    offer.hidden = true;
-    form.hidden = false;
-    if(code) code.hidden = true;
-    buy.setAttribute('aria-expanded','true');
-    var toggle = form.querySelector('.xcodelink');
-    if(toggle && !toggle.hidden && (toggle.getAttribute('aria-expanded') === 'true') !== (button === code)) toggle.click();
-    if(button === buy){
-      payTrack('ext-click');
-      payTrack('situation-buy', {topic:'direct', edition:pf.forms[0].edition});
-      close.focus({preventScroll:true});
-    }
-    form.scrollIntoView({block:'start'});
-  }
-  buy.addEventListener('click', function(){ openForm(buy); });
-  if(code) code.addEventListener('click', function(){ openForm(code); });
-  close.addEventListener('click', function(){
-    var codeLink = form.querySelector('.xcodelink');
-    if(pf.busy || (codeLink && codeLink.hidden)) return;
-    if(code) code.hidden = false;
-    offer.hidden = false;
-    form.hidden = true;
-    buy.setAttribute('aria-expanded','false');
-    opener.focus();
-  });
 }

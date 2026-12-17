@@ -295,3 +295,99 @@
 @media(max-width:700px){
   .dr:lang(ar) .rates b{font-size:clamp(15px,4.35vw,19px)}
 }
+
+
+/* Сохранённый результат на главной. Карточки занимают прежнюю ширину страницы. */
+.home-offer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:21px 22px 10px;margin:4px 0 22px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.home-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px}
+.home-profile .badge{justify-content:center;min-width:45px;padding:9px 10px;font-size:34px;background:var(--paper);border-radius:11px}
+.home-profile .badge .s{font-size:21px}
+.home-date{font-size:13px;color:var(--muted);line-height:1.35}
+.home-profile h2{margin:3px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.036em}
+.home-profile #showLast{display:flex;align-items:center;gap:7px;min-height:42px;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid var(--line-strong);padding:9px 13px;border-radius:9px;text-decoration:none}
+.home-profile #showLast:hover{background:var(--soft)}
+.home-profile .icon{width:17px;height:17px;flex:none}
+[dir=rtl] .home-profile .icon{transform:scaleX(-1)}
+.home-offer .home-pitch{font-size:15px;line-height:1.48;margin:15px 0 25px;color:color-mix(in srgb,var(--ink) 75%,var(--muted));text-wrap:pretty}
+.home-offer .plan{background:color-mix(in srgb,var(--surface) 44%,var(--paper))}
+.home-offer .under{margin-top:4px}
+.home-offer #sitCheckout{padding-inline:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.home-offer #sitCheckout .xmore{margin-bottom:0}
+@media(min-width:701px){
+  .home-offer .offers{column-gap:14px}
+  .home-offer .select{padding-inline:16px}
+  .home-offer .heading{font-size:18px;gap:7px}
+  .home-offer .count{margin-inline-start:27px}
+  .home-offer .rates b{font-size:24px}
+  .home-offer .features{font-size:14px;line-height:1.34}
+  .home-offer .samples{margin:6px 16px}
+  .home-offer .sheets{transform:scale(.72)}
+  .home-offer .footnote{font-size:12.5px}
+}
+@media(min-width:701px) and (max-width:750px){
+  .home-offer .count{margin-inline-start:0}
+}
+@media(max-width:700px){
+  .home-offer{max-width:520px;margin-inline:auto;padding:15px 13px 7px}
+  .home-profile{gap:9px}
+  .home-profile .badge{min-width:39px;font-size:29px;padding:8px 7px;border-radius:9px}
+  .home-profile .badge .s{font-size:18px}
+  .home-date{font-size:12px}
+  .home-profile h2{font-size:18px}
+  .home-profile #showLast{font-size:12.5px;padding:0;gap:3px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .home-profile .icon{width:14px;height:14px}
+  .home-offer .home-pitch{margin:13px 0 22px;font-size:14px;line-height:1.42}
+  .home-offer .features{line-height:1.31}
+  .home-offer .samples{font-size:12px;margin-inline:2px;min-height:38px}
+  .home-offer .footnote{font-size:11.5px}
+  .home-offer .under{gap:6px}
+  .home-offer .under .compare{min-height:42px}
+}
+@media(max-width:560px){
+  .home-offer{margin-inline:-4px}
+  .home-profile{grid-template-columns:auto minmax(0,1fr) fit-content(40%);gap:2px 9px}
+  .home-profile .badge{grid-row:1/3}
+  .home-identity{display:contents}
+  .home-date{grid-column:2/4}
+  .home-profile h2{margin:0;font-size:clamp(15px,4.35vw,18px)}
+  .home-profile #showLast{min-height:36px;margin-block:-5px;font-size:12px}
+  .home-profile .icon{display:none}
+  .home-offer .dr:lang(ru) .count{margin-inline-start:0}
+  .home-offer .heading{font-size:clamp(12.5px,3.55vw,16px)}
+  .home-offer .rates b{font-size:clamp(16px,5.1vw,20px)}
+}
+@media(max-width:395px){
+  .home-offer{padding-inline:10px}
+  .home-offer .select{padding-inline:8px}
+  .home-offer .offers{column-gap:7px}
+  .home-offer .samples{font-size:11.5px}
+  .home-offer .samples .look .icon{width:14px}
+  .home-offer .features{font-size:12px}
+}
+@media(max-width:370px){
+  .home-offer{margin-inline:-8px}
+  .home-profile .badge{min-width:33px;font-size:25px;padding-inline:5px}
+  .home-profile h2{font-size:14px}
+  .home-profile #showLast{font-size:11.5px}
+  .home-offer .select{padding-inline:6px}
+  .home-offer .heading{gap:4px}
+  .home-offer .count,.home-offer .detail,.home-offer .samples .look{font-size:11px}
+  .home-offer .samples .look .icon{display:none}
+  .home-offer .features{font-size:11.5px}
+  .home-offer .under .compare{font-size:12px}
+  .home-offer .sit-buy .get{font-size:14px}
+}
+@media(max-width:345px){
+  .home-offer .heading{font-size:12px}
+  .home-offer .radio{width:14px;height:14px}
+  .home-offer .rates{gap:4px}
+  .home-offer .rates s{font-size:12px}
+  .home-profile{column-gap:5px}
+  .home-profile #showLast{font-size:11px}
+}
+
+/* На телефоне у обоих русских отчётов достаточно места для полных описаний. */
+@media(max-width:700px){
+  .dr:lang(ru) .basic .features .long{display:inline}
+  .dr:lang(ru) .basic .features .short{display:none}
+}
