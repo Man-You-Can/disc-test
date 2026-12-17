@@ -9,10 +9,10 @@
   "keys": { "D": "Dominasi", "I": "Pengaruh", "S": "Kestabilan", "C": "Ketelitian" },
   "short": { "D": "Hasil dan kendali", "I": "Orang dan antusiasme", "S": "Dukungan dan konsistensi", "C": "Akurasi dan kualitas" },
   "addon": {
-    "D": "lebih banyak daya dorong, kecepatan, dan kesiapan mengambil tanggung jawab",
+    "D": "lebih banyak inisiatif, keberanian bertindak cepat, dan kesediaan memikul tanggung jawab",
     "I": "lebih banyak keluwesan bergaul, optimisme, dan kemampuan menginspirasi orang",
     "S": "lebih banyak kesabaran, keandalan, dan perhatian pada tim",
-    "C": "lebih banyak ketepatan, kehati-hatian, dan pijakan pada fakta"
+    "C": "ketelitian yang lebih tinggi, sikap hati-hati, dan kebiasaan mengacu pada fakta"
   },
   "blocks": [
     { "I": "Mudah bergaul", "D": "Tegas", "C": "Teliti", "S": "Sabar" },
@@ -44,7 +44,7 @@
     "D": {
       "traits": ["Lugas", "Tegas", "Berfokus pada hasil", "Mandiri", "Menuntut kinerja tinggi"],
       "strengths": ["Anda cepat mengambil keputusan dan bertanggung jawab atas keputusan itu", "Anda tidak panik saat krisis dan bertindak ketika orang lain masih ragu", "Anda memasang target yang ambisius dan mencapainya", "Anda berbicara lugas, tanpa makna ganda"],
-      "growth": ["Kurang sabar terhadap orang yang bekerja lebih lambat atau lebih berhati-hati", "Cenderung memaksakan keputusan tanpa mendengarkan alternatif", "Cara bicara yang tajam, yang dirasakan orang lain sebagai tekanan"],
+      "growth": ["Kurang sabar terhadap orang yang bekerja lebih lambat atau lebih berhati-hati", "Cenderung memaksakan keputusan tanpa mendengarkan alternatif", "Nada bicara yang tajam bisa membuat orang lain merasa tertekan"],
       "motivation": ["Wewenang dan kesempatan memengaruhi jalannya pekerjaan", "Tugas sulit dan tantangan", "Bebas dari pengawasan yang terlalu mendetail", "Hasil yang terukur dan kemenangan"],
       "stress": "Di bawah tekanan, Anda menjadi lebih keras dan kurang toleran: memotong pembicaraan, ingin mengendalikan semuanya sendiri, dan melangkahi aturan demi kecepatan. Yang membantu: wewenang yang jelas dan keleluasaan untuk bertindak mandiri.",
       "communication": ["Pesan yang singkat dan langsung ke inti: hasil, tenggat, pilihan", "Tanpa pembukaan panjang dan tanpa bertele-tele", "Beberapa pilihan, bukan keputusan yang sudah jadi, karena Anda ingin memutuskan sendiri", "Argumen yang bersandar pada fakta, bukan pada emosi"],
@@ -55,7 +55,7 @@
       "strengths": ["Anda mudah menjalin hubungan dan cepat disukai orang", "Anda menginspirasi dan memotivasi tim", "Anda melahirkan banyak ide dan melihat peluang saat orang lain melihat masalah", "Anda tetap optimistis dalam situasi sulit"],
       "growth": ["Janji yang dibuat karena terbawa emosi dan kemudian sulit ditepati", "Kurang memperhatikan detail dan tenggat", "Cenderung lebih banyak berbicara daripada mendengarkan"],
       "motivation": ["Pengakuan dan apresiasi", "Interaksi dan kerja tim", "Kebebasan berekspresi", "Hal baru dan tugas yang beragam"],
-      "stress": "Di bawah tekanan, Anda menjadi kurang fokus dan impulsif, menghindari pembicaraan yang tidak menyenangkan, dan bisa menilai keadaan lebih baik daripada kenyataannya. Yang membantu: diskusi terbuka dan dukungan rekan kerja.",
+      "stress": "Saat tertekan, Anda bisa kehilangan fokus, bertindak impulsif, dan menghindari percakapan yang tidak menyenangkan. Anda juga bisa terlalu optimistis dalam menilai situasi. Diskusi terbuka dan dukungan rekan kerja dapat membantu.",
       "communication": ["Obrolan pribadi lebih dulu, baru kemudian agenda", "Kesempatan untuk berpendapat dan membahas ide", "Pengakuan terbuka atas kontribusi Anda di depan orang lain", "Catatan tertulis tentang apa yang disepakati, karena itu membantu kedua pihak"],
       "environment": "Lingkungan yang terbuka dan ramah, dengan banyak interaksi, pengakuan, dan kebebasan dari aturan yang kaku. Isolasi dan pekerjaan yang monoton memadamkan semangat."
     },
@@ -65,13 +65,13 @@
       "growth": ["Sulit menerima perubahan, bahkan yang bermanfaat", "Sulit berkata tidak dan mempertahankan pendirian", "Memendam ketidaksetujuan demi menjaga suasana tetap damai"],
       "motivation": ["Stabilitas dan kepastian", "Ucapan terima kasih yang tulus atas kontribusi", "Ekspektasi dan aturan main yang jelas", "Bekerja dalam tim yang kompak"],
       "stress": "Di bawah tekanan, Anda menutup diri, menjadi terlalu mengalah, dan menunda keputusan. Perubahan mendadak dan konflik terbuka terasa sangat berat. Yang membantu: waktu untuk beradaptasi dan pembicaraan yang tenang.",
-      "communication": ["Pemberitahuan tentang perubahan jauh-jauh hari beserta alasannya", "Pertanyaan langsung tentang pendapat Anda, karena Anda jarang mengutarakannya tanpa diminta", "Tanpa tekanan, dan cukup waktu untuk menjawab tanpa didesak", "Ucapan terima kasih atas kontribusi Anda yang spesifik"],
+      "communication": ["Pemberitahuan tentang perubahan jauh-jauh hari beserta alasannya", "Pertanyaan langsung tentang pendapat Anda, karena Anda jarang mengutarakannya tanpa diminta", "Cukup waktu untuk menjawab tanpa didesak", "Ucapan terima kasih yang menyebutkan secara jelas apa yang sudah Anda lakukan"],
       "environment": "Lingkungan yang stabil dengan proses yang jelas, hubungan yang baik, dan laju perubahan yang wajar. Kekacauan, pergantian tugas yang terus-menerus, dan persaingan yang agresif sangat menguras tenaga."
     },
     "C": {
       "traits": ["Teliti", "Analitis", "Berhati-hati", "Sistematis", "Pandai menahan diri"],
       "strengths": ["Kualitas kerja yang tinggi dan perhatian pada detail", "Logis dan objektif dalam menilai", "Kemampuan memperhitungkan risiko dan menyusun rencana", "Disiplin dan taat pada kesepakatan"],
-      "growth": ["Perfeksionisme dan kebiasaan mengulur tenggat demi kesempurnaan", "Terlalu kritis terhadap diri sendiri dan orang lain", "Tenggelam dalam analisis alih-alih bertindak"],
+      "growth": ["Terlalu mengejar kesempurnaan hingga pekerjaan terlambat selesai", "Terlalu kritis terhadap diri sendiri dan orang lain", "Tenggelam dalam analisis alih-alih bertindak"],
       "motivation": ["Standar dan kriteria kualitas yang jelas", "Waktu untuk analisis dan persiapan", "Pengakuan atas keahlian", "Keputusan yang logis dan berdasar"],
       "stress": "Di bawah tekanan, Anda menarik diri, menjadi terlalu kritis, dan terjebak dalam detail. Keharusan bertindak tanpa data terasa menjengkelkan. Yang membantu: kriteria yang jelas dan waktu untuk memeriksa.",
       "communication": ["Fakta, angka, dan argumen yang disiapkan lebih dulu", "Waktu untuk berpikir, bukan tuntutan menjawab saat itu juga", "Penghormatan terhadap prosedur dan kesepakatan", "Kritik yang spesifik, langsung pada pokoknya, dan tanpa emosi"],
@@ -104,7 +104,7 @@
     },
     "I": {
       "name": "Inspirator",
-      "summary": "Anda mencapai tujuan lewat orang lain: mudah berkenalan, menularkan antusiasme, serta meyakinkan dengan kata-kata dan semangat. Pengakuan dan interaksi yang hidup penting bagi Anda, sedangkan formalitas dan rutinitas cepat membuat Anda jenuh.",
+      "summary": "Anda mencapai tujuan dengan mengajak orang lain bekerja sama. Anda mudah berkenalan, antusiasme Anda menular, dan Anda pandai meyakinkan orang. Anda menghargai apresiasi dan percakapan yang hidup, sedangkan formalitas dan rutinitas cepat membuat Anda jenuh.",
       "careers": ["Penjualan dan pengembangan bisnis", "Pemasaran, humas, hubungan media", "Pembawa acara, trainer, pembicara", "HR: rekrutmen dan orientasi karyawan baru", "Hubungan dengan klien dan mitra"],
       "team": "Membangun suasana dan jejaring: memperkenalkan orang satu sama lain, mengusir kelesuan, menjadi yang pertama melontarkan ide dan yang pertama menyampaikannya ke luar tim. Bersamanya tim lebih hidup dan presentasi lebih meyakinkan. Ia terbantu oleh rekan yang mengawal tenggat dan detail; tanpa itu, antusiasme bisa melenceng dari fakta.",
       "with": {
@@ -173,7 +173,7 @@
     },
     "DI": {
       "name": "Perintis",
-      "summary": "Daya dorong dan pesona: Anda bergerak cepat menuju tujuan dan pandai mengajak orang ikut serta. Anda meyakinkan lewat daya dobrak dan antusiasme serta memutuskan sambil jalan, tetapi sering kurang sabar terhadap detail dan kurang berhati-hati.",
+      "summary": "Anda bergerak cepat mengejar tujuan dan pandai mengajak orang lain ikut serta. Ketegasan dan antusiasme Anda meyakinkan orang. Anda bisa mengambil keputusan sambil jalan, tetapi kadang terburu-buru dan melewatkan detail penting.",
       "careers": ["Pendiri, pemimpin startup", "Direktur penjualan", "Pemimpin peluncuran produk dan pasar baru", "Tokoh publik, pembicara", "Negosiator komersial"],
       "team": "Penggerak awal: menetapkan tujuan yang ambisius, mencari sekutu, dan memimpin di depan. Tak tergantikan di awal proyek dan dalam negosiasi yang menuntut daya dobrak sekaligus pesona. Untuk jangka panjang, ia membutuhkan rekan yang S dan C-nya menonjol untuk menuntaskan apa yang sudah dimulai dan memeriksa detailnya.",
       "with": {
@@ -196,7 +196,7 @@
     },
     "DC": {
       "name": "Ahli Strategi",
-      "summary": "Hasil melalui kualitas: Anda menuntut banyak dari diri sendiri dan orang lain, berpikir sistematis, dan tidak mengambil keputusan tanpa argumen yang mendasarinya. Anda unggul dalam tugas yang kompleks, tetapi bisa terkesan dingin dan terlalu kritis.",
+      "summary": "Anda mengejar hasil dengan menetapkan standar tinggi bagi diri sendiri dan orang lain. Anda berpikir sistematis dan perlu alasan yang kuat sebelum mengambil keputusan. Anda unggul dalam tugas yang rumit, tetapi bisa terkesan dingin dan terlalu kritis.",
       "careers": ["Pemimpin proyek yang kompleks", "Direktur pengembangan bisnis, ahli strategi", "Kepala tim teknik atau tim analitik", "Konsultan manajemen", "Direktur keuangan"],
       "team": "Memadukan daya dorong dan kualitas: memasang standar tinggi dan mencapainya, berpikir sistematis, serta melihat risiko lebih awal daripada yang lain. Bersamanya tim fokus dan produktif, tetapi bisa merasakan sikap dingin dan merasa terus-menerus dinilai. Ada baiknya ia lebih sering mengakui kontribusi orang lain dan menjelaskan keputusannya, bukan hanya menuntut.",
       "with": {
@@ -242,7 +242,7 @@
     },
     "ID": {
       "name": "Motivator",
-      "summary": "Energi dan daya dobrak: Anda menularkan ide kepada orang lain dan tidak takut mengambil inisiatif. Anda mudah “menjual” ide dan tujuan, tetapi berisiko menilai kemampuan sendiri terlalu tinggi dan meremehkan detail.",
+      "summary": "Anda bersemangat, berani mengambil inisiatif, dan pandai membuat orang lain tertarik pada gagasan Anda. Anda mudah meyakinkan mereka untuk mengejar tujuan bersama, tetapi terkadang terlalu yakin pada kemampuan sendiri dan meremehkan detail.",
       "careers": ["Penjualan dan negosiasi tingkat tinggi", "Kepala tim penjualan atau pemasaran", "Penyelenggara acara dan penggerak komunitas", "Trainer, pembicara motivasi", "Pengembangan kemitraan"],
       "team": "Menyemangati dan memimpin: menularkan ide, membangkitkan suasana, tidak takut berinisiatif dan tampil di depan umum. Cocok untuk situasi ketika banyak orang perlu diyakinkan dan diinspirasi sekaligus. Berisiko menilai kemampuannya terlalu tinggi dan menjanjikan lebih dari yang mungkin, sehingga ia membutuhkan rekan yang menjaga sisi realitas: tenggat, sumber daya, detail.",
       "with": {
@@ -357,7 +357,7 @@
     },
     "SD": {
       "name": "Pelaksana",
-      "summary": "Keuletan dan kesabaran: Anda membawa pekerjaan menuju hasil dengan tenang tetapi tegas, tanpa membuang waktu untuk diskusi yang tidak perlu. Anda dapat diandalkan untuk jangka panjang, meski dari luar bisa tampak keras kepala.",
+      "summary": "Anda tekun dan sabar. Dengan tenang tetapi tegas, Anda menuntaskan pekerjaan tanpa berlama-lama dalam diskusi yang tidak perlu. Anda bisa diandalkan dalam jangka panjang, meski terkadang terkesan keras kepala.",
       "careers": ["Supervisor area kerja, shift, atau produksi", "Manajer proyek bersiklus panjang", "Logistik, pengadaan, pemeliharaan fasilitas", "Profesi kejuruan dan teknik", "Pemilik usaha kecil yang stabil"],
       "team": "Membawa pekerjaan sampai hasil dengan tenang dan tegas: tanpa terburu-buru, tanpa diskusi yang tidak perlu, tetapi juga tanpa mundur. Dapat diandalkan untuk jangka panjang dan tidak takut memikul tanggung jawab. Dari luar ia bisa tampak keras kepala; ada baiknya ia menjelaskan keputusannya dan memberi rekan kerja kesempatan untuk ikut memengaruhinya.",
       "with": {
@@ -426,7 +426,7 @@
     },
     "CI": {
       "name": "Konsultan",
-      "summary": "Analisis dan kedekatan dengan orang: Anda mampu mendalami suatu persoalan dan menjelaskannya kepada orang lain dengan cara yang mudah dipahami. Perpaduan yang langka: hati-hati dalam menyimpulkan dan luwes dalam berkomunikasi. Kadang yang mengganjal adalah tarik-menarik batin antara “memeriksa” dan “berbagi”.",
+      "summary": "Anda mampu mendalami suatu persoalan dan menjelaskannya dengan bahasa sederhana. Jarang orang bisa seluwes Anda dalam berkomunikasi sekaligus begitu hati-hati dalam menarik kesimpulan. Kadang Anda ragu apakah perlu memeriksa temuan sekali lagi atau sudah waktunya menyampaikannya.",
       "careers": ["Konsultan, analis yang mempresentasikan hasil", "Pengajar, pengembang kurikulum", "Analis produk, peneliti UX", "Penjualan teknis, presales", "Penyusun materi pelatihan dan dokumentasi"],
       "team": "Penerjemah antara para ahli dan orang awam: memahami persoalan dan mampu menjelaskannya hingga dimengerti. Berharga di tempat yang menuntut pemeriksaan sekaligus kemampuan meyakinkan. Tarik-menarik batin antara “memeriksa” dan “berbagi” kadang memperlambat langkahnya; yang membantu adalah kesepakatan tentang kapan kesimpulan sementara sudah cukup.",
       "with": {
@@ -1000,7 +1000,7 @@
           }
         },
         "space": {
-          "question": "Bagaimana bilang ke orang terdekat bahwa saya butuh ketenangan?",
+          "question": "Bagaimana cara memberi tahu orang terdekat bahwa saya butuh ketenangan?",
           "offer": "Bagaimana orang terdekat mungkin memahami sikap Anda dan apa yang bisa dibicarakan agar tidak salah paham.",
           "gentle": {
             "advice": "Jika Anda khawatir menyinggung perasaannya, beri tahu kapan Anda bisa mendengarkan dengan penuh perhatian.",
@@ -1040,17 +1040,17 @@
         ],
         "shop": [
           "Pasangan",
-          "Kapan Anda memutuskan apa yang akan dilakukan di akhir pekan?",
-          "Salah satu Anda ingin merencanakan pada hari Rabu. Yang lain lebih suka memutuskan pada pagi hari Sabtu.",
-          "Sepakati waktu untuk bertemu. Pertahankan dua opsi terbuka dan pilih satu ketika Anda melihat bagaimana Anda merasa.",
+          "Kapan sebaiknya Anda berdua menentukan rencana akhir pekan?",
+          "Salah satu dari Anda ingin menyusun rencana sejak Rabu, sedangkan yang lain lebih nyaman memutuskan pada Sabtu pagi.",
+          "Sepakati dulu kapan Anda akan bertemu. Siapkan dua pilihan kegiatan, lalu pilih salah satunya saat bertemu, sesuai suasana hati Anda berdua.",
           "Rekan kerja",
           "Apa yang harus siap pada hari Rabu?",
-          "Seorang rekan kerja mengharapkan slide selesai. Yang lain berencana membagikan kerangka.",
-          "Tentukan tongkat pertama bersama. Misalnya, sepakati tiga poin kunci dan draf satu slide. Biarkan penulis memutuskan bagaimana mencapainya.",
+          "Satu rekan kerja berharap semua slide sudah siap, sedangkan yang lain baru berencana menunjukkan kerangka presentasinya.",
+          "Sepakati dulu apa yang harus siap pada tahap ini, misalnya tiga poin utama dan satu draf slide. Serahkan cara mengerjakannya kepada orang yang menyusun presentasi.",
           "Teman",
-          "Apakah Anda membutuhkan jadwal perjalanan yang rinci?",
-          "Satu teman sudah memeriksa tiket dan memetakan rute. Yang lain menginginkan ruang untuk keputusan spontan.",
-          "Tetapkan anggaran dan pesan transportasi Anda. Setiap orang dapat menyarankan satu aktivitas dan memilih rute bersama saat tiba.",
+          "Perlukah Anda menyusun rute perjalanan secara terperinci?",
+          "Seorang teman sudah mencari tiket dan menyusun rute, sedangkan yang lain ingin bisa memutuskan beberapa hal secara spontan.",
+          "Sepakati anggaran dan sarana transportasi. Usulkan masing-masing satu kegiatan, lalu pilih rute bersama setelah tiba di tujuan.",
           "Keterbukaan terhadap pengalaman",
           "Kehati-hatian",
           "Ekstraversi",
@@ -1059,8 +1059,8 @@
           "Sari",
           "Bima",
           "Contoh",
-          "Kebutuhan kalian untuk bersosialisasi mirip.",
-          "Perbedaan terbesar ada pada cara kalian membuat rencana.",
+          "Kebutuhan Anda berdua untuk bersosialisasi hampir sama.",
+          "Perbedaan terbesar antara Anda berdua terletak pada cara membuat rencana.",
           "Angka menunjukkan berapa orang dari setiap 100 orang dalam kelompok pembanding yang mendapat skor lebih rendah. Skor lebih tinggi belum tentu lebih baik. Perkiraan ini tidak mengukur kecocokan.",
           "Bandingkan gratis →",
           "PDF bersama",
@@ -1154,36 +1154,36 @@
           "Batal undangan",
           "perencanaan",
           "pengalaman baru",
-          "perselisihan",
-          "hidup sosial",
-          "respons stres",
+          "perbedaan pendapat",
+          "pergaulan",
+          "reaksi terhadap stres",
           "Siapa yang biasanya menyarankan mencoba sesuatu yang baru? Apa yang akan membantu Anda berdua mengambil langkah pertama?",
-          "Bagaimana cara Anda berdebat dengan tetap menjaga percakapan berjalan?",
-          "Kapan masing-masing Anda lebih suka waktu tenang daripada bersosialisasi?",
-          "Apa yang akan paling membantu saat ini? Nasihat, jeda, atau kesempatan untuk berbicara?",
-          "Apa yang Anda berdua sukai untuk direncanakan sebelumnya?",
-          "Aktivitas baru apa yang Anda berdua ingin mencoba?",
-          "Pikirkan sebuah waktu di mana Anda berdua merasa berenergi setelah bertemu. Apa yang Anda nikmati?",
-          "Pikirkan sebuah waktu di mana Anda membahas perselisihan dengan tenang. Apa yang membantu?",
-          "Apa yang membantu masing-masing Anda rileks setelah hari yang berat?",
+          "Bagaimana cara menyampaikan perbedaan pendapat agar Anda berdua tetap nyaman melanjutkan percakapan?",
+          "Kapan Anda masing-masing lebih ingin menikmati ketenangan daripada berkumpul dengan orang lain?",
+          "Apa yang paling membantu saat ini, nasihat, waktu untuk menenangkan diri, atau kesempatan untuk mencurahkan isi hati?",
+          "Apa saja yang lebih suka Anda berdua rencanakan sejak awal?",
+          "Kegiatan baru apa yang ingin Anda berdua coba?",
+          "Ingat kembali sebuah pertemuan yang membuat Anda berdua lebih bersemangat. Apa yang Anda sukai dari pertemuan itu?",
+          "Ingat kembali saat Anda berdua berhasil membahas perbedaan pendapat dengan tenang. Apa yang membantu waktu itu?",
+          "Apa yang membantu Anda masing-masing kembali tenang setelah hari yang berat?",
           "Paling mirip",
           "Selisih terkecil",
-          "Kelima skor cocok. Pikirkan situasi serupa. Apa yang dilakukan masing-masing Anda?",
+          "Kelima skor Anda berdua sama. Coba ingat saat Anda pernah menghadapi situasi serupa. Apa yang Anda masing-masing lakukan saat itu?",
           "Laporan Anda siap",
           "Anda berdua dapat mengunduh file hingga",
-          "Salinan telah dikirimkan via email kepada Anda.",
-          "Kami mengirimkan salinan via email.",
-          "Pembeli mendapatkan salinan.",
+          "Salinan laporan telah dikirim ke alamat email Anda.",
+          "Kami sedang mengirim salinan laporan ke alamat email Anda.",
+          "Pembeli akan menerima salinan laporan.",
           "Unduh PDF bersama ↓",
           "Laporan bersama",
-          "Hanya orang yang mengundang Anda yang dapat memesan PDF. Setelah pembayaran, akan tersedia di sini di kedua browser asli.",
+          "Hanya orang yang mengundang Anda yang dapat memesan PDF. Setelah pembayaran, Anda berdua bisa mengunduh PDF di halaman ini melalui browser yang masing-masing Anda gunakan sekarang.",
           "Menunggu konfirmasi pembayaran",
           "Jika Anda sudah membayar, tunggu konfirmasi dari bank.",
           "Kembali ke pembayaran ·",
-          "Satu PDF untuk berdua",
+          "Satu PDF untuk Anda berdua",
           "Bahas kelima situasi",
-          "9 halaman mencakup sepuluh aspek, pembuka percakapan, dan rencana untuk minggu ini.",
-          "Laporan sampel ↗",
+          "9 halaman berisi ulasan sepuluh aspek, contoh kalimat untuk memulai percakapan, dan rencana selama satu minggu.",
+          "Contoh laporan ↗",
           "Pembayaran gagal. Anda dapat mencoba lagi.",
           "Email untuk menerima PDF",
           "Bayar untuk berdua",
@@ -3448,9 +3448,9 @@
         "eyebrow": "Big Five",
         "title": "Profil Anda",
         "date": "Tes diselesaikan pada {date}",
-        "lead": "Setiap sifat diberi angka 1 sampai 99: berapa orang dari 100 yang nilainya lebih rendah daripada Anda. Angka 50 berarti tepat di tengah. Nilai tinggi tidak lebih baik daripada nilai rendah: tiap ujung skala punya kekuatan dan risikonya sendiri.",
+        "lead": "Skor tiap sifat berkisar dari 1 hingga 99. Angka ini menunjukkan berapa orang dari 100 orang yang skornya lebih rendah daripada skor Anda. Skor 50 tepat di tengah. Skor tinggi maupun rendah memiliki kelebihan dan risiko masing-masing.",
         "summary": "Lima sifat",
-        "scaleCap": "Angka menunjukkan berapa orang dari 100 yang nilainya lebih rendah daripada Anda.",
+        "scaleCap": "Angka ini menunjukkan berapa orang dari 100 orang yang skornya lebih rendah daripada skor Anda.",
         "above": "Lebih tinggi daripada {n} dari 100 orang",
         "aboveShort": "lebih tinggi daripada {n} dari 100 orang",
         "levels": [
@@ -3473,22 +3473,22 @@
           "en": "Openness",
           "what": "Seberapa besar ketertarikan Anda pada gagasan baru, pengalaman baru, seni, dan pertanyaan yang rumit.",
           "high": "Hal baru menarik minat Anda: gagasan, buku, tempat, dan cara pandang yang tidak biasa. Anda mudah melihat keterkaitan, senang memahami cara kerja sesuatu, dan menghargai keindahan. Rutinitas dan alasan “memang sudah begitu” cepat membuat Anda jenuh — dalam pekerjaan, Anda butuh ruang untuk mencari dan mencoba.",
-          "mid": "Anda terbuka pada hal baru jika ada manfaatnya, tetapi tidak mengejar kebaruan demi kebaruan itu sendiri. Anda bisa larut dalam sebuah gagasan atau buku, tetapi juga bisa bekerja tenang dengan cara yang sudah terbukti — tergantung situasinya.",
+          "mid": "Anda terbuka pada hal baru jika melihat manfaatnya. Anda bisa asyik mendalami sebuah gagasan atau membaca buku, tetapi juga nyaman bekerja dengan cara yang sudah terbukti. Pilihan Anda tergantung pada situasi.",
           "low": "Anda orang yang praktis: menghargai hal yang sudah terbukti, jelas, dan berguna. Pemikiran abstrak dan eksperimen menarik bagi Anda jika hasilnya bisa langsung dipakai. Karena itu, Anda bisa diandalkan di tempat yang membutuhkan akal sehat dan kestabilan."
         },
         "C": {
           "name": "Kehati-hatian",
           "en": "Conscientiousness",
-          "what": "Seberapa teratur dan terorganisasi Anda, dan seberapa konsisten Anda menuntaskan pekerjaan.",
+          "what": "Seberapa baik Anda mengatur kegiatan sehari-hari dan seberapa konsisten Anda menuntaskan pekerjaan.",
           "high": "Anda menepati janji, membuat rencana, dan menuntaskan apa yang Anda mulai. Keteraturan dalam pekerjaan terasa wajar bagi Anda, dan orang mengandalkan Anda. Sisi lainnya: Anda sulit bersantai dan melepas kendali, dan kecerobohan orang lain bisa sangat mengganggu Anda.",
-          "mid": "Anda bekerja sungguh-sungguh saat urusannya penting dan memberi diri kelonggaran saat tidak. Anda punya rencana, tetapi tidak kaku; keteraturan dijaga sesuai kebutuhan.",
+          "mid": "Untuk urusan penting, Anda bekerja dengan sungguh-sungguh. Untuk hal yang kurang mendesak, Anda lebih santai. Anda membuat rencana dan bisa menyesuaikannya bila perlu.",
           "low": "Anda bertindak luwes dan mengikuti suasana hati, mudah mengubah rencana, dan tidak suka aturan yang kaku. Ini membantu Anda berimprovisasi, tetapi tenggat, rutinitas, dan detail kecil terasa lebih berat — pengingat dari luar dan kesepakatan sederhana dengan diri sendiri bisa sangat membantu."
         },
         "E": {
           "name": "Ekstraversi",
           "en": "Extraversion",
           "what": "Seberapa banyak energi yang Anda dapatkan dari orang lain, pergaulan, dan kegiatan.",
-          "high": "Anda mendapat energi dari orang dan peristiwa: mudah berkenalan, banyak bicara, dan mengambil inisiatif. Suasana sepi dan waktu sendirian yang lama cepat membuat Anda bosan. Ada baiknya memberi ruang juga bagi orang yang lebih pendiam.",
+          "high": "Bertemu orang dan mengikuti berbagai kegiatan membuat Anda bersemangat. Anda mudah berkenalan, banyak bicara, dan sering mengambil inisiatif. Terlalu lama sendirian dalam suasana sepi membuat Anda bosan. Saat mengobrol, ingatlah untuk memberi kesempatan bicara kepada orang yang lebih pendiam.",
           "mid": "Anda merasa nyaman di tengah keramaian maupun saat sendirian. Anda bisa memimpin percakapan, bisa juga mendengarkan — tergantung situasi dan orangnya.",
           "low": "Anda menghemat energi: lebih suka lingkaran pertemanan yang kecil, percakapan yang mendalam, dan waktu untuk diri sendiri. Anda tidak mengejar sorotan dan tidak terburu-buru bicara, tetapi Anda memikirkan dulu apa yang akan Anda katakan."
         },
@@ -3504,7 +3504,7 @@
           "name": "Neurotisisme",
           "en": "Neuroticism",
           "what": "Seberapa kuat reaksi Anda terhadap stres, kegagalan, dan masalah. Nilai tinggi di sini berarti kepekaan, bukan penyakit.",
-          "high": "Anda merasakan stres dengan kuat: mudah cemas, ragu, dan butuh waktu lama untuk pulih dari masalah. Kepekaan ini membantu Anda melihat risiko lebih awal, tetapi juga menguras tenaga — penting untuk tahu apa yang memulihkan Anda dan tidak menanggung kecemasan sendirian.",
+          "high": "Saat menghadapi tekanan, Anda mudah cemas dan ragu. Anda juga perlu waktu cukup lama untuk kembali tenang. Kepekaan ini membantu Anda melihat risiko lebih awal, tetapi bisa menguras tenaga. Kenali apa yang membantu Anda pulih dan ceritakan kekhawatiran Anda kepada orang yang Anda percaya.",
           "mid": "Reaksi Anda terhadap stres seperti kebanyakan orang: Anda bisa cemas atau marah, tetapi biasanya cepat kembali tenang.",
           "low": "Emosi Anda stabil: Anda tenang menghadapi tekanan, jarang cemas, dan cepat pulih. Sisi lainnya: Anda bisa meremehkan risiko yang nyata atau perasaan orang lain."
         }
@@ -3513,7 +3513,7 @@
         "IT": {
           "name": "Intelek",
           "high": "Anda suka tugas yang rumit dan cepat memahami hal baru.",
-          "mid": "Anda mau memikirkan hal yang rumit jika tugasnya layak.",
+          "mid": "Anda bersedia mendalami persoalan rumit jika manfaatnya jelas.",
           "low": "Anda lebih suka tugas yang jelas tanpa banyak teori."
         },
         "OP": {
@@ -3524,7 +3524,7 @@
         },
         "IN": {
           "name": "Ketekunan",
-          "high": "Anda cepat mulai bekerja dan menuntaskannya sampai selesai.",
+          "high": "Anda segera mulai bekerja dan menuntaskan apa yang sudah Anda mulai.",
           "mid": "Anda bekerja dengan stabil, meski kadang menunda hal yang tidak menyenangkan.",
           "low": "Kadang Anda sulit memulai dan menjaga fokus."
         },
@@ -3538,11 +3538,11 @@
           "name": "Antusiasme",
           "high": "Anda mudah akrab dengan orang dan terbuka menunjukkan rasa senang.",
           "mid": "Anda ramah, tetapi tidak langsung terbuka kepada semua orang.",
-          "low": "Anda cenderung menahan diri dan butuh waktu untuk terbuka, tidak kepada semua orang."
+          "low": "Anda cenderung menahan diri. Anda butuh waktu untuk terbuka dan hanya mau terbuka kepada orang tertentu."
         },
         "AS": {
           "name": "Ketegasan",
-          "high": "Anda mengambil peran memimpin dan bisa membuat orang mengikuti Anda.",
+          "high": "Anda sering memimpin dan tahu cara mengajak orang lain mengikuti arahan Anda.",
           "mid": "Anda bisa angkat bicara dan memimpin saat diperlukan.",
           "low": "Anda lebih suka membiarkan orang lain memimpin dan menyimpan pendapat sendiri."
         },
@@ -3550,12 +3550,12 @@
           "name": "Kepedulian",
           "high": "Anda peka terhadap perasaan orang lain dan senang membantu.",
           "mid": "Anda berempati, tetapi tidak larut dalam masalah orang lain.",
-          "low": "Perasaan orang lain kurang menyentuh Anda dibandingkan urusan pekerjaan."
+          "low": "Anda cenderung lebih memperhatikan tugas yang perlu diselesaikan daripada perasaan orang lain."
         },
         "PO": {
           "name": "Kesopanan",
-          "high": "Anda menghindari tekanan dan konflik, serta menghormati aturan dan orang lain.",
-          "mid": "Biasanya Anda bijak bersikap, tetapi bisa juga menekan.",
+          "high": "Anda berusaha menghindari konflik dan tidak menekan orang lain. Anda menghormati orang lain dan mematuhi aturan.",
+          "mid": "Biasanya Anda menjaga perasaan orang lain, tetapi sesekali Anda bisa mendesak mereka agar setuju.",
           "low": "Anda tidak takut konflik dan terang-terangan mengejar keinginan Anda."
         },
         "VO": {
@@ -4845,7 +4845,7 @@
         "how": "Cara membaca grafik",
         "net": "Hasil",
         "heading": "Apa arti hasil Anda?",
-        "equal": "{a} {x} · {b}, {c} — {y}.",
+        "equal": "Skor {a} adalah {x}, sedangkan skor {b} dan {c} masing-masing {y}.",
         "question": "Bagaimana kombinasi ini terlihat dalam pekerjaan dan komunikasi Anda?",
         "inside": "Dalam laporan mendalam, Anda akan mengetahui",
         "overview": "Profil Anda secara terperinci",
@@ -4867,7 +4867,7 @@
           "flat": "Bagaimana Anda menyesuaikan cara berkomunikasi"
         },
         "energy": "Tugas apa yang memberi Anda energi",
-        "pair": "Bandingkan gaya komunikasi Anda berdua dan temukan cara untuk lebih mudah sepakat.",
+        "pair": "Bandingkan gaya komunikasi Anda berdua dan cari tahu cara mencapai kesepakatan dengan lebih mudah.",
         "pairGo": "Bandingkan profil",
         "five": "Kenali lima ciri kepribadian dan cara Anda menghadapi stres.",
         "fiveGo": "Ikuti tes",
@@ -5572,30 +5572,30 @@
       },
       "compare": {
         "title": "{a} dan {b}",
-        "lead": "Dua profil DISC berdampingan. Perbandingan ini gratis; bagaimana semuanya berlaku khusus untuk Anda berdua diuraikan dalam laporan “DISC Berdua”.",
-        "legend": "Batang berisi — {a}, batang bergaris tepi — {b}. Titik tengah skala, 50%, ditandai dengan garis.",
+        "lead": "Di sini Anda bisa membandingkan dua profil DISC secara gratis. Laporan “DISC Berdua” membahas apa arti persamaan dan perbedaan ini bagi Anda berdua.",
+        "legend": "Batang berwarna menunjukkan hasil {a} dan batang yang hanya bergaris tepi menunjukkan hasil {b}. Garis di tengah skala menandai 50%.",
         "profiles": "Profil",
         "pairTitle": "Anda berdua secara singkat",
-        "closeTitle": "Di mana Anda mirip",
-        "close": "Pada skala {list}, selisihnya kurang dari 15 poin: di sini Anda paling mudah saling memahami.",
-        "closeNone": "Tidak ada skala yang nilainya berdekatan — karena itu, makin berguna menyepakati aturan sejak awal.",
-        "gapTitle": "Di mana perbedaan terbesar",
+        "closeTitle": "Persamaan Anda berdua",
+        "close": "Pada skala {list}, selisih skor Anda berdua tidak lebih dari 15 poin. Dalam hal ini, Anda mungkin lebih mudah saling memahami.",
+        "closeNone": "Selisih skor Anda berdua lebih dari 15 poin pada setiap skala. Ada baiknya Anda berdua menyepakati sejak awal cara bekerja sama.",
+        "gapTitle": "Perbedaan terbesar",
         "gap": "Pada skala {k}: {a} — {pa}%, {b} — {pb}%. Arti perbedaan ini bagi Anda berdua diuraikan dalam laporan.",
-        "gapSmall": "Perbedaan yang paling terlihat ada pada skala {k}, dan perbedaannya kecil: {a} — {pa}%, {b} — {pb}%.",
+        "gapSmall": "Bahkan selisih terbesar pun kecil. Pada skala {k}, skor {a} adalah {pa}% dan skor {b} adalah {pb}%.",
         "only": {
-          "title": "Yang tidak ada di perbandingan gratis, tetapi ada di laporan",
-          "text": "Kalimat tentang Anda berdua di atas sama untuk semua orang dengan gaya utama yang sama. Laporan ditulis khusus untuk Anda berdua:",
+          "title": "Apa saja yang hanya ada dalam laporan lengkap?",
+          "text": "Ringkasan di atas berlaku untuk semua pasangan dengan kombinasi gaya utama yang sama. Laporan lengkap disusun khusus untuk Anda berdua dan mencakup hal-hal berikut:",
           "items": [
             ["Ditulis untuk Anda berdua", "berdasarkan keempat skala masing-masing dan gaya sekunder, bukan hanya gaya utama"],
-            ["Lima situasi gesekan", "seperti apa tiap situasi di tempat kerja dan di rumah, apa yang dirasakan masing-masing, dan apa yang membantu"],
+            ["Lima situasi yang bisa memicu gesekan", "seperti apa tiap situasi di tempat kerja dan di rumah, apa yang dirasakan masing-masing, dan apa yang membantu"],
             ["Kalimat siap pakai untuk masing-masing", "aturan berbicara dan berkirim pesan, serta kalimat untuk memulai — terpisah untuk Anda masing-masing"],
-            ["Cara memutuskan bersama dan menghentikan perdebatan", "tiga pertanyaan sebelum keputusan bersama, bagaimana perdebatan memanas justru di antara Anda berdua, dan cara menghentikannya"],
+            ["Cara memutuskan bersama dan menghentikan perdebatan", "tiga pertanyaan sebelum mengambil keputusan bersama, apa yang membuat perdebatan Anda berdua memanas, dan cara meredakannya"],
             ["Pekerjaan dan kehidupan pribadi", "bagian tersendiri, disesuaikan dengan hubungan Anda: rekan kerja, atasan dan anggota tim, pasangan, teman, atau keluarga"],
             ["Lembar kerja", "“Kesepakatan berdua”, rencana 30 hari berdua, dan intisari dalam satu halaman"],
-            ["Sekitar 22 halaman PDF dalam 24 jam", "laporan ditulis untuk pesanan Anda, dan seorang manusia membacanya sebelum dikirim"]
+            ["Sekitar 22 halaman PDF dalam 24 jam", "laporan disusun khusus untuk Anda berdua dan dibaca langsung oleh seseorang sebelum dikirim"]
           ]
         },
-        "shareTitle": "Kirim halaman ini kepada orang kedua",
+        "shareTitle": "Bagikan halaman ini kepada orang yang Anda ajak membandingkan hasil",
         "shareText": "Tautan ini membuka perbandingan yang sama. Di dalamnya ada nama dan hasil ringkas Anda berdua, tanpa email.",
         "copy": "Salin tautan",
         "copied": "Tautan disalin",
@@ -6461,7 +6461,7 @@
           }
         },
         "DI": {
-          "summary": "Pasangan paling energik: D menetapkan tujuan dan tempo, I menularkan semangat kepada orang-orang. Bersama-sama mereka meluncurkan proyek, tetapi cenderung meremehkan detail dan kehati-hatian.",
+          "summary": "D dan I sama-sama penuh energi. D menentukan tujuan dan ritme kerja, sedangkan I membangkitkan semangat tim. Keduanya cepat memulai proyek, tetapi bisa terburu-buru dan melewatkan detail penting.",
           "text": "D dan I sama-sama bertempo cepat: keduanya memutuskan sambil jalan, menyukai tantangan, dan tidak tahan rutinitas. Perbedaannya ada pada fokus: D memikirkan hasil, I memikirkan orang dan kesan. Keduanya saling melengkapi dengan baik: D memberi arah dan ketegasan, I membawa jejaring, suasana, dan kemampuan menjual ide. Gesekan muncul ketika D menganggap I yang gemar bicara hanya membuang waktu, sementara I menilai D dingin dan ketus. Keduanya perlu ingat bahwa di balik energi mereka harus ada yang mengawal detail.",
           "common": ["Tempo cepat dan kesiapan bertindak tanpa persiapan panjang", "Optimisme dan minat besar pada tugas baru", "Tidak suka rutinitas dan pengawasan yang terlalu mendetail"],
           "friction": ["D menuntut hal yang konkret, I asyik mengobrol", "I tersinggung oleh ucapan yang tajam, D terganggu oleh luapan emosi", "Keduanya terlalu optimistis soal tenggat dan melewatkan detail"],
@@ -6479,7 +6479,7 @@
           }
         },
         "DS": {
-          "summary": "Berlawanan pada kedua sumbu: D cepat dan berorientasi pada hasil, S bertempo tenang dan menjaga hubungan. Pasangan paling sulit sekaligus salah satu yang paling bermanfaat.",
+          "summary": "D dan S berbeda dalam dua hal. D bergerak cepat dan mengutamakan hasil, sedangkan S bekerja dengan tenang dan menjaga hubungan. Perpaduan ini paling menantang, tetapi juga bisa sangat bermanfaat bagi keduanya.",
           "text": "D dan S berbeda dalam segala hal: tempo, sikap terhadap konflik, dan apa yang dianggap penting. D melihat S lamban dan ragu-ragu, S melihat D menekan dan kurang menghargai. Meski begitu, keduanya saling melengkapi dengan sempurna: D mendobrak dan memulai, S menjaga kesinambungan, menuntaskan pekerjaan, dan mempertahankan keutuhan tim. Ini hanya berhasil bila aturannya jelas: D mengurangi tekanan dan memberi tahu lebih dulu soal perubahan, S belajar berkata “tidak” dan menyatakan ketidaksetujuan dengan kata-kata, bukan dengan diam.",
           "common": ["Praktis: bagi keduanya, yang penting pekerjaan selesai", "Setia pada komitmen yang sudah diambil", "Tidak suka omong kosong dan pencitraan"],
           "friction": ["Tempo: D mendesak, S butuh waktu", "Konflik: D menghadapinya dengan enteng, S menghindarinya dengan segala cara", "S diam-diam mengiyakan tetapi tidak mengerjakan, D menganggapnya sabotase"],
@@ -6515,7 +6515,7 @@
           }
         },
         "II": {
-          "summary": "Dua orang yang menyukai orang lain, ide, dan perhatian. Bersama-sama, suasananya seru dan ringan, tetapi harus ada yang mengawal tenggat dan detail.",
+          "summary": "Keduanya suka bergaul, bertukar ide, dan menjadi pusat perhatian. Saat mereka bersama, suasana terasa santai dan menyenangkan. Tetap perlu ada yang memantau tenggat dan memperhatikan detail.",
           "text": "Pasangan I dan I berarti energi, optimisme, dan arus ide yang deras. Mereka cepat akrab, saling mendukung, dan menciptakan suasana yang membuat orang betah bekerja. Masalah datang dari luar: janji sudah diberikan, tenggat terlupakan, detail tidak diperiksa siapa pun. Jebakan lainnya adalah persaingan merebut perhatian: keduanya ingin menjadi pusat perhatian, dan percakapan berubah menjadi dua monolog. Pasangan seperti ini membutuhkan jangkar dari luar: kesepakatan tertulis, kalender, dan rekan kerja dengan C atau S yang menonjol.",
           "common": ["Supel dan mudah menjalin kontak", "Optimisme dan keyakinan pada ide", "Tidak suka formalitas dan rutinitas"],
           "friction": ["Keduanya berbicara, tidak ada yang mendengarkan", "Janji tanpa rencana: tenggat dan detail terbengkalai", "Konflik didiamkan demi menjaga suasana tetap menyenangkan"],
@@ -6549,7 +6549,7 @@
           }
         },
         "IC": {
-          "summary": "Dua kutub yang berlawanan: I hidup dari orang-orang dan kesan, C dari fakta dan ketepatan. Pasangan sulit yang menjadi kuat bila ada kepercayaan.",
+          "summary": "I bersemangat saat bertemu orang dan mencoba hal baru, sedangkan C mengutamakan fakta dan ketepatan. Meski awalnya sulit menyesuaikan diri, keduanya bisa bekerja sama dengan baik setelah saling percaya.",
           "text": "I dan C berbeda pada kedua sumbu: tempo dan fokus. I banyak bicara, cepat memutuskan, dan mengandalkan perasaan; C sedikit bicara, memutuskan setelah memeriksa, dan mengandalkan data. Di mata C, I tampak dangkal; di mata I, C tampak membosankan dan dingin. Namun, bersama-sama mereka saling menutupi kekurangan sepenuhnya: I menjual, menginspirasi, dan bernegosiasi, C memastikan apa yang dijanjikan benar-benar berjalan. Syaratnya adalah saling menghargai: I mengakui nilai pemeriksaan, C mengakui nilai hubungan antarpribadi.",
           "common": ["Ketertarikan pada ide, meski dari sudut yang berbeda", "Sama-sama ingin hasil yang baik: I ingin indah, C ingin benar", "Tidak ada perebutan kekuasaan: keduanya tidak butuh kendali demi kendali itu sendiri"],
           "friction": ["I berjanji, C memeriksa dan menemukan ketidaksesuaian", "C butuh ketenangan dan waktu, I butuh interaksi dan kecepatan", "Sikap emosional I menjengkelkan C, sikap C yang serba menahan diri melukai I"],
@@ -6583,7 +6583,7 @@
           }
         },
         "SC": {
-          "summary": "Pasangan yang tenang dan saksama: S menjaga hubungan, C menjaga kualitas. Sangat baik untuk pekerjaan pendampingan dan proses, tetapi berat saat menghadapi perubahan.",
+          "summary": "S dan C bekerja dengan tenang dan teliti. S menjaga hubungan baik, sedangkan C menjaga kualitas kerja. Keduanya andal dalam mendampingi orang lain dan memastikan pekerjaan berjalan lancar, tetapi perubahan bisa terasa berat bagi mereka.",
           "text": "S dan C sama-sama bertempo tenang: keduanya tidak suka terburu-buru, menghargai keteraturan dan kepastian, serta memikirkan setiap langkah dengan matang. Perbedaannya ada pada fokus: S memikirkan orang dan keharmonisan, C memikirkan aturan dan fakta. Bersama-sama mereka membangun proses paling kokoh di dalam tim, tetapi sulit menerima hal baru, dan perubahan mereka jalani berdua dengan lambat. Konflik khasnya berlangsung diam-diam: C mengkritik kesalahan dan di mata S tampak tidak berperasaan, sedangkan S melonggarkan aturan demi orang lain dan di mata C tampak kurang tegas.",
           "common": ["Kehati-hatian dan keputusan yang dipikirkan matang", "Menghargai keteraturan dan kesepakatan", "Tidak suka ketergesaan, kekacauan, dan tekanan"],
           "friction": ["C menempatkan aturan di atas hubungan, S sebaliknya", "Keduanya menolak perubahan, sehingga tim jalan di tempat", "Kritik dari C dirasakan S sebagai sikap dingin terhadap dirinya"],
@@ -6601,7 +6601,7 @@
           }
         },
         "CC": {
-          "summary": "Pasangan para ahli: ketepatan, logika, dan standar tinggi. Bersama-sama mereka menghasilkan pekerjaan tanpa cela, tetapi lama, dan cenderung memperdebatkan hal-hal kecil.",
+          "summary": "Keduanya menghargai ketepatan, logika, dan standar yang tinggi. Hasil kerja mereka biasanya sangat teliti, tetapi prosesnya bisa lama karena mereka cenderung memperdebatkan hal-hal kecil.",
           "text": "Dua C berbicara dalam bahasa yang sama: fakta, kriteria, risiko. Mereka saling menghargai kompetensi dan menghasilkan pekerjaan yang tidak bisa dicela. Masalahnya ada pada tempo dan perfeksionisme: setiap detail dibahas, setiap keputusan ditunda sampai benar-benar yakin, dan perdebatan soal satu tanda koma bisa berlangsung seminggu. Jebakan lainnya adalah sikap serba menahan diri: keduanya tidak membicarakan ketegangan, sehingga perbedaan pendapat berubah menjadi saling diam yang dingin. Pasangan seperti ini membutuhkan tenggat dari luar dan kesepakatan bahwa “cukup baik” pun dapat diterima.",
           "common": ["Standar kualitas yang tinggi", "Berpegang pada data dan logika", "Disiplin dan taat pada kesepakatan"],
           "friction": ["Perfeksionisme berlipat ganda, tenggat terlewat", "Perdebatan soal detail tanpa keputusan atas pokok persoalan", "Ketegangan tidak dibicarakan dan terus menumpuk"],
@@ -6865,8 +6865,8 @@
     "report.legendMost": "Citra publik",
     "report.legendLeast": "Diri alami",
     "report.statsTitle": "Intensitas gaya",
-    "report.statMeta": "{most} paling · {least} paling tidak · {net}",
-    "report.howto": "<b>Cara membaca.</b> Profil akhir adalah selisih antara jawaban “paling menggambarkan saya” dan “paling tidak menggambarkan saya”. Citra publik adalah cara Anda berusaha bersikap di tempat kerja. Diri alami adalah cara Anda bersikap ketika tidak memikirkannya. Nilai di atas titik tengah (50%) dianggap menonjol.",
+    "report.statMeta": "Sesuai: {most} · Tidak sesuai: {least} · {net}",
+    "report.howto": "<b>Cara membaca grafik.</b> Profil akhir dihitung dari jumlah jawaban “paling sesuai” dikurangi jumlah jawaban “paling tidak sesuai”. Citra publik menggambarkan cara Anda berusaha bersikap di tempat kerja. Diri alami menggambarkan cara Anda bersikap secara spontan. Gaya dengan nilai di atas titik tengah (50%) dianggap menonjol.",
     "report.traits": "Ciri utama",
     "report.secondary": "Gaya sekunder: {k} · {name}.",
     "report.secondaryAddon": "Gaya ini melengkapi gaya utama dengan {addon}.",

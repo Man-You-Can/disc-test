@@ -46,8 +46,8 @@
       "strengths": ["Você toma decisões com rapidez e assume a responsabilidade por elas", "Você não perde o rumo em uma crise e age quando os outros hesitam", "Você estabelece metas ambiciosas e as alcança", "Você fala de forma direta, sem meias-palavras"],
       "growth": ["Impaciência com quem trabalha mais devagar ou com mais cautela", "Tendência a impor a decisão sem ouvir alternativas", "Rispidez na comunicação, que os outros sentem como pressão"],
       "motivation": ["Autoridade e poder de influenciar o rumo das coisas", "Tarefas difíceis e desafios", "Liberdade, sem microgerenciamento", "Resultados mensuráveis e vitórias"],
-      "stress": "Sob pressão, você endurece e perde a paciência: interrompe, chama tudo para si e passa por cima das regras para ganhar tempo. O que ajuda: autonomia clara e espaço para agir por conta própria.",
-      "communication": ["Mensagens curtas e diretas: resultados, prazos, opções", "Sem introduções longas nem rodeios", "Opções em vez de uma solução pronta: você quer decidir por conta própria", "Argumentos com fatos, não com emoções"],
+      "stress": "Sob pressão, você pode perder a paciência, interromper os outros e tentar resolver tudo por conta própria. Às vezes, acaba deixando alguma regra de lado para ganhar tempo. Ajuda saber quais decisões cabem a você e ter autonomia para agir.",
+      "communication": ["Mensagens curtas e diretas: resultados, prazos, opções", "Sem introduções longas nem rodeios", "Opções em vez de uma solução pronta: você quer decidir por conta própria", "Argumentos baseados em fatos, sem apelos emocionais"],
       "environment": "Ambiente dinâmico, com muita autonomia, metas claras e ligação direta entre esforço e resultado. Rotina e controle rígido desmotivam."
     },
     "I": {
@@ -57,23 +57,23 @@
       "motivation": ["Reconhecimento e aprovação", "Convívio e trabalho em equipe", "Liberdade para se expressar", "Novidade e variedade de tarefas"],
       "stress": "Sob pressão, você perde o foco e age por impulso, evita conversas desagradáveis e pode enxergar a situação com otimismo demais. O que ajuda: conversar abertamente e contar com o apoio dos colegas.",
       "communication": ["Primeiro o contato pessoal, depois a pauta", "Espaço para falar e discutir ideias", "Reconhecimento público das suas contribuições", "Acordos registrados por escrito: isso ajuda os dois lados"],
-      "environment": "Ambiente aberto e amigável, com muito contato, reconhecimento e liberdade em relação a normas rígidas. Isolamento e monotonia esgotam a energia."
+      "environment": "Um ambiente aberto e acolhedor, com bastante interação entre as pessoas, reconhecimento e poucas regras rígidas. O isolamento e a monotonia acabam com sua energia."
     },
     "S": {
       "traits": ["Paciente", "Confiável", "Calmo(a)", "Atento(a) às pessoas", "Constante"],
       "strengths": ["As pessoas podem contar com você no longo prazo", "Você sabe ouvir e apoiar os outros", "Você trabalha com paciência e método", "Você une a equipe e apazigua os conflitos"],
-      "growth": ["Resistência a mudanças, mesmo às que trazem benefícios", "Dificuldade de dizer não e de defender a própria posição", "Guardar a discordância para si em nome da paz"],
+      "growth": ["Resistência a mudanças, mesmo às que trazem benefícios", "Dificuldade de dizer não e de defender a própria posição", "Deixar de dizer que discorda para evitar conflitos"],
       "motivation": ["Estabilidade e previsibilidade", "Gratidão sincera pela contribuição", "Expectativas e regras do jogo claras", "Trabalho em uma equipe unida"],
       "stress": "Sob pressão, você se fecha, cede demais e adia decisões. Mudanças repentinas e conflitos abertos são especialmente difíceis de suportar. O que ajuda: tempo para se adaptar e uma conversa tranquila.",
-      "communication": ["Aviso prévio sobre mudanças e uma explicação de por que são necessárias", "Que perguntem sua opinião diretamente: você raramente a dá por iniciativa própria", "Nada de pressão, e tempo para responder com calma", "Agradecimento por contribuições específicas"],
-      "environment": "Ambiente estável, com processos claros, boas relações e um ritmo razoável de mudanças. Caos, trocas constantes de contexto e competição agressiva desgastam."
+      "communication": ["Aviso prévio sobre mudanças e uma explicação de por que são necessárias", "Que perguntem sua opinião diretamente: você raramente a dá por iniciativa própria", "Tempo para responder com calma, sem pressão", "Agradecimento por contribuições específicas"],
+      "environment": "Um ambiente estável, com processos claros, boas relações e mudanças num ritmo razoável. A desorganização, a competição acirrada e a necessidade de alternar entre tarefas o tempo todo podem causar desgaste."
     },
     "C": {
       "traits": ["Preciso(a)", "Analítico(a)", "Cauteloso(a)", "Sistemático(a)", "Reservado(a)"],
       "strengths": ["Alta qualidade do trabalho e atenção aos detalhes", "Lógica e objetividade nas avaliações", "Capacidade de prever riscos e planejar", "Disciplina e respeito aos acordos"],
       "growth": ["Perfeccionismo e atrasos em busca do ideal", "Crítica excessiva a si e aos outros", "Mergulhar na análise em vez de agir"],
       "motivation": ["Padrões e critérios de qualidade claros", "Tempo para analisar e se preparar", "Reconhecimento como especialista", "Decisões lógicas e bem fundamentadas"],
-      "stress": "Sob pressão, você se retrai, passa a criticar tudo e se perde nos detalhes. Ter de agir sem dados irrita. O que ajuda: critérios claros e tempo para conferir.",
+      "stress": "Sob pressão, você tende a se fechar, a fazer críticas em excesso e a se perder nos detalhes. Ter de agir sem dados pode causar irritação. Critérios claros e tempo para conferir as informações ajudam.",
       "communication": ["Fatos, números e argumentos preparados com antecedência", "Tempo para pensar, em vez da cobrança de uma resposta imediata", "Respeito aos procedimentos e aos acordos", "Críticas específicas e objetivas, sem emoção"],
       "environment": "Ambiente estruturado, com padrões claros, acesso à informação e possibilidade de trabalhar com concentração. Incerteza, pressa e pressão emocional reduzem a eficiência."
     }
@@ -104,7 +104,7 @@
     },
     "I": {
       "name": "Inspirador",
-      "summary": "Você age por meio das pessoas: faz contatos com facilidade, contagia com entusiasmo, convence pela palavra e pelo clima que cria. Reconhecimento e convívio são importantes para você, enquanto formalidades e rotina cansam rápido.",
+      "summary": "Você faz contatos com facilidade e sabe conquistar a adesão das pessoas com seu entusiasmo e sua maneira de falar. Valoriza o reconhecimento e o convívio com os outros. Formalidades e rotina logo cansam você.",
       "careers": ["Vendas e desenvolvimento de negócios", "Marketing, relações públicas, imprensa", "Apresentador de eventos, instrutor, palestrante", "RH: recrutamento e integração", "Atendimento a clientes e parceiros"],
       "team": "Cria o clima e as conexões: apresenta as pessoas, espanta o desânimo, é o primeiro a propor ideias e o primeiro a divulgá-las fora da equipe. Com ele, a equipe é mais viva, e as apresentações, mais convincentes. Faz bem a ele um parceiro que cuide dos prazos e dos detalhes; senão, o entusiasmo se descola dos fatos.",
       "with": {
@@ -150,7 +150,7 @@
     },
     "C": {
       "name": "Analista",
-      "summary": "Você se apoia em fatos e padrões: verifica, analisa, planeja e não gosta de decisões precipitadas. Para você, qualidade e fazer certo importam mais do que rapidez e aparências.",
+      "summary": "Você se baseia em fatos e critérios claros. Antes de decidir, confere os dados, analisa a situação e faz planos. Para você, fazer um bom trabalho é mais importante do que terminar rápido ou causar uma boa impressão.",
       "careers": ["Analista, pesquisador", "Finanças, auditoria, contabilidade", "Engenheiro, desenvolvedor, analista de testes", "Advogado, compliance, controle de qualidade", "Arquiteto de processos e sistemas"],
       "team": "Garante que o que foi feito funcione: confere, encontra os erros antes que os clientes os encontrem e se antecipa aos riscos. Com ele, a equipe é mais precisa, porém mais lenta. Vale a pena explicar aos colegas a lógica das suas exigências e, às vezes, aceitar o “bom o suficiente”.",
       "with": {
@@ -173,7 +173,7 @@
     },
     "DI": {
       "name": "Pioneiro",
-      "summary": "Garra e carisma: você avança rápido rumo ao objetivo e sabe fazer as pessoas embarcarem com você. Convence pela energia e pelo entusiasmo, decide na hora, mas nem sempre tem paciência para detalhes e cautela.",
+      "summary": "Com garra e carisma, você avança rápido em direção à meta e leva os outros junto. Seu entusiasmo ajuda a convencer as pessoas. Você decide na hora, mas às vezes deixa passar detalhes e assume riscos por falta de cautela.",
       "careers": ["Fundador, líder de startup", "Diretor de vendas", "Líder de lançamento de novos produtos e mercados", "Porta-voz, palestrante", "Negociador comercial"],
       "team": "É quem dá a largada: define uma meta ambiciosa, encontra aliados e lidera. Insubstituível no início de um projeto e em negociações que exigem garra e carisma ao mesmo tempo. No longo prazo, precisa de colegas com S e C, que levem o que foi começado até o fim e confiram os detalhes.",
       "with": {
@@ -196,7 +196,7 @@
     },
     "DC": {
       "name": "Estrategista",
-      "summary": "Resultado por meio da qualidade: você é exigente consigo e com os outros, pensa de forma sistêmica e não decide sem argumentos. Forte em tarefas complexas, mas pode dar a impressão de frieza e de crítica excessiva.",
+      "summary": "Você exige qualidade tanto no próprio trabalho quanto no dos outros. Percebe como as partes de um problema se relacionam e busca bons motivos para tomar uma decisão. Tem facilidade com tarefas complexas, mas seu rigor pode passar uma impressão de frieza ou de crítica excessiva.",
       "careers": ["Gestor de projetos complexos", "Diretor de desenvolvimento de negócios, estrategista", "Líder de equipe de engenharia ou de análise", "Consultor de gestão", "Diretor financeiro"],
       "team": "Une garra e qualidade: estabelece um padrão alto e o alcança, pensa de forma sistêmica, vê os riscos antes dos outros. Com ele, a equipe é focada e produtiva, mas pode sentir frieza e a sensação de estar sempre sob avaliação. Faz bem a ele reconhecer com mais frequência a contribuição das pessoas e explicar as decisões, não só exigir.",
       "with": {
@@ -242,7 +242,7 @@
     },
     "ID": {
       "name": "Motivador",
-      "summary": "Energia e ímpeto: você contagia as pessoas com ideias e não teme tomar a iniciativa. Tem facilidade para “vender” ideias e metas, mas corre o risco de superestimar as próprias forças e subestimar os detalhes.",
+      "summary": "Você toma a iniciativa com facilidade e sabe transmitir seu entusiasmo pelas ideias. Consegue mobilizar as pessoas em torno de uma meta, mas pode assumir mais do que dá conta e subestimar o tempo que os detalhes exigem.",
       "careers": ["Vendas e negociações de alto nível", "Líder de equipe de vendas ou de marketing", "Organizador de eventos e comunidades", "Instrutor, palestrante motivacional", "Desenvolvimento de parcerias"],
       "team": "Energiza e lidera: contagia com ideias, levanta o ânimo, não tem medo de tomar a iniciativa nem de aparecer. Bom onde é preciso convencer e inspirar muita gente de uma vez. Corre o risco de superestimar as forças e prometer mais do que é possível, por isso precisa de um parceiro que o mantenha com os pés no chão: prazos, recursos, detalhes.",
       "with": {
@@ -265,7 +265,7 @@
     },
     "IS": {
       "name": "Mentor",
-      "summary": "Calor humano e envolvimento: você cativa as pessoas, sabe dar apoio e unir a equipe. Você valoriza as relações e o clima, e conflitos e exigências duras são difíceis para você.",
+      "summary": "Com seu jeito acolhedor, você conquista as pessoas, oferece apoio e une a equipe. Como valoriza as relações e o clima do grupo, pode ter dificuldade para lidar com conflitos e cobranças mais firmes.",
       "careers": ["Mentor, coach, professor", "Business partner de RH (HRBP), integração e treinamento", "Acompanhamento de clientes-chave", "Líder de equipe de atendimento ou de equipe coesa", "Mediador, facilitador"],
       "team": "Aquele que as pessoas procuram para conversar: ouve, apoia, conecta as pessoas e mantém o clima. Com ele, a equipe é mais acolhedora e mais estável. Tem dificuldade com decisões duras e conversas desagradáveis; faz bem a ele lembrar que um feedback honesto também é cuidado.",
       "with": {
@@ -357,7 +357,7 @@
     },
     "SD": {
       "name": "Construtor",
-      "summary": "Perseverança e paciência: você conduz as coisas ao resultado com calma, mas com firmeza, sem se perder em discussões desnecessárias. É de confiança no longo prazo, embora, de fora, sua persistência possa parecer teimosia.",
+      "summary": "Você leva o que começa até o fim, com calma e firmeza, sem se perder em discussões desnecessárias. As pessoas sabem que podem contar com você ao longo do tempo, embora às vezes confundam sua persistência com teimosia.",
       "careers": ["Supervisor de setor, de turno ou de produção", "Gerente de projetos de ciclo longo", "Logística, suprimentos, manutenção", "Ofícios manuais e profissões de engenharia", "Dono de um pequeno negócio consolidado"],
       "team": "Leva ao resultado com calma e firmeza: sem pressa, sem discussões desnecessárias, mas também sem recuar. Confiável no longo prazo, não tem medo de responsabilidade. Visto de fora, pode parecer teimoso; faz bem a ele explicar as suas decisões e dar aos colegas a chance de influenciá-las.",
       "with": {
@@ -380,7 +380,7 @@
     },
     "CD": {
       "name": "Perfeccionista",
-      "summary": "Padrões e vontade: você exige precisão de si e dos outros, enxerga erros rapidamente e não teme apontá-los. Forte em tarefas complexas e especializadas, mas pode exagerar no rigor e se fechar demais.",
+      "summary": "Você tem um alto padrão de exigência e cobra precisão tanto de si quanto dos outros. Percebe os erros rapidamente e não hesita em apontá-los. Destaca-se em tarefas complexas que exigem conhecimento técnico, mas às vezes exagera no rigor e se fecha demais.",
       "careers": ["Auditoria, controle, inspeção", "Arquiteto de sistemas, engenheiro-chefe", "Pesquisa científica, perícia", "Análise financeira, gestão de riscos", "Líder de área de especialistas"],
       "team": "Garantia de qualidade: vê os erros antes de todos, exige precisão e não tem medo de dizer isso. Com ele, a equipe trabalha melhor, mas pode se sentir sob verificação constante. Vale a pena começar pelo que foi bem feito e explicar os critérios antes, não depois.",
       "with": {
@@ -403,7 +403,7 @@
     },
     "CS": {
       "name": "Metódico",
-      "summary": "Precisão e constância: você trabalha com atenção, confere os detalhes e se apoia em métodos comprovados. Especialista de confiança, para quem incerteza e mudanças rápidas são difíceis.",
+      "summary": "Você trabalha com cuidado e constância, confere os detalhes e usa métodos que já deram certo. As pessoas confiam no seu conhecimento, mas pode ser difícil para você lidar com incertezas e mudanças rápidas.",
       "careers": ["Engenheiro, desenvolvedor, analista de testes", "Analista de dados, pesquisador", "Contador, auditor, analista de normas e procedimentos", "Diagnóstico médico, laboratório", "Redator técnico, documentação"],
       "team": "Profissional confiável: trabalha com cuidado, confere os detalhes, se apoia em métodos comprovados e não decepciona. A equipe confia nas suas conclusões. Tem dificuldade com incerteza e mudanças rápidas; ajuda quando as mudanças são explicadas com antecedência e quando esperam dele não uma reação imediata, mas uma resposta ponderada.",
       "with": {
@@ -426,7 +426,7 @@
     },
     "CI": {
       "name": "Consultor",
-      "summary": "Análise e contato: você sabe se aprofundar em uma questão e explicá-la aos outros de forma acessível. Combinação rara: cautela nas conclusões e leveza na comunicação. Às vezes, o conflito interno entre “conferir” e “compartilhar” atrapalha.",
+      "summary": "Você sabe analisar um assunto a fundo e explicá-lo de forma simples. Combina cautela ao tirar conclusões com facilidade para conversar. Às vezes, fica em dúvida entre apresentar o que descobriu ou conferir tudo mais uma vez.",
       "careers": ["Consultor, analista com apresentação de resultados", "Professor, designer instrucional", "Analista de produto, pesquisador de UX", "Vendas técnicas, pré-venda", "Autor de materiais didáticos e documentação"],
       "team": "Tradutor entre os especialistas e as pessoas: entende do assunto e sabe explicá-lo de um jeito que todos entendam. Valioso onde é preciso tanto conferir quanto convencer. A contradição interna entre “conferir” e “compartilhar” às vezes trava o trabalho; ajuda um acordo sobre em que casos uma conclusão preliminar basta.",
       "with": {
@@ -949,7 +949,7 @@
           "Alow": "Você costuma dizer do que discorda, mesmo quando o resto do grupo já parece ter chegado a um acordo.",
           "Nhigh": "Depois de uma conversa difícil, você pode passar um bom tempo pensando no que poderia ter dito.",
           "Nlow": "Quando os planos mudam de repente, você costuma manter a calma e pensar no próximo passo.",
-          "balanced": "Seus cinco resultados ficaram perto do meio da escala. As diferenças podem aparecer com mais clareza nas duas facetas de cada traço."
+          "balanced": "Seus cinco resultados ficaram perto do meio da escala. As diferenças podem ser mais visíveis entre os dois aspectos de cada traço."
         },
         "interview": {
           "question": "O que perguntar na entrevista de emprego?",
@@ -1042,15 +1042,15 @@
           "Em casal",
           "Quando vocês decidem o que fazer no fim de semana?",
           "Um de vocês quer planejar na quarta-feira. O outro prefere decidir na manhã do sábado.",
-          "Concordem sobre um horário para se encontrar. Mantêm duas opções abertas e escolhem uma quando veem como se sentem.",
+          "Combinem um horário para se encontrar. Deixem duas opções em aberto e decidam na hora o que estão com vontade de fazer.",
           "No trabalho",
           "O que precisa estar pronto até quarta-feira?",
           "Um colega espera slides prontos. O outro planeja compartilhar apenas um esboço.",
-          "Definem o primeiro marco juntos. Por exemplo, concordam em três pontos-chave e um rascunho de uma diapositiva. Deixe o autor decidir como chegar lá.",
+          "Definam juntos o que deve estar pronto na primeira etapa. Pode ser, por exemplo, uma lista com três ideias principais e o rascunho de um slide. Deixem que a pessoa responsável pela apresentação decida por onde começar.",
           "Entre amigos",
-          "Você precisa de um roteiro detalhado?",
+          "Vocês precisam de um roteiro detalhado?",
           "Um amigo já está verificando passagens e mapeando o trajeto. O outro quer espaço para decisões espontâneas.",
-          "Definam um orçamento e reservem seus transportes. Cada um pode sugerir uma atividade e escolher o trajeto juntos ao chegar.",
+          "Combinem quanto vão gastar e como vão viajar. Cada um sugere uma atividade. Quando chegarem, escolham o roteiro juntos.",
           "Abertura à experiência",
           "Conscienciosidade",
           "Extroversão",
@@ -1158,32 +1158,32 @@
           "vida social",
           "respostas ao estresse",
           "Quem geralmente sugere tentar algo novo? O que ajudaria vocês a dar o primeiro passo?",
-          "Como vocês poderiam discordar de forma que mantenha a conversa fluindo?",
-          "Em que momento cada um de vocês prefere tempo sossegado à companhia?",
+          "Como vocês podem dizer que discordam sem interromper a conversa?",
+          "Em que momentos cada um de vocês prefere ficar um pouco a sós?",
           "O que ajudaria mais agora? Conselhos, um intervalo ou uma chance de conversar?",
           "O que vocês dois gostam de planejar com antecedência?",
-          "Que nova atividade vocês dois gostaria de tentar?",
-          "Pense em um momento em que ambos se sentiram energizados após se encontrarem. O que vocês gostaram?",
-          "Pense em um momento em que discutiram um desacordo calmamente. O que ajudou?",
+          "Que atividade nova vocês dois gostariam de experimentar?",
+          "Lembrem de um encontro depois do qual vocês dois se sentiram com mais energia. Do que mais gostaram?",
+          "Pensem em uma vez em que conseguiram conversar com calma apesar de discordarem. O que ajudou?",
           "O que ajuda cada um de vocês a relaxar após um dia difícil?",
           "Maior semelhança",
           "Menor diferença",
-          "As cinco pontuações coincidem. Pense em uma situação similar. O que cada um fez?",
+          "As cinco pontuações coincidem. Pensem em uma dificuldade que vocês dois já enfrentaram. Como cada um reagiu?",
           "Seu relatório está pronto",
-          "Vocês dois podem baixar o arquivo até",
+          "O arquivo fica disponível para as duas pessoas até",
           "Uma cópia foi enviada por e-mail para você.",
           "Estamos enviando uma cópia por e-mail.",
-          "O comprador recebe uma cópia.",
+          "Quem fez a compra receberá uma cópia por e-mail.",
           "Baixar PDF compartilhado ↓",
-          "Relatório compartilhado",
-          "Apenas a pessoa que te convidou pode pedir o PDF. Após o pagamento, estará disponível aqui em ambos os navegadores originais.",
+          "Relatório compartilhado por",
+          "Só a pessoa que convidou você pode pedir o PDF. Após o pagamento, cada pessoa poderá baixar o arquivo aqui pelo mesmo navegador que usou para a comparação.",
           "Aguardando confirmação de pagamento",
           "Se já pagou, espere o banco confirmar.",
           "Voltar ao pagamento ·",
           "Um PDF para dois",
           "Explorar as cinco situações",
-          "9 páginas cobrindo dez aspectos, gatilhos para conversas e um plano para a semana.",
-          "Relatório de amostra ↗",
+          "9 páginas com a análise dos dez aspectos, frases para começar a conversa e um plano para a semana.",
+          "Exemplo de relatório ↗",
           "Pagamento falhou. Você pode tentar novamente.",
           "E-mail para receber o PDF",
           "Pagar pelos dois",
@@ -1196,7 +1196,7 @@
           "Comparação gratuita",
           "· Acesso até",
           "Pedido",
-          "Discutir juntos ·",
+          "Para conversar a dois ·",
           "Fechar e excluir a comparação",
           "Abrir comparação",
           "Big Five a dois",
@@ -3428,7 +3428,7 @@
             "social": "Sociabilidade e espontaneidade",
             "balanced": "Perfil equilibrado"
           },
-          "graphHelp": "A linha contínua mostra os cinco traços. Cada traço tem dois aspectos. A linha tracejada mostra o primeiro e a pontilhada, o segundo. Selecione uma legenda para ocultar ou exibir a linha.",
+          "graphHelp": "A linha contínua mostra os cinco traços. Cada traço tem dois aspectos. A linha tracejada mostra o primeiro e a pontilhada, o segundo. Selecione um item da legenda abaixo do gráfico para ocultar ou exibir a linha correspondente.",
           "series": [
             "Traços",
             "Aspecto 1",
@@ -3462,7 +3462,7 @@
         ],
         "disc": {
           "title": "Agora, o seu estilo no trabalho e na comunicação",
-          "text": "O Big Five descreve a personalidade como um todo. O teste DISC mostra como você age no trabalho e na comunicação: seu estilo predominante, seus pontos fortes e como se entender com pessoas de outros estilos. 10 minutos, grátis.",
+          "text": "O Big Five descreve sua personalidade como um todo. O teste DISC mostra como você trabalha e se comunica. Descubra seu estilo predominante, seus pontos fortes e como se entender melhor com pessoas de outros estilos. O teste é grátis e leva cerca de 10 minutos.",
           "button": "Fazer o teste DISC"
         },
         "again": "Refazer o teste"
@@ -3473,22 +3473,22 @@
           "en": "Openness",
           "what": "O quanto ideias novas, experiências, arte e questões complexas atraem você.",
           "high": "O novo desperta seu interesse: ideias, livros, lugares, pontos de vista incomuns. Você percebe conexões com facilidade, gosta de entender como as coisas funcionam e valoriza a beleza. A rotina e o “sempre foi assim” cansam você rápido — no trabalho, você precisa de espaço para explorar.",
-          "mid": "Você se abre ao novo quando ele faz sentido, mas não busca novidade só pela novidade. Pode se envolver com uma ideia ou um livro, ou trabalhar com calma com um método já testado — depende da situação.",
-          "low": "Você é uma pessoa prática: valoriza o que é testado, claro e útil. Raciocínios abstratos e experimentos interessam a você quando trazem um resultado concreto. Em compensação, é possível contar com você quando o que se precisa é bom senso e estabilidade."
+          "mid": "Você se abre a novas experiências quando elas fazem sentido. Dependendo da situação, pode mergulhar em uma ideia ou em um livro ou preferir seguir um método que já deu certo.",
+          "low": "Você valoriza soluções práticas, claras e de eficácia comprovada. Ideias abstratas e experimentos atraem seu interesse quando levam a algo concreto. As pessoas podem contar com você quando a situação pede bom senso e estabilidade."
         },
         "C": {
           "name": "Conscienciosidade",
           "en": "Conscientiousness",
-          "what": "O quanto você tem foco, organização e leva as tarefas até o fim.",
+          "what": "Até que ponto você mantém o foco, se organiza e leva as tarefas até o fim.",
           "high": "Você cumpre o que promete, planeja e termina o que começa. Ter as tarefas em ordem é natural para você, e as pessoas contam com isso. O outro lado: é difícil relaxar e abrir mão do controle, e o descuido dos outros pode irritar bastante.",
-          "mid": "Você se concentra quando a tarefa é importante e se permite flexibilidade quando não é. Tem planos, mas não inflexíveis; mantém a ordem quando é preciso.",
+          "mid": "Você se organiza quando a tarefa é importante e se permite mais flexibilidade nas demais situações. Faz planos, mas sabe adaptá-los quando precisa.",
           "low": "Você age com flexibilidade e conforme o momento, muda de planos com facilidade e não gosta de regras rígidas. Isso ajuda a improvisar, mas prazos, rotina e detalhes custam mais — lembretes externos e combinados simples ajudam."
         },
         "E": {
           "name": "Extroversão",
           "en": "Extraversion",
-          "what": "Quanta energia você tira das pessoas, das conversas e da ação.",
-          "high": "Você ganha energia com pessoas e acontecimentos: conhece gente nova com facilidade, fala bastante, toma a iniciativa. Silêncio e solidão por muito tempo logo cansam você. Vale deixar espaço também para quem fala mais baixo.",
+          "what": "Quanta energia você ganha ao conviver com outras pessoas, conversar e participar de atividades.",
+          "high": "O convívio com outras pessoas e os eventos dão energia a você. É fácil conhecer gente nova, puxar conversa e tomar a iniciativa. Passar muito tempo em silêncio e sem companhia pode cansar. Vale dar espaço também a quem costuma falar menos.",
           "mid": "Você se sente bem tanto em grupo quanto em momentos só seus. Pode conduzir a conversa ou ouvir — depende da situação e das pessoas.",
           "low": "Você poupa energia: prefere um círculo pequeno, conversas profundas e tempo só seu. Não busca o centro das atenções nem tem pressa de tomar a palavra — em compensação, pensa antes de falar."
         },
@@ -3497,7 +3497,7 @@
           "en": "Agreeableness",
           "what": "O quanto você se orienta pelas outras pessoas, pela cooperação e pela harmonia nas relações.",
           "high": "Pessoas e relações importam para você: você se solidariza, ajuda, busca o acordo e evita a aspereza. É fácil trabalhar com você. O risco é ceder onde valeria a pena defender sua posição.",
-          "mid": "Você presta atenção nas pessoas, mas também sabe defender seu ponto de vista. Ajuda de boa vontade, mas não à custa de si.",
+          "mid": "Você leva em conta as necessidades dos outros e sabe defender seu ponto de vista. Ajuda de boa vontade sem deixar suas próprias necessidades de lado.",
           "low": "Você fala com franqueza e age com independência: diz o que pensa, entra numa discussão sem receio e coloca a tarefa acima dos sentimentos alheios. Isso ajuda em negociações e decisões difíceis, mas nas relações pode soar como aspereza."
         },
         "N": {
@@ -3513,12 +3513,12 @@
         "IT": {
           "name": "Intelecto",
           "high": "Gosta de problemas complexos e entende rápido o que é novo.",
-          "mid": "Pensa com gosto em questões complexas, quando vale a pena.",
+          "mid": "Gosta de refletir sobre questões complexas quando vale a pena.",
           "low": "Prefere tarefas claras, sem teoria demais."
         },
         "OP": {
           "name": "Sensibilidade estética",
-          "high": "Sente com intensidade a arte, a música e a natureza; reflete e imagina muito.",
+          "high": "A arte, a música e a natureza despertam emoções fortes em você. É comum você refletir e dar asas à imaginação.",
           "mid": "Arte e imaginação têm seu lugar na sua vida, mas não o principal.",
           "low": "O real e o concreto interessam mais do que a fantasia e a arte."
         },
@@ -3544,17 +3544,17 @@
           "name": "Assertividade",
           "high": "Assume o comando e sabe conduzir os outros.",
           "mid": "Consegue tomar a palavra e liderar quando é preciso.",
-          "low": "Prefere deixar a condução com os outros e guarda a opinião para si."
+          "low": "Prefere que outras pessoas liderem e costuma guardar sua opinião para si."
         },
         "CO": {
           "name": "Compaixão",
           "high": "Percebe com sensibilidade o que os outros sentem e ajuda de boa vontade.",
           "mid": "Se solidariza, mas não se deixa absorver pelos problemas alheios.",
-          "low": "O que os outros sentem mexe menos com você do que a tarefa."
+          "low": "Costuma dar mais atenção à tarefa do que ao que as outras pessoas estão sentindo."
         },
         "PO": {
           "name": "Polidez",
-          "high": "Evita pressão e conflitos, respeita as regras e as outras pessoas.",
+          "high": "Evita pressionar as pessoas ou entrar em conflito com elas. Respeita as regras e os outros.",
           "mid": "Em geral age com tato, mas também sabe pressionar.",
           "low": "Não tem receio de conflito e vai atrás do que quer de forma direta."
         },
@@ -4811,7 +4811,7 @@
     "situations": {
       "intro": {
         "D": "Você decide rápido por onde começar e toma a iniciativa. Gosta de ver resultados e de ter liberdade para mudar os planos.",
-        "I": "Você faz amizades com facilidade e sabe empolgar as pessoas com uma ideia. Uma boa conversa dá energia, mas a rotina logo cansa.",
+        "I": "Você se aproxima das pessoas com facilidade e sabe despertar o interesse por uma ideia. Uma boa conversa dá energia, mas a rotina logo cansa.",
         "S": "Você cumpre o que promete, termina o que começa e ajuda as pessoas a chegar a um acordo. Valoriza a confiança e a previsibilidade.",
         "C": "Antes de decidir, você confere os dados e tira as dúvidas sobre a tarefa. Gosta de saber como o trabalho será avaliado.",
         "DI": "Você escolhe um caminho e logo consegue adesão do grupo. Na empolgação, pode prometer mais do que a equipe consegue entregar.",
@@ -4843,7 +4843,7 @@
         "inside": "No relatório ampliado, você descobre",
         "overview": "Seu perfil em detalhes",
         "excerpt": "Ver trechos do relatório",
-        "includes": "Tudo do relatório ampliado",
+        "includes": "O que o relatório ampliado inclui",
         "excerptShort": "Ver trechos",
         "preview": "Exemplo de perfil “{name}”",
         "visible": "Prévia de {shown} das {total} páginas",
@@ -5582,27 +5582,27 @@
       },
       "compare": {
         "title": "{a} e {b}",
-        "lead": "Dois perfis DISC lado a lado. Esta comparação é gratuita; o relatório “DISC para dois” mostra como tudo isso funciona com vocês, especificamente.",
+        "lead": "Aqui vocês podem comparar os dois perfis DISC de graça. O relatório “DISC para dois” explica como os estilos de vocês se combinam no dia a dia.",
         "legend": "Barra preenchida: {a}; barra só com contorno: {b}. O meio da escala, 50%, está marcado com um traço.",
         "profiles": "Perfis",
         "pairTitle": "A dupla de vocês em poucas palavras",
         "closeTitle": "Onde vocês se aproximam",
-        "close": "Nas escalas {list}, a diferença é menor que 15 pontos: é aí que fica mais fácil vocês se entenderem.",
-        "closeNone": "Não há escalas muito próximas: por isso, vale ainda mais combinar as regras com antecedência.",
+        "close": "Em {list}, a diferença entre as pontuações de vocês é de até 15 pontos. Nesses aspectos, talvez seja mais fácil se entenderem.",
+        "closeNone": "A diferença entre as pontuações de vocês passa de 15 pontos em todas as escalas. Vale a pena combinar antes como vocês vão se organizar.",
         "gapTitle": "Onde está a maior diferença",
         "gap": "Na escala {k}: {a} — {pa}%, {b} — {pb}%. O que essa diferença significa para vocês é analisado no relatório.",
         "gapSmall": "A diferença mais visível está na escala {k}, e ela é pequena: {a} — {pa}%, {b} — {pb}%.",
         "only": {
-          "title": "O que não está na comparação gratuita, mas está no relatório",
+          "title": "O que o relatório acrescenta à comparação gratuita",
           "text": "A frase sobre a dupla, acima, é a mesma para todos que têm esses estilos predominantes. O relatório é escrito para vocês:",
           "items": [
             ["Escrito para vocês", "com base nas quatro escalas de cada pessoa e nos estilos secundários, e não só no estilo predominante"],
             ["Cinco situações de atrito", "como cada uma aparece no trabalho e em casa, o que cada pessoa sente e o que ajuda"],
-            ["Frases prontas para cada pessoa", "regras para conversas e mensagens e uma frase para começar — separadas para cada lado"],
-            ["Como decidir em conjunto e interromper uma discussão", "três perguntas antes de uma decisão em comum, como a discussão escala no caso de vocês e como interrompê-la"],
+            ["Frases prontas para cada pessoa", "orientações para conversar e trocar mensagens, com uma frase para cada pessoa iniciar a conversa"],
+            ["Como decidir em conjunto e interromper uma discussão", "três perguntas antes de uma decisão conjunta, como as discussões entre vocês ganham força e o que ajuda a interrompê-las"],
             ["Trabalho e vida pessoal", "seções separadas, com ênfase na relação entre vocês: colegas, gestor e membro da equipe, casal, amigos ou familiares"],
             ["Folhas de trabalho", "o “Acordo da dupla”, o plano de 30 dias em dupla e o essencial em uma página"],
-            ["Cerca de 22 páginas em PDF em até 24 horas", "o relatório é escrito para o seu pedido, e uma pessoa o lê antes do envio"]
+            ["Cerca de 22 páginas em PDF em até 24 horas", "preparamos o relatório sob medida para vocês e uma pessoa faz a revisão antes do envio"]
           ]
         },
         "shareTitle": "Mande esta página para a outra pessoa",
@@ -5611,7 +5611,7 @@
         "copied": "Link copiado",
         "share": "Compartilhar",
         "bad": "O link da comparação está danificado ou incompleto. Peça para a pessoa mandar de novo.",
-        "same": "O link tem dois resultados iguais — não há o que comparar.",
+        "same": "O link contém o mesmo resultado duas vezes. Para comparar, é preciso incluir o resultado de outra pessoa.",
         "aria": "{k}: {a}% e {b}%",
         "pct": "{n}%",
         "profile": "{key} “{name}”",
@@ -6466,7 +6466,7 @@
           }
         },
         "DI": {
-          "summary": "O par mais enérgico: o D define a meta e o ritmo, o I contagia as pessoas. Juntos, lançam projetos, mas tendem a subestimar detalhes e cautela.",
+          "summary": "Esta é a dupla com mais energia. O perfil D define a meta e o ritmo, e o perfil I contagia os outros com seu entusiasmo. Vocês tiram projetos do papel, mas às vezes deixam passar detalhes e se arriscam demais.",
           "text": "D e I compartilham o ritmo rápido: os dois decidem na hora, gostam de desafios e não suportam rotina. A diferença está no foco: o D pensa no resultado; o I, nas pessoas e na impressão que causa. É uma complementação feliz: o D dá direção e firmeza; o I, contatos, ânimo e a capacidade de vender a ideia. Os atritos surgem quando o D vê a conversa do I como perda de tempo, e o I acha o D frio e ríspido. Os dois devem lembrar que, com tanta energia, alguém precisa cuidar dos detalhes.",
           "common": ["Ritmo rápido e disposição para agir sem longa preparação", "Otimismo e gosto por tarefas novas", "Aversão à rotina e ao microgerenciamento"],
           "friction": ["O D exige objetividade, o I se empolga com a conversa", "O I se ofende com a rispidez, o D se irrita com as emoções", "Os dois subestimam os prazos e deixam passar detalhes"],
@@ -6484,7 +6484,7 @@
           }
         },
         "DS": {
-          "summary": "Opostos nos dois eixos: o D é rápido e focado no resultado; o S, calmo e cuidadoso com as relações. O par mais difícil e um dos mais úteis.",
+          "summary": "Os estilos de vocês são opostos nos dois eixos. O perfil D busca resultados rápidos, e o perfil S avança com calma e cuida das relações. É a combinação mais desafiadora e uma das que mais podem render.",
           "text": "D e S diferem em tudo: no ritmo, na atitude diante do conflito, no que consideram importante. O D vê no S lentidão e indecisão; o S vê no D pressão e desrespeito. Ao mesmo tempo, o par se complementa perfeitamente: o D abre caminho e dá a partida; o S sustenta, leva até o fim e preserva a equipe. Isso só funciona com regras explícitas: o D reduz a pressão e avisa das mudanças; o S aprende a dizer “não” e a expressar o desacordo em voz alta, não com silêncio.",
           "common": ["Praticidade: para os dois, o que importa é o trabalho feito", "Fidelidade aos compromissos assumidos", "Aversão a conversa fiada e a pose"],
           "friction": ["Ritmo: o D apressa, o S precisa de tempo", "Conflito: o D entra nele com facilidade, o S evita a qualquer custo", "O S concorda em silêncio e não faz; o D vê isso como sabotagem"],
@@ -6502,7 +6502,7 @@
           }
         },
         "DC": {
-          "summary": "Os dois são voltados para a tarefa e o resultado, mas o D quer rápido, e o C quer certo. Um par forte para projetos complexos, se combinarem o ritmo.",
+          "summary": "Os dois se concentram na tarefa e no resultado. O perfil D prioriza a rapidez, e o perfil C, a precisão. Se combinarem o ritmo de trabalho, vocês formam uma dupla forte para projetos complexos.",
           "text": "D e C compartilham o foco na tarefa: para os dois, o trabalho importa mais do que o clima; os dois valorizam competência e não perdem tempo com conversa social. A diferença está no ritmo: o D decide com metade dos dados; o C quer reunir tudo e conferir. O D vê o C como um freio, alguém cauteloso demais; o C vê o D como irresponsável. Em um projeto complexo, é a melhor dupla: o D garante o movimento; o C, a qualidade e a proteção contra erros. A chave é decidir com antecedência onde é preciso velocidade e onde é preciso precisão.",
           "common": ["Foco na tarefa e no resultado, não nas relações", "Respeito pela competência e pela lógica", "Franqueza: os dois preferem fatos a emoções"],
           "friction": ["O D decide rápido, o C exige dados e tempo", "O C vê a garra como pressão; o D, a cautela como sabotagem", "Os dois são críticos e economizam nos elogios"],
@@ -6536,7 +6536,7 @@
           }
         },
         "IS": {
-          "summary": "Um par caloroso e amigável: o I inspira, o S apoia. Bom para o clima e para os clientes, pior para decisões difíceis.",
+          "summary": "Vocês formam uma dupla acolhedora. O perfil I inspira, e o perfil S oferece apoio. Isso favorece o clima da equipe e a relação com os clientes. Tomar decisões difíceis pode exigir mais esforço de vocês.",
           "text": "I e S têm em comum o foco nas pessoas: para os dois, importam as relações, o clima e o reconhecimento. A diferença está no ritmo: o I é rápido, espontâneo e gosta do novo; o S é calmo e prefere a ordem de sempre. Juntos, criam o ambiente mais acolhedor da equipe, mas têm dificuldade de tomar decisões duras, evitam conversas desagradáveis e podem deixar um problema se arrastar só para não magoar ninguém. O I consegue animar o S para as mudanças; o S, segurar o I nas promessas impulsivas.",
           "common": ["Atenção às pessoas e às relações", "Busca de consenso e de um bom clima", "Disposição para ajudar e apoiar"],
           "friction": ["O I muda os planos no meio do caminho, e isso tira o S do eixo", "Os dois evitam o conflito, e os problemas se acumulam", "O I fala muito; o S cede e cala sobre as próprias necessidades"],
@@ -6554,7 +6554,7 @@
           }
         },
         "IC": {
-          "summary": "Opostos: o I vive de pessoas e impressões; o C, de fatos e precisão. Um par difícil que, com confiança, se torna forte.",
+          "summary": "Seus estilos são opostos. O perfil I valoriza o contato com as pessoas e as novas experiências. O perfil C se baseia em fatos e busca precisão. Pode ser difícil se entender no começo, mas, com confiança, vocês formam uma dupla forte.",
           "text": "I e C diferem nos dois eixos: ritmo e foco. O I fala muito, decide rápido e se apoia na intuição; o C fala pouco, decide depois de conferir e se apoia nos dados. O I parece superficial ao C; o C parece chato e frio ao I. Em compensação, juntos eles se completam por inteiro: o I vende, inspira e negocia; o C faz com que o prometido realmente funcione. A condição é o respeito mútuo: o I reconhece o valor da verificação; o C reconhece o valor do contato.",
           "common": ["Interesse por ideias, ainda que por lados diferentes", "Vontade de fazer bem: o I, bonito; o C, certo", "Nenhuma disputa por poder: nenhum dos dois quer controle pelo controle"],
           "friction": ["O I promete; o C confere e encontra inconsistências", "O C precisa de silêncio e tempo; o I, de conversa e velocidade", "A emotividade do I irrita o C; a reserva do C magoa o I"],
@@ -6572,7 +6572,7 @@
           }
         },
         "SS": {
-          "summary": "O par mais tranquilo: confiabilidade, paciência e apoio mútuo. O perigo é a estagnação e a relutância em levantar temas difíceis.",
+          "summary": "Vocês formam a dupla mais tranquila. Têm paciência, cumprem o que prometem e se apoiam. O risco é deixar as coisas como estão e evitar conversas difíceis.",
           "text": "Dois S se entendem sem palavras: os dois valorizam a estabilidade, cumprem o que prometem, ouvem e não pressionam. Um par assim trabalha por anos de forma constante e sem conflitos. O outro lado da moeda é a fuga de tudo o que perturba a calma: mudanças, discussões, conversas desagradáveis. Os problemas não são resolvidos, mas tolerados; as decisões são adiadas porque ninguém quer tomar a iniciativa primeiro. Ao par S e S faz bem um impulso externo: prazos claros, um gestor com D ou um colega com I que sacuda a dupla.",
           "common": ["Confiabilidade e constância", "Paciência e capacidade de ouvir", "Lealdade à equipe e ao jeito de sempre"],
           "friction": ["Ninguém começa as mudanças nem toma a iniciativa", "O desacordo é abafado, e as mágoas se acumulam", "As decisões são adiadas à espera de que o outro decida"],
@@ -6588,7 +6588,7 @@
           }
         },
         "SC": {
-          "summary": "Um par calmo e sólido: o S cuida das relações; o C, da qualidade. Ótimo para acompanhamento e processos, difícil para mudanças.",
+          "summary": "Vocês trabalham com calma e atenção. O perfil S cuida das relações, e o perfil C, da qualidade. A dupla se sai bem ao acompanhar tarefas e manter os processos em dia, mas pode ter dificuldade para lidar com mudanças.",
           "text": "S e C compartilham o ritmo calmo: os dois não gostam de pressa, valorizam ordem e previsibilidade e pensam bem nos passos. A diferença está no foco: o S pensa nas pessoas e no consenso; o C, nas regras e nos fatos. Juntos, criam os processos mais estáveis da equipe, mas têm dificuldade de aceitar o novo, e os dois passam pelas mudanças devagar. O conflito típico é silencioso: o C critica os erros e parece insensível ao S; o S suaviza as regras em nome das pessoas e parece pouco rigoroso ao C.",
           "common": ["Cautela e decisões bem pensadas", "Respeito pela ordem e pelos acordos", "Aversão a pressa, caos e pressão"],
           "friction": ["O C coloca as regras acima das relações; o S, o contrário", "Os dois resistem às mudanças, e a equipe fica parada", "A crítica do C é sentida pelo S como frieza pessoal"],
@@ -6606,7 +6606,7 @@
           }
         },
         "CC": {
-          "summary": "Um par de especialistas: precisão, lógica e padrões altos. Juntos fazem um trabalho impecável, mas demorado, e tendem a discutir por minúcias.",
+          "summary": "Vocês formam uma dupla de especialistas que valoriza a precisão, a lógica e a qualidade. O trabalho costuma ser cuidadoso, mas pode levar mais tempo, principalmente quando vocês discordam sobre pequenos detalhes.",
           "text": "Dois C falam a mesma língua: fatos, critérios, riscos. Respeitam a competência um do outro e entregam um trabalho que não dá margem a críticas. O problema está no ritmo e no perfeccionismo: cada detalhe é discutido, cada decisão é adiada até a certeza total, e uma discussão sobre uma vírgula pode se arrastar por uma semana. Outra armadilha é a reserva: nenhum dos dois fala da tensão, e as divergências viram um silêncio frio. Esse par precisa de um prazo externo e do acordo de que “bom o suficiente” também é aceitável.",
           "common": ["Padrões altos de qualidade", "Apoio em dados e lógica", "Disciplina e cumprimento dos acordos"],
           "friction": ["Perfeccionismo em dobro: os prazos estouram", "Discussões sobre detalhes sem decisão sobre o essencial", "A tensão não é verbalizada e se acumula"],

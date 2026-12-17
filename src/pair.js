@@ -163,6 +163,9 @@ function initPair(o){
     $('#pcClose').textContent = near.length ? fmt(T.compare.close, {list: near.length > 1 ? near.slice(0, -1).join(T.compare.sep) + T.compare.and + near[near.length - 1] : near[0]}) : T.compare.closeNone;
     var diff = function(k){ return Math.abs(sa.pct[k] - sb.pct[k]); };   // самый большой разрыв по шкалам
     var gk = KEYS.slice().sort(function(x, y){ return diff(y) - diff(x); })[0], gd = diff(gk);
+    // Identical scores have no largest difference. Keep the four matching scales visible.
+    $('#pcGap').parentNode.hidden = gd === 0;
+    $('#pcClose').parentNode.style.gridColumn = gd === 0 ? '1 / -1' : '';
     // строки с именами; у результата без имени — имя из поля формы заказа, пока его не вписали — «участник 1/2» (content.pair.mail.noName)
     var draw = function(a, b){
       var na = a.name || noName(0), nb = b.name || noName(1);

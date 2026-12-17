@@ -9,10 +9,10 @@
   "keys": { "D": "Dominacja", "I": "Wpływ", "S": "Stałość", "C": "Sumienność" },
   "short": { "D": "Wyniki i kontrola", "I": "Ludzie i entuzjazm", "S": "Wsparcie i stabilność", "C": "Dokładność i jakość" },
   "addon": {
-    "D": "więcej siły przebicia, tempa i gotowości do brania odpowiedzialności na siebie",
-    "I": "więcej towarzyskości, optymizmu i umiejętności porywania innych za sobą",
+    "D": "więcej siły przebicia, szybsze tempo działania i większą gotowość do podejmowania odpowiedzialnych decyzji",
+    "I": "większą swobodę w kontaktach z ludźmi, więcej optymizmu i zdolność zarażania innych entuzjazmem",
     "S": "więcej cierpliwości, niezawodności i troski o zespół",
-    "C": "więcej dokładności, ostrożności i opierania się na faktach"
+    "C": "większą dokładność, ostrożność i skłonność do opierania decyzji na faktach"
   },
   "blocks": [
     { "I": "Towarzyski/a", "D": "Stanowczy/a", "C": "Dokładny/a", "S": "Cierpliwy/a" },
@@ -44,9 +44,9 @@
     "D": {
       "traits": ["Bezpośredniość", "Stanowczość", "Nastawienie na wyniki", "Niezależność", "Wysokie wymagania"],
       "strengths": ["Szybko podejmujesz decyzje i bierzesz za nie odpowiedzialność", "Nie tracisz głowy w kryzysie i działasz, gdy inni się wahają", "Stawiasz sobie ambitne cele i je osiągasz", "Mówisz wprost, bez niedomówień"],
-      "growth": ["Niecierpliwość wobec osób, które pracują wolniej lub ostrożniej", "Skłonność do forsowania decyzji bez wysłuchania alternatyw", "Ostry ton w rozmowie, który inni odbierają jako presję"],
+      "growth": ["Niecierpliwość wobec osób, które pracują wolniej lub ostrożniej", "Skłonność do forsowania własnego rozwiązania bez wysłuchania innych propozycji", "Ostry ton w rozmowie, który inni odbierają jako presję"],
       "motivation": ["Uprawnienia decyzyjne i wpływ na bieg spraw", "Trudne zadania i wyzwania", "Swoboda działania, bez mikrozarządzania", "Mierzalne wyniki i zwycięstwa"],
-      "stress": "Pod presją działasz ostrzej i masz mniej cierpliwości do innych: przerywasz, bierzesz wszystko na siebie, omijasz zasady, żeby było szybciej. Pomagają jasno określone uprawnienia i możliwość samodzielnego działania.",
+      "stress": "Pod presją mówisz ostrzej i masz mniej cierpliwości do innych. Przerywasz im, bierzesz wszystko na siebie i czasem naginasz zasady, żeby przyspieszyć pracę. Pomagają jasno określone uprawnienia i swoboda działania.",
       "communication": ["Mówić krótko i na temat: wynik, terminy, warianty", "Nie przeciągać wstępu i nie owijać w bawełnę", "Dawać wybór zamiast gotowego rozwiązania, bo liczy się możliwość samodzielnej decyzji", "Argumentować faktami, a nie emocjami"],
       "environment": "Dynamiczne środowisko, które daje dużą samodzielność, jasne cele i bezpośrednie przełożenie wysiłku na wynik. Rutyna i ścisła kontrola demotywują."
     },
@@ -56,7 +56,7 @@
       "growth": ["Składane pod wpływem emocji obietnice, które potem trudno spełnić", "Zbyt mała dbałość o szczegóły i terminy", "Skłonność, by więcej mówić niż słuchać"],
       "motivation": ["Uznanie i aprobata", "Kontakt z ludźmi i praca w zespole", "Swoboda wyrażania siebie", "Nowości i różnorodność zadań"],
       "stress": "Pod presją łatwo się rozpraszasz i działasz impulsywnie, unikasz nieprzyjemnych rozmów i zdarza ci się zbyt optymistycznie oceniać sytuację. Pomagają otwarta rozmowa i wsparcie współpracowników.",
-      "communication": ["Zaczynać od osobistego kontaktu, a nie od agendy", "Dawać możliwość wypowiedzenia się i przedyskutowania pomysłów", "Doceniać wkład publicznie", "Spisywać ustalenia, bo to pomaga obu stronom"],
+      "communication": ["Zacząć od krótkiej rozmowy, zanim przejdzie się do porządku spotkania", "Dawać możliwość wypowiedzenia się i przedyskutowania pomysłów", "Doceniać twój wkład w obecności innych", "Spisywać ustalenia, bo to pomaga obu stronom"],
       "environment": "Otwarte, przyjazne środowisko z wieloma kontaktami, uznaniem i swobodą, bez sztywnych procedur. Izolacja i monotonia odbierają energię."
     },
     "S": {
@@ -70,8 +70,8 @@
     },
     "C": {
       "traits": ["Dokładność", "Analityczne myślenie", "Ostrożność", "Systematyczność", "Powściągliwość"],
-      "strengths": ["Wysoka jakość pracy i dbałość o szczegóły", "Logika i obiektywizm w ocenach", "Umiejętność przewidywania ryzyka i planowania", "Dyscyplina i dotrzymywanie ustaleń"],
-      "growth": ["Perfekcjonizm i przeciąganie terminów w pogoni za ideałem", "Nadmierny krytycyzm wobec siebie i innych", "Ucieczka w analizę zamiast działania"],
+      "strengths": ["Dbasz o wysoką jakość pracy i zwracasz uwagę na szczegóły", "Myślisz logicznie i obiektywnie oceniasz sytuację", "Potrafisz ocenić ryzyko i zaplanować pracę", "Pracujesz systematycznie i dotrzymujesz ustaleń"],
+      "growth": ["Perfekcjonizm i odkładanie zakończenia pracy w pogoni za ideałem", "Nadmierny krytycyzm wobec siebie i innych", "Ucieczka w analizę zamiast działania"],
       "motivation": ["Jasne standardy i kryteria jakości", "Czas na analizę i przygotowanie", "Uznanie dla wiedzy eksperckiej", "Logiczne, dobrze uzasadnione decyzje"],
       "stress": "Pod presją wycofujesz się, oceniasz wszystko zbyt krytycznie i grzęźniesz w szczegółach. Irytuje cię konieczność działania bez danych. Pomagają jasne kryteria i czas na sprawdzenie.",
       "communication": ["Przygotowywać fakty, liczby i argumenty", "Dawać czas do namysłu, nie wymagać natychmiastowej odpowiedzi", "Szanować procedury i ustalenia", "Krytykować konkretnie i merytorycznie, bez emocji"],
@@ -104,7 +104,7 @@
     },
     "I": {
       "name": "Inspirator",
-      "summary": "Działasz poprzez ludzi: łatwo nawiązujesz znajomości, zarażasz entuzjazmem, przekonujesz słowem i nastrojem. Ważne są dla ciebie uznanie i żywy kontakt z innymi, a formalności i rutyna szybko cię męczą.",
+      "summary": "Łatwo nawiązujesz znajomości, zarażasz innych entuzjazmem i potrafisz ich przekonać do swoich pomysłów. Cenisz uznanie i bezpośredni kontakt z ludźmi. Formalności i rutyna szybko cię męczą.",
       "careers": ["Sprzedaż i rozwój biznesu", "Marketing, PR, współpraca z mediami", "Prowadzący wydarzenia, trener, prelegent", "HR: rekrutacja i onboarding", "Współpraca z klientami i partnerami"],
       "team": "Buduje atmosferę i więzi: zapoznaje ludzi ze sobą, rozprasza zniechęcenie, najszybciej zgłasza pomysły i najchętniej opowiada o nich na zewnątrz. Z taką osobą zespół jest żywszy, a prezentacje – bardziej przekonujące. Przydaje się jej ktoś, kto pilnuje terminów i szczegółów, inaczej entuzjazm rozmija się z faktami.",
       "with": {
@@ -173,7 +173,7 @@
     },
     "DI": {
       "name": "Pionier",
-      "summary": "Masz w sobie przebojowość i urok osobisty: szybko prowadzisz do celu i umiesz porwać innych za sobą. Przekonujesz impetem i entuzjazmem, decyzje podejmujesz w biegu, za to często brakuje ci cierpliwości do szczegółów i ostrożności.",
+      "summary": "Dzięki przebojowości i urokowi osobistemu szybko zdobywasz poparcie dla swoich pomysłów. Potrafisz porwać innych za sobą. Podejmując decyzje w biegu, możesz przeoczyć szczegóły i nie doszacować ryzyka.",
       "careers": ["Założyciel, szef start-upu", "Dyrektor sprzedaży", "Wprowadzanie nowych produktów i ekspansja na nowe rynki", "Lider opinii, mówca", "Negocjator handlowy"],
       "team": "Uruchamia projekty: stawia ambitny cel, znajduje sojuszników i prowadzi ich za sobą. Nie do zastąpienia na starcie projektu i w negocjacjach, w których potrzeba jednocześnie impetu i uroku osobistego. Na długim dystansie potrzebuje w zespole osób o stylach S i C, które doprowadzą sprawy do końca i sprawdzą szczegóły.",
       "with": {
@@ -219,7 +219,7 @@
     },
     "DS": {
       "name": "Praktyk",
-      "summary": "Determinacja idzie u ciebie w parze z niezawodnością: wytrwale zmierzasz do celu, ale robisz to bez zbędnego szumu i doprowadzasz sprawy do końca. Cenisz jednocześnie samodzielność i stabilność, a to rzadkie połączenie.",
+      "summary": "Można na tobie polegać. Wytrwale dążysz do celu i bez zbędnego rozgłosu doprowadzasz sprawy do końca. Liczą się dla ciebie zarówno samodzielność, jak i stabilność.",
       "careers": ["Kierownik produkcji lub działu operacyjnego", "Kierownik projektów wdrożeniowych", "Kierownik działu serwisu", "Przedsiębiorca w stabilnej branży", "Menedżer średniego szczebla w dużej firmie"],
       "team": "Ciągnie pracę do przodu: bierze zadanie i doprowadza je do wyniku bez zbędnego szumu, nie porzuca w pół drogi, dotrzymuje słowa. Rzadkie połączenie samodzielności i niezawodności sprawia, że przełożony ma w takiej osobie oparcie. Z boku może wydawać się uparta i zamknięta; warto, by częściej mówiła o swoich planach i wysłuchiwała innych propozycji.",
       "with": {
@@ -242,7 +242,7 @@
     },
     "ID": {
       "name": "Motywator",
-      "summary": "Tryskasz energią i masz siłę przebicia: zarażasz ludzi pomysłami i nie boisz się przejmować inicjatywy. Z łatwością „sprzedajesz” pomysły i cele, ale łatwo ci przecenić własne siły i nie docenić szczegółów.",
+      "summary": "Masz dużo energii i siłę przebicia. Chętnie przejmujesz inicjatywę i łatwo przekonujesz innych do swoich pomysłów. Czasem przeceniasz własne siły i pomijasz ważne szczegóły.",
       "careers": ["Sprzedaż i negocjacje na wysokim szczeblu", "Szef zespołu sprzedaży lub marketingu", "Organizator wydarzeń i społeczności", "Trener, mówca motywacyjny", "Rozwój partnerstw"],
       "team": "Dodaje energii i prowadzi: zaraża pomysłami, poprawia nastrój, nie boi się inicjatywy ani publicznych wystąpień. Sprawdza się tam, gdzie trzeba przekonać i zainspirować wiele osób naraz. Może przecenić siły i obiecać więcej, niż to możliwe, dlatego potrzebuje u boku kogoś, kto odpowiada za realia: terminy, zasoby, szczegóły.",
       "with": {
@@ -265,7 +265,7 @@
     },
     "IS": {
       "name": "Mentor",
-      "summary": "Otaczasz ludzi ciepłem i troską: łatwo ich sobie zjednujesz, umiesz ich wesprzeć i zintegrować. Ważne są dla ciebie relacje i atmosfera, a konflikty i twarde wymagania przychodzą ci z trudem.",
+      "summary": "Ciepłem i życzliwością zjednujesz sobie ludzi. Potrafisz ich wspierać i jednoczyć. Zależy ci na dobrych relacjach i przyjaznej atmosferze, dlatego trudno ci stawiać wysokie wymagania i mierzyć się z konfliktami.",
       "careers": ["Mentor, coach, nauczyciel", "HR business partner, onboarding i szkolenia", "Opieka nad kluczowymi klientami", "Lider zespołu obsługi lub zgranego zespołu", "Mediator, facylitator"],
       "team": "Osoba, do której przychodzi się porozmawiać: słucha, wspiera, łączy ludzi i dba o atmosferę. Z nią zespół jest życzliwszy i stabilniejszy. Trudno jej przychodzą twarde decyzje i nieprzyjemne rozmowy; warto, by pamiętała, że szczera informacja zwrotna to też troska.",
       "with": {
@@ -357,7 +357,7 @@
     },
     "SD": {
       "name": "Realizator",
-      "summary": "Cechują cię wytrwałość i cierpliwość: spokojnie, ale stanowczo prowadzisz sprawy do wyniku, nie tracąc czasu na zbędne dyskusje. Na długim dystansie można na tobie polegać, choć z boku może to wyglądać na upór.",
+      "summary": "Cierpliwie i konsekwentnie dążysz do celu, nie tracąc czasu na zbędne dyskusje. Można na tobie polegać nawet przy długich projektach, choć inni mogą odbierać twoją wytrwałość jako upór.",
       "careers": ["Kierownik wydziału, zmiany, produkcji", "Kierownik projektów o długim cyklu", "Logistyka, zaopatrzenie, utrzymanie ruchu", "Zawody rzemieślnicze i inżynierskie", "Właściciel małej, stabilnej firmy"],
       "team": "Doprowadza do wyniku spokojnie i stanowczo: bez pośpiechu, bez zbędnych dyskusji, ale i bez wycofywania się. Taka osoba sprawdza się na długim dystansie i nie boi się odpowiedzialności. Z boku może wydawać się uparta; warto, by wyjaśniała swoje decyzje i dawała współpracownikom możliwość wpływu na nie.",
       "with": {
@@ -403,7 +403,7 @@
     },
     "CS": {
       "name": "Ekspert",
-      "summary": "Stawiasz na dokładność i konsekwencję: pracujesz z namysłem, weryfikujesz szczegóły i opierasz się na sprawdzonych metodach. Można na tobie polegać w sprawach merytorycznych, za to niepewność i szybkie zmiany przychodzą ci z trudem.",
+      "summary": "Pracujesz z namysłem, dbasz o szczegóły i polegasz na sprawdzonych metodach. Inni cenią twoją fachowość i rzetelność. Trudno ci odnaleźć się w niepewnych warunkach i szybko dostosować się do zmian.",
       "careers": ["Inżynier, programista, tester", "Analityk danych, badacz", "Księgowy, audytor, specjalista ds. procedur", "Diagnostyka medyczna, laboratorium", "Technical writer, dokumentacja techniczna"],
       "team": "Osoba, na której wiedzy można polegać: pracuje z namysłem, weryfikuje szczegóły, opiera się na sprawdzonych metodach i nie zawodzi. Zespół ufa jej wnioskom. Niepewność i szybkie zmiany przychodzą jej z trudem; pomaga, gdy zmiany wyjaśnia się z wyprzedzeniem, a zamiast natychmiastowej reakcji oczekuje się od niej wyważonej odpowiedzi.",
       "with": {
@@ -426,7 +426,7 @@
     },
     "CI": {
       "name": "Doradca",
-      "summary": "Łączysz zmysł analityczny z łatwością nawiązywania kontaktu: umiesz zgłębić temat i przystępnie wyjaśnić go innym. To rzadkie połączenie: ostrożność we wnioskach i swoboda w rozmowie. Czasem przeszkadza wewnętrzny konflikt między „sprawdzić” a „podzielić się”.",
+      "summary": "Potrafisz zgłębić temat i przystępnie wyjaśnić go innym. Swobodnie rozmawiasz z ludźmi, choć ostrożnie wyciągasz wnioski. Czasami wahasz się, czy podzielić się pomysłem od razu, czy najpierw jeszcze raz wszystko sprawdzić.",
       "careers": ["Konsultant, analityk prezentujący wyniki", "Nauczyciel, metodyk", "Analityk produktowy, badacz UX", "Sprzedaż techniczna, presales", "Autor materiałów szkoleniowych i dokumentacji"],
       "team": "Tłumaczy z języka ekspertów na ludzki: zgłębia temat i umie wyjaśnić go tak, żeby inni zrozumieli. Najwięcej wnosi tam, gdzie trzeba zarazem zweryfikować i przekonać. Wewnętrzny konflikt między „sprawdzić” a „podzielić się” czasem spowalnia działanie; pomaga ustalenie, w jakich sytuacjach wystarczy wstępny wniosek.",
       "with": {
@@ -932,7 +932,7 @@
     "bigfive": {
       "situations": {
         "title": "Co cię teraz nurtuje?",
-        "hint": "Wybierz pytanie. Otrzymasz bezpłatną wskazówkę dopasowaną do Twoich wyników.",
+        "hint": "Wybierz pytanie. Otrzymasz bezpłatną wskazówkę dopasowaną do twoich wyników.",
         "back": "Wszystkie pytania",
         "details": "Więcej o pięciu cechach",
         "summary": "Jak twoje cechy łączą się ze sobą w pracy i w relacjach oraz co możesz wypróbować w ciągu 30 dni.",
@@ -1011,11 +1011,11 @@
             "example": "„Fajnie było wszystkich zobaczyć. Teraz potrzebuję trochę ciszy. Pogadamy później przy herbacie?”"
           },
           "social": {
-            "advice": "Jeśli to Ty zwykle proponujesz spotkania, zmiana planów może zaskoczyć bliskich. Zaproponuj inny dzień.",
+            "advice": "Jeśli to ty zwykle proponujesz spotkania, zmiana planów może zaskoczyć bliskich. Zaproponuj inny dzień.",
             "example": "„Mam dziś ochotę na spokojny wieczór w domu. Przełożymy spacer na sobotę?”"
           },
           "tense": {
-            "advice": "Kiedy słyszysz, że Twój głos robi się ostrzejszy, poproś o przerwę, zanim dojdzie do kłótni.",
+            "advice": "Kiedy słyszysz, że twój głos robi się ostrzejszy, poproś o przerwę, zanim dojdzie do kłótni.",
             "example": "„Zaczynam się złościć i nie chcę cię zranić. Wrócimy do tego za dziesięć minut?”"
           },
           "pause": {
@@ -1041,16 +1041,16 @@
         "shop": [
           "W związku",
           "Kiedy decydujecie, co robić w weekend?",
-          "Jeden z was chce zaplanować w środę, a drugi wolniej decyduje rano w sobotę.",
-          "Umówcie się na spotkanie. Zachowajcie dwie opcje i wybierzcie jedną, gdy zobaczycie, jak się czujecie.",
+          "Jedna osoba chce zaplanować weekend już w środę, a druga woli zdecydować w sobotę rano.",
+          "Ustalcie wcześniej godzinę spotkania. Wymyślcie dwie możliwości i na miejscu zdecydujcie, na co macie ochotę.",
           "W pracy",
-          "Co musi być gotowe do środę?",
-          "Jeden kolega oczekuje gotowych slajdów, a drugi planuje udzielić tylko szkicu.",
-          "Zdefiniujcie razem pierwszy cel. Na przykład, umówcie się na trzy kluczowe punkty i szkic jednej slajdy. Pozwólcie autorowi samemu zdecydować, jak do tego dojść.",
+          "Co ma być gotowe do środy?",
+          "Jedna osoba czeka na gotowe slajdy, a druga zamierza pokazać tylko plan prezentacji.",
+          "Ustalcie, co ma powstać na tym etapie. Mogą to być trzy główne tezy i wstępna wersja jednego slajdu. Sposób pracy zostawcie osobie, która przygotowuje prezentację.",
           "Wśród przyjaciół",
           "Czy potrzebujecie szczegółowego planu podróży?",
-          "Jeden przyjaciel już sprawdza bilety i mapuje trasę, a drugi chce mieć miejsce na spontaniczne decyzje.",
-          "Ustal budżet i zarezerwujcie transport. Każdy z was może zaproponować jedną aktywność i wybrać trasę razem, gdy przyjedziecie.",
+          "Jedna osoba już szuka biletów i wytycza trasę, a druga woli zostawić sobie trochę swobody.",
+          "Ustalcie, czym pojedziecie i ile możecie wydać. Niech każde z was zaproponuje jedną atrakcję. Trasę wybierzcie razem po przyjeździe.",
           "Otwartość na doświadczenie",
           "Sumienność",
           "Ekstrawersja",
@@ -1061,7 +1061,7 @@
           "Przykład",
           "Macie podobną potrzebę kontaktu z ludźmi.",
           "Najbardziej różni was podejście do planowania.",
-          "Liczba pokazuje, ile na 100 osób w grupie odniesienia uzyskało niższy wynik. Wyższy wynik nie zawsze jest lepszy. Na podstawie tych przybliżonych wartości nie można ocenić dopasowania.",
+          "Liczba pokazuje, ile osób na 100 w grupie odniesienia uzyskało niższy wynik. Wyższy wynik nie oznacza lepszego. Wartości są przybliżone i nie mówią, czy do siebie pasujecie.",
           "Porównaj bezpłatnie →",
           "Wspólny PDF",
           "Porównanie dwóch profili",
@@ -1132,7 +1132,7 @@
           "Udostępnij i porównaj",
           "Stwórz zaproszenie",
           "Wielka Piątka we dwoje · Bezpłatne porównanie",
-          "Twój wynik Wielkiej Piątki",
+          "Twój wynik w teście Wielkiej Piątki",
           "·",
           "Powtórz test",
           "Najpierw musisz mieć własny wynik Wielkiej Piątki. Zrób darmowy test w tym przeglądarce, a następnie wróć, aby porównać.",
@@ -1154,35 +1154,35 @@
           "Anuluj zaproszenie",
           "planowanie",
           "nowe doświadczenia",
-          "nierozumienia",
-          "życie społeczne",
+          "różnice zdań",
+          "kontakty z ludźmi",
           "reakcje na stres",
-          "Kto zazwyczaj sugeruje spróbowanie czegoś nowego? Co pomogłoby Wam obu podjąć pierwszy krok?",
-          "Jak moglibyście się nie zgadzać w sposób, który zachowuje rozmowę?",
-          "Kiedy każdy z Was preferuje czas na samotność do towarzystwa?",
-          "Co najbardziej pomogłoby w tej chwili? Porada, przerwa czy okazja do rozmowy?",
-          "Co Waj obaj lubią planować z góry?",
-          "Jaką nową aktywność chcielibyście obaj spróbować?",
-          "Pomyśl o czasie, kiedy obaj czuliście się energicznie po spotkaniu. Co Wam się podobało?",
-          "Pomyśl o czasie, kiedy spokojnie dyskutowaliście o nierozumieniu. Co pomogło?",
-          "Co pomaga każdemu z Was się rozluźnić po trudnym dniu?",
+          "Kto zwykle proponuje, żeby spróbować czegoś nowego? Co pomogłoby wam zrobić pierwszy krok?",
+          "Jak powiedzieć sobie, że macie różne zdania, żeby nadal móc spokojnie rozmawiać?",
+          "Kiedy każde z was woli chwilę ciszy od spotkania w większym gronie?",
+          "Co teraz najbardziej by wam pomogło – rada, chwila przerwy czy możliwość wygadania się?",
+          "Co oboje lubicie planować z wyprzedzeniem?",
+          "Czego nowego macie ochotę razem spróbować?",
+          "Przypomnijcie sobie spotkanie, które dodało wam energii. Co wam się w nim podobało?",
+          "Przypomnijcie sobie, kiedy udało wam się spokojnie omówić różnicę zdań. Co wam w tym pomogło?",
+          "Co pomaga każdemu z was się uspokoić po trudnym dniu?",
           "Największe podobieństwo",
           "Najmniejsza różnica",
-          "Wszystkie 5 ocen się zgadzają. Pomyśl o podobnej sytuacji. Co zrobił każdy z Was?",
+          "Wszystkie pięć wyników jest identycznych. Przypomnijcie sobie podobne sytuacje. Jak każde z was wtedy postąpiło?",
           "Raport jest gotowy",
           "Obie osoby mogą pobrać plik do",
-          "Kopia została wysłana na e-mail.",
-          "Wysyłamy Wam kopię.",
-          "Kupujący otrzymuje kopię.",
+          "Kopię wysłaliśmy na twój adres e-mail.",
+          "Wysyłamy kopię na twój adres e-mail.",
+          "Kopię otrzyma osoba, która kupiła raport.",
           "Pobierz wspólny PDF ↓",
           "Wspólny raport",
-          "Tylko osoba zapraszająca może zamówić PDF. Po opłaceniu będzie dostępny tutaj w obu przeglądarkach.",
+          "Tylko osoba, która cię zaprosiła, może zamówić PDF. Po opłaceniu raportu każde z was pobierze go z tej strony w tej samej przeglądarce co teraz.",
           "Oczekiwanie na potwierdzenie płatności",
           "Jeśli już zapłaciłeś, czekaj na potwierdzenie przez bank.",
           "Wróć do płatności ·",
           "Jeden PDF dla dwojga",
           "Omówcie wszystkie pięć sytuacji",
-          "9 stron zawierających 10 aspektów, pomysły na rozmowy i plan na tydzień.",
+          "Na 9 stronach znajdziecie omówienie 10 aspektów, propozycje zdań na początek rozmowy i plan na tydzień.",
           "Przykładowy raport ↗",
           "Płatność nie powiodła. Możesz spróbować ponownie.",
           "E-mail do wysyłki pliku PDF",
@@ -3414,7 +3414,7 @@
       "result": {
         "view": {
           "headlines": {
-            "Ohigh": "Ciekawość nowości",
+            "Ohigh": "Otwartość na nowe pomysły",
             "Olow": "Praktyczne podejście",
             "Chigh": "Wytrwałość",
             "Clow": "Elastyczność w działaniu",
@@ -3437,8 +3437,8 @@
           "notable": "Wyróżniające się aspekty",
           "points": [
             "Które cechy wzajemnie się wzmacniają",
-            "Co pomaga Ci w pracy i w relacjach",
-            "Które ćwiczenia pasują do Twojego profilu"
+            "Co pomaga ci w pracy i w relacjach",
+            "Które ćwiczenia pasują do twojego profilu"
           ],
           "disc": "Zobacz, jak pracujesz w zespole i jak łatwiej porozumieć się z innymi.",
           "note": "Skopiuj lub udostępnij pięć wyników. W oknie drukowania możesz wydrukować szczegółowy wynik lub zapisać go w formacie PDF.",
@@ -3448,7 +3448,7 @@
         "eyebrow": "Wielka Piątka",
         "title": "Twój profil",
         "date": "Data testu: {date}",
-        "lead": "Przy każdej cesze widzisz liczbę od 1 do 99: ile osób na 100 uzyskuje niższy wynik niż ty. 50 to dokładnie środek. Ani wysoki, ani niski wynik nie jest lepszy: każdy biegun ma swoje mocne strony i swoje ryzyka.",
+        "lead": "Liczba od 1 do 99 przy każdej cesze pokazuje, ile osób na 100 uzyskuje niższy wynik niż ty. Środek skali to 50. Zarówno wysoki, jak i niski wynik może oznaczać pewne atuty i wiązać się z trudnościami.",
         "summary": "Pięć cech",
         "scaleCap": "Liczba pokazuje, ile osób na 100 ma niższy wynik niż ty.",
         "above": "Wyżej niż {n} na 100 osób",
@@ -3462,7 +3462,7 @@
         ],
         "disc": {
           "title": "A teraz: twój styl w pracy i kontaktach z ludźmi",
-          "text": "Wielka Piątka opisuje charakter jako całość. Test DISC pokazuje, jak działasz w pracy i w kontaktach z ludźmi: twój styl wiodący, mocne strony i to, jak dogadywać się z osobami o innych stylach. 10 minut, za darmo.",
+          "text": "Wielka Piątka opisuje twoją osobowość. Dzięki testowi DISC poznasz swój wiodący styl działania i mocne strony w pracy. Dowiesz się też, jak porozumieć się z osobami o innych stylach. Test jest bezpłatny i zajmuje około 10 minut.",
           "button": "Zrób test DISC"
         },
         "again": "Zrób test jeszcze raz"
@@ -3473,7 +3473,7 @@
           "en": "Openness",
           "what": "Na ile ciągnie cię do nowych idei, wrażeń, sztuki i trudnych pytań.",
           "high": "Ciekawi cię to, co nowe: idee, książki, miejsca, nietypowe poglądy. Łatwo dostrzegasz powiązania, lubisz rozumieć, jak coś działa, i cenisz piękno. Rutyna i „tak się przyjęło” szybko cię męczą – w pracy potrzebujesz miejsca na poszukiwania.",
-          "mid": "Nowości przyciągają cię wtedy, gdy mają sens, ale nie gonisz za nowością dla samej nowości. Możesz wciągnąć się w ideę lub książkę, a możesz też spokojnie pracować sprawdzonym sposobem – zależnie od okoliczności.",
+          "mid": "Chętnie próbujesz nowych rzeczy, gdy widzisz w tym sens. Potrafisz zachwycić się pomysłem albo wciągnąć się w lekturę, ale równie dobrze odnajdujesz się w pracy według sprawdzonych metod.",
           "low": "Stawiasz na praktykę: cenisz to, co sprawdzone, zrozumiałe i użyteczne. Abstrakcyjne rozważania i eksperymenty interesują cię wtedy, gdy wynika z nich konkretny pożytek. Za to można na tobie polegać tam, gdzie potrzeba zdrowego rozsądku i stabilności."
         },
         "C": {
@@ -3481,30 +3481,30 @@
           "en": "Conscientiousness",
           "what": "Na ile działasz w sposób zorganizowany i doprowadzasz sprawy do końca.",
           "high": "Dotrzymujesz słowa, planujesz i kończysz to, co zaczynasz. Porządek w sprawach przychodzi ci naturalnie, inni na tobie polegają. Druga strona medalu: trudno ci odpuścić i oddać kontrolę, a cudza niedbałość potrafi mocno irytować.",
-          "mid": "Mobilizujesz się, gdy sprawa jest ważna, a gdy nie jest – pozwalasz sobie na elastyczność. Masz plany, ale nie żelazne; porządek – w miarę potrzeby.",
-          "low": "Działasz elastycznie i według nastroju, łatwo zmieniasz plany i nie lubisz sztywnych ram. To pomaga improwizować, ale terminy, rutyna i drobiazgi przychodzą trudniej – pomagają przypomnienia i proste umowy ze sobą."
+          "mid": "Kiedy sprawa jest ważna, potrafisz się zmobilizować. W innych sytuacjach dajesz sobie więcej swobody. Planujesz, ale nie trzymasz się planu za wszelką cenę.",
+          "low": "Łatwo zmieniasz plany i często działasz pod wpływem chwili. Nie lubisz sztywnych ram, więc dobrze radzisz sobie z improwizacją. Trudniej ci pilnować terminów i szczegółów przy rutynowych zadaniach. Pomagają przypomnienia i proste zasady, które ustalasz dla siebie."
         },
         "E": {
           "name": "Ekstrawersja",
           "en": "Extraversion",
-          "what": "Ile energii czerpiesz z ludzi, rozmów i działania.",
-          "high": "Ładujesz się energią od ludzi i wydarzeń: łatwo nawiązujesz znajomości, dużo mówisz, przejmujesz inicjatywę. Długa cisza i samotność szybko cię nużą. Warto zostawiać miejsce także tym, którzy mówią ciszej.",
-          "mid": "Dobrze czujesz się i w towarzystwie, i we własnym. Możesz prowadzić rozmowę albo słuchać – zależnie od sytuacji i ludzi.",
+          "what": "Ile energii czerpiesz z kontaktów z ludźmi i aktywnego spędzania czasu.",
+          "high": "Spotkania z ludźmi i nowe wydarzenia dodają ci energii. Łatwo nawiązujesz znajomości, dużo mówisz i przejmujesz inicjatywę. Dłuższa cisza i samotność szybko cię nużą. Warto też dać dojść do głosu tym, którzy mówią ciszej.",
+          "mid": "Dobrze czujesz się zarówno wśród ludzi, jak i w samotności. W zależności od sytuacji i rozmówców możesz prowadzić rozmowę albo po prostu słuchać.",
           "low": "Oszczędzasz energię: wolisz wąskie grono, głębokie rozmowy i czas dla siebie. Nie zabiegasz o miejsce w centrum uwagi i nie spieszysz się z zabieraniem głosu – za to przemyślisz sprawę, zanim coś powiesz."
         },
         "A": {
           "name": "Ugodowość",
           "en": "Agreeableness",
-          "what": "Na ile kierujesz się dobrem innych, współpracą i zgodą w relacjach.",
+          "what": "Jak ważne są dla ciebie dobro innych, współpraca i dobre relacje z ludźmi.",
           "high": "Ważni są dla ciebie ludzie i relacje: współczujesz, pomagasz, szukasz porozumienia i unikasz ostrych słów. Dobrze się z tobą współpracuje. Ryzyko – ustępowanie tam, gdzie warto by obstać przy swoim.",
           "mid": "Zwracasz uwagę na ludzi, ale potrafisz też postawić na swoim. Pomagasz chętnie, choć nie kosztem siebie.",
-          "low": "Stawiasz sprawę jasno i cenisz niezależność: mówisz, co myślisz, spokojnie wchodzisz w spór i stawiasz cel wyżej niż cudze uczucia. To pomaga w negocjacjach i twardych decyzjach, ale w relacjach bywa odbierane jako szorstkość."
+          "low": "Cenisz niezależność, mówisz wprost, co myślisz, i nie boisz się sporu. Nieraz ważniejsze jest dla ciebie rozwiązanie problemu niż załagodzenie napięcia. To pomaga w negocjacjach i przy trudnych decyzjach, choć inni mogą odebrać twoją bezpośredniość jako szorstkość."
         },
         "N": {
           "name": "Neurotyczność",
           "en": "Neuroticism",
           "what": "Jak silnie reagujesz na stres, porażki i przykrości. Wysoki wynik oznacza tu wrażliwość, a nie chorobę.",
-          "high": "Mocno odczuwasz stres: przejmujesz się, masz wątpliwości, długo dochodzisz do siebie po przykrościach. Taka wrażliwość pomaga wcześnie dostrzegać ryzyko, ale odbiera siły – dobrze wiedzieć, co cię regeneruje, i nie zostawać z niepokojem w pojedynkę.",
+          "high": "Silnie odczuwasz stres, wiele spraw bierzesz sobie do serca i długo dochodzisz do siebie po przykrych wydarzeniach. Dzięki tej wrażliwości szybko dostrzegasz zagrożenia, ale może cię to kosztować sporo sił. Warto wiedzieć, co pomaga ci odpocząć i z kim możesz porozmawiać o swoich obawach.",
           "mid": "Reagujesz na stres jak większość ludzi: zdarza ci się martwić i złościć, ale zwykle szybko wracasz do równowagi.",
           "low": "Zachowujesz emocjonalną równowagę: spokojnie znosisz presję, rzadko się niepokoisz i szybko się regenerujesz. Odwrotna strona: łatwo przeoczyć realne ryzyko albo cudze przeżycia."
         }
@@ -3526,13 +3526,13 @@
           "name": "Pracowitość",
           "high": "Szybko zabierasz się do pracy i kończysz to, co zaczynasz.",
           "mid": "Pracujesz równo, choć nieprzyjemne sprawy czasem odkładasz.",
-          "low": "Bywa ci trudno zacząć i nie rozpraszać się."
+          "low": "Czasem trudno ci zabrać się do pracy i utrzymać skupienie."
         },
         "OR": {
           "name": "Systematyczność",
           "high": "Lubisz porządek, plan dnia i to, żeby wszystko szło zgodnie z zasadami.",
           "mid": "Dbasz o porządek, ale bez pedanterii.",
-          "low": "Bałagan i odstępstwa od zasad mało cię obchodzą."
+          "low": "Bałagan i odstępstwa od zasad zwykle ci nie przeszkadzają."
         },
         "EN": {
           "name": "Entuzjazm",
@@ -3543,14 +3543,14 @@
         "AS": {
           "name": "Asertywność",
           "high": "Przejmujesz prowadzenie i potrafisz pociągnąć innych za sobą.",
-          "mid": "Potrafisz zabrać głos i poprowadzić, gdy trzeba.",
-          "low": "Chętniej oddajesz prowadzenie innym i zatrzymujesz zdanie dla siebie."
+          "mid": "Gdy trzeba, potrafisz zabrać głos i pokierować grupą.",
+          "low": "Wolisz zostawić inicjatywę innym i zachować swoje zdanie dla siebie."
         },
         "CO": {
           "name": "Współczucie",
           "high": "Dobrze wyczuwasz innych i chętnie pomagasz.",
           "mid": "Współczujesz, ale nie zatracasz się w cudzych problemach.",
-          "low": "Cudze przeżycia poruszają cię mniej niż sprawy do załatwienia."
+          "low": "Łatwiej ci skupić się na zadaniu niż na tym, co przeżywają inni."
         },
         "PO": {
           "name": "Uprzejmość",
@@ -3567,7 +3567,7 @@
         "WI": {
           "name": "Lękliwość",
           "high": "Często się niepokoisz, masz wątpliwości i łatwo tracisz zapał.",
-          "mid": "Martwisz się wtedy, gdy jest powód, ale nie bez przerwy.",
+          "mid": "Czasem się martwisz, zwłaszcza gdy coś konkretnego budzi twój niepokój.",
           "low": "Rzadko się niepokoisz i spokojnie znosisz niepowodzenia."
         }
       },
@@ -4845,21 +4845,21 @@
     },
     "situations": {
       "intro": {
-        "D": "Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla Ciebie widoczne efekty i swoboda zmiany planu.",
-        "I": "Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje Ci energii, a rutyna szybko męczy.",
+        "D": "Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla ciebie widoczne efekty i swoboda zmiany planu.",
+        "I": "Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje ci energii, a rutyna szybko męczy.",
         "S": "Dotrzymujesz słowa, kończysz rozpoczęte sprawy i pomagasz innym się porozumieć. Cenisz zaufanie i przewidywalność.",
-        "C": "Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana Twoja praca.",
+        "C": "Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana twoja praca.",
         "DI": "Szybko wyznaczasz kierunek i pociągasz za sobą innych. W przypływie entuzjazmu możesz obiecać więcej, niż zespół zdąży zrobić.",
         "DC": "Dzielisz złożony problem na części i sprawdzasz założenia planu. Twoje pytania czasem brzmią ostrzej, niż zamierzasz.",
         "DS": "Lubisz samodzielnie wybierać drogę do celu. Gdy priorytety są jasne, konsekwentnie doprowadzasz sprawy do końca.",
-        "ID": "Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje Ci czasu na szczegóły.",
-        "IS": "Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa Ci powiedzieć komuś, że musi poprawić swoją pracę.",
+        "ID": "Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje ci czasu na szczegóły.",
+        "IS": "Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa ci powiedzieć komuś, że musi poprawić swoją pracę.",
         "IC": "Umiesz przedstawić pomysł tak, że zapada w pamięć, i poprzeć go faktami. Przed wystąpieniem lubisz jeszcze raz wszystko sprawdzić.",
         "SI": "Wysłuchujesz obu stron i znajdujesz wspólny punkt widzenia. Czasami zachowujesz własne zastrzeżenia dla siebie.",
-        "SC": "Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może Cię wybić z rytmu.",
-        "SD": "Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno Cię przekonać do zmiany zdania.",
-        "CD": "Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć Twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.",
-        "CS": "Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej Ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.",
+        "SC": "Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może cię wybić z rytmu.",
+        "SD": "Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno cię przekonać do zmiany zdania.",
+        "CD": "Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.",
+        "CS": "Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.",
         "CI": "Zgłębiasz trudne tematy i potrafisz je prosto wyjaśnić. Czasem czekasz z przedstawieniem wniosków, aż sprawdzisz ostatni szczegół."
       },
       "homePitch": {
@@ -4872,9 +4872,9 @@
       "display": {
         "how": "Jak czytać wykres",
         "net": "Wynik",
-        "heading": "Co oznaczają Twoje wyniki?",
-        "equal": "{a} {x} · {b}, {c} — {y}.",
-        "question": "Jak to połączenie wpływa na Twoją pracę i rozmowy z innymi?",
+        "heading": "Co oznaczają twoje wyniki?",
+        "equal": "{a} – {x}, a {b} i {c} – po {y}.",
+        "question": "Jak to połączenie wpływa na twoją pracę i rozmowy z innymi?",
         "inside": "Z raportu rozszerzonego dowiesz się",
         "overview": "Twój profil w szczegółach",
         "excerpt": "Zobacz fragmenty raportu",
@@ -4884,17 +4884,17 @@
         "visible": "Podgląd {shown} z {total} stron",
         "zoom": "Powiększ",
         "fit": "Cała strona",
-        "related": "Może Cię też zainteresować",
+        "related": "Może cię też zainteresować",
         "delivery": "PDF na e-mail",
-        "others": "Jak postrzegają Cię współpracownicy",
+        "others": "Jak postrzegają cię współpracownicy",
         "risk": {
-          "D": "Kiedy Twoja stanowczość utrudnia innym zabranie głosu",
-          "I": "Kiedy zdarza Ci się obiecywać za dużo",
+          "D": "Kiedy twoja stanowczość utrudnia innym zabranie głosu",
+          "I": "Kiedy zdarza ci się obiecywać za dużo",
           "S": "Kiedy dla świętego spokoju bierzesz na siebie za dużo",
           "C": "Kiedy zakończyć sprawdzanie i podjąć decyzję",
           "flat": "Jak dostosowujesz styl komunikacji"
         },
-        "energy": "Które zadania dodają Ci energii",
+        "energy": "Które zadania dodają ci energii",
         "pair": "Porównajcie swoje style komunikacji i sprawdźcie, jak łatwiej dojść do porozumienia.",
         "pairGo": "Porównaj profile",
         "five": "Poznaj pięć cech osobowości i sprawdź, jak reagujesz na stres.",
@@ -4907,7 +4907,7 @@
           "Praca i motywacja",
           "Przydatne zwroty",
           "Stres i konflikty",
-          "Kierowanie zespołem",
+          "Jak przydzielać zadania i bronić swojego stanowiska przed przełożonym",
           "Plan na 30 dni"
         ]
       },
@@ -5611,36 +5611,36 @@
       },
       "compare": {
         "title": "{a} i {b}",
-        "lead": "Dwa profile DISC obok siebie. To bezpłatne porównanie; to, jak wszystko wygląda właśnie u was, omawia raport „DISC w duecie”.",
+        "lead": "Tutaj możecie bezpłatnie porównać dwa profile DISC. W raporcie „DISC w duecie” przeczytacie, jak wasze style wpływają na codzienne sytuacje.",
         "legend": "Pełny pasek – {a}, obrysowany – {b}. Środek skali, 50%, zaznaczono kreską.",
         "profiles": "Profile",
         "pairTitle": "Wasz duet w skrócie",
-        "closeTitle": "Gdzie jesteście blisko",
-        "close": "Na skalach {list} różnica jest mniejsza niż 15 punktów: tu najłatwiej wam się zrozumieć.",
-        "closeNone": "Wyraźnie zbliżonych skal nie ma: tym bardziej warto z góry umówić się co do zasad.",
+        "closeTitle": "Co was łączy",
+        "close": "Na tych skalach wasze wyniki różnią się o najwyżej 15 punktów: {list}. W tych kwestiach może wam być łatwiej się zrozumieć.",
+        "closeNone": "Na każdej skali wasze wyniki różnią się o ponad 15 punktów. Warto wcześniej ustalić, jak będziecie wspólnie działać.",
         "gapTitle": "Gdzie różnica jest największa",
         "gap": "Na skali {k}: {a} – {pa}%, {b} – {pb}%. Co ta różnica oznacza dla was, wyjaśnia raport.",
-        "gapSmall": "Największa różnica jest na skali {k} i jest niewielka: {a} – {pa}%, {b} – {pb}%.",
+        "gapSmall": "Nawet największa różnica jest niewielka. Na skali {k} wasze wyniki to {a} – {pa}%, {b} – {pb}%.",
         "only": {
           "title": "Czego nie ma w bezpłatnym porównaniu, a jest w raporcie",
-          "text": "Opis duetu powyżej jest wspólny dla wszystkich osób z takimi stylami wiodącymi. Raport jest pisany specjalnie dla was:",
+          "text": "Powyższy opis dotyczy wszystkich duetów o takim samym połączeniu stylów wiodących. Pełny raport uwzględnia indywidualne wyniki każdej osoby.",
           "items": [
             ["Napisany specjalnie dla was", "na podstawie wszystkich czterech skal obu osób i stylów uzupełniających, a nie tylko stylu wiodącego"],
-            ["Pięć sytuacji tarć", "jak każda wygląda w pracy i w domu, co czuje każda ze stron i co pomaga"],
+            ["Pięć sytuacji, w których może dojść do nieporozumień", "jak każda wygląda w pracy i w domu, co czuje każda ze stron i co pomaga"],
             ["Gotowe sformułowania dla każdej ze stron", "zasady rozmowy i korespondencji oraz zdanie na początek – osobno dla każdej osoby"],
-            ["Jak decydować razem i zatrzymać spór", "trzy pytania przed wspólną decyzją, jak właśnie u was nakręca się spór i jak go zatrzymać"],
-            ["Praca i życie prywatne", "osobne rozdziały – z uwzględnieniem tego, kim dla siebie jesteście: współpracownicy, szef i pracownik, para, przyjaciele albo rodzina"],
-            ["Karty pracy", "„Wspólna umowa”, wspólny plan na 30 dni i najważniejsze na jednej stronie"],
-            ["Około 22 stron PDF w ciągu 24 godzin", "raport jest pisany pod wasze zamówienie, a przed wysyłką czyta go człowiek"]
+            ["Jak wspólnie podejmować decyzje i łagodzić spory", "trzy pytania przed wspólną decyzją oraz opis tego, jak narasta między wami napięcie i kiedy warto zareagować"],
+            ["Praca i życie prywatne", "osobne rozdziały dopasowane do waszej relacji – współpracy w zespole, relacji służbowej między przełożonym a pracownikiem, związku, przyjaźni lub więzi rodzinnych"],
+            ["Karty pracy", "„Wspólna umowa”, plan na 30 dni dla was obojga i najważniejsze wnioski na jednej stronie"],
+            ["Raport PDF liczący około 22 stron w ciągu 24 godzin", "przygotowujemy raport na zamówienie i osobiście sprawdzamy go przed wysłaniem"]
           ]
         },
         "shareTitle": "Wyślij tę stronę drugiej osobie",
-        "shareText": "Link otwiera to samo porównanie. Zawiera imiona i krótkie wyniki obu osób, bez adresów e-mail.",
+        "shareText": "Link prowadzi do tego samego porównania. Zawiera wasze imiona i skrót wyników, bez adresów e-mail.",
         "copy": "Kopiuj link",
         "copied": "Link skopiowany",
         "share": "Udostępnij",
         "bad": "Link do porównania jest uszkodzony lub niepełny. Poproś o ponowne przesłanie.",
-        "same": "W linku są dwa takie same wyniki – nie ma czego porównywać.",
+        "same": "Link zawiera dwa identyczne wyniki. Do porównania potrzebny jest jeszcze wynik drugiej osoby.",
         "aria": "{k}: {a}% i {b}%",
         "pct": "{n}%",
         "profile": "{key} „{name}”",
@@ -6481,7 +6481,7 @@
       ],
       "pairs": {
         "DD": {
-          "summary": "Dwie osoby przyzwyczajone do decydowania i przewodzenia. Razem szybko popychają sprawy do przodu, ale walczą o kontrolę i rzadko ustępują.",
+          "summary": "Oboje chętnie podejmujecie decyzje i przejmujecie inicjatywę. Razem szybko posuwacie się naprzód, ale trudno wam ustąpić, gdy każde z was chce mieć ostatnie słowo.",
           "text": "Para D–D to szybkość i jasność: obie strony mówią wprost, nie obrażają się o bezpośredniość drugiej strony, szybko podejmują decyzje i nie znoszą przeciągających się dyskusji. Problem zaczyna się wtedy, gdy decyzja może być tylko jedna. Każda ze stron jest pewna swego, obie przywykły do wygrywania, a spór merytoryczny łatwo przeradza się w walkę o to, kto tu rządzi. Żeby ta para działała, trzeba zawczasu podzielić obszary odpowiedzialności.",
           "common": ["Nastawienie na wynik i terminy", "Mówienie wprost, bez aluzji i obrażania się", "Gotowość do brania odpowiedzialności i podejmowania ryzyka"],
           "friction": ["Walka o kontrolę i ostatnie słowo", "Niecierpliwość: obie strony przerywają i ponaglają", "Nikt nie sprawdza szczegółów ani nie słucha ostrożniejszych"],
@@ -6497,7 +6497,7 @@
           }
         },
         "DI": {
-          "summary": "Najbardziej energiczna para: D wyznacza cel i tempo, a I porywa ludzi. Razem uruchamiają projekty, ale mają skłonność do niedoceniania szczegółów i ostrożności.",
+          "summary": "D wyznacza cel i tempo, a I zaraża innych entuzjazmem. Z energią rozpoczynacie wspólne projekty, choć czasem w pośpiechu pomijacie szczegóły i nie doceniacie ryzyka.",
           "text": "Style D oraz I łączy szybkie tempo: oba style decydują w biegu, lubią wyzwania i nie znoszą rutyny. Różni je orientacja: D myśli o wyniku, I – o ludziach i wrażeniu. To udane uzupełnienie: D daje kierunek i twardość, I – kontakty, dobry nastrój i umiejętność sprzedania pomysłu. Tarcia pojawiają się, gdy D odbiera rozmowność I jako stratę czasu, a I widzi w D chłód i szorstkość. Obie strony powinny pamiętać, że przy całej tej energii ktoś musi pilnować szczegółów.",
           "common": ["Szybkie tempo i gotowość do działania bez długich przygotowań", "Optymizm i apetyt na nowe zadania", "Niechęć do rutyny i mikrozarządzania"],
           "friction": ["D żąda konkretów, a I daje się ponieść rozmowie", "Szorstkość rani I, emocje drażnią D", "Oba style zbyt optymistycznie podchodzą do terminów i gubią szczegóły"],
@@ -6515,7 +6515,7 @@
           }
         },
         "DS": {
-          "summary": "Przeciwieństwa na obu osiach: D to szybkie tempo i nastawienie na wynik, S – spokojne tempo i dbałość o relacje. Najtrudniejsza para i jedna z najcenniejszych.",
+          "summary": "Wasze style różnią się na obu osiach DISC. Osoba o stylu D chce szybko osiągnąć cel, a osoba o stylu S ceni spokojne tempo i dba o relacje. Bywa wam trudno się porozumieć, ale możecie się od siebie wiele nauczyć.",
           "text": "Style D i S różnią się we wszystkim: tempem, stosunkiem do konfliktu, tym, co uznają za ważne. D widzi w S powolność i niezdecydowanie, S widzi w D presję i brak szacunku. Zarazem ta para idealnie się uzupełnia: D przebija się i uruchamia sprawy, S podtrzymuje je, doprowadza do końca i spaja zespół. Działa to tylko przy jasno ustalonych zasadach: D zmniejsza nacisk i uprzedza o zmianach, S uczy się mówić „nie” i wyrażać sprzeciw słowami, a nie milczeniem.",
           "common": ["Praktyczne podejście: obu stronom zależy, żeby praca została wykonana", "Wierność podjętym zobowiązaniom", "Niechęć do pustej gadaniny i pozerstwa"],
           "friction": ["Tempo: D ponagla, S potrzebuje czasu", "Konflikt: D wchodzi w niego bez oporów, S unika go za wszelką cenę", "S zgadza się w milczeniu, a potem nie robi; D odbiera to jako sabotaż"],
@@ -6533,7 +6533,7 @@
           }
         },
         "DC": {
-          "summary": "Oba style są nastawione na zadanie i wynik, ale D chce szybko, a C – jak należy. Mocna para do złożonych projektów, o ile uzgodni tempo.",
+          "summary": "Dla was obojga liczy się wynik. Osoba o stylu D chce szybko przejść do działania, a osoba o stylu C woli najpierw sprawdzić, czy wszystko się zgadza. Jeśli ustalicie wspólne tempo, dobrze poradzicie sobie ze złożonymi projektami.",
           "text": "Style D i C łączy orientacja na zadania: dla obu stylów praca jest ważniejsza niż atmosfera, oba cenią kompetencje i nie tracą czasu na rozmowy towarzyskie. Różni je tempo: D podejmuje decyzję, mając połowę danych, C chce zebrać wszystkie i je sprawdzić. D widzi w C hamulec i asekuranctwo, C w D – nieodpowiedzialność. W złożonym projekcie to najlepszy duet: D zapewnia ruch, C – jakość i ochronę przed błędami. Klucz to ustalić zawczasu, gdzie potrzebna jest szybkość, a gdzie dokładność.",
           "common": ["Koncentracja na zadaniu i wyniku, a nie na relacjach", "Szacunek dla kompetencji i logiki", "Bezpośredniość: oba style wolą fakty od emocji"],
           "friction": ["D decyduje szybko, C domaga się danych i czasu", "C odbiera impet jako presję, D ostrożność – jako sabotaż", "Oba style są krytyczne i skąpią uznania"],
@@ -6551,7 +6551,7 @@
           }
         },
         "II": {
-          "summary": "Dwie osoby, które lubią ludzi, pomysły i uwagę otoczenia. Razem jest im wesoło i lekko, ale ktoś musi pilnować terminów i szczegółów.",
+          "summary": "Lubicie towarzystwo, nowe pomysły i uwagę innych. Dobrze się razem bawicie, ale warto ustalić, kto będzie pilnować terminów i szczegółów.",
           "text": "Para I–I to energia, optymizm i strumień pomysłów. Szybko znajdują wspólny język, wspierają się nawzajem i tworzą wokół siebie atmosferę, w której chce się pracować. Problemy przychodzą z zewnątrz: obietnice złożone, terminy zapomniane, szczegółów nikt nie sprawdził. Kolejna pułapka to rywalizacja o uwagę: każda ze stron chce być w centrum i rozmowa zamienia się w dwa monologi. Takiej parze potrzebna jest zewnętrzna kotwica: pisemne ustalenia, kalendarz i ktoś z zespołu z wyraźnie zaznaczonym stylem C lub S.",
           "common": ["Towarzyskość i łatwość nawiązywania kontaktów", "Optymizm i wiara w pomysły", "Niechęć do formalności i rutyny"],
           "friction": ["Obie strony mówią, nikt nie słucha", "Obietnice bez planu: terminy i szczegóły kuleją", "Konflikty przemilcza się w imię dobrego nastroju"],
@@ -6567,7 +6567,7 @@
           }
         },
         "IS": {
-          "summary": "Ciepła i życzliwa para: styl I inspiruje, styl S wspiera. Dobra dla atmosfery i klientów, gorsza, gdy trzeba podjąć trudne decyzje.",
+          "summary": "I inspiruje, a S wspiera. Razem tworzycie przyjazną atmosferę i łatwo nawiązujecie kontakt z klientami. Większym wyzwaniem mogą być dla was trudne decyzje.",
           "text": "Style I oraz S łączy orientacja na ludzi: dla obu stylów ważne są relacje, atmosfera i uznanie. Różni je tempo: styl I to szybkość, spontaniczność i zamiłowanie do nowości, styl S – spokojne tempo i przywiązanie do ustalonego porządku. Razem tworzą najbardziej życzliwe środowisko w zespole, ale z trudem podejmują twarde decyzje, unikają nieprzyjemnych rozmów i potrafią odwlekać rozwiązanie problemu, byle nikogo nie urazić. Przy tym I potrafi namówić S do zmian, a S – powstrzymać I przed pochopnymi obietnicami.",
           "common": ["Uważność na ludzi i relacje", "Dążenie do zgody i dobrej atmosfery", "Gotowość do pomocy i wsparcia"],
           "friction": ["Zmiany planów w biegu, typowe dla I, wytrącają S z równowagi", "Oba style unikają konfliktu, więc problemy narastają", "Osoba o stylu I dużo mówi, a S ustępuje i przemilcza własne potrzeby"],
@@ -6585,7 +6585,7 @@
           }
         },
         "IC": {
-          "summary": "Przeciwieństwa: styl I żyje ludźmi i wrażeniami, styl C – faktami i dokładnością. Trudna para, która przy wzajemnym zaufaniu staje się mocna.",
+          "summary": "Dla osoby o stylu I ważne są relacje i wrażenia, a dla osoby o stylu C – fakty i dokładność. Początkowo może być wam trudno się zrozumieć. Wzajemne zaufanie pomaga wam wykorzystać zalety obu podejść.",
           "text": "Style I oraz C różnią się na obu osiach: tempem i orientacją. Osoba o stylu I dużo mówi, decyduje szybko i kieruje się wyczuciem; osoba o stylu C mówi mało, decyduje po sprawdzeniu i opiera się na danych. W oczach C styl I jest powierzchowny, w oczach I styl C – przesadnie drobiazgowy i chłodny. Za to razem w pełni się uzupełniają: styl I sprzedaje, inspiruje i dogaduje się z ludźmi, styl C dba, by to, co obiecane, naprawdę działało. Warunkiem jest wzajemny szacunek: styl I docenia wartość sprawdzania, styl C – wartość kontaktu.",
           "common": ["Zainteresowanie pomysłami, choć z różnych stron", "Chęć zrobienia rzeczy dobrze: I – efektownie, C – poprawnie", "Brak walki o władzę: żadnej ze stron nie zależy na kontroli dla samej kontroli"],
           "friction": ["Styl I obiecuje, styl C sprawdza i znajduje rozbieżności", "C potrzebuje ciszy i czasu, I – rozmowy i szybkości", "Emocjonalność I drażni C, powściągliwość C rani I"],
@@ -6603,7 +6603,7 @@
           }
         },
         "SS": {
-          "summary": "Najspokojniejsza para: niezawodność, cierpliwość i wzajemne wsparcie. Zagrożeniem są zastój i niechęć do poruszania trudnych tematów.",
+          "summary": "Cechują was cierpliwość i niezawodność. Możecie liczyć na wzajemne wsparcie. W trosce o spokój czasem odkładacie trudne rozmowy, przez co pewne sprawy stoją w miejscu.",
           "text": "Dwie osoby o stylu S rozumieją się bez słów: obie cenią stabilność, dotrzymują obietnic, słuchają i nie naciskają. Taka para latami pracuje równo i bez konfliktów. Druga strona medalu to unikanie wszystkiego, co zakłóca spokój: zmian, sporów, nieprzyjemnych rozmów. Problemów się nie rozwiązuje, tylko się je znosi; decyzje są odkładane, bo nikt nie chce pierwszy przejąć inicjatywy. Parze S–S przydaje się impuls z zewnątrz: jasne terminy, przełożony o stylu D albo ktoś z zespołu o stylu I, kto ją rozrusza.",
           "common": ["Niezawodność i konsekwencja", "Cierpliwość i umiejętność słuchania", "Lojalność wobec zespołu i przywiązanie do ustalonego porządku"],
           "friction": ["Nikt nie zaczyna zmian i nie wychodzi z inicjatywą", "Sprzeciw jest przemilczany, urazy narastają", "Decyzje są odkładane w oczekiwaniu, że zdecyduje ktoś inny"],
@@ -6619,7 +6619,7 @@
           }
         },
         "SC": {
-          "summary": "Spokojna i solidna para: S dba o relacje, C – o jakość. Świetna do bieżącej obsługi i procesów, gorzej radzi sobie ze zmianami.",
+          "summary": "S dba o relacje, a C o jakość. Razem dobrze radzicie sobie z codziennymi zadaniami i pilnujecie, żeby wszystko działało jak należy. Trudniej wam szybko przestawić się na nowy sposób pracy.",
           "text": "Style S i C łączy spokojne tempo: oba style nie lubią pośpiechu, cenią porządek i przewidywalność, starannie planują kolejne kroki. Różni je orientacja: S myśli o ludziach i zgodzie, C – o zasadach i faktach. Razem tworzą najstabilniejsze procesy w zespole, ale z trudem przyjmują to, co nowe, a zmiany przechodzą wspólnie i powoli. Typowy konflikt jest cichy: C krytykuje błędy i w oczach S wypada oschle, S łagodzi zasady ze względu na ludzi i w oczach C wypada zbyt pobłażliwie.",
           "common": ["Ostrożność i przemyślane decyzje", "Szacunek dla porządku i ustaleń", "Niechęć do pośpiechu, chaosu i presji"],
           "friction": ["C stawia zasady ponad relacjami, S – odwrotnie", "Oba style opierają się zmianom, a zespół stoi w miejscu", "S odbiera krytykę ze strony C jako osobisty chłód"],
@@ -6637,7 +6637,7 @@
           }
         },
         "CC": {
-          "summary": "Para ekspertów: dokładność, logika i wysokie standardy. Razem pracują bez zarzutu, ale długo, i mają skłonność do sporów o drobiazgi.",
+          "summary": "Cenicie dokładność, logiczne myślenie i wysokie standardy. Razem potraficie dopracować każdy szczegół, ale spory o drobiazgi mogą wydłużyć pracę.",
           "text": "Dwie osoby o stylu C mówią tym samym językiem: fakty, kryteria, ryzyka. Szanują nawzajem swoje kompetencje i wykonują pracę, do której nie sposób się przyczepić. Problemem są tempo i perfekcjonizm: każdy szczegół jest omawiany, każda decyzja czeka na całkowitą pewność, a spór o przecinek potrafi ciągnąć się tydzień. Kolejna pułapka to powściągliwość: żadna ze stron nie mówi o napięciu, a różnice zdań przechodzą w chłodne milczenie. Takiej parze potrzebny jest termin narzucony z zewnątrz i ustalenie, że „wystarczająco dobrze” też jest do przyjęcia.",
           "common": ["Wysokie standardy jakości", "Opieranie się na danych i logice", "Dyscyplina i dotrzymywanie ustaleń"],
           "friction": ["Perfekcjonizm się podwaja, terminy uciekają", "Spory o szczegóły bez rozstrzygnięcia sedna sprawy", "O napięciu się nie mówi, więc narasta"],
@@ -7078,7 +7078,7 @@
     "pages.profiles.colPure": "Bez uzupełniającego",
 
     "cta.title": "Poznaj swój profil DISC",
-    "cta.text": "Darmowy test: 24 pytania, około 10 minut, wynik od razu.",
+    "cta.text": "Bezpłatny test obejmuje 24 zestawy stwierdzeń. Zajmie ci około 10 minut, a wynik poznasz od razu.",
     "cta.button": "Zrób test",
     "cta.inline": "Poznaj swój styl DISC – darmowy test w 10 minut, bez rejestracji.",
     "cta.inlineProfile": "To o tobie? Sprawdź swój typ DISC – darmowy test w 10 minut.",
