@@ -99,6 +99,7 @@ const giftJs = fs.readFileSync(path.join(SRC, 'gift.js'), 'utf8'), giftCss = fs.
 const pairJs = fs.readFileSync(path.join(SRC, 'pair.js'), 'utf8'), pairCss = fs.readFileSync(path.join(SRC, 'pair.css'), 'utf8');
 const bigfiveJs = fs.readFileSync(path.join(SRC, 'bigfive.js'), 'utf8'), bigfiveCss = fs.readFileSync(path.join(SRC, 'bigfive.css'), 'utf8');   // тест «Большая пятёрка» (/big-five/)
 const bigfiveSituationsCss = fs.readFileSync(path.join(SRC, 'bigfive-situations.css'), 'utf8');
+const bigfiveMailJs = fs.readFileSync(path.join(SRC, 'bigfive-mail.js'), 'utf8');
 // Лендинг «CV под каждую вакансию» (/ru/cv/): разметку формы cvFormHTML() кладёт сборка, логику initCvForm() — сама страница; стили страницы — src/cv.css
 const cvFormHTML = require(path.join(SRC, 'cv.js'));
 const cvJs = fs.readFileSync(path.join(SRC, 'cv.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
@@ -909,7 +910,8 @@ function writeContentPage(L, sub, opts) {
     .replace('__LOCALE_JSON__', () => JSON.stringify(miniL).replace(/</g, '\\u003c'))
     .replace(/__SUBPATH__/g, sub).replace('__PAGE_LANGS_JSON__', () => opts.langs ? JSON.stringify(own.map(x => x.lang)) : 'null')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
-    .replace('__COMMON_JS__', () => opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare ? 'true' : 'false');
+    .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
+      (opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare ? 'true' : 'false');
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'), finishMarks(html));
   (writtenSubs[L.lang] = writtenSubs[L.lang] || []).push(sub);
@@ -1761,7 +1763,7 @@ for (const L of locales) {
           currency: L.lang === 'ru' ? 'RUB' : (L.content.services && L.content.services.currency) || 'USD',
           sheets: bfSheets.map(i => [`../../bigfive/${L.lang}-${i}.webp`, `../../bigfive/${L.lang}-${i}-s.webp`]) }; })() : null;
       writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
-        privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss, content, files: ['src/bigfive.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-${i}.webp`)) : []),
+        privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss, content, files: ['src/bigfive.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-${i}.webp`)) : []),
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: B.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }],
         pageJs: (buy ? payJs + '\n' + resultPriceJs + '\n' : '') + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
           `buy: ${buy ? JSON.stringify(buy).replace(/</g, '\\u003c') : 'null'}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
