@@ -19,7 +19,7 @@ function situationScores(sc){
   }).join('')+'</div>';
 }
 
-function situationHTML(T, PB, href){
+function situationHTML(T, PB, href, excerpt){
   var options = ['decline','disagree','work'].map(function(key){
     return '<button class="sit-topic" type="button" data-topic="'+key+'" aria-controls="sitReply" aria-pressed="false">'+
       '<span class="sit-symbol">'+situationIcon(key)+'</span><span>'+esc(T[key].question)+'</span>'+situationIcon('next')+situationIcon('tick')+'</button>';
@@ -29,6 +29,7 @@ function situationHTML(T, PB, href){
     '<div class="sit-body"><div class="sit-options" role="group" aria-labelledby="sitTitle">'+options+'</div>'+
     '<div class="sit-result" hidden><button type="button" class="link sit-all">'+situationIcon('back')+esc(T.back)+'</button>'+
     '<div id="sitReply" aria-live="polite" aria-atomic="true"><h2></h2><p></p><blockquote></blockquote></div></div></div></div>'+
+    excerpt+
     '<div class="sit-offer"><div><h2>'+esc(T.inside)+'</h2><p id="sitBenefit">'+esc(T.summary)+'</p></div>'+
     '<div class="sit-buy report-price">'+reportPriceHTML(T,esc,
       '<button type="button" class="btn" aria-controls="sitCheckout" aria-expanded="false"><span></span>'+situationIcon('forward')+'</button>')+'</div></div>'+

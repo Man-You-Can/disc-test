@@ -17,6 +17,7 @@ function introHTML(c){
       '<div class="xgrid">'+c.extListHTML(lc.x)+
         (lc.thumbs ? '<div class="xside"><a class="xthumbs" id="lastSample" href="'+esc(lc.href)+'#sample" aria-label="'+esc(lc.sample)+'">'+lc.thumbs.map(function(u){ return '<img src="'+esc(u)+'" width="440" height="623" alt="" loading="lazy" decoding="async">'; }).join('')+'</a>'+
           '<p>'+esc(lc.sample)+'</p></div>' : '')+'</div>'+
+      lc.excerpt+
       (lc.soon ? '<p class="xsoon">'+esc(lc.soon)+'</p>' : '')+
       (lc.pay ? '' : '<a class="btn big" id="lastExt" href="'+esc(lc.href)+'">'+esc(lc.button)+'</a>')+'</section>' : '')+
     '<p class="lead">'+t('intro.lead')+'</p>'+

@@ -1,0 +1,9 @@
+.report-excerpt{margin:16px 0;padding:14px 18px;border-inline-start:3px solid #b6784c;border-radius:6px;background:var(--soft);background:color-mix(in srgb,#b6784c 8%,var(--surface));color:var(--ink);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.report-excerpt strong{display:block;font-weight:600}
+.report-excerpt p{margin:5px 0 0}
+.sit-panel .report-excerpt{margin:0 22px 20px}
+@media(max-width:670px){
+  .report-excerpt{padding:12px 14px}
+  .sit-panel .report-excerpt{margin:0 16px 16px}
+}
+@media(max-width:360px){.sit-panel .report-excerpt{margin-inline:12px}}
