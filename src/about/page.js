@@ -1,6 +1,6 @@
-// Локальная навигация и переключатель оформления на /ru/about/.
+// Локальная навигация и переключатель оформления на /__ABOUT_PATH__about/.
 (() => {
-  const root = document.getElementById('disc-founder-ru');
+  const root = document.getElementById('disc-founder-__LANG__');
   const theme = root.querySelector('.df-theme');
   const system = matchMedia('(prefers-color-scheme: dark)');
   function applyTheme(dark) {
@@ -35,5 +35,5 @@
       toggle.focus();
     }
   });
-  matchMedia('(max-width:740px)').addEventListener('change', () => showMenu(false));
+  matchMedia('(max-width:__MENU_WIDTH__px)').addEventListener('change', () => showMenu(false));
 })();

@@ -4,6 +4,8 @@
 const fs = require('fs'), path = require('path');
 const dir = path.join(__dirname, '..', 'src', 'locales');
 const ref = JSON.parse(fs.readFileSync(path.join(dir, 'ru.json'), 'utf8'));
+// У /about/ отдельный международный макет. Во всех его переводах одинаковый набор полей.
+const internationalRef = { ...ref, content: { ...ref.content, about: require('../src/locales/en.json').content.about } };
 const files = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'ru.json');
 // Разделы, которые есть не во всех языках: в эталоне они есть, в остальных локалях могут отсутствовать. Если раздел в локали есть — проверяется как обычно.
 // Это всё, что означает «расширенный отчёт на этом языке написан и продаётся»: письмо покупателю (extendedMail), покупка (product.pay: по этому ключу
@@ -108,8 +110,10 @@ for (const f of files) {
   let j; const errs = [];
   try { j = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.log('✗ ' + path.basename(file) + ': invalid JSON — ' + e.message); failed++; continue; }
   PLAIN = !!(j.content && j.content.mailing && j.content.mailing.sale && j.content.mailing.sale.plain);
-  walk(ref, j, '', errs);
   const code = path.basename(file, '.json');
+  walk(code === 'ru' ? ref : internationalRef, j, '', errs);
+  if (code !== 'ru' && !/^[^\[\]]*\[\[[^\[\]]+\]\][^\[\]]*$/.test(j.content?.about?.sharing || ''))
+    errs.push('.content.about.sharing: expected one [[link to the team test]]');
   if (j.lang !== code) errs.push('.lang must be "' + code + '"');
   if (j.dir !== 'ltr' && j.dir !== 'rtl') errs.push('.dir must be ltr|rtl');
   if (!/^[A-Z]{2,3}$/.test(String(j.name).slice(0, 0) + 'XX')) {}

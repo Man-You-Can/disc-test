@@ -1005,6 +1005,7 @@ for (const L of locales) {
 const tableHtml = tb => `<div class="tablewrap"><table class="cmp"><thead><tr>${tb.head.map(h => `<th>${escFull(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${escFull(c)}</td>` : `<th scope="row">${escFull(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
 const paperForm = require('./src/paper-form');
+const aboutPage = require('./src/about');
 const paperFiles = require('./src/paper-files.json');
 const pdfInfo = code => paperFiles['disc-test-' + code + '.pdf'];
 for (const L of locales) {
@@ -1036,17 +1037,7 @@ for (const L of locales) {
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.items.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
   const a = C.about;
   const aboutMeta = { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }] };
-  if (L.lang === 'ru') {
-    // У русской версии свои шапка и подвал, адрес и языковые альтернативы общие.
-    const aboutFile = ext => fs.readFileSync(path.join(SRC, 'about-ru.' + ext), 'utf8').trim();
-    writeContentPage(L, 'about/', { ...aboutMeta, bare: true, noDate: true, ldType: 'AboutPage',
-      content: aboutFile('html'), css: aboutFile('css'), pageJs: aboutFile('js'),
-      files: ['src/about-ru.html', 'src/about-ru.css', 'src/about-ru.js'] });
-  } else writeContentPage(L, 'about/', { ...aboutMeta,
-    content: (`<div class="eyebrow">DISC</div><h1>${escFull(a.h1)}</h1>` +
-      sectionsHtml(a.sections.slice(0, 2)) + sectionsHtml(C.editorial.sections) + sectionsHtml(a.sections.slice(2)))
-      .replace('{contact}', feedbackEmail ? `<a href="../contact/">${escFull(t('nav.contact'))}</a>` : escFull(t('nav.contact')))
-      .replace('{sources}', `<a href="../disc/#sources">${escFull(L.content.disc.sourcesTitle)}</a>`) + ctaBlock(L, t, '../') });
+  writeContentPage(L, 'about/', { ...aboutMeta, ...aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail }) });
   // /how-reports-are-made/ — «Как готовятся отчёты»: тексты отчётов написал ИИ по правилам редакции, расчёт и сборку делает программа, правила и
   // проверка — за человеком. Утверждения страницы описывают то, как отчёты готовятся на самом деле (сборщик расширенного отчёта, расчёт на сайте):
   // после смены порядка подготовки отчётов текст страницы править вместе с ним. {results}, {contact}, {privacy} — ссылки, {price} — цена услуги
@@ -2108,6 +2099,8 @@ if (fs.existsSync(path.join(ASSETS, 'files'))) { fs.mkdirSync(path.join(OUT, 'fi
 // картинки страниц (фото основателя на лендинге /ru/cv/, с 2026-10-22)
 if (fs.existsSync(path.join(ASSETS, 'img'))) { fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
   for (const f of fs.readdirSync(path.join(ASSETS, 'img'))) if (/\.(webp|png|jpe?g)$/.test(f)) fs.copyFileSync(path.join(ASSETS, 'img', f), path.join(OUT, 'img', f)); }
+// В международных версиях у портрета такой же нейтральный адрес, как у подписи под ним.
+fs.copyFileSync(path.join(ASSETS, 'img', 'armen-manukyan-2x.webp'), path.join(OUT, 'img', 'founder.webp'));
 fs.mkdirSync(path.join(OUT, 'pdf'), { recursive: true });
 for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf') && !/^(?:disc|big-five)-test-/.test(f)) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
 fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
