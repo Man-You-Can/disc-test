@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "¿Qué le gustaría aclarar?",
+        "hint": "Elija una pregunta y reciba un consejo gratuito basado en sus resultados.",
+        "back": "Todas las preguntas",
+        "details": "Los cinco rasgos en detalle",
+        "summary": "Cómo se combinan sus rasgos en el trabajo y en sus relaciones, con un plan de 30 días para poner en práctica lo aprendido.",
+        "intro": {
+          "explore": "Le gusta adentrarse en temas nuevos. Puede que prefiera trabajar un rato a solas antes de compartir sus ideas con el equipo.",
+          "social": "Disfruta conversando y tomando decisiones sobre la marcha. Después de una buena charla, a veces cuesta elegir por dónde empezar.",
+          "Ohigh": "Le atraen los retos nuevos. Incluso en tareas de siempre, suele buscar otras formas de hacer las cosas.",
+          "Olow": "Un ejemplo concreto le ayuda a valorar una idea. Si algo funciona bien, quiere tener un buen motivo para cambiarlo.",
+          "Chigh": "Se toma en serio sus compromisos. Procura terminar lo que empieza aunque ya haya pasado la parte más interesante.",
+          "Clow": "Prefiere ir decidiendo sobre la marcha. Cuando se le acumulan las tareas, puede pasar por alto algún compromiso menor.",
+          "Ehigh": "A menudo aclara sus ideas al hablar. Una pregunta de otra persona puede darle la pista que le faltaba.",
+          "Elow": "Puede que prefiera darle unas vueltas a una idea a solas antes de comentarla con una o dos personas.",
+          "Ahigh": "Enseguida se da cuenta de quién necesita ayuda. A veces le resulta más fácil decir que sí cuando le piden ayuda que reservar tiempo para sus propios asuntos.",
+          "Alow": "Suele decir en qué discrepa, incluso cuando los demás ya dan el asunto por resuelto.",
+          "Nhigh": "Tras una conversación difícil, puede seguir dándole vueltas a lo que pasó y a lo que habría podido decir.",
+          "Nlow": "Cuando los planes se tuercen, suele mantener la calma y pensar en el siguiente paso.",
+          "balanced": "Sus cinco puntuaciones se sitúan en torno al centro de la escala. Quizá encuentre diferencias más claras entre los dos aspectos de cada rasgo."
+        },
+        "interview": {
+          "question": "¿Qué puedo preguntar en una entrevista de trabajo?",
+          "offer": "Qué tareas le pueden gustar, cuáles le agotan y en qué entorno le resulta más fácil concentrarse.",
+          "quiet": {
+            "advice": "Si necesita trabajar un buen rato sin interrupciones, averigüe con qué rapidez se espera que responda a los mensajes.",
+            "example": "«¿Con qué frecuencia se pueden dedicar dos horas seguidas a una tarea sin reuniones ni llamadas?»"
+          },
+          "team": {
+            "advice": "Quizá eche de menos intercambiar ideas, sobre todo si trabaja a distancia. Pregunte cómo se comenta el trabajo en curso.",
+            "example": "«Si quisiera una segunda opinión sobre un borrador, ¿a quién podría pedírsela? ¿Cuándo podríamos hablar?»"
+          },
+          "learn": {
+            "advice": "Puede que le atraiga una oferta que promete variedad. Averigüe qué oportunidades tendrá de aprender en ese puesto.",
+            "example": "«¿Qué ha tenido que aprender en los últimos seis meses la persona que ocupa este puesto?»"
+          },
+          "order": {
+            "advice": "Le ayuda saber qué tiene prioridad. Pregunte por la última vez que el equipo tuvo que cambiar sus planes.",
+            "example": "«Cuando surge algo urgente, ¿quién decide qué puede esperar?»"
+          },
+          "typical": {
+            "advice": "Pida que le cuenten cómo fue un día de trabajo reciente. Así podrá imaginarse mejor en el puesto.",
+            "example": "«¿Qué hizo ayer alguien que ocupa este puesto? ¿A qué dedicó más tiempo?»"
+          }
+        },
+        "load": {
+          "question": "¿Cómo sé si estoy asumiendo demasiado?",
+          "offer": "Qué señales le advierten de que está llegando a su límite y qué puede ayudarle a recuperar energías.",
+          "help": {
+            "advice": "Le gusta ayudar y cumplir su palabra. Fíjese en cuántas veces acaba trabajando de noche por atender peticiones ajenas.",
+            "example": "Antes de decir que sí, consulte su agenda. ¿Qué tendría que aplazar? ¿Para cuándo?"
+          },
+          "worry": {
+            "advice": "Si a la hora de cenar sigue pensando en el trabajo, repase cuántos asuntos pendientes intenta recordar a la vez.",
+            "example": "Anote tres cosas que le preocupan y decida cuándo se ocupará de cada una."
+          },
+          "finish": {
+            "advice": "Le importa dejar las cosas terminadas. Observe si los últimos retoques le están quitando tiempo de descanso.",
+            "example": "Antes de empezar, anote qué debe estar listo para dar la tarea por terminada. Consulte esa nota al final del día."
+          },
+          "scatter": {
+            "advice": "Cuando cambian los planes, es fácil olvidar pequeños encargos. Si cada vez recibe más recordatorios, revise sus compromisos.",
+            "example": "Haga una lista de lo que aceptó hacer esta semana. ¿Qué plazos convendría revisar hoy?"
+          },
+          "check": {
+            "advice": "Compare lo que tenía previsto la semana pasada con lo que acabó haciendo. ¿Qué tuvo que cancelar varias veces?",
+            "example": "Si lo primero que sacrifica es el descanso, pruebe a reservarse una tarde libre esta semana."
+          }
+        },
+        "space": {
+          "question": "¿Cómo les digo a mis seres queridos que necesito silencio?",
+          "offer": "Cómo pueden interpretar sus gestos las personas cercanas y qué conviene hablar para evitar malentendidos.",
+          "gentle": {
+            "advice": "Si le preocupa que la otra persona se sienta rechazada, dígale cuándo podrá escucharla con atención.",
+            "example": "«Me interesa lo que me cuentas. ¿Me das media hora para desconectar y luego hablamos con calma?»"
+          },
+          "quiet": {
+            "advice": "Incluso después de pasar un buen rato con amigos, puede apetecerle estar a solas. Explique cómo suele descansar.",
+            "example": "«Me ha encantado verlos. Ahora me apetece un rato de silencio. ¿Charlamos luego mientras tomamos algo?»"
+          },
+          "social": {
+            "advice": "Si suele proponer los planes, quizá sorprenda que hoy prefiera quedarse en casa. Sugiera otro día para verse.",
+            "example": "«Hoy me apetece una noche tranquila en casa. ¿Dejamos el paseo para el sábado?»"
+          },
+          "tense": {
+            "advice": "Si nota que empieza a contestar con brusquedad, pida una pausa antes de que suba el tono.",
+            "example": "«Me estoy enfadando y no quiero decir algo que te haga daño. ¿Seguimos en diez minutos?»"
+          },
+          "pause": {
+            "advice": "Explique qué necesita en este momento. Quizá le apetezca disfrutar del silencio en compañía.",
+            "example": "«¿Te parece si nos sentamos un rato sin música y sin hablar? Me ayudaría a descansar»."
+          }
+        }
+      },
       "duo": {
         "h1": "Big Five para dos",
         "lines": [

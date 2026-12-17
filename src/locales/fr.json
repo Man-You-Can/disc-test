@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "Quelle question vous posez-vous ?",
+        "hint": "Choisissez une question pour obtenir un conseil gratuit adapté à votre profil.",
+        "back": "Toutes les questions",
+        "details": "Les cinq traits en détail",
+        "summary": "Vos traits se combinent au travail comme dans vos relations. Le rapport vous propose aussi un programme sur 30 jours.",
+        "intro": {
+          "explore": "Vous aimez explorer de nouveaux sujets. Vous préférez parfois y réfléchir au calme avant d’en discuter en équipe.",
+          "social": "Vous aimez échanger et improviser. Après une discussion animée, il vous reste parfois à choisir quelle idée creuser en premier.",
+          "Ohigh": "Vous aimez découvrir des sujets inconnus. Même pour une tâche familière, vous cherchez volontiers une autre façon de faire.",
+          "Olow": "Un exemple concret vous aide à juger une idée. Si la méthode actuelle fonctionne, vous tenez à savoir pourquoi en changer.",
+          "Chigh": "Vous prenez vos engagements à cœur. Vous aimez aller au bout des choses, même quand la partie la plus intéressante est passée.",
+          "Clow": "Vous aimez garder une marge de manœuvre. Quand les projets se multiplient, un petit engagement peut vous échapper.",
+          "Ehigh": "C’est souvent en parlant que vos idées prennent forme. Une question suffit parfois à faire avancer votre réflexion.",
+          "Elow": "Vous préférez parfois mûrir une idée de votre côté avant d’en parler en petit comité.",
+          "Ahigh": "Vous repérez vite les personnes qui ont besoin d’aide. Il peut vous sembler plus simple de dire oui que de préserver du temps pour vous.",
+          "Alow": "Vous exprimez volontiers vos réserves, même si les autres semblent déjà d’accord.",
+          "Nhigh": "Après un échange difficile, il vous arrive de repenser longtemps à ce que vous auriez pu dire.",
+          "Nlow": "Face à un imprévu, vous parvenez généralement à garder votre calme et à envisager la suite.",
+          "balanced": "Vos cinq scores se situent autour de la moyenne. Les deux facettes d’un même trait peuvent toutefois être plus contrastées."
+        },
+        "interview": {
+          "question": "Que demander en entretien d’embauche ?",
+          "offer": "Les missions qui vous conviennent, celles qui vous fatiguent et les conditions propices à votre concentration.",
+          "quiet": {
+            "advice": "Si vous aimez travailler sans interruption, demandez dans quels délais on attend une réponse aux messages.",
+            "example": "« Vous arrive-t-il souvent de pouvoir consacrer deux heures à un dossier sans réunion ni appel ? »"
+          },
+          "team": {
+            "advice": "En télétravail, les échanges spontanés pourraient vous manquer. Demandez comment on partage les idées en cours de route.",
+            "example": "« Si je souhaite un avis sur une première version, à qui puis-je m’adresser et sous quel délai ? »"
+          },
+          "learn": {
+            "advice": "La variété des missions vous attire peut-être. Cherchez à savoir ce que vous aurez l’occasion d’apprendre.",
+            "example": "« Qu’a dû apprendre la personne qui occupe ce poste ces six derniers mois ? »"
+          },
+          "order": {
+            "advice": "Des priorités claires vous aident à vous organiser. Demandez comment l’équipe a géré la dernière urgence.",
+            "example": "« Quand une demande urgente arrive, qui décide de ce qui peut attendre ? »"
+          },
+          "typical": {
+            "advice": "Pour vous projeter dans le poste, faites-vous raconter une journée récente.",
+            "example": "« Sur quoi la personne à ce poste a-t-elle travaillé hier ? Qu’est-ce qui a pris le plus de temps ? »"
+          }
+        },
+        "load": {
+          "question": "Comment savoir si j’en fais trop ?",
+          "offer": "Vos premiers signes de surcharge et des pistes pour récupérer à votre rythme.",
+          "help": {
+            "advice": "Vous aimez rendre service et tenir parole. Combien de fois cette semaine avez-vous repoussé votre propre travail au soir pour aider quelqu’un ?",
+            "example": "Avant de dire oui, ouvrez votre agenda. Qu’allez-vous décaler, et à quel moment ?"
+          },
+          "worry": {
+            "advice": "Si vous pensez encore au travail à table, faites le point sur ce que vous essayez de garder en tête.",
+            "example": "Notez trois sujets qui vous préoccupent et décidez quand vous reprendrez chacun d’eux."
+          },
+          "finish": {
+            "advice": "Vous aimez terminer ce que vous commencez. Voyez si les dernières retouches empiètent sur vos soirées.",
+            "example": "Avant de commencer, notez ce qui vous permettra de considérer le travail comme terminé. Relisez cette note le soir."
+          },
+          "scatter": {
+            "advice": "Les petits engagements se perdent facilement au fil des changements de programme. Les relances se multiplient ?",
+            "example": "Faites la liste de vos engagements de la semaine. Quels délais faudrait-il revoir dès aujourd’hui ?"
+          },
+          "check": {
+            "advice": "Comparez l’agenda de la semaine passée avec ce que vous avez réellement fait. Qu’avez-vous annulé à plusieurs reprises ?",
+            "example": "Si vos moments de repos sautent en premier, essayez de garder une soirée libre cette semaine."
+          }
+        },
+        "space": {
+          "question": "Comment dire à mes proches que j’ai besoin de calme ?",
+          "offer": "Ce que vos proches peuvent comprendre de vos réactions et les sujets à aborder pour éviter les malentendus.",
+          "gentle": {
+            "advice": "Si vous craignez de vexer l’autre, proposez un moment où vous pourrez lui accorder toute votre attention.",
+            "example": "« J’ai envie de t’écouter. Tu me laisses une demi-heure pour souffler et on en parle ? »"
+          },
+          "quiet": {
+            "advice": "Même après une sortie agréable, vous pouvez avoir besoin de silence. Expliquez comment vous aimez récupérer.",
+            "example": "« Ça m’a fait plaisir de les voir. Là, j’ai besoin d’un peu de calme. On en reparle tout à l’heure ? »"
+          },
+          "social": {
+            "advice": "Si vous organisez souvent les sorties, votre changement de programme peut surprendre. Proposez une autre date.",
+            "example": "« J’ai besoin d’une soirée tranquille à la maison. On remet la balade à samedi ? »"
+          },
+          "tense": {
+            "advice": "Si votre ton devient sec, demandez une pause avant que la discussion ne s’envenime.",
+            "example": "« Je sens que je m’énerve et je ne veux pas te blesser. On reprend dans dix minutes ? »"
+          },
+          "pause": {
+            "advice": "Précisez le genre de calme qui vous ferait du bien. Vous avez peut-être envie de silence à deux.",
+            "example": "« Ça te dit qu’on reste un peu ensemble sans musique et sans parler ? Ça me ferait du bien. »"
+          }
+        }
+      },
       "duo": {
         "h1": "Big Five à deux",
         "lines": [

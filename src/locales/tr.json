@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "Şu sıralar aklınızda ne var?",
+        "hint": "Bir soru seçin, sonuçlarınıza göre ücretsiz bir öneri alın.",
+        "back": "Tüm sorular",
+        "details": "Beş özelliğin ayrıntıları",
+        "summary": "Özelliklerinizin iş ve özel hayatınıza birlikte nasıl yansıdığını görebilir, 30 günlük planı deneyebilirsiniz.",
+        "intro": {
+          "explore": "Yeni konuları araştırmak hoşunuza gidiyor. Önce sakin bir ortamda kendi başınıza düşünüp sonra fikirlerinizi ekiple paylaşmak size iyi gelebilir.",
+          "social": "Kolayca sohbet başlatıyor, kararları yol aldıkça vermeyi seviyorsunuz. Bazen konuşma bitince hangi fikirden başlayacağınızı seçmek zor olabiliyor.",
+          "Ohigh": "Yeni konular merakınızı uyandırıyor. Alıştığınız bir işi bile başka nasıl yapabileceğinizi düşünüyorsunuz.",
+          "Olow": "Somut bir örnek, bir fikri değerlendirmenizi kolaylaştırıyor. İşe yarayan bir yöntemi değiştirmek için iyi bir gerekçe arıyorsunuz.",
+          "Chigh": "Verdiğiniz sözleri önemsiyorsunuz. İşin en ilginç kısmı geride kalsa bile başladığınız işi bitirmek istiyorsunuz.",
+          "Clow": "Planlarınızı değiştirebilmek sizin için önemli. Yoğun günlerde ufak bir sözünüz aklınızdan çıkabiliyor.",
+          "Ehigh": "Fikirleriniz çoğu zaman konuşurken netleşiyor. Karşınızdakinin bir sorusu size yeni bir yol gösterebiliyor.",
+          "Elow": "Bir fikri önce kendi başınıza düşünüp ardından birkaç kişiyle konuşmayı tercih edebilirsiniz.",
+          "Ahigh": "Kimin yardıma ihtiyacı olduğunu çabuk fark ediyorsunuz. Bazen kendi işlerinize zaman ayırmaktansa bir ricayı kabul etmek daha kolay geliyor.",
+          "Alow": "Herkes kararını vermiş görünse bile katılmadığınız noktaları açıkça dile getirebiliyorsunuz.",
+          "Nhigh": "Zor bir konuşmanın ardından aklınız bir süre daha söyleyebileceğiniz başka şeylerde kalabiliyor.",
+          "Nlow": "Planlar aksadığında genellikle sakin kalıp bir sonraki adıma odaklanabiliyorsunuz.",
+          "balanced": "Beş puanınız da ölçeğin ortalarına yakın. Bir özelliğin iki alt boyutunda daha belirgin farklar görebilirsiniz."
+        },
+        "interview": {
+          "question": "İş görüşmesinde ne sorabilirim?",
+          "offer": "Size uygun görevler, sizi yorabilecek işler ve daha rahat odaklanabileceğiniz çalışma koşulları.",
+          "quiet": {
+            "advice": "Bölünmeden çalışmak sizin için önemliyse ekipte mesajlara ne kadar hızlı yanıt beklendiğini öğrenin.",
+            "example": "“Toplantı veya telefon araya girmeden tek bir işe iki saat ayırabildiğiniz günler ne kadar sık oluyor?”"
+          },
+          "team": {
+            "advice": "Özellikle uzaktan çalışırken fikir alışverişini özleyebilirsiniz. Ekiptekilerin henüz bitmemiş işleri nasıl değerlendirdiğini sorun.",
+            "example": "“Bir taslak hakkında görüş almak istesem kiminle konuşabilirim? Aynı gün görüşebilir miyiz?”"
+          },
+          "learn": {
+            "advice": "Farklı işlerle uğraşma fikri size cazip gelebilir. Bu görevde gerçekten neler öğrenebileceğinizi sorun.",
+            "example": "“Bu pozisyonda çalışan kişinin son altı ayda neleri öğrenmesi gerekti?”"
+          },
+          "order": {
+            "advice": "Önceliklerin net olması plan yapmanızı kolaylaştırıyor. Ekibin son anda değişen bir plana nasıl uyum sağladığını sorun.",
+            "example": "“Acil bir iş çıktığında hangi işin bekleyebileceğine kim karar veriyor?”"
+          },
+          "typical": {
+            "advice": "Sıradan bir iş gününü gözünüzde canlandırmak için yakın zamandan bir örnek isteyin.",
+            "example": "“Bu pozisyondaki biri dün neler yaptı? En çok hangi işe zaman ayırdı?”"
+          }
+        },
+        "load": {
+          "question": "Üstüme fazla iş aldığımı nasıl anlarım?",
+          "offer": "Yükünüzün arttığını hangi işaretlerden anlayabileceğiniz ve dinlenmek için neler deneyebileceğiniz.",
+          "help": {
+            "advice": "Yardım etmeyi seviyor, sözünüzü tutmaya çalışıyorsunuz. Başkalarının ricaları yüzünden kendi işiniz ne sıklıkla akşama kalıyor?",
+            "example": "Bir sonraki ricaya “evet” demeden önce takviminize bakın. Hangi işi ne zamana ertelemeniz gerekecek?"
+          },
+          "worry": {
+            "advice": "Akşam yemeğinde bile aklınız işteyse kaç yarım işi aynı anda hatırlamaya çalıştığınıza bakın.",
+            "example": "Aklınızı kurcalayan üç konuyu yazın. Her birine ne zaman döneceğinizi belirleyin."
+          },
+          "finish": {
+            "advice": "Başladığınız işi bitirmek sizin için önemli. Son düzeltmelerin dinlenme zamanınızdan ne kadar aldığını izleyin.",
+            "example": "Başlamadan önce işi hangi noktada bitmiş sayacağınızı yazın. Günün sonunda bu nota tekrar bakın."
+          },
+          "scatter": {
+            "advice": "Planlar sık değişince küçük sözler unutulabiliyor. Son zamanlarda başkaları size daha sık hatırlatma yapıyor mu?",
+            "example": "Bu hafta yapmayı kabul ettiğiniz işleri listeleyin. Hangi teslim tarihlerini bugün yeniden konuşmanız gerekiyor?"
+          },
+          "check": {
+            "advice": "Geçen hafta planladıklarınızla gerçekte yaptıklarınızı karşılaştırın. Neyi birkaç kez iptal ettiniz?",
+            "example": "İlk vazgeçtiğiniz şey dinlenmek oluyorsa bu hafta bir akşamınızı boş bırakmayı deneyin."
+          }
+        },
+        "space": {
+          "question": "Biraz sessizlik istediğimi yakınlarıma nasıl söylerim?",
+          "offer": "Yakınlarınızın davranışlarınızı nasıl yorumlayabileceği ve yanlış anlaşılmaları önlemek için neleri konuşabileceğiniz.",
+          "gentle": {
+            "advice": "Karşınızdakini kırmaktan çekiniyorsanız onu ne zaman rahatça dinleyebileceğinizi söyleyin.",
+            "example": "“Seni dinlemek istiyorum. Yarım saat dinlenip öyle konuşsak olur mu?”"
+          },
+          "quiet": {
+            "advice": "Keyifli bir buluşmadan sonra bile kendi başınıza kalmaya ihtiyaç duyabilirsiniz. Nasıl dinlendiğinizi anlatın.",
+            "example": "“Herkesi görmek çok güzeldi. Şimdi biraz sessizlik istiyorum. Sonra çay içerken konuşalım mı?”"
+          },
+          "social": {
+            "advice": "Buluşmayı genellikle siz öneriyorsanız birden plan değiştirmeniz şaşırtabilir. Başka bir gün önerin.",
+            "example": "“Bu akşam evde sessiz sakin oturmak istiyorum. Yürüyüşü cumartesiye alsak olur mu?”"
+          },
+          "tense": {
+            "advice": "Ses tonunuzun sertleştiğini fark ederseniz konuşma tartışmaya dönüşmeden mola isteyin.",
+            "example": "“Sinirlenmeye başladım, seni kırmak istemiyorum. On dakika sonra devam edelim mi?”"
+          },
+          "pause": {
+            "advice": "Şu anda tam olarak neye ihtiyacınız olduğunu söyleyin. Belki de birlikte sessizce oturmak istiyorsunuz.",
+            "example": "“Müziği kapatıp biraz konuşmadan yan yana oturalım mı? Bana iyi gelir.”"
+          }
+        }
+      },
       "duo": {
         "h1": "İki kişilik Big Five",
         "lines": [

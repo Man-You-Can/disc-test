@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "Co cię teraz nurtuje?",
+        "hint": "Wybierz pytanie. Otrzymasz bezpłatną wskazówkę dopasowaną do Twoich wyników.",
+        "back": "Wszystkie pytania",
+        "details": "Więcej o pięciu cechach",
+        "summary": "Jak twoje cechy łączą się ze sobą w pracy i w relacjach oraz co możesz wypróbować w ciągu 30 dni.",
+        "intro": {
+          "explore": "Lubisz zgłębiać nowe tematy. Być może najłatwiej ci najpierw pomyśleć w ciszy, a potem omówić pomysły z zespołem.",
+          "social": "Łatwo nawiązujesz rozmowę i lubisz decydować na bieżąco. Po burzy mózgów czasem trudno wybrać, od czego zacząć.",
+          "Ohigh": "Ciekawią cię nowe tematy. Nawet przy znajomym zadaniu zdarza ci się szukać innego sposobu działania.",
+          "Olow": "Konkretny przykład pomaga ci ocenić pomysł. Gdy coś się sprawdza, potrzebujesz dobrego powodu, żeby to zmienić.",
+          "Chigh": "Poważnie traktujesz zobowiązania. Zależy ci na doprowadzeniu spraw do końca, nawet gdy najciekawszy etap masz już za sobą.",
+          "Clow": "Lubisz mieć swobodę zmiany planów. Gdy dużo się dzieje, drobne ustalenia mogą ci umknąć.",
+          "Ehigh": "W rozmowie łatwiej ci uporządkować myśli. Czyjeś pytanie potrafi podsunąć ci nowy pomysł.",
+          "Elow": "Być może wolisz najpierw samodzielnie przemyśleć pomysł, a dopiero później omówić go w małym gronie.",
+          "Ahigh": "Szybko zauważasz, że ktoś potrzebuje pomocy. Niekiedy łatwiej ci się zgodzić niż zarezerwować czas na własne sprawy.",
+          "Alow": "Otwarcie mówisz, z czym się nie zgadzasz, nawet gdy reszta grupy podjęła już decyzję.",
+          "Nhigh": "Po trudnej rozmowie zdarza ci się długo wracać do niej myślami i układać w głowie inne odpowiedzi.",
+          "Nlow": "Gdy coś idzie nie po twojej myśli, zwykle udaje ci się zachować spokój i skupić na kolejnym kroku.",
+          "balanced": "Wszystkie pięć wyników jest blisko środka skali. Większe różnice mogą się ujawnić między dwoma aspektami tej samej cechy."
+        },
+        "interview": {
+          "question": "O co zapytać na rozmowie kwalifikacyjnej?",
+          "offer": "Jakie zadania ci służą, co może cię męczyć i w jakich warunkach najłatwiej ci się skupić.",
+          "quiet": {
+            "advice": "Jeśli lubisz pracować bez przerw, dowiedz się, jak szybko trzeba odpowiadać na wiadomości w zespole.",
+            "example": "„Jak często można tu poświęcić dwie godziny na jedno zadanie bez spotkań i telefonów?”"
+          },
+          "team": {
+            "advice": "Zwłaszcza przy pracy zdalnej może ci brakować swobodnej wymiany myśli. Zapytaj, jak omawia się wstępne pomysły.",
+            "example": "„Z kim mogę skonsultować pierwszą wersję projektu? Czy da się porozmawiać jeszcze tego samego dnia?”"
+          },
+          "learn": {
+            "advice": "Różnorodność zadań może cię kusić. Sprawdź, czego rzeczywiście można się nauczyć na tym stanowisku.",
+            "example": "„Czego w ostatnim półroczu musiała się nauczyć osoba na tym stanowisku?”"
+          },
+          "order": {
+            "advice": "Jasne priorytety ułatwiają ci planowanie. Zapytaj o ostatnią nagłą zmianę planów.",
+            "example": "„Gdy wpada pilne zadanie, kto decyduje, co może poczekać?”"
+          },
+          "typical": {
+            "advice": "Poproś o opis konkretnego dnia. Łatwiej będzie ci wyobrazić sobie codzienną pracę.",
+            "example": "„Czym wczoraj zajmowała się osoba na tym stanowisku? Co zajęło jej najwięcej czasu?”"
+          }
+        },
+        "load": {
+          "question": "Po czym poznam, że biorę na siebie za dużo?",
+          "offer": "Jak rozpoznać u siebie pierwsze oznaki przeciążenia i co może pomóc ci odpocząć.",
+          "help": {
+            "advice": "Chętnie pomagasz i starasz się dotrzymać słowa. Zwróć uwagę, jak często przez cudze prośby odkładasz własne zadania na wieczór.",
+            "example": "Zanim powiesz „tak”, zajrzyj do kalendarza. Co trzeba będzie przesunąć i na kiedy?"
+          },
+          "worry": {
+            "advice": "Jeśli nawet przy kolacji myślisz o pracy, sprawdź, o ilu niedokończonych sprawach próbujesz naraz pamiętać.",
+            "example": "Zapisz trzy sprawy, które nie dają ci spokoju. Ustal, kiedy wrócisz do każdej z nich."
+          },
+          "finish": {
+            "advice": "Lubisz kończyć rozpoczęte zadania. Sprawdź, czy ostatnie poprawki nie zabierają ci czasu na odpoczynek.",
+            "example": "Przed rozpoczęciem pracy zapisz, po czym poznasz, że zadanie jest gotowe. Wróć do tej notatki pod koniec dnia."
+          },
+          "scatter": {
+            "advice": "Przy częstych zmianach planów łatwo przeoczyć drobne ustalenia. Inni coraz częściej ci o nich przypominają?",
+            "example": "Wypisz zobowiązania z tego tygodnia. Które terminy warto już dziś ustalić na nowo?"
+          },
+          "check": {
+            "advice": "Porównaj plan zeszłego tygodnia z tym, na co faktycznie poszedł czas. Co kilka razy wypadło z kalendarza?",
+            "example": "Jeśli w pierwszej kolejności rezygnujesz z odpoczynku, spróbuj zarezerwować sobie jeden wolny wieczór."
+          }
+        },
+        "space": {
+          "question": "Jak powiedzieć bliskim, że potrzebuję ciszy?",
+          "offer": "Jak bliscy mogą odbierać twoje zachowanie i co warto wspólnie ustalić, żeby uniknąć nieporozumień.",
+          "gentle": {
+            "advice": "Jeżeli obawiasz się, że komuś będzie przykro, powiedz, kiedy uda ci się spokojnie wysłuchać tej osoby.",
+            "example": "„Chcę cię wysłuchać. Dasz mi pół godziny na odpoczynek, zanim porozmawiamy?”"
+          },
+          "quiet": {
+            "advice": "Nawet po miłym spotkaniu możesz potrzebować chwili dla siebie. Opowiedz bliskim, jak odpoczywasz.",
+            "example": "„Fajnie było wszystkich zobaczyć. Teraz potrzebuję trochę ciszy. Pogadamy później przy herbacie?”"
+          },
+          "social": {
+            "advice": "Jeśli to Ty zwykle proponujesz spotkania, zmiana planów może zaskoczyć bliskich. Zaproponuj inny dzień.",
+            "example": "„Mam dziś ochotę na spokojny wieczór w domu. Przełożymy spacer na sobotę?”"
+          },
+          "tense": {
+            "advice": "Kiedy słyszysz, że Twój głos robi się ostrzejszy, poproś o przerwę, zanim dojdzie do kłótni.",
+            "example": "„Zaczynam się złościć i nie chcę cię zranić. Wrócimy do tego za dziesięć minut?”"
+          },
+          "pause": {
+            "advice": "Powiedz wprost, jakiej ciszy potrzebujesz. Być może masz ochotę odpocząć razem.",
+            "example": "„Posiedzimy chwilę obok siebie, bez muzyki i rozmowy? Dobrze mi to zrobi”."
+          }
+        }
+      },
       "duo": {
         "h1": "Wielka Piątka we dwoje",
         "lines": [

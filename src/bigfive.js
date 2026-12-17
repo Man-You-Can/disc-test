@@ -6,7 +6,7 @@
    женщин поровну (около 2600 англоязычных участников): приблизительно (об этом — вопрос в FAQ страницы; оговорку под результатом заказчик убрал 2026-11-15).
    Всё считается в браузере; на сервер ничего не уходит. Ответы и прогресс — в disc.bf, последний результат — в disc.bfLast
    (тексты о данных говорят о хранении ответов, прогресса и последнего результата в браузере). Цели: bf-start, bf-finish, bf-disc.
-   Расширенный отчёт (с 2026-11-16, o.buy — где он продаётся; пока русская версия): блок под результатом с формой покупки (payForms из src/pay.js —
+   Расширенный отчёт (с 2026-11-16, o.buy — где он продаётся): выбор ситуации и форма покупки (payForms из src/pay.js —
    те же цены, специальная цена и распродажа, что у отчёта DISC). На сервер оплаты уходят только при нажатии «Купить»: код BF1.<суммы десяти аспектов>.<дата и
    время прохождения по Москве>, имя для отчёта и e-mail. После оплаты банк возвращает на эту страницу с ?order=…&pay=ok|fail — карточка с состоянием заказа.
    Цели: bf-ext-buy, bf-ext-start, bf-ext-error (форма), bf-ext-done, bf-ext-fail (возврат с оплаты). Заказ в браузере — disc.bfpay. */
@@ -65,7 +65,7 @@ function initBigFive(o){
   }
   function level(p){ return p <= 15 ? 0 : p <= 35 ? 1 : p <= 64 ? 2 : p <= 84 ? 3 : 4; }
   function tier(p){ return p <= 35 ? 'low' : p >= 65 ? 'high' : 'mid'; }
-  function top(){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - 70)); }catch(e){} }
+  function top(offset){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - (offset || 70))); }catch(e){} }
   function showAbout(on){ if(about) about.hidden = !on; }
 
   /* ---- стартовый экран: продолжить / прошлый результат ---- */
@@ -188,20 +188,85 @@ function initBigFive(o){
     };
   }
 
+  // Для старых результатов, онлайн-теста и бумажного бланка используем одни и те же
+  // процентили. Выбор вопроса не меняет баллы, код BF1 или содержание платного PDF.
+  var topics = ['interview', 'load', 'space'], Q = T.situations;
+  function adviceFor(sc){
+    var t = sc.tr, a = sc.asp, key = 'balanced', distance = 0;
+    TRAITS.forEach(function(pair){
+      var k = pair[0], band = tier(t[k]), delta = Math.abs(t[k] - 50);
+      if(band !== 'mid' && delta > distance){ key = k + band; distance = delta; }
+    });
+    var quiet = tier(t.E) === 'low', social = tier(t.E) === 'high';
+    var curious = tier(t.O) === 'high', flexible = tier(t.C) === 'low';
+    if(quiet && curious) key = 'explore';
+    if(social && flexible) key = 'social';
+    var talk = quiet ? 'quiet' : social ? 'team' : curious || tier(a.IT) === 'high' ? 'learn' :
+      tier(a.OR) === 'high' ? 'order' : 'typical';
+    var helpful = tier(t.A) === 'high' || tier(a.CO) === 'high';
+    var thorough = tier(t.C) === 'high' || tier(a.IN) === 'high';
+    var load = helpful && thorough ? 'help' : tier(a.WI) === 'high' ? 'worry' :
+      thorough ? 'finish' : flexible || tier(a.IN) === 'low' ? 'scatter' : 'check';
+    var space = tier(a.VO) === 'high' ? 'tense' : tier(a.AS) === 'low' && helpful ? 'gentle' :
+      quiet || tier(a.EN) === 'low' ? 'quiet' : social ? 'social' : 'pause';
+    return { intro: Q.intro[key], interview: Q.interview[talk], load: Q.load[load], space: Q.space[space] };
+  }
+  function questionsHTML(){
+    var paths = {
+      interview:'M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 5 18 0M12 12v4',
+      load:'M3 12h4l3-8 4 16 3-8h4',
+      space:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5'
+    };
+    return '<section class="bf-choices no-print" aria-labelledby="bfAsk"><div class="bf-questions"><div class="bf-prompt"><h3 id="bfAsk">'+esc(Q.title)+'</h3><p>'+esc(Q.hint)+'</p></div>'+
+      '<div class="bf-answers"><div class="bf-options" role="group" aria-labelledby="bfAsk">'+topics.map(function(k){
+        return '<button type="button" class="bf-topic" data-topic="'+k+'" aria-pressed="false" aria-controls="bfReply">'+
+          '<span class="bf-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg></span>'+
+          '<span>'+esc(Q[k].question)+'</span><span class="bf-mark" aria-hidden="true"></span></button>';
+      }).join('')+'</div><div class="bf-answer" hidden><button type="button" class="linkbtn" id="bfAll">'+(RTL?'→':'←')+' '+esc(Q.back)+'</button>'+
+      '<div id="bfReply" aria-live="polite" aria-atomic="true"><h3></h3><p></p><blockquote></blockquote></div></div></div></div>'+
+      (o.buy ? buyHTML() : '')+'</section>';
+  }
+  function bindQuestions(advice){
+    var panel=app.querySelector('.bf-questions'), buttons=panel.querySelectorAll('.bf-topic'), reply=$('bfReply'), back=$('bfAll'), current;
+    function choose(button){
+      current=button;
+      var k=button && button.dataset.topic;
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b===button)); });
+      panel.classList.toggle('bf-picked',!!k);
+      reply.parentNode.hidden=!k;
+      if(o.buy) $('bfBenefit').textContent=k ? Q[k].offer : Q.summary;
+      if(!k) return;
+      reply.querySelector('h3').textContent=Q[k].question;
+      reply.querySelector('p').textContent=advice[k].advice;
+      reply.querySelector('blockquote').textContent=advice[k].example;
+      if(back.getClientRects().length){
+        back.focus({preventScroll:true});
+        if(back.getBoundingClientRect().top<0) back.scrollIntoView({block:'start'});
+      }
+      track('bf-situation-'+k);
+    }
+    buttons.forEach(function(b){ b.onclick=function(){ choose(current===b ? null : b); }; });
+    back.onclick=function(){ var last=current; choose(null); if(last)last.focus({preventScroll:true}); };
+    $('bfExpand').onclick=function(){
+      this.setAttribute('aria-expanded',String(!$('bfDetails').classList.toggle('bf-folded')));
+    };
+  }
+
   /* ---- результат ---- */
   function bar(p){ return '<span class="bf-bar" aria-hidden="true"><i style="width:' + p + '%"></i><b style="' + (RTL ? 'right:' : 'left:') + p + '%"></b></span>'; }
   function result(r){
     showAbout(false);
-    var sc = score(r), R = T.result, d = '';
+    var sc = score(r), R = T.result, advice = adviceFor(sc), d = '';
     // для карточки на главной DISC (с 2026-11-16): числа черт и код для покупки отчёта — рядом с последним результатом в этом браузере
     if(o.buy) try{ var lr = lsGet('disc.bfLast'); if(lr && lr.d === r.d && !(lr.tr && lr.code)){ lr.tr = sc.tr; lr.code = bfCode(r); lsSet('disc.bfLast', lr); } }catch(e){}
     try{ d = new Date(r.d).toLocaleDateString(o.loc || 'ru-RU', {day: 'numeric', month: 'long', year: 'numeric'}); }catch(e){}
-    var h = '<div class="bf-res"><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2 class="bf-h">' + esc(R.title) + '</h2>' +
-      (d ? '<p class="muted small">' + esc(fmt(R.date, {date: d})) + '</p>' : '') + '<p>' + esc(R.lead) + '</p>' +
+    var h = '<div class="bf-res"><div class="bf-profile"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2 class="bf-h">' + esc(R.title) + '</h2><p>' + esc(advice.intro) + '</p></div>' +
       // сводка: пять черт на одной диаграмме
-      '<div class="card bf-sum"><h3>' + esc(R.summary) + '</h3>' + TRAITS.map(function(t){ var k = t[0], p = sc.tr[k];
+      '<div class="card bf-sum"><h3 class="sr">' + esc(R.summary) + '</h3>' + TRAITS.map(function(t){ var k = t[0], p = sc.tr[k];
         return '<div class="bf-srow"><span class="nm">' + esc(T.traits[k].name) + '</span>' + bar(p) + '<span class="v">' + p + '</span></div>'; }).join('') +
-      '<p class="muted small bf-scalecap">' + esc(R.scaleCap) + '</p></div>';
+      '<p class="muted small bf-scalecap">' + esc(R.scaleCap) + '</p></div></div>' + questionsHTML() +
+      '<button class="bf-expand no-print" id="bfExpand" type="button" aria-expanded="false" aria-controls="bfDetails">'+esc(Q.details)+'<span aria-hidden="true">⌄</span></button>'+
+      '<div id="bfDetails" class="bf-folded">'+(d ? '<p class="muted small">' + esc(fmt(R.date, {date: d})) + '</p>' : '') + '<p>' + esc(R.lead) + '</p>';
     TRAITS.forEach(function(t){ var k = t[0], p = sc.tr[k], TR = T.traits[k];
       // английское название черты после своего — кроме английской версии, где оно уже есть в названии
       h += '<section class="card bf-trait"><h3>' + esc(TR.name) + (TR.en && TR.name.indexOf(TR.en) < 0 ? ' <span class="muted">· ' + esc(TR.en) + '</span>' : '') + '</h3>' +
@@ -213,24 +278,29 @@ function initBigFive(o){
         // ссылка на статью о черте (с 2026-11-15; o.more — {O: 'openness/', …} и текст ссылки, где статьи есть)
         (o.more && o.more[k] ? '<p class="bf-more"><a href="' + esc(o.more[k]) + '">' + esc(fmt(o.moreText, {name: TR.name})) + ' ' + ARR + '</a></p>' : '') + '</section>';
     });
-    if(o.buy) h += buyHTML();
+    h += '</div>';
     h += '<aside class="card bf-disc"><h3>' + esc(R.disc.title) + '</h3><p>' + esc(R.disc.text) + '</p><p><a class="btn" href="' + esc(o.home) + '" data-goal="bf-disc">' + esc(R.disc.button) + '</a></p></aside>' +
       '<p class="bf-again"><button type="button" class="linkbtn" id="bfAgain">' + esc(R.again) + '</button></p></div>';
     app.innerHTML = h;
-    top();
+    top(14);
     // цель ссылки на тест DISC: page.html вешает data-goal только на ссылки, которые есть при загрузке
     var dl = app.querySelector('a[data-goal="bf-disc"]'); if(dl) dl.addEventListener('click', function(){ track('bf-disc'); });
     $('bfAgain').onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
+    bindQuestions(advice);
     if(o.buy) buyMount(r);
   }
 
-  /* ---- расширенный отчёт: блок под результатом ---- */
+  /* ---- расширенный отчёт: можно купить и без выбора вопроса ---- */
   function buyHTML(){
-    var B = o.buy.block;
-    return '<section class="card pairad bf-buy" id="bfBuy"><div class="eyebrow">' + esc(B.eyebrow) + '</div><h2>' + esc(B.title) + '</h2><p>' + esc(B.lead) + '</p>' +
+    var B = o.buy.block, C = o.buy.captions;
+    return '<div class="bf-buy" id="bfBuy"><div id="bfPayBox"><div class="bf-offer"><div><h3>'+esc(C.inside)+'</h3><p id="bfBenefit">'+esc(Q.summary)+'</p></div>'+
+      '<div class="bf-cta-price"><button type="button" class="btn" id="bfPurchase" aria-expanded="false" aria-controls="bfCheckout"><span></span> <b aria-hidden="true">'+ARR+'</b></button>'+
+      '<p>'+esc(C.delivery)+'</p><p id="bfTerms" hidden></p></div></div>'+
+      '<div class="bf-paybox" id="bfCheckout" hidden><button type="button" class="linkbtn" id="bfClose">'+esc(C.close)+'</button></div></div>'+
+      '<details class="bf-samples"><summary>'+esc(B.samplesTitle)+'</summary><h3>' + esc(B.title) + '</h3><p>' + esc(B.lead) + '</p>' +
       '<div class="xgrid"><div><p class="xonly">' + esc(B.listTitle) + '</p><ul class="pairpts">' + B.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="xside"><div class="xthumbs">' + o.buy.sheets.map(function(x, i){ return '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener"><img src="' + esc(x[1]) + '" width="96" height="136" alt="' + esc(B.sampleAlt[i] || '') + '" loading="lazy" decoding="async"></a>'; }).join('') +
-      '</div><p>' + esc(B.sampleNote) + '</p></div></div><div class="bf-paybox" id="bfPayBox"></div></section>';
+      '</div><p>' + esc(B.sampleNote) + '</p></div></div></details></div>';
   }
   function buyMount(r){
     var box = $('bfPayBox'); if(!box || typeof payForms !== 'function') return;
@@ -241,7 +311,41 @@ function initBigFive(o){
     var f = g.add({id: 'bfPayEmail', code: code, t: new Date(Math.min(+r.d || Date.now(), Date.now())).toISOString(), source: m ? m[1] : 'result', email: who.email,
       price: o.buy.price, withName: function(n){ return n; }});
     if(f.nameInput && who.name) f.nameInput.value = String(who.name).slice(0, 80);
-    box.appendChild(f.form);
+    var checkout=$('bfCheckout'), buy=$('bfPurchase'), terms=$('bfTerms'), close=$('bfClose'), captions=o.buy.captions;
+    checkout.appendChild(f.form);
+    // Включая персональную распродажу из письма: цена на кнопке всегда из действующей формы.
+    function price(){
+      var amount=f.big.querySelector('.xnew') || f.big;
+      buy.querySelector('span').textContent=fmt(captions.buy,{amount:amount.textContent.replace(/ /g,'\u00a0')});
+      terms.hidden=f.deal.hidden;
+      if(!terms.hidden) terms.textContent=f.saleMode ? f.dealS.textContent :
+        discPriceStr(fmt(captions.priceNote,{amount:o.buy.T.offer.regularText.replace(/ /g,'\u00a0')}));
+    }
+    var changes=new MutationObserver(price);
+    changes.observe(f.big,{childList:true,subtree:true,characterData:true});
+    g.onOffer(price);
+    if(window.IntersectionObserver){
+      var visible=new IntersectionObserver(function(entries){
+        if(entries[0].intersectionRatio < .9)return;
+        visible.disconnect();
+        payTrack('bf-situation-price-view');
+      },{threshold:.9});
+      visible.observe(buy);
+    }
+    function toggle(on){
+      if(g.busy)return;
+      checkout.hidden=!on;
+      box.querySelector('.bf-offer').hidden=on;
+      buy.setAttribute('aria-expanded',String(on));
+      (on?close:buy).focus({preventScroll:true});
+      (on?checkout:box).scrollIntoView({block:'nearest'});
+    }
+    buy.onclick=function(){
+      toggle(true);
+      var selected=app.querySelector('.bf-topic[aria-pressed="true"]');
+      payTrack('bf-situation-buy',{topic:selected ? selected.dataset.topic : 'direct'});
+    };
+    close.onclick=function(){toggle(false);};
     if(T.redeem) mountBfPack({t:T.redeem,box:box,code:code,endpoint:o.buy.endpoint,lang:o.buy.L.lang,esc:esc});
   }
   /* ---- возврат с оплаты (?order=…&pay=ok|fail): карточка над тестом ---- */

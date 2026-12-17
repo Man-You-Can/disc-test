@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "Was beschäftigt Sie gerade?",
+        "hint": "Wählen Sie eine Frage. Sie erhalten kostenlos einen Tipp zu Ihrem Profil.",
+        "back": "Alle Fragen",
+        "details": "Die fünf Merkmale im Detail",
+        "summary": "Wie Ihre Merkmale im Beruf und im Privatleben zusammenspielen und was Sie in den nächsten 30 Tagen ausprobieren können.",
+        "intro": {
+          "explore": "Sie arbeiten sich gern in neue Themen ein. Am besten gelingt Ihnen das vielleicht, wenn Sie erst in Ruhe nachdenken und sich dann mit dem Team austauschen.",
+          "social": "Sie kommen leicht ins Gespräch und entscheiden gern spontan. Nach einer guten Diskussion fällt es manchmal schwer, sich für eine Idee zu entscheiden.",
+          "Ohigh": "Sie entdecken gern Neues. Selbst bei vertrauten Aufgaben fragen Sie sich, ob es auch anders geht.",
+          "Olow": "Anhand eines Beispiels können Sie eine Idee gut einschätzen. Eine bewährte Lösung geben Sie nur aus gutem Grund auf.",
+          "Chigh": "Sie halten sich an Absprachen. Auch wenn der spannendste Teil schon vorbei ist, bringen Sie eine Aufgabe gern zu Ende.",
+          "Clow": "Sie halten sich gern mehrere Möglichkeiten offen. Wenn viel los ist, kann dabei eine kleine Zusage untergehen.",
+          "Ehigh": "Im Gespräch werden Ihnen die eigenen Gedanken oft klarer. Eine Rückfrage bringt Sie auf neue Ideen.",
+          "Elow": "Vielleicht denken Sie lieber erst in Ruhe über eine Idee nach, bevor Sie sie im kleinen Kreis besprechen.",
+          "Ahigh": "Sie merken schnell, wenn jemand Hilfe braucht. Manchmal fällt es Ihnen leichter, zuzusagen, als Zeit für sich selbst einzuplanen.",
+          "Alow": "Sie sprechen Einwände offen aus, auch wenn sich die anderen schon einig sind.",
+          "Nhigh": "Nach einem schwierigen Gespräch überlegen Sie manchmal noch lange, was Sie hätten anders sagen können.",
+          "Nlow": "Wenn etwas anders läuft als geplant, bleiben Sie meist ruhig und überlegen, wie es weitergehen kann.",
+          "balanced": "Ihre fünf Werte liegen im mittleren Bereich. Zwischen den beiden Facetten eines Merkmals können die Unterschiede größer sein."
+        },
+        "interview": {
+          "question": "Was sollte ich im Vorstellungsgespräch fragen?",
+          "offer": "Welche Aufgaben Ihnen liegen, was Sie Kraft kostet und unter welchen Bedingungen Sie sich gut konzentrieren können.",
+          "quiet": {
+            "advice": "Wenn Sie gern längere Zeit ungestört arbeiten, fragen Sie, wie schnell das Team eine Antwort auf Nachrichten erwartet.",
+            "example": "„Wie oft haben Sie hier zwei Stunden am Stück für eine Aufgabe, ohne Anrufe oder Besprechungen?“"
+          },
+          "team": {
+            "advice": "Gerade im Homeoffice könnte Ihnen der spontane Austausch fehlen. Fragen Sie, wie das Team erste Ideen bespricht.",
+            "example": "„Wen könnte ich um eine Einschätzung zu einem Entwurf bitten? Wie schnell kämen wir ins Gespräch?“"
+          },
+          "learn": {
+            "advice": "Abwechslung klingt für Sie womöglich verlockend. Fragen Sie nach, was Sie an dieser Stelle tatsächlich dazulernen können.",
+            "example": "„Was hat die Person, die diese Stelle gerade besetzt, im letzten halben Jahr dazugelernt?“"
+          },
+          "order": {
+            "advice": "Klare Prioritäten erleichtern Ihnen die Planung. Fragen Sie, wie das Team zuletzt auf eine dringende Anfrage reagiert hat.",
+            "example": "„Wenn etwas Dringendes dazwischenkommt, wer entscheidet, was warten kann?“"
+          },
+          "typical": {
+            "advice": "Lassen Sie sich einen konkreten Arbeitstag schildern. So bekommen Sie ein Gefühl für den Alltag in dieser Position.",
+            "example": "„Woran hat jemand in dieser Funktion gestern gearbeitet? Was hat die meiste Zeit beansprucht?“"
+          }
+        },
+        "load": {
+          "question": "Woran merke ich, dass ich mir zu viel zumute?",
+          "offer": "Wie sich Überlastung bei Ihnen ankündigen kann und was Ihnen hilft, wieder Kraft zu schöpfen.",
+          "help": {
+            "advice": "Sie helfen gern und halten Wort. Achten Sie darauf, wie oft Ihre eigenen Aufgaben deswegen in den Feierabend rutschen.",
+            "example": "Schauen Sie vor der nächsten Zusage in den Kalender. Was müssten Sie verschieben und auf wann?"
+          },
+          "worry": {
+            "advice": "Wenn Sie beim Abendessen noch an die Arbeit denken, prüfen Sie, wie viele offene Fragen Sie im Kopf behalten wollen.",
+            "example": "Notieren Sie drei Dinge, die Sie beschäftigen. Legen Sie für jedes fest, wann Sie sich darum kümmern."
+          },
+          "finish": {
+            "advice": "Sie schließen Aufgaben gern ab. Achten Sie darauf, ob der letzte Feinschliff zunehmend Ihre freie Zeit kostet.",
+            "example": "Schreiben Sie vorab auf, wann die Aufgabe erledigt ist. Lesen Sie das vor der nächsten Korrektur noch einmal."
+          },
+          "scatter": {
+            "advice": "Wenn Pläne oft wechseln, geraten kleine Zusagen leicht in Vergessenheit. Müssen andere Sie öfter daran erinnern?",
+            "example": "Listen Sie alle Zusagen dieser Woche auf. Welche Fristen sollten Sie heute neu absprechen?"
+          },
+          "check": {
+            "advice": "Vergleichen Sie Ihren Plan für letzte Woche mit dem tatsächlichen Verlauf. Was mussten Sie mehrmals streichen?",
+            "example": "Wenn Ihre Erholung zuerst ausfällt, halten Sie sich diese Woche versuchsweise einen Abend frei."
+          }
+        },
+        "space": {
+          "question": "Wie sage ich, dass ich Ruhe brauche?",
+          "offer": "Wie Menschen, die Ihnen nahestehen, Ihr Verhalten verstehen könnten und welche Absprachen Ihnen den Alltag erleichtern.",
+          "gentle": {
+            "advice": "Sie möchten niemanden vor den Kopf stoßen? Sagen Sie, wann Sie wieder in Ruhe zuhören können.",
+            "example": "„Ich möchte wissen, wie dein Tag war. Kann ich vorher eine halbe Stunde abschalten?“"
+          },
+          "quiet": {
+            "advice": "Auch nach einem schönen Treffen tut Ihnen Zeit für sich vielleicht gut. Erklären Sie, wie Sie zur Ruhe kommen.",
+            "example": "„Es war schön, alle wiederzusehen. Jetzt brauche ich etwas Ruhe. Erzählen wir uns nachher beim Tee mehr?“"
+          },
+          "social": {
+            "advice": "Wenn Sie sonst oft Treffen vorschlagen, überrascht eine Absage vielleicht. Bieten Sie gleich einen anderen Termin an.",
+            "example": "„Ich brauche heute einen ruhigen Abend zu Hause. Gehen wir stattdessen am Samstag spazieren?“"
+          },
+          "tense": {
+            "advice": "Wenn Ihr Ton schärfer wird, bitten Sie um eine Pause, bevor der Streit eskaliert.",
+            "example": "„Ich merke, dass ich gerade wütend werde. Lass uns in zehn Minuten weiterreden, okay?“"
+          },
+          "pause": {
+            "advice": "Sagen Sie, welche Art von Ruhe Ihnen gerade guttun würde. Vielleicht möchten Sie trotzdem Gesellschaft.",
+            "example": "„Können wir eine Weile zusammen hier sitzen, ohne Musik und ohne zu reden? Das würde mir guttun.“"
+          }
+        }
+      },
       "duo": {
         "h1": "Big Five zu zweit",
         "lines": [

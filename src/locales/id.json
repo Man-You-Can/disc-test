@@ -930,6 +930,100 @@
       ]
     },
     "bigfive": {
+      "situations": {
+        "title": "Apa yang sedang Anda pikirkan?",
+        "hint": "Pilih satu pertanyaan untuk mendapat saran gratis sesuai hasil tes Anda.",
+        "back": "Semua pertanyaan",
+        "details": "Mengenal kelima sifat Anda",
+        "summary": "Bagaimana perpaduan sifat Anda terlihat dalam pekerjaan dan hubungan sehari-hari, beserta rencana untuk 30 hari ke depan.",
+        "intro": {
+          "explore": "Anda senang mendalami hal baru. Mungkin Anda lebih mudah berkonsentrasi jika bisa berpikir sendiri dulu, lalu membahas hasilnya bersama tim.",
+          "social": "Anda mudah membuka percakapan dan suka mengambil keputusan sambil jalan. Seusai berdiskusi, terkadang sulit memilih ide mana yang ingin dicoba dulu.",
+          "Ohigh": "Hal baru membuat Anda penasaran. Bahkan saat mengerjakan tugas rutin, Anda senang mencari cara lain untuk menyelesaikannya.",
+          "Olow": "Contoh nyata memudahkan Anda menilai sebuah ide. Jika cara lama masih berhasil, Anda butuh alasan yang kuat untuk menggantinya.",
+          "Chigh": "Anda berusaha menepati janji. Sekalipun bagian yang paling menarik sudah lewat, Anda tetap ingin menuntaskan pekerjaan.",
+          "Clow": "Anda senang punya keleluasaan untuk mengubah rencana. Saat sedang sibuk, janji kecil kadang bisa terlupakan.",
+          "Ehigh": "Sering kali ide Anda menjadi lebih jelas saat dibicarakan. Pertanyaan orang lain bisa memberi Anda gagasan baru.",
+          "Elow": "Anda mungkin lebih suka memikirkan sebuah ide sendiri sebelum membahasnya dengan satu atau dua orang.",
+          "Ahigh": "Anda cepat menyadari saat orang lain butuh bantuan. Kadang lebih mudah mengiyakan permintaan mereka daripada menyisihkan waktu untuk diri sendiri.",
+          "Alow": "Anda berani menyampaikan keberatan meskipun orang lain tampaknya sudah sepakat.",
+          "Nhigh": "Setelah percakapan yang sulit, Anda bisa lama memikirkan apa yang seharusnya Anda katakan.",
+          "Nlow": "Saat rencana berubah, biasanya Anda bisa tetap tenang dan memikirkan langkah berikutnya.",
+          "balanced": "Kelima skor Anda berada di sekitar tengah skala. Perbedaan mungkin lebih terlihat pada kedua aspek dari masing-masing sifat."
+        },
+        "interview": {
+          "question": "Apa yang perlu saya tanyakan saat wawancara kerja?",
+          "offer": "Tugas yang cocok untuk Anda, hal yang bisa menguras tenaga, dan suasana kerja yang membantu Anda fokus.",
+          "quiet": {
+            "advice": "Jika Anda nyaman bekerja tanpa gangguan, cari tahu seberapa cepat anggota tim diharapkan membalas pesan.",
+            "example": "“Seberapa sering ada waktu dua jam untuk fokus pada satu tugas tanpa rapat atau telepon?”"
+          },
+          "team": {
+            "advice": "Saat bekerja dari rumah, Anda mungkin rindu bertukar pikiran. Tanyakan bagaimana tim membahas pekerjaan yang masih berjalan.",
+            "example": "“Kalau saya ingin minta masukan untuk draf awal, siapa yang bisa saya ajak berdiskusi? Bisa di hari yang sama?”"
+          },
+          "learn": {
+            "advice": "Pekerjaan yang beragam mungkin menarik bagi Anda. Cari tahu apa yang benar-benar bisa Anda pelajari di posisi itu.",
+            "example": "“Dalam enam bulan terakhir, hal baru apa yang perlu dipelajari orang yang mengisi posisi ini?”"
+          },
+          "order": {
+            "advice": "Prioritas yang jelas memudahkan Anda membuat rencana. Tanyakan apa yang terjadi saat tim terakhir kali harus mengubah jadwal.",
+            "example": "“Kalau ada tugas mendesak, siapa yang menentukan pekerjaan mana yang bisa ditunda?”"
+          },
+          "typical": {
+            "advice": "Minta contoh kegiatan sehari-hari agar Anda bisa membayangkan seperti apa rasanya bekerja di sana.",
+            "example": "“Kemarin, apa saja yang dikerjakan orang di posisi ini? Mana yang paling menyita waktu?”"
+          }
+        },
+        "load": {
+          "question": "Bagaimana saya tahu kalau beban saya sudah berlebihan?",
+          "offer": "Tanda awal saat Anda mulai kewalahan dan cara beristirahat yang sesuai dengan kebiasaan Anda.",
+          "help": {
+            "advice": "Anda senang membantu dan berusaha menepati janji. Perhatikan seberapa sering Anda baru sempat mengerjakan tugas sendiri pada malam hari setelah membantu orang lain.",
+            "example": "Sebelum menyanggupi permintaan berikutnya, cek jadwal Anda. Tugas mana yang harus digeser, dan ke hari apa?"
+          },
+          "worry": {
+            "advice": "Jika saat makan malam Anda masih memikirkan pekerjaan, coba hitung berapa banyak urusan yang harus terus Anda ingat.",
+            "example": "Tulis tiga hal yang mengusik pikiran Anda. Tentukan kapan Anda akan kembali mengurus masing-masing."
+          },
+          "finish": {
+            "advice": "Anda ingin menuntaskan pekerjaan. Perhatikan apakah waktu istirahat Anda sering habis untuk perbaikan kecil di saat terakhir.",
+            "example": "Sebelum mulai, tulis apa saja yang harus terpenuhi agar tugas dianggap selesai. Baca lagi sebelum membuat revisi tambahan."
+          },
+          "scatter": {
+            "advice": "Saat rencana sering berubah, janji kecil mudah terlupakan. Apakah belakangan ini orang lain makin sering mengingatkan Anda?",
+            "example": "Catat semua tugas yang Anda sanggupi minggu ini. Tenggat mana yang perlu dibicarakan lagi hari ini?"
+          },
+          "check": {
+            "advice": "Bandingkan rencana minggu lalu dengan kegiatan Anda yang sebenarnya. Apa yang berkali-kali terpaksa Anda batalkan?",
+            "example": "Kalau waktu istirahat selalu jadi korban pertama, coba kosongkan satu malam minggu ini."
+          }
+        },
+        "space": {
+          "question": "Bagaimana bilang ke orang terdekat bahwa saya butuh ketenangan?",
+          "offer": "Bagaimana orang terdekat mungkin memahami sikap Anda dan apa yang bisa dibicarakan agar tidak salah paham.",
+          "gentle": {
+            "advice": "Jika Anda khawatir menyinggung perasaannya, beri tahu kapan Anda bisa mendengarkan dengan penuh perhatian.",
+            "example": "“Aku ingin dengar ceritamu. Boleh aku istirahat setengah jam dulu, lalu kita ngobrol?”"
+          },
+          "quiet": {
+            "advice": "Sepulang dari acara yang menyenangkan pun, Anda mungkin perlu waktu sendiri. Ceritakan bagaimana Anda biasa melepas penat.",
+            "example": "“Tadi seru bisa ketemu semuanya. Sekarang aku mau diam sebentar. Nanti kita ngobrol sambil minum teh, ya?”"
+          },
+          "social": {
+            "advice": "Kalau biasanya Anda yang mengajak bertemu, perubahan rencana bisa membuat orang lain heran. Usulkan hari lain.",
+            "example": "“Malam ini aku mau santai di rumah dulu. Jalan-jalannya kita pindah ke hari Sabtu, ya?”"
+          },
+          "tense": {
+            "advice": "Kalau nada bicara Anda mulai meninggi, mintalah jeda sebelum obrolan berubah jadi pertengkaran.",
+            "example": "“Aku mulai kesal dan takut salah bicara. Kita lanjut sepuluh menit lagi, ya?”"
+          },
+          "pause": {
+            "advice": "Jelaskan apa yang Anda butuhkan saat ini. Mungkin Anda ingin menikmati suasana tenang bersama.",
+            "example": "“Kita duduk berdua dulu tanpa musik dan tanpa ngobrol, yuk. Aku ingin menikmati suasana tenang.”"
+          }
+        }
+      },
       "duo": {
         "h1": "Big Five berdua",
         "lines": [
