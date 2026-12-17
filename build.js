@@ -70,7 +70,8 @@ const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerificati
 // запрос несёт consent: true и consentV — дату редакции), страница согласия /consent/, новая редакция страницы «Конфиденциальность»
 // (content.policy; в русской версии — с полным текстом политики) и подробности уведомления о cookie без названий прежних сервисов.
 // Включать вместе с переводом sendEndpoint на свой сервер: тексты описывают хранение в России, а прежний скрипт согласие не записывает.
-// pdVersion — дата редакции политики и согласия (ГГГГ-ММ-ДД): её показывают страницы и сохраняет сервер рядом с отметкой о согласии.
+// pdVersion — дата редакции согласия, её сохраняет сервер рядом с отметкой.
+// policyVersion — дата публикации политики. Новая редакция политики не меняет текст уже данного согласия.
 // Локальная проверка без правки site.config.json: PD_CONSENT=1 SEND_ENDPOINT=https://api.disc-test.org/ node build.js (после проверки пересобрать без них).
 if (process.env.SEND_ENDPOINT) cfg.sendEndpoint = process.env.SEND_ENDPOINT;
 const pdOn = process.env.PD_CONSENT ? process.env.PD_CONSENT === '1' : !!cfg.pdConsent;
@@ -385,7 +386,7 @@ const hasPair = L => !!(cfg.pairBuy === true && payEndpoint && L.content.pair &&
 // (ИП с ИНН), в остальных — строка реквизитов из подвала. От наличия оферты не зависит: иначе её появление в языке меняло бы текст согласия,
 // на который люди уже согласились (после правки текста согласия нужна новая pdVersion)
 const pdOwner = L => (hasOffer(L) && L.content.policy && L.content.policy.legal ? L.content.offer.seller : L.ui.legal).replace('{inn}', legalInn);
-const pdDate = L => new Intl.DateTimeFormat(L.dateLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(pdVersion + 'T00:00:00Z')).replace(/\s*г\.$/, ' года');   // «11 октября 2026 года»: после даты в тексте стоит точка
+const pdDate = (L, version = pdVersion) => new Intl.DateTimeFormat(L.dateLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(version + 'T00:00:00Z')).replace(/\s*г\.$/, ' года');   // «11 октября 2026 года»: после даты в тексте стоит точка
 // Галочка согласия на обработку данных: подпись со ссылками на страницу согласия и на «Конфиденциальность» (base — путь к корню языка)
 const pdLabelHtml = (L, base) => escFull(L.ui['pd.consent']).replace('{consent}', `<a href="${base}consent/" target="_blank" rel="noopener">${escFull(L.ui['pd.consentLink'])}</a>`)
   .replace('{privacy}', `<a href="${base}privacy/" target="_blank" rel="noopener">${escFull(L.ui['nav.privacy'])}</a>`);
@@ -1055,15 +1056,15 @@ for (const L of locales) {
   // /consent/ — согласие на обработку персональных данных отдельным документом (на него ведёт галочка в формах); в индекс не идёт.
   else {
     const po = C.policy, cd = C.consentDoc, poSecs = po.purchase && hasOffer(L) ? po.sections.slice(0, 6).concat([policyPurchase(L)], po.sections.slice(6)) : po.sections;
-    const pdFill = html => html.replace(/\{email\}/g, feedbackEmail ? `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>` : '—')
+    const pdFill = (html, version) => html.replace(/\{email\}/g, feedbackEmail ? `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>` : '—')
       .replace(/\{contact\}/g, feedbackEmail ? `<a href="../contact/">${escFull(t('nav.contact'))}</a>` : escFull(t('nav.contact')))
-      .replace(/\{owner\}/g, escFull(pdOwner(L))).replace(/\{date\}/g, escFull(pdDate(L)))
+      .replace(/\{owner\}/g, escFull(pdOwner(L))).replace(/\{date\}/g, escFull(pdDate(L, version)))
       .replace(/\{consent\}/g, `<a href="../consent/">${escFull(t('pd.consentLink'))}</a>`).replace(/\{privacy\}/g, `<a href="../privacy/">${escFull(t('nav.privacy'))}</a>`)
       .replace(/\{offer\}/g, () => hasOffer(L) ? `<a href="../offer/">${escFull(C.offer.linkText)}</a>` : '')
       .replace(/\s*\{reset\}/g, cfg.yandexMetrikaId && analyticsMode(L) === 'optin' ? ` <button class="link" type="button" id="cookieReset">${escFull(t('pd.cookieChange'))}</button>` : '');
     writeContentPage(L, 'privacy/', { navKey: 'nav.privacy', title: po.title, description: po.description, crumbs: [{ name: t('nav.privacy') }],
       content: pdFill(`<div class="eyebrow">DISC</div><h1>${escFull(po.h1)}</h1><p class="lead">${escFull(po.lead)}</p>` + sectionsHtml(poSecs) +
-        (po.legal ? `<h2 id="full">${escFull(po.legal.h1)}</h2>` + po.legal.sections.map(sec => `<h3 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin:20px 0 6px">${escFull(sec.h)}</h3>` + sec.p.map(par => `<p>${escFull(par)}</p>`).join('')).join('') : '')),
+        (po.legal ? `<h2 id="full">${escFull(po.legal.h1)}</h2>` + po.legal.sections.map(sec => `<h3 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin:20px 0 6px">${escFull(sec.h)}</h3>` + sec.p.map(par => `<p>${escFull(par)}</p>`).join('')).join('') : ''), cfg.policyVersion || pdVersion),
       // «Изменить выбор cookie»: отметка о выборе стирается, после перезагрузки уведомление спрашивает заново, счётчик без согласия не загружается
       pageJs: `(function(){ var b = $('#cookieReset'); if(b) b.addEventListener('click', function(){ try{ localStorage.removeItem('disc.consent'); }catch(e){} location.reload(); }); })();` });
     writeContentPage(L, 'consent/', { noindex: true, noDate: true, title: cd.title, description: cd.description, crumbs: [{ name: t('nav.privacy'), href: '../privacy/', sub: 'privacy/' }, { name: cd.h1 }],

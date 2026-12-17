@@ -3851,6 +3851,14 @@
           ]
         },
         {
+          "h": "How we measure Big Five email invitations",
+          "p": [
+            "To learn which invitations help people take the test, we measure responses to individual emails separately from general site statistics. Random identifiers link an invitation to a subscription. We record delivery, bounces, spam complaints, link clicks and requests for a tiny invisible image. Image loads are only an estimate of opens. Your email app may load images automatically or block them.",
+            "For 7 days after sending the invitation, we can associate activity on the linked page, test starts and completions, and orders for a personal report with the email. We also count later payments and refunds for those orders. When site analytics are allowed, the browser keeps a temporary identifier in the tab’s session storage until the tab closes. We use it for up to 7 days after the click. Turning off site analytics stops test events and new orders from being linked to the email. Image requests and clicks are recorded separately. Email analytics do not receive your Big Five answers or scores.",
+            "We group statistics by language, DISC profile, email provider and send date. We keep the link to your subscription until you unsubscribe or for one year from sending, whichever comes first. On unsubscribe we remove this link and keep anonymous counts. Orders and technical logs have their own retention periods."
+          ]
+        },
+        {
           "h": "Your rights and deleting your data",
           "p": [
             "You can withdraw your consent at any time, find out what data of yours we hold, and ask us to correct or delete it. Write to {email} or via the “{contact}” page: we will reply within ten working days.",
