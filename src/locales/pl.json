@@ -4829,69 +4829,67 @@
         "CS": "Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej Ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.",
         "CI": "Zgłębiasz trudne tematy i potrafisz je prosto wyjaśnić. Czasem czekasz z przedstawieniem wniosków, aż sprawdzisz ostatni szczegół."
       },
-      "graph": "Wykres i główne cechy",
-      "title": "Co chcesz teraz omówić?",
-      "hint": "Wybierz sytuację, a otrzymasz bezpłatną wskazówkę dopasowaną do Twojego profilu.",
-      "back": "Wszystkie sytuacje",
+      "display": {
+        "how": "Jak czytać wykres",
+        "net": "Wynik",
+        "heading": "Co oznaczają Twoje wyniki?",
+        "equal": "{a} {x} · {b}, {c} — {y}.",
+        "question": "Jak to połączenie wpływa na Twoją pracę i rozmowy z innymi?",
+        "inside": "Z raportu rozszerzonego dowiesz się",
+        "overview": "Twój profil w szczegółach",
+        "excerpt": "Zobacz fragmenty raportu",
+        "includes": "Cała treść raportu rozszerzonego",
+        "excerptShort": "Zobacz fragmenty",
+        "preview": "Przykład dla profilu „{name}”",
+        "visible": "Podgląd {shown} z {total} stron",
+        "zoom": "Powiększ",
+        "fit": "Cała strona",
+        "related": "Może Cię też zainteresować",
+        "delivery": "PDF na e-mail",
+        "others": "Jak postrzegają Cię współpracownicy",
+        "risk": {
+          "D": "Kiedy Twoja stanowczość utrudnia innym zabranie głosu",
+          "I": "Kiedy zdarza Ci się obiecywać za dużo",
+          "S": "Kiedy dla świętego spokoju bierzesz na siebie za dużo",
+          "C": "Kiedy zakończyć sprawdzanie i podjąć decyzję",
+          "flat": "Jak dostosowujesz styl komunikacji"
+        },
+        "energy": "Które zadania dodają Ci energii",
+        "pair": "Porównajcie swoje style komunikacji i sprawdźcie, jak łatwiej dojść do porozumienia.",
+        "pairGo": "Porównaj profile",
+        "five": "Poznaj pięć cech osobowości i sprawdź, jak reagujesz na stres.",
+        "fiveGo": "Zrób test",
+        "teamTitle": "DISC dla zespołu",
+        "team": "Poprowadź spotkanie zespołu według gotowego scenariusza na 60 minut.",
+        "teamGo": "Zobacz program",
+        "compact": [
+          "5 ćwiczeń",
+          "Praca i motywacja",
+          "Przydatne zwroty",
+          "Stres i konflikty",
+          "Kierowanie zespołem",
+          "Plan na 30 dni"
+        ]
+      },
       "inside": "W pełnym raporcie",
       "summary": "13 rozdziałów o Twoim profilu, przykładowe wypowiedzi na trudne rozmowy i plan rozwoju na 30 dni.",
       "buy": "Kup raport za {amount}",
       "payment": "Jednorazowa płatność · Bez subskrypcji",
       "delivery": "Raport w PDF otrzymasz e-mailem",
       "priceNote": "Rabat {saving} USD przez {period} od ukończenia testu",
-      "periodUnits": {"hour": ["godzinę", "godziny", "godzin"], "minute": ["minutę", "minuty", "minut"]},
-      "close": "Zamknij formularz",
-      "decline": {
-        "question": "Jak odmówić komuś z zespołu?",
-        "offer": "Jak odmawiać bez długich wyjaśnień, rozmawiać o nadmiarze pracy i ustalać priorytety z przełożonym.",
-        "advice": {
-          "D": "Zwykle szybko wiesz, czy możesz wziąć na siebie zadanie. Jeśli odmawiasz, krótko wyjaśnij dlaczego. Drugiej osobie łatwiej będzie znaleźć inne rozwiązanie.",
-          "I": "Łatwo Ci się zarazić czyimś entuzjazmem i obiecać za dużo. Zanim odpowiesz, zajrzyj do kalendarza i sprawdź, ile czasu możesz poświęcić na pomoc.",
-          "S": "Zależy Ci na tym, żeby inni mogli na Tobie polegać. Jeśli masz już za dużo pracy, powiedz o tym od razu i zaproponuj realny termin.",
-          "C": "Nie musisz wyliczać każdej godziny pracy, żeby uzasadnić odmowę. Zapytaj, o którą część zadania chodzi, i powiedz, ile zdążysz zrobić.",
-          "flat": "Zapytaj, co trzeba zrobić i na kiedy. Potem uzgodnijcie, którą część zadania bierzesz na siebie."
-        },
-        "example": {
-          "D": "„Dziś mam termin oddania projektu, więc nie przygotuję prezentacji. Jutro mogę sprawdzić liczby”.",
-          "I": "„Nie dam rady poprowadzić spotkania. Może przy obiedzie omówimy, jak je zacząć?”",
-          "S": "„Dziś muszę skończyć projekt. Mogę na to zerknąć w czwartek. Pasuje Ci?”",
-          "C": "„Do piątku nie przeczytam całego raportu. Mogę sprawdzić obliczenia w dwóch ostatnich tabelach”."
-        }
+      "periodUnits": {
+        "hour": [
+          "godzinę",
+          "godziny",
+          "godzin"
+        ],
+        "minute": [
+          "minutę",
+          "minuty",
+          "minut"
+        ]
       },
-      "disagree": {
-        "question": "Jak się nie zgodzić z szefem?",
-        "offer": "Jak zgłaszać zastrzeżenia, prosić o wsparcie i przedstawiać wyniki w zależności od stylu DISC przełożonego.",
-        "advice": {
-          "D": "Gdy widzisz rozwiązanie, możesz odruchowo zacząć od wskazania błędu. Przypomnij, co chcecie osiągnąć, i zaproponuj inną drogę do celu.",
-          "I": "Masz w zanadrzu kilka argumentów? Wybierz to ryzyko, które najbardziej interesuje szefa. Zrób przerwę i wysłuchaj odpowiedzi.",
-          "S": "Czasem milczysz, żeby uniknąć sporu. Szef może to odebrać jako zgodę. Uprzedź go o ryzyku i zaproponuj rozwiązanie.",
-          "C": "W obliczeniach jest błąd? Najpierw powiedz, co to zmienia w decyzji, którą macie podjąć. Szczegóły zachowaj na wypadek pytań.",
-          "flat": "Ustal, co już postanowiono, a co jeszcze można zmienić. Wybierz jedną kwestię sporną i przedstaw inny pomysł."
-        },
-        "example": {
-          "D": "„Piątek mi odpowiada. Zacznijmy od jednego zespołu, żebyśmy zdążyli sprawdzić pierwsze zamówienia”.",
-          "I": "„Podoba mi się pomysł z prezentacją. Może pokażemy ją najpierw dwóm klientom i zobaczymy, o co zapytają?”",
-          "S": "„Zdążymy do piątku, jeśli przesuniemy dwa zadania. Które są najważniejsze?”",
-          "C": "„Na sprawdzenie mamy jeden dzień. Ostatnio zajęło to trzy. Czy możemy dodać dwa dni?”"
-        }
-      },
-      "work": {
-        "question": "Jaka praca do mnie pasuje?",
-        "offer": "W jakich rolach wykorzystasz swoje mocne strony, co może Cię męczyć i o co warto zapytać przyszły zespół.",
-        "advice": {
-          "D": "Może Ci odpowiadać praca, w której samodzielnie podejmujesz decyzje i szybko widzisz efekty, np. przy wprowadzaniu produktu na rynek. Zapytaj o zakres odpowiedzialności.",
-          "I": "Przypomnij sobie, kiedy udało Ci się zarazić innych swoim pomysłem. To przydatne w sprzedaży, szkoleniach i kontakcie z klientami. Zapytaj, jak wygląda zwykły dzień pracy.",
-          "S": "Możesz dobrze się czuć w roli mentora lub w stałej obsłudze klientów. Jeśli cenisz przewidywalność, zapytaj, jak zespół planuje pracę.",
-          "C": "Jeśli lubisz szukać przyczyn błędów i usprawniać pracę, rozważ analizę danych lub kontrolę jakości. Zapytaj, jak zespół sprawdza wyniki.",
-          "flat": "Żaden styl wyraźnie nie dominuje. Przypomnij sobie dwa zadania, które lubisz. Co je łączy pod względem tempa, samodzielności i kontaktu z ludźmi?"
-        },
-        "example": {
-          "D": "„Jakie decyzje mogę podejmować samodzielnie już w pierwszym miesiącu?”",
-          "I": "„Z kim będę najczęściej pracować i nad czym?”",
-          "S": "„Jak często zmieniają się priorytety? Kto decyduje, co może poczekać?”",
-          "C": "„Czy mogę zobaczyć przykład pracy, którą zespół uważa za szczególnie udaną?”"
-        }
-      }
+      "close": "Zamknij formularz"
     },
     "product": {
       "title": "Rozszerzony raport DISC – 13 rozdziałów o twoim wyniku",

@@ -4794,68 +4794,55 @@
         "CS": "Você confere os detalhes com cuidado e prefere métodos que já deram certo. Fica mais fácil começar quando sabe qual é o resultado esperado.",
         "CI": "Você entende assuntos complexos e sabe explicá-los de forma simples. Às vezes só compartilha uma conclusão depois de conferir cada detalhe."
       },
-      "graph": "Gráfico e principais características",
-      "title": "O que você quer resolver?",
-      "hint": "Escolha uma situação e veja uma dica gratuita para o seu perfil.",
-      "back": "Ver todas as situações",
+      "display": {
+        "how": "Como ler o gráfico",
+        "net": "Geral",
+        "heading": "O que significam seus resultados?",
+        "equal": "{a} {x} · {b}, {c} — {y}.",
+        "question": "Como essa combinação aparece no seu trabalho e na sua comunicação?",
+        "inside": "No relatório ampliado, você descobre",
+        "overview": "Seu perfil em detalhes",
+        "excerpt": "Ver trechos do relatório",
+        "includes": "Tudo do relatório ampliado",
+        "excerptShort": "Ver trechos",
+        "preview": "Exemplo de perfil “{name}”",
+        "visible": "Prévia de {shown} das {total} páginas",
+        "zoom": "Ampliar",
+        "fit": "Ajustar à página",
+        "related": "Você também pode gostar",
+        "delivery": "PDF por e-mail",
+        "others": "Como seus colegas veem você",
+        "risk": {
+          "D": "Quando sua firmeza pode inibir a participação de outras pessoas",
+          "I": "Quando você corre o risco de prometer demais",
+          "S": "Quando você assume tarefas demais para evitar conflitos",
+          "C": "Quando parar de revisar e tomar uma decisão",
+          "flat": "Como você adapta sua comunicação"
+        },
+        "energy": "Quais tarefas dão energia a você",
+        "pair": "Comparem seus estilos de comunicação para chegar a um acordo com mais facilidade.",
+        "pairGo": "Comparar perfis",
+        "five": "Explore cinco traços de personalidade e descubra como você reage ao estresse.",
+        "fiveGo": "Fazer o teste",
+        "teamTitle": "DISC para equipes",
+        "team": "Conduza uma reunião com um roteiro pronto de 60 minutos.",
+        "teamGo": "Ver programa",
+        "compact": [
+          "5 exercícios",
+          "Trabalho e motivação",
+          "Frases úteis",
+          "Estresse e conflitos",
+          "Liderança",
+          "Plano de 30 dias"
+        ]
+      },
       "inside": "No relatório completo",
       "summary": "13 seções sobre o seu perfil, sugestões do que dizer em conversas difíceis e um plano de 30 dias.",
       "buy": "Comprar relatório por {amount}",
       "payment": "Pagamento único · Sem assinatura",
       "delivery": "Você recebe o relatório em PDF por e-mail",
       "priceNote": "Economize US$ {saving} na compra em até {period} após o teste",
-      "close": "Fechar formulário",
-      "decline": {
-        "question": "Como dizer não a um colega?",
-        "offer": "Como recusar um pedido, conversar com a chefia sobre o volume de trabalho e combinar o que vem primeiro.",
-        "advice": {
-          "D": "Você costuma decidir rápido se pode assumir uma tarefa. Se a resposta for não, explique o motivo em poucas palavras. Assim, seu colega já pode procurar outra saída.",
-          "I": "É fácil se empolgar com a ideia de um colega e acabar prometendo demais. Dê uma olhada na agenda antes de dizer quanto tempo pode dedicar à tarefa.",
-          "S": "Você gosta que as pessoas saibam que podem contar com você. Se a agenda já estiver cheia, avise logo e proponha um prazo que consiga cumprir.",
-          "C": "Você não precisa calcular cada hora de trabalho para justificar uma recusa. Pergunte de que parte o colega precisa e diga até onde consegue ajudar.",
-          "flat": "Pergunte o que precisa ser feito e para quando. Combinem qual parte fica com você e qual fica com seu colega."
-        },
-        "example": {
-          "D": "“Tenho uma entrega hoje e não vou conseguir montar a apresentação. Amanhã posso conferir os números.”",
-          "I": "“Não vou conseguir conduzir a reunião. Quer conversar no almoço sobre como começar?”",
-          "S": "“Hoje preciso entregar um projeto. Consigo dar uma olhada na quinta. Funciona pra você?”",
-          "C": "“Até sexta não consigo revisar o relatório inteiro. Posso conferir os cálculos das duas últimas tabelas.”"
-        }
-      },
-      "disagree": {
-        "question": "Como discordar do meu chefe?",
-        "offer": "Como apontar um problema, pedir apoio e apresentar resultados a cada um dos quatro estilos de liderança do DISC.",
-        "advice": {
-          "D": "Quando você já enxerga uma solução, pode dar vontade de começar pelo erro. Fale primeiro do objetivo que vocês têm em comum e sugira outro caminho.",
-          "I": "Você talvez tenha vários bons argumentos. Escolha o risco que mais preocupa seu chefe e dê espaço para ele responder.",
-          "S": "Às vezes você evita falar para não criar atrito. Seu chefe pode interpretar o silêncio como concordância. Avise sobre o risco com antecedência e sugira uma saída.",
-          "C": "Encontrou um erro na conta? Comece pelo que muda na decisão. Deixe os cálculos à mão para o caso de alguém pedir mais detalhes.",
-          "flat": "Descubra o que já foi decidido e o que ainda está em aberto. Escolha um ponto de discordância e apresente uma alternativa."
-        },
-        "example": {
-          "D": "“Concordo em começar na sexta. Sugiro testar com uma equipe só para dar tempo de conferir os primeiros pedidos.”",
-          "I": "“Gostei da ideia da demonstração. Que tal mostrar a dois clientes antes para ver que dúvidas eles têm?”",
-          "S": "“Dá para entregar na sexta se adiarmos duas tarefas. Quais são as prioridades?”",
-          "C": "“Reservamos um dia para a revisão. Da última vez, levamos três. Podemos incluir mais dois dias?”"
-        }
-      },
-      "work": {
-        "question": "Que tipo de trabalho combina comigo?",
-        "offer": "Em quais funções você pode aproveitar seus pontos fortes, o que pode causar desgaste e como conhecer melhor a equipe.",
-        "advice": {
-          "D": "Você pode gostar de tomar decisões e ver o resultado logo, por exemplo, ao lançar um produto ou coordenar um projeto. Pergunte quanta autonomia teria.",
-          "I": "Lembre de uma vez em que conseguiu empolgar outras pessoas com uma ideia. Isso pode ajudar em vendas, treinamentos e no contato com clientes. Pergunte como é a rotina.",
-          "S": "Talvez você goste de orientar colegas ou acompanhar clientes de longa data. Se prefere uma rotina previsível, pergunte como a equipe se organiza.",
-          "C": "Se você gosta de descobrir por que algo deu errado e de melhorar processos, vale conhecer as áreas de análise de dados e controle de qualidade. Pergunte como o trabalho é revisado.",
-          "flat": "Nenhum estilo se destaca muito. Pense em duas tarefas de que você gosta. O que elas têm em comum em termos de ritmo, autonomia e contato com outras pessoas?"
-        },
-        "example": {
-          "D": "“Que decisões eu poderia tomar por conta própria já no primeiro mês?”",
-          "I": "“Com quem eu teria mais contato e o que faríamos juntos?”",
-          "S": "“Com que frequência as prioridades mudam? Quem decide o que pode esperar?”",
-          "C": "“Você pode me mostrar um exemplo de trabalho que a equipe considera excelente?”"
-        }
-      }
+      "close": "Fechar formulário"
     },
     "product": {
       "title": "Relatório DISC ampliado — 13 seções sobre o seu resultado",

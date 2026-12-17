@@ -1392,8 +1392,8 @@ function renderReport(r, opts){
   var XJ = !topics && PB && PB.screen && PB.screen.jump && !opts.fromAdmin ? PB.screen.jump : null;
   function extOffer(){
     if(!PB) return '';
+    if(topics) return situationHTML(topics, PB, sc, cls);
     var excerpt = reportExcerptHTML(cls.key);
-    if(topics) return situationHTML(topics, PB, extHref, excerpt);
     var X = extTexts(PB, low, pct(sc.net[low]));
     return '<section class="share xoffer no-print" id="extOffer" style="margin-top:16px;--k:'+colorVar(cls.p)+'">'+
       '<div class="eyebrow">'+esc(PB.eyebrow)+'</div><h2>'+esc(X.title)+'</h2>'+
@@ -1412,7 +1412,7 @@ function renderReport(r, opts){
     (opts.fromAdmin ? '<p class="no-print"><button class="link" id="backAdmin" type="button">'+t('report.backAdmin')+'</button></p>' : '')+
     // только в печати («Сохранить в PDF»): адрес сайта сверху и призыв пройти тест под описанием — PDF с результатом пересылают другим
     '<div class="print-only printhead"><b>'+esc(L.brand)+'</b><span>'+esc(t('pages.profile.descCta'))+' <b>'+esc(homeURL)+'</b></span></div>'+
-    (topics ? '<div class="sit-profile"><div>' : '')+
+    (topics ? '<div class="sit-profile">' : '')+
     '<div class="rhead">'+
       badgeHTML(cls)+
       '<div class="rtitle"><div class="eyebrow">'+esc(cls.s ? L.keys[cls.p]+' + '+L.keys[cls.s] : L.keys[cls.p])+'</div>'+
@@ -1421,9 +1421,8 @@ function renderReport(r, opts){
     '</div>'+
     (topics && cls.flat ? '' : '<p class="lead">'+esc(topics ? topics.intro[cls.key] : prof.summary)+'</p>')+
     (cls.flat ? '<p class="notice">'+t('report.flat')+'</p>' : '')+
-    (topics ? '</div>'+situationScores(sc)+
-      '<button class="link sit-graph no-print" id="sitGraph" type="button" aria-expanded="false" aria-controls="sitDetails">'+esc(topics.graph)+situationIcon('down')+'</button></div>'+
-      '<div id="sitDetails" class="sit-folded"><p class="small muted ym-hide-content">'+meta+'</p>' : '')+
+    (topics ? '</div>'+resultProfile(topics,sc,st,cls)+
+      '<div class="print-only"><p class="small muted ym-hide-content">'+meta+'</p>' : '')+
     '<div class="card graphcard">'+
       '<div class="graph"><h3>'+t('report.graphTitle')+'</h3><div id="graph">'+graphSVG(sc, show, {label:t('report.graphAria'), colorVar:colorVar, keys:KEYS})+'</div>'+
         '<div class="legend no-print">'+
@@ -1450,7 +1449,7 @@ function renderReport(r, opts){
     (topics ? '</div>' : '')+
     // «DISC на двоих»: пришедшему по приглашению — «Сравнить с …» (с 2026-11-14), сразу после «Ключевых черт»
     (opts.own && !opts.fromAdmin ? pairBoxHTML(r, base, 'top') : '')+
-    // У старых и открытых по ссылке результатов сохраняем полное описание после выбора ситуации.
+    // У старых и открытых по ссылке результатов сохраняем полное описание под предложением отчётов.
     (topics ? extOffer() : '')+
     (descOff ? '' : '<div class="card" id="secCard" style="margin-top:16px"><div class="sections">'+
       '<div class="sec"><h3>'+t('report.strengths')+'</h3>'+list(st.strengths)+'</div>'+
@@ -1461,14 +1460,10 @@ function renderReport(r, opts){
       '<div class="sec"><h3>'+t('report.environment')+'</h3><p>'+esc(st.environment)+'</p></div>'+
     '</div></div>')+
     (topics ? '' : extOffer())+
-    // анонс сервиса «Резюме под каждую вакансию» (content.cvPromo, с 2026-10-24) — после описания профиля; в панели администратора его нет
-    (opts.fromAdmin ? '' : cvPromoHTML({P: L.content && L.content.cvPromo, esc: esc, href: base+'cv/', kind: 'result'}))+
-    // «DISC на двоих»: «Пригласить» — в конце экрана, прямо над «Сохраните результат» (с 2026-11-14, по просьбе заказчика; днём того же дня
-    // стоял перед «Ключевыми чертами», до того — после блока «Расширенный отчёт»); только на своём результате и только где есть L.content.pair.
-    // Пришедшему по приглашению вместо него — «Сравнить с …» после «Ключевых черт»
-    (opts.own && !opts.fromAdmin ? pairBoxHTML(r, base, 'after') : '')+
-    // «Сохраните результат» («Поделиться профилем», «Отправить на e-mail») — в конце экрана, сразу под «DISC на двоих» (с 2026-11-14,
-    // по просьбе заказчика; с 2026-10-25 стояла сразу после «Ключевых черт»). У чужого результата здесь же одна кнопка «Поделиться профилем»
+    (topics ? resultRecommendations(topics,base) : '')+
+    (!topics && !opts.fromAdmin ? cvPromoHTML({P: L.content && L.content.cvPromo, esc: esc, href: base+'cv/', kind: 'result'}) : '')+
+    (!topics && opts.own && !opts.fromAdmin ? pairBoxHTML(r, base, 'after') : '')+
+    // У чужого результата доступна только кнопка «Поделиться профилем».
     (opts.own ?
       '<div class="share no-print" style="margin-top:16px"><h2>'+t('share.title')+'</h2>'+
         // свой результат: ссылка открывает отчёт в один клик и принимается «Панелью администратора» вместо кода (с 2026-10-20 код и письмо убраны)
@@ -1521,10 +1516,10 @@ function renderReport(r, opts){
       var i = w.querySelector('input'); if(!quiet && !i.value){ try{ i.focus({preventScroll:true}); }catch(e){ i.focus(); } }
       return w;
     };
-    // Одна и та же форма задаёт цену на кнопке и принимает заказ, даже если вопрос не выбирали.
+    // Форма задаёт цену на кнопке и принимает заказ на выбранный отчёт.
     if(PP){
       var inlinePay = buyOpen(xo, topics ? xo.querySelector('.sit-offer') : xb.parentNode, 'result-block', xb, true);
-      if(topics) bindSituations(xo, topics, cls, PB, pf, inlinePay);
+      if(topics) bindSituations(xo, topics, pf, inlinePay);
     }
     xo.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(ev){ src('result-block'); if(window.discTrack) window.discTrack('ext-click');
       if(PP && a === xb){ ev.preventDefault(); buyOpen(xo, xb.parentNode, 'result-block', xb); } }); });
@@ -1546,7 +1541,11 @@ function renderReport(r, opts){
   shareDialog(location.origin + location.pathname + '?ref=share' + link.slice(link.indexOf('#')), t('share.msg', {name: prof.name, key: cls.key}));
   if(opts.own && L.content && L.content.pair) pairBind(r, base);
   if($('#print')) $('#print').addEventListener('click', function(){ savePdf(r, cls.key, this); });
-  if($('#restart')) $('#restart').addEventListener('click', function(){ dropHash(); renderIntro(); window.scrollTo(0,0); });
+  if($('#restart')) $('#restart').addEventListener('click', function(){
+    dropHash();
+    if(topics){ newTest(); renderTest(); } else renderIntro();
+    window.scrollTo(0,0);
+  });
   if($('#backAdmin')) $('#backAdmin').addEventListener('click', function(){ renderAdmin(); window.scrollTo(0,0); });
   if(opts.own && RESULT_EMAIL){
     $('#mailOpen').addEventListener('click', function(){

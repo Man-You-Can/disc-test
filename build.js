@@ -27,7 +27,7 @@ function reportChoices(L){
     sampleCaption: p.block.sample, sample: L.lang === 'ru' ? 'Посмотреть образец' : p.sampleTitle, close: L.ui['share.close'], prev: L.ui['test.prev'], next: L.ui['test.next'] });
 }
 const situationsJs = fs.readFileSync(path.join(SRC,'editions.js'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
-const situationsCss = fs.readFileSync(path.join(SRC,'editions.css'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8');
+const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC,'editions.css'),'utf8');
 const resultPriceJs = fs.readFileSync(path.join(SRC, 'result-price.js'), 'utf8');
 const resultPriceCss = fs.readFileSync(path.join(SRC, 'result-price.css'), 'utf8');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
@@ -690,7 +690,7 @@ const homeLocale = L => Object.assign({}, L, {
     hasPair(L) ? { pair: { result: L.content.pair.result, invite: { consent: L.content.pair.invite.consent, consentNoName: L.content.pair.invite.consentNoName, needConsent: L.content.pair.invite.needConsent }, inviteMsg: L.content.pair.inviteMsg,
       inviteBtn: L.content.pair.inviteBtn, yourName: L.content.pair.yourName, yourNameHint: L.content.pair.yourNameHint, needYourName: L.content.pair.needYourName,   // имя для результата без имени — с 2026-11-15
       copy: L.content.pair.compare.copy, copied: L.content.pair.compare.copied, share: L.content.pair.compare.share } } : {},
-    homePay(L) ? { situations: Object.assign(withPrice(L, L.content.situations), { editions: reportChoices(L) }) } : {},
+    homePay(L) ? { situations: Object.assign(withPrice(L, L.content.situations), { editions: reportChoices(L), captions: L.content.product.sampleCaption }) } : {},
     hasProduct(L) ? { product: Object.assign(withPrice(L, L.content.product.block), hasSamples(L) ? {} : { sample: '' },
       L.content.product.promo ? { promo: withPrice(L, L.content.product.promo) } : {}, homePay(L) ? { pay: homePay(L) } : {}) } : {})
 });

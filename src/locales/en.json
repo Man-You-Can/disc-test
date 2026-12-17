@@ -5738,68 +5738,55 @@
         "CS": "You check the details carefully and prefer methods you can rely on. You work best when you know what a good result looks like.",
         "CI": "You get to the bottom of complex questions and explain them in plain language. You may hold off sharing a finding until you’ve checked every detail."
       },
-      "graph": "Graph and key traits",
-      "title": "What would you like help with?",
-      "hint": "Choose a situation for a free tip based on your profile.",
-      "back": "All situations",
+      "display": {
+        "how": "How to read the chart",
+        "net": "Overall",
+        "heading": "What do your scores mean?",
+        "equal": "{a} {x} · {b}, {c} — {y}.",
+        "question": "How does this combination shape the way you work and communicate?",
+        "inside": "Your in-depth report explains",
+        "overview": "Your profile in detail",
+        "excerpt": "Preview selected pages",
+        "includes": "Everything in the in-depth report",
+        "excerptShort": "Preview pages",
+        "preview": "Sample profile: {name}",
+        "visible": "Showing {shown} of {total} pages",
+        "zoom": "Zoom in",
+        "fit": "Fit page",
+        "related": "You might also like",
+        "delivery": "PDF by email",
+        "others": "How your colleagues see you",
+        "risk": {
+          "D": "When your decisiveness can make it hard for others to speak up",
+          "I": "When you might promise more than you can deliver",
+          "S": "When keeping the peace can lead you to take on too much",
+          "C": "When to stop checking and make a decision",
+          "flat": "How you adapt your communication style"
+        },
+        "energy": "Which tasks give you energy",
+        "pair": "Compare how you communicate and find ways to reach agreement.",
+        "pairGo": "Compare profiles",
+        "five": "Explore five personality traits and see how you respond to stress.",
+        "fiveGo": "Take the test",
+        "teamTitle": "DISC for teams",
+        "team": "Run a team session with a ready-to-use 60-minute agenda.",
+        "teamGo": "See the agenda",
+        "compact": [
+          "5 exercises",
+          "Work and motivation",
+          "What to say",
+          "Stress and conflict",
+          "Leadership",
+          "30-day plan"
+        ]
+      },
       "inside": "In your full report",
       "summary": "13 sections on your profile, phrases to try in difficult conversations and a 30-day development plan.",
       "buy": "Get my report for {amount}",
       "payment": "One-time payment · No subscription",
       "delivery": "We’ll email you the PDF report",
       "priceNote": "Save US${saving} if you buy within {period} of finishing the test",
-      "close": "Close checkout",
-      "decline": {
-        "question": "How do I say no to a colleague?",
-        "offer": "How to turn down requests, talk to your manager about your workload and agree on what comes first.",
-        "advice": {
-          "D": "You tend to decide quickly. If your answer is no, give a brief reason so your colleague can work out their next move.",
-          "I": "It’s easy to get caught up in someone else’s enthusiasm. Check your calendar before you commit and be specific about what you have time for.",
-          "S": "You want people to know they can count on you. If you’re already stretched, say so early and offer a time you can stick to.",
-          "C": "You don’t need a detailed estimate to justify saying no. Find out which part they want you to handle and be clear about how much you can take on.",
-          "flat": "Ask what they need and when. Then agree on which parts you can cover and which ones they’ll handle."
-        },
-        "example": {
-          "D": "“I’m on a deadline today, so I can’t do the slides. I can check the numbers tomorrow.”",
-          "I": "“I can’t lead the session. Want to run through the opening together over lunch?”",
-          "S": "“I’m up against a deadline today. I could look at it on Thursday. Would that work?”",
-          "C": "“I can’t review the whole report by Friday. I can check the figures in the last two tables.”"
-        }
-      },
-      "disagree": {
-        "question": "How do I disagree with my manager?",
-        "offer": "How to raise concerns, ask for support and present results to managers with each of the four DISC styles.",
-        "advice": {
-          "D": "When you can see a better way, you may be quick to point out what’s wrong. Start with the goal you share, then suggest a different way to get there.",
-          "I": "You may have plenty of arguments. Pick the one risk your manager cares about most, then pause and hear what they think.",
-          "S": "Keeping quiet can feel like the best way to avoid a clash. Your manager might hear it as agreement. Flag the risk early and suggest a way forward.",
-          "C": "Spotted a mistake in the figures? Lead with what it means for the decision. Have the calculations handy in case your manager asks.",
-          "flat": "Check what’s already settled and what’s still open. Pick one point you’d change and offer an alternative."
-        },
-        "example": {
-          "D": "“Friday works for me. Let’s start with one team so we can check the first few orders.”",
-          "I": "“I like the idea of a demo. Could we try it with two clients first and see where they get stuck?”",
-          "S": "“We can make Friday if we move two tasks to next week. Which ones do you want to keep?”",
-          "C": "“We’ve allowed one day for review. Last time it took three. Can we build in two more days?”"
-        }
-      },
-      "work": {
-        "question": "What kind of work would suit me?",
-        "offer": "Which roles draw on your strengths, what might wear you out and what to look for in a team.",
-        "advice": {
-          "D": "You might enjoy owning decisions and seeing the results quickly, for instance on a product launch or as a project lead. Ask how much say you’d have.",
-          "I": "Think of a time you got people excited about an idea. That skill can come in handy in sales, training or client work. Ask what a typical day looks like.",
-          "S": "Mentoring or looking after long-term clients could be a good fit. If a steady pace matters to you, ask how the team plans its work.",
-          "C": "If you enjoy tracking down errors and improving how things work, consider data analysis or quality assurance. Ask how the team reviews its work.",
-          "flat": "No single style stands out. Think of two tasks you enjoyed. What did they have in common in terms of pace, independence and time spent with others?"
-        },
-        "example": {
-          "D": "“Which decisions would be mine to make in the first month?”",
-          "I": "“Who would I work with most often, and what would we work on together?”",
-          "S": "“How often do priorities change here? Who decides what can wait?”",
-          "C": "“Could you show me an example of work your team considers excellent?”"
-        }
-      }
+      "close": "Close checkout"
     },
     "product": {
       "title": "In-Depth DISC Report — 13 Sections Built From Your Result",

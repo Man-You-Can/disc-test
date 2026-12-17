@@ -4794,68 +4794,55 @@
         "CS": "Ayrıntıları dikkatle inceler, daha önce işe yaramış yöntemlere güvenirsiniz. Beklenen sonuç belli olduğunda işe başlamak kolaylaşır.",
         "CI": "Karmaşık konuları derinlemesine inceler ve sade bir dille anlatırsınız. Bazen son ayrıntıyı da kontrol edene kadar bulgularınızı paylaşmayı ertelersiniz."
       },
-      "graph": "Grafik ve öne çıkan özellikler",
-      "title": "Hangi konuda öneri istersiniz?",
-      "hint": "Bir durum seçin, profilinize uygun öneriyi ücretsiz okuyun.",
-      "back": "Tüm durumlar",
+      "display": {
+        "how": "Grafiği okuma",
+        "net": "Genel",
+        "heading": "Sonuçlarınız ne anlama geliyor?",
+        "equal": "{a} {x} · {b}, {c} — {y}.",
+        "question": "Bu birleşim işinize ve iletişiminize nasıl yansıyor?",
+        "inside": "Genişletilmiş raporda öğrenecekleriniz",
+        "overview": "Ayrıntılı profiliniz",
+        "excerpt": "Rapordan örnek sayfalar",
+        "includes": "Genişletilmiş raporun tüm içeriği",
+        "excerptShort": "Örnek sayfalar",
+        "preview": "“{name}” profili için örnek",
+        "visible": "{total} sayfanın {shown} tanesi gösteriliyor",
+        "zoom": "Büyüt",
+        "fit": "Sayfaya sığdır",
+        "related": "İlginizi çekebilir",
+        "delivery": "E-postayla PDF",
+        "others": "İş arkadaşlarınız sizi nasıl görüyor?",
+        "risk": {
+          "D": "Kararlılığınız ne zaman başkalarının söz almasını zorlaştırıyor?",
+          "I": "Ne zaman tutabileceğinizden fazla söz verebilirsiniz?",
+          "S": "Huzuru korumak için ne zaman fazla yük alıyorsunuz?",
+          "C": "Ne zaman kontrol etmeyi bırakıp karar vermelisiniz?",
+          "flat": "İletişim tarzınızı nasıl uyarlıyorsunuz?"
+        },
+        "energy": "Hangi işler size enerji veriyor?",
+        "pair": "İletişim tarzlarınızı karşılaştırın ve daha kolay anlaşmanın yollarını bulun.",
+        "pairGo": "Profilleri karşılaştır",
+        "five": "Beş kişilik özelliğini inceleyin ve strese nasıl tepki verdiğinizi öğrenin.",
+        "fiveGo": "Teste başla",
+        "teamTitle": "Ekipler için DISC",
+        "team": "Hazır 60 dakikalık planla bir ekip toplantısı düzenleyin.",
+        "teamGo": "Programı incele",
+        "compact": [
+          "5 alıştırma",
+          "İş ve motivasyon",
+          "Örnek ifadeler",
+          "Stres ve çatışma",
+          "Liderlik",
+          "30 günlük plan"
+        ]
+      },
       "inside": "Ayrıntılı raporda",
       "summary": "Profilinizi anlatan 13 bölüm, zor konuşmalarda kullanabileceğiniz örnek cümleler ve 30 günlük gelişim planı.",
       "buy": "Raporu al · {amount}",
       "payment": "Tek seferlik ödeme · Abonelik yok",
       "delivery": "Raporunuz e-posta adresinize PDF olarak gönderilir",
       "priceNote": "Testten sonraki ilk {period} içinde {saving} USD indirim",
-      "close": "Formu kapat",
-      "decline": {
-        "question": "İş arkadaşıma nasıl hayır derim?",
-        "offer": "Bir isteği nasıl geri çevirebileceğiniz, iş yükünüzü yöneticinizle nasıl konuşacağınız ve öncelikleri nasıl belirleyeceğiniz.",
-        "advice": {
-          "D": "Bir işi üstlenip üstlenemeyeceğinize genellikle çabuk karar verirsiniz. Yanıtınız hayırsa nedenini kısaca söyleyin. Böylece arkadaşınız başka bir çözüm arayabilir.",
-          "I": "Birinin heyecanına kapılıp yapabileceğinizden fazlasına söz verebilirsiniz. Yanıt vermeden önce takviminize bakın ve ne kadar zaman ayırabileceğinizi söyleyin.",
-          "S": "İnsanların size güvenmesi sizin için önemli. Programınız doluysa bunu en başta söyleyin ve tutabileceğiniz bir tarih verin.",
-          "C": "Hayır demek için işin kaç saat süreceğini tek tek hesaplamanız gerekmez. Sizden hangi kısmı üstlenmenizin beklendiğini sorun ve ne kadarını yapabileceğinizi belirtin.",
-          "flat": "Neye, ne zamana kadar ihtiyaç olduğunu sorun. Ardından işin hangi kısmını kimin yapacağını netleştirin."
-        },
-        "example": {
-          "D": "“Bugün bir teslimim var, sunumu hazırlayamam. Yarın rakamları kontrol edebilirim.”",
-          "I": "“Toplantıyı yönetemem. Öğle arasında nasıl başlayacağını birlikte konuşalım mı?”",
-          "S": "“Bugün projeyi teslim etmem gerekiyor. Perşembe günü bakabilirim. Sana uyar mı?”",
-          "C": "“Cuma gününe kadar raporun tamamına bakamam. Son iki tablodaki hesapları kontrol edebilirim.”"
-        }
-      },
-      "disagree": {
-        "question": "Yöneticime nasıl itiraz ederim?",
-        "offer": "Dört DISC stiline göre yöneticinize itiraz etmenin, destek istemenin ve sonuçları sunmanın yolları.",
-        "advice": {
-          "D": "Çözümü gördüğünüzde önce hatayı söylemek isteyebilirsiniz. Önce ortak hedefinizi hatırlatın, ardından o hedefe ulaşmak için başka bir yol önerin.",
-          "I": "Aklınızda pek çok gerekçe olabilir. Yöneticiniz için en önemli riski seçin. Ardından durup yanıtını dinleyin.",
-          "S": "Tartışma çıkmasın diye sessiz kalabilirsiniz. Yöneticiniz bunu onay olarak yorumlayabilir. Riski erkenden dile getirip bir çözüm önerin.",
-          "C": "Hesapta bir hata mı fark ettiniz? Önce bunun kararı nasıl etkileyeceğini anlatın. Sorulursa göstermek için hesapları hazır tutun.",
-          "flat": "Hangi kararların kesinleştiğini, nelerin hâlâ değişebileceğini sorun. Katılmadığınız bir noktayı seçip bir alternatif sunun."
-        },
-        "example": {
-          "D": "“Cuma günü başlayalım. İlk siparişleri kontrol etmeye zaman kalsın diye tek bir ekiple başlamayı öneriyorum.”",
-          "I": "“Demo fikri hoşuma gitti. Önce iki müşteriye gösterip nerede takıldıklarını görsek nasıl olur?”",
-          "S": "“İki işi ertelersek cumaya yetişiriz. Hangilerine öncelik verelim?”",
-          "C": "“Kontrol için bir gün ayırdık. Geçen sefer üç gün sürmüştü. İki gün daha ekleyebilir miyiz?”"
-        }
-      },
-      "work": {
-        "question": "Bana nasıl bir iş uygun?",
-        "offer": "Güçlü yönlerinizi kullanabileceğiniz roller, sizi yorabilecek işler ve yeni bir ekibe katılmadan önce sorabileceğiniz sorular.",
-        "advice": {
-          "D": "Kararları kendiniz verip sonuçlarını kısa sürede görebileceğiniz işler size uygun olabilir. Örneğin bir ürünün piyasaya çıkışını yönetirken hangi konularda yetkili olacağınızı sorun.",
-          "I": "Bir fikre insanları nasıl ortak ettiğinizi hatırlayın. Bu beceri satışta, eğitimde ve müşteri ilişkilerinde işinize yarayabilir. Sıradan bir iş gününün nasıl geçtiğini sorun.",
-          "S": "Yeni çalışanlara yol göstermek veya aynı müşterilerle uzun süre çalışmak size uygun olabilir. Düzenli bir çalışma temposu sizin için önemliyse ekibin işlerini nasıl planladığını sorun.",
-          "C": "Hataların kaynağını bulmayı ve işleyişi iyileştirmeyi seviyorsanız veri analizi veya kalite kontrolü ilginizi çekebilir. Ekibin sonuçları nasıl değerlendirdiğini sorun.",
-          "flat": "Tek bir stil belirgin biçimde öne çıkmıyor. Sevdiğiniz iki işi düşünün. Tempo, karar özgürlüğü ve insanlarla iletişim açısından ortak noktaları neler?"
-        },
-        "example": {
-          "D": "“İlk ayda hangi kararları kendi başıma verebilirim?”",
-          "I": "“En sık kimlerle çalışacağım, birlikte neler yapacağız?”",
-          "S": "“Öncelikler ne sıklıkla değişiyor? Hangi işlerin bekleyebileceğine kim karar veriyor?”",
-          "C": "“Ekibin çok başarılı bulduğu bir işe örnek gösterebilir misiniz?”"
-        }
-      }
+      "close": "Formu kapat"
     },
     "product": {
       "title": "Genişletilmiş DISC raporu — sonucunuza özel 13 bölüm",

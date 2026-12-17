@@ -1,32 +1,108 @@
-// The example is a sample participant. Page counts vary by language and profile.
-function editionOffer(T, PB){
-  var e=T.editions;
-  function sheets(key){
-    return '<span class="pages" aria-hidden="true">'+(key==='standard'?[3,key]:[4,3,key]).map(function(n){
-      return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
-    }).join('')+'</span>';
+// The approximate length describes the full report. Only the viewer counts sample pages.
+function editionVolume(e,key){
+  var basic=key==='standard';
+  return esc(basic?e.small:e.large).replace(/ /g,'&nbsp;')+' <span class="divide" aria-hidden="true">·</span> '+
+    '<span class="page-estimate">≈&nbsp;'+esc(e.sampleLength[basic?0:1]).replace(/ /g,'&nbsp;')+'</span>';
+}
+
+function editionOffer(T,PB){
+  var e=T.editions, D=T.display;
+  function text(long,short){
+    return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
   }
   function card(key){
-    var basic=key==='standard';
-    return '<label class="version '+(basic?'basic':'more')+'">'+
-      (basic?'<span class="reco">'+esc(e.recommended)+'</span>':'')+
-      '<span class="versionTop"><input type="radio" name="discEdition" value="'+key+'"'+(basic?' checked':'')+'><span class="versionTitle">'+esc(e[key])+'</span></span>'+
-      '<span class="size">'+esc(basic?e.small:e.large)+'</span>'+
-      '<span class="priceRow">'+(basic?'<bdi></bdi><s class="report-regular" hidden></s>':'<bdi>'+esc(e.priceText)+'</bdi>')+'</span>'+
-      (basic?'<span class="little report-discount" hidden></span>':'<span class="little">'+esc(e.includes)+'</span>')+
-      sheets(key)+'<span class="detailsList">'+e.items.slice(basic?0:3,basic?3:6).map(function(item,i){
-        if(!e.compact) return '<span>'+esc(item)+'</span>';
-        return '<span><span class="long">'+esc(item)+'</span><span class="short">'+esc(e.compact[i+(basic?0:3)])+'</span></span>';
-      }).join('')+'</span></label>';
+    var basic=key==='standard', start=basic?0:3;
+    var sheets=[basic?3:4,2,key].map(function(n){
+      return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
+    }).join('');
+    return '<article class="plan '+key+'">'+(basic?'<span class="best" id="best">'+esc(e.recommended)+'</span>':'')+
+      '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
+      '<input type="radio" name="discEdition" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?'best ':'')+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
+      '<svg class="radio" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><circle class="dot" cx="10" cy="10" r="5" fill="currentColor"/></svg>'+
+      '<strong>'+esc(e[key])+'</strong></span><span class="count" id="'+key+'-count">'+editionVolume(e,key)+'</span>'+
+      '<span class="rates"><b><bdi>'+(basic?'':esc(e.priceText))+'</bdi></b>'+(basic?'<s class="report-regular" hidden></s>':'')+'</span>'+
+      '<span class="detail">'+(basic?'<span class="overview">'+esc(D.overview)+'</span><span class="report-discount" hidden></span>':text(e.includes,D.includes))+'</span>'+
+      '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
+        return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
+      }).join('')+'</span></label>'+
+      '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+text(D.excerpt,D.excerptShort)+'</span></span></button></article>';
   }
-  return '<section class="sit-offer" id="choice" aria-labelledby="pickTitle">'+
-    '<div class="pickTop"><h2 id="pickTitle">'+esc(e.choose)+'</h2><button class="link seeAll" type="button" aria-haspopup="dialog">'+esc(e.compare)+'</button></div>'+
-    '<div class="options" role="radiogroup" aria-labelledby="pickTitle">'+card('standard')+card('premium')+'</div>'+
-    '<div class="sit-buy"><button type="button" class="btn get" aria-controls="sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('forward')+'</button></div>'+
-    '<div class="once">'+esc(T.delivery)+' <i>·</i> '+esc(T.payment)+'</div>'+
-    '<div class="pickLinks"><button type="button" class="link samples" aria-haspopup="dialog">'+esc(e.sample)+'</button>'+
-    (PB.pay.code?'<button type="button" class="link sit-code">'+esc(PB.pay.code.link)+'</button>':'')+'</div></section>';
+  return '<div class="sit-offer dr" id="choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
+    '<div class="sit-buy"><button type="button" class="primary get" aria-controls="sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
+    '<div class="footnote"><span>'+text(T.delivery,D.delivery)+'</span><i>·</i><span>'+esc(T.payment)+'</span></div>'+
+    '<div class="under"><button type="button" class="compare seeAll" aria-haspopup="dialog">'+esc(e.compare)+'</button>'+
+    (PB.pay.code?'<button type="button" class="compare sit-code">'+esc(PB.pay.code.link)+'</button>':'')+'</div></div>';
 }
+
+function resultDialog(parent,T,id,title,body){
+  var d=document.createElement('dialog');
+  d.id=id;
+  d.setAttribute('aria-label',title);
+  d.innerHTML='<div class="dhead"><h2>'+esc(title)+'</h2><button class="exit" type="button" aria-label="'+esc(T.editions.close)+'">'+situationIcon('close')+'</button></div>'+body;
+  d.querySelector('.exit').onclick=function(){d.close();};
+  d.onclick=function(ev){
+    if(ev.target!==d) return;
+    var r=d.getBoundingClientRect();
+    if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) d.close();
+  };
+  d.onclose=function(){d.remove();};
+  parent.appendChild(d);
+  d.showModal();
+  return d;
+}
+
+function viewFragments(offer,T,key){
+  var e=T.editions, D=T.display, premium=key==='premium';
+  var pages=[key,2,3].concat(premium?[4]:[]), index=0;
+  var total=e.sampleLength[premium?1:0].match(/\d+/)[0];
+  var d=resultDialog(offer,T,'sample',e[key+'Name'],
+    '<div class="sub"><span>'+esc(D.preview.replace('{name}',L.profiles.I.name))+'</span>'+
+    '<span class="previewExtent">'+esc(D.visible.replace('{shown}',pages.length).replace('{total}',total))+'</span></div>'+
+    '<div class="pager" dir="ltr"><button type="button" aria-label="'+esc(e.prev)+'">'+situationIcon('chev')+'</button>'+
+    '<div class="thumbnails">'+pages.map(function(n,i){
+      return '<button type="button" aria-label="'+esc(T.captions[i])+'"><img src="'+e.path+n+'-s.webp" alt=""></button>';
+    }).join('')+'</div><button type="button" aria-label="'+esc(e.next)+'">'+situationIcon('chev')+'</button></div>'+
+    '<div class="fragmentTitle" aria-live="polite"></div><div class="viewer"><img alt="" draggable="false"></div>'+
+    '<button type="button" class="zoomBtn">'+situationIcon('open')+'<span></span></button>');
+  var viewer=d.querySelector('.viewer'), picture=viewer.querySelector('img'), zoomBtn=d.querySelector('.zoomBtn');
+  var thumbs=d.querySelectorAll('.thumbnails button'), arrows=d.querySelectorAll('.pager>button');
+  function zoom(on){
+    viewer.classList.toggle('zoom',on);
+    viewer.scrollTop=viewer.scrollLeft=0;
+    zoomBtn.querySelector('span').textContent=on?D.fit:D.zoom;
+  }
+  function draw(i){
+    index=(i+pages.length)%pages.length;
+    zoom(false);
+    picture.src=e.path+pages[index]+'.webp';
+    picture.alt=T.captions[index];
+    d.querySelector('.fragmentTitle').textContent=picture.alt;
+    thumbs.forEach(function(el,k){el.setAttribute('aria-current',k===index?'page':'false');});
+  }
+  thumbs.forEach(function(el,i){el.onclick=function(){draw(i);};});
+  arrows[0].onclick=function(){draw(index-1);};
+  arrows[1].onclick=function(){draw(index+1);};
+  d.onkeydown=function(ev){
+    if(ev.key!=='ArrowLeft' && ev.key!=='ArrowRight') return;
+    ev.preventDefault();
+    draw(index+(ev.key==='ArrowRight'?1:-1));
+  };
+  var start=null,skipUntil=0;
+  viewer.addEventListener('touchstart',function(ev){start=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
+  viewer.addEventListener('touchend',function(ev){
+    if(!start || viewer.classList.contains('zoom')) return;
+    var end=ev.changedTouches[0], dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5){
+      skipUntil=Date.now()+400;
+      draw(index+(dx<0?1:-1));
+    }
+  },{passive:true});
+  zoomBtn.onclick=function(){zoom(!viewer.classList.contains('zoom'));};
+  picture.onclick=function(){if(Date.now()>skipUntil) zoomBtn.click();};
+  draw(0);
+}
+
 
 function bindEditions(offer,T,group){
   var e=T.editions, f=group.forms[0], price=offer.querySelector('.basic bdi'), old=offer.querySelector('.report-regular');
@@ -45,6 +121,9 @@ function bindEditions(offer,T,group){
     old.hidden=!prior;
     if(prior) write(old,prior.lastChild.textContent);
     note.hidden=!on;
+    offer.querySelector('.overview').hidden=on;
+    var compared=offer.querySelector('[data-pick=standard] bdi');
+    if(compared) write(compared,amount);
     if(on) write(note,f.saleMode?f.dealS.textContent:T.priceNote.replace('{saving}',discNum(saved/100)).replace('{period}',reportPeriod(T,minutes).replace(/ /g,'\u00a0')));
     var premium=f.edition==='premium';
     if(premium){ amount=e.priceText; f.price=e.price; f.until=0; }
@@ -53,45 +132,29 @@ function bindEditions(offer,T,group){
   };
   function select(){
     f.edition=offer.querySelector('input:checked').value;
-    write(name,e[f.edition+'Name']+' · '+(f.edition==='standard'?e.small:e.large));
+    name.innerHTML=esc(e[f.edition+'Name'])+' · '+editionVolume(e,f.edition);
     group.paint();
   }
   offer.addEventListener('change',select);
   select();
-  function open(sample){
-    var d=document.createElement('dialog'), premium=f.edition==='premium';
-    var title=sample?e[f.edition+'Name']+' · '+e.sampleLength[premium?1:0]:e.compare;
-    d.className='edition-dialog';
-    d.setAttribute('aria-label',title);
-    d.innerHTML='<div class="dhead"><h2>'+esc(title)+'</h2><button class="exit" type="button" aria-label="'+esc(e.close)+'">×</button></div><div class="dbody"></div>';
-    var b=d.querySelector('.dbody');
-    if(sample){
-      var pages=[f.edition,2,3].concat(premium?[4]:[]), index=0;
-      b.innerHTML='<p>'+esc(e.sampleCaption)+'</p><img class="slide" alt="'+esc(e.sample)+'"><div class="pager">'+
-        '<button type="button" class="btn secondary" aria-label="'+esc(e.prev)+'">←</button><span aria-live="polite"></span>'+
-        '<button type="button" class="btn secondary" aria-label="'+esc(e.next)+'">→</button></div>';
-      function show(delta){
-        index=(index+delta+pages.length)%pages.length;
-        b.querySelector('img').src=e.path+pages[index]+'.webp';
-        b.querySelector('.pager span').textContent=(index+1)+' / '+pages.length;
-      }
-      var buttons=b.querySelectorAll('button');
-      buttons[0].onclick=function(){show(-1);};
-      buttons[1].onclick=function(){show(1);};
-      d.onkeydown=function(ev){if(ev.key==='ArrowRight'||ev.key==='ArrowLeft')show(ev.key==='ArrowRight'?1:-1);};
-      show(0);
-    }else{
-      b.innerHTML=['standard','premium'].map(function(key,i){
-        return '<div class="sumrow"><span>'+esc(e[key])+'</span><bdi class="cost">'+esc(i?e.priceText:price.textContent)+'</bdi></div>'+
-          (i?'<p>'+esc(e.includes)+'</p>':'')+'<ol start="'+(i?9:1)+'">'+e.sections.slice(i?8:0,i?13:8).map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
-      }).join('');
-    }
-    d.querySelector('.exit').onclick=function(){d.close();};
-    d.addEventListener('click',function(ev){if(ev.target===d)d.close();});
-    d.addEventListener('close',function(){d.remove();});
-    offer.appendChild(d);
-    d.showModal();
-  }
-  offer.querySelector('.seeAll').onclick=function(){open(false);};
-  offer.querySelector('.samples').onclick=function(){open(true);};
+  offer.querySelectorAll('.samples').forEach(function(button){
+    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+  });
+  offer.querySelector('.seeAll').onclick=function(){
+    var d=resultDialog(offer,T,'compare',e.compare,
+      '<div class="columns"><span></span><strong>'+esc(e.standard)+'</strong><strong>'+esc(e.premium)+'</strong></div>'+
+      '<ul>'+e.sections.map(function(section,i){
+        return '<li><span>'+esc(section)+'</span>'+(i<8?situationIcon('check'):'<span class="dash">—</span>')+situationIcon('check')+'</li>';
+      }).join('')+'</ul><div class="buttons">'+['standard','premium'].map(function(key){
+        return '<button type="button" data-pick="'+key+'" aria-pressed="'+(key===f.edition)+'">'+esc(e[key])+'<bdi>'+esc(key==='standard'?price.textContent:e.priceText)+'</bdi></button>';
+      }).join('')+'</div>');
+    d.querySelectorAll('[data-pick]').forEach(function(b){
+      b.onclick=function(){
+        offer.querySelector('input[value="'+b.dataset.pick+'"]').checked=true;
+        select();
+        d.close();
+        offer.querySelector('.get').focus();
+      };
+    });
+  };
 }

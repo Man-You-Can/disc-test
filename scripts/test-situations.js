@@ -58,7 +58,18 @@ async function check(browser,lang) {
     return route.fulfill({json:{ok:true}});
   });
   const now=new Date().toISOString();
-  async function checkExcerpt(key, parent='#extOffer'){
+  async function checkResult(){
+    assert.equal(await page.locator('.report-excerpt,.sit-topic,#pairInviteCard').count(),0);
+    assert(await page.locator('#resultProfile .plot').isVisible());
+    assert(await page.locator('.qualities').isVisible());
+    assert.equal(await page.locator('#meaningTitle').textContent(),T.display.heading);
+    assert.equal(await page.locator('.points li').count(),3);
+    assert.equal(await page.locator('.plan').count(),2);
+    assert.equal(await page.locator('.standard .best').textContent(),editions[lang].recommended);
+    assert.deepEqual(await page.locator('.rec').evaluateAll(a=>a.map(x=>x.href)),['pair/','big-five/','business/'].map(path=>url+path));
+    assert(await page.locator('#restart').isVisible());
+  }
+  async function checkExcerpt(key, parent){
     const box = page.locator(parent+' .report-excerpt');
     assert.equal(await page.locator('.report-excerpt').count(),1,lang+' '+key+' excerpt');
     assert(await box.isVisible());
@@ -83,10 +94,10 @@ async function check(browser,lang) {
   await page.locator('#esSkip').click();
   await page.locator('#sitGraph').waitFor();
   assert.equal(await page.locator('.sit-profile .lead').textContent(),T.intro.S);
-  await checkExcerpt('S');
+  await checkResult();
   await page.reload();
   await page.locator('#sitGraph').waitFor();
-  await checkExcerpt('S');
+  await checkResult();
   await page.locator('#brand').click();
   await checkExcerpt('S','#lastOffer');
   await page.locator('#lastOffer .edition-form input[value=premium]').check();
@@ -94,7 +105,7 @@ async function check(browser,lang) {
   assert.equal(await page.locator('#lastOffer .xbig').innerText(),await page.locator('#lastOffer .edition-form bdi').last().innerText());
   await page.locator('#showLast').click();
   await page.locator('#sitGraph').waitFor();
-  await checkExcerpt('S');
+  await checkResult();
   await page.goto(reportUrl);
   await checkExcerpt('S','body');
   assert.equal(await page.locator('.report-excerpt + #buy').count(),1);
@@ -120,7 +131,7 @@ async function check(browser,lang) {
     }
     form.requestSubmit();
   });
-  await checkExcerpt('I');
+  await checkResult();
   async function load(key, time=now, own=true) {
     const r=result(key,time);
     await page.evaluate(r=>{
@@ -131,7 +142,7 @@ async function check(browser,lang) {
     await page.locator('#sitGraph').waitFor();
     assert.equal(await page.locator('#sendForm').count(),own?1:0);
     assert.equal(await page.locator('.rtitle h1').innerText(),L.profiles[key==='flat'?'D':key].name);
-    await checkExcerpt(key==='flat'?'D':key);
+    await checkResult();
     if(key!=='flat') assert.equal(await page.locator('.sit-profile .lead').textContent(),T.intro[key]);
   }
   const shot=async label=>{
@@ -147,62 +158,55 @@ async function check(browser,lang) {
     }
     await page.setViewportSize({width:390,height:844});
   }
-  assert.equal(await page.locator('#sitDetails').isVisible(),false);
   await page.locator('#sitGraph').click();
-  assert.equal(await page.locator('#graph svg').isVisible(),true);
-  await page.locator('.legend input').first().uncheck();
-  await page.locator('#sitGraph').click();
+  assert.equal(await page.locator('dialog[open] .score').count(),4);
+  await page.keyboard.press('Escape');
+  await page.locator('.switch.l1').click();
+  assert.equal(await page.locator('.series.l1').isVisible(),false);
+  await page.locator('.switch.l1').click();
+  assert(await page.locator('.series.l1').isVisible());
   await page.emulateMedia({media:'print'});
   assert.equal(await page.locator('#graph svg').isVisible(),true);
   assert.equal(await page.locator('#extOffer').isVisible(),false);
   await page.emulateMedia({media:'screen'});
-  await page.locator('.sit-topic').first().click();
-  await shot('answer');
-  await page.locator('.sit-all').click();
+  const row=page.locator('.rec.big-five');
+  await row.hover({position:{x:2,y:14}});
+  assert(await row.evaluate(el=>el.matches(':hover') && el.offsetWidth===el.parentElement.clientWidth));
   await page.locator('.sit-code').click();
   assert.equal(await page.locator('#sitCheckout .xcodebox').isVisible(),true);
   await page.locator('.sit-close').click();
   await page.locator('.sit-buy button').click();
   assert.equal(await page.locator('#sitCheckout .xcodebox').isVisible(),false);
   await page.locator('.sit-close').click();
-  const topics=['decline','disagree','work'];
+  await page.locator('#restart').click();
+  assert.equal(await page.locator('.pick.most').count(),4);
+  assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('disc.progress')).i===0 && !!localStorage.getItem('disc.last')));
   for (const [i,key] of [...Object.keys(L.profiles),'flat'].entries()) {
     const width=[320,390,670,671,768,1280][i%6];
     await page.setViewportSize({width,height:920});
     await page.emulateMedia({colorScheme:i%2?'dark':'light'});
     await load(key,new Date(Date.now()-10000-i).toISOString());
-    const values=await page.evaluate(expected=>{
+    const values=await page.evaluate(()=>{
       const q = sel=>document.querySelector(sel);
       const overflow = new Set();
       function fits(){
         if(document.documentElement.scrollWidth>innerWidth+1) overflow.add('document '+document.documentElement.scrollWidth);
-        for(const e of document.querySelectorAll('.sit-profile *,#extOffer *')){
+        for(const e of document.querySelectorAll('.sit-profile *,#extOffer *,#resultProfile .qualities *,.recgrid *')){
           if(e.clientWidth && e.scrollWidth>e.clientWidth+2 && !e.closest('.vh'))
             overflow.add(e.tagName+'.'+e.className+':'+e.scrollWidth+'/'+e.clientWidth);
         }
         return !overflow.size;
       }
-      const out = {ok:fits(), answers:[], raw:false};
-      for (const b of document.querySelectorAll('.sit-topic')){
-        b.click();
-        const reply=q('#sitReply');
-        out.answers.push([reply.querySelector('p').textContent,reply.querySelector('blockquote').textContent]);
-        out.raw ||= /\{\w+\}|undefined|__SITUATIONS/.test(q('#extOffer').innerText);
-        const excerpt=q('.report-excerpt');
-        out.ok &&= fits() && reply.offsetWidth>0 && excerpt.offsetWidth>0 && excerpt.querySelector('p').textContent===expected;
-        if(q('.sit-all').offsetWidth) q('.sit-all').click();
-        else b.click();
-      }
-      out.ok &&= !q('#sitReply').offsetWidth && q('.sit-buy button').offsetWidth>0;
-      return {...out,overflow:[...overflow]};
-    },excerpts.profiles[key==='flat'?'D':key]);
+      return {ok:fits() && q('.sit-buy button').offsetWidth>0,overflow:[...overflow],
+        raw:/\{\w+\}|undefined|__SITUATIONS/.test(q('#extOffer').innerText),risk:q('.points li:nth-child(2)').textContent};
+    });
     assert.equal(values.raw,false,lang+' '+key+' placeholder');
     if(!values.ok){
       await shot(key+'-'+width);
       console.error(lang,key,width,values.overflow);
       process.exitCode=1;
     }
-    assert.deepEqual(values.answers,topics.map(k=>[T[k].advice[key==='flat'?'flat':key[0]],T[k].example[key==='flat'?'S':key.at(-1)]]));
+    assert.equal(values.risk,T.display.risk[key==='flat'?'flat':key[0]]);
     await page.locator('#brand').click();
     await checkExcerpt(key==='flat'?'D':key,'#lastOffer');
     await page.goto(reportUrl);
@@ -214,12 +218,11 @@ async function check(browser,lang) {
   await load('DI','2026-12-05T05:10:33.835Z');
   await load('DI','2026-12-05T05:10:33.135Z');
   assert.equal(await page.locator('.report-discount').isVisible(),false);
-  await page.locator('.sit-topic').nth(1).click();
   await page.evaluate(()=>window.scrollTo(0,0));
   await shot('desktop');
   await load('SC','2026-11-01T04:18:00.555Z',false);
   assert.equal(await page.locator('#secCard').isVisible(),true);
-  assert.equal(await page.locator('.sit-topic').count(),3);
+  await checkResult();
   assert.equal(await page.locator('.report-discount').isVisible(),false);
   assert.equal(await page.locator('#extOffer + #secCard').count(),1);
   await page.setViewportSize({width:390,height:844});
@@ -233,13 +236,24 @@ async function check(browser,lang) {
   assert(clean(await get.innerText()).includes(formatted(pair.offer)));
   await choice.locator('.seeAll').click();
   assert.equal(await page.locator('dialog[open] li').count(),13);
-  await page.keyboard.press('Escape');
+  await page.locator('[data-pick=premium]').click();
   for(const key of ['standard','premium']){
-    await choice.locator('.'+(key==='standard'?'basic':'more')).click();
-    await choice.locator('.samples').click();
-    await page.waitForFunction(()=>document.querySelector('dialog[open] img')?.naturalWidth>0);
-    assert((await page.locator('dialog[open] img').getAttribute('src')).endsWith(key+'.webp'));
+    const card=choice.locator('.plan.'+key);
+    const count=key==='standard'?3:4;
+    assert(clean(await card.locator('.page-estimate').innerText()).includes(clean(e.sampleLength[count-3])));
+    await card.locator('.samples').click();
+    const modal=page.locator('dialog[open]');
+    assert.equal(await modal.locator('.thumbnails button').count(),count);
+    assert((await modal.locator('.previewExtent').innerText()).includes(e.sampleLength[count-3].match(/\d+/)[0]));
+    for(const n of [key,...Array.from({length:count-1},(_,i)=>i+2)]){
+      await page.waitForFunction(()=>document.querySelector('dialog[open] .viewer img')?.naturalWidth>0);
+      assert((await modal.locator('.viewer img').getAttribute('src')).endsWith(n+'.webp'));
+      await page.keyboard.press('ArrowRight');
+    }
+    await modal.locator('.zoomBtn').click();
+    assert(await modal.locator('.viewer.zoom').isVisible());
     await page.keyboard.press('Escape');
+    assert(await choice.locator('input[value=premium]').isChecked());
   }
   assert(clean(await get.innerText()).includes(formatted(e.price)));
   await get.click();
@@ -269,7 +283,6 @@ async function check(browser,lang) {
     await page.locator('.sit-close').click();
     assert.equal(await page.locator('.report-discount').isVisible(),false);
     assert((await page.locator('.sit-buy button').innerText()).includes(pair.regular));
-    await page.locator('.sit-topic').last().click();
     await page.locator('.sit-buy button').click();
     rejectOffer=false;
   }

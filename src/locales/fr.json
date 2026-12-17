@@ -5747,68 +5747,55 @@
         "CS": "Vous vérifiez les détails avec soin et privilégiez les méthodes éprouvées. Vous démarrez plus facilement quand le résultat attendu est clair.",
         "CI": "Vous savez démêler un sujet complexe et l’expliquer simplement. Il vous arrive d’attendre d’avoir tout vérifié avant d’en parler."
       },
-      "graph": "Graphique et traits dominants",
-      "title": "Quelle question vous posez-vous ?",
-      "hint": "Choisissez une situation pour découvrir gratuitement un conseil adapté à votre profil.",
-      "back": "Toutes les situations",
+      "display": {
+        "how": "Lire le graphique",
+        "net": "Bilan",
+        "heading": "Que signifient vos résultats ?",
+        "equal": "{a} {x} · {b}, {c} — {y}.",
+        "question": "Comment cette combinaison se traduit-elle dans votre travail et vos échanges ?",
+        "inside": "Le rapport détaillé vous explique",
+        "overview": "Votre profil en détail",
+        "excerpt": "Voir des extraits du rapport",
+        "includes": "Tout le contenu du rapport détaillé",
+        "excerptShort": "Voir des extraits",
+        "preview": "Exemple pour le profil « {name} »",
+        "visible": "Aperçu de {shown} pages sur {total}",
+        "zoom": "Agrandir",
+        "fit": "Afficher la page entière",
+        "related": "À découvrir aussi",
+        "delivery": "PDF par e-mail",
+        "others": "Comment vos collègues vous perçoivent",
+        "risk": {
+          "D": "Quand votre détermination peut empêcher les autres de s’exprimer",
+          "I": "Quand vous risquez de trop promettre",
+          "S": "Quand vous en faites trop pour préserver la bonne entente",
+          "C": "Quand arrêter de vérifier pour prendre une décision",
+          "flat": "Comment vous adaptez votre communication"
+        },
+        "energy": "Quelles tâches vous donnent de l’énergie",
+        "pair": "Comparez vos styles de communication pour trouver plus facilement un terrain d’entente.",
+        "pairGo": "Comparer les profils",
+        "five": "Explorez cinq traits de personnalité et découvrez comment vous réagissez au stress.",
+        "fiveGo": "Faire le test",
+        "teamTitle": "DISC en équipe",
+        "team": "Animez une séance de 60 minutes avec un déroulé prêt à l’emploi.",
+        "teamGo": "Voir le programme",
+        "compact": [
+          "5 exercices",
+          "Travail et motivation",
+          "Phrases utiles",
+          "Stress et conflits",
+          "Management",
+          "Plan sur 30 jours"
+        ]
+      },
       "inside": "Dans le rapport complet",
       "summary": "13 rubriques pour comprendre votre profil, des exemples de formulations et un programme sur 30 jours.",
       "buy": "Recevoir mon rapport pour {amount}",
       "payment": "Paiement unique · Sans abonnement",
       "delivery": "Vous recevrez le rapport en PDF par e-mail",
       "priceNote": "Économisez {saving} € pendant les {period} qui suivent le test",
-      "close": "Fermer le formulaire",
-      "decline": {
-        "question": "Comment dire non à un collègue ?",
-        "offer": "Comment décliner une demande, parler de votre charge de travail à votre responsable et fixer des priorités ensemble.",
-        "advice": {
-          "D": "Vous savez vite si vous pouvez prendre un dossier. Si vous refusez, donnez la raison en quelques mots. Votre collègue pourra ainsi s’organiser.",
-          "I": "L’enthousiasme d’un collègue peut vous donner envie de dire oui tout de suite. Consultez votre agenda avant de lui proposer un créneau.",
-          "S": "Vous tenez à ce qu’on puisse compter sur vous. Si votre semaine est déjà chargée, dites-le sans attendre et proposez une date que vous pourrez tenir.",
-          "C": "Inutile de chiffrer chaque heure de travail pour justifier un refus. Demandez à votre collègue sur quelle partie il compte sur vous, puis précisez ce que vous pouvez faire.",
-          "flat": "Demandez ce qu’il faut faire et pour quand. Mettez-vous ensuite d’accord sur la répartition des tâches."
-        },
-        "example": {
-          "D": "« J’ai un dossier à rendre aujourd’hui, je ne pourrai pas préparer les slides. Demain, je peux vérifier les chiffres. »",
-          "I": "« Je ne pourrai pas animer la réunion. On peut en reparler à midi si tu veux qu’on prépare l’intro ensemble. »",
-          "S": "« Je dois boucler un projet aujourd’hui. Si je regarde ça jeudi, ça te va ? »",
-          "C": "« Je ne pourrai pas relire tout le rapport d’ici vendredi. Je peux vérifier les calculs des deux derniers tableaux. »"
-        }
-      },
-      "disagree": {
-        "question": "Comment exprimer un désaccord avec mon responsable ?",
-        "offer": "Comment exprimer un désaccord, demander du soutien et présenter vos résultats selon le style DISC de votre responsable.",
-        "advice": {
-          "D": "Quand vous avez déjà une solution en tête, vous risquez de commencer par ce qui ne va pas. Rappelez d’abord l’objectif commun, puis proposez une autre façon de l’atteindre.",
-          "I": "Vous avez plusieurs arguments en tête ? Retenez le risque qui préoccupe le plus votre responsable et laissez-lui le temps de réagir.",
-          "S": "Pour éviter une discussion tendue, vous gardez parfois le silence. Votre responsable peut y voir un accord. Signalez le risque assez tôt pour proposer une solution.",
-          "C": "Vous avez repéré une erreur de calcul ? Commencez par expliquer ce qu’elle change pour la décision à prendre. Gardez les chiffres sous la main.",
-          "flat": "Vérifiez ce qui est déjà décidé et ce qui reste à discuter. Choisissez un point de désaccord et proposez une autre option."
-        },
-        "example": {
-          "D": "« D’accord pour vendredi. Je propose qu’on commence avec une seule équipe pour pouvoir vérifier les premières commandes. »",
-          "I": "« L’idée de la démo me plaît. Et si on la montrait à deux clients pour voir ce qui leur pose question ? »",
-          "S": "« On peut livrer vendredi si on décale deux tâches. Lesquelles sont prioritaires ? »",
-          "C": "« On a prévu une journée de relecture. La dernière fois, il en a fallu trois. Peut-on en prévoir deux de plus ? »"
-        }
-      },
-      "work": {
-        "question": "Quel type de poste me conviendrait ?",
-        "offer": "Les rôles où vos points forts seront utiles, les tâches qui risquent de vous peser et les questions à poser avant de rejoindre une équipe.",
-        "advice": {
-          "D": "Vous pourriez apprécier de prendre des décisions et d’en voir rapidement les effets, par exemple lors d’un lancement de produit. En entretien, renseignez-vous sur votre marge de manœuvre.",
-          "I": "Repensez à une idée autour de laquelle vous avez su rassembler des gens. Ce talent peut vous servir dans la vente, la formation ou la relation client. Demandez comment se passe une journée type.",
-          "S": "Accompagner de nouvelles recrues ou suivre des clients sur la durée pourrait vous convenir. Si vous aimez pouvoir anticiper, demandez comment l’équipe planifie son travail.",
-          "C": "Si vous aimez remonter à la source d’une erreur et revoir les méthodes de travail, explorez l’analyse de données ou le contrôle qualité. Demandez comment l’équipe vérifie les résultats.",
-          "flat": "Aucun style ne domine nettement. Pensez à deux missions que vous avez aimées. Qu’avaient-elles en commun en termes de rythme, d’autonomie et de contacts ?"
-        },
-        "example": {
-          "D": "« Quelles décisions pourrai-je prendre en toute autonomie dès le premier mois ? »",
-          "I": "« Avec qui travaillerai-je le plus souvent et sur quels sujets ? »",
-          "S": "« À quelle fréquence les priorités changent-elles ? Qui décide de ce qui peut attendre ? »",
-          "C": "« Auriez-vous un exemple de travail particulièrement réussi aux yeux de l’équipe ? »"
-        }
-      }
+      "close": "Fermer le formulaire"
     },
     "product": {
       "title": "Rapport DISC détaillé — 13 sections fondées sur vos réponses",
