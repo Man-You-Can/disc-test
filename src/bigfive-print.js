@@ -63,6 +63,8 @@ var CSS='@page{size:A4;margin:8mm 13mm 12mm}*{box-sizing:border-box}body{font-fa
   '.items th.sc{width:15mm;text-align:center;overflow-wrap:normal;word-break:normal;hyphens:none}.items th.sc b{display:block;font-size:9.5pt;color:#111}.items th.n,.items td.n{width:8.5mm;text-align:center;color:#555}'+
   '.items td{border-bottom:1px solid #e2e2e2;padding:0.62mm 0.5mm;vertical-align:middle}.items tr{break-inside:avoid}.items td.t{padding-inline-end:2mm}'+
   '.items td.o{text-align:center}.items td.o span{display:inline-block;width:5mm;height:5mm;line-height:4.6mm;border:1px solid #888;border-radius:50%;font-size:8pt;color:#555;text-align:center}'+
+  // В этих переводах длинные подписи шкалы и вопросы. Все 100 строк помещаются на трёх листах.
+  'html[lang=tr] .items td{padding-block:.52mm}html[lang=id] .items td{padding-block:.35mm}'+
   '.items tbody tr:nth-child(10n) td{border-bottom:1.2px solid #999}'+
   '.pb{break-before:page;page-break-before:always}'+
   '.score{width:100%;border-collapse:collapse;margin-top:2mm}.score th{font-size:8.5pt;font-weight:600;color:#555;text-align:start;padding:0 1mm 1mm}.score th.s{text-align:center;width:16mm;line-height:1.15}'+

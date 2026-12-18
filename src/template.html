@@ -1192,7 +1192,7 @@ function renderTest(){
         '<button class="btn small'+(both?'':' off')+'" type="button" id="next"'+(both?'':' aria-disabled="true"')+'>'+(lastBlock?t('test.finish'):t('test.next'))+'</button>'+
       '</div>'+
     '</div>'+
-    '<p class="hintline">'+t('test.hint',{next:t('test.next')})+'</p>';
+    '<p class="hintline">'+t('test.hint',{next:lastBlock?t('test.finish'):t('test.next')})+'</p>';
   fitRows();
   view.querySelectorAll('.pick').forEach(function(btn){
     btn.addEventListener('click', function(){

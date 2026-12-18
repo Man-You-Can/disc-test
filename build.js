@@ -909,7 +909,7 @@ function writeContentPage(L, sub, opts) {
   const navHtml = navHtmlFor(L, base, opts.navKey);
   const footHtml = footLinks(L, base);
   const pageFiles = [`src/locales/${L.lang}.json`, 'src/page.html', 'build.js'].concat(opts.files || []);
-  const updated = contentDate(L.lang + ':' + sub, [opts.title, opts.description, opts.content].join('\n'), pageFiles), published = lmNew[L.lang + ':' + sub].p;
+  const updated = contentDate(L.lang + ':' + sub, [opts.title, opts.description, opts.content].concat(opts.testCopy || []).join('\n'), pageFiles), published = lmNew[L.lang + ':' + sub].p;
   const updatedHtml = opts.noDate ? '' : `<p class="updated"><time datetime="${updated}">${esc(t('pages.updated', { date: fmtDate(updated, L) }))}</time></p>`;
   const crumbs = [{ name: L.ui['nav.home'], href: homeHref }].concat(opts.crumbs || []);
   const crumbsHtml = crumbs.map((c, i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(c.name)}</span>` : `<a href="${c.href}">${esc(c.name)}</a><span>›</span>`).join('');
@@ -1803,7 +1803,7 @@ for (const L of locales) {
         return { T, choice,
           thanks: BR.thanks, fail: BR.fail, endpoint: payEndpoint, L: { lang: L.lang, dateLocale: L.dateLocale },
           price: withPrice(L, L.content.product.price), currency:choice.editions.currency }; })() : null;
-      writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
+      writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), footer: B.facts[0], testCopy: JSON.stringify([B.items, B.scale, B.hint]), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
         privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss+'\n'+situationsCss, content, files: ['src/bigfive.js', 'src/bf-result.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js','src/bf-editions.json','src/editions.js','src/editions.css'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-v2-${i}.webp`)) : []),
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: B.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }],
         pageJs: (buy ? editionPayJs + '\n' + resultPriceJs + '\n' : '') + situationsJs + '\n' + bfResultJs + '\n' + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
