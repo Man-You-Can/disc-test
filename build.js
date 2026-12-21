@@ -2090,6 +2090,36 @@ for (const [code, to] of Object.entries(cfg.retiredLanguages || {})) {
   }
 }
 
+// Старые ссылки на бланки. GitHub Pages добавляет / к пути каталога, затем
+// index.html сразу открывает форму на языке файла, в том числе без JavaScript.
+// Только HTML, без публичных копий бланков и без записей в sitemap.
+for (const L of locales) {
+  for (const [test, sub, label] of [
+    ['disc', 'pdf/', L.content.pdf.h1],
+    ['big-five', 'big-five/pdf/', L.content.bigfive.paperPage.title]
+  ]) {
+    const name = `${test}-test-${L.lang}.pdf`;
+    if (!paperFiles[name] || !fs.existsSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'))) {
+      throw new Error('Missing paper form or metadata for ' + name);
+    }
+    const dir = path.join(OUT, 'pdf', name);
+    const href = '../../' + pathOf(L.lang) + sub;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
+<html lang="${hl(L.lang)}" dir="${L.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=${href}">
+<link rel="canonical" href="${urlOf(L.lang) + sub}">
+<title>${escFull(label)}</title>
+</head>
+<body><a href="${href}">${escFull(label)}</a></body>
+</html>
+`);
+  }
+}
+
 // 404: тексты на всех языках, язык выбирает скрипт страницы (по началу пути, прежнему выбору или языку браузера);
 // без JavaScript — язык по умолчанию. Старые ссылки #r=… и #admin перенаправляются на главную (аудит 3, п. 6)
 const NF_LINKS = [['nav.home', ''], ['nav.disc', 'disc/'], ['nav.profiles', 'profiles/'], ['nav.results', 'results/'], ['nav.faq', 'faq/']];
