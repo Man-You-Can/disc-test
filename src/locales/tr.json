@@ -455,11 +455,585 @@
       "check": "PDF hazır mı diye kontrol et",
       "unavailable": "Dosya şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
     },
+    "careerTest": {
+      "nav": "Meslek seçimi",
+      "name": "Mesleki ilgi testi",
+      "title": "Ücretsiz mesleki ilgi testi ile meslekleri keşfedin",
+      "description": "Beş dakikada 30 etkinliği değerlendirin. Altı alandaki ilgi düzeyinizi ve üç meslek önerisini görün, kısa bir uygulama yapın. Ücretsiz, üyelik gerektirmez.",
+      "home": {
+        "name": "Mesleki ilgi testi",
+        "text": "Hangi işleri yapmaktan keyif alırsınız? 5 dakikada 30 etkinliği değerlendirin, ilgi alanlarınızı bir araya getiren meslekleri keşfedin.",
+        "button": "Meslekleri keşfedin"
+      },
+      "catalog": {
+        "text": "Hangi etkinliklerin size keyif verdiğini ve hangi mesleklerde bir araya geldiğini görün. Sonunda evde deneyebileceğiniz kısa bir görev sizi bekliyor.",
+        "facts": [
+          "30 soru · yaklaşık 5 dakika",
+          "6 ilgi alanı yönü",
+          "Ücretsiz, kayıt yok"
+        ],
+        "button": "Teste başla",
+        "more": "Bu nasıl çalışır",
+        "choose": "Bir meslek seçmek veya iş değiştirmek istiyorsanız mesleki ilgi testiyle başlayın. Sonuçlar, sevdiğiniz etkinliklerin hangi işlerde karşınıza çıkacağını gösterir."
+      },
+      "headline": "Nasıl bir iş yapmaktan keyif alırsınız?",
+      "lead": "30 etkinliğin her birine ne kadar ilgi duyduğunuzu belirtin. Sonuçta üç meslek önerisi ve 20 dakikalık bir uygulama sizi bekliyor.",
+      "facts": [
+        "30 soru",
+        "5 dakika",
+        "Ücretsiz"
+      ],
+      "start": "Teste başla",
+      "resume": "Teste devam et",
+      "saved": "30 sorudan {n} tanesinin yanıtı kaydedildi",
+      "see": "Sonucum",
+      "example": "Örnek sonuç",
+      "exampleTag": "Örnek yanıtlarla oluşturulmuş sonuç",
+      "exampleStart": "Teste başla",
+      "closeExample": "Başlangıca dön",
+      "how": "Test nasıl çalışır?",
+      "caption": "Kayıt olmadan sonucunuzu hemen görebilirsiniz.",
+      "directions": "Altı ilgi alanı",
+      "intro": "Bir meslekte birden fazla ilgi alanı buluşabilir. Örneğin bir mimar, binanın nasıl görüneceğini tasarlarken yapının nasıl ayakta duracağını da hesaba katar.",
+      "faq": [
+        [
+          "Test neye dayanır?",
+          "Test, John Holland’ın mesleki ilgi modeline (RIASEC) dayanır. Soruları, açıklamaları ve alıştırmaları kendimiz hazırladık. Bu dildeki sürümün geçerliliği henüz araştırılmadı."
+        ],
+        [
+          "Deneyimim yoksa nasıl cevap veririm?",
+          "Zamanın ve öğrenme imkânınız olduğunu hayal edin. Şu an başlangıç bilmediğinizi varsayarak, o işin size ne kadar ilginç geleceğini değerlendirin."
+        ],
+        [
+          "Puanlar nasıl hesaplanır?",
+          "Her etkinliğe 0 ile 4 arasında puan verirsiniz. Her alanda beş etkinlik olduğu için en yüksek puan 20’dir. İlk iki alanın puanı 10’u ve üçüncü alanın puanını geçiyorsa bu iki alan öne çıkar. Diğer durumlarda seçiminizi netleştirmeniz istenir."
+        ],
+        [
+          "Sonuçtan ne öğrenebilirim?",
+          "Şu an sizi çeken işleri gösterir. Test yetenekleri ölçmez ve işi yapabileceğinizi belirlemez. Meslek seçmeden önce tipik bir görev deneyin ve bir uzmanla konuşun."
+        ],
+        [
+          "Cevaplarım nerede saklanıyor?",
+          "Testi geçerken ve ücretsiz sonucu görüntülerken cevaplar tarayıcınızda kalır. Ödeme yaparken rapor için isim, e-posta, cevaplar, seçilen alanlar ve süre verirsiniz. Sonuç istediğiniz zaman silinebilir."
+        ],
+        [
+          "Kişisel rapor nasıl alınır?",
+          "Testi tamamlayın ve gerekirse iki ilgi alanı seçin. Ücretsiz sonucun altındaki sipariş formuna adınızı ve e-posta adresinizi yazın. Ödeme onaylanınca 16 sayfalık kişisel raporunuzu hazırlayıp e-postayla göndeririz."
+        ]
+      ],
+      "footer": "Meslek seçimi · 30 soru",
+      "privacy": "Ücretsiz sonuç tarayıcıda saklanır. PDF siparişi verdiğimizde rapor hazırlamak ve göndermek için verilerinizi alıyoruz.",
+      "startOver": "Yeniden başla",
+      "forget": "Cevapları sil",
+      "confirm": "Bu cihazdaki kayıtlı cevapları ve sonucu silmek istiyor musunuz?",
+      "storageOff": "Tarayıcı depolama alanı kullanılamıyor. Sayfayı yenmeden testi geçin.",
+      "changed": "Cevaplar başka sekmede değişti. En son sürümü görmek için sayfayı yenileyin.",
+      "reload": "Sayfayı yenile",
+      "noscript": "Teste başlamak için tarayıcınızda JavaScript’i etkinleştirin.",
+      "question": "Soru {n} / 30",
+      "prompt": "Bu etkinlik ne kadar ilginizi çekiyor?",
+      "hint": "Henüz nasıl yapacağınızı bilmeseniz de bu etkinliği denemek isteyip istemediğinizi düşünün.",
+      "options": [
+        "Hiç ilgimi çekmiyor",
+        "Pek ilgimi çekmiyor",
+        "Emin değilim",
+        "İlgimi çekiyor",
+        "Çok ilgimi çekiyor"
+      ],
+      "back": "Geri",
+      "next": "İleri",
+      "pause": "Ara ver",
+      "modify": "Cevapları değiştir",
+      "review": "Değerlendirmeyi değiştirmek için bir aktivite seçin",
+      "return": "Sonuca geri dön",
+      "summary": "Mesleki ilgi alanlarınız",
+      "flat": "Tüm alanların puanı eşit",
+      "many": "Birden fazla alan ilk sırada",
+      "weak": "Henüz belirgin bir ilgi alanı yok",
+      "weakText": "Hiçbir alan 20 üzerinden 10'dan fazla puan alamadı. Belki aktiviteler arasında sizi ilgilendiren bir şey yoktu. Son bir ayda neyin keyifle yaptığınızı hatırlayın ve aşağıdaki alanlarla karşılaştırın.",
+      "flatText": "Bu yanıtlarla tek bir alan belirleyemiyoruz. Şu anda deneyim olmasa bile denemek istediğiniz şeyleri hatırlayın.",
+      "manyText": "Üç veya daha fazla alan aynı maksimum puanı aldı. Hangi iki alana daha yakından tanıkmak istersiniz?",
+      "scores": "İlgi profili",
+      "scoreLabel": "/ 20",
+      "scoresNote": "Her beş aktivitede 0-4 arası puan vardır. Toplam puan ne kadar yüksek olursa, o tür görevler o kadar size daha çekici gelir. Puanlar yetenekleri ölçmez.",
+      "pairTitle": "Deneyebileceğiniz üç meslek",
+      "pairHint": "Bu mesleklerde iki ana ilginiz birleşmiştir.",
+      "tieHint": "İkinci sırayı birden fazla alan paylaşmaktadır. Birinci alana ek olarak bunlardan birini seçin.",
+      "anyHint": "Şu anda size en çok ilgi çeken iki alanı seçin.",
+      "select": [
+        "İlk alan",
+        "İkinci alan"
+      ],
+      "try": "20 dakikada deneyin",
+      "after": "Bittiğinde, yarın mutlu bir şekilde tekrarlamak istediğiniz görevin ne kadarını yaptığınızı kendinize sorun.",
+      "bfEyebrow": "Ücretsiz test",
+      "bfHeading": "Nasıl bir ortamda daha rahat çalışırsınız?",
+      "bfLead": "Seçtiğiniz meslekte sıradan bir günü düşünün. İnsanlarla ne kadar iletişim kurmak istersiniz? Planlar değiştiğinde ne hissedersiniz? Büyük Beşli testi, size uygun çalışma temposunu ve stresle nasıl başa çıktığınızı anlamanıza yardımcı olur.",
+      "bfButton": "Büyük Beşli testini çöz",
+      "bfMeta": "100 yeni soru · yaklaşık 15 dakika · ücretsiz",
+      "print": "PDF olarak kaydet",
+      "groups": {
+        "R": {
+          "name": "Uygulamalı işler",
+          "brief": "Malzemeleri toplamak, onları tamir etmek ve işlemlerle uğraşmak.",
+          "detail": "Elinizden gelenle bir şeyi toplamak, denemek ve iyileştirmek istediğiniz somut bir sonuç görmek sizi mutlu eder. Kendi ellerinizle bir şeyi toplamak, deneyimlemek ve geliştirmek isteyeceğiniz görevleri arayın.",
+          "items": [
+            "Teknik çizime bakarak bir maketin parçalarını birleştirmek",
+            "Bisikletin frenlerini ayarlamak",
+            "Kendi ölçülerime göre ahşap bir raf yapmak",
+            "Bahçeye sulama sistemi kurmak",
+            "Ses kayıt ekipmanını ayarlamak"
+          ],
+          "title": "El yapımı işler yapmak"
+        },
+        "I": {
+          "name": "Araştırma",
+          "brief": "Patronları bulmak ve varsayımları test etmek.",
+          "detail": "Henüz kesin cevabı olmayan sorulara ilgi duyuyorsunuz. Bilgileri karşılaştırıp açıklamaları doğrulamak gerektiren işlerde keyif alabilirsiniz.",
+          "items": [
+            "Bir semtte havanın neden diğerine göre daha temiz olduğunu araştırmak",
+            "Satışlardaki ani düşüşün nedenini verilerden bulmak",
+            "Işığın bitkilerin büyümesini nasıl etkilediğini deneyle sınamak",
+            "Görgü tanıklarının anlattıklarını karşılaştırarak olayların sırasını belirlemek",
+            "Bir uygulamanın güncellemeden sonra neden yavaşladığını araştırmak"
+          ],
+          "title": "Cevapları bulmak"
+        },
+        "A": {
+          "name": "Yaratıcılık",
+          "brief": "Görseller, hikayeler ve yeni çözümler üretmek.",
+          "detail": "Bir fikri kendi özgün yollarla ifade etmek ilginizi çekiyor. Birden fazla seçenek sunup en iyisini tamamlanmış bir ürüne dönüştürmek gerektiren görevlere bakabilirsiniz.",
+          "items": [
+            "Sevdiğim bir kitap için kapak tasarlamak",
+            "Kısa bir video senaryosu yazmak",
+            "Bir kafenin iç mekânı için renk ve malzeme seçmek",
+            "Bir oyun için ses efektleri hazırlamak",
+            "Bir şehrin tarihini sergide anlatmanın sıra dışı bir yolunu bulmak"
+          ],
+          "title": "Yeni şeyler yaratmak"
+        },
+        "S": {
+          "name": "Başkalarına yardım",
+          "brief": "Bilgi vermek, desteklemek ve tecrübe paylaşmak.",
+          "detail": "Başkasının katılımı sayesinde yeni bir konuda anladığını veya yeni bir beceri kazandığını görmek sizin için önemlidir. Canlı geri bildirimle çalışmaya dikkat edin.",
+          "items": [
+            "İşe yeni başlayan birinin ilk gününe uyum sağlamasına yardımcı olmak",
+            "Zor bir konuyu bir öğrenciye basit bir örnekle anlatmak",
+            "Kararından emin olamayan birini dinleyip seçeneklerini değerlendirmesine yardımcı olmak",
+            "Yaşlı birine görüntülü arama yapmayı göstermek",
+            "Katılımcıların uzlaşmayı öğrendiği bir atölye düzenlemek"
+          ],
+          "title": "İnsanlara yardım etmek"
+        },
+        "E": {
+          "name": "Girişimcilik",
+          "brief": "İnsanları bir araya getirmek ve fikirleri öne çıkarmak.",
+          "detail": "İnsanları ikna etmek ve kararlar vermek sizin için ilginçtir. Çok fazla iletişim kuracağınız ve fikirlerinizi savunan işlerde çalışmayı gözden geçirin.",
+          "items": [
+            "Bir iş ortağını yeni bir projeyi desteklemeye ikna etmek",
+            "Küçük bir işletme kurmak için ekip oluşturmak",
+            "Bir tedarikçiyle daha iyi koşullar için pazarlık yapmak",
+            "Bir proje yarışmasında fikrimi sunmak",
+            "Yeni bir ürünün ilk müşterilerini bulmak"
+          ],
+          "title": "Fikirler öne sürmek"
+        },
+        "C": {
+          "name": "Organizasyon",
+          "brief": "Planlamak, kontrol etmek ve detaylara dikkat etmek.",
+          "detail": "Dağınık bilgileri anlaşılır bir sisteme dönüştürmeyi seviyor musunuz? Detaylara, planlı sıraya ve hassasiyete bağlı sonuçları bulmak istediğiniz görevleri arayın.",
+          "items": [
+            "Herkesin uygun olduğu saatlere göre toplantı takvimi hazırlamak",
+            "Fişlerdeki tutarlarla tablodaki harcamaları karşılaştırmak",
+            "Belgeleri kolay bulunacak şekilde klasörlere ayırmak",
+            "Sipariş listesinde eksik veya tekrarlanan kayıtları bulmak",
+            "Başvuru sürecini adım adım anlatan bir kılavuz hazırlamak"
+          ],
+          "title": "Sıvıya gelmek, düzenli hale getirmek"
+        }
+      },
+      "pairs": {
+        "RI": [
+          "Şeylerin nasıl çalıştığını anlamak",
+          [
+            "Test mühendisi",
+            "Prototipi farklı yükler altında test eder ve arızanın nedenini bulur."
+          ],
+          [
+            "Otomotiv arıza tespit uzmanı",
+            "Alet göstergelerini araç davranışıyla eşleştirerek arızayı tespit eder."
+          ],
+          [
+            "Kalite kontrol laborantı",
+            "Malzeme örneklerini hazırlar, testler yapar ve sonuçları karşılaştırır."
+          ],
+          "Kağıttan iki farklı şekilli köprü yapın. Her birinin kaç adet aynı parayı kaldırdığını kontrol edin. Bir detayı değiştirip deneyi tekrarlayın."
+        ],
+        "RA": [
+          "Fikir üretmek ve el yapımı yapmak",
+          [
+            "Endüstriyel tasarımcı",
+            "Ürün formlarını tasarlar ve prototip üzerinde kullanımını kontrol eder."
+          ],
+          [
+            "Dekoratör",
+            "Çekim veya sahne için taslaklar çizer ve dekorasyonları hazırlar."
+          ],
+          [
+            "Mobilya tasarımcısı",
+            "İç mekan ürünlerini tasarlar, malzemeler seçer ve prototipleri geliştirir."
+          ],
+          "Büyük kağıt parçasından telefon standı yapın. Sabitliğini kontrol edin ve detek ekmeden şeklini nasıl değiştirebileceğinizi düşünün."
+        ],
+        "RS": [
+          "Pratikte insanlara yardım etmek",
+          [
+            "Mesleki eğitim uzmanı",
+            "İş tekniklerini gösterir ve öğrencilere aletleri kullanmayı öğretir."
+          ],
+          [
+            "Uyarlanmış beden eğitimi öğretmeni",
+            "İnsanın yeteneklerine uygun egzersizler seçer ve hareketleri gösterir."
+          ],
+          [
+            "Teknik kurulum uzmanı",
+            "Müşterilerin cihazlarını ayarlar ve kullanımını öğretir."
+          ],
+          "Bilinen bir aleti seçin. Başkalarına basit bir görevi nasıl yapacağını gösterin, ardından kişiye tek başına tekrar etmesini sağlayın. Hangi aşamada yardım gerekti?"
+        ],
+        "RE": [
+          "Fikirden hayata geçmeye kadar projeyi yönetmek",
+          [
+            "Atölye şefi",
+            "Siparişleri düzenler ve ustaların teknik sorunları çözmelerine yardımcı olur."
+          ],
+          [
+            "Satış mühendisi",
+            "Müşteri için uygun ekipman seçip, nasıl çalıştığını gösterir."
+          ],
+          [
+            "Şantiye şefi",
+            "Sitedeki ekibin işlerini düzenler ve değişiklikleri müşteriyle görüşür."
+          ],
+          "Örneğin, bir raf montajı yaptınız. Planı çıkarın, araçları seçin ve müşteriye iki çözüm seçeneği içeren kısa bir mesaj gönderin."
+        ],
+        "RC": [
+          "Teknik ekipmanların düzenini korumak",
+          [
+            "Bakım teknisyeni",
+            "Mekanizmaları periyodik olarak kontrol eder, parçaları değiştirir ve çalışma defterini tutar."
+          ],
+          [
+            "Depo ve lojistik uzmanı",
+            "Ürünleri depolama yerlerine dağıtır ve hareketlerini izler."
+          ],
+          [
+            "Kalite kontrol uzmanı",
+            "Ürün parametrelerini ölçer, gerekliliklerle karşılaştırır ve sapmaları kaydeder."
+          ],
+          "Sık kullandığınız beş nesneyi seçin. Durumlarını kontrol edin, temizlenmesi, onarılması veya değiştirilmesi gerekenleri ve bunu ne zaman yapmak gerektiğini bir tabloya dökün."
+        ],
+        "IA": [
+          "Keşfetmek ve yaratmak",
+          [
+            "Arayüz tasarımcısı",
+            "Kullanıcıların uygulamada nerede takıldığını gözlemleyip, daha anlaşılır ekran tasarımları üretir."
+          ],
+          [
+            "Bilim muhabiri",
+            "Gerçekleri kontrol eder ve karmaşık araştırmaları heyecan verici hikayelere dönüştürür."
+          ],
+          [
+            "Veri görselleştirme uzmanı",
+            "Sayılardaki desenleri arar ve grafiklerle haritalarla gösterir."
+          ],
+          "Uygulamada karışık kalan ekranı hatırlayın. Karşı duran üç detayı işaretleyin, kağıda çözümünüzü çizin. Birine gösterin ve onun size ihtiyacı olmadan çözüm edip edemeyeceğini görün."
+        ],
+        "IS": [
+          "İnsanları anlamak ve çözümler bulmak",
+          [
+            "Kullanıcı deneyimi araştırmacısı",
+            "Mülakatlar yapar, tekrarlayan zorlukları fark eder ve iyileştirme önerileri sunar."
+          ],
+          [
+            "Eğitim programı geliştirme uzmanı",
+            "Öğrencilerin nerede kaybolduğunu araştırır ve farklı anlatım yolları seçer."
+          ],
+          [
+            "Kariyer danışmanı",
+            "Bir kişinin deneyimini analiz eder ve meslek gereksinimleriyle eşleştirir."
+          ],
+          "Birine yeni bir şey öğrendiği son kez nasıl olduğunu sorun. Üç detay sorusu sorun, temel engeli bulun ve aşma yolunu önerin."
+        ],
+        "IE": [
+          "Veriye dayalı kararlar vermek",
+          [
+            "Ürün yöneticisi",
+            "Müşteri ihtiyaçları hipotezlerini test eder ve öncelikli geliştirilmesi gerekenleri belirler."
+          ],
+          [
+            "İşletme danışmanı",
+            "Şirketin zaman veya para kaybı yaptığını bulur ve değişim planını savunur."
+          ],
+          [
+            "Pazar araştırma analisti",
+            "Rakipleri karşılaştırır ve yeni ürünün kimler için uygun olduğunu gerekçelendirir."
+          ],
+          "Üç farklı teslimat hizmetini karşılaştırın. Müşteri için önemli bir kriter belirleyin. Hizmetlerden birinin sahibine iyileştirme önerin ve etkisini nasıl kontrol edileceğini açıklayın."
+        ],
+        "IC": [
+          "Detaylarda desenler aramak",
+          [
+            "Veri analisti",
+            "Temel rakamları kontrol eder, ilişkileri bulur ve raporlar hazırlar."
+          ],
+          [
+            "Yazılım test uzmanı",
+            "Deneme senaryolarını hazırlar ve hataların hangi koşullarda ortaya çıktığını araştırır."
+          ],
+          [
+            "Denetçi",
+            "Farklı kaynaklardaki kayıtları karşılaştırır ve tutarsızlıkların nedenlerini çözer."
+          ],
+          "Arama formu için beş kontrol hazırlayın. Boş alan, yazım hatası ve aynı kelimenin farklı varyasyonlarını deneyin. Beklentilerinizle sonuçların nerede uyuşmadığını not edin."
+        ],
+        "AS": [
+          "Görseller ve hikayelerle açıklamak",
+          [
+            "Eğitim içeriği yazarı",
+            "Karmaşıkları, anlaşılır örnekler ve egzersizler dizisine dönüştürür."
+          ],
+          [
+            "Tasarım stüdyosu yöneticisi",
+            "Etkinlikler tasarlar ve katılımcıların kendi ifade biçimlerini bulmalarına yardımcı olur."
+          ],
+          [
+            "Müze eğitmeni",
+            "Ziyaretçilerin koleksiyonu keşfetmelerine yardımcı olan geziler ve oyunlar oluşturur."
+          ],
+          "Bilginiz olan bir konu seçin. Onu üç dakikada yeni başlayanlara anlatmak için bir benzetme, çizim ve küçük bir egzersiz hazırlayın."
+        ],
+        "AE": [
+          "Yeni şeyler icat etmek ve kendinizi çekmek",
+          [
+            "Yaratıcı yapımcı",
+            "Proje fikrini oluşturur, ortakları arar ve ekibi toplar."
+          ],
+          [
+            "Marka yöneticisi",
+            "Ürünün müşterilerde nasıl unutulmaz olacağını belirler ve tanıtımını düzenler."
+          ],
+          [
+            "Sanat yönetmeni",
+            "Görsel stili belirler ve yaratıcı kararların anlamını ekip ve müşteriye açıklar."
+          ],
+          "Küçük bir şehir etkinliği tasarlayın. Ona bir isim verin, afişini hazırlayın ve potansiyel bir ortak için kısa bir konuşma yazın."
+        ],
+        "AC": [
+          "Karmaşık bilgileri şekillendirmek",
+          [
+            "Yayın tasarımcısı",
+            "Okunabilir bir sayfa sisteminde metni ve illüstrasyonları birleştirir."
+          ],
+          [
+            "Teknik yazar",
+            "Talimatları oluşturur ve terimlerin ve adımların tutarlı olduğundan emin olur."
+          ],
+          [
+            "Video editörü",
+            "Çekim parçalarını seçer, hikayeyi kurar ve saniyelere kadar ritmi ayarlar."
+          ],
+          "Uzun bir ilan veya tarif alın. Onu başlıklar, adımlar ve tek bir şemaya sahip bir sayfaya dönüştürün. Gerekli noktanın beş saniye içinde bulunabilir olup olmadığını kontrol edin."
+        ],
+        "SE": [
+          "Ortak bir amaç etrafında insanları birleştirmek",
+          [
+            "İş ortaklıkları yöneticisi",
+            "Her iki tarafın ilgi alanlarını belirler ve ortak projeler için anlaşma yapar."
+          ],
+          [
+            "İşe alım uzmanı",
+            "Adaylarla hedeflerini konuşur ve ekibe yeni bir üye seçmeye yardımcı olur."
+          ],
+          [
+            "Gönüllü koordinatörü",
+            "Katılımcıları toplar, görevleri dağıtır ve ekibi destekler."
+          ],
+          "Mahalleniz için faydalı bir eylem planı oluşturun. Kimi ekibe davet edeceğinizi açıklayın ve bu kişilerin ilgi alanlarını dikkate alarak iki farklı davetiyeyi hazırlayın."
+        ],
+        "SC": [
+          "Başkalarına yardım düzenlemek",
+          [
+            "Eğitim koordinatörü",
+            "Programı hazırlar, öğrencileri rehberlik eder ve önemli aşamaları kaçırmalarını engeller."
+          ],
+          [
+            "Müşteri hizmetleri uzmanı",
+            "Şikayetleri çözmeye yardımcı olur ve hazır çözümler veritabanını günceller."
+          ],
+          [
+            "Klinik yöneticisi",
+            "Randevuları düzenler ve ziyaretçilere işleyiş sırasını anlatır."
+          ],
+          "Yarın ekibe yeni bir üye gelsin diye düşünün. İlk gün planı, gerekli iletişim bilgileri ve üç olası soruya cevap hazırlayın."
+        ],
+        "EC": [
+          "Ekip çalışmasını yönetmek",
+          [
+            "Proje yöneticisi",
+            "Hedefleri tutar, görevleri dağıtır ve süre ve bütçe takibini yapar."
+          ],
+          [
+            "Satın alma yöneticisi",
+            "Teklifleri karşılaştırır, pazarlık yapar ve teslimatları denetler."
+          ],
+          [
+            "Etkinlik sorumlusu",
+            "Tedarikçileri toplar, programı hazırlar ve olay günü işlerini koordineler."
+          ],
+          "On iki kişilik bir toplantı planlayın. Bütçeyi sınırlayın, görevleri dağıtın ve yerin son anda iptal etmesi durumunda yedek bir seçenek düşünün."
+        ]
+      },
+      "insights": {
+        "RI": "Pratikte doğrulanabilecek tahminler içeren görevler sizi çekiyor. Örneğin, bir cihazın neden arızalandığını araştırmak, parçayı değiştirmek ve tekrar test etmek.",
+        "RA": "Bir şeyin nasıl görüneceğini hayal edip sonra elinizle yapmayı seviyorsunuz. Tasarımın somut bir objeye dönüşmesini sağlayan işlere bakın.",
+        "RS": "İşle yardım etmeyi seviyorsunuz. Örneğin, birine yeni bir cihazı nasıl kullanacağını göstermek ve birlikte ilk sonucu elde etmek.",
+        "RE": "Bir şeyin nasıl çalıştığını anlamayı ve insanlarla anlaşmayı seviyorsunuz. İlk görüşmeden teslimata kadar sorumluluğu üstleneceğiniz teknik projelerle başlayabilirsiniz.",
+        "RC": "El işi ve hassasiyet önemli olan görevlere yakınınız. Örneğin, ekipmanı listeye göre kontrol etmek ve arızadan önce parçanın aşınmasını fark etmek.",
+        "IA": "Bir şeyin nasıl yapıldığını anlamayı ve bunu iyileştirmeyi seviyorsunuz. Soru sormak, tahminleri test etmek ve kendi yaratıcınızı kullanabileceğiniz işlere bakın.",
+        "IS": "Başkasının durumunu analiz edip belirli bir kişiye yardım etmeyi seviyorsunuz. Örneğin, bir öğrencinin bir konuyu neden öğrenebildiğini anlamak ve farklı bir anlatım yöntemi seçmek.",
+        "IE": "İnandırıcı kanıtlar bulmak ve kararları etkilemeyi seviyorsunuz. Bir fikri verilerle test edip ekibe bir eylem planı sunabileceğiniz görevlere bakın.",
+        "IC": "Bilgileri düzenlemeyi ve diğerlerinin kaçırdığı detayları fark etmeyi seviyorsunuz. Örneğin, birkaç dağınık kaydı inceleyerek sürecin neden arızalandığını anlamak.",
+        "AS": "İdeal fikirler üretmeyi ve paylaşmayı seviyor musun? Başkalarının yeni bir şeyi öğrenmesini kolaylaştırmada başarılı bir görsel, hikaye veya egzersiz kullanabileceğin görevleri düşün.",
+        "AE": "Yaratıcı çözümler üretmeyi ve bunları desteklemeye ikna etmeyi ilginç buluyor musun? Bir fikri sunup etrafında bir ekip oluşturabileceğin işlere bak.",
+        "AC": "Yaratıcılık ve net kuralların olduğu görevlere yakın hissediyor musun? Örneğin, karmaşık bir materyali anlaşılır bir dizi illüstrasyona dönüştürmek.",
+        "SE": "İnsanları bir araya getirme fırsatını seviyor musun? Farklı katılımcıların hedeflerini anlamak, rolleri uzlaştırmak ve projeyi birlikte tamamlamayı ilginç bulabilirsin.",
+        "SC": "İnsanlara yardım etmeyi ve detayları düşünmeyi seviyor musun? Örneğin, karmaşık bir proseduru anlaşılır bir eylem sırasına dönüştürüp yeni başlayanı ona göre rehberlik etmek.",
+        "EC": "Yaptırma ve iş organizasyonunu ilginç buluyor musun? Hedefi uzlaştırmak, kaynakları dağıtmak ve sonucu takip etmen gereken rolleri düşün."
+      },
+      "reviewTitle": "Cevaplarınız",
+      "toJobs": "Meslekleri Görüntüle",
+      "singleText": "Kendi lider ilgi alanına ek olarak, denemek istediğin bir yön seç.",
+      "aboutBody": "Alanı değiştirmek mi istiyorsun yoksa ilk mesleği seçiyor musun? 30 görevi değerlendir ve ilgi alanlarının hangi işte birleştiğini gör.",
+      "aboutMethod": "Meslek seçimi testinde John Holland'ın profesyonel ilgi modeli kullanıyoruz. Sorular ve örnek görevler redaksiyon tarafından hazırlanmıştır.",
+      "pick": "Yönelimi Seç",
+      "yourChoice": "İki seçilen yöne göre örnekler.",
+      "once": "Bu sonuç için tek bir kombinasyon seçilebilir. Üç meslek ve bir görev göstereceğiz.",
+      "pickTitle": "Hangi ilgi alanlarını birleştirmek istiyorsun?",
+      "confirmPair": "Üç Meslek Göster",
+      "report": {
+        "name": "Kariyer profilim",
+        "eyebrow": "Kişisel Rapor · PDF, 16 sayfa",
+        "heading": "Hangi meslekten başlamak gerekir?",
+        "lead": "“Kariyer profilim” raporu sayesinde meslekleri günlük görevlerine göre karşılaştırabilir, hangi becerileri geliştireceğinize karar verebilirsiniz.",
+        "benefits": [
+          "İlginizi çekebilecek 15 meslek ve her biri için gerekçeler",
+          "Farklı rolleri denemeniz için örnek çözümleriyle birlikte 3 görev",
+          "İki iş ilanının karşılaştırması ve seçiminizi sınamanız için 30 günlük plan"
+        ],
+        "regular": 790,
+        "price": 490,
+        "buy": "Raporu satın al · {price}",
+        "regularLabel": "Normal fiyat",
+        "note": "Tek seferlik satın alma · Abonelik yok",
+        "preview": "Örnek sayfa görüntüleyin",
+        "previewTitle": "Rapor örneği",
+        "exampleNote": "Elif Kaya'nın hayali profili",
+        "samples": [
+          "Kapak ve ilk öneri",
+          "Elif Kaya'nın cevaplarının analizi",
+          "İki pozisyonun karşılaştırılması"
+        ],
+        "prev": "Önceki sayfa",
+        "next": "Sonraki sayfa",
+        "counter": "{i} / {total}",
+        "zoom": "Sayfayı büyüt",
+        "fit": "Sayfayı küçült",
+        "close": "Kapat",
+        "orderTitle": "Siparişiniz",
+        "orderTotal": "Ödeme",
+        "orderPreview": "Fatura hazırlığı önizlemesi",
+        "orderNote": "Ödeme ve e-posta gönderimi devre dışı. Sipariş oluşturulmaz, para çekilmez.",
+        "selection": "Seçilen ilgi alanları",
+        "return": "Sonuca geri dön",
+        "demo": "Örnek sonuç"
+      },
+      "checkout": {
+        "t0": "{price} tutarını öde",
+        "t1": "Ödeme yapılamıyor",
+        "t2": "Şu anda sipariş verilemiyor. Daha sonra tekrar dene.",
+        "t3": "Fiyat bilgisi alınamadı. Sayfayı yenile ve tekrar dene.",
+        "t4": "Yerel görüntüleme. Banka bağlantısı kapalı.",
+        "t5": "Kapak için bir isim girin.",
+        "t6": "Adresler eşleşmiyor. Her iki alanı kontrol edin.",
+        "t7": "Siparişi geri almak için tarayıcıya veri kaydetme izni verin.",
+        "t8": "Sonuç değişti. Sayfayı yenile ve cevaplarını kontrol et.",
+        "t9": "Sipariş hazırlanıyor...",
+        "t10": "Fiyat değişti. Yeni tutarı kontrol et ve ödemeni onayla.",
+        "t11": "E-posta adresini kontrol et.",
+        "t12": "Kapak için ismi kontrol et.",
+        "t13": "Sonuç kontrol edilemedi. Sayfayı yenileyin.",
+        "t14": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
+        "t15": "Sipariş oluşturuluyor. Bir dakika bekleyip tekrar deneyin.",
+        "t16": "Şu an rapor ödemesi yapılamıyor. Daha sonra tekrar deneyin.",
+        "t17": "Ödeme oluşturulamadı. Daha sonra tekrar deneyin.",
+        "t18": "Ödemeye yönlendirilemediniz. Bağlantınızı kontrol edin ve tekrar deneyin.",
+        "t19": "Sonuca geri dön",
+        "t20": "Teste",
+        "t21": "Sipariş durumu görüntülenemiyor",
+        "t22": "Siparişi yapan tarayıcıda bu sayfayı açın. Para çekildiyse, rapor e-postasını bekleyin veya sipariş numarasını destek ekibine bildirin.",
+        "t23": "Banka onayı bekleniyor",
+        "t24": "Para zaten çekildiyseniz, siparişi tekrar ödemeyin. Durum bu sayfadan kontrol edilebilir.",
+        "t25": "Ödeme tamamlandı",
+        "t26": "PDF hazır. E-posta yolda olduğu için şimdi burada indirebilirsiniz.",
+        "t27": "Raporunuz hazırlanıyor. Sayfayı kapatırsanız bile e-posta adresinize gönderilecek.",
+        "t28": "Rapor gönderildi",
+        "t29": "Gelen kutuyu ve 'Spam' klasörünü kontrol edin. E-posta yoksa, sipariş numarasını destek ekibine bildirin.",
+        "t30": "Ödeme iade edildi",
+        "t31": "Bu sipariş için indirme yapılamıyor.",
+        "t32": "Ödeme gerçekleşmedi",
+        "t33": "Banka durumunu kontrol edin. Çekiliş yoksa, sonucu tekrarlayıp ödeme yapabilirsiniz.",
+        "t34": "Ödeme durumu kontrol edilemedi",
+        "t35": "Para çekilirse tekrar ödeme yapmayın. Durumu bir dakika sonra güncelleyin.",
+        "t36": "Kapak için isim",
+        "t37": "Rapor için e-posta adresi",
+        "t38": "Adresi tekrarlayın",
+        "t39": "Siparişimin işleme alınması, raporumun hazırlanması ve bana iletilmesi için adımın, e-posta adresimin, 30 yanıtımın, seçtiğim ilgi alanlarının ve testi tamamlama zamanımın işlenmesini kabul ediyorum.",
+        "t40": "Gizlilik",
+        "t41": "Siparişi ödediğinizde, sözleşme koşullarını kabul etmiş olursunuz.",
+        "t42": "Sözleşme koşulları",
+        "t43": "İade koşulları",
+        "t44": "Ödemeye geçin",
+        "t45": "Ödeme Prodamus üzerinden yapılır. Ödemeniz onaylandığında PDF dosyasını e-posta adresinize göndeririz.",
+        "t46": "Kariyer profilim · sipariş",
+        "t47": "Ödemeyi kontrol ediyoruz",
+        "t48": "Tekrar kontrol et",
+        "t49": "Destek ile iletişime geçin",
+        "t50": "Elif Kaya"
+      },
+      "sheet": {
+        "next": "Soru 16'dan devam etmek için sonraki sayfaya geçin.",
+        "last": "Tüm satırların doldurulduğunu kontrol edin. Ardından 3. sayfayı açın.",
+        "s2": "Meslek seçimi",
+        "s3": "Her satırda bir rakam işaretleyin. Henüz yapamıyorsanız bile, o işe olan ilginizi değerlendirin.",
+        "s4": "Sonucu Nasıl Okunur",
+        "s5": "1. Puanları Toplayın",
+        "s6": "Her satırda belirtilen beş soruyu bulun. Numaralarına değerlerinizi yazın ve toplayın. Her toplam 0'dan 20'ye kadar olabilir.",
+        "s7": "Toplam",
+        "s8": "2. İki Yönü Seçin",
+        "s9": "Eğer en yüksek iki toplam 10'dan büyükse ve ikisi de üçüncüden yüksekse, bu yönleri işaretleyin. Tek bir lider 10'dan yüksekse onu tutun. Eğer ikinci sırayı birden fazla 10'dan yüksek puanlı yön paylaşıyorsa, bunlardan birini seçin. Kalan toplam 10'dan düşükse, herhangi bir ikinci yön seçin.",
+        "s10": "Eğer en üstte üç yönlendirme veya daha fazlası 10'dan yüksek puanla varsa, bunlardan iki tanesini seçin. Tüm ölçeklerde eşit puanlar varsa veya maksimum 10 dahil ise, denemek istediğiniz herhangi iki yönlendirme seçin.",
+        "s11": "Örneğin, araştırma ve yaratıcılık",
+        "s12": "Bilim gazetecliğinde bu ilgi alanlarını birleştirebilirsiniz. Bir haber seçin, kaynakta kontrol edin ve beş cümlede özetleyin. Ne tekrarlamak istersiniz?",
+        "s13": "3. Meslek Örneklerini İnceleyin",
+        "s14": "Online testi açın ve puanlarınızı sırayla taşıyın. Sonuçta üç meslek ve bir uygulama göreceksiniz. Puanlar, o işlere olan ilginizi yansıtır. Yetenekleri değerlendirmek için ayrı bir kontrol gerekir."
+      }
+    },
     "tests": {
-      "title": "Kişilik testleri: DISC, mizaç ve Büyük Beşli",
-      "description": "DISC ile iletişim tarzınızı, mizaç testiyle strese nasıl tepki verdiğinizi veya Büyük Beşli ile beş kişilik özelliğinizi keşfedin. Üyelik gerekmez.",
+      "title": "Kişilik ve mesleki ilgi testleri · DISC & Big Five",
+      "description": "Ücretsiz kişilik ve mesleki ilgi testleri. Kendinizle ilgili ne öğrenmek istiyorsunuz? Bir test seçin ve son soruyu yanıtlar yanıtlamaz sonucunuzu görün.",
       "eyebrow": "Testler",
-      "h1": "Ücretsiz kişilik testleri",
+      "h1": "Ücretsiz kişilik ve mesleki ilgi testleri",
       "lead": "Kendinizle ilgili ne öğrenmek istiyorsunuz? Bir test seçin ve son soruyu yanıtlar yanıtlamaz sonucunuzu görün.",
       "items": [
         { "test": "disc", "name": "DISC testi", "text": "Nasıl davrandığınızı, iletişim kurduğunuzu ve karar verdiğinizi gösterir. Dört stil (D, I, S, C) arasından ana stilinizi, 16 profilden hangisinin size uyduğunu, güçlü yönlerinizi ve gelişim alanlarınızı görürsünüz.", "facts": ["96 ifade · yaklaşık 10 dakika", "4 stil ve 16 profil", "Ücretsiz, kayıt yok"], "button": "DISC testini çözün", "more": "DISC nedir?" },
@@ -3120,7 +3694,7 @@
             },
             {
               "q": "Burada MBTI testi var mı?",
-              "a": "Bu sitede DISC, mizaç ve Büyük Beşli testlerini çözebilirsiniz. Kaynaklarda MBTI sonuçlarına ilişkin resmî rehberin bağlantısını bulabilirsiniz."
+              "a": "Bu sitede DISC, mizaç, Büyük Beşli ve mesleki ilgi testlerini çözebilirsiniz. Kaynaklarda MBTI sonuçlarına ilişkin resmî rehberin bağlantısını bulabilirsiniz."
             }
           ],
           "sources": [
@@ -3797,7 +4371,7 @@
       "hi": "Merhaba, ben Armen.",
       "team": "Kimi toplantının ilk birkaç dakikasında beş fikir ortaya atar. Kimi de neredeyse hiç konuşmaz ama aynı akşam ayrıntılı bir uygulama planı gönderir. Bir yönetici olarak, ekibimdeki her kişinin işini en iyi şekilde yapabilmek için neye ihtiyaç duyduğunu anlamak benim için önemli.",
       "career": "Kariyerimin büyük bölümünde **e-ticaret ve uluslararası ticaret** alanlarında çalıştım. Şirketlerin yurt dışına satış yapmasına yardımcı oldum, bir çevrim içi pazar yerinde özel projeler yürüttüm. Daha sonra bir lojistik şirketinin tüm ithalat faaliyetlerini yönettim. Ekibim dünyanın dört bir yanından **190’dan fazla iş ortağıyla** çalıştı.",
-      "testsTitle": "13 dilde üç test",
+      "testsTitle": "13 dilde dört test",
       "discBody": "Teslim tarihi aniden öne çekilirse ne yaparsınız? DISC, baskı altında nasıl iletişim kurduğunuzu, karar aldığınızı ve başkalarıyla birlikte çalıştığınızı anlamanıza yardımcı olur.",
       "discTime": "Yaklaşık 10 dakika",
       "bigFive": "Büyük Beşli",
@@ -3805,7 +4379,7 @@
       "bigFiveTime": "Yaklaşık 15 dakika",
       "how": "Testler nasıl işliyor?",
       "qFree": "Neler ücretsiz?",
-      "free": "Üç test de ücretsiz. Testi bitirir bitirmez profilinizi ve sonuçlarınızın kısa bir açıklamasını görürsünüz. Üye olmanız veya e-posta adresinizi paylaşmanız gerekmez.",
+      "free": "Dört test de ücretsiz. Testi bitirir bitirmez profilinizi ve sonuçlarınızın kısa bir açıklamasını görürsünüz. Üye olmanız veya e-posta adresinizi paylaşmanız gerekmez.",
       "paid": "Daha fazla bilgi edinmek isterseniz ayrıntılı bir rapor ya da ekibinizle atölye çalışması yapabileceğiniz bir materyal seti satın alabilirsiniz.",
       "qAccess": "Sonuçlarımı kimler görebilir?",
       "personal": "Sonuçlarınız tarayıcınızda görüntülenir. DISC profilinizin bir kopyasını e-postayla almak isterseniz profilinizi ve e-posta adresinizi birlikte kaydederiz.",
@@ -3817,7 +4391,7 @@
       "bigFiveMethod": "**Büyük Beşli** testi, International Personality Item Pool’da yer alan Big Five Aspect Scales adlı ölçekten uyarlanmış 100 ifade içerir. Bu sürümün geçerliliği henüz bağımsız olarak sınanmadı. Karşılaştırmalar yalnızca fikir vermek içindir ve yaklaşık 2.600 kişinin katıldığı tek bir araştırmaya dayanır.",
       "independent": "DISC Testi bağımsız bir projedir. Wiley (DiSC®) veya TTI Success Insights ile herhangi bir bağlantısı yoktur.",
       "qHiring": "İşe alım kararlarında bu testleri kullanabilir miyim?",
-      "hiring": "İşe alım kararını hiçbir zaman yalnızca test puanına dayanarak vermeyin. Üç test de kişinin o anda kendini nasıl gördüğünü yansıtır. Mesleki becerileri veya zekâyı ölçmezler ve tanı koymak için kullanılamazlar.",
+      "hiring": "İşe alım kararını hiçbir zaman yalnızca test puanına dayanarak vermeyin. Dört test de kişinin o anda kendini nasıl gördüğünü yansıtır. Mesleki becerileri veya zekâyı ölçmezler ve tanı koymak için kullanılamazlar.",
       "example": "Aday sonuçları hakkında konuşmak isterse somut bir örnek vermesini isteyin. “İş hayatınızda bu tanımın size uyduğu bir durumu anlatabilir misiniz? Peki, farklı davrandığınız bir an aklınıza geliyor mu?”",
       "write": "Sizden haber almak isterim",
       "invite": "Profilinizin hangi bölümünde “İşte bu tam ben!” dediniz? Üzerini çizmek istediğiniz bir cümle oldu mu? Sonuçları ekibinizle karşılaştırdıysanız sohbet nerelere gitti?",
@@ -3876,6 +4450,7 @@
       }
     },
     "policy": {
+      "purchaseCareer": "“Kariyer profilim” raporunu hazırlamak ve göndermek için adınızı, e-posta adresinizi, 30 etkinliğe verdiğiniz puanları, seçtiğiniz iki ilgi alanını ve testi tamamlama zamanınızı kullanırız. Adınız ve yanıt kodunuz, rapor gönderildikten 30 gün sonra silinir. Ödenmemiş siparişlerde bu süre 7 gündür. Dosyayı satın alma işlemini yaptığınız tarayıcıdan 30 gün boyunca indirebilirsiniz. Sipariş ve ödeme bilgileri, ayrıntılı DISC raporunda olduğu gibi {offer} hükümlerine göre işlenir.",
       "purchaseBf": "Genişletilmiş Büyük Beşli raporunu satın aldığınızda e-posta adresinizi, sipariş bilgilerini, PDF’ye yazılacak adı, on alt boyutun puan toplamlarını ve testin tarihini ve saatini işleriz. Tek tek ifadelere verdiğiniz yanıtlar tarayıcınızda kalır. Sonuç kodunu ve adı, raporu gönderdikten 30 gün sonra veya sipariş ödenmemişse sipariş tarihinden 7 gün sonra sileriz. Sipariş bilgileri, genişletilmiş DISC raporu için yukarıda belirtilen süreler boyunca saklanır. İşlemenin dayanağı, {offer} uyarınca kurulan sözleşmenin yerine getirilmesidir.",
       "title": "Kişisel verilerin işlenmesi politikası — DISC testi",
       "description": "disc-test.org’da verileri kimin, hangi amaçla işlediğini, verilerin nerede ve ne kadar süre saklandığını ve nasıl silineceğini açıklıyoruz.",
@@ -3892,7 +4467,7 @@
           "h": "Hangi verileri kullanıyoruz",
           "p": [
             "Testi çözmek için hiçbir bilgi girmeniz gerekmez. Test sırasında yanıtlarınız, test bittikten sonra da sonucunuz, seçtiğiniz dil ve çerez bildirimini gördüğünüzü belirten bir işaret kaydedilir. Bunların tümü tarayıcınızın yerel depolama alanında tutulur. Siteyi gün içinde ilk kez açtığınızda sitenin sunucusuna anonim bir ziyaret kaydı gönderilir: yalnızca sitenin dil sürümü; sunucu bu kaydı ulaştığı saatle birlikte saklar, tarayıcınız da aynı gün yeniden gönderilmemesi için tarihi hatırlar. Bu kayıtlarla siteyi kaç kişinin ziyaret ettiğini sayarız. Teste başladığınızda sitenin sunucusuna anonim bir başlangıç kaydı gönderilir: yalnızca sitenin dil sürümü. Testi tamamladığınızda bir anonim kayıt daha gönderilir: çıkan profiliniz ve sitenin dil sürümü. Adınız, e-posta adresiniz, yanıtlarınız ve sonuç kodunuz bu kayıtta yer almaz. Bu kayıtlarla testin kaç kez başlatılıp tamamlandığını ve hangi profillerin daha sık çıktığını sayıyoruz; kayıt sizinle ilişkilendirilemez ve kayıtla birlikte IP adresi saklanmaz. “PDF olarak kaydet” düğmesine bastığınızda yanıtlarınız ve test tarihi, adınız ve e-posta adresiniz olmadan, sitenin sunucusuna iletilir; sunucu bunlardan özet rapor dosyasını oluşturup size geri gönderir ve hiçbir şey saklamaz.",
-            "Mizaç testi — Yanıtlar tarayıcınızda kalır. Büyük Beşli testine devam ederseniz 40 yanıtınız aktarılır. Geriye yalnızca 60 soru kalır.",
+            "Mizaç testi — Yanıtlar tarayıcınızda kalır. Büyük Beşli testine devam ederseniz 40 yanıtınız aktarılır. Geriye yalnızca 60 soru kalır. Mesleki ilgi testi — Ücretsiz sonuç tarayıcıda saklanır. PDF siparişi verdiğimizde rapor hazırlamak ve göndermek için verilerinizi alıyoruz.",
             "Raporu e-postayla almak isterseniz adınızı ve e-posta adresinizi sonuç ekranında girebilirsiniz; bu isteğe bağlıdır. Formu göndermeden önce {consent} kutusunu işaretlemenizi isteriz. Bunun ardından adınız, e-posta adresiniz, diliniz, testi çözdüğünüz tarih ve test sonucunuz sitenin sunucusuna aktarılır: sunucu size sonucu içeren bir e-posta gönderir ve bu verileri sonuç veri tabanına kaydeder."
           ]
         },
@@ -3900,7 +4475,7 @@
           "h": "Veriler nerede saklanır ve kimlere aktarılır",
           "p": [
             "Sonuç veri tabanı, site sahibinin bir barındırma sağlayıcısından kiraladığı bir sunucuda bulunur. E-postaları bir e-posta hizmeti gönderir. Bu şirketler verileri bizim talimatımızla ve yalnızca sitenin çalışması için işler. E-posta, kendi belirttiğiniz adrese gönderilir. Veriler, kendi amaçları için kullanmaları üzere üçüncü kişilere aktarılmaz ve satılmaz.",
-            "Bülteni yalnızca ayrı onay kutusunu işaretleyenler alır: sonuç gönderme formunda, ana sayfadaki abonelik formunda ya da “DISC testi PDF” sayfasındaki “PDF’i e-postama gönderin” formunda. Ana sayfadaki abonelik formunu gönderdikten sonra onay bağlantısı içeren bir e-posta gelir: onaylanmayan aboneliğe bülten gönderilmez ve adres 7 gün sonra silinir. DISC, Big Five ve mizaç formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur. Veri tabanına onay işareti, onayın tarihi ve metni kaydedilir; e-posta adresiniz, adınız (belirttiyseniz), diliniz ve test sonucunuz (e-postanıza gönderdiyseniz) size disc-test.org e-postalarını göndermek için kullanılır: DISC ile ilgili içerikler, yeni testler, kariyer gelişimi ve iş arama ipuçları, site haberleri ve tanıtım teklifleri. Bülten e-postalarındaki bağlantılar sitenin sunucusu üzerinden açılır: her e-postanın kendine özgü bir etiketi vardır ve sunucu, o e-postadaki bir bağlantıya tıklayıp tıklamadığınızı ve ne zaman tıkladığınızı kaydeder. Böylece hatırlatma e-postasını yalnızca e-postayla ilgilenenlere gönderir ve hangi e-postaların faydalı olduğunu anlarız. Bu kayıtlar abonelikten çıkana kadar, ancak en fazla bir yıl saklanır. İstediğiniz zaman abonelikten çıkabilirsiniz: e-postadaki bağlantıdan ya da {email} adresine yazarak.",
+            "Bülteni yalnızca ayrı onay kutusunu işaretleyenler alır: sonuç gönderme formunda, ana sayfadaki abonelik formunda ya da “DISC testi PDF” sayfasındaki “PDF’i e-postama gönderin” formunda. Ana sayfadaki abonelik formunu gönderdikten sonra onay bağlantısı içeren bir e-posta gelir: onaylanmayan aboneliğe bülten gönderilmez ve adres 7 gün sonra silinir. DISC, Big Five, mizaç ve mesleki ilgi formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur. Veri tabanına onay işareti, onayın tarihi ve metni kaydedilir; e-posta adresiniz, adınız (belirttiyseniz), diliniz ve test sonucunuz (e-postanıza gönderdiyseniz) size disc-test.org e-postalarını göndermek için kullanılır: DISC ile ilgili içerikler, yeni testler, kariyer gelişimi ve iş arama ipuçları, site haberleri ve tanıtım teklifleri. Bülten e-postalarındaki bağlantılar sitenin sunucusu üzerinden açılır: her e-postanın kendine özgü bir etiketi vardır ve sunucu, o e-postadaki bir bağlantıya tıklayıp tıklamadığınızı ve ne zaman tıkladığınızı kaydeder. Böylece hatırlatma e-postasını yalnızca e-postayla ilgilenenlere gönderir ve hangi e-postaların faydalı olduğunu anlarız. Bu kayıtlar abonelikten çıkana kadar, ancak en fazla bir yıl saklanır. İstediğiniz zaman abonelikten çıkabilirsiniz: e-postadaki bağlantıdan ya da {email} adresine yazarak.",
             "Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır: IP adresi, tarayıcı türü, sayfa adresi. Yazı tipleri sitenin kendisinde barındırılır. Ziyaret istatistiklerini bir web analiz hizmeti toplar: ziyarete ilişkin verileri — sayfa adresi, ziyaretin geldiği kaynak, cihaz ve tarayıcı türü — ve sayfadaki hareketlerin kaydını alır; ad ve e-posta alanları bu kaydın dışında tutulur. Sonuç ekranında sayfa adresi sonuç kodunu içerir: yanıtlarınız, test tarihi ve belirttiyseniz adınız; e-posta adresiniz bu koda dahil değildir. Veri toplamayı tarayıcı ayarlarınızdan ya da bir izleyici engelleyiciyle devre dışı bırakabilirsiniz. Reklam amaçlı izleyiciler kullanılmaz."
           ]
         },
@@ -3971,7 +4546,7 @@
       "description": "disc-test.org’daki formları gönderirken verdiğiniz, kişisel verilerin işlenmesine ilişkin onayın metni.",
       "h1": "Kişisel verilerin işlenmesine ilişkin onay",
       "lead": "disc-test.org sitesindeki formda kişisel verilerin işlenmesine ilişkin onay kutusunu işaretleyip bu formu göndererek, kişisel verilerimin aşağıda belirtilen koşullarla işlenmesine özgürce, kendi irademle ve kendi yararıma onay veriyorum. Onay verdiğim veri sorumlusu: {owner}.",
-      "paperForm": "DISC, Big Five ve mizaç formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur.",
+      "paperForm": "DISC, Big Five, mizaç ve mesleki ilgi formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur.",
       "sections": [
         {
           "h": "İşleme amaçları ve işlenen veriler",
@@ -4544,6 +5119,15 @@
       }
     },
     "offer": {
+      "careerReport": {
+        "h": "1. Kişisel Kariyer Profilim",
+        "p": [
+          "1.1. Mesleki ilgi testinizin sonucuna göre, seçtiğiniz dilde adınıza bir PDF raporu hazırlar ve e-posta adresinize göndeririz. Raporda ilgi alanlarınızın analizi, 15 meslek, örnek çözümlerle üç görev, iki iş ilanının karşılaştırması ve 30 günlük plan bulunur.",
+          "1.2. Sipariş için adınızı ve e-posta adresinizi girersiniz. Site bu bilgileri, 30 etkinliğe verdiğiniz puanları, seçtiğiniz iki ilgi alanını ve testi tamamlama zamanınızı raporu hazırlayan hizmet sağlayıcıya iletir. Fiyat ödeme öncesinde gösterilir. Ödeme tek seferliktir.",
+          "1.3. Ödeme onaylandıktan sonra rapor, önceden hazırlanmış içeriklerden otomatik olarak oluşturulur. İçeriklerin hazırlanmasında yapay zekâdan yararlanılmıştır. Öneriler bilgilendirme amaçlıdır ve işe alınma garantisi vermez.",
+          "1.4. Hizmetin sunulmasına, içerik üzerindeki haklara ve para iadesine ilişkin genel koşullar bu rapor için de geçerlidir."
+        ]
+      },
       "bfSection": {
         "h": "13. Genişletilmiş Büyük Beşli raporu",
         "p": [
@@ -4605,7 +5189,7 @@
           "text": "5.9. Kodları Satın Alan, Site’de satın aldığı ve kullanılmamış Erişim Kodlarından geçerlilik süreleri içinde vazgeçebilir: bu durumda kullanılmamış her Erişim Kodu için satın alındığı ücret iade edilir ve o Erişim Kodu geçersiz olur. Site tarafından kabul edilmiş bir Erişim Kodu’nun ücreti iade edilmez. İade 5.5–5.7. maddelerde belirtilen şekilde yapılır; başvuruda sipariş numarası belirtilmelidir."
         }
       ],
-      "edition": "16 Aralık 2026 tarihli sürüm. Türkçe çevirisi 16 Aralık 2026’da güncellenmiştir.",
+      "edition": "22 Aralık 2026 tarihli sürüm. Türkçe çevirisi 22 Aralık 2026’da güncellenmiştir.",
       "note": "Bu metin, teklifin {original} adresinde yayımlanan asıl metninin Türkçe çevirisidir. İki metin arasında fark olması hâlinde asıl metin esas alınır; bunun istisnası ücret ve ödeme yöntemidir: Site’nin Türkçe sürümü için bu çevirinin 1. ve 3. bölümleri geçerlidir.",
       "seller": "bireysel girişimci Manukyan Armen, vergi kimlik numarası (INN) {inn}",
       "lead": "Bu belge, ücretli “Genişletilmiş DISC profili” hizmetine ilişkin sözleşmenin ve DISC Atölye Kiti’nin teslimine ilişkin sözleşmenin (10. bölüm) aşağıdaki koşullarla kurulması için yapılmış resmî bir tekliftir (kamuya açık teklif). Teklifi yapan: {seller} (bundan böyle “Hizmet Sağlayıcı” olarak anılır). Hizmetin ya da Kit’in ücretinin ödenmesi, bu koşulların tamamen ve kayıtsız şartsız kabul edildiği anlamına gelir (teklifin kabulü).",
@@ -4731,6 +5315,12 @@
       ]
     },
     "refund": {
+      "careerReport": {
+        "h": "Kariyer Raporu: 'Kariyer Profilim'",
+        "p": [
+          "Ödemenin 24 saat içinde gelmemesi veya üç iş günü içinde eksikliği gidermememiz durumunda ödemeyi tam olarak iade ederiz. Örneğin, dosya açılmıyorsa veya başka bir isme sahipse. İade talebinde sipariş numaranızı belirtiniz."
+        ]
+      },
       "bfSection": {
         "h": "Genişletilmiş Büyük Beşli raporu",
         "p": [
@@ -6604,6 +7194,7 @@
       }
     },
     "howMade": {
+      "careerMethod": "Ödeme onaylandığında sistem, 30 yanıtınıza ve seçtiğiniz iki ilgi alanına göre size uygun içerikleri belirler. Bu içerikler önceden yapay zekâ desteğiyle hazırlanmıştır. Adınıza düzenlenen PDF’de 15 meslek, örnek çözümleriyle üç uygulama ve 30 günlük bir plan bulacaksınız.",
       "bigfive": {
         "h": "Genişletilmiş Büyük Beşli raporu nasıl hazırlanır?",
         "p": [

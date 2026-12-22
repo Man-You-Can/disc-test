@@ -8,6 +8,19 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
+<style>
+@media(min-width:641px) and (max-width:740px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline:0;width:auto;max-width:none}
+}
+@media(min-width:741px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
+  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
+}</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"Kup swój osobisty raport rozszerzony za ⁣7,99⁣ USD","offer":"Kup swój osobisty raport rozszerzony za ⁢4,99⁢ USD","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Ukryj"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"pl","loc":"pl-PL","packs":[5.99,4.99,3.99]};</script>
@@ -1169,6 +1182,11 @@ body.has-consent{padding-bottom:160px}
 }
 @media (max-width:950px){
   #disc-founder-pl .df-top button.df-hamb{display:inline-flex}
+}
+
+@media(min-width:901px){
+  #disc-founder-pl .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  #disc-founder-pl .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}
 }</style>
 </head>
 <body>
@@ -1300,7 +1318,7 @@ body.has-consent{padding-bottom:160px}
   <section id="df-tests" class="df-today df-space">
     <div class="df-shell">
       <div class="df-label">Testy</div>
-      <h2>Trzy testy w 13 językach</h2>
+      <h2>Cztery testy w 13 językach</h2>
       <div class="df-products">
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1331,6 +1349,13 @@ body.has-consent{padding-bottom:160px}
           <span class="df-time">40 pytań</span>
           <a class="df-inline" href="../temperament/">Zacznij test <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true"><circle cx="26" cy="22" r="20" fill="#d0eee0"/><path d="M37 9L29 25L14 34L22 18Z" fill="#158474"/><circle cx="26" cy="22" r="3" fill="white"/></svg>
+          <h3>Test zainteresowań zawodowych</h3>
+          <p>Chcesz zmienić sferę lub wybierasz pierwszą profesję? Oceń 30 zajęć i zobacz, w jakiej pracy łączą się Twoje zainteresowania.</p>
+          <span class="df-time">30 pytań · 5 minut · Darmowo</span>
+          <a class="df-inline" href="../career-test/">Rozpocznij test <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1341,7 +1366,7 @@ body.has-consent{padding-bottom:160px}
         <details open>
           <summary>Co dostanę bezpłatnie?</summary>
           <div class="df-answer">
-            <p>Wszystkie trzy testy są bezpłatne. Zaraz po zakończeniu testu zobaczysz swój profil i krótkie omówienie wyników. Nie musisz się rejestrować ani podawać adresu e-mail.</p>
+            <p>Wszystkie cztery testy są bezpłatne. Zaraz po zakończeniu testu zobaczysz swój profil i krótkie omówienie wyników. Nie musisz się rejestrować ani podawać adresu e-mail.</p>
             <p>Jeśli chcesz dowiedzieć się więcej, możesz kupić szczegółowy raport lub zestaw materiałów do poprowadzenia warsztatów dla zespołu.</p>
           </div>
         </details>
@@ -1364,13 +1389,14 @@ body.has-consent{padding-bottom:160px}
             <p><strong>DISC</strong> opiera się na modelu zachowań Williama Marstona. Zobaczysz 24 zestawy po cztery stwierdzenia. W każdym wybierz jedno, które najlepiej Cię opisuje, i jedno, które pasuje do Ciebie najmniej.</p>
             <p>Test <strong>Wielkiej Piątki</strong> zawiera 100 stwierdzeń opracowanych na podstawie skal Big Five Aspect Scales udostępnionych w International Personality Item Pool. Ta wersja nie przeszła jeszcze niezależnej walidacji. Porównania są orientacyjne i opierają się na jednym badaniu z udziałem około 2 600 osób.</p>
             <p><a href="../temperament/what/">Temperament</a> · Temperament przejawia się między innymi w tym, jak łatwo nawiązujesz kontakt z ludźmi i jak silnie reagujesz na to, co się dzieje. Korzystamy z 40 stwierdzeń z kwestionariusza BFAS. Mapa pokazuje ekstrawersję i stabilność emocjonalną. Tę drugą obliczamy, odwracając skalę neurotyczności. Wyniki porównujemy z wynikami anglojęzycznych uczestników badania z 2011 roku (Weisberg, DeYoung i Hirsh). Porównanie jest orientacyjne. Nasza interpretacja czterech typów temperamentu nie została niezależnie zweryfikowana. Wynik nie służy do stawiania diagnozy ani do oceny kandydatów do pracy.</p>
+            <p><a href="../career-test/what/">Test zainteresowań zawodowych</a> · Korzystamy z modelu zainteresowań zawodowych Johna Hollanda. Pytania, opisy i przykłady przygotowaliśmy na potrzeby tego testu.</p>
             <p>Test DISC jest niezależnym serwisem, niepowiązanym z Wiley (DiSC®) ani TTI Success Insights.</p>
           </div>
         </details>
         <details>
           <summary>Czy na podstawie tych testów można zdecydować, kogo zatrudnić?</summary>
           <div class="df-answer">
-            <p>Nigdy nie podejmuj decyzji o zatrudnieniu wyłącznie na podstawie wyniku testu. Wszystkie trzy testy pokazują, jak ktoś postrzega siebie w danym momencie. Nie mierzą umiejętności zawodowych ani inteligencji i nie służą do stawiania diagnozy.</p>
+            <p>Nigdy nie podejmuj decyzji o zatrudnieniu wyłącznie na podstawie wyniku testu. Wszystkie cztery testy pokazują, jak ktoś postrzega siebie w danym momencie. Nie mierzą umiejętności zawodowych ani inteligencji i nie służą do stawiania diagnozy.</p>
             <p>Jeśli osoba uczestnicząca w rekrutacji chce porozmawiać o wynikach, poproś o konkretny przykład. „W jakiej sytuacji w pracy ten opis do Ciebie pasował? A czy przypominasz sobie sytuację, w której Twoja reakcja była inna?”</p>
           </div>
         </details>

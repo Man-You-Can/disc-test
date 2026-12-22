@@ -47,9 +47,10 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
   // расширенный отчёт «Большая пятёрка» (платный, с 2026-11-16, пока русская версия): название для банка и чека, письмо покупателю; позже — блок покупки на экране результата
   '.content.bigfive.report',
   // покупка отчёта «Большая пятёрка» на сайте (с 2026-11-16, пока русская версия): документы о нём — только вместе с блоком покупки (content.bigfive.report.block)
+  '.content.offer.careerReport', '.content.refund.careerReport', '.content.policy.purchaseCareer',
   '.content.offer.bfSection', '.content.refund.bfSection', '.content.policy.purchaseBf', '.content.howMade.bigfive',
   // страница «Все тесты» (/tests/) и её пункт в шапке (с 2026-11-15, по просьбе заказчика; все 13 языков); ключи — только вместе
-  '.content.tests', '.ui.nav.tests', '.content.temperament',
+  '.content.tests', '.ui.nav.tests', '.content.temperament', '.content.careerTest',
   '.content.paper', '.content.kit', '.content.consentDoc.paperForm',   // бумажный бланк: QR, «Что дальше», блок для групп, бланк на e-mail; набор ведущего (с 2026-10-25, пока русская версия)
   // покупка набора ведущего (с 2026-11-06): оплата по счёту для организации — только в русской версии (вне России счетов нет)
   '.content.kit.buy.invoice',
@@ -203,6 +204,8 @@ for (const f of files) {
     if (BN) { const sl = new Set((C.bigfive.articles || []).map(x => x.slug)); for (const x of BN) if (x.slug && !sl.has(x.slug) && !(x.slug === 'pdf' && C.bigfive.paper)) errs.push('.content.bigfive.nav: no article "' + x.slug + '"'); } }
   // «DISC на двоих» (с 2026-11-14): правило «что сделано для продажи — во все языки с покупкой»; все ключи продукта — только вместе
   // «Большая пятёрка»: блок покупки и документы о ней (оферта, условия возврата, политика, «Как готовятся отчёты») — только вместе
+  { const CR = [C.careerTest?.report, C.offer?.careerReport, C.refund?.careerReport, C.policy?.purchaseCareer];
+    if (CR.some(Boolean) && !CR.every(Boolean)) errs.push('Career report, offer, refund and privacy must come together'); }
   { const BR = C.bigfive && C.bigfive.report, BFK = [BR && BR.block, C.offer && C.offer.bfSection, C.refund && C.refund.bfSection, C.policy && C.policy.purchaseBf, C.howMade && C.howMade.bigfive];
     if (BFK.some(Boolean) && !BFK.every(Boolean)) errs.push('Big Five report keys (.content.bigfive.report.block, offer/refund bfSection, policy.purchaseBf, howMade.bigfive) must come together');
     if (BR && BR.block && !(BR.thanks && BR.fail && BR.mail && BR.name && BR.home)) errs.push('.content.bigfive.report: block needs name, mail, thanks, fail and home');

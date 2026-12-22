@@ -8,6 +8,19 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
+<style>
+@media(min-width:641px) and (max-width:740px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline:0;width:auto;max-width:none}
+}
+@media(min-width:741px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
+  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
+}</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"購買你的專屬進階版報告，⁣9.99⁣ 美元","offer":"購買你的專屬進階版報告，⁢6.99⁢ 美元","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"關閉"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"zh-hant","loc":"zh-TW","packs":[7.49,5.99,4.99]};</script>
@@ -1138,6 +1151,11 @@ body.has-consent{padding-bottom:160px}
 }
 @media (max-width:950px){
   #disc-founder-zh-Hant .df-top button.df-hamb{display:inline-flex}
+}
+
+@media(min-width:901px){
+  #disc-founder-zh-Hant .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  #disc-founder-zh-Hant .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}
 }</style>
 </head>
 <body>
@@ -1269,7 +1287,7 @@ body.has-consent{padding-bottom:160px}
   <section id="df-tests" class="df-today df-space">
     <div class="df-shell">
       <div class="df-label">測驗介紹</div>
-      <h2>三項測驗，提供 13 種語言</h2>
+      <h2>四項測驗，提供 13 種語言</h2>
       <div class="df-products">
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1300,6 +1318,13 @@ body.has-consent{padding-bottom:160px}
           <span class="df-time">40 道題目</span>
           <a class="df-inline" href="../temperament/">開始測驗 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true"><circle cx="26" cy="22" r="20" fill="#d0eee0"/><path d="M37 9L29 25L14 34L22 18Z" fill="#158474"/><circle cx="26" cy="22" r="3" fill="white"/></svg>
+          <h3>職業興趣測驗</h3>
+          <p>想轉換領域還是初選職業？評估 30 個工作項目，看看哪種工作最契合您的興趣。</p>
+          <span class="df-time">30 題 · 5 分鐘 · 免費</span>
+          <a class="df-inline" href="../career-test/">開始測驗 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1310,7 +1335,7 @@ body.has-consent{padding-bottom:160px}
         <details open>
           <summary>哪些內容是免費的？</summary>
           <div class="df-answer">
-            <p>三項測驗都免費。完成後，你可以馬上查看個人分析和簡短的結果說明，不必註冊，也不用提供電子郵件地址。</p>
+            <p>四項測驗都免費。完成後，你可以馬上查看個人分析和簡短的結果說明，不必註冊，也不用提供電子郵件地址。</p>
             <p>如果想深入了解，你可以購買完整報告，也可以選購帶領團隊工作坊用的教材組。</p>
           </div>
         </details>
@@ -1333,13 +1358,14 @@ body.has-consent{padding-bottom:160px}
             <p><strong>DISC</strong> 以威廉・馬斯頓（William Marston）的行為模式理論為基礎。測驗共有 24 組題目，每組有 4 句描述。請在每一組裡選出最像你的一句話，以及最不像你的一句話。</p>
             <p><strong>五大人格</strong>測驗有 100 道題目，改編自國際人格題庫（International Personality Item Pool）收錄的 Big Five Aspect Scales 量表。這個版本尚未經過獨立驗證。比較結果僅供參考，資料來自一項約有 2,600 人參與的研究。</p>
             <p><a href="../temperament/what/">氣質</a> · 你是否經常主動與人互動、遇到事情時情緒反應有多強烈，都能反映你的氣質。這份測驗從五大人格層面量表（BFAS）選出 40 題，評估外向性與神經質。為了方便看圖，我們將神經質的分數反向換算成情緒穩定性。分數是參照 Weisberg、DeYoung 與 Hirsh（2011）研究中英語使用者的資料估算而來。將兩項分數對應到四種氣質，是本站的解讀方式，尚未經過獨立驗證。憂鬱質不代表罹患憂鬱症。請勿將結果用於診斷或人員甄選。</p>
+            <p><a href="../career-test/what/">職業興趣測驗</a> · 本職業興趣測驗採用約翰·霍蘭德專業興趣理論。題目與範例由編輯部編撰。</p>
             <p>DISC 測驗是獨立運作的專案，與 Wiley（DiSC®）及 TTI Success Insights 均無關聯。</p>
           </div>
         </details>
         <details>
           <summary>可以用測驗結果決定是否錄取應徵者嗎？</summary>
           <div class="df-answer">
-            <p>請勿只憑測驗分數決定是否錄取。三項測驗反映的是一個人當下怎麼看待自己。它們無法衡量工作能力或智力，也不能用來做診斷。</p>
+            <p>請勿只憑測驗分數決定是否錄取。四項測驗反映的是一個人當下怎麼看待自己。它們無法衡量工作能力或智力，也不能用來做診斷。</p>
             <p>如果應徵者願意聊聊測驗結果，不妨請對方舉個實際的例子。「工作上，什麼時候你覺得這段描述說的就是你？有沒有哪一次，你的做法和這裡寫的不一樣？」</p>
           </div>
         </details>

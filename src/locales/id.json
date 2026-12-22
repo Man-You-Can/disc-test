@@ -455,11 +455,585 @@
       "check": "Cek apakah PDF sudah siap",
       "unavailable": "File belum tersedia. Coba lagi nanti."
     },
+    "careerTest": {
+      "nav": "Pilihan karier",
+      "name": "Tes minat karier",
+      "title": "Tes minat karier gratis untuk memilih pekerjaan",
+      "description": "Nilai 30 kegiatan dalam lima menit. Lihat profil minat Anda di enam bidang, kenali tiga profesi, lalu coba tugas singkat. Gratis tanpa perlu mendaftar.",
+      "home": {
+        "name": "Tes minat karier",
+        "text": "Tugas apa yang ingin Anda selesaikan? Dalam 5 menit, Anda akan menilai 30 kegiatan dan mengetahui profesi mana yang menggabungkan minat Anda.",
+        "button": "Jelajahi profesi"
+      },
+      "catalog": {
+        "text": "Pelajari kegiatan apa yang Anda sukai dan di profesi mana mereka cocok. Di akhir, Anda akan mendapat tugas kecil yang bisa dicoba di rumah.",
+        "facts": [
+          "30 pertanyaan · sekitar 5 menit",
+          "6 bidang minat",
+          "Gratis, tanpa pendaftaran"
+        ],
+        "button": "Mulai tes",
+        "more": "Cara kerjanya",
+        "choose": "Jika memilih profesi atau ingin mengganti pekerjaan, mulailah dengan orientasi karier. Tes ini akan membantu menghubungkan kegiatan favorit Anda dengan tugas spesifik di tempat kerja."
+      },
+      "headline": "Pekerjaan seperti apa yang Anda sukai?",
+      "lead": "Beri nilai pada 30 kegiatan sesuai minat Anda. Setelah selesai, Anda akan melihat tiga contoh profesi dan satu tugas yang bisa dicoba dalam 20 menit.",
+      "facts": [
+        "30 pertanyaan",
+        "5 menit",
+        "Gratis"
+      ],
+      "start": "Mulai tes",
+      "resume": "Lanjutkan tes",
+      "saved": "Jawaban tersimpan — {n} dari 30",
+      "see": "Hasil saya",
+      "example": "Contoh hasil",
+      "exampleTag": "Contoh dengan jawaban fiktif",
+      "exampleStart": "Mulai tes Anda",
+      "closeExample": "Kembali ke awal",
+      "how": "Cara kerja tes",
+      "caption": "Tanpa pendaftaran. Hasil langsung.",
+      "directions": "Enam bidang minat",
+      "intro": "Satu profesi sering menggabungkan berbagai minat. Misalnya, arsitek merancang bentuk bangunan dan memahami strukturnya.",
+      "faq": [
+        [
+          "Apa dasar tes ini?",
+          "Dasarnya adalah model minat profesional John Holland (RIASEC). Kami menyusun pertanyaan, deskripsi, dan tugas praktis sendiri. Ini tes mandiri untuk mengenal profesi. Akurasinya untuk versi bahasa Indonesia ini belum diteliti."
+        ],
+        [
+          "Bagaimana jika saya tidak punya pengalaman?",
+          "Bayangkan Anda punya waktu dan kesempatan untuk belajar. Evaluasi seberapa menarik aktivitasnya bagi Anda, bahkan jika Anda belum tahu cara memulai."
+        ],
+        [
+          "Bagaimana cara menghitung nilai?",
+          "Untuk setiap lima aktivitas dalam satu bidang, Anda bisa mendapatkan 0 hingga 4 poin, total maksimal 20. Tes mengidentifikasi dua minat dominan jika keduanya lebih dari 10 poin dan melampaui lainnya. Jika nilai tidak memberikan jawaban jelas, Anda sendiri yang menentukan pilihan. Hasil gratis berisi satu rekomendasi tiga profesi dan tugas 20 menit."
+        ],
+        [
+          "Apa yang bisa diketahui dari hasil?",
+          "Hasil ini menunjukkan aktivitas apa yang menarik bagi Anda saat ini. Tes ini tidak mengukur kemampuan dan tidak menentukan apakah Anda bisa menangani pekerjaan. Sebelum memilih profesi, coba tugas tipikal dan bicara dengan praktisi."
+        ],
+        [
+          "Di mana jawaban saya disimpan?",
+          "Saat Anda mengerjakan tes dan melihat hasil gratis, jawaban tersimpan di browser Anda. Saat membeli laporan berbayar, Anda akan memberikan nama, email, jawaban, pilihan jurusan, dan waktu pengerjaan. Hasil di browser bisa dihapus kapan saja."
+        ],
+        [
+          "Cara mendapatkan laporan pribadi?",
+          "Lakukan tes dan pilih dua jurusan jika perlu. Di bawah hasil gratis, buka formulir pemesanan, isi nama dan email. Setelah pembayaran dikonfirmasi, kami akan otomatis menyiapkan PDF 16 halaman dan mengirimkannya ke alamat Anda."
+        ]
+      ],
+      "footer": "Profesionalitas Karir · 30 Soal",
+      "privacy": "Hasil gratis tersimpan di browser Anda. Saat memesan PDF, kami akan mendapatkan data Anda untuk menyiapkan dan mengirim laporan.",
+      "startOver": "Mulai Ulang",
+      "forget": "Hapus Jawaban",
+      "confirm": "Hapus jawaban tersimpan dan hasil pada perangkat ini?",
+      "storageOff": "Penyimpanan browser tidak dapat diakses. Lakukan tes tanpa me-refresh halaman.",
+      "changed": "Jawaban berubah di tab lain. Refresh halaman untuk melihat versi terbaru.",
+      "reload": "Refresh Halaman",
+      "noscript": "Aktifkan JavaScript di browser untuk mengerjakan tes.",
+      "question": "Pertanyaan {n} dari 30",
+      "prompt": "Seberapa tertarik Anda pada kegiatan ini?",
+      "hint": "Nilai seberapa tertarik Anda pada kegiatan ini, meskipun Anda belum pernah mencobanya.",
+      "options": [
+        "Sama sekali tidak tertarik",
+        "Kurang tertarik",
+        "Belum yakin",
+        "Cukup tertarik",
+        "Sangat tertarik"
+      ],
+      "back": "Kembali",
+      "next": "Lanjut",
+      "pause": "Suspen tes",
+      "modify": "Ubah jawaban",
+      "review": "Pilih kegiatan untuk mengubah nilai",
+      "return": "Kembali ke hasil",
+      "summary": "Minat profesional Anda",
+      "flat": "Semua bidang mendapat nilai yang sama",
+      "many": "Beberapa bidang mendominasi di urutan pertama",
+      "weak": "Belum ada minat yang jelas",
+      "weakText": "Tidak ada bidang yang mencapai lebih dari 10 poin dari 20. Mungkin ada kegiatan yang belum sesuai dengan minat Anda. Ingat apa yang Anda lakukan dengan senang hati bulan lalu, dan bandingkan dengan bidang di bawah ini.",
+      "flatText": "Jawaban ini belum bisa menentukan satu bidang. Ingat hal-hal yang ingin Anda coba, meskipun saat ini belum memiliki pengalaman.",
+      "manyText": "Tiga atau lebih bidang mendapat nilai maksimal yang sama. Dua bidang mana yang ingin Anda pelajari lebih dekat?",
+      "scores": "Profil minat",
+      "scoreLabel": "dari 20",
+      "scoresNote": "Setiap aktivitas mendapat skor 0-4. Semakin tinggi totalnya, semakin menarik tugas tersebut bagi Anda. Skor ini bukan penilaian kemampuan.",
+      "pairTitle": "Tiga pekerjaan untuk dicoba",
+      "pairHint": "Di pekerjaan ini, dua minat utama Anda digabungkan.",
+      "tieHint": "Beberapa bidang berbagi peringkat kedua. Pilih satu sebagai tambahan dari yang pertama.",
+      "anyHint": "Pilih dua bidang yang saat ini paling menarik bagi Anda.",
+      "select": [
+        "Bidang pertama",
+        "Bidang kedua"
+      ],
+      "try": "Coba selama 20 menit",
+      "after": "Setelah selesai, tanyakan pada diri sendiri bagian mana dari tugas ini yang Anda sukai untuk diulang besok.",
+      "bfEyebrow": "Tes gratis",
+      "bfHeading": "Dalam kondisi apa Anda merasa lebih nyaman bekerja?",
+      "bfLead": "Bayangkan hari kerja Anda. Seberapa sering Anda ingin bertemu orang lain? Bagaimana jika rencana tiba-tiba berubah? Tes Big Five membantu Anda mengenali gaya kerja dan cara Anda menghadapi tekanan.",
+      "bfButton": "Ikuti tes Big Five",
+      "bfMeta": "100 pertanyaan · sekitar 15 menit · gratis",
+      "print": "Simpan sebagai PDF",
+      "groups": {
+        "R": {
+          "name": "Kegiatan praktis",
+          "brief": "Merakit, memperbaiki, dan bekerja dengan bahan-bahan.",
+          "detail": "Anda suka melihat hasil kerja yang nyata. Cari tugas di mana Anda bisa merakit, mencoba, dan memperbaiki sesuatu dengan tangan sendiri.",
+          "items": [
+            "Merakit model sesuai gambar petunjuk",
+            "Menyetel rem sepeda",
+            "Membuat rak kayu dengan ukuran yang Anda tentukan sendiri",
+            "Merancang sistem penyiraman kebun",
+            "Menyiapkan peralatan untuk merekam suara"
+          ],
+          "title": "Membuat hal-hal sendiri"
+        },
+        "I": {
+          "name": "Penelitian",
+          "brief": "Mencari pola dan menguji dugaan",
+          "detail": "Anda tertarik pada pertanyaan yang belum memiliki jawaban pasti. Anda mungkin suka bekerja dengan membandingkan fakta dan menguji penjelasan.",
+          "items": [
+            "Mencari tahu mengapa udara di satu kawasan kota lebih bersih daripada di kawasan lain",
+            "Menelusuri data untuk mencari penyebab turunnya penjualan secara drastis",
+            "Menguji pengaruh cahaya terhadap pertumbuhan tanaman",
+            "Membandingkan keterangan saksi untuk menyusun urutan kejadian",
+            "Mencari tahu mengapa aplikasi melambat setelah diperbarui"
+          ],
+          "title": "Mencari jawaban"
+        },
+        "A": {
+          "name": "Kreativitas",
+          "brief": "Menciptakan imajinasi, cerita, dan solusi baru",
+          "detail": "Anda tertarik mencari cara sendiri untuk menyampaikan ide. Perhatikan tugas yang memungkinkan Anda menawarkan beberapa opsi dan menyempurnakan yang terbaik menjadi karya jadi.",
+          "items": [
+            "Merancang sampul buku favorit Anda",
+            "Menulis naskah pendek untuk video",
+            "Memilih warna dan bahan untuk interior kafe",
+            "Merancang efek suara untuk gim",
+            "Mencari cara unik untuk menceritakan sejarah kota dalam pameran"
+          ],
+          "title": "Menciptakan sesuatu yang baru"
+        },
+        "S": {
+          "name": "Membantu orang lain",
+          "brief": "Menjelaskan, mendukung, dan berbagi pengalaman.",
+          "detail": "Anda ingin melihat orang lain berhasil atau menguasai keterampilan baru berkat partisipasi Anda. Perhatikan interaksi langsung dengan umpan balik.",
+          "items": [
+            "Membantu karyawan baru beradaptasi pada hari pertama kerja",
+            "Menjelaskan topik yang rumit kepada siswa dengan contoh sederhana",
+            "Mendengarkan seseorang yang ragu dan membantunya mempertimbangkan pilihannya",
+            "Mengajari lansia cara melakukan panggilan video",
+            "Memandu latihan untuk mencapai kesepakatan bersama"
+          ],
+          "title": "Membantu orang lain"
+        },
+        "E": {
+          "name": "Kewirausahaan",
+          "brief": "Mengumpulkan orang dan mempromosikan ide.",
+          "detail": "Anda tertarik untuk meyakinkan orang dan mengambil keputusan. Perhatikan pekerjaan yang melibatkan banyak komunikasi dengan mitra dan mempromosikan ide Anda.",
+          "items": [
+            "Meyakinkan mitra untuk mendukung proyek baru",
+            "Membentuk tim untuk merintis usaha kecil",
+            "Berunding dengan pemasok untuk mendapatkan kesepakatan yang lebih menguntungkan",
+            "Mempresentasikan ide dalam lomba proyek",
+            "Mencari pembeli pertama untuk produk baru"
+          ],
+          "title": "Mempromosikan ide"
+        },
+        "C": {
+          "name": "Pengorganisasian",
+          "brief": "Merencanakan, memeriksa, dan mengawasi detail.",
+          "detail": "Apakah Anda suka mengubah informasi yang berantakan menjadi sistem yang jelas? Cari tugas di mana akurasi, keteraturan yang terencana, dan perhatian terhadap detail menentukan hasil keseluruhan.",
+          "items": [
+            "Menyusun jadwal pertemuan yang sesuai untuk semua peserta",
+            "Mencocokkan pengeluaran pada struk dengan catatan di tabel",
+            "Mengelompokkan dokumen ke dalam folder agar mudah ditemukan",
+            "Memeriksa pesanan yang terlewat atau tercatat dua kali",
+            "Menyusun panduan terperinci untuk mengajukan permohonan"
+          ],
+          "title": "Menata kembali kekacauan"
+        }
+      },
+      "pairs": {
+        "RI": [
+          "Memahami cara kerja sesuatu",
+          [
+            "Insinyur pengujian",
+            "Menguji prototipe di bawah berbagai beban dan mencari penyebab kerusakan."
+          ],
+          [
+            "Teknisi diagnostik kendaraan",
+            "Membandingkan pembacaan instrumen dengan perilaku kendaraan untuk menemukan cacat."
+          ],
+          [
+            "Laboran pengendalian mutu",
+            "Mempersiapkan sampel material, melakukan pengujian, dan membandingkan hasilnya."
+          ],
+          "Buat dua jembatan dari kertas dengan bentuk berbeda. Periksa berapa banyak koin yang bisa ditahan masing-masing. Ubah satu detail dan ulangi percobaan."
+        ],
+        "RA": [
+          "Menciptakan dan membuat sendiri",
+          [
+            "Desainer industri",
+            "Merancang bentuk benda dan menguji penggunaannya pada prototipe."
+          ],
+          [
+            "Penata dekorasi",
+            "Membuat rancangan dan menyiapkan dekorasi untuk syuting atau pertunjukan."
+          ],
+          [
+            "Desainer furnitur",
+            "Merancang elemen interior, memilih material, dan menyempurnakan sampel."
+          ],
+          "Buat alas telepon dari selembar kertas. Uji kestabilannya, lalu rancang cara mengubah bentuknya tanpa menambah detail."
+        ],
+        "RS": [
+          "Membantu orang lain secara langsung",
+          [
+            "Instruktur pelatihan kerja",
+            "Menunjukkan teknik kerja dan membantu siswa menguasai alat."
+          ],
+          [
+            "Instruktur olahraga adaptif",
+            "Memilih latihan sesuai kemampuan individu dan menunjukkan gerakan."
+          ],
+          [
+            "Teknisi instalasi perangkat",
+            "Mengatur perangkat untuk klien dan mengajarkan cara menggunakannya."
+          ],
+          "Pilih alat yang Anda kenal. Tunjukkan kepada seseorang cara menyelesaikan tugas sederhana dengannya, lalu biarkan orang itu mencoba sendiri. Pada tahap mana bantuan diperlukan?"
+        ],
+        "RE": [
+          "Mengelola proyek dari ide hingga realisasi",
+          [
+            "Kepala bengkel",
+            "Menegosiasikan pesanan dan membantu pengrajin menyelesaikan masalah teknis."
+          ],
+          [
+            "Insinyur penjualan",
+            "Memilih peralatan sesuai kebutuhan klien dan mendemonstrasikan penggunaannya."
+          ],
+          [
+            "Mandor proyek",
+            "Mengatur kerja tim di lokasi dan menyelaraskan perubahan dengan pelanggan."
+          ],
+          "Bayangkan Anda diminta merakit rak. Buatlah rencana, pilih alat, dan buat pesan singkat kepada pelanggan dengan dua opsi solusi."
+        ],
+        "RC": [
+          "Menjaga kerapian peralatan kerja",
+          [
+            "Teknisi pemeliharaan peralatan",
+            "Memeriksa mekanisme sesuai jadwal, mengganti suku cadang, dan mencatat buku kerja."
+          ],
+          [
+            "Spesialis logistik gudang",
+            "Mendistribusikan barang ke tempat penyimpanan dan mengawasi pergerakannya."
+          ],
+          [
+            "Petugas pengendalian mutu",
+            "Mengukur parameter produk, memverifikasi dengan spesifikasi, dan mencatat penyimpangan."
+          ],
+          "Pilih lima benda yang sering Anda gunakan. Periksa kondisinya, buat tabel apa yang perlu dibersihkan, diperbaiki, atau diganti, dan kapan sebaiknya dilakukan."
+        ],
+        "IA": [
+          "Menjelajahi dan menciptakan",
+          [
+            "Desainer antarmuka",
+            "Mengamati di mana pengguna bingung dalam aplikasi, lalu merancang antarmuka yang lebih mudah dipahami."
+          ],
+          [
+            "Jurnalis sains",
+            "Memverifikasi fakta dan mengubah penelitian rumit menjadi cerita yang menarik."
+          ],
+          [
+            "Spesialis visualisasi data",
+            "Mencari pola dalam angka dan mempresentasikannya lewat grafik serta peta."
+          ],
+          "Ingat layar aplikasi mana yang sulit dipahami. Tandai tiga hal yang menghambat, gambarkan solusimu di kertas, lalu tunjukkan pada teman untuk dicoba tanpa petunjuk."
+        ],
+        "IS": [
+          "Memahami orang dan menemukan solusi",
+          [
+            "Peneliti pengalaman pengguna",
+            "Melakukan wawancara, melihat kesulitan berulang, dan menyarankan perbaikan."
+          ],
+          [
+            "Pengembang kurikulum",
+            "Mempelajari di mana siswa bingung, lalu menyediakan cara penjelasan lain."
+          ],
+          [
+            "Konselor karier",
+            "Membantu seseorang merangkai pengalaman hidupnya dan mencocokkannya dengan kebutuhan profesi."
+          ],
+          "Minta teman bercerita tentang belajar hal baru terakhir kali. Ajukan tiga pertanyaan lanjutan, temukan hambatan utama, dan usulkan cara mengatasinya."
+        ],
+        "IE": [
+          "Memasuki keputusan berdasarkan data",
+          [
+            "Manajer produk",
+            "Menguji hipotesis tentang kebutuhan pelanggan dan memutuskan apa yang harus dikembangkan terlebih dahulu."
+          ],
+          [
+            "Konsultan bisnis",
+            "Menemukan di mana perusahaan membuang waktu atau uang, lalu membela rencana perubahan."
+          ],
+          [
+            "Analis pasar",
+            "Membandingkan pesaing dan menjelaskan untuk siapa produk baru layak diluncurkan."
+          ],
+          "Bandingkan tiga layanan pengiriman. Pilih satu kriteria penting bagi pelanggan. Usulkan perbaikan kepada pemilik salah satu layanan dan jelaskan bagaimana menguji efektivitasnya."
+        ],
+        "IC": [
+          "Menemukan pola dalam detail",
+          [
+            "Analis data",
+            "Memeriksa angka awal, menemukan hubungan, dan menyusun laporan."
+          ],
+          [
+            "Penguji perangkat lunak",
+            "Merancang skenario pengujian dan mencari tahu kondisi apa yang menyebabkan kesalahan."
+          ],
+          [
+            "Auditor",
+            "Membandingkan catatan dari berbagai sumber dan memahami penyebab perbedaan."
+          ],
+          "Buatlah lima uji coba untuk formulir pencarian di situs web. Cobalah kolom kosong, salah ketik, dan berbagai variasi kata yang sama. Catat di mana hasilnya berbeda dari harapan."
+        ],
+        "AS": [
+          "Menjelaskan melalui analogi dan cerita",
+          [
+            "Pengembang materi kursus",
+            "Mengubah materi rumit menjadi urutan contoh dan latihan yang mudah dipahami."
+          ],
+          [
+            "Kepala studio kreatif",
+            "Merancang kegiatan dan membantu peserta menemukan cara ekspresi mereka sendiri."
+          ],
+          [
+            "Edukator museum",
+            "Menciptakan tur dan permainan yang membantu pengunjung membuka diri terhadap koleksi."
+          ],
+          "Ambil topik yang Anda kuasai. Buatlah metafora, gambar, dan latihan kecil untuk menjelaskannya kepada pemula dalam tiga menit."
+        ],
+        "AE": [
+          "Menciptakan hal baru dan menarik orang lain mengikuti",
+          [
+            "Produser kreatif",
+            "Menciptakan konsep proyek, mencari mitra, dan menyusun tim."
+          ],
+          [
+            "Manajer merek",
+            "Menentukan apa yang membuat produk diingat pembeli dan mengatur promosinya."
+          ],
+          [
+            "Pengarah seni",
+            "Menetapkan gaya visual dan menjelaskan makna keputusan kreatif kepada tim dan klien."
+          ],
+          "Ciptakan sebuah acara kota kecil. Beri nama, buat poster, dan tulis pidato singkat untuk calon mitra."
+        ],
+        "AC": [
+          "Memberikan bentuk pada informasi yang rumit",
+          [
+            "Desainer tata letak",
+            "Mengumpulkan teks dan ilustrasi menjadi sistem halaman yang mudah dibaca."
+          ],
+          [
+            "Penulis teknis",
+            "Membuat panduan dan memastikan istilah serta langkah-langkah konsisten."
+          ],
+          [
+            "Penyunting video",
+            "Memilih potongan syuting, menyusun alur cerita, dan menyelaraskan ritmenya hingga detik."
+          ],
+          "Ambil pengumuman panjang atau resep. Ubah menjadi lembar dengan judul, langkah, dan satu diagram. Cek apakah poin penting bisa ditemukan dalam lima detik."
+        ],
+        "SE": [
+          "Mengumpulkan orang-orang di sekitar tujuan bersama",
+          [
+            "Manajer kemitraan",
+            "Menyelidiki minat kedua belah pihak dan menyepakati proyek bersama."
+          ],
+          [
+            "Staf rekrutmen",
+            "Membahas tujuan kandidat dan membantu tim memilih rekan baru."
+          ],
+          [
+            "Koordinator relawan",
+            "Mengundang peserta, membagi peran, dan mendukung tim."
+          ],
+          "Buatkan rencana kegiatan amal untuk daerahmu. Tuliskan siapa yang akan kamu undang ke tim, dan buat dua undangan berbeda sesuai minat mereka."
+        ],
+        "SC": [
+          "Mengorganisir bantuan bagi orang lain",
+          [
+            "Koordinator pelatihan",
+            "Menyusun jadwal, mengiringi siswa, dan membantu mereka tidak melewatkan tahapan penting."
+          ],
+          [
+            "Staf layanan pelanggan",
+            "Membantu menyelesaikan keluhan dan memperbarui basis solusi siap pakai."
+          ],
+          [
+            "Administrator klinik",
+            "Menyepakati jadwal konsultasi dan menjelaskan prosedur kepada pengunjung."
+          ],
+          "Bayangkan besok ada orang baru bergabung. Buatlah rencana hari pertama, daftar kontak penting, dan jawaban untuk tiga pertanyaan yang mungkin diajukan."
+        ],
+        "EC": [
+          "Memimpin pekerjaan tim",
+          [
+            "Manajer proyek",
+            "Menyelaraskan tujuan, membagi tugas, dan memantau tenggat waktu serta anggaran."
+          ],
+          [
+            "Manajer pengadaan",
+            "Membandingkan penawaran, bernegosiasi, dan mengawasi pengiriman."
+          ],
+          [
+            "Penyelenggara acara",
+            "Mengumpulkan kontraktor, menyusun jadwal, dan mengkoordinir kerja pada hari acara."
+          ],
+          "Rencanakan pertemuan untuk sepuluh orang. Batasi anggaran, bagi tugas, dan siapkan cadangan jika tempat acara gagal."
+        ]
+      },
+      "insights": {
+        "RI": "Anda tertarik pada tugas yang bisa dicoba langsung. Misalnya, cari tahu kenapa alat bermasalah, ganti bagian, dan uji lagi.",
+        "RA": "Anda tertarik merancang bentuk benda lalu membuatnya sendiri. Perhatikan pekerjaan di mana sketsa menjadi benda nyata.",
+        "RS": "Anda suka membantu dengan tindakan nyata. Misalnya, tunjukkan cara pakai alat baru dan capai hasil pertama bersama mereka.",
+        "RE": "Anda tertarik memahami cara kerja sesuatu dan bernegosiasi dengan orang. Mulai dari proyek teknis yang Anda tanggung dari awal hingga selesai.",
+        "RC": "Anda dekat dengan tugas yang butuh ketangkasan tangan dan presisi. Misalnya, cek peralatan sesuai daftar dan lihat tanda keausan sebelum rusak.",
+        "IA": "Anda tertarik memahami cara kerja sesuatu dan merancang perbaikannya. Perhatikan pekerjaan di mana Anda bisa bertanya, menguji dugaan, dan menciptakan hal baru.",
+        "IS": "Anda tertarik pada tugas yang butuh memahami situasi orang lain dan membantu mereka. Misalnya, pahami kenapa siswa sulit paham topik, lalu pilih cara jelaskan lain.",
+        "IE": "Anda tertarik mencari bukti kuat dan mempengaruhi keputusan. Perhatikan tugas di mana Anda bisa uji ide dengan data, lalu usulkan rencana tim.",
+        "IC": "Anda tertarik mengorganisir informasi dan melihat hal yang terlewatkan orang lain. Misalnya, dari catatan terpisah, cari tahu kenapa proses gagal.",
+        "AS": "Suka membuat dan berbagi ide. Pikirkan tugas di mana contoh, cerita, atau latihan membantu orang lain belajar hal baru.",
+        "AE": "Menarik membuat solusi unik dan meyakinkan orang lain untuk mendukungnya. Perhatikan pekerjaan di mana Anda bisa menawarkan ide dan mengumpulkan tim di sekitarnya.",
+        "AC": "Tertarik pada tugas yang menggabungkan kreativitas dengan aturan yang jelas. Misalnya, mengubah materi rumit menjadi urutan ilustrasi yang mudah dipahami.",
+        "SE": "Tertarik pada kesempatan untuk menyatukan orang. Mungkin menarik bagi Anda untuk memahami tujuan para peserta, menyepakati peran, dan bersama-sama menyelesaikan proyek.",
+        "SC": "Suka membantu orang dan merinci detail. Misalnya, mengubah prosedur yang membingungkan menjadi urutan langkah yang jelas dan membimbing pemula.",
+        "EC": "Menarik negosiasi dan organisasi kerja. Perhatikan peran di mana Anda perlu menyepakati tujuan, membagi sumber daya, dan memantau hasilnya."
+      },
+      "reviewTitle": "Jawaban Anda",
+      "toJobs": "Lihat profesi",
+      "singleText": "Tambahkan satu bidang minat lain yang menarik bagi Anda untuk dicoba ke minat utama Anda.",
+      "aboutBody": "Mau ganti bidang atau memilih profesi pertama? Evaluasi 30 tugas dan lihat pekerjaan mana yang cocok dengan minat Anda.",
+      "aboutMethod": "Dalam tes minat karier ini kami menggunakan model minat profesional John Holland. Pertanyaan dan contoh tugas disusun oleh redaksi.",
+      "pick": "Pilih bidang",
+      "yourChoice": "Contoh untuk dua bidang yang dipilih.",
+      "once": "Untuk hasil ini, pilih satu kombinasi. Kami akan menampilkan tiga profesi dan satu tugas.",
+      "pickTitle": "Minat apa yang ingin Anda gabungkan?",
+      "confirmPair": "Tampilkan tiga profesi",
+      "report": {
+        "name": "Profil karier saya",
+        "eyebrow": "Laporan pribadi · PDF, 16 halaman",
+        "heading": "Mulai dari profesi mana?",
+        "lead": "Laporan “Profil karier saya” membantu Anda membandingkan tugas sehari-hari di berbagai profesi dan menentukan apa yang perlu Anda pelajari.",
+        "benefits": [
+          "15 profesi dengan penjelasan tentang apa yang bisa menarik minat Anda",
+          "3 tugas praktis dengan analisis solusi untuk mencoba berbagai peran",
+          "Analisis dua lowongan kerja dan rencana 30 hari untuk menguji pilihan Anda"
+        ],
+        "regular": 790,
+        "price": 490,
+        "buy": "Beli laporan seharga {price}",
+        "regularLabel": "Harga biasa",
+        "note": "Pembelian tunggal · Tanpa langganan",
+        "preview": "Lihat contoh",
+        "previewTitle": "Contoh laporan",
+        "exampleNote": "Contoh profil fiktif milik Ana Putri",
+        "samples": [
+          "sampul dan rekomendasi pertama",
+          "Analisis jawaban Ana Putri",
+          "Perbandingan dua lowongan kerja"
+        ],
+        "prev": "Halaman sebelumnya",
+        "next": "Halaman selanjutnya",
+        "counter": "{i} dari {total}",
+        "zoom": "Perbesar halaman",
+        "fit": "Kecilkan halaman",
+        "close": "Tutup",
+        "orderTitle": "Pesanan Anda",
+        "orderTotal": "Untuk dibayar",
+        "orderPreview": "Pratinjau formulir",
+        "orderNote": "Pembayaran dan pengiriman surat dimatikan. Pesanan tidak dibuat, uang tidak dipotong.",
+        "selection": "Minat yang dipilih",
+        "return": "Kembali ke hasil",
+        "demo": "Hasil demonstrasi"
+      },
+      "checkout": {
+        "t0": "Membayar {price}",
+        "t1": "Pembayaran tidak tersedia",
+        "t2": "Pesan tidak bisa dibuat sekarang. Coba lagi nanti.",
+        "t3": "Gagal mendapatkan harga. Refresh halaman untuk mencoba lagi.",
+        "t4": "Pemeriksaan lokal. Perpindahan ke bank dimatikan.",
+        "t5": "Masukkan nama untuk sampul.",
+        "t6": "Alamat tidak cocok. Periksa kedua kolom.",
+        "t7": "Untuk kembali ke pesanan, izinkan situs menyimpan data di browser.",
+        "t8": "Hasil berubah. Refresh halaman dan periksa jawaban Anda.",
+        "t9": "Memproses pesanan…",
+        "t10": "Harga berubah. Periksa jumlah baru dan konfirmasi pembayaran.",
+        "t11": "Periksa alamat email.",
+        "t12": "Periksa nama untuk sampul.",
+        "t13": "Gagal memeriksa hasil. Silakan refresh halaman.",
+        "t14": "Terlalu banyak percobaan. Coba lagi nanti.",
+        "t15": "Pesanan sedang dibuat. Ulangi dalam satu menit.",
+        "t16": "Tidak bisa membayar laporan sekarang. Coba nanti.",
+        "t17": "Gagal membuat pembayaran. Ulangi nanti.",
+        "t18": "Gagal pindah ke pembayaran. Cek koneksi dan coba lagi.",
+        "t19": "Kembali ke hasil",
+        "t20": "Ke tes",
+        "t21": "Status pesanan tidak tersedia",
+        "t22": "Buka halaman ini di browser tempat Anda memesan. Jika uang sudah terpotong, tunggu email laporan atau hubungi dukungan dengan nomor pesanan.",
+        "t23": "Menunggu konfirmasi bank",
+        "t24": "Jika uang sudah terpotong, jangan bayar lagi. Status bisa dicek di sini.",
+        "t25": "Pembayaran berhasil",
+        "t26": "PDF siap. Bisa diunduh di sini sambil menunggu email.",
+        "t27": "Sedang menyusun laporan Anda. Akan dikirim ke email, meski halaman ditutup.",
+        "t28": "Laporan terkirim",
+        "t29": "Cek kotak masuk dan folder 'Spam'. Jika tidak ada, hubungi dukungan dengan nomor pesanan.",
+        "t30": "Pembayaran dikembalikan",
+        "t31": "Unduhan tidak tersedia untuk pesanan ini.",
+        "t32": "Pembayaran tidak berhasil",
+        "t33": "Cek status di bank. Jika tidak ada potongan, kembali ke hasil dan bayar ulang.",
+        "t34": "Tidak bisa cek pembayaran",
+        "t35": "Jika uang sudah dipotong, jangan bayar lagi. Perbarui status dalam satu menit.",
+        "t36": "Nama untuk sampul",
+        "t37": "Email untuk laporan",
+        "t38": "Ulangi alamat",
+        "t39": "Saya menyetujui pemrosesan nama, alamat email, 30 jawaban, pilihan bidang minat, dan waktu pengerjaan tes untuk memproses pesanan, menyusun laporan, dan mengirimkannya kepada saya.",
+        "t40": "Kerahasiaan",
+        "t41": "Dengan membayar pesanan, Anda menerima syarat dan ketentuan.",
+        "t42": "Syarat dan ketentuan",
+        "t43": "Syarat pengembalian dana",
+        "t44": "Lanjut ke pembayaran",
+        "t45": "Pembayaran melalui Prodamus. Setelah pembayaran dikonfirmasi, kami akan mengirimkan PDF ke alamat email Anda.",
+        "t46": "Profil karier saya · pesanan",
+        "t47": "Kami cek pembayaran",
+        "t48": "Cek lagi",
+        "t49": "Hubungi layanan pelanggan",
+        "t50": "Ana Putri"
+      },
+      "sheet": {
+        "next": "Lanjutkan dari soal nomor 16 pada lembar berikutnya.",
+        "last": "Pastikan semua baris terisi. Kemudian buka lembar 3.",
+        "s2": "Pilihan karier",
+        "s3": "Tandai satu angka di setiap baris. Evaluasikan minat terhadap aktivitas itu sendiri, bahkan jika Anda belum bisa melakukannya.",
+        "s4": "Cara Membaca Hasil",
+        "s5": "1. Jumlahkan nilai-nilai",
+        "s6": "Di setiap baris, temukan lima pertanyaan yang disebutkan. Tuliskan nilai Anda di bawah nomor masing-masing dan jumlahkan. Setiap total bisa berkisar dari 0 hingga 20.",
+        "s7": "Total",
+        "s8": "2. Pilih dua bidang",
+        "s9": "Jika dua total tertinggi lebih dari 10 dan keduanya lebih tinggi dari yang ketiga, tandai bidang-bidang tersebut. Jika hanya satu pemimpin lebih dari 10, pertahankan yang itu. Jika beberapa bidang berbagi peringkat kedua dengan nilai lebih dari 10, pilih satu di antaranya. Ketika semua sisa total tidak lebih dari 10, pilih salah satu bidang kedua.",
+        "s10": "Jika ada tiga bidang atau lebih di peringkat pertama dengan nilai lebih dari 10, pilih dua di antaranya. Jika nilai sama di semua skala atau maksimum hingga 10, pilih dua bidang mana pun yang ingin Anda coba.",
+        "s11": "Misalnya, penelitian dan kreativitas",
+        "s12": "Dalam jurnalisme ilmiah, minat ini bisa digabungkan. Pilih berita, verifikasi sumber aslinya, dan ceritakan ulang dalam lima kalimat. Apa yang ingin Anda ulangi?",
+        "s13": "3. Lihat contoh profesi",
+        "s14": "Buka tes online dan salin nilai-nilai Anda sesuai urutan. Hasilnya akan menampilkan tiga profesi dan tugas praktis. Nilai mencerminkan minat terhadap aktivitas. Untuk menilai keterampilan diperlukan pemeriksaan terpisah."
+      }
+    },
     "tests": {
-      "title": "Tes kepribadian: DISC, temperamen, dan Big Five",
-      "description": "Kenali gaya komunikasi Anda lewat DISC, respons terhadap tekanan lewat tes temperamen, atau lima ciri kepribadian lewat Big Five. Tanpa perlu mendaftar.",
+      "title": "Tes kepribadian dan minat karier · DISC & Big Five",
+      "description": "Tes kepribadian dan minat karier gratis. Apa yang ingin Anda ketahui tentang diri Anda? Pilih tes dan lihat hasilnya begitu selesai menjawab.",
       "eyebrow": "Tes",
-      "h1": "Tes kepribadian gratis",
+      "h1": "Tes kepribadian dan minat karier gratis",
       "lead": "Apa yang ingin Anda ketahui tentang diri Anda? Pilih tes dan lihat hasilnya begitu selesai menjawab.",
       "items": [
         { "test": "disc", "name": "Tes DISC", "text": "Cara Anda bertindak, berkomunikasi, dan mengambil keputusan. Anda akan melihat gaya utama Anda dari empat gaya (D, I, S, C), profil mana dari 16 profil yang paling cocok, serta kekuatan dan area pengembangan Anda.", "facts": ["96 pernyataan · sekitar 10 menit", "4 gaya dan 16 profil", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes DISC", "more": "Apa itu DISC" },
@@ -3120,7 +3694,7 @@
             },
             {
               "q": "Apakah tes MBTI tersedia di sini?",
-              "a": "Situs ini menyediakan tes DISC, temperamen, dan Big Five. Tautan ke panduan resmi hasil MBTI ada di bagian sumber."
+              "a": "Situs ini menyediakan tes DISC, temperamen, Big Five, dan minat karier. Tautan ke panduan resmi hasil MBTI ada di bagian sumber."
             }
           ],
           "sources": [
@@ -3799,7 +4373,7 @@
       "hi": "Halo, saya Armen.",
       "team": "Ada orang yang langsung melontarkan lima ide begitu rapat dimulai. Ada juga yang nyaris tidak bicara, tetapi malamnya mengirim rencana kerja yang terperinci. Sebagai pemimpin tim, saya ingin memahami apa yang dibutuhkan setiap orang agar bisa bekerja sebaik mungkin.",
       "career": "Sebagian besar karier saya berkaitan dengan **e-commerce dan perdagangan internasional**. Saya membantu perusahaan menjual produk ke luar negeri, memimpin proyek khusus di sebuah platform jual beli online, lalu mengelola seluruh bisnis impor di sebuah perusahaan logistik. Tim saya bekerja sama dengan **lebih dari 190 mitra** di berbagai belahan dunia.",
-      "testsTitle": "Tiga tes dalam 13 bahasa",
+      "testsTitle": "Empat tes dalam 13 bahasa",
       "discBody": "Apa yang Anda lakukan jika tenggat tiba-tiba dimajukan? DISC membantu Anda memahami cara Anda berkomunikasi, mengambil keputusan, dan bekerja sama saat berada di bawah tekanan.",
       "discTime": "Sekitar 10 menit",
       "bigFive": "Big Five",
@@ -3807,7 +4381,7 @@
       "bigFiveTime": "Sekitar 15 menit",
       "how": "Cara kerja tes",
       "qFree": "Apa saja yang bisa saya dapatkan secara gratis?",
-      "free": "Ketiga tes ini gratis. Begitu selesai, Anda langsung bisa melihat profil dan penjelasan singkat tentang hasil tes. Anda tidak perlu mendaftar atau memberikan alamat email.",
+      "free": "Keempat tes ini gratis. Begitu selesai, Anda langsung bisa melihat profil dan penjelasan singkat tentang hasil tes. Anda tidak perlu mendaftar atau memberikan alamat email.",
       "paid": "Jika ingin menggali lebih dalam, Anda bisa membeli laporan terperinci atau paket materi untuk memandu lokakarya bersama tim.",
       "qAccess": "Siapa yang bisa melihat hasil tes saya?",
       "personal": "Hasil tes muncul di peramban Anda. Jika Anda meminta salinan profil DISC melalui email, kami akan menyimpan profil tersebut beserta alamat email Anda.",
@@ -3819,7 +4393,7 @@
       "bigFiveMethod": "Tes **Big Five** memuat 100 pernyataan yang diadaptasi dari Big Five Aspect Scales yang tersedia di International Personality Item Pool. Versi ini belum divalidasi secara independen. Hasil perbandingan hanya berupa perkiraan dan mengacu pada satu penelitian yang melibatkan sekitar 2.600 orang.",
       "independent": "Tes DISC dikelola secara independen dan tidak berafiliasi dengan Wiley (DiSC®) maupun TTI Success Insights.",
       "qHiring": "Bolehkah saya menggunakan tes ini untuk memutuskan siapa yang akan direkrut?",
-      "hiring": "Jangan pernah mengambil keputusan perekrutan hanya berdasarkan skor tes. Ketiga tes ini mencerminkan cara seseorang memandang dirinya saat itu. Tes-tes ini tidak mengukur keterampilan kerja atau kecerdasan dan tidak bisa digunakan untuk menegakkan diagnosis.",
+      "hiring": "Jangan pernah mengambil keputusan perekrutan hanya berdasarkan skor tes. Keempat tes ini mencerminkan cara seseorang memandang dirinya saat itu. Tes-tes ini tidak mengukur keterampilan kerja atau kecerdasan dan tidak bisa digunakan untuk menegakkan diagnosis.",
       "example": "Jika kandidat bersedia membahas hasilnya, mintalah contoh nyata. “Dalam situasi kerja seperti apa Anda merasa gambaran ini sesuai dengan diri Anda? Apakah Anda ingat saat Anda bertindak dengan cara yang berbeda?”",
       "write": "Saya ingin mendengar cerita Anda",
       "invite": "Bagian mana dari profil Anda yang membuat Anda berpikir, “Ini saya banget”? Adakah kalimat yang ingin Anda coret? Jika Anda sempat membandingkan hasil bersama tim, apa yang akhirnya jadi bahan obrolan?",
@@ -3878,6 +4452,7 @@
       }
     },
     "policy": {
+      "purchaseCareer": "Untuk memesan laporan 'Profil Karier Saya', kami memerlukan nama, email, 30 penilaian aktivitas, dua minat pilihan, dan waktu pengerjaan tes. Data ini diperlukan untuk menghitung hasil, menyiapkan PDF, dan mengirim email. Nama dan kode jawaban dihapus 30 hari setelah pengiriman; untuk pesanan yang belum dibayar, dihapus dalam 7 hari. File dapat diunduh di browser selama 30 hari. Informasi pembayaran dan pesanan diproses sesuai {offer}, sama seperti versi DISC yang diperluas.",
       "purchaseBf": "Saat Anda membeli Laporan Big Five mendalam, kami memproses email, nama untuk laporan, sepuluh jumlah skor mentah aspek, tanggal dan waktu tes, serta data pesanan. Jawaban untuk tiap pernyataan tetap tersimpan di browser. Kode hasil dan nama dihapus 30 hari setelah laporan dikirim, atau 7 hari setelah pemesanan jika belum dibayar. Data pesanan disimpan seperti data pesanan laporan DISC mendalam yang dijelaskan di atas. Data diproses untuk memenuhi perjanjian berdasarkan {offer}.",
       "title": "Kebijakan Pemrosesan Data Pribadi — Tes DISC",
       "description": "Siapa yang memproses data di disc-test.org dan untuk apa, di mana dan berapa lama data disimpan, serta cara menghapusnya.",
@@ -3894,7 +4469,7 @@
           "h": "Data apa yang kami gunakan",
           "p": [
             "Untuk mengerjakan tes, Anda tidak perlu mengisi apa pun. Selama tes berlangsung, jawaban Anda disimpan, dan setelah tes selesai disimpan pula hasil, bahasa yang dipilih, serta penanda bahwa Anda sudah melihat pemberitahuan cookie. Semua ini disimpan di penyimpanan lokal browser Anda. Saat Anda membuka situs untuk pertama kalinya dalam sehari, satu penanda kunjungan anonim dikirim ke server situs: hanya bahasa versi situs; server mencatatnya beserta waktu diterimanya, dan browser Anda menyimpan tanggalnya agar penanda itu tidak dikirim lagi pada hari yang sama. Dengan penanda ini kami menghitung berapa banyak orang yang mengunjungi situs. Saat Anda memulai tes, satu penanda mulai anonim dikirim ke server situs: hanya bahasa versi situs. Saat tes selesai, satu catatan anonim lagi dikirim: profil yang Anda peroleh dan bahasa versi situs, tanpa nama, email, jawaban, maupun kode hasil. Dari catatan-catatan ini kami menghitung berapa kali tes dimulai dan diselesaikan serta profil mana yang lebih sering muncul; catatan tersebut tidak dapat dikaitkan dengan Anda, dan alamat IP tidak disimpan bersamanya. Saat Anda menekan “Simpan sebagai PDF”, jawaban dan tanggal tes — tanpa nama dan email — dikirim ke server situs, yang membuat file laporan ringkas, mengembalikannya kepada Anda, dan tidak menyimpan apa pun.",
-            "Tes temperamen — Jawaban tetap di browser Anda. Jika Anda melanjutkan ke tes Big Five, 40 jawaban Anda akan digunakan kembali. Tinggal 60 pertanyaan lagi.",
+            "Tes temperamen — Jawaban tetap di browser Anda. Jika Anda melanjutkan ke tes Big Five, 40 jawaban Anda akan digunakan kembali. Tinggal 60 pertanyaan lagi. Tes minat karier — Hasil gratis tersimpan di browser Anda. Saat memesan PDF, kami akan mendapatkan data Anda untuk menyiapkan dan mengirim laporan.",
             "Nama dan email bersifat opsional: Anda mengisinya di layar hasil jika ingin menerima laporan lewat email. Sebelum formulir dikirim, kami meminta Anda mencentang {consent}. Setelah itu, nama, email, bahasa, tanggal tes, dan hasil tes dikirim ke server situs: server mengirimkan email berisi hasil kepada Anda dan menyimpan data tersebut di basis data hasil."
           ]
         },
@@ -3902,7 +4477,7 @@
           "h": "Di mana data disimpan dan kepada siapa data diteruskan",
           "p": [
             "Basis data hasil berada di server yang disewa pemilik situs dari penyedia hosting. Email dikirim oleh layanan email. Perusahaan-perusahaan ini memproses data atas perintah kami dan hanya untuk keperluan operasional situs. Email dikirim ke alamat yang Anda isi sendiri. Data tidak diteruskan ataupun dijual kepada pihak ketiga untuk tujuan mereka sendiri.",
-            "Buletin hanya dikirim kepada orang yang mencentang persetujuan terpisah — di formulir pengiriman hasil, di formulir langganan di halaman utama, atau di formulir “Kirim lembar tes ke email” di halaman “Tes DISC PDF”. Setelah formulir langganan di halaman utama dikirim, Anda akan menerima email berisi tautan konfirmasi: tanpa konfirmasi, buletin tidak dikirim, dan alamat Anda dihapus setelah 7 hari. Formulir DISC, Big Five, dan temperamen. Saya memberikan email, peran, tes, dan bahasa untuk menerima tautan. Data permintaan dan unduhan disimpan 7 hari, sedangkan email pada bukti persetujuan disimpan 3 tahun. Hanya jika saya secara terpisah setuju dan mengonfirmasi saat mengunduh, data saya disimpan dalam daftar sesuai peran hingga saya berhenti berlangganan. Basis data menyimpan penanda persetujuan, tanggalnya, dan teksnya, sedangkan email, nama (jika Anda mengisinya), bahasa, dan hasil tes Anda (jika Anda mengirimkannya ke email) digunakan untuk mengirim email dari disc-test.org: materi tentang DISC, tes baru, tips pengembangan karier dan mencari kerja, kabar situs, dan penawaran promosi. Tautan di email buletin melewati server situs: setiap email memiliki penanda sendiri, dan server mencatat apakah Anda mengeklik tautan dari email tersebut dan kapan. Dengan begitu, kami mengirim pengingat hanya kepada orang yang tertarik dengan email itu dan mengetahui email mana yang bermanfaat. Catatan ini disimpan sampai Anda berhenti berlangganan, tetapi tidak lebih dari satu tahun. Anda dapat berhenti berlangganan kapan saja — melalui tautan di email atau dengan menulis ke {email}.",
+            "Buletin hanya dikirim kepada orang yang mencentang persetujuan terpisah — di formulir pengiriman hasil, di formulir langganan di halaman utama, atau di formulir “Kirim lembar tes ke email” di halaman “Tes DISC PDF”. Setelah formulir langganan di halaman utama dikirim, Anda akan menerima email berisi tautan konfirmasi: tanpa konfirmasi, buletin tidak dikirim, dan alamat Anda dihapus setelah 7 hari. Formulir DISC, Big Five, temperamen, dan minat karier. Saya memberikan email, peran, tes, dan bahasa untuk menerima tautan. Data permintaan dan unduhan disimpan 7 hari, sedangkan email pada bukti persetujuan disimpan 3 tahun. Hanya jika saya secara terpisah setuju dan mengonfirmasi saat mengunduh, data saya disimpan dalam daftar sesuai peran hingga saya berhenti berlangganan. Basis data menyimpan penanda persetujuan, tanggalnya, dan teksnya, sedangkan email, nama (jika Anda mengisinya), bahasa, dan hasil tes Anda (jika Anda mengirimkannya ke email) digunakan untuk mengirim email dari disc-test.org: materi tentang DISC, tes baru, tips pengembangan karier dan mencari kerja, kabar situs, dan penawaran promosi. Tautan di email buletin melewati server situs: setiap email memiliki penanda sendiri, dan server mencatat apakah Anda mengeklik tautan dari email tersebut dan kapan. Dengan begitu, kami mengirim pengingat hanya kepada orang yang tertarik dengan email itu dan mengetahui email mana yang bermanfaat. Catatan ini disimpan sampai Anda berhenti berlangganan, tetapi tidak lebih dari satu tahun. Anda dapat berhenti berlangganan kapan saja — melalui tautan di email atau dengan menulis ke {email}.",
             "Layanan hosting menerima data teknis standar dari setiap permintaan: alamat IP, jenis browser, alamat halaman. Font disimpan di situs ini sendiri. Statistik kunjungan dikumpulkan oleh layanan analitik web: layanan ini menerima data kunjungan — alamat halaman, sumber kunjungan, jenis perangkat dan browser — serta rekaman tindakan di halaman; kolom isian nama dan email dikecualikan dari rekaman tersebut. Di layar hasil, alamat halaman memuat kode hasil: jawaban Anda, tanggal tes, dan nama Anda jika Anda mengisinya, tetapi tidak memuat email Anda. Pengumpulan data dapat dinonaktifkan melalui pengaturan browser atau dengan pemblokir pelacak. Pelacak iklan tidak digunakan."
           ]
         },
@@ -3973,7 +4548,7 @@
       "description": "Teks persetujuan atas pemrosesan data pribadi yang Anda berikan saat mengirim formulir di disc-test.org.",
       "h1": "Persetujuan atas pemrosesan data pribadi",
       "lead": "Dengan mencentang kotak persetujuan atas pemrosesan data pribadi pada formulir di situs disc-test.org dan mengirimkan formulir tersebut, saya secara bebas, atas kehendak sendiri, dan demi kepentingan saya sendiri memberikan persetujuan atas pemrosesan data pribadi saya, dengan ketentuan di bawah ini, kepada pengendali data, yaitu: {owner}.",
-      "paperForm": "Formulir DISC, Big Five, dan temperamen. Saya memberikan email, peran, tes, dan bahasa untuk menerima tautan. Data permintaan dan unduhan disimpan 7 hari, sedangkan email pada bukti persetujuan disimpan 3 tahun. Hanya jika saya secara terpisah setuju dan mengonfirmasi saat mengunduh, data saya disimpan dalam daftar sesuai peran hingga saya berhenti berlangganan.",
+      "paperForm": "Formulir DISC, Big Five, temperamen, dan minat karier. Saya memberikan email, peran, tes, dan bahasa untuk menerima tautan. Data permintaan dan unduhan disimpan 7 hari, sedangkan email pada bukti persetujuan disimpan 3 tahun. Hanya jika saya secara terpisah setuju dan mengonfirmasi saat mengunduh, data saya disimpan dalam daftar sesuai peran hingga saya berhenti berlangganan.",
       "sections": [
         {
           "h": "Tujuan pemrosesan dan data yang diproses",
@@ -4551,6 +5126,15 @@
       }
     },
     "offer": {
+      "careerReport": {
+        "h": "1. Laporan pribadi \"Profil karier saya\"",
+        "p": [
+          "1.1. Berdasarkan hasil tes minat karier, Penyedia Layanan menyusun laporan PDF atas nama Pelanggan dalam bahasa yang dipilih dan mengirimkannya ke alamat email Pelanggan. Laporan ini mencakup analisis minat, 15 profesi, tiga tugas beserta contoh penyelesaian, perbandingan lowongan kerja, dan rencana 30 hari.",
+          "1.2. Pelanggan memberikan nama dan alamat email. Untuk menyusun laporan, Situs meneruskan data tersebut beserta penilaian atas 30 kegiatan, dua bidang minat, dan waktu pengerjaan tes kepada Penyedia Layanan. Harga ditampilkan sebelum pembayaran. Pelanggan cukup membayar satu kali.",
+          "1.3. Setelah pembayaran dikonfirmasi, sistem secara otomatis menyusun laporan dari materi yang telah disiapkan dengan bantuan kecerdasan buatan. Rekomendasi hanya bersifat informatif dan tidak menjamin bahwa Pelanggan akan mendapatkan pekerjaan.",
+          "1.4. Laporan ini mengikuti ketentuan umum mengenai layanan, hak atas materi, dan pengembalian dana."
+        ]
+      },
       "bfSection": {
         "h": "13. Laporan Big Five mendalam",
         "p": [
@@ -4612,7 +5196,7 @@
           "text": "5.9. Pembeli Kode berhak membatalkan Kode Akses yang dibeli di Situs dan belum digunakan selama Kode Akses tersebut masih berlaku: dalam hal itu, harga yang dibayar untuk setiap Kode Akses yang belum digunakan dikembalikan, dan Kode Akses tersebut tidak berlaku lagi. Pembayaran untuk Kode Akses yang sudah diterima oleh Situs tidak dikembalikan. Pengembalian dana diproses sesuai dengan butir 5.5–5.7; permohonan harus mencantumkan nomor pesanan."
         }
       ],
-      "edition": "Versi tanggal 16 Desember 2026. Terjemahan bahasa Indonesia diperbarui pada 16 Desember 2026.",
+      "edition": "Versi tanggal 22 Desember 2026. Terjemahan bahasa Indonesia diperbarui pada 22 Desember 2026.",
       "note": "Teks ini adalah terjemahan bahasa Indonesia dari syarat dan ketentuan asli yang diterbitkan di {original}. Jika kedua teks berbeda, yang berlaku adalah teks asli, kecuali mengenai harga dan cara pembayaran: untuk Situs versi bahasa Indonesia, yang berlaku adalah bagian 1 dan 3 terjemahan ini.",
       "seller": "pengusaha perorangan Manukyan Armen, Nomor identitas wajib pajak (INN) {inn}",
       "lead": "Dokumen ini adalah penawaran resmi yang terbuka bagi siapa pun (penawaran terbuka) untuk mengadakan perjanjian penyediaan layanan berbayar “Profil DISC lengkap”, serta perjanjian penyerahan Paket Fasilitator DISC (bagian 10), dengan syarat dan ketentuan di bawah ini. Penawaran ini diajukan oleh {seller} (selanjutnya disebut “Penyedia”). Membayar layanan atau Paket berarti menerima syarat dan ketentuan ini sepenuhnya dan tanpa syarat (penerimaan penawaran).",
@@ -4738,6 +5322,12 @@
       ]
     },
     "refund": {
+      "careerReport": {
+        "h": "Laporan Karier: Profil Karier Saya",
+        "p": [
+          "Jika laporan tidak sampai dalam 24 jam setelah pembayaran atau kami belum memperbaiki kekurangan dalam tiga hari kerja, kami akan mengembalikan pembayaran penuh. Misalnya, jika file tidak bisa dibuka atau berisi nama orang lain. Dalam permintaan, sebutkan nomor pesanan."
+        ]
+      },
       "bfSection": {
         "h": "Laporan Big Five mendalam",
         "p": [
@@ -6620,6 +7210,7 @@
       }
     },
     "howMade": {
+      "careerMethod": "Setelah pembayaran dikonfirmasi, sistem memilih materi berdasarkan 30 jawaban dan dua bidang minat yang Anda pilih. Materi disusun sebelumnya dengan bantuan kecerdasan buatan. Laporan PDF atas nama Anda memuat 15 profesi, tiga tugas beserta contoh penyelesaian, dan rencana 30 hari.",
       "bigfive": {
         "h": "Bagaimana Laporan Big Five mendalam disusun?",
         "p": [

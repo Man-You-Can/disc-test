@@ -455,11 +455,585 @@
       "check": "Check if the PDF is ready",
       "unavailable": "The file is unavailable. Please try again later."
     },
+    "careerTest": {
+      "nav": "Careers",
+      "name": "Career interests test",
+      "title": "Free career test to explore jobs that fit your interests",
+      "description": "Rate 30 activities in five minutes. See your six interests, explore three careers and try a short task. Get your results for free without signing up.",
+      "home": {
+        "name": "Career interests test",
+        "text": "Which tasks would you look forward to at work? Rate 30 activities in five minutes and explore careers that match your interests.",
+        "button": "Explore careers"
+      },
+      "catalog": {
+        "text": "Discover what activities you enjoy and which careers combine them. At the end, get a short task you can try at home.",
+        "facts": [
+          "30 questions · about 5 minutes",
+          "6 interest areas",
+          "Free, no registration"
+        ],
+        "button": "Take the test",
+        "more": "How it works",
+        "choose": "If choosing a career or changing jobs, start with career guidance. The test helps connect favorite activities with specific work tasks."
+      },
+      "headline": "What kind of work would you enjoy?",
+      "lead": "Tell us which activities appeal to you. You’ll get three career ideas and a 20-minute task to see how the work feels.",
+      "facts": [
+        "30 questions",
+        "5 minutes",
+        "Free"
+      ],
+      "start": "Take the test",
+      "resume": "Continue test",
+      "saved": "{n} of 30 answers saved",
+      "see": "My result",
+      "example": "Example result",
+      "exampleTag": "Example with fictional answers",
+      "exampleStart": "Start your test",
+      "closeExample": "Back to start",
+      "how": "How the test works",
+      "caption": "No registration needed. Get your result instantly.",
+      "directions": "Six interest areas",
+      "intro": "One profession often blends different interests. For example, an architect both designs a building's look and understands its structure.",
+      "faq": [
+        [
+          "What is the test based on?",
+          "It's based on John Holland's model of professional interests (RIASEC). We've created our own questions, descriptions, and practical tasks. This is a standalone test to get familiar with careers. Its accuracy for this language version hasn't been studied yet."
+        ],
+        [
+          "What if I have no experience?",
+          "Imagine you have time and the chance to learn. Rate how interesting the activity itself would be to you, even if you don't know where to start yet."
+        ],
+        [
+          "How are scores calculated?",
+          "You can earn 0 to 4 points for each of the five tasks in an area, totaling up to 20. The test highlights two leading interests if both score over 10 and exceed the others. If the scores don't give a clear answer, you'll decide for yourself. The free result includes one set of three career suggestions and a 20-minute task."
+        ],
+        [
+          "What can I learn from the result?",
+          "It shows what activities currently appeal to you. The test doesn't measure ability or predict if you'll succeed at a job. Before choosing a career, try a typical task and talk to a practitioner."
+        ],
+        [
+          "Where are my answers stored?",
+          "While you take the test and view the free result, your answers stay in your browser. When you order the paid report, we receive your name, email, answers, selected career paths, and completion time. You can delete the result from your browser at any time."
+        ],
+        [
+          "How do I get my personalized report?",
+          "Complete the test and choose two interests if prompted. Enter your name and email address below your free results. Once payment is confirmed, we’ll email you a personalized 16-page PDF."
+        ]
+      ],
+      "footer": "Career Interests Test · 30 Questions",
+      "privacy": "The free result is stored in your browser. When you order the PDF, we receive your data to prepare and send the report.",
+      "startOver": "Start Over",
+      "forget": "Delete Answers",
+      "confirm": "Delete saved answers and results on this device?",
+      "storageOff": "Browser storage unavailable. Take the test without refreshing the page.",
+      "changed": "Answers changed in another tab. Refresh the page to see the latest version.",
+      "reload": "Refresh Page",
+      "noscript": "Please enable JavaScript in your browser to take the test.",
+      "question": "Question {n} of 30",
+      "prompt": "How interested are you in this activity?",
+      "hint": "Focus on how much you’d enjoy the activity, even if you’ve never tried it.",
+      "options": [
+        "Not at all interested",
+        "Not very interested",
+        "Not sure",
+        "Quite interested",
+        "Very interested"
+      ],
+      "back": "Back",
+      "next": "Next",
+      "pause": "Pause test",
+      "modify": "Change answers",
+      "review": "Select an activity to adjust your score",
+      "return": "Return to results",
+      "summary": "Your career interests",
+      "flat": "All areas scored equally",
+      "many": "Several areas are tied for first place",
+      "weak": "No clear interest yet",
+      "weakText": "No single area scored above 10 out of 20. It's possible none of the activities matched your interests. Think about what you enjoyed doing in the last month and compare it to the areas below.",
+      "flatText": "These answers don't point to one specific area. Think about what you'd like to try, even if you lack experience yet.",
+      "manyText": "Three or more areas tied for the highest score. Which two would you like to explore further?",
+      "scores": "Interest profile",
+      "scoreLabel": "out of 20",
+      "scoresNote": "Each of the five tasks awards 0 to 4 points. The higher the total, the more you enjoy these tasks. Points do not measure ability.",
+      "pairTitle": "Three jobs to try",
+      "pairHint": "These roles combine two of your top interests.",
+      "tieHint": "Tie for second place: pick one direction to add to your first choice.",
+      "anyHint": "Select the two directions that interest you most right now.",
+      "select": [
+        "First interest",
+        "Second interest"
+      ],
+      "try": "Try it in 20 minutes",
+      "after": "When done, ask yourself what part of this task you'd happily repeat tomorrow.",
+      "bfEyebrow": "Free test",
+      "bfHeading": "What working conditions feel most comfortable to you?",
+      "bfLead": "Picture a typical workday in your chosen profession. How much interaction do you need? Is it easy for you to change plans? The Big Five will help clarify your preferred work rhythm and how you respond to stress.",
+      "bfButton": "Take the Big Five test",
+      "bfMeta": "100 new questions · about 15 minutes · free",
+      "print": "Save as PDF",
+      "groups": {
+        "R": {
+          "name": "Practical work",
+          "brief": "Assembling, fixing, and working with materials.",
+          "detail": "You enjoy seeing tangible results. Look for tasks where you can build, test, and improve something by hand.",
+          "items": [
+            "Build a model from parts using a blueprint",
+            "Adjust the brakes on a bicycle",
+            "Build a wooden shelf to fit a particular space",
+            "Install an irrigation system in the garden",
+            "Set up audio recording equipment"
+          ],
+          "title": "Do things yourself"
+        },
+        "I": {
+          "name": "Research",
+          "brief": "Spot patterns and test hunches",
+          "detail": "You're drawn to questions with no clear answer. You might enjoy work that involves comparing facts and evaluating explanations.",
+          "items": [
+            "Figure out why one city district has cleaner air than another",
+            "Analyze sales data to find out why sales dropped suddenly",
+            "Test how lighting affects plant growth",
+            "Cross-check witness accounts to reconstruct what happened",
+            "Work out why an app slows down after an update"
+          ],
+          "title": "Seek answers"
+        },
+        "A": {
+          "name": "Creativity",
+          "brief": "Create images, stories, and new solutions",
+          "detail": "You're interested in finding your own way to express an idea. Look for tasks where you can offer multiple options and refine the best one into a finished product.",
+          "items": [
+            "Design a cover for a favorite book",
+            "Write a short script for a video",
+            "Choose colors and materials for a café interior",
+            "Design sound effects for a game",
+            "Come up with a creative way to showcase a city's history at an exhibition"
+          ],
+          "title": "Create something new"
+        },
+        "S": {
+          "name": "Helping others",
+          "brief": "Explain, support, and share experience",
+          "detail": "It's important to you to see how someone else gains understanding or masters a new skill through your involvement. Pay attention to working with live feedback.",
+          "items": [
+            "Help a newcomer settle in on their first day at work",
+            "Explain a complex topic to a schoolchild using a simple example",
+            "Help someone think through a decision they feel unsure about",
+            "Show an elderly person how to use video calling",
+            "Lead a session where participants learn to negotiate"
+          ],
+          "title": "Help people"
+        },
+        "E": {
+          "name": "Entrepreneurship",
+          "brief": "Bring people together and promote ideas",
+          "detail": "You're interested in persuading people and making decisions. Look at roles involving frequent communication with partners and promoting your ideas.",
+          "items": [
+            "Persuade a partner to support a new project",
+            "Assemble a team to launch a small venture",
+            "Negotiate better terms with a supplier",
+            "Present an idea at a project competition",
+            "Find initial buyers for a new product"
+          ],
+          "title": "Advocate for ideas"
+        },
+        "C": {
+          "name": "Organization",
+          "brief": "Plan, verify, and watch for details.",
+          "detail": "You enjoy turning scattered information into a clear system. Look for tasks where precision, thoughtful order, and attention to detail determine the overall outcome.",
+          "items": [
+            "Schedule meetings around everyone’s availability",
+            "Match expenses from receipts with entries in a spreadsheet",
+            "Organize documents into folders so they're easy to find",
+            "Review an order list and spot missing or duplicate items",
+            "Write a detailed guide on how to submit an application"
+          ],
+          "title": "Bring things into order"
+        }
+      },
+      "pairs": {
+        "RI": [
+          "Figure out how things work",
+          [
+            "Test engineer",
+            "Tests prototypes under various loads and identifies the cause of failure."
+          ],
+          [
+            "Automotive diagnostic specialist",
+            "Correlates instrument readings with vehicle behavior to pinpoint malfunctions."
+          ],
+          [
+            "Quality control lab technician",
+            "Prepares material samples, conducts tests, and compares results."
+          ],
+          "Build two bridges of different shapes from paper. Test how many identical coins each can hold. Change one detail and repeat the experiment."
+        ],
+        "RA": [
+          "Invent and build things by hand",
+          [
+            "Industrial designer",
+            "Plans the shape of an object and tests it on a mockup to see how it's used."
+          ],
+          [
+            "Decorative artist",
+            "Draws sketches and builds sets for film or theater productions."
+          ],
+          [
+            "Furniture designer",
+            "Designs interior pieces, selects materials, and refines prototypes."
+          ],
+          "Make a phone stand out of a sheet of paper. Test its stability and figure out how to change its shape without adding parts."
+        ],
+        "RS": [
+          "Helping people in practice",
+          [
+            "Vocational training instructor",
+            "Demonstrates work techniques and helps students learn to use tools."
+          ],
+          [
+            "Adaptive physical education instructor",
+            "Selects exercises based on a person's abilities and shows them the movements."
+          ],
+          [
+            "Technology setup specialist",
+            "Sets up devices for clients and teaches them how to use them."
+          ],
+          "Pick a tool you know well. Show someone how to do a simple task with it, then let them try it on their own. At which step did they need help?"
+        ],
+        "RE": [
+          "Leading a project from idea to completion",
+          [
+            "Workshop manager",
+            "Negotiates orders and helps artisans solve technical problems."
+          ],
+          [
+            "Sales Engineer",
+            "Selects equipment to fit a client's needs and demonstrates it in action."
+          ],
+          [
+            "Site Supervisor",
+            "Coordinates the crew's work on-site and agrees on changes with the client."
+          ],
+          "Imagine you've been asked to assemble a shelving unit. Sketch a plan, choose your tools, and write a brief message to the client offering two solutions."
+        ],
+        "RC": [
+          "Keep machinery running smoothly",
+          [
+            "Equipment Maintenance Technician",
+            "Inspects mechanisms on schedule, replaces parts, and maintains a work log."
+          ],
+          [
+            "Warehouse Logistics Specialist",
+            "Assigns items to storage locations and monitors their movement."
+          ],
+          [
+            "Quality Control Inspector",
+            "Measures product dimensions, checks them against specifications, and records any deviations."
+          ],
+          "Pick five items you use often. Check their condition and create a table listing what needs cleaning, repairing, or replacing, along with when to do it."
+        ],
+        "IA": [
+          "Explore and create",
+          [
+            "UI Designer",
+            "Observes where users get confused in an app and designs clearer screens."
+          ],
+          [
+            "Science Journalist",
+            "Verifies facts and transforms complex research into engaging stories."
+          ],
+          [
+            "Data Visualization Specialist",
+            "Finds patterns in numbers and displays them using charts and maps."
+          ],
+          "Recall a moment when an app screen was confusing. Note three specific details that caused trouble, sketch your fix on paper, show it to a friend, and see if they can navigate without hints."
+        ],
+        "IS": [
+          "Understanding people and finding solutions",
+          [
+            "UX Researcher",
+            "Conducts interviews, spots recurring pain points, and suggests improvements."
+          ],
+          [
+            "Educational Program Designer",
+            "Investigates where students lose focus and adapts teaching methods accordingly."
+          ],
+          [
+            "Career Counselor",
+            "Helps individuals reflect on their experience and match it to career requirements."
+          ],
+          "Ask a friend to describe their last learning experience. Ask three follow-up questions, identify the main obstacle, and propose a way to overcome it."
+        ],
+        "IE": [
+          "Making data-driven decisions",
+          [
+            "Product Manager",
+            "Tests hypotheses about customer needs and prioritizes what to develop first."
+          ],
+          [
+            "Business Consultant",
+            "Identifies where companies waste time or money and defends a plan for change."
+          ],
+          [
+            "Market Analyst",
+            "Compares competitors and justifies who should launch a new product."
+          ],
+          "Compare three delivery services. Pick one criterion that matters to customers. Suggest an improvement for one service and explain how to test its impact."
+        ],
+        "IC": [
+          "Spotting patterns in the details",
+          [
+            "Data analyst",
+            "Checking raw numbers, finding connections, and preparing reports."
+          ],
+          [
+            "Software tester",
+            "Designing test scenarios and figuring out when errors occur."
+          ],
+          [
+            "Auditor",
+            "Cross-referencing records from different sources and tracing the causes of discrepancies."
+          ],
+          "Create five checks for a website search form. Try an empty field, a typo, and variations of one word. Note where the results differ from your expectations."
+        ],
+        "AS": [
+          "Explaining through visuals and stories",
+          [
+            "Author of educational courses",
+            "Turning complex material into a series of clear examples and exercises."
+          ],
+          [
+            "Creative studio director",
+            "Designing activities and helping participants find their own way to express themselves."
+          ],
+          [
+            "Museum educator",
+            "Creating tours and games that help visitors discover the exhibit."
+          ],
+          "Pick a topic you know well. Invent a metaphor, a drawing, and a quick exercise to explain it to a beginner in three minutes."
+        ],
+        "AE": [
+          "Coming up with new ideas and captivating others",
+          [
+            "Creative Producer",
+            "Develops the project concept, finds partners, and assembles the team."
+          ],
+          [
+            "Brand Manager",
+            "Defines what makes the product memorable to customers and organizes its promotion."
+          ],
+          [
+            "Art Director",
+            "Sets the visual style and explains the creative decisions to the team and client."
+          ],
+          "Come up with a small city event. Give it a name, sketch a poster, and write a one-minute pitch to a potential partner."
+        ],
+        "AC": [
+          "Giving shape to complex information",
+          [
+            "Publication Designer",
+            "Assembles text and illustrations into a readable page layout."
+          ],
+          [
+            "Technical Writer",
+            "Creates instructions and ensures terms and steps are consistent."
+          ],
+          [
+            "Video Editor",
+            "Selects footage clips, builds the narrative, and fine-tunes the rhythm to the second."
+          ],
+          "Take a long ad or recipe. Turn it into a sheet with headlines, steps, and one diagram. Check if you can find the needed item in five seconds."
+        ],
+        "SE": [
+          "Bringing people together around a common goal",
+          [
+            "Partnership Development Manager",
+            "Uncovers the interests of both sides and agrees on joint projects."
+          ],
+          [
+            "Recruiter",
+            "Discusses candidates' goals and helps the team select a new colleague."
+          ],
+          [
+            "Volunteer coordinator",
+            "Recruits participants, assigns roles, and supports the team."
+          ],
+          "Plan a community service project for your neighborhood. Describe who you would invite to the team and draft two different invitations tailored to their interests."
+        ],
+        "SC": [
+          "Organizing help for others",
+          [
+            "Training coordinator",
+            "Creates schedules, mentors students, and ensures they don't miss key milestones."
+          ],
+          [
+            "Customer support specialist",
+            "Resolves inquiries and updates the database of ready-made solutions."
+          ],
+          [
+            "Clinic administrator",
+            "Coordinates appointments and explains the process to visitors."
+          ],
+          "Imagine a new person joining the team tomorrow. Create a plan for their first day, list essential contacts, and prepare answers to three likely questions."
+        ],
+        "EC": [
+          "Leading a team",
+          [
+            "Project manager",
+            "Aligns objectives, assigns tasks, and monitors deadlines and budgets."
+          ],
+          [
+            "Procurement manager",
+            "Compares offers, negotiates, and oversees deliveries."
+          ],
+          [
+            "Event coordinator",
+            "Brings in vendors, builds the schedule, and manages everything on the day of the event."
+          ],
+          "Plan a meeting for ten people. Keep the budget tight, assign tasks, and have a backup plan if the venue cancels at the last minute."
+        ]
+      },
+      "insights": {
+        "RI": "You enjoy hands-on problem solving. For example, figure out why a device is malfunctioning, swap out a part, and test it again.",
+        "RA": "You're excited to imagine how something should look, then build it yourself. Look for jobs where a sketch becomes a real object.",
+        "RS": "You like getting things done. For example, show someone how to use a new tool and work together to get that first result.",
+        "RE": "You're curious about how things work and good at talking people into it. You could start with a technical project you own from the first meeting to the finish line.",
+        "RC": "You thrive on tasks that combine hands-on work with precision. For example, check equipment against a checklist and spot worn parts before they break.",
+        "IA": "You want to understand how something works and figure out how to improve it. Look for roles where you can ask questions, test your theories, and create your own solutions.",
+        "IS": "You're drawn to situations where you need to understand someone else's problem and help a specific person. For example, figure out why a student is struggling with a topic and find a different way to explain it.",
+        "IE": "You enjoy finding solid proof and influencing decisions. Look for tasks where you can test an idea with data and then propose a plan of action to the team.",
+        "IC": "You like organizing information and spotting what others miss. For example, piece together several scattered notes to figure out why a process failed.",
+        "AS": "Do you enjoy creating and sharing ideas? Think about tasks where a clear example, story, or exercise helps someone learn something new.",
+        "AE": "Are you interested in coming up with unique solutions and persuading others to support them? Look for roles where you can propose an idea and build a team around it.",
+        "AC": "Do you prefer tasks that combine creativity with clear rules? For example, turning complex material into a series of easy-to-understand illustrations.",
+        "SE": "Are you drawn to bringing people together? You might enjoy understanding different participants' goals, agreeing on roles, and working together to finish a project.",
+        "SC": "Do you like helping people and paying attention to details? For instance, turning a confusing process into a clear step-by-step guide and walking a newcomer through it.",
+        "EC": "Are you interested in both negotiations and organizing work? Consider roles where you need to agree on goals, allocate resources, and track results."
+      },
+      "reviewTitle": "Your answers",
+      "toJobs": "View careers",
+      "singleText": "Add one direction to your leading interest that you'd like to try.",
+      "aboutBody": "Want to switch fields or choose your first career? Evaluate 30 activities and see which job matches your interests.",
+      "aboutMethod": "In this career interests test, we use John Holland's model of professional interests. Questions and sample tasks were created by our editorial team.",
+      "pick": "Choose a direction",
+      "yourChoice": "Examples for two selected directions.",
+      "once": "You can select one combination for this result. We will show three careers and one activity.",
+      "pickTitle": "Which interests would you like to combine?",
+      "confirmPair": "Show three careers",
+      "report": {
+        "name": "My career profile",
+        "eyebrow": "Personal report · PDF, 16 pages",
+        "heading": "Which career should you start with?",
+        "lead": "My career profile helps you compare what you’d do day to day in different jobs and decide which skills to build.",
+        "benefits": [
+          "15 careers explained, showing what might interest you in each.",
+          "3 practical exercises with solution breakdowns to try different roles.",
+          "Analysis of two job postings and a 30-day plan to test your choice."
+        ],
+        "regular": 790,
+        "price": 490,
+        "buy": "Buy the report for {price}",
+        "regularLabel": "Regular price",
+        "note": "One-time purchase · No subscription",
+        "preview": "Preview",
+        "previewTitle": "Report preview",
+        "exampleNote": "Sample report for Anna Reed, a fictional reader",
+        "samples": [
+          "Cover and first recommendation",
+          "Breakdown of Anna Reed's answers",
+          "Comparison of two jobs"
+        ],
+        "prev": "Previous page",
+        "next": "Next page",
+        "counter": "{i} of {total}",
+        "zoom": "Zoom in",
+        "fit": "Fit to page",
+        "close": "Close",
+        "orderTitle": "Your order",
+        "orderTotal": "To pay",
+        "orderPreview": "Preview checkout",
+        "orderNote": "Payment and email sending are disabled. No order is created, no money is deducted.",
+        "selection": "Selected interests",
+        "return": "Return to results",
+        "demo": "Demo results"
+      },
+      "checkout": {
+        "t0": "Pay {price}",
+        "t1": "Payment unavailable",
+        "t2": "Cannot place order now. Try again later.",
+        "t3": "Could not retrieve price. Refresh the page to retry.",
+        "t4": "Local view only. Bank transfer disabled.",
+        "t5": "Enter a name for the cover.",
+        "t6": "Addresses do not match. Check both fields.",
+        "t7": "Allow the site to save data in your browser to return to the order.",
+        "t8": "Results have changed. Refresh the page and review your answers.",
+        "t9": "Processing order...",
+        "t10": "Price has changed. Check the new amount and confirm payment.",
+        "t11": "Check your email address.",
+        "t12": "Check the name for the cover.",
+        "t13": "Failed to load result. Please refresh the page.",
+        "t14": "Too many attempts. Please try again later.",
+        "t15": "Order is being created. Please retry in a minute.",
+        "t16": "Cannot pay for report right now. Please try later.",
+        "t17": "Payment failed. Please try again later.",
+        "t18": "Could not redirect to payment. Check your connection and retry.",
+        "t19": "Return to results",
+        "t20": "To the test",
+        "t21": "Order status unavailable",
+        "t22": "Open this page in the browser where you placed the order. If funds were deducted, wait for the email with your report or contact support with your order number.",
+        "t23": "Awaiting bank confirmation",
+        "t24": "If funds have already been deducted, do not pay again. Check the status on this page.",
+        "t25": "Payment successful",
+        "t26": "PDF is ready. You can download it here while the email is in transit.",
+        "t27": "Preparing your report. We will send it to your email, even if you close the page.",
+        "t28": "Report sent",
+        "t29": "Check your inbox and spam folder. If no email arrives, contact support with your order number.",
+        "t30": "Payment refunded",
+        "t31": "Download is not available for this order.",
+        "t32": "Payment failed",
+        "t33": "Check your bank status. If no deduction was made, return to the result page and try again.",
+        "t34": "Could not verify payment",
+        "t35": "If funds were deducted, do not pay again. Refresh the status in one minute.",
+        "t36": "Cover name",
+        "t37": "Email for report",
+        "t38": "Repeat address",
+        "t39": "I agree to the use of my name, email address, 30 answers, selected interests and test completion time to process my order, create my report and email it to me.",
+        "t40": "Privacy",
+        "t41": "By paying, you agree to the terms of service.",
+        "t42": "Terms of service",
+        "t43": "Refund policy",
+        "t44": "Proceed to payment",
+        "t45": "Pay via Prodamus. We’ll email you the PDF once payment is confirmed.",
+        "t46": "My career profile · order",
+        "t47": "Checking payment",
+        "t48": "Check again",
+        "t49": "Contact support",
+        "t50": "Anna Reed"
+      },
+      "sheet": {
+        "next": "Continue with question 16 on the next page.",
+        "last": "Check that all lines are filled in. Then open page 3.",
+        "s2": "Careers",
+        "s3": "Circle one number in each row. Rate your interest in the activity itself, even if you aren't skilled at it yet.",
+        "s4": "How to read the results",
+        "s5": "1. Add up the scores",
+        "s6": "In each row, find the five specified questions. Write down your scores under the numbers and add them. Each total can range from 0 to 20.",
+        "s7": "Total",
+        "s8": "2. Choose two areas",
+        "s9": "If the two highest totals are over 10 and both are higher than the third, circle those areas. If there is a single leader over 10, keep it. If several areas tie for second place with a score over 10, choose one of them. When all remaining totals are 10 or less, choose any second area.",
+        "s10": "If three or more areas rank first with a score over 10, choose two of them. If scores are tied across all scales or the maximum is 10 or less, choose any two areas you'd like to try.",
+        "s11": "For example, research and creativity",
+        "s12": "In scientific journalism, these interests can be combined. Choose a news story, verify it against the original source, and retell it in five sentences. What would you like to repeat?",
+        "s13": "3. Look at job examples",
+        "s14": "Open the online test and transfer your scores in order. You will see three jobs and a practical task. Scores reflect interest in the activities. A separate check is needed to assess skills."
+      }
+    },
     "tests": {
-      "title": "Personality tests: DISC, temperament and the Big Five",
-      "description": "Explore your communication style with DISC, see how you respond to stress with the temperament test or get a full Big Five profile. Free results without signing up.",
+      "title": "Career and personality tests · DISC & Big Five",
+      "description": "Free career and personality tests. What would you like to understand about yourself? Choose a test and see your results as soon as you finish.",
       "eyebrow": "Tests",
-      "h1": "Free personality tests",
+      "h1": "Free career and personality tests",
       "lead": "What would you like to understand about yourself? Choose a test and see your results as soon as you finish.",
       "items": [
         { "test": "disc", "name": "DISC test", "text": "How you act, communicate and make decisions. You will see your primary style out of four (D, I, S, C), which of the 16 profiles fits you, and your strengths and growth areas.", "facts": ["96 statements · about 10 minutes", "4 styles, 16 profiles", "Free, no sign-up"], "button": "Take the DISC test", "more": "What is DISC?" },
@@ -3120,7 +3694,7 @@
             },
             {
               "q": "Can I take the MBTI here?",
-              "a": "This site offers DISC, the temperament test and the Big Five. The sources include the official guide to interpreting MBTI results."
+              "a": "This site offers DISC, the temperament test, the Big Five and a career interests test. The sources include the official guide to interpreting MBTI results."
             }
           ],
           "sources": [
@@ -3797,7 +4371,7 @@
       "hi": "Hi, I’m Armen.",
       "team": "One person comes up with five ideas in the first few minutes of a meeting. Someone else barely says a word, then sends a detailed plan that evening. As a manager, I want to know what each person needs to do their best work.",
       "career": "I’ve spent much of my career in **e-commerce and international trade**. I helped businesses sell abroad, led special projects for an online marketplace, and later ran the import business for a logistics company. My team worked with **more than 190 partners** around the world.",
-      "testsTitle": "Three tests in 13 languages",
+      "testsTitle": "Four tests in 13 languages",
       "discBody": "What do you do when a deadline suddenly moves up? DISC explores how you communicate, make decisions, and work with others under pressure.",
       "discTime": "About 10 minutes",
       "bigFive": "The Big Five",
@@ -3805,7 +4379,7 @@
       "bigFiveTime": "About 15 minutes",
       "how": "How it works",
       "qFree": "What do I get for free?",
-      "free": "All three tests are free. As soon as you finish, you’ll see your profile and a short explanation of your results. You don’t need to sign up or share your email address.",
+      "free": "All four tests are free. As soon as you finish, you’ll see your profile and a short explanation of your results. You don’t need to sign up or share your email address.",
       "paid": "If you’d like to dig deeper, you can buy an in-depth report or a kit for running a team workshop.",
       "qAccess": "Who can see my results?",
       "personal": "You’ll see your results in your browser. If you request a copy of your DISC profile by email, we’ll save it along with your email address.",
@@ -3817,7 +4391,7 @@
       "bigFiveMethod": "**The Big Five** uses 100 statements adapted from the Big Five Aspect Scales, available through the International Personality Item Pool. This version hasn’t been independently validated. Comparisons are approximate and draw on a single study of about 2,600 people.",
       "independent": "DISC Test is independent and has no affiliation with Wiley (DiSC®) or TTI Success Insights.",
       "qHiring": "Can I use these tests to make hiring decisions?",
-      "hiring": "Never base a hiring decision on a test score alone. All three tests reflect how someone sees themselves at the time. They do not measure job skills or intelligence or provide a diagnosis.",
+      "hiring": "Never base a hiring decision on a test score alone. All four tests reflect how someone sees themselves at the time. They do not measure job skills or intelligence or provide a diagnosis.",
       "example": "If a candidate wants to discuss their results, ask for a real example. “When has this description fit you at work? Can you think of a time you handled things differently?”",
       "write": "I’d love to hear from you",
       "invite": "Which part of your profile made you think, “That’s me”? Was there a line you’d cross out? If you compared notes with your team, what did you end up talking about?",
@@ -3876,6 +4450,7 @@
       }
     },
     "policy": {
+      "purchaseCareer": "To order 'My Career Profile', we need your name, email, 30 activity ratings, two chosen career paths, and test completion time. These help calculate your results, prepare the PDF, and send your email. We delete your name and answer codes 30 days after sending, or 7 days for unpaid orders. You can download the file in your browser for 30 days. Payment and order details are processed under {offer}, similar to the extended DISC version.",
       "title": "Personal Data Processing Policy — DISC Test",
       "description": "Who processes data on disc-test.org and why, where it is stored, for how long, and how to have it deleted.",
       "h1": "Personal Data Processing Policy",
@@ -3891,7 +4466,7 @@
           "h": "What data we use",
           "p": [
             "You don’t need to enter anything to take the test. During the test your answers are saved, and after it your result, chosen language and a note that you have seen the cookie notice. All of this is kept in your browser’s local storage. When you first open the site on a given day, an anonymous visit note goes to the site’s server: the site language only; the server records it with the time it arrived, and your browser remembers the date so the note is not sent again that day. We use these notes to count how many people visit the site. When you start the test, an anonymous start note goes to the site’s server: the site language only. When you finish the test, one more anonymous record goes there: your resulting profile and the site language — without your name, email, answers or result code. We use these records to count how often the test is started and finished and which profiles come up more often; a record cannot be linked to you, and no IP address is stored with it. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing.",
-            "Temperament test — Your answers stay in your browser. If you continue to the Big Five, your 40 answers count toward the full test. Only 60 questions remain.",
+            "Temperament test — Your answers stay in your browser. If you continue to the Big Five, your 40 answers count toward the full test. Only 60 questions remain. Career interests test — The free result is stored in your browser. When you order the PDF, we receive your data to prepare and send the report.",
             "Entering your name and email address on the result screen is optional: you do so if you want the report by email. Before you send the form, we ask you to tick the box confirming your {consent}. After that, your name, email address, language, test date and result are passed to the site’s server: it emails you your result and stores this data in the results database."
           ]
         },
@@ -3899,7 +4474,7 @@
           "h": "Where the data is stored and who receives it",
           "p": [
             "The results database is on a server that the site owner rents from a hosting provider. Emails are sent by a mail service. These companies process the data on our instructions and only to keep the site running. The email goes to the address you entered yourself. The data is not passed or sold to third parties for their own purposes.",
-            "Only people who ticked the separate consent box — in the result form, in the newsletter sign-up form on the home page or in the “Email me the test form” form on the “PDF test” page — receive our newsletter. After the sign-up form on the home page, you receive an email with a confirmation link: without confirmation no newsletter is sent, and the address is deleted after 7 days. DISC, Big Five and temperament questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe. The database stores the fact of consent, its date and its wording, and your email address, name (if you entered it), language and test result (if you sent it to yourself by email) are used to send you emails from disc-test.org: DISC materials, new tests, career growth and job-search tips, site news and promotional offers. Links in our newsletter emails go through the site’s server: each email has its own tag, and the server records whether and when you clicked a link in that email. This lets us send a reminder only to people who found an email interesting and see which emails are useful. These records are kept until you unsubscribe, but for no longer than one year. You can unsubscribe at any time, using the link in any email or by writing to {email}.",
+            "Only people who ticked the separate consent box — in the result form, in the newsletter sign-up form on the home page or in the “Email me the test form” form on the “PDF test” page — receive our newsletter. After the sign-up form on the home page, you receive an email with a confirmation link: without confirmation no newsletter is sent, and the address is deleted after 7 days. DISC, Big Five, temperament and career interests questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe. The database stores the fact of consent, its date and its wording, and your email address, name (if you entered it), language and test result (if you sent it to yourself by email) are used to send you emails from disc-test.org: DISC materials, new tests, career growth and job-search tips, site news and promotional offers. Links in our newsletter emails go through the site’s server: each email has its own tag, and the server records whether and when you clicked a link in that email. This lets us send a reminder only to people who found an email interesting and see which emails are useful. These records are kept until you unsubscribe, but for no longer than one year. You can unsubscribe at any time, using the link in any email or by writing to {email}.",
             "The hosting provider receives standard technical request data: IP address, browser type, page address. Fonts are served from this site itself. Visit statistics are collected by a web analytics system: it receives visit data, namely the page address, the referrer, device and browser type, and a recording of on-page actions; the name and email fields are excluded from the recording. On the result screen, the page address contains the result code: your answers, the test date and your name if you entered it, but not your email. You can stop the collection in your browser settings or with a tracker blocker. No advertising trackers are used."
           ]
         },
@@ -3971,7 +4546,7 @@
       "description": "The text of the consent to personal data processing that you give when you submit forms on disc-test.org.",
       "h1": "Consent to the Processing of Personal Data",
       "lead": "By ticking the box for consent to the processing of personal data in a form on disc-test.org and submitting that form, I freely, of my own will and in my own interest consent to the processing of my personal data, on the terms set out below, by the operator: {owner}.",
-      "paperForm": "DISC, Big Five and temperament questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe.",
+      "paperForm": "DISC, Big Five, temperament and career interests questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe.",
       "sections": [
         {
           "h": "Purposes of processing and the data involved",
@@ -5488,6 +6063,15 @@
       }
     },
     "offer": {
+      "careerReport": {
+        "h": "1. Personal report: 'My career profile'",
+        "p": [
+          "1.1. We use your career test results to create a personalized PDF in your chosen language and email it to you. It covers your interests, 15 careers, three tasks with sample solutions, a comparison of two job postings and a 30-day plan.",
+          "1.2. The Client provides their name and email. The Site passes these details, scores for 30 activities, two interest areas, and test completion time to the Executor for report preparation. The cost is stated before payment. Payment is one-time.",
+          "1.3. After payment confirmation, the program automatically compiles the report from pre-prepared materials. Artificial intelligence was used to create these materials. Recommendations are for informational purposes only and do not guarantee employment.",
+          "1.4. General terms apply: service conditions, material rights, and refund policy."
+        ]
+      },
       "bfSection": {
         "h": "13. In-depth Big Five report",
         "p": [
@@ -5549,7 +6133,7 @@
           "text": "5.9. The Code Purchaser may cancel unused Access Codes bought on the Site while they are valid: the price paid for each unused Access Code is refunded at the price at which it was bought, and the Access Code ceases to be valid. Payment for an Access Code that the Site has already accepted is not refunded. Refunds are made in accordance with clauses 5.5–5.7; the request must state the order number."
         }
       ],
-      "edition": "Version of December 16, 2026. English translation updated on December 16, 2026.",
+      "edition": "Version of December 22, 2026. English translation updated on December 22, 2026.",
       "note": "This is an English translation of the original offer published at {original}. If the two texts differ, the original prevails, except for the price and the way payment is made: for the English version of the Site they are set out in sections 1 and 3.",
       "seller": "individual entrepreneur Manukyan Armen, Taxpayer ID (INN) {inn}",
       "lead": "This document is an official proposal (a public offer) to enter into a contract for the paid service “In-depth DISC profile” and a contract for the supply of the DISC Facilitator Kit (section 10) on the terms set out below. The offer is made by {seller} (hereinafter, the Provider). Paying for the service or the Kit constitutes full and unconditional acceptance of these terms (acceptance of the offer).",
@@ -5675,6 +6259,12 @@
       ]
     },
     "refund": {
+      "careerReport": {
+        "h": "Career Report: My Career Profile",
+        "p": [
+          "If the report hasn't arrived within 24 hours of payment, or if we haven't fixed an issue within three business days, we'll refund you in full. For example, if the file won't open or contains the wrong name. When contacting us, include your order number."
+        ]
+      },
       "bfSection": {
         "h": "In-depth Big Five report",
         "p": [
@@ -7578,6 +8168,7 @@
       }
     },
     "howMade": {
+      "careerMethod": "Once your payment is confirmed, the program uses your 30 answers and two chosen areas of interest to select material prepared in advance with the help of AI. Your personalized PDF covers 15 careers, three activities with sample solutions and a 30-day plan.",
       "bigfive": {
         "h": "The in-depth Big Five report",
         "p": [

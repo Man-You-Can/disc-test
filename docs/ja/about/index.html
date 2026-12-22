@@ -8,6 +8,19 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
+<style>
+@media(min-width:641px) and (max-width:740px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline:0;width:auto;max-width:none}
+}
+@media(min-width:741px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
+  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
+}</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"あなた専用の詳細レポートを購入する（⁣9.99⁣米ドル）","offer":"あなた専用の詳細レポートを購入する（⁢6.99⁢米ドル）","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"閉じる"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"ja","loc":"ja-JP","packs":[7.49,5.99,4.99]};</script>
@@ -1138,6 +1151,11 @@ body.has-consent{padding-bottom:160px}
 }
 @media (max-width:950px){
   #disc-founder-ja .df-top button.df-hamb{display:inline-flex}
+}
+
+@media(min-width:901px){
+  #disc-founder-ja .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  #disc-founder-ja .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}
 }</style>
 </head>
 <body>
@@ -1269,7 +1287,7 @@ body.has-consent{padding-bottom:160px}
   <section id="df-tests" class="df-today df-space">
     <div class="df-shell">
       <div class="df-label">2つの診断</div>
-      <h2>13言語で受けられる3つの診断</h2>
+      <h2>13言語で受けられる4つの診断</h2>
       <div class="df-products">
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1300,6 +1318,13 @@ body.has-consent{padding-bottom:160px}
           <span class="df-time">全40問</span>
           <a class="df-inline" href="../temperament/">診断を始める <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true"><circle cx="26" cy="22" r="20" fill="#d0eee0"/><path d="M37 9L29 25L14 34L22 18Z" fill="#158474"/><circle cx="26" cy="22" r="3" fill="white"/></svg>
+          <h3>職業興味診断</h3>
+          <p>分野を変えたいですか、それとも最初の職業を選びますか？30 の業務を評価し、ご自身の興味と調和する仕事を見つけましょう。</p>
+          <span class="df-time">30 問 · 5 分 · 無料</span>
+          <a class="df-inline" href="../career-test/">診断を始める <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1310,7 +1335,7 @@ body.has-consent{padding-bottom:160px}
         <details open>
           <summary>どこまで無料で利用できますか？</summary>
           <div class="df-answer">
-            <p>3つの診断はすべて無料です。回答が終わると、すぐにプロフィールと結果の簡単な解説が表示されます。会員登録もメールアドレスの入力も不要です。</p>
+            <p>4つの診断はすべて無料です。回答が終わると、すぐにプロフィールと結果の簡単な解説が表示されます。会員登録もメールアドレスの入力も不要です。</p>
             <p>もっと詳しく知りたい方は、詳細レポートやチームでワークショップを開くためのキットを購入できます。</p>
           </div>
         </details>
@@ -1333,13 +1358,14 @@ body.has-consent{padding-bottom:160px}
             <p><strong>DISC診断</strong>は、ウィリアム・マーストンの行動理論に基づいています。4つの文からなる設問が24問あり、各問で自分に最も当てはまる文と最も当てはまらない文を1つずつ選びます。</p>
             <p><strong>ビッグファイブ</strong>では、International Personality Item Poolで公開されているBig Five Aspect Scalesをもとに作成した100項目を使用しています。この版の妥当性は、独立した第三者による検証を受けていません。比較に使うデータは、約2,600人が参加した1件の研究に基づくもので、あくまで目安です。</p>
             <p><a href="../temperament/what/">気質</a> · 気質は、人との関わり方や、出来事に対する反応の強さに表れます。このテストでは、ビッグファイブの質問紙（BFAS）から40項目を使い、外向性と神経症傾向を測ります。マップでは神経症傾向の得点を反転させ、情緒の安定性として示します。得点は、Weisberg、DeYoung、Hirsh（2011）の研究に参加した英語話者のデータと比較した目安です。4つの気質に当てはめる方法は当サイト独自のもので、妥当性は別途検証されていません。「憂うつ質」は病名ではありません。医療上の診断や採用の判断には使わないでください。</p>
+            <p><a href="../career-test/what/">職業興味診断</a> · 職業興味診断では、ジョン・ホールランドの職業興味モデルを使用しています。質問とサンプルタスクは編集部によって作成されています。</p>
             <p>当サイトは独立して運営しており、Wiley（DiSC®）およびTTI Success Insightsとの提携関係はありません。</p>
           </div>
         </details>
         <details>
           <summary>採用の判断に使えますか？</summary>
           <div class="df-answer">
-            <p>スコアだけで採否を決めることは避けてください。3つの診断はすべて、回答時点で本人が自分をどう捉えているかを示すものです。仕事のスキルや知能を測るものではなく、専門的な診断にも使えません。</p>
+            <p>スコアだけで採否を決めることは避けてください。4つの診断はすべて、回答時点で本人が自分をどう捉えているかを示すものです。仕事のスキルや知能を測るものではなく、専門的な診断にも使えません。</p>
             <p>応募者が結果について話したいと希望したら、具体的な経験を聞いてみてください。「仕事でこの説明が当てはまったのはどんなときですか？ 逆に、これとは違う行動を取ったことはありますか？」</p>
           </div>
         </details>

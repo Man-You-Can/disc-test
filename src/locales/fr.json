@@ -455,11 +455,585 @@
       "check": "Vérifier si le PDF est prêt",
       "unavailable": "Le fichier est indisponible. Réessayez plus tard."
     },
+    "careerTest": {
+      "nav": "Orientation",
+      "name": "Test d’orientation professionnelle",
+      "title": "Test d’orientation gratuit pour trouver des idées de métiers",
+      "description": "Évaluez 30 activités en cinq minutes. Découvrez vos six domaines d’intérêt, trois métiers et un exercice pratique. Résultats gratuits, sans inscription.",
+      "home": {
+        "name": "Test d’orientation professionnelle",
+        "text": "Quelles tâches souhaitez-vous résoudre ? En 5 minutes, vous évaluerez 30 activités et découvrirez dans quelles professions vos intérêts se combinent.",
+        "button": "Découvrir des métiers"
+      },
+      "catalog": {
+        "text": "Découvrez les activités qui vous plaisent et dans quelles professions elles s'articulent. À la fin, vous recevrez une petite tâche à essayer à la maison.",
+        "facts": [
+          "30 questions · environ 5 minutes",
+          "6 domaines d'intérêt",
+          "Gratuit, sans inscription"
+        ],
+        "button": "Faire le test",
+        "more": "Comment ça marche",
+        "choose": "Si vous choisissez une carrière ou souhaitez changer de travail, commencez par une orientation professionnelle. Le test aidera à lier vos passions aux tâches concrètes du métier."
+      },
+      "headline": "Quel travail aimeriez-vous faire ?",
+      "lead": "Indiquez à quel point chaque activité vous attire. Vous découvrirez trois métiers et un exercice de 20 minutes à essayer chez vous.",
+      "facts": [
+        "30 questions",
+        "5 minutes",
+        "Gratuit"
+      ],
+      "start": "Faire le test",
+      "resume": "Continuer le test",
+      "saved": "Réponses enregistrées — {n} sur 30",
+      "see": "Mon profil",
+      "example": "Exemple de profil",
+      "exampleTag": "Exemple avec des réponses fictives",
+      "exampleStart": "Commencer le test",
+      "closeExample": "Retour au début",
+      "how": "Comment fonctionne le test",
+      "caption": "Pas d'inscription. Résultat immédiat.",
+      "directions": "Six domaines d'intérêt",
+      "intro": "Un métier combine souvent plusieurs intérêts. Par exemple, un architecte conçoit l'aspect extérieur d'un bâtiment et maîtrise sa structure.",
+      "faq": [
+        [
+          "Sur quelle base repose le test ?",
+          "Il s'appuie sur le modèle des intérêts professionnels de John Holland (RIASEC). Nous avons rédigé nos propres questions, descriptions et exercices pratiques. C'est un test autonome pour découvrir des métiers. Sa précision pour cette version linguistique n'a pas encore été étudiée."
+        ],
+        [
+          "Que faire si je n'ai pas d'expérience ?",
+          "Imaginez que vous avez le temps et la possibilité d'apprendre. Évaluez à quel point l'activité vous intéresserait, même si vous ne savez pas encore par où commencer."
+        ],
+        [
+          "Comment sont calculés les scores ?",
+          "Pour chaque une des cinq activités d'un domaine, vous pouvez obtenir de 0 à 4 points, soit un total de 20. Le test identifie deux intérêts dominants s'ils dépassent chacun 10 points et surpassent les autres. Si les scores ne donnent pas de réponse claire, vous pourrez préciser votre choix. Le résultat gratuit comprend trois métiers suggérés et un exercice de 20 minutes."
+        ],
+        [
+          "Que peut-on apprendre du résultat ?",
+          "Il révèle les activités qui vous attirent actuellement. Le test ne mesure pas les compétences ni ne prédit si vous réussirez dans un travail. Avant de choisir un métier, essayez une tâche typique et parlez avec un professionnel."
+        ],
+        [
+          "Où se trouvent mes réponses ?",
+          "Tandis que vous passez le test et consultez le résultat gratuit, vos réponses restent dans votre navigateur. Lors de l'achat du rapport payant, vous nous transmettez votre nom, votre adresse e-mail, vos réponses, les domaines sélectionnés et le temps passé. Vous pouvez supprimer le résultat de votre navigateur à tout moment."
+        ],
+        [
+          "Comment obtenir un rapport personnalisé ?",
+          "Passez le test et, si nécessaire, choisissez deux domaines. Sous le résultat gratuit, ouvrez le formulaire de commande, indiquez votre nom et votre e-mail. Après confirmation du paiement, nous préparons automatiquement un PDF de 16 pages et vous l'envoyons."
+        ]
+      ],
+      "footer": "Orientation professionnelle · 30 questions",
+      "privacy": "Le résultat gratuit est stocké dans votre navigateur. Lors de la commande du PDF, nous récupérons vos données pour préparer et envoyer le rapport.",
+      "startOver": "Recommencer",
+      "forget": "Supprimer",
+      "confirm": "Supprimer les réponses sauvegardées et le résultat sur cet appareil ?",
+      "storageOff": "Le stockage du navigateur est indisponible. Passez le test sans recharger la page.",
+      "changed": "Les réponses ont changé dans un autre onglet. Rafraîchissez la page pour voir la dernière version.",
+      "reload": "Rafraîchir la page",
+      "noscript": "Activez JavaScript dans votre navigateur pour passer le test.",
+      "question": "Question {n} sur 30",
+      "prompt": "Cette activité vous intéresse-t-elle ?",
+      "hint": "Demandez-vous si vous aimeriez pratiquer cette activité, même si vous débutez.",
+      "options": [
+        "Pas du tout",
+        "Pas vraiment",
+        "Difficile à dire",
+        "Plutôt oui",
+        "Beaucoup"
+      ],
+      "back": "Retour",
+      "next": "Suivant",
+      "pause": "Reporter le test",
+      "modify": "Modifier les réponses",
+      "review": "Choisir une activité pour modifier le score",
+      "return": "Retour au résultat",
+      "summary": "Vos intérêts professionnels",
+      "flat": "Tous les domaines ont obtenu le même score",
+      "many": "Plusieurs domaines sont en tête",
+      "weak": "Pas d'intérêt clairement défini",
+      "weakText": "Aucun domaine n'a obtenu plus de 10 points sur 20. Il est possible qu'aucune activité ne vous ait vraiment intéressé. Rappelez-vous ce que vous avez aimé faire au cours du dernier mois et comparez avec les domaines ci-dessous.",
+      "flatText": "Ces réponses ne permettent pas d'identifier un domaine unique. Rappelez-vous ce que vous aimeriez essayer, même sans expérience.",
+      "manyText": "Trois domaines ou plus ont obtenu le même score maximal. Quels deux souhaitez-vous explorer davantage ?",
+      "scores": "Profil d'intérêts",
+      "scoreLabel": "sur 20",
+      "scoresNote": "Chaque activité donne de 0 à 4 points. Plus la somme est élevée, plus ces tâches vous intéressent. Les points ne mesurent pas les capacités.",
+      "pairTitle": "Trois métiers à essayer",
+      "pairHint": "Ces métiers combinent deux de vos principaux intérêts.",
+      "tieHint": "Plusieurs domaines partagent la deuxième place. Choisissez-en un en plus du premier.",
+      "anyHint": "Choisissez deux domaines qui vous intéressent le plus pour le moment.",
+      "select": [
+        "Premier domaine",
+        "Deuxième domaine"
+      ],
+      "try": "Essayez en 20 minutes",
+      "after": "Une fois fini, demandez-vous quelle partie de la tâche vous ferait plaisir de répéter demain.",
+      "bfEyebrow": "Test gratuit",
+      "bfHeading": "Dans quelles conditions travaillez-vous mieux ?",
+      "bfLead": "Imaginez une journée dans le métier qui vous attire. Avez-vous besoin de nombreux échanges ? Comment vivez-vous les changements de programme ? Le test Big Five vous aide à cerner le rythme de travail qui vous convient et vos réactions au stress.",
+      "bfButton": "Passer le test Big Five",
+      "bfMeta": "100 nouvelles questions · environ 15 minutes · gratuit",
+      "print": "Enregistrer en PDF",
+      "groups": {
+        "R": {
+          "name": "Activités manuelles",
+          "brief": "Assembler, réparer et travailler avec des matériaux.",
+          "detail": "Vous aimez voir un résultat tangible. Cherchez des tâches où vous pouvez assembler, tester et améliorer quelque chose avec vos propres mains.",
+          "items": [
+            "Assembler une maquette en suivant un plan",
+            "Régler les freins d’un vélo",
+            "Fabriquer une étagère en bois sur mesure",
+            "Installer un système d’arrosage dans un jardin",
+            "Régler du matériel de prise de son"
+          ],
+          "title": "Réaliser des projets faits main"
+        },
+        "I": {
+          "name": "Recherche",
+          "brief": "Repérer des motifs et vérifier des hypothèses",
+          "detail": "Vous attirent les questions sans réponse claire. Vous pourriez aimer comparer des faits et tester des explications.",
+          "items": [
+            "Comprendre pourquoi l'air est plus pur dans un quartier que dans un autre",
+            "Trouver la cause d'une chute brutale des ventes dans les données",
+            "Vérifier expérimentalement comment la lumière affecte la croissance des plantes",
+            "Recouper des témoignages pour reconstituer le déroulement des faits",
+            "Comprendre pourquoi une application ralentit après une mise à jour"
+          ],
+          "title": "Trouver des réponses"
+        },
+        "A": {
+          "name": "Créativité",
+          "brief": "Inventer des images, des histoires et de nouvelles solutions",
+          "detail": "Vous intéresse de trouver votre propre façon d'exprimer une idée. Regardez les tâches où l'on peut proposer plusieurs variantes et aboutir à la meilleure.",
+          "items": [
+            "Imaginer une nouvelle couverture pour votre livre préféré",
+            "Écrire un court scénario pour une vidéo",
+            "Choisir les couleurs et matériaux pour l'aménagement d'un café",
+            "Créer la bande sonore d'un jeu",
+            "Inventer une manière originale de présenter l'histoire d'une ville lors d'une exposition"
+          ],
+          "title": "Créer du nouveau"
+        },
+        "S": {
+          "name": "Aide aux autres",
+          "brief": "Expliquer, soutenir et partager son expérience.",
+          "detail": "Il est important de voir comment votre participation aide quelqu'un à comprendre ou à acquérir une nouvelle compétence. Prenez note de la communication avec des retours immédiats.",
+          "items": [
+            "Aider un débutant à s'installer lors de sa première journée de travail",
+            "Expliquer un sujet complexe à un élève avec un exemple simple",
+            "Écouter quelqu'un qui doute de son choix et l'aider à clarifier sa situation",
+            "Montrer à une personne âgée comment utiliser la visioconférence",
+            "Animer un atelier pour apprendre à négocier"
+          ],
+          "title": "Aider les gens"
+        },
+        "E": {
+          "name": "Entrepreneuriat",
+          "brief": "Rassembler des personnes et promouvoir des idées.",
+          "detail": "Vous avez intérêt à convaincre les gens et à prendre des décisions. Regardez du travail impliquant beaucoup de contacts avec des partenaires pour faire avancer vos projets.",
+          "items": [
+            "Persuader un partenaire de soutenir un nouveau projet",
+            "Recruter une équipe pour lancer une petite entreprise",
+            "Négocier de meilleures conditions avec un fournisseur",
+            "Présenter sa propre idée lors d'un concours de projets",
+            "Trouver les premiers clients pour un nouveau produit"
+          ],
+          "title": "Promouvoir des idées"
+        },
+        "C": {
+          "name": "Organisation",
+          "brief": "Planifier, vérifier et surveiller les détails.",
+          "detail": "Vous aimez transformer des informations dispersées en un système clair. Cherchez des tâches où la précision, l'ordre et l'attention aux détails déterminent le résultat global.",
+          "items": [
+            "Établir un agenda de rendez-vous en tenant compte de la disponibilité de tous les participants",
+            "Comparer les dépenses sur les reçus avec les enregistrements dans un tableau",
+            "Classer les documents dans des dossiers pour qu'ils soient faciles à trouver",
+            "Vérifier la liste des commandes et repérer les manquants ou les doublons",
+            "Rédiger un manuel détaillé pour le traitement d'une demande"
+          ],
+          "title": "Organiser et planifier"
+        }
+      },
+      "pairs": {
+        "RI": [
+          "Comprendre comment fonctionnent les choses",
+          [
+            "Ingénieur de validation",
+            "Vérifie un prototype sous différentes charges et identifie la cause d'une panne."
+          ],
+          [
+            "Spécialiste en diagnostic automobile",
+            "Compare les indications des instruments avec le comportement du véhicule pour détecter une panne."
+          ],
+          [
+            "Technicien de contrôle qualité",
+            "Prépare des échantillons de matériaux, effectue des essais et compare les résultats."
+          ],
+          "Construisez deux ponts en papier de formes différentes. Testez combien de pièces de monnaie identiques chacun peut supporter. Modifiez un élément et répérez l'expérience."
+        ],
+        "RA": [
+          "Inventer et fabriquer soi-même",
+          [
+            "Designer industriel",
+            "Conçoit la forme d'un objet et vérifie sur maquette comment l'utiliser."
+          ],
+          [
+            "Décorateur",
+            "Élabor des croquis et réalise les décors pour tournages ou représentations."
+          ],
+          [
+            "Designer de meubles",
+            "Conçoit l'aménagement intérieur, sélectionne les matériaux et affine les échantillons."
+          ],
+          "Fabrique un support pour téléphone en papier. Testez sa stabilité et imaginez comment le modifier sans ajouter de pièces."
+        ],
+        "RS": [
+          "Aider les autres en pratique",
+          [
+            "Maître d'apprentissage",
+            "Démonstrateur de techniques et assistant des apprentis dans l'usage des outils."
+          ],
+          [
+            "Instructeur en éducation physique adaptée",
+            "Adapte les exercices aux capacités de la personne et montre les mouvements."
+          ],
+          [
+            "Technicien de configuration",
+            "Configure les équipements chez les clients et les forme à leur utilisation."
+          ],
+          "Choisissez un outil familier. Montrez à quelqu'un comment réaliser une tâche simple, puis laissez-le essayer seul. À quel moment avez-vous eu besoin d'aide ?"
+        ],
+        "RE": [
+          "Diriger un projet de l'idée à la réalisation",
+          [
+            "Chef d'atelier",
+            "Négocier les commandes et aider les artisans à résoudre des problèmes techniques."
+          ],
+          [
+            "Ingénieur commercial",
+            "Adapte le matériel aux besoins du client et le démontre en action."
+          ],
+          [
+            "Chef de chantier",
+            "Organise le travail de l'équipe sur le site et coordonne les modifications avec le client."
+          ],
+          "Imaginez que vous avez commandé l'assemblage d'un étagère. Élaborez un plan, choisissez les outils et rédigez une courte proposition au client avec deux solutions."
+        ],
+        "RC": [
+          "Maintenir l'ordre dans le fonctionnement des machines",
+          [
+            "Technicien de maintenance",
+            "Vérifie les mécanismes selon le planning, remplace les pièces et tient un registre des travaux."
+          ],
+          [
+            "Spécialiste logistique d'entrepôt",
+            "Répartit les marchandises aux emplacements de stockage et surveille leur déplacement."
+          ],
+          [
+            "Contrôleur qualité",
+            "Mesure les paramètres des produits, les compare aux exigences et consigne les écarts."
+          ],
+          "Choisissez cinq objets que vous utilisez souvent. Vérifiez leur état et remplissez un tableau indiquant ce qu'il faut nettoyer, réparer ou remplacer, ainsi que le moment opportun."
+        ],
+        "IA": [
+          "Explorer et créer",
+          [
+            "Designer d'interfaces",
+            "Observe où les utilisateurs se perdent dans l'application et propose une interface plus claire."
+          ],
+          [
+            "Journaliste scientifique",
+            "Vérifie les faits et transforme une étude complexe en récit captivant."
+          ],
+          [
+            "Spécialiste en visualisation de données",
+            "Découvre des motifs dans les chiffres et les présente sous forme de graphiques et cartes."
+          ],
+          "Rappelez-vous une interface d'application où vous avez eu du mal. Notez trois obstacles et esquissez une solution sur papier. Montrez-la à un ami et voyez s'il y parvient sans aide."
+        ],
+        "IS": [
+          "Comprendre les gens et trouver des solutions",
+          [
+            "Chercheur en expérience utilisateur",
+            "Conduit des entretiens, repère des difficultés récurrentes et propose des améliorations."
+          ],
+          [
+            "Ingénieur pédagogique",
+            "Étudie où les apprenants perdent le fil et adapte d'autres méthodes d'explication."
+          ],
+          [
+            "Conseiller en orientation",
+            "Aide une personne à analyser son parcours et à le comparer aux exigences des métiers."
+          ],
+          "Demandez à un ami de raconter comment il a appris quelque chose de nouveau récemment. Posez trois questions précises, identifiez l'obstacle principal et proposez un moyen de le surmonter."
+        ],
+        "IE": [
+          "Prendre des décisions basées sur des données",
+          [
+            "Chef de produit",
+            "Vérifie des hypothèses sur les besoins des clients et décide ce qu'il faut développer en priorité."
+          ],
+          [
+            "Conseiller en stratégie d'entreprise",
+            "Découvre où l'entreprise perd du temps ou de l'argent et défend un plan de changement."
+          ],
+          [
+            "Analyste de marché",
+            "Compare les concurrents et justifie pour qui il faut lancer un nouveau produit."
+          ],
+          "Comparez trois services de livraison. Choisissez un critère important pour le client. Proposez une amélioration à la direction d'un service et expliquez comment vérifier son efficacité."
+        ],
+        "IC": [
+          "Repérer des motifs dans les détails",
+          [
+            "Analyste de données",
+            "Vérifie les chiffres bruts, identifie les liens et rédige des rapports."
+          ],
+          [
+            "Testeur logiciel",
+            "Conçoit des scénarios de test et détermine les conditions provoquant une erreur."
+          ],
+          [
+            "Auditeur",
+            "Compare les enregistrements de sources différentes et analyse les causes des écarts."
+          ],
+          "Rédigez cinq tests pour le formulaire de recherche du site. Essayez une ligne vide, une faute de frappe et diverses variantes d'un mot. Notez où les résultats divergent de vos attentes."
+        ],
+        "AS": [
+          "Expliquer par des images et des histoires",
+          [
+            "Concepteur de cours en ligne",
+            "Transforme des contenus complexes en une série d'exemples et d'exercices clairs."
+          ],
+          [
+            "Directeur d'atelier créatif",
+            "Conçoit des activités et aide les participants à trouver leur propre mode d'expression."
+          ],
+          [
+            "Médiateur culturel dans un musée",
+            "Crée des visites guidées et des jeux qui aident les visiteurs à découvrir l'exposition."
+          ],
+          "Prenez un sujet dans lequel vous êtes fort. Inventez une métaphore, un dessin et un petit exercice pour l'expliquer à un débutant en trois minutes."
+        ],
+        "AE": [
+          "Inventer du nouveau et captiver son public",
+          [
+            "Producteur créatif",
+            "Conçoit le concept du projet, cherche des partenaires et rassemble l'équipe."
+          ],
+          [
+            "Responsable de marque",
+            "Détermine ce qui rendra le produit mémorable pour les clients et organise sa promotion."
+          ],
+          [
+            "Directeur artistique",
+            "Définit le style visuel et explique à l'équipe et au client la signification des choix créatifs."
+          ],
+          "Imaginez un événement urbain. Donnez-lui un nom, élaborez une affiche et rédigez un court discours pour un potentiel partenaire."
+        ],
+        "AC": [
+          "Donner une forme à des informations complexes",
+          [
+            "Graphiste d'édition",
+            "Rassemble le texte et les illustrations en un système de pages lisible."
+          ],
+          [
+            "Rédacteur technique",
+            "Crée des instructions et veille à la cohérence des termes et des étapes."
+          ],
+          [
+            "Monteur vidéo",
+            "Sélectionne les séquences de tournage, construit le récit et ajuste le rythme à la seconde près."
+          ],
+          "Prenez une longue annonce ou une recette. Transformez-la en une page avec des titres, des étapes et un seul schéma. Vérifiez si on peut trouver l'élément clé en cinq secondes."
+        ],
+        "SE": [
+          "Rassembler les gens autour d'un objectif commun",
+          [
+            "Responsable du développement des partenariats",
+            "Découvre les intérêts des deux parties et négocie des projets communs."
+          ],
+          [
+            "Recruteur",
+            "Échange avec les candidats sur leurs objectifs et aide l'équipe à choisir un nouveau collègue."
+          ],
+          [
+            "Coordinateur de bénévoles",
+            "Recrute des participants, répartit les rôles et soutient l'équipe."
+          ],
+          "Élaborez un projet utile pour votre quartier. Décrivez qui vous inviteriez dans l'équipe et rédigez deux invitations différentes en tenant compte de leurs intérêts."
+        ],
+        "SC": [
+          "Organiser l'aide aux autres",
+          [
+            "Coordinateur de formation",
+            "Établit l'emploi du temps, accompagne les apprenants et les aide à ne rien rater."
+          ],
+          [
+            "Spécialiste du service client",
+            "Aide à résoudre les demandes et enrichit la base de solutions préétablies."
+          ],
+          [
+            "Administrateur de clinique",
+            "Coordonne les rendez-vous et explique aux visiteurs la marche à suivre."
+          ],
+          "Imaginez qu'un nouveau membre rejoint l'équipe demain. Créez pour lui un plan de première journée, une liste de contacts utiles et des réponses à trois questions probables."
+        ],
+        "EC": [
+          "Diriger le travail de l'équipe",
+          [
+            "Chef de projet",
+            "Aligne les objectifs, répartit les tâches et surveille les délais et le budget."
+          ],
+          [
+            "Acheteur",
+            "Compare les offres, négocie et contrôle les livraisons."
+          ],
+          [
+            "Organisateur d'événements",
+            "Recrute des prestataires, rédige le programme et coordonne les équipes le jour J."
+          ],
+          "Planifiez une réunion pour dix personnes. Fixez un budget, répartissez les tâches et préparez un plan B au cas où la salle tombera en panne."
+        ]
+      },
+      "insights": {
+        "RI": "Vous êtes attiré par les problèmes que l'on peut résoudre en pratiquant. Par exemple, identifier pourquoi un appareil plante, le réparer et le tester à nouveau.",
+        "RA": "Vous aimez imaginer le design d'un objet puis le réaliser vous-même. Regardez vers les métiers où le croquis devient un produit tangible.",
+        "RS": "Vous aimez agir concrètement. Par exemple, montrer à quelqu'un comment utiliser un nouvel appareil et l'aider à obtenir son premier succès.",
+        "RE": "Vous êtes curieux de comprendre le fonctionnement des choses et de négocier avec les gens. Commencez par un projet technique dont vous êtes responsable de la conception à la livraison.",
+        "RC": "Vous appréciez les tâches combinant la main d'œuvre et la précision. Par exemple, vérifier un équipement selon une liste et repérer l'usure d'une pièce avant qu'elle ne casse.",
+        "IA": "Vous aimez comprendre comment fonctionne quelque chose et imaginer comment l'améliorer. Regardez vers les métiers où l'on peut poser des questions, tester des hypothèses et créer ses propres solutions.",
+        "IS": "Vous êtes attiré par les problèmes où il faut comprendre la situation d'autrui pour aider une personne précise. Par exemple, comprendre pourquoi un élève a du mal à maîtriser un sujet et adapter son explication.",
+        "IE": "Vous aimez trouver des preuves convaincantes et influencer les décisions. Regardez vers les tâches où vous pouvez vérifier une idée avec des données avant de proposer un plan d'action à l'équipe.",
+        "IC": "Vous aimez organiser l'information et repérer ce que les autres manquent. Par exemple, croiser plusieurs notes disjointes pour comprendre pourquoi un processus a échoué.",
+        "AS": "Vous aimez inventer et partager des idées. Pensez aux tâches où un bon exemple, une histoire ou un exercice aident quelqu'un à apprendre quelque chose de nouveau.",
+        "AE": "Vous êtes intéressé par l'invention de solutions originales et la conviction des autres à les soutenir. Regardez vers des postes où vous pourrez proposer une idée et rassembler une équipe autour d'elle.",
+        "AC": "Vous vous sentez proche des tâches mêlant créativité et règles claires. Par exemple, transformer un sujet complexe en une série d'illustrations compréhensibles.",
+        "SE": "Vous êtes attiré par l'opportunité de rassembler des gens. Vous pourriez être intéressé par comprendre les objectifs de différents participants, convenir des rôles et mener le projet à bien ensemble.",
+        "SC": "Vous aimez aider les gens et anticiper les détails. Par exemple, transformer une procédure confuse en une suite d'étapes claires et guider un débutant.",
+        "EC": "Vous aimez les négociations et l'organisation du travail. Regardez vers des rôles où il faut convenir d'un objectif, répartir les ressources et suivre le résultat."
+      },
+      "reviewTitle": "Vos réponses",
+      "toJobs": "Voir les métiers",
+      "singleText": "À votre intérêt principal, ajoutez une orientation qui vous intéresserait à essayer.",
+      "aboutBody": "Vous voulez changer de domaine ou choisir votre première profession ? Évaluez 30 activités et voyez dans quel travail vos intérêts se combinent.",
+      "aboutMethod": "Dans ce test d'orientation professionnelle, nous utilisons le modèle des intérêts professionnels de John Holland. Les questions et exemples ont été rédigés par la rédaction.",
+      "pick": "Choisissez une orientation",
+      "yourChoice": "Exemples pour deux orientations choisies.",
+      "once": "Pour ce résultat, vous pouvez choisir une combinaison. Nous montrerons trois métiers et une activité.",
+      "pickTitle": "Quels intérêts souhaitez-vous combiner ?",
+      "confirmPair": "Afficher trois métiers",
+      "report": {
+        "name": "Mon profil professionnel",
+        "eyebrow": "Rapport personnalisé · PDF, 16 pages",
+        "heading": "Par quel métier commencer ?",
+        "lead": "Le rapport « Mon profil professionnel » vous permet de comparer le quotidien de plusieurs métiers et de repérer les compétences à développer.",
+        "benefits": [
+          "15 métiers expliqués, avec des pistes pour voir lesquels pourraient vous intéresser",
+          "3 exercices pratiques avec analyse des solutions pour tester différents rôles",
+          "Analyse de deux offres d'emploi et un plan sur 30 jours pour vérifier votre choix"
+        ],
+        "regular": 790,
+        "price": 490,
+        "buy": "Acheter le rapport pour {price}",
+        "regularLabel": "Prix normal",
+        "note": "Achat unique · Sans abonnement",
+        "preview": "Voir un aperçu",
+        "previewTitle": "Aperçu du rapport",
+        "exampleNote": "Profil fictif d'Anna Martin",
+        "samples": [
+          "Couverture et première recommandation",
+          "Analyse des réponses d'Anna Martin",
+          "Comparaison de deux offres d'emploi"
+        ],
+        "prev": "Page précédente",
+        "next": "Page suivante",
+        "counter": "{i} sur {total}",
+        "zoom": "Zoomer la page",
+        "fit": "Réduire la page",
+        "close": "Fermer",
+        "orderTitle": "Votre commande",
+        "orderTotal": "À payer",
+        "orderPreview": "Aperçu du formulaire",
+        "orderNote": "Le paiement et l'envoi des lettres sont désactivés. La commande n'est pas créée et les fonds ne sont pas débités.",
+        "selection": "Intérêts sélectionnés",
+        "return": "Retour au résultat",
+        "demo": "Résultat de démonstration"
+      },
+      "checkout": {
+        "t0": "Payer {price}",
+        "t1": "Le paiement n'est pas disponible.",
+        "t2": "Impossible de passer commande actuellement. Réessayez plus tard.",
+        "t3": "Impossible de récupérer le prix. Rafraîchissez la page pour réessayer.",
+        "t4": "Affichage local. La connexion bancaire est désactivée.",
+        "t5": "Indiquez un nom pour la couverture.",
+        "t6": "Les adresses ne correspondent pas. Vérifiez les deux champs.",
+        "t7": "Pour revenir à la commande, autorisez le site à stocker des données dans le navigateur.",
+        "t8": "Le résultat a changé. Rafraîchissez la page et vérifiez vos réponses.",
+        "t9": "Commande en cours de traitement…",
+        "t10": "Le prix a changé. Vérifiez le nouveau montant et confirmez le paiement.",
+        "t11": "Vérifiez l'adresse e-mail.",
+        "t12": "Vérifiez le nom pour la couverture.",
+        "t13": "Résultat non vérifié. Veuillez rafraîchir la page.",
+        "t14": "Trop d'essais. Réessayez plus tard.",
+        "t15": "La commande est déjà en cours. Réessayez dans une minute.",
+        "t16": "Impossible de payer le rapport maintenant. Réessayez plus tard.",
+        "t17": "Échec de la création du paiement. Réessayez plus tard.",
+        "t18": "Impossible d'aller au paiement. Vérifiez votre connexion et réessayez.",
+        "t19": "Retour au résultat",
+        "t20": "Au test",
+        "t21": "Statut de la commande inaccessible",
+        "t22": "Ouvrez cette page dans le navigateur où vous avez passé la commande. Si l'argent a été débité, attendez le courriel avec le rapport ou contactez le support avec le numéro de commande.",
+        "t23": "En attente de confirmation bancaire",
+        "t24": "Si l'argent a déjà été débité, ne payez pas la commande à nouveau. Vous pouvez vérifier le statut sur cette page.",
+        "t25": "Paiement effectué",
+        "t26": "Le PDF est prêt. Vous pouvez le télécharger ici tant que le courriel est en cours de route.",
+        "t27": "Votre rapport est en préparation. Nous vous l'envoyerons par courriel, même si vous fermez la page.",
+        "t28": "Rapport envoyé",
+        "t29": "Vérifiez vos courriels et le dossier « Spam ». Si vous ne recevez rien, contactez le support avec le numéro de commande.",
+        "t30": "Paiement remboursé",
+        "t31": "Le téléchargement n'est pas disponible pour cette commande.",
+        "t32": "Paiement échoué",
+        "t33": "Vérifiez le statut dans votre banque. Si aucun débit n'a été effectué, retournez au résultat et recommencez le paiement.",
+        "t34": "Impossible de vérifier le paiement",
+        "t35": "Si le montant a été débité, ne payez pas à nouveau. Mettez à jour le statut dans une minute.",
+        "t36": "Nom pour la couverture",
+        "t37": "Adresse e-mail pour le rapport",
+        "t38": "Répétez l'adresse",
+        "t39": "J'accepte le traitement de mon nom, de mon e-mail, des 30 réponses, des domaines sélectionnés et du temps de passage du test pour la commande, la préparation et l'envoi du rapport.",
+        "t40": "Confidentialité",
+        "t41": "En payant la commande, vous acceptez les conditions de l'offre.",
+        "t42": "Conditions de l'offre",
+        "t43": "Conditions de retour",
+        "t44": "Payer",
+        "t45": "Paiement via Prodamus. Une fois le paiement confirmé, vous recevrez le PDF par e-mail.",
+        "t46": "Mon profil professionnel · commande",
+        "t47": "Vérification du paiement",
+        "t48": "Vérifier à nouveau",
+        "t49": "Contacter le support",
+        "t50": "Anna Martin"
+      },
+      "sheet": {
+        "next": "Continuez à la page suivante, question 16.",
+        "last": "Vérifiez que toutes les lignes sont complètes, puis passez à la page 3.",
+        "s2": "Orientation",
+        "s3": "Circulez un chiffre par ligne. Évaluez votre intérêt pour l'activité elle-même, même si vous ne la maîtrisez pas encore.",
+        "s4": "Comment lire les résultats",
+        "s5": "1. Additionnez les scores",
+        "s6": "Dans chaque ligne, repérez les cinq questions indiquées. Notez vos scores sous leurs numéros et additionnez-les. Chaque total peut aller de 0 à 20.",
+        "s7": "Total",
+        "s8": "2. Choisissez deux domaines",
+        "s9": "Si les deux plus hauts totaux dépassent 10 et sont supérieurs au troisième, cochez ces domaines. Si un seul leader dépasse 10, gardez-le. Si plusieurs domaines partagent la deuxième place avec un score supérieur à 10, en choisissez un. Si tous les autres totaux sont inférieurs ou égaux à 10, choisissez n'importe quel deuxième domaine.",
+        "s10": "Si trois domaines ou plus sont en première place avec un score supérieur à 10, choisissez-en deux. En cas d'égalité sur toutes les échelles ou d'un maximum d'au plus 10, choisissez n'importe quels deux domaines que vous souhaitez explorer.",
+        "s11": "Par exemple, la recherche et la créativité",
+        "s12": "Dans le journalisme scientifique, ces intérêts peuvent se combiner. Choisissez une actualité, vérifiez-la auprès de la source primaire et résumez-la en cinq phrases. Que souhaitez-vous répéter ?",
+        "s13": "3. Regardez des exemples de métiers",
+        "s14": "Ouvrez le test en ligne et transférez vos scores dans l'ordre. Vous verrez trois métiers et une tâche pratique. Les scores reflètent l'intérêt pour les activités. Une vérification séparée sera nécessaire pour évaluer les compétences."
+      }
+    },
     "tests": {
-      "title": "Tests de personnalité : DISC, tempérament et Big Five",
-      "description": "Explorez votre façon de communiquer avec le DISC, vos réactions au stress avec le test de tempérament ou vos traits de personnalité avec le Big Five. Sans inscription.",
+      "title": "Tests de personnalité et d’orientation · DISC & Big Five",
+      "description": "Tests gratuits de personnalité et d’orientation. Que souhaitez-vous apprendre sur vous-même ? Choisissez un test et consultez vos résultats dès la dernière réponse.",
       "eyebrow": "Tests",
-      "h1": "Tests de personnalité gratuits",
+      "h1": "Tests gratuits de personnalité et d’orientation",
       "lead": "Que souhaitez-vous apprendre sur vous-même ? Choisissez un test et consultez vos résultats dès la dernière réponse.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Votre façon d'agir, de communiquer et de décider. Vous découvrirez votre style dominant parmi les quatre (D, I, S, C), celui des 16 profils qui vous correspond, vos points forts et vos axes de progression.", "facts": ["96 affirmations · environ 10 minutes", "4 styles et 16 profils", "Gratuit, sans inscription"], "button": "Passer le test DISC", "more": "Qu'est-ce que le DISC ?" },
@@ -3120,7 +3694,7 @@
             },
             {
               "q": "Puis-je passer le MBTI ici ?",
-              "a": "Ce site propose le DISC, le test de tempérament et le Big Five. Vous trouverez dans les sources le guide officiel des résultats du MBTI."
+              "a": "Ce site propose le DISC, le test de tempérament, le Big Five et un test d’orientation. Vous trouverez dans les sources le guide officiel des résultats du MBTI."
             }
           ],
           "sources": [
@@ -3799,7 +4373,7 @@
       "hi": "Bonjour, je m’appelle Armen.",
       "team": "En réunion, certains lancent cinq idées en quelques minutes. D’autres disent à peine un mot, puis envoient le soir même un plan d’action détaillé. Quand je dirige une équipe, je tiens à comprendre ce dont chacun a besoin pour donner le meilleur de lui-même.",
       "career": "J’ai passé une grande partie de ma carrière dans **le commerce en ligne et le commerce international**. J’ai aidé des entreprises à vendre à l’étranger, piloté des projets spéciaux pour une place de marché en ligne, puis dirigé l’activité d’importation d’une entreprise de logistique. Mon équipe a travaillé avec **plus de 190 partenaires** dans le monde entier.",
-      "testsTitle": "Trois tests en 13 langues",
+      "testsTitle": "Quatre tests en 13 langues",
       "discBody": "Comment réagissez-vous quand on avance soudain une échéance ? Le DISC vous aide à comprendre comment vous communiquez, prenez des décisions et travaillez avec les autres sous pression.",
       "discTime": "Environ 10 minutes",
       "bigFive": "Les Big Five",
@@ -3807,7 +4381,7 @@
       "bigFiveTime": "Environ 15 minutes",
       "how": "Comment ça marche",
       "qFree": "Qu’est-ce qui est gratuit ?",
-      "free": "Les trois tests sont gratuits. Dès que vous avez terminé, vous découvrez votre profil et une brève explication de vos résultats. Aucune inscription ni adresse e-mail n’est nécessaire.",
+      "free": "Les quatre tests sont gratuits. Dès que vous avez terminé, vous découvrez votre profil et une brève explication de vos résultats. Aucune inscription ni adresse e-mail n’est nécessaire.",
       "paid": "Pour aller plus loin, vous pouvez acheter un rapport détaillé ou un kit pour animer un atelier avec votre équipe.",
       "qAccess": "Qui peut voir mes résultats ?",
       "personal": "Vos résultats s’affichent dans votre navigateur. Si vous demandez à recevoir une copie de votre profil DISC par e-mail, nous conservons votre profil ainsi que votre adresse e-mail.",
@@ -3819,7 +4393,7 @@
       "bigFiveMethod": "Le test des **Big Five** comporte 100 affirmations adaptées des Big Five Aspect Scales, accessibles via l’International Personality Item Pool. Cette version n’a pas fait l’objet d’une validation indépendante. Les comparaisons sont indicatives et reposent sur une seule étude menée auprès d’environ 2 600 personnes.",
       "independent": "Test DISC est un projet indépendant, sans lien avec Wiley (DiSC®) ni TTI Success Insights.",
       "qHiring": "Ces tests peuvent-ils m’aider à décider qui recruter ?",
-      "hiring": "Ne prenez jamais une décision de recrutement sur la seule base d’un score. Les trois tests reflètent la façon dont une personne se perçoit à un moment donné. Ils ne mesurent ni les compétences professionnelles ni l’intelligence et ne permettent pas de poser un diagnostic.",
+      "hiring": "Ne prenez jamais une décision de recrutement sur la seule base d’un score. Les quatre tests reflètent la façon dont une personne se perçoit à un moment donné. Ils ne mesurent ni les compétences professionnelles ni l’intelligence et ne permettent pas de poser un diagnostic.",
       "example": "Si la personne souhaite parler de ses résultats, demandez-lui un exemple concret. « Dans quelle situation au travail cette description vous correspondait-elle bien ? Vous souvenez-vous d’une fois où vous avez réagi autrement ? »",
       "write": "J’aimerais avoir votre avis",
       "invite": "Quel passage de votre profil vous a fait dire « C’est tout moi » ? Y a-t-il une phrase que vous rayeriez ? Si vous avez comparé vos résultats en équipe, de quoi avez-vous fini par parler ?",
@@ -3878,6 +4452,7 @@
       }
     },
     "policy": {
+      "purchaseCareer": "Pour commander le rapport « Mon profil professionnel », nous récupérons votre nom, votre e-mail, 30 évaluations d'activités, deux domaines choisis et le temps de test. Ces données servent au calcul, à la préparation du PDF et à l'envoi de l'email. Le nom et le code sont supprimés 30 jours après l'envoi, ou 7 jours pour une commande non payée. Le fichier est téléchargeable pendant 30 jours. Les données de paiement et de commande sont traitées selon les conditions {offer}, comme pour l'achat de la version étendue DISC.",
       "purchaseBf": "Si vous achetez le rapport Big Five détaillé, nous traitons votre adresse e-mail, les données de la commande, le nom indiqué pour le rapport, les scores totaux des dix aspects et la date et l’heure du test. Les réponses aux affirmations prises séparément ne sont pas envoyées au serveur. Nous supprimons le code du résultat et le nom 30 jours après l’envoi du rapport ou, si la commande reste impayée, au bout de 7 jours. Les données de la commande sont conservées dans les mêmes conditions que pour le rapport DISC détaillé. Le traitement repose sur le contrat conclu conformément aux {offer}.",
       "title": "Politique de traitement des données personnelles — test DISC",
       "description": "Qui traite les données sur disc-test.org et pourquoi, où elles sont conservées, combien de temps et comment les faire supprimer.",
@@ -3894,7 +4469,7 @@
           "h": "Quelles données nous utilisons",
           "p": [
             "Aucune saisie n'est nécessaire pour passer le test. Pendant le test, vos réponses sont enregistrées ; ensuite, le résultat, la langue choisie et une mention indiquant que vous avez vu l'avis relatif aux cookies. Tout cela est conservé dans le stockage local de votre navigateur. La première fois que vous ouvrez le site dans la journée, une marque de visite anonyme est envoyée au serveur du site : uniquement la langue de la version du site ; le serveur l'enregistre avec son heure d'arrivée, et votre navigateur garde la date pour ne pas la renvoyer le même jour. Ces marques nous servent à compter combien de personnes visitent le site. Lorsque vous commencez le test, une marque de début anonyme est envoyée au serveur du site : uniquement la langue de la version du site. Lorsque vous terminez le test, un autre enregistrement anonyme y est envoyé : le profil obtenu et la langue de la version du site, sans nom, e-mail, réponses ni code de résultat. Ces enregistrements nous servent à compter combien de fois le test est commencé et terminé et quels profils reviennent le plus souvent ; un enregistrement ne peut pas être relié à vous et aucune adresse IP n'est conservée avec lui. Lorsque vous cliquez sur « Enregistrer en PDF », vos réponses et la date du test — sans nom ni e-mail — sont envoyées au serveur du site, qui génère le fichier du rapport de synthèse, vous le renvoie et ne conserve rien.",
-            "Test de tempérament — Vos réponses restent dans votre navigateur. Si vous poursuivez avec le Big Five, vos 40 réponses sont reprises. Il vous reste 60 questions.",
+            "Test de tempérament — Vos réponses restent dans votre navigateur. Si vous poursuivez avec le Big Five, vos 40 réponses sont reprises. Il vous reste 60 questions. Test d’orientation professionnelle — Le résultat gratuit est stocké dans votre navigateur. Lors de la commande du PDF, nous récupérons vos données pour préparer et envoyer le rapport.",
             "Vous indiquez votre nom et votre adresse e-mail si vous le souhaitez, sur l'écran du résultat, pour recevoir le rapport par e-mail. Avant l'envoi du formulaire, nous vous demandons de cocher la case de {consent}. Ensuite, le nom, l'adresse e-mail, la langue, la date du test et le résultat sont transmis au serveur du site : il vous envoie l'e-mail avec le résultat et enregistre ces données dans la base de résultats."
           ]
         },
@@ -3902,7 +4477,7 @@
           "h": "Où les données sont conservées et à qui elles sont transmises",
           "p": [
             "La base de résultats se trouve sur un serveur que le propriétaire du site loue auprès d'un hébergeur. Les e-mails sont envoyés par un service de messagerie. Ces sociétés traitent les données pour notre compte et uniquement pour le fonctionnement du site. L'e-mail part à l'adresse que vous avez vous-même indiquée. Les données ne sont ni transmises ni vendues à des tiers pour leurs propres finalités.",
-            "Seules les personnes ayant coché la case de consentement distincte — dans le formulaire d'envoi du résultat, dans le formulaire d'abonnement de la page d'accueil ou dans le formulaire « Recevoir le questionnaire par e-mail » de la page « Test en PDF » — reçoivent la newsletter. Après le formulaire d'abonnement de la page d'accueil, un e-mail contenant un lien de confirmation est envoyé : sans confirmation, la newsletter n'est pas envoyée et l'adresse est supprimée au bout de 7 jours. Questionnaires DISC, Big Five et de tempérament. Je fournis mon e-mail, mon rôle, le test et la langue pour recevoir un lien. La demande et le téléchargement sont enregistrés 7 jours, mon e-mail dans la preuve de consentement pendant 3 ans. Mes données ne figurent sur une liste par rôle que si je donne un accord distinct et le confirme lors du téléchargement, jusqu’à mon désabonnement. La base conserve le consentement, sa date et son texte, et votre adresse e-mail, votre nom (si vous l'avez indiqué), votre langue et le résultat de votre test (si vous vous l'êtes envoyé par e-mail) servent à vous envoyer des e-mails de disc-test.org : contenus sur le DISC, nouveaux tests, conseils pour l'évolution de carrière et la recherche d'emploi, actualités du site et offres promotionnelles. Les liens des e-mails de la newsletter passent par le serveur du site : chaque e-mail porte son propre identifiant, et le serveur enregistre si vous avez cliqué sur un lien de cet e-mail et à quel moment. Cela nous permet d'envoyer un rappel uniquement aux personnes que l'e-mail a intéressées et de savoir quels e-mails sont utiles. Ces enregistrements sont conservés jusqu'au désabonnement, et au plus un an. Vous pouvez vous désabonner à tout moment, via le lien présent dans chaque e-mail ou en écrivant à {email}.",
+            "Seules les personnes ayant coché la case de consentement distincte — dans le formulaire d'envoi du résultat, dans le formulaire d'abonnement de la page d'accueil ou dans le formulaire « Recevoir le questionnaire par e-mail » de la page « Test en PDF » — reçoivent la newsletter. Après le formulaire d'abonnement de la page d'accueil, un e-mail contenant un lien de confirmation est envoyé : sans confirmation, la newsletter n'est pas envoyée et l'adresse est supprimée au bout de 7 jours. Questionnaires DISC, Big Five, de tempérament et d’orientation. Je fournis mon e-mail, mon rôle, le test et la langue pour recevoir un lien. La demande et le téléchargement sont enregistrés 7 jours, mon e-mail dans la preuve de consentement pendant 3 ans. Mes données ne figurent sur une liste par rôle que si je donne un accord distinct et le confirme lors du téléchargement, jusqu’à mon désabonnement. La base conserve le consentement, sa date et son texte, et votre adresse e-mail, votre nom (si vous l'avez indiqué), votre langue et le résultat de votre test (si vous vous l'êtes envoyé par e-mail) servent à vous envoyer des e-mails de disc-test.org : contenus sur le DISC, nouveaux tests, conseils pour l'évolution de carrière et la recherche d'emploi, actualités du site et offres promotionnelles. Les liens des e-mails de la newsletter passent par le serveur du site : chaque e-mail porte son propre identifiant, et le serveur enregistre si vous avez cliqué sur un lien de cet e-mail et à quel moment. Cela nous permet d'envoyer un rappel uniquement aux personnes que l'e-mail a intéressées et de savoir quels e-mails sont utiles. Ces enregistrements sont conservés jusqu'au désabonnement, et au plus un an. Vous pouvez vous désabonner à tout moment, via le lien présent dans chaque e-mail ou en écrivant à {email}.",
             "L'hébergeur reçoit les données techniques habituelles de la requête : adresse IP, type de navigateur, adresse de la page. Les polices sont servies par ce site lui-même. Les statistiques de visite sont collectées par un service d'analyse d'audience : il reçoit des données de visite — l'adresse de la page, la provenance, le type d'appareil et de navigateur — et un enregistrement des actions sur la page ; les champs nom et e-mail sont exclus de l'enregistrement. Sur l'écran du résultat, l'adresse de la page contient le code du résultat : vos réponses, la date du test et votre nom si vous l'avez indiqué, mais pas votre e-mail. Vous pouvez arrêter la collecte dans les paramètres du navigateur ou avec un bloqueur de traceurs. Aucun traceur publicitaire n'est utilisé."
           ]
         },
@@ -3973,7 +4548,7 @@
       "description": "Texte du consentement au traitement des données personnelles que vous donnez en envoyant les formulaires de disc-test.org.",
       "h1": "Consentement au traitement des données personnelles",
       "lead": "En cochant, dans un formulaire du site disc-test.org, la case de consentement au traitement des données personnelles et en envoyant ce formulaire, je donne librement, de ma propre volonté et dans mon propre intérêt, mon consentement au responsable du traitement — {owner} — pour le traitement de mes données personnelles aux conditions exposées ci-dessous.",
-      "paperForm": "Questionnaires DISC, Big Five et de tempérament. Je fournis mon e-mail, mon rôle, le test et la langue pour recevoir un lien. La demande et le téléchargement sont enregistrés 7 jours, mon e-mail dans la preuve de consentement pendant 3 ans. Mes données ne figurent sur une liste par rôle que si je donne un accord distinct et le confirme lors du téléchargement, jusqu’à mon désabonnement.",
+      "paperForm": "Questionnaires DISC, Big Five, de tempérament et d’orientation. Je fournis mon e-mail, mon rôle, le test et la langue pour recevoir un lien. La demande et le téléchargement sont enregistrés 7 jours, mon e-mail dans la preuve de consentement pendant 3 ans. Mes données ne figurent sur une liste par rôle que si je donne un accord distinct et le confirme lors du téléchargement, jusqu’à mon désabonnement.",
       "sections": [
         {
           "h": "Finalités du traitement et données traitées",
@@ -5497,6 +6072,15 @@
       }
     },
     "offer": {
+      "careerReport": {
+        "h": "1. Rapport personnel « Mon profil professionnel »",
+        "p": [
+          "1.1. À partir de vos résultats au test d’orientation, nous préparons un PDF personnalisé dans la langue choisie et vous l’envoyons par e-mail. Il comprend une analyse de vos centres d’intérêt, 15 métiers, trois exercices avec des exemples de solutions, une comparaison de deux offres d’emploi et un programme sur 30 jours.",
+          "1.2. Le Commanditaire indique son nom et son adresse e-mail. Pour préparer le rapport, le Site transmet ces données ainsi que les évaluations des 30 activités, deux domaines d'intérêt et le temps passé au test au Commanditaire. Le coût est indiqué avant le paiement. Le paiement est unique.",
+          "1.3. Après confirmation du paiement, le logiciel rassemble automatiquement le rapport à partir de matériaux préparés à l'avance. La création a utilisé l'intelligence artificielle. Les recommandations sont informatives et ne garantissent pas l'emploi.",
+          "1.4. Les conditions générales d'offre, les droits sur les fichiers et le remboursement s'appliquent."
+        ]
+      },
       "bfSection": {
       "h": "13. Rapport Big Five détaillé",
       "p": [
@@ -5558,7 +6142,7 @@
           "text": "5.9. L'Acheteur de codes peut renoncer aux Codes d'accès non utilisés achetés sur le Site tant qu'ils sont valables : le prix de chaque Code d'accès non utilisé lui est alors remboursé au prix auquel il a été acheté, et ce Code d'accès cesse d'être valable. La somme versée pour un Code d'accès déjà accepté par le Site n'est pas remboursée. Le remboursement est effectué conformément aux articles 5.5 à 5.7 ; la demande doit indiquer le numéro de commande."
         }
       ],
-      "edition": "Version du 16 décembre 2026. Traduction française mise à jour le 16 décembre 2026.",
+      "edition": "Version du 22 décembre 2026. Traduction française mise à jour le 22 décembre 2026.",
       "note": "Ce texte est la traduction française des conditions originales publiées à l'adresse {original}. En cas de divergence entre les deux textes, l'original prévaut, sauf pour le prix et les modalités de paiement : pour la version française du Site, ceux-ci sont régis par les articles 1 et 3 de la présente traduction.",
       "seller": "Manukyan Armen, entrepreneur individuel, N° d’identification fiscale (INN) {inn}",
       "lead": "Le présent document constitue une offre officielle (offre au public) de conclure un contrat portant sur le service payant « Profil DISC détaillé », ainsi qu'un contrat de fourniture du Kit de l'animateur DISC (article 10), aux conditions énoncées ci-dessous. Cette offre émane de {seller} (ci-après « le Prestataire »). Le paiement du service ou du Kit vaut acceptation pleine, entière et sans réserve des présentes conditions (acceptation de l'offre).",
@@ -5684,6 +6268,12 @@
       ]
     },
     "refund": {
+      "careerReport": {
+        "h": "Rapport de carrière « Mon profil professionnel »",
+        "p": [
+          "Si le rapport n'est pas reçu sous 24 heures ou si nous ne résolvons pas le problème sous trois jours ouvrables, le remboursement est total. Par exemple, si le fichier ne s'ouvre pas ou contient un nom étranger. Précisez le numéro de commande dans votre demande."
+        ]
+      },
       "bfSection": {
       "h": "Rapport Big Five détaillé",
       "p": [
@@ -7607,6 +8197,7 @@
       }
     },
     "howMade": {
+      "careerMethod": "Une fois le paiement confirmé, le programme s’appuie sur vos 30 réponses et les deux domaines choisis pour sélectionner des contenus rédigés à l’avance avec l’aide de l’IA. Votre PDF personnalisé présente 15 métiers, trois exercices avec des exemples de solutions et un programme sur 30 jours.",
       "bigfive": {
       "h": "Le rapport Big Five détaillé",
       "p": [

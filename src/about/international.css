@@ -93,3 +93,8 @@
 @media (max-width:950px){
   #disc-founder-__LANG__ .df-top button.df-hamb{display:inline-flex}
 }
+
+@media(min-width:901px){
+  #disc-founder-__LANG__ .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  #disc-founder-__LANG__ .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}
+}

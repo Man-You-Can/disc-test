@@ -15,12 +15,17 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
     css: localize(css), pageJs: localize(js) };
   if (ru) {
     files.push('src/about-ru.html');
-    return { ...page, content: read('../about-ru.html') };
+    const c = L.content.careerTest;
+    const content = read('../about-ru.html').replace('{{careerName}}',escFull(c.nav))
+      .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
+      .replace('{{careerMethod}}',escFull(c.aboutMethod));
+    return { ...page, content, css:page.css + '@media(min-width:901px){#disc-founder-ru .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}#disc-founder-ru .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}}' };
   }
 
   files.push('src/about/international.html', 'src/about/international.css', 'src/about/international.js');
   const tp = L.content.temperament, [disc, bigFive] = L.content.tests.items;
-  const values = { ...L.content.about, allTests: L.ui['nav.tests'],
+  const c=L.content.careerTest;
+  const values = { ...L.content.about, careerName:c.name,careerAction:c.start,careerBody:c.aboutBody,careerMethod:c.aboutMethod,careerTime:c.facts.join(' · '), allTests: L.ui['nav.tests'],
     discAction: disc.button, bigFiveAction: bigFive.button, tpName: tp.nav, tpBody: tp.aboutBody,
     tpTime: tp.facts[0], tpAction: tp.start, tpMethod: tp.methodText, tpContinue: tp.aboutCarry, brand: L.brand, email: feedbackEmail, year: String(new Date().getFullYear()),
     disc: L.lang === 'de' ? 'DISG' : 'DISC', paperX: L.dir === 'rtl' ? '202' : '76',

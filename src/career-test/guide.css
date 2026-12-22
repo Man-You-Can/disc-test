@@ -1,0 +1,36 @@
+.cg-guide{overflow-wrap:anywhere}
+.cg-guide h1{text-wrap:balance}
+.cg-guide .btn{width:auto;max-width:100%;white-space:normal;text-align:center}
+.cg-guide .cg-grid,.cg-links,.cg-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#career .cg-links,.cg-guide .cg-links,.cg-guide .cg-roles{list-style:none;padding:0;margin:16px 0}
+.cg-guide .cg-links li,.cg-guide .cg-roles li{margin:0}
+.cg-links a,.cg-grid a,.cg-exercise,.cg-guide details{display:block;color:var(--ink);background:var(--surface);text-decoration:none;border:1px solid var(--line);border-radius:14px}
+.cg-links a,#career .cg-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;height:100%;padding:14px 17px;font-size:15px;line-height:1.4;font-weight:500}
+.cg-links svg{width:18px;height:18px;flex-shrink:0;color:var(--muted)}
+.cg-grid a,.cg-exercise{padding:18px}
+.cg-grid svg{display:block;width:24px;height:24px;margin-bottom:12px;color:var(--s)}
+.cg-grid span{display:block;color:var(--muted);font-size:15px;margin-top:5px}
+.cg-links a:hover,.cg-grid a:hover,#career .cg-links a:hover{border-color:var(--ink)}
+.cg-exercise{border-inline-start:4px solid var(--s);margin:24px 0}
+.cg-exercise p,.cg-roles p{margin:5px 0 0}
+.cg-guide .cg-roles li{padding:16px 0;border-top:1px solid var(--line)}
+.cg-roles h3{margin:7px 0 0}
+.cg-roles a{font-size:14px}
+.cg-guide details{margin:10px 0}
+.cg-guide summary{cursor:pointer;padding:15px 18px;font-weight:600}
+.cg-guide details p{padding:0 18px 17px;margin:0}
+.cg-pages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cg-pages a{font-size:14px}
+.cg-pages img{display:block;width:100%;height:auto;margin-bottom:8px;border:1px solid var(--line);border-radius:8px}
+#career .cg-links a{background:#fff;border-color:var(--stroke);color:var(--text);text-decoration:none}
+#career .cg-links svg{color:var(--green)}
+#career .ct-groups li{position:relative}
+#career .ct-groups h3 a{color:inherit;text-decoration:none}
+#career .ct-groups h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+#career .ct-groups li:is(:hover,:focus-within){border-color:var(--green)}
+@media(max-width:550px){
+ .cg-guide .cg-grid,.cg-links,.cg-pages{grid-template-columns:1fr}
+ .cg-guide .btn{width:100%}
+ .cg-pages a{display:flex;gap:14px;align-items:center}
+ .cg-pages img{width:90px}
+}

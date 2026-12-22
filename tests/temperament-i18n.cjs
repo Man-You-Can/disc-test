@@ -42,10 +42,10 @@ for(const l of langs){
   const tp=locale.temperament||require('../src/temperament/lang/'+l+'.json');
   const scope=locale.consentDoc.paperForm.split(/[.。]/)[0];
   const about=read(prefix+'about/index.html').split('<div class="df-products">')[1].split('</section>')[0];
-  assert.equal((about.match(/class="df-product"/g)||[]).length,3,l);
+  assert.equal((about.match(/class="df-product"/g)||[]).length,4,l);
   const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
   const list=[items].flat().find(x=>x['@type']==='ItemList');
-  assert.equal(list.itemListElement.length,3,l);
+  assert.equal(list.itemListElement.length,4,l);
   for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/']]){
     assert.ok(catalog.includes('data-goal="tests-'+key+'"'),l+key);
     assert.ok(catalog.includes('href="../'+slug+'pdf/"'),l+slug);

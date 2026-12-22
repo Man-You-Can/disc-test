@@ -83,8 +83,23 @@ const typo = require('./src/typo.js');
 // в русской версии сразу, в остальных — после согласия). Текст уведомления в режиме optin — ui["pd.cookieAsk"], в режиме always — ui["consent.text"].
 const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlwaysLangs || []).includes(L.lang) ? "always" : "optin";
 const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
+// The fourth dropdown can wrap to the start of the second row on tablets.
+const careerNavCss = `
+@media(min-width:641px) and (max-width:740px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline:0;width:auto;max-width:none}
+}
+@media(min-width:741px){
+  .sitenav{position:relative}
+  .sitenav .ct-menu{position:static}
+  .ct-menu .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
+  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
+}`;
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
+  .concat(L.content.careerTest ? ['<style>' + careerNavCss + '</style>'] : [])
   .concat(cfg.yandexMetrikaId ? [`<script>window.DISC_ANALYTICS=${JSON.stringify({ ym: String(cfg.yandexMetrikaId).replace(/\D/g, ""), mode: analyticsMode(L) })};</script>`] : [])
   // закреплённая кнопка расширенного отчёта на всех страницах (src/common.js) — только в языках, где отчёт продаётся (content.product.promo)
   .concat(L.content.product && L.content.product.promo ? [`<script>window.DISC_XBAR=${JSON.stringify(xbarCfg(L)).replace(/</g, "\\u003c")};</script>`] : [])
@@ -287,12 +302,14 @@ const offerSections = L => { const of = L.content.offer; let secs = offerSection
   if (careerCopy(L)) secs = before(careerCopy(L).offer, secs);
   if (facCopy(L)) secs = before(facCopy(L).offer, secs);
   if (packCopy(L)) secs = before(packCopy(L).offer, secs);
+  if (payEndpoint && of.careerReport) secs = before(of.careerReport, secs);
   if (duoCopy(L)) secs = before(duoCopy(L).offer, secs);
   return secs; };
 const refundSections = L => { const rf = L.content.refund, add = [].concat(rf.pairSection && hasPair(L) ? [rf.pairSection] : [], rf.bfSection && hasBfBuy(L) ? [{...rf.bfSection,h:bfCatalog[L.lang].standardName+' / '+bfCatalog[L.lang].premiumName}] : []);
   if (careerCopy(L)) add.push(careerCopy(L).refund);
   if (facCopy(L)) add.push(facCopy(L).refund);
   if (packCopy(L)) add.push(packCopy(L).refund);
+  if (payEndpoint && rf.careerReport) add.push(rf.careerReport);
   if (duoCopy(L)) add.push(duoCopy(L).refund);
   return add.length ? rf.sections.slice(0, -1).concat(add, rf.sections.slice(-1)) : rf.sections; };
 // Расширенный отчёт «Большая пятёрка» (с 2026-11-16, решение заказчика; русская версия — Т-Банк, с вечера 2026-11-16 английская — Prodamus в долларах):
@@ -314,6 +331,7 @@ const policyPurchase = L => { const po = L.content.policy, add = [].concat(po.pu
   if (careerCopy(L)) add.push(careerCopy(L).privacyNote);
   if (facCopy(L)) add.push(facCopy(L).privacyNote);
   if (packCopy(L)) add.push(packCopy(L).privacyNote);
+  if (payEndpoint && po.purchaseCareer) add.push(po.purchaseCareer);
   if (duoCopy(L)) add.push(duoCopy(L).privacyNote);
   return add.length ? Object.assign({}, po.purchase, { p: po.purchase.p.concat(add) }) : po.purchase; };
 // Набор ведущего (/kit/, с 2026-10-25; пока только русская версия): сценарий занятия, слайды, таблица группы, карта команды и карточки —
@@ -512,6 +530,14 @@ const MATERIALS = [...DISC_BASICS, ...DISC_TOPICS, DISC_PDF, DISC_FAQ];
 const HOWMADE_SUB = 'how-reports-are-made/', hasHowMade = L => !!(L.content.howMade && L.ui['nav.howMade']);
 // «Все тесты» (/tests/, с 2026-11-15, по просьбе заказчика; русская версия, тем же днём — все 13 языков): страница со всеми тестами сайта и пункт в шапке сразу после «Тест» —
 // там, где в локали есть content.tests и ui['nav.tests'] (валидатор требует их вместе). Прежние пункты шапки не убираются (private/TESTS-PLAN.md, раздел 2.2).
+const careerTest = require('./src/career-test/build');
+const careerGuide = require('./src/career-test/guide');
+function testCatalog(C) {
+  const tests = C.temperament ? temperament.catalog(C) : C.tests;
+  if (!C.careerTest) return tests;
+  const { name, catalog } = C.careerTest;
+  return { ...tests, items: [...tests.items, {test:'career',name,...catalog}], choose: [catalog.choose,...tests.choose] };
+}
 const temperament = require('./src/temperament/build');
 const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
 // Шапка с 2026-11-15 (решение заказчика: в шапке было 12 пунктов в три строки): «Главная · Все тесты · О DISC ▾ · Услуги · Обратная связь» (до вечера 2026-11-15 первый пункт — «Тест»).
@@ -536,12 +562,13 @@ const navHtmlFor = (L, base, cur) => {
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
   return a(['nav.home', '']) + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
     drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
+    (L.content.careerTest ? drop(L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu') : '') +
     (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], [['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -706,6 +733,7 @@ const homeLocale = L => Object.assign({}, L, {
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
+    L.content.careerTest ? {careerTest:{home:L.content.careerTest.home}} : {},
     L.content.temperament ? {temperament:{home:L.content.temperament.home}} : {},
     L.content.bigfive && L.content.bigfive.home ? { bigfive: { home: L.content.bigfive.home } } : {},
     // Сохранённый результат Big Five на главной. Пути к образцам считаем от страницы языка.
@@ -762,6 +790,7 @@ for (const L of locales) {
   const isRoot = L.lang === def.lang, rootRel = isRoot ? './' : '../';
   const href = x => rootRel + pathOf(x.lang);
   if (L.content.temperament) L.content.temperament.home.href = href(L) + 'temperament/';
+  if (L.content.careerTest) L.content.careerTest.home.href = href(L) + 'career-test/';
   const navHtml = navHtmlFor(L, rootRel + pathOf(L.lang), 'nav.home');
   const footHtml = footLinks(L, rootRel + pathOf(L.lang)), footShortHtml = footShort(L, rootRel + pathOf(L.lang));
   const introBuilt = introHTML({ L, t: tFor(L), esc: escFull, KEYS, colorVar: k => 'var(--' + k.toLowerCase() + ')', progDone: 0, lastDate: '', graphSVG,
@@ -939,7 +968,7 @@ function writeContentPage(L, sub, opts) {
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="sitenav no-print">__NAV__<\/nav>/, '').replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
-  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(opts.title)).replace(/__DESC__/g, esc(opts.description))
@@ -960,7 +989,8 @@ function writeContentPage(L, sub, opts) {
     .replace(/__SUBPATH__/g, sub).replace('__PAGE_LANGS_JSON__', () => opts.langs ? JSON.stringify(own.map(x => x.lang)) : 'null')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
     .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
-      (opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare ? 'true' : 'false');
+      (opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
+       opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare || opts.noXbar ? 'true' : 'false');
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'), finishMarks(html));
   (writtenSubs[L.lang] = writtenSubs[L.lang] || []).push(sub);
@@ -1068,10 +1098,10 @@ for (const L of locales) {
     content: `<div class="eyebrow">DISC</div><h1>${escFull(d.h1)}</h1><p class="lead">${escFull(d.lead)}</p>` + embedTest(L, t, '../') + sectionsHtml(d.sections) + sourcesHtml(L, t) + ctaBlock(L, t, '../') + relatedBigFive('disc') + seeAlso('../', 'nav.disc'),
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.sourcesTitle, itemListElement: SOURCES.map((sc, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: sc.text, url: sc.url } })) }] });
   // Keep the free tests separate from paid reports and group services.
-  const testPaths = {disc:'', bigfive:'big-five/', temperament:'temperament/'};
+  const testPaths = {career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
   const freeTests = () => {
     if (!C.temperament || !hasTests(L)) return '';
-    const items = temperament.catalog(C).items.map(it =>
+    const items = testCatalog(C).items.map(it =>
       `<li><a href="../${testPaths[it.test]}">${escFull(it.name)}</a></li>`).join('');
     return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
       `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
@@ -1091,11 +1121,12 @@ for (const L of locales) {
     const names = { results: t('nav.results'), contact: t('nav.contact'), privacy: t('nav.privacy') };
     const links = { results: link('results/', names.results), contact: feedbackEmail ? link('contact/', names.contact) : escFull(names.contact), privacy: link('privacy/', names.privacy) };
     const fillLinks = html => html.replace(/\{(\w+)\}/g, (m, k) => k in links ? links[k] : m), plain = str => String(str).replace(/<\/?b>/g, '').replace(/\{(\w+)\}/g, (m, k) => k in names ? names[k] : m);
-    const more = [hasProduct(L) ? ['extended-report/', C.product.h1] : null, ['results/', names.results], ['about/', t('nav.about')]].filter(Boolean);
+    const more = [hasProduct(L) ? ['extended-report/', C.product.h1] : null, C.careerTest ? ['career-test/report/', C.careerTest.report.name] : null, ['results/', names.results], ['about/', t('nav.about')]].filter(Boolean);
     writeContentPage(L, HOWMADE_SUB, { navKey: 'nav.howMade', langs: locales.filter(hasHowMade), title: hm.title, description: hm.description, crumbs: [{ name: t('nav.howMade') }],
       content: fillLinks(`<div class="eyebrow">DISC</div><h1>${escFull(hm.h1)}</h1><p class="lead">${escFull(hm.lead)}</p>` +
         `<ul class="xfacts">${hm.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
         `<h2>${escFull(hm.stepsTitle)}</h2><ol>${hm.steps.map(x => `<li>${rich(x)}</li>`).join('')}</ol>` + sectionsHtml(hm.sections) + (hm.pair && hasPair(L) ? sectionsHtml([hm.pair]) : '') + (hm.bigfive && hasBfBuy(L) ? sectionsHtml([{...hm.bigfive,h:bfCatalog[L.lang].standardName+' / '+bfCatalog[L.lang].premiumName}]) : '') +
+        (C.careerTest && hm.careerMethod ? sectionsHtml([{h:C.careerTest.report.name,p:[hm.careerMethod]}]) : '') +
         `<h2>${escFull(hm.benefitsTitle)}</h2><div class="hmgrid">${hm.benefits.map(b => `<div><h3>${escFull(b.h)}</h3><p>${escFull(b.p)}</p></div>`).join('')}</div>` +
         `<h2>${escFull(hm.limitsTitle)}</h2><ul>${hm.limits.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` +
         `<h2>${escFull(hm.faqTitle)}</h2>` + hm.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('')) + ctaBlock(L, t, '../') +
@@ -1875,8 +1906,16 @@ for (const L of locales) {
     // «Большая пятёрка» — только там, где в локали есть content.bigfive), «Какой тест выбрать» и другие форматы DISC (бланк, группа, «DISC на двоих» — где есть).
     // Все ссылки — обычные <a href> в HTML сборки. Цели tests-disc, tests-bigfive.
     if (hasTests(L)) {
-      const T = C.temperament ? temperament.catalog(C) : C.tests, BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
-      const TEST_LINKS = { temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      if (C.careerTest) {
+        writeContentPage(L, testPaths.career, careerTest.page(L, escFull, {endpoint:payEndpoint, site:cfg.siteUrl, minutes:offerMinutes, regular:langPair(L)[0], price:langPair(L)[1], lang:L.lang, currency:L.content.services.currency, labels:C.careerTest.checkout}));
+        careerTest.copySamples(path.join(OUT, pathOf(L.lang), testPaths.career),L.lang);
+        const {pages,size}=paperFiles['career-test-'+L.lang+'.pdf'];
+        const form=makePaper('career','../../',t('pages.pdf.meta',{pages,size:fmtSize(size)}));
+        for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))
+          writeContentPage(L, testPaths.career+slug+'/', article);
+      }
+      const T = testCatalog(C), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
+      const TEST_LINKS = { career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
@@ -1893,7 +1932,7 @@ for (const L of locales) {
         `@media(min-width:720px){.tcards{grid-template-columns:1fr 1fr}.tcard{display:flex;flex-direction:column}.tcard .tact{margin-top:auto!important}}` +
         // на компьютере плашки и кнопки обеих карточек — на одном уровне (по просьбе заказчика): строки карточек — общие строки сетки (subgrid)
         `@supports(grid-template-rows:subgrid){@media(min-width:720px){.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.tcard .tact{margin-top:0!important}}}`;
-      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
+      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.careerTest ? '.tcard{background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
         content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p><div class="tcards">${cards}</div>` +
           `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + testPaths[it.test] })) }] });
@@ -2218,7 +2257,7 @@ if (fs.existsSync(path.join(ASSETS, 'img'))) { fs.mkdirSync(path.join(OUT, 'img'
 // В международных версиях у портрета такой же нейтральный адрес, как у подписи под ним.
 fs.copyFileSync(path.join(ASSETS, 'img', 'armen-manukyan-2x.webp'), path.join(OUT, 'img', 'founder.webp'));
 fs.mkdirSync(path.join(OUT, 'pdf'), { recursive: true });
-for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf') && !/^(?:disc|big-five|temperament)-test-/.test(f)) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
+for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf') && !/^(?:disc|big-five|temperament|career)-test-/.test(f)) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
 fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
 for (const L of locales) {
   const src = path.join(ASSETS, 'og', L.lang + '.png');
@@ -2258,6 +2297,7 @@ for (const L of locales) {
     bigfive:{guideTitle:bfGuide.h,guide:bfGuide.p}, download:L.ui['pages.pdf.download']};
   if (L.content.temperament) mailData[L.lang].paper.temperament=L.content.temperament.paper.letter;
   // покупка набора ведущего на сайте (hasKitBuy, с 2026-11-06): название и цена для платёжной страницы и чека, письмо со ссылками на файлы и адреса страниц для него
+  if (L.content.careerTest) mailData[L.lang].paper.career=careerGuide(L).paper;
   if (hasKitBuy(L)) { const home = urlOf(L.lang);
     mailData[L.lang].kit = { name: L.content.kit.h1, price: kitPrice(L), currency: (L.content.services && L.content.services.currency) || 'USD', dateLocale: L.dateLocale, mail: L.content.kit.mail,
       page: home + 'kit/', online: home, pdf: pdfInfo(L.lang) ? home + 'pdf/' : '', group: L.content.group ? home + 'group/' : '' }; }

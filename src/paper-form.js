@@ -88,7 +88,7 @@ function render({L,product,esc,pd,meta,endpoint,token,version}){
   const mail=L.content.paper.mail;
   const m=product==='temperament'?{...mail,...L.content.temperament.paper.requestForm}:mail;
   const download=L.ui['pages.pdf.download'];
-  const [stem,prefix] = {disc:['disc',''],bigfive:['big-five','bf-'],temperament:['temperament','tp-']}[product];
+  const [stem,prefix] = {disc:['disc',''],bigfive:['big-five','bf-'],temperament:['temperament','tp-'],career:['career','career-']}[product];
   const options=Object.entries(m.roles).map(([v,label])=>`<option value="${v}">${esc(label)}</option>`).join('');
   const html=`<div id="paper-request" class="paper-form no-print">
     <form id="pmForm" class="ym-hide-content" method="post">
