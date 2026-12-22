@@ -4595,10 +4595,10 @@
       "edition": "Versi tertanggal {date}."
     },
     "services": {
-      "title": "Layanan — profil DISC lengkap",
-      "description": "Layanan berbayar disc-test.org: profil DISC lengkap seharga US${price}. Tes dan hasilnya tetap gratis.",
+      "title": "Laporan berbayar DISC, Big Five, dan karier",
+      "description": "Harga laporan individu dan berdua, voucher hadiah, paket laporan, serta perangkat untuk tenaga profesional.",
       "h1": "Layanan",
-      "lead": "Tes DISC dan hasilnya gratis di situs ini. Bagi yang menginginkan analisis lebih mendalam, tersedia versi lengkap berbayar.",
+      "lead": "Semua tes dan ringkasan hasilnya gratis. Anda dapat memesan laporan PDF terperinci untuk diri sendiri atau untuk dua orang.",
       "name": "Profil DISC lengkap",
       "text": "Analisis yang lebih mendalam atas profil DISC Anda berdasarkan tes yang telah Anda kerjakan. Profil lengkap tersedia bagi pengguna yang telah membayar layanan ini.",
       "priceLabel": "Harga",
@@ -4607,18 +4607,20 @@
       "docs": "Layanan ini diberikan berdasarkan {offer}; kapan dan bagaimana dana dikembalikan dijelaskan dalam {refund}.",
       "sections": [
         {
-          "h": "Cara menerimanya",
-          "p": ["Profil lengkap dikirim lewat email ke alamat yang Anda cantumkan saat pembayaran, segera setelah Anda membayar."]
-        },
-        {
-          "h": "Yang tetap gratis",
-          "p": ["Tes itu sendiri, hasil di layar dan laporan ringkas dalam PDF, halaman enam belas profil, serta versi PDF tes untuk dicetak tetap gratis dan tidak memerlukan pendaftaran. Profil lengkap hanya dibeli jika Anda menginginkannya."]
-        },
-        {
-          "h": "Pertanyaan tentang layanan",
-          "p": ["Jika Anda punya pertanyaan tentang profil lengkap atau pembayaran, tulis kepada kami melalui formulir “{contact}”: balasan akan dikirim ke email yang Anda cantumkan. Data pemilik situs tercantum di bagian bawah setiap halaman."]
+          "h": "Cara mendapatkan laporan",
+          "p": [
+            "Ikuti tes yang sesuai dan pilih laporan di halaman hasil. Laporan berdua memerlukan hasil tes kedua orang. Kami akan mengirimkan PDF ke alamat email yang Anda berikan saat membayar.",
+            "Untuk pertanyaan tentang pembayaran atau pengiriman, gunakan formulir {contact}."
+          ]
         }
-      ]
+      ],
+      "catalog": {
+        "personal": "Laporan individu",
+        "pairs": "Laporan berdua",
+        "extras": "Voucher hadiah, paket, dan perangkat",
+        "contents": "Bagian laporan",
+        "test": "Buka tes atau hasil Anda"
+      }
     },
     "workshopGuides": {
       "heading": "Panduan fasilitator DISC",

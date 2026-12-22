@@ -4593,10 +4593,10 @@
       "edition": "Wersja z dnia {date}."
     },
     "services": {
-      "title": "Usługi — rozszerzony profil DISC",
-      "description": "Płatna usługa serwisu disc-test.org: rozszerzony profil DISC za {price} USD. Test i wynik pozostają bezpłatne.",
+      "title": "Płatne raporty DISC, Wielka Piątka i wybór zawodu",
+      "description": "Ceny raportów indywidualnych i dla dwojga, bonów podarunkowych, pakietów raportów i zestawów dla specjalistów.",
       "h1": "Usługi",
-      "lead": "Test DISC i jego wynik są w tym serwisie bezpłatne. Dla osób, które chcą bardziej szczegółowej analizy, dostępna jest płatna wersja rozszerzona.",
+      "lead": "Wszystkie testy i krótkie wyniki są bezpłatne. Możesz zamówić szczegółowy raport PDF dla siebie lub dla dwóch osób.",
       "name": "Rozszerzony profil DISC",
       "text": "Bardziej szczegółowa analiza Twojego profilu DISC na podstawie wypełnionego testu. Profil rozszerzony jest dostępny dla użytkowników, którzy opłacili usługę.",
       "priceLabel": "Cena",
@@ -4605,18 +4605,20 @@
       "docs": "Usługę świadczymy na podstawie {offer}, a o tym, kiedy i jak zwracamy pieniądze, przeczytasz w {refund}.",
       "sections": [
         {
-          "h": "Jak go otrzymać",
-          "p": ["Profil rozszerzony przychodzi e-mailem na adres podany przy płatności od razu po jej dokonaniu."]
-        },
-        {
-          "h": "Co pozostaje bezpłatne",
-          "p": ["Sam test, wynik na ekranie i raport podstawowy w PDF, strony szesnastu profili oraz wersja testu w PDF do wydruku pozostają bezpłatne i nie wymagają rejestracji. Profil rozszerzony kupujesz tylko wtedy, gdy chcesz."]
-        },
-        {
-          "h": "Pytania dotyczące usługi",
-          "p": ["Jeśli masz pytanie o profil rozszerzony lub o płatność, napisz do nas przez formularz „{contact}”: odpowiedź przyjdzie na podany adres e-mail. Dane właściciela serwisu znajdują się na dole każdej strony."]
+          "h": "Jak otrzymać raport",
+          "p": [
+            "Wypełnij wybrany test i wybierz raport na stronie wyników. Do raportu dla dwojga potrzebne są wyniki obu osób. Plik PDF wyślemy na adres e-mail podany przy płatności.",
+            "W sprawie płatności lub dostarczenia raportu napisz do nas przez formularz „{contact}”."
+          ]
         }
-      ]
+      ],
+      "catalog": {
+        "personal": "Raporty indywidualne",
+        "pairs": "Raporty dla dwojga",
+        "extras": "Bony, pakiety i zestawy",
+        "contents": "Rozdziały raportu",
+        "test": "Przejdź do testu lub wyniku"
+      }
     },
     "workshopGuides": {
       "heading": "Poradniki dla prowadzących warsztaty DISC",

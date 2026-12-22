@@ -1525,7 +1525,7 @@ for (const L of locales) {
   // /services/ — платная услуга (все языки); /offer/ и /refund/ — публичная оферта и условия возврата, только в языках, где эти разделы есть (hasOffer).
   // В текстах подставляются {price}, {inn}, {seller} (исполнитель с ИНН), {email}, {site} и ссылки {contact}, {privacy}, {offer}, {refund}
   if (hasServices(L)) {
-    const sv = C.services, of = C.offer, rf = C.refund, docs = hasOffer(L), own = locales.filter(hasOffer), price = markR(L), fill = str => String(str).replace(/\{price\}/g, price);
+    const sv = C.services, of = C.offer, rf = C.refund, docs = hasOffer(L), own = locales.filter(hasOffer), price = markR(L);
     if (!offerTermsPrice(L) && /\{offerPrice\}/.test(JSON.stringify([sv, of || '', rf || '']))) throw new Error(`${L.lang}: в услуге или оферте есть {offerPrice}, а специальная цена не задана`);
     const link = (sub2, text) => `<a href="../${sub2}">${escFull(text)}</a>`;
     const vars = Object.assign({ price, offerPrice: offerTermsPrice(L), site: escFull(siteUrl),
@@ -1537,42 +1537,53 @@ for (const L of locales) {
     const svcCrumb = { name: t('nav.services'), href: '../services/', sub: 'services/' }, docLink = (sub2, d) => `<a href="../${sub2}">${escFull(d.h1)} ${arrow(L)}</a>`;
     // раздел «Поиск работы» (cvPart ниже)
     const CP = hasCvPromo(L) ? C.cvPromo.services : null, cvPlans = CP ? C.cv.plans : [], cvFrom = CP ? CP.price.replace('{price}', cvPlans[0].price) : '';
-    writeContentPage(L, 'services/', { navKey: 'nav.services', langs: locales.filter(hasServices),
-      css: '.service .price{max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.28}.service>div,.svcpick{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.service .price{font-size:21px}}', title: fill(sv.title), description: fill(sv.description), crumbs: [{ name: t('nav.services') }],
-      content: (hasBusiness(L) ? servicesSplit() : fillHtml(`<div class="eyebrow">DISC</div><h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` + personCard() +
-        sectionsHtml(sv.sections.slice(0, 1)) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') + sectionsHtml(sv.sections.slice(1)) + cvPart()) +
-        (docs ? `<p class="seealso">${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '')) + freeTests() });
-    // карточка расширенного отчёта для физических лиц: название, описание, ссылка на страницу отчёта, цена
-    function personCard() {
-      const e = retailOffer;
-      const card = (name, detail, amount, edition, path='extended-report/') =>
-        `<section class="service"><div><h2>${escFull(name)}</h2><p>${escFull(detail)}</p>` +
-        (e ? `<p><a class="more" href="../${path}?edition=${edition}#${path==='big-five/'?'last':'buy'}">${escFull(e.compare)} ${arrow(L)}</a></p>` : '') +
-        `</div><p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(amount)}</p></section>`;
-      function careerReportCard(){
-        const t=C.careerTest, cr=t?.report;
-        if (!cr || !payEndpoint) return '';
-        return `<section class="service"><div><h2>${escFull(cr.name)}</h2><p>${escFull(cr.eyebrow)}</p><p>${escFull(cr.lead)}</p>` +
-          `<p><a class="more" href="../career-test/report/">${escFull(cr.previewTitle)} ${arrow(L)}</a> · ` +
-          `<a class="more" href="../career-test/">${escFull(t.start)} ${arrow(L)}</a></p></div>` +
-          `<p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(sv.price)}</p></section>`;
+    // Одна запись на каждый доступный PDF. Краткий список и карточки используют одни и те же цены.
+    const catalog = sv.catalog, personal = [], pairs = [];
+    function editionsFor(key, offer, path, action, hash) {
+      for (const edition of ['standard', 'premium']) {
+        const premium = edition === 'premium';
+        const highlights = premium ? [offer.large, offer.includes, ...offer.items.slice(3)] : [offer.small, ...offer.items.slice(0, 3)];
+        const sections = premium ? offer.sections : offer.sections.slice(0, 8);
+        personal.push({
+          id: key + '-' + edition, name: offer[edition + 'Name'], amount: premium ? offer.priceText : sv.price,
+          body: `<p>${escFull(highlights.join(' · '))}</p>` +
+            `<details><summary>${escFull(catalog.contents)}</summary>${listHtml('ol', sections)}</details>` +
+            `<p><a class="more" href="../${path}/?edition=${edition}#${hash}">${escFull(action)} ${arrow(L)}</a></p>`
+        });
       }
-      function bigFiveCards(){
-        if (!hasBfBuy(L)) return '';
-        const bf = bfChoices(L);
-        return card(bf.standardName,[bf.small,...bf.items.slice(0,3)].join(' · '),sv.price,'standard','big-five/')+
-               card(bf.premiumName,[bf.large,bf.includes,...bf.items.slice(3)].join(' · '),bf.priceText,'premium','big-five/');
-      }
-      return (e ? card(e.standardName, [e.small,...e.items.slice(0,3)].join(' · '), sv.price, 'standard') +
-        card(e.premiumName, [e.large,e.includes,...e.items.slice(3)].join(' · '), e.priceText, 'premium')
-        : card(sv.name, sv.text, sv.price)) + bigFiveCards() + careerReportCard() + giftCard() + pairCard() + careerCard(L, '../big-five/') + facCard(L, '../big-five/') + packCard(L, '../big-five/') + duoCard(L, '../big-five/');
     }
-    // «DISC на двоих» (hasPair, с 2026-11-14): карточка после сертификатов
-    function pairCard() {
-      if (!hasPair(L)) return '';
-      const PS = C.pair.services;
-      return `<section class="service"><div><h2>${escFull(PS.name)}</h2><p>${escFull(PS.text)}</p><p><a class="more" href="../pair/">${escFull(PS.more)} ${arrow(L)}</a></p></div>` +
-        `<p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(PS.price.replace(/\{price\}/g, fmtPrice(L, pairPrice(L).price)))}</p></section>`;
+    const detailsLink = C.business?.services?.orgButton;
+    if (retailOffer) editionsFor('disc', retailOffer, 'extended-report', detailsLink || retailOffer.compare, 'buy');
+    else personal.push({ id: 'disc', name: sv.name, amount: sv.price, body: `<p>${escFull(sv.text)}</p>` });
+    if (hasBfBuy(L)) editionsFor('big-five', bfChoices(L), 'big-five', catalog.test, 'last');
+    const cr = C.careerTest?.report;
+    if (cr && payEndpoint) personal.push({
+      id: 'career', name: cr.name, amount: sv.price,
+      body: `<p>${escFull(cr.eyebrow)}</p><p>${escFull(cr.lead)}</p>` +
+        `<p><a class="more" href="../career-test/report/">${escFull(cr.previewTitle)} ${arrow(L)}</a> · ` +
+        `<a class="more" href="../career-test/">${escFull(C.careerTest.start)} ${arrow(L)}</a></p>`
+    });
+    if (hasPair(L)) {
+      const pair = C.pair.services;
+      pairs.push({ id: 'disc-pair', name: pair.name, amount: pair.price.replace('{price}', fmtPrice(L, pairPrice(L).price)),
+        body: `<p>${escFull(pair.text)}</p><p><a class="more" href="../pair/">${escFull(pair.more)} ${arrow(L)}</a></p>` });
+    }
+    if (duoCopy(L)) {
+      const d = duoCopy(L);
+      pairs.push({ id: 'big-five-duo', name: d.h1, amount: duo.rate(L, cfg).cost, label: d.shop[24],
+        body: `<p>${escFull(d.tagline)}</p><p><a class="more" href="../big-five/duo/">${detailsLink ? escFull(detailsLink) + ' ' + arrow(L) : escFull(d.shop[23])}</a> · ` +
+          `<a class="more" href="../big-five/duo/example.pdf" target="_blank" rel="noopener">${escFull(d.shop[31])}</a></p>` });
+    }
+    function reportList(title, reports) {
+      if (!reports.length) return '';
+      return `<h2>${escFull(title)}</h2>` + reports.map(({id, name, amount}) =>
+        `<a href="#report-${id}"><span>${escFull(name)}</span><bdi>${escFull(amount)}</bdi><span aria-hidden="true">${arrow(L)}</span></a>`).join('');
+    }
+    function reportGroup(id, title, reports) {
+      if (!reports.length) return '';
+      return `<h2 class="svcpart" id="${id}">${escFull(title)}</h2>` + reports.map(r =>
+        `<div class="report-item" id="report-${r.id}"><section class="service"><div><h3>${escFull(r.name)}</h3>${r.body}</div>` +
+        `<p class="price"><small>${escFull(r.label || sv.priceLabel)}</small><bdi>${escFull(r.amount)}</bdi></p></section></div>`).join('');
     }
     // подарочные сертификаты (hasGift, с 2026-11-14): карточка рядом с карточкой отчёта
     function giftCard() {
@@ -1592,27 +1603,32 @@ for (const L of locales) {
         `<p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(cvFrom)}</p>` +
         `<a class="btn" href="../cv/" data-goal="cv-promo-services">${escFull(CP.button)}</a></section>`;
     }
-    // «Услуги» там, где есть страница «Для организаций» (с 2026-10-22, по просьбе заказчика; сейчас русская версия): сверху выбор из двух карточек
-    // («Для физических лиц» → #person, «Для организаций» → #org), затем два раздела со своими карточками и ценами; подразделы о физических лицах —
-    // заголовками третьего уровня; последний раздел услуги («Вопросы об услуге») — общий, в конце страницы. Тексты — content.business.services
-    function servicesSplit() {
+    function businessCards() {
+      if (!hasBusiness(L)) return '';
       const S = C.business.services, retail = packRetail(L), minPrice = Math.min(...packPrices(L));
       const maxDiscount = markPct('max', Math.max(...packPrices(L).map(v => Math.floor((1 - v / retail) * 100))));
       const fillS = str => String(str).replace(/\{minPrice\}/g, fmtPrice(L, minPrice)).replace(/\{maxDiscount\}/g, maxDiscount);
-      const h3 = secs => sectionsHtml(secs).replace(/<h2>/g, '<h3 class="svch3">').replace(/<\/h2>/g, '</h3>');
-      const pick = (id, title, text, price) => `<a class="svcpick" href="#${id}"><strong>${escFull(title)}</strong><span>${escFull(text)}</span><b>${escFull(price)}</b></a>`;
-      return fillHtml(`<div class="eyebrow">DISC</div><h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` +
-        `<nav class="svcpicks${CP ? ' three' : ''}" aria-label="${escFull(sv.h1)}">` + pick('person', S.person, retailOffer.standard + ' / ' + retailOffer.premium, sv.price + ' / ' + retailOffer.priceText) +
-          (CP ? pick('cv', CP.part, CP.pick, cvFrom) : '') + pick('org', S.org, S.orgPick, fillS(S.orgPrice)) + `</nav>` +
-        `<h2 class="svcpart" id="person">${escFull(S.person)}</h2>` + personCard() +
-        h3(sv.sections.slice(0, 1)) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') + h3(sv.sections.slice(1, -1)) + cvPart() +
-        `<h2 class="svcpart" id="org">${escFull(S.org)}</h2>` +
+      const kit = hasKitBuy(L) ? `<section class="service"><div><h2>${escFull(C.kit.h1)}</h2><p>${escFull(C.kit.lead)}</p>` +
+        `<p><a class="more" href="../kit/">${escFull(S.orgButton)} ${arrow(L)}</a></p></div>` +
+        `<p class="price"><small>${escFull(sv.priceLabel)}</small><bdi>${escFull(pairMoney(L, kitPrice(L)))}</bdi></p></section>` : '';
+      return `<h2 class="svcpart" id="org">${escFull(S.org)}</h2>` +
         `<section class="service"><div><h2>${escFull(S.orgName)}</h2><p>${escFull(fillS(S.orgText))}</p></div>` +
         `<p class="price"><small>${escFull(S.orgPriceLabel)}</small>${escFull(fillS(S.orgPrice))}</p>` +
-        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + (hasWorkshop(L) ? workshopLinks.teaser + `<p>${workshopLinks.priceLink}</p>` : '') +
-        sectionsHtml(sv.sections.slice(-1))) +
-        (docs ? `<p class="seealso">${docLink('business/', C.business)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '');
+        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + packCard(L, '../big-five/') +
+        kit + facCard(L, '../big-five/') + careerCard(L, '../big-five/') +
+        (hasWorkshop(L) ? workshopLinks.teaser + `<p>${workshopLinks.priceLink}</p>` : '');
     }
+    const extras = giftCard() + businessCards() + cvPart();
+    const jump = (id, title) => `<a class="more" href="#${id}">${escFull(title)} ${arrow(L)}</a>`;
+    writeContentPage(L, 'services/', { navKey: 'nav.services', langs: locales.filter(hasServices),
+      css: fs.readFileSync(path.join(SRC, 'services.css'), 'utf8'), title: sv.title, description: sv.description, crumbs: [{ name: t('nav.services') }],
+      content: fillHtml(`<h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` +
+        `<nav class="report-list" aria-label="${escFull(sv.title)}">` + reportList(catalog.personal, personal) + reportList(catalog.pairs, pairs) + '</nav>' +
+        (extras ? `<p class="service-links">${jump('extras', catalog.extras)}${hasBusiness(L) ? jump('org', C.business.services.org) : ''}${CP ? jump('cv', CP.part) : ''}</p>` : '') +
+        reportGroup('person', catalog.personal, personal) + reportGroup('pairs', catalog.pairs, pairs) +
+        sectionsHtml(sv.sections) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') +
+        (extras ? `<h2 class="svcpart" id="extras">${escFull(catalog.extras)}</h2>` + extras : '')) +
+        (docs ? `<p class="seealso">${hasBusiness(L) ? docLink('business/', C.business) + ' · ' : ''}${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '') + freeTests() });
     // /business/ — «Для организаций»: пакеты кодов доступа к расширенному отчёту (цены — businessPacks), как это работает, данные участников,
     // границы применения, оплата по счёту, вопросы и форма заявки (src/business.js → форма обратной связи сервера, тема «Заявка для организации: …»)
     if (hasBusiness(L)) {

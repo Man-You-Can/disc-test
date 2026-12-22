@@ -1,0 +1,21 @@
+.report-list{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.report-list h2{margin:0;padding:13px 20px;font:600 14px/1.35 var(--font-body);color:var(--muted);background:var(--soft)}
+.report-list a{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 20px;line-height:1.35;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.report-list a:hover,.report-list a:focus-visible{background:var(--soft);text-decoration:underline;text-underline-offset:3px;outline-offset:-3px}
+.report-list bdi{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.report-list [aria-hidden]{color:var(--muted)}
+.service-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.service .price{max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.28}
+.service>div,.report-list span{min-width:0;overflow-wrap:anywhere}
+.report-item{scroll-margin-top:24px}
+.report-item:target .service{border-color:var(--ink)}
+.report-item h3{margin:0 0 8px;font:500 21px/1.25 var(--font-head);text-transform:none;letter-spacing:normal;color:var(--ink)}
+.report-item details{margin-top:12px;font-size:15px}
+.report-item summary{cursor:pointer;font-weight:600}
+.report-item ol{margin:8px 0;padding-inline-start:24px}
+@media(max-width:600px){
+  .service .price{font-size:21px}
+  .report-list h2,.report-list a{padding:12px 14px}
+  .report-list a{font-size:15px;gap:8px}
+  .report-list bdi{max-width:33vw;white-space:normal;text-align:end}
+}

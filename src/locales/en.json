@@ -4593,10 +4593,10 @@
       "edition": "Version dated {date}."
     },
     "services": {
-      "title": "Services — In-depth DISC Profile",
-      "description": "The one paid service on disc-test.org: an in-depth DISC profile for US${price}. The DISC test itself and your result stay free, with no sign-up.",
+      "title": "Paid DISC, Big Five and career reports",
+      "description": "Prices for individual and joint reports, gift certificates, report packs and professional kits.",
       "h1": "Services",
-      "lead": "The DISC test and your result are free on this site. If you’d like a more detailed analysis, there’s a paid in-depth version.",
+      "lead": "All tests and brief results are free. You can order a detailed PDF report for yourself or for two people.",
       "name": "In-depth DISC profile",
       "text": "A more detailed analysis of your DISC profile, based on the test you took. The in-depth profile is available once you’ve paid for the service.",
       "priceLabel": "Price",
@@ -4605,18 +4605,20 @@
       "docs": "The service is provided under our {offer}. See the {refund} for when and how refunds are made.",
       "sections": [
         {
-          "h": "How to get it",
-          "p": ["The in-depth profile is emailed to the address you enter at checkout as soon as your payment goes through."]
-        },
-        {
-          "h": "What stays free",
-          "p": ["The test itself, the on-screen result and the PDF summary report, the 16 profile pages, and the printable PDF version of the test stay free, with no sign-up required. You buy the in-depth profile only if you want it."]
-        },
-        {
-          "h": "Questions about the service",
-          "p": ["If you have a question about the in-depth profile or about payment, write to us using the “{contact}” form, and we’ll reply to the email address you give. The site owner’s details are at the bottom of every page."]
+          "h": "How to get your report",
+          "p": [
+            "Take the relevant test and choose a report on the results page. A report for two requires both people’s results. We’ll send the PDF to the email address you enter at checkout.",
+            "For help with payment or delivery, use the {contact} form."
+          ]
         }
-      ]
+      ],
+      "catalog": {
+        "personal": "Individual reports",
+        "pairs": "Reports for two",
+        "extras": "Gift certificates, packs and kits",
+        "contents": "Report sections",
+        "test": "Go to the test or your results"
+      }
     },
     "workshopGuides": {
       "heading": "DISC facilitator guides",

@@ -4595,10 +4595,10 @@
       "edition": "Version du {date}."
     },
     "services": {
-      "title": "Services — profil DISC détaillé",
-      "description": "Service payant de disc-test.org : profil DISC détaillé pour {price} €. Le test et le résultat restent gratuits.",
+      "title": "Rapports payants DISC, Big Five et orientation professionnelle",
+      "description": "Tarifs des rapports individuels et en duo, des chèques-cadeaux, des packs de rapports et des kits professionnels.",
       "h1": "Services",
-      "lead": "Le test DISC et son résultat sont gratuits sur ce site. Pour ceux qui souhaitent une analyse plus approfondie, une version détaillée payante est disponible.",
+      "lead": "Tous les tests et les résultats synthétiques sont gratuits. Vous pouvez commander un rapport détaillé en PDF pour vous ou pour deux personnes.",
       "name": "Profil DISC détaillé",
       "text": "Une analyse plus approfondie de votre profil DISC, à partir du test que vous avez passé. Le profil détaillé est accessible aux utilisateurs ayant payé le service.",
       "priceLabel": "Prix",
@@ -4607,18 +4607,20 @@
       "docs": "Le service est fourni conformément à nos {offer} ; notre {refund} précise dans quels cas et comment obtenir un remboursement.",
       "sections": [
         {
-          "h": "Comment le recevoir",
-          "p": ["Le profil détaillé est envoyé par e-mail à l'adresse indiquée lors du paiement, dès que le paiement est effectué."]
-        },
-        {
-          "h": "Ce qui reste gratuit",
-          "p": ["Le test, le résultat à l'écran et le rapport de synthèse en PDF, les pages des seize profils et la version imprimable du test en PDF restent gratuits et sans inscription. Le profil détaillé ne s'achète que si vous le souhaitez."]
-        },
-        {
-          "h": "Questions sur le service",
-          "p": ["Pour toute question sur le profil détaillé ou sur le paiement, écrivez-nous via le formulaire « {contact} » : la réponse arrivera à l'adresse e-mail indiquée. Les coordonnées du propriétaire du site figurent en bas de chaque page."]
+          "h": "Comment recevoir votre rapport",
+          "p": [
+            "Passez le test souhaité et choisissez un rapport sur la page des résultats. Un rapport en duo nécessite les résultats des deux personnes. Vous recevrez le PDF à l’adresse e-mail indiquée lors du paiement.",
+            "Pour toute question sur le paiement ou la livraison, utilisez le formulaire « {contact} »."
+          ]
         }
-      ]
+      ],
+      "catalog": {
+        "personal": "Rapports individuels",
+        "pairs": "Rapports en duo",
+        "extras": "Chèques-cadeaux, packs et kits",
+        "contents": "Rubriques du rapport",
+        "test": "Accéder au test ou au résultat"
+      }
     },
     "workshopGuides": {
       "heading": "Guides pour animer un atelier DISC",

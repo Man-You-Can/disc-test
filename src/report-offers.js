@@ -27,8 +27,6 @@ module.exports = function applyReportOffers(L) {
   c.business.facts.push(t.each + ' · ' + e.large);
   c.business.services.orgText += ' ' + t.each + ' · ' + e.large + '.';
   c.faq.items[1].a = t.free + ' ' + both + '.';
-  c.services.lead = t.free;
-  c.services.description = t.free + ' ' + both;
   c.howMade.sections[0].p[0] = t.made + ' ' + standard + '. ' + premium + ' · ' + extra + '.';
   c.howMade.benefits[3].p = t.free;
   c.offer.edition = c.offer.edition.replace(/16(?=[. 日年\u00a0])/g, '17');

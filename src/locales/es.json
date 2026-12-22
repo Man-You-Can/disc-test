@@ -4595,10 +4595,10 @@
       "edition": "Versión del {date}."
     },
     "services": {
-      "title": "Servicios: perfil DISC ampliado",
-      "description": "Servicio de pago de disc-test.org: perfil DISC ampliado por {price} USD. El test y el resultado siguen siendo gratuitos.",
+      "title": "Informes de pago de DISC, los Cinco Grandes y orientación profesional",
+      "description": "Precios de informes individuales y para dos, tarjetas regalo, paquetes de informes y kits profesionales.",
       "h1": "Servicios",
-      "lead": "El test DISC y su resultado son gratuitos en este sitio. Para quien necesite un análisis más detallado, hay disponible una versión ampliada de pago.",
+      "lead": "Todos los tests y los resultados breves son gratuitos. Puedes pedir un informe detallado en PDF para ti o para dos personas.",
       "name": "Perfil DISC ampliado",
       "text": "Un análisis más detallado de su perfil DISC a partir del test realizado. El perfil ampliado está disponible para los usuarios que hayan pagado el servicio.",
       "priceLabel": "Precio",
@@ -4607,18 +4607,20 @@
       "docs": "El servicio se presta conforme a las {offer}; la {refund} explica cuándo y cómo se devuelve el dinero.",
       "sections": [
         {
-          "h": "Cómo se recibe",
-          "p": ["El perfil ampliado llega por correo electrónico a la dirección indicada al pagar, en cuanto se completa la compra."]
-        },
-        {
-          "h": "Qué sigue siendo gratuito",
-          "p": ["El test, el resultado en pantalla y el informe breve en PDF, las páginas de los dieciséis perfiles y la versión imprimible del test en PDF siguen siendo gratuitos y no requieren registro. El perfil ampliado se adquiere solo si usted lo desea."]
-        },
-        {
-          "h": "Preguntas sobre el servicio",
-          "p": ["Si tiene alguna pregunta sobre el perfil ampliado o sobre el pago, escríbanos mediante el formulario «{contact}»: la respuesta llegará al correo que indique. Los datos del titular del sitio figuran al pie de cada página."]
+          "h": "Cómo recibir tu informe",
+          "p": [
+            "Haz el test correspondiente y elige un informe en la página de resultados. El informe para dos requiere los resultados de ambas personas. Enviaremos el PDF al correo que indiques al pagar.",
+            "Si tienes dudas sobre el pago o la entrega, usa el formulario de {contact}."
+          ]
         }
-      ]
+      ],
+      "catalog": {
+        "personal": "Informes individuales",
+        "pairs": "Informes para dos",
+        "extras": "Tarjetas regalo, paquetes y kits",
+        "contents": "Secciones del informe",
+        "test": "Ir al test o al resultado"
+      }
     },
     "workshopGuides": {
       "heading": "Guías para facilitar talleres DISC",

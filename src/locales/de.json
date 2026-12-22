@@ -4595,10 +4595,10 @@
       "edition": "Fassung vom {date}."
     },
     "services": {
-      "title": "Leistungen – ausführliches DISG-Profil",
-      "description": "Kostenpflichtige Leistung von disc-test.org: ausführliches DISG-Profil für {price} €. Test und Ergebnis bleiben kostenlos.",
+      "title": "Kostenpflichtige Berichte zu DISG, Big Five und Berufswahl",
+      "description": "Preise für Einzelberichte, Berichte für zwei, Gutscheine, Berichtspakete und Materialien für Fachleute.",
       "h1": "Leistungen",
-      "lead": "Der DISG-Test und sein Ergebnis sind auf dieser Seite kostenlos. Wer eine genauere Auswertung wünscht, kann eine kostenpflichtige ausführliche Version erhalten.",
+      "lead": "Alle Tests und Kurzergebnisse sind kostenlos. Sie können einen ausführlichen PDF-Bericht für sich oder für zwei Personen bestellen.",
       "name": "Ausführliches DISG-Profil",
       "text": "Eine genauere Auswertung Ihres DISG-Profils auf Grundlage Ihres Tests. Das ausführliche Profil steht Nutzern zur Verfügung, die die Leistung bezahlt haben.",
       "priceLabel": "Preis",
@@ -4607,18 +4607,20 @@
       "docs": "Für die Leistung gelten unsere {offer}; wann und wie Sie Ihr Geld zurückerhalten, steht in den {refund}.",
       "sections": [
         {
-          "h": "So erhalten Sie es",
-          "p": ["Das ausführliche Profil wird direkt nach der Zahlung per E-Mail an die beim Bezahlen angegebene Adresse gesendet."]
-        },
-        {
-          "h": "Was kostenlos bleibt",
-          "p": ["Der Test selbst, das Ergebnis auf dem Bildschirm und der Kurzbericht als PDF, die Seiten der sechzehn Profile und die druckbare PDF-Version des Tests bleiben kostenlos und erfordern keine Anmeldung. Das ausführliche Profil erwerben Sie nur, wenn Sie es wünschen."]
-        },
-        {
-          "h": "Fragen zur Leistung",
-          "p": ["Wenn Sie eine Frage zum ausführlichen Profil oder zur Zahlung haben, schreiben Sie uns über das Formular „{contact}“: Die Antwort kommt an die angegebene E-Mail-Adresse. Die Angaben zum Inhaber der Website stehen am Ende jeder Seite."]
+          "h": "So erhalten Sie Ihren Bericht",
+          "p": [
+            "Machen Sie den passenden Test und wählen Sie auf der Ergebnisseite einen Bericht aus. Für einen Bericht zu zweit benötigen Sie beide Testergebnisse. Wir senden das PDF an die beim Kauf angegebene E-Mail-Adresse.",
+            "Bei Fragen zur Zahlung oder Zustellung nutzen Sie bitte das Formular „{contact}“."
+          ]
         }
-      ]
+      ],
+      "catalog": {
+        "personal": "Persönliche Berichte",
+        "pairs": "Berichte für zwei",
+        "extras": "Gutscheine, Pakete und Materialien",
+        "contents": "Kapitel des Berichts",
+        "test": "Zum Test oder zum Ergebnis"
+      }
     },
     "workshopGuides": {
       "heading": "Leitfäden für DISG-Workshops",
