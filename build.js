@@ -87,13 +87,13 @@ const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileS
 const careerNavCss = `
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
-  .sitenav .ct-menu{position:static}
-  .ct-menu .navdrop{inset-inline:0;width:auto;max-width:none}
+  .sitenav :is(.ct-menu,.tp-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
 }
 @media(min-width:741px){
   .sitenav{position:relative}
-  .sitenav .ct-menu{position:static}
-  .ct-menu .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .sitenav :is(.ct-menu,.tp-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
   .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
   .sitenav .navdrop{font-size:14px;letter-spacing:normal}
 }`;
@@ -1940,7 +1940,7 @@ for (const L of locales) {
         `@media(min-width:720px){.tcards{grid-template-columns:1fr 1fr}.tcard{display:flex;flex-direction:column}.tcard .tact{margin-top:auto!important}}` +
         // на компьютере плашки и кнопки обеих карточек — на одном уровне (по просьбе заказчика): строки карточек — общие строки сетки (subgrid)
         `@supports(grid-template-rows:subgrid){@media(min-width:720px){.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.tcard .tact{margin-top:0!important}}}`;
-      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.careerTest ? '.tcard{background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
+      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.careerTest ? '.tcard{min-width:0;overflow-wrap:anywhere;background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
         content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p><div class="tcards">${cards}</div>` +
           `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + testPaths[it.test] })) }] });

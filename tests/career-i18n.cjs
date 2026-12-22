@@ -91,7 +91,7 @@ async function run(){
   }
   await fit('results');await shot('result');
   assert.deepEqual(await page.locator('.ct-roles strong').allTextContents(),t.pairs.IA.slice(1,4).map(r=>r[0]));
-  assert.equal(await page.locator('#ct-bf').getAttribute('href'),'../big-five/');
+  assert.equal(await page.locator('#ct-bf').getAttribute('href'),'../big-five/#from-career');
   await click('#ct-preview');
   for(let i=0;i<3;i++){await fit('preview');await page.locator('#ct-page').evaluate(img=>img.decode());await click('#ct-next-page')}
   await page.keyboard.press('Escape');

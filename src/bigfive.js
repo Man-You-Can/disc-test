@@ -69,6 +69,37 @@ function initBigFive(o){
   var app = $('bfApp'), about = $('bfAbout');
   if(!app) return;
 
+  // The fragment is present only on the real result CTA, never in the menu or demo.
+  // Keep the flag on this specific attempt so a later resume can finish it.
+  var careerEntry = false;
+  if (location.hash === '#from-career' && !location.search) {
+    try {
+      var referring = new URL(document.referrer);
+      careerEntry = referring.origin === location.origin && referring.pathname === new URL('../career-test/',location.href).pathname;
+    } catch (e) {}
+    if (careerEntry) track('career-bf-open');
+    try { history.replaceState(Object.assign({},history.state,{careerEntry:careerEntry}), '', location.pathname); } catch (e) {}
+  } else if (!location.hash && !location.search && history.state && history.state.careerEntry === true) {
+    careerEntry = true; // reload before the first answer
+  }
+  function consumeEntry(){
+    careerEntry = false;
+    if (history.state && history.state.careerEntry) {
+      try { history.replaceState(Object.assign({},history.state,{careerEntry:false}), '', location.href); } catch (e) {}
+    }
+  }
+  function beginOnline(s){
+    var fresh = !s;
+    if (fresh) s = blank();
+    if (careerEntry) {
+      consumeEntry();
+      s.fromCareer = true;
+      track('career-bf-start');
+    }
+    if (fresh) track('bf-start');
+    test(s);
+  }
+
   function blank(){ return {v: 1, a: new Array(N + 1).join('0'), p: 0}; }
   function load(){ var s = lsGet('disc.bf'); return s && s.v === 1 && typeof s.a === 'string' && s.a.length === N && /^[0-5]+$/.test(s.a) ? s : null; }
   function answered(s){ return s.a.replace(/0/g, '').length; }
@@ -104,11 +135,11 @@ function initBigFive(o){
       notice.innerHTML='<strong>'+esc(T.redeem.entry)+'</strong><p>'+esc(T.redeem.before)+'</p>';
       box.before(notice);
     }
-    if((b = $('bfStart'))) b.onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
-    if((b = $('bfResume'))) b.onclick = function(){ test(s); };
-    if((b = $('bfRestart'))) b.onclick = function(){ var x = blank(); lsSet('disc.bf', x); track('bf-start'); test(x); };
-    if((b = $('bfShowLast'))) b.onclick = function(){ result(last); };
-    if((b = $('bfPaper'))) b.onclick = function(){ try{ history.replaceState(history.state, '', location.pathname + location.search + '#paper'); }catch(e){} paper(); };
+    if((b = $('bfStart'))) b.onclick = function(){ beginOnline(); };
+    if((b = $('bfResume'))) b.onclick = function(){ beginOnline(s); };
+    if((b = $('bfRestart'))) b.onclick = function(){ beginOnline(); };
+    if((b = $('bfShowLast'))) b.onclick = function(){ consumeEntry(); result(last); };
+    if((b = $('bfPaper'))) b.onclick = function(){ consumeEntry(); try{ history.replaceState(history.state, '', location.pathname + location.search + '#paper'); }catch(e){} paper(); };
   }
 
   /* ---- ввод результата с бумажного бланка (#paper, с 2026-11-16; тексты T.paper = content.bigfive.paper.entry — пока русская версия) ----
@@ -194,6 +225,7 @@ function initBigFive(o){
       if(p < PAGES - 1) return page(s, p + 1);
       var r = {a: s.a, d: Date.now()};
       lsSet('disc.bfLast', r); lsSet('disc.bf', null); track('bf-finish');
+      if (s.fromCareer === true && answered(s) === N) track('career-bf-finish');
       result(r);
     };
   }

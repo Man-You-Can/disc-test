@@ -158,7 +158,7 @@ async function browserRun() {
     await click('#ct-bf');
     await page.waitForURL(home+'big-five/');
     await page.locator('#bfStart').waitFor();
-    assert.deepEqual(goals.filter(k=>k.startsWith('career-')),['career-start','career-finish','career-report-preview','career-report-click','career-bf-click']);
+    assert.deepEqual(goals.filter(k=>k.startsWith('career-')),['career-start','career-finish','career-report-preview','career-report-click','career-bf-click','career-bf-open']);
     await page.goto(url+'#result');
     page.once('dialog',d=>d.accept());
     await click('#ct-forget');

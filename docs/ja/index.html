@@ -16,13 +16,13 @@
 <style>
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
-  .sitenav .ct-menu{position:static}
-  .ct-menu .navdrop{inset-inline:0;width:auto;max-width:none}
+  .sitenav :is(.ct-menu,.tp-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
 }
 @media(min-width:741px){
   .sitenav{position:relative}
-  .sitenav .ct-menu{position:static}
-  .ct-menu .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .sitenav :is(.ct-menu,.tp-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
   .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
   .sitenav .navdrop{font-size:14px;letter-spacing:normal}
 }</style>

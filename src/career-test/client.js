@@ -180,7 +180,7 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
       <section class="ct-card ct-bf">
         <div class="ct-kicker">${icon('flag')}${esc(t.bfEyebrow)}</div>
         <h2>${esc(t.bfHeading)}</h2><p>${esc(t.bfLead)}</p>
-        <a class="ct-primary" id="ct-bf" href="../big-five/">${esc(t.bfButton)}${arrow}</a>
+        <a class="ct-primary" id="ct-bf" href="../big-five/${example ? '' : '#from-career'}" referrerpolicy="same-origin">${esc(t.bfButton)}${arrow}</a>
         <div class="ct-sub">${esc(t.bfMeta)}</div>
       </section>
       <div class="ct-bottom">${example ? button('again',t.closeExample) :
