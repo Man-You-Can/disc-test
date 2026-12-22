@@ -283,6 +283,8 @@ const pack = require('./src/bf-pack');
 const packCopy = L => payEndpoint && hasBfBuy(L) && L.content.bigfive?.reportPack;
 const packCard = (L,prefix) => packCopy(L) ? pack.card(L,cfg,prefix,escFull) : '';
 const facilitator = require('./src/bf-facilitator');
+const hrKits = require('./src/hr-kits');
+const hrProducts = L => hrKits.list(L,cfg,payEndpoint);
 const facCopy = L => payEndpoint && L.content.bigfive?.facilitatorKit;
 const facCard = (L, prefix) => facCopy(L) ? facilitator.card(L, facilitator.rate(L, cfg), prefix, escFull) : '';
 const careerKit = require('./src/bf-career');
@@ -304,6 +306,10 @@ const offerSections = L => { const of = L.content.offer; let secs = offerSection
   if (packCopy(L)) secs = before(packCopy(L).offer, secs);
   if (payEndpoint && of.careerReport) secs = before(of.careerReport, secs);
   if (duoCopy(L)) secs = before(duoCopy(L).offer, secs);
+  for(const {copy} of hrProducts(L)){
+    const terms=facCopy(L).offer;
+    secs=before({h:'15. '+copy.name,p:['15.1. '+copy.terms,...terms.p.slice(1)]},secs);
+  }
   return secs; };
 const refundSections = L => { const rf = L.content.refund, add = [].concat(rf.pairSection && hasPair(L) ? [rf.pairSection] : [], rf.bfSection && hasBfBuy(L) ? [{...rf.bfSection,h:bfCatalog[L.lang].standardName+' / '+bfCatalog[L.lang].premiumName}] : []);
   if (careerCopy(L)) add.push(careerCopy(L).refund);
@@ -311,6 +317,7 @@ const refundSections = L => { const rf = L.content.refund, add = [].concat(rf.pa
   if (packCopy(L)) add.push(packCopy(L).refund);
   if (payEndpoint && rf.careerReport) add.push(rf.careerReport);
   if (duoCopy(L)) add.push(duoCopy(L).refund);
+  for (const {copy} of hrProducts(L)) add.push({...facCopy(L).refund,h:copy.name});
   return add.length ? rf.sections.slice(0, -1).concat(add, rf.sections.slice(-1)) : rf.sections; };
 // Расширенный отчёт «Большая пятёрка» (с 2026-11-16, решение заказчика; русская версия — Т-Банк, с вечера 2026-11-16 английская — Prodamus в долларах):
 // "bfBuy": true в site.config.json и тексты в локали —
@@ -333,6 +340,8 @@ const policyPurchase = L => { const po = L.content.policy, add = [].concat(po.pu
   if (packCopy(L)) add.push(packCopy(L).privacyNote);
   if (payEndpoint && po.purchaseCareer) add.push(po.purchaseCareer);
   if (duoCopy(L)) add.push(duoCopy(L).privacyNote);
+  const hr=hrProducts(L);
+  if(hr.length) add.push(hr.map(p=>p.copy.name).join(' / ')+' · '+L.content.hrKits.common.termsNote);
   return add.length ? Object.assign({}, po.purchase, { p: po.purchase.p.concat(add) }) : po.purchase; };
 // Набор ведущего (/kit/, с 2026-10-25; пока только русская версия): сценарий занятия, слайды, таблица группы, карта команды и карточки —
 // платные файлы в private/kit (вне репозитория), на странице — описание, картинки-образцы src/assets/kit/<язык>-*.jpg и заявка через форму
@@ -1616,7 +1625,17 @@ for (const L of locales) {
         `<p class="price"><small>${escFull(S.orgPriceLabel)}</small>${escFull(fillS(S.orgPrice))}</p>` +
         `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + packCard(L, '../big-five/') +
         kit + facCard(L, '../big-five/') + careerCard(L, '../big-five/') +
+        hrProducts(L).map(p=>hrKits.card(p,L,escFull)).join('') +
         (hasWorkshop(L) ? workshopLinks.teaser + `<p>${workshopLinks.priceLink}</p>` : '');
+    }
+    for(const product of hrProducts(L)){
+      const {id,root,nav,page,copy}=product;
+      const title=id==='career'?C.careerTest.name:C.temperament.name;
+      writeContentPage(L,page,{
+        ...hrKits.render(product,L,payEndpoint,feedbackEmail,urlOf(L.lang)+page,escFull),
+        navKey:nav, langs:locales.filter(l=>hrProducts(l).some(p=>p.id===id)),privateInputs:true,
+        crumbs:[{name:title,href:'../',sub:root},{name:copy.name}]
+      });
     }
     const extras = giftCard() + businessCards() + cvPart();
     const jump = (id, title) => `<a class="more" href="#${id}">${escFull(title)} ${arrow(L)}</a>`;

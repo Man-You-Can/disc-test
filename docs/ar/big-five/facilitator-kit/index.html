@@ -1465,14 +1465,14 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/', noXbar:false});
-function initFacilitatorKit({endpoint, price, currency, lang, status:t}) {
+function initFacilitatorKit({endpoint, price, currency, lang, status:t, sku='bf-facilitator', prefix='BFF', filename='Big-Five-facilitator', storage='bf.facilitator.'}) {
   const el=id=>document.getElementById(id);
   const form=el('ckForm'), submit=form.querySelector('button'), input=el('ckEmail');
   const box=el('ckReturn'), message=el('ckState'), retry=el('ckRetry'), get=el('ckGet');
-  const track=(goal,params)=>{try { window.discTrack?.('bf-facilitator-'+goal,params); } catch {}};
-  const read=k=>{try {return JSON.parse(sessionStorage.getItem('bf.facilitator.'+k));} catch {return null;}};
-  const write=(k,value)=>{try {sessionStorage.setItem('bf.facilitator.'+k,JSON.stringify(value));} catch {}};
-  const valid=no=>/^BFF-\d{6}-[A-Z0-9]{6}$/.test(no);
+  const track=(goal,params)=>{try { window.discTrack?.(sku+'-'+goal,params); } catch {}};
+  const read=k=>{try {return JSON.parse(sessionStorage.getItem(storage+k));} catch {return null;}};
+  const write=(k,value)=>{try {sessionStorage.setItem(storage+k,JSON.stringify(value));} catch {}};
+  const valid=no=>typeof no==='string' && no.startsWith(prefix+'-') && /^[A-Z]{3}-\d{6}-[A-Z0-9]{6}$/.test(no);
   const query=new URLSearchParams(location.search);
   const order=query.get('order'), saved=valid(order)?read(order):null;
   const record=saved && (saved.lang||'ru')===lang ? saved : null;
@@ -1480,7 +1480,7 @@ function initFacilitatorKit({endpoint, price, currency, lang, status:t}) {
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),25000);
     try {
       const r=await fetch(endpoint+path,{method:'POST',body:JSON.stringify(data),signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'});
-      if(path==='/bf-facilitator/file'){
+      if(path==='/'+sku+'/file'){
         if(!r.ok||!r.headers.get('content-type')?.includes('application/zip')) throw Error('download');
         return await r.blob();
       }
@@ -1505,7 +1505,7 @@ function initFacilitatorKit({endpoint, price, currency, lang, status:t}) {
     busy(true);track('buy');error.textContent=t.wait;
     try {
       const data={email,lang,currency,price,proof:proof()};
-      const j=await post('/bf-facilitator/order',window.discOrderAttribution?.(data)||data);
+      const j=await post('/'+sku+'/order',window.discOrderAttribution?.(data)||data);
       if(!j.ok||!valid(j.order)||!/^[a-zA-Z0-9_-]{24}$/.test(j.key)||new URL(j.url).protocol!=='https:')throw Error(j.error||'payment');
       write(j.order,{key:j.key,lang,price,currency});write('last.'+lang,j.order);
       track('start');location.assign(j.url);
@@ -1540,9 +1540,9 @@ function initFacilitatorKit({endpoint, price, currency, lang, status:t}) {
   get.onclick=async()=>{
     get.disabled=true;
     try {
-      const data=await post('/bf-facilitator/file',{order,key:record.key});
+      const data=await post('/'+sku+'/file',{order,key:record.key});
       const a=document.createElement('a');
-      a.href=URL.createObjectURL(data);a.download='Big-Five-facilitator-'+lang+'.zip';document.body.appendChild(a);a.click();a.remove();
+      a.href=URL.createObjectURL(data);a.download=filename+'-'+lang+'.zip';document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);track('download');
     }catch{message.textContent=t.noFile;}finally{get.disabled=false;}
   };

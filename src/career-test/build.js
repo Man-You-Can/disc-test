@@ -47,6 +47,7 @@ function page(L, esc, payment=null) {
         <ul class="ct-groups">${groups}</ul>
       </section>
       ${guide.directory(esc)}
+    ${L.content.hrKits ? `<p class="no-print"><a href="facilitator-kit/">${esc(L.content.hrKits.career.name)}</a></p>` : ''}
       <section id="method" class="ct-section"><h2>${esc(t.how)}</h2>
         ${t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
       </section>

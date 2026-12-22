@@ -37,6 +37,7 @@ function page(L, esc, bigfiveCss) {
     <p class="small" id="tp-privacy">${esc(t.privacy)}</p>
     <h2>${esc(t.more)}</h2><p>${esc(t.resultInfo)}</p><p>${esc(t.introNext)} <a href="../big-five/">${esc(B.h1)}</a></p>
     ${guide(L).directory(t,esc)}
+    ${L.content.hrKits ? `<p class="no-print"><a href="facilitator-kit/">${esc(L.content.hrKits.tempo.name)}</a></p>` : ''}
     <h2>${esc(t.method)}</h2><p>${esc(t.methodText)}</p>
     <p><a href="https://ipip.ori.org/BFASKeys.htm" rel="noopener noreferrer">IPIP · Big Five Aspect Scales</a></p>
   </section>
