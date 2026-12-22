@@ -2014,7 +2014,15 @@ function startTemperament(L,B) {
         quiz.querySelector('button').onclick=()=>show(s,r);
       }
       if(finished)return summary(r||s);
-      mode(quiz,'');flow.questions(quiz,s,true,summary,()=>show(s));
+      // Without storage the same 60 questions run here, without a navigation.
+      if(!s.started){
+        s.started=true;
+        goal('bf-start');goal('tp-bf-start');
+      }
+      mode(quiz,'');
+      flow.questions(quiz,s,true,record=>{
+        goal('bf-finish');goal('tp-bf-finish');summary(record);
+      },()=>show(s));
     }
     showTemperament(root,flow,L,B,r?flow.saved(r):flow.profile(s),left,finished,go,restart,independent);
   }

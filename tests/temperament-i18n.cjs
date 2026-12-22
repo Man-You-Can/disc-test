@@ -105,7 +105,14 @@ async function browserRun(){
         if(url.href.startsWith(origin)&&p.startsWith(root+path.sep)&&fs.existsSync(p)&&r.request().method()==='GET')return r.fulfill({path:p});
         return r.abort();
       });
-      await page.addInitScript(lang=>{localStorage.setItem('disc.consent','"noted"');localStorage.setItem('disc.lang',JSON.stringify(lang))},lang);
+      await page.addInitScript(lang=>{try{localStorage.setItem('disc.consent','"noted"');localStorage.setItem('disc.lang',JSON.stringify(lang))}catch{}},lang);
+      const goals=[];
+      await page.exposeFunction('captureGoal',key=>goals.push(key));
+      await page.addInitScript(()=>Object.defineProperty(window,'discTrack',{
+        configurable:true, get:()=>window.captureGoal, set:()=>{}
+      }));
+      const steps=()=>goals.filter(k=>/^tp-(?:start|finish|bf-(?:start|finish))$/.test(k));
+      const expected=['tp-start','tp-finish','tp-bf-start','tp-bf-finish'];
       const fit=async name=>{
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
         if(overflow>1) errors.push([lang,name,overflow]);
@@ -171,16 +178,39 @@ async function browserRun(){
           }
           await page.locator('#tp-next').click();await page.waitForURL(b+'#temperament');
           await page.locator('.tp-test .bf-q').first().waitFor();
+          await page.reload();
           if(lang!=='ru')assert.equal(await page.locator('.tp-test .bf-hint').textContent(),require('../src/temperament/lang/'+lang+'.json').counted);
           assert.match(await page.locator('.tp-test .bf-q').first().innerText(),/^41\./);
         }
       }
       assert.equal(answered.size,100);
       await page.locator('#bfTitle').waitFor();
+      await page.goto(b+'#temperament');
+      await page.locator('#bfTitle').waitFor();
+      assert.deepEqual(steps(),expected,lang+' saved result must not count twice');
       await page.goto(t+'pdf/');
       await page.locator('#pmForm').waitFor();await fit('form');
       assert.equal(await page.locator('#pmNl').isChecked(),false);
       await checkProfiles(page,lang,t,fit);
+      if(lang==='ru'){
+        goals.length=0;
+        await page.addInitScript(()=>{
+          for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw Error('Storage disabled')}});
+        });
+        await page.goto(t);
+        await page.locator('#tp-actions .btn').click();
+        for(let i=0;i<10;i++){
+          await page.locator('.tp-test .bf-item').evaluateAll(rows=>rows.forEach((li,j)=>li.querySelectorAll('input')[j%5].click()));
+          await page.locator('#tp-forward').click();
+          if(i===3){
+            await page.locator('#tp-next').click();
+            await page.locator('.tp-stay').click();
+            await page.locator('#tp-next').click();
+          }
+        }
+        await page.locator('#tp-questions h1').waitFor();
+        assert.deepEqual(steps(),expected,'same-page continuation counts once');
+      }
       await page.close();console.log(lang,'40 + 60, 9 profiles and 27 situations OK');
     }
     assert.deepEqual(errors,[]);
