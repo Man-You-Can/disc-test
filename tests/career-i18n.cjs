@@ -8,7 +8,7 @@ const rel=l=>l==='en'?'':l+'/';
 const slugs=['',...require('../src/career-test/guide.ru.json').articles.map(a=>a.slug+'/')];
 const html=s=>fs.readFileSync(path.join(root,s,'index.html'),'utf8');
 const texts=l=>require('../src/locales/'+l+'.json').content;
-const titleSet=new Set(),dupes=[],short=[];
+const titleSet=new Set(),short=[];
 for(const l of langs){
  const c=texts(l),t=c.careerTest,base=rel(l)+'career-test/';
  const sitemap=fs.readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8');
@@ -16,6 +16,11 @@ for(const l of langs){
  assert.equal(new Set(order.map(([k,i])=>t.groups[k].items[i])).size,30);
  assert.equal(new Set(Object.values(t.pairs).flatMap(v=>v.slice(1,4).map(r=>r[0]))).size,45,l+' duplicate careers');
  assert.equal(t.report.samples.length,3);
+ const catalog=html(rel(l)+'tests/'),services=html(rel(l)+'services/');
+ assert.ok(catalog.includes('data-goal="tests-career"') && catalog.includes('href="../career-test/pdf/"'),l);
+ const card=services.match(/<section class="service">[\s\S]*?<\/section>/g).find(s=>s.includes('href="../career-test/report/"'));
+ assert.ok(card && card.includes('href="../career-test/"') && card.includes('class="price"'),l);
+ assert.ok(html(rel(l)+'how-reports-are-made/').includes('href="../career-test/report/"'),l);
  assert(!fs.existsSync(path.join(root,'pdf/career-test-'+l+'.pdf')));
  if(process.env.PRIVATE_PDF) assert.equal(fs.statSync(path.join(__dirname,'../src/assets/pdf/career-test-'+l+'.pdf')).size,require('../src/paper-files.json')['career-test-'+l+'.pdf'].size);
  for(const sub of slugs){

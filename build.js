@@ -1502,6 +1502,14 @@ for (const L of locales) {
         `<section class="service"><div><h2>${escFull(name)}</h2><p>${escFull(detail)}</p>` +
         (e ? `<p><a class="more" href="../${path}?edition=${edition}#${path==='big-five/'?'last':'buy'}">${escFull(e.compare)} ${arrow(L)}</a></p>` : '') +
         `</div><p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(amount)}</p></section>`;
+      function careerReportCard(){
+        const t=C.careerTest, cr=t?.report;
+        if (!cr || !payEndpoint) return '';
+        return `<section class="service"><div><h2>${escFull(cr.name)}</h2><p>${escFull(cr.eyebrow)}</p><p>${escFull(cr.lead)}</p>` +
+          `<p><a class="more" href="../career-test/report/">${escFull(cr.previewTitle)} ${arrow(L)}</a> · ` +
+          `<a class="more" href="../career-test/">${escFull(t.start)} ${arrow(L)}</a></p></div>` +
+          `<p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(sv.price)}</p></section>`;
+      }
       function bigFiveCards(){
         if (!hasBfBuy(L)) return '';
         const bf = bfChoices(L);
@@ -1510,7 +1518,7 @@ for (const L of locales) {
       }
       return (e ? card(e.standardName, [e.small,...e.items.slice(0,3)].join(' · '), sv.price, 'standard') +
         card(e.premiumName, [e.large,e.includes,...e.items.slice(3)].join(' · '), e.priceText, 'premium')
-        : card(sv.name, sv.text, sv.price)) + bigFiveCards() + giftCard() + pairCard() + careerCard(L, '../big-five/') + facCard(L, '../big-five/') + packCard(L, '../big-five/') + duoCard(L, '../big-five/');
+        : card(sv.name, sv.text, sv.price)) + bigFiveCards() + careerReportCard() + giftCard() + pairCard() + careerCard(L, '../big-five/') + facCard(L, '../big-five/') + packCard(L, '../big-five/') + duoCard(L, '../big-five/');
     }
     // «DISC на двоих» (hasPair, с 2026-11-14): карточка после сертификатов
     function pairCard() {
