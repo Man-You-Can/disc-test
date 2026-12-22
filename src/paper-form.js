@@ -1,5 +1,5 @@
 'use strict';
-// Единственная форма запроса для обоих тестов. При возврате из письма ключ живёт в
+// Общая форма запроса бланков. При возврате из письма ключ живёт в
 // защищённом от аналитики фрагменте (#t, см. common.js) и в теле POST, но не в DOM.
 function initPaper(c) {
   const el = id => document.getElementById(id);
@@ -85,7 +85,8 @@ const css = `
 @media(max-width:480px){.paper-form .btn{width:100%}}
 `;
 function render({L,product,esc,pd,meta,endpoint,token,version}){
-  const m=L.content.paper.mail, bf=product==='bigfive', download=L.ui['pages.pdf.download'];
+  const m=L.content.paper.mail, download=L.ui['pages.pdf.download'];
+  const [stem,prefix] = {disc:['disc',''],bigfive:['big-five','bf-'],temperament:['temperament','tp-']}[product];
   const options=Object.entries(m.roles).map(([v,label])=>`<option value="${v}">${esc(label)}</option>`).join('');
   const html=`<div id="paper-request" class="paper-form no-print">
     <form id="pmForm" class="ym-hide-content" method="post">
@@ -102,7 +103,7 @@ function render({L,product,esc,pd,meta,endpoint,token,version}){
     <p class="small muted pm-meta">${esc(meta)}</p>
     <p class="small sendstatus ym-hide-content" id="pmStatus" role="status" aria-live="polite" hidden></p>
   </div>`;
-  const c={product,lang:L.lang,endpoint,token,version,prefix:bf?'bf-':'',name:(bf?'big-five':'disc')+'-test-'+L.lang+'.pdf',
+  const c={product,lang:L.lang,endpoint,token,version,prefix,name:stem+'-test-'+L.lang+'.pdf',
     download,confirm:m.confirm,expired:m.expired,sending:m.sending,sent:m.sent,failed:m.failed};
   return {html,css,js:'('+initPaper.toString()+')('+JSON.stringify(c).replace(/</g,'\\u003c')+');\n'};
 }

@@ -4,12 +4,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 const cfg = require('../site.config.json');
 const files = require('../src/paper-files.json');
-const docs = path.resolve(__dirname, '../docs');
+const docs = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '../docs');
 const site = cfg.siteUrl.replace(/\/+$/, '') + '/';
 const read = file => fs.readFileSync(path.join(docs, file), 'utf8');
 const sitemap = cfg.languages.map(lang => read('sitemap-' + lang + '.xml')).join('');
 
-for (const name of Object.keys(files)) {
+// Temperament never had public downloads. A direct file or redirect must not appear.
+for(const lang of cfg.languages){
+  const name='temperament-test-'+lang+'.pdf';
+  assert.equal(files[name].pages,3);
+  assert.ok(!fs.existsSync(path.join(docs,'pdf',name)) && !sitemap.includes('/pdf/'+name));
+}
+const legacy=Object.keys(files).filter(name=>!name.startsWith('temperament-'));
+for (const name of legacy) {
   const [, test, lang] = name.match(/^(disc|big-five)-test-([a-z-]+)\.pdf$/);
   const src = 'pdf/' + name + '/';
   const dest = (lang === cfg.defaultLang ? '' : lang + '/') + (test === 'disc' ? 'pdf/' : 'big-five/pdf/');
@@ -31,6 +38,6 @@ for (const name of Object.keys(files)) {
   assert.match(page, /<input [^>]*id="pmEm"[^>]*required/);
   assert.match(page, /<select [^>]*id="pmRole"[^>]*required/);
   assert.doesNotMatch(page.match(/<input [^>]*id="pmNl"[^>]*>/)[0], /required|checked/);
-  assert.doesNotMatch(page, /href="[^"]*\/(disc|big-five)-test-[a-z-]+\.pdf"/);
+  assert.doesNotMatch(page, /href="[^"]*\/(disc|big-five|temperament)-test-[a-z-]+\.pdf"/);
 }
-console.log('Verified legacy paper links and email forms:', Object.keys(files).length);
+console.log('Verified legacy paper links and email forms:', legacy.length);

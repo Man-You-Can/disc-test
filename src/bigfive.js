@@ -52,7 +52,7 @@ function bfScoring(){
     return {tr: tr, asp: asp};
   }
   function validSums(s){ return !!s && Object.keys(POS).every(function(k){ var v = s[k]; return typeof v === 'number' && v >= 10 && v <= 50 && v === Math.round(v); }); }
-  return {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode};
+  return {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode, pctl};
 }
 if(typeof module !== 'undefined') module.exports = bfScoring;
 
@@ -401,6 +401,9 @@ function initBigFive(o){
   // #last — ссылка «Открыть результат» с карточки на главной DISC: сразу прошлый результат (с формой покупки отчёта)
   var lastR = location.hash === '#last' ? lsGet('disc.bfLast') : null;
   if(lastR && !(typeof lastR.a === 'string' && lastR.a.length === N || validSums(lastR.s))) lastR = null;
-  if(T.paper && location.hash === '#paper') paper(); else if(lastR){ intro(); result(lastR); } else intro();
+  if(o.temperament && !ret && !location.search && (!location.hash || location.hash === '#temperament')){
+    intro();
+    if(o.temperament({app, T, track, showAbout, lsGet, lsSet, result, esc})) return;
+  } else if(T.paper && location.hash === '#paper') paper(); else if(lastR){ intro(); result(lastR); } else intro();
   if(ret) payReturn(ret[1], ordm ? ordm[1] : '');
 }

@@ -105,6 +105,8 @@ const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerificati
 if (process.env.SEND_ENDPOINT) cfg.sendEndpoint = process.env.SEND_ENDPOINT;
 const pdOn = process.env.PD_CONSENT ? process.env.PD_CONSENT === '1' : !!cfg.pdConsent;
 const pdVersion = /^\d{4}-\d\d-\d\d$/.test(String(cfg.pdVersion || '')) ? cfg.pdVersion : '2026-10-11';
+// Publish the form copy and its consent version together.
+const consentVersion = (L,base=pdVersion) => L.content.temperament?.paper.revision > base ? L.content.temperament.paper.revision : base;
 // Тексты уведомления о cookie, которые видит страница: по режиму аналитики языка и по схеме обработки данных
 const noticeUi = L => ({ 'consent.text': cfg.yandexMetrikaId && analyticsMode(L) === 'optin' ? L.ui['pd.cookieAsk'] : L.ui['consent.text'], 'consent.details': pdOn ? L.ui['pd.cookieDetails'] : L.ui['consent.details'] });
 const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
@@ -420,7 +422,7 @@ const hasPair = L => !!(cfg.pairBuy === true && payEndpoint && L.content.pair &&
 // (ИП с ИНН), в остальных — строка реквизитов из подвала. От наличия оферты не зависит: иначе её появление в языке меняло бы текст согласия,
 // на который люди уже согласились (после правки текста согласия нужна новая pdVersion)
 const pdOwner = L => (hasOffer(L) && L.content.policy && L.content.policy.legal ? L.content.offer.seller : L.ui.legal).replace('{inn}', legalInn);
-const pdDate = (L, version = pdVersion) => new Intl.DateTimeFormat(L.dateLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(version + 'T00:00:00Z')).replace(/\s*г\.$/, ' года');   // «11 октября 2026 года»: после даты в тексте стоит точка
+const pdDate = (L, version = consentVersion(L)) => new Intl.DateTimeFormat(L.dateLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(version + 'T00:00:00Z')).replace(/\s*г\.$/, ' года');   // «11 октября 2026 года»: после даты в тексте стоит точка
 // Галочка согласия на обработку данных: подпись со ссылками на страницу согласия и на «Конфиденциальность» (base — путь к корню языка)
 const pdLabelHtml = (L, base) => escFull(L.ui['pd.consent']).replace('{consent}', `<a href="${base}consent/" target="_blank" rel="noopener">${escFull(L.ui['pd.consentLink'])}</a>`)
   .replace('{privacy}', `<a href="${base}privacy/" target="_blank" rel="noopener">${escFull(L.ui['nav.privacy'])}</a>`);
@@ -510,6 +512,7 @@ const MATERIALS = [...DISC_BASICS, ...DISC_TOPICS, DISC_PDF, DISC_FAQ];
 const HOWMADE_SUB = 'how-reports-are-made/', hasHowMade = L => !!(L.content.howMade && L.ui['nav.howMade']);
 // «Все тесты» (/tests/, с 2026-11-15, по просьбе заказчика; русская версия, тем же днём — все 13 языков): страница со всеми тестами сайта и пункт в шапке сразу после «Тест» —
 // там, где в локали есть content.tests и ui['nav.tests'] (валидатор требует их вместе). Прежние пункты шапки не убираются (private/TESTS-PLAN.md, раздел 2.2).
+const temperament = require('./src/temperament/build');
 const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
 // Шапка с 2026-11-15 (решение заказчика: в шапке было 12 пунктов в три строки): «Главная · Все тесты · О DISC ▾ · Услуги · Обратная связь» (до вечера 2026-11-15 первый пункт — «Тест»).
 // Статьи о DISC и «Как готовятся отчёты» — в выпадающем списке «DISC» (ui['nav.aboutDisc']): <details> с обычными ссылками в HTML, без скрипта,
@@ -522,9 +525,9 @@ const hasBfNav = L => !!(L.content.bigfive && L.content.bigfive.nav && L.ui['nav
 const bfNavKey = (L, slug) => hasBfNav(L) ? 'bf:' + slug : 'nav.tests';
 const navHtmlFor = (L, base, cur) => {
   const a = ([k, sub, label]) => `<a href="${base + sub}"${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
-  const drop = (title, items) => `<details class="navmenu"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
+  const drop = (title, items, cls = '') => `<details class="navmenu${cls}"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
   const guide = L.content.bigfive;
-  // Одинаковая подпись у обоих тестов. Старт DISC остаётся на главной выбранного языка.
+  // Общая подпись первого пункта. Старт DISC остаётся на главной выбранного языка.
   const testLabel = guide?.nav?.find(x => x.slug === '')?.label || L.ui['intro.start'];
   const menu = [['nav.test', '', testLabel], ...DISC_BASICS, DISC_PDF, ...DISC_TOPICS, DISC_FAQ];
   if (hasHowMade(L)) menu.push(['nav.howMade', HOWMADE_SUB]);
@@ -533,11 +536,12 @@ const navHtmlFor = (L, base, cur) => {
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
   return a(['nav.home', '']) + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
     drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
+    (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], [['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], [['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -650,6 +654,7 @@ if (missing.length) console.warn('WARNING: locales not found, skipped: ' + missi
 const ONLY = process.env.LANGS ? process.env.LANGS.split(',') : null; // локальная проверка одной локали: LANGS=ru node build.js
 const locales = cfg.languages.filter(code => !missing.includes(code) && (!ONLY || ONLY.includes(code))).map(code => {
   const L = JSON.parse(fs.readFileSync(path.join(SRC, 'locales', code + '.json'), 'utf8'));
+  temperament.prepare(L);
   if (L.lang !== code) throw new Error(code + '.json: lang mismatch');
   // форма запроса бланка по почте: её абзац в согласии лежит отдельным ключом consentDoc.paperForm —
   // число абзацев согласия у всех языков одно (валидатор); здесь он становится последним абзацем первого раздела (страница согласия и текст для сервера)
@@ -701,6 +706,7 @@ const homeLocale = L => Object.assign({}, L, {
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
+    L.content.temperament ? {temperament:{home:L.content.temperament.home}} : {},
     L.content.bigfive && L.content.bigfive.home ? { bigfive: { home: L.content.bigfive.home } } : {},
     // Сохранённый результат Big Five на главной. Пути к образцам считаем от страницы языка.
     hasBfBuy(L) ? { bfHome: (() => { const B = L.content.bigfive, R = B.report, HP = homePay(L), copy = bfCatalog[L.lang];
@@ -755,6 +761,7 @@ for (const L of locales) {
   const f = FONTS[L.lang] || FONTS.default;
   const isRoot = L.lang === def.lang, rootRel = isRoot ? './' : '../';
   const href = x => rootRel + pathOf(x.lang);
+  if (L.content.temperament) L.content.temperament.home.href = href(L) + 'temperament/';
   const navHtml = navHtmlFor(L, rootRel + pathOf(L.lang), 'nav.home');
   const footHtml = footLinks(L, rootRel + pathOf(L.lang)), footShortHtml = footShort(L, rootRel + pathOf(L.lang));
   const introBuilt = introHTML({ L, t: tFor(L), esc: escFull, KEYS, colorVar: k => 'var(--' + k.toLowerCase() + ')', progDone: 0, lastDate: '', graphSVG,
@@ -795,7 +802,7 @@ for (const L of locales) {
     .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + resultPriceCss : '')
     .replace('__SITUATIONS_JS__', () => homePay(L) ? resultPriceJs + '\n' + situationsJs : '')
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
-    .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, pdVersion)
+    .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, consentVersion(L))
     .replace('__LOCALE_JSON__', () => JSON.stringify(homeLocale(L)).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ''));
   fs.mkdirSync(path.join(OUT, pathOf(L.lang)), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), 'index.html'), finishMarks(html));
@@ -914,11 +921,12 @@ function writeContentPage(L, sub, opts) {
   const crumbs = [{ name: L.ui['nav.home'], href: homeHref }].concat(opts.crumbs || []);
   const crumbsHtml = crumbs.map((c, i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(c.name)}</span>` : `<a href="${c.href}">${esc(c.name)}</a><span>›</span>`).join('');
   const hreflang = own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}">`)).concat(own.includes(def) ? [`<link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}">`] : []).join('\n');
-  const bf = sub.startsWith('big-five/');
+  const bf = sub.startsWith('big-five/') || sub.startsWith('temperament/');
   const orgId = siteUrl + '/#organization';
   const orgRef = bf && opts.article ? { '@id': orgId } : null;
   const ld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': opts.ldType || (opts.article ? 'Article' : 'WebPage'), headline: opts.article ? opts.title : undefined, name: opts.title, description: opts.description, url: urlOf(L.lang) + sub, inLanguage: hl(L.lang),
+      ...(opts.application || {}),
       datePublished: opts.article ? (published < updated ? published : updated) : undefined, dateModified: opts.article ? updated : undefined, author: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/' } : undefined,
       image: opts.article ? (opts.ogImage || `${siteUrl}/og/${L.lang}.png`) : undefined,
       primaryImageOfPage: !opts.article && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
@@ -947,7 +955,7 @@ function writeContentPage(L, sub, opts) {
     // **текст** в локали — жирный (с 2026-11-16: «отчёт о команде бесплатно» на «Для организаций» и «Услугах»); экранирование звёздочки не трогает
     .replace('__CONTENT__', () => opts.content.replace(/\*\*([^*<>]+?)\*\*/g, '<b>$1</b>') + updatedHtml)
     .replace('__CTA_FLOAT__', () => opts.content.includes('class="cta cta-top') || opts.content.includes('id="embedTest"') ? `<a class="btn ctafloat no-print" id="ctaFloat" href="${homeHref}" data-goal="cta-float">${esc(t('cta.button'))}</a>` : '')
-    .replace(/__FOOTER__/g, esc(opts.footer || L.ui.footer)).replace(/__PRIVACY__/g, esc(opts.privacy || L.ui.privacy)).replace('__LEGAL__', () => payMethodsHtml(L) + (sub === 'contact/' ? legalHtml(L) : '') + rightsHtml(L)).replace('__LANG_LINKS__', () => links)
+    .replace(/__FOOTER__/g, esc(opts.footer || L.ui.footer)).replace(/__PRIVACY__/g, esc(opts.privacy || L.ui.privacy)).replace('__LEGAL__', () => (opts.freeTest ? '' : payMethodsHtml(L)) + (sub === 'contact/' ? legalHtml(L) : '') + rightsHtml(L)).replace('__LANG_LINKS__', () => links)
     .replace('__LOCALE_JSON__', () => JSON.stringify(miniL).replace(/</g, '\\u003c'))
     .replace(/__SUBPATH__/g, sub).replace('__PAGE_LANGS_JSON__', () => opts.langs ? JSON.stringify(own.map(x => x.lang)) : 'null')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
@@ -1103,7 +1111,7 @@ for (const L of locales) {
       .replace(/\s*\{reset\}/g, cfg.yandexMetrikaId && analyticsMode(L) === 'optin' ? ` <button class="link" type="button" id="cookieReset">${escFull(t('pd.cookieChange'))}</button>` : '');
     writeContentPage(L, 'privacy/', { navKey: 'nav.privacy', title: po.title, description: po.description, crumbs: [{ name: t('nav.privacy') }],
       content: pdFill(`<div class="eyebrow">DISC</div><h1>${escFull(po.h1)}</h1><p class="lead">${escFull(po.lead)}</p>` + sectionsHtml(poSecs) +
-        (po.legal ? `<h2 id="full">${escFull(po.legal.h1)}</h2>` + po.legal.sections.map(sec => `<h3 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin:20px 0 6px">${escFull(sec.h)}</h3>` + sec.p.map(par => `<p>${escFull(par)}</p>`).join('')).join('') : ''), cfg.policyVersion || pdVersion),
+        (po.legal ? `<h2 id="full">${escFull(po.legal.h1)}</h2>` + po.legal.sections.map(sec => `<h3 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin:20px 0 6px">${escFull(sec.h)}</h3>` + sec.p.map(par => `<p>${escFull(par)}</p>`).join('')).join('') : ''), consentVersion(L,cfg.policyVersion || pdVersion)),
       // «Изменить выбор cookie»: отметка о выборе стирается, после перезагрузки уведомление спрашивает заново, счётчик без согласия не загружается
       pageJs: `(function(){ var b = $('#cookieReset'); if(b) b.addEventListener('click', function(){ try{ localStorage.removeItem('disc.consent'); }catch(e){} location.reload(); }); })();` });
     writeContentPage(L, 'consent/', { noindex: true, noDate: true, title: cd.title, description: cd.description, crumbs: [{ name: t('nav.privacy'), href: '../privacy/', sub: 'privacy/' }, { name: cd.h1 }],
@@ -1392,7 +1400,7 @@ for (const L of locales) {
         `<section class="cvsec cvband cvfaq"><h2>${escFull(V.faqTitle)}</h2>` + V.faq.map(it => `<details><summary>${escFull(it.q)}</summary><p>${fill(it.a)}</p></details>`).join('') + `</section>` +
         `<section class="cvfinal" id="cvfinal"><h2>${escFull(V.finalTitle)}</h2><p>${escFull(V.finalLead)}</p>${form('2')}</section>` +
         `</div><div class="xbar no-print" id="cvFloat"><a class="btn" href="#cvfinal" data-cta>${escFull(V.floatButton)}</a><button class="xbar-x" type="button" id="cvFloatX" aria-label="${escFull(V.floatClose)}" title="${escFull(V.floatClose)}">×</button></div>`,
-      pageJs: (L.lang === 'ru' ? cvJs : cvJsBare) + `initCvForm({T: ${JSON.stringify(VT).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? pdVersion : '')}});` });
+      pageJs: (L.lang === 'ru' ? cvJs : cvJsBare) + `initCvForm({T: ${JSON.stringify(VT).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? consentVersion(L) : '')}});` });
   }
   // /disc-vs-mbti/ — сравнение моделей: таблица после второй секции
   const mb = C.mbti;
@@ -1403,7 +1411,7 @@ for (const L of locales) {
   const pd = C.pdf, pi = pdfInfo(L.lang), PPR = C.paper;
   const pc = pd.compare, li = a => '<ul>' + a.map(x => `<li>${escFull(x)}</li>`).join('') + '</ul>';
   const makePaper = (product, base, meta) => paperForm.render({L, product, esc:escFull, pd:pdLabelHtml(L,base),meta,
-    endpoint:cfg.sendEndpoint,token:cfg.sendToken,version:pdVersion});
+    endpoint:cfg.sendEndpoint,token:cfg.sendToken,version:consentVersion(L)});
   const discForm = makePaper('disc','../',t('pages.pdf.meta',{pages:pi.pages,size:fmtSize(pi.size)}));
   const paperMail = discForm.html + (hasWorkshop(L) ? workshopLinks.afterDownload : '');
   const PG = PPR.group ? PPR.group : null;
@@ -1544,7 +1552,7 @@ for (const L of locales) {
           businessHTML({ T: BT, esc: escFull, email: feedbackEmail, pdLabel: pdOn ? pdLabelHtml(L, '../') : '' }) +
           `<p class="seealso">${docLink('extended-report/', C.product)} · ${docLink('services/', sv)} · ${docLink('offer/', of)}</p>`,
         files: ['src/business.js'].concat(ws ? ['src/workshop.js','src/workshop-client.js','src/workshop.css','src/workshop.svg'] : []).concat(hasBizBuy(L) ? ['src/biz-buy.js'].concat(fs.existsSync(path.join(ASSETS, 'business')) ? fs.readdirSync(path.join(ASSETS, 'business')).filter(f => f.startsWith(L.lang + '-')).map(f => 'src/assets/business/' + f) : []) : []), css: hasBizBuy(L) ? bizCss + guideCss + (ws ? workshopPage.css : '') : undefined,
-        pageJs: businessJs + `initBusiness({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? pdVersion : '')}});` +
+        pageJs: businessJs + `initBusiness({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? consentVersion(L) : '')}});` +
           (hasBizBuy(L) ? bizBuyJs + (ws ? workshopPage.js : '') + `initBizBuy({${ws ? 'workshop: initWorkshop, copy: ' + JSON.stringify(workshopPage.clientCopy(L)).replace(/</g, '\\u003c') + ', kitPrice: ' + kitPrice(L) + ', ' : ''}T: ${JSON.stringify(bizBuyT(L)).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(payEndpoint)}, packs: ${JSON.stringify(wsPacks)}, retail: ${packRetail(L)}, min: ${businessPacks[0].from}, max: 1000, cur: ${jsStr(L.content.services.currency)}, email: ${jsStr(feedbackEmail)}});` : '') });
       // страница команды для покупателя кодов (/business/team/#t=…, ссылка из письма с кодами): только числа и кнопка «Получить отчёт о команде»; в поиск не попадает
       if (hasBizBuy(L)) { const TP = B.teamPage, mailA = `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>`;
@@ -1590,7 +1598,7 @@ for (const L of locales) {
               businessHTML({ T: KF, esc: escFull, email: feedbackEmail, pdLabel: pdOn ? pdLabelHtml(L, '../') : '' })) +
           `<p class="seealso"><a href="../pdf/">${escFull(t('nav.pdf'))} ${arrow(L)}</a>` + (C.group ? ` · <a href="../group/">${escFull(C.group.h1)} ${arrow(L)}</a>` : '') + (hasBusiness(L) ? ` · ${docLink('business/', C.business)}` : '') + `</p>`,
         files: ['src/business.js', 'src/kit-buy.js'],
-        pageJs: (KB && !inv ? '' : businessJs + `initBusiness({T: ${JSON.stringify(KF).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? pdVersion : '')}});`) +
+        pageJs: (KB && !inv ? '' : businessJs + `initBusiness({T: ${JSON.stringify(KF).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(cfg.sendEndpoint)}, token: ${jsStr(cfg.sendToken)}, email: ${jsStr(feedbackEmail)}, pdVersion: ${jsStr(pdOn ? consentVersion(L) : '')}});`) +
           (KB ? kitBuyJs + `initKitBuy({T: ${JSON.stringify(kitBuyT(L, KB)).replace(/</g, '\\u003c')}, L: L, esc: esc, $: $, endpoint: ${jsStr(payEndpoint)}, price: ${kitPrice(L)}, currency: ${jsStr((C.services && C.services.currency) || 'USD')}, email: ${jsStr(feedbackEmail)}});` : '') });
     }
     // /gift/ — подарочные сертификаты (hasGift, с 2026-11-14): что это, образец (вид сертификата — giftCertHTML из src/gift.js, PDF-образцы — src/assets/gift/),
@@ -1726,6 +1734,14 @@ for (const L of locales) {
     // Тест и результат — в браузере (src/bigfive.js), на сервер ничего не уходит. Стартовый блок (#bfApp) отдаётся в HTML для поисковиков.
     if (L.content.bigfive) {
       const B = L.content.bigfive;
+      const fmtT = (str, v) => String(str).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
+      if (C.temperament) {
+        writeContentPage(L, 'temperament/', temperament.page(L, escFull, bigfiveCss));
+        const {pages,size}=paperFiles['temperament-test-'+L.lang+'.pdf'];
+        const form=makePaper('temperament','../../',fmtT(B.paper.meta,{pages,size:fmtSize(size)}));
+        for (const [slug, article] of temperament.guides(L, escFull, bigfiveCss, form))
+          writeContentPage(L, 'temperament/' + slug + '/', article);
+      }
       if (duoCopy(L)) {
         const sub='big-five/duo/';
         const page=duo.render(L,cfg,payEndpoint,feedbackEmail,urlOf(L.lang)+sub,escFull);
@@ -1776,7 +1792,6 @@ for (const L of locales) {
       }).join('')}</ul>`;
       const TRAIT_ART = { O: 'openness', C: 'conscientiousness', E: 'extraversion', A: 'agreeableness', N: 'neuroticism' };
       const BF_TRAITS = [['O', ['IT', 'OP']], ['C', ['IN', 'OR']], ['E', ['EN', 'AS']], ['A', ['CO', 'PO']], ['N', ['VO', 'WI']]];   // порядок OCEAN, как в src/bigfive.js
-      const fmtT = (str, v) => String(str).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
       const more = Object.fromEntries(Object.entries(TRAIT_ART).filter(([, v]) => artBySlug[v]).map(([k, v]) => [k, v + '/']));
       const bibliography = B.sections.at(-1);
       const content = `<div class="eyebrow">${escFull(B.eyebrow)}</div><h1>${escFull(B.h1)}</h1>` +
@@ -1804,9 +1819,9 @@ for (const L of locales) {
           thanks: BR.thanks, fail: BR.fail, endpoint: payEndpoint, L: { lang: L.lang, dateLocale: L.dateLocale },
           price: withPrice(L, L.content.product.price), currency:choice.editions.currency }; })() : null;
       writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), footer: B.facts[0], testCopy: JSON.stringify([B.items, B.scale, B.hint]), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
-        privateInputs:!!packCopy(L), css: bigfiveCss+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss+'\n'+situationsCss, content, files: ['src/bigfive.js', 'src/bf-result.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js','src/bf-editions.json','src/editions.js','src/editions.css'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-v2-${i}.webp`)) : []),
+        privateInputs:!!packCopy(L) || !!C.temperament, css: bigfiveCss+(C.temperament ? temperament.questionCss : '')+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss+'\n'+situationsCss, content, files: ['src/bigfive.js', 'src/bf-result.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js','src/bf-editions.json','src/editions.js','src/editions.css'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-v2-${i}.webp`)) : []),
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: B.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }],
-        pageJs: (buy ? editionPayJs + '\n' + resultPriceJs + '\n' : '') + situationsJs + '\n' + bfResultJs + '\n' + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
+        pageJs: (buy ? editionPayJs + '\n' + resultPriceJs + '\n' : '') + situationsJs + '\n' + bfResultJs + '\n' + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (C.temperament ? temperament.continuation(L) : '') + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({${C.temperament ? 'temperament:resumeTemperament, ' : ''}T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
           `buy: ${buy ? JSON.stringify(buy).replace(/</g, '\\u003c') : 'null'}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
       // страницы статей: заголовок, вводный абзац, разделы, призыв к тесту после второго раздела и в конце, вопросы (FAQPage), источники, «Читайте также»
       for (const x of A) {
@@ -1851,10 +1866,10 @@ for (const L of locales) {
     // «Большая пятёрка» — только там, где в локали есть content.bigfive), «Какой тест выбрать» и другие форматы DISC (бланк, группа, «DISC на двоих» — где есть).
     // Все ссылки — обычные <a href> в HTML сборки. Цели tests-disc, tests-bigfive.
     if (hasTests(L)) {
-      const T = C.tests, BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
-      const TEST_LINKS = { disc: { href: '../', more: '../disc/' }, bigfive: BF ? { href: '../big-five/', more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      const T = C.temperament ? temperament.catalog(C) : C.tests, BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
+      const TEST_LINKS = { temperament: C.temperament ? {href:'../temperament/', more:'../temperament/what/'} : null, disc: { href: '../', more: '../disc/' }, bigfive: BF ? { href: '../big-five/', more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
-        return `<section class="tcard"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
+        return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
           `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + `</p></section>`; }).join('');
       const choose = T.choose.map(x => `<p>${escFull(x)}</p>`).join('') +
         ['disc', 'mbti'].map(slug => bfArt(slug) ? relatedBigFive(slug) : '').join('');
@@ -1868,7 +1883,7 @@ for (const L of locales) {
         `@media(min-width:720px){.tcards{grid-template-columns:1fr 1fr}.tcard{display:flex;flex-direction:column}.tcard .tact{margin-top:auto!important}}` +
         // на компьютере плашки и кнопки обеих карточек — на одном уровне (по просьбе заказчика): строки карточек — общие строки сетки (subgrid)
         `@supports(grid-template-rows:subgrid){@media(min-width:720px){.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.tcard .tact{margin-top:0!important}}}`;
-      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss,
+      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
         content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p><div class="tcards">${cards}</div>` +
           `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + (it.test === 'disc' ? '' : 'big-five/') })) }] });
@@ -2064,7 +2079,7 @@ for (const L of locales) {
     writeContentPage(L, 'contact/', { navKey: 'nav.contact', ldType: 'ContactPage', noindex: true, title: ct.title, description: ct.description, crumbs: [{ name: t('nav.contact') }],
       content: contactHTML({ t, esc: escFull, email: feedbackEmail, maxLabel, h1: ct.h1, lead: ct.lead, pdLabel: pdOn && cfg.sendEndpoint ? pdLabelHtml(L, '../') : '' }),
       uiKeys: /^(contact\.|intro\.(nameRequired|emailRequired)$|pd\.required$)/, files: ['src/contact.js'],
-      pageJs: contactJs + `initContact({L:L, t:t, esc:esc, $:$, endpoint:${jsStr(cfg.sendEndpoint)}, token:${jsStr(cfg.sendToken)}, email:${jsStr(feedbackEmail)}, maxBytes:${MAX_CONTACT_BYTES}, pdVersion:${jsStr(pdOn && cfg.sendEndpoint ? pdVersion : '')}});` });
+      pageJs: contactJs + `initContact({L:L, t:t, esc:esc, $:$, endpoint:${jsStr(cfg.sendEndpoint)}, token:${jsStr(cfg.sendToken)}, email:${jsStr(feedbackEmail)}, maxBytes:${MAX_CONTACT_BYTES}, pdVersion:${jsStr(pdOn && cfg.sendEndpoint ? consentVersion(L) : '')}});` });
   }
 }
 
@@ -2193,7 +2208,7 @@ if (fs.existsSync(path.join(ASSETS, 'img'))) { fs.mkdirSync(path.join(OUT, 'img'
 // В международных версиях у портрета такой же нейтральный адрес, как у подписи под ним.
 fs.copyFileSync(path.join(ASSETS, 'img', 'armen-manukyan-2x.webp'), path.join(OUT, 'img', 'founder.webp'));
 fs.mkdirSync(path.join(OUT, 'pdf'), { recursive: true });
-for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf') && !/^(?:disc|big-five)-test-/.test(f)) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
+for (const f of fs.existsSync(path.join(ASSETS, 'pdf')) ? fs.readdirSync(path.join(ASSETS, 'pdf')) : []) if (f.endsWith('.pdf') && !/^(?:disc|big-five|temperament)-test-/.test(f)) fs.copyFileSync(path.join(ASSETS, 'pdf', f), path.join(OUT, 'pdf', f));
 fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
 for (const L of locales) {
   const src = path.join(ASSETS, 'og', L.lang + '.png');
@@ -2223,7 +2238,7 @@ for (const L of locales) {
   for (const k of ['flat', 'statsTitle', 'statMeta', 'traits', 'secondary', 'secondaryAddon', 'strengths', 'growth', 'motivation', 'communication', 'stress', 'environment']) report[k] = L.ui['report.' + k];
   // consent — текст у галочки согласия на рассылку: скрипт записывает его в таблицу рядом с отметкой о согласии
   mailData[L.lang] = { name: L.name, dir: L.dir, brand: L.brand, keys: L.keys, addon: L.addon, styles: L.styles, profiles, email, report, rights: L.ui.rights, consent: L.ui['share.subscribe'], consentB: L.ui['share.subscribeB'] || '',
-    pd: { v: pdVersion, text: pdConsentText(L) },   // согласие на обработку данных: редакция и текст — свой сервер сохраняет их рядом с отметкой о согласии
+    pd: { v: consentVersion(L), text: pdConsentText(L) },   // согласие на обработку данных: редакция и текст — свой сервер сохраняет их рядом с отметкой о согласии
     cta: { title: L.ui['cta.title'], text: L.ui['cta.text'], desc: L.ui['pages.profile.descCta'] },
     // подписка с главной: текст у галочки согласия (сервер сохраняет его с отметкой о согласии) и письмо со ссылкой подтверждения
     nl: { consent: L.ui['nl.consent'], mail: L.content.subscribeMail } };
@@ -2231,6 +2246,7 @@ for (const L of locales) {
   const paper = L.content.paper, bfGuide = L.content.bigfive.paperPage.sections[0];
   mailData[L.lang].paper = {copy:paper.mail, letter:paper.letter, online:urlOf(L.lang)+'?ref=mail',
     bigfive:{guideTitle:bfGuide.h,guide:bfGuide.p}, download:L.ui['pages.pdf.download']};
+  if (L.content.temperament) mailData[L.lang].paper.temperament=L.content.temperament.paper.letter;
   // покупка набора ведущего на сайте (hasKitBuy, с 2026-11-06): название и цена для платёжной страницы и чека, письмо со ссылками на файлы и адреса страниц для него
   if (hasKitBuy(L)) { const home = urlOf(L.lang);
     mailData[L.lang].kit = { name: L.content.kit.h1, price: kitPrice(L), currency: (L.content.services && L.content.services.currency) || 'USD', dateLocale: L.dateLocale, mail: L.content.kit.mail,

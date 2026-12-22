@@ -64,12 +64,15 @@ const ctx = {
 };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'backend', 'apps-script', 'Code.gs'), 'utf8'), ctx);
+const locOf = lg => require('../src/locales/' + lg + '.json');
+const reportCatalog = require('../src/report-editions.json');
 const b64e = s => Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const BK = ['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'];
 const m = [], l = []; BK.forEach((ks, i) => { m.push(ks.indexOf(i % 3 === 0 ? 'I' : 'D')); l.push(ks.indexOf(i % 2 ? 'S' : 'C')); });
 const mk = (n, e, t) => 'DISC1.' + b64e(JSON.stringify({ n, e, p: '', t: t || '2026-09-07T10:00:00Z', m: m.join(''), l: l.join('') }));
 const code = mk('Иван Петров', 'ivan@example.com');
-const TOKEN = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site.config.json'), 'utf8')).sendToken || ''; // тот же токен, что попал в Code.gs при сборке
+const siteConfig = require('../site.config.json');
+const TOKEN = siteConfig.sendToken || ''; // тот же токен, что попал в Code.gs при сборке
 const post = body => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(Object.assign({ token: TOKEN }, body)) } }).text);
 const rows = () => Object.values(books)[0].getSheetByName('Результаты').rows;
 const sheet1 = () => Object.values(books)[0].getSheetByName('Результаты');
@@ -93,7 +96,16 @@ check('sent from the domain address', mail.from === 'info@disc-test.org');
 const pdf = (mail.attachments || [])[0];
 check('pdf attached, named by profile', mail.attachments.length === 1 && pdf.getContentType() === 'application/pdf' && pdf.getName() === 'DISC-DI.pdf');
 check('pdf: profile, name, scores', /Первопроходец/.test(pdf.source) && pdf.source.includes('Иван Петров') && pdf.source.includes('83%') && pdf.source.includes('2026-09-07'));
-check('pdf: all report sections', ['Ключевые черты', 'Сильные стороны', 'Зоны роста', 'Что мотивирует', 'Как с вами лучше общаться', 'Под стрессом', 'Комфортная среда', 'Вторичный стиль: I'].every(x => pdf.source.includes(x)));
+// Результат до перехода на короткий PDF. Сверяем и заголовки, и содержание с русской версией сайта.
+{
+  const { ui, styles, keys } = locOf('ru');
+  for (const key of ['traits', 'strengths', 'growth', 'motivation', 'communication', 'stress', 'environment']) {
+    const title = ui['report.' + key], items = [].concat(styles.D[key]);
+    check('pdf: full report, ' + key, !!title && pdf.source.includes(ctx.esc(title)) &&
+      items.length > 0 && items.every(t => t && pdf.source.includes(ctx.esc(t))), title);
+  }
+  check('pdf: secondary style I', pdf.source.includes(ctx.esc(ctx.fmt(ui['report.secondary'], { k: 'I', name: keys.I }))));
+}
 // в PDF нет исходного кода результата (в нём e-mail участника): PDF пересылают другим. В ссылке блока о расширенном отчёте — код без адреса
 const pdfCodes = (pdf.source.match(/DISC1\.[A-Za-z0-9_-]+/g) || []).map(c => ctx.decodeResult(c));
 check('pdf: site link, no result code with the e-mail, no e-mail anywhere', pdf.source.includes('https://disc-test.org/ru/') && !pdf.source.includes(code) && !pdf.source.includes('ivan@example.com') &&
@@ -181,7 +193,7 @@ check('SAVE_RESULTS=false: mail only', post({ to: 'q@b.co', lang: 'en', code: mk
 ctx.SAVE_RESULTS = true;
 
 // ---- форма обратной связи ----
-const CONTACT_TO = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site.config.json'), 'utf8')).feedbackEmail || '';
+const CONTACT_TO = siteConfig.feedbackEmail || '';
 const rowsBefore = rows().length, sentBefore = sent.length;
 const longName = 'очень-длинное-имя-файла-со-скриншотом-ошибки-в-переводе-2026-09-07.pdf';
 const cr = post({ action: 'contact', name: '  Мария   Иванова ', email: 'maria@example.com', lang: 'ru', page: 'https://disc-test.org/ru/contact/', message: 'Здравствуйте!\r\nВ переводе <b>опечатка</b>.',
@@ -291,30 +303,52 @@ check('extended: second sending is appended to the cell, row and column not dupl
   rowX()[extCol()] === 'отправлен 2026-09-07 12:00 на buyer@b.co, заказ 1042; отправлен 2026-09-07 12:00 на other@b.co');
 // оплата расширенного отчёта на своём сервере: цена и письмо-напоминание о неоконченной оплате (отправляет сервер, тексты и вёрстка — здесь)
 const pR = ctx.composePayRemindMail(ctx.decodeResult(cX), 'ru', { order: '261011-7K3QXM', url: 'https://api.disc-test.org/pay/go?order=261011-7K3QXM&key=k', until: new Date('2026-10-14T09:00:00Z'), price: ctx.EXTENDED_OFFER_RUB });   // напоминание называет цену заказа: здесь — специальную
-const saleOf = lg => { const P = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'locales', lg + '.json'), 'utf8')).content.product; return !!(P && P.pay); };
-check('pay: price from site settings, service name and reminder texts only where the report is sold', ctx.EXTENDED_PRICE_RUB === 790 && ctx.EXTENDED_OFFER_RUB === 490 && ctx.EXTENDED_PRICE_USD === 9.99 && ctx.EXTENDED_OFFER_USD === 6.99 && ctx.EXTENDED_PRICE_EUR === 9.99 && ctx.EXTENDED_OFFER_EUR === 6.99 && ctx.EXTENDED_OFFER_MIN === JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site.config.json'), 'utf8')).offerMinutes && ctx.DATA.ru.pay.name === 'Расширенная версия DISC' &&
+const saleOf = lg => !!locOf(lg).content.product?.pay;
+check('pay: price from site settings, service name and reminder texts only where the report is sold', ctx.EXTENDED_PRICE_RUB === 790 && ctx.EXTENDED_OFFER_RUB === 490 && ctx.EXTENDED_PRICE_USD === 9.99 && ctx.EXTENDED_OFFER_USD === 6.99 && ctx.EXTENDED_PRICE_EUR === 9.99 && ctx.EXTENDED_OFFER_EUR === 6.99 && ctx.EXTENDED_OFFER_MIN === siteConfig.offerMinutes && ctx.DATA.ru.pay.name === 'Расширенная версия DISC' &&
   Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].pay).join() === Object.keys(ctx.DATA).filter(saleOf).join() && Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].pay).includes('ru'));
-// письмо подписчикам с призывом купить расширенный отчёт (content.mailing.promo, с 2026-10-25; отправляет свой сервер, src/promo.js)
+const inBoth = (mail, text) => typeof text === 'string' && text.trim() && mail.html.includes(ctx.esc(text)) && mail.text.includes(text);
+
+// Письмо подписчикам ведёт к сравнению двух версий. Сверяем с каталогом сайта, независимо от собранного DATA.
+function checkPromoEditions(lg, mail, home) {
+  const e = reportCatalog[lg], prefix = 'promo (' + lg + '): ';
+  const href = home + 'extended-report/?src=nl&v=2#r=' + cX;
+  const { content, dateLocale } = locOf(lg), currency = content.services.currency;
+  const regular = { RUB: siteConfig.servicePriceRub, EUR: siteConfig.servicePriceEur, USD: siteConfig.servicePriceUsd };
+  const amount = (currency !== 'RUB' && siteConfig.langPrices?.[lg]?.[0]) || regular[currency];
+  const currencyMark = { RUB: /₽/g, EUR: /€/g, USD: /US\$|USD|美元|米ドル|دولار أمريكي/g };
+  const price = content.mailing.promo.price.replace('{price}', new Intl.NumberFormat(dateLocale,
+    { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 }).format(amount));
+  check(prefix + 'standard and premium contents, no legacy sample', !mail.html.includes('/extended/' + lg + '-mail.jpg') &&
+    inBoth(mail, e.standardName + ' · ' + e.small) && inBoth(mail, e.premiumName + ' · ' + e.large) &&
+    e.items.length === 6 && e.items.every(t => inBoth(mail, t)) &&
+    e.items.slice(0, 3).every(t => mail.html.includes('<li>' + ctx.esc(t) + '</li>')));
+  check(prefix + 'regular price for standard in ' + currency + ' in HTML and text',
+    amount > 0 && !/<s\b/i.test(mail.html) && [price, mail.html, mail.text].every(s => s.match(currencyMark[currency])?.length === 1) &&
+    mail.html.replace(/<[^>]+>/g, '').includes(ctx.esc(e.standardName + ' · ' + price)) &&
+    mail.text.split('\n').includes(e.standardName + ' · ' + price), price);
+  check(prefix + 'compare button with locale, campaign, version and result',
+    mail.html.includes('href="' + ctx.esc(href) + '"') && mail.html.includes('>' + ctx.esc(e.compare) + '</a>') &&
+    mail.text.includes(e.compare + ': ' + href));
+}
 {
-  const mailingOf = lg => { const C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'locales', lg + '.json'), 'utf8')).content; return !!(C.mailing && C.mailing.promo && C.product && C.product.pay); };
+  const mailingOf = lg => locOf(lg).content.mailing?.promo && saleOf(lg);
   check('promo: texts only where the report is sold and the letter is written', typeof ctx.composePromoMail === 'function' &&
     Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].promo).join() === Object.keys(ctx.DATA).filter(mailingOf).join() && !!ctx.DATA.ru.promo, Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].promo).join());
   const rP = ctx.decodeResult(cX), scP = ctx.score(rP), cP = ctx.classify(scP);
   const lowP = ['D', 'I', 'S', 'C'].slice().sort((x, y) => scP.net[y] - scP.net[x])[3];
   const unsubP = 'https://disc-test.org/ru/unsubscribe/#u=AbCdEfGhIjKlMnOpQrStUv';
   const mP = ctx.composePromoMail(rP, 'ru', { code: cX, consentAt: new Date('2026-10-01T10:05:00Z'), unsubUrl: unsubP });
-  const hrefP = 'https://disc-test.org/ru/extended-report/?src=nl#r=' + cX;
+  checkPromoEditions('ru', mP, 'https://disc-test.org/ru/');
   const dP = ctx.Utilities.formatDate(new Date('2026-10-01T10:05:00Z'), 'Europe/Moscow', 'dd.MM.yyyy');   // здесь Utilities подменён: дата условная; настоящий вид (01.10.2026) даёт ядро сервера
   check('promo (ru): subject with the name and profile, preheader with the lowest scale', mP.subject === 'Пётр Буянов, что ещё говорит ваш результат ' + cP.key &&
     mP.preheader.includes('самая низкая шкала — ' + lowP + ' (' + ctx.DATA.ru.promo.scales[lowP] + '), ' + ctx.pct(scP.net[lowP]) + ' %') && mP.html.includes(ctx.esc(mP.preheader)), mP.subject + ' | ' + mP.preheader);
-  check('promo (ru): dates, site link, four scores, lowest scale, list, why, size', [mP.html, mP.text].every(s => s.includes(dP + ' вы прошли тест DISC на')) &&
+  check('promo (ru): dates, site link, four scores, lowest scale and use case', [mP.html, mP.text].every(s => s.includes(dP + ' вы прошли тест DISC на')) &&
     mP.html.includes('<a href="https://disc-test.org/ru/" style="color:#1B2027">disc-test.org</a>') && ['D', 'I', 'S', 'C'].every(k => mP.html.includes('width:' + ctx.pct(scP.net[k]) + '%')) &&
-    mP.html.includes('(' + ctx.DATA.ru.promo.scales[lowP] + '): ' + ctx.pct(scP.net[lowP])) && ctx.DATA.ru.promo.list.every(t => mP.html.includes(ctx.esc(t))) &&
-    mP.html.includes('Пригодится перед собеседованием') && mP.html.includes('на каждой странице ваше имя'), mP.text.slice(0, 400));
-  check('promo (ru): regular price 790 ₽ in the card, button to the report page with the result and the nl mark, no refund guarantee', ctx.EXTENDED_PRICE_RUB === 790 &&
-    mP.html.includes('Расширенный отчёт — <b style="font-size:24px">790 ₽</b>') && mP.html.includes('href="' + ctx.esc(hrefP) + '"') && mP.text.includes(hrefP) &&
-    mP.html.includes('сразу после оплаты.</p>') && !/вернём|7 дней/.test(mP.html + mP.text) && !mP.html.includes('490') && !mP.html.includes('PDF на e-mail'), mP.text);
-  check('promo (ru): sheets image from the site, logo dots, footer with the consent date, site link and unsubscribe link', (ctx.DATA.ru.promo.image ? mP.html.includes('<img src="https://disc-test.org/extended/ru-mail.jpg"') : true) &&
+    mP.html.includes('(' + ctx.DATA.ru.promo.scales[lowP] + '): ' + ctx.pct(scP.net[lowP])) &&
+    inBoth(mP, 'Пригодится перед собеседованием'), mP.text.slice(0, 400));
+  check('promo (ru): delivery, no refund guarantee', inBoth(mP, 'сразу после оплаты.') &&
+    !/вернём|7 дней|PDF на e-mail/.test(mP.html + mP.text));
+  check('promo (ru): logo dots, footer with the consent date, site link and unsubscribe link',
     mP.html.includes('border-radius:50%;background:#C9453D') && mP.html.includes('потому что ' + dP + ' согласились получать рассылку <a href="https://disc-test.org/ru/" style="color:#5B6470">disc-test.org</a>') &&
     mP.html.includes('<a href="' + unsubP + '" style="color:#5B6470">Отписаться от рассылки</a>') && mP.text.includes('Отписаться от рассылки: ' + unsubP) && !/ИНН|Отправитель/.test(mP.html), mP.html.slice(-700));
   check('promo (ru): nothing unfilled, no e-mail of the participant in the visible text', ![mP.subject, mP.preheader, mP.html, mP.text].some(s => /\{\w+\}|undefined|null/.test(s)) && !mP.text.includes('@b.co'));
@@ -325,24 +359,21 @@ check('pay: price from site settings, service name and reminder texts only where
 {
   const rL = Object.assign({}, ctx.decodeResult(cX), { name: 'Alex' }), scL = ctx.score(rL), cL = ctx.classify(scL);
   const lowL = ['D', 'I', 'S', 'C'].slice().sort((x, y) => scL.net[y] - scL.net[x])[3], atL = new Date('2026-10-01T10:05:00Z');
-  // цена языка (langPrices, с 2026-10-31) или общая 9,99 валюты
-  const priceOf = (cur, lg) => { const lp = ctx.EXTENDED_LANG_PRICES && ctx.EXTENDED_LANG_PRICES[lg], n = String(lp && lp[0] > 0 ? lp[0] : 9.99).replace('.', '[.,]');
-    return cur === 'EUR' ? new RegExp('^' + n + '\u00a0€$') : new RegExp('^(US\\$\u00a0?' + n + '|' + n + '\u00a0(USD|美元)|' + n + '米ドル|' + n + '[ \u00a0]دولار أمريكي)$'); };
   for (const lg of Object.keys(ctx.DATA).filter(l => l !== 'ru' && ctx.DATA[l].promo)) {
-    const X = ctx.withExtPrice(ctx.DATA[lg].promo, lg), cur = ctx.DATA[lg].pay.currency || 'USD',   // цену ({price}) ядро подставляет при отправке
-    home = 'https://disc-test.org/' + (lg === 'en' ? '' : lg + '/');
+    const X = ctx.DATA[lg].promo, home = 'https://disc-test.org/' + (lg === 'en' ? '' : lg + '/');
     const unsubL = home + 'unsubscribe/#u=AbCdEfGhIjKlMnOpQrStUv', m = ctx.composePromoMail(rL, lg, { code: cX, consentAt: atL, unsubUrl: unsubL });
-    const href = home + 'extended-report/?src=nl#r=' + cX, dL = new Intl.DateTimeFormat(X.dateLocale, { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(atL).replace(/ /g, '\u00a0');
+    const dL = new Intl.DateTimeFormat(X.dateLocale, { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(atL).replace(/ /g, '\u00a0');
     const all = [m.subject, m.preheader, m.html, m.text];
-    check('promo (' + lg + '): regular price in ' + cur + ', button to the ' + lg + ' report page with the nl mark, no refund guarantee', priceOf(cur, lg).test(X.price) &&
-      m.html.includes('<b style="font-size:24px">' + ctx.esc(X.price) + '</b>') && m.html.includes('href="' + ctx.esc(href) + '"') && m.text.includes(href) &&
-      !('guarantee' in X) && !all.some(s => /6[.,]99|₽|PDF (by|per|por|par|na|lewat) e|e-postayla PDF|发送到邮箱|寄到信箱/.test(s)), X.price);
+    checkPromoEditions(lg, m, home);
+    check('promo (' + lg + '): no rubles or refund guarantee',
+      !('guarantee' in X) && !all.some(s => /₽|PDF (by|per|por|par|na|lewat) e|e-postayla PDF|发送到邮箱|寄到信箱/.test(s)));
     check('promo (' + lg + '): dates in the language (' + dL + '), not 01.10.2026; lowest scale in subject line and preheader', all.every(s => !s.includes('01.10.2026')) &&
       m.text.includes(ctx.fmt(X.intro, { date: dL, site: 'disc-test.org' })) && m.text.includes(ctx.fmt(X.footer, { date: dL, site: 'disc-test.org' })) &&
       m.subject === ctx.fmt(X.subject, { name: 'Alex', key: cL.key }) && m.preheader === ctx.fmt(X.preheader, { k: lowL, scale: X.scales[lowL], pct: ctx.pct(scL.net[lowL]) }), m.preheader);
-    check('promo (' + lg + '): sheets image /extended/' + lg + '-mail.jpg, site links to the ' + lg + ' home page, unsubscribe link', !!X.image &&
-      m.html.includes('<img src="https://disc-test.org/extended/' + lg + '-mail.jpg"') && m.html.includes('<a href="' + home + '" style="color:#5B6470">disc-test.org</a>') &&
-      m.html.includes('<a href="' + unsubL + '" style="color:#5B6470">' + ctx.esc(ctx.DATA[lg].email.unsubscribe) + '</a>') && X.list.every(t => m.html.includes(ctx.esc(t))));
+    check('promo (' + lg + '): localized home and unsubscribe links',
+      m.html.includes('<a href="' + home + '" style="color:#5B6470">disc-test.org</a>') &&
+      m.html.includes('<a href="' + unsubL + '" style="color:#5B6470">' + ctx.esc(ctx.DATA[lg].email.unsubscribe) + '</a>') &&
+      m.text.includes(ctx.DATA[lg].email.unsubscribe + ': ' + unsubL));
     check('promo (' + lg + '): nothing Russian, nothing unfilled', !all.some(s => /[А-Яа-яЁё]/.test(s) || /\{\w+\}|undefined|null/.test(s)) && !m.text.includes('@b.co'),
       (all.join(' ').match(/.{0,30}([А-Яа-яЁё]|\{\w+\}|undefined|null).{0,30}/) || [''])[0]);
     const m0 = ctx.composePromoMail(Object.assign({}, rL, { name: '' }), lg, { code: cX, consentAt: atL, unsubUrl: unsubL });
@@ -444,7 +475,6 @@ check('result mail with the block: lowest scale, volume, three points, price, bu
 // Блок по языкам. Листы образца, покупка и письмо покупателю — только там, где расширенный отчёт написан (сейчас русский). В языках, где есть
 // страница отчёта, но самого отчёта ещё нет, блок строится без листов: на их месте строка о заявке, цена в валюте языка, ссылка на страницу отчёта
 // (английская версия живёт в корне сайта, не в /en/). Где страницы отчёта нет — в письме и PDF об отчёте ни слова.
-const locDir = path.join(__dirname, '..', 'src', 'locales'), locOf = lg => JSON.parse(fs.readFileSync(path.join(locDir, lg + '.json'), 'utf8'));
 const adLangs = Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].reportAd), sheetLangs = adLangs.filter(lg => ctx.DATA[lg].reportAd.images), soonLangs = adLangs.filter(lg => !ctx.DATA[lg].reportAd.images && !ctx.DATA[lg].pay),
   bareLangs = adLangs.filter(lg => !ctx.DATA[lg].reportAd.images && ctx.DATA[lg].pay);   // отчёт продаётся, листов образца ещё нет
 const pageOf = lg => 'https://disc-test.org/' + (lg === 'en' ? '' : lg + '/') + 'extended-report/';
@@ -516,8 +546,32 @@ mailFail = null;
 check('extended: mail error is returned and written to the cell', rXF.ok === false && /too many times/.test(rXF.error) && /ошибка 2026-09-07 12:00: Service invoked/.test(rowX()[extCol()]));
 check('extended: at most 5 reports per address per hour', (() => { let last; for (let i = 0; i < 6; i++) last = ext({ to: 'loop@b.co' }); return last.error === 'too many' && sent.filter(m => m.to === 'loop@b.co').length === 5; })());
 check('extended: reports do not use up the daily counter of result mails', (() => { const k = Object.keys(store).find(x => x.startsWith('day:')), was = store[k]; ext({ to: 'quota@b.co' }); return store[k] === was; })());
-check('extended texts exist only where the report is sold', Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].extended).join() === Object.keys(ctx.DATA).filter(saleOf).join() &&
-  Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].extended).every(lg => Object.values(ctx.DATA[lg].extended).every(s => typeof s === 'string' && s.trim())));
+// Старые заказы используют исходные строки. Для новых заказов у каждой версии есть письмо и напоминание.
+{
+  const langs = Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].extended);
+  check('extended: mail languages match sales and the report catalog', langs.join() === Object.keys(ctx.DATA).filter(saleOf).join() &&
+    langs.slice().sort().join() === Object.keys(reportCatalog).sort().join());
+  const r = ctx.decodeResult(cX);
+  for (const lg of langs) {
+    const { editions, ...legacy } = ctx.DATA[lg].extended, e = reportCatalog[lg];
+    check('extended (' + lg + '): complete original mail texts', Object.keys(locOf(lg).content.extendedMail).every(k =>
+      typeof legacy[k] === 'string' && legacy[k].trim()));
+    for (const edition of ['standard', 'premium']) {
+      const name = e[edition + 'Name'], size = edition === 'standard' ? e.small : e.large;
+      const x = editions?.[edition], prefix = 'extended (' + lg + ', ' + edition + '): ';
+      const paid = ctx.composeExtendedMail(r, lg, { edition });
+      check(prefix + 'delivery matches purchased report and section count',
+        paid.subject === name + ' · DI · ' + ctx.DATA[lg].profiles.DI.name &&
+        x?.attached?.includes(name) && x.footer?.includes(name) && (edition === 'standard' ? /\b8\b/ : /\b13\b/).test(x.how) &&
+        [x.intro, x.attached, x.how, x.footer].every(t => inBoth(paid, t)), paid.subject);
+      const reminder = ctx.composePayRemindMail(r, lg, { edition, order: '261011-7K3QXM', price: 99,
+        until: new Date('2026-10-14T09:00:00Z'), url: 'https://example.invalid/pay' });
+      check(prefix + 'payment reminder matches order', x?.remind?.subject?.startsWith(name + ' · ') &&
+        reminder.subject === x.remind.subject && inBoth(reminder, name + ' · ' + size) &&
+        inBoth(reminder, x.remind.intro?.replace('{site}', 'disc-test.org')), reminder.subject);
+    }
+  }
+}
 // просьба об отзыве (с 2026-10-26): в каждом письме с расширенным отчётом, в разметке и в простом тексте, перед приглашением пройти тест
 check('extended mail: review request in every sale language, html and text, before the invite', Object.keys(ctx.DATA).filter(lg => ctx.DATA[lg].extended).every(lg => {
   const X = ctx.DATA[lg].extended, mm = ctx.composeExtendedMail(ctx.decodeResult(cX), lg);

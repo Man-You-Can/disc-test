@@ -49,7 +49,7 @@ const OPTIONAL = ['.content.policy.legal', '.content.extendedMail', '.content.pr
   // покупка отчёта «Большая пятёрка» на сайте (с 2026-11-16, пока русская версия): документы о нём — только вместе с блоком покупки (content.bigfive.report.block)
   '.content.offer.bfSection', '.content.refund.bfSection', '.content.policy.purchaseBf', '.content.howMade.bigfive',
   // страница «Все тесты» (/tests/) и её пункт в шапке (с 2026-11-15, по просьбе заказчика; все 13 языков); ключи — только вместе
-  '.content.tests', '.ui.nav.tests',
+  '.content.tests', '.ui.nav.tests', '.content.temperament',
   '.content.paper', '.content.kit', '.content.consentDoc.paperForm',   // бумажный бланк: QR, «Что дальше», блок для групп, бланк на e-mail; набор ведущего (с 2026-10-25, пока русская версия)
   // покупка набора ведущего (с 2026-11-06): оплата по счёту для организации — только в русской версии (вне России счетов нет)
   '.content.kit.buy.invoice',

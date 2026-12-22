@@ -89,7 +89,9 @@ function cvPromoHTML(o){
 function testsHTML(c){
   var L=c.L, esc=c.esc, links=c.links||{}, B=L.content && L.content.bigfive && L.content.bigfive.home, arr=L.dir==='rtl'?'←':'→';
   if(!B || !links.bigfive) return '';
+  var temp = L.content.temperament;
   return '<section class="share othertests" id="otherTests"><h2>'+esc(B.title)+'</h2>'+
+    (temp ? '<a class="otest" style="margin-bottom:14px" href="'+esc(temp.home.href)+'" data-goal="home-temperament"><strong>'+esc(temp.home.name)+'</strong><span>'+esc(temp.home.text)+'</span><span class="more">'+esc(temp.home.button)+' '+arr+'</span></a>' : '')+
     '<a class="otest" href="'+esc(links.bigfive)+'" data-goal="home-bigfive"><strong>'+esc(B.name)+'</strong><span>'+esc(B.text)+'</span><span class="more">'+esc(B.button)+' '+arr+'</span></a></section>';
 }
 function subHTML(c){

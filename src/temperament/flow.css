@@ -1,0 +1,42 @@
+.tp-invitation{display:flex;align-items:center;gap:12px;margin:12px 0 16px}
+.tp-invitation .lead{margin:0;flex:1}
+.tp-invitation figure{width:30%;margin:0;color:#eea228}
+.tp-invitation svg{display:block;width:100%}
+.tp-facts,.tp-start{list-style:none;padding:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tp-facts li{margin:0;padding:6px 12px;border-radius:20px;background:var(--soft);font-size:14px}
+.tp-start{gap:12px;margin:22px 0 12px}
+.tp-start button{min-height:46px}
+.tp-test .bf-item{list-style:none;margin:0 0 12px}
+.tp-test .bf-items{padding:0;margin:0}
+.tp-test .bf-q{font-size:17px}
+.tp-test .bf-meta{gap:6px;flex-wrap:wrap}
+.tp-test .bf-nav{flex-wrap:wrap}
+.tp-test .bf-scale{max-width:480px}
+.tp-test .bf-ends{margin-bottom:2px;max-width:480px}
+.tp-test .bf-opt input{top:0;left:0}
+.tp-test .bf-opt input:checked + .dot{box-shadow:inset 0 0 0 3px var(--surface)}
+.tp-test .tp-stay{display:block;font:inherit;font-size:14px;margin:16px auto;min-height:42px}
+.tp-test .bf-item[aria-invalid=true]{border-color:var(--d)}
+.tp-test .tp-progress{margin:0 0 12px}
+.tp-test .tp-progress:focus,#tp-heading:focus{outline:none}
+.tp-test button[disabled]{opacity:.5}
+.tp-result-mode{max-width:1030px}
+.tp-result-mode .crumbs,.tp-result-mode .sitenav,.tp-result-mode .foot .materials{display:none}
+#tp-disc-ru .tp-inner{padding:0}
+#tp-disc-ru .tp-hgroup,#tp-disc-ru .tp-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#tp-disc-ru .tp-tip b{font-weight:600}
+#tp-disc-ru .tp-case h3{letter-spacing:normal;text-transform:none;color:var(--tp-ink)}
+#tp-disc-ru button{cursor:pointer}
+#tp-disc-ru .tp-intro figure{color:var(--tp-sun,#ec9b27)}
+#tp-disc-ru .tp-conflict{padding:14px 0;font-size:14px}
+#tp-disc-ru svg{max-width:100%}
+#tp-disc-ru .tp-four strong{font-weight:600}
+@media(max-width:580px){
+ .tp-invitation figure{display:none}
+ .tp-start .btn{width:100%;white-space:normal}
+ .tp-result-mode{padding-inline:13px}
+ .tp-test .bf-item{padding-inline:12px}
+ .tp-test .bf-nav{gap:8px}
+ .tp-test .bf-nav .btn{padding-inline:14px}
+ .tp-facts li{font-size:13px}
+}

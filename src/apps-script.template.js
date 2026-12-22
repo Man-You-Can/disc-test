@@ -352,11 +352,12 @@ function composeSubscribeMail(lang, url) {
 // Только запрошенный тест и памятка. В письмо не попадают платные материалы или реклама.
 function composePaperMail(lang, product, link, unsubUrl) {
   var L = DATA[lang], P = L.paper, M = P.copy, big = product === 'bigfive';
-  var X = big ? P.bigfive : P.letter, vars = {test: big ? 'Big Five' : 'DISC', online:P.online};
+  var temp = product === 'temperament';
+  var X = temp ? P.temperament : big ? P.bigfive : P.letter, vars = {test: temp ? X.name : big ? 'Big Five' : 'DISC', online:P.online};
   var intro = fmt(M.intro,vars), guide = X.guide.map(function(g){return fmt(g,vars);});
   var html = '<!doctype html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="background:#f3f4f6;padding:20px">' +
     '<div style="max-width:540px;margin:auto;background:white;color:#1b2027;padding:24px;border-radius:12px;font:16px/1.5 Arial,sans-serif">' +
-    '<b>' + vars.test + '</b><p>' + esc(intro) + '</p><p><a style="display:inline-block;background:#1b2027;color:white;text-decoration:none;padding:12px 20px;border-radius:8px" href="' +
+    '<b>' + esc(temp ? X.title : vars.test) + '</b><p>' + esc(intro) + '</p><p><a style="display:inline-block;background:#1b2027;color:white;text-decoration:none;padding:12px 20px;border-radius:8px" href="' +
     esc(link) + '">' + esc(P.download) + '</a></p>' +
     '<h3>' + esc(X.guideTitle) + '</h3><ol>' + guide.map(function(g){return '<li>' + esc(g) + '</li>';}).join('') + '</ol>' +
     (unsubUrl ? '<p style="font-size:14px">' + esc(M.newsletter) + ' <a href="' + esc(unsubUrl) + '">' + esc(M.unsubscribe) + '</a></p>' : '') +
