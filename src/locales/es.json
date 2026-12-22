@@ -456,11 +456,11 @@
       "unavailable": "El archivo aún no está disponible. Inténtalo más tarde."
     },
     "tests": {
-      "title": "Todos los tests: DISC y Big Five, gratis y sin registro",
-      "description": "Tests de personalidad gratuitos: DISC muestra su estilo de comportamiento en unos 10 minutos y el Big Five mide cinco grandes rasgos en unos 15. Sin registro y con el resultado al instante.",
+      "title": "Tests de personalidad: DISC, temperamento y los Cinco Grandes",
+      "description": "Descubre cómo te comunicas con DISC, cómo reaccionas al estrés con el test de temperamento o cuáles son tus rasgos con los Cinco Grandes. Sin registro.",
       "eyebrow": "Tests",
-      "h1": "¿Qué test de personalidad elegir, DISC o Big Five?",
-      "lead": "Empieza por DISC para entender cómo te comunicas. Si buscas explorar tu personalidad en distintas situaciones, elige el Big Five.",
+      "h1": "Tests de personalidad gratis",
+      "lead": "¿Qué te gustaría saber de ti? Elige un test y consulta tus resultados en cuanto termines.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Cómo actúa, se comunica y toma decisiones. Verá su estilo predominante entre los cuatro (D, I, S, C), cuál de los 16 perfiles es el suyo, sus puntos fuertes y sus áreas de mejora.", "facts": ["96 afirmaciones · unos 10 minutos", "4 estilos y 16 perfiles", "Gratis, sin registro"], "button": "Hacer el test DISC", "more": "Qué es DISC" },
         { "test": "bigfive", "name": "Test Big Five (los cinco grandes)", "text": "Los cinco grandes rasgos de personalidad que estudia la psicología actual: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo.", "facts": ["100 afirmaciones · unos 15 minutos", "5 rasgos y 10 aspectos", "Gratis, sin registro"], "button": "Hacer el test Big Five", "more": "Qué es el Big Five" }
@@ -3120,7 +3120,7 @@
             },
             {
               "q": "¿Puedo hacer el MBTI aquí?",
-              "a": "Aquí encontrarás DISC y el Big Five. Las fuentes incluyen la guía oficial para interpretar los resultados del MBTI."
+              "a": "Aquí encontrarás el test DISC, el de temperamento y el de los Cinco Grandes. Las fuentes incluyen la guía oficial para interpretar los resultados del MBTI."
             }
           ],
           "sources": [
@@ -3799,7 +3799,7 @@
       "hi": "Hola, soy Armen.",
       "team": "Hay quien propone cinco ideas en los primeros minutos de una reunión. Hay quien apenas dice nada y esa misma noche envía un plan detallado. Como responsable de un equipo, me importa entender qué necesita cada persona para dar lo mejor de sí.",
       "career": "He dedicado buena parte de mi carrera al **comercio electrónico y al comercio internacional**. Ayudé a empresas a vender en el extranjero, dirigí proyectos especiales en una plataforma de comercio electrónico y más tarde estuve al frente del área de importaciones de una empresa de logística. Mi equipo trabajó con **más de 190 socios** de todo el mundo.",
-      "testsTitle": "Dos tests en 13 idiomas",
+      "testsTitle": "Tres tests en 13 idiomas",
       "discBody": "¿Qué haces cuando de pronto se adelanta una fecha de entrega? El DISC te ayuda a entender cómo te comunicas, tomas decisiones y trabajas con los demás bajo presión.",
       "discTime": "Unos 10 minutos",
       "bigFive": "Los Cinco Grandes (Big Five)",
@@ -3807,7 +3807,7 @@
       "bigFiveTime": "Unos 15 minutos",
       "how": "Cómo funciona",
       "qFree": "¿Qué es gratis?",
-      "free": "Los dos tests son gratuitos. En cuanto termines, verás tu perfil y una breve explicación de los resultados. No necesitas registrarte ni dar tu correo electrónico.",
+      "free": "Los tres tests son gratuitos. En cuanto termines, verás tu perfil y una breve explicación de los resultados. No necesitas registrarte ni dar tu correo electrónico.",
       "paid": "Si quieres profundizar, puedes comprar un informe detallado o un paquete de materiales para organizar un taller con tu equipo.",
       "qAccess": "¿Quién puede ver mis resultados?",
       "personal": "Verás los resultados en tu navegador. Si pides una copia de tu perfil DISC por correo electrónico, guardaremos el perfil junto con tu dirección de correo.",
@@ -3819,7 +3819,7 @@
       "bigFiveMethod": "El test de **los Cinco Grandes** incluye 100 afirmaciones adaptadas de las Big Five Aspect Scales, disponibles en el International Personality Item Pool. Esta versión no cuenta con una validación independiente. Las comparaciones son orientativas y se basan en un único estudio con unas 2600 personas.",
       "independent": "Test DISC es un proyecto independiente, sin vínculos con Wiley (DiSC®) ni con TTI Success Insights.",
       "qHiring": "¿Puedo usar estos tests para decidir a quién contratar?",
-      "hiring": "Nunca tomes una decisión de contratación basándote solo en la puntuación de un test. Ambos reflejan cómo se ve la persona en ese momento. Ninguno mide la inteligencia ni las competencias profesionales, ni sirve para hacer un diagnóstico.",
+      "hiring": "Nunca tomes una decisión de contratación basándote solo en la puntuación de un test. Los tres tests reflejan cómo se ve la persona en ese momento. Ninguno mide la inteligencia ni las competencias profesionales, ni sirve para hacer un diagnóstico.",
       "example": "Si la persona quiere hablar de sus resultados, pídele un ejemplo concreto. «¿En qué situación del trabajo te has reconocido en esta descripción? ¿Recuerdas alguna ocasión en la que actuaste de otra manera?»",
       "write": "Me encantaría leerte",
       "invite": "¿Qué parte de tu perfil te hizo pensar «Así soy yo»? ¿Qué frase tacharías? Si comentaste los resultados con tu equipo, ¿qué tema dio más que hablar?",
@@ -3894,6 +3894,7 @@
           "h": "Qué datos utilizamos",
           "p": [
             "Para hacer el test no hace falta ingresar ningún dato. Durante el test se guardan sus respuestas y, al terminar, el resultado, el idioma elegido y un indicador de que ha visto el aviso de cookies. Todo esto se conserva en el almacenamiento local de su navegador. La primera vez que abre el sitio en un día, se envía al servidor del sitio una marca anónima de visita: solo el idioma de la versión del sitio; el servidor la registra con la hora de llegada y su navegador guarda la fecha para no volver a enviarla ese mismo día. Con estas marcas contamos cuántas personas visitan el sitio. Al empezar el test, se envía al servidor del sitio una marca anónima de inicio: solo el idioma de la versión del sitio. Al terminar el test, se envía otro registro anónimo: el perfil obtenido y el idioma de la versión del sitio, sin nombre, correo electrónico, respuestas ni código de resultado. Con estos registros contamos cuántas veces se empieza y se termina el test y qué perfiles aparecen con más frecuencia; el registro no puede vincularse con usted y no se guarda con él ninguna dirección IP. Cuando pulsa «Guardar en PDF», sus respuestas y la fecha del test —sin nombre ni correo— se envían al servidor del sitio, que genera el archivo del informe breve, se lo devuelve y no guarda nada.",
+            "Test de temperamento — Las respuestas se guardan en este navegador. Si continúas con el test de los Cinco Grandes, se aprovechan tus 40 respuestas y solo te quedan 60 preguntas.",
             "El nombre y el correo electrónico los indica usted, si lo desea, en la pantalla del resultado para recibir el informe por correo. Antes de enviar el formulario le pedimos que marque la casilla de {consent}. Después, el nombre, el correo, el idioma, la fecha del test y el resultado se transmiten al servidor del sitio, que le envía el correo con el resultado y guarda estos datos en la base de resultados."
           ]
         },
@@ -3901,7 +3902,7 @@
           "h": "Dónde se guardan los datos y a quién se transmiten",
           "p": [
             "La base de resultados se encuentra en un servidor que el propietario del sitio alquila a un proveedor de alojamiento. Los correos los envía un servicio de correo. Estas empresas tratan los datos por encargo nuestro y únicamente para el funcionamiento del sitio. El correo sale hacia la dirección que usted mismo ha indicado. Los datos no se ceden ni se venden a terceros para sus propios fines.",
-            "El boletín solo lo reciben quienes marcaron la casilla de consentimiento específica, en el formulario de envío del resultado, en el formulario de suscripción de la página de inicio o en el formulario «Recibir el cuestionario por correo» de la página «Test en PDF». Tras el formulario de suscripción de la página de inicio llega un mensaje con un enlace de confirmación: sin confirmación no se envía el boletín y la dirección se elimina al cabo de 7 días. Cuestionarios DISC y Big Five. Facilito mi correo, función, test e idioma para recibir un enlace. Los datos de solicitud y descarga se conservan 7 días y el correo en el registro de consentimiento, 3 años. Solo con mi consentimiento aparte y la confirmación al descargar se guardan mis datos en una lista por función hasta que me dé de baja. En la base se guardan el consentimiento, su fecha y su texto, y su correo, nombre (si lo indicó), idioma y resultado del test (si se lo envió por correo) se usan para enviarle mensajes de disc-test.org: materiales sobre DISC, nuevos tests, consejos de desarrollo profesional y búsqueda de empleo, novedades del sitio y ofertas comerciales. Los enlaces de los mensajes del boletín pasan por el servidor del sitio: cada mensaje lleva su propia marca, y el servidor registra si usted hizo clic en un enlace de ese mensaje y cuándo. Así enviamos un recordatorio solo a quienes se interesaron por el mensaje y sabemos qué mensajes resultan útiles. Estos registros se conservan hasta que se dé de baja, pero no más de un año. Puede darse de baja en cualquier momento, desde el enlace de cada mensaje o escribiendo a {email}.",
+            "El boletín solo lo reciben quienes marcaron la casilla de consentimiento específica, en el formulario de envío del resultado, en el formulario de suscripción de la página de inicio o en el formulario «Recibir el cuestionario por correo» de la página «Test en PDF». Tras el formulario de suscripción de la página de inicio llega un mensaje con un enlace de confirmación: sin confirmación no se envía el boletín y la dirección se elimina al cabo de 7 días. Cuestionarios DISC, Big Five y de temperamento. Facilito mi correo, función, test e idioma para recibir un enlace. Los datos de solicitud y descarga se conservan 7 días y el correo en el registro de consentimiento, 3 años. Solo con mi consentimiento aparte y la confirmación al descargar se guardan mis datos en una lista por función hasta que me dé de baja. En la base se guardan el consentimiento, su fecha y su texto, y su correo, nombre (si lo indicó), idioma y resultado del test (si se lo envió por correo) se usan para enviarle mensajes de disc-test.org: materiales sobre DISC, nuevos tests, consejos de desarrollo profesional y búsqueda de empleo, novedades del sitio y ofertas comerciales. Los enlaces de los mensajes del boletín pasan por el servidor del sitio: cada mensaje lleva su propia marca, y el servidor registra si usted hizo clic en un enlace de ese mensaje y cuándo. Así enviamos un recordatorio solo a quienes se interesaron por el mensaje y sabemos qué mensajes resultan útiles. Estos registros se conservan hasta que se dé de baja, pero no más de un año. Puede darse de baja en cualquier momento, desde el enlace de cada mensaje o escribiendo a {email}.",
             "El servicio de alojamiento recibe los datos técnicos habituales de la solicitud: dirección IP, tipo de navegador, dirección de la página. Las fuentes se sirven desde este mismo sitio. Las estadísticas de visitas las recopila un servicio de analítica web: recibe datos de visita —la dirección de la página, la procedencia, el tipo de dispositivo y navegador— y una grabación de las acciones en la página; los campos de nombre y correo quedan excluidos de la grabación. En la pantalla del resultado, la dirección de la página contiene el código del resultado: sus respuestas, la fecha del test y su nombre si lo indicó, pero no su correo. Puede detener la recopilación en la configuración del navegador o con un bloqueador de rastreadores. No se usan rastreadores publicitarios."
           ]
         },
@@ -3972,7 +3973,7 @@
       "description": "Texto del consentimiento para el tratamiento de datos personales que usted otorga al enviar los formularios de disc-test.org.",
       "h1": "Consentimiento para el tratamiento de datos personales",
       "lead": "Al marcar en un formulario del sitio disc-test.org la casilla de consentimiento para el tratamiento de datos personales y enviar dicho formulario, otorgo de forma libre, por mi propia voluntad y en mi propio interés, mi consentimiento al responsable del tratamiento —{owner}— para que trate mis datos personales en las condiciones que se exponen a continuación.",
-      "paperForm": "Cuestionarios DISC y Big Five. Facilito mi correo, función, test e idioma para recibir un enlace. Los datos de solicitud y descarga se conservan 7 días y el correo en el registro de consentimiento, 3 años. Solo con mi consentimiento aparte y la confirmación al descargar se guardan mis datos en una lista por función hasta que me dé de baja.",
+      "paperForm": "Cuestionarios DISC, Big Five y de temperamento. Facilito mi correo, función, test e idioma para recibir un enlace. Los datos de solicitud y descarga se conservan 7 días y el correo en el registro de consentimiento, 3 años. Solo con mi consentimiento aparte y la confirmación al descargar se guardan mis datos en una lista por función hasta que me dé de baja.",
       "sections": [
         {
           "h": "Fines del tratamiento y datos tratados",

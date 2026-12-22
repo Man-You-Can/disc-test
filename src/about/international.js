@@ -23,7 +23,9 @@
   }
   function measure() {
     title.style.fontSize = count.style.fontSize = '';
+    title.style.whiteSpace = 'nowrap';
     fit(title, Math.max(width(title.firstChild), width(title.querySelector('span').firstChild)));
+    title.style.whiteSpace = '';
     fit(count, width(count.firstChild));
     labels.forEach((el, i) => {
       const size = (i === 0 ? 12 : 14) + (L.dir === 'rtl' ? 1 : 0);

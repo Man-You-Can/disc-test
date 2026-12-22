@@ -19,7 +19,10 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   }
 
   files.push('src/about/international.html', 'src/about/international.css', 'src/about/international.js');
-  const values = { ...L.content.about, brand: L.brand, email: feedbackEmail, year: String(new Date().getFullYear()),
+  const tp = L.content.temperament, [disc, bigFive] = L.content.tests.items;
+  const values = { ...L.content.about, allTests: L.ui['nav.tests'],
+    discAction: disc.button, bigFiveAction: bigFive.button, tpName: tp.nav, tpBody: tp.lead,
+    tpTime: tp.facts[0], tpAction: tp.start, tpMethod: tp.methodText, tpContinue: tp.continueIntro, brand: L.brand, email: feedbackEmail, year: String(new Date().getFullYear()),
     disc: L.lang === 'de' ? 'DISG' : 'DISC', paperX: L.dir === 'rtl' ? '202' : '76',
     gap: /^(zh|ja)/.test(L.lang) ? '' : ' ' };
   const options = locales.map(lang =>

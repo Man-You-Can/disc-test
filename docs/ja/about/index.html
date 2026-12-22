@@ -900,7 +900,7 @@ body.has-consent{padding-bottom:160px}
 :root[data-theme="dark"] #disc-founder-ja .df-sun{display:block}
 :root[data-theme="dark"] #disc-founder-ja .df-moon{display:none}
 #disc-founder-ja .df-hero{display:grid;grid-template-columns:1.48fr 1fr;align-items:center;gap:5%;padding-block:clamp(36px,5.25vw,66px) clamp(44px,6vw,75px)}
-#disc-founder-ja h1{font-size:clamp(25px,4.87vw,59px);line-height:1.16;letter-spacing:-.033em;word-spacing:.025em;margin:23px 0 0;font-weight:500;text-wrap:nowrap}
+#disc-founder-ja h1{font-size:clamp(25px,4.87vw,59px);line-height:1.16;letter-spacing:-.033em;word-spacing:.025em;margin:23px 0 0;font-weight:500;text-wrap:wrap}
 #disc-founder-ja h1 span{display:inline-block;color:var(--blue);position:relative}
 #disc-founder-ja .df-swoosh{position:absolute;width:102%;height:auto;left:-1%;bottom:-.29em;overflow:visible}
 #disc-founder-ja .df-intro{margin-top:clamp(26px,3.8vw,45px);max-width:24em;font:400 clamp(17px,2.18vw,25px)/1.46 var(--font-body);color:var(--text);text-wrap:pretty;letter-spacing:-.012em}
@@ -931,9 +931,18 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-ja .df-today .df-label,#disc-founder-ja .df-today .df-inline{color:var(--sky)}
 #disc-founder-ja .df-today h2{margin:18px 0 0;text-wrap:pretty}
 #disc-founder-ja .df-today p{color:var(--dust);font-size:clamp(16px,1.66vw,18px)}
-#disc-founder-ja .df-products{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(29px,4vw,50px)}
-#disc-founder-ja .df-product{padding-right:10%;display:flex;flex-direction:column;align-items:start}
-#disc-founder-ja .df-product+.df-product{border-left:1px solid #ffffff36;padding:0 0 0 10%}
+#disc-founder-ja .df-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(29px,4vw,50px)}
+#disc-founder-ja .df-product{padding-inline:clamp(16px,2.1vw,30px);display:flex;flex-direction:column;align-items:start}
+#disc-founder-ja .df-product+.df-product{border-inline-start:1px solid #ffffff36}
+#disc-founder-ja .df-product:first-child{padding-inline-start:0}
+#disc-founder-ja .df-product:last-child{padding-inline-end:0}
+#disc-founder-ja .df-product .df-inline svg{flex-shrink:0}
+#disc-founder-ja[dir="rtl"] .df-product .df-inline svg{transform:scaleX(-1)}
+@media(max-width:900px){
+  #disc-founder-ja .df-products{grid-template-columns:1fr;gap:24px}
+  #disc-founder-ja .df-product{padding:0}
+  #disc-founder-ja .df-product+.df-product{border:none;border-top:1px solid #ffffff36;padding:24px 0 0}
+}
 #disc-founder-ja .df-product h3{margin:14px 0 12px}
 #disc-founder-ja .df-product svg.df-art{height:44px;width:78px}
 #disc-founder-ja .df-product p{margin-bottom:21px}
@@ -1024,8 +1033,6 @@ body.has-consent{padding-bottom:160px}
   #disc-founder-ja .df-bio h2{margin:12px 0 16px}
   #disc-founder-ja .df-bioarticle{padding:20px 0 0;border:none;border-top:1px solid var(--rule)}
   #disc-founder-ja .df-bioarticle p+p{margin-top:14px}
-  #disc-founder-ja .df-product{padding:0}
-  #disc-founder-ja .df-product+.df-product{border:none;border-top:1px solid #ffffff36;padding:24px 0 0}
   #disc-founder-ja .df-product p{margin-bottom:15px}
   #disc-founder-ja .df-product h3{font-size:19px;margin-top:10px}
   #disc-founder-ja .df-invite .df-stamp{width:115px;margin:-20px 0 -18px;grid-row:1}
@@ -1039,6 +1046,7 @@ body.has-consent{padding-bottom:160px}
 }
 #disc-founder-ja{overflow-wrap:anywhere;text-align:start}
 #disc-founder-ja .df-time{display:inline-flex;align-items:center;gap:9px;color:var(--sky);font:500 15px/1.5 var(--font-body);margin-top:auto}
+#disc-founder-ja .df-product .df-time + a{margin-top:10px}
 #disc-founder-ja .df-time svg{width:1.2em;height:1.2em}
 #disc-founder-ja .df-mail summary{list-style:none}
 #disc-founder-ja .df-mail summary::-webkit-details-marker{display:none}
@@ -1061,7 +1069,8 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-ja .df-cta{max-width:100%}
 #disc-founder-ja .df-cta span{min-width:0}
 #disc-founder-ja h2{hyphens:auto}
-#disc-founder-ja .df-history b,#disc-founder-ja h1{white-space:nowrap}
+#disc-founder-ja .df-history b{white-space:nowrap}
+#disc-founder-ja h1 span{max-inline-size:100%}
 #disc-founder-ja .df-hero{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
 #disc-founder-ja .df-history{grid-template-columns:minmax(0,.82fr) minmax(0,1.26fr)}
 #disc-founder-ja .df-history small{max-width:26em}
@@ -1082,8 +1091,6 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-ja[dir="rtl"] .df-dots{direction:ltr}
 @media (min-width:621px){
   #disc-founder-ja[dir="rtl"] .df-bioarticle{border-left:0;border-right:1px solid var(--rule);padding:0 10% 0 0}
-  #disc-founder-ja[dir="rtl"] .df-product{padding:0 0 0 10%}
-  #disc-founder-ja[dir="rtl"] .df-product+.df-product{border-left:0;border-right:1px solid #ffffff36;padding:0 10% 0 0}
 }
 @media (max-width:1100px){
   #disc-founder-ja .df-topmail{padding:0;min-width:40px}
@@ -1262,7 +1269,7 @@ body.has-consent{padding-bottom:160px}
   <section id="df-tests" class="df-today df-space">
     <div class="df-shell">
       <div class="df-label">2つの診断</div>
-      <h2>13言語で受けられる2つの診断</h2>
+      <h2>13言語で受けられる3つの診断</h2>
       <div class="df-products">
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1271,6 +1278,7 @@ body.has-consent{padding-bottom:160px}
           <h3>DISC</h3>
           <p>急に締め切りが早まったら、どうしますか？ DISC診断では、プレッシャーがかかる中で、人とどうやり取りし、判断し、協力するのかを振り返ります。</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 約10分</span>
+          <a class="df-inline" href="../">DISC診断を受ける <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1279,6 +1287,18 @@ body.has-consent{padding-bottom:160px}
           <h3>ビッグファイブ</h3>
           <p>変化にどう対応するか。どんなときに気持ちが揺らぎやすいか。性格を5つの特性から捉え、それぞれをさらに2つの側面に分けて見ていきます。</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 約15分</span>
+          <a class="df-inline" href="../big-five/">ビッグファイブ診断を受ける <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
+            <path d="M9 22h60M39 2v40" stroke="currentColor" opacity=".55"/>
+            <circle cx="23" cy="12" r="8" fill="#60c291"/><circle cx="55" cy="12" r="8" fill="#f3b84a"/>
+            <circle cx="23" cy="32" r="8" fill="#8bb4ff"/><circle cx="55" cy="32" r="8" fill="#ed736c"/>
+          </svg>
+          <h3>気質</h3>
+          <p>予定が急に変わったら、すぐに誰かに相談しますか。それとも一人で考えますか。人との関わり方とストレスへの反応の組み合わせを見てみましょう。<br>ビッグファイブに進むと、40問分の回答が引き継がれます。残りは60問です。</p>
+          <span class="df-time">全40問</span>
+          <a class="df-inline" href="../temperament/">診断を始める <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -1290,7 +1310,7 @@ body.has-consent{padding-bottom:160px}
         <details open>
           <summary>どこまで無料で利用できますか？</summary>
           <div class="df-answer">
-            <p>どちらの診断も無料です。回答が終わると、すぐにプロフィールと結果の簡単な解説が表示されます。会員登録もメールアドレスの入力も不要です。</p>
+            <p>3つの診断はすべて無料です。回答が終わると、すぐにプロフィールと結果の簡単な解説が表示されます。会員登録もメールアドレスの入力も不要です。</p>
             <p>もっと詳しく知りたい方は、詳細レポートやチームでワークショップを開くためのキットを購入できます。</p>
           </div>
         </details>
@@ -1312,13 +1332,14 @@ body.has-consent{padding-bottom:160px}
           <div class="df-answer">
             <p><strong>DISC診断</strong>は、ウィリアム・マーストンの行動理論に基づいています。4つの文からなる設問が24問あり、各問で自分に最も当てはまる文と最も当てはまらない文を1つずつ選びます。</p>
             <p><strong>ビッグファイブ</strong>では、International Personality Item Poolで公開されているBig Five Aspect Scalesをもとに作成した100項目を使用しています。この版の妥当性は、独立した第三者による検証を受けていません。比較に使うデータは、約2,600人が参加した1件の研究に基づくもので、あくまで目安です。</p>
+            <p><a href="../temperament/what/">気質</a> · 気質は、人にどれくらい自分から関わるか、出来事にどれほど強く反応するかに表れます。ビッグファイブの尺度（BFAS）から40項目を使い、外向性と神経症傾向を測ります。後者は向きを逆にして情緒の安定性として示します。比較の基準は Weisberg、DeYoung、Hirsh（2011）の英語話者のデータです。4つの気質への対応は当サイト独自の解釈で、個別の検証は行っていません。憂うつ質は病名ではありません。医療診断や採用判断には使えません。</p>
             <p>当サイトは独立して運営しており、Wiley（DiSC®）およびTTI Success Insightsとの提携関係はありません。</p>
           </div>
         </details>
         <details>
           <summary>採用の判断に使えますか？</summary>
           <div class="df-answer">
-            <p>スコアだけで採否を決めることは避けてください。どちらの診断も、回答時点で本人が自分をどう捉えているかを示すものです。仕事のスキルや知能を測るものではなく、専門的な診断にも使えません。</p>
+            <p>スコアだけで採否を決めることは避けてください。3つの診断はすべて、回答時点で本人が自分をどう捉えているかを示すものです。仕事のスキルや知能を測るものではなく、専門的な診断にも使えません。</p>
             <p>応募者が結果について話したいと希望したら、具体的な経験を聞いてみてください。「仕事でこの説明が当てはまったのはどんなときですか？ 逆に、これとは違う行動を取ったことはありますか？」</p>
           </div>
         </details>
@@ -1357,6 +1378,7 @@ body.has-consent{padding-bottom:160px}
   <a class="df-brand" href="#df-start"><span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DISC診断</a>
   <div class="df-legal">
     <span>© 2026 DISC診断</span>
+    <a href="../tests/">診断一覧</a>
     <a class="df-topjump" href="#df-start">ページ上部へ <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a>
   </div>
 </footer>
@@ -1802,7 +1824,9 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   function measure() {
     title.style.fontSize = count.style.fontSize = '';
+    title.style.whiteSpace = 'nowrap';
     fit(title, Math.max(width(title.firstChild), width(title.querySelector('span').firstChild)));
+    title.style.whiteSpace = '';
     fit(count, width(count.firstChild));
     labels.forEach((el, i) => {
       const size = (i === 0 ? 12 : 14) + (L.dir === 'rtl' ? 1 : 0);

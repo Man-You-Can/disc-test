@@ -1067,9 +1067,18 @@ for (const L of locales) {
   writeContentPage(L, 'disc/', { navKey: 'nav.disc', article: true, title: d.title, description: d.description, crumbs: [{ name: t('nav.disc') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(d.h1)}</h1><p class="lead">${escFull(d.lead)}</p>` + embedTest(L, t, '../') + sectionsHtml(d.sections) + sourcesHtml(L, t) + ctaBlock(L, t, '../') + relatedBigFive('disc') + seeAlso('../', 'nav.disc'),
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.sourcesTitle, itemListElement: SOURCES.map((sc, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: sc.text, url: sc.url } })) }] });
+  // Keep the free tests separate from paid reports and group services.
+  const testPaths = {disc:'', bigfive:'big-five/', temperament:'temperament/'};
+  const freeTests = () => {
+    if (!C.temperament || !hasTests(L)) return '';
+    const items = temperament.catalog(C).items.map(it =>
+      `<li><a href="../${testPaths[it.test]}">${escFull(it.name)}</a></li>`).join('');
+    return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
+      `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
+  };
   const f = C.faq;
   writeContentPage(L, 'faq/', { navKey: 'nav.faq', title: f.title, description: f.description, crumbs: [{ name: t('nav.faq') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(f.h1)}</h1><p class="lead">${escFull(f.lead)}</p>` + ctaTop(t, '../') + f.items.map(it => `<h2>${escFull(it.q)}</h2><p>${escFull(it.a).replace('{pdf}', `<a href="../pdf/">${escFull(t('nav.pdf'))}</a>`)}</p>`).join('') + ctaBlock(L, t, '../') + seeAlso('../', 'nav.faq'),
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(f.h1)}</h1><p class="lead">${escFull(f.lead)}</p>` + ctaTop(t, '../') + f.items.map(it => `<h2>${escFull(it.q)}</h2><p>${escFull(it.a).replace('{pdf}', `<a href="../pdf/">${escFull(t('nav.pdf'))}</a>`)}</p>`).join('') + ctaBlock(L, t, '../') + freeTests() + seeAlso('../', 'nav.faq'),
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.items.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
   const a = C.about;
   const aboutMeta = { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }] };
@@ -1452,9 +1461,9 @@ for (const L of locales) {
     const CP = hasCvPromo(L) ? C.cvPromo.services : null, cvPlans = CP ? C.cv.plans : [], cvFrom = CP ? CP.price.replace('{price}', cvPlans[0].price) : '';
     writeContentPage(L, 'services/', { navKey: 'nav.services', langs: locales.filter(hasServices),
       css: '.service .price{max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.28}.service>div,.svcpick{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.service .price{font-size:21px}}', title: fill(sv.title), description: fill(sv.description), crumbs: [{ name: t('nav.services') }],
-      content: hasBusiness(L) ? servicesSplit() : fillHtml(`<div class="eyebrow">DISC</div><h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` + personCard() +
+      content: (hasBusiness(L) ? servicesSplit() : fillHtml(`<div class="eyebrow">DISC</div><h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` + personCard() +
         sectionsHtml(sv.sections.slice(0, 1)) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') + sectionsHtml(sv.sections.slice(1)) + cvPart()) +
-        (docs ? `<p class="seealso">${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '') });
+        (docs ? `<p class="seealso">${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '')) + freeTests() });
     // карточка расширенного отчёта для физических лиц: название, описание, ссылка на страницу отчёта, цена
     function personCard() {
       const e = retailOffer;
@@ -1867,10 +1876,11 @@ for (const L of locales) {
     // Все ссылки — обычные <a href> в HTML сборки. Цели tests-disc, tests-bigfive.
     if (hasTests(L)) {
       const T = C.temperament ? temperament.catalog(C) : C.tests, BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
-      const TEST_LINKS = { temperament: C.temperament ? {href:'../temperament/', more:'../temperament/what/'} : null, disc: { href: '../', more: '../disc/' }, bigfive: BF ? { href: '../big-five/', more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      const TEST_LINKS = { temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
+        const pdf = `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
-          `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + `</p></section>`; }).join('');
+          `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + pdf + `</p></section>`; }).join('');
       const choose = T.choose.map(x => `<p>${escFull(x)}</p>`).join('') +
         ['disc', 'mbti'].map(slug => bfArt(slug) ? relatedBigFive(slug) : '').join('');
       const fm = [['pdf', 'pdf/', C.pdf && C.pdf.h1], ['group', 'group/', C.group && L.ui['nav.group'] && C.group.h1], ['pair', 'pair/', hasPair(L) && C.pair.h1]].filter(([k, , h]) => h && T.formats[k]);
@@ -1886,7 +1896,7 @@ for (const L of locales) {
       writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
         content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p><div class="tcards">${cards}</div>` +
           `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
-        ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + (it.test === 'disc' ? '' : 'big-five/') })) }] });
+        ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + testPaths[it.test] })) }] });
     }
     // /extended-report/ — страница расширенного отчёта: что внутри, листы образца картинками, сравнение с кратким отчётом, цена.
     // Блок покупки по умолчанию ведёт на тест. У кого результат сохранён на этом устройстве (disc.last), тому скрипт страницы меняет его:

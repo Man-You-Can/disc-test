@@ -40,8 +40,7 @@ function localize(L) {
   L.content.temperament={
     nav,name,title,description,lead,facts,types,privacy,paper,footer:w.count+' · '+b.facts[2],footPrivacy:privacy,
     home:{name,text:join(description,w.count+' · '+b.facts[2]),button:b.start},
-    catalog:{title:w.tests,h1:w.tests,lead:join(w.lead,w.compare),description:join(w.tests+' · '+b.facts[2]+'.',w.carry),
-      text:description,facts,button:b.start,choose:w.typeIntro},
+    catalog:{text:description,facts,button:b.start,choose:join(w.lead,w.carry)},
     typeList:corners.map(id=>[w[id],w.profiles[id].summary]),
     start:b.start,more:w.results,resultInfo,introNext,method:w.what,methodText:join(w.model,w.limits),
     repeat:r.again,resume:resume(40),show:b.showLast,fromFull:w.saved,saved:w.saved+'{date}',date:' · {date}',

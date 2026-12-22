@@ -456,11 +456,11 @@
       "unavailable": "The file is unavailable. Please try again later."
     },
     "tests": {
-      "title": "All tests: DISC and the Big Five, free with no sign-up",
-      "description": "Free personality tests: DISC shows your behavioral style in about 10 minutes, the Big Five measures five core traits in about 15. No sign-up, results on screen right away.",
+      "title": "Personality tests: DISC, temperament and the Big Five",
+      "description": "Explore your communication style with DISC, see how you respond to stress with the temperament test or get a full Big Five profile. Free results without signing up.",
       "eyebrow": "Tests",
-      "h1": "Which personality test should I take, DISC or the Big Five?",
-      "lead": "Start with DISC to explore how you communicate. Choose the Big Five for a closer look at your personality across situations.",
+      "h1": "Free personality tests",
+      "lead": "What would you like to understand about yourself? Choose a test and see your results as soon as you finish.",
       "items": [
         { "test": "disc", "name": "DISC test", "text": "How you act, communicate and make decisions. You will see your primary style out of four (D, I, S, C), which of the 16 profiles fits you, and your strengths and growth areas.", "facts": ["96 statements · about 10 minutes", "4 styles, 16 profiles", "Free, no sign-up"], "button": "Take the DISC test", "more": "What is DISC?" },
         { "test": "bigfive", "name": "Big Five personality test", "text": "The five core personality traits studied in modern psychology: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.", "facts": ["100 statements · about 15 minutes", "5 traits, 10 aspects", "Free, no sign-up"], "button": "Take the Big Five test", "more": "What is the Big Five?" }
@@ -3120,7 +3120,7 @@
             },
             {
               "q": "Can I take the MBTI here?",
-              "a": "This site offers DISC and the Big Five. The sources include the official guide to interpreting MBTI results."
+              "a": "This site offers DISC, the temperament test and the Big Five. The sources include the official guide to interpreting MBTI results."
             }
           ],
           "sources": [
@@ -3797,7 +3797,7 @@
       "hi": "Hi, I’m Armen.",
       "team": "One person comes up with five ideas in the first few minutes of a meeting. Someone else barely says a word, then sends a detailed plan that evening. As a manager, I want to know what each person needs to do their best work.",
       "career": "I’ve spent much of my career in **e-commerce and international trade**. I helped businesses sell abroad, led special projects for an online marketplace, and later ran the import business for a logistics company. My team worked with **more than 190 partners** around the world.",
-      "testsTitle": "Two tests in 13 languages",
+      "testsTitle": "Three tests in 13 languages",
       "discBody": "What do you do when a deadline suddenly moves up? DISC explores how you communicate, make decisions, and work with others under pressure.",
       "discTime": "About 10 minutes",
       "bigFive": "The Big Five",
@@ -3805,7 +3805,7 @@
       "bigFiveTime": "About 15 minutes",
       "how": "How it works",
       "qFree": "What do I get for free?",
-      "free": "Both tests are free. As soon as you finish, you’ll see your profile and a short explanation of your results. You don’t need to sign up or share your email address.",
+      "free": "All three tests are free. As soon as you finish, you’ll see your profile and a short explanation of your results. You don’t need to sign up or share your email address.",
       "paid": "If you’d like to dig deeper, you can buy an in-depth report or a kit for running a team workshop.",
       "qAccess": "Who can see my results?",
       "personal": "You’ll see your results in your browser. If you request a copy of your DISC profile by email, we’ll save it along with your email address.",
@@ -3817,7 +3817,7 @@
       "bigFiveMethod": "**The Big Five** uses 100 statements adapted from the Big Five Aspect Scales, available through the International Personality Item Pool. This version hasn’t been independently validated. Comparisons are approximate and draw on a single study of about 2,600 people.",
       "independent": "DISC Test is independent and has no affiliation with Wiley (DiSC®) or TTI Success Insights.",
       "qHiring": "Can I use these tests to make hiring decisions?",
-      "hiring": "Never base a hiring decision on a test score alone. Both tests reflect how someone sees themselves at the time. Neither measures job skills or intelligence, and neither is a diagnostic tool.",
+      "hiring": "Never base a hiring decision on a test score alone. All three tests reflect how someone sees themselves at the time. They do not measure job skills or intelligence or provide a diagnosis.",
       "example": "If a candidate wants to discuss their results, ask for a real example. “When has this description fit you at work? Can you think of a time you handled things differently?”",
       "write": "I’d love to hear from you",
       "invite": "Which part of your profile made you think, “That’s me”? Was there a line you’d cross out? If you compared notes with your team, what did you end up talking about?",
@@ -3891,6 +3891,7 @@
           "h": "What data we use",
           "p": [
             "You don’t need to enter anything to take the test. During the test your answers are saved, and after it your result, chosen language and a note that you have seen the cookie notice. All of this is kept in your browser’s local storage. When you first open the site on a given day, an anonymous visit note goes to the site’s server: the site language only; the server records it with the time it arrived, and your browser remembers the date so the note is not sent again that day. We use these notes to count how many people visit the site. When you start the test, an anonymous start note goes to the site’s server: the site language only. When you finish the test, one more anonymous record goes there: your resulting profile and the site language — without your name, email, answers or result code. We use these records to count how often the test is started and finished and which profiles come up more often; a record cannot be linked to you, and no IP address is stored with it. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing.",
+            "Temperament test — Your answers stay in your browser. If you continue to the Big Five, your 40 answers count toward the full test. Only 60 questions remain.",
             "Entering your name and email address on the result screen is optional: you do so if you want the report by email. Before you send the form, we ask you to tick the box confirming your {consent}. After that, your name, email address, language, test date and result are passed to the site’s server: it emails you your result and stores this data in the results database."
           ]
         },
@@ -3898,7 +3899,7 @@
           "h": "Where the data is stored and who receives it",
           "p": [
             "The results database is on a server that the site owner rents from a hosting provider. Emails are sent by a mail service. These companies process the data on our instructions and only to keep the site running. The email goes to the address you entered yourself. The data is not passed or sold to third parties for their own purposes.",
-            "Only people who ticked the separate consent box — in the result form, in the newsletter sign-up form on the home page or in the “Email me the test form” form on the “PDF test” page — receive our newsletter. After the sign-up form on the home page, you receive an email with a confirmation link: without confirmation no newsletter is sent, and the address is deleted after 7 days. DISC and Big Five questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe. The database stores the fact of consent, its date and its wording, and your email address, name (if you entered it), language and test result (if you sent it to yourself by email) are used to send you emails from disc-test.org: DISC materials, new tests, career growth and job-search tips, site news and promotional offers. Links in our newsletter emails go through the site’s server: each email has its own tag, and the server records whether and when you clicked a link in that email. This lets us send a reminder only to people who found an email interesting and see which emails are useful. These records are kept until you unsubscribe, but for no longer than one year. You can unsubscribe at any time, using the link in any email or by writing to {email}.",
+            "Only people who ticked the separate consent box — in the result form, in the newsletter sign-up form on the home page or in the “Email me the test form” form on the “PDF test” page — receive our newsletter. After the sign-up form on the home page, you receive an email with a confirmation link: without confirmation no newsletter is sent, and the address is deleted after 7 days. DISC, Big Five and temperament questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe. The database stores the fact of consent, its date and its wording, and your email address, name (if you entered it), language and test result (if you sent it to yourself by email) are used to send you emails from disc-test.org: DISC materials, new tests, career growth and job-search tips, site news and promotional offers. Links in our newsletter emails go through the site’s server: each email has its own tag, and the server records whether and when you clicked a link in that email. This lets us send a reminder only to people who found an email interesting and see which emails are useful. These records are kept until you unsubscribe, but for no longer than one year. You can unsubscribe at any time, using the link in any email or by writing to {email}.",
             "The hosting provider receives standard technical request data: IP address, browser type, page address. Fonts are served from this site itself. Visit statistics are collected by a web analytics system: it receives visit data, namely the page address, the referrer, device and browser type, and a recording of on-page actions; the name and email fields are excluded from the recording. On the result screen, the page address contains the result code: your answers, the test date and your name if you entered it, but not your email. You can stop the collection in your browser settings or with a tracker blocker. No advertising trackers are used."
           ]
         },
@@ -3970,7 +3971,7 @@
       "description": "The text of the consent to personal data processing that you give when you submit forms on disc-test.org.",
       "h1": "Consent to the Processing of Personal Data",
       "lead": "By ticking the box for consent to the processing of personal data in a form on disc-test.org and submitting that form, I freely, of my own will and in my own interest consent to the processing of my personal data, on the terms set out below, by the operator: {owner}.",
-      "paperForm": "DISC and Big Five questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe.",
+      "paperForm": "DISC, Big Five and temperament questionnaires. I provide my email, role, test and language to receive a download link. Request and download data are kept for 7 days and my email in the consent record for 3 years. Only if I opt in separately and confirm when downloading will my details be kept on a role-based mailing list until I unsubscribe.",
       "sections": [
         {
           "h": "Purposes of processing and the data involved",

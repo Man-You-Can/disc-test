@@ -900,7 +900,7 @@ body.has-consent{padding-bottom:160px}
 :root[data-theme="dark"] #disc-founder-zh-Hant .df-sun{display:block}
 :root[data-theme="dark"] #disc-founder-zh-Hant .df-moon{display:none}
 #disc-founder-zh-Hant .df-hero{display:grid;grid-template-columns:1.48fr 1fr;align-items:center;gap:5%;padding-block:clamp(36px,5.25vw,66px) clamp(44px,6vw,75px)}
-#disc-founder-zh-Hant h1{font-size:clamp(25px,4.87vw,59px);line-height:1.16;letter-spacing:-.033em;word-spacing:.025em;margin:23px 0 0;font-weight:500;text-wrap:nowrap}
+#disc-founder-zh-Hant h1{font-size:clamp(25px,4.87vw,59px);line-height:1.16;letter-spacing:-.033em;word-spacing:.025em;margin:23px 0 0;font-weight:500;text-wrap:wrap}
 #disc-founder-zh-Hant h1 span{display:inline-block;color:var(--blue);position:relative}
 #disc-founder-zh-Hant .df-swoosh{position:absolute;width:102%;height:auto;left:-1%;bottom:-.29em;overflow:visible}
 #disc-founder-zh-Hant .df-intro{margin-top:clamp(26px,3.8vw,45px);max-width:24em;font:400 clamp(17px,2.18vw,25px)/1.46 var(--font-body);color:var(--text);text-wrap:pretty;letter-spacing:-.012em}
@@ -931,9 +931,18 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-zh-Hant .df-today .df-label,#disc-founder-zh-Hant .df-today .df-inline{color:var(--sky)}
 #disc-founder-zh-Hant .df-today h2{margin:18px 0 0;text-wrap:pretty}
 #disc-founder-zh-Hant .df-today p{color:var(--dust);font-size:clamp(16px,1.66vw,18px)}
-#disc-founder-zh-Hant .df-products{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(29px,4vw,50px)}
-#disc-founder-zh-Hant .df-product{padding-right:10%;display:flex;flex-direction:column;align-items:start}
-#disc-founder-zh-Hant .df-product+.df-product{border-left:1px solid #ffffff36;padding:0 0 0 10%}
+#disc-founder-zh-Hant .df-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(29px,4vw,50px)}
+#disc-founder-zh-Hant .df-product{padding-inline:clamp(16px,2.1vw,30px);display:flex;flex-direction:column;align-items:start}
+#disc-founder-zh-Hant .df-product+.df-product{border-inline-start:1px solid #ffffff36}
+#disc-founder-zh-Hant .df-product:first-child{padding-inline-start:0}
+#disc-founder-zh-Hant .df-product:last-child{padding-inline-end:0}
+#disc-founder-zh-Hant .df-product .df-inline svg{flex-shrink:0}
+#disc-founder-zh-Hant[dir="rtl"] .df-product .df-inline svg{transform:scaleX(-1)}
+@media(max-width:900px){
+  #disc-founder-zh-Hant .df-products{grid-template-columns:1fr;gap:24px}
+  #disc-founder-zh-Hant .df-product{padding:0}
+  #disc-founder-zh-Hant .df-product+.df-product{border:none;border-top:1px solid #ffffff36;padding:24px 0 0}
+}
 #disc-founder-zh-Hant .df-product h3{margin:14px 0 12px}
 #disc-founder-zh-Hant .df-product svg.df-art{height:44px;width:78px}
 #disc-founder-zh-Hant .df-product p{margin-bottom:21px}
@@ -1024,8 +1033,6 @@ body.has-consent{padding-bottom:160px}
   #disc-founder-zh-Hant .df-bio h2{margin:12px 0 16px}
   #disc-founder-zh-Hant .df-bioarticle{padding:20px 0 0;border:none;border-top:1px solid var(--rule)}
   #disc-founder-zh-Hant .df-bioarticle p+p{margin-top:14px}
-  #disc-founder-zh-Hant .df-product{padding:0}
-  #disc-founder-zh-Hant .df-product+.df-product{border:none;border-top:1px solid #ffffff36;padding:24px 0 0}
   #disc-founder-zh-Hant .df-product p{margin-bottom:15px}
   #disc-founder-zh-Hant .df-product h3{font-size:19px;margin-top:10px}
   #disc-founder-zh-Hant .df-invite .df-stamp{width:115px;margin:-20px 0 -18px;grid-row:1}
@@ -1039,6 +1046,7 @@ body.has-consent{padding-bottom:160px}
 }
 #disc-founder-zh-Hant{overflow-wrap:anywhere;text-align:start}
 #disc-founder-zh-Hant .df-time{display:inline-flex;align-items:center;gap:9px;color:var(--sky);font:500 15px/1.5 var(--font-body);margin-top:auto}
+#disc-founder-zh-Hant .df-product .df-time + a{margin-top:10px}
 #disc-founder-zh-Hant .df-time svg{width:1.2em;height:1.2em}
 #disc-founder-zh-Hant .df-mail summary{list-style:none}
 #disc-founder-zh-Hant .df-mail summary::-webkit-details-marker{display:none}
@@ -1061,7 +1069,8 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-zh-Hant .df-cta{max-width:100%}
 #disc-founder-zh-Hant .df-cta span{min-width:0}
 #disc-founder-zh-Hant h2{hyphens:auto}
-#disc-founder-zh-Hant .df-history b,#disc-founder-zh-Hant h1{white-space:nowrap}
+#disc-founder-zh-Hant .df-history b{white-space:nowrap}
+#disc-founder-zh-Hant h1 span{max-inline-size:100%}
 #disc-founder-zh-Hant .df-hero{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
 #disc-founder-zh-Hant .df-history{grid-template-columns:minmax(0,.82fr) minmax(0,1.26fr)}
 #disc-founder-zh-Hant .df-history small{max-width:26em}
@@ -1082,8 +1091,6 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-zh-Hant[dir="rtl"] .df-dots{direction:ltr}
 @media (min-width:621px){
   #disc-founder-zh-Hant[dir="rtl"] .df-bioarticle{border-left:0;border-right:1px solid var(--rule);padding:0 10% 0 0}
-  #disc-founder-zh-Hant[dir="rtl"] .df-product{padding:0 0 0 10%}
-  #disc-founder-zh-Hant[dir="rtl"] .df-product+.df-product{border-left:0;border-right:1px solid #ffffff36;padding:0 10% 0 0}
 }
 @media (max-width:1100px){
   #disc-founder-zh-Hant .df-topmail{padding:0;min-width:40px}
@@ -1262,7 +1269,7 @@ body.has-consent{padding-bottom:160px}
   <section id="df-tests" class="df-today df-space">
     <div class="df-shell">
       <div class="df-label">測驗介紹</div>
-      <h2>兩項測驗，提供 13 種語言</h2>
+      <h2>三項測驗，提供 13 種語言</h2>
       <div class="df-products">
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1271,6 +1278,7 @@ body.has-consent{padding-bottom:160px}
           <h3>DISC</h3>
           <p>如果交件日期突然提前，你會怎麼做？透過 DISC，你可以了解自己在壓力下如何溝通、做決定，以及和別人合作。</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 約 10 分鐘</span>
+          <a class="df-inline" href="../">開始 DISC 測驗 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1279,6 +1287,18 @@ body.has-consent{padding-bottom:160px}
           <h3>五大人格</h3>
           <p>面對改變，你會怎麼因應？什麼事容易打亂你的步調？從五大特質認識自己的個性，再深入了解每項特質的兩個面向。</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 約 15 分鐘</span>
+          <a class="df-inline" href="../big-five/">開始五大人格測驗 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
+            <path d="M9 22h60M39 2v40" stroke="currentColor" opacity=".55"/>
+            <circle cx="23" cy="12" r="8" fill="#60c291"/><circle cx="55" cy="12" r="8" fill="#f3b84a"/>
+            <circle cx="23" cy="32" r="8" fill="#8bb4ff"/><circle cx="55" cy="32" r="8" fill="#ed736c"/>
+          </svg>
+          <h3>氣質</h3>
+          <p>原本的安排臨時變動時，你會立刻找人討論，還是想先靜下來想想？看看你的社交習慣和面對壓力時的反應有什麼關聯。<br>若繼續做五大人格測驗，系統會沿用這 40 題的答案，你只需再答 60 題。</p>
+          <span class="df-time">40 道題目</span>
+          <a class="df-inline" href="../temperament/">開始測驗 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -1290,7 +1310,7 @@ body.has-consent{padding-bottom:160px}
         <details open>
           <summary>哪些內容是免費的？</summary>
           <div class="df-answer">
-            <p>兩項測驗都免費。完成後，你可以馬上查看個人分析和簡短的結果說明，不必註冊，也不用提供電子郵件地址。</p>
+            <p>三項測驗都免費。完成後，你可以馬上查看個人分析和簡短的結果說明，不必註冊，也不用提供電子郵件地址。</p>
             <p>如果想深入了解，你可以購買完整報告，也可以選購帶領團隊工作坊用的教材組。</p>
           </div>
         </details>
@@ -1312,13 +1332,14 @@ body.has-consent{padding-bottom:160px}
           <div class="df-answer">
             <p><strong>DISC</strong> 以威廉・馬斯頓（William Marston）的行為模式理論為基礎。測驗共有 24 組題目，每組有 4 句描述。請在每一組裡選出最像你的一句話，以及最不像你的一句話。</p>
             <p><strong>五大人格</strong>測驗有 100 道題目，改編自國際人格題庫（International Personality Item Pool）收錄的 Big Five Aspect Scales 量表。這個版本尚未經過獨立驗證。比較結果僅供參考，資料來自一項約有 2,600 人參與的研究。</p>
+            <p><a href="../temperament/what/">氣質</a> · 從你多常主動與人互動、情緒反應有多強烈，都能看出氣質。測驗採用五大人格層面量表（BFAS）的 40 道題目，評估外向性與神經質。後者反向計分後，呈現的是情緒穩定性。分數依據 Weisberg、DeYoung 與 Hirsh（2011）的英語樣本估算。四種氣質是本站提出的解讀方式，尚未獨立驗證。憂鬱質不代表罹患憂鬱症。結果不適合用來診斷或篩選人才。</p>
             <p>DISC 測驗是獨立運作的專案，與 Wiley（DiSC®）及 TTI Success Insights 均無關聯。</p>
           </div>
         </details>
         <details>
           <summary>可以用測驗結果決定是否錄取應徵者嗎？</summary>
           <div class="df-answer">
-            <p>請勿只憑測驗分數決定是否錄取。兩項測驗反映的是一個人當下怎麼看待自己。它們無法衡量工作能力或智力，也不能用來做診斷。</p>
+            <p>請勿只憑測驗分數決定是否錄取。三項測驗反映的是一個人當下怎麼看待自己。它們無法衡量工作能力或智力，也不能用來做診斷。</p>
             <p>如果應徵者願意聊聊測驗結果，不妨請對方舉個實際的例子。「工作上，什麼時候你覺得這段描述說的就是你？有沒有哪一次，你的做法和這裡寫的不一樣？」</p>
           </div>
         </details>
@@ -1357,6 +1378,7 @@ body.has-consent{padding-bottom:160px}
   <a class="df-brand" href="#df-start"><span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DISC 測驗</a>
   <div class="df-legal">
     <span>© 2026 DISC 測驗</span>
+    <a href="../tests/">所有測驗</a>
     <a class="df-topjump" href="#df-start">回到頂端 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a>
   </div>
 </footer>
@@ -1802,7 +1824,9 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   function measure() {
     title.style.fontSize = count.style.fontSize = '';
+    title.style.whiteSpace = 'nowrap';
     fit(title, Math.max(width(title.firstChild), width(title.querySelector('span').firstChild)));
+    title.style.whiteSpace = '';
     fit(count, width(count.firstChild));
     labels.forEach((el, i) => {
       const size = (i === 0 ? 12 : 14) + (L.dir === 'rtl' ? 1 : 0);

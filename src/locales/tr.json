@@ -456,11 +456,11 @@
       "unavailable": "Dosya şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
     },
     "tests": {
-      "title": "Tüm testler: DISC ve Büyük Beşli, ücretsiz ve kayıtsız",
-      "description": "Ücretsiz kişilik testleri: DISC davranış stilinizi yaklaşık 10 dakikada, Büyük Beşli ise beş temel kişilik özelliğinizi yaklaşık 15 dakikada ölçer. Kayıt gerekmez, sonuç hemen ekranda.",
+      "title": "Kişilik testleri: DISC, mizaç ve Büyük Beşli",
+      "description": "DISC ile iletişim tarzınızı, mizaç testiyle strese nasıl tepki verdiğinizi veya Büyük Beşli ile beş kişilik özelliğinizi keşfedin. Üyelik gerekmez.",
       "eyebrow": "Testler",
-      "h1": "Hangi kişilik testini seçmeliyim, DISC mi Büyük Beşli mi?",
-      "lead": "İletişim tarzınızı anlamak için DISC ile başlayın. Farklı ortamlarda öne çıkan kişilik özelliklerinizi görmek için Büyük Beşli’yi seçin.",
+      "h1": "Ücretsiz kişilik testleri",
+      "lead": "Kendinizle ilgili ne öğrenmek istiyorsunuz? Bir test seçin ve son soruyu yanıtlar yanıtlamaz sonucunuzu görün.",
       "items": [
         { "test": "disc", "name": "DISC testi", "text": "Nasıl davrandığınızı, iletişim kurduğunuzu ve karar verdiğinizi gösterir. Dört stil (D, I, S, C) arasından ana stilinizi, 16 profilden hangisinin size uyduğunu, güçlü yönlerinizi ve gelişim alanlarınızı görürsünüz.", "facts": ["96 ifade · yaklaşık 10 dakika", "4 stil ve 16 profil", "Ücretsiz, kayıt yok"], "button": "DISC testini çözün", "more": "DISC nedir?" },
         { "test": "bigfive", "name": "Büyük Beşli (Big Five) kişilik testi", "text": "Günümüz psikolojisinin incelediği beş temel kişilik özelliği: deneyime açıklık, sorumluluk, dışadönüklük, uyumluluk ve nevrotiklik.", "facts": ["100 ifade · yaklaşık 15 dakika", "5 özellik ve 10 alt boyut", "Ücretsiz, kayıt yok"], "button": "Büyük Beşli testini çözün", "more": "Büyük Beşli nedir?" }
@@ -3120,7 +3120,7 @@
             },
             {
               "q": "Burada MBTI testi var mı?",
-              "a": "Bu sitede DISC ve Büyük Beşli testleri var. Kaynaklarda MBTI sonuçlarına ilişkin resmî rehberin bağlantısını bulabilirsiniz."
+              "a": "Bu sitede DISC, mizaç ve Büyük Beşli testlerini çözebilirsiniz. Kaynaklarda MBTI sonuçlarına ilişkin resmî rehberin bağlantısını bulabilirsiniz."
             }
           ],
           "sources": [
@@ -3797,7 +3797,7 @@
       "hi": "Merhaba, ben Armen.",
       "team": "Kimi toplantının ilk birkaç dakikasında beş fikir ortaya atar. Kimi de neredeyse hiç konuşmaz ama aynı akşam ayrıntılı bir uygulama planı gönderir. Bir yönetici olarak, ekibimdeki her kişinin işini en iyi şekilde yapabilmek için neye ihtiyaç duyduğunu anlamak benim için önemli.",
       "career": "Kariyerimin büyük bölümünde **e-ticaret ve uluslararası ticaret** alanlarında çalıştım. Şirketlerin yurt dışına satış yapmasına yardımcı oldum, bir çevrim içi pazar yerinde özel projeler yürüttüm. Daha sonra bir lojistik şirketinin tüm ithalat faaliyetlerini yönettim. Ekibim dünyanın dört bir yanından **190’dan fazla iş ortağıyla** çalıştı.",
-      "testsTitle": "13 dilde iki test",
+      "testsTitle": "13 dilde üç test",
       "discBody": "Teslim tarihi aniden öne çekilirse ne yaparsınız? DISC, baskı altında nasıl iletişim kurduğunuzu, karar aldığınızı ve başkalarıyla birlikte çalıştığınızı anlamanıza yardımcı olur.",
       "discTime": "Yaklaşık 10 dakika",
       "bigFive": "Büyük Beşli",
@@ -3805,7 +3805,7 @@
       "bigFiveTime": "Yaklaşık 15 dakika",
       "how": "Testler nasıl işliyor?",
       "qFree": "Neler ücretsiz?",
-      "free": "Her iki test de ücretsiz. Testi bitirir bitirmez profilinizi ve sonuçlarınızın kısa bir açıklamasını görürsünüz. Üye olmanız veya e-posta adresinizi paylaşmanız gerekmez.",
+      "free": "Üç test de ücretsiz. Testi bitirir bitirmez profilinizi ve sonuçlarınızın kısa bir açıklamasını görürsünüz. Üye olmanız veya e-posta adresinizi paylaşmanız gerekmez.",
       "paid": "Daha fazla bilgi edinmek isterseniz ayrıntılı bir rapor ya da ekibinizle atölye çalışması yapabileceğiniz bir materyal seti satın alabilirsiniz.",
       "qAccess": "Sonuçlarımı kimler görebilir?",
       "personal": "Sonuçlarınız tarayıcınızda görüntülenir. DISC profilinizin bir kopyasını e-postayla almak isterseniz profilinizi ve e-posta adresinizi birlikte kaydederiz.",
@@ -3817,7 +3817,7 @@
       "bigFiveMethod": "**Büyük Beşli** testi, International Personality Item Pool’da yer alan Big Five Aspect Scales adlı ölçekten uyarlanmış 100 ifade içerir. Bu sürümün geçerliliği henüz bağımsız olarak sınanmadı. Karşılaştırmalar yalnızca fikir vermek içindir ve yaklaşık 2.600 kişinin katıldığı tek bir araştırmaya dayanır.",
       "independent": "DISC Testi bağımsız bir projedir. Wiley (DiSC®) veya TTI Success Insights ile herhangi bir bağlantısı yoktur.",
       "qHiring": "İşe alım kararlarında bu testleri kullanabilir miyim?",
-      "hiring": "İşe alım kararını hiçbir zaman yalnızca test puanına dayanarak vermeyin. Her iki test de kişinin o anda kendini nasıl gördüğünü yansıtır. Mesleki becerileri veya zekâyı ölçmezler ve tanı koymak için kullanılamazlar.",
+      "hiring": "İşe alım kararını hiçbir zaman yalnızca test puanına dayanarak vermeyin. Üç test de kişinin o anda kendini nasıl gördüğünü yansıtır. Mesleki becerileri veya zekâyı ölçmezler ve tanı koymak için kullanılamazlar.",
       "example": "Aday sonuçları hakkında konuşmak isterse somut bir örnek vermesini isteyin. “İş hayatınızda bu tanımın size uyduğu bir durumu anlatabilir misiniz? Peki, farklı davrandığınız bir an aklınıza geliyor mu?”",
       "write": "Sizden haber almak isterim",
       "invite": "Profilinizin hangi bölümünde “İşte bu tam ben!” dediniz? Üzerini çizmek istediğiniz bir cümle oldu mu? Sonuçları ekibinizle karşılaştırdıysanız sohbet nerelere gitti?",
@@ -3892,6 +3892,7 @@
           "h": "Hangi verileri kullanıyoruz",
           "p": [
             "Testi çözmek için hiçbir bilgi girmeniz gerekmez. Test sırasında yanıtlarınız, test bittikten sonra da sonucunuz, seçtiğiniz dil ve çerez bildirimini gördüğünüzü belirten bir işaret kaydedilir. Bunların tümü tarayıcınızın yerel depolama alanında tutulur. Siteyi gün içinde ilk kez açtığınızda sitenin sunucusuna anonim bir ziyaret kaydı gönderilir: yalnızca sitenin dil sürümü; sunucu bu kaydı ulaştığı saatle birlikte saklar, tarayıcınız da aynı gün yeniden gönderilmemesi için tarihi hatırlar. Bu kayıtlarla siteyi kaç kişinin ziyaret ettiğini sayarız. Teste başladığınızda sitenin sunucusuna anonim bir başlangıç kaydı gönderilir: yalnızca sitenin dil sürümü. Testi tamamladığınızda bir anonim kayıt daha gönderilir: çıkan profiliniz ve sitenin dil sürümü. Adınız, e-posta adresiniz, yanıtlarınız ve sonuç kodunuz bu kayıtta yer almaz. Bu kayıtlarla testin kaç kez başlatılıp tamamlandığını ve hangi profillerin daha sık çıktığını sayıyoruz; kayıt sizinle ilişkilendirilemez ve kayıtla birlikte IP adresi saklanmaz. “PDF olarak kaydet” düğmesine bastığınızda yanıtlarınız ve test tarihi, adınız ve e-posta adresiniz olmadan, sitenin sunucusuna iletilir; sunucu bunlardan özet rapor dosyasını oluşturup size geri gönderir ve hiçbir şey saklamaz.",
+            "Mizaç testi — Yanıtlar tarayıcınızda kalır. Büyük Beşli testine devam ederseniz 40 yanıtınız aktarılır. Geriye yalnızca 60 soru kalır.",
             "Raporu e-postayla almak isterseniz adınızı ve e-posta adresinizi sonuç ekranında girebilirsiniz; bu isteğe bağlıdır. Formu göndermeden önce {consent} kutusunu işaretlemenizi isteriz. Bunun ardından adınız, e-posta adresiniz, diliniz, testi çözdüğünüz tarih ve test sonucunuz sitenin sunucusuna aktarılır: sunucu size sonucu içeren bir e-posta gönderir ve bu verileri sonuç veri tabanına kaydeder."
           ]
         },
@@ -3899,7 +3900,7 @@
           "h": "Veriler nerede saklanır ve kimlere aktarılır",
           "p": [
             "Sonuç veri tabanı, site sahibinin bir barındırma sağlayıcısından kiraladığı bir sunucuda bulunur. E-postaları bir e-posta hizmeti gönderir. Bu şirketler verileri bizim talimatımızla ve yalnızca sitenin çalışması için işler. E-posta, kendi belirttiğiniz adrese gönderilir. Veriler, kendi amaçları için kullanmaları üzere üçüncü kişilere aktarılmaz ve satılmaz.",
-            "Bülteni yalnızca ayrı onay kutusunu işaretleyenler alır: sonuç gönderme formunda, ana sayfadaki abonelik formunda ya da “DISC testi PDF” sayfasındaki “PDF’i e-postama gönderin” formunda. Ana sayfadaki abonelik formunu gönderdikten sonra onay bağlantısı içeren bir e-posta gelir: onaylanmayan aboneliğe bülten gönderilmez ve adres 7 gün sonra silinir. DISC ve Big Five formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur. Veri tabanına onay işareti, onayın tarihi ve metni kaydedilir; e-posta adresiniz, adınız (belirttiyseniz), diliniz ve test sonucunuz (e-postanıza gönderdiyseniz) size disc-test.org e-postalarını göndermek için kullanılır: DISC ile ilgili içerikler, yeni testler, kariyer gelişimi ve iş arama ipuçları, site haberleri ve tanıtım teklifleri. Bülten e-postalarındaki bağlantılar sitenin sunucusu üzerinden açılır: her e-postanın kendine özgü bir etiketi vardır ve sunucu, o e-postadaki bir bağlantıya tıklayıp tıklamadığınızı ve ne zaman tıkladığınızı kaydeder. Böylece hatırlatma e-postasını yalnızca e-postayla ilgilenenlere gönderir ve hangi e-postaların faydalı olduğunu anlarız. Bu kayıtlar abonelikten çıkana kadar, ancak en fazla bir yıl saklanır. İstediğiniz zaman abonelikten çıkabilirsiniz: e-postadaki bağlantıdan ya da {email} adresine yazarak.",
+            "Bülteni yalnızca ayrı onay kutusunu işaretleyenler alır: sonuç gönderme formunda, ana sayfadaki abonelik formunda ya da “DISC testi PDF” sayfasındaki “PDF’i e-postama gönderin” formunda. Ana sayfadaki abonelik formunu gönderdikten sonra onay bağlantısı içeren bir e-posta gelir: onaylanmayan aboneliğe bülten gönderilmez ve adres 7 gün sonra silinir. DISC, Big Five ve mizaç formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur. Veri tabanına onay işareti, onayın tarihi ve metni kaydedilir; e-posta adresiniz, adınız (belirttiyseniz), diliniz ve test sonucunuz (e-postanıza gönderdiyseniz) size disc-test.org e-postalarını göndermek için kullanılır: DISC ile ilgili içerikler, yeni testler, kariyer gelişimi ve iş arama ipuçları, site haberleri ve tanıtım teklifleri. Bülten e-postalarındaki bağlantılar sitenin sunucusu üzerinden açılır: her e-postanın kendine özgü bir etiketi vardır ve sunucu, o e-postadaki bir bağlantıya tıklayıp tıklamadığınızı ve ne zaman tıkladığınızı kaydeder. Böylece hatırlatma e-postasını yalnızca e-postayla ilgilenenlere gönderir ve hangi e-postaların faydalı olduğunu anlarız. Bu kayıtlar abonelikten çıkana kadar, ancak en fazla bir yıl saklanır. İstediğiniz zaman abonelikten çıkabilirsiniz: e-postadaki bağlantıdan ya da {email} adresine yazarak.",
             "Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır: IP adresi, tarayıcı türü, sayfa adresi. Yazı tipleri sitenin kendisinde barındırılır. Ziyaret istatistiklerini bir web analiz hizmeti toplar: ziyarete ilişkin verileri — sayfa adresi, ziyaretin geldiği kaynak, cihaz ve tarayıcı türü — ve sayfadaki hareketlerin kaydını alır; ad ve e-posta alanları bu kaydın dışında tutulur. Sonuç ekranında sayfa adresi sonuç kodunu içerir: yanıtlarınız, test tarihi ve belirttiyseniz adınız; e-posta adresiniz bu koda dahil değildir. Veri toplamayı tarayıcı ayarlarınızdan ya da bir izleyici engelleyiciyle devre dışı bırakabilirsiniz. Reklam amaçlı izleyiciler kullanılmaz."
           ]
         },
@@ -3970,7 +3971,7 @@
       "description": "disc-test.org’daki formları gönderirken verdiğiniz, kişisel verilerin işlenmesine ilişkin onayın metni.",
       "h1": "Kişisel verilerin işlenmesine ilişkin onay",
       "lead": "disc-test.org sitesindeki formda kişisel verilerin işlenmesine ilişkin onay kutusunu işaretleyip bu formu göndererek, kişisel verilerimin aşağıda belirtilen koşullarla işlenmesine özgürce, kendi irademle ve kendi yararıma onay veriyorum. Onay verdiğim veri sorumlusu: {owner}.",
-      "paperForm": "DISC ve Big Five formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur.",
+      "paperForm": "DISC, Big Five ve mizaç formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur.",
       "sections": [
         {
           "h": "İşleme amaçları ve işlenen veriler",

@@ -456,11 +456,11 @@
       "unavailable": "Plik jest niedostępny. Spróbuj ponownie później."
     },
     "tests": {
-      "title": "Wszystkie testy: DISC i Wielka Piątka, za darmo i bez rejestracji",
-      "description": "Darmowe testy osobowości: DISC pokaże twój styl zachowania w około 10 minut, a test Wielkiej Piątki zmierzy pięć głównych cech osobowości w około 15 minut. Bez rejestracji, wynik od razu.",
+      "title": "Testy osobowości: DISC, temperament i Wielka Piątka",
+      "description": "Poznaj swój styl komunikacji dzięki DISC, reakcje na stres dzięki testowi temperamentu lub pięć cech osobowości dzięki Wielkiej Piątce. Bez rejestracji.",
       "eyebrow": "Testy",
-      "h1": "Który test osobowości wybrać, DISC czy Wielką Piątkę?",
-      "lead": "Zacznij od DISC, jeśli chcesz poznać swój styl komunikacji. Wybierz Wielką Piątkę, jeśli ciekawi cię, jak twoje cechy ujawniają się w różnych sytuacjach.",
+      "h1": "Bezpłatne testy osobowości",
+      "lead": "Czego chcesz się o sobie dowiedzieć? Wybierz test i sprawdź wynik od razu po udzieleniu ostatniej odpowiedzi.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Jak działasz, komunikujesz się i podejmujesz decyzje. Zobaczysz swój styl wiodący spośród czterech (D, I, S, C), dowiesz się, który z 16 profili do ciebie pasuje, jakie masz mocne strony i obszary rozwoju.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
         { "test": "bigfive", "name": "Test Wielkiej Piątki (Big Five)", "text": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność.", "facts": ["100 stwierdzeń · około 15 minut", "5 cech i 10 aspektów", "Za darmo, bez rejestracji"], "button": "Zrób test Wielkiej Piątki", "more": "Czym jest Wielka Piątka" }
@@ -3120,7 +3120,7 @@
             },
             {
               "q": "Czy zrobię tu test MBTI?",
-              "a": "Na tej stronie znajdziesz DISC i Wielką Piątkę. W źródłach jest odsyłacz do oficjalnego przewodnika po wynikach MBTI."
+              "a": "Znajdziesz tu test DISC, test temperamentu i test Wielkiej Piątki. W źródłach jest odsyłacz do oficjalnego przewodnika po wynikach MBTI."
             }
           ],
           "sources": [
@@ -3797,7 +3797,7 @@
       "hi": "Cześć, mam na imię Armen.",
       "team": "Ktoś w pierwszych minutach spotkania rzuca pięć pomysłów. Ktoś inny prawie się nie odzywa, a wieczorem przysyła szczegółowy plan działania. Kiedy kieruję zespołem, zależy mi na tym, żeby zrozumieć, czego potrzebuje każda z tych osób, by jak najlepiej wykonywać swoją pracę.",
       "career": "Przez większą część kariery zajmowałem się **handlem internetowym i międzynarodowym**. Pomagałem firmom sprzedawać za granicą, prowadziłem projekty specjalne na platformie sprzedażowej, a później odpowiadałem za cały import w firmie logistycznej. Mój zespół współpracował z **ponad 190 partnerami** z całego świata.",
-      "testsTitle": "Dwa testy w 13 językach",
+      "testsTitle": "Trzy testy w 13 językach",
       "discBody": "Co robisz, gdy nagle trzeba oddać projekt wcześniej? DISC pomaga zrozumieć, jak pod presją porozumiewasz się z innymi, podejmujesz decyzje i współpracujesz z zespołem.",
       "discTime": "Około 10 minut",
       "bigFive": "Wielka Piątka",
@@ -3805,7 +3805,7 @@
       "bigFiveTime": "Około 15 minut",
       "how": "Jak to działa",
       "qFree": "Co dostanę bezpłatnie?",
-      "free": "Oba testy są bezpłatne. Zaraz po zakończeniu testu zobaczysz swój profil i krótkie omówienie wyników. Nie musisz się rejestrować ani podawać adresu e-mail.",
+      "free": "Wszystkie trzy testy są bezpłatne. Zaraz po zakończeniu testu zobaczysz swój profil i krótkie omówienie wyników. Nie musisz się rejestrować ani podawać adresu e-mail.",
       "paid": "Jeśli chcesz dowiedzieć się więcej, możesz kupić szczegółowy raport lub zestaw materiałów do poprowadzenia warsztatów dla zespołu.",
       "qAccess": "Kto może zobaczyć moje wyniki?",
       "personal": "Wyniki wyświetlają się w Twojej przeglądarce. Jeśli poprosisz o przesłanie kopii profilu DISC e-mailem, zapiszemy Twój profil wraz z adresem e-mail.",
@@ -3817,7 +3817,7 @@
       "bigFiveMethod": "Test **Wielkiej Piątki** zawiera 100 stwierdzeń opracowanych na podstawie skal Big Five Aspect Scales udostępnionych w International Personality Item Pool. Ta wersja nie przeszła jeszcze niezależnej walidacji. Porównania są orientacyjne i opierają się na jednym badaniu z udziałem około 2 600 osób.",
       "independent": "Test DISC jest niezależnym serwisem, niepowiązanym z Wiley (DiSC®) ani TTI Success Insights.",
       "qHiring": "Czy na podstawie tych testów można zdecydować, kogo zatrudnić?",
-      "hiring": "Nigdy nie podejmuj decyzji o zatrudnieniu wyłącznie na podstawie wyniku testu. Oba testy pokazują, jak ktoś postrzega siebie w danym momencie. Nie mierzą umiejętności zawodowych ani inteligencji i nie służą do stawiania diagnozy.",
+      "hiring": "Nigdy nie podejmuj decyzji o zatrudnieniu wyłącznie na podstawie wyniku testu. Wszystkie trzy testy pokazują, jak ktoś postrzega siebie w danym momencie. Nie mierzą umiejętności zawodowych ani inteligencji i nie służą do stawiania diagnozy.",
       "example": "Jeśli osoba uczestnicząca w rekrutacji chce porozmawiać o wynikach, poproś o konkretny przykład. „W jakiej sytuacji w pracy ten opis do Ciebie pasował? A czy przypominasz sobie sytuację, w której Twoja reakcja była inna?”",
       "write": "Chętnie poznam Twoją opinię",
       "invite": "Przy którym fragmencie profilu pojawiła się myśl „To o mnie”? Czy jest w nim zdanie, które chcesz wykreślić? Jeśli udało się Wam porównać wyniki w zespole, o czym potem rozmawialiście?",
@@ -3892,6 +3892,7 @@
           "h": "Jakie dane wykorzystujemy",
           "p": [
             "Aby zrobić test, nie musisz niczego podawać. W trakcie testu zapisywane są twoje odpowiedzi, a po jego zakończeniu – wynik, wybrany język i informacja, że komunikat o plikach cookie został ci już wyświetlony. Wszystko to jest przechowywane w pamięci lokalnej twojej przeglądarki. Gdy pierwszy raz danego dnia otwierasz serwis, na serwer serwisu trafia anonimowa informacja o wizycie: tylko wersja językowa serwisu; serwer zapisuje ją z godziną otrzymania, a przeglądarka zapamiętuje datę, żeby tego samego dnia nie wysyłać jej ponownie. Na tej podstawie liczymy, ile osób odwiedza serwis. Gdy zaczynasz test, na serwer serwisu trafia anonimowa informacja o rozpoczęciu: tylko wersja językowa serwisu. Po ukończeniu testu trafia tam jeszcze jeden anonimowy zapis: uzyskany profil i wersja językowa serwisu – bez imienia, adresu e-mail, odpowiedzi i kodu wyniku. Na podstawie takich zapisów liczymy, ile razy test rozpoczęto i ukończono oraz które profile występują częściej; zapisu nie da się powiązać z tobą, a adres IP nie jest z nim zapisywany. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer serwisu, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje.",
+            "Test temperamentu — Odpowiedzi zostają w twojej przeglądarce. Jeśli przejdziesz do testu Wielkiej Piątki, uwzględnimy twoje 40 odpowiedzi. Zostanie ci jeszcze 60 pytań.",
             "Imię i adres e-mail podajesz dobrowolnie na ekranie wyniku, jeśli chcesz otrzymać raport e-mailem. Przed wysłaniem formularza prosimy zaznaczyć {consent}. Następnie imię, adres e-mail, język, data wykonania testu i wynik są przekazywane na serwer serwisu: wysyła on do ciebie e-mail z wynikiem i zapisuje te dane w bazie wyników."
           ]
         },
@@ -3899,7 +3900,7 @@
           "h": "Gdzie dane są przechowywane i komu są przekazywane",
           "p": [
             "Baza wyników znajduje się na serwerze, który właściciel serwisu wynajmuje od dostawcy hostingu. E-maile wysyła usługa poczty elektronicznej. Firmy te przetwarzają dane na nasze zlecenie i wyłącznie na potrzeby działania serwisu. E-mail trafia na adres, który podajesz samodzielnie. Dane nie są przekazywane ani sprzedawane osobom trzecim do ich własnych celów.",
-            "Newsletter otrzymują tylko osoby, które zaznaczyły odrębną zgodę – w formularzu wysyłki wyniku, w formularzu zapisu do newslettera na stronie głównej albo w formularzu „Wyślij mi arkusz e-mailem” na stronie „Test w PDF”. Po wysłaniu formularza zapisu na stronie głównej przychodzi wiadomość z linkiem potwierdzającym: bez potwierdzenia newsletter nie jest wysyłany, a adres zostaje usunięty po 7 dniach. Kwestionariusze DISC i Big Five. Podaję e-mail, rolę, test i język, aby otrzymać link. Dane o prośbie i pobraniu są przechowywane przez 7 dni, a e-mail w rejestrze zgód przez 3 lata. Tylko po odrębnej zgodzie i potwierdzeniu przy pobieraniu moje dane trafiają na listę według roli do czasu rezygnacji. W bazie zapisywane są zgoda, jej data i treść, a twój adres e-mail, imię (jeśli je podano), język i wynik testu (jeśli wysłano go na e-mail) służą do wysyłania e-maili od disc-test.org: materiałów o DISC, nowych testów, porad dotyczących rozwoju kariery i szukania pracy, nowości z serwisu i ofert promocyjnych. Linki w wiadomościach newslettera prowadzą przez serwer serwisu: każda wiadomość ma własny znacznik, a serwer odnotowuje, czy i kiedy kliknięto link z tej wiadomości. Dzięki temu przypomnienie wysyłamy tylko osobom, które zainteresowała dana wiadomość, i wiemy, które wiadomości są przydatne. Te informacje przechowujemy do czasu rezygnacji z subskrypcji, ale nie dłużej niż rok. W każdej chwili możesz zrezygnować: klikając link w dowolnej wiadomości albo pisząc na {email}.",
+            "Newsletter otrzymują tylko osoby, które zaznaczyły odrębną zgodę – w formularzu wysyłki wyniku, w formularzu zapisu do newslettera na stronie głównej albo w formularzu „Wyślij mi arkusz e-mailem” na stronie „Test w PDF”. Po wysłaniu formularza zapisu na stronie głównej przychodzi wiadomość z linkiem potwierdzającym: bez potwierdzenia newsletter nie jest wysyłany, a adres zostaje usunięty po 7 dniach. Kwestionariusze DISC, Big Five i temperamentu. Podaję e-mail, rolę, test i język, aby otrzymać link. Dane o prośbie i pobraniu są przechowywane przez 7 dni, a e-mail w rejestrze zgód przez 3 lata. Tylko po odrębnej zgodzie i potwierdzeniu przy pobieraniu moje dane trafiają na listę według roli do czasu rezygnacji. W bazie zapisywane są zgoda, jej data i treść, a twój adres e-mail, imię (jeśli je podano), język i wynik testu (jeśli wysłano go na e-mail) służą do wysyłania e-maili od disc-test.org: materiałów o DISC, nowych testów, porad dotyczących rozwoju kariery i szukania pracy, nowości z serwisu i ofert promocyjnych. Linki w wiadomościach newslettera prowadzą przez serwer serwisu: każda wiadomość ma własny znacznik, a serwer odnotowuje, czy i kiedy kliknięto link z tej wiadomości. Dzięki temu przypomnienie wysyłamy tylko osobom, które zainteresowała dana wiadomość, i wiemy, które wiadomości są przydatne. Te informacje przechowujemy do czasu rezygnacji z subskrypcji, ale nie dłużej niż rok. W każdej chwili możesz zrezygnować: klikając link w dowolnej wiadomości albo pisząc na {email}.",
             "Dostawca hostingu otrzymuje standardowe dane techniczne żądania: adres IP, typ przeglądarki, adres strony. Czcionki są przechowywane w samym serwisie. Statystyki odwiedzin zbiera system analityki internetowej: otrzymuje dane o wizycie – adres strony, źródło wejścia, typ urządzenia i przeglądarki – oraz zapis działań na stronie; pola z imieniem i adresem e-mail są z tego zapisu wyłączone. Na ekranie wyniku adres strony zawiera kod wyniku: odpowiedzi, datę testu i imię, jeśli je podano – bez adresu e-mail. Zbieranie danych można wyłączyć w ustawieniach przeglądarki albo za pomocą narzędzia blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane."
           ]
         },
@@ -3970,7 +3971,7 @@
       "description": "Treść zgody na przetwarzanie danych osobowych, której udzielasz, wysyłając formularze w serwisie disc-test.org.",
       "h1": "Zgoda na przetwarzanie danych osobowych",
       "lead": "Zaznaczając w formularzu w serwisie disc-test.org pole zgody na przetwarzanie danych osobowych i wysyłając ten formularz, dobrowolnie, z własnej woli i we własnym interesie wyrażam zgodę na to, aby administrator danych – {owner} – przetwarzał moje dane osobowe na warunkach określonych poniżej.",
-      "paperForm": "Kwestionariusze DISC i Big Five. Podaję e-mail, rolę, test i język, aby otrzymać link. Dane o prośbie i pobraniu są przechowywane przez 7 dni, a e-mail w rejestrze zgód przez 3 lata. Tylko po odrębnej zgodzie i potwierdzeniu przy pobieraniu moje dane trafiają na listę według roli do czasu rezygnacji.",
+      "paperForm": "Kwestionariusze DISC, Big Five i temperamentu. Podaję e-mail, rolę, test i język, aby otrzymać link. Dane o prośbie i pobraniu są przechowywane przez 7 dni, a e-mail w rejestrze zgód przez 3 lata. Tylko po odrębnej zgodzie i potwierdzeniu przy pobieraniu moje dane trafiają na listę według roli do czasu rezygnacji.",
       "sections": [
         {
           "h": "Cele przetwarzania i zakres danych",

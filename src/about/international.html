@@ -133,6 +133,7 @@
           <h3>{{disc}}</h3>
           <p>{{discBody}}</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {{discTime}}</span>
+          <a class="df-inline" href="../">{{discAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -141,6 +142,18 @@
           <h3>{{bigFive}}</h3>
           <p>{{bigFiveBody}}</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {{bigFiveTime}}</span>
+          <a class="df-inline" href="../big-five/">{{bigFiveAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
+            <path d="M9 22h60M39 2v40" stroke="currentColor" opacity=".55"/>
+            <circle cx="23" cy="12" r="8" fill="#60c291"/><circle cx="55" cy="12" r="8" fill="#f3b84a"/>
+            <circle cx="23" cy="32" r="8" fill="#8bb4ff"/><circle cx="55" cy="32" r="8" fill="#ed736c"/>
+          </svg>
+          <h3>{{tpName}}</h3>
+          <p>{{tpBody}}<br>{{tpContinue}}</p>
+          <span class="df-time">{{tpTime}}</span>
+          <a class="df-inline" href="../temperament/">{{tpAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -174,6 +187,7 @@
           <div class="df-answer">
             <p>{{discMethod}}</p>
             <p>{{bigFiveMethod}}</p>
+            <p><a href="../temperament/what/">{{tpName}}</a> · {{tpMethod}}</p>
             <p>{{independent}}</p>
           </div>
         </details>
@@ -219,6 +233,7 @@
   <a class="df-brand" href="#df-start"><span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>{{brand}}</a>
   <div class="df-legal">
     <span>© {{year}} {{brand}}</span>
+    <a href="../tests/">{{allTests}}</a>
     <a class="df-topjump" href="#df-start">{{back}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a>
   </div>
 </footer>

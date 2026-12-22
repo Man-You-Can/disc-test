@@ -929,7 +929,7 @@ body.has-consent{padding-bottom:160px}
 :root[data-theme="dark"] #disc-founder-es .df-sun{display:block}
 :root[data-theme="dark"] #disc-founder-es .df-moon{display:none}
 #disc-founder-es .df-hero{display:grid;grid-template-columns:1.48fr 1fr;align-items:center;gap:5%;padding-block:clamp(36px,5.25vw,66px) clamp(44px,6vw,75px)}
-#disc-founder-es h1{font-size:clamp(25px,4.87vw,59px);line-height:1.16;letter-spacing:-.033em;word-spacing:.025em;margin:23px 0 0;font-weight:500;text-wrap:nowrap}
+#disc-founder-es h1{font-size:clamp(25px,4.87vw,59px);line-height:1.16;letter-spacing:-.033em;word-spacing:.025em;margin:23px 0 0;font-weight:500;text-wrap:wrap}
 #disc-founder-es h1 span{display:inline-block;color:var(--blue);position:relative}
 #disc-founder-es .df-swoosh{position:absolute;width:102%;height:auto;left:-1%;bottom:-.29em;overflow:visible}
 #disc-founder-es .df-intro{margin-top:clamp(26px,3.8vw,45px);max-width:24em;font:400 clamp(17px,2.18vw,25px)/1.46 var(--font-body);color:var(--text);text-wrap:pretty;letter-spacing:-.012em}
@@ -960,9 +960,18 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-es .df-today .df-label,#disc-founder-es .df-today .df-inline{color:var(--sky)}
 #disc-founder-es .df-today h2{margin:18px 0 0;text-wrap:pretty}
 #disc-founder-es .df-today p{color:var(--dust);font-size:clamp(16px,1.66vw,18px)}
-#disc-founder-es .df-products{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(29px,4vw,50px)}
-#disc-founder-es .df-product{padding-right:10%;display:flex;flex-direction:column;align-items:start}
-#disc-founder-es .df-product+.df-product{border-left:1px solid #ffffff36;padding:0 0 0 10%}
+#disc-founder-es .df-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(29px,4vw,50px)}
+#disc-founder-es .df-product{padding-inline:clamp(16px,2.1vw,30px);display:flex;flex-direction:column;align-items:start}
+#disc-founder-es .df-product+.df-product{border-inline-start:1px solid #ffffff36}
+#disc-founder-es .df-product:first-child{padding-inline-start:0}
+#disc-founder-es .df-product:last-child{padding-inline-end:0}
+#disc-founder-es .df-product .df-inline svg{flex-shrink:0}
+#disc-founder-es[dir="rtl"] .df-product .df-inline svg{transform:scaleX(-1)}
+@media(max-width:900px){
+  #disc-founder-es .df-products{grid-template-columns:1fr;gap:24px}
+  #disc-founder-es .df-product{padding:0}
+  #disc-founder-es .df-product+.df-product{border:none;border-top:1px solid #ffffff36;padding:24px 0 0}
+}
 #disc-founder-es .df-product h3{margin:14px 0 12px}
 #disc-founder-es .df-product svg.df-art{height:44px;width:78px}
 #disc-founder-es .df-product p{margin-bottom:21px}
@@ -1053,8 +1062,6 @@ body.has-consent{padding-bottom:160px}
   #disc-founder-es .df-bio h2{margin:12px 0 16px}
   #disc-founder-es .df-bioarticle{padding:20px 0 0;border:none;border-top:1px solid var(--rule)}
   #disc-founder-es .df-bioarticle p+p{margin-top:14px}
-  #disc-founder-es .df-product{padding:0}
-  #disc-founder-es .df-product+.df-product{border:none;border-top:1px solid #ffffff36;padding:24px 0 0}
   #disc-founder-es .df-product p{margin-bottom:15px}
   #disc-founder-es .df-product h3{font-size:19px;margin-top:10px}
   #disc-founder-es .df-invite .df-stamp{width:115px;margin:-20px 0 -18px;grid-row:1}
@@ -1068,6 +1075,7 @@ body.has-consent{padding-bottom:160px}
 }
 #disc-founder-es{overflow-wrap:anywhere;text-align:start}
 #disc-founder-es .df-time{display:inline-flex;align-items:center;gap:9px;color:var(--sky);font:500 15px/1.5 var(--font-body);margin-top:auto}
+#disc-founder-es .df-product .df-time + a{margin-top:10px}
 #disc-founder-es .df-time svg{width:1.2em;height:1.2em}
 #disc-founder-es .df-mail summary{list-style:none}
 #disc-founder-es .df-mail summary::-webkit-details-marker{display:none}
@@ -1090,7 +1098,8 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-es .df-cta{max-width:100%}
 #disc-founder-es .df-cta span{min-width:0}
 #disc-founder-es h2{hyphens:auto}
-#disc-founder-es .df-history b,#disc-founder-es h1{white-space:nowrap}
+#disc-founder-es .df-history b{white-space:nowrap}
+#disc-founder-es h1 span{max-inline-size:100%}
 #disc-founder-es .df-hero{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
 #disc-founder-es .df-history{grid-template-columns:minmax(0,.82fr) minmax(0,1.26fr)}
 #disc-founder-es .df-history small{max-width:26em}
@@ -1111,8 +1120,6 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-es[dir="rtl"] .df-dots{direction:ltr}
 @media (min-width:621px){
   #disc-founder-es[dir="rtl"] .df-bioarticle{border-left:0;border-right:1px solid var(--rule);padding:0 10% 0 0}
-  #disc-founder-es[dir="rtl"] .df-product{padding:0 0 0 10%}
-  #disc-founder-es[dir="rtl"] .df-product+.df-product{border-left:0;border-right:1px solid #ffffff36;padding:0 10% 0 0}
 }
 @media (max-width:1100px){
   #disc-founder-es .df-topmail{padding:0;min-width:40px}
@@ -1291,7 +1298,7 @@ body.has-consent{padding-bottom:160px}
   <section id="df-tests" class="df-today df-space">
     <div class="df-shell">
       <div class="df-label">Los tests</div>
-      <h2>Dos tests en 13 idiomas</h2>
+      <h2>Tres tests en 13 idiomas</h2>
       <div class="df-products">
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1300,6 +1307,7 @@ body.has-consent{padding-bottom:160px}
           <h3>DISC</h3>
           <p>¿Qué haces cuando de pronto se adelanta una fecha de entrega? El DISC te ayuda a entender cómo te comunicas, tomas decisiones y trabajas con los demás bajo presión.</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Unos 10 minutos</span>
+          <a class="df-inline" href="../">Hacer el test DISC <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
         <div class="df-product">
           <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
@@ -1308,6 +1316,18 @@ body.has-consent{padding-bottom:160px}
           <h3>Los Cinco Grandes (Big Five)</h3>
           <p>¿Cómo te adaptas a los cambios? ¿Qué suele hacerte perder la calma? Descubre cinco grandes rasgos de tu personalidad y dos aspectos más concretos de cada uno.</p>
           <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Unos 15 minutos</span>
+          <a class="df-inline" href="../big-five/">Hacer el test Big Five <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="df-product">
+          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
+            <path d="M9 22h60M39 2v40" stroke="currentColor" opacity=".55"/>
+            <circle cx="23" cy="12" r="8" fill="#60c291"/><circle cx="55" cy="12" r="8" fill="#f3b84a"/>
+            <circle cx="23" cy="32" r="8" fill="#8bb4ff"/><circle cx="55" cy="32" r="8" fill="#ed736c"/>
+          </svg>
+          <h3>Temperamento</h3>
+          <p>Si cambian los planes, ¿lo habla enseguida o prefiere pensarlo a solas? Descubra cómo se combinan su sociabilidad y su reacción ante la presión.<br>Si continúas con el test de los Cinco Grandes, se aprovechan tus 40 respuestas y solo te quedan 60 preguntas.</p>
+          <span class="df-time">40 preguntas</span>
+          <a class="df-inline" href="../temperament/">Empezar el test <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -1319,7 +1339,7 @@ body.has-consent{padding-bottom:160px}
         <details open>
           <summary>¿Qué es gratis?</summary>
           <div class="df-answer">
-            <p>Los dos tests son gratuitos. En cuanto termines, verás tu perfil y una breve explicación de los resultados. No necesitas registrarte ni dar tu correo electrónico.</p>
+            <p>Los tres tests son gratuitos. En cuanto termines, verás tu perfil y una breve explicación de los resultados. No necesitas registrarte ni dar tu correo electrónico.</p>
             <p>Si quieres profundizar, puedes comprar un informe detallado o un paquete de materiales para organizar un taller con tu equipo.</p>
           </div>
         </details>
@@ -1341,13 +1361,14 @@ body.has-consent{padding-bottom:160px}
           <div class="df-answer">
             <p><strong>DISC</strong> se basa en el modelo de comportamiento de William Marston. Verás 24 grupos de cuatro afirmaciones. En cada grupo, elige la que más te describe y la que menos.</p>
             <p>El test de <strong>los Cinco Grandes</strong> incluye 100 afirmaciones adaptadas de las Big Five Aspect Scales, disponibles en el International Personality Item Pool. Esta versión no cuenta con una validación independiente. Las comparaciones son orientativas y se basan en un único estudio con unas 2600 personas.</p>
+            <p><a href="../temperament/what/">Temperamento</a> · El temperamento describe su disposición a actuar y la intensidad de sus reacciones. Usamos 40 enunciados de las escalas BFAS de los Cinco Grandes. El mapa combina extraversión y estabilidad emocional, la escala inversa del neuroticismo. La referencia es una muestra anglófona de Weisberg, DeYoung y Hirsh (2011). La asociación con los cuatro tipos es una interpretación propia sin validación independiente. No sirve para diagnosticar ni para seleccionar personal.</p>
             <p>Test DISC es un proyecto independiente, sin vínculos con Wiley (DiSC®) ni con TTI Success Insights.</p>
           </div>
         </details>
         <details>
           <summary>¿Puedo usar estos tests para decidir a quién contratar?</summary>
           <div class="df-answer">
-            <p>Nunca tomes una decisión de contratación basándote solo en la puntuación de un test. Ambos reflejan cómo se ve la persona en ese momento. Ninguno mide la inteligencia ni las competencias profesionales, ni sirve para hacer un diagnóstico.</p>
+            <p>Nunca tomes una decisión de contratación basándote solo en la puntuación de un test. Los tres tests reflejan cómo se ve la persona en ese momento. Ninguno mide la inteligencia ni las competencias profesionales, ni sirve para hacer un diagnóstico.</p>
             <p>Si la persona quiere hablar de sus resultados, pídele un ejemplo concreto. «¿En qué situación del trabajo te has reconocido en esta descripción? ¿Recuerdas alguna ocasión en la que actuaste de otra manera?»</p>
           </div>
         </details>
@@ -1386,6 +1407,7 @@ body.has-consent{padding-bottom:160px}
   <a class="df-brand" href="#df-start"><span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Test DISC</a>
   <div class="df-legal">
     <span>© 2026 Test DISC</span>
+    <a href="../tests/">Todos los tests</a>
     <a class="df-topjump" href="#df-start">Volver arriba <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a>
   </div>
 </footer>
@@ -1831,7 +1853,9 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   function measure() {
     title.style.fontSize = count.style.fontSize = '';
+    title.style.whiteSpace = 'nowrap';
     fit(title, Math.max(width(title.firstChild), width(title.querySelector('span').firstChild)));
+    title.style.whiteSpace = '';
     fit(count, width(count.firstChild));
     labels.forEach((el, i) => {
       const size = (i === 0 ? 12 : 14) + (L.dir === 'rtl' ? 1 : 0);

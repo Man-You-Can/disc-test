@@ -1,5 +1,6 @@
 #disc-founder-__LANG__{overflow-wrap:anywhere;text-align:start}
 #disc-founder-__LANG__ .df-time{display:inline-flex;align-items:center;gap:9px;color:var(--sky);font:500 15px/1.5 var(--font-body);margin-top:auto}
+#disc-founder-__LANG__ .df-product .df-time + a{margin-top:10px}
 #disc-founder-__LANG__ .df-time svg{width:1.2em;height:1.2em}
 #disc-founder-__LANG__ .df-mail summary{list-style:none}
 #disc-founder-__LANG__ .df-mail summary::-webkit-details-marker{display:none}
@@ -22,7 +23,8 @@
 #disc-founder-__LANG__ .df-cta{max-width:100%}
 #disc-founder-__LANG__ .df-cta span{min-width:0}
 #disc-founder-__LANG__ h2{hyphens:auto}
-#disc-founder-__LANG__ .df-history b,#disc-founder-__LANG__ h1{white-space:nowrap}
+#disc-founder-__LANG__ .df-history b{white-space:nowrap}
+#disc-founder-__LANG__ h1 span{max-inline-size:100%}
 #disc-founder-__LANG__ .df-hero{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
 #disc-founder-__LANG__ .df-history{grid-template-columns:minmax(0,.82fr) minmax(0,1.26fr)}
 #disc-founder-__LANG__ .df-history small{max-width:26em}
@@ -43,8 +45,6 @@
 #disc-founder-__LANG__[dir="rtl"] .df-dots{direction:ltr}
 @media (min-width:621px){
   #disc-founder-__LANG__[dir="rtl"] .df-bioarticle{border-left:0;border-right:1px solid var(--rule);padding:0 10% 0 0}
-  #disc-founder-__LANG__[dir="rtl"] .df-product{padding:0 0 0 10%}
-  #disc-founder-__LANG__[dir="rtl"] .df-product+.df-product{border-left:0;border-right:1px solid #ffffff36;padding:0 10% 0 0}
 }
 @media (max-width:1100px){
   #disc-founder-__LANG__ .df-topmail{padding:0;min-width:40px}

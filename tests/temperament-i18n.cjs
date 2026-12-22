@@ -38,7 +38,26 @@ for(const l of langs){
     if(slug==='pdf/')assert.ok(page.includes('id="pmForm"')&&!page.includes('tp-worksheet')&&!page.includes('.pdf"'),url);
   }
   assert.ok(read(prefix+'index.html').includes('data-goal="home-temperament"'));
-  assert.ok(read(prefix+'tests/index.html').includes('data-goal="tests-temperament"'));
+  const catalog=read(prefix+'tests/index.html'), locale=require('../src/locales/'+l+'.json').content;
+  const tp=locale.temperament||require('../src/temperament/lang/'+l+'.json');
+  const scope=locale.consentDoc.paperForm.split(/[.。]/)[0];
+  const about=read(prefix+'about/index.html').split('<div class="df-products">')[1].split('</section>')[0];
+  assert.equal((about.match(/class="df-product"/g)||[]).length,3,l);
+  const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
+  const list=[items].flat().find(x=>x['@type']==='ItemList');
+  assert.equal(list.itemListElement.length,3,l);
+  for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/']]){
+    assert.ok(catalog.includes('data-goal="tests-'+key+'"'),l+key);
+    assert.ok(catalog.includes('href="../'+slug+'pdf/"'),l+slug);
+    const name=key==='temperament'?tp.name:locale.tests.items.find(x=>x.test===key).name;
+    assert.equal(list.itemListElement.find(x=>x.name===name)?.url,base+prefix+slug,l+slug);
+    for(const html of [about,...['services','faq'].map(sub=>read(prefix+sub+'/index.html').split('<section class="free-tests">')[1].split('</section>')[0])])
+      assert.ok(html.includes('href="../'+slug+'"'),l+slug);
+  }
+  for(const sub of ['consent','privacy'])assert.ok(read(prefix+sub+'/index.html').includes(scope),l+sub);
+  assert.ok(read(prefix+'privacy/index.html').includes(tp.name),l+' privacy');
+  const faq=locale.bigfive.articles.find(x=>x.slug==='mbti').faq;
+  assert.ok(read(prefix+'big-five/mbti/index.html').includes(faq[1].a.slice(0,20)),l+' mbti');
 }
 console.log('SEO OK',urls.size,'URLs, metadata, canonical, hreflang, sitemap, JSON-LD');
 async function browserRun(){
@@ -60,6 +79,20 @@ async function browserRun(){
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
         if(overflow>1) errors.push([lang,name,overflow]);
       };
+      await page.goto(start+'about/');
+      for(const width of [320,768,920,1280]){
+        await page.setViewportSize({width,height:810});
+        await fit('about '+width);
+        await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame)});
+        await fit('about ready '+width);
+      }
+      const section=page.locator('.df-products');
+      if(process.env.SHOTS&&['ru','de','ar'].includes(lang))
+        await section.screenshot({path:path.join(process.env.SHOTS,'about-'+lang+'.png')});
+      await section.locator('a[href="../temperament/"]').click();
+      await page.waitForURL(t);
+      await page.setViewportSize({width:360,height:800});
+      await page.goto(start+'tests/');await fit('tests');
       await page.goto(start);
       const card=page.locator('[data-goal="home-temperament"]');
       assert.equal(await card.evaluate(a=>a.href),t);

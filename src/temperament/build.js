@@ -7,8 +7,8 @@ const literal = data => JSON.stringify(data).replace(/</g,'\\u003c');
 const keys = id => ['EN','AS','VO','WI'].includes(id.slice(0,2));
 
 function catalog({temperament: t, tests}) {
-  const {title, h1, description, lead, text, facts, button, choose} = t.catalog;
-  return {...tests, title, h1, description, lead,
+  const {text, facts, button, choose} = t.catalog;
+  return {...tests,
     items:[{test:'temperament',name:t.name,text,facts,button,more:t.method}, ...tests.items],
     choose:[choose,...tests.choose]};
 }
@@ -59,14 +59,7 @@ function page(L, esc, bigfiveCss) {
 }
 function prepare(L) {
   require('./localize').localize(L);
-  const {policy,consentDoc,temperament:t}=L.content;
-  const old=consentDoc.paperForm.split(/[.。]/)[0];
-  const scope=L.lang==='ru'?'Бланки DISC, Big Five и теста на темперамент':require('./lang/'+L.lang+'.json').scope.slice(0,-1);
-  const include = text => text.replace(old,scope)
-    .replace('бланка DISC или Big Five', 'бланка DISC, Big Five или теста на темперамент');
-  consentDoc.paperForm=include(consentDoc.paperForm);
-  for (const doc of [policy,policy.legal].filter(Boolean)) for (const section of doc.sections)
-    if (section.p) section.p=section.p.map(include);
+  const t=L.content.temperament;
   t.texts.you=L.lang==='ru'?'Вы':require('./lang/'+L.lang+'.json').you;
 }
 module.exports={catalog,continuation,page,prepare,menu:(L,label)=>guide(L).menu(label),
