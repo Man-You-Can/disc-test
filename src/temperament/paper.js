@@ -36,7 +36,7 @@ function render({bigfive:b,temperament:t},esc,lang='ru'){
   const axes=[b.traits.E.name,t.texts.result12];
   const score=sheet(3,
     '<h1>'+esc(ru?'Как узнать свой результат':w.results)+'</h1>'+
-    '<p>'+esc(ru?'Сложите баллы в каждой колонке, затем сложите обе суммы. Для обратных вопросов вычтите число из 6. Например, если вы обвели 4, запишите 2.':w.score+' '+w.reverse)+'</p>'+
+    '<p>'+esc(ru?'В колонке ① оставьте ответы как есть. В колонке ② вычтите каждую обведённую цифру из 6. Например, за ответ 4 запишите 2 балла. Для каждой шкалы сложите баллы в колонках, затем сложите два итога.':w.score+(/^(ja|zh)/.test(lang)?'':' ')+w.reverse)+'</p>'+
     axes.map((name,i)=>
       '<div class="tp-calc"><h3>'+esc(name)+'<span dir="ltr">Σ₁ + Σ₂ = _______ / 100</span></h3><div>'+
       [false,true].map(flip=>'<section><b dir="ltr">'+(flip?'② &nbsp; 6 − x &nbsp; (4 → 2)':'① &nbsp; x &nbsp; (4 → 4)')+'</b>'+
@@ -45,7 +45,7 @@ function render({bigfive:b,temperament:t},esc,lang='ru'){
     '<h2>'+esc(t.texts.result1)+'</h2><p>'+esc(ru?'Выберите столбец по сумме за экстраверсию и строку по сумме за устойчивость. Например, при 76 и 73 баллах ближе всего сангвиник.':w.match)+'</p>'+
     '<table dir="ltr" class="tp-grid"><thead><tr><th>'+esc(axes[1])+' ↓<br>'+esc(axes[0])+' →</th>'+['L','M','H'].map(k=>'<th>'+x[k]+'</th>').join('')+'</tr></thead><tbody>'+
     ['H','M','L'].map(j=>'<tr><th>'+y[j]+'</th>'+['L','M','H'].map(k=>'<td>'+esc(t.profiles[k+j][0])+'</td>').join('')+'</tr>').join('')+
-    '</tbody></table><p>'+esc(ru?'Чтобы увидеть карту на сайте, перенесите в тест исходные ответы по порядку. Сайт переводит суммы в шкалу от 1 до 99.':w.retakeAnswer)+'</p>'+
+    '</tbody></table><p>'+esc(ru?'Чтобы увидеть карту на сайте, перенесите в тест исходные ответы по порядку. Сайт переводит суммы в шкалу от 1 до 99.':w.online)+'</p>'+
     '<small>'+esc(ru?'Названия типов условны. Не используйте результат для диагностики или отбора сотрудников.':w.limits)+'<br><bdi>BFAS · ipip.ori.org/BFASKeys.htm</bdi></small>');
   return '<div id="tp-worksheet">'+survey(1)+survey(2)+score+'</div>';
 }

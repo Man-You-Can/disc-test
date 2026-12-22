@@ -26,7 +26,7 @@ function startTemperament(L,B) {
     const s=flow.load();
     if(!s||!flow.count(s))return begin();
     mode(home,'');actions.replaceChildren();
-    $('#tp-notice').textContent=L.reset+' '+L.resetText;$('#tp-notice').hidden=false;
+    $('#tp-notice').textContent=[L.reset,L.resetText].filter(Boolean).join(' ');$('#tp-notice').hidden=false;
     action(L.confirm,begin,true);action(L.cancel,()=>s.done?show(s):intro());
   }
   function intro(){

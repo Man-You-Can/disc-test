@@ -85,7 +85,9 @@ const css = `
 @media(max-width:480px){.paper-form .btn{width:100%}}
 `;
 function render({L,product,esc,pd,meta,endpoint,token,version}){
-  const m=L.content.paper.mail, download=L.ui['pages.pdf.download'];
+  const mail=L.content.paper.mail;
+  const m=product==='temperament'?{...mail,...L.content.temperament.paper.requestForm}:mail;
+  const download=L.ui['pages.pdf.download'];
   const [stem,prefix] = {disc:['disc',''],bigfive:['big-five','bf-'],temperament:['temperament','tp-']}[product];
   const options=Object.entries(m.roles).map(([v,label])=>`<option value="${v}">${esc(label)}</option>`).join('');
   const html=`<div id="paper-request" class="paper-form no-print">

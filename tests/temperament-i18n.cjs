@@ -60,6 +60,37 @@ for(const l of langs){
   assert.ok(read(prefix+'big-five/mbti/index.html').includes(faq[1].a.slice(0,20)),l+' mbti');
 }
 console.log('SEO OK',urls.size,'URLs, metadata, canonical, hreflang, sitemap, JSON-LD');
+async function checkProfiles(page,lang,url,fit){
+  const copy=require('../src/locales/'+lang+'.json');
+  require('../src/temperament/build').prepare(copy);
+  const {profiles}=require('../src/typo')(copy).content.temperament;
+  assert.equal(new Set(Object.values(profiles).map(p=>p[1])).size,9,lang);
+  await page.setViewportSize({width:320,height:800});
+  for(const [x,EN,AS] of [['L',31,29],['M',36,32],['H',40,36]]){
+    for(const [y,VO,WI] of [['L',32,33],['M',28,28],['H',23,24]]){
+      const sums={EN,AS,VO,WI}, profile=profiles[x+y];
+      const answers=bf.ORDER.map(id=>{
+        const k=id.slice(0,2),i=+id.slice(2);
+        if(!sums[k])return 0;
+        const score=Math.floor(sums[k]/10)+(i<=sums[k]%10?1:0);
+        return i<=bf.POS[k]?score:6-score;
+      }).join('');
+      await page.evaluate(a=>localStorage.setItem('disc.temperament.v1',JSON.stringify({v:1,a,done:true})),answers);
+      await page.goto(url+'?profile='+x+y+'#result');
+      await page.locator('#tp-heading').waitFor();
+      assert.equal(await page.locator('#tp-heading').textContent(),profile[0]);
+      assert.equal(await page.locator('#tp-lead').textContent(),profile[1]);
+      for(let j=0;j<3;j++){
+        await page.locator('.tp-tabs button').nth(j).click();
+        assert.equal(await page.locator('#tp-tiptext').textContent(),profile[j+2][2]);
+        assert.ok((await page.locator('#tp-cp').textContent()).trim().length>4);
+      }
+      assert.doesNotMatch(await page.locator('#tp-result').innerText(),/undefined|\{\w+\}/);
+      await fit('profile '+x+y);
+    }
+  }
+}
+
 async function browserRun(){
   const {chromium}=require('playwright'),browser=await chromium.launch();
   const origin='http://127.0.0.1:49142/', errors=[];
@@ -134,8 +165,13 @@ async function browserRun(){
             if(w===390&&process.env.SHOTS)await page.screenshot({fullPage:true,path:path.join(process.env.SHOTS,lang+'.png')});
           }
           await page.setViewportSize({width:360,height:800});
+          if(lang!=='ru'){
+            const w=require('../src/temperament/lang/'+lang+'.json');
+            assert.ok((await page.locator('#tp-next').textContent()).includes(w.continue));
+          }
           await page.locator('#tp-next').click();await page.waitForURL(b+'#temperament');
           await page.locator('.tp-test .bf-q').first().waitFor();
+          if(lang!=='ru')assert.equal(await page.locator('.tp-test .bf-hint').textContent(),require('../src/temperament/lang/'+lang+'.json').counted);
           assert.match(await page.locator('.tp-test .bf-q').first().innerText(),/^41\./);
         }
       }
@@ -144,7 +180,8 @@ async function browserRun(){
       await page.goto(t+'pdf/');
       await page.locator('#pmForm').waitFor();await fit('form');
       assert.equal(await page.locator('#pmNl').isChecked(),false);
-      await page.close();console.log(lang,'40 + 60 OK');
+      await checkProfiles(page,lang,t,fit);
+      await page.close();console.log(lang,'40 + 60, 9 profiles and 27 situations OK');
     }
     assert.deepEqual(errors,[]);
   } finally {await browser.close()}

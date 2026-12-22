@@ -156,7 +156,7 @@ async function invitation(browser){
   const p=await open(browser,320);
   await p.emulateMedia({colorScheme:'dark'});
   const other=bf.ORDER.map((id,i)=>short(id)?-1:i).filter(i=>i>=0);
-  for(const [left,copy] of [[60,'60 вопросов'],[11,'11 вопросов'],[2,'2 вопроса'],[1,'1 вопрос'],[0,'Все 100 ответов готовы']]){
+  for(const [left,copy] of [[60,'60 вопросов'],[11,'11 вопросов'],[2,'2 вопроса'],[1,'1 вопрос'],[0,'Вы ответили на все 100 вопросов']]){
     const masked=other.slice(60-left);
     const a=sample.split('').map((v,i)=>masked.includes(i)?'0':v).join('');
     await p.goto(temp);
