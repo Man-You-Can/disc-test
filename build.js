@@ -2378,6 +2378,12 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
   .replace(/__CONTACT__/g, escFull(feedbackEmail)));
 
 if(!ONLY||ONLY.includes('ru')) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS);
+// Russian pilot for invited participants. Keep it outside the catalogue, trackers and sitemap.
+if (!ONLY || ONLY.includes('ru')) {
+  const pilot = path.join(OUT, pathOf('ru'), 'iq-pilot');
+  fs.mkdirSync(pilot, {recursive:true});
+  fs.copyFileSync(path.join(SRC, 'iq-pilot', 'ru.html'), path.join(pilot, 'index.html'));
+}
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.
