@@ -1044,6 +1044,137 @@
       "h1": "6 tests gratuits sur le QI, la personnalité, le travail et le couple",
       "lead": "Choisissez la question qui vous intéresse. Comparez la durée des tests et découvrez ce que vous obtiendrez gratuitement, sans inscription.",
       "iq": {"name": "Test de QI", "text": "Résolvez des problèmes avec des formes, des nombres et des mots. Découvrez gratuitement une estimation de votre QI et le corrigé détaillé de chaque exercice.", "facts": ["24 questions · Sans limite de temps", "Corrigé gratuit", "Version pilote"], "button": "Passer le test de QI"},
+      "iqGuide": {
+        "labels": {
+          "what": "Qu’est-ce que le QI ?",
+          "results": "Interpréter son résultat",
+          "practice": "Comment s’entraîner",
+          "report": "Rapport PDF et programme de 30 jours",
+          "faq": "Questions fréquentes",
+          "try": "À vous de jouer",
+          "reveal": "Voir la solution",
+          "check": "Vérifiez votre raisonnement",
+          "related": "À lire aussi",
+          "sources": "Sources",
+          "correct": "Bonnes réponses",
+          "before": "Avant la rotation",
+          "after": "Après la rotation",
+          "free": "Résultats gratuits",
+          "paid": "PDF personnalisé"
+        },
+        "what": {
+          "title": "Qu’est-ce que le QI et que peut vous apprendre un test ?",
+          "lead": "Deux personnes ont chacune 17 bonnes réponses. L’une fait facilement tourner les figures dans sa tête. L’autre repère vite les liens entre les mots. Que découvre-t-on en regardant leurs réponses de plus près ?",
+          "first": "Pourquoi le chiffre 100 ?",
+          "p": "Un test de quotient intellectuel (QI) étalonné situe une performance par rapport à un groupe de référence. Sur de nombreuses échelles, la moyenne est fixée à 100. Pour comprendre un score, il faut savoir à qui on vous compare et comment.",
+          "second": "Les exercices proposés",
+          "q": "Vous cherchez des régularités dans des dessins, puis vous déplacez des formes mentalement. Vous étudiez ensuite des suites de nombres et tirez des conclusions à partir de textes. Chaque partie commence par deux exemples suivis de six questions notées.",
+          "third": "Ce que permet la version pilote",
+          "r": "Nous ne disposons pas encore de normes par âge. Le score reflète vos bonnes réponses à cet essai. Il ne permet pas de vous situer parmi les personnes de votre âge. Revenez sur une question qui vous a fait hésiter, même si vous avez vu juste."
+        },
+        "patterns": {
+          "title": "Suites de figures et règles de remplissage",
+          "lead": "La forme et le remplissage peuvent suivre deux règles différentes. On peut trouver la bonne forme et se tromper en choisissant une figure pleine.",
+          "method": "Nommez les figures de la première ligne de gauche à droite. Où passe la première sur la ligne suivante ? Observez ensuite uniquement l’alternance entre figures pleines et figures vides.",
+          "prompt": "Quelle figure manque en bas à droite ? Précisez sa forme et son remplissage.",
+          "answer": "Un triangle plein. À chaque ligne, la première figure de la ligne précédente passe à la fin. Après le carré et le cercle vient donc le triangle. Le cercle est vide, le triangle doit être plein.",
+          "tip": "Parcourez la colonne de droite de haut en bas. Elle contient déjà un carré et un cercle. La dernière figure doit avoir le même remplissage que la première.",
+          "alt": "Première ligne, cercle plein, triangle vide, carré plein. Deuxième ligne, triangle vide, carré plein, cercle vide. Troisième ligne, carré plein, cercle vide et une case manquante."
+        },
+        "spatial": {
+          "title": "Comment faire pivoter une figure mentalement",
+          "lead": "Choisissez un point de repère sur la figure et suivez-le pendant la rotation. Vous distinguerez plus facilement une rotation d’une image en miroir.",
+          "method": "Imaginez une feuille posée sur une table. Faites-la pivoter sans la retourner. Suivez d’abord le point, puis le côté le plus long de la figure.",
+          "prompt": "Faites un quart de tour dans le sens des aiguilles d’une montre. Où arrive le point ? Quelles sont les trois cases alignées ?",
+          "answer": "Le point passe du milieu du bord supérieur au milieu du bord droit. La colonne de gauche devient la ligne du haut. La case marquée se trouve juste sous son extrémité droite.",
+          "tip": "Si vous obtenez une colonne verticale à droite, vous avez peut-être inversé la gauche et la droite. Dans ce cas, le point serait resté en haut.",
+          "alt": "Grille de trois cases sur trois. La colonne de gauche et la case centrale du haut sont occupées. Le point marque cette dernière case.",
+          "final": "La ligne du haut est occupée. Le point se trouve dans la case du milieu à droite."
+        },
+        "numbers": {
+          "title": "Suites numériques et écarts entre les nombres",
+          "lead": "La règle d’une suite se lit parfois plus facilement dans les écarts. Sous chaque paire de nombres voisins, notez de combien le second dépasse le premier.",
+          "method": "Les trois premiers écarts valent 3, 6 et 9. Vérifiez que le quatrième suit la même progression. Gardez le dernier nombre pour contrôler votre réponse.",
+          "prompt": "Les écarts augmentent toujours de la même valeur. Quel nombre manque ?",
+          "answer": "49. Après 12, l’écart suivant vaut 15. Ajoutez 15 à 34 pour obtenir 49. L’écart suivant vaut 18, ce qui conduit bien à 67.",
+          "tip": "Si vous ajoutez encore 12, vous arrivez à 46. Il faudrait alors ajouter 21 pour atteindre 67. La progression ne serait plus régulière."
+        },
+        "verbal": {
+          "title": "Analogies verbales et liens entre les mots",
+          "lead": "Un chronomètre, la vitesse et la ligne d’arrivée évoquent une course. Pour résoudre une analogie, cherchez le rôle de chaque mot dans la paire.",
+          "method": "Faites une phrase avec les deux premiers mots. Remplacez ensuite les deux noms en gardant le même verbe et le même ordre.",
+          "prompt": "Quel choix complète la deuxième paire en conservant la relation de la première ?",
+          "answer": "Le temps écoulé. Le thermomètre mesure la température et le chronomètre mesure le temps écoulé. Chaque paire associe un instrument à la grandeur qu’il mesure.",
+          "tip": "Pour calculer la vitesse, il faut aussi connaître la distance. La ligne d’arrivée indique où se termine la course. Que pouvez-vous lire directement sur le cadran ?",
+          "from": "Thermomètre",
+          "to": "Température",
+          "tool": "Chronomètre",
+          "x": "Vitesse",
+          "y": "Temps écoulé",
+          "z": "Ligne d’arrivée"
+        },
+        "results": {
+          "title": "Comment ce test calcule votre estimation du QI",
+          "lead": "On part de 40 et on ajoute 5 points par bonne réponse. Déplacez le curseur pour essayer différents scores. Cet exemple n’utilise pas vos réponses.",
+          "first": "Comment obtenir 125 points",
+          "p": "Avec 17 bonnes réponses sur 24, vous obtenez 125 points. Une erreur ou une question passée rapporte zéro. Le temps et les huit exemples ne comptent pas. Si vous passez toutes les questions, aucun score ne s’affiche.",
+          "second": "Pourquoi l’échelle s’arrête à 160",
+          "q": "Les 24 questions notées donnent un maximum de 160 avec cette formule. D’autres tests ont leurs propres limites. Ici, 100 correspond à 12 bonnes réponses. La moyenne des participants reste à déterminer.",
+          "third": "Deux façons d’arriver à 17",
+          "r": "Les résultats par partie peuvent être 6, 5, 4 et 2 ou bien 3, 4, 5 et 5. Dans le premier cas, commencez par les exercices verbaux. Dans le second, revoyez les suites de figures. Le détail aide à choisir les exercices."
+        },
+        "practice": {
+          "title": "Comment tirer parti de vos erreurs en vous entraînant",
+          "lead": "Choisissez une question pour laquelle vous avez hésité entre deux réponses. Essayez de dire précisément ce qui les distingue.",
+          "first": "Retrouvez votre raisonnement",
+          "p": "Cachez la solution et écrivez la règle que vous avez suivie. Chaque ligne comporte par exemple trois formes différentes. Cherchez une réponse fausse qui respecte aussi cette règle.",
+          "second": "Changez un seul élément",
+          "q": "Si le remplissage vous a échappé, redessinez la ligne en inversant les figures pleines et vides. Prévoyez ce qui changera dans la réponse avant de la dessiner.",
+          "third": "Faites le point sur un nouvel exemple",
+          "r": "Quelques jours plus tard, cherchez les deux règles sans indice sur un exercice inédit. Le souvenir des questions peut améliorer le score au deuxième essai. Une hausse seule ne suffit pas à établir une évolution du QI.",
+          "challenge": "Les écarts augmentent toujours de la même valeur. Quels sont les deux nombres suivants ?",
+          "answer": "65 et 89. Les écarts de 4, 8, 12 et 16 augmentent de 4 en 4. Ajoutez ensuite 20, puis 24. Le deuxième nombre permet de vérifier la règle."
+        },
+        "report": {
+          "title": "Le rapport de QI et le programme de 30 jours",
+          "lead": "Tous les corrigés sont gratuits. Le cahier proposé en complément permet de revenir sur vos erreurs et de reprendre les mêmes notions dans de nouveaux exercices.",
+          "free": "À l’écran, vous retrouvez les résultats des quatre parties, vos réussites, vos erreurs et les questions passées. Sélectionnez un numéro pour voir le corrigé. Vous pouvez enregistrer vos réponses au format CSV.",
+          "paid": "Le PDF de 40 pages reprend les 24 questions et propose un calendrier et 60 nouveaux exercices corrigés. Deux exercices par jour et des champs à remplir vous permettent de suivre vos progrès.",
+          "heading": "Une journée dans le cahier",
+          "step": "Choisissez un jour dans le calendrier de la page 15. Faites les deux exercices avant de consulter les corrigés à la fin du cahier. Notez combien vous en avez réussi sans aide.",
+          "example": "Si vous avez confondu rotation et symétrie, ce point peut figurer parmi vos six priorités. Chacune revient quatre fois et les autres notions deux fois."
+        },
+        "faq": {
+          "title": "Questions fréquentes sur le test de QI",
+          "lead": "Retrouvez les réponses aux questions sur les exemples, les pauses, les corrections et l’accès à vos résultats.",
+          "items": [
+            {
+              "q": "Faut-il se chronométrer ?",
+              "a": "Non. Choisissez un moment calme. Vous pouvez faire une pause et le temps passé ne modifie pas le score."
+            },
+            {
+              "q": "Pourquoi deux exemples au début de chaque partie ?",
+              "a": "Ils vous familiarisent avec la consigne. Consultez les solutions pour comprendre la démarche. Seules les six questions suivantes comptent."
+            },
+            {
+              "q": "Puis-je corriger une réponse ?",
+              "a": "Avant de terminer, sélectionnez le numéro de la question sur l’écran de vérification. Une fois le test terminé, ce numéro ouvre le corrigé."
+            },
+            {
+              "q": "Et si je trouve une autre solution ?",
+              "a": "Choisissez la réponse que vous pouvez le mieux justifier et marquez la question. Comparez ensuite votre règle avec le corrigé. La marque ne change pas votre score."
+            },
+            {
+              "q": "Quelle langue choisir ?",
+              "a": "Choisissez celle dans laquelle vous percevez le mieux les nuances. Les questions verbales ont été adaptées. La comparabilité des scores entre les langues reste à vérifier."
+            },
+            {
+              "q": "Dois-je donner mon adresse e-mail ?",
+              "a": "Non. Les résultats et les corrigés sont gratuits à l’écran. Votre adresse ne sera demandée que si vous commandez le PDF personnalisé."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Votre façon d'agir, de communiquer et de décider. Vous découvrirez votre style dominant parmi les quatre (D, I, S, C), celui des 16 profils qui vous correspond, vos points forts et vos axes de progression.", "facts": ["96 affirmations · environ 10 minutes", "4 styles et 16 profils", "Gratuit, sans inscription"], "button": "Passer le test DISC", "more": "Qu'est-ce que le DISC ?" },
         { "test": "bigfive", "name": "Test de personnalité Big Five", "text": "Les cinq grands traits de personnalité qu'étudie la psychologie actuelle : ouverture à l'expérience, conscienciosité, extraversion, agréabilité et névrosisme.", "facts": ["100 affirmations · environ 15 minutes", "5 traits et 10 aspects", "Gratuit, sans inscription"], "button": "Passer le test Big Five", "more": "Qu'est-ce que le Big Five ?" }

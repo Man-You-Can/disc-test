@@ -11,15 +11,19 @@
 <style>
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
 }
 @media(min-width:741px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
   .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
   .sitenav .navdrop{font-size:14px;letter-spacing:normal}
+  @supports (left:anchor(center)){
+    .sitenav .iq-menu summary{anchor-name:--iq-trigger}
+    .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
+  }
 }</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"Compre su informe ampliado personalizado por ⁣7,99⁣ USD","offer":"Compre su informe ampliado personalizado por ⁢4,99⁢ USD","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Ocultar"};</script>

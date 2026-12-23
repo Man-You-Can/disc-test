@@ -1044,6 +1044,137 @@
       "h1": "6 testes grátis de QI, personalidade, carreira e relacionamentos",
       "lead": "Escolha o que você quer descobrir. Compare o tempo de cada teste e veja quais resultados você recebe de graça, sem fazer cadastro.",
       "iq": {"name": "Teste de QI", "text": "Resolva desafios com figuras, números e palavras. Confira grátis uma estimativa do seu QI e a resolução de cada questão passo a passo.", "facts": ["24 questões · Sem limite de tempo", "Resolução gratuita", "Versão piloto"], "button": "Fazer o teste de QI"},
+      "iqGuide": {
+        "labels": {
+          "what": "O que é QI?",
+          "results": "Como interpretar o resultado",
+          "practice": "Como treinar",
+          "report": "Relatório em PDF e plano de 30 dias",
+          "faq": "Perguntas frequentes",
+          "try": "Tente resolver",
+          "reveal": "Ver a solução",
+          "check": "Confira seu raciocínio",
+          "related": "Leia também",
+          "sources": "Fontes",
+          "correct": "Acertos",
+          "before": "Antes da rotação",
+          "after": "Depois da rotação",
+          "free": "Resultado gratuito",
+          "paid": "PDF personalizado"
+        },
+        "what": {
+          "title": "O que é QI e o que dá para saber com este teste?",
+          "lead": "Duas pessoas acertaram 17 questões. Uma teve facilidade para girar figuras mentalmente. A outra percebeu de imediato as relações entre as palavras. O que a pontuação deixa de fora?",
+          "first": "Por que a média costuma ser 100?",
+          "p": "Em um teste de QI padronizado, o desempenho é comparado ao de um grupo de referência. Muitas escalas adotam 100 como média. Para interpretar o resultado, é preciso saber quem fez parte do grupo e como foi feita a comparação.",
+          "second": "O que você vai fazer aqui",
+          "q": "Você vai identificar padrões em figuras, imaginar movimentos, descobrir regras em sequências numéricas e tirar conclusões a partir de palavras. Cada parte tem dois exemplos para praticar e seis questões que valem pontos.",
+          "third": "Como aproveitar o teste piloto",
+          "r": "Ainda não temos normas por faixa etária. A pontuação reflete seus acertos nesta tentativa e não indica sua posição entre pessoas da mesma idade. Comece revendo uma questão que deixou você em dúvida, mesmo que tenha acertado."
+        },
+        "patterns": {
+          "title": "Como descobrir duas regras em uma sequência de figuras",
+          "lead": "A forma pode seguir uma regra e o preenchimento, outra. É fácil acertar o formato e deixar passar um detalhe na hora de escolher a resposta.",
+          "method": "Leia a primeira linha da esquerda para a direita. Onde foi parar a primeira figura na linha seguinte? Agora deixe a forma de lado e compare o preenchimento das casas vizinhas.",
+          "prompt": "Que figura falta no canto inferior direito? Ela tem preenchimento ou só contorno?",
+          "answer": "Um triângulo preenchido. A primeira figura de cada linha passa para o fim da próxima. Depois do quadrado e do círculo vem o triângulo. Como o preenchimento se alterna, depois do círculo sem preenchimento vem uma figura preenchida.",
+          "tip": "Confira a coluna da direita. Já há um quadrado e um círculo. A última figura deve ter o mesmo tipo de preenchimento da primeira.",
+          "alt": "Primeira linha com círculo preenchido, triângulo vazado e quadrado preenchido. Segunda com triângulo vazado, quadrado preenchido e círculo vazado. Terceira com quadrado preenchido, círculo vazado e uma lacuna."
+        },
+        "spatial": {
+          "title": "Raciocínio espacial e rotação mental de figuras",
+          "lead": "Escolha um ponto na figura e acompanhe o movimento dele. Assim fica mais fácil distinguir uma rotação de uma imagem espelhada.",
+          "method": "Imagine uma folha sobre a mesa. Gire a folha sem virar o verso para cima. Siga primeiro o ponto e depois o lado mais comprido da figura.",
+          "prompt": "Gire a figura um quarto de volta no sentido horário. Onde fica o ponto? Quais são as três casas que ficam alinhadas?",
+          "answer": "O ponto sai do meio da linha de cima e vai para o meio da coluna da direita. A coluna da esquerda passa a ocupar a linha de cima. O ponto fica logo abaixo da ponta direita dessa linha.",
+          "tip": "Se você imaginou uma faixa vertical à direita, pode ter espelhado a figura. Nesse caso, o ponto continuaria no alto.",
+          "alt": "Grade de três por três. Estão preenchidas a coluna da esquerda e a casa central da linha de cima, marcada com um ponto.",
+          "final": "A linha de cima está preenchida. A casa do meio da coluna da direita também está preenchida e tem um ponto."
+        },
+        "numbers": {
+          "title": "Como usar as diferenças para completar uma sequência numérica",
+          "lead": "Às vezes é mais fácil enxergar o padrão olhando para os saltos entre os números. Anote de quanto foi o aumento entre cada par de termos consecutivos.",
+          "method": "Os três primeiros saltos são 3, 6 e 9. Veja se o quarto segue a mesma regra. Guarde o último número da sequência para conferir sua hipótese.",
+          "prompt": "Os saltos aumentam sempre na mesma medida. Que número falta?",
+          "answer": "49. Depois de 12, o salto é de 15. Somando 15 a 34, chegamos a 49. O salto seguinte é de 18, o que nos leva a 67.",
+          "tip": "Se você repetir o salto de 12, chega a 46. Para ir de 46 a 67, precisaria somar 21, fugindo do padrão."
+        },
+        "verbal": {
+          "title": "Como identificar a relação exata em uma analogia verbal",
+          "lead": "Cronômetro, velocidade e linha de chegada lembram uma corrida. Para resolver a analogia, descubra que papel cada palavra desempenha no par.",
+          "method": "Forme uma frase com as duas primeiras palavras. Depois troque as duas pelos termos do segundo par sem mudar o verbo nem a ordem.",
+          "prompt": "Qual opção completa o segundo par mantendo a mesma relação?",
+          "answer": "Tempo decorrido. O termômetro mede a temperatura e o cronômetro mede o tempo decorrido. Cada par associa um instrumento à grandeza que ele mede.",
+          "tip": "Para calcular a velocidade, você precisaria saber também a distância. A linha de chegada marca o fim da prova. O que aparece no visor do cronômetro?",
+          "from": "Termômetro",
+          "to": "Temperatura",
+          "tool": "Cronômetro",
+          "x": "Velocidade",
+          "y": "Tempo decorrido",
+          "z": "Linha de chegada"
+        },
+        "results": {
+          "title": "Como calculamos sua estimativa de QI neste teste",
+          "lead": "A pontuação começa em 40 e aumenta 5 pontos a cada acerto. Mova o controle para simular outros resultados. O simulador não acessa suas respostas.",
+          "first": "Como 17 acertos rendem 125 pontos",
+          "p": "Com 17 acertos em 24 questões, o cálculo dá 125. Erros e questões em branco não somam pontos. Os oito exemplos e o tempo gasto ficam fora da conta. Se você pular todas as questões, não exibiremos uma pontuação.",
+          "second": "Por que a escala vai até 160?",
+          "q": "São 24 questões valendo pontos. Acertar todas rende 160. Outros testes usam escalas diferentes. Aqui, 100 equivale a 12 acertos. Ainda não sabemos qual é a média dos participantes.",
+          "third": "Duas maneiras de chegar a 17",
+          "r": "Os acertos por parte podem ser 6, 5, 4 e 2 ou 3, 4, 5 e 5. Nos dois casos, a soma é 17. A primeira pessoa pode começar treinando o raciocínio verbal e a segunda, os padrões visuais."
+        },
+        "practice": {
+          "title": "Como aprender com uma questão que você errou",
+          "lead": "Escolha uma questão em que você ficou em dúvida entre duas alternativas. O que exatamente diferencia uma da outra?",
+          "first": "Refaça o caminho até a resposta",
+          "p": "Cubra a solução e escreva a regra que usou. Se você percebeu que cada linha tem três formas diferentes, procure uma alternativa errada que também atenda a essa regra.",
+          "second": "Mude uma condição",
+          "q": "Se o preenchimento passou despercebido, desenhe a mesma linha trocando as figuras preenchidas pelas vazadas e vice-versa. Antes de desenhar a resposta, tente prever o que muda.",
+          "third": "Confira se consegue resolver uma questão nova",
+          "r": "Alguns dias depois, resolva outro exemplo sem consultar as dicas. Conseguiu identificar as duas regras? Lembrar do teste pode melhorar o resultado na segunda tentativa. A pontuação maior, por si só, não comprova aumento do QI.",
+          "challenge": "Os saltos aumentam sempre na mesma medida. Quais são os dois próximos números?",
+          "answer": "65 e 89. Os saltos de 4, 8, 12 e 16 aumentam de 4 em 4. Os próximos são 20 e 24. Calcular o segundo número ajuda a conferir a regra."
+        },
+        "report": {
+          "title": "O que vem no relatório de QI e no plano de 30 dias",
+          "lead": "Você pode consultar todas as soluções gratuitamente. O caderno opcional ajuda a rever os erros e praticar com exercícios novos.",
+          "free": "Veja na tela os resultados das quatro partes, os acertos, os erros e as questões em branco. Selecione o número de uma questão para ler a explicação. Você pode salvar as respostas em CSV.",
+          "paid": "O PDF de 40 páginas traz a análise das 24 questões, um calendário e 60 exercícios inéditos com solução. São dois por dia, com espaço para respostas e registro do progresso.",
+          "heading": "Como usar o caderno no dia a dia",
+          "step": "Escolha um dia no calendário da página 15. Resolva os dois exercícios antes de consultar as soluções no fim do caderno. Registre quantos resolveu sem ajuda.",
+          "example": "Se você confundiu uma imagem espelhada com uma rotação, essa habilidade pode entrar na lista das seis prioridades. Cada uma aparece quatro vezes no plano e as demais, duas vezes."
+        },
+        "faq": {
+          "title": "Dúvidas frequentes sobre o teste de QI",
+          "lead": "Saiba como funcionam os exemplos, até quando é possível mudar uma resposta e o que acontece ao concluir o teste.",
+          "items": [
+            {
+              "q": "Preciso marcar o tempo?",
+              "a": "Não. Escolha um momento tranquilo. Você pode fazer uma pausa e a rapidez não influencia a pontuação."
+            },
+            {
+              "q": "Por que há dois exemplos no início de cada parte?",
+              "a": "Eles apresentam o formato das questões. Leia as explicações para entender a tarefa. Só as seis questões seguintes valem pontos."
+            },
+            {
+              "q": "Posso mudar minha resposta?",
+              "a": "Antes de concluir o teste, selecione o número da questão na tela de revisão. Depois de concluir, o mesmo número abre a explicação."
+            },
+            {
+              "q": "E se eu encontrar outra solução?",
+              "a": "Escolha a opção que consegue justificar melhor e sinalize a questão. Depois, compare sua regra com a explicação. A marcação não afeta a pontuação."
+            },
+            {
+              "q": "Em que idioma devo fazer o teste?",
+              "a": "Escolha aquele em que percebe melhor as nuances das palavras. Adaptamos as questões verbais a cada idioma. Ainda precisamos verificar se os resultados em línguas diferentes são comparáveis."
+            },
+            {
+              "q": "Preciso informar meu e-mail para ver o resultado?",
+              "a": "Não. O resultado e as explicações ficam disponíveis gratuitamente na tela. Só pedimos o e-mail se você encomendar o PDF personalizado."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "Teste DISC", "text": "Como você age, se comunica e toma decisões. Você vai ver seu estilo predominante entre os quatro (D, I, S, C), qual dos 16 perfis é o seu, seus pontos fortes e suas áreas de desenvolvimento.", "facts": ["96 afirmações · cerca de 10 minutos", "4 estilos e 16 perfis", "Grátis, sem cadastro"], "button": "Fazer o teste DISC", "more": "O que é DISC" },
         { "test": "bigfive", "name": "Teste Big Five (Cinco Grandes Fatores)", "text": "Os cinco grandes traços de personalidade estudados pela psicologia atual: abertura à experiência, conscienciosidade, extroversão, amabilidade e neuroticismo.", "facts": ["100 afirmações · cerca de 15 minutos", "5 traços e 10 aspectos", "Grátis, sem cadastro"], "button": "Fazer o teste Big Five", "more": "O que é o Big Five" }

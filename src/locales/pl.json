@@ -1044,6 +1044,137 @@
       "h1": "6 bezpłatnych testów IQ, osobowości, kariery i relacji",
       "lead": "Wybierz pytanie, które Cię interesuje. Porównaj czas potrzebny na każdy test i zobacz, jakie wyniki otrzymasz bezpłatnie i bez rejestracji.",
       "iq": {"name": "Test IQ", "text": "Rozwiąż zadania z figurami, liczbami i słowami. Bezpłatnie poznasz swoje szacunkowe IQ i zobaczysz, jak krok po kroku rozwiązać każde zadanie.", "facts": ["24 zadania · Bez limitu czasu", "Bezpłatne omówienie", "Wersja pilotażowa"], "button": "Rozwiąż test IQ"},
+      "iqGuide": {
+        "labels": {
+          "what": "Czym jest IQ?",
+          "results": "Jak odczytać wynik",
+          "practice": "Jak ćwiczyć",
+          "report": "Raport PDF i plan na 30 dni",
+          "faq": "Częste pytania",
+          "try": "Spróbuj samodzielnie",
+          "reveal": "Pokaż rozwiązanie",
+          "check": "Jak sprawdzić odpowiedź",
+          "related": "Przeczytaj także",
+          "sources": "Źródła",
+          "correct": "Poprawne odpowiedzi",
+          "before": "Przed obrotem",
+          "after": "Po obrocie",
+          "free": "Bezpłatne wyniki",
+          "paid": "Twój zeszyt ćwiczeń w PDF"
+        },
+        "what": {
+          "title": "Czym jest IQ i czego można się dowiedzieć z testu?",
+          "lead": "Dwie osoby rozwiązały poprawnie po 17 zadań. Jedna z łatwością obraca w myślach figury, druga od razu dostrzega związki między słowami. Czego nie widać w łącznym wyniku?",
+          "first": "Skąd się bierze średnia 100?",
+          "p": "W teście IQ z ustalonymi normami wynik porównuje się z wynikami grupy odniesienia. Na wielu skalach średniej przypisuje się wartość 100. Ważne jest, kto był w tej grupie i jak dokonano porównania.",
+          "second": "Jakie zadania tu znajdziesz?",
+          "q": "Poszukasz reguł na rysunkach, obrócisz figury w wyobraźni, uzupełnisz ciągi liczb i wyciągniesz wnioski na podstawie słów. Każda część zawiera dwa przykłady i sześć punktowanych zadań.",
+          "third": "Jak skorzystać z wersji pilotażowej?",
+          "r": "Nie mamy jeszcze norm dla poszczególnych grup wieku. Wynik odzwierciedla liczbę poprawnych odpowiedzi w tej próbie. Nie pozwala określić, jak wypadasz na tle rówieśników. Zacznij od zadania, które budziło wątpliwości, nawet jeśli odpowiedź była trafna."
+        },
+        "patterns": {
+          "title": "Jak znaleźć drugą regułę w układzie figur",
+          "lead": "Kształt i wypełnienie mogą zmieniać się według różnych zasad. Łatwo wybrać właściwą figurę i przeoczyć, że powinna mieć inne wypełnienie.",
+          "method": "Wymień figury w pierwszym wierszu od lewej do prawej. Gdzie trafia pierwsza z nich w kolejnym wierszu? Teraz porównaj tylko wypełnienie sąsiednich pól.",
+          "prompt": "Czego brakuje w prawym dolnym rogu? Określ kształt i wypełnienie.",
+          "answer": "Zamalowanego trójkąta. Pierwsza figura przechodzi na koniec następnego wiersza. Po kwadracie i kole wypada trójkąt. Figury zamalowane występują na przemian z pustymi, więc po pustym kole pora na zamalowaną figurę.",
+          "tip": "Spójrz na prawą kolumnę. Są w niej już kwadrat i koło. Ostatnia figura powinna mieć takie samo wypełnienie jak pierwsza.",
+          "alt": "U góry zamalowane koło, pusty trójkąt i zamalowany kwadrat. W środku pusty trójkąt, zamalowany kwadrat i puste koło. Na dole zamalowany kwadrat, puste koło i luka."
+        },
+        "spatial": {
+          "title": "Jak obrócić figurę w wyobraźni",
+          "lead": "Wybierz na figurze jeden punkt i śledź jego ruch. Łatwiej wtedy odróżnić obrót od odbicia lustrzanego.",
+          "method": "Wyobraź sobie kartkę na stole. Obróć ją bez odwracania na drugą stronę. Najpierw śledź kropkę, potem dłuższy bok figury.",
+          "prompt": "Obróć figurę o ćwierć obrotu zgodnie z ruchem wskazówek zegara. Gdzie znajdzie się kropka? Które trzy pola ułożą się w jednej linii?",
+          "answer": "Kropka ze środka górnego wiersza przejdzie na środek prawej kolumny. Lewa kolumna stanie się górnym wierszem. Kropka znajdzie się tuż pod jego prawym końcem.",
+          "tip": "Pionowy pasek po prawej stronie sugeruje odbicie względem osi pionowej. Przy takim odbiciu kropka zostałaby na górze.",
+          "alt": "Siatka trzy na trzy. Zamalowana jest lewa kolumna oraz środkowe pole u góry, oznaczone kropką.",
+          "final": "Zamalowany jest górny wiersz oraz środkowe pole po prawej stronie, w którym jest kropka."
+        },
+        "numbers": {
+          "title": "Jak uzupełnić ciąg liczb za pomocą różnic",
+          "lead": "Czasem łatwiej znaleźć regułę w różnicach między liczbami. Pod każdą parą kolejnych liczb zapisz, o ile druga jest większa od pierwszej.",
+          "method": "Pierwsze trzy różnice to 3, 6 i 9. Sprawdź, czy czwarta pasuje do tego schematu. Ostatnią liczbę w ciągu zostaw do sprawdzenia wyniku.",
+          "prompt": "Każda kolejna różnica rośnie o tę samą wartość. Jakiej liczby brakuje?",
+          "answer": "49. Po różnicy 12 następuje 15. Dodaj 15 do 34, a otrzymasz 49. Kolejna różnica wynosi 18, co daje 67.",
+          "tip": "Po ponownym dodaniu 12 wyjdzie 46. Do 67 zabraknie wtedy 21. Taki skok łamie regułę."
+        },
+        "verbal": {
+          "title": "Jak rozpoznać związek między słowami w analogii",
+          "lead": "Stoper, prędkość i meta kojarzą się z biegiem. W analogii liczy się rola, jaką każde słowo odgrywa w parze.",
+          "method": "Ułóż zdanie z pierwszą parą słów. Następnie wstaw drugą parę, zachowując czasownik i kolejność wyrazów.",
+          "prompt": "Która odpowiedź uzupełni drugą parę tak, by związek pozostał ten sam?",
+          "answer": "Czas, który upłynął. Termometr mierzy temperaturę, a stoper mierzy czas, który upłynął. Każda para łączy przyrząd z mierzoną wielkością.",
+          "tip": "Do obliczenia prędkości potrzeba jeszcze dystansu. Meta wyznacza koniec biegu. Co można odczytać bezpośrednio ze stopera?",
+          "from": "Termometr",
+          "to": "Temperatura",
+          "tool": "Stoper",
+          "x": "Prędkość",
+          "y": "Czas, który upłynął",
+          "z": "Meta"
+        },
+        "results": {
+          "title": "Jak obliczamy szacunkowe IQ w tym teście?",
+          "lead": "Zaczynasz od 40 punktów. Za każdą poprawną odpowiedź doliczamy 5. Przesuń suwak, żeby sprawdzić różne wyniki. Kalkulator nie korzysta z Twoich odpowiedzi.",
+          "first": "Dlaczego 17 poprawnych odpowiedzi daje 125 punktów?",
+          "p": "17 poprawnych odpowiedzi na 24 daje 125 punktów. Błędne i pominięte odpowiedzi nie dodają punktów. Osiem przykładów i czas nie wpływają na wynik. Jeśli pominiesz wszystkie zadania, wynik się nie wyświetli.",
+          "second": "Dlaczego skala kończy się na 160?",
+          "q": "Mamy 24 punktowane zadania. Komplet poprawnych odpowiedzi daje 160 punktów. Inne testy mogą mieć inne zakresy. Tutaj 100 oznacza 12 trafień. Nie znamy jeszcze średniej uczestników.",
+          "third": "Dwa sposoby na 17 trafień",
+          "r": "Wyniki 6, 5, 4 i 2 dają taką samą sumę jak 3, 4, 5 i 5. Pierwsza osoba może zacząć od zadań słownych, druga od szukania wzorów na rysunkach."
+        },
+        "practice": {
+          "title": "Jak wyciągnąć wnioski z błędnej odpowiedzi",
+          "lead": "Wróć do zadania, w którym trudno było wybrać jedną z dwóch odpowiedzi. Czym dokładnie się różnią?",
+          "first": "Odtwórz tok rozumowania",
+          "p": "Zasłoń rozwiązanie i zapisz swoją regułę. Jeśli w każdym wierszu mają być trzy różne figury, znajdź błędną odpowiedź, która też spełnia ten warunek.",
+          "second": "Zmień jeden warunek",
+          "q": "Jeśli umknęło Ci wypełnienie, zamień figury zamalowane na puste i odwrotnie. Zanim je narysujesz, spróbuj przewidzieć, jak zmieni się rozwiązanie.",
+          "third": "Sprawdź się na nowym zadaniu",
+          "r": "Po kilku dniach weź nieznany przykład. Czy bez podpowiedzi dostrzegasz obie reguły? Znajomość testu może poprawić wynik przy kolejnym podejściu. Sam wzrost wyniku nie dowodzi zmiany IQ.",
+          "challenge": "Różnice między kolejnymi liczbami rosną o stałą wartość. Podaj dwie następne liczby.",
+          "answer": "65 i 89. Różnice 4, 8, 12 i 16 rosną o 4. Kolejne wynoszą 20 i 24. Druga liczba pozwala sprawdzić regułę."
+        },
+        "report": {
+          "title": "Co zawierają raport IQ i plan ćwiczeń na 30 dni?",
+          "lead": "Wszystkie rozwiązania przeczytasz bezpłatnie. W dodatkowym zeszycie ćwiczeń możesz przeanalizować swoje błędy i rozwiązać nowe zadania.",
+          "free": "Na ekranie zobaczysz wyniki czterech części, odpowiedzi poprawne i błędne oraz pominięte zadania. Wybierz numer, aby przeczytać wyjaśnienie. Odpowiedzi możesz zapisać w pliku CSV.",
+          "paid": "PDF ma 40 stron. Zawiera omówienie 24 zadań, kalendarz i 60 nowych ćwiczeń z rozwiązaniami. Na każdy dzień przypadają dwa zadania i miejsce na odpowiedzi oraz zapis postępów.",
+          "heading": "Jeden dzień z zeszytem",
+          "step": "Wybierz dzień w kalendarzu na stronie 15. Rozwiąż oba zadania przed zajrzeniem do odpowiedzi na końcu. Zapisz liczbę zadań rozwiązanych bez pomocy.",
+          "example": "Jeśli mylisz obrót z odbiciem, odróżnianie ich może być jednym z sześciu priorytetów. Każdą z tych umiejętności przećwiczysz cztery razy, pozostałe po dwa razy."
+        },
+        "faq": {
+          "title": "Częste pytania o test IQ",
+          "lead": "Dowiedz się, do czego służą przykłady, kiedy można zmienić odpowiedź i co zobaczysz po zakończeniu.",
+          "items": [
+            {
+              "q": "Czy potrzebuję stopera?",
+              "a": "Nie. Wybierz spokojną chwilę. Możesz zrobić przerwę. Tempo nie wpływa na wynik."
+            },
+            {
+              "q": "Po co są dwa przykłady na początku każdej części?",
+              "a": "Pozwalają poznać format zadań. Przeczytaj wyjaśnienia. Do wyniku liczy się dopiero sześć kolejnych zadań."
+            },
+            {
+              "q": "Czy mogę zmienić odpowiedź?",
+              "a": "Przed zakończeniem testu wybierz numer zadania na ekranie przeglądu odpowiedzi. Po zakończeniu pod tym numerem znajdziesz wyjaśnienie."
+            },
+            {
+              "q": "Co zrobić, jeśli widzę inne rozwiązanie?",
+              "a": "Wybierz odpowiedź, którą najlepiej potrafisz uzasadnić, i oznacz zadanie. Później porównaj swoją regułę z wyjaśnieniem. Oznaczenie nie wpływa na wynik."
+            },
+            {
+              "q": "Który język wybrać?",
+              "a": "Ten, w którym najłatwiej wychwytujesz niuanse znaczeniowe. Zadania słowne dostosowaliśmy do każdego języka. Porównywalność wyników między wersjami wymaga jeszcze sprawdzenia."
+            },
+            {
+              "q": "Czy do wyświetlenia wyniku potrzebny jest adres e-mail?",
+              "a": "Nie. Wynik i wyjaśnienia zobaczysz bezpłatnie na ekranie. O adres prosimy tylko przy zamówieniu indywidualnego raportu PDF."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Jak działasz, komunikujesz się i podejmujesz decyzje. Zobaczysz swój styl wiodący spośród czterech (D, I, S, C), dowiesz się, który z 16 profili do ciebie pasuje, jakie masz mocne strony i obszary rozwoju.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
         { "test": "bigfive", "name": "Test Wielkiej Piątki (Big Five)", "text": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność.", "facts": ["100 stwierdzeń · około 15 minut", "5 cech i 10 aspektów", "Za darmo, bez rejestracji"], "button": "Zrób test Wielkiej Piątki", "more": "Czym jest Wielka Piątka" }

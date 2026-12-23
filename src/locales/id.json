@@ -1044,6 +1044,137 @@
       "h1": "6 tes gratis untuk IQ, kepribadian, karier, dan hubungan",
       "lead": "Pilih pertanyaan yang ingin Anda jawab. Bandingkan waktu pengerjaan setiap tes dan lihat hasil yang bisa Anda dapatkan secara gratis tanpa mendaftar.",
       "iq": {"name": "Tes IQ", "text": "Kerjakan soal gambar, angka, dan kata. Lihat perkiraan IQ Anda dan pembahasan setiap soal secara gratis.", "facts": ["24 soal · Tanpa batas waktu", "Pembahasan gratis", "Versi uji coba"], "button": "Ikuti tes IQ"},
+      "iqGuide": {
+        "labels": {
+          "what": "Apa itu IQ?",
+          "results": "Cara membaca hasil",
+          "practice": "Cara berlatih",
+          "report": "Laporan PDF dan rencana 30 hari",
+          "faq": "Pertanyaan umum",
+          "try": "Coba sendiri",
+          "reveal": "Lihat pembahasan",
+          "check": "Periksa kembali jawaban Anda",
+          "related": "Baca juga",
+          "sources": "Sumber",
+          "correct": "Jawaban benar",
+          "before": "Sebelum diputar",
+          "after": "Setelah diputar",
+          "free": "Hasil gratis",
+          "paid": "PDF pribadi"
+        },
+        "what": {
+          "title": "Apa itu IQ dan apa yang bisa Anda ketahui dari tes ini?",
+          "lead": "Dua orang sama-sama menjawab 17 soal dengan benar. Yang satu mudah membayangkan bentuk yang diputar. Yang lain cepat menangkap hubungan antarkata. Apa yang luput jika kita hanya melihat skor akhir?",
+          "first": "Mengapa rata-ratanya sering kali 100?",
+          "p": "Dalam tes IQ yang sudah dibakukan, hasil seseorang dibandingkan dengan hasil kelompok acuan. Banyak skala IQ menetapkan rata-rata 100. Untuk menafsirkan skor, kita perlu tahu siapa saja yang menjadi acuan dan bagaimana perbandingan dilakukan.",
+          "second": "Soal seperti apa yang akan Anda temui?",
+          "q": "Anda akan mencari pola gambar, membayangkan pergerakan bentuk, melengkapi deret angka, dan menarik kesimpulan dari kata-kata. Setiap bagian diawali dua contoh, lalu enam soal yang masuk dalam perhitungan skor.",
+          "third": "Apa manfaat versi uji coba ini?",
+          "r": "Kami belum memiliki norma berdasarkan usia. Skor mencerminkan jumlah jawaban benar pada kesempatan ini. Anda belum bisa membandingkannya dengan hasil orang seusia Anda. Coba tinjau satu soal yang sempat membuat Anda ragu, meski jawabannya benar."
+        },
+        "patterns": {
+          "title": "Menemukan dua aturan dalam satu pola gambar",
+          "lead": "Bentuk dan warna isian bisa mengikuti aturan yang berbeda. Anda mungkin sudah memilih bentuk yang tepat, tetapi melewatkan perbedaan isiannya.",
+          "method": "Sebutkan bentuk di baris pertama dari kiri ke kanan. Di mana letak bentuk pertama pada baris berikutnya? Lalu perhatikan hanya isian dua kotak yang bersebelahan.",
+          "prompt": "Gambar apa yang hilang di sudut kanan bawah? Tentukan bentuknya dan apakah bagian dalamnya diwarnai.",
+          "answer": "Segitiga yang diwarnai penuh. Bentuk pertama berpindah ke ujung baris berikutnya. Setelah persegi dan lingkaran, giliran segitiga. Isian penuh dan kosong muncul bergantian, jadi setelah lingkaran kosong harus ada bentuk yang diwarnai penuh.",
+          "tip": "Periksa kolom kanan dari atas ke bawah. Sudah ada persegi dan lingkaran. Isian bentuk terakhir harus sama dengan isian bentuk pertama.",
+          "alt": "Baris atas berisi lingkaran penuh, segitiga kosong, dan persegi penuh. Baris tengah berisi segitiga kosong, persegi penuh, dan lingkaran kosong. Baris bawah berisi persegi penuh, lingkaran kosong, dan satu tempat kosong."
+        },
+        "spatial": {
+          "title": "Cara membayangkan sebuah bentuk saat diputar",
+          "lead": "Pilih satu titik dan ikuti perpindahannya. Cara ini membantu Anda membedakan hasil putaran dari bayangan cermin meski beberapa kotak terlihat sama.",
+          "method": "Bayangkan selembar kertas di atas meja. Putar kertas tanpa membaliknya. Ikuti titik terlebih dahulu, lalu sisi panjang bentuk itu.",
+          "prompt": "Putar bentuk seperempat putaran searah jarum jam. Ke mana titik berpindah? Tiga kotak mana yang akan membentuk garis lurus?",
+          "answer": "Titik berpindah dari tengah baris atas ke tengah kolom kanan. Kolom kiri menjadi baris atas. Titik berada tepat di bawah ujung kanan baris itu.",
+          "tip": "Jika Anda membayangkan garis tegak di sebelah kanan, mungkin Anda menukar sisi kiri dan kanan seperti pada cermin. Titiknya akan tetap di atas.",
+          "alt": "Kisi tiga kali tiga. Kolom kiri dan kotak tengah di baris atas diwarnai. Titik menandai kotak tengah di atas.",
+          "final": "Baris atas diwarnai. Kotak tengah di kolom kanan juga diwarnai dan ditandai titik."
+        },
+        "numbers": {
+          "title": "Melengkapi deret angka dengan mencari selisih",
+          "lead": "Pola sering lebih mudah terlihat dari selisih dua angka yang berurutan. Tuliskan besarnya kenaikan di bawah setiap pasangan angka.",
+          "method": "Tiga selisih pertama adalah 3, 6, dan 9. Apakah selisih keempat mengikuti pola itu? Gunakan angka terakhir untuk memeriksa jawaban.",
+          "prompt": "Selisihnya bertambah dengan jumlah yang tetap. Berapa angka yang hilang?",
+          "answer": "49. Setelah 12, selisih berikutnya adalah 15. Tambahkan 15 ke 34 sehingga hasilnya 49. Selisih berikutnya 18, tepat sampai ke 67.",
+          "tip": "Jika Anda menambahkan 12 lagi, hasilnya 46. Untuk mencapai 67, Anda harus menambahkan 21. Kenaikan selisihnya menjadi tidak teratur."
+        },
+        "verbal": {
+          "title": "Menemukan hubungan yang tepat dalam analogi kata",
+          "lead": "Stopwatch, kecepatan, dan garis finis mengingatkan kita pada lomba lari. Dalam analogi, perhatikan peran setiap kata dalam pasangannya.",
+          "method": "Buat satu kalimat dari pasangan kata pertama. Ganti kedua kata dengan pasangan kedua tanpa mengubah kata kerja dan urutannya.",
+          "prompt": "Pilihan mana yang melengkapi pasangan kedua dengan hubungan yang sama?",
+          "answer": "Waktu yang berlalu. Termometer mengukur suhu dan stopwatch mengukur waktu yang berlalu. Setiap pasangan menghubungkan alat dengan besaran yang diukurnya.",
+          "tip": "Untuk menghitung kecepatan, Anda juga perlu tahu jaraknya. Garis finis menandai akhir lomba. Apa yang bisa Anda baca langsung di layar stopwatch?",
+          "from": "Termometer",
+          "to": "Suhu",
+          "tool": "Stopwatch",
+          "x": "Kecepatan",
+          "y": "Waktu yang berlalu",
+          "z": "Garis finis"
+        },
+        "results": {
+          "title": "Cara menghitung perkiraan IQ Anda dalam tes ini",
+          "lead": "Skor awal adalah 40. Setiap jawaban benar menambah 5 poin. Geser pengatur untuk mencoba berbagai hasil. Contoh ini tidak mengakses jawaban Anda.",
+          "first": "Mengapa 17 jawaban benar menghasilkan 125 poin?",
+          "p": "Menjawab 17 dari 24 soal dengan benar menghasilkan 125 poin. Jawaban salah dan soal yang dilewati tidak menambah poin. Delapan contoh dan waktu pengerjaan tidak dihitung. Jika semua soal dilewati, skor tidak ditampilkan.",
+          "second": "Mengapa batas atasnya 160?",
+          "q": "Ada 24 soal yang dinilai. Menjawab semuanya dengan benar menghasilkan 160 poin. Tes lain bisa memiliki rentang berbeda. Di sini, 100 berarti 12 jawaban benar. Rata-rata peserta belum diketahui.",
+          "third": "Dua cara mencapai 17 jawaban benar",
+          "r": "Hasil per bagian bisa saja 6, 5, 4, dan 2 atau 3, 4, 5, dan 5. Keduanya berjumlah 17. Orang pertama bisa mulai berlatih dengan soal verbal, sedangkan orang kedua dengan pola gambar."
+        },
+        "practice": {
+          "title": "Cara belajar dari jawaban yang keliru",
+          "lead": "Pilih satu soal ketika Anda ragu di antara dua pilihan. Apa tepatnya yang membedakan kedua pilihan itu?",
+          "first": "Telusuri kembali cara berpikir Anda",
+          "p": "Tutup pembahasan dan tuliskan aturan yang Anda gunakan. Jika setiap baris berisi tiga bentuk berbeda, cari pilihan yang salah tetapi juga memenuhi aturan itu.",
+          "second": "Ubah satu syarat",
+          "q": "Jika Anda melewatkan pola isian, tukar bentuk yang diwarnai dengan yang kosong dan sebaliknya. Sebelum menggambar, perkirakan bagaimana jawaban akan berubah.",
+          "third": "Uji dengan soal baru",
+          "r": "Beberapa hari kemudian, coba soal yang belum pernah Anda lihat. Bisakah Anda menemukan kedua aturan tanpa petunjuk? Mengingat soal lama bisa menaikkan skor saat tes diulang. Kenaikan skor saja belum membuktikan perubahan IQ.",
+          "challenge": "Selisihnya bertambah dengan jumlah yang tetap. Temukan dua angka berikutnya.",
+          "answer": "65 dan 89. Selisih 4, 8, 12, dan 16 bertambah 4 setiap kali. Dua selisih berikutnya adalah 20 dan 24. Angka kedua membantu Anda menguji aturan."
+        },
+        "report": {
+          "title": "Isi laporan IQ dan rencana latihan 30 hari",
+          "lead": "Semua pembahasan bisa dibaca gratis. Anda juga dapat memesan buku latihan untuk meninjau kesalahan dan mencoba soal baru.",
+          "free": "Layar hasil menampilkan skor empat bagian, jawaban benar dan salah, serta soal yang dilewati. Pilih nomor soal untuk membaca pembahasan. Jawaban bisa disimpan sebagai berkas CSV.",
+          "paid": "PDF 40 halaman memuat ulasan 24 soal, kalender, serta 60 soal baru lengkap dengan pembahasan. Setiap hari tersedia dua soal dan ruang untuk mencatat jawaban serta kemajuan.",
+          "heading": "Satu hari dalam buku latihan",
+          "step": "Pilih hari pada kalender di halaman 15. Kerjakan kedua soal sebelum melihat pembahasan di bagian akhir. Catat berapa soal yang berhasil Anda selesaikan sendiri.",
+          "example": "Jika Anda keliru membedakan putaran dan pencerminan, keterampilan ini bisa menjadi salah satu dari enam prioritas. Setiap keterampilan prioritas dilatih empat kali dan yang lain masing-masing dua kali."
+        },
+        "faq": {
+          "title": "Pertanyaan umum tentang tes IQ",
+          "lead": "Pelajari kegunaan contoh soal, kapan Anda bisa mengubah jawaban, dan apa yang terjadi setelah tes selesai.",
+          "items": [
+            {
+              "q": "Apakah saya perlu menghitung waktu?",
+              "a": "Tidak. Pilih waktu yang tenang. Anda bisa beristirahat. Kecepatan tidak memengaruhi skor."
+            },
+            {
+              "q": "Mengapa ada dua contoh di awal setiap bagian?",
+              "a": "Contoh memperkenalkan format soal. Baca pembahasannya untuk memahami tugas Anda. Hanya enam soal berikutnya yang dinilai."
+            },
+            {
+              "q": "Bisakah saya mengubah jawaban?",
+              "a": "Sebelum menyelesaikan tes, pilih nomor soal di layar tinjauan. Setelah tes selesai, nomor yang sama akan membuka pembahasan."
+            },
+            {
+              "q": "Bagaimana jika saya melihat kemungkinan jawaban lain?",
+              "a": "Pilih jawaban yang paling bisa Anda jelaskan dan tandai soalnya. Setelah selesai, bandingkan aturan Anda dengan pembahasan. Tanda tidak memengaruhi skor."
+            },
+            {
+              "q": "Bahasa apa yang sebaiknya saya pilih?",
+              "a": "Pilih bahasa yang paling memudahkan Anda menangkap perbedaan makna. Soal verbal disesuaikan untuk setiap bahasa. Kami belum memastikan apakah hasil antarbahasa dapat dibandingkan."
+            },
+            {
+              "q": "Apakah saya perlu alamat email untuk melihat hasil?",
+              "a": "Tidak. Hasil dan pembahasan bisa dilihat gratis di layar. Alamat email hanya diminta jika Anda memesan PDF pribadi."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "Tes DISC", "text": "Cara Anda bertindak, berkomunikasi, dan mengambil keputusan. Anda akan melihat gaya utama Anda dari empat gaya (D, I, S, C), profil mana dari 16 profil yang paling cocok, serta kekuatan dan area pengembangan Anda.", "facts": ["96 pernyataan · sekitar 10 menit", "4 gaya dan 16 profil", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes DISC", "more": "Apa itu DISC" },
         { "test": "bigfive", "name": "Tes kepribadian Big Five", "text": "Lima sifat utama kepribadian yang diteliti psikologi modern: keterbukaan terhadap pengalaman, kehati-hatian, ekstraversi, keramahan, dan neurotisisme.", "facts": ["100 pernyataan · sekitar 15 menit", "5 sifat dan 10 aspek", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes Big Five", "more": "Apa itu Big Five" }

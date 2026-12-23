@@ -1044,6 +1044,137 @@
       "h1": "6 kostenlose Tests zu IQ, Persönlichkeit, Beruf und Beziehung",
       "lead": "Was möchten Sie über sich erfahren? Vergleichen Sie, wie lange die Tests dauern und welche Ergebnisse Sie kostenlos und ohne Anmeldung erhalten.",
       "iq": {"name": "IQ-Test", "text": "Lösen Sie Aufgaben mit Figuren, Zahlen und Wörtern. Sie erhalten kostenlos eine erste Einschätzung Ihres IQ und die Lösungswege zu allen Aufgaben.", "facts": ["24 Aufgaben · Ohne Zeitlimit", "Kostenlose Lösungswege", "Pilotversion"], "button": "IQ-Test starten"},
+      "iqGuide": {
+        "labels": {
+          "what": "Was ist der IQ?",
+          "results": "Ergebnis verstehen",
+          "practice": "Tipps zum Üben",
+          "report": "PDF-Bericht und 30-Tage-Plan",
+          "faq": "Häufige Fragen",
+          "try": "Probieren Sie es aus",
+          "reveal": "Lösung anzeigen",
+          "check": "So prüfen Sie Ihre Überlegung",
+          "related": "Zum Weiterlesen",
+          "sources": "Quellen",
+          "correct": "Richtige Antworten",
+          "before": "Vor der Drehung",
+          "after": "Nach der Drehung",
+          "free": "Kostenlose Auswertung",
+          "paid": "Persönliches Übungsheft als PDF"
+        },
+        "what": {
+          "title": "Was ist der IQ und was sagt ein Test aus?",
+          "lead": "Zwei Personen lösen je 17 Aufgaben. Der einen fällt es leicht, Figuren im Kopf zu drehen. Die andere erkennt sofort, wie Wörter zusammenhängen. Was verrät der gemeinsame Punktwert über diese Unterschiede?",
+          "first": "Warum liegt der Mittelwert oft bei 100?",
+          "p": "Bei einem normierten IQ-Test wird die Leistung mit der einer Bezugsgruppe verglichen. Auf vielen IQ-Skalen entspricht der Mittelwert 100 Punkten. Für die Einordnung kommt es darauf an, wer zur Bezugsgruppe gehört und wie der Vergleich erfolgt.",
+          "second": "Welche Aufgaben Sie hier erwarten",
+          "q": "Sie erkennen Muster, bewegen Figuren in Gedanken, finden Regeln für Zahlenfolgen und ziehen Schlüsse aus sprachlichen Angaben. Jeder Teil beginnt mit zwei Beispielen. Danach folgen sechs Aufgaben, die in die Wertung eingehen.",
+          "third": "Was Sie aus dem Pilotversuch mitnehmen können",
+          "r": "Für diese Aufgaben liegen noch keine Altersnormen vor. Der Wert gibt an, wie viele Aufgaben Sie diesmal gelöst haben. Ein Vergleich mit Gleichaltrigen ist damit nicht möglich. Sehen Sie sich zuerst eine Aufgabe an, bei der Sie unsicher waren."
+        },
+        "patterns": {
+          "title": "Zwei Regeln in einem Figurenmuster erkennen",
+          "lead": "Form und Füllung können unterschiedlichen Regeln folgen. Vielleicht haben Sie die richtige Form schon gefunden. Doch soll sie ausgefüllt sein?",
+          "method": "Gehen Sie die erste Zeile von links nach rechts durch. Wo steht die erste Figur in der nächsten Zeile? Blenden Sie dann die Form aus und vergleichen Sie die Füllung benachbarter Felder.",
+          "prompt": "Welche Figur fehlt rechts unten? Legen Sie Form und Füllung fest.",
+          "answer": "Ein ausgefülltes Dreieck. Die erste Figur jeder Zeile rückt in der nächsten ans Ende. Auf Quadrat und Kreis folgt also ein Dreieck. Die Füllung wechselt von Feld zu Feld. Nach dem leeren Kreis kommt eine ausgefüllte Figur.",
+          "tip": "Prüfen Sie die rechte Spalte. Quadrat und Kreis sind schon vorhanden. Die letzte Figur muss die gleiche Füllung haben wie die erste.",
+          "alt": "Oben ein ausgefüllter Kreis, ein leeres Dreieck und ein volles Quadrat. In der Mitte ein leeres Dreieck, ein volles Quadrat und ein leerer Kreis. Unten ein volles Quadrat, ein leerer Kreis und eine Lücke."
+        },
+        "spatial": {
+          "title": "Räumliches Denken beim Drehen einer Figur im Kopf",
+          "lead": "Verfolgen Sie einen markanten Punkt. So können Sie eine Drehung von einer Spiegelung unterscheiden, auch wenn mehrere Felder gleich aussehen.",
+          "method": "Stellen Sie sich ein Blatt auf einem Tisch vor. Drehen Sie es, ohne es zu wenden. Achten Sie erst auf den Punkt und dann auf die lange Seite der Figur.",
+          "prompt": "Drehen Sie die Figur um eine Vierteldrehung im Uhrzeigersinn. Wo landet der Punkt? Welche drei Felder liegen nun auf einer Geraden?",
+          "answer": "Der Punkt wandert von der oberen Mitte in die Mitte der rechten Spalte. Aus der linken Spalte wird die obere Zeile. Der Punkt liegt direkt unter deren rechtem Ende.",
+          "tip": "Steht rechts ein senkrechter Balken, haben Sie die Figur möglicherweise an der senkrechten Mittelachse gespiegelt. Dabei bliebe der Punkt oben.",
+          "alt": "Raster mit drei mal drei Feldern. Die linke Spalte und das obere mittlere Feld sind ausgefüllt. Im oberen mittleren Feld sitzt ein Punkt.",
+          "final": "Die obere Zeile ist ausgefüllt. Das mittlere Feld rechts ist ebenfalls ausgefüllt und mit einem Punkt markiert."
+        },
+        "numbers": {
+          "title": "Zahlenfolgen über die Abstände zwischen den Zahlen lösen",
+          "lead": "Betrachten Sie die Schritte von einer Zahl zur nächsten. Schreiben Sie unter jedes Zahlenpaar, um wie viel die zweite Zahl größer ist als die erste.",
+          "method": "Die ersten drei Schritte sind 3, 6 und 9. Passt der vierte dazu? Heben Sie die letzte Zahl der Folge für die Probe auf.",
+          "prompt": "Die Schrittweite wächst immer um denselben Betrag. Welche Zahl fehlt?",
+          "answer": "49. Nach 12 beträgt die Schrittweite 15. Addiert man 15 zu 34, erhält man 49. Der nächste Schritt von 18 führt genau zu 67.",
+          "tip": "Wiederholen Sie den Schritt von 12, kommen Sie auf 46. Bis 67 fehlen dann 21. Das passt nicht mehr zum gleichmäßigen Zuwachs."
+        },
+        "verbal": {
+          "title": "Wortanalogien lösen mit einem einzigen Satz",
+          "lead": "Stoppuhr, Geschwindigkeit und Ziellinie erinnern an einen Wettlauf. Für eine Analogie kommt es darauf an, welche Rolle die Wörter im jeweiligen Paar spielen.",
+          "method": "Bilden Sie mit dem ersten Wortpaar einen Satz. Setzen Sie das zweite Paar ein und behalten Sie Verb und Reihenfolge bei.",
+          "prompt": "Welcher Begriff ergänzt das zweite Paar so, dass die Beziehung gleich bleibt?",
+          "answer": "Verstrichene Zeit. Ein Thermometer misst die Temperatur. Eine Stoppuhr misst die verstrichene Zeit. Auf das Gerät folgt jeweils die Messgröße.",
+          "tip": "Für die Geschwindigkeit bräuchten Sie zusätzlich die Strecke. Die Ziellinie markiert das Ende des Laufs. Was können Sie direkt auf der Stoppuhr ablesen?",
+          "from": "Thermometer",
+          "to": "Temperatur",
+          "tool": "Stoppuhr",
+          "x": "Geschwindigkeit",
+          "y": "Verstrichene Zeit",
+          "z": "Ziellinie"
+        },
+        "results": {
+          "title": "Wie wird der geschätzte IQ in diesem Test berechnet?",
+          "lead": "Zu einem Ausgangswert von 40 kommen pro richtiger Antwort 5 Punkte hinzu. Probieren Sie den Regler aus. Er greift nicht auf Ihre Antworten zu.",
+          "first": "Wie 17 richtige Antworten 125 Punkte ergeben",
+          "p": "17 von 24 Aufgaben ergeben 125 Punkte. Falsche und ausgelassene Antworten bringen keine Punkte. Die acht Beispiele und die Bearbeitungszeit zählen nicht. Wer alle Aufgaben auslässt, erhält keinen Wert.",
+          "second": "Warum die Skala bei 160 endet",
+          "q": "Mit 24 richtigen Antworten erreichen Sie hier 160 Punkte. Andere Tests können andere Grenzen haben. 100 Punkte entsprechen hier 12 richtigen Antworten. Der tatsächliche Durchschnitt ist noch unbekannt.",
+          "third": "Zwei Wege zu 17 richtigen Antworten",
+          "r": "6, 5, 4 und 2 ergeben ebenso 17 wie 3, 4, 5 und 5. Die erste Person könnte mit Sprachaufgaben beginnen, die zweite mit visuellen Mustern. Die vier Teilergebnisse helfen bei der Auswahl der Übungen."
+        },
+        "practice": {
+          "title": "Wie Sie aus einer falschen Antwort lernen",
+          "lead": "Nehmen Sie eine Aufgabe, bei der Sie zwischen zwei Antworten geschwankt haben. Worin unterscheiden sich die beiden genau?",
+          "first": "Den eigenen Lösungsweg nachzeichnen",
+          "p": "Decken Sie die Lösung ab und schreiben Sie Ihre Regel auf. Haben Sie in jeder Zeile drei verschiedene Formen erkannt? Suchen Sie eine falsche Antwort, die ebenfalls zu dieser Regel passt.",
+          "second": "Eine Bedingung ändern",
+          "q": "Haben Sie die Füllung übersehen, tauschen Sie beim Zeichnen einer Zeile leere und ausgefüllte Figuren. Sagen Sie vorher voraus, was sich an der Lösung ändert.",
+          "third": "An einer neuen Aufgabe prüfen",
+          "r": "Versuchen Sie es nach ein paar Tagen mit einem unbekannten Beispiel. Erkennen Sie beide Regeln ohne Hilfe? Schon die Vertrautheit mit dem Test kann das Ergebnis verbessern. Ein höherer Wert allein belegt keine Veränderung des IQ.",
+          "challenge": "Die Schrittweite nimmt um einen festen Betrag zu. Wie lauten die nächsten beiden Zahlen?",
+          "answer": "65 und 89. Die Schritte 4, 8, 12 und 16 wachsen jeweils um 4. Es folgen also 20 und 24. Mit der zweiten Zahl prüfen Sie Ihre Regel."
+        },
+        "report": {
+          "title": "Was der IQ-Bericht und der 30-Tage-Plan enthalten",
+          "lead": "Alle Lösungswege können Sie kostenlos nachlesen. Im optionalen Übungsheft arbeiten Sie Ihre Fehler auf und erproben das Gelernte an neuen Aufgaben.",
+          "free": "Sie sehen die Ergebnisse der vier Teile sowie richtige, falsche und ausgelassene Antworten. Wählen Sie eine Aufgabennummer, um die Erklärung zu lesen. Ihre Antworten können Sie als CSV-Datei speichern.",
+          "paid": "Das 40-seitige PDF enthält eine Auswertung aller 24 Aufgaben, einen Kalender und 60 neue Übungen mit Lösungen. Für jeden Tag gibt es zwei Übungen und Platz für Antworten und Fortschritte.",
+          "heading": "Ein Tag mit dem Übungsheft",
+          "step": "Wählen Sie im Kalender auf Seite 15 einen Tag aus. Bearbeiten Sie beide Aufgaben, bevor Sie hinten die Lösungen nachschlagen. Tragen Sie ein, wie viele Sie selbstständig gelöst haben.",
+          "example": "Haben Sie eine Spiegelung mit einer Drehung verwechselt, kann diese Unterscheidung zu Ihren sechs Schwerpunkten gehören. Jeden Schwerpunkt üben Sie viermal, die übrigen Fertigkeiten je zweimal."
+        },
+        "faq": {
+          "title": "Häufige Fragen zum IQ-Test",
+          "lead": "Wie die Beispiele funktionieren, bis wann Sie Antworten ändern können und was Sie nach Abschluss des Tests sehen.",
+          "items": [
+            {
+              "q": "Brauche ich eine Uhr?",
+              "a": "Nein. Nehmen Sie sich in Ruhe Zeit. Sie können pausieren. Die Geschwindigkeit spielt bei der Auswertung keine Rolle."
+            },
+            {
+              "q": "Warum beginnt jeder Teil mit zwei Beispielen?",
+              "a": "Anhand der Erklärungen lernen Sie das Aufgabenformat kennen. Erst die folgenden sechs Aufgaben zählen."
+            },
+            {
+              "q": "Kann ich meine Antwort ändern?",
+              "a": "Wählen Sie vor dem Abschluss in der Übersicht die Aufgabennummer. Nach dem Abschluss öffnet dieselbe Nummer die Erklärung."
+            },
+            {
+              "q": "Was ist, wenn ich eine weitere Lösung sehe?",
+              "a": "Wählen Sie die Antwort, die Sie am besten begründen können, und markieren Sie die Aufgabe. Vergleichen Sie später Ihre Regel mit der Erklärung. Die Markierung beeinflusst das Ergebnis nicht."
+            },
+            {
+              "q": "In welcher Sprache soll ich den Test machen?",
+              "a": "Wählen Sie die Sprache, in der Ihnen feine Bedeutungsunterschiede am ehesten auffallen. Die Sprachaufgaben wurden für jede Sprache angepasst. Die Vergleichbarkeit der Ergebnisse zwischen den Sprachen ist noch offen."
+            },
+            {
+              "q": "Muss ich meine E-Mail-Adresse angeben?",
+              "a": "Nein. Ergebnis und Erklärungen sehen Sie kostenlos auf dem Bildschirm. Ihre E-Mail-Adresse benötigen wir nur, wenn Sie das persönliche PDF bestellen."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "DISG-Test", "text": "Wie Sie handeln, kommunizieren und entscheiden. Sie sehen Ihren Hauptstil unter den vier Stilen (D, I, S, C), welches der 16 Profile zu Ihnen passt, Ihre Stärken und Ihre Entwicklungsfelder.", "facts": ["96 Aussagen · etwa 10 Minuten", "4 Stile und 16 Profile", "Kostenlos, ohne Anmeldung"], "button": "DISG-Test starten", "more": "Was ist DISG?" },
         { "test": "bigfive", "name": "Big-Five-Persönlichkeitstest", "text": "Die fünf großen Persönlichkeitsmerkmale, mit denen die moderne Psychologie arbeitet: Offenheit für Erfahrungen, Gewissenhaftigkeit, Extraversion, Verträglichkeit und Neurotizismus.", "facts": ["100 Aussagen · etwa 15 Minuten", "5 Merkmale und 10 Aspekte", "Kostenlos, ohne Anmeldung"], "button": "Big-Five-Test starten", "more": "Was sind die Big Five?" }

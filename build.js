@@ -87,15 +87,19 @@ const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileS
 const careerNavCss = `
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
 }
 @media(min-width:741px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
   .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
   .sitenav .navdrop{font-size:14px;letter-spacing:normal}
+  @supports (left:anchor(center)){
+    .sitenav .iq-menu summary{anchor-name:--iq-trigger}
+    .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
+  }
 }`;
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
@@ -549,7 +553,8 @@ const HOWMADE_SUB = 'how-reports-are-made/', hasHowMade = L => !!(L.content.howM
 const careerTest = require('./src/career-test/build');
 const careerGuide = require('./src/career-test/guide');
 const attachment = require('./src/attachment/site');
-const testPaths = {iq:'iq-pilot/',attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+const iqGuide = require('./src/iq-pilot/guide');
+const testPaths = {iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
 function attachmentDocument(L) {
   const {ui,names} = attachment.data(L.lang);
   const name = names[1], h = name+' · '+ui.book;
@@ -593,7 +598,7 @@ const navHtmlFor = (L, base, cur) => {
     (L.content.careerTest ? drop(L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu') : '') +
     (hasTests(L) ? drop(attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu') : '') +
     (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
-    (hasTests(L) ? a(['iq', testPaths.iq, L.content.tests.iq.name]) : '') +
+    (hasTests(L) ? drop(L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu') : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
@@ -2073,6 +2078,7 @@ for (const L of locales) {
         for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))
           writeContentPage(L, testPaths.career+slug+'/', article);
       }
+      for(const [sub,page] of iqGuide.pages(L,escFull)) writeContentPage(L,sub,page);
       const atMeta = require('./src/attachment/blank.json')[L.lang];
       const atForm = makePaper('attachment','../../',t('pages.pdf.meta',{pages:4,size:fmtSize(atMeta)}));
       for(const [sub,page] of attachment.pages(L,escFull,{endpoint:payEndpoint,site:cfg.siteUrl,minutes:offerMinutes,
@@ -2080,8 +2086,8 @@ for (const L of locales) {
         writeContentPage(L,sub,page);
       const T = testCatalog(C,L), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
       // IQ has no printable questionnaire. Include it in the interactive directory only.
-      T.items.push({test:'iq', ...T.iq});
-      const TEST_LINKS = { iq:{href:'../'+testPaths.iq, worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      T.items.push({test:'iq', ...T.iq, more:T.iqGuide.labels.what});
+      const TEST_LINKS = { iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
@@ -2384,7 +2390,7 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
   .replace(/__CONTACT__/g, escFull(feedbackEmail)));
 
 if(!ONLY||ONLY.includes('ru')) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS);
-// Russian pilot for invited participants. Free result stays local. Only the optional order submits responses.
+// The free IQ result stays local. Only the optional order submits responses.
 if (!ONLY || ONLY.includes('ru')) {
   const pilot = path.join(OUT, pathOf('ru'), 'iq-pilot');
   fs.mkdirSync(pilot, {recursive:true});
@@ -2393,6 +2399,10 @@ if (!ONLY || ONLY.includes('ru')) {
 const thinkingIntl = require('./src/iq-pilot/international');
 for (const lang of thinkingIntl.languages) {
   if (!ONLY || ONLY.includes(lang)) thinkingIntl.publish(path.join(OUT, pathOf(lang)), lang);
+}
+for (const L of locales) {
+  const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
+  fs.writeFileSync(file, iqGuide.welcome(fs.readFileSync(file,'utf8'), L, escFull));
 }
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');

@@ -1044,6 +1044,137 @@
       "h1": "6 tests gratis de CI, personalidad, trabajo y relaciones",
       "lead": "Elige la pregunta que más te interese. Compara cuánto dura cada test y qué resultados puedes consultar gratis y sin registrarte.",
       "iq": {"name": "Test de CI", "text": "Resuelve ejercicios con figuras, números y palabras. Consulta gratis una estimación de tu CI y la solución de cada ejercicio paso a paso.", "facts": ["24 preguntas · Sin límite de tiempo", "Soluciones gratuitas", "Versión piloto"], "button": "Hacer el test de CI"},
+      "iqGuide": {
+        "labels": {
+          "what": "¿Qué es el CI?",
+          "results": "Cómo interpretar tu resultado",
+          "practice": "Cómo practicar",
+          "report": "Informe y plan de 30 días",
+          "faq": "Preguntas frecuentes",
+          "try": "Pruébalo",
+          "reveal": "Ver la solución",
+          "check": "Comprueba tu razonamiento",
+          "related": "También te puede interesar",
+          "sources": "Fuentes",
+          "correct": "Aciertos",
+          "before": "Antes del giro",
+          "after": "Después del giro",
+          "free": "Resultado gratuito",
+          "paid": "PDF personalizado"
+        },
+        "what": {
+          "title": "Qué es el cociente intelectual y qué te dice un test",
+          "lead": "Dos personas aciertan 17 preguntas. A una se le da bien girar figuras mentalmente y la otra detecta enseguida la relación entre dos palabras. ¿Qué puedes aprender de sus respuestas si la puntuación es idéntica?",
+          "first": "¿De dónde sale el 100?",
+          "p": "En un test estandarizado de cociente intelectual (CI) se compara tu rendimiento con el de un grupo de referencia. Muchas escalas sitúan la media en 100. Para interpretar la cifra hay que saber cómo se hizo la comparación y con quién.",
+          "second": "Qué ejercicios encontrarás",
+          "q": "Primero descubrirás patrones y moverás figuras mentalmente. Después trabajarás con números y sacarás conclusiones a partir de textos. Cada parte incluye dos ejemplos y seis ejercicios que puntúan.",
+          "third": "Qué significa que sea una versión piloto",
+          "r": "Aún no disponemos de baremos por edad. La puntuación refleja los aciertos de este intento. No permite saber qué posición ocupas entre las personas de tu edad. Revisa primero una pregunta que te haya hecho dudar, aunque hayas acertado."
+        },
+        "patterns": {
+          "title": "Cómo detectar dos reglas en una serie de figuras",
+          "lead": "La forma puede seguir una regla y el relleno, otra. Es fácil elegir la figura adecuada y fallar al decidir si va rellena.",
+          "method": "Nombra las figuras de la primera fila de izquierda a derecha. Busca la primera figura en la fila siguiente. Ahora fíjate solo en cómo se alternan las figuras rellenas y las que tienen únicamente el contorno.",
+          "prompt": "¿Qué figura falta abajo a la derecha? Decide también si debe ir rellena.",
+          "answer": "Un triángulo relleno. En cada fila, la primera figura de la anterior pasa al final. Tras el cuadrado y el círculo toca un triángulo. Como el círculo está vacío, el triángulo va relleno.",
+          "tip": "Recorre la última columna de arriba abajo. Ya hay un cuadrado y un círculo. La figura de abajo debe tener el mismo relleno que la de arriba.",
+          "alt": "Primera fila, círculo relleno, triángulo vacío y cuadrado relleno. Segunda, triángulo vacío, cuadrado relleno y círculo vacío. Tercera, cuadrado relleno, círculo vacío y un hueco."
+        },
+        "spatial": {
+          "title": "Razonamiento espacial y giros mentales",
+          "lead": "Sigue un punto concreto de la figura mientras la giras. Así podrás distinguir un giro de una imagen en el espejo aunque varias casillas sean idénticas.",
+          "method": "Imagina una hoja sobre la mesa. Gírala sin darle la vuelta. Sigue primero el punto y después el lado largo de la figura.",
+          "prompt": "Gira la figura un cuarto de vuelta en el sentido de las agujas del reloj. ¿Dónde quedará el punto? ¿Qué tres casillas quedarán alineadas?",
+          "answer": "El punto pasa del centro del borde superior al centro del borde derecho. La columna izquierda forma la fila superior. La casilla con el punto queda debajo del extremo derecho.",
+          "tip": "Si te queda una columna vertical a la derecha, quizá hayas intercambiado izquierda y derecha como en un espejo. En ese caso el punto seguiría arriba.",
+          "alt": "Cuadrícula de tres por tres. Están ocupadas la columna izquierda y la casilla superior central, que lleva un punto.",
+          "final": "Están ocupadas la fila superior y la casilla central derecha, que lleva un punto."
+        },
+        "numbers": {
+          "title": "Cómo resolver series numéricas calculando las diferencias",
+          "lead": "A veces el patrón aparece al mirar los saltos entre números. Anota debajo de cada pareja cuánto aumenta el segundo respecto al primero.",
+          "method": "Los tres primeros saltos son 3, 6 y 9. Comprueba si el cuarto sigue la misma pauta. Guarda el último número de la serie para verificar la respuesta.",
+          "prompt": "Los saltos aumentan siempre en la misma cantidad. ¿Qué número falta?",
+          "answer": "49. Después de sumar 12 toca sumar 15. Al sumar 15 a 34 obtienes 49. El salto siguiente es de 18, así que llegas a 67.",
+          "tip": "Si vuelves a sumar 12, obtienes 46. Para llegar a 67 tendrías que sumar 21 y se rompería la progresión de los saltos."
+        },
+        "verbal": {
+          "title": "Analogías verbales y cómo encontrar la relación precisa",
+          "lead": "Un cronómetro, la velocidad y la meta nos hacen pensar en una carrera. Para resolver una analogía, identifica la función de cada palabra dentro de su pareja.",
+          "method": "Construye una frase con las dos primeras palabras. Prueba a cambiar los sustantivos manteniendo el mismo verbo y el mismo orden.",
+          "prompt": "¿Qué opción completa la segunda pareja siguiendo la relación de la primera?",
+          "answer": "El tiempo transcurrido. El termómetro mide la temperatura y el cronómetro mide el tiempo transcurrido. Cada pareja une un instrumento con la magnitud que mide.",
+          "tip": "Para calcular la velocidad también necesitas la distancia. La meta indica dónde termina la carrera. ¿Cuál de las opciones puedes leer directamente en la pantalla del cronómetro?",
+          "from": "Termómetro",
+          "to": "Temperatura",
+          "tool": "Cronómetro",
+          "x": "Velocidad",
+          "y": "Tiempo transcurrido",
+          "z": "Meta"
+        },
+        "results": {
+          "title": "Cómo se calcula tu CI orientativo en este test",
+          "lead": "Se parte de 40 y se suman 5 puntos por acierto. Mueve el control para probar distintos resultados. Este ejemplo funciona sin consultar tus respuestas.",
+          "first": "Cómo se obtienen 125 puntos",
+          "p": "Con 17 aciertos de 24 sumas 125 puntos. Los errores y las preguntas en blanco suman cero. El tiempo y los ocho ejemplos no cuentan. Si dejas todo en blanco, no verás una puntuación.",
+          "second": "Por qué la escala termina en 160",
+          "q": "Hay 24 preguntas puntuables. Si aciertas todas, la fórmula da 160. Otros tests tienen sus propios límites. Aquí 100 equivale a 12 aciertos. Todavía desconocemos la media de los participantes.",
+          "third": "Dos maneras de sumar 17",
+          "r": "Puedes acertar 6, 5, 4 y 2 preguntas por bloque, o bien 3, 4, 5 y 5. En el primer caso, empieza por las analogías verbales. En el segundo, revisa los patrones visuales. El desglose te ayuda a decidir qué practicar."
+        },
+        "practice": {
+          "title": "Cómo aprender de un ejercicio que te costó resolver",
+          "lead": "Elige una pregunta en la que hayas dudado entre dos respuestas. Trata de explicar qué diferencia una opción de la otra.",
+          "first": "Reconstruye tu razonamiento",
+          "p": "Oculta la solución y escribe la regla que aplicaste. Por ejemplo, cada fila contiene tres figuras distintas. Busca una opción incorrecta que también cumpla esa regla.",
+          "second": "Cambia una condición",
+          "q": "Si pasaste por alto el relleno, dibuja la misma fila intercambiando las figuras vacías y las rellenas. Predice cómo cambiará la respuesta antes de dibujarla.",
+          "third": "Prueba con un ejercicio nuevo",
+          "r": "Unos días después, intenta detectar las dos reglas sin pistas en otro ejemplo. Recordar los ejercicios puede mejorar la puntuación al repetir el test. Ese aumento por sí solo no demuestra un cambio en el CI.",
+          "challenge": "Los saltos crecen siempre en la misma cantidad. ¿Cuáles son los dos números siguientes?",
+          "answer": "65 y 89. Los saltos de 4, 8, 12 y 16 aumentan de 4 en 4. Ahora toca sumar 20 y después 24. El segundo número sirve para comprobar la regla."
+        },
+        "report": {
+          "title": "Qué incluye el informe de CI con el plan de 30 días",
+          "lead": "Puedes consultar todas las soluciones gratis. El cuaderno opcional te permite volver a tus errores y practicar con nuevos ejercicios.",
+          "free": "En pantalla verás los resultados por bloque, los aciertos, los errores y las preguntas en blanco. Pulsa un número para ver la explicación. Puedes descargar tus respuestas en CSV.",
+          "paid": "El PDF de 40 páginas incluye el análisis de las 24 preguntas, un calendario y 60 ejercicios nuevos con soluciones. Hay dos por día y espacio para registrar tus respuestas.",
+          "heading": "Un día de práctica",
+          "step": "Elige un día en el calendario de la página 15. Resuelve los dos ejercicios antes de consultar las soluciones del final. Anota cuántos has resuelto sin ayuda.",
+          "example": "Si confundiste un giro con un reflejo, esa destreza podría estar entre tus seis prioridades. Practicarás cada una de ellas cuatro veces y las demás dos veces."
+        },
+        "faq": {
+          "title": "Preguntas frecuentes sobre el test de CI",
+          "lead": "Cómo aprovechar los ejemplos, hacer una pausa, corregir tus respuestas y consultar las soluciones al terminar.",
+          "items": [
+            {
+              "q": "¿Necesito un cronómetro?",
+              "a": "No. Elige un momento tranquilo. Puedes hacer una pausa y la rapidez no afecta a la puntuación."
+            },
+            {
+              "q": "¿Para qué sirven los dos ejemplos iniciales de cada bloque?",
+              "a": "Te ayudan a familiarizarte con el formato. Lee las soluciones para entender la tarea. Solo puntúan las seis preguntas siguientes."
+            },
+            {
+              "q": "¿Puedo cambiar una respuesta?",
+              "a": "Antes de terminar, pulsa el número de la pregunta en la pantalla de revisión. Después de terminar, el mismo número abre la explicación."
+            },
+            {
+              "q": "¿Qué hago si veo otra solución posible?",
+              "a": "Elige la opción que mejor puedas justificar y marca la pregunta. Después compara tu regla con la explicación. La marca no afecta a la puntuación."
+            },
+            {
+              "q": "¿En qué idioma me conviene hacer el test?",
+              "a": "Elige el idioma en el que percibas mejor los matices. Las preguntas verbales están adaptadas y todavía no se ha comprobado si las puntuaciones son comparables entre idiomas."
+            },
+            {
+              "q": "¿Tengo que dar mi correo para ver los resultados?",
+              "a": "No. Los resultados y las soluciones se consultan gratis en pantalla. Solo pedimos tu correo si encargas el PDF personalizado."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Cómo actúa, se comunica y toma decisiones. Verá su estilo predominante entre los cuatro (D, I, S, C), cuál de los 16 perfiles es el suyo, sus puntos fuertes y sus áreas de mejora.", "facts": ["96 afirmaciones · unos 10 minutos", "4 estilos y 16 perfiles", "Gratis, sin registro"], "button": "Hacer el test DISC", "more": "Qué es DISC" },
         { "test": "bigfive", "name": "Test Big Five (los cinco grandes)", "text": "Los cinco grandes rasgos de personalidad que estudia la psicología actual: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo.", "facts": ["100 afirmaciones · unos 15 minutos", "5 rasgos y 10 aspectos", "Gratis, sin registro"], "button": "Hacer el test Big Five", "more": "Qué es el Big Five" }

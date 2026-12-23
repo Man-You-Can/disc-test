@@ -1044,6 +1044,137 @@
       "h1": "6 free tests for IQ, personality, careers and relationships",
       "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
       "iq": {"name": "IQ test", "text": "Solve puzzles with shapes, numbers and words. Get an IQ estimate and see how to solve each question for free.", "facts": ["24 questions · No time limit", "Free solutions", "Pilot version"], "button": "Take the IQ test"},
+      "iqGuide": {
+        "labels": {
+          "what": "What is IQ?",
+          "results": "Understanding your score",
+          "practice": "How to practice",
+          "report": "PDF report and 30-day plan",
+          "faq": "Frequently asked questions",
+          "try": "Try it yourself",
+          "reveal": "Show the solution",
+          "check": "Check your reasoning",
+          "related": "Related reading",
+          "sources": "Sources",
+          "correct": "Correct answers",
+          "before": "Before rotation",
+          "after": "After rotation",
+          "free": "Free results",
+          "paid": "Personalized PDF"
+        },
+        "what": {
+          "title": "What is IQ and what can a test tell you?",
+          "lead": "Two people get 17 questions right. One can picture a shape turning in space. The other spots connections between words. They share a score, yet each has a different reason to look more closely at the answers.",
+          "first": "Where does 100 come from?",
+          "p": "A standardized IQ test compares performance with that of a reference group. Many IQ scales set the average at 100. To interpret a score you need to know which group was used and how the comparison was made.",
+          "second": "What you’ll do here",
+          "q": "First, find patterns in pictures and imagine moving shapes. Then look for rules in numbers and draw conclusions from words. Each section starts with two practice questions, followed by six scored questions.",
+          "third": "What the pilot can tell you",
+          "r": "We don’t have age norms for these questions yet. The scale reflects the number you solved on this attempt. It can’t tell you where you rank among people your age. Start by revisiting a question you were unsure of, even if you got it right."
+        },
+        "patterns": {
+          "title": "How to find a second rule in a pattern of shapes",
+          "lead": "The shape and the shading can follow different rules. You might pick the right shape and still miss the answer because of its fill.",
+          "method": "Name the shapes in the first row from left to right. Where does the first shape go in the next row? Now ignore the shapes and compare the shading of neighboring cells.",
+          "prompt": "What belongs in the bottom right corner? Decide on both the shape and the shading.",
+          "answer": "A solid triangle. The first shape moves to the end of each new row, so a triangle follows the square and circle. Solid and outline shapes alternate. A solid shape follows the outline circle.",
+          "tip": "Read down the right column. It already contains a square and a circle. The last shape should have the same shading as the first.",
+          "alt": "Row one has a solid circle, outline triangle and solid square. Row two has an outline triangle, solid square and outline circle. Row three has a solid square, outline circle and a gap."
+        },
+        "spatial": {
+          "title": "Spatial reasoning and the art of turning a shape in your head",
+          "lead": "Pick one point on a shape and track it as the shape turns. This helps you tell a rotation from a mirror image, even when several squares look alike.",
+          "method": "Imagine a sheet of paper lying flat on a table. Turn it without flipping it over. Follow the dot first, then the long side of the shape.",
+          "prompt": "Rotate the shape a quarter turn clockwise. Where will the dot end up? Which three cells will form a straight line?",
+          "answer": "The dot moves from the top center to the middle of the right edge. The left column becomes the top row. The dotted cell sits just below the right end of that row.",
+          "tip": "If you ended up with a vertical strip on the right, you may have reflected the shape from left to right. That would leave the dot at the top.",
+          "alt": "A three-by-three grid with the left column and the top middle cell filled. The dot is in the top middle cell.",
+          "final": "The top row is filled. A dot marks the middle cell on the right."
+        },
+        "numbers": {
+          "title": "Number sequences and the gaps between terms",
+          "lead": "A sequence often makes more sense once you look at the jumps between numbers. Under each neighboring pair, write how much the second number exceeds the first.",
+          "method": "The first three jumps are 3, 6 and 9. Check whether the next jump fits. Save the last number in the sequence to test your answer.",
+          "prompt": "The jumps increase by the same amount each time. Which number is missing?",
+          "answer": "49. The jump after 12 is 15. Add 15 to 34 to get 49. The following jump is 18, which takes you to 67.",
+          "tip": "Repeating the jump of 12 gives 46. You’d then need a jump of 21 to reach 67, breaking the steady increase."
+        },
+        "verbal": {
+          "title": "Verbal analogies and how to find the exact relationship",
+          "lead": "A stopwatch, speed and a finish line all bring a race to mind. An analogy asks you to identify the role each word plays in a pair.",
+          "method": "Turn the first pair into a sentence in which you can replace both nouns. Keep the same verb and word order when you try the second pair.",
+          "prompt": "Which option completes the second pair with the same relationship?",
+          "answer": "Elapsed time. A thermometer measures temperature and a stopwatch measures elapsed time. Each pair links an instrument to the quantity it measures.",
+          "tip": "To calculate speed you would also need a distance. A finish line tells you where the race ends. Neither is the reading on a stopwatch.",
+          "from": "Thermometer",
+          "to": "Temperature",
+          "tool": "Stopwatch",
+          "x": "Speed",
+          "y": "Elapsed time",
+          "z": "Finish line"
+        },
+        "results": {
+          "title": "How your estimated IQ is calculated on this test",
+          "lead": "Start at 40 and add 5 points for each correct answer. Move the slider to explore the scale. This example doesn’t access your answers.",
+          "first": "How 17 correct answers give 125",
+          "p": "With 17 correct answers out of 24, the formula gives 125. Incorrect and skipped answers add zero. The eight practice questions and time taken don’t count. If you skip every question, no score is displayed.",
+          "second": "Why the scale stops at 160",
+          "q": "There are 24 scored questions, so a perfect score gives 160. Other tests have their own ranges. On this scale 100 means 12 correct answers. We don’t yet know the average score of participants.",
+          "third": "Two ways to get 17",
+          "r": "Section totals of 6, 5, 4 and 2 add up to 17. So do 3, 4, 5 and 5. The first person could start with verbal reasoning, the second with visual patterns. Those four numbers give you a better starting point for practice."
+        },
+        "practice": {
+          "title": "How to learn from a question you missed",
+          "lead": "Choose one problem where you hesitated between two answers. Can you describe exactly what sets those choices apart?",
+          "first": "Reconstruct your reasoning",
+          "p": "Cover the solution and write down the rule you used. You may have noticed that each row has three different shapes. Find an incorrect option that also fits your rule.",
+          "second": "Change one condition",
+          "q": "If you missed a shading rule, draw the same row with the solid and outline shapes swapped. Predict what will change in the answer before you draw it.",
+          "third": "Track what you can do on a fresh problem",
+          "r": "A few days later, try an unfamiliar example. Could you spot both rules without a hint? Remembering a test can improve your score on a second attempt. A higher score alone doesn’t establish a change in IQ.",
+          "challenge": "The jumps in this sequence increase by a constant amount. Find the next two numbers.",
+          "answer": "65 and 89. The jumps of 4, 8, 12 and 16 grow by 4, so the next jumps are 20 and 24. Finding a second number helps check your rule."
+        },
+        "report": {
+          "title": "Inside the IQ report and 30-day practice plan",
+          "lead": "You can review every solution for free. The optional workbook lets you revisit your own mistakes and apply the same ideas to new problems.",
+          "free": "See the four section scores, correct answers, mistakes and skips on screen. Select a question number to see the reasoning. You can save your answers as a CSV file.",
+          "paid": "The 40-page PDF covers all 24 questions and includes a calendar and 60 new problems with solutions. You get two a day, with space to enter answers and track your progress.",
+          "heading": "A day in the workbook",
+          "step": "Choose a day on the calendar on page 15. Try both problems before checking the solutions at the back. Enter the number you solved on your own.",
+          "example": "If you confused a reflection with a rotation, that skill might be one of your six priorities. You practice each priority four times and each remaining skill twice."
+        },
+        "faq": {
+          "title": "Common questions about taking the IQ test",
+          "lead": "Find out how practice questions work, when you can change your answers and what happens once you finish.",
+          "items": [
+            {
+              "q": "Do I need a timer?",
+              "a": "No. Set aside some quiet time. You can pause the test, and speed has no effect on your score."
+            },
+            {
+              "q": "Why does each section start with two examples?",
+              "a": "They introduce the format. Read the solutions to see what the task involves. Only the next six questions count."
+            },
+            {
+              "q": "Can I change an answer?",
+              "a": "Select a number on the review screen before you finish. After you finish, that number opens the solution."
+            },
+            {
+              "q": "What if I see another possible solution?",
+              "a": "Choose the answer you can best justify and flag the question. Compare your rule with the explanation afterwards. The flag doesn’t affect your score."
+            },
+            {
+              "q": "Which language should I use?",
+              "a": "Choose the language in which you find it easiest to pick up nuances. We adapted the verbal questions for each language. Comparability across languages has yet to be verified."
+            },
+            {
+              "q": "Do I need an email address for my results?",
+              "a": "No. Your results and the solutions are free to view on screen. We ask for an email address only if you order the personalized PDF."
+            }
+          ]
+        }
+      },
       "items": [
         { "test": "disc", "name": "DISC test", "text": "How you act, communicate and make decisions. You will see your primary style out of four (D, I, S, C), which of the 16 profiles fits you, and your strengths and growth areas.", "facts": ["96 statements · about 10 minutes", "4 styles, 16 profiles", "Free, no sign-up"], "button": "Take the DISC test", "more": "What is DISC?" },
         { "test": "bigfive", "name": "Big Five personality test", "text": "The five core personality traits studied in modern psychology: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.", "facts": ["100 statements · about 15 minutes", "5 traits, 10 aspects", "Free, no sign-up"], "button": "Take the Big Five test", "more": "What is the Big Five?" }

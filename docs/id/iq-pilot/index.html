@@ -13,13 +13,30 @@ body{margin:0;background:light-dark(#edf0f6,#10131b)}
 main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
 @media(max-width:580px){main{margin:0;padding:0}}
 </style>
-</head><body><main>
+<style>
+.iq-directory{display:flex;align-items:center;gap:1.2em;margin:0 6px 14px;font-size:15px;position:relative}
+.iq-directory a,.iq-directory summary{display:block;color:var(--ink);cursor:pointer;text-decoration:none;padding-block:9px}
+.iq-directory summary{list-style:none;font-weight:600}.iq-directory summary::-webkit-details-marker{display:none}
+.iq-directory summary::after{content:"";display:inline-block;margin-inline-start:9px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+.iq-directory [open] summary::after{transform:rotate(225deg)}
+.iq-directory .navdrop{position:absolute;inset-inline-start:0;top:100%;width:min(330px,100%);max-height:60vh;overflow:auto;padding:8px;z-index:5;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px #17223c20}
+.iq-directory .navdrop a{padding:10px;border-radius:8px}.iq-directory a:is(:hover,:focus-visible){background:var(--tone)}
+</style><script>
+document.addEventListener('keydown', function(e) {
+  const d=document.querySelector('.iq-directory details[open]');
+  if(d&&e.key==='Escape'){e.preventDefault();d.open=false;d.querySelector('summary').focus()}
+});
+document.addEventListener('click', function(e) {
+  const d=document.querySelector('.iq-directory details[open]');
+  if(d&&!d.contains(e.target))d.open=false;
+});
+</script></head><body><main>
 <noscript>Aktifkan JavaScript untuk mengikuti tes.</noscript>
 <section id="iq-all-id" class="b0" lang="id" dir="ltr" aria-label="Tes penalaran">
   <div class="stage"></div>
   <p class="storageNote" role="status" hidden></p>
   <span class="announce" role="status" aria-live="polite"></span>
-  <template class="welcome">
+  <template class="welcome"><nav class="iq-directory" aria-label="Tes IQ"><a href="../">Beranda</a><details class="navmenu iq-menu"><summary>Tes IQ</summary><div class="navdrop"><a href="what/">Apa itu IQ?</a><a href="patterns/">Pola gambar</a><a href="spatial/">Penalaran spasial</a><a href="numbers/">Penalaran numerik</a><a href="verbal/">Penalaran verbal</a><a href="results/">Cara membaca hasil</a><a href="practice/">Cara berlatih</a><a href="report/">Laporan PDF dan rencana 30 hari</a><a href="faq/">Pertanyaan umum</a></div></details></nav>
     <div class="banner">
       <div>
         <div class="overline">Versi uji coba</div>
