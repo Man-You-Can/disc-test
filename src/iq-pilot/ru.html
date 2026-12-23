@@ -39,7 +39,7 @@ main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
     <div class="catalog"></div>
     <div class="intro">
       <p>В каждом блоке две тренировки с разбором и шесть основных заданий. Все восемь тренировок вне зачёта.</p>
-      <p>Выбирайте один ответ из шести. Задание можно пропустить и вернуться к нему в конце. В конце вы увидите число верных ответов, разбор решений и ориентировочный балл IQ-теста по условной шкале от 40 до 160. Тест проходит пилотный этап стандартизации. Возрастных норм пока нет.</p>
+      <p>Выбирайте один ответ из шести. Задание можно пропустить и вернуться к нему в конце. В конце вы увидите число верных ответов, разбор решений и результат «Ваш ориентировочный IQ» по условной шкале от 40 до 160. Тест проходит пилотный этап стандартизации. Возрастных норм пока нет.</p>
       <p>Тест и разбор решений бесплатны. По желанию после теста можно заказать персональный PDF с программой на 30 дней за 990 ₽.</p>
     </div>
     <label class="known cursor-interaction"><input type="checkbox">Мне уже встречались задания из этого теста</label>
@@ -1196,7 +1196,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     const points=40+5*right;
     const showScore=done && skip<24;
     const score=showScore?`<div class="testscore">
-      <div class="scoretitle">Ориентировочный балл IQ-теста*</div>
+      <div class="scoretitle">Ваш ориентировочный IQ*</div>
       <div class="scorevalue"><b>${points}</b><span>Условная шкала<br>40 + 5 × ${right} = ${points}</span></div>
       <div class="scorebar" aria-hidden="true"><span style="width:${100*right/24}%"></span></div>
       <div class="scaleticks" aria-hidden="true"><span>40</span><span>100</span><span>160</span></div>
@@ -1230,7 +1230,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       <p class="explainrow">${msg}</p>${help?`<div class="weak">${help}</div>`:''}
       <div class="navrow ${done?'tallynav':''}">${buttons}</div>`+
       (done&&!local?`<textarea readonly hidden class="datafile" aria-label="Протокол для копирования">${protocol()}</textarea>`:'');
-    live.textContent=(showScore?'Ориентировочный балл IQ-теста '+points+' по условной шкале от 40 до 160. Тест проходит этап стандартизации. ':'')+title+'. '+details;
+    live.textContent=(showScore?'Ваш ориентировочный IQ '+points+' по условной шкале от 40 до 160. Тест проходит этап стандартизации. ':'')+title+'. '+details;
   }
   function questionTop(t,review,edit){
     const tag=t.practice?`Тренировка ${t.i+1} из 2`:`${review?'Разбор':edit?'Правка':'Задание'} ${t.no} из 24`;
