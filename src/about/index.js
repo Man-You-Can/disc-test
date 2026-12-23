@@ -7,6 +7,10 @@ const css = read('page.css'), js = read('page.js');
 const internationalCss = read('international.css'), internationalJs = read('international.js');
 
 module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail }) {
+  const at = require('../attachment/site').data(L.lang);
+  const attachmentCard = `<div class="df-product"><svg class="df-art" viewBox="0 0 78 44" aria-hidden="true"><circle cx="26" cy="22" r="20" fill="#70c8ac"/><circle cx="52" cy="22" r="20" fill="#f3ab72" opacity=".8"/></svg>
+    <h3>${escFull(at.names[1])}</h3><p>${escFull(at.ui.lead)}</p><span class="df-time">${escFull(at.ui.facts)}</span>
+    <a class="df-inline" href="../attachment/">${escFull(at.ui.start)} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a></div>`;
   const ru = L.lang === 'ru';
   const files = ['src/about/page.css', 'src/about/page.js', 'src/about/index.js'];
   const localize = text => text.replaceAll('__LANG__', hl(L.lang)).replaceAll('__DIR__', L.dir)
@@ -16,7 +20,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   if (ru) {
     files.push('src/about-ru.html');
     const c = L.content.careerTest;
-    const content = read('../about-ru.html').replace('{{careerName}}',escFull(c.nav))
+    const content = read('../about-ru.html').replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
       .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
       .replace('{{careerMethod}}',escFull(c.aboutMethod));
     return { ...page, content, css:page.css + '@media(min-width:901px){#disc-founder-ru .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}#disc-founder-ru .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}}' };
@@ -35,6 +39,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   ).join('');
   const content = localize(template).replaceAll('__ROOT_REL__', pathOf(L.lang) ? '../../' : '../')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (key === 'attachmentCard') return attachmentCard;
       if (key === 'options') return options;
       if (key !== 'gap' && !values[key]?.trim()) throw Error(L.lang + ': about.' + key);
       const text = escFull(values[key]);

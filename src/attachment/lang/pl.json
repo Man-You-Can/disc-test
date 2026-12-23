@@ -1,0 +1,433 @@
+{
+  "ui": {
+    "title": "Test stylu przywiązania",
+    "headline": "Jaki jest mój styl przywiązania?",
+    "lead": "Uznanie, jak reagujesz na bliskość, rozłąkę i niepewność w relacjach z partnerem. Uzyskaj swój profil, analizę odpowiedzi i frazy do rozmowy.",
+    "facts": "12 sytuacji · 24 odpowiedzi · 5 minut",
+    "start": "Rozpocznij bezpłatny test",
+    "intro": "Pomyśl o relacjach z jednym partnerem, obecnych lub z przeszłości. W wszystkich sytuacjach kieruj się jednym okresem i tym, jak zazwyczaj reagowałeś wtedy. Bez doświadczenia w relacjach romantycznych wynik będzie trudny do interpretacji.",
+    "prompt": "Do jakiego stopnia każda reakcja przypomina się?",
+    "labels": [
+      "Zupełnie do mnie nie pasuje",
+      "Raczej do mnie nie pasuje",
+      "Częściowo do mnie pasuje",
+      "Raczej do mnie pasuje",
+      "Bardzo do mnie pasuje",
+      "Trudno mi ocenić"
+    ],
+    "scene": "Sytuacja",
+    "result": "Mój profil przywiązania",
+    "finish": "Zobacz wynik",
+    "change": "Zmień odpowiedzi",
+    "reset": "Zacznij od nowa",
+    "choose": "Oceń obie reakcje. Jeśli nie możesz odpowiedzieć, wybierz «Nie mogę ocenić».",
+    "uniform": "Wszystkie oceny są takie same. Sprawdź, jak do Ciebie podchodzą różne, w tym przeciwstawne, twierdzenia. Dopóki nie pokazujemy profilu.",
+    "missing": "Aby uzyskać wynik, potrzebne co najmniej 10 odpowiedzi na każdą skalę. Jeśli chcesz, wróć do pominiętych twierdzeń. Nie trzeba zgadywać.",
+    "anx": "Lęk w relacjach",
+    "avo": "Unikanie bliskości",
+    "up": "Więcej lęku",
+    "right": "Więcej unikania",
+    "average": "Średnia ocena",
+    "count": "Odpowiedzi",
+    "help": "Co Ci pomaga",
+    "hard": "Gdzie jest trudne",
+    "consider": "Pytanie do refleksji",
+    "choice": "Moje 12 sytuacji",
+    "today": "Co spróbować dzisiaj",
+    "memo": "Zapisz poradnik jako PDF",
+    "memoInfo": "Mapa, dwa wnioski i wybrana sytuacja na jednej stronie. Bez rejestracji.",
+    "print": "Druk lub zapis jako PDF",
+    "method": "Jak zrozumieć wynik",
+    "why": "Jak uzyskano punkty",
+    "limit": "Mapa opisuje Twoje odpowiedzi dotyczące jednej relacji. W innym czasie mogą się one różnić. Na ich podstawie nie można wywołać uczuć partnera ani kompatybilności pary.",
+    "pilot": "To autorskie kwestionariusz do samonadzoru. Skale i granice stref nie przeszły jeszcze sprawdzenia psychometrycznego. Wynik nie jest diagnozą.",
+    "calc": "W każdej skali 12 stwierdzeń, z których 6 jest odwrotnych. Dla stwierdzenia odwrotnego odejmujemy ocenę od 6. Opuśczone pytania nie są uwzględniane. Od średniego wyniku odejmujemy 1 i mnożymy przez 25. Zaokrąglamy tylko końcowy indeks.",
+    "zones": "Im wyższy punkt, tym silniejsze obawy, że partner oddali się. Im dalej na prawo punkt, tym wyraźniejsze pragnienie utrzymania dystansu. Średnia strefa każdej skali obejmuje punkty od 2,50 do 3,50. W ten sposób powstaje 9 kombinacji.",
+    "near": "Twój punkt jest blisko granicy. Jedna odpowiedź może zmienić nazwę profilu. Zwróć uwagę na konkretne sytuacje.",
+    "private": "Wynik jest dostępny za darmo bez podania adresu e-mail. Odpowiedzi pozostaną widoczne w tej zakładce, dopóki nie dokonasz zamówienia. Po przeładowaniu strony znikną.",
+    "safe": "Jeśli rozmowa o tym jest niebezpieczna lub przypominasz się o poprzednich relacjach, wykonaj ćwiczenie samodzielnie. Nie ma potrzeby kontaktowania się z byłym partnerem.",
+    "extended": "Rozszerzony raport",
+    "book": "Bliskość i dystans",
+    "tag": "Mój przewodnik po relacjach",
+    "pitch": "Jakie reakcje się powtarają, a gdzie zachowujesz się inaczej? Na 14 stronach porównamy odpowiedzi, szczegółowo przeanalizujemy 3 sytuacje, zaproponujemy 2 rozmowy, ćwiczenie na tydzień oraz kartę do rozmowy w parach.",
+    "focus": "Wybierz jedną sytuację do szczegółowej analizy. Dwie inne dobierzemy na podstawie Twoich odpowiedzi.",
+    "self": "Przeanalizuj dla siebie",
+    "talk": "Przygotuj się do rozmowy",
+    "preview": "Zobacz przykładowy raport",
+    "example": "Przykład z wymyślonymi odpowiedziami",
+    "pay": "Pobierz rozszerzony raport",
+    "consent": "Zgadzam się na przetwarzanie imienia, adresu e-mail, odpowiedzi na 24 twierdzenia, wyboru sytuacji, trybu pracy oraz czasu trwania ćwiczenia w celu dokonania zamówienia, przygotowania i wysłania raportu.",
+    "orderInfo": "Do zamówienia potrzebny jest adres e-mail. Imię na okładce jest opcjonalne. Po opłaceniu przysyłamy plik PDF na adres e-mail. Można go również pobrać w tym przeglądarce.",
+    "policy": "Z Twojej zgody przetwarzamy adres e-mail, imię (opcjonalnie), oceny 24 stwierdzeń, wybraną sytuację, tryb pracy i czas trwania testu. Są potrzebne do przetworzenia zamówienia i przygotowania pliku PDF. Odpowiedzi nie są przekazywane do usługi płatniczej.",
+    "terms": "Rozszerzony raport o przywiązaniu jest generowany na podstawie Twoich odpowiedzi. Zawiera on 3 analizy sytuacji, dialogi i ćwiczenia. Po opłaceniu plik PDF jest wysyłany na adres e-mail. Usługa nie obejmuje konsultacji z psychologiem.",
+    "optional": "Imię na okładce (opcjonalnie)",
+    "pdfTest": "Test w formacie PDF",
+    "what": "Co to jest przywiązanie",
+    "about": "W bliskich relacjach ważne jest zarówno uzyskanie wsparcia, jak i zachowanie osobistego przestrzenia. Ten kwestionariusz pomaga zauważyć, jak reagujesz, gdy partner jest zajęty, gdy potrzebujesz pomocy i gdy opinie się rozchodzą.",
+    "nine": "9 profili przywiązania",
+    "faq": "Pytania i odpowiedzi",
+    "q1": "Czy można przejść test bez partnera?",
+    "a1": "Tak. Oceniasz tylko swoje reakcje. Możesz przypomnieć sobie jedną z poprzednich relacji i przejść test samodzielnie.",
+    "q2": "Czy mój wynik może się zmienić?",
+    "a2": "Odpowiedzi zależą od wybranych relacji i okresu. Jeśli przejdziesz test ponownie, porównaj, co dokładnie się zmieniło w znanych sytuacjach.",
+    "q3": "Co jest dostępne za darmo?",
+    "a3": "Na ekranie zobaczysz mapę, obie skale i analizę wszystkich 12 sytuacji. Pomocnik można zapisać bez rejestracji. Rozszerzony raport kupuje się osobno.",
+    "catalog": "Dla tych, którzy chcą zrozumieć swoje reakcje na bliskość i dystans w parze.",
+    "privacy": "Jak używać odpowiedzi",
+    "paired": "W tej parze brakuje odpowiedzi. Nie dopiszemy jej za was.",
+    "equal": "W tych sytuacjach oceny są podobne. Pomyśl o sytuacji, w której postąpiłeś inaczej. Co pomogło?",
+    "compare": "Porównaj, co czujesz i co jesteś gotowy powiedzieć w tych dwóch sytuacjach.",
+    "aboutProfile": "Jak czytać mapę przywiązania",
+    "oneStep": "Spróbuj zapisać, co zauważyłeś i o czym chciałbyś poprosić. Sformułuj to własnymi słowami.",
+    "note": "Odpowiedzi w analizie są pokazane przed odwróceniem punktów.",
+    "sum": "Suma po odwróceniu",
+    "select": "Wybierz sytuację",
+    "answers": "Moje odpowiedzi",
+    "sheets": "14 stron PDF",
+    "feedback": "Napisz do wsparcia"
+  },
+  "questions": [
+    {
+      "title": "Przerwa po kłótni",
+      "scene": "Maszcie się. Partner proponuje kontynuację rozmowy wieczorem, gdy obaj się uspokicie.",
+      "items": [
+        "Podczas przerwy zaczynam się zastanawiać, czy partner nadal chce być ze mną.",
+        "Nawet gdy się uspokoję, chętnie zostawię swoje emocje dla siebie."
+      ]
+    },
+    {
+      "title": "Ciężki dzień",
+      "scene": "Partner zauważa, że coś Cię rozczuliło, siada obok i pyta, co się stało.",
+      "items": [
+        "Łatwo jest powiedzieć, że teraz szczególnie potrzebuję wsparcia.",
+        "Bóję się, że partner zmęczy się moimi emocjami i odlegnie."
+      ]
+    },
+    {
+      "title": "Wypoczynek osobno",
+      "scene": "Zazwyczaj spędzacie wakacje razem. Tym razem partner wyjechał z przyjaciółmi, a Ty tęsknisz.",
+      "items": [
+        "Czuję, że jesteśmy bliscy, nawet gdy spędzamy czas osobno.",
+        "Niewygodne jest przyznać partnerowi, że tęsknię."
+      ]
+    },
+    {
+      "title": "Po szczerej rozmowie",
+      "scene": "Wczoraj Ty opowiedział(a) partnerowi o czymś bardzo osobistym.",
+      "items": [
+        "Po takiej szczerości chcę na chwilę odlegnąć.",
+        "Szukam oznak, że teraz partner myśli o mnie gorzej."
+      ]
+    },
+    {
+      "title": "Ważna spotkanie",
+      "scene": "Zaniepokojony przed ważnym spotkaniem. Partner proponuje spotkać się z Tobą po nim.",
+      "items": [
+        "Wierzę, że partner będzie tak samo cenił mnie, nawet jeśli spotkanie przejdzie niepowodzeniem.",
+        "Miło jest, że od razu po spotkaniu będę mógł się oprzeć na partnerze."
+      ]
+    },
+    {
+      "title": "Słowa miłości",
+      "scene": "Partner nagle mówi, jak bardzo jesteś dla niego ważny.",
+      "items": [
+        "Chcę zmienić wszystko w żarty, gdy rozmowa staje się tak miła.",
+        "Łatwo mi uwierzyć w szczerość tych słów."
+      ]
+    },
+    {
+      "title": "Odmowa w prośbie",
+      "scene": "Poprosiłeś partnera o małą usługę. Dzisiaj naprawdę nie ma u niego możliwości pomocy.",
+      "items": [
+        "Wciąż czuję, że partnerowi jest ważne, jak idzie mi.",
+        "Jeśli ponownie będę potrzebował pomocy, łatwo będzie się do niego zwrócić."
+      ]
+    },
+    {
+      "title": "Wieczór w dwójkę",
+      "scene": "Po ciężkim tygodniu, kiedy prawie nie widzieliście się, wreszcie macie cichą chwilę na dwóch.",
+      "items": [
+        "Chcę się z partnerem podzielić tym, co mnie w środku.",
+        "Trudno mi się rozluźnić, dopóki partner nie da do zrozumienia, że wszystko między nami jest w porządku."
+      ]
+    },
+    {
+      "title": "Krótkie wiadomości",
+      "scene": "Ostatnie kilka dni partner odpowiada znacznie krócej niż zwykle. Nie wiesz dlaczego.",
+      "items": [
+        "Zaczynam myśleć, że uczucia partnera do mnie ostygły.",
+        "Lekko mogę powiedzieć partnerowi, że brak mi naszego zwyczajnego kontaktu."
+      ]
+    },
+    {
+      "title": "Społeczne plany",
+      "scene": "Oszczędzacie, jak chcielibyście spędzić kolejny rok razem.",
+      "items": [
+        "Nie czuję się dobrze od myśli, że nasze życie będzie coraz bardziej powiązane.",
+        "Czuję, że w planach partnera jest miejsce dla mnie."
+      ]
+    },
+    {
+      "title": "Wieczór w towarzystwie",
+      "scene": "W gościach partner przez większość wieczora rozmawiał z innymi ludźmi. Teraz zostaliście na dwoje.",
+      "items": [
+        "Bóję się, że partnerowi już nie tak ciekaw jestem.",
+        "Nawet jeśli brakowało mi uwagi, chcę to ukryć przed partnerem."
+      ]
+    },
+    {
+      "title": "Różne poglądy",
+      "scene": "Ty i partner patrzą na ważny dla was temat inaczej. Partner pyta, dlaczego to dla was jest tak ważne.",
+      "items": [
+        "Lekko mówię o osobistych doświadczeniach stojących za moją pozycją.",
+        "Czuję, że możemy pozostać bliscy, nawet jeśli każdy zachowuje własną opinię."
+      ]
+    }
+  ],
+  "profiles": {
+    "LL": {
+      "title": "Bliżej stylu bezpiecznego",
+      "summary": "W tych relacjach zwykle udaje Ci się zachować poczucie bliskości, nawet gdy każdy ma własne plany. Wydaje się, że łatwo Ci o to prosić i akceptować.",
+      "example": "Po sporze nadal możesz być zły, ale czuć, że nadal jesteście razem. Może dlatego łatwiej Ci dać rozmowie czas.",
+      "practice": "Pomyśl, co pomogło Ci się pogodzić ostatni raz. Powiedz partnerowi jedną konkretną czynność, którą chciałbyś powtórzyć.",
+      "phrase": "Pomogło mi to, że wczoraj wróciliśmy do rozmowy po spacerze. W następnym razem też zostawmy sobie taką możliwość."
+    },
+    "LM": {
+      "title": "Niski lęk, umiarkowany dystans",
+      "summary": "Rzadko postrzegasz ciszę w komunikacji jako zagrożenie dla relacji. Jednak łatwość dzielenia się osobistym lepiej widać w poszczególnych odpowiedziach.",
+      "example": "Może Ci odpowiadać, gdy partner jest obok po trudnym dniu, choć nie chcesz jeszcze o tym mówić. W takim momencie co jest najprzyjemniejsze – rozmowa, cicha towarzystwo czy czas sam na sam?",
+      "practice": "W następnym trudnym wieczorze spróbuj nazwać, jaka teraz wsparcie najbardziej Ci odpowiada.",
+      "phrase": "Chcę chwilę zostać obok w ciszy. Gdy się zmyślę, opowiem, co się stało."
+    },
+    "LH": {
+      "title": "Bliżej stylu unikającego",
+      "summary": "Rzadko wątpisz w trwałość relacji. Tymczasem myśl o tym, że musisz pokazać, jak bardzo potrzebujesz wsparcia, może budzić niepokój.",
+      "example": "Gdy bliska osoba pyta, jak masz, pierwszym odpowiedzią może być „wszystko w porządku”. Zauważ, czy po tym zawsze naprawdę chcesz zostać sam/a z emocjami.",
+      "practice": "Jeśli potrzebujesz udziału, wybierz jedną małą prośbę, dla której nie trzeba od razu mówić o wszystkim.",
+      "phrase": "Dzień był ciężki. Nie chcę go jeszcze omawiać. Idziemy razem?"
+    },
+    "ML": {
+      "title": "Umiarkowany lęk i łatwość zbliżania się",
+      "summary": "Na podstawie odpowiedzi łatwo mówisz o tym osobistym i przyjmujesz wsparcie. Zaangażowanie partnera wobec Ciebie jest mniej jednoznaczne.",
+      "example": "Gdy zamiast typowego ciepłego wiadomości przychodzi krótkie „ok",
+      "practice": "Spróbuj zacząć od zmiany, którą zauważyłeś/aś, a następnie zadaj jeden otwarte pytanie. Dzięki temu partner ma szansę opowiedzieć, co się dzieje.",
+      "phrase": "Tego tygodnia mało się pisałem/a. Brakuje mi naszych rozmów. Jak u Ciebie sprawy?"
+    },
+    "MM": {
+      "title": "Oba wyniki w środkowym zakresie",
+      "summary": "Żadna z dwóch tendencji w odpowiedziach nie jest wyraźnie przeważająca. Średnie wartości mogą wynikać z wielu odpowiedzi „częściowo",
+      "example": "Porównaj, jak odpowiadałeś na pytania o wieczór w dwóch i o pauzę po kłótni. Czy tak samo łatwo mówisz o tym, co dla Ciebie ważne, w spokojnej chwili, jak w trakcie sporu?",
+      "practice": "Pomyśl o jednej rozmowie, w której było Ci łatwo otworzyć się. Co dokładnie pomogło – czas, miejsce, słowa partnera? Spróbuj powtórzyć jedną z tych sytuacji.",
+      "phrase": "Lżej mówię o tym, co dla mnie ważne, gdy nie pośpieszamy się nigdzie. Znajdźmy czas po obiedzie?"
+    },
+    "MH": {
+      "title": "Umiarkowany lęk, silne unikanie",
+      "summary": "W odpowiedziach widać dążenie do trzymania emocji w sobie. Jak bardzo w tym przypadku boisz się oddalenia partnera, lepiej doprecyzować to w konkretnych sytuacjach.",
+      "example": "Po szczerej rozmowie może być chęć odwrócenia się w bok. Warto posłuchać, czy po prostu chcesz się odpocząć, czy też chcesz dowiedzieć się, jak partner pojął to, co powiedział.",
+      "practice": "Jeśli potrzebujesz pauzy, spróbuj określić, kiedy sam będziesz mógł wrócić do rozmowy. Wybierz czas, który naprawdę Ci odpowiada.",
+      "phrase": "Potrzebuję trochę czasu, by wszystko przemyśleć. Napiszę wieczorem, żebyśmy wybrali czas."
+    },
+    "HL": {
+      "title": "Bliżej stylu lękowego",
+      "summary": "Zazwyczaj łatwo Ci zbliżać się i przyjmować wsparcie. Gdy zwykła komunikacja zmienia się, możesz szybko pojawić się wątpliwości, czy nadal jesteś dla partnera tak ważny, jak wcześniej.",
+      "example": "Poza kłótnią czekanie bywa czasem trudniejsze niż sama rozmowa. Nie wiadomo jeszcze, kiedy się pogodzicie, więc cisza może wydawać się oznaką zagrożenia relacji.",
+      "practice": "Jeśli trudno czekać, spróbujcie ustalić kontakt w przyszłości. To mała prośba, na którą można odpowiedzieć, nawet jeśli obaj jeszcze nie jesteście gotowi do omówienia samej kłótni.",
+      "phrase": "Niełatwo jest pozostać w niepewności. Rozwiążmy, kiedy możemy kontynuować rozmowę?"
+    },
+    "HM": {
+      "title": "Wysoki lęk, umiarkowany dystans",
+      "summary": "W odpowiedziach często pojawia się obawa o to, jak bardzo jesteś ważny dla partnera. Gotowość do pokazania swoich emocji jest umiarkowana.",
+      "example": "Na imprezie możesz czuć brak uwagi partnera. W takiej chwili łatwo uwierzyć w domysły i pominąć prostsze pytanie – czego dokładnie teraz potrzebujesz?",
+      "practice": "Spróbuj nazwaj sobie jedną konkretną potrzebę. Jeśli czujesz się komfortowo, zaproponuj mały krok, który mógłby ją zaspokoić.",
+      "phrase": "Dziś nie miałem czasu na dwójkę. Czy chcesz spacerować ze mną w drodze do domu?"
+    },
+    "HH": {
+      "title": "Bliżej stylu lękowo-unikającego",
+      "summary": "W odpowiedziach widać od razu dwie tendencje. Możesz mocno martwić się o ewentualne oddalenie partnera, a jednocześnie trudno Ci pokazać, jak bardzo bliskosc jest dla Ciebie ważna.",
+      "example": "Po szczerej rozmowie czasem jednocześnie chce się usłyszeć ciepły odzew i być w samotności. Obie potrzeby zasługują na uwagę. Mogą pojawiać się w różne momenty.",
+      "practice": "Gdy czujesz się bezpiecznie, spróbuj nazwać pragnienie utrzymania kontaktu oraz granicę, która jest Ci teraz ważna. Szczegóły można zostawić na później.",
+      "phrase": "Dla mnie ważne, byśmy się utrzymywali w kontakcie. Na razie nie chcę omawiać szczegółów. Czy zostaniesz ze mną chwilę?"
+    }
+  },
+  "reflections": [
+    {
+      "both": "Podczas przerwy może być szczególnie ważne dla Ciebie upewnienie się, że nadal jesteście razem. Przy tym mówienie o uczuciach jest trudne, nawet po tym, jak kłótnia się uspokoiła. Można zacząć od ustalenia czasu rozmowy.",
+      "one": "Jeśli przerwa buduje wątpliwości co do trwałości relacji, co mogłoby pomóc poczekać na kolejną rozmowę?",
+      "two": "Możesz dać sobie czas, by dobrać słowa. Co z przeżytego chciałbyś opowiedzieć, gdy będziesz gotowy?",
+      "reflect": "Co zazwyczaj pomaga Ci wrócić do rozmowy po przerwie?",
+      "phrase": "Dla mnie ważne, by się pogodzić. Na razie dobrać słowa. Wróćmy do tego po kolacji?"
+    },
+    {
+      "both": "Możesz dość bezpośrednio poprosić o udział i jednocześnie przeżywać, że partner zmęczy się Twoimi problemami. Czasami łatwiej zapytać, czy teraz jest wygodnie rozmawiać.",
+      "one": "Czy znasz gotność do poproszenia o wsparcie. Przypomnij sobie, jaka konkretna prośba kiedyś pomogła.",
+      "two": "Jeśli boisz się zmęczyć partnera, spróbuj doprecyzować, czy obecnie jest czas wysłuchać Cię.",
+      "reflect": "W ciężki dzień Ci więcej pomaga rozmowa, pomoc praktyczna czy możliwość bycia obok w ciszy?",
+      "phrase": "Masz dziesięć minut? Chcę opowiedzieć o dzisiejszym dniu. Dla mnie ważne, by mnie po prostu wysłuchali."
+    },
+    {
+      "both": "Możesz czuć bliskość zarówno w obecności, jak i na odległość, choć powiedzieć «przeczuję się» bywa niekomfortowo. Czasami łatwiej jest podzielić się ciepłym wspomnieniem.",
+      "one": "Czy znasz to uczucie, że jesteś blisko nawet gdy jesteście osobno. Co dokładnie pomaga to zachować?",
+      "two": "Czy bywa Ci niekomfortowo mówić, że przeczujesz się. W jaki sposób jeszcze możesz dać do zrozumienia, jak myślisz o partnerze?",
+      "reflect": "Jakie tempo kontaktu w czasie rozłączy pasuje Wam obom?",
+      "phrase": "Dziś przechodzę obok naszego kawiarni i myślę o Tobie. Spójrzmy tam razem, gdy wrócisz?"
+    },
+    {
+      "both": "Po szczerości możesz chcieć odstąpić na bok i jednocześnie dowiedzieć się, czy zmieniło się Twoje podejście do Ciebie. Aby uzyskać odpowiedź, nie musisz ponownie opowiadać całej historii.",
+      "one": "Po szczerym rozmowie możesz chcieć chwilę sam na sam. Jak o tym powiedzieć, zachowując kontakt?",
+      "two": "Możesz obserwować reakcję partnera. Jakie pytanie pomogłoby doprecyzować, jak on pojął opowieść?",
+      "reflect": "Jak chciałbyś kończyć bardzo osobiste rozmowy?",
+      "phrase": "Wczoraj było mi niełatwo o tym mówić. Chciałbym się trochę odpocząć, a potem usłyszeć, jak to było dla Ciebie."
+    },
+    {
+      "both": "Czy znasz pewność siebie w relacji do partnera oraz gotowość do przyjęcia pomocy. Pomyśl, co w propozycji spotkania było szczególnie przyjemne.",
+      "one": "Czy ważne dla Ciebie, że podejście partnera do Ciebie może pozostać takie samo niezależnie od wyniku spotkania. W jaki sposób to zauważasz?",
+      "two": "Odczuwasz, że możesz się opierać o partnera. Co byłoby dla Ciebie pomocne w pierwszych minutach po spotkaniu?",
+      "reflect": "Jak chciałbyś spędzić pierwsze półgodziny po ważnym wydarzeniu?",
+      "phrase": "Spotkajmy się i trochę się przejdźmy. O samym spotkaniu opowiem, gdy się odetchnę."
+    },
+    {
+      "both": "Możesz wierzyć w ciepłe słowa i jednak chcieć się zasmieścić. Może tak wyrażasz miłość. Jak zrozumieć, czy przy tym czujesz się komfortowo w rozmowie?",
+      "one": "Gdy chcesz się zasmieścić, spróbuj zauważyć, czy śmiech pomaga podzielić ciepły moment, czy też szybciej go zakończyć.",
+      "two": "Łatwo wierzysz w słowa partnera. Jak Ci samemu odpowiada na miłość?",
+      "reflect": "Jakie wyrazy miłości są dla Ciebie łatwiejsze do przyjęcia i zauważenia?",
+      "phrase": "Bardzo mi się to podoba. Nawet trochę się zagubiam, gdy tak mówisz."
+    },
+    {
+      "both": "W tej sytuacji zachowujesz poczucie, że Twoja praca jest dla partnera ważna, i jesteś gotowy do ponownego kontaktu. Co pomaga postrzegać odmowę jako brak czasu?",
+      "one": "Udaje Ci się zachować poczucie zaangażowania partnera, nawet gdy nie możesz pomóc. Co dla Ciebie jest oznaką takiego zaangażowania?",
+      "two": "Jesteś gotowy do ponownego kontaktu. Co sprawiłoby, że kolejna prośba byłaby dla Was obu bardziej zrozumiała?",
+      "reflect": "Gdy pomoc dzisiaj jest niemożliwa, co Ci jest wygodniejsze – umówić się na jutro, czy poszukać innego sposobu?",
+      "phrase": "Rozumiem, że dzisiaj nie udaje się. Zobaczmy, kiedy będzie wygodniej?"
+    },
+    {
+      "both": "Chcesz się podzielić tym, co się zgromadziło, ale najpierw ważne jest, by poczuć, że wszystko między wami jest w porządku. Miękki początek rozmowy może pomóc w obu zadaniach.",
+      "one": "Chcesz się podzielić swoimi przeżyciami. Od jakiego momentu tygodnia chciałbyś zacząć?",
+      "two": "Aby się rozluźnić, możesz potrzebować sygnału, że nadal jesteście blisko. Jaki sygnał byłby dla Ciebie najbardziej zrozumiały?",
+      "reflect": "Co pomaga Ci ponownie poczuć bliskość po zająć tygodniu?",
+      "phrase": "Przeczuję naszym wieczorom. Niech na pół godziny odłożymy telefony i spędzimy razem czas?"
+    },
+    {
+      "both": "Krótkie odpowiedzi mogą budzić obawy, że uczucia ostygły. Tymczasem jesteś gotowy powiedzieć bezpośrednio, że przeczujesz o zwyczajnej rozmowie. To daje możliwość doprecyzowania, co się dzieje.",
+      "one": "Możesz powiązać zmianę w korespondencji z uczuciami partnera. Jakie inne wyjaśnienia są możliwe i o czym chciałbyś zapytać?",
+      "two": "Łatwo jest powiedzieć, że przeczujesz o zwyczajnej rozmowie. Jaki format rozmowy pasowałby teraz wam obom?",
+      "reflect": "Jak zazwyczaj rozumiesz, że krótka odpowiedź jest związana z zajętością lub czymś innym?",
+      "phrase": "Ostatnie dni mało się z nami piszemy. Brakuje nam naszych rozmów. Jak ty?"
+    },
+    {
+      "both": "Widzisz swoje miejsce w wspólnych planach, choć coraz ciejsza więź może budzić napięcie. Jakie decyzje jest przyjemne podejmować razem, a które chcesz zostawiać sobie?",
+      "one": "Może Cię martwić, że wasze życie stanie się bardziej powiązane. W jakiej części przyszłości szczególnie ważna jest Ci samodzielność?",
+      "two": "Czy partner uwzględnia Cię w swoich planach? Jakie własne Chceś dodać do tej rozmowy?",
+      "reflect": "Jak w Twoich planach dzielisz czas na sprawy wspólne i osobiste?",
+      "phrase": "Wybierzmy, co chcemy zrobić razem, a co zostanie nam po osobno."
+    },
+    {
+      "both": "Możesz się zastanawiać, czy partner jest zainteresowany Tobą, i jednocześnie ukrywać, że nie dostałeś wystarczająco uwagi. Jeśli chcesz się zbliżyć, możesz zaproponować trochę czasu dla dwóch.",
+      "one": "Po wspólnym wieczoru możesz być zestresowany kwestią zainteresowania partnera Tobą. Jaką część wieczoru chciałbyś omówić?",
+      "two": "Możesz trzymać w sobie chęć otrzymania więcej uwagi. Co byłoby łatwiej powiedzieć o tym wcześniej?",
+      "reflect": "Jak Ci się podoba utrzymywanie kontaktu z partnerem w towarzystwie?",
+      "phrase": "Chciałbym chwilę być z Tobą sam na sam. Przejdźmy razem przed snem?"
+    },
+    {
+      "both": "Udaje Ci się czuć bliskości mimo różnych punktów widzenia i mówić o osobistych przyczynach swojej pozycji. Co pomaga mówić tak z partnerem?",
+      "one": "Łatwo wyjaśniasz, co stoi za Twoją opinią. Jak osobny przykład pomógłby partnerowi lepiej Cię zrozumieć?",
+      "two": "Utrzymujesz poczucie bliskości mimo niezgodności. Na jakich oznakach dowiadujesz się, że usłyszałeś partnera?",
+      "reflect": "Pomyśl o niezgodzie, po której udało Ci się utrzymać kontakt. Co pomogło wtedy?",
+      "phrase": "Wyjaśnijmy sobie najpierw, dlaczego dla każdego to tak ważne. Do rozwiązania można wrócić później."
+    }
+  ],
+  "steps": [
+    "Umówcie się, kiedy wrócicie do rozmowy. Szczegóły kłótni można omówić później, gdy obaj będziecie gotowi.",
+    "Zapytaj, czy teraz jest dobry moment na rozmowę, i powiedz, jakiej pomocy oczekujesz.",
+    "Podziel się jedną rzeczą z dnia, która przypomniała wam o czymś, co dla was obojga jest przyjemne.",
+    "Zadaj jedno pytanie do wczorajszej rozmowy. Wracanie do wszystkich szczegółów nie jest konieczne.",
+    "Zaproponuj, jak spędzić pierwsze minuty razem, niezależnie od tego, jak przebiegnie spotkanie.",
+    "Powiedz, co poczułeś, gdy usłyszałeś te słowa. Możesz zacząć od krótkiego przyznania.",
+    "Jeśli pomoc nadal jest potrzebna, doprecyzuj, kiedy partner będzie miał taką możliwość.",
+    "Zaproponuj krótkie zajęcie dla dwóch, na które u was obojga będzie sił.",
+    "Powiedz, jaką zmianę zauważyłeś i czego brak Ci. Pozostaw partnerowi możliwość opowiedzenia, co się dzieje.",
+    "Wybierz jedną rzecz, którą chciałbyś zaplanować razem, i zapytaj, jak to widzi partner.",
+    "Zaproponuj spędzenie trochę czasu na dwóje. Zacznij od tego, czego chcesz właśnie teraz.",
+    "Zaproponuj opowiedzieć sobie po kolei, co za tym rozwiązaniem stoi dla każdego z was."
+  ],
+  "anna": "Podczas przerwy możesz mieć ochotę upewnić się, że nadal jesteście razem. A mówienie o tym, co Cię dotknęło, jest trudne. Taka przerwa czasem wydaje się spokojniejsza niż to, co odczuwasz w środku.",
+  "names": [
+    "Przywiązanie",
+    "Test stylu przywiązania",
+    "Bezpieczny",
+    "Lękowy",
+    "Unikający",
+    "Lękowo-unikający"
+  ],
+  "back": "Wstecz",
+  "next": "Dalej",
+  "nojs": "Aby ukończyć test, włącz JavaScript w przeglądarce.",
+  "evidence": {
+    "support": "Po ciężkim dniu jesteś gotów powiedzieć, że potrzebujesz wsparcia, nawet jeśli boisz się zmęczyć partnera swoimi przeżyciami.",
+    "difficulty": "Po kłótni może być Ci trudne powiedzieć, że Cię dotknęło, nawet gdy już się uspokoiłeś.",
+    "low": "Zauważyłeś, że taka reakcja Ci mało należy się.",
+    "notes": [
+      "Podczas pauzy może Ci się chcieć upewnić, że nadal jesteście razem. A mówienie o tym, że Cię dotknęło, jest teraz trudne. Taka pauza czasem wydaje się spokojniejsza niż to, jak się czujesz w środku.",
+      "Dla Ciebie jest dość łatwo poprosić o wsparcie. Trudniej jest uwierzyć, że partnerowi wystarczy sił, by Cię wysłuchać.",
+      "Gdy jesteś sam/a, może Ci być trudniej czuć bliskość. Tymczasem powiedzieć „przypominasz mi się",
+      "Po osobistej rozmowie częściej zostajesz przy partnerze, choć możesz szukać oznak, że zdanie partnera o Tobie się zmieniło.",
+      "Cieszysz się, że partner spotka Cię. Wczoraj przed ważnym wydarzeniem trudno było Ci wyobrazić sobie, jak zareaguje na możliwą porażkę.",
+      "Nie chcesz się śmiać w odpowiedzi na miłość. Tymczasem uwierzyć ciepłym słowom od razu bywa trudne.",
+      "Oba odpowiedzi wypadły w środku skali. Pomyśl o konkretnym odmowie. Co mogłoby Ci pomóc zrozumieć, że do partnera można się zwrócić ponownie?",
+      "Po zajętym tygodniu chcesz powiedzieć, co się zgromadziło. Pomyśl, co zazwyczaj pomaga Wam obom przełączyć się z czynności na rozmowę.",
+      "Krótkie odpowiedzi mogą wywołać obawy, że uczucia ostygły. Tymczasem łatwo powiedzieć, że tęsknisz za zwyczajną komunikacją. Przyczyna zmiany nadal jest nieznana.",
+      "Nie przeraża Cię myśl o tym, że Twoje życie będzie ściślej powiązane. Mniej jasne jest, jakie miejsce partner odznacza Ci w swoich planach.",
+      "Gdy partner jest zajęty innymi ludźmi, możesz wątpić w jego zainteresowanie Tobą. Tymczasem jesteś gotowy dać mu do zrozumienia, że nie dostałeś wystarczającej uwagi.",
+      "Oba stwierdzenia brzmią podobnie do Ciebie w pewnym stopniu. Przypomnij sobie sytuację, w której zachowałeś bliskość, mimo że patrzyłeś na kwestię inaczej. Co wtedy Ci pomogło?"
+    ],
+    "pairs": [
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  }
+}

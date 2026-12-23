@@ -1,0 +1,30 @@
+<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="warm" x1="0" x2="0.35" y1="0" y2="1"><stop stop-color="#ffd581"/><stop offset="1" stop-color="#ffebbd"/></linearGradient>
+  <g id="twig">
+   <path d="M10 80Q3 45 45 0" stroke="#22695d" stroke-width="2.6"/>
+   <path d="M36 13Q39-7 62-13Q55 6 36 13M21 34Q8 14 25 0Q35 12 21 34M16 45Q28 22 51 31Q39 47 16 45M11 65Q-13 56-6 34Q8 35 11 65" fill="#48907a"/>
+  </g>
+  <g id="bird">
+   <path d="m99 198-67 92q-3 5-7 3l-10-6 60-101" fill="currentColor"/>
+   <path d="m110 189-59 106q-4 8-11 5l-11-6 55-107" fill="currentColor"/>
+   <path d="m126 201-5 20m23-22-5 22M112 224l9-3 5 5m5-2 8-3 5 5" stroke="#533f33" stroke-width="3.5" stroke-linecap="round"/>
+   <path d="m177 104 20 9-22 8" fill="#443634"/>
+   <path d="M59 196Q74 162 89 107C98 68 148 60 171 92c11 15 6 28 9 44 12 63-45 104-121 60" fill="currentColor"/>
+   <path d="M92 200c68 33 104-18 86-75q-6-20-26-16c-28 6-14 66-60 91" fill="#fff3d4"/>
+   <circle cx="158" cy="99" r="4.3" fill="#192c30"/><circle cx="159.3" cy="97.7" r="1.25" fill="#fff"/>
+   <path d="M58 195Q86 111 122 131c22 14-13 65-64 64" fill="var(--wing,#155351)"/>
+   <path d="M104 146q-3 14-23 32m34-26q-5 14-24 27" stroke="#fff9de" stroke-width="2.6" stroke-linecap="round" opacity=".66"/>
+  </g>
+ </defs>
+ <circle cx="199" cy="153" r="132" fill="url(#warm)"/>
+ <path d="M72 241q40-50 132-37t141 30q-134 19-273 7" fill="#e8b26a" opacity=".4"/>
+ <use href="#twig" transform="translate(48 162) rotate(-35)"/>
+ <use href="#twig" transform="translate(357 148) scale(-1 1) rotate(-26)"/>
+ <path d="M30 240q160-35 325 0l18 6m-36-9 37-19M52 235q-14-3-31-16" stroke="#534940" stroke-width="7" stroke-linecap="round"/>
+ <use href="#bird" color="#268377"/>
+ <use href="#bird" transform="translate(386 19) scale(-.91 .91)" color="#e37651" style="--wing:#b64a3b"/>
+ <path d="M97 226q-31-23-56-20 14 20 56 20m5 0q-19 28-55 27 15-23 55-27m194 1q14-27 53-27-9 22-53 27m14 3q43-6 54 28-35-6-54-28" fill="#28665b"/>
+ <g stroke="#ad5233" stroke-width="3" stroke-linecap="round"><path d="M201 74v-15m15 19 9-12m-39 12-9-12"/></g>
+ <g fill="#cc663d"><circle cx="68" cy="82" r="5"/><circle cx="45" cy="94" r="3"/><circle cx="343" cy="74" r="4"/></g>
+</svg>

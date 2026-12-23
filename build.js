@@ -87,13 +87,13 @@ const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileS
 const careerNavCss = `
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
 }
 @media(min-width:741px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
   .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
   .sitenav .navdrop{font-size:14px;letter-spacing:normal}
 }`;
@@ -541,12 +541,13 @@ const HOWMADE_SUB = 'how-reports-are-made/', hasHowMade = L => !!(L.content.howM
 // там, где в локали есть content.tests и ui['nav.tests'] (валидатор требует их вместе). Прежние пункты шапки не убираются (private/TESTS-PLAN.md, раздел 2.2).
 const careerTest = require('./src/career-test/build');
 const careerGuide = require('./src/career-test/guide');
-const testPaths = {career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
-function testCatalog(C) {
+const attachment = require('./src/attachment/site');
+const testPaths = {attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+function testCatalog(C,L) {
   const tests = C.temperament ? temperament.catalog(C) : C.tests;
   if (!C.careerTest) return tests;
   const { name, catalog } = C.careerTest;
-  return { ...tests, items: [...tests.items, {test:'career',name,...catalog}], choose: [catalog.choose,...tests.choose] };
+  return { ...tests, items: [...tests.items, {test:'career',name,...catalog},attachment.catalog(L)], choose: [attachment.data(L.lang).ui.catalog,catalog.choose,...tests.choose] };
 }
 const temperament = require('./src/temperament/build');
 const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
@@ -573,12 +574,13 @@ const navHtmlFor = (L, base, cur) => {
   return a(['nav.home', '']) + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
     drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
     (L.content.careerTest ? drop(L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu') : '') +
+    (hasTests(L) ? drop(attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu') : '') +
     (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -944,7 +946,7 @@ function testReferences(L, sub) {
   if (!directory && !papers && !work) return '';
   const base = '../'.repeat(sub.split('/').length - 1);
   const link = (path, label) => `<a href="${base}${path}">${escFull(label)}</a>`;
-  const paths = testCatalog(C).items.map(it => ({name:it.name, path:testPaths[it.test]}));
+  const paths = testCatalog(C,L).items.map(it => ({name:it.name, path:testPaths[it.test]}));
   const section = (kind, title, rows) =>
     `<section class="test-links ${kind}"><h2>${title}</h2><ul>${rows.map(row => `<li>${row}</li>`).join('')}</ul></section>`;
   if (directory) {
@@ -964,6 +966,11 @@ function testReferences(L, sub) {
 }
 
 function writeContentPage(L, sub, opts) {
+  if (['privacy/','consent/','refund/','offer/','how-reports-are-made/'].includes(sub) && hasTests(L)) {
+    const a=attachment.data(L.lang);
+    const copy=['privacy/','consent/'].includes(sub) ? a.ui.policy : sub==='how-reports-are-made/' ? a.ui.pitch : a.ui.terms;
+    opts={...opts,content:opts.content+`<section class="attachment-info"><h2>${escFull(a.names[1])}</h2><p>${escFull(copy)}</p><p><a href="../attachment/report/">${escFull(a.ui.book)} · PDF</a></p></section>`};
+  }
   const references = testReferences(L, sub);
   if (references || ['faq/', 'services/', 'how-reports-are-made/'].includes(sub)) {
     const css = `
@@ -1156,7 +1163,7 @@ for (const L of locales) {
   // Keep the free tests separate from paid reports and group services.
   const freeTests = (explain = false) => {
     if (!C.temperament || !hasTests(L)) return '';
-    const items = testCatalog(C).items.map(it =>
+    const items = testCatalog(C,L).items.map(it =>
       `<li><a href="../${testPaths[it.test]}">${escFull(it.name)}</a>${explain ? `<p>${escFull(it.text)}</p>` : ''}</li>`).join('');
     return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
       `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
@@ -1565,6 +1572,11 @@ for (const L of locales) {
     if (retailOffer) editionsFor('disc', retailOffer, 'extended-report', detailsLink || retailOffer.compare, 'buy');
     else personal.push({ id: 'disc', name: sv.name, amount: sv.price, body: `<p>${escFull(sv.text)}</p>` });
     if (hasBfBuy(L)) editionsFor('big-five', bfChoices(L), 'big-five', catalog.test, 'last');
+    if(payEndpoint && hasTests(L)) {
+      const a=attachment.data(L.lang);
+      personal.push({id:'attachment', name:a.ui.book+' · '+a.names[0],amount:sv.price,
+        body:`<p>${escFull(a.ui.pitch)}</p><p><a class="more" href="../attachment/report/">${escFull(a.ui.preview)} ${arrow(L)}</a> · <a class="more" href="../attachment/">${escFull(a.ui.start)} ${arrow(L)}</a></p>`});
+    }
     const cr = C.careerTest?.report;
     if (cr && payEndpoint) personal.push({
       id: 'career', name: cr.name, amount: sv.price,
@@ -2004,8 +2016,13 @@ for (const L of locales) {
         for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))
           writeContentPage(L, testPaths.career+slug+'/', article);
       }
-      const T = testCatalog(C), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
-      const TEST_LINKS = { career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      const atMeta = require('./src/attachment/blank.json')[L.lang];
+      const atForm = makePaper('attachment','../../',t('pages.pdf.meta',{pages:4,size:fmtSize(atMeta)}));
+      for(const [sub,page] of attachment.pages(L,escFull,{endpoint:payEndpoint,site:cfg.siteUrl,minutes:offerMinutes,
+        regular:langPair(L)[0],price:langPair(L)[1],lang:L.lang,currency:C.services.currency},atForm,path.join(OUT,pathOf(L.lang),testPaths.attachment)))
+        writeContentPage(L,sub,page);
+      const T = testCatalog(C,L), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
+      const TEST_LINKS = { attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +

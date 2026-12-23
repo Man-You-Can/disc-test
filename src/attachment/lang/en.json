@@ -1,0 +1,433 @@
+{
+  "ui": {
+    "title": "Attachment style test",
+    "headline": "What’s my attachment style?",
+    "lead": "Discover how you respond to intimacy, separation, and uncertainty in your relationship with your partner. Get your profile, answer analysis, and conversation phrases.",
+    "facts": "12 situations · 24 answers · 5 minutes",
+    "start": "Take the test for free",
+    "intro": "Recall your relationship with one partner, current or past. For all situations, focus on one period and how you typically reacted back then. Without romantic relationship experience, results will be difficult to interpret.",
+    "prompt": "How much does each reaction resemble yours?",
+    "labels": [
+      "Not at all like me",
+      "A little like me",
+      "Somewhat like me",
+      "Mostly like me",
+      "Very much like me",
+      "I can’t tell"
+    ],
+    "scene": "Situation",
+    "result": "My attachment profile",
+    "finish": "View results",
+    "change": "Change answers",
+    "reset": "Start over",
+    "choose": "Rate both reactions. If you can't answer, select 'I can't rate'.",
+    "uniform": "All ratings are the same. Check how different, including opposite, statements apply to you. We don't show the profile yet.",
+    "missing": "You need at least 10 answers on each scale to get results. If you want, go back to skipped statements. You don't need to guess.",
+    "anx": "Relationship anxiety",
+    "avo": "Avoidance of intimacy",
+    "up": "More anxiety",
+    "right": "More avoidance",
+    "average": "Average score",
+    "count": "Answers",
+    "help": "What helps you",
+    "hard": "Where it gets hard",
+    "consider": "A question for reflection",
+    "choice": "My 12 situations",
+    "today": "What to try today",
+    "memo": "Save this guide as PDF",
+    "memoInfo": "One-page map with two conclusions and your selected situation. No registration required.",
+    "print": "Print or save as PDF",
+    "method": "How to interpret the results",
+    "why": "How the scores were calculated",
+    "limit": "This map reflects your answers about one set of relationships. Over time, these may differ. Do not use them to judge a partner's feelings or a couple's compatibility.",
+    "pilot": "This is an original self-reflection questionnaire for couples. The scales and zone boundaries have not yet undergone psychometric testing. The result is not a diagnosis.",
+    "calc": "Each scale contains 12 statements, 6 of which are reversed. For a reversed statement, subtract your rating from 6. Omitted responses are not counted. Subtract 1 from the average score and multiply by 25. Round only the final index.",
+    "zones": "The higher the point, the stronger the fear that the partner will drift away. The further right the point, the more evident the desire to maintain distance. The middle zone of each scale includes scores from 2.50 to 3.50. This results in 9 combinations.",
+    "near": "Your point is close to a boundary. One answer can change the profile name. Pay attention to specific situations.",
+    "private": "Free results are available without email. Answers remain in this tab until you complete the order. They will disappear upon page reload.",
+    "safe": "If discussing personal matters feels unsafe or you recall past relationships, complete the exercise independently. No need to contact an ex-partner.",
+    "extended": "Extended report",
+    "book": "Closeness and distance",
+    "tag": "My guide to relationships",
+    "pitch": "Which reactions repeat, and where do you act differently? Across 14 pages, we compare answers, deeply explore 3 scenarios, offer 2 dialogues, a one-week practice, and a conversation worksheet for two.",
+    "focus": "Select one scenario for detailed analysis. We will choose two others based on your answers.",
+    "self": "Analyze for myself",
+    "talk": "Prepare for the conversation",
+    "preview": "View a sample report",
+    "example": "Example with fictional answers",
+    "pay": "Get extended report",
+    "consent": "I consent to the use of my name (if provided), email, 24 responses, selected situation, mode and completion time to process my order, create the PDF and send it to me.",
+    "orderInfo": "An email address is required for the order. A name on the cover is optional. After payment, we will send the PDF via email. You can also download it in this browser.",
+    "policy": "With your consent, we process your email address, optional name, ratings for 24 statements, selected scenario, work mode, and completion time. These are needed for order processing and PDF preparation. Responses are not sent to the payment service.",
+    "terms": "The extended attachment report is generated from your answers. It includes 3 scenario analyses, dialogues, and exercises. After payment, the PDF is sent to your email. This service does not include psychological consultation.",
+    "optional": "Name on the cover, optional",
+    "pdfTest": "Test in PDF",
+    "what": "What is attachment",
+    "about": "In close relationships, it is important to receive support while also maintaining personal space. This questionnaire helps you notice how you react when your partner is busy, when you need help, and when opinions differ.",
+    "nine": "9 attachment profiles",
+    "faq": "Questions and answers",
+    "q1": "Can I take the test without a partner?",
+    "a1": "Yes. You only rate your own reactions. You can recall past relationships and take the test independently.",
+    "q2": "Can my result change?",
+    "a2": "Answers depend on the chosen relationships and period. If you retake the test, compare what specifically changed in familiar situations.",
+    "q3": "What is available for free?",
+    "a3": "On screen you will see the map, both scales, and an analysis of all 12 scenarios. The cheat sheet can be saved without registration. The extended report is purchased separately.",
+    "catalog": "For those who want to understand their reactions to closeness and distance in a relationship.",
+    "privacy": "How to use the answers",
+    "paired": "This couple is missing an answer. We won't finish it for you.",
+    "equal": "The ratings in these situations are similar. Recall a time when you acted differently. What helped?",
+    "compare": "Compare what you feel and what you're ready to say in these two situations.",
+    "aboutProfile": "How to read the attachment map",
+    "oneStep": "Try writing down what you noticed and what you'd like to ask. Phrase it in your own words.",
+    "note": "Answers in the breakdown are shown before reversing the items.",
+    "sum": "Total after reversing",
+    "select": "Select a situation",
+    "answers": "My answers",
+    "sheets": "14 pages PDF",
+    "feedback": "Write to support"
+  },
+  "questions": [
+    {
+      "title": "Pause after an argument",
+      "scene": "You've had an argument. Your partner suggests continuing the conversation later when you've both calmed down.",
+      "items": [
+        "During the pause, I start doubting that my partner still wants to be with me.",
+        "Even when I calm down, I'll want to keep my feelings to myself."
+      ]
+    },
+    {
+      "title": "A tough day",
+      "scene": "Your partner notices you're upset, sits down next to you, and asks what's wrong.",
+      "items": [
+        "It's easy to say that I especially need support right now.",
+        "I'm afraid my partner will tire of my feelings and pull away."
+      ]
+    },
+    {
+      "title": "Weekends apart",
+      "scene": "Usually you spend your weekends together. This time your partner left with friends, and you're missing them.",
+      "items": [
+        "I feel that we stay close even when we spend time apart.",
+        "It's awkward to admit to my partner that I'm missing them."
+      ]
+    },
+    {
+      "title": "After an honest conversation",
+      "scene": "Yesterday you told your partner something very personal.",
+      "items": [
+        "After such openness, I want to pull away for a while.",
+        "I'm looking for signs that my partner now thinks less of me."
+      ]
+    },
+    {
+      "title": "Important meeting",
+      "scene": "You're nervous before an important meeting. Your partner suggests meeting you after it.",
+      "items": [
+        "I believe my partner will value me just as much, even if the meeting goes poorly.",
+        "It's nice that right after the meeting I can lean on my partner."
+      ]
+    },
+    {
+      "title": "Words of affection",
+      "scene": "Your partner unexpectedly tells you how much you mean to them.",
+      "items": [
+        "I want to turn everything into a joke when the conversation becomes so tender.",
+        "I find it easy to believe the sincerity of these words."
+      ]
+    },
+    {
+      "title": "Refusal of a request",
+      "scene": "You asked your partner for a small favor. They truly have no ability to help today.",
+      "items": [
+        "I still feel that my partner cares about how I'm doing.",
+        "If I need help again, it will be easy for me to reach out to my partner."
+      ]
+    },
+    {
+      "title": "Evening together",
+      "scene": "After a tense week when you barely saw each other, you finally have a quiet evening together.",
+      "items": [
+        "I want to share with my partner what's on my mind.",
+        "It's hard for me to relax until my partner signals that everything is fine between us."
+      ]
+    },
+    {
+      "title": "Short messages",
+      "scene": "Over the past few days, my partner has been replying much shorter than usual. You don't know why.",
+      "items": [
+        "I start to think my partner's feelings for me have cooled.",
+        "It's easy for me to tell my partner I miss our usual communication."
+      ]
+    },
+    {
+      "title": "Joint plans",
+      "scene": "You discuss how you'd like to spend the next year together.",
+      "items": [
+        "I feel uneasy thinking our lives will become more intertwined.",
+        "I feel there's room for me in my partner's plans."
+      ]
+    },
+    {
+      "title": "Evening with friends",
+      "scene": "At a gathering, my partner spent almost the whole evening talking to others. Now you're left alone together.",
+      "items": [
+        "I'm worried my partner isn't as interested in me anymore.",
+        "Even if I felt neglected, I want to hide it from my partner."
+      ]
+    },
+    {
+      "title": "Different perspectives",
+      "scene": "You and your partner view an important question for you differently. Your partner asks why it means so much to you.",
+      "items": [
+        "It's easy for me to explain the personal experiences behind my position.",
+        "I feel we can stay close even if each of us holds our own opinion."
+      ]
+    }
+  ],
+  "profiles": {
+    "LL": {
+      "title": "Closer to secure attachment",
+      "summary": "In these relationships, you usually manage to maintain a sense of closeness even when each of you has different plans. Based on your answers, you find it quite easy to ask for support and accept it.",
+      "example": "After an argument, you can still be angry but still feel that you are together. Perhaps this is why you find it easier to give the conversation time.",
+      "practice": "Remember what helped you make up last time. Name one specific action you would like your partner to repeat.",
+      "phrase": "It helped that we returned to the conversation after a walk yesterday. Let's leave ourselves that opportunity next time too."
+    },
+    "LM": {
+      "title": "Low anxiety, moderate distance",
+      "summary": "You rarely perceive a pause in communication as a threat to the relationship. How easily you share personal things is better shown by individual answers.",
+      "example": "You might enjoy having your partner nearby after a tough day, even if you don't want to talk about what happened yet. What would be most pleasant in such a moment—a conversation, quiet companionship, or time alone?",
+      "practice": "Try to name what kind of support would be best for you right now.",
+      "phrase": "I'd like to just be together in silence. Once I've gathered my thoughts, I'll tell you what happened."
+    },
+    "LH": {
+      "title": "Closer to avoidant attachment",
+      "summary": "You rarely doubt the strength of the relationship. However, the thought of having to show how much you need support can feel awkward.",
+      "example": "When a close person asks how you're doing, your first response might be \"everything's fine.\" Observe if you truly want to stay alone with your feelings afterward.",
+      "practice": "If you want involvement, choose one small request that doesn't require telling everything at once.",
+      "phrase": "The day was heavy. I don't want to discuss it yet. Shall we walk together?"
+    },
+    "ML": {
+      "title": "Moderate anxiety, comfort with closeness",
+      "summary": "It's fairly easy for you to talk about personal things and accept support. Confidence in your partner's regard for you is expressed less clearly.",
+      "example": "When a usual warm message is replaced by a short \"okay,\" you might wonder if everything is fine between you. Here, your willingness to talk about it could help.",
+      "practice": "Try starting with a change you noticed, then ask one open question. This gives your partner a chance to explain what's happening.",
+      "phrase": "We haven't exchanged much this week. I miss our conversations. How are you doing?"
+    },
+    "MM": {
+      "title": "Both scores in the middle range",
+      "summary": "Neither of the two tendencies in the answers clearly dominates. Average scores could result from many \"somewhat\" responses or from very different reactions to different events.",
+      "example": "Compare how you answered about spending time together and about the pause after an argument. Is it equally easy for you to talk about personal matters in a calm moment and during a heated disagreement?",
+      "practice": "Recall one conversation where it was easy for you to open up. What exactly helped—time, place, or your partner's words? Try to recreate one of these conditions.",
+      "phrase": "I find it easier to talk about important things when we are not in a rush. Let's find some time after dinner?"
+    },
+    "MH": {
+      "title": "Moderate anxiety, high avoidance",
+      "summary": "The answers show a tendency to keep feelings to oneself. How much do you fear your partner's distancing? It would be better to clarify this with specific situations.",
+      "example": "After an honest conversation, you might want to step back. It is useful to listen to yourself: do you just want to rest, or do you also want to know how your partner received what was said?",
+      "practice": "If you need a pause, try to specify when you will be able to return to the conversation. Choose a time that truly works for you.",
+      "phrase": "I need a little time to think everything through. I will write in the evening so we can choose a time."
+    },
+    "HL": {
+      "title": "Closer to anxious attachment",
+      "summary": "You usually find it easy to get close and accept support. When familiar communication changes, you may quickly doubt whether you are still as important to your partner as before.",
+      "example": "After an argument, waiting can sometimes be harder than the conversation itself. While it's unclear when you'll make up, the silence can feel like a sign that the relationship is at risk.",
+      "practice": "If waiting is difficult, try agreeing on a time for the next contact. This is a small request that can be answered even when you're both not yet ready to discuss the argument itself.",
+      "phrase": "I find it hard to stay in uncertainty. Let's decide when we can continue the conversation?"
+    },
+    "HM": {
+      "title": "High anxiety, moderate distance",
+      "summary": "Answers often reflect worry about how important you are to your partner. Willingness to share your feelings is moderate.",
+      "example": "At a party, you might feel your partner isn't paying enough attention. In such moments, it's easy to get lost in guesses and miss the simpler question: what exactly do you want right now?",
+      "practice": "Try naming one specific need to yourself. If you feel comfortable, suggest a small step that could satisfy it.",
+      "phrase": "I didn't have enough time for us today. Want to walk home together?"
+    },
+    "HH": {
+      "title": "Closer to fearful-avoidant attachment",
+      "summary": "Two tendencies are immediately visible in the answers. You can be very worried about your partner pulling away, and at the same time, it's hard for you to show how much closeness means to you.",
+      "example": "After an honest conversation, you sometimes want both a warm response and some alone time. Both needs deserve attention. They can arise at different moments.",
+      "practice": "When you feel safe, try naming the desire to stay in touch and the boundary that matters to you right now. Details can wait.",
+      "phrase": "I want us to stay connected. I don't want to discuss details right now. Can you hang out with me for a bit?"
+    }
+  },
+  "reflections": [
+    {
+      "both": "During a pause, it might be especially important to confirm you're still together. Talking about feelings can be hard even after the argument has settled. You could start by agreeing on a time to talk.",
+      "one": "If a pause makes you doubt the strength of the relationship, what would help you wait until the next conversation?",
+      "two": "You can take some time to find the right words. What would you like to share from what happened when you're ready?",
+      "reflect": "What usually helps you get back to talking after a pause?",
+      "phrase": "I want to make up. I'm still finding the right words. Let's come back to this after dinner?"
+    },
+    {
+      "both": "You can quite directly ask for participation while worrying your partner will be tired from your problems. Sometimes it's easier to ask if it's convenient to talk now.",
+      "one": "Are you familiar with the willingness to ask for support? Remember what specific request once helped.",
+      "two": "If you're afraid of tiring your partner, try clarifying if there's time to listen to you right now.",
+      "reflect": "On a tough day, does a conversation, practical help, or the chance to be together in silence help you more?",
+      "phrase": "Do you have ten minutes? I want to tell you about today. It's important to me that you just listen."
+    },
+    {
+      "both": "You can feel closeness even apart, though saying 'I miss you' can feel awkward. Sometimes it's easier to share a warm memory.",
+      "one": "You know that feeling of being close even when apart. What specifically helps maintain it?",
+      "two": "It can feel awkward to say you miss someone. In what other ways do you let them know how you feel?",
+      "reflect": "What communication rhythm works for both of you when apart?",
+      "phrase": "I walked by our café today and thought of you. Let's go there together when you're back?"
+    },
+    {
+      "both": "After being open, you might want to step back while also checking if their feelings have changed. You don't need to retell the whole story to get a response.",
+      "one": "After an honest conversation, you might want some alone time. How do you say that while keeping the connection?",
+      "two": "You can watch your partner's reaction. What question would help clarify how they received your story?",
+      "reflect": "How do you want to end very personal conversations?",
+      "phrase": "It was hard for me to talk about this yesterday. I need a bit of space, then I'd like to hear how it was for you."
+    },
+    {
+      "both": "You know both the certainty of your partner's feelings toward you and their willingness to offer help. Remember what made the invitation to meet especially pleasant.",
+      "one": "For you, it's important that your partner's attitude toward you can stay the same regardless of the meeting's outcome. How do you notice this?",
+      "two": "You feel comfortable leaning on your partner. What would be helpful in the first minutes after meeting?",
+      "reflect": "How would you like to spend the first half hour after an important event?",
+      "phrase": "Let's meet and walk around a bit. I'll tell you about the meeting when I catch my breath."
+    },
+    {
+      "both": "You can believe warm words and still want to make a joke. Perhaps this is how you show affection. How do you know if it's comfortable to stay in conversation while doing this?",
+      "one": "When you want to make a joke, try noticing whether the joke helps share a warm moment or ends it sooner.",
+      "two": "You easily believe your partner's words. How do you personally like responding to affection?",
+      "reflect": "Which expressions of affection are easiest for you to accept and notice?",
+      "phrase": "I really enjoy hearing this. I even get a bit lost when you say it like that."
+    },
+    {
+      "both": "In this situation, you maintain the feeling that your matters are important to your partner and are ready to reach out again. What helps you perceive a refusal as simply a lack of time?",
+      "one": "You manage to maintain the feeling of your partner's involvement, even when you can't help. What serves as a sign of that involvement for you?",
+      "two": "You are ready to reach out again. What would make the next request clearer for both of you?",
+      "reflect": "When help isn't possible today, what is more convenient for you—agreeing to another day or finding another way?",
+      "phrase": "I understand it's not possible today. Let's see when it would be more convenient?"
+    },
+    {
+      "both": "You want to share what's been building up, but first it's important to feel that things are good between you. A gentle start to the conversation can help with both of these goals.",
+      "one": "You want to share your feelings. When would you like to start this week?",
+      "two": "To relax, you might need a sign that you're still close. What would be the clearest sign for you?",
+      "reflect": "What helps you feel closeness again after a busy week?",
+      "phrase": "I miss our evenings. Let's put our phones away for half an hour and just be together?"
+    },
+    {
+      "both": "Short answers can raise the fear that feelings have cooled. At the same time, you're ready to say directly that you miss the usual connection. This gives an opportunity to clarify what's happening.",
+      "one": "You might link a change in texting to your partner's feelings. What other explanations are possible, and what would you like to ask about?",
+      "two": "It's easy for you to say you miss the usual connection. What format of conversation would work best for both of you right now?",
+      "reflect": "How do you usually understand that a short reply is due to busyness or something else?",
+      "phrase": "We've been texting less lately. I miss our conversations. How about you?"
+    },
+    {
+      "both": "You see your place in shared plans, though a closer connection can sometimes create tension. What decisions would be nice to make together, and what would you prefer to keep for yourself?",
+      "one": "You might be concerned that your lives are becoming more closely intertwined. In what part of the future is your independence especially important?",
+      "two": "Do you feel your partner considers you in their plans? What are your own desires that should be added to this conversation?",
+      "reflect": "How is time distributed in your plans for shared and personal matters?",
+      "phrase": "Let's decide what we want to do together and what will remain personal for each of us."
+    },
+    {
+      "both": "You can doubt your partner's interest in you while simultaneously hiding that you felt neglected. If you want to get closer, you can suggest spending some time alone together.",
+      "one": "After a shared evening, you might feel anxious about your partner's interest in you. Which moment of the evening would you like to discuss?",
+      "two": "You can keep the desire for more attention to yourself. What would be easier to say about this in advance?",
+      "reflect": "How do you like to maintain contact with each other in a large group?",
+      "phrase": "I want to spend a little time alone with you. Shall we walk together before bed?"
+    },
+    {
+      "both": "You manage to feel close despite different viewpoints and share personal reasons for your position. What helps you speak to each other this way?",
+      "one": "It is easy for you to explain what lies behind your opinion. What personal example would help your partner understand you better?",
+      "two": "You maintain a sense of closeness despite disagreement. What signs tell you that you have understood each other?",
+      "reflect": "Recall a disagreement after which you managed to maintain contact. What helped back then?",
+      "phrase": "Let's first tell each other why this is so important for each of us. We can return to the solution later."
+    }
+  ],
+  "steps": [
+    "Agree on when to return to the conversation. Details about the argument can be discussed later when both of you are ready.",
+    "Ask if it's convenient to talk now and say what kind of support you are looking for.",
+    "Share one detail from your day that reminded you of something pleasant for both of you.",
+    "Ask one question about yesterday's conversation. There is no need to go back into all the details.",
+    "Suggest how to spend the first few minutes together, whatever the outcome of the meeting.",
+    "Say what you felt when you heard those words. You can start with a short acknowledgment.",
+    "If support is still needed, clarify when your partner will have that opportunity.",
+    "Suggest a short activity for the two of you that you both have the energy for.",
+    "Say what change you noticed and what you are missing. Leave your partner the opportunity to tell you what is happening.",
+    "Choose one thing you would like to plan together and ask how your partner sees it.",
+    "Suggest spending some time together. Start with what you want right now.",
+    "Suggest taking turns to tell each other what stands behind this decision for you."
+  ],
+  "anna": "During a pause, you might want to confirm that you are still together. Talking about what was hurtful is still difficult. Such a pause can sometimes look calmer than it feels inside.",
+  "names": [
+    "Attachment",
+    "Attachment style test",
+    "Secure",
+    "Anxious",
+    "Avoidant",
+    "Fearful-avoidant"
+  ],
+  "back": "Back",
+  "next": "Next",
+  "nojs": "Please enable JavaScript in your browser to take the test.",
+  "evidence": {
+    "support": "After a tough day, you're ready to say you need support, even if you're afraid to burden your partner with your worries.",
+    "difficulty": "After an argument, it can be hard to tell what hurt you, even when you've calmed down.",
+    "low": "You noted that this reaction is not very typical for you.",
+    "notes": [
+      "During a pause, you might want to confirm you're still together. Talking about what hurt you is still difficult. Such a pause can sometimes look calmer than it feels inside.",
+      "It's fairly easy for you to ask for support. Harder is believing your partner has the energy to listen.",
+      "When apart, it can be harder for you to feel close. Yet, based on your answers, saying 'I miss you' is within your reach.",
+      "After a personal conversation, you tend to stay close, though you might look for signs that your partner's view of you has changed.",
+      "You're glad your partner will meet you. It's hard to imagine how they'll react to a possible failure the day before a big event.",
+      "You don't want to make a joke in response to affection. Yet, believing warm words at first glance can be difficult.",
+      "Both answers landed in the middle of the scale. Recall a specific refusal. What would help you understand you can reach out to your partner again?",
+      "After a busy week, you want to tell what's been building up. Recall what usually helps both of you switch from tasks to conversation.",
+      "Brief answers might make you feel like your feelings have cooled. Yet it's easy to say you miss the familiar connection. The reason for the change remains unknown.",
+      "The thought of your lives becoming more intertwined doesn't scare you. Less clear is what place your partner reserves for you in their plans.",
+      "When your partner is occupied with others, you might doubt their interest in you. At the same time, you're ready to let them know you felt neglected.",
+      "Both statements resonate with you in part. Recall a time you maintained closeness despite viewing the situation differently. What helped you then?"
+    ],
+    "pairs": [
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  }
+}
