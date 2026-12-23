@@ -30,7 +30,7 @@
   "position": "职务",
   "language": "测评语言",
   "zone": "时区",
-  "reviewNote": "开通前将核实企业信息及代表人权限。身份信息如有变更，需重新核实。",
+  "reviewNote": "保存后即可使用企业账户并购买报告。",
   "pending": "审核中",
   "blocked": "访问已暂停",
   "rejected": "需要修改",
@@ -82,8 +82,8 @@
   "history": "历史记录",
   "team": "团队报告",
   "archive": "团队档案",
-  "request": "申请团队报告",
-  "teamHint": "仅限 DISC。同组至少三人同意后，可免费申请团队报告。审核不超过三天。",
+  "request": "生成报告",
+  "teamHint": "同一组至少有三人同意使用其 DISC 结果后，点击“生成报告”。免费 PDF 将自动保存到报告存档中。",
   "shared": "同意加入 DISC 团队报告的人数",
   "summary": "查看摘要",
   "private": "无权查看结果",
@@ -289,7 +289,8 @@
   "registration": "企业注册号或税号",
   "invalidRegistration": "请检查企业编号。",
   "invalidInn": "请检查 10 位或 12 位俄罗斯税号（INN）。",
-  "countryFixed": "验证后无法更改注册国家或地区。",
+  "countryFixed": "注册后，国家或地区、注册号码和企业法定名称将无法更改。",
   "pilotOn": "已开通购买",
-  "brl": "申请巴西雷亚尔报价"
+  "brl": "申请巴西雷亚尔报价",
+  "authorized": "我确认有权代表这家企业。受邀人将看到我的工作邮箱。"
 }

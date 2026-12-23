@@ -30,7 +30,7 @@
   "position": "Stanowisko",
   "language": "Język testu",
   "zone": "Strefa czasowa",
-  "reviewNote": "Przed przyznaniem dostępu sprawdzamy firmę i uprawnienia przedstawiciela. Zmiana danych identyfikacyjnych wymaga ponownej weryfikacji.",
+  "reviewNote": "Po zapisaniu danych od razu możesz korzystać z konta i kupować raporty.",
   "pending": "W trakcie weryfikacji",
   "blocked": "Dostęp zawieszony",
   "rejected": "Wymaga poprawy",
@@ -82,8 +82,8 @@
   "history": "Historia",
   "team": "Raport zespołowy",
   "archive": "Archiwum zespołu",
-  "request": "Zamów raport zespołowy",
-  "teamHint": "Bezpłatny raport zespołowy DISC wymaga zgody co najmniej trzech osób z tej samej grupy. Weryfikacja trwa do trzech dni.",
+  "request": "Utwórz raport",
+  "teamHint": "Gdy co najmniej trzy osoby z jednej grupy zgodzą się na wykorzystanie wyników DISC, wybierz „Utwórz raport”. Bezpłatny plik PDF pojawi się automatycznie w archiwum.",
   "shared": "Zgody na raport zespołowy DISC",
   "summary": "Zobacz podsumowanie",
   "private": "Wynik prywatny",
@@ -289,7 +289,8 @@
   "registration": "Numer rejestrowy lub podatkowy firmy",
   "invalidRegistration": "Sprawdź numer firmy.",
   "invalidInn": "Sprawdź rosyjski numer podatkowy INN (10 lub 12 cyfr).",
-  "countryFixed": "Po weryfikacji nie można zmienić kraju.",
+  "countryFixed": "Po rejestracji nie można zmienić kraju, numeru rejestracyjnego ani pełnej nazwy firmy.",
   "pilotOn": "Zakupy aktywowane",
-  "brl": "Poproś o wycenę w realach brazylijskich"
+  "brl": "Poproś o wycenę w realach brazylijskich",
+  "authorized": "Potwierdzam, że mam prawo reprezentować firmę. Zaproszone osoby zobaczą mój służbowy adres e-mail."
 }

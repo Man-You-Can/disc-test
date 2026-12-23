@@ -47,7 +47,7 @@ async function switchLanguage(next){
   await navigate(mode,filters);
   if(draft){
     const f=$('[data-op=company]');
-    for(const [key,value] of Object.entries(draft))f.elements[key].value=value;
+    for(const [key,value] of Object.entries(draft))if(key!=='authorized')f.elements[key].value=value;
     updateRegistration(f);
   }
   if(cart&&$('[data-op=quote]')){
@@ -182,17 +182,18 @@ function company(o={}){
   const options=markets.countries.map(k=>[k,names.of(k)||k]).sort((a,b)=>collator.compare(a[1],b[1]));
   const country=o.country_fixed?`<label>${E(T.country)}<strong>${E(countryName(o.country))}</strong><input type="hidden" name="country" value="${E(o.country)}"></label>`:
     select('country',[['',T.market],...options],o.country).replace('<select ','<select required ');
-  return form(o.id?'edit':'company',`<p>${T.reviewNote} ${T.countryFixed}</p>
+  const lock=o.country_fixed?' readonly':'';
+  return form(o.id?'edit':'company',`<p>${o.country_fixed?'':T.reviewNote+' '}${T.countryFixed}</p>
     <p>${T.fx} <b data-currency aria-live="polite">${o.country?markets.currency(o.country):''}</b></p>
-    <div class="grid">${country}${input('cnpj','text',o.cnpj,'required autocomplete="off" maxlength="96"'+(o.country==='RU'?' inputmode="numeric"':''),idLabel(o.country))}
-    ${input('legal','text',o.legal)}${input('brand','text',o.brand,'')}${input('representative','text',o.representative||session.user.name)}
+    <div class="grid">${country}${input('cnpj','text',o.cnpj,'required autocomplete="off" maxlength="96"'+lock+(o.country==='RU'?' inputmode="numeric"':''),idLabel(o.country))}
+    ${input('legal','text',o.legal,'required maxlength="150"'+lock)}${input('brand','text',o.brand,'')}${input('representative','text',o.representative||session.user.name)}
     ${input('position','text',o.position)}${select('language',languages,o.lang||lang)}
-    ${select('zone',zones,zone)}</div>${terms()}`,'save');
+    ${select('zone',zones,zone)}</div>${terms()}${check('authorized','authorized',false,'required')}`,'save');
 }
 function banners(){
   return (org?.transfer?section('transfer',btn('take')):'')+
-    session.invites.map(i=>section('',item('<b>'+E(i.legal)+'</b>',badge(i.role),btn('accept','accept',i.id,'primary')))).join('')+
-    (token?section('',btn('activate','accept','','primary')):'');
+    session.invites.map(i=>section('',item('<b>'+E(i.legal)+'</b>'+small(T.owner+' · '+i.owner_email),badge(i.role),btn('accept','accept',i.id,'primary')))).join('')+
+    (token&&!session.invites.length?section('',E(T.missing)):'');
 }
 const paid=['DISC','DISC_PLUS','BF','BF_PLUS','CAREER','THINKING','ATTACHMENT'];
 const named=[...paid.slice(0,-1),'TEMPERAMENT'];
@@ -293,6 +294,13 @@ async function evaluations(results){
     bar(results?['tasks','team','archive']:['groups','tasks']);
   if(filters.tab==='archive'){
     const {items}=await api('archive',filters);
+    if(items.some(d=>['queued','building'].includes(d.state)))poll=setInterval(async()=>{
+      if(document.hidden||modal.open||document.activeElement?.matches('input,textarea,select'))return;
+      try{
+        const latest=await api('archive',filters);
+        if(latest.items.length!==items.length||latest.items.some((x,i)=>items[i]?.state!==x.state||items[i]?.id!==x.id))await navigate('results',filters);
+      }catch(e){error(e);}
+    },5000);
     return html+filtered([['state','queued','building','writing','review','ready','failed','revoked']])+section('archive',list(items,d=>item('<b>'+E(d.title)+'</b> · v'+d.revision+small((CABINET.languages[d.language]?CABINET.languages[d.language]+' · ':'')+fmt(d.created)),badge(d.state),d.state==='ready'?pdfButtons(d.id):'')));
   }
   if(filters.tab==='team'||(!results&&filters.tab!=='tasks'))return html+(results?'<p>'+T.teamHint+'</p>':'')+filtered(['search'])+await groups(results);
@@ -515,7 +523,7 @@ async function details(){
   const {company:o,items}=await api('details',filters);tmp.company=o;
   return title('details',badge(o.status))+
     section(o.legal,`<p>${E(countryName(o.country))} · ${markets.currency(o.country)}<br>${E(idLabel(o.country))} · ${E(o.cnpj)}<br>${E(o.representative)} · ${E(o.position)}<br>${E(o.zone)} · ${E(CABINET.languages[o.lang])}</p>
-      ${o.decision?'<p>'+E(o.decision)+'</p>':''}${o.status==='blocked'?'':btn('edit')} ${btn('refresh')}`)+
+      ${o.decision?'<p>'+E(o.decision)+'</p>':''}${['active','pending'].includes(o.status)?btn('edit'):''} ${btn('refresh')}`)+
     (o.status==='active'?section('hr',go('people')+btn('inviteHR')):'')+
     section('history',list(items,r=>item(E(tr(r.action==='pilot'?'pilotOn':r.action==='mail'?'mailFailed':r.action)),E(tr(r.actor)),small(fmt(r.at)))));
 }
@@ -562,7 +570,9 @@ async function click(a,v,el){
       if(!addr.reportValidity())return;
       await api('pin',{email:addr.value,purpose:v});return toast(T.pinHint);
     }
-    case 'accept':case 'activate':await api('accept',a==='activate'?{token}:{invite:v});token='';return boot();
+    case 'accept':{
+      const joined=await api('accept',{invite:v});token='';return boot('',joined.id);
+    }
     case 'edit':return popup('edit',company(tmp.company));
     case 'page':return navigate(screen,{...filters,page:(filters.page||0)+Number(v)});
     case 'tab':return navigate(screen,{tab:v});
@@ -590,6 +600,7 @@ async function click(a,v,el){
     }
     case 'topup':case 'ack':case 'remind':case 'team':case 'retry':case 'keep':{
       const receipt=await api(a==='keep'?'share':a,{task:v||undefined,group:v||undefined,request:v||undefined,summary:false,team:false});
+      if(a==='team')return navigate('results',{tab:'archive'});
       await navigate(screen,filters);return toast(receipt.mailFailed?T.mailFailed:T.success,!!receipt.mailFailed);
     }
     case 'summary':{

@@ -30,7 +30,7 @@
   "position": "職務",
   "language": "測評語言",
   "zone": "時區",
-  "reviewNote": "開通前將核實企業資訊及代表人權限。身份資訊如有變更，需重新核實。",
+  "reviewNote": "儲存後即可使用企業帳戶並購買報告。",
   "pending": "審核中",
   "blocked": "存取已暫停",
   "rejected": "需要修改",
@@ -82,8 +82,8 @@
   "history": "歷史記錄",
   "team": "團隊報告",
   "archive": "團隊檔案",
-  "request": "申請團隊報告",
-  "teamHint": "僅限 DISC。同組至少三人同意後，可免費申請團隊報告。審核不超過三天。",
+  "request": "產生報告",
+  "teamHint": "同一組至少有三人同意使用其 DISC 結果後，按一下「產生報告」。免費 PDF 會自動儲存到報告封存區。",
   "shared": "同意加入 DISC 團隊報告的人數",
   "summary": "查看摘要",
   "private": "無權查看結果",
@@ -289,7 +289,8 @@
   "registration": "企業註冊號碼或稅號",
   "invalidRegistration": "請檢查企業編號。",
   "invalidInn": "請檢查 10 位或 12 位俄羅斯稅號（INN）。",
-  "countryFixed": "驗證後無法變更註冊國家或地區。",
+  "countryFixed": "註冊後，國家或地區、登記號碼和企業法定名稱將無法變更。",
   "pilotOn": "已開通購買",
-  "brl": "申請巴西雷亞爾報價"
+  "brl": "申請巴西雷亞爾報價",
+  "authorized": "我確認有權代表這家企業。受邀者會看到我的工作信箱。"
 }

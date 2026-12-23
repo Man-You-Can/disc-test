@@ -30,7 +30,7 @@
   "position": "Job title",
   "language": "Test language",
   "zone": "Time zone",
-  "reviewNote": "We verify the company and the representative’s authority before granting access. Changes to identification details require a new check.",
+  "reviewNote": "Your workspace and purchases are available as soon as you save.",
   "pending": "Under review",
   "blocked": "Access suspended",
   "rejected": "Changes needed",
@@ -82,8 +82,8 @@
   "history": "History",
   "team": "Team report",
   "archive": "Team archive",
-  "request": "Request team report",
-  "teamHint": "The free DISC team report requires consent from at least three members of the same group. Review takes up to three days.",
+  "request": "Create report",
+  "teamHint": "Once at least three people in one group agree to share their DISC results, select “Create report”. The free PDF will appear in the archive automatically.",
   "shared": "DISC team consents",
   "summary": "View summary",
   "private": "Result private",
@@ -289,7 +289,8 @@
   "registration": "Company registration or tax number",
   "invalidRegistration": "Check the company number.",
   "invalidInn": "Check the 10- or 12-digit Russian tax number (INN).",
-  "countryFixed": "You cannot change the country after verification.",
+  "countryFixed": "You cannot change the country, registration number or legal name after registration.",
   "pilotOn": "Purchases enabled",
-  "brl": "Request a quote in Brazilian reais"
+  "brl": "Request a quote in Brazilian reais",
+  "authorized": "I am authorized to represent this company. Invitees will see my work email."
 }

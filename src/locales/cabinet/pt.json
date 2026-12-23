@@ -30,7 +30,7 @@
   "position": "Cargo",
   "language": "Idioma dos testes",
   "zone": "Fuso horário",
-  "reviewNote": "Verificamos a empresa e os poderes do representante antes de liberar o acesso. Alterações na identificação exigem nova verificação.",
+  "reviewNote": "Assim que salvar, você já poderá usar o painel e fazer compras.",
   "pending": "Em análise",
   "blocked": "Acesso suspenso",
   "rejected": "Revisão necessária",
@@ -82,8 +82,8 @@
   "history": "Histórico",
   "team": "Relatório da equipe",
   "archive": "Arquivo da equipe",
-  "request": "Solicitar relatório da equipe",
-  "teamHint": "Apenas DISC. O relatório gratuito da equipe requer pelo menos três autorizações no mesmo grupo. Revisão em até três dias.",
+  "request": "Gerar relatório",
+  "teamHint": "Quando pelo menos três pessoas do mesmo grupo autorizarem o uso dos resultados DISC, clique em “Gerar relatório”. O PDF gratuito aparecerá automaticamente no arquivo.",
   "shared": "Autorizações para DISC da equipe",
   "summary": "Ver resumo",
   "private": "Sem acesso ao resultado",
@@ -289,7 +289,8 @@
   "registration": "Número de registro ou identificação fiscal",
   "invalidRegistration": "Confira o número da empresa.",
   "invalidInn": "Confira o INN russo de 10 ou 12 dígitos.",
-  "countryFixed": "O país não pode ser alterado após a verificação.",
+  "countryFixed": "Após o cadastro, não será possível mudar o país, o número de registro nem a razão social.",
   "pilotOn": "Compras liberadas",
-  "brl": "Solicitar proposta em reais"
+  "brl": "Solicitar proposta em reais",
+  "authorized": "Confirmo que tenho autorização para representar a empresa. As pessoas convidadas verão meu e-mail de trabalho."
 }
