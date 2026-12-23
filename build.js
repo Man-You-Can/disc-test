@@ -2384,6 +2384,10 @@ if (!ONLY || ONLY.includes('ru')) {
   fs.mkdirSync(pilot, {recursive:true});
   require('./src/iq-pilot/release')(pilot);
 }
+const thinkingIntl = require('./src/iq-pilot/international');
+for (const lang of thinkingIntl.languages) {
+  if (!ONLY || ONLY.includes(lang)) thinkingIntl.publish(path.join(OUT, pathOf(lang)), lang);
+}
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.

@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr"><head><style>html{overflow-wrap:anywhere}html[dir=rtl] :is(.b0,.b1,.b2) .matrix,.scorebar,.scaleticks,.math,.proof{direction:ltr}html[dir=rtl] .pair svg{transform:scaleX(-1)}html[dir=rtl] main *{letter-spacing:normal!important}html[dir=rtl] input[type=email]{direction:ltr}.navrow button{max-width:100%;white-space:normal!important}.topic,.topic div,.audithead>*{min-width:0}.b3 .term{hyphens:auto;overflow-wrap:anywhere}.b3 .choice{min-width:0}.audithead{flex-wrap:wrap}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="推理能力測驗 · 共 4 個單元、24 題 · 不限時. 每個單元先做兩題附詳解的練習題，接下來的六題才會計分。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.disc-test.org; form-action 'none'; base-uri 'none'">
+<title>推理能力測驗 · 試測版 · DISC Test</title>
+<style>
+body{margin:0;background:light-dark(#edf0f6,#10131b)}
+main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
+@media(max-width:580px){main{margin:0;padding:0}}
+</style>
+</head><body><main>
+<noscript>請啟用 JavaScript 才能進行測驗。</noscript>
+<section id="iq-all-zh-hant" class="b0" lang="zh-Hant" dir="ltr" aria-label="推理能力測驗">
+  <div class="stage"></div>
+  <p class="storageNote" role="status" hidden></p>
+  <span class="announce" role="status" aria-live="polite"></span>
+  <template class="welcome">
+    <div class="banner">
+      <div>
+        <div class="overline">試測版</div>
+        <h2>推理能力測驗</h2>
+        <div class="meta">共 4 個單元、24 題 · 不限時</div>
+      </div>
+      <svg viewBox="0 0 151 105" fill="currentColor" aria-hidden="true">
+        <circle cx="24" cy="24" r="21"/>
+        <path opacity=".6" d="M56 3h42v42H56z"/>
+        <path d="M104 45l22-42 22 42z"/>
+        <path opacity=".55" d="M2 96l22-41 22 41z"/>
+        <path d="M77 55l22 21-22 22-22-22z"/>
+        <rect x="106" y="55" width="41" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 4"/>
+        <path d="M120 70c0-9 14-9 14-1 0 5-7 5-7 10M127 86v.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.7"/>
+      </svg>
+    </div>
+    <div class="catalog"></div>
+    <div class="intro"><p>每個單元先做兩題附詳解的練習題，接下來的六題才會計分。</p><p>每題有六個選項，請選出一個答案。可以先跳過，稍後再回來作答。成績和詳解可免費查看，也可花 USD 12.99 購買 30 天練習手冊。</p><p>這套練習的分數介於 40 到 160 分之間。由於尚未建立年齡常模，分數無法作為智商測量結果。</p></div>
+    <label class="known cursor-interaction"><input type="checkbox">我曾經看過其中幾道題目</label>
+    <div class="navrow startRow">
+      <div class="caption">CSV 檔會記錄各題的答案、修改紀錄、標記和作答時間。是否分享由你決定。</div>
+      <button type="button" class="cta cursor-interaction" data-go="begin">開始測驗 <span aria-hidden="true">→</span></button>
+    </div>
+  </template>
+</section>
+<style>
+
+#iq-all-zh-hant.b0 {
+  --paper:light-dark(#fff,#191d28); --ink:light-dark(#19223d,#ebefff);
+  --hint:light-dark(#556077,#b6c0d6); --line:light-dark(#dce1ec,#384056);
+  --panel:light-dark(#f3f5fa,#222938); --accent:light-dark(#5040cb,#b5acff);
+  --tone:light-dark(#eeecff,#302d50); --on:light-dark(#fff,#201e3c);
+  --good:light-dark(#0d7255,#87e2be); --soft:light-dark(#e2f6ec,#18382f);
+  --red:light-dark(#ad411d,#ffb695); --pale:light-dark(#fff1e9,#462d28);
+  --guide:light-dark(#a6b0c6,#74859d);
+  font: 15px/1.45 system-ui,-apple-system,sans-serif; text-align:start;
+  letter-spacing:normal; background:var(--paper); color:var(--ink);
+  border:1px solid var(--line); border-radius:20px; container-type:inline-size;
+  padding:clamp(12px,3vw,26px); font-variant-numeric:tabular-nums;
+}
+#iq-all-zh-hant.b0 * {box-sizing:border-box}
+#iq-all-zh-hant.b0 :is(h2,h3,p) {margin:0; color:inherit; font-family:inherit}
+#iq-all-zh-hant.b0 h2 {font-size:clamp(17px,3.8cqw,22px);font-weight:680;line-height:1.2;letter-spacing:-.03em}
+#iq-all-zh-hant.b0 h3 {font-size:16px;line-height:1.3;font-weight:630;letter-spacing:-.015em}
+#iq-all-zh-hant.b0 .mast {display:flex;align-items:center;gap:12px;padding-right:68px}
+#iq-all-zh-hant.b0 .mast svg {color:var(--accent);width:32px;flex-shrink:0}
+#iq-all-zh-hant.b0 .caption {font-size:13px;color:var(--hint);margin-top:3px}
+#iq-all-zh-hant.b0 .progressline {display:flex;align-items:center;gap:14px;margin:20px 0 18px;font-size:13px;font-weight:600;color:var(--accent)}
+#iq-all-zh-hant.b0 .strip {display:flex;gap:5px;flex:1}
+#iq-all-zh-hant.b0 .strip i {height:5px;border-radius:4px;flex:1;background:var(--line)}
+#iq-all-zh-hant.b0 .strip .seen {background:var(--accent)}
+#iq-all-zh-hant.b0 .strip .here {background:var(--accent);opacity:.55}
+#iq-all-zh-hant.b0 .play {display:grid;grid-template-columns:1fr .96fr;gap:clamp(16px,5cqw,42px);align-items:center}
+#iq-all-zh-hant.b0 .matrix {display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:342px;width:100%;margin:auto}
+#iq-all-zh-hant.b0 .cell {display:grid;place-items:center;aspect-ratio:1;min-width:0;background:var(--panel);border-radius:11px}
+#iq-all-zh-hant.b0 .target {background:var(--tone);color:var(--accent);border:1.5px dashed var(--accent);font-size:clamp(24px,6cqw,36px);font-weight:550}
+#iq-all-zh-hant.b0 .pic {display:block;width:var(--drawing,79%);max-width:90px;aspect-ratio:1;overflow:visible}
+#iq-all-zh-hant.b0 .choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#iq-all-zh-hant.b0 button {font:inherit;line-height:1.25;color:inherit;background:var(--paper);min-height:44px;
+  border:1px solid var(--line);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:560}
+#iq-all-zh-hant.b0 button:disabled {opacity:.48;cursor:default}
+#iq-all-zh-hant.b0 button.ghost {border-color:transparent;background:transparent;color:var(--hint);padding-inline:6px}
+#iq-all-zh-hant.b0 button.cta {background:var(--accent);border-color:transparent;color:var(--on)}
+#iq-all-zh-hant.b0 .choice {display:grid;place-items:center;position:relative;padding:0;aspect-ratio:1;min-width:0;width:100%}
+#iq-all-zh-hant.b0 .choice .pic {width:calc(var(--drawing,79%) - 6%);margin-top:6px}
+#iq-all-zh-hant.b0 .letter {position:absolute;top:3px;left:6px;font-size:11px;font-weight:650;color:var(--hint)}
+#iq-all-zh-hant.b0 .current {box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:var(--tone)}
+#iq-all-zh-hant.b0 .current .letter {color:var(--accent)}
+#iq-all-zh-hant.b0 .right {background:var(--soft);border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+#iq-all-zh-hant.b0 .wrong {background:var(--pale);border-color:var(--red)}
+#iq-all-zh-hant.b0 .tick {position:absolute;top:1px;right:5px;font-weight:750}
+#iq-all-zh-hant.b0 .right .tick {color:var(--good)}
+#iq-all-zh-hant.b0 .wrong .tick {color:var(--red)}
+#iq-all-zh-hant.b0 .choice:disabled {opacity:1}
+#iq-all-zh-hant.b0 .choice:disabled:not(.right,.wrong) {opacity:.58}
+#iq-all-zh-hant.b0 .flag {display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b0 .flag input {appearance:auto;accent-color:var(--accent);width:17px;height:17px;margin:0}
+#iq-all-zh-hant.b0 .why {margin-top:15px;background:var(--panel);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
+#iq-all-zh-hant.b0 .why p {margin-top:5px}
+#iq-all-zh-hant.b0 .navrow {display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#iq-all-zh-hant.b0 .spacer {margin-left:auto}
+#iq-all-zh-hant.b0 .big {font-size:clamp(21px,5cqw,32px);font-weight:650;letter-spacing:-.04em;margin:19px 0 3px}
+#iq-all-zh-hant.b0 .summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0 8px}
+#iq-all-zh-hant.b0 .summary button {display:flex;text-align:start;gap:13px;align-items:center;padding:11px}
+#iq-all-zh-hant.b0 .summary .pic {width:46px;flex-shrink:0}
+#iq-all-zh-hant.b0 .ok {color:var(--good)}
+#iq-all-zh-hant.b0 .miss {color:var(--red)}
+#iq-all-zh-hant.b0 .announce {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(hover:hover) {
+  #iq-all-zh-hant.b0 button:not(:disabled,.cta):hover {border-color:var(--accent)}
+  #iq-all-zh-hant.b0 button.cta:not(:disabled):hover {filter:brightness(.93)}
+}
+@container (max-width:525px) {
+  #iq-all-zh-hant.b0 .play {grid-template-columns:1fr;gap:14px}
+  #iq-all-zh-hant.b0 .matrix {max-width:260px;gap:4px}
+  #iq-all-zh-hant.b0 .answers {width:100%;max-width:332px;margin:auto}
+  #iq-all-zh-hant.b0 .choices {margin-top:8px;gap:6px}
+  #iq-all-zh-hant.b0 .choice {aspect-ratio:1.17}
+  #iq-all-zh-hant.b0 .choice .pic {width:calc(var(--drawing,79%) - 14%);margin-top:4px}
+  #iq-all-zh-hant.b0 .progressline {margin:13px 0}
+  #iq-all-zh-hant.b0 .navrow {margin-top:10px;padding-top:10px;gap:4px}
+  #iq-all-zh-hant.b0 button {padding:8px 11px;font-size:13px}
+  #iq-all-zh-hant.b0 .summary {grid-template-columns:1fr}
+  #iq-all-zh-hant.b0 .summary button {padding:6px 12px}
+  #iq-all-zh-hant.b0 .mast {gap:8px;padding-right:0}
+  #iq-all-zh-hant.b0 .mast svg {width:25px}
+  #iq-all-zh-hant.b0 .caption {font-size:12px}
+}
+
+
+#iq-all-zh-hant.b1 {
+  --paper:light-dark(#fff,#191d28); --ink:light-dark(#19223d,#ebefff);
+  --hint:light-dark(#556077,#b6c0d6); --line:light-dark(#dce1ec,#384056);
+  --panel:light-dark(#f3f5fa,#222938); --accent:light-dark(#5040cb,#b5acff);
+  --tone:light-dark(#eeecff,#302d50); --on:light-dark(#fff,#201e3c);
+  --good:light-dark(#0d7255,#87e2be); --soft:light-dark(#e2f6ec,#18382f);
+  --red:light-dark(#ad411d,#ffb695); --pale:light-dark(#fff1e9,#462d28);
+  --guide:light-dark(#97a6be,#7a89a6); --block:light-dark(#4436bf,#a59bff);
+  --lightface:light-dark(#fefeff,#e1e6ff); --leftface:light-dark(#ced6fa,#aab4ec);
+  --rightface:light-dark(#9eaeea,#7e90cf); --edge:light-dark(#243058,#18213a);
+  --marked:light-dark(#5746d9,#4932c2); --spot:light-dark(#fff,#fff);
+  --cut:light-dark(#fff,#161b27); --stone:light-dark(#5145c4,#a499ff);
+
+  font: 15px/1.45 system-ui,-apple-system,sans-serif; text-align:start;
+  letter-spacing:normal; background:var(--paper); color:var(--ink);
+  border:1px solid var(--line); border-radius:20px; container-type:inline-size;
+  padding:clamp(12px,3vw,26px); font-variant-numeric:tabular-nums;
+}
+#iq-all-zh-hant.b1 * {box-sizing:border-box}
+#iq-all-zh-hant.b1 :is(h2,h3,p) {margin:0; color:inherit; font-family:inherit}
+#iq-all-zh-hant.b1 h2 {font-size:clamp(17px,3.8cqw,22px);font-weight:680;line-height:1.2;letter-spacing:-.03em}
+#iq-all-zh-hant.b1 h3 {font-size:16px;line-height:1.3;font-weight:630;letter-spacing:-.015em}
+#iq-all-zh-hant.b1 .mast {display:flex;align-items:center;gap:12px;padding-right:68px}
+#iq-all-zh-hant.b1 .mast svg {color:var(--accent);width:32px;flex-shrink:0}
+#iq-all-zh-hant.b1 .caption {font-size:13px;color:var(--hint);margin-top:3px}
+#iq-all-zh-hant.b1 .progressline {display:flex;align-items:center;gap:14px;margin:20px 0 18px;font-size:13px;font-weight:600;color:var(--accent)}
+#iq-all-zh-hant.b1 .strip {display:flex;gap:5px;flex:1}
+#iq-all-zh-hant.b1 .strip i {height:5px;border-radius:4px;flex:1;background:var(--line)}
+#iq-all-zh-hant.b1 .strip .seen {background:var(--accent)}
+#iq-all-zh-hant.b1 .strip .here {background:var(--accent);opacity:.55}
+#iq-all-zh-hant.b1 .play {display:grid;grid-template-columns:1fr .96fr;gap:clamp(16px,5cqw,42px);align-items:center}
+#iq-all-zh-hant.b1 .matrix {display:grid;place-items:center;min-width:0;background:var(--panel);border-radius:16px;aspect-ratio:1/1;max-height:360px;width:100%;margin:auto}
+#iq-all-zh-hant.b1 .matrix .pic {width:94%;height:auto;max-width:330px}
+#iq-all-zh-hant.b1 .brief {font-size:14px;line-height:1.38;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b1 .pic {display:block;width:85%;max-width:90px;aspect-ratio:1;overflow:visible}
+#iq-all-zh-hant.b1 .choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#iq-all-zh-hant.b1 button {font:inherit;line-height:1.25;color:inherit;background:var(--paper);min-height:44px;
+  border:1px solid var(--line);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:560}
+#iq-all-zh-hant.b1 button:disabled {opacity:.48;cursor:default}
+#iq-all-zh-hant.b1 button.ghost {border-color:transparent;background:transparent;color:var(--hint);padding-inline:6px}
+#iq-all-zh-hant.b1 button.cta {background:var(--accent);border-color:transparent;color:var(--on)}
+#iq-all-zh-hant.b1 .choice {display:grid;place-items:center;position:relative;padding:0;aspect-ratio:1;min-width:0;width:100%}
+#iq-all-zh-hant.b1 .choice .pic {width:80%;margin-top:7px}
+#iq-all-zh-hant.b1 .letter {position:absolute;top:3px;left:6px;font-size:11px;font-weight:650;color:var(--hint)}
+#iq-all-zh-hant.b1 .current {box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:var(--tone)}
+#iq-all-zh-hant.b1 .current .letter {color:var(--accent)}
+#iq-all-zh-hant.b1 .right {background:var(--soft);border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+#iq-all-zh-hant.b1 .wrong {background:var(--pale);border-color:var(--red)}
+#iq-all-zh-hant.b1 .tick {position:absolute;top:1px;right:5px;font-weight:750}
+#iq-all-zh-hant.b1 .right .tick {color:var(--good)}
+#iq-all-zh-hant.b1 .wrong .tick {color:var(--red)}
+#iq-all-zh-hant.b1 .choice:disabled {opacity:1}
+#iq-all-zh-hant.b1 .choice:disabled:not(.right,.wrong) {opacity:.58}
+#iq-all-zh-hant.b1 .flag {display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b1 .flag input {appearance:auto;accent-color:var(--accent);width:17px;height:17px;margin:0}
+#iq-all-zh-hant.b1 .why {margin-top:15px;background:var(--panel);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
+#iq-all-zh-hant.b1 .why p {margin-top:5px}
+#iq-all-zh-hant.b1 .why {display:flex;align-items:center;gap:18px}
+#iq-all-zh-hant.b1 .why .copy {flex:1}
+#iq-all-zh-hant.b1 .proof {width:115px;display:grid;gap:5px;justify-items:center;flex:none}
+#iq-all-zh-hant.b1 .proof .pic {width:100%;max-width:112px}
+#iq-all-zh-hant.b1 .proof label {display:grid;gap:1px;font-size:12px;width:100%;text-align:center}
+#iq-all-zh-hant.b1 .proof input {width:100%;accent-color:var(--accent);margin:0;height:44px}
+#iq-all-zh-hant.b1 .target {width:100%;display:flex;justify-content:center}
+#iq-all-zh-hant.b1 .proof:has(input) {width:144px}
+#iq-all-zh-hant.b1 .proof:has(input) .pic {max-width:132px}
+@container(max-width:465px){
+  #iq-all-zh-hant.b1 .why {flex-direction:column;align-items:center;gap:12px;padding:12px}
+  #iq-all-zh-hant.b1 .why .copy {order:-1}
+  #iq-all-zh-hant.b1 .proof:has(input) {width:200px}
+  #iq-all-zh-hant.b1 .proof:has(input) .pic {max-width:166px}
+}
+#iq-all-zh-hant.b1 .navrow {display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#iq-all-zh-hant.b1 .spacer {margin-left:auto}
+#iq-all-zh-hant.b1 .big {font-size:clamp(21px,5cqw,32px);font-weight:650;letter-spacing:-.04em;margin:19px 0 3px}
+#iq-all-zh-hant.b1 .summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0 8px}
+#iq-all-zh-hant.b1 .summary button {display:flex;text-align:start;gap:13px;align-items:center;padding:11px}
+#iq-all-zh-hant.b1 .summary .pic {width:46px;flex-shrink:0}
+#iq-all-zh-hant.b1 .ok {color:var(--good)}
+#iq-all-zh-hant.b1 .miss {color:var(--red)}
+#iq-all-zh-hant.b1 .announce {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(hover:hover) {
+  #iq-all-zh-hant.b1 button:not(:disabled,.cta):hover {border-color:var(--accent)}
+  #iq-all-zh-hant.b1 button.cta:not(:disabled):hover {filter:brightness(.93)}
+}
+@container (max-width:525px) {
+  #iq-all-zh-hant.b1 .play {grid-template-columns:1fr;gap:14px}
+  #iq-all-zh-hant.b1 .matrix {max-width:252px;aspect-ratio:1.15}
+  #iq-all-zh-hant.b1 .answers {width:100%;max-width:348px;margin:auto}
+  #iq-all-zh-hant.b1 .brief {font-size:13px;margin-top:3px}
+  #iq-all-zh-hant.b1 .matrix .pic {width:86%}
+  #iq-all-zh-hant.b1 .choices {margin-top:8px;gap:6px}
+  #iq-all-zh-hant.b1 .choice {aspect-ratio:1.14}
+  #iq-all-zh-hant.b1 .choice .pic {width:69%;margin-top:6px}
+  #iq-all-zh-hant.b1 .progressline {margin:13px 0}
+  #iq-all-zh-hant.b1 .navrow {margin-top:10px;padding-top:10px;gap:4px}
+  #iq-all-zh-hant.b1 button {padding:8px 11px;font-size:13px}
+  #iq-all-zh-hant.b1 .summary {grid-template-columns:1fr}
+  #iq-all-zh-hant.b1 .summary button {padding:6px 12px}
+  #iq-all-zh-hant.b1 .mast {gap:8px;padding-right:0}
+  #iq-all-zh-hant.b1 .mast svg {width:25px}
+  #iq-all-zh-hant.b1 .caption {font-size:12px}
+}
+
+
+#iq-all-zh-hant.b2 {
+  --paper:light-dark(#fff,#191d28); --ink:light-dark(#19223d,#ebefff);
+  --hint:light-dark(#556077,#b6c0d6); --line:light-dark(#dce1ec,#384056);
+  --panel:light-dark(#f3f5fa,#222938); --accent:light-dark(#5040cb,#b5acff);
+  --tone:light-dark(#eeecff,#302d50); --on:light-dark(#fff,#201e3c);
+  --good:light-dark(#0d7255,#87e2be); --soft:light-dark(#e2f6ec,#18382f);
+  --red:light-dark(#ad411d,#ffb695); --pale:light-dark(#fff1e9,#462d28);
+  --guide:light-dark(#97a6be,#7a89a6); --block:light-dark(#4436bf,#a59bff);
+  --wash:light-dark(#e6e9f4,#2d364b);
+
+  font: 15px/1.45 system-ui,-apple-system,sans-serif; text-align:start;
+  letter-spacing:normal; background:var(--paper); color:var(--ink);
+  border:1px solid var(--line); border-radius:20px; container-type:inline-size;
+  padding:clamp(12px,3vw,26px); font-variant-numeric:tabular-nums;
+}
+#iq-all-zh-hant.b2 * {box-sizing:border-box}
+#iq-all-zh-hant.b2 :is(h2,h3,p) {margin:0; color:inherit; font-family:inherit}
+#iq-all-zh-hant.b2 h2 {font-size:clamp(17px,3.8cqw,22px);font-weight:680;line-height:1.2;letter-spacing:-.03em}
+#iq-all-zh-hant.b2 h3 {font-size:16px;line-height:1.3;font-weight:630;letter-spacing:-.015em}
+#iq-all-zh-hant.b2 .mast {display:flex;align-items:center;gap:12px;padding-right:68px}
+#iq-all-zh-hant.b2 .mast svg {color:var(--accent);width:32px;flex-shrink:0}
+#iq-all-zh-hant.b2 .caption {font-size:13px;color:var(--hint);margin-top:3px}
+#iq-all-zh-hant.b2 .progressline {display:flex;align-items:center;gap:14px;margin:20px 0 18px;font-size:13px;font-weight:600;color:var(--accent)}
+#iq-all-zh-hant.b2 .strip {display:flex;gap:5px;flex:1}
+#iq-all-zh-hant.b2 .strip i {height:5px;border-radius:4px;flex:1;background:var(--line)}
+#iq-all-zh-hant.b2 .strip .seen {background:var(--accent)}
+#iq-all-zh-hant.b2 .strip .here {background:var(--accent);opacity:.55}
+#iq-all-zh-hant.b2 .play {display:grid;grid-template-columns:1fr .96fr;gap:clamp(16px,5cqw,42px);align-items:center}
+#iq-all-zh-hant.b2 .matrix {display:grid;place-items:center;min-width:0;background:var(--panel);border-radius:16px;aspect-ratio:320/274;width:100%;margin:auto}
+#iq-all-zh-hant.b2 .matrix .pic {display:block;width:100%;height:auto;max-width:350px;aspect-ratio:320/274}
+#iq-all-zh-hant.b2 .matrix text {font-family:inherit;font-variant-numeric:tabular-nums}
+#iq-all-zh-hant.b2 .brief {font-size:14px;line-height:1.38;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b2 .choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#iq-all-zh-hant.b2 button {font:inherit;line-height:1.25;color:inherit;background:var(--paper);min-height:44px;
+  border:1px solid var(--line);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:560}
+#iq-all-zh-hant.b2 button:disabled {opacity:.48;cursor:default}
+#iq-all-zh-hant.b2 button.ghost {border-color:transparent;background:transparent;color:var(--hint);padding-inline:6px}
+#iq-all-zh-hant.b2 button.cta {background:var(--accent);border-color:transparent;color:var(--on)}
+#iq-all-zh-hant.b2 .choice {display:grid;place-items:center;position:relative;padding:0;height:clamp(58px,11cqw,76px);min-width:0;width:100%}
+#iq-all-zh-hant.b2 .number {font-size:clamp(21px,4cqw,27px);font-weight:620;letter-spacing:-.03em}
+#iq-all-zh-hant.b2 .letter {position:absolute;top:3px;left:6px;font-size:11px;font-weight:650;color:var(--hint)}
+#iq-all-zh-hant.b2 .current {box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:var(--tone)}
+#iq-all-zh-hant.b2 .current .letter {color:var(--accent)}
+#iq-all-zh-hant.b2 .right {background:var(--soft);border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+#iq-all-zh-hant.b2 .wrong {background:var(--pale);border-color:var(--red)}
+#iq-all-zh-hant.b2 .tick {position:absolute;top:1px;right:5px;font-weight:750}
+#iq-all-zh-hant.b2 .right .tick {color:var(--good)}
+#iq-all-zh-hant.b2 .wrong .tick {color:var(--red)}
+#iq-all-zh-hant.b2 .choice:disabled {opacity:1}
+#iq-all-zh-hant.b2 .choice:disabled:not(.right,.wrong) {opacity:.58}
+#iq-all-zh-hant.b2 .flag {display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b2 .flag input {appearance:auto;accent-color:var(--accent);width:17px;height:17px;margin:0}
+#iq-all-zh-hant.b2 .why {font-size:14px;line-height:1.4;margin-top:8px}
+#iq-all-zh-hant.b2 .why .math {color:var(--accent);font-weight:650;font-size:clamp(17px,3cqw,21px);margin:12px 0 5px}
+#iq-all-zh-hant.b2 .why .details {min-height:145px}
+#iq-all-zh-hant.b2 .proof {display:flex;align-items:center;gap:9px}
+#iq-all-zh-hant.b2 .proof button {width:44px;padding:0;font-size:19px;flex-shrink:0}
+#iq-all-zh-hant.b2 .proof label {display:grid;flex:1;text-align:center;min-width:0;font-size:13px;color:var(--hint)}
+#iq-all-zh-hant.b2 .proof input {min-width:0;appearance:auto;width:100%;accent-color:var(--accent);margin:0;height:26px}
+#iq-all-zh-hant.b2 .revealed {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:14px}
+#iq-all-zh-hant.b2 .revealed .choice {height:48px}
+#iq-all-zh-hant.b2 .revealed .number {font-size:19px}
+#iq-all-zh-hant.b2 .navrow {display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#iq-all-zh-hant.b2 .spacer {margin-left:auto}
+#iq-all-zh-hant.b2 .big {font-size:clamp(21px,5cqw,32px);font-weight:650;letter-spacing:-.04em;margin:19px 0 3px}
+#iq-all-zh-hant.b2 .summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0 8px}
+#iq-all-zh-hant.b2 .summary button {display:flex;text-align:start;gap:13px;align-items:center;padding:11px}
+#iq-all-zh-hant.b2 .summary .ordinal {display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:var(--panel);color:var(--accent);flex-shrink:0}
+#iq-all-zh-hant.b2 .ok {color:var(--good)}
+#iq-all-zh-hant.b2 .miss {color:var(--red)}
+#iq-all-zh-hant.b2 .announce {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(hover:hover) {
+  #iq-all-zh-hant.b2 button:not(:disabled,.cta):hover {border-color:var(--accent)}
+  #iq-all-zh-hant.b2 button.cta:not(:disabled):hover {filter:brightness(.93)}
+}
+@container (max-width:525px) {
+  #iq-all-zh-hant.b2 .play {grid-template-columns:1fr;gap:14px}
+  #iq-all-zh-hant.b2 .matrix {max-width:292px}
+  #iq-all-zh-hant.b2 .answers {width:100%;max-width:348px;margin:auto}
+  #iq-all-zh-hant.b2 .brief {font-size:13px;margin-top:3px}
+  #iq-all-zh-hant.b2 .choices {margin-top:8px;gap:6px}
+  #iq-all-zh-hant.b2 .revealed {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px auto 0;max-width:348px}
+  #iq-all-zh-hant.b2 .why .details {min-height:128px}
+  #iq-all-zh-hant.b2 .progressline {margin:13px 0}
+  #iq-all-zh-hant.b2 .navrow {margin-top:10px;padding-top:10px;gap:4px}
+  #iq-all-zh-hant.b2 button {padding:8px 11px;font-size:13px}
+  #iq-all-zh-hant.b2 .summary {grid-template-columns:1fr}
+  #iq-all-zh-hant.b2 .summary button {padding:6px 12px}
+  #iq-all-zh-hant.b2 .mast {gap:8px;padding-right:0}
+  #iq-all-zh-hant.b2 .mast svg {width:25px}
+  #iq-all-zh-hant.b2 .caption {font-size:12px}
+}
+
+
+#iq-all-zh-hant.b3 {
+  --paper:light-dark(#fff,#191d28); --ink:light-dark(#19223d,#ebefff);
+  --hint:light-dark(#556077,#b6c0d6); --line:light-dark(#dce1ec,#384056);
+  --panel:light-dark(#f3f5fa,#222938); --accent:light-dark(#5040cb,#b5acff);
+  --tone:light-dark(#eeecff,#302d50); --on:light-dark(#fff,#201e3c);
+  --good:light-dark(#0d7255,#87e2be); --soft:light-dark(#e2f6ec,#18382f);
+  --red:light-dark(#ad411d,#ffb695); --pale:light-dark(#fff1e9,#462d28);
+  --guide:light-dark(#97a6be,#7a89a6); --block:light-dark(#4436bf,#a59bff);
+  --wash:light-dark(#e6e9f4,#2d364b);
+
+  font: 15px/1.45 system-ui,-apple-system,sans-serif; text-align:start;
+  letter-spacing:normal; background:var(--paper); color:var(--ink);
+  border:1px solid var(--line); border-radius:20px; container-type:inline-size;
+  padding:clamp(12px,3vw,26px); font-variant-numeric:tabular-nums;
+}
+#iq-all-zh-hant.b3 * {box-sizing:border-box}
+#iq-all-zh-hant.b3 :is(h2,h3,p) {margin:0; color:inherit; font-family:inherit}
+#iq-all-zh-hant.b3 h2 {font-size:clamp(17px,3.8cqw,22px);font-weight:680;line-height:1.2;letter-spacing:-.03em}
+#iq-all-zh-hant.b3 h3 {font-size:16px;line-height:1.3;font-weight:630;letter-spacing:-.015em}
+#iq-all-zh-hant.b3 .mast {display:flex;align-items:center;gap:12px;padding-right:68px}
+#iq-all-zh-hant.b3 .mast svg {color:var(--accent);width:32px;flex-shrink:0}
+#iq-all-zh-hant.b3 .caption {font-size:13px;color:var(--hint);margin-top:3px}
+#iq-all-zh-hant.b3 .progressline {display:flex;align-items:center;gap:14px;margin:20px 0 18px;font-size:13px;font-weight:600;color:var(--accent)}
+#iq-all-zh-hant.b3 .strip {display:flex;gap:5px;flex:1}
+#iq-all-zh-hant.b3 .strip i {height:5px;border-radius:4px;flex:1;background:var(--line)}
+#iq-all-zh-hant.b3 .strip .seen {background:var(--accent)}
+#iq-all-zh-hant.b3 .strip .here {background:var(--accent);opacity:.55}
+#iq-all-zh-hant.b3 .play {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4cqw,34px);align-items:center}
+#iq-all-zh-hant.b3 .wide {grid-template-columns:1fr;gap:16px}
+#iq-all-zh-hant.b3 .matrix {display:grid;align-content:center;min-width:0;background:var(--panel);border-radius:16px;min-height:228px;width:100%;padding:clamp(14px,3cqw,23px)}
+#iq-all-zh-hant.b3 .wide .matrix {min-height:0}
+#iq-all-zh-hant.b3 .prompt {font-size:clamp(17px,2.95cqw,21px);line-height:1.55;letter-spacing:-.018em;font-weight:510}
+#iq-all-zh-hant.b3 .prompt .target {font-weight:680;color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+#iq-all-zh-hant.b3 .prompt .focusword {background:var(--tone);color:var(--accent);box-shadow:0 2px var(--accent)}
+#iq-all-zh-hant.b3 .pair {display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:8px 3px;text-align:center}
+#iq-all-zh-hant.b3 .pair .term {display:grid;place-content:center;background:var(--paper);border:1px solid var(--line);border-radius:11px;min-height:61px;padding:8px 2px;letter-spacing:-.025em;font-size:clamp(16px,2.65cqw,19px);font-weight:600}
+#iq-all-zh-hant.b3 .pair .blank,#iq-all-zh-hant.b3 .pair .focused {background:var(--tone);border:1.5px solid var(--accent);color:var(--accent)}
+#iq-all-zh-hant.b3 .pair .blank {font-size:25px}
+#iq-all-zh-hant.b3 .pair svg {width:21px;color:var(--hint);margin:auto}
+#iq-all-zh-hant.b3 .pair .bridge {grid-column:1/-1;color:var(--hint);font-size:20px;line-height:1.2;font-weight:500;letter-spacing:1px}
+#iq-all-zh-hant.b3 .facts,#iq-all-zh-hant.b3 .gaps {display:grid;gap:12px;font-size:clamp(16px,2.65cqw,18px);font-weight:500;line-height:1.4}
+#iq-all-zh-hant.b3 .facts .line {display:flex;align-items:baseline;gap:12px}
+#iq-all-zh-hant.b3 .facts .itemno {font-size:13px;font-weight:600;color:var(--hint);line-height:1.7;min-width:21px;text-align:center;border-radius:6px;background:var(--paper)}
+#iq-all-zh-hant.b3 .focusline {color:var(--accent);font-weight:630}
+#iq-all-zh-hant.b3 .focusline .itemno {background:var(--accent);color:var(--on)}
+#iq-all-zh-hant.b3 .gaps .slot {display:inline-block;min-width:52px;color:var(--accent);border-bottom:2px solid;text-align:center;line-height:1.25;font-weight:660}
+#iq-all-zh-hant.b3 .gaps .line+.line {border-top:1px solid var(--line);padding-top:12px}
+#iq-all-zh-hant.b3 .brief {font-size:14px;line-height:1.38;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b3 .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#iq-all-zh-hant.b3 button {font:inherit;line-height:1.25;color:inherit;background:var(--paper);min-height:44px;
+  border:1px solid var(--line);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:560}
+#iq-all-zh-hant.b3 button:disabled {opacity:.48;cursor:default}
+#iq-all-zh-hant.b3 button.ghost {border-color:transparent;background:transparent;color:var(--hint);padding-inline:6px}
+#iq-all-zh-hant.b3 button.cta {background:var(--accent);border-color:transparent;color:var(--on)}
+#iq-all-zh-hant.b3 .choice {display:grid;place-items:center;position:relative;padding:14px 5px 8px;min-height:60px;min-width:0;width:100%}
+#iq-all-zh-hant.b3 .wording {font-size:clamp(14px,2.45cqw,16px);font-weight:560;letter-spacing:-.015em;overflow-wrap:anywhere;line-height:1.33}
+#iq-all-zh-hant.b3 .letter {position:absolute;top:3px;left:7px;font-size:11px;font-weight:650;color:var(--hint)}
+#iq-all-zh-hant.b3 .wide .choice {display:flex;gap:10px;padding:11px 20px 11px 12px;min-height:49px;text-align:start}
+#iq-all-zh-hant.b3 .wide .letter {position:static;font-size:13px;min-width:11px}
+#iq-all-zh-hant.b3 .wide .wording {font-size:15px;font-weight:510}
+#iq-all-zh-hant.b3 .current {box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:var(--tone)}
+#iq-all-zh-hant.b3 .current .letter {color:var(--accent)}
+#iq-all-zh-hant.b3 .right {background:var(--soft);border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+#iq-all-zh-hant.b3 .wrong {background:var(--pale);border-color:var(--red)}
+#iq-all-zh-hant.b3 .tick {position:absolute;top:1px;right:5px;font-weight:750}
+#iq-all-zh-hant.b3 .right .tick {color:var(--good)}
+#iq-all-zh-hant.b3 .wrong .tick {color:var(--red)}
+#iq-all-zh-hant.b3 .flag {display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;color:var(--hint);margin-top:5px}
+#iq-all-zh-hant.b3 .flag input {appearance:auto;accent-color:var(--accent);width:17px;height:17px;margin:0}
+#iq-all-zh-hant.b3 .why {font-size:14px;line-height:1.4;margin-top:8px}
+#iq-all-zh-hant.b3 .why .point {color:var(--accent);font-weight:650;font-size:17px;margin:12px 0 5px}
+#iq-all-zh-hant.b3 .why .details {min-height:150px}
+#iq-all-zh-hant.b3 .proof {display:flex;align-items:center;gap:9px}
+#iq-all-zh-hant.b3 .proof button {width:44px;padding:0;font-size:19px;flex-shrink:0}
+#iq-all-zh-hant.b3 .proof label {display:grid;flex:1;text-align:center;min-width:0;font-size:13px;color:var(--hint)}
+#iq-all-zh-hant.b3 .proof input {min-width:0;appearance:auto;width:100%;accent-color:var(--accent);margin:0;height:26px}
+#iq-all-zh-hant.b3 .compare {margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#iq-all-zh-hant.b3 .revealed {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:9px 0}
+#iq-all-zh-hant.b3 .revealed button {display:flex;align-items:center;justify-content:center;gap:5px;padding:0;min-width:0}
+#iq-all-zh-hant.b3 .revealed button[aria-pressed=true] {text-decoration:underline;text-underline-offset:4px;border:2px solid var(--accent);box-shadow:none}
+#iq-all-zh-hant.b3 .note {font-size:14px;line-height:1.4}
+#iq-all-zh-hant.b3 .note p {margin-top:4px;color:var(--hint)}
+#iq-all-zh-hant.b3 .note strong {font-weight:640}
+#iq-all-zh-hant.b3 .navrow {display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#iq-all-zh-hant.b3 .spacer {margin-left:auto}
+#iq-all-zh-hant.b3 .big {font-size:clamp(21px,5cqw,32px);font-weight:650;letter-spacing:-.04em;margin:19px 0 3px}
+#iq-all-zh-hant.b3 .summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0 8px}
+#iq-all-zh-hant.b3 .summary button {display:flex;text-align:start;gap:13px;align-items:center;padding:11px}
+#iq-all-zh-hant.b3 .summary .ordinal {display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:var(--panel);color:var(--accent);flex-shrink:0}
+#iq-all-zh-hant.b3 .ok {color:var(--good)}
+#iq-all-zh-hant.b3 .miss {color:var(--red)}
+#iq-all-zh-hant.b3 .announce {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(hover:hover) {
+  #iq-all-zh-hant.b3 button:not(:disabled,.cta):hover {border-color:var(--accent)}
+  #iq-all-zh-hant.b3 button.cta:not(:disabled):hover {filter:brightness(.93)}
+}
+@container (max-width:570px) {
+  #iq-all-zh-hant.b3 .play {grid-template-columns:1fr;gap:14px}
+  #iq-all-zh-hant.b3 .matrix {min-height:0;padding:14px}
+  #iq-all-zh-hant.b3 .answers {width:100%;min-width:0;margin:auto}
+  #iq-all-zh-hant.b3 .pair .term {min-height:48px}
+  #iq-all-zh-hant.b3 .pair {gap:3px}
+  #iq-all-zh-hant.b3 .pair .bridge {font-size:17px}
+  #iq-all-zh-hant.b3 .facts,#iq-all-zh-hant.b3 .gaps {font-size:15px;gap:8px}
+  #iq-all-zh-hant.b3 .gaps .line+.line {padding-top:8px}
+  #iq-all-zh-hant.b3 .facts .line {gap:8px}
+  #iq-all-zh-hant.b3 .brief {font-size:13px;margin-top:3px}
+  #iq-all-zh-hant.b3 .choices {margin-top:8px;gap:6px}
+  #iq-all-zh-hant.b3 .wide .choices {grid-template-columns:1fr}
+  #iq-all-zh-hant.b3 .wide .choice {padding:8px 18px 8px 10px;min-height:44px}
+  #iq-all-zh-hant.b3 .wide .wording {font-size:14px}
+  #iq-all-zh-hant.b3 .choice {min-height:55px}
+  #iq-all-zh-hant.b3 .revealed {gap:3px}
+  #iq-all-zh-hant.b3 .why .details {min-height:144px}
+  #iq-all-zh-hant.b3 .progressline {margin:13px 0}
+  #iq-all-zh-hant.b3 .navrow {margin-top:10px;padding-top:10px;gap:4px}
+  #iq-all-zh-hant.b3 button {padding:8px 11px;font-size:13px}
+  #iq-all-zh-hant.b3 .summary {grid-template-columns:1fr}
+  #iq-all-zh-hant.b3 .summary button {padding:6px 12px}
+  #iq-all-zh-hant.b3 .mast {gap:8px;padding-right:0}
+  #iq-all-zh-hant.b3 .mast svg {width:25px}
+  #iq-all-zh-hant.b3 .caption {font-size:12px}
+}
+
+#iq-all-zh-hant:is(.b0,.b1,.b2,.b3) {--neutral:light-dark(#edf0f7,#2e3549);--notice:light-dark(#985915,#f8c787);--faint:light-dark(#fff4d8,#3c3024)}
+#iq-all-zh-hant .banner {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(16px,4cqw,30px);border-radius:16px;background:var(--tone)}
+#iq-all-zh-hant .banner svg {color:var(--accent);width:24%;max-width:151px;flex-shrink:0}
+#iq-all-zh-hant .banner h2 {font-size:clamp(24px,5.45cqw,39px);line-height:1.13;letter-spacing:-.043em;font-weight:690;margin:7px 0 9px}
+#iq-all-zh-hant .overline {font-size:13px;font-weight:620;color:var(--accent)}
+#iq-all-zh-hant .meta {font-size:14px;color:var(--hint);line-height:1.45}
+#iq-all-zh-hant .catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:25px 6px}
+#iq-all-zh-hant .topic {display:flex;gap:12px;align-items:center}
+#iq-all-zh-hant .topic svg {width:27px;height:29px;flex-shrink:0;color:var(--accent)}
+#iq-all-zh-hant .topic strong {font-size:15px;line-height:1.24;font-weight:605;letter-spacing:-.015em}
+#iq-all-zh-hant .intro {border-top:1px solid var(--line);padding-top:16px;font-size:15px;line-height:1.48}
+#iq-all-zh-hant .intro p+p {margin-top:8px}
+#iq-all-zh-hant .known {display:flex;gap:9px;font-size:14px;align-items:center;min-height:44px;margin-top:8px;color:var(--hint)}
+#iq-all-zh-hant .known input {width:17px;height:17px;accent-color:var(--accent);margin:0;flex-shrink:0}
+#iq-all-zh-hant .startRow.navrow {gap:16px;margin-top:8px}
+#iq-all-zh-hant .startRow .caption {flex:1;margin:0;line-height:1.45}
+#iq-all-zh-hant .startRow .cta {font-size:15px;min-height:46px;padding:12px 23px}
+#iq-all-zh-hant .startRow .cta span {margin-left:7px}
+#iq-all-zh-hant .headrow {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#iq-all-zh-hant .headrow .topic {gap:10px}
+#iq-all-zh-hant .headrow .topic svg {width:30px}
+#iq-all-zh-hant .headrow .topic h2 {font-size:clamp(17px,3.55cqw,22px)}
+#iq-all-zh-hant .headrow .caption {margin:0 0 2px}
+#iq-all-zh-hant .headrow button.hold {display:flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;min-width:44px;padding:9px 12px;color:var(--hint)}
+#iq-all-zh-hant .flowline {display:flex;gap:14px;align-items:center;color:var(--accent);font-weight:600;font-size:13px;margin:17px 0}
+#iq-all-zh-hant .rail {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1}
+#iq-all-zh-hant .part {display:flex;gap:2px}
+#iq-all-zh-hant .part i {height:6px;border-radius:4px;flex:1;background:var(--line)}
+#iq-all-zh-hant .part .filled {background:var(--accent)}
+#iq-all-zh-hant .part .here {background:var(--accent);opacity:.54}
+#iq-all-zh-hant .part .empty {background:var(--guide)}
+#iq-all-zh-hant.b0 h2.lead {font-size:clamp(23px,4.7cqw,33px);font-weight:675;line-height:1.17;letter-spacing:-.03em;margin:8px 0}
+#iq-all-zh-hant .audithead {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+#iq-all-zh-hant .testscore {background:var(--tone);border-radius:16px;padding:clamp(14px,3cqw,20px);margin:14px 0 18px}
+#iq-all-zh-hant .testscore .scoretitle {font-size:clamp(16px,3.8cqw,20px);font-weight:680;line-height:1.28;color:var(--ink)}
+#iq-all-zh-hant .testscore .scorevalue {display:flex;align-items:center;color:var(--accent);gap:16px;margin:6px 0 10px;flex-wrap:wrap}
+#iq-all-zh-hant .testscore .scorevalue b {font-size:clamp(44px,9cqw,58px);line-height:1.1;letter-spacing:-.05em}
+#iq-all-zh-hant .testscore .scorevalue span {font-size:14px;font-weight:550;color:var(--hint);line-height:1.45}
+#iq-all-zh-hant .testscore .scorebar {height:7px;border-radius:4px;background:var(--paper);margin:7px 5px 0;position:relative}
+#iq-all-zh-hant .testscore .scorebar span {display:block;height:100%;background:var(--accent);border-radius:4px;position:relative}
+#iq-all-zh-hant .testscore .scorebar span::after {content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:12px;height:12px;border:2px solid var(--tone);border-radius:50%;background:var(--accent)}
+#iq-all-zh-hant .testscore .scaleticks {display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--hint);margin:6px 0 12px}
+#iq-all-zh-hant .testscore .scorenote {font-size:14px;line-height:1.48;color:var(--ink)}
+#iq-all-zh-hant .countline {font-size:14px;color:var(--hint)}
+#iq-all-zh-hant .overview {display:grid;gap:19px;margin:20px auto}
+#iq-all-zh-hant .tray {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:7px}
+#iq-all-zh-hant .tray button {min-width:0;min-height:49px;display:flex;gap:9px;justify-content:center;align-items:center;padding:5px 3px;position:relative;font-size:15px}
+#iq-all-zh-hant .tray .itemid {color:var(--hint);font-size:13px;font-weight:520}
+#iq-all-zh-hant .tray .win {color:var(--good);background:var(--soft);border-color:transparent}
+#iq-all-zh-hant .tray .lost {color:var(--red);background:var(--pale);border-color:transparent}
+#iq-all-zh-hant .tray .gap {color:var(--hint);background:var(--panel);border-style:dashed}
+#iq-all-zh-hant .tray .pinned {position:absolute;right:5px;top:0;width:8px;height:11px;background:var(--notice);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+#iq-all-zh-hant .audithead .topic {gap:9px}
+#iq-all-zh-hant .audithead .topic svg {width:20px;height:21px}
+#iq-all-zh-hant .audithead .topic h3 {font-weight:600;font-size:15px}
+#iq-all-zh-hant .tally {font-size:14px;white-space:nowrap;color:var(--accent);font-weight:650}
+#iq-all-zh-hant.b0 p.explainrow {font-size:14px;line-height:1.45;margin:10px auto;color:var(--hint)}
+#iq-all-zh-hant .storageNote {font-size:13px;color:var(--notice);margin-top:7px}
+#iq-all-zh-hant .breakscreen {padding:clamp(18px,4cqw,38px) 2px}
+#iq-all-zh-hant .breakscreen .intro {margin:21px 0}
+#iq-all-zh-hant .datafile {width:100%;margin-top:10px;font-size:14px;height:106px;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+#iq-all-zh-hant .navrow button.end {background:var(--accent);border-color:transparent;color:var(--on)}
+#iq-all-zh-hant .navrow button[data-go=reset] {color:var(--red)}
+#iq-all-zh-hant .weak {font-size:13px;color:var(--hint)}
+@container (max-width:570px){
+  #iq-all-zh-hant .banner {padding:17px 13px;gap:8px}
+  #iq-all-zh-hant .banner h2 {margin-top:6px}
+  #iq-all-zh-hant .banner .meta {font-size:13px}
+  #iq-all-zh-hant .intro {font-size:14px;padding-top:12px}
+  #iq-all-zh-hant .known {font-size:13px}
+  #iq-all-zh-hant .catalog {grid-template-columns:1fr;gap:12px;margin:18px 5px}
+  #iq-all-zh-hant .catalog .topic svg {width:23px;height:23px}
+  #iq-all-zh-hant .catalog .topic strong {font-size:14px}
+  #iq-all-zh-hant .startRow.navrow {flex-direction:column;align-items:stretch;gap:12px}
+  #iq-all-zh-hant .flowline {gap:9px;font-size:12px;margin:13px 0}
+  #iq-all-zh-hant .rail {gap:6px}
+  #iq-all-zh-hant .part {gap:1px}
+  #iq-all-zh-hant .headrow .topic svg {width:23px;height:24px}
+  #iq-all-zh-hant .headrow .topic {gap:7px}
+  #iq-all-zh-hant .headrow button.hold span {display:none}
+  #iq-all-zh-hant .tray {gap:3px}
+  #iq-all-zh-hant .tray button {flex-direction:column;gap:1px;min-height:51px;border-radius:8px}
+  #iq-all-zh-hant .tray .itemid {font-size:11px}
+  #iq-all-zh-hant .overview {gap:14px;margin:16px 0}
+  #iq-all-zh-hant .audithead .topic h3 {font-size:14px}
+  #iq-all-zh-hant .audithead .topic svg {width:17px}
+  #iq-all-zh-hant .audithead .topic {gap:6px;min-width:0}
+  #iq-all-zh-hant .audithead .tally {font-size:13px}
+  #iq-all-zh-hant .tallynav.navrow {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #iq-all-zh-hant .tallynav.navrow .cta {grid-column:1/-1;width:100%}
+  #iq-all-zh-hant .tallynav.navrow button {padding:8px 4px}
+}
+@container (max-width:365px) {
+  #iq-all-zh-hant .banner {display:block}
+  #iq-all-zh-hant .banner svg {display:none}
+  #iq-all-zh-hant .banner .meta {font-size:12px}
+  #iq-all-zh-hant .navrow button {padding-inline:8px}
+  #iq-all-zh-hant .audithead {gap:6px}
+  #iq-all-zh-hant .audithead .tally {font-size:12px}
+}
+@container (max-width:288px) {
+  #iq-all-zh-hant .tray {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #iq-all-zh-hant .tray button {flex-direction:row;gap:8px}
+  #iq-all-zh-hant .audithead .topic svg {display:none}
+  #iq-all-zh-hant .navrow button {padding-inline:5px}
+}
+#iq-all-zh-hant .practice{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#iq-all-zh-hant .practice [hidden],#iq-all-zh-hant .practice[hidden]{display:none!important}
+#iq-all-zh-hant .practice:first-child{margin-bottom:20px;padding:18px;border-radius:16px;background:var(--tone)}
+#iq-all-zh-hant .practice .offerbox{margin-top:24px;padding:clamp(15px,3cqw,26px);background:var(--panel);border-radius:16px}
+#iq-all-zh-hant .practice h2{margin:8px 0 12px;font-size:clamp(19px,4cqw,25px);line-height:1.2}
+#iq-all-zh-hant .practice a{color:var(--accent);text-underline-offset:3px}
+#iq-all-zh-hant .practice p{margin:10px 0}
+#iq-all-zh-hant .practice ul{padding-left:20px;margin:12px 0}
+#iq-all-zh-hant .practice li{margin-top:7px}
+#iq-all-zh-hant .practice li::marker{color:var(--accent)}
+#iq-all-zh-hant .practice .buyline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}
+#iq-all-zh-hant .practice form{padding-top:18px;border-top:1px solid var(--line);margin-top:16px}
+#iq-all-zh-hant .practice .address{font-weight:650;display:block}
+#iq-all-zh-hant .practice input[type=email]{font:400 16px system-ui;color:var(--ink);background:var(--paper);width:100%;margin:7px 0;padding:13px;border:1px solid var(--hint);border-radius:10px}
+#iq-all-zh-hant .practice .checkline{font-size:14px;display:flex;align-items:flex-start;gap:10px;margin:12px 0}
+#iq-all-zh-hant .practice input[type=checkbox]{flex-shrink:0;width:19px;height:19px;margin:2px 0;accent-color:var(--accent)}
+#iq-all-zh-hant .practice .order-error{color:var(--red)}
+#iq-all-zh-hant .resume-pay{display:inline-block;margin:12px}
+@container(max-width:480px){#iq-all-zh-hant .practice .cta{width:100%;padding-inline:6px}}
+
+</style>
+<script>
+(()=>{
+  'use strict';
+  const L={"title":"推理能力測驗","pilot":"試測版","m":"圖形規律","s":"空間推理","n":"數字推理","v":"語文推理","meta":"共 4 個單元、24 題 · 不限時","start":"每個單元先做兩題附詳解的練習題，接下來的六題才會計分。","intro":"每題有六個選項，請選出一個答案。可以先跳過，稍後再回來作答。成績和詳解可免費查看，也可花 USD 12.99 購買 30 天練習手冊。","seen":"我曾經看過其中幾道題目","csv":"CSV 檔會記錄各題的答案、修改紀錄、標記和作答時間。是否分享由你決定。","begin":"開始測驗","js":"請啟用 JavaScript 才能進行測驗。","pause":"暫停","resume":"繼續","again":"重新開始","cancel":"取消","clear":"這次的作答紀錄和標記都會清除，已下載的檔案仍會保留。","frozen":"繼續時會回到這一題。暫停期間不計時。","storage":"瀏覽器已限制資料儲存功能。完成測驗前，請勿重新整理網頁。","part":"單元","practice":"練習","item":"題目","answer":"答案","answers":"作答紀錄","back":"上一題","next":"下一題","skip":"跳過","remove":"取消選取","check":"核對答案","review":"檢查答案","finish":"交卷","unscored":"不計分","flag":"我有別的解法","step":"步驟","compare":"比較選項","edit":"修改","done":"已作答","correct":"答對","wrong":"答錯","skipped":"跳過","flagged":"已標記","yours":"你的答案","key":"正確答案","results":"測驗結果","solutions":"解題步驟","audit":"請檢查答案","change":"點選題號即可修改答案。交卷後就無法修改。","inspect":"點選題號查看解題步驟。","blank":"你跳過了所有題目，因此沒有分數。","help":"標記代表你有別的解法，短橫線代表跳過這一題。","iq":"你的預估智商（IQ）","scale":"計分方式","foot":"本測驗正在進行標準化。","norm":"這套練習的分數介於 40 到 160 分之間。由於尚未建立年齡常模，分數無法作為智商測量結果。","download":"下載 CSV 檔","ready":"CSV 檔已準備好。","missing":"空格中應填入哪個圖形？","program":"個人作答分析與 30 天練習計畫","pages":"專屬 PDF · 共 40 頁","errors":"對照每個步驟，找出自己的解法從哪裡開始有了偏差。","perfect":"你全部答對了！試試看換個題型，還能不能運用相同的解法。","startSkip":"遇到跳過的題目，手冊會提示你從哪裡著手。","explain":"24 題逐題詳解，附驗算及檢查方法。","two":"60 道全新練習題，每天兩題，附解答。加強練習六項能力。","track":"進度表可在螢幕上填寫，也可列印使用。","preview":"預覽 PDF","buy":"購買練習手冊","mail":"收取 PDF 的電子信箱","consent":"我同意使用我的電子信箱、答案、跳過的題號及標記來處理這筆訂單。","privacy":"隱私權政策","terms":"我接受銷售條款。","once":"一次付清 USD 12.99，無須訂閱。","shipping":"付款後，我們會將 PDF 寄到你的信箱。你也可以在這個分頁下載。","pay":"前往付款","bademail":"請確認電子郵件地址。","blocked":"付款前請先允許這個分頁儲存資料。","pending":"正在建立訂單…","reprice":"價格已變動，請重新整理網頁。","retry":"請稍後使用同一個信箱再試一次。","order":"訂單編號","checking":"正在確認付款狀態…","status":"查詢狀態","confirmed":"已確認付款。","sent":"PDF 已寄出。別忘了查看垃圾郵件匣。","creating":"正在製作 PDF。","get":"下載 PDF","failed":"下載失敗。請查看信箱或再試一次。","refund":"已退款，無法下載。","wait":"尚未確認付款。若已扣款，請勿重複付款。","resumePay":"返回付款頁面","other":"請回到原本的分頁，或等候電子郵件。請勿重複付款。","support":"需要協助嗎？來信時請註明訂單編號。","deadline":"付款後 24 小時內，我們會寄出 PDF，請自行留存一份。30 天內可在保有訂單金鑰的原分頁下載。","retention":"下單前，作答紀錄只會留在這個分頁。我們不會上傳作答時間或 CSV 檔。交付後 30 天會刪除答案和標記，未付款訂單的資料則於 7 天後刪除。","returns":"適用個人報告的一般退款條款。請提供開頭為 TH- 的訂單編號。","hello":"你好！","attachment":"附件是你的專屬練習手冊。","how":"手冊使用方式","save":"請先儲存 PDF，再點選第 1 頁的題號，回顧自己的答案。","calendar":"按照第 15 頁的進度表，每天練習兩題。完成後再看解答。","paper":"如果 PDF 閱讀器無法儲存填寫的內容，可以寫在紙上。","bye":"祝你練習順利！","sample":"範例","map":"作答一覽","focus":"加強重點","plan":"練習計畫","solutionsKey":"解答","day":"天數","first":"從這裡開始","checkIt":"檢查","priority":"優先練習答錯的題型，再練習跳過的題型。情況相同時，優先選擇你標記過的題型。六項重點能力各練四次，其餘各練兩次。","record":"填入數字或選項編號。對照第 31 至 40 頁的解答，記錄兩題中答對了幾題。","reflect":"下次你會用哪一種方法？","excerpt":"手冊試閱 · 完整版可直接填寫","row":"橫列","col":"直行","circle":"圓形","square":"正方形","diamond":"菱形","empty":"空心","solid":"實心","dot":"圓點","arrow":"箭頭","up":"上","right":"右","down":"下","left":"左","near":"朝向你","far":"遠離你","gap":"空白","top":"上方","bottom":"下方","clock":"從最上方開始順時針數","height":"高度","fold":"對摺","turn":"旋轉","input":"輸入","output":"輸出","repeat":"一組圖案","all":"完整圖案","petals":"花瓣","triangle":"三角形","hole":"小孔","block":"方塊","good":"答對","bad":"答錯","dataUse":"為了處理訂單，我們會使用你的電子信箱、答案、跳過的題號和標記。"};
+  const {version,letters,header}={"version":"iq-zh-hant-pilot-0.1","letters":"ABCDEF","header":["form","attempt","seen_before","block","block_version","item","position","choice","correct","skipped","flagged","changes","visible_ms"]};
+  const banks=[{"version":"matrix-zh-hant-0.1","items":[{"id":"T1","practice":true,"type":"orbit","cells":["0","1","2","2","3","4","4","5"],"choices":["3","0","4","5","2","1"],"key":"0","title":"鐘面","why":"每次順時針移動一格。最後一列依序是 8 點、10 點、12 點。","question":"空格中應填入哪個圖形？"},{"id":"T2","practice":true,"type":"bars","cells":["1","1","2","1","2","3","2","3"],"choices":["2","4","6","3","5","1"],"key":"5","title":"數線條","why":"將每一橫列前兩格的線條數相加。最後一列是 2 + 3 = 5。","question":"空格中應填入哪個圖形？"},{"id":"M01","type":"marks","cells":["00","11","22","12","20","01","21","02"],"choices":["20","11","02","10","22","01"],"key":"10","title":"形狀與填色","why":"每一橫列和每一直行中，三種形狀和三種填色方式各出現一次。最後一列少了一個空心正方形。","question":"空格中應填入哪個圖形？"},{"id":"M02","type":"petals","cells":["07","02","027","57","245","2457","057","0245"],"choices":["02457","0257","0457","024567","0245","247"],"key":"02457","title":"花瓣重疊","why":"只要其中一朵花有塗黑的花瓣，就要保留。把中間那朵花左上角的花瓣也塗黑即可。","question":"空格中應填入哪個圖形？"},{"id":"M03","type":"compass","cells":["01","17","25","15","23","31","21","37"],"choices":["01","35","03","15","05","07"],"key":"05","title":"方向相反","why":"箭頭順時針轉四分之一圈，圓點則反向移動。此時箭頭朝上，圓點在左下方。","question":"空格中應填入哪個圖形？"},{"id":"M04","type":"domino","cells":["16","14","22","22","11","31","34","23"],"choices":["53","11","51","52","41","61"],"key":"51","title":"兩個規則","why":"上半部的數量相加，下半部則用大數減小數。上面是 3 + 2 = 5，下面是 4 − 3 = 1。","question":"空格中應填入哪個圖形？"},{"id":"M05","type":"pips","cells":["125","236","1356","458","569","4689","1248","2359"],"choices":["1234589","13589","134689","134578","1459","134589"],"key":"134589","title":"重複的圓點","why":"只保留出現一次的圓點。上排中間的圓點出現兩次，去掉後剩六個。","question":"空格中應填入哪個圖形？"},{"id":"M06","type":"wheel","cells":["3","2","02","13","03","23","013","0"],"choices":["13","12","012","23","0","013"],"key":"12","title":"旋轉與疊合","why":"將第一個圓順時針轉 90°，和第二個圓疊合，再去掉重疊的陰影。最後只剩下半圓。","question":"空格中應填入哪個圖形？"}],"title":"圖形規律"},{"version":"space-zh-hant-0.1","items":[{"id":"T1","practice":true,"type":"view","source":["211","113"],"side":"front","question":"沿著箭頭方向平視，會看到什麼？","choices":["312","231","211","213","123","113"],"key":"213","title":"正面視圖","why":"每一直行都取最高的那一疊，即使它在後方也一樣。由左至右的高度為 2、1、3。"},{"id":"T2","practice":true,"type":"turn","source":"#../#../##o","question":"把圖形順時針轉 90°，記號會移到哪裡？","choices":["..o/..#/###","###/#../o..","###/..#/..o","o##/..#/..#","..#/..#/o##","##o/#../#.."],"key":"###/#../o..","title":"轉四分之一圈","why":"直條轉到上方，變成橫條。記號從右下方移到左下方。"},{"id":"S01","type":"turn","source":".#../###o/..#.","question":"哪個圖形可以由原圖旋轉而成？不能翻面。","choices":[".o./##./.##/.#.",".#../##o#/..#.",".#./.#o/##./.#.",".#../o###/.#..",".o./.##/##./.#.","..#./o###/..#."],"key":".o./.##/##./.#.","title":"旋轉圖形","why":"逆時針轉 90°，記號就會在最上方。第二列向右突出，第三列向左突出。"},{"id":"S02","type":"fit","source":"#####/###../#..../##.#.","question":"哪一塊拼圖剛好能補上缺口？可以旋轉，不能翻面。","choices":[".#./.##/##./###",".##./####/#..#",".#./##./.##/###","###/.#./###/#..","#.#./####/.##.","###/##./##./.#."],"key":".#./##./.##/###","title":"拼圖","why":"將拼圖逆時針轉 90°。四格並排的上方靠右有兩格，下方則在第 2 格和第 4 格各接一格。"},{"id":"S03","type":"view","source":["211","112","111","131"],"side":"right","question":"從右側沿著箭頭看過去，會看到哪個輪廓？","choices":["3122","1211","2113","2123","3212","2213"],"key":"2213","title":"側面視圖","why":"離你最近的那一排會變成最左邊的直行。取每一排的最高點，得到 2、2、1、3。"},{"id":"S04","type":"fold","source":"43 54","question":"把紙先往右對摺，再往下對摺，打洞時穿過每一層紙。攤開後，洞會在哪裡？","choices":["43 54 40 51 13 04 10 01","43 54 42 51 13 04 12 01","43 54 42 51 03 14 02 11","43 54 52 41 13 04 02 11","33 54 32 51 23 04 22 01","43 55 42 50 13 05 12 00"],"key":"43 54 42 51 13 04 12 01","title":"摺紙打洞","why":"先往上攤開，得到四個洞，再往左攤開。每個洞和它的對稱點到摺痕的距離相同。"},{"id":"S05","type":"net","source":".O../XQPB/..D.","question":"把有符號的一面朝外摺，可以摺成哪個正方體？可以轉動正方體。","choices":["PQD","OXB","QPB","BXQ","DPB","OPQ"],"key":"PQD","title":"正方體展開圖","why":"保持正方形符號朝向自己。將加號從右側轉到上方，四個點就會從底部轉到右側。"},{"id":"S06","type":"chain","source":"rrubb","question":"將六個小正方體一起旋轉，會得到哪個圖形？","choices":["rrdbb","uubbr","ffldl","rrbdd","rbbdd","uuflf"],"key":"rrbdd","title":"立體旋轉","why":"握住三個排成一直線的小正方體中有記號的那一端。往前方轉四分之一圈，階梯會移到後方，末端兩個正方體朝下。"}],"title":"空間推理"},{"version":"numeric-zh-hant-0.1","items":[{"id":"T1","practice":true,"type":"wheel","source":[3,14,8,11,17,6,12,null],"question":"相對的兩個數相加，結果都一樣。缺少哪個數？","choices":[7,10,8,9,13,15],"key":9,"title":"相對的扇形","steps":[["3 + 17 = 20","每一對的總和都是 20。"],["14 + 6 = 20","每一對的總和都是 20。"],["8 + 12 = 20","用 20 減去空格正對面的數。"],["20 − 11 = 9","用 20 減去空格正對面的數。"]],"why":"每一對的總和都是 20。用 20 減去空格正對面的數。"},{"id":"T2","practice":true,"type":"machine","source":[[4,5],[6,9],[9,15],[8,null]],"question":"輸入的數先乘以一個固定的數，再減去另一個固定的數。輸出是多少？","choices":[11,13,16,12,14,15],"key":13,"title":"數字機器","steps":[["(9 − 5) ÷ (6 − 4) = 2","輸入增加 2，輸出就增加 4。"],["4 × 2 − 5 = 3","輸入增加 2，輸出就增加 4。"],["9 × 2 − 3 = 15","將輸入的數乘以 2，再減去 3。"],["8 × 2 − 3 = 13","將輸入的數乘以 2，再減去 3。"]],"why":"輸入增加 2，輸出就增加 4。將輸入的數乘以 2，再減去 3。"},{"id":"N01","type":"steps","source":[5,8,13,null,29,40],"question":"沿著箭頭看，相鄰兩數的差如何變化？找出缺少的數。","choices":[18,21,20,19,23,22],"key":20,"title":"差距的變化","steps":[["8 − 5 = 3","每次的差都比前一次多 2。"],["13 − 8 = 5","每次的差都比前一次多 2。"],["13 + 7 = 20","每次的差都比前一次多 2。"],["20 + 9 = 29","先將 13 加上 7，再檢查後面兩步。"],["29 + 11 = 40","先將 13 加上 7，再檢查後面兩步。"]],"why":"每次的差都比前一次多 2。先將 13 加上 7，再檢查後面兩步。"},{"id":"N02","type":"ratio","source":{"fragment":"odododo","total":42},"question":"42 個圖形剛好排成若干組完整的圖案。其中有幾個菱形？","choices":[21,14,24,16,18,28],"key":18,"title":"重複的圖案","steps":[["4 + 3 = 7","每組七個圖形當中有三個菱形。"],["42 ÷ 7 = 6","每組七個圖形當中有三個菱形。"],["6 × 3 = 18","先算出有幾組，再乘以 3。"]],"why":"每組七個圖形當中有三個菱形。先算出有幾組，再乘以 3。"},{"id":"N03","type":"symbols","source":[["tto",26],["too",22],["to",null]],"question":"每種圖形代表固定的數值。最後一組的和是多少？","choices":[16,12,24,14,18,20],"key":16,"title":"圖形配對","steps":[["26 + 22 = 48","將兩個橫列相加。"],["3 × (▲ + ○) = 48","將兩個橫列相加。"],["48 ÷ 3 = 16","三組相同的配對合計為 48。"]],"why":"將兩個橫列相加。三組相同的配對合計為 48。"},{"id":"N04","type":"weave","source":[3,38,6,33,null,28,24,23],"question":"沿著箭頭看，兩個數列交錯排列，各自按固定規則變化。少了哪個數？","choices":[14,18,21,16,9,12],"key":12,"title":"交錯數列","steps":[["38, 33, 28, 23","偶數位置每次減 5，奇數位置每次變成兩倍。"],["3, 6, ?, 24","偶數位置每次減 5，奇數位置每次變成兩倍。"],["6 × 2 = 12","缺少的數是 24 的一半。"],["12 × 2 = 24","缺少的數是 24 的一半。"]],"why":"偶數位置每次減 5，奇數位置每次變成兩倍。缺少的數是 24 的一半。"},{"id":"N05","type":"table","source":[[3,4,2,10],[7,3,5,16],[4,6,9,15],[5,8,6,null]],"question":"每個數只用一次，只能用加減乘除。最後一列的結果是多少？","choices":[28,34,40,26,38,35],"key":34,"title":"相同的運算規則","steps":[["3 × 4 − 2 = 10","前兩個數相乘，再減去第三個數。"],["7 × 3 − 5 = 16","前兩個數相乘，再減去第三個數。"],["4 × 6 − 9 = 15","每一列都要驗算。"],["5 × 8 − 6 = 34","每一列都要驗算。"]],"why":"前兩個數相乘，再減去第三個數。每一列都要驗算。"},{"id":"N06","type":"pyramid","source":[[73],[39,null],[null,null,null],[4,"?",null,6]],"question":"每塊磚的數字等於正下方兩塊磚的數字總和。問號代表多少？","choices":[18,7,21,14,10,16],"key":14,"title":"數字金字塔","steps":[["73 − 39 = 34","最底層中間兩個數各算了三次才得到頂端的數。"],["(4 + x) + (x + y) = 39","最底層中間兩個數各算了三次才得到頂端的數。"],["73 − 4 − 6 = 63","這兩個數的和是 21。"],["63 ÷ 3 = 21","這兩個數的和是 21。"],["39 − 21 = 18","從 39 往回推，再減去 4。"],["18 − 4 = 14","從 39 往回推，再減去 4。"]],"why":"最底層中間兩個數各算了三次才得到頂端的數。這兩個數的和是 21。從 39 往回推，再減去 4。"}],"title":"數字推理"},{"version":"verbal-zh-hant-0.1","items":[{"id":"T1","practice":true,"type":"pair","source":["畫筆","畫畫","橡皮擦","?"],"question":"選出與前一組關係相同的詞。","choices":["削鉛筆","擦字","摺紙","黏貼","描邊","測量"],"key":"擦字","title":"工具與用途","steps":[["工具與用途","想想每種工具最主要的用途。",[0,1]],["擦字","畫筆用來畫畫，橡皮擦用來擦字。",[2,3]]],"reasons":["正確答案 · 擦字","想想每種工具最主要的用途。畫筆用來畫畫，橡皮擦用來擦字。","正確答案 · 擦字","正確答案 · 擦字","正確答案 · 擦字","正確答案 · 擦字"],"why":"想想每種工具最主要的用途。畫筆用來畫畫，橡皮擦用來擦字。"},{"id":"T2","practice":true,"type":"facts","wide":true,"source":["阿哲在小芸之後發言。","小安在小芸之前發言。"],"question":"三個人的發言順序是什麼？","choices":["阿哲 → 小芸 → 小安","小安 → 阿哲 → 小芸","小芸 → 阿哲 → 小安","阿哲 → 小安 → 小芸","小芸 → 小安 → 阿哲","小安 → 小芸 → 阿哲"],"key":"小安 → 小芸 → 阿哲","title":"發言順序","steps":[["發言順序","小芸的發言時間在小安和阿哲之間。",[]],["小安 → 小芸 → 阿哲","小安最先，阿哲最後。",[0,1]]],"reasons":["正確答案 · 小安 → 小芸 → 阿哲","正確答案 · 小安 → 小芸 → 阿哲","正確答案 · 小安 → 小芸 → 阿哲","正確答案 · 小安 → 小芸 → 阿哲","正確答案 · 小安 → 小芸 → 阿哲","小芸的發言時間在小安和阿哲之間。小安最先，阿哲最後。"],"why":"小芸的發言時間在小安和阿哲之間。小安最先，阿哲最後。"},{"id":"V01","type":"pair","source":["短篇小說","短篇小說集","地圖","?"],"question":"選出與前一組關係相同的詞。這裡的地圖指地理地圖。","choices":["地球儀","路線","指南針","比例尺","地圖集","邊界"],"key":"地圖集","title":"作品集","steps":[["作品集","短篇小說集收錄了多篇短篇小說。",[0,1]],["地圖集","地圖集收錄了多幅地圖。",[2,3]]],"reasons":["這個詞和地圖有關，卻沒有收錄多幅地圖的意思。","這個詞和地圖有關，卻沒有收錄多幅地圖的意思。","這個詞和地圖有關，卻沒有收錄多幅地圖的意思。","這個詞和地圖有關，卻沒有收錄多幅地圖的意思。","短篇小說集收錄了多篇短篇小說。地圖集收錄了多幅地圖。","這個詞和地圖有關，卻沒有收錄多幅地圖的意思。"],"why":"短篇小說集收錄了多篇短篇小說。地圖集收錄了多幅地圖。"},{"id":"V02","type":"passage","source":["和作者談過後，編輯","收回","了第一項反對意見，其餘幾項仍然保留。"],"target":1,"question":"哪個詞可以替換標示的動詞，又最接近原意？","choices":["淡化","提出","撤回","澄清","說明","重申"],"key":"撤回","title":"從上下文判斷詞義","steps":[["從上下文判斷詞義","編輯已經不再堅持第一項反對意見。",[]],["撤回","如果只是換個說法，這項反對意見依然存在。",[0,1,2]]],"reasons":["這樣一來，反對意見仍然存在。","這樣一來，反對意見仍然存在。","編輯已經不再堅持第一項反對意見。如果只是換個說法，這項反對意見依然存在。","這樣一來，反對意見仍然存在。","這樣一來，反對意見仍然存在。","這樣一來，反對意見仍然存在。"],"why":"編輯已經不再堅持第一項反對意見。如果只是換個說法，這項反對意見依然存在。"},{"id":"V03","type":"gaps","source":["天黑了，請|燈。","明天要|會。","他打算自己|店。"],"question":"哪個字能填入以下三個空格？","choices":["開","點","辦","做","上","接"],"key":"開","title":"一字多用","steps":[["一字多用","天黑了，請開燈。",[0]],["一字多用","明天要開會。",[0,1]],["開","他打算自己開店。",[0,1,2]]],"reasons":["開燈、開會、開店都是常見的說法。試著把同一個字放進三句話裡。","天黑了，請點燈。  ·  明天要點會。  ·  他打算自己點店。","天黑了，請辦燈。  ·  明天要辦會。  ·  他打算自己辦店。","天黑了，請做燈。  ·  明天要做會。  ·  他打算自己做店。","天黑了，請上燈。  ·  明天要上會。  ·  他打算自己上店。","天黑了，請接燈。  ·  明天要接會。  ·  他打算自己接店。"],"why":"開燈、開會、開店都是常見的說法。試著把同一個字放進三句話裡。"},{"id":"V04","type":"passage","wide":true,"source":["客戶拒絕了技師延後維修的提議。"],"question":"哪個選項完整保留了原意？","choices":["客戶提議延後，技師拒絕了。","技師提議提前，客戶拒絕了。","客戶提議提前，技師同意了。","技師提議延後，客戶同意了。","客戶提議延後，技師同意了。","技師提議延後，客戶拒絕了。"],"key":"技師提議延後，客戶拒絕了。","title":"誰提的建議","steps":[["誰提的建議","技師想晚一點再修，客戶不同意。",[]],["技師提議延後，客戶拒絕了。","要看清楚誰提出什麼建議，以及誰做了決定。",[0]]],"reasons":["客戶和技師的角色對調了。","提議是延後維修，時間並未提前。","客戶和技師的角色對調了。","客戶拒絕了提議。","客戶和技師的角色對調了。","技師想晚一點再修，客戶不同意。要看清楚誰提出什麼建議，以及誰做了決定。"],"why":"技師想晚一點再修，客戶不同意。要看清楚誰提出什麼建議，以及誰做了決定。"},{"id":"V05","type":"passage","wide":true,"source":["並非所有未署名的信都沒有收到回覆。"],"question":"以下何者必然成立？","choices":["所有未署名的信都收到了回覆。","至少有一封署名信沒有收到回覆。","所有署名信都收到了回覆。","至少有一封未署名的信收到了回覆。","至少有一封未署名的信沒有收到回覆。","剛好有一封未署名的信收到了回覆。"],"key":"至少有一封未署名的信收到了回覆。","title":"否定句","steps":[["否定句","只要有一封未署名的信收到回覆就符合題意，也可能有更多。",[]],["至少有一封未署名的信收到了回覆。","題目沒有提到署名信。",[0]]],"reasons":["無法從一個例子推論所有情況。","題目沒有提到署名信。","題目沒有提到署名信。","只要有一封未署名的信收到回覆就符合題意，也可能有更多。題目沒有提到署名信。","只知道有信收到回覆。是否有信沒收到回覆，無從得知。","無法確定實際數量。"],"why":"只要有一封未署名的信收到回覆就符合題意，也可能有更多。題目沒有提到署名信。"},{"id":"V06","type":"facts","wide":true,"source":["只有評審選上的照片才能參展。","評審沒有選上任何用閃光燈拍攝的照片。","有些參展照片是在夜間拍攝的。"],"question":"根據以下三項事實，可以推出哪個結論？","choices":["所有夜間拍攝的照片都沒用閃光燈。","至少有一張夜間拍攝的照片沒用閃光燈。","所有入選照片都參展了。","至少有一張夜間拍攝的照片用了閃光燈。","所有沒用閃光燈的照片都入選了。","至少有一張入選照片沒有參展。"],"key":"至少有一張夜間拍攝的照片沒用閃光燈。","title":"根據事實推論","steps":[["根據事實推論","根據以下三項事實，可以推出哪個結論？",[]],["至少有一張夜間拍攝的照片沒用閃光燈。","挑一張在夜間拍攝的參展照片。這張照片入選了，所以拍攝時沒用閃光燈。其他夜間照片的情況則無法確定。",[0,1,2]]],"reasons":["無法從一個例子推論所有情況。","挑一張在夜間拍攝的參展照片。這張照片入選了，所以拍攝時沒用閃光燈。其他夜間照片的情況則無法確定。","參展的照片都入選了。至於入選的照片是否全部參展，則無法確定。","其他照片的資訊不足。","其他照片的資訊不足。","參展的照片都入選了。至於入選的照片是否全部參展，則無法確定。"],"why":"挑一張在夜間拍攝的參展照片。這張照片入選了，所以拍攝時沒用閃光燈。其他夜間照片的情況則無法確定。"}],"title":"語文推理"}];
+  const icons=['<svg aria-hidden="true" viewBox="0 0 34 34" fill="currentColor"><circle cx="8" cy="8" r="7"/><path d="M19 1h14v14H19zM1 33l7-14 7 14z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M26 19l7 7-7 7-7-7z"/></svg>','<svg aria-hidden="true" viewBox="0 0 34 36" fill="currentColor"><path d="M2 9L17 1 32 9 17 17Z"/><path opacity=".68" d="M1 11L16 19V35L1 27Z"/><path opacity=".88" d="M33 11L18 19V35L33 27Z"/></svg>','<svg aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.1"><path d="M2 8H14M8 2V14M21 8H32M4 22L12 30M4 30L12 22M21 26H32M26.5 20v.2M26.5 31.8v.2"/></svg>','<svg aria-hidden="true" viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M18 8Q12 3 2 5v22q10-2 16 3 6-5 16-3V5Q24 3 18 8v22"/><path d="M7 11q3-.2 6 1M7 17q3-.2 6 1M29 11q-3-.2-6 1M29 17q-3-.2-6 1"/></svg>'];
+  banks.forEach((bank,b)=>bank.icon=icons[b]);
+  const root=document.getElementById('iq-all-zh-hant');
+  const stage=root.querySelector('.stage'), live=root.querySelector('.announce');
+  const storageNote=root.querySelector('.storageNote');
+  const seq=k=>Array.from({length:k},(_,i)=>i);
+  const modules=[(()=>{  const point = (angle,r) => [50+r*Math.sin(angle*Math.PI/180),50-r*Math.cos(angle*Math.PI/180)];
+  const circle = (x,y,r,style='') => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+style+'/>';
+  const ring = 'fill="none" stroke="currentColor" stroke-width="4"';
+  const alt = 'fill="var(--guide)"';
+  const hours = ['12','2','4','6','8','10'];
+  const pipMap = ['','5','19','159','1379','13579','134679'];
+  function picture(type,code) {
+    let drawing='', name='';
+    const [a,b]=Array.from(code,Number);
+    if(type==='orbit'){
+      drawing=circle(50,50,33,ring)+seq(6).map(i=>circle(...point(i*60,33),i===a?11:4)).join('');
+      name='圓點 '+hours[a]+' h';
+    }else if(type==='bars'){
+      drawing=seq(a).map(i=>'<rect x="20" y="'+(46+(i-(a-1)/2)*13)+'" width="60" height="8" rx="4"/>').join('');
+      name='▤ × '+a;
+    }else if(type==='marks'){
+      const shape=['circle cx="50" cy="50" r="31"','rect x="22" y="22" width="56" height="56" rx="4"','path d="M50 12L88 50 50 88 12 50Z"'][a];
+      drawing='<'+shape+' stroke-linejoin="round" stroke="currentColor" stroke-width="5" fill="'+(b===1?'currentColor':'none')+'"/>'+(b===2?circle(50,50,9):'');
+      name=['圓形','正方形','菱形'][a]+[' 空心',' 實心',' 圓點'][b];
+    }else if(type==='petals'){
+      drawing=circle(50,50,5)+seq(8).map(i=>'<ellipse transform="rotate('+45*i+' 50 50)" cx="50" cy="22" rx="7.5" ry="15" stroke="currentColor" stroke-width="3.3" fill="'+(code.includes(i)?'currentColor':'none')+'"/>').join('');
+      name='花瓣. 從最上方開始順時針數 '+Array.from(code, v=>Number(v)+1).join(', ');
+    }else if(type==='compass'){
+      drawing=circle(50,50,39,ring)+circle(...point(b*45,39),8.8)+'<path transform="rotate('+90*a+' 50 50)" d="M50 21L71 46H56V75H44V46H29Z"/>';
+      name=L.arrow+' '+[L.up,L.right,L.down,L.left][a]+', '+L.dot+' '+({1:L.top+' '+L.right,3:L.bottom+' '+L.right,5:L.bottom+' '+L.left,7:L.top+' '+L.left})[b];
+    }else if(type==='domino'){
+      drawing='<rect x="24" y="4" width="52" height="92" rx="8" '+ring+'/><path d="M24 50H76" stroke="currentColor" stroke-width="4"/>';
+      [a,b].forEach((dots,k)=>Array.from(pipMap[dots],v=>drawing+=circle(50+((v-1)%3-1)*14,27+k*46+(Math.floor((v-1)/3)-1)*13,5.25)));
+      name='上方 '+a+', 下方 '+b;
+    }else if(type==='pips'){
+      drawing=seq(9).map(i=>circle(22+(i%3)*28,22+Math.floor(i/3)*28,code.includes(i+1)?10.5:4.7,code.includes(i+1)?'':alt)).join('');
+      name='圓點 (1–9) '+Array.from(code).join(', ');
+    }else if(type==='wheel'){
+      drawing=seq(4).map(i=>'<path transform="rotate('+90*i+' 50 50)" d="M54 10A40 40 0 0 1 90 46H54Z" stroke-linejoin="round" stroke="currentColor" stroke-width="3.4" fill="'+(code.includes(i)?'currentColor':'none')+'"/>').join('');
+      name=L.solid+' '+Array.from(code,v=>[L.top+' '+L.right,L.bottom+' '+L.right,L.bottom+' '+L.left,L.top+' '+L.left][v]).join(', ');
+    }
+    return '<svg class="pic" viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="'+name+'">'+drawing+'</svg>';
+  }
+
+return {picture};})(),
+(()=>{
+  // All shapes are defined by the cells of the item, with no external assets.
+  const svg=(name,body)=>`<svg class="pic" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name}" fill="currentColor">${body}</svg>`;
+  const rect=(x,y,w,h,fill,stroke="none",sw=0,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const dot=(x,y,r,fill="currentColor")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  const poly=(ps,fill,stroke="none",sw=0)=>`<polygon points="${ps.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  const group=(transform,s)=>`<g transform="${transform}">${s}</g>`;
+  const path=(d,stroke,w)=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const ink='var(--ink)', purple='var(--stone)', edge='var(--edge)', white='var(--spot)';
+  const square=(x,y,r,fill)=>rect(x-r,y-r,2*r,2*r,fill);
+  function flat(code,{large=false,frame=false,fillGap=false,angle=0}={}) {
+    const rows=code.split('/'), h=rows.length,w=rows[0].length;
+    const s=(large?74:90)/Math.max(w,h);
+    const originX=50-w*s/2,originY=50-h*s/2;
+    let art='',name=[];
+    rows.forEach((row,j)=>{
+      const symbols=[];
+      Array.from(row).forEach((v,i)=>{
+        const x=originX+i*s, y=originY+j*s;
+        symbols.push(v==='.'?'空白':v==='o'?'圓點':'方塊');
+        if(v==='.'&&!frame)return;
+        const shade=v==='.'?(fillGap?ink:'var(--cut)'):purple;
+        const gap=s*.027;
+        art+=rect(x+gap,y+gap,s-2*gap,s-2*gap,shade,v==='.'&&!fillGap?'var(--guide)':'none',s*.03,s*.082);
+        if(v==='o')art+=dot(x+s/2,y+s/2,s*.284,'var(--on)')+dot(x+s/2,y+s/2,s*.119,purple);
+      });
+      name.push(symbols.join(', '));
+    });
+    return svg('橫列 '+name.join('. ')+(angle?'. 旋轉 ° '+angle:''),group(`rotate(${angle} 50 50)`,art));
+  }
+  function skyline(heights) {
+    const h=Math.max(3,...heights),w=heights.length,s=88/Math.max(h,w);
+    const base=50+h*s/2;
+    let art='';
+    Array.from(heights,Number).forEach((v,i)=>{
+      for(let j=0;j<v;j++)art+=rect(50+(i-w/2)*s,base-(j+1)*s,s,s,'var(--leftface)',edge,1.9,.85);
+    });
+    return svg('高度 → '+[...heights].join(', '),art);
+  }
+  const pts={
+    r:[1,0,0], l:[-1,0,0], b:[0,1,0], f:[0,-1,0], u:[0,0,1], d:[0,0,-1]
+  };
+  const sum=(a,b)=>a.map((v,i)=>v+b[i]);
+  function pieces(t,code) {
+    if(t.type==='chain'){
+      const xyz=[[0,0,0]];
+      for(const d of code)xyz.push(sum(xyz.at(-1),pts[d]));
+      return xyz;
+    }
+    const xyz=[];
+    code.forEach((row,y)=>Array.from(row,Number).forEach((h,x)=>{
+      for(let z=0;z<h;z++)xyz.push([x,y,z]);
+    }));
+    return xyz;
+  }
+  function axon(t,code,angle=0,compact=false) {
+    const xyz=pieces(t,code), structure=t.type==='view';
+    const a=angle*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a);
+    const rotate=([x,y,z])=>[x,y*ca+z*sa,z*ca-y*sa];
+    const depth=([x,y,z])=>x-y+z;
+    const camera=p=>depth(rotate(p));
+    const iso=p=>{const [x,y,z]=rotate(p);return [(x+y)*Math.sqrt(.75),.5*(x-y)-z]};
+    const faces=[],points=[],cells=new Set(xyz.map(p=>p.join(',')));
+    xyz.map((p,i)=>({p,i})).sort((u,v)=>camera(u.p)-camera(v.p)).forEach(({p,i})=>{
+      for (const dir of Object.values(pts)){
+        if(camera(dir)<1e-6||cells.has(sum(p,dir).join(',')))continue;
+        const [u,v]=[pts.r,pts.b,pts.u].filter(e=>e[dir.findIndex(d=>d!==0)]===0);
+        const pointAt=(s,t)=>iso(sum(p,dir.map((d,k)=>(d+u[k]*s+v[k]*t)/2)));
+        const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>pointAt(s,t));
+        const [nx,ny,nz]=rotate(dir);
+        const mark=!structure && i===0;
+        const color=mark?'var(--marked)':nz>.65?'var(--lightface)':nx>.5?'var(--rightface)':'var(--leftface)';
+        const spot=mark?seq(30).map(k=>pointAt(.42*Math.cos(k*Math.PI/15),.42*Math.sin(k*Math.PI/15))):null;
+        faces.push({corners,color,spot});points.push(...corners);
+      }
+    });
+    let arrow=[];
+    if(structure){
+      const w=code[0].length,h=code.length;
+      const front=t.side==='front';
+      const tail=[[-.16,1.95],[.16,1.95],[.16,.94],[.43,.94],[0,.14],[-.43,.94],[-.16,.94]];
+      arrow=tail.map(([dx,dy])=>iso(front?[(w-1)/2+dx,-.5-dy,-.5]:[w-.5+dy,(h-1)/2+dx,-.5]));
+      points.push(...arrow);
+    }
+    const bounds=axis=>{const ns=points.map(p=>p[axis]);return [Math.min(...ns),Math.max(...ns)]};
+    const [x0,x1]=bounds(0),[y0,y1]=bounds(1);
+    const unit=(compact?95:88)/Math.max(x1-x0,y1-y0);
+    const at=([x,y])=>[50+(x-(x0+x1)/2)*unit,50+(y-(y0+y1)/2)*unit];
+    const art=faces.map(f=>poly(f.corners.map(at),f.color,edge,compact?1.55:.54)+(f.spot?poly(f.spot.map(at),white):'')).join('');
+    const directions={r:'右',l:'左',u:'上',d:'下',b:'遠離你',f:'朝向你'};
+    const desc=structure?'高度 (朝向你 → 遠離你) '+code.map(r=>[...r].join(', ')).join('. ')+'. 箭頭 '+(t.side==='front'?'朝向你':'右'):
+      '圓點 → '+[...code].map(d=>directions[d]).join(', ');
+    return svg(desc,art+(arrow.length?poly(arrow.map(at),'var(--accent)'):''));
+  }
+  const iconNames={P:'+',X:'×',O:'○',B:'●',D:'4 × '+L.dot,Q:L.square};
+  function symbol(code) {
+    switch(code){
+      case 'O': return `<circle cx="0" cy="0" r=".228" stroke="currentColor" fill="none" stroke-width=".104"/>`;
+      case 'B': return dot(0,0,.264);
+      case 'Q': return square(0,0,.234,'currentColor');
+      case 'P': return rect(-.077,-.324,.154,.648,'currentColor')+rect(-.324,-.077,.648,.154,'currentColor');
+      case 'X': return group('rotate(45)',symbol('P'));
+      case 'D': return [-.184,.184].flatMap(x=>[-.184,.184].map(y=>dot(x,y,.094))).join('');
+    }
+  }
+  function net(code){
+    let s='',desc=[];
+    code.split('/').forEach((row,y)=>{
+      let names=[];
+      [...row].forEach((icon,x)=>{
+        if(icon==='.'){names.push('空白');return}
+        names.push(iconNames[icon]);
+        s+=rect(6+x*22,17+y*22,22,22,'var(--cut)',ink,.86,.55);
+        s+=group(`translate(${17+x*22} ${28+y*22}) scale(22)`,symbol(icon));
+      });
+      desc.push(names.join(', '));
+    });
+    return svg('橫列 '+desc.join('. '),s);
+  }
+  function cube(code){
+    // Basis vectors along the physical edges of the top, front and right faces.
+    const faces=[[40,23,40,-23,50,27],[40,23,0,46,30,61.5],[40,-23,0,46,70,61.5]];
+    const shades=['var(--lightface)','var(--leftface)','var(--rightface)'];
+    return svg('上方, 左, 右. '+[...code].map(c=>iconNames[c]).join(', '),
+      faces.map((m,i)=>group('matrix('+m.join(' ')+')',rect(-.5,-.5,1,1,shades[i],edge,.048,.02)+`<g color="${edge}">${symbol(code[i])}</g>`)).join(''));
+  }
+  function paper(code,folds=0) {
+    const size=folds?12.4:15, origin=50-3*size, hits=code.split(' ');
+    let out='';
+    for(let i=0;i<36;i++){
+      const x=i%6,y=Math.floor(i/6),active=(!folds||x>=3)&&(folds<2||y>=3);
+      out+=rect(origin+x*size,origin+y*size,size,size,active?(folds?'var(--tone)':'var(--cut)'):'none','var(--guide)',folds?.34:.69);
+    }
+    const box=[folds?50:origin,folds===2?50:origin,size*(folds?3:6),size*(folds===2?3:6)];
+    out+=rect(...box,'none',ink,folds?.8:1.55,.65);
+    if(folds){
+      out+=`<g stroke="var(--hint)" stroke-dasharray="2 2" stroke-width=".8"><path d="M50 ${origin}V${100-origin} M${origin} 50H${100-origin}"/></g>`;
+      out+=path('M25 20Q49 -7 73 20','var(--accent)',1.55)+poly([[67,19],[74,21],[72,14]],'var(--accent)');
+      if(folds===2)out+=path('M85 34Q107 48 89 61','var(--accent)',1.55)+poly([[89,55],[88,62],[95,60]],'var(--accent)');
+    }
+    for(const pair of hits){
+      const [x,y]=Array.from(pair,Number);
+      out+=dot(origin+(x+.5)*size,origin+(y+.5)*size,size*.325,ink);
+    }
+    return svg((folds?'對摺. ':'')+'小孔 (橫列, 直行) '+hits.map(p=>(Number(p[1])+1)+' / '+(Number(p[0])+1)).join(', '),out);
+  }
+  function stimulus(t) {
+    if(t.type==='view'||t.type==='chain')return axon(t,t.source);
+    if(t.type==='fold')return paper(t.source,2);
+    if(t.type==='net')return net(t.source);
+    return flat(t.source,{large:true,frame:t.type==='fit'});
+  }
+  function optionPic(t,code){
+    switch(t.type){
+      case 'view':return skyline(code);
+      case 'net':return cube(code);
+      case 'chain':return axon(t,code,0,true);
+      case 'fold':return paper(code);
+      default:return flat(code);
+    }
+  }
+
+  function diagram(t,step) {
+    switch(t.type) {
+      case 'turn': return flat(t.source,{large:true,angle:(t.practice?1:-1)*step});
+      case 'fold': return [paper(t.source,2),paper('43 54 42 51',1),paper(t.key)][step];
+      case 'net': return [net(t.source),cube('OQP'),cube(t.key)][step];
+      case 'chain': return axon(t,t.source,step,true);
+      case 'fit': return flat(t.source,{large:true,frame:true,fillGap:true});
+      default: return optionPic(t,t.key);
+    }
+  }
+  function titles(t,k){
+    if(t.type==='net')return [L.step+' 1',L.fold,L.turn][k];
+    if(t.type==='fold')return [L.fold+' × 2',L.up,L.left][k];
+    return '旋轉 '+k+'°';
+  }
+  function explain(t) {
+    const degrees=['turn','chain'].includes(t.type);
+    const max=degrees?90:['fold','net'].includes(t.type)?2:0;
+    const controls=max?`<label><span class="step">${titles(t,max)}</span><input type="range" min="0" max="${max}" step="1" value="${max}" aria-label="解題步驟" aria-valuetext="${titles(t,max)}"></label>`:'';
+    return `<div class="proof"><div class="target">${diagram(t,max)}</div>${controls}</div>`;
+  }
+  function bindSteps(t) {
+    const slider=stage.querySelector('.proof input');
+    if(!slider)return;
+    slider.addEventListener('input',()=>{
+      const k=slider.valueAsNumber, caption=titles(t,k);
+      stage.querySelector('.target').innerHTML=diagram(t,k);
+      stage.querySelector('.step').textContent=caption;
+      slider.setAttribute('aria-valuetext',caption);
+    });
+  }
+
+return {stimulus,optionPic,explain,bindSteps};})(),
+(()=>{  const paint = token => `var(--${token})`;
+  const word = (x,y,text,size=24,color='ink',weight=620) =>
+    `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="${paint(color)}" font-size="${size}" font-weight="${weight}">${text}</text>`;
+  const rect = (x,y,w,h,fill='paper',stroke='line',r=10,width=1.5) =>
+    `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}" fill="${paint(fill)}" stroke="${paint(stroke)}" stroke-width="${width}"/>`;
+  const path = (d,stroke='guide',width=2) =>
+    `<path d="${d}" fill="none" stroke="${paint(stroke)}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const arrow = (x,y,length,angle=0,active=false) =>
+    `<g transform="translate(${x} ${y}) rotate(${angle})">${path(`M${-length/2} 0H${length/2}m-6 -6l6 6 -6 6`,active?'accent':'guide',2.4)}</g>`;
+  function tile(x,y,value,w,h,active=false,size=24,answer=false){
+    const missing=value===null||value==='?', mark=active||missing||answer;
+    return rect(x,y,w,h,answer?'accent':mark?'tone':'paper',mark?'accent':'line',10,mark?2:1.4)
+      +word(x,y,missing?'?':value,size,answer?'on':mark?'accent':'ink');
+  }
+  function shape(x,y,key,r=13){
+    if(key==='o')return `<circle cx="${x}" cy="${y}" r="${r-1.6}" fill="none" stroke="${paint('ink')}" stroke-width="3.2"/>`;
+    const points=key==='d'?`M${x} ${y-r}l${r} ${r} -${r} ${r} -${r} -${r}Z`:
+      `M${x} ${y-r-1}l${r+1} ${2*r}h${-2*r-2}Z`;
+    return `<path d="${points}" fill="${paint('block')}" stroke="${paint('block')}" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  const numbers = a => a.map(v=>v??'?').join(', ');
+  function pic(label,body){
+    return `<svg class="pic" viewBox="0 0 320 274" role="img" aria-label="${label}">${body}</svg>`;
+  }
+
+  function wheel(t,k){
+    const data=t.source, point=(i,r)=>[160+r*Math.sin(i*Math.PI/4),137-r*Math.cos(i*Math.PI/4)];
+    let body='';
+    data.forEach((v,i)=>{
+      const [x,y]=point(i,83), active=i%4===k, missing=v===null;
+      const d=`M160 137L${point(i-.5,119)}A119 119 0 0 1 ${point(i+.5,119)}Z`;
+      body+=`<path d="${d}" fill="${paint(missing?'accent':active?'tone':i%2?'wash':'paper')}" stroke="${paint('panel')}" stroke-width="3.5"/>`;
+      body+=word(x,y,missing?(active?t.key:'?'):v,25,missing?'on':active?'accent':'ink',650);
+    });
+    if(k>=0)body+=path(`M${point(k,52)}L${point(k+4,52)}`,'accent',3);
+    body+=`<circle cx="160" cy="137" r="10" fill="${paint('panel')}"/><circle cx="160" cy="137" r="4" fill="${paint(k>=0?'accent':'guide')}"/>`;
+    return pic('從最上方開始順時針數 '+numbers(data),body);
+  }
+  function machine(t,k){
+    let body=word(74,26,'輸入',16,'hint')+word(246,26,'輸出',16,'hint');
+    t.source.forEach(([a,b],i)=>{
+      const y=65+i*54, active=(k===0?i<2:k===1?i===0:k===i);
+      body+=tile(74,y,a,84,43,active)+tile(246,y,b??(k===3?t.key:null),84,43,active,24,b===null&&k===3);
+      if(k>0)body+=word(160,y,'× 2 − 3',17,active?'accent':'hint');
+      else body+=arrow(160,y,48,0,active);
+    });
+    return pic(t.source.map(([x,y])=>`輸入 ${x}, 輸出 ${y??'?'}`).join('. '),body);
+  }
+  function series(t,k){
+    const row=t.source, n=row.length/2, weave=t.type==='weave', split=weave&&k>=0;
+    const dx=weave?78:106, width=weave?53:64, height=weave?55:62;
+    const startX=160-dx*(n-1)/2;
+    const position=i=>{
+      const slot=split?Math.floor(i/2):i<n?i:2*n-1-i;
+      return [startX+slot*dx,(split?i%2:i<n?0:1)?194:80];
+    };
+    let body='';
+    row.forEach((v,i)=>{
+      const [x,y]=position(i), active=weave?(k===0?i%2===1:k>0&&i%2===0):k>=0&&(i===k||i===k+1);
+      const solved=v===null&&k>=2;
+      body+=tile(x,y,solved?t.key:v,width,height,active,25,solved);
+      const next=i+(split?2:1);
+      if(next>=row.length)return;
+      const [u,z]=position(next), mx=(x+u)/2,my=(y+z)/2,down=x===u;
+      const stepShown=split&&active&&(k===0||i/2<k);
+      body+=arrow(mx,my,down?34:weave?13:24,down?90:u<x?180:0,split?stepShown:i===k);
+      if(stepShown){
+        body+=word(mx,my+(i%2===0?-39:39),i%2?'−5':'×2',18,'accent');
+      }else if(!weave&&k>=i){
+        const delta=(row[i+1]??t.key)-(v??t.key);
+        body+=word(mx-(down?30:0),my+(down?0:i<n?-39:39),'+'+delta,19,'accent');
+      }
+    });
+    return pic('箭頭 '+numbers(row),body);
+  }
+  function ratio(t,k){
+    const {fragment,total}=t.source, reps=total/fragment.length;
+    const group=(x,y,gap,r)=>[...fragment].map((c,i)=>shape(x+gap*(i-3),y,c,r)).join('');
+    let body=word(160,34,'一組圖案',17,'hint');
+    body+=rect(160,82,290,61,k===0?'tone':'paper',k===0?'accent':'line',14);
+    body+=group(160,82,38,14);
+    if(k<1){
+      body+=path('M28 140H292','line',1.6)+word(160,176,'完整圖案',17,'hint');
+      body+=word(160,218,total+'',29,'ink',660);
+    }else{
+      body+=word(160,141,k===1?'42 ÷ 7 = 6':'6 × 3 = 18',18,'accent');
+      for(let i=0;i<reps;i++){
+        const x=86+148*(i%2), y=174+32*Math.floor(i/2);
+        body+=rect(x,y,139,27,'paper','line',7)+group(x,y,18,6.6);
+      }
+    }
+    return pic('一組圖案. '+[...fragment].map(c=>c==='o'?'圓形':'菱形').join(', ')+'. 完整圖案 '+total+'.',body);
+  }
+
+  function symbols(t,k){
+    let body='';
+    if(k>=1){
+      for(let j=0;j<3;j++){
+        const x=62+j*98;
+        body+=rect(x,72,89,61,'tone','accent',12);
+        body+=shape(x-25,72,'t',12)+word(x,72,'+',19,'hint')+shape(x+25,72,'o',12);
+      }
+      body+=word(160,133,'Σ = 48',21,'accent');
+    }
+    t.source.forEach(([str,num],i)=>{
+      if(k>=1&&i<2)return;
+      const y=54+81*i;
+      if(k===0&&i<2)body+=rect(160,y,294,66,'tone','line',12);
+      const x0=49+(3-str.length)*36;
+      [...str].forEach((s,j)=>{
+        body+=shape(x0+j*72,y,s,15);
+        if(j>0)body+=word(x0+j*72-36,y,'+',24,'hint');
+      });
+      body+=word(227,y,'=',23,'hint');
+      if(i===2)body+=tile(271,y,k===2?t.key:null,52,48,false,24,k===2);
+      else body+=word(271,y,num,25,k===0?'accent':'ink');
+    });
+    return pic(t.source.map(([s,v])=>[...s].map(c=>c==='t'?'三角形':'圓形').join(' + ')+' = '+(v??'?')).join('. '),body);
+  }
+  function table(t,k){
+    let body='';
+    t.source.forEach((row,i)=>{
+      const y=47+i*60, active=k===i;
+      row.forEach((v,j)=>{
+        const x=j<3?40+70*j:274;
+        if(j===3)body+=arrow(224,y,21,0,active);
+        if(active&&j>0&&j<3)body+=word(x-35,y,j===1?'×':'−',17,'accent');
+        const solved=v===null&&i===k;
+        body+=tile(x,y,solved?t.key:v,j<3?48:57,48,active,23,solved);
+      });
+    });
+    return pic(t.source.map((row,i)=>'橫列 '+(i+1)+'. '+numbers(row.slice(0,3))+', 測驗結果 '+(row[3]??'?')).join('. '),body);
+  }
+
+  function pyramid(t,k){
+    const rows=t.source.map(r=>r.slice());
+    const [top,left,base]=[rows[0][0],rows[1][0],rows[3]];
+    const right=top-left, middle=(top-base[0]-base[3])/3;
+    if(k>=0)rows[1][1]=right;
+    if(k>=1&&k<4){
+      base[1]='x';base[2]='y';
+      rows[2]=[base[0]+' + x',k<3?'x + y':middle,'y + '+base[3]];
+      if(k===2)rows[1]=[base[0]+' + 2x + y','x + 2y + '+base[3]];
+    }
+    if(k>=4)rows[2]=[left-middle,middle,k===5?right-middle:null];
+    if(k===5){base[1]=t.key;base[2]=middle-t.key}
+    let body='';
+    rows.forEach((row,i)=>row.forEach((v,j)=>{
+      const long=i===1&&k===2, width=long?137:i===2&&k>=1&&k<4?90:70;
+      const x=160+(width+5)*(j-(row.length-1)/2), y=48+i*59;
+      const active=[['11'],['10','20','21'],['10','11'],['21'],['20','10','21'],['31','20','30']][k]?.includes(''+i+j);
+      if(v===null)body+=rect(x,y,width,54,'wash','line',10);
+      else body+=tile(x,y,v,width,54,active,long?18:typeof v==='string'&&v.length>2?19:24,k===5&&i===3&&j===1);
+    }));
+    return pic('上方 → 下方. '+t.source.map(row=>row.map(v=>v==='?'?'?':v??'空白').join(', ')).join('. '),body);
+  }
+  const draw={wheel,machine,steps:series,ratio,symbols,weave:series,table,pyramid};
+  const stimulus=(t,k=-1)=>draw[t.type](t,k);
+  function explain(t){
+    const button=(delta,label,icon)=>`<button type="button" class="cursor-interaction" data-step="${delta}" aria-label="${label}">${icon}</button>`;
+    return `<div class="details" aria-live="polite"><div class="math"></div><p></p></div>
+      <div class="proof">${button(-1,'上一題','←')}<label><span></span><input type="range" class="cursor-interaction" min="1" max="${t.steps.length}" value="1" step="1"></label>${button(1,'下一題','→')}</div>`;
+  }
+  function bindSteps(t){
+    const slider=stage.querySelector('.proof input');
+    const [previous,next]=stage.querySelectorAll('[data-step]');
+    function move(){
+      const k=slider.valueAsNumber-1;
+      const [equation,detail]=t.steps[k];
+      const caption=`步驟 ${k+1} / ${t.steps.length}`;
+      stage.querySelector('.matrix').innerHTML=stimulus(t,k);
+      stage.querySelector('.proof label span').textContent=caption;
+      slider.setAttribute('aria-valuetext',caption);
+      stage.querySelector('.why .math').textContent=equation;
+      stage.querySelector('.why p').textContent=detail;
+      previous.disabled=k===0;
+      next.disabled=k===t.steps.length-1;
+    }
+    for(const button of [previous,next])button.addEventListener('click',()=>{
+      slider.valueAsNumber+=Number(button.dataset.step);
+      move();
+    });
+    slider.addEventListener('input',move);
+    move();
+  }
+
+return {stimulus,explain,bindSteps};})(),
+(()=>{  // Highlight the exact words used in this step. No answer is inserted in solve mode.
+  function stimulus(t,k=-1){
+    const focus=t.steps[k]?.[2]||[];
+    const hot=i=>focus.includes(i);
+    const final=k===t.steps.length-1;
+    const blocks=t.source.map((s,i)=>{
+      if(t.type==='pair'){
+        const missing=s==='?'&&!final;
+        const arrow=i%2?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg>':'';
+        const bridge=i===2?'<span class="bridge" aria-label="∷">∷</span>':'';
+        return bridge+arrow+`<span class="term${missing?' blank':hot(i)?' focused':''}">${s==='?'&&final?t.key:s}</span>`;
+      }
+      if(t.type==='facts'){
+        return `<div class="line${hot(i)?' focusline':''}"><span class="itemno" aria-hidden="true">${i+1}</span><span>${s}</span></div>`;
+      }
+      if(t.type==='gaps'){
+        const insert=hot(i)?t.key:'?';
+        return `<div class="line">${s.replace('|',`<span class="slot">${insert}</span>`)}</div>`;
+      }
+      const style=hot(i)?'focusword':i===t.target&&k<0?'target':'';
+      return `<span class="${style}">${s}</span>`;
+    });
+    return `<div class="prompt ${t.type}">${blocks.join('')}</div>`;
+  }
+  function compare(t,value){
+    const buttons=t.choices.map((choice,i)=>{
+      const right=choice===t.key, chosen=choice===value;
+      const style=right?' right':chosen?' wrong':'';
+      const mark=right?'✓':chosen?'×':'';
+      const label=letters[i]+'. '+choice+(chosen?' 你的答案.':'')+(right?' 答對.':'');
+      return `<button type="button" data-inspect="${i}" class="cursor-interaction${style}" aria-pressed="false" aria-label="${label}">${letters[i]}<span aria-hidden="true">${mark}</span></button>`;
+    });
+    return `<div class="compare"><h3>比較選項</h3>
+      <div class="revealed" role="group" aria-label="比較選項">${buttons.join('')}</div>
+      <div class="note" aria-live="polite"><strong></strong><p></p></div></div>`;
+  }
+  function bindCompare(t,value){
+    const buttons=stage.querySelectorAll('[data-inspect]');
+    function inspect(i){
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      stage.querySelector('.note strong').textContent=letters[i]+'. '+t.choices[i];
+      stage.querySelector('.note p').textContent=t.reasons[i];
+    }
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>inspect(i)));
+    inspect(t.choices.indexOf(value??t.key));
+  }
+  function explain(t){
+    const button=(delta,label,icon)=>`<button type="button" class="cursor-interaction" data-step="${delta}" aria-label="${label}">${icon}</button>`;
+    return `<div class="details" aria-live="polite"><div class="point"></div><p></p></div>
+      <div class="proof">${button(-1,'上一題','←')}<label><span></span><input type="range" class="cursor-interaction" min="1" max="${t.steps.length}" value="1" step="1"></label>${button(1,'下一題','→')}</div>`;
+  }
+  function bindSteps(t){
+    const slider=stage.querySelector('.proof input');
+    const [previous,next]=stage.querySelectorAll('[data-step]');
+    function move(){
+      const k=slider.valueAsNumber-1;
+      const [point,detail]=t.steps[k];
+      const caption=`步驟 ${k+1} / ${t.steps.length}`;
+      stage.querySelector('.matrix').innerHTML=stimulus(t,k);
+      stage.querySelector('.proof label span').textContent=caption;
+      slider.setAttribute('aria-valuetext',caption);
+      stage.querySelector('.why .point').textContent=point;
+      stage.querySelector('.why p').textContent=detail;
+      previous.disabled=k===0;
+      next.disabled=k===t.steps.length-1;
+    }
+    for(const button of [previous,next])button.addEventListener('click',()=>{
+      slider.valueAsNumber+=Number(button.dataset.step);
+      move();
+    });
+    slider.addEventListener('input',move);
+    move();
+  }
+
+return {stimulus,explain,bindSteps,compare,bindCompare};})()];
+  const items=banks.flatMap((bank,b)=>bank.items.map((t,i)=>({
+    ...t,b,i,at:8*b+i,no:i<2?null:6*b+i-1,training:i<2?2*b+i+1:null
+  })));
+  const main=items.filter(t=>!t.practice);
+  const modes=['home','solve','check','edit','result','review','paused','reset'];
+  const action=(id,label,style='',off=false,extra='')=>`<button type="button" class="cursor-interaction ${style}" data-go="${id}" ${off?'disabled':''} ${extra}>${label}</button>`;
+  const empty=()=>({
+    version,mode:'home',id:'',known:false,pos:0,verified:0,previous:'solve',
+    answers:items.map(()=>null),flags:items.map(()=>false),ms:items.map(()=>0),
+    changes:items.map(()=>0),last:items.map(()=>null)
+  });
+  const choiceIndex=v=>v===null||(Number.isInteger(v)&&v>=0&&v<6);
+  function hydrate(x){
+    if(!x||x.version!==version||!modes.includes(x.mode)||x.mode==='home'||typeof x.known!=='boolean'||
+       !['solve','edit','result','paused'].includes(x.previous)||
+       typeof x.id!=='string'||!/^p[a-z0-9]{12}$/.test(x.id)||
+       !Number.isInteger(x.verified)||x.verified<0||x.verified>8||
+       !Number.isInteger(x.pos)||!items[x.pos])return empty();
+    const counts=v=>Number.isSafeInteger(v)&&v>=0;
+    for(const [name,valid] of Object.entries({answers:choiceIndex,flags:v=>typeof v==='boolean',ms:counts,changes:counts,last:choiceIndex})){
+      if(!Array.isArray(x[name])||x[name].length!==items.length||!items.every(t=>valid(x[name][t.at])))return empty();
+    }
+    const t=items[x.pos];
+    if(items.some(q=>q.practice&&q.training<=x.verified&&x.answers[q.at]===null))return empty();
+    if(t.practice?x.verified<t.training-1||x.verified>t.training:x.verified<2*(t.b+1))return empty();
+    if(['edit','check','result','review'].includes(x.mode)&&(t.practice||x.verified!==8))return empty();
+    const clean=empty();
+    for(const key of Object.keys(clean))clean[key]=Array.isArray(x[key])?[...x[key]]:x[key];
+    return clean;
+  }
+    const local=true;
+  const storageKey='disc.iq.'+version;
+  let persistent=true;
+  function readSession(){
+    try {return JSON.parse(sessionStorage.getItem(storageKey))}
+    catch {persistent=false;return null}
+  }
+  function persist(){
+    try{
+      if(state.mode==='home')sessionStorage.removeItem(storageKey);
+      else sessionStorage.setItem(storageKey,JSON.stringify(state));
+    }catch{persistent=false}
+    if(!persistent){
+      storageNote.hidden=false;
+      storageNote.textContent='瀏覽器已限制資料儲存功能。完成測驗前，請勿重新整理網頁。';
+    }
+  }
+  function download(){
+    const blob=new Blob([String.fromCharCode(0xfeff),protocol()],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='iq-pilot-'+state.id+'.csv';
+    root.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    live.textContent='CSV 檔已準備好。';
+  }
+
+  let state=hydrate(readSession());
+  let tick=null;
+  const answered=()=>main.filter(t=>state.answers[t.at]!==null).length;
+  const success=t=>t.choices[state.answers[t.at]]===t.key;
+  const isActive=()=>['solve','edit'].includes(state.mode)&&!items[state.pos].practice&&!document.hidden;
+  function account(){
+    if(tick!==null)state.ms[state.pos]+=Math.max(0,Math.round(performance.now()-tick));
+    tick=null;
+  }
+  function arm(){tick=isActive()?performance.now():null}
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&tick!==null){account();persist()}
+    if(!document.hidden)arm();
+  });
+  window.addEventListener('pagehide',()=>{if(tick!==null){account();persist()}});
+  window.addEventListener('pageshow',arm);
+  function protocol(){
+    const rows=main.map(t=>{
+      const a=state.answers[t.at];
+      return [version,state.id,+state.known,t.b+1,banks[t.b].version,t.id,t.no,letters[a]||'',+success(t),+(a===null),+state.flags[t.at],state.changes[t.at],state.ms[t.at]];
+    });
+    return [header,...rows].map(row=>row.join(',')).join(String.fromCharCode(13,10));
+  }
+  const topic=(b,tag='strong')=>`<div class="topic">${banks[b].icon}<${tag}>${banks[b].title}</${tag}></div>`;
+  function home(){
+    stage.replaceChildren(root.querySelector('.welcome').content.cloneNode(true));
+    stage.querySelector('.catalog').innerHTML=banks.map((_,b)=>topic(b)).join('');
+    live.textContent='推理能力測驗. 共 4 個單元、24 題 · 不限時';
+  }
+  function breakScreen(){
+    const reset=state.mode==='reset', t=items[state.pos];
+    const title=reset?'重新開始?':'暫停';
+    const copy=reset?'這次的作答紀錄和標記都會清除，已下載的檔案仍會保留。':
+      `單元 ${t.b+1} / 4 · ${banks[t.b].title}. 繼續時會回到這一題。暫停期間不計時。`;
+    const controls=reset?action('cancel','取消','ghost')+action('restart','重新開始','cta spacer'):
+      action('reset','重新開始','ghost')+action('resume','繼續','cta spacer');
+    stage.innerHTML=`<div class="breakscreen"><div class="overline">已作答 ${answered()} / 24</div><h2 class="lead">${title}</h2><p class="intro">${copy}</p><div class="navrow">${controls}</div></div>`;
+    live.textContent=title+' '+copy;
+  }
+  function overview(){
+    const done=state.mode==='result', right=main.filter(success).length;
+    const skip=24-answered(), flagged=main.filter(t=>state.flags[t.at]).length;
+    // A linear display scale only. CSV and block scores retain their original units.
+    const points=40+5*right;
+    const showScore=done && skip<24;
+    const score=showScore?`<div class="testscore">
+      <div class="scoretitle">你的預估智商（IQ）*</div>
+      <div class="scorevalue"><b>${points}</b><span>計分方式<br><bdi dir="ltr">40 + 5 × ${right} = ${points}</bdi></span></div>
+      <div class="scorebar" aria-hidden="true"><span style="width:${100*right/24}%"></span></div>
+      <div class="scaleticks" aria-hidden="true"><span>40</span><span>100</span><span>160</span></div>
+      <p class="scorenote">* 本測驗正在進行標準化。</p>
+    </div>`:'';
+    const title=done?`答對 ${right} / 24`:'請檢查答案';
+    const details=(done?`答錯 ${24-right-skip}`:`已作答 ${24-skip} / 24`)+` · 跳過 ${skip} · 已標記 ${flagged}`;
+    const sections=banks.map((bank,b)=>{
+      const list=main.filter(t=>t.b===b);
+      const tally=list.filter(t=>done?success(t):state.answers[t.at]!==null).length;
+      const cells=list.map(t=>{
+        const i=t.at, selected=state.answers[i], blank=selected===null, win=success(t);
+        const status=blank?'跳過':done?(win?'答對':'答錯'):'答案 '+letters[selected];
+        const pin=state.flags[i]?'<span class="pinned" aria-hidden="true"></span>':'';
+        const className=blank?'gap':done?(win?'win':'lost'):'';
+        const caption=blank?'—':done?(win?'✓':'×'):letters[selected];
+        return action('jump-'+i,`<span class="itemid">${t.no}</span><span>${caption}</span>${pin}`,className,false,
+          `aria-label="題目 ${t.no}. ${status}${pin?'. 已標記':''}"`);
+      }).join('');
+      return `<div><div class="audithead">${topic(b,'h3')}<span class="tally">${done?'答對':'已作答'} ${tally} / 6</span></div><div class="tray">${cells}</div></div>`;
+    }).join('');
+    const msg=done?(skip===24?'你跳過了所有題目，因此沒有分數。 點選題號查看解題步驟。':'點選題號查看解題步驟。'):
+      '點選題號即可修改答案。交卷後就無法修改。';
+    const help=(flagged||skip)?L.help:"";
+    const buttons=done?action('reset','重新開始','ghost')+
+      action('csv',local?'下載 CSV 檔':'CSV','',false,local?'':'aria-expanded="false"')+
+      action('jump-2','解題步驟','spacer cta'):
+      action('last','上一題','ghost')+action('finish','交卷','spacer cta');
+    stage.innerHTML=`<div class="overline">${done?'測驗結果':'共 4 個單元、24 題 · 不限時'}</div>${score}<h2 class="lead">${title}</h2>
+      <div class="countline">${details}</div><div class="overview">${sections}</div>
+      <p class="explainrow">${msg}</p>${help?`<div class="weak">${help}</div>`:''}
+      <div class="navrow ${done?'tallynav':''}">${buttons}</div>`+
+      (done&&!local?`<textarea readonly hidden class="datafile" aria-label="CSV">${protocol()}</textarea>`:'');
+    live.textContent=(showScore?L.iq+" "+points+". "+L.foot+" "+L.norm+" ":"")+title+". "+details;
+  }
+  function questionTop(t,review,edit){
+    const tag=t.practice?`練習 ${t.i+1} / 2`:`${review?'解題步驟':edit?'修改':'題目'} ${t.no} / 24`;
+    const rail=banks.map((_,b)=>`<span class="part">${main.filter(x=>x.b===b).map(x=>{
+      const cls=x.at===t.at?'here':state.answers[x.at]!==null?'filled':x.at<t.at?'empty':'';
+      return `<i class="${cls}"></i>`;
+    }).join('')}</span>`).join('');
+    const pause=action('pause','<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="10" y="2" width="3.5" height="12" rx="1"/></svg><span>暫停</span>','hold',false,'aria-label="暫停"');
+    return `<header class="headrow"><div class="topic">${banks[t.b].icon}<div><div class="caption">單元 ${t.b+1} / 4 · ${review?'解題步驟':`已作答 ${answered()} / 24`}</div><h2>${banks[t.b].title}</h2></div></div>${review?'':pause}</header>
+      <div class="flowline">${tag}<div class="rail" aria-hidden="true">${rail}</div></div>`;
+  }
+  function board(t,mod,show){
+    if(t.b!==0)return mod.stimulus(t,show?0:-1);
+    const cells=t.cells.map((c,i)=>`<div class="cell"><span class="announce">橫列 ${1+Math.floor(i/3)}, 直行 ${1+i%3}.</span>${mod.picture(t.type,c)}</div>`).join('');
+    return cells+`<div class="cell target">${show?mod.picture(t.type,t.key):'?'}</div>`;
+  }
+  function options(t,mod,show,selected){
+    if(t.b===3&&show)return mod.compare(t,t.choices[selected]??null);
+    const entries=t.choices.map((c,i)=>{
+      const chosen=i===selected, correct=c===t.key;
+      const mark=show?(correct?'✓':chosen?'×':''):chosen?'✓':'';
+      const style=show?(correct?' right':chosen?' wrong':''):chosen?' current':'';
+      const graphic=t.b===0?mod.picture(t.type,c):t.b===1?mod.optionPic(t,c):`<span class="${t.b===2?'number':'wording'}">${c}</span>`;
+      return `<button type="button" class="choice cursor-interaction${style}" data-option="${i}" aria-pressed="${chosen}" ${show?'disabled':''}><span class="letter">${letters[i]}</span>${graphic}<span aria-hidden="true" class="tick">${mark}</span></button>`;
+    }).join('');
+    return `<div class="${show&&t.b===2?'revealed':'choices'}" role="group" aria-label="作答紀錄">${entries}</div>`;
+  }
+  function navigation(t,show,selected){
+    const nextBlock=t.i===7, blank=selected===null;
+    if(state.mode==='review'){
+      if(t.no===24)return action('prev','上一題','ghost')+action('overview','測驗結果','spacer cta');
+      return action('overview','測驗結果','ghost')+'<span class="spacer"></span>'+(t.no>1?action('prev','上一題'):'')+action('next','下一題','cta');
+    }
+    if(t.practice)return '<span class="caption">不計分</span>'+(show?
+      action('next',t.i===1?'下一題':'下一題','spacer cta'):action('verify','核對答案','spacer cta',blank));
+    if(state.mode==='edit')return action('clear',blank?'跳過':'取消選取','ghost')+action('next','檢查答案','spacer cta');
+    const nextLabel=t.no===24?'檢查答案':nextBlock?'下一題':'下一題';
+    return (t.no>1?action('prev','上一題','ghost'):'')+action('clear',blank?'跳過':'取消選取','spacer ghost')+action('next',nextLabel,'cta',blank);
+  }
+  function question(focus){
+    const t=items[state.pos], mod=modules[t.b], selected=state.answers[t.at];
+    const review=state.mode==='review', edit=state.mode==='edit';
+    const show=review||!!(t.practice&&t.training<=state.verified);
+    const initialPrompt=t.question||'空格中應填入哪個圖形？';
+    const title=show?t.title:initialPrompt;
+    const label=letters[t.choices.indexOf(t.key)]+(t.b>=2?' · '+t.key:'');
+    const verdict=success(t)?'答對 · '+label:(selected===null?'跳過':'你的答案 · '+letters[selected])+'. 正確答案 · '+label;
+    const badge=`<strong class="${success(t)?'ok':'miss'}">${verdict}</strong>`;
+    const flag=review||t.practice?'':`<label class="flag cursor-interaction"><input type="checkbox" ${state.flags[t.at]?'checked':''}>我有別的解法</label>`;
+    const choices=options(t,mod,show,selected);
+    const brief=t.hint?`<p class="brief">${t.hint}</p>`:'';
+    const side=show&&t.b>=2?`<div class="why">${badge}${mod.explain(t)}</div>`:brief+choices+flag;
+    let below='';
+    if(show)below=t.b>=2?choices:`<div class="why">${t.b===1?mod.explain(t):''}<div class="copy">${badge}<p>${t.why}</p></div></div>`;
+    stage.innerHTML=questionTop(t,review,edit)+`<div class="play${t.wide&&!show?' wide':''}">
+      <div class="matrix" role="group" aria-label="${t.b===0?'3 × 3':'題目'}">${board(t,mod,show)}</div>
+      <div class="answers"><h3>${title}</h3>${side}</div></div>${below}
+      <div class="navrow">${navigation(t,show,selected)}</div>`;
+    if(show){
+      mod.bindSteps?.(t);
+      mod.bindCompare?.(t,t.choices[selected]??null);
+    }
+    live.textContent=focus!==undefined?'你的答案 '+letters[selected]:
+      `${banks[t.b].title}. ${stage.querySelector('.flowline').textContent}. `+(show?verdict+'. '+(t.why||t.steps[0][1]):initialPrompt+' '+(t.hint||''));
+    if(focus!==undefined)stage.querySelector(`[data-option="${focus}"]`)?.focus({preventScroll:true});
+  }
+// TH1 freezes the order of the 24 main items in iq-ru-pilot-0.1.
+  const price=12.99, api='https://api.disc-test.org/pay/';
+  const get=k=>{try{return JSON.parse(sessionStorage.getItem('disc.thinking.zh-hant.'+k))}catch{return null}};
+  const save=(k,v)=>{try{sessionStorage.setItem('disc.thinking.zh-hant.'+k,JSON.stringify(v));return true}catch{return false}};
+  const payment=document.createElement('section');
+  payment.className='practice';
+  payment.hidden=true;
+  payment.setAttribute('aria-label','個人作答分析與 30 天練習計畫');
+  root.insertBefore(payment,stage);
+  const query=new URLSearchParams(location.search);
+  const back=query.get('order');
+  const validOrder=x=>typeof x==='string' && /^TH-ZH-HANT-\d{6}-[A-Z0-9]{6}$/.test(x);
+  const returning=validOrder(back);
+  const failure=returning && query.get('pay')==='fail';
+  const encoded=()=> 'TH1.'+main.map(t=>(state.answers[t.at]??-1)+1).join('')+'.'+main.map(t=>+state.flags[t.at]).join('');
+  const proofFor=id=>{
+    let s=get('token.'+id);
+    if(!s){
+      s=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+      if(!save('token.'+id,s))return null;
+    }
+    return s;
+  };
+  const pageLink=(where,what)=>`<a href="${where}" target="_blank" rel="noopener noreferrer">${what}</a>`;
+  const support=L.support+' <a href="mailto:info@disc-test.org">info@disc-test.org</a>';
+  const sample=pageLink('example.pdf','預覽 PDF');
+  const post=async(path,payload)=>{
+    const resp=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(24000)});
+    if(!resp.ok)throw Error('network');
+    return resp;
+  };
+  let timer=0,renderId=0,ordering=false;
+  function showPurchase(){
+    clearTimeout(timer);
+    const generation=++renderId;
+    const complete=state.mode==='result' && answered()>0;
+    const same=returning && get(back)?.attempt===state.id;
+    const orderNo=returning&&!same && !complete ? back : complete?get('order.'+state.id):null;
+    const credential=validOrder(orderNo)?get(orderNo):null;
+    payment.hidden=true;
+    payment.replaceChildren();
+    if(orderNo && (returning||credential)){
+      if(!same&&returning&&state.mode!=='home'&&!complete)return;
+      payment.hidden=false;
+      root.insertBefore(payment,stage);
+      payment.innerHTML=`<div class="overline">訂單編號 ${orderNo}</div><h2>個人作答分析與 30 天練習計畫</h2><div class="order-state" role="status">正在確認付款狀態…</div>`;
+      const row=payment.querySelector('.order-state');
+      if(!credential){
+        row.innerHTML='<p>請回到原本的分頁，或等候電子郵件。請勿重複付款。</p>'+support;return;
+      }
+      const payload={order:orderNo,key:credential.key,proof:credential.proof};
+      let tries=0;
+      async function refresh(){
+        clearTimeout(timer);
+        const retry='<button type="button" class="check-pay">查詢狀態</button>';
+        let again=false;
+        try{
+          const r=await (await post('status',payload)).json();
+          if(generation!==renderId)return;
+          if(!r.ok)throw Error('check');
+          if(r.status==='paid'||r.status==='sent'){
+            row.innerHTML='<p>已確認付款。 '+(r.status==='sent'?'PDF 已寄出。別忘了查看垃圾郵件匣。':'正在製作 PDF。')+'</p>'+
+              (r.reportReady?'<button type="button" class="cta get-report">下載 PDF</button><span class="download-status"></span>':retry)+'<p class="caption">'+support+'</p>';
+            if(r.reportReady)row.querySelector('.get-report').onclick=async e=>{
+              const btn=e.currentTarget;btn.disabled=true;
+              try{
+                const res=await post('report',payload);const file=await res.blob();
+                if(file.type!=='application/pdf'||!file.size)throw Error('pdf');
+                const href=URL.createObjectURL(file),a=document.createElement('a');
+                a.href=href;a.download='Thinking-30-days.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(href),60000);
+              }catch{const el=row.querySelector('.download-status');if(el)el.textContent=' 下載失敗。請查看信箱或再試一次。'}
+              finally{btn.disabled=false}
+            };
+            again=!r.reportReady&&r.status==='paid';
+          }else if(r.status==='refunded'){
+            row.textContent='已退款，無法下載。';
+          }else if(r.status==='failed'){
+            row.innerHTML='<p>尚未確認付款。若已扣款，請勿重複付款。</p>'+retry+'<p>'+support+'</p>';
+            if(complete)offer();
+          }else{
+            row.innerHTML='<p>'+(failure?'尚未確認付款。若已扣款，請勿重複付款。':'尚未確認付款。若已扣款，請勿重複付款。')+'</p>'+retry;
+            if(credential.url&&/^https:\/\//.test(credential.url)){
+              const resume=document.createElement('a');resume.textContent='返回付款頁面';resume.href=credential.url;resume.className='resume-pay';row.append(resume);
+            }
+            again=!failure;
+          }
+        }catch{
+          if(generation!==renderId)return;
+          row.innerHTML='<p>請回到原本的分頁，或等候電子郵件。請勿重複付款。</p>'+retry+'<p>'+support+'</p>';
+        }
+        const check=row.querySelector('.check-pay');
+        if(check)check.onclick=()=>{check.disabled=true;refresh()};
+        if(again&&++tries<10)timer=setTimeout(refresh,tries<4?4500:11000);
+      }
+      refresh();return;
+    }
+    if(complete){
+      payment.hidden=false;
+      stage.after(payment);
+      offer();
+    }
+    function offer(){
+      const id=state.id,code=encoded();
+      const miss=main.filter(t=>state.answers[t.at]!==null&&!success(t)).map(t=>t.no);
+      const review=miss.length?L.errors+(miss.length<=5?" ("+miss.join(", ")+")":""):answered()===24?L.perfect:L.startSkip;
+      const section=document.createElement('div');
+      section.innerHTML=`<div class="offerbox"><div class="overline">專屬 PDF · 共 40 頁</div>
+      <h2>個人作答分析與 30 天練習計畫</h2>
+      <p>${review} ${answered()!==24&&miss.length?'遇到跳過的題目，手冊會提示你從哪裡著手。':''}</p>
+      <ul><li>24 題逐題詳解，附驗算及檢查方法。</li><li>60 道全新練習題，每天兩題，附解答。加強練習六項能力。</li><li>進度表可在螢幕上填寫，也可列印使用。</li></ul>
+      <p class="caption">這套練習的分數介於 40 到 160 分之間。由於尚未建立年齡常模，分數無法作為智商測量結果。</p>
+      <div class="buyline">${sample}<button class="cta reveal-order" type="button" aria-expanded="false">購買練習手冊 · USD 12.99</button></div>
+      <form hidden class="buyform"><label class="address">收取 PDF 的電子信箱<input name="email" placeholder="name@example.com" type="email" autocomplete="email" maxlength="64" required></label>
+      <label class="checkline"><input type="checkbox" required name="consent"><span><a href="../consent/#thinking" target="_blank" rel="noopener noreferrer">我同意使用我的電子信箱、答案、跳過的題號及標記來處理這筆訂單。</a> <a href="../privacy/#thinking" target="_blank" rel="noopener noreferrer">隱私權政策</a></span></label>
+      <label class="checkline"><input type="checkbox" required name="terms"><span><a href="../offer/#thinking" target="_blank" rel="noopener noreferrer">我接受銷售條款。</a> 一次付清 USD 12.99，無須訂閱。</span></label>
+      <p class="caption">付款後，我們會將 PDF 寄到你的信箱。你也可以在這個分頁下載。</p>
+      <button type="submit" class="cta">前往付款 · USD 12.99</button><p class="order-error" role="alert"></p></form></div>`;
+      payment.append(section);
+      const form=section.querySelector('form'),open=section.querySelector('.reveal-order'),submit=form.querySelector('button'),msg=form.querySelector('.order-error');
+      open.onclick=()=>{form.hidden=false;open.hidden=true;open.setAttribute('aria-expanded','true');form.elements.email.focus()};
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        if(ordering||generation!==renderId||!form.reportValidity())return;
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.elements.email.value)){msg.textContent='請確認電子郵件地址。';return}
+        const proof=proofFor(id);
+        if(!proof||!persistent){msg.textContent='付款前請先允許這個分頁儲存資料。';return}
+        ordering=true;submit.disabled=true;msg.textContent='正在建立訂單…';
+        try{
+          const r=await (await post('thinking/order',{code,price,currency:'USD',lang:'zh-hant',email:form.elements.email.value.trim(),consent:form.elements.consent.checked,terms:form.elements.terms.checked,from:'result',proof})).json();
+          if(!r.ok){
+            msg.textContent=r.error==='price'?L.reprice:r.error==='bad email'?L.bademail:r.error==='pending'?L.pending:L.retry;return;
+          }
+          if(!validOrder(r.order)||!/^[a-zA-Z0-9_-]{24}$/.test(r.key)||(!r.paid&&new URL(r.url).protocol!=='https:'))throw Error('invalid');
+          if(!save(r.order,{attempt:id,key:r.key,proof,url:r.url})||!save('order.'+id,r.order))throw Error('storage');
+          if(generation!==renderId)return;
+          if(r.paid)showPurchase();else location.assign(r.url);
+        }catch{msg.textContent='請稍後使用同一個信箱再試一次。'}
+        finally{submit.disabled=false;ordering=false}
+      };
+    }
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)showPurchase()});
+  function render(focus){
+    const m=state.mode;
+    root.className='b'+(['solve','edit','review'].includes(m)?items[state.pos].b:0);
+    if(m==='home')home();
+    else if(m==='paused'||m==='reset')breakScreen();
+    else if(m==='check'||m==='result')overview();
+    else question(focus);
+    showPurchase();
+    arm();
+  }
+  function forward(){
+    if(state.mode==='edit'){state.mode='check';return}
+    const t=items[state.pos];
+    if(state.mode==='review'){
+      if(t.no<24)state.pos=main[t.no].at;
+      return;
+    }
+    let at=t.at+1;
+    while(items[at]?.practice&&items[at].training<=state.verified)at++;
+    if(at===items.length)state.mode='check';
+    else state.pos=at;
+  }
+  stage.addEventListener('change',e=>{
+    if(e.target.matches('.flag input')){
+      account();state.flags[state.pos]=e.target.checked;persist();arm();
+    }
+  });
+  stage.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-go],button[data-option]');
+    if(!button||button.disabled||!stage.contains(button))return;
+    const {go,option}=button.dataset;
+    const at=state.pos, selected=state.answers[at], t=items[at];
+    if(go==='csv'&&state.mode==='result'){download();return}
+    account();
+    let focus;
+    if(option!==undefined){
+      const choice=Number(option);
+      if(state.last[at]!==null&&state.last[at]!==choice)state.changes[at]++;
+      state.answers[at]=choice;
+      state.last[at]=choice;
+      focus=choice;
+    }else if(go==='begin'){
+      state=empty();
+      state.id='p'+seq(12).map(()=>Math.floor(Math.random()*36).toString(36)).join('');
+      state.known=stage.querySelector('.known input').checked;
+      state.mode='solve';
+    }else if(go==='verify'){
+      state.verified=t.training;
+    }else if(go==='clear'&&selected!==null){
+      state.answers[at]=null;
+    }else if(go==='clear'||go==='next')forward();
+    else if(go==='prev')state.pos=main[t.no-2].at;
+    else if(go==='pause'){state.previous=state.mode;state.mode='paused'}
+    else if(go==='resume')state.mode=state.previous;
+    else if(go==='reset'){
+      if(state.mode==='result')state.previous='result';
+      state.mode='reset';
+    }else if(go==='cancel')state.mode=state.previous==='result'?'result':'paused';
+    else if(go==='restart')state=empty();
+    else if(go==='last'){state.mode='solve';state.pos=main.at(-1).at}
+    else if(go==='finish'||go==='overview')state.mode='result';
+    else if(go?.startsWith('jump-')){
+      state.pos=Number(go.slice(5));
+      state.mode=state.mode==='result'?'review':'edit';
+    }
+    render(focus);
+    persist();
+    if(local&&option===undefined&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
+  });
+  render();
+})();
+
+</script>
+
+</main></body></html>
