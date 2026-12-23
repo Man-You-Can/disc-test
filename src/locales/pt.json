@@ -1038,11 +1038,12 @@
       "paperTitle": "Questionários em PDF para imprimir",
       "careerWork": "Que tarefas você gostaria de fazer no dia a dia? Avalie 30 atividades e descubra quais profissões combinam seus interesses.",
       "careerJobs": "Está em dúvida entre duas vagas? Compare as tarefas do dia a dia de cada cargo com as atividades de que você mais gosta.",
-      "title": "5 testes gratuitos sobre personalidade, carreira e relacionamentos",
-      "description": "Conheça seu perfil DISC, temperamento, traços dos Cinco Grandes, interesses profissionais e estilo de apego. Cinco testes gratuitos com resultado imediato.",
+      "title": "6 testes grátis de QI, personalidade, carreira e relacionamentos",
+      "description": "Faça o teste de QI ou conheça seu perfil DISC, temperamento, traços dos Cinco Grandes, interesses profissionais e estilo de apego. Sem cadastro.",
       "eyebrow": "Testes",
-      "h1": "5 testes gratuitos sobre personalidade, carreira e relacionamentos",
+      "h1": "6 testes grátis de QI, personalidade, carreira e relacionamentos",
       "lead": "Escolha o que você quer descobrir. Compare o tempo de cada teste e veja quais resultados você recebe de graça, sem fazer cadastro.",
+      "iq": {"name": "Teste de QI", "text": "Resolva desafios com figuras, números e palavras. Confira grátis uma estimativa do seu QI e a resolução de cada questão passo a passo.", "facts": ["24 questões · Sem limite de tempo", "Resolução gratuita", "Versão piloto"], "button": "Fazer o teste de QI"},
       "items": [
         { "test": "disc", "name": "Teste DISC", "text": "Como você age, se comunica e toma decisões. Você vai ver seu estilo predominante entre os quatro (D, I, S, C), qual dos 16 perfis é o seu, seus pontos fortes e suas áreas de desenvolvimento.", "facts": ["96 afirmações · cerca de 10 minutos", "4 estilos e 16 perfis", "Grátis, sem cadastro"], "button": "Fazer o teste DISC", "more": "O que é DISC" },
         { "test": "bigfive", "name": "Teste Big Five (Cinco Grandes Fatores)", "text": "Os cinco grandes traços de personalidade estudados pela psicologia atual: abertura à experiência, conscienciosidade, extroversão, amabilidade e neuroticismo.", "facts": ["100 afirmações · cerca de 15 minutos", "5 traços e 10 aspectos", "Grátis, sem cadastro"], "button": "Fazer o teste Big Five", "more": "O que é o Big Five" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "Como lido com a proximidade e a distância na relação?",
             "result": "Duas pontuações e um roteiro para conversar a dois"
+          },
+          "iq": {
+            "question": "Que tipo de problema resolvo com mais facilidade?",
+            "result": "Uma estimativa do seu QI e seus resultados em quatro áreas"
           }
         },
         "bigfive": {

@@ -96,6 +96,7 @@ function testsHTML(c){
       '<span class="more">'+esc(home.button)+' '+arr+'</span></a>';
   }
   return '<section class="share othertests" id="otherTests"><h2>'+esc(B.title)+'</h2>'+
+    card(L.content.iqHome,'iq')+
     card(L.content.attachmentHome,'attachment')+
     card(L.content.careerTest && L.content.careerTest.home,'career')+
     card(L.content.temperament && L.content.temperament.home,'temperament')+

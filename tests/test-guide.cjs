@@ -15,8 +15,8 @@ for(const l of cfg.languages) {
   assert(!read(base).includes('sample-result'),l);
   const catalog=read(base+'tests/'), picker=main(catalog).split('class="test-picker">')[1].split('</div>')[0];
   const choices=[...picker.matchAll(/<a href="([^"]+)" data-goal="tests-/g)].map(m=>m[1]);
-  assert.deepEqual(choices,['../',...topics.map(([slug])=>'../'+slug+'/')],l);
-  assert.equal(ld(catalog).find(o=>o['@type']==='ItemList').itemListElement.length,5);
+  assert.deepEqual(choices,['../',...topics.map(([slug])=>'../'+slug+'/'),'../iq-pilot/'],l);
+  assert.equal(ld(catalog).find(o=>o['@type']==='ItemList').itemListElement.length,6);
   for (const [slug,article,start] of topics) {
     const p=base+slug+'/', html=read(p), body=main(html);
     const web=ld(html).find(o=>o['@type']==='WebApplication');

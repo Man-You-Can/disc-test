@@ -549,7 +549,7 @@ const HOWMADE_SUB = 'how-reports-are-made/', hasHowMade = L => !!(L.content.howM
 const careerTest = require('./src/career-test/build');
 const careerGuide = require('./src/career-test/guide');
 const attachment = require('./src/attachment/site');
-const testPaths = {attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+const testPaths = {iq:'iq-pilot/',attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
 function attachmentDocument(L) {
   const {ui,names} = attachment.data(L.lang);
   const name = names[1], h = name+' · '+ui.book;
@@ -593,11 +593,12 @@ const navHtmlFor = (L, base, cur) => {
     (L.content.careerTest ? drop(L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu') : '') +
     (hasTests(L) ? drop(attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu') : '') +
     (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
+    (hasTests(L) ? a(['iq', testPaths.iq, L.content.tests.iq.name]) : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -767,6 +768,7 @@ const homeLocale = L => Object.assign({}, L, {
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
+    L.content.iqHome ? {iqHome:L.content.iqHome} : {},
     L.content.attachmentHome ? {attachmentHome:L.content.attachmentHome} : {},
     L.content.careerTest ? {careerTest:{home:L.content.careerTest.home}} : {},
     L.content.temperament ? {temperament:{home:L.content.temperament.home}} : {},
@@ -827,6 +829,8 @@ for (const L of locales) {
   if (L.content.temperament) L.content.temperament.home.href = href(L) + 'temperament/';
   if (hasTests(L)) {
     const {ui, names} = attachment.data(L.lang);
+    const iq = L.content.tests.iq;
+    L.content.iqHome = {name:iq.name, text:iq.text, facts:iq.facts[0] + ' · ' + iq.facts[2], button:iq.button, href:href(L)+testPaths.iq};
     L.content.attachmentHome = {name:names[1], text:ui.lead, facts:ui.facts, button:ui.start, href:href(L)+testPaths.attachment};
   }
   if (L.content.careerTest) L.content.careerTest.home.href = href(L) + 'career-test/';
@@ -2075,9 +2079,11 @@ for (const L of locales) {
         regular:langPair(L)[0],price:langPair(L)[1],lang:L.lang,currency:C.services.currency},atForm,path.join(OUT,pathOf(L.lang),testPaths.attachment)))
         writeContentPage(L,sub,page);
       const T = testCatalog(C,L), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
-      const TEST_LINKS = { attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      // IQ has no printable questionnaire. Include it in the interactive directory only.
+      T.items.push({test:'iq', ...T.iq});
+      const TEST_LINKS = { iq:{href:'../'+testPaths.iq, worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
-        const pdf = `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
+        const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
           `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + pdf + `</p></section>`; }).join('');
       const choose = T.choose.map(x => `<p>${escFull(x)}</p>`).join('') +

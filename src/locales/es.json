@@ -1038,11 +1038,12 @@
       "paperTitle": "Cuestionarios en PDF para imprimir",
       "careerWork": "¿Qué tareas te gustaría hacer a diario? Valora 30 actividades y descubre en qué profesiones se combinan tus intereses.",
       "careerJobs": "¿Dudas entre dos ofertas de trabajo? Compara las tareas de cada puesto con las actividades que más disfrutas.",
-      "title": "5 tests gratis sobre personalidad, trabajo y relaciones de pareja",
-      "description": "Elige entre cinco tests gratuitos sobre DISC, temperamento, los Cinco Grandes, intereses profesionales y estilo de apego. Resultados al instante.",
+      "title": "6 tests gratis de CI, personalidad, trabajo y relaciones",
+      "description": "Prueba el test de inteligencia o descubre tu perfil DISC, temperamento, rasgos de los Cinco Grandes, intereses profesionales y estilo de apego. Sin registro.",
       "eyebrow": "Tests",
-      "h1": "5 tests gratis sobre personalidad, trabajo y relaciones de pareja",
+      "h1": "6 tests gratis de CI, personalidad, trabajo y relaciones",
       "lead": "Elige la pregunta que más te interese. Compara cuánto dura cada test y qué resultados puedes consultar gratis y sin registrarte.",
+      "iq": {"name": "Test de CI", "text": "Resuelve ejercicios con figuras, números y palabras. Consulta gratis una estimación de tu CI y la solución de cada ejercicio paso a paso.", "facts": ["24 preguntas · Sin límite de tiempo", "Soluciones gratuitas", "Versión piloto"], "button": "Hacer el test de CI"},
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Cómo actúa, se comunica y toma decisiones. Verá su estilo predominante entre los cuatro (D, I, S, C), cuál de los 16 perfiles es el suyo, sus puntos fuertes y sus áreas de mejora.", "facts": ["96 afirmaciones · unos 10 minutos", "4 estilos y 16 perfiles", "Gratis, sin registro"], "button": "Hacer el test DISC", "more": "Qué es DISC" },
         { "test": "bigfive", "name": "Test Big Five (los cinco grandes)", "text": "Los cinco grandes rasgos de personalidad que estudia la psicología actual: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo.", "facts": ["100 afirmaciones · unos 15 minutos", "5 rasgos y 10 aspectos", "Gratis, sin registro"], "button": "Hacer el test Big Five", "more": "Qué es el Big Five" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "¿Cómo vivo la cercanía y la distancia en pareja?",
             "result": "Dos puntuaciones y una guía para hablar en pareja"
+          },
+          "iq": {
+            "question": "¿Qué tipo de problemas se me dan mejor?",
+            "result": "Una estimación de tu CI y tus resultados en cuatro áreas"
           }
         },
         "bigfive": {

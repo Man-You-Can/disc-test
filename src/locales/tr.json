@@ -1038,11 +1038,12 @@
       "paperTitle": "Yazdırılabilir test formları (PDF)",
       "careerWork": "Her gün hangi işleri severek yaparsınız? 30 etkinliği değerlendirip ilgi alanlarınızı bir araya getiren meslekleri keşfedin.",
       "careerJobs": "İki iş teklifi arasında mı kaldınız? Her iki pozisyonun günlük görevlerini en çok keyif aldığınız etkinliklerle karşılaştırın.",
-      "title": "Kişilik, kariyer ve ilişkiler üzerine 5 ücretsiz test",
-      "description": "DISC, mizaç, Beş Büyük kişilik özelliği, mesleki ilgi alanları ve bağlanma stili için beş ücretsiz test. Sonuçları kaydolmadan hemen görün.",
+      "title": "IQ, kişilik, kariyer ve ilişkiler üzerine 6 ücretsiz test",
+      "description": "IQ testini çözün veya DISC tarzınızı, mizacınızı, Beş Büyük kişilik özelliğinizi, mesleki ilgi alanlarınızı ve bağlanma stilinizi keşfedin. Üyelik gerekmez.",
       "eyebrow": "Testler",
-      "h1": "Kişilik, kariyer ve ilişkiler üzerine 5 ücretsiz test",
+      "h1": "IQ, kişilik, kariyer ve ilişkiler üzerine 6 ücretsiz test",
       "lead": "Merak ettiğiniz soruyu seçin. Testlerin ne kadar sürdüğünü ve üye olmadan hangi sonuçları ücretsiz görebileceğinizi karşılaştırın.",
+      "iq": {"name": "IQ testi", "text": "Şekiller, sayılar ve sözcüklerle ilgili soruları çözün. Tahmini IQ puanınızı ve her sorunun adım adım çözümünü ücretsiz görün.", "facts": ["24 soru · Süre sınırı yok", "Ücretsiz çözümler", "Pilot sürüm"], "button": "IQ testine başla"},
       "items": [
         { "test": "disc", "name": "DISC testi", "text": "Nasıl davrandığınızı, iletişim kurduğunuzu ve karar verdiğinizi gösterir. Dört stil (D, I, S, C) arasından ana stilinizi, 16 profilden hangisinin size uyduğunu, güçlü yönlerinizi ve gelişim alanlarınızı görürsünüz.", "facts": ["96 ifade · yaklaşık 10 dakika", "4 stil ve 16 profil", "Ücretsiz, kayıt yok"], "button": "DISC testini çözün", "more": "DISC nedir?" },
         { "test": "bigfive", "name": "Büyük Beşli (Big Five) kişilik testi", "text": "Günümüz psikolojisinin incelediği beş temel kişilik özelliği: deneyime açıklık, sorumluluk, dışadönüklük, uyumluluk ve nevrotiklik.", "facts": ["100 ifade · yaklaşık 15 dakika", "5 özellik ve 10 alt boyut", "Ücretsiz, kayıt yok"], "button": "Büyük Beşli testini çözün", "more": "Büyük Beşli nedir?" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "İlişkimde yakınlığa ve mesafeye nasıl tepki veriyorum?",
             "result": "İki ölçek puanı ve partnerinizle konuşmak için bir rehber"
+          },
+          "iq": {
+            "question": "Hangi tür soruları daha kolay çözüyorum?",
+            "result": "Tahmini IQ puanınız ve dört bölümdeki yanıtlarınızın analizi"
           }
         },
         "bigfive": {

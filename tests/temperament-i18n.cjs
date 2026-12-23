@@ -45,7 +45,7 @@ for(const l of langs){
   assert.equal((about.match(/class="df-product"/g)||[]).length,5,l);
   const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
   const list=[items].flat().find(x=>x['@type']==='ItemList');
-  assert.equal(list.itemListElement.length,5,l);
+  assert.equal(list.itemListElement.length,6,l);
   for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/'],['career','career-test/'],['attachment','attachment/']]){
     assert.ok(catalog.includes('data-goal="tests-'+key+'"'),l+key);
     assert.ok(catalog.includes('href="../'+slug+'pdf/"'),l+slug);

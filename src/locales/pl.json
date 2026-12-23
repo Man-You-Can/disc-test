@@ -1038,11 +1038,12 @@
       "paperTitle": "Kwestionariusze do wydruku (PDF)",
       "careerWork": "Jakie zadania chętnie wykonujesz na co dzień? Oceń 30 czynności i sprawdź, w których zawodach możesz połączyć swoje zainteresowania.",
       "careerJobs": "Wahasz się między dwiema ofertami pracy? Porównaj codzienne zadania na obu stanowiskach z czynnościami, które sprawiają Ci najwięcej przyjemności.",
-      "title": "5 bezpłatnych testów o osobowości, pracy i związkach",
-      "description": "Poznaj swój styl DISC, temperament, cechy Wielkiej Piątki, zainteresowania zawodowe i styl przywiązania. Pięć bezpłatnych testów bez rejestracji.",
+      "title": "6 bezpłatnych testów IQ, osobowości, kariery i relacji",
+      "description": "Rozwiąż test IQ lub poznaj swój styl DISC, temperament, cechy Wielkiej Piątki, zainteresowania zawodowe i styl przywiązania. Bez rejestracji.",
       "eyebrow": "Testy",
-      "h1": "5 bezpłatnych testów o osobowości, pracy i związkach",
+      "h1": "6 bezpłatnych testów IQ, osobowości, kariery i relacji",
       "lead": "Wybierz pytanie, które Cię interesuje. Porównaj czas potrzebny na każdy test i zobacz, jakie wyniki otrzymasz bezpłatnie i bez rejestracji.",
+      "iq": {"name": "Test IQ", "text": "Rozwiąż zadania z figurami, liczbami i słowami. Bezpłatnie poznasz swoje szacunkowe IQ i zobaczysz, jak krok po kroku rozwiązać każde zadanie.", "facts": ["24 zadania · Bez limitu czasu", "Bezpłatne omówienie", "Wersja pilotażowa"], "button": "Rozwiąż test IQ"},
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Jak działasz, komunikujesz się i podejmujesz decyzje. Zobaczysz swój styl wiodący spośród czterech (D, I, S, C), dowiesz się, który z 16 profili do ciebie pasuje, jakie masz mocne strony i obszary rozwoju.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
         { "test": "bigfive", "name": "Test Wielkiej Piątki (Big Five)", "text": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność.", "facts": ["100 stwierdzeń · około 15 minut", "5 cech i 10 aspektów", "Za darmo, bez rejestracji"], "button": "Zrób test Wielkiej Piątki", "more": "Czym jest Wielka Piątka" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "Jak reaguję na bliskość i dystans w związku?",
             "result": "Wyniki na dwóch skalach i wskazówki do rozmowy"
+          },
+          "iq": {
+            "question": "Z jakimi zadaniami radzę sobie najlepiej?",
+            "result": "Szacunkowe IQ i omówienie odpowiedzi w czterech częściach testu"
           }
         },
         "bigfive": {

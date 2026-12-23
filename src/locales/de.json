@@ -1038,11 +1038,12 @@
       "paperTitle": "Fragebögen zum Ausdrucken (PDF)",
       "careerWork": "Welche Aufgaben würden Sie im Alltag gern übernehmen? Bewerten Sie 30 Tätigkeiten und entdecken Sie Berufe, die Ihre Interessen verbinden.",
       "careerJobs": "Sie schwanken zwischen zwei Stellen? Vergleichen Sie die täglichen Aufgaben beider Stellen mit den Tätigkeiten, die Sie besonders gern ausüben.",
-      "title": "5 kostenlose Tests zu Persönlichkeit, Beruf und Beziehung",
-      "description": "Fünf kostenlose Tests zu DISG, Temperament, Big Five, beruflichen Interessen und Bindungsstil. Ergebnisse sofort und ohne Anmeldung.",
+      "title": "6 kostenlose Tests zu IQ, Persönlichkeit, Beruf und Beziehung",
+      "description": "Machen Sie den IQ-Test oder erkunden Sie Ihr DISG-Profil, Ihr Temperament, die Big Five, Ihre beruflichen Interessen und Ihren Bindungsstil. Ohne Anmeldung.",
       "eyebrow": "Tests",
-      "h1": "5 kostenlose Tests zu Persönlichkeit, Beruf und Beziehung",
+      "h1": "6 kostenlose Tests zu IQ, Persönlichkeit, Beruf und Beziehung",
       "lead": "Was möchten Sie über sich erfahren? Vergleichen Sie, wie lange die Tests dauern und welche Ergebnisse Sie kostenlos und ohne Anmeldung erhalten.",
+      "iq": {"name": "IQ-Test", "text": "Lösen Sie Aufgaben mit Figuren, Zahlen und Wörtern. Sie erhalten kostenlos eine erste Einschätzung Ihres IQ und die Lösungswege zu allen Aufgaben.", "facts": ["24 Aufgaben · Ohne Zeitlimit", "Kostenlose Lösungswege", "Pilotversion"], "button": "IQ-Test starten"},
       "items": [
         { "test": "disc", "name": "DISG-Test", "text": "Wie Sie handeln, kommunizieren und entscheiden. Sie sehen Ihren Hauptstil unter den vier Stilen (D, I, S, C), welches der 16 Profile zu Ihnen passt, Ihre Stärken und Ihre Entwicklungsfelder.", "facts": ["96 Aussagen · etwa 10 Minuten", "4 Stile und 16 Profile", "Kostenlos, ohne Anmeldung"], "button": "DISG-Test starten", "more": "Was ist DISG?" },
         { "test": "bigfive", "name": "Big-Five-Persönlichkeitstest", "text": "Die fünf großen Persönlichkeitsmerkmale, mit denen die moderne Psychologie arbeitet: Offenheit für Erfahrungen, Gewissenhaftigkeit, Extraversion, Verträglichkeit und Neurotizismus.", "facts": ["100 Aussagen · etwa 15 Minuten", "5 Merkmale und 10 Aspekte", "Kostenlos, ohne Anmeldung"], "button": "Big-Five-Test starten", "more": "Was sind die Big Five?" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "Wie gehe ich in meiner Beziehung mit Nähe und Distanz um?",
             "result": "Zwei Skalenwerte und ein Gesprächsleitfaden"
+          },
+          "iq": {
+            "question": "Welche Aufgaben fallen mir am leichtesten?",
+            "result": "Ein geschätzter IQ und die Auswertung Ihrer Antworten in vier Bereichen"
           }
         },
         "bigfive": {

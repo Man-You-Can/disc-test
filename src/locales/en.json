@@ -1038,11 +1038,12 @@
       "paperTitle": "Printable tests (PDF)",
       "careerWork": "Which tasks would you enjoy doing every day? Rate 30 activities and explore careers that bring your interests together.",
       "careerJobs": "Weighing two job offers? Compare the day-to-day tasks in each role with the activities you enjoy most.",
-      "title": "5 free tests for personality, careers and relationships",
-      "description": "Explore your DISC style, temperament, Big Five traits, career interests or attachment style. Five free tests with instant results and no sign-up.",
+      "title": "6 free tests for IQ, personality, careers and relationships",
+      "description": "Try the IQ test or explore your DISC style, temperament, Big Five traits, career interests and attachment style. Free results with no sign-up.",
       "eyebrow": "Tests",
-      "h1": "5 free tests for personality, careers and relationships",
+      "h1": "6 free tests for IQ, personality, careers and relationships",
       "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
+      "iq": {"name": "IQ test", "text": "Solve puzzles with shapes, numbers and words. Get an IQ estimate and see how to solve each question for free.", "facts": ["24 questions · No time limit", "Free solutions", "Pilot version"], "button": "Take the IQ test"},
       "items": [
         { "test": "disc", "name": "DISC test", "text": "How you act, communicate and make decisions. You will see your primary style out of four (D, I, S, C), which of the 16 profiles fits you, and your strengths and growth areas.", "facts": ["96 statements · about 10 minutes", "4 styles, 16 profiles", "Free, no sign-up"], "button": "Take the DISC test", "more": "What is DISC?" },
         { "test": "bigfive", "name": "Big Five personality test", "text": "The five core personality traits studied in modern psychology: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.", "facts": ["100 statements · about 15 minutes", "5 traits, 10 aspects", "Free, no sign-up"], "button": "Take the Big Five test", "more": "What is the Big Five?" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "How do I handle closeness and distance in a relationship?",
             "result": "Two scores and a conversation guide"
+          },
+          "iq": {
+            "question": "Which types of problems do I solve best?",
+            "result": "An estimated IQ and a breakdown of your answers across four sections"
           }
         },
         "bigfive": {

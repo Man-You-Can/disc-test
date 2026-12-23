@@ -1038,11 +1038,12 @@
       "paperTitle": "Kuesioner siap cetak (PDF)",
       "careerWork": "Tugas apa yang ingin Anda lakukan setiap hari? Nilai 30 kegiatan dan temukan pekerjaan yang memadukan minat Anda.",
       "careerJobs": "Bimbang memilih antara dua lowongan? Bandingkan tugas sehari-hari di setiap posisi dengan kegiatan yang paling Anda sukai.",
-      "title": "5 tes gratis tentang kepribadian, karier, dan hubungan",
-      "description": "Kenali gaya DISC, temperamen, sifat Big Five, minat karier, dan gaya kelekatan Anda lewat lima tes gratis. Hasil langsung tanpa registrasi.",
+      "title": "6 tes gratis untuk IQ, kepribadian, karier, dan hubungan",
+      "description": "Ikuti tes IQ atau kenali gaya DISC, temperamen, sifat Big Five, minat karier, dan gaya kelekatan Anda. Hasil langsung tanpa registrasi.",
       "eyebrow": "Tes",
-      "h1": "5 tes gratis tentang kepribadian, karier, dan hubungan",
+      "h1": "6 tes gratis untuk IQ, kepribadian, karier, dan hubungan",
       "lead": "Pilih pertanyaan yang ingin Anda jawab. Bandingkan waktu pengerjaan setiap tes dan lihat hasil yang bisa Anda dapatkan secara gratis tanpa mendaftar.",
+      "iq": {"name": "Tes IQ", "text": "Kerjakan soal gambar, angka, dan kata. Lihat perkiraan IQ Anda dan pembahasan setiap soal secara gratis.", "facts": ["24 soal · Tanpa batas waktu", "Pembahasan gratis", "Versi uji coba"], "button": "Ikuti tes IQ"},
       "items": [
         { "test": "disc", "name": "Tes DISC", "text": "Cara Anda bertindak, berkomunikasi, dan mengambil keputusan. Anda akan melihat gaya utama Anda dari empat gaya (D, I, S, C), profil mana dari 16 profil yang paling cocok, serta kekuatan dan area pengembangan Anda.", "facts": ["96 pernyataan · sekitar 10 menit", "4 gaya dan 16 profil", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes DISC", "more": "Apa itu DISC" },
         { "test": "bigfive", "name": "Tes kepribadian Big Five", "text": "Lima sifat utama kepribadian yang diteliti psikologi modern: keterbukaan terhadap pengalaman, kehati-hatian, ekstraversi, keramahan, dan neurotisisme.", "facts": ["100 pernyataan · sekitar 15 menit", "5 sifat dan 10 aspek", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes Big Five", "more": "Apa itu Big Five" }
@@ -1070,6 +1071,10 @@
           "attachment": {
             "question": "Bagaimana reaksi saya saat pasangan ingin dekat atau butuh ruang?",
             "result": "Skor pada dua skala dan panduan untuk mengobrol dengan pasangan"
+          },
+          "iq": {
+            "question": "Jenis soal apa yang paling mudah saya selesaikan?",
+            "result": "Perkiraan IQ dan pembahasan jawaban Anda dalam empat bagian"
           }
         },
         "bigfive": {
