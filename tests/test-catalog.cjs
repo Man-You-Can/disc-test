@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const config = require('../site.config.json');
 const docs = path.join(__dirname, '../docs');
-const paths = ['', 'temperament/', 'big-five/', 'career-test/'];
+const paths = ['', 'temperament/', 'big-five/', 'career-test/', 'attachment/'];
 const sheets = paths.map(p => p + 'pdf/');
 const work = ['temperament/work/', 'big-five/work/', 'big-five/job-choice/'];
 const reports = ['offer/', 'refund/', 'how-reports-are-made/'];
@@ -29,7 +29,7 @@ for (const lang of config.languages) {
     }
     if (common.includes(page)) {
       expect(body, paths);
-      if (page === 'about/') expect(body,['career-test/what/']);
+      if (page === 'about/') expect(body,['career-test/what/','attachment/what/','attachment/results/']);
       if (page === 'faq/') assert.match(body, /href="\.\.\/career-test\/"[^>]*>[^<]+<\/a><p>[^<]+<\/p>/);
       if (page === 'big-five/mbti/') {
         expect(body.match(/<section class="test-links available-tests">[\s\S]*?<\/section>/)?.[0],paths);
@@ -54,6 +54,24 @@ for (const lang of config.languages) {
     }
     if (reports.includes(page)) {
       expect(body.match(/<p class="seealso career-guide">[\s\S]*?<\/p>/)?.[0],['career-test/','career-test/report/']);
+    }
+    if (reports.includes(page) || ['privacy/', 'consent/'].includes(page)) {
+      const {ui,names} = require('../src/attachment/lang/'+lang+'.json');
+      const section = body.split('<h2 id="attachment">')[1]?.split('<h2')[0];
+      const plain = s => s.replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/gu,' ').trim();
+      assert.ok(section && plain(section).includes(plain(names[1])),url.href);
+      if (reports.includes(page)) {
+        expect(body,['attachment/','attachment/report/','attachment/results/']);
+        assert.ok(plain(section).includes(plain(ui.book)),url.href);
+      }
+      const copy = {
+        'consent/':[ui.consent, local.attachment.retention],
+        'privacy/':[ui.private, ui.policy, local.attachment.retention],
+        'offer/':[ui.terms, local.attachment.order],
+        'refund/':local.refund.careerReport.p,
+        'how-reports-are-made/':[local.attachment.method, ui.pilot]
+      };
+      for (const text of copy[page]) assert.ok(plain(section).includes(plain(text)),url.href+' '+text.slice(0,20));
     }
     if (page === 'consent/') {
       assert.match(html, /name="robots" content="noindex/);

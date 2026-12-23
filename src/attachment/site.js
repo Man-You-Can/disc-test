@@ -17,6 +17,16 @@ function catalog(L){
  const a=data(L.lang),u=a.ui,c=L.content.careerTest.catalog;
  return {test:'attachment',name:a.names[1],text:u.lead,facts:[u.facts,c.facts.at(-1)],button:c.button,more:c.more};
 }
+// Render inside the start screen so the link disappears during the test and on results.
+function recommendation(L,esc,base,goal='test-attachment'){
+ const {ui:t,names}=data(L.lang);
+ return `<aside class="attachment-card no-print">
+  <a href="${base}${pathName}" data-goal="${goal}">
+    <strong>${esc(names[1])}</strong>
+    <span>${esc(t.lead)}</span><small>${esc(t.facts)}</small>
+    <span class="more">${esc(t.start)} <span aria-hidden="true">${L.dir==='rtl'?'←':'→'}</span></span>
+  </a></aside>`;
+}
 function pages(L,esc,cfg,form,dir){
  const d=data(L.lang),t=d.ui,C=L.content.careerTest,r=C.report;
  const name=d.names[1],art=read('birds.svg'),link=(path,v)=>`<a href="${path}">${esc(v)}</a>`;
@@ -24,7 +34,7 @@ function pages(L,esc,cfg,form,dir){
  const cta=`<p><a class="btn" href="../" data-goal="attachment-article-start">${esc(t.start)}</a></p>`;
  const report=`<h2>${esc(t.book)}</h2><p>${esc(t.pitch)}</p><p>${link('../example.pdf',t.preview+' · PDF')}</p>`;
  const crumbs=[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name}];
- const labels={...C.checkout,t36:t.optional,t39:t.consent,t46:t.book,t50:''};
+ const labels={...C.checkout,t36:t.optional,t39:t.consent,consentLink:L.ui['pd.consentLink'],t46:t.book,t50:''};
  const payment={...cfg,labels,regularLabel:r.regularLabel,total:r.orderTotal,buy:r.buy,orderTitle:r.orderTitle};
  const landing=`<div id="at"><section id="at-intro"><div class="at-hero at-card">
   <div><div class="at-tag">${esc(name)}</div><h1>${esc(t.headline)}</h1><p>${esc(t.lead)}</p>
@@ -59,4 +69,4 @@ function pages(L,esc,cfg,form,dir){
  fs.copyFileSync(path.join(__dirname,'sample',L.lang,'example.pdf'),path.join(dir,'example.pdf'));
  return result;
 }
-module.exports={data,nav,pages,catalog};
+module.exports={data,nav,pages,catalog,recommendation};

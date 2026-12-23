@@ -51,6 +51,7 @@ function page(L, esc, payment=null) {
       <section id="method" class="ct-section"><h2>${esc(t.how)}</h2>
         ${t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
       </section>
+      ${require('../attachment/site').recommendation(L,esc,'../')}
     </div>
     <div id="ct-stage" hidden class="ym-hide-content"></div>
     <div id="ct-alert" role="status"></div>

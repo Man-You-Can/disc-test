@@ -990,6 +990,15 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .paper-form #pmSkip{justify-self:start;text-align:start;white-space:normal}
 @media(max-width:480px){.paper-form .btn{width:100%}}
 
+.attachment-card{margin-block:28px 20px;break-inside:avoid}
+#app .attachment-card>a{display:grid;align-items:start;justify-content:stretch;font-weight:400;gap:8px;padding:clamp(16px,3vw,24px);background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;line-height:1.5;font-size:16px}
+#app .attachment-card>a:hover{border-color:var(--ink);text-decoration:none}
+#app .attachment-card>a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.attachment-card strong{display:flex;align-items:center;gap:12px;font-size:1.15em;line-height:1.3}
+.attachment-card strong::before{content:"";flex:0 0 42px;height:26px;background:radial-gradient(circle at 30px 13px,#f3ab72d9 12px,transparent 12.5px),radial-gradient(circle at 13px 13px,#70c8ac 12px,transparent 12.5px)}
+.attachment-card small{text-wrap:balance;font-size:.9em;color:var(--muted)}
+.content .attachment-card .more{justify-self:start;color:inherit;white-space:normal;font-weight:600;margin:0}
+@media print{.attachment-card{display:none}}
 .test-links,.career-interest,.free-tests{margin-block:28px;overflow-wrap:anywhere}
 .content :is(.test-links,.career-guide,.free-tests) a{color:var(--ink);text-underline-offset:.2em;text-decoration-color:var(--muted)}
 .content :is(.test-links,.career-guide,.free-tests) a:hover{text-decoration-color:currentColor}
@@ -1025,7 +1034,12 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
     <div id="pmFile" hidden><button class="btn" type="button" id="pmGet">下载 PDF</button><button type="button" class="link" id="pmSkip" hidden>仅下载，不订阅</button></div>
     <p class="small muted pm-meta">PDF · 1.2 MB</p>
     <p class="small sendstatus ym-hide-content" id="pmStatus" role="status" aria-live="polite" hidden></p>
-  </div></div><h2>如何填写问卷</h2><p>用 A4 纸打印，每行从 1 到 5 圈出一个数字，计分前检查有没有漏答。</p><h2>如何录入纸质问卷的分数</h2><p>带星号的题目用 6 减去所选分数。分别算出十个侧面的总分，输入这十个数字就能查看结果，无需重新答题。</p><p><a href="../#paper">输入问卷上的结果 →</a></p><h2>纸质版和在线版怎么选？</h2><p>纸质版可以离线填写。在线版还会把你的得分与研究样本作比较。</p><h2>可以在课堂上使用吗？</h2><p>可以免费使用，请保留网址。招聘时还需要考虑其他信息。</p><aside class="bf-cta"><p class="bf-ctat">大五人格测试（Big Five）</p><p>100 条陈述 · 约 15 分钟 · 免费，无需注册</p><a class="btn" href="../" data-goal="bf-paper-online">开始测试</a></aside><h2>延伸阅读</h2><ul class="bf-arts"><li><a href="../what/"><strong>什么是大五人格模型？</strong></a></li><li><a href="../aspects/"><strong>大五人格的十个方面</strong></a></li><li><a href="../results/"><strong>如何解读大五人格测试结果</strong></a></li><li><a href="../"><strong>大五人格测试（Big Five）</strong></a></li></ul><section class="test-links test-sheets"><h2>可打印的测试问卷（PDF）</h2><ul><li><a href="../../temperament/pdf/">气质类型测试</a></li><li><a href="../../pdf/">DISC 性格测试</a></li><li><a href="../../career-test/pdf/">职业兴趣测试</a></li><li><a href="../../attachment/pdf/">依恋类型测试</a></li></ul></section><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">大五人格实用指南</h2><ul class="bf-arts"><li><a href="../workshop/"><strong>如何带领一场 60 分钟的大五人格团体培训</strong></a></li></ul></nav><p class="updated"><time datetime="2026-12-23">更新于 2026年12月23日</time></p></main>
+  </div></div><h2>如何填写问卷</h2><p>用 A4 纸打印，每行从 1 到 5 圈出一个数字，计分前检查有没有漏答。</p><h2>如何录入纸质问卷的分数</h2><p>带星号的题目用 6 减去所选分数。分别算出十个侧面的总分，输入这十个数字就能查看结果，无需重新答题。</p><p><a href="../#paper">输入问卷上的结果 →</a></p><h2>纸质版和在线版怎么选？</h2><p>纸质版可以离线填写。在线版还会把你的得分与研究样本作比较。</p><h2>可以在课堂上使用吗？</h2><p>可以免费使用，请保留网址。招聘时还需要考虑其他信息。</p><aside class="bf-cta"><p class="bf-ctat">大五人格测试（Big Five）</p><p>100 条陈述 · 约 15 分钟 · 免费，无需注册</p><a class="btn" href="../" data-goal="bf-paper-online">开始测试</a></aside><h2>延伸阅读</h2><ul class="bf-arts"><li><a href="../what/"><strong>什么是大五人格模型？</strong></a></li><li><a href="../aspects/"><strong>大五人格的十个方面</strong></a></li><li><a href="../results/"><strong>如何解读大五人格测试结果</strong></a></li><li><a href="../"><strong>大五人格测试（Big Five）</strong></a></li></ul><aside class="attachment-card no-print">
+  <a href="../../attachment/" data-goal="attachment-article-start">
+    <strong>依恋类型测试</strong>
+    <span>了解您对伴侣的亲密、分离和不确定性的反应。获取您的个人档案、答案分析和沟通话术。</span><small>12 个情境 · 24 个回答 · 5 分钟</small>
+    <span class="more">免费开始测试 <span aria-hidden="true">→</span></span>
+  </a></aside><section class="test-links test-sheets"><h2>可打印的测试问卷（PDF）</h2><ul><li><a href="../../temperament/pdf/">气质类型测试</a></li><li><a href="../../pdf/">DISC 性格测试</a></li><li><a href="../../career-test/pdf/">职业兴趣测试</a></li><li><a href="../../attachment/pdf/">依恋类型测试</a></li></ul></section><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">大五人格实用指南</h2><ul class="bf-arts"><li><a href="../workshop/"><strong>如何带领一场 60 分钟的大五人格团体培训</strong></a></li></ul></nav><p class="updated"><time datetime="2026-12-23">更新于 2026年12月23日</time></p></main>
   <footer class="foot">
     <div class="row2"><span>24 组题 · 约 10 分钟 · 没有对错之分</span><span class="footlinks"><a href="../../../zh/about/">关于本站</a> · <a href="../../../zh/services/">服务</a> · <a href="../../../zh/business/">企业与机构</a> · <a href="../../../zh/gift/">礼品卡</a> · <a href="../../../zh/pair/">DISC 双人报告</a> · <a href="../../../zh/group/">团体测试</a> · <a href="../../../zh/offer/">付费服务协议</a> · <a href="../../../zh/contact/">联系我们</a> · <a href="../../../zh/privacy/">隐私政策</a></span></div>
     <nav class="materials" aria-label="测试"><span class="mlabel">测试</span><a href="../../../zh/">DISC 测试</a><a href="../../../zh/temperament/">气质类型测试</a><a href="../../../zh/big-five/">大五人格</a><a href="../../../zh/career-test/">职业兴趣测试</a><a href="../../../zh/attachment/">依恋类型测试</a><a href="../../../zh/tests/">全部测试</a></nav><nav class="materials" aria-label="DISC 资料"><span class="mlabel">DISC 资料</span><a href="../../../zh/disc/">什么是 DISC</a><a href="../../../zh/styles/">四种风格</a><a href="../../../zh/profiles/">16 种类型</a><a href="../../../zh/results/">结果解读</a><a href="../../../zh/compatibility/">风格搭配</a><a href="../../../zh/colors/">DISC 性格色彩</a><a href="../../../zh/teams/">DISC 团队应用</a><a href="../../../zh/disc-vs-mbti/">DISC 与 MBTI</a><a href="../../../zh/pdf/">PDF 打印版</a><a href="../../../zh/faq/">常见问题</a></nav>
@@ -1476,7 +1490,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   el('pmGet').addEventListener('click',()=>get(!el('pmSkip').hidden));
   el('pmSkip').addEventListener('click',()=>get(false));
-})({"product":"bigfive","lang":"zh","endpoint":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","version":"2026-12-22","prefix":"bf-","name":"big-five-test-zh.pdf","download":"下载 PDF","confirm":"下载 PDF 并确认订阅","expired":"链接无效或已过期，请重新申请。","sending":"正在发送……","sent":"邮件已发送至 {email}。如果收件箱里没有，请查看垃圾邮件文件夹。","failed":"操作失败，请重试。"});
+})({"product":"bigfive","lang":"zh","endpoint":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","version":"2026-12-23","prefix":"bf-","name":"big-five-test-zh.pdf","download":"下载 PDF","confirm":"下载 PDF 并确认订阅","expired":"链接无效或已过期，请重新申请。","sending":"正在发送……","sent":"邮件已发送至 {email}。如果收件箱里没有，请查看垃圾邮件文件夹。","failed":"操作失败，请重试。"});
 
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,

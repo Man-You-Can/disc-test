@@ -306,6 +306,10 @@ const offerSections = L => { const of = L.content.offer; let secs = offerSection
   if (facCopy(L)) secs = before(facCopy(L).offer, secs);
   if (packCopy(L)) secs = before(packCopy(L).offer, secs);
   if (payEndpoint && of.careerReport) secs = before(of.careerReport, secs);
+  if (payEndpoint && L.content.attachment) {
+    const {h,ui,order} = attachmentDocument(L);
+    secs = before({id:'attachment',h:'1. '+h,p:['1.1. '+ui.terms,'1.2. '+order,'1.3. '+ui.policy]}, secs);
+  }
   if (duoCopy(L)) secs = before(duoCopy(L).offer, secs);
   for(const {copy} of hrProducts(L)){
     const terms=facCopy(L).offer;
@@ -317,6 +321,8 @@ const refundSections = L => { const rf = L.content.refund, add = [].concat(rf.pa
   if (facCopy(L)) add.push(facCopy(L).refund);
   if (packCopy(L)) add.push(packCopy(L).refund);
   if (payEndpoint && rf.careerReport) add.push(rf.careerReport);
+  // Both personal PDFs follow the same refund terms.
+  if (payEndpoint && L.content.attachment) add.push({id:'attachment',h:attachmentDocument(L).h,p:rf.careerReport.p});
   if (duoCopy(L)) add.push(duoCopy(L).refund);
   for (const {copy} of hrProducts(L)) add.push({...facCopy(L).refund,h:copy.name});
   return add.length ? rf.sections.slice(0, -1).concat(add, rf.sections.slice(-1)) : rf.sections; };
@@ -544,6 +550,15 @@ const careerTest = require('./src/career-test/build');
 const careerGuide = require('./src/career-test/guide');
 const attachment = require('./src/attachment/site');
 const testPaths = {attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+function attachmentDocument(L) {
+  const {ui,names} = attachment.data(L.lang);
+  const name = names[1], h = name+' · '+ui.book;
+  return {...L.content.attachment,ui,name,h};
+}
+function attachmentLinks({ui,name}) {
+  const link = (sub,label) => `<a href="../${testPaths.attachment}${sub}">${escFull(label)}</a>`;
+  return `<p class="seealso attachment-guide">${link('',name)} · ${link('results/',ui.method)} · ${link('report/',ui.book+' · PDF')}</p>`;
+}
 function testCatalog(C,L) {
   const tests = C.temperament ? temperament.catalog(C) : C.tests;
   if (!C.careerTest) return tests;
@@ -700,6 +715,11 @@ const locales = cfg.languages.filter(code => !missing.includes(code) && (!ONLY |
   // число абзацев согласия у всех языков одно (валидатор); здесь он становится последним абзацем первого раздела (страница согласия и текст для сервера)
   const CD = L.content && L.content.consentDoc;
   if (CD && CD.paperForm) { CD.sections[0].p = CD.sections[0].p.concat([CD.paperForm]); delete CD.paperForm; }
+  // Build the web document and the consent record saved by the API from identical sections.
+  if (CD && L.content.attachment && payEndpoint) {
+    const {h,ui,retention} = attachmentDocument(L);
+    CD.sections.splice(1,0,{id:'attachment',h,p:[ui.consent,retention]});
+  }
   return typo(require("./src/report-offers")(require("./src/bigfive-guide")(L)));   // src/typo.js: неразрывные пробелы во французском, знаки чисел в арабском
 });
 const LANG_ROWS = Math.ceil(locales.length / 2); // меню языков в две колонки: число строк для CSS (--lrows)
@@ -746,6 +766,7 @@ const homeLocale = L => Object.assign({}, L, {
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
+    L.content.attachmentHome ? {attachmentHome:L.content.attachmentHome} : {},
     L.content.careerTest ? {careerTest:{home:L.content.careerTest.home}} : {},
     L.content.temperament ? {temperament:{home:L.content.temperament.home}} : {},
     L.content.bigfive && L.content.bigfive.home ? { bigfive: { home: L.content.bigfive.home } } : {},
@@ -803,6 +824,10 @@ for (const L of locales) {
   const isRoot = L.lang === def.lang, rootRel = isRoot ? './' : '../';
   const href = x => rootRel + pathOf(x.lang);
   if (L.content.temperament) L.content.temperament.home.href = href(L) + 'temperament/';
+  if (hasTests(L)) {
+    const {ui, names} = attachment.data(L.lang);
+    L.content.attachmentHome = {name:names[1], text:ui.lead, facts:ui.facts, button:ui.start, href:href(L)+testPaths.attachment};
+  }
   if (L.content.careerTest) L.content.careerTest.home.href = href(L) + 'career-test/';
   const navHtml = navHtmlFor(L, rootRel + pathOf(L.lang), 'nav.home');
   const footHtml = footLinks(L, rootRel + pathOf(L.lang)), footShortHtml = footShort(L, rootRel + pathOf(L.lang));
@@ -967,10 +992,23 @@ function testReferences(L, sub) {
 }
 
 function writeContentPage(L, sub, opts) {
-  if (['privacy/','consent/','refund/','offer/','how-reports-are-made/'].includes(sub) && hasTests(L)) {
-    const a=attachment.data(L.lang);
-    const copy=['privacy/','consent/'].includes(sub) ? a.ui.policy : sub==='how-reports-are-made/' ? a.ui.pitch : a.ui.terms;
-    opts={...opts,content:opts.content+`<section class="attachment-info"><h2>${escFull(a.names[1])}</h2><p>${escFull(copy)}</p><p><a href="../attachment/report/">${escFull(a.ui.book)} · PDF</a></p></section>`};
+  // The embedded DISC question and the printable questionnaires also serve as test entry pages.
+  if (hasTests(L) && (opts.content.includes('id="embedTest"') ||
+      Object.values(testPaths).some(p => p !== testPaths.attachment && sub === p + 'pdf/'))) {
+    const base = '../'.repeat(sub.split('/').length - 1);
+    opts = {...opts, content:opts.content + attachment.recommendation(L, escFull, base, 'attachment-article-start')};
+  }
+  if (opts.content.includes('class="attachment-card ')) {
+    opts = {...opts, css:(opts.css || '') + `
+.attachment-card{margin-block:28px 20px;break-inside:avoid}
+#app .attachment-card>a{display:grid;align-items:start;justify-content:stretch;font-weight:400;gap:8px;padding:clamp(16px,3vw,24px);background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;line-height:1.5;font-size:16px}
+#app .attachment-card>a:hover{border-color:var(--ink);text-decoration:none}
+#app .attachment-card>a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.attachment-card strong{display:flex;align-items:center;gap:12px;font-size:1.15em;line-height:1.3}
+.attachment-card strong::before{content:"";flex:0 0 42px;height:26px;background:radial-gradient(circle at 30px 13px,#f3ab72d9 12px,transparent 12.5px),radial-gradient(circle at 13px 13px,#70c8ac 12px,transparent 12.5px)}
+.attachment-card small{text-wrap:balance;font-size:.9em;color:var(--muted)}
+.content .attachment-card .more{justify-self:start;color:inherit;white-space:normal;font-weight:600;margin:0}
+@media print{.attachment-card{display:none}}`};
   }
   const references = testReferences(L, sub);
   if (references || ['faq/', 'services/', 'how-reports-are-made/'].includes(sub)) {
@@ -1170,10 +1208,12 @@ for (const L of locales) {
     return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
       `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
   };
+  const atDoc = C.attachment && attachmentDocument(L);
   const f = C.faq;
+  const faqItems = atDoc ? f.items.concat({q:atDoc.name+' · '+atDoc.ui.q1,a:atDoc.ui.a1}) : f.items;
   writeContentPage(L, 'faq/', { navKey: 'nav.faq', title: f.title, description: f.description, crumbs: [{ name: t('nav.faq') }],
-    content: `<div class="eyebrow">DISC</div><h1>${escFull(f.h1)}</h1><p class="lead">${escFull(f.lead)}</p>` + ctaTop(t, '../') + f.items.map(it => `<h2>${escFull(it.q)}</h2><p>${escFull(it.a).replace('{pdf}', `<a href="../pdf/">${escFull(t('nav.pdf'))}</a>`)}</p>`).join('') + ctaBlock(L, t, '../') + freeTests(true) + seeAlso('../', 'nav.faq'),
-    ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.items.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
+    content: `<div class="eyebrow">DISC</div><h1>${escFull(f.h1)}</h1><p class="lead">${escFull(f.lead)}</p>` + ctaTop(t, '../') + faqItems.map(it => `<h2>${escFull(it.q)}</h2><p>${escFull(it.a).replace('{pdf}', `<a href="../pdf/">${escFull(t('nav.pdf'))}</a>`)}</p>`).join('') + ctaBlock(L, t, '../') + freeTests(true) + seeAlso('../', 'nav.faq'),
+    ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
   const a = C.about;
   const aboutMeta = { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }] };
   writeContentPage(L, 'about/', { ...aboutMeta, ...aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail }) });
@@ -1192,6 +1232,8 @@ for (const L of locales) {
         `<h2>${escFull(hm.stepsTitle)}</h2><ol>${hm.steps.map(x => `<li>${rich(x)}</li>`).join('')}</ol>` + sectionsHtml(hm.sections) + (hm.pair && hasPair(L) ? sectionsHtml([hm.pair]) : '') + (hm.bigfive && hasBfBuy(L) ? sectionsHtml([{...hm.bigfive,h:bfCatalog[L.lang].standardName+' / '+bfCatalog[L.lang].premiumName}]) : '') +
         (C.careerTest && hm.careerMethod ? sectionsHtml([{h:C.careerTest.report.name,p:[hm.careerMethod]}]) +
           `<p class="seealso career-guide">${link(testPaths.career,C.careerTest.name)} · ${link(testPaths.career+'report/',C.careerTest.report.name)}</p>` : '') +
+        (atDoc ? sectionsHtml([{id:'attachment', h:atDoc.h,
+          p:[atDoc.method,atDoc.ui.calc,atDoc.ui.pilot,atDoc.order,atDoc.ui.focus]}])+attachmentLinks(atDoc) : '') +
         `<h2>${escFull(hm.benefitsTitle)}</h2><div class="hmgrid">${hm.benefits.map(b => `<div><h3>${escFull(b.h)}</h3><p>${escFull(b.p)}</p></div>`).join('')}</div>` +
         `<h2>${escFull(hm.limitsTitle)}</h2><ul>${hm.limits.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` +
         `<h2>${escFull(hm.faqTitle)}</h2>` + hm.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('')) + ctaBlock(L, t, '../') +
@@ -1208,6 +1250,12 @@ for (const L of locales) {
   // /consent/ — согласие на обработку персональных данных отдельным документом (на него ведёт галочка в формах); в индекс не идёт.
   else {
     const po = C.policy, cd = C.consentDoc, poSecs = po.purchase && hasOffer(L) ? po.sections.slice(0, 6).concat([policyPurchase(L)], po.sections.slice(6)) : po.sections;
+    if (atDoc) {
+      const purchase = poSecs.findIndex(s=>s.h===po.purchase?.h);
+      const paragraphs = [atDoc.ui.private];
+      if (purchase!==-1) paragraphs.push(atDoc.ui.policy,atDoc.retention);
+      poSecs.splice(purchase===-1 ? 2 : purchase+1, 0, {id:'attachment',h:atDoc.name,p:paragraphs});
+    }
     const pdFill = (html, version) => html.replace(/\{email\}/g, feedbackEmail ? `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>` : '—')
       .replace(/\{contact\}/g, feedbackEmail ? `<a href="../contact/">${escFull(t('nav.contact'))}</a>` : escFull(t('nav.contact')))
       .replace(/\{owner\}/g, escFull(pdOwner(L))).replace(/\{date\}/g, escFull(pdDate(L, version)))
@@ -1945,7 +1993,7 @@ for (const L of locales) {
         '</div></div>' +
         `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · ${practice ? `<a href="#practice">${escFull(practice.heading)}</a> · ` : ''}<a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
         sectionsHtml(B.sections.slice(0, -1)) + `<h2>${escFull(bibliography.h)}</h2>` + sources(bibliography.ul) +
-        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + facCard(L, '') + packCard(L, '') + duoCard(L, '') + `</div>`;
+        `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + facCard(L, '') + packCard(L, '') + duoCard(L, '') + attachment.recommendation(L,escFull,'../') + `</div>`;
       const {how, heading, question, inside, related} = L.content.situations.display;
       const ui = {how, heading, question, inside, related, own:L.ui['report.own'], close:L.ui['share.close'],
         save:L.ui['share.title'], share:L.ui['share.profile'], copy:L.content.group.copyText, copied:L.ui['toast.copied'],
@@ -2164,13 +2212,14 @@ for (const L of locales) {
     const reportTerms = retailOffer ? `<p class="notice">${escFull(C.reportTerms)} <a href="../extended-report/">${escFull(retailOffer.standardName)} · ${escFull(retailOffer.small)} / ${escFull(retailOffer.premiumName)} · ${escFull(retailOffer.large)}</a></p>` : '';
     const careerDoc = C.careerTest && payEndpoint && of.careerReport && rf.careerReport
       ? `<p class="seealso career-guide"><a href="../${testPaths.career}">${escFull(C.careerTest.name)}</a> · <a href="../${testPaths.career}report/">${escFull(C.careerTest.report.name)}</a></p>` : '';
+    const reportLinks = careerDoc + (atDoc && payEndpoint ? attachmentLinks(atDoc) : '');
     const docNote = (d, sub2) => d.note ? `<p class="notice">${escFull(d.note).replace(/\{original\}/g, () => `<a href="${'../' + (pathOf(L.lang) ? '../' : '')}ru/${sub2}" hreflang="ru" dir="ltr">${escFull(siteUrl.replace(/^https?:\/\//, ''))}/ru/${sub2}</a>`)}</p>` : '';
     writeContentPage(L, 'offer/', { navKey: 'nav.services', langs: own, title: of.title, description: of.description, crumbs: [svcCrumb, { name: of.h1 }],
       content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(of.h1)}</h1><p class="muted">${escFull(of.edition)}</p>${docNote(of, 'offer/')}<p>${escFull(of.lead)}</p>` + reportTerms + sectionsHtml(offerSections(L))) +
-        careerDoc + `<p class="seealso">${docLink('refund/', rf)} · ${docLink('services/', sv)}</p>` });
+        reportLinks + `<p class="seealso">${docLink('refund/', rf)} · ${docLink('services/', sv)}</p>` });
     writeContentPage(L, 'refund/', { navKey: 'nav.services', langs: own, title: rf.title, description: rf.description, crumbs: [svcCrumb, { name: rf.h1 }],
       content: fillHtml(`<div class="eyebrow">${escFull(t('nav.services'))}</div><h1>${escFull(rf.h1)}</h1><p class="lead">${escFull(rf.lead)}</p>${docNote(rf, 'refund/')}` + reportTerms + sectionsHtml(refundSections(L))) +
-        careerDoc + `<p class="seealso">${docLink('offer/', of)} · ${docLink('services/', sv)}</p>` });
+        reportLinks + `<p class="seealso">${docLink('offer/', of)} · ${docLink('services/', sv)}</p>` });
     }
   }
   // /unsubscribe/ — отписка от рассылки: код из ссылки в письме (#u=…) страница сама отправляет серверу при открытии ({action: 'unsubscribe'})

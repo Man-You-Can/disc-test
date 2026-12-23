@@ -5,11 +5,34 @@ const source = path.join(root, 'src/attachment');
 const calculate = require('../src/attachment/interpret');
 const model = require('../src/attachment/model')();
 const samples = require('../src/attachment/examples.json');
+const config = require('../site.config.json');
+const core = JSON.parse(fs.readFileSync(path.join(root,'backend/apps-script/Code.gs'),'utf8').match(/^var DATA = (.*);$/m)[1]);
 const langs = Object.keys(require('../src/attachment/blank.json'));
 assert.equal(langs.length,13);
 for(const lang of langs){
   const copy = require(path.join(source, 'lang',lang+'.json'));
   const dest = path.join(root,'docs',lang==='en'?'':lang,'attachment');
+  const base = new URL(lang===config.defaultLang?'':lang+'/',config.siteUrl);
+  const read = sub => fs.readFileSync(path.join(dest,'..',sub,'index.html'),'utf8');
+  const main = sub => read(sub).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const cards = ['', 'big-five/', 'temperament/', 'career-test/'];
+  const embedded = ['disc/', 'results/', 'colors/', ...fs.readdirSync(path.join(dest,'../profiles'),{withFileTypes:true})
+    .filter(x=>x.isDirectory() && /^[disc]{1,2}$/.test(x.name)).map(x=>'profiles/'+x.name+'/')];
+  for (const sub of [...cards,...cards.map(p=>p+'pdf/'),...embedded]) {
+    const body = main(sub);
+    if (embedded.includes(sub)) assert.ok(body.includes('id="embedTest"'),lang+sub);
+    const matches = [...body.matchAll(/<a [^>]*href="([^"]+)" data-goal="(?:home-attachment|test-attachment|attachment-article-start)">([\s\S]*?)<\/a>/g)];
+    assert.equal(matches.length,1,lang+sub);
+    assert.equal(new URL(matches[0][1],new URL(sub,base)).href,new URL('attachment/',base).href,lang+sub);
+    assert.ok(matches[0][2].includes(copy.ui.facts),lang+sub);
+  }
+  assert.ok(!main('attachment/').includes('class="attachment-card '));
+  for (const sub of ['consent','privacy','offer','refund']) assert.ok(read('attachment/').includes('../'+sub+'/#attachment'));
+  const consent = core[lang].pd;
+  assert.equal(consent.v,config.pdVersion);
+  assert.ok(consent.text.includes(copy.ui.consent),lang);
+  assert.ok(consent.text.includes(require('../src/locales/'+lang+'.json').content.consentDoc.paperForm),lang);
+  for (const test of [...cards,'attachment/']) assert.ok(read(test+'pdf/').includes(consent.v),lang+test);
   const pages = ['','pdf','what','profiles','results','report','faq'];
   assert.equal(copy.questions.length,12);
   assert.equal(copy.ui.labels.length,6);

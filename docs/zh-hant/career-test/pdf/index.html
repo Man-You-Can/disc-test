@@ -1028,6 +1028,15 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .paper-form #pmSkip{justify-self:start;text-align:start;white-space:normal}
 @media(max-width:480px){.paper-form .btn{width:100%}}
 
+.attachment-card{margin-block:28px 20px;break-inside:avoid}
+#app .attachment-card>a{display:grid;align-items:start;justify-content:stretch;font-weight:400;gap:8px;padding:clamp(16px,3vw,24px);background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;line-height:1.5;font-size:16px}
+#app .attachment-card>a:hover{border-color:var(--ink);text-decoration:none}
+#app .attachment-card>a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.attachment-card strong{display:flex;align-items:center;gap:12px;font-size:1.15em;line-height:1.3}
+.attachment-card strong::before{content:"";flex:0 0 42px;height:26px;background:radial-gradient(circle at 30px 13px,#f3ab72d9 12px,transparent 12.5px),radial-gradient(circle at 13px 13px,#70c8ac 12px,transparent 12.5px)}
+.attachment-card small{text-wrap:balance;font-size:.9em;color:var(--muted)}
+.content .attachment-card .more{justify-self:start;color:inherit;white-space:normal;font-weight:600;margin:0}
+@media print{.attachment-card{display:none}}
 .test-links,.career-interest,.free-tests{margin-block:28px;overflow-wrap:anywhere}
 .content :is(.test-links,.career-guide,.free-tests) a{color:var(--ink);text-underline-offset:.2em;text-decoration-color:var(--muted)}
 .content :is(.test-links,.career-guide,.free-tests) a:hover{text-decoration-color:currentColor}
@@ -1068,7 +1077,12 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
         <h2>紙筆測驗步驟</h2><p>每人印製一份。每行請圈選 0 至 4 的數字。假設你有機會嘗試這項活動，並有時間學習。</p><p>依第三頁關鍵表加總分數。若多項得分相同，請討論你會優先嘗試哪組活動。</p><h2>如何查看職業範例</h2><p>開啟線上測驗，依序填入全部 30 題評分。表格與網站題目一致。免費查看結果無需郵箱。</p>
         <aside class="bf-cta"><p class="bf-ctat">哪些活動讓你感興趣？</p><p>為 30 項活動評分，看看自己在六個領域的分數，認識三種職業，再試做一項相關任務。</p>
           <a class="btn" href="../" data-goal="career-article-start">開始測驗</a></aside>
-        <h2>相關文章</h2><ul class="cg-links"><li><a href="../results/">結果解讀<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../interests/">六大興趣領域<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../faq/">常見問題<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul></article><section class="test-links test-sheets"><h2>可列印的測驗問卷（PDF）</h2><ul><li><a href="../../temperament/pdf/">氣質類型測驗</a></li><li><a href="../../pdf/">DISC 人格測驗</a></li><li><a href="../../big-five/pdf/">五大人格測驗（Big Five）</a></li><li><a href="../../attachment/pdf/">依附類型測驗</a></li></ul></section><p class="updated"><time datetime="2026-12-23">更新於 2026年12月23日</time></p></main>
+        <h2>相關文章</h2><ul class="cg-links"><li><a href="../results/">結果解讀<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../interests/">六大興趣領域<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../faq/">常見問題<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul></article><aside class="attachment-card no-print">
+  <a href="../../attachment/" data-goal="attachment-article-start">
+    <strong>依附類型測驗</strong>
+    <span>了解您如何回應伴侶關係中的親密、分離與不確定性。獲取您的個人檔案、答案解析以及對話建議。</span><small>12 種情境 · 24 個答案 · 5 分鐘</small>
+    <span class="more">免費開始測驗 <span aria-hidden="true">→</span></span>
+  </a></aside><section class="test-links test-sheets"><h2>可列印的測驗問卷（PDF）</h2><ul><li><a href="../../temperament/pdf/">氣質類型測驗</a></li><li><a href="../../pdf/">DISC 人格測驗</a></li><li><a href="../../big-five/pdf/">五大人格測驗（Big Five）</a></li><li><a href="../../attachment/pdf/">依附類型測驗</a></li></ul></section><p class="updated"><time datetime="2026-12-23">更新於 2026年12月23日</time></p></main>
   <footer class="foot">
     <div class="row2"><span>生涯探索 · 30 題</span><span class="footlinks"><a href="../../../zh-hant/about/">關於本站</a> · <a href="../../../zh-hant/services/">服務</a> · <a href="../../../zh-hant/business/">企業與機構</a> · <a href="../../../zh-hant/gift/">禮物卡</a> · <a href="../../../zh-hant/pair/">DISC 雙人報告</a> · <a href="../../../zh-hant/group/">團體測驗</a> · <a href="../../../zh-hant/offer/">銷售條款</a> · <a href="../../../zh-hant/contact/">聯絡我們</a> · <a href="../../../zh-hant/privacy/">隱私權政策</a></span></div>
     <nav class="materials" aria-label="測驗"><span class="mlabel">測驗</span><a href="../../../zh-hant/">DISC 測驗</a><a href="../../../zh-hant/temperament/">氣質類型測驗</a><a href="../../../zh-hant/big-five/">五大人格</a><a href="../../../zh-hant/career-test/">職業興趣測驗</a><a href="../../../zh-hant/attachment/">依附類型測驗</a><a href="../../../zh-hant/tests/">所有測驗</a></nav><nav class="materials" aria-label="DISC 相關資源"><span class="mlabel">DISC 相關資源</span><a href="../../../zh-hant/disc/">什麼是 DISC</a><a href="../../../zh-hant/styles/">四種風格</a><a href="../../../zh-hant/profiles/">16 種類型</a><a href="../../../zh-hant/results/">結果解讀</a><a href="../../../zh-hant/compatibility/">風格搭配</a><a href="../../../zh-hant/colors/">DISC 人格色彩</a><a href="../../../zh-hant/teams/">DISC 團隊應用</a><a href="../../../zh-hant/disc-vs-mbti/">DISC 與 MBTI</a><a href="../../../zh-hant/pdf/">PDF 列印版</a><a href="../../../zh-hant/faq/">常見問題</a></nav>
@@ -1519,7 +1533,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   el('pmGet').addEventListener('click',()=>get(!el('pmSkip').hidden));
   el('pmSkip').addEventListener('click',()=>get(false));
-})({"product":"career","lang":"zh-hant","endpoint":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","version":"2026-12-22","prefix":"career-","name":"career-test-zh-hant.pdf","download":"下載 PDF","confirm":"下載 PDF 並確認訂閱","expired":"連結無效或已過期，請重新申請。","sending":"正在寄送……","sent":"郵件已寄到 {email}。如果收件匣裡沒有，請檢查垃圾郵件匣。","failed":"操作失敗，請再試一次。"});
+})({"product":"career","lang":"zh-hant","endpoint":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","version":"2026-12-23","prefix":"career-","name":"career-test-zh-hant.pdf","download":"下載 PDF","confirm":"下載 PDF 並確認訂閱","expired":"連結無效或已過期，請重新申請。","sending":"正在寄送……","sent":"郵件已寄到 {email}。如果收件匣裡沒有，請檢查垃圾郵件匣。","failed":"操作失敗，請再試一次。"});
 
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,

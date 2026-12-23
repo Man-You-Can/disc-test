@@ -42,14 +42,14 @@ for(const l of langs){
   const tp=locale.temperament||require('../src/temperament/lang/'+l+'.json');
   const scope=locale.consentDoc.paperForm.split(/[.。]/)[0];
   const about=read(prefix+'about/index.html').split('<div class="df-products">')[1].split('</section>')[0];
-  assert.equal((about.match(/class="df-product"/g)||[]).length,4,l);
+  assert.equal((about.match(/class="df-product"/g)||[]).length,5,l);
   const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
   const list=[items].flat().find(x=>x['@type']==='ItemList');
-  assert.equal(list.itemListElement.length,4,l);
-  for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/'],['career','career-test/']]){
+  assert.equal(list.itemListElement.length,5,l);
+  for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/'],['career','career-test/'],['attachment','attachment/']]){
     assert.ok(catalog.includes('data-goal="tests-'+key+'"'),l+key);
     assert.ok(catalog.includes('href="../'+slug+'pdf/"'),l+slug);
-    const name=key==='temperament'?tp.name:key==='career'?locale.careerTest.name:locale.tests.items.find(x=>x.test===key).name;
+    const name=key==='temperament'?tp.name:key==='career'?locale.careerTest.name:key==='attachment'?require('../src/attachment/lang/'+l+'.json').names[1]:locale.tests.items.find(x=>x.test===key).name;
     assert.equal(list.itemListElement.find(x=>x.name===name)?.url,base+prefix+slug,l+slug);
     for(const html of [about,...['services','faq'].map(sub=>read(prefix+sub+'/index.html').split('<section class="free-tests">')[1].split('</section>')[0])])
       assert.ok(html.includes('href="../'+slug+'"'),l+slug);

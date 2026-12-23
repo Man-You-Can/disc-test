@@ -40,6 +40,7 @@ function page(L, esc, bigfiveCss) {
     ${L.content.hrKits ? `<p class="no-print"><a href="facilitator-kit/">${esc(L.content.hrKits.tempo.name)}</a></p>` : ''}
     <h2>${esc(t.method)}</h2><p>${esc(t.methodText)}</p>
     <p><a href="https://ipip.ori.org/BFASKeys.htm" rel="noopener noreferrer">IPIP · Big Five Aspect Scales</a></p>
+    ${require('../attachment/site').recommendation(L,esc,'../')}
   </section>
   <div id="tp-questions" class="ym-hide-content" hidden></div>
   <div id="tp-disc-ru" hidden><div class="tp-inner">${result}</div></div>`;

@@ -455,6 +455,11 @@
       "check": "PDF hazır mı diye kontrol et",
       "unavailable": "Dosya şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
     },
+    "attachment": {
+      "method": "12 durumun her birinde iki tepkiyi değerlendirirsiniz. Program ilişkide kaygıyı ve yakınlıktan kaçınmayı ayrı ayrı hesaplar. Her ölçek için en az 10 yanıt gerekir. İki puanın birleşimi dokuz profilden birini belirler.",
+      "order": "Kısa sonuç ve yazdırılabilir özet ücretsizdir. 14 sayfalık PDF raporunu ayrıca sipariş ederseniz program raporu önceden hazırlanmış metinlerden oluşturur. E-posta adresi zorunludur. Kapaktaki ad isteğe bağlıdır. Tek seferlik ücret ödemeden önce gösterilir.",
+      "retention": "Kapaktaki adı ve yanıtları, seçilen durumu, modu ve bitiş zamanını içeren kodu rapor gönderildikten 30 gün sonra sileriz. Gönderim başarısız olursa süre ödeme tarihinde başlar. Ödenmemiş siparişlerde siparişten 7 gün sonra, iadelerde ise geri ödemeden 7 gün sonra sileriz. Ödeme kayıtları ayrı tutulur."
+    },
     "careerTest": {
       "nav": "Meslek seçimi",
       "name": "Mesleki ilgi testi",
@@ -4339,7 +4344,7 @@
     },
     "about": {
       "title": "Bu DISC testini neden hazırladım? | Kurucudan birkaç söz",
-      "description": "Armen sitenin nasıl ortaya çıktığını, DISC, Büyük Beşli, mizaç ve mesleki ilgi testlerinin nasıl çalıştığını ve sonuçlarınızı kimlerin görebildiğini anlatıyor.",
+      "description": "Armen sitenin nasıl kurulduğunu, DISC, Büyük Beşli, mizaç, mesleki ilgi ve bağlanma stili testlerinin nasıl çalıştığını ve sonuçlarınızı kimlerin görebildiğini anlatıyor.",
       "story": "Hikâye",
       "about": "Hakkımda",
       "tests": "Testler",
@@ -4469,7 +4474,7 @@
         {
           "h": "Hangi verileri kullanıyoruz",
           "p": [
-            "Testi çözmek için hiçbir bilgi girmeniz gerekmez. Test sırasında yanıtlarınız, test bittikten sonra da sonucunuz, seçtiğiniz dil ve çerez bildirimini gördüğünüzü belirten bir işaret kaydedilir. Bunların tümü tarayıcınızın yerel depolama alanında tutulur. Siteyi gün içinde ilk kez açtığınızda sitenin sunucusuna anonim bir ziyaret kaydı gönderilir: yalnızca sitenin dil sürümü; sunucu bu kaydı ulaştığı saatle birlikte saklar, tarayıcınız da aynı gün yeniden gönderilmemesi için tarihi hatırlar. Bu kayıtlarla siteyi kaç kişinin ziyaret ettiğini sayarız. Teste başladığınızda sitenin sunucusuna anonim bir başlangıç kaydı gönderilir: yalnızca sitenin dil sürümü. Testi tamamladığınızda bir anonim kayıt daha gönderilir: çıkan profiliniz ve sitenin dil sürümü. Adınız, e-posta adresiniz, yanıtlarınız ve sonuç kodunuz bu kayıtta yer almaz. Bu kayıtlarla testin kaç kez başlatılıp tamamlandığını ve hangi profillerin daha sık çıktığını sayıyoruz; kayıt sizinle ilişkilendirilemez ve kayıtla birlikte IP adresi saklanmaz. “PDF olarak kaydet” düğmesine bastığınızda yanıtlarınız ve test tarihi, adınız ve e-posta adresiniz olmadan, sitenin sunucusuna iletilir; sunucu bunlardan özet rapor dosyasını oluşturup size geri gönderir ve hiçbir şey saklamaz.",
+            "DISC testi · Testi çözmek için hiçbir bilgi girmeniz gerekmez. Test sırasında yanıtlarınız, test bittikten sonra da sonucunuz, seçtiğiniz dil ve çerez bildirimini gördüğünüzü belirten bir işaret kaydedilir. Bunların tümü tarayıcınızın yerel depolama alanında tutulur. Siteyi gün içinde ilk kez açtığınızda sitenin sunucusuna anonim bir ziyaret kaydı gönderilir: yalnızca sitenin dil sürümü; sunucu bu kaydı ulaştığı saatle birlikte saklar, tarayıcınız da aynı gün yeniden gönderilmemesi için tarihi hatırlar. Bu kayıtlarla siteyi kaç kişinin ziyaret ettiğini sayarız. Teste başladığınızda sitenin sunucusuna anonim bir başlangıç kaydı gönderilir: yalnızca sitenin dil sürümü. Testi tamamladığınızda bir anonim kayıt daha gönderilir: çıkan profiliniz ve sitenin dil sürümü. Adınız, e-posta adresiniz, yanıtlarınız ve sonuç kodunuz bu kayıtta yer almaz. Bu kayıtlarla testin kaç kez başlatılıp tamamlandığını ve hangi profillerin daha sık çıktığını sayıyoruz; kayıt sizinle ilişkilendirilemez ve kayıtla birlikte IP adresi saklanmaz. “PDF olarak kaydet” düğmesine bastığınızda yanıtlarınız ve test tarihi, adınız ve e-posta adresiniz olmadan, sitenin sunucusuna iletilir; sunucu bunlardan özet rapor dosyasını oluşturup size geri gönderir ve hiçbir şey saklamaz.",
             "Mizaç testi — Yanıtlar tarayıcınızda kalır. Büyük Beşli testine devam ederseniz 40 yanıtınız aktarılır. Geriye yalnızca 60 soru kalır. Mesleki ilgi testi — Ücretsiz sonuç tarayıcıda saklanır. PDF siparişi verdiğimizde rapor hazırlamak ve göndermek için verilerinizi alıyoruz.",
             "Raporu e-postayla almak isterseniz adınızı ve e-posta adresinizi sonuç ekranında girebilirsiniz; bu isteğe bağlıdır. Formu göndermeden önce {consent} kutusunu işaretlemenizi isteriz. Bunun ardından adınız, e-posta adresiniz, diliniz, testi çözdüğünüz tarih ve test sonucunuz sitenin sunucusuna aktarılır: sunucu size sonucu içeren bir e-posta gönderir ve bu verileri sonuç veri tabanına kaydeder."
           ]
@@ -4478,7 +4483,7 @@
           "h": "Veriler nerede saklanır ve kimlere aktarılır",
           "p": [
             "Sonuç veri tabanı, site sahibinin bir barındırma sağlayıcısından kiraladığı bir sunucuda bulunur. E-postaları bir e-posta hizmeti gönderir. Bu şirketler verileri bizim talimatımızla ve yalnızca sitenin çalışması için işler. E-posta, kendi belirttiğiniz adrese gönderilir. Veriler, kendi amaçları için kullanmaları üzere üçüncü kişilere aktarılmaz ve satılmaz.",
-            "Bülteni yalnızca ayrı onay kutusunu işaretleyenler alır: sonuç gönderme formunda, ana sayfadaki abonelik formunda ya da “DISC testi PDF” sayfasındaki “PDF’i e-postama gönderin” formunda. Ana sayfadaki abonelik formunu gönderdikten sonra onay bağlantısı içeren bir e-posta gelir: onaylanmayan aboneliğe bülten gönderilmez ve adres 7 gün sonra silinir. DISC, Big Five, mizaç ve mesleki ilgi formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur. Veri tabanına onay işareti, onayın tarihi ve metni kaydedilir; e-posta adresiniz, adınız (belirttiyseniz), diliniz ve test sonucunuz (e-postanıza gönderdiyseniz) size disc-test.org e-postalarını göndermek için kullanılır: DISC ile ilgili içerikler, yeni testler, kariyer gelişimi ve iş arama ipuçları, site haberleri ve tanıtım teklifleri. Bülten e-postalarındaki bağlantılar sitenin sunucusu üzerinden açılır: her e-postanın kendine özgü bir etiketi vardır ve sunucu, o e-postadaki bir bağlantıya tıklayıp tıklamadığınızı ve ne zaman tıkladığınızı kaydeder. Böylece hatırlatma e-postasını yalnızca e-postayla ilgilenenlere gönderir ve hangi e-postaların faydalı olduğunu anlarız. Bu kayıtlar abonelikten çıkana kadar, ancak en fazla bir yıl saklanır. İstediğiniz zaman abonelikten çıkabilirsiniz: e-postadaki bağlantıdan ya da {email} adresine yazarak.",
+            "Bülteni yalnızca ayrı onay kutusunu işaretleyenler alır: sonuç gönderme formunda, ana sayfadaki abonelik formunda ya da “DISC testi PDF” sayfasındaki “PDF’i e-postama gönderin” formunda. Ana sayfadaki abonelik formunu gönderdikten sonra onay bağlantısı içeren bir e-posta gelir: onaylanmayan aboneliğe bülten gönderilmez ve adres 7 gün sonra silinir. DISC, Big Five, mizaç, mesleki ilgi ve bağlanma stili formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur. Veri tabanına onay işareti, onayın tarihi ve metni kaydedilir; e-posta adresiniz, adınız (belirttiyseniz), diliniz ve test sonucunuz (e-postanıza gönderdiyseniz) size disc-test.org e-postalarını göndermek için kullanılır: DISC ile ilgili içerikler, yeni testler, kariyer gelişimi ve iş arama ipuçları, site haberleri ve tanıtım teklifleri. Bülten e-postalarındaki bağlantılar sitenin sunucusu üzerinden açılır: her e-postanın kendine özgü bir etiketi vardır ve sunucu, o e-postadaki bir bağlantıya tıklayıp tıklamadığınızı ve ne zaman tıkladığınızı kaydeder. Böylece hatırlatma e-postasını yalnızca e-postayla ilgilenenlere gönderir ve hangi e-postaların faydalı olduğunu anlarız. Bu kayıtlar abonelikten çıkana kadar, ancak en fazla bir yıl saklanır. İstediğiniz zaman abonelikten çıkabilirsiniz: e-postadaki bağlantıdan ya da {email} adresine yazarak.",
             "Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır: IP adresi, tarayıcı türü, sayfa adresi. Yazı tipleri sitenin kendisinde barındırılır. Ziyaret istatistiklerini bir web analiz hizmeti toplar: ziyarete ilişkin verileri — sayfa adresi, ziyaretin geldiği kaynak, cihaz ve tarayıcı türü — ve sayfadaki hareketlerin kaydını alır; ad ve e-posta alanları bu kaydın dışında tutulur. Sonuç ekranında sayfa adresi sonuç kodunu içerir: yanıtlarınız, test tarihi ve belirttiyseniz adınız; e-posta adresiniz bu koda dahil değildir. Veri toplamayı tarayıcı ayarlarınızdan ya da bir izleyici engelleyiciyle devre dışı bırakabilirsiniz. Reklam amaçlı izleyiciler kullanılmaz."
           ]
         },
@@ -4549,7 +4554,7 @@
       "description": "disc-test.org’daki formları gönderirken verdiğiniz, kişisel verilerin işlenmesine ilişkin onayın metni.",
       "h1": "Kişisel verilerin işlenmesine ilişkin onay",
       "lead": "disc-test.org sitesindeki formda kişisel verilerin işlenmesine ilişkin onay kutusunu işaretleyip bu formu göndererek, kişisel verilerimin aşağıda belirtilen koşullarla işlenmesine özgürce, kendi irademle ve kendi yararıma onay veriyorum. Onay verdiğim veri sorumlusu: {owner}.",
-      "paperForm": "DISC, Big Five, mizaç ve mesleki ilgi formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur.",
+      "paperForm": "DISC, Big Five, mizaç, mesleki ilgi ve bağlanma stili formları. Bağlantı için e-postamı, rolümü, testi ve dili belirtirim. Talep ve indirme bilgileri 7 gün, onay kaydındaki e-posta 3 yıl saklanır. Bilgilerim yalnızca ayrı izin verir ve indirirken onaylarsam rolüme göre düzenlenen listede aboneliği iptal edene kadar tutulur.",
       "sections": [
         {
           "h": "İşleme amaçları ve işlenen veriler",
@@ -4627,7 +4632,7 @@
       }
     },
     "services": {
-      "title": "Ücretli DISC, Big Five ve kariyer raporları",
+      "title": "DISC, Büyük Beşli, kariyer ve bağlanma stili raporları",
       "description": "Bireysel ve iki kişilik raporların, hediye çeklerinin, rapor paketlerinin ve uzman setlerinin fiyatları.",
       "h1": "Hizmetler",
       "lead": "Tüm testler ve kısa sonuçlar ücretsizdir. Kendiniz veya iki kişi için ayrıntılı bir PDF raporu sipariş edebilirsiniz.",
@@ -5228,7 +5233,7 @@
           "text": "5.9. Kodları Satın Alan, Site’de satın aldığı ve kullanılmamış Erişim Kodlarından geçerlilik süreleri içinde vazgeçebilir: bu durumda kullanılmamış her Erişim Kodu için satın alındığı ücret iade edilir ve o Erişim Kodu geçersiz olur. Site tarafından kabul edilmiş bir Erişim Kodu’nun ücreti iade edilmez. İade 5.5–5.7. maddelerde belirtilen şekilde yapılır; başvuruda sipariş numarası belirtilmelidir."
         }
       ],
-      "edition": "22 Aralık 2026 tarihli sürüm. Türkçe çevirisi 22 Aralık 2026’da güncellenmiştir.",
+      "edition": "23 Aralık 2026 tarihli sürüm. Türkçe çevirisi 23 Aralık 2026’da güncellenmiştir.",
       "note": "Bu metin, teklifin {original} adresinde yayımlanan asıl metninin Türkçe çevirisidir. İki metin arasında fark olması hâlinde asıl metin esas alınır; bunun istisnası ücret ve ödeme yöntemidir: Site’nin Türkçe sürümü için bu çevirinin 1. ve 3. bölümleri geçerlidir.",
       "seller": "bireysel girişimci Manukyan Armen, vergi kimlik numarası (INN) {inn}",
       "lead": "Bu belge, ücretli “Genişletilmiş DISC profili” hizmetine ilişkin sözleşmenin ve DISC Atölye Kiti’nin teslimine ilişkin sözleşmenin (10. bölüm) aşağıdaki koşullarla kurulması için yapılmış resmî bir tekliftir (kamuya açık teklif). Teklifi yapan: {seller} (bundan böyle “Hizmet Sağlayıcı” olarak anılır). Hizmetin ya da Kit’in ücretinin ödenmesi, bu koşulların tamamen ve kayıtsız şartsız kabul edildiği anlamına gelir (teklifin kabulü).",

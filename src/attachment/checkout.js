@@ -19,8 +19,8 @@ function attachmentCheckout(cfg) {
     <label>${esc(T.t37)}<input id="ct-email" type="email" dir="ltr" autocomplete="email" required maxlength="64" inputmode="email" spellcheck="false"></label>
     <label>${esc(T.t38)}<input id="ct-email-again" type="email" dir="ltr" autocomplete="off" required maxlength="64" inputmode="email" spellcheck="false"></label>
     <label class="ct-accept"><input type="checkbox" id="ct-consent" required>
-    <span>${esc(T.t39)} <a href="../privacy/" target="_blank" rel="noopener">${esc(T.t40)}</a></span></label>
-    <p>${esc(T.t41)} <a href="../offer/" target="_blank" rel="noopener">${esc(T.t42)}</a> · <a href="../refund/" target="_blank" rel="noopener">${esc(T.t43)}</a></p>
+    <span>${esc(T.t39)} <a href="../consent/#attachment" target="_blank" rel="noopener">${esc(T.consentLink)}</a> · <a href="../privacy/#attachment" target="_blank" rel="noopener">${esc(T.t40)}</a></span></label>
+    <p>${esc(T.t41)} <a href="../offer/#attachment" target="_blank" rel="noopener">${esc(T.t42)}</a> · <a href="../refund/#attachment" target="_blank" rel="noopener">${esc(T.t43)}</a></p>
     <button class="ct-primary" type="submit" id="ct-submit">${esc(T.t44)}</button>
     <p role="alert" id="ct-problem"></p>
     <p>${esc(T.t45)}</p>
