@@ -85,6 +85,8 @@ const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlway
 const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
 // The fourth dropdown can wrap to the start of the second row on tablets.
 const careerNavCss = `
+.sitenav a.company-link{color:var(--surface);background:var(--ink);border:0;border-radius:8px;padding:5px 10px;font-weight:600;align-self:center}
+.sitenav a.company-link:hover,.sitenav a.company-link:focus-visible{color:var(--surface);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
   .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
@@ -584,18 +586,18 @@ const hasBfNav = L => !!(L.content.bigfive && L.content.bigfive.nav && L.ui['nav
 const bfNavKey = (L, slug) => hasBfNav(L) ? 'bf:' + slug : 'nav.tests';
 const cabinet = process.env.CABINET_SITE !== '0' ? require('./src/cabinet/build') : null;
 const navHtmlFor = (L, base, cur) => {
-  const a = ([k, sub, label]) => `<a href="${base + sub}"${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
+  const a = ([k, sub, label]) => `<a href="${base + sub}"${k === 'cabinet' ? ' class="company-link"' : ''}${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
   const drop = (title, items, cls = '') => `<details class="navmenu${cls}"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
   const guide = L.content.bigfive;
   // Общая подпись первого пункта. Старт DISC остаётся на главной выбранного языка.
   const testLabel = guide?.nav?.find(x => x.slug === '')?.label || L.ui['intro.start'];
   const menu = [['nav.test', '', testLabel], ...DISC_BASICS, DISC_PDF, ...DISC_TOPICS, DISC_FAQ];
   if (hasHowMade(L)) menu.push(['nav.howMade', HOWMADE_SUB]);
-  if (cabinet) for (const [k, sub, label] of cabinet.nav(L)) menu.splice(1,0,[k, relRoot(L, '') + sub, label]);
+  const companyLink = cabinet ? cabinet.nav(L).map(a).join('') : '';
   const bfMenu = hasBfNav(L) ? guide.nav.concat((guide.articles || [])
     .filter(x => ['mbti', 'personality-change'].includes(x.slug) && !guide.nav.some(n => n.slug === x.slug))
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
-  return a(['nav.home', '']) + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
+  return a(['nav.home', '']) + companyLink + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
     drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
     (L.content.careerTest ? drop(L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu') : '') +
     (hasTests(L) ? drop(attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu') : '') +

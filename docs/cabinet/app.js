@@ -13,7 +13,7 @@ async function loadLocale(l,logic=false){
     await new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.onload=()=>ready()?resolve():reject(Error('locale'));
-      script.onerror=reject;script.src='/cabinet/'+file+'-'+l+'.js';document.head.append(script);
+      script.onerror=reject;script.src='/cabinet/'+file+'-'+l+'.js?v='+CABINET.version;document.head.append(script);
     });
     if(current!==epoch)throw new DOMException('','AbortError');
   }
@@ -23,6 +23,7 @@ async function switchLanguage(next){
   await loadLocale(next);
   const checkout=mode==='payments'&&owner()&&$('[data-op=quote]');
   const cart=checkout?cartValues():null,quote=tmp.quote;
+  const draft=mode==='create'&&Object.fromEntries(new FormData($('[data-op=company]')));
   lang=next;dict=CABINET.data[next];T=dict.t;base=account(next);
   root.lang=lang==='pt'?'pt-BR':lang;root.dataset.locale=lang;root.dir=lang==='ar'?'rtl':'ltr';
   document.title=(mode==='mine'?T.mine:T.title)+' · DISC';
@@ -44,6 +45,11 @@ async function switchLanguage(next){
     return;
   }
   await navigate(mode,filters);
+  if(draft){
+    const f=$('[data-op=company]');
+    for(const [key,value] of Object.entries(draft))f.elements[key].value=value;
+    updateRegistration(f);
+  }
   if(cart&&$('[data-op=quote]')){
     for(const sku of paid)$('[name='+skuField(sku)+']').value=cart.find(x=>x.sku===sku)?.qty||0;
     if(quote){tmp.quote=quote;$('#price').innerHTML=quoteBox(quote);}
@@ -60,7 +66,7 @@ let session,org,screen,filters={},epoch=0,controller=new AbortController(),tmp={
 const E=v=>String(v??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
 const tr=k=>T[k]||k;
 const fmt=(v,zone=org?.zone)=>v?new Intl.DateTimeFormat(root.lang,{timeZone:zone,dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date(v)):'—';
-const money=v=>'US$ '+(v/100).toLocaleString(root.lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=(v,cur=markets.currency(org?.country))=>cur==='RUB'?(v/100).toLocaleString(root.lang)+' ₽':'US$ '+(v/100).toLocaleString(root.lang,{minimumFractionDigits:2,maximumFractionDigits:2});
 const btn=(a,label=a,v='',cls='')=>`<button type="button" class="${cls}" data-a="${a}" data-v="${E(v)}">${E(tr(label))}</button>`;
 const go=(k,label=k,cls='')=>btn('go',label,k,cls);
 const submit=(label,cls='primary')=>`<button class="${cls}" type="submit">${E(tr(label))}</button>`;
@@ -153,29 +159,35 @@ function auth(mode='login',addr=''){
       (mode==='register'?terms()+check('terms','accountTerms',false,'required'):''),mode)+
       '<div class="actions">'+['login','register','reset'].filter(m=>m!==mode).map(m=>btn('auth',m,m,'quiet')).join('')+'</div>')}</div>`;
 }
-function consultation(brl=false){
+function consultation(){
   const u=session?.user||{};
   main.innerHTML=title('consult',btn('refresh','back'))+section('',form('consult',`<div class="grid">
     ${input('name','text',u.name)}${input('company','text',org?.legal)}${input('email','email',u.email)}${select('channel',['email','phone'])}
     <div id="phone" hidden>${input('phone','tel','','minlength="7"')}</div>${input('volume','text','','')}${input('frequency','text','','')}${input('time','text','','')}</div>
-    ${textArea('question','comment','required maxlength="1500"')}${check('brl','brl',brl)}${check('terms','termsCheck',false,'required')}
+    ${textArea('question','comment','required maxlength="1500"')}${org?.country==='BR'?check('brl'):''}${check('terms','termsCheck',false,'required')}
     <input type="hidden" name="website">`,'send'));
 }
+const countryName=code=>new Intl.DisplayNames([root.lang],{type:'region'}).of(code)||code;
+const idLabel=code=>code==='BR'?'CNPJ':code==='RU'?(lang==='ru'?'ИНН':'INN'):T.registration;
+function updateRegistration(f){
+  const code=f.elements.country.value,number=f.elements.cnpj;
+  number.parentNode.firstChild.textContent=idLabel(code);
+  number.inputMode=code==='RU'?'numeric':'text';
+  f.querySelector('[data-currency]').textContent=code?markets.currency(code):'';
+}
 function company(o={}){
-  const zones=Intl.supportedValuesOf('timeZone');
-  return form(o.id?'edit':'company',`<p>${T.reviewNote}</p><div class="grid">${select('country',['BR','other'])}${input('cnpj','text',o.cnpj,'required autocomplete="off" maxlength="22"','CNPJ')}
+  const zone=o.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+  const zones=[...new Set([zone,'UTC',...Intl.supportedValuesOf('timeZone')])];
+  const names=new Intl.DisplayNames([root.lang],{type:'region'}),collator=new Intl.Collator(root.lang);
+  const options=markets.countries.map(k=>[k,names.of(k)||k]).sort((a,b)=>collator.compare(a[1],b[1]));
+  const country=o.country_fixed?`<label>${E(T.country)}<strong>${E(countryName(o.country))}</strong><input type="hidden" name="country" value="${E(o.country)}"></label>`:
+    select('country',[['',T.market],...options],o.country).replace('<select ','<select required ');
+  return form(o.id?'edit':'company',`<p>${T.reviewNote} ${T.countryFixed}</p>
+    <p>${T.fx} <b data-currency aria-live="polite">${o.country?markets.currency(o.country):''}</b></p>
+    <div class="grid">${country}${input('cnpj','text',o.cnpj,'required autocomplete="off" maxlength="96"'+(o.country==='RU'?' inputmode="numeric"':''),idLabel(o.country))}
     ${input('legal','text',o.legal)}${input('brand','text',o.brand,'')}${input('representative','text',o.representative||session.user.name)}
     ${input('position','text',o.position)}${select('language',languages,o.lang||lang)}
-    ${select('zone',zones,o.zone||'America/Sao_Paulo')}</div>${terms()}`,'save');
-}
-function validateCnpj(value){
-  const s=value.replace(/[\/. -]/g,'');
-  if(!/^[a-zA-Z0-9]{12}\d{2}$/.test(s)||/^(\d)\1{13}$/.test(s))return false;
-  const n=s.toUpperCase();
-  return [12,13].every(end=>{
-    const mod=[...n.slice(0,end)].reverse().reduce((a,c,i)=>a+(c.charCodeAt(0)-48)*(2+i%8),0)%11;
-    return Number(n[end])===(mod<2?0:11-mod);
-  });
+    ${select('zone',zones,zone)}</div>${terms()}`,'save');
 }
 function banners(){
   return (org?.transfer?section('transfer',btn('take')):'')+
@@ -205,18 +217,18 @@ function picker(products){
         (['BF','DISC'].includes(k)?select(k+'Edition',[[k,T.standard],[k+'_PLUS',T.premium]],plus?k+'_PLUS':k,''):small(k==='TEMPERAMENT'?T.free:k==='THINKING'?T.pilotTag:''))+'</div>';
     }).join('')}${small(T.poolHint)}`;
 }
-function lines(cart){
-  return cart.map(x=>`<div class="line">${caption(x.sku)}<span>${x.qty}${x.unit?' × '+money(x.unit):''}</span><b>${x.unit?money(x.qty*x.unit):''}</b></div>`).join('');
+function lines(cart,cur){
+  return cart.map(x=>`<div class="line">${caption(x.sku)}<span>${x.qty}${x.unit?' × '+money(x.unit,cur):''}</span><b>${x.unit?money(x.qty*x.unit,cur):''}</b></div>`).join('');
 }
 function quoteBox(q){
-  return lines(q.cart)+`<div class="bill"><div>${T.total} · ${q.qty}<h2>${money(q.amount)}</h2>${small(T.fixed)}</div>${btn('order','pay','','primary')}</div>`+
-    (q.better?`<div class="saving"><b>${T.offer}</b>${lines(q.better.cart)}<div class="title">${money(q.better.amount)}${btn('better','apply')}</div></div>`:'');
+  return lines(q.cart,q.currency)+`<div class="bill"><div>${T.total} · ${q.qty}<h2>${money(q.amount,q.currency)}</h2>${small(T.fixed)}</div>${btn('order','pay','','primary')}</div>`+
+    (q.better?`<div class="saving"><b>${T.offer}</b>${lines(q.better.cart,q.currency)}<div class="title">${money(q.better.amount,q.currency)}${btn('better','apply')}</div></div>`:'');
 }
 function needBox(plan){
   return plan.needs.map(x=>item(caption(x.sku),x.sku==='TEMPERAMENT'?T.free:T.available+' · '+x.available+small(x.expires?T.expires+' · '+fmt(x.expires):''),
     x.missing?'<strong>'+T.shortage+' · '+x.missing+'</strong>':'✓')).join('')+
     (!plan.deficit?'':`<div class="saving"><b>${T.shortage} · ${plan.deficit}</b>${plan.offer.extra?small(T.added+' · '+plan.offer.extra+' × '+tr(plan.offer.cart[0].sku)):''}
-      ${lines(plan.offer.cart)}<h2>${money(plan.offer.amount)}</h2>${small(T.afterPay)}</div>`);
+      ${lines(plan.offer.cart,plan.offer.currency)}<h2>${money(plan.offer.amount,plan.offer.currency)}</h2>${small(T.afterPay)}</div>`);
 }
 async function refill(cart,extra=0){
   if(screen!=='payments')await navigate('payments');
@@ -330,7 +342,7 @@ function drawPick(){
     }).join('')+'</div>'+(tmp.pickPage?btn('pick','back',-1):'')+(tmp.hasNext?btn('pick','next',1):'');
 }
 async function payments(){
-  const {balance:b,items,requests,rates}=await api('payments',filters);
+  const {balance:b,items,requests,rates,currency}=await api('payments',filters);
   if(items?.some(r=>r.status==='new')&&!filters.tab) {
     poll=setInterval(async()=>{
       if(modal.open||tmp.quote||document.activeElement?.matches('input,textarea,select'))return;
@@ -344,15 +356,15 @@ async function payments(){
   const intro=title('payments',btn('refresh'))+metrics(b);
   if(!owner())return intro+section('',btn('topup','topup','','primary'))+stockView(b);
   return intro+(requests.length?section('topup',list(requests,r=>item(E(r.name)+small(r.details?.title||fmt(r.created)),r.details?lines(r.details.missing):'',(r.details?btn('fill','fill',r.id,'primary'):'')+btn('ack','ack',r.id)),false)):'')+
-    section('buy',`<p>${T.package}</p><details class="rates"><summary>${T.allPrices}</summary>
+    section('buy',`<p>${T.package}</p><details class="rates"><summary>${T.allPrices} · ${currency}</summary>
       <table><thead><tr><th>${T.sku}</th><th>3–49</th><th>50–99</th><th>100+</th></tr></thead><tbody>
-      ${paid.map(k=>'<tr><td>'+tr(k)+'</td>'+rates[k].filter((_,i)=>i!==1).map(p=>'<td>'+money(p).replace('US$ ','')+'</td>').join('')+'</tr>').join('')}</tbody></table>${small(T.tierHint)}</details>
+      ${paid.map(k=>'<tr><td>'+tr(k)+'</td>'+rates[k].filter((_,i)=>i!==1).map(p=>'<td>'+money(p,currency).replace('US$ ','').replace(' ₽','')+'</td>').join('')+'</tr>').join('')}</tbody></table>${small(T.tierHint.replace('{bf}',money(rates.BF[1],currency)))}</details>
       ${form('quote','<div class="basket">'+paid.map(k=>input(skuField(k),'number',k==='DISC'?10:0,'min="0" max="1000" step="1" inputmode="numeric"',tr(k))).join('')+'</div>'+small(T.poolHint)+small(T.free+' · '+T.TEMPERAMENT),'quote')}
-      <div id="price"></div><p>${T.fx}</p>${btn('brl')}`)+stockView(b)+bar(['orders','lots','moves'])+
+      <div id="price"></div><p>${T.fx}</p>`)+stockView(b)+bar(['orders','lots','moves'])+
     section('history',list(items,r=>filters.tab==='moves'?item(caption(r.sku)+E(tr(r.reason))+small(fmt(r.at)+' · '+r.lot.slice(0,8)),
       r.units+' × '+E(tr(r.previous||'—'))+' → '+E(tr(r.state)),(r.delta>0?'+':'')+r.delta+' · '+T.available+' '+r.remaining):
       filters.tab==='lots'?item('<b>'+r.qty+' × '+tr(r.sku)+'</b>'+small(r.id.slice(0,8)+' · '+fmt(r.created)),small(T.valid+' · '+fmt(r.expires)),T.available+' · '+r.available):
-      item('<b>'+E(r.order_no)+'</b>'+small(fmt(r.paid_at||r.created_at)),(r.account_cart?lines(r.account_cart):r.biz_qty+' × DISC · '+money(r.account_unit))+'<b>'+money(r.amount)+'</b>'+small(T.valid+' · '+fmt(r.pay_until)),
+      item('<b>'+E(r.order_no)+'</b>'+small(fmt(r.paid_at||r.created_at)),(r.account_cart?lines(r.account_cart,r.currency):r.biz_qty+' × DISC · '+money(r.account_unit,r.currency))+'<b>'+money(r.amount,r.currency)+'</b>'+small(T.valid+' · '+fmt(r.pay_until)),
         badge(r.status)+(r.payment_url?`<a class="button" rel="noreferrer" href="${E(r.payment_url)}">${T.pay}</a>`:''))));
 }
 function pdfButtons(id){return btn('open','open',id,'primary')+btn('download','download',id);}
@@ -502,7 +514,7 @@ function question(){
 async function details(){
   const {company:o,items}=await api('details',filters);tmp.company=o;
   return title('details',badge(o.status))+
-    section(o.legal,`<p>CNPJ · ${E(o.cnpj)}<br>${E(o.representative)} · ${E(o.position)}<br>${E(o.zone)} · ${E(CABINET.languages[o.lang])}</p>
+    section(o.legal,`<p>${E(countryName(o.country))} · ${markets.currency(o.country)}<br>${E(idLabel(o.country))} · ${E(o.cnpj)}<br>${E(o.representative)} · ${E(o.position)}<br>${E(o.zone)} · ${E(CABINET.languages[o.lang])}</p>
       ${o.decision?'<p>'+E(o.decision)+'</p>':''}${o.status==='blocked'?'':btn('edit')} ${btn('refresh')}`)+
     (o.status==='active'?section('hr',go('people')+btn('inviteHR')):'')+
     section('history',list(items,r=>item(E(tr(r.action==='pilot'?'pilotOn':r.action==='mail'?'mailFailed':r.action)),E(tr(r.actor)),small(fmt(r.at)))));
@@ -515,7 +527,7 @@ async function navigate(k,f={}){
   clear();filters=k==='results'&&!f.tab&&f.state===undefined?{...f,state:'completed'}:f;screen=k;header();
   main.className='';main.setAttribute('aria-busy','true');main.innerHTML='<p>'+T.loading+'</p>';
   history.replaceState(null,'',base+(k==='mine'?'tests/':''));
-  if(k==='consult'){main.removeAttribute('aria-busy');return consultation(f.brl);}
+  if(k==='consult'){main.removeAttribute('aria-busy');return consultation();}
   const turn=epoch;
   const html=await screens[k]();
   if(turn!==epoch)return;
@@ -576,7 +588,6 @@ async function click(a,v,el){
       if(a==='take')return boot();
       await navigate(screen,filters);return toast(a==='delete'?T.sent:T.success);
     }
-    case 'brl':return navigate('consult',{brl:true});
     case 'topup':case 'ack':case 'remind':case 'team':case 'retry':case 'keep':{
       const receipt=await api(a==='keep'?'share':a,{task:v||undefined,group:v||undefined,request:v||undefined,summary:false,team:false});
       await navigate(screen,filters);return toast(receipt.mailFailed?T.mailFailed:T.success,!!receipt.mailFailed);
@@ -622,7 +633,7 @@ async function click(a,v,el){
         toast(T.price,true);return;
       }
       await navigate('payments');
-      if(r.payment_url)popup('pay',lines(quote.cart)+'<h2>'+money(quote.amount)+'</h2>'+
+      if(r.payment_url)popup('pay',lines(quote.cart,quote.currency)+'<h2>'+money(quote.amount,quote.currency)+'</h2>'+
         small(T.valid+' · '+fmt(r.pay_until)+' · '+org.zone)+'<p>'+T.fx+'</p><a class="button primary" href="'+E(r.payment_url)+'" rel="noreferrer">'+T.pay+'</a>');
       return;
     }
@@ -675,8 +686,8 @@ async function submitForm(f){
   }
   if(op==='filter')return navigate(screen,{tab:filters.tab,group:filters.group,...b});
   if(op==='company'||op==='edit'){
-    if(b.country!=='BR')fail('market');
-    if(!validateCnpj(b.cnpj))fail('cnpj');
+    if(!markets.countries.includes(b.country))fail('market');
+    if(!markets.registration(b.country,b.cnpj))fail(b.country==='BR'?'cnpj':b.country==='RU'?'invalidInn':'invalidRegistration');
     b.key=f.dataset.key ||= crypto.randomUUID();
     const r=await api(op,b);return boot('',r.id);
   }
@@ -742,7 +753,7 @@ document.addEventListener('change',e=>{
   if(x.name==='product')drawPick();
   if(x.name==='person'){tmp.selected[x.checked?'add':'delete'](x.value);$('#amount').textContent=tmp.selected.size;}
   if(x.name==='channel'){$('#phone').hidden=x.value!=='phone';$('#phone input').required=x.value==='phone';}
-  if(x.name==='country'){const c=$('[name=cnpj]');c.required=x.value==='BR';c.parentNode.hidden=!c.required;if(!c.required)toast(T.market);}
+  if(x.name==='country'){x.form.elements.cnpj.value='';updateRegistration(x.form);}
   if(x.type==='radio'&&['m','l'].includes(x.name)){
     const opposite=$('input[name="'+(x.name==='m'?'l':'m')+'"]:checked');
     if(opposite?.value===x.value)opposite.checked=false;

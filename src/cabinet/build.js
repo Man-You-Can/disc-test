@@ -4,7 +4,7 @@ const copy=require('../locales/cabinet/public.json');
 const enabled=process.env.CABINET_SITE!=='0';
 const languages=require('./languages.json');
 const account=lang=>(lang==='en'?'':'/'+lang)+'/business/account/';
-const nav=L=>enabled?[['cabinet',account(L.lang).slice(1),copy[L.lang][0]]]:[];
+const nav=L=>enabled?[['cabinet','business/account/',copy[L.lang][0]]]:[];
 function entry(L,esc) {
   if(!enabled)return '';
   const [name,lead,create,enter,contact]=copy[L.lang],url=account(L.lang);
@@ -45,8 +45,12 @@ function build(out,locales,endpoint,keys){
     fs.writeFileSync(path.join(dir,'locale-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+']='+JSON.stringify(pack)+';');
     fs.writeFileSync(path.join(dir,'thinking-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+'].questions.thinking='+JSON.stringify(thinking)+';');
   }
-  fs.writeFileSync(path.join(dir,'data.js'),'const CABINET='+JSON.stringify({data:{},languages,endpoint:endpoint+'/business/v1/'})+';\nconst careerModel='+require('../career-test/model').toString()+';');
   for(const file of ['app.js','style.css'])fs.copyFileSync(path.join(__dirname,file),path.join(dir,file));
+  const hash=require('node:crypto').createHash('sha256');
+  const models=';\nconst markets=('+require('./markets').toString()+')();\nconst careerModel='+require('../career-test/model').toString()+';';
+  for(const file of ['app.js','style.css'])hash.update(fs.readFileSync(path.join(dir,file)));
+  const version=hash.update(JSON.stringify([data,languages,endpoint])).update(models).digest('hex').slice(0,12);
+  fs.writeFileSync(path.join(dir,'data.js'),'const CABINET='+JSON.stringify({data:{},languages,version,endpoint:endpoint+'/business/v1/'})+models);
   const fonts=fs.readFileSync(path.join(__dirname,'../assets/fonts/fonts.css'),'utf8').replaceAll('__FONTS__','/fonts/');
   fs.writeFileSync(path.join(dir,'fonts.css'),fonts);
   for(const L of locales.filter(l=>data[l.lang]))for(const sub of ['','tests/']){
@@ -58,8 +62,8 @@ function build(out,locales,endpoint,keys){
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ${new URL(endpoint).origin}; base-uri 'none'; form-action 'none'; img-src 'self' data:; frame-src blob:">
 <title>${sub?t.mine:t.title} · DISC</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="/cabinet/fonts.css"><link rel="stylesheet" href="/cabinet/style.css">
-<script defer src="/cabinet/data.js"></script><script defer src="/cabinet/locale-${L.lang}.js"></script><script defer src="/cabinet/app.js"></script></head>
+<link rel="stylesheet" href="/cabinet/fonts.css"><link rel="stylesheet" href="/cabinet/style.css?v=${version}">
+<script defer src="/cabinet/data.js?v=${version}"></script><script defer src="/cabinet/locale-${L.lang}.js?v=${version}"></script><script defer src="/cabinet/app.js?v=${version}"></script></head>
 <body><header></header><div id="notice" role="status"></div><main tabindex="-1">${t.loading}</main><dialog></dialog></body></html>`;
     fs.writeFileSync(path.join(base,'index.html'),html);
   }

@@ -1,0 +1,31 @@
+'use strict';
+// Run after a standard build. Navigation is intentionally absent from standalone test pages.
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
+const {languages,defaultLang,siteUrl}=require('../site.config.json');
+const copy=require('../src/locales/cabinet/public.json');
+const root=path.resolve(__dirname,'../docs');
+const prefix=l=>l===defaultLang?'':l+'/';
+let menus=0;
+for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(x)==='index.html')){
+  const html=fs.readFileSync(path.join(root,file),'utf8');
+  const menu=html.match(/<nav class="sitenav\b[^>]*>(.*?)<\/nav>/s);
+  if(!menu)continue;
+  const first=file.split('/')[0],lang=languages.includes(first)?first:defaultLang;
+  const links=[...menu[1].matchAll(/<a href="([^"]*)"([^>]*)>([^<]*)<\/a>/g)];
+  assert.equal(links.filter(x=>x[2].includes('company-link')).length,1,file);
+  assert(links[1][2].includes('company-link'),file);
+  assert.equal(links[1][3],copy[lang][0],file);
+  assert.equal(new URL(links[1][1],new URL(file,siteUrl)).pathname,'/'+prefix(lang)+'business/account/',file);
+  menus++;
+}
+assert(menus>=languages.length);
+for(const lang of languages){
+  const read=s=>fs.readFileSync(path.join(root,prefix(lang),s,'index.html'),'utf8');
+  const entry=read('business').match(/<aside id="cabinet"[\s\S]*?<\/aside>/)?.[0];
+  assert(entry?.includes('RUB')&&entry.includes('USD'),lang);
+  for(const sub of ['business/account','business/account/tests']){
+    const html=read(sub);
+    assert(html.includes('noindex')&&html.includes('/cabinet/locale-'+lang+'.js?v='),lang);
+  }
+}
+console.log(menus,'direct company links and',languages.length,'localized account entry points OK');
