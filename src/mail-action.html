@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api2.disc-test.org https://api1.disc-test.org; base-uri 'none'; form-action 'none'">
+<title>DISC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f3f6f7;color:#202936;font:17px/1.5 system-ui,sans-serif}
+main{width:min(92%,28rem);padding:2rem;border-radius:20px;background:white;overflow-wrap:anywhere}strong{font-size:1.6rem;letter-spacing:.08em}
+button,#file{font:inherit;border:0;background:#00695d;color:white;padding:.7rem 1rem;border-radius:.7rem;cursor:pointer;text-decoration:none}
+#file:not([hidden]){display:inline-block}small{display:block;margin-top:1.8rem;color:#536072}a{color:#00695d}
+</style>
+</head>
+<body>
+<main><strong>DISC</strong>
+<p role="status" id="status">…</p>
+<button type="button" hidden id="retry">↻</button>
+<a id="file" hidden download></a>
+<small><a href="mailto:__CONTACT__">__CONTACT__</a></small>
+<noscript>JavaScript is required. Please enable JavaScript or contact us.</noscript>
+</main>
+<script>
+(function(){
+  'use strict';
+  // This page has no analytics, remote scripts or storage. Only the API sees the key.
+  var labels=__MAIL_LABELS__, params=location.hash.slice(1).split('/');
+  var lang=params[0], action=params[1], order=params[2], key=params[3], f=params[4]||'';
+  var info=document.getElementById('status'), retry=document.getElementById('retry'), file=document.getElementById('file');
+  var valid=Object.prototype.hasOwnProperty.call(labels,lang), l=valid?labels[lang]:labels.en;
+  document.documentElement.lang=valid?lang:'en';
+  document.documentElement.dir=l.dir;
+  if(location.hash)try{history.replaceState(null,'',location.pathname)}catch(e){}
+  if(!valid || !/^(?:remind|kit|bf_career|bf_facilitator|career_kit|temperament_kit)$/.test(action)
+     || !order || !key || !/^[a-zA-Z0-9_-]{4,60}$/.test(order) || !/^[a-zA-Z0-9_-]{16,64}$/.test(key)
+     || (action==='kit'?params.length!==5 || !/^(zip|[1-9]\d?)$/.test(f):params.length!==4)){
+    info.textContent=l.expired;return;
+  }
+  var pay=action==='remind';
+  retry.textContent=l.retry;
+  var id=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+  var body=JSON.stringify({action:action,order:order,key:key,f:f,id:id});
+  async function open(){
+    retry.hidden=true;
+    info.textContent=pay?l.wait:l.loading;
+    for(var host of ['https://api2.disc-test.org','https://api1.disc-test.org']){
+      var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},6500);
+      try{
+        var r=await fetch(host+'/pay/mail-action',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+          redirect:'error',cache:'no-store',body:body,signal:ctrl.signal});
+        if(r.status===429){info.textContent=l.limit;retry.hidden=false;return}
+        if(r.status===410){info.textContent=l.expired;return}
+        if(!r.ok)continue;
+        if((r.headers.get('content-type')||'').includes('application/json')){
+          var data=await r.json();
+          if(!data.url || new URL(data.url).protocol!=='https:')continue;
+          location.replace(data.url);return;
+        }
+        var name=r.headers.get('X-Download-Name');
+        if(pay||!name)continue;
+        clearTimeout(timer);
+        timer=setTimeout(function(){ctrl.abort()},120000);
+        var blob=await r.blob();
+        if(!blob.size)continue;
+        file.download=decodeURIComponent(name);
+        file.textContent='↓ '+file.download;
+        file.href=URL.createObjectURL(blob);
+        info.textContent=l.download;
+        file.hidden=false;
+        file.click();return;
+      }catch(e){}finally{clearTimeout(timer)}
+    }
+    info.textContent=pay?l.error:l.noFile;
+    retry.hidden=false;
+  }
+  retry.onclick=open;
+  if(document.prerendering)document.addEventListener('prerenderingchange',open,{once:true});
+  else open();
+})();
+</script>
+</body></html>

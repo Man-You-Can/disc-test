@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api2.disc-test.org https://api1.disc-test.org; base-uri 'none'; form-action 'none'">
+<title>DISC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f3f6f7;color:#202936;font:17px/1.5 system-ui,sans-serif}
+main{width:min(92%,28rem);padding:2rem;border-radius:20px;background:white;overflow-wrap:anywhere}strong{font-size:1.6rem;letter-spacing:.08em}
+button,#file{font:inherit;border:0;background:#00695d;color:white;padding:.7rem 1rem;border-radius:.7rem;cursor:pointer;text-decoration:none}
+#file:not([hidden]){display:inline-block}small{display:block;margin-top:1.8rem;color:#536072}a{color:#00695d}
+</style>
+</head>
+<body>
+<main><strong>DISC</strong>
+<p role="status" id="status">…</p>
+<button type="button" hidden id="retry">↻</button>
+<a id="file" hidden download></a>
+<small><a href="mailto:info@disc-test.org">info@disc-test.org</a></small>
+<noscript>JavaScript is required. Please enable JavaScript or contact us.</noscript>
+</main>
+<script>
+(function(){
+  'use strict';
+  // This page has no analytics, remote scripts or storage. Only the API sees the key.
+  var labels={"en":{"dir":"ltr","loading":"Loading…","wait":"Opening the payment page…","error":"Unable to open the payment page. Please try again or contact us.","limit":"Too many attempts. Please try later or contact us.","expired":"The link is invalid or has expired. Please contact us to check your order.","noFile":"Download failed. Please try the link in your email or contact us.","retry":"Try again","download":"Download"},"es":{"dir":"ltr","loading":"Cargando…","wait":"Abriendo la página de pago…","error":"No se pudo abrir la página de pago. Por favor, inténtalo de nuevo o contáctanos.","limit":"Demasiados intentos. Por favor, inténtalo más tarde o contáctanos.","expired":"El enlace es inválido o ha expirado. Por favor, contáctanos para verificar tu pedido.","noFile":"Descarga fallida. Por favor, intenta el enlace en tu correo o contáctanos.","retry":"Reintentar","download":"Descargar"},"zh":{"dir":"ltr","loading":"正在加载……","wait":"正在打开支付页面…","error":"无法打开支付页面。请重试或联系我们。","limit":"尝试次数过多。请稍后再试或联系我们。","expired":"链接无效或已过期。请联系我们核查您的订单。","noFile":"下载失败。请尝试电子邮件中的链接或联系我们。","retry":"重试","download":"下载"},"zh-hant":{"dir":"ltr","loading":"載入中……","wait":"開啟付款頁面…","error":"無法開啟付款頁面。請再試一次或聯絡我們。","limit":"嘗試次數過多。請稍後再試或聯絡我們。","expired":"連結無效或已過期。請聯絡我們查詢您的訂單。","noFile":"下載失敗。請嘗試電子郵件中的連結或聯絡我們。","retry":"重試","download":"下載"},"ru":{"dir":"ltr","loading":"Загружаем…","wait":"Открываем страницу оплаты…","error":"Не удалось открыть оплату. Повторите попытку или напишите нам.","limit":"Слишком много попыток. Попробуйте позже или напишите нам.","expired":"Ссылка недействительна или срок скачивания истёк. Напишите нам, чтобы проверить заказ.","noFile":"Не удалось скачать архив. Попробуйте ссылку из письма или напишите нам.","retry":"Повторить попытку","download":"Скачать файл"},"ar":{"dir":"rtl","loading":"جارٍ التحميل…","wait":"فتح صفحة الدفع…","error":"تعذر فتح صفحة الدفع. يرجى المحاولة مرة أخرى أو الاتصال بنا.","limit":"عدد محاولات زائد. يرجى المحاولة لاحقاً أو الاتصال بنا.","expired":"الرابط غير صالح أو انتهت صلاحيته. يرجى الاتصال بنا للتحقق من طلبك.","noFile":"فشل التحميل. يرجى استخدام الرابط في بريدك الإلكتروني أو الاتصال بنا.","retry":"إعادة المحاولة","download":"تنزيل"},"pt":{"dir":"ltr","loading":"Carregando…","wait":"Abrindo a página de pagamento…","error":"Não foi possível abrir a página de pagamento. Tente novamente ou entre em contato conosco.","limit":"Muitas tentativas. Tente novamente mais tarde ou entre em contato conosco.","expired":"O link é inválido ou expirou. Entre em contato conosco para verificar seu pedido.","noFile":"Falha no download. Por favor, tente o link em seu e-mail ou entre em contato conosco.","retry":"Tentar novamente","download":"Baixar"},"fr":{"dir":"ltr","loading":"Chargement…","wait":"Ouverture de la page de paiement…","error":"Impossible d'ouvrir la page de paiement. Veuillez réessayer ou nous contacter.","limit":"Trop d'essais. Veuillez réessayer plus tard ou nous contacter.","expired":"Le lien est invalide ou a expiré. Veuillez nous contacter pour vérifier votre commande.","noFile":"Échec du téléchargement. Veuillez essayer le lien de votre e-mail ou nous contacter.","retry":"Réessayer","download":"Télécharger"},"de":{"dir":"ltr","loading":"Wird geladen …","wait":"Bezahlungsoberfläche öffnen…","error":"Bezahlungsoberfläche konnte nicht geöffnet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns.","limit":"Zu viele Versuche. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns.","expired":"Der Link ist ungültig oder abgelaufen. Bitte kontaktieren Sie uns, um Ihre Bestellung zu prüfen.","noFile":"Download fehlgeschlagen. Bitte versuchen Sie den Link in Ihrer E-Mail erneut oder kontaktieren Sie uns.","retry":"Erneut versuchen","download":"Herunterladen"},"ja":{"dir":"ltr","loading":"読み込んでいます…","wait":"決済ページの読み込み中…","error":"決済ページを開くことができません。もう一度お試しください、またはお問い合わせください。","limit":"試行回数が多すぎます。後日お試しください、またはお問い合わせください。","expired":"リンクが無効または期限切れです。注文を確認するためにお問い合わせください。","noFile":"ダウンロードに失敗しました。メール内のリンクを試してください、またはお問い合わせください。","retry":"再試行","download":"ダウンロード"},"id":{"dir":"ltr","loading":"Memuat …","wait":"Membuka halaman pembayaran…","error":"Tidak dapat membuka halaman pembayaran. Silakan coba lagi atau hubungi kami.","limit":"Terlalu banyak percobaan. Silakan coba lagi nanti atau hubungi kami.","expired":"Tautan tidak valid atau telah kadaluarsa. Silakan hubungi kami untuk memeriksa pesanan Anda.","noFile":"Gagal mengunduh. Silakan coba tautan di email Anda atau hubungi kami.","retry":"Coba lagi","download":"Unduh"},"tr":{"dir":"ltr","loading":"Yükleniyor…","wait":"Ödeme sayfası açılıyor...","error":"Ödeme sayfası açılamadı. Lütfen tekrar deneyin veya bize ulaşın.","limit":"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin veya bize ulaşın.","expired":"Bağlantı geçersiz veya süresi dolmuş. Siparişinizi kontrol etmek için lütfen bize ulaşın.","noFile":"İndirme başarısız oldu. Lütfen e-postanızdaki bağlantıyı deneyin veya bize ulaşın.","retry":"Tekrar dene","download":"İndir"},"pl":{"dir":"ltr","loading":"Wczytujemy…","wait":"Otwieranie strony płatności…","error":"Nie udało się otworzyć strony płatności. Spróbuj ponownie lub skontaktuj się z nami.","limit":"Zbyt wiele prób. Spróbuj później lub skontaktuj się z nami.","expired":"Link jest nieprawidłowy lub wygasł. Skontaktuj się z nami, aby sprawdzić Twoje zamówienie.","noFile":"Pobieranie nie powiodło się. Spróbuj linku w swoim e-mailu lub skontaktuj się z nami.","retry":"Spróbuj ponownie","download":"Pobierz"}}, params=location.hash.slice(1).split('/');
+  var lang=params[0], action=params[1], order=params[2], key=params[3], f=params[4]||'';
+  var info=document.getElementById('status'), retry=document.getElementById('retry'), file=document.getElementById('file');
+  var valid=Object.prototype.hasOwnProperty.call(labels,lang), l=valid?labels[lang]:labels.en;
+  document.documentElement.lang=valid?lang:'en';
+  document.documentElement.dir=l.dir;
+  if(location.hash)try{history.replaceState(null,'',location.pathname)}catch(e){}
+  if(!valid || !/^(?:remind|kit|bf_career|bf_facilitator|career_kit|temperament_kit)$/.test(action)
+     || !order || !key || !/^[a-zA-Z0-9_-]{4,60}$/.test(order) || !/^[a-zA-Z0-9_-]{16,64}$/.test(key)
+     || (action==='kit'?params.length!==5 || !/^(zip|[1-9]\d?)$/.test(f):params.length!==4)){
+    info.textContent=l.expired;return;
+  }
+  var pay=action==='remind';
+  retry.textContent=l.retry;
+  var id=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+  var body=JSON.stringify({action:action,order:order,key:key,f:f,id:id});
+  async function open(){
+    retry.hidden=true;
+    info.textContent=pay?l.wait:l.loading;
+    for(var host of ['https://api2.disc-test.org','https://api1.disc-test.org']){
+      var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},6500);
+      try{
+        var r=await fetch(host+'/pay/mail-action',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+          redirect:'error',cache:'no-store',body:body,signal:ctrl.signal});
+        if(r.status===429){info.textContent=l.limit;retry.hidden=false;return}
+        if(r.status===410){info.textContent=l.expired;return}
+        if(!r.ok)continue;
+        if((r.headers.get('content-type')||'').includes('application/json')){
+          var data=await r.json();
+          if(!data.url || new URL(data.url).protocol!=='https:')continue;
+          location.replace(data.url);return;
+        }
+        var name=r.headers.get('X-Download-Name');
+        if(pay||!name)continue;
+        clearTimeout(timer);
+        timer=setTimeout(function(){ctrl.abort()},120000);
+        var blob=await r.blob();
+        if(!blob.size)continue;
+        file.download=decodeURIComponent(name);
+        file.textContent='↓ '+file.download;
+        file.href=URL.createObjectURL(blob);
+        info.textContent=l.download;
+        file.hidden=false;
+        file.click();return;
+      }catch(e){}finally{clearTimeout(timer)}
+    }
+    info.textContent=pay?l.error:l.noFile;
+    retry.hidden=false;
+  }
+  retry.onclick=open;
+  if(document.prerendering)document.addEventListener('prerenderingchange',open,{once:true});
+  else open();
+})();
+</script>
+</body></html>

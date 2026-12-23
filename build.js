@@ -147,6 +147,7 @@ const pairJs = fs.readFileSync(path.join(SRC, 'pair.js'), 'utf8'), pairCss = fs.
 const bfResultJs = fs.readFileSync(path.join(SRC,'bf-result.js'),'utf8');
 const bigfiveJs = fs.readFileSync(path.join(SRC, 'bigfive.js'), 'utf8'), bigfiveCss = fs.readFileSync(path.join(SRC, 'bigfive.css'), 'utf8');   // тест «Большая пятёрка» (/big-five/)
 const bigfiveSituationsCss = fs.readFileSync(path.join(SRC, 'bigfive-situations.css'), 'utf8');
+const mailClickJs = fs.readFileSync(path.join(SRC, 'mail-click.js'), 'utf8');
 const bigfiveMailJs = fs.readFileSync(path.join(SRC, 'bigfive-mail.js'), 'utf8');
 // Лендинг «CV под каждую вакансию» (/ru/cv/): разметку формы cvFormHTML() кладёт сборка, логику initCvForm() — сама страница; стили страницы — src/cv.css
 const cvFormHTML = require(path.join(SRC, 'cv.js'));
@@ -1052,6 +1053,7 @@ function writeContentPage(L, sub, opts) {
     .replace(/__SUBPATH__/g, sub).replace('__PAGE_LANGS_JSON__', () => opts.langs ? JSON.stringify(own.map(x => x.lang)) : 'null')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
     .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
+      (sub === 'extended-report/' ? mailClickJs + '\n' : '') +
       (opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
        opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare || opts.noXbar ? 'true' : 'false');
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
@@ -2306,6 +2308,23 @@ fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 // Clean-param (Яндекс): метка ?ref=<сеть> в ссылках «Поделиться типом» не меняет страницу — робот не обходит такие адреса
 // как отдельные. В русском разделе робот также обходит копии с меткой etext.
 // Сохраняем canonical и все параметры, которые влияют на работу теста.
+// One private, noindex landing for links that require a server-side entitlement check.
+const mailButtons = {
+  en:['Try again','Download'], es:['Reintentar','Descargar'], zh:['重试','下载'], 'zh-hant':['重試','下載'],
+  ru:['Повторить попытку','Скачать файл'], ar:['إعادة المحاولة','تنزيل'], pt:['Tentar novamente','Baixar'],
+  fr:['Réessayer','Télécharger'], de:['Erneut versuchen','Herunterladen'], ja:['再試行','ダウンロード'],
+  id:['Coba lagi','Unduh'], tr:['Tekrar dene','İndir'], pl:['Spróbuj ponownie','Pobierz']
+};
+const mailLabels = Object.fromEntries(locales.map(L => {
+  const {wait, error, limit, expired, noFile} = L.content.bigfive.facilitatorKit.status;
+  const [retry, download] = mailButtons[L.lang];
+  return [L.lang, {dir:L.dir, loading:L.content.business.teamPage.loading, wait, error, limit, expired, noFile, retry, download}];
+}));
+fs.mkdirSync(path.join(OUT, 'mail-action'), {recursive:true});
+fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(path.join(SRC, 'mail-action.html'), 'utf8')
+  .replace('__MAIL_LABELS__', () => JSON.stringify(mailLabels).replace(/</g, '\\u003c'))
+  .replace(/__CONTACT__/g, escFull(feedbackEmail)));
+
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.
