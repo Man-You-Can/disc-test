@@ -560,7 +560,7 @@
       "manyText": "Üç veya daha fazla alan aynı maksimum puanı aldı. Hangi iki alana daha yakından tanıkmak istersiniz?",
       "scores": "İlgi profili",
       "scoreLabel": "/ 20",
-      "scoresNote": "Her beş aktivitede 0-4 arası puan vardır. Toplam puan ne kadar yüksek olursa, o tür görevler o kadar size daha çekici gelir. Puanlar yetenekleri ölçmez.",
+      "scoresNote": "Altı ilgi alanının her biri için beş etkinliğe verdiğiniz puanları topluyoruz. Her etkinlik 0 ile 4 arasında puanlanıyor. Toplam yükseldikçe ilginiz de artıyor. Test yeteneklerinizi ölçmüyor.",
       "pairTitle": "Deneyebileceğiniz üç meslek",
       "pairHint": "Bu mesleklerde iki ana ilginiz birleşmiştir.",
       "tieHint": "İkinci sırayı birden fazla alan paylaşmaktadır. Birinci alana ek olarak bunlardan birini seçin.",
@@ -569,7 +569,7 @@
         "İlk alan",
         "İkinci alan"
       ],
-      "try": "20 dakikada deneyin",
+      "try": "20 dakikalık bir deneme",
       "after": "Bittiğinde, yarın mutlu bir şekilde tekrarlamak istediğiniz görevin ne kadarını yaptığınızı kendinize sorun.",
       "bfEyebrow": "Ücretsiz test",
       "bfHeading": "Nasıl bir ortamda daha rahat çalışırsınız?",
@@ -752,7 +752,7 @@
             "Veri görselleştirme uzmanı",
             "Sayılardaki desenleri arar ve grafiklerle haritalarla gösterir."
           ],
-          "Uygulamada karışık kalan ekranı hatırlayın. Karşı duran üç detayı işaretleyin, kağıda çözümünüzü çizin. Birine gösterin ve onun size ihtiyacı olmadan çözüm edip edemeyeceğini görün."
+          "Kullanırken zorlandığınız bir uygulama ekranını düşünün. Kafanızı karıştıran üç ayrıntıyı not edin ve ekranı kâğıt üzerinde yeniden tasarlayın. Çizimi bir arkadaşınıza gösterin. Yardım almadan işlemi tamamlayabiliyor mu?"
         ],
         "IS": [
           "İnsanları anlamak ve çözümler bulmak",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Yazdırılabilir test formları (PDF)",
       "careerWork": "Her gün hangi işleri severek yaparsınız? 30 etkinliği değerlendirip ilgi alanlarınızı bir araya getiren meslekleri keşfedin.",
       "careerJobs": "İki iş teklifi arasında mı kaldınız? Her iki pozisyonun günlük görevlerini en çok keyif aldığınız etkinliklerle karşılaştırın.",
-      "title": "Kişilik ve mesleki ilgi testleri · DISC & Big Five",
+      "title": "Kişilik, kariyer ve ilişkiler üzerine 5 ücretsiz test",
       "description": "DISC, mizaç, Beş Büyük kişilik özelliği, mesleki ilgi alanları ve bağlanma stili için beş ücretsiz test. Sonuçları kaydolmadan hemen görün.",
       "eyebrow": "Testler",
-      "h1": "Ücretsiz kişilik ve mesleki ilgi testleri",
-      "lead": "Kendinizle ilgili ne öğrenmek istiyorsunuz? Bir test seçin ve son soruyu yanıtlar yanıtlamaz sonucunuzu görün.",
+      "h1": "Kişilik, kariyer ve ilişkiler üzerine 5 ücretsiz test",
+      "lead": "Merak ettiğiniz soruyu seçin. Testlerin ne kadar sürdüğünü ve üye olmadan hangi sonuçları ücretsiz görebileceğinizi karşılaştırın.",
       "items": [
         { "test": "disc", "name": "DISC testi", "text": "Nasıl davrandığınızı, iletişim kurduğunuzu ve karar verdiğinizi gösterir. Dört stil (D, I, S, C) arasından ana stilinizi, 16 profilden hangisinin size uyduğunu, güçlü yönlerinizi ve gelişim alanlarınızı görürsünüz.", "facts": ["96 ifade · yaklaşık 10 dakika", "4 stil ve 16 profil", "Ücretsiz, kayıt yok"], "button": "DISC testini çözün", "more": "DISC nedir?" },
         { "test": "bigfive", "name": "Büyük Beşli (Big Five) kişilik testi", "text": "Günümüz psikolojisinin incelediği beş temel kişilik özelliği: deneyime açıklık, sorumluluk, dışadönüklük, uyumluluk ve nevrotiklik.", "facts": ["100 ifade · yaklaşık 15 dakika", "5 özellik ve 10 alt boyut", "Ücretsiz, kayıt yok"], "button": "Büyük Beşli testini çözün", "more": "Büyük Beşli nedir?" }
       ],
+      "guide": {
+        "example": "Ücretsiz sonuç örneği",
+        "minutes": "yaklaşık 6 dakika",
+        "questions": {
+          "disc": {
+            "question": "Nasıl iletişim kuruyor ve karar veriyorum?",
+            "result": "Davranış tarzınız ve iletişim önerileri"
+          },
+          "bigfive": {
+            "question": "Hangi kişilik özelliklerim alışkanlıklarımı etkiliyor?",
+            "result": "Beş kişilik özelliği ve on alt boyut"
+          },
+          "career": {
+            "question": "Nasıl bir iş yapmaktan keyif alırım?",
+            "result": "Üç meslek önerisi ve 20 dakikalık bir alıştırma"
+          },
+          "temperament": {
+            "question": "İki mizaç tipinin özelliklerini birden taşıyabilir miyim?",
+            "result": "Dört mizaç tipinin yer aldığı haritadaki konumunuz"
+          },
+          "attachment": {
+            "question": "İlişkimde yakınlığa ve mesafeye nasıl tepki veriyorum?",
+            "result": "İki ölçek puanı ve partnerinizle konuşmak için bir rehber"
+          }
+        },
+        "bigfive": {
+          "title": "Ücretsiz Büyük Beşli kişilik testi ve 10 alt boyut",
+          "description": "Üye olmadan yaklaşık 15 dakikada Big Five testini tamamlayın. Beş kişilik özelliğindeki puanlarınızı ve her birinin iki alt boyutunu inceleyin.",
+          "heading": "Yeni insanlarla tanışmak kolay, itiraz etmek zor mu geliyor?",
+          "example": "Dışa dönüklüğün iki alt boyutuna bakın. Coşku puanı yüksek, atılganlık puanı daha düşük biri yeni bir iş arkadaşını ekiple seve seve tanıştırabilir ama toplantıda farklı bir görüş dile getirmekte zorlanabilir.",
+          "question": "Güçlü ve zayıf yönlerimi nasıl fark edebilirim?",
+          "answer": "Aynı alışkanlığın bir kez işinize yaradığını, bir başka sefer de sizi yavaşlattığını düşünün. Ayrıntılara dikkat etmek sözleşmedeki bir hatayı yakalamanızı sağlayabilir ama ilk taslağı göndermenizi geciktirebilir. Kontrole ne kadar zaman ayıracağınızı önceden belirleyin.",
+          "context": "MBTI kişilik tipini, DISC ise insanlarla etkileşim kurarken nasıl davrandığınızı anlatır. Büyük Beşli, her bir özellik için ölçeğin neresinde olduğunuzu gösterir."
+        },
+        "temperament": {
+          "title": "Ücretsiz mizaç testi ve dört mizaç tipinin haritası",
+          "description": "40 soruyu yanıtlayın, mizaç haritasındaki yerinizi görün ve kendinizi neden iki tipe birden yakın hissedebileceğinizi keşfedin.",
+          "heading": "Hem sanguinik hem flegmatik özellikler taşıyabilir miyim?",
+          "example": "Haritanın üst kısmında ortada yer alan nokta, genellikle sakin kalabildiğinizi gösterir. Arkadaşlarınızla sohbeti yönlendirirken yeni bir ortamda önce dinlemeyi tercih edebilirsiniz.",
+          "question": "Hangi mizacın daha baskın olduğunu nasıl anlarım?",
+          "answer": "Planların aniden değiştiği iki toplantıyı hatırlayın. İlk öneriyi kim sundu? Yeniden sakinleşmeniz ne kadar sürdü? Bu sorular, konuşmada inisiyatif almakla değişime verdiğiniz tepkiyi ayrı ayrı değerlendirmenizi sağlar.",
+          "context": "DISC Test ekibi BFAS maddelerini çevirdi ve bu haritayı hazırladı. Harita ve açıklaması ücretsizdir."
+        },
+        "career": {
+          "privacy": "Ücretsiz sonuç tarayıcınızda saklanır. Rapor sipariş ederseniz raporu hazırlayıp göndermek için gereken bilgileri alırız.",
+          "title": "Yetişkinler için ücretsiz mesleki ilgi testi",
+          "description": "Meslek değiştirmeyi mi düşünüyorsunuz? Üye olmadan ilgi alanlarınızla ilgili 30 soruyu yanıtlayın. Üç meslek önerisi ve 20 dakikalık bir alıştırma alın.",
+          "heading": "Sonuçta hangi meslekleri görebilirim?",
+          "example": "Diyelim ki verilerdeki örüntüleri bulmayı ve bulduklarınızı başkalarına nasıl anlatacağınızı düşünmeyi seviyorsunuz. Bu üç meslekte her iki ilgi alanınıza da yer var.",
+          "question": "35 yaşında sıfırdan başlamadan nasıl meslek değiştirebilirim?",
+          "answer": "Bir iş ilanı seçip daha önce yaptığınız işleri işaretleyin. Müşterilere bir uygulamanın kullanımını anlattıysanız sık sorulan bir soruyu kısa bir kılavuza dönüştürün. Böylece teknik yazarlığı deneyebilirsiniz.",
+          "context": "DISC Test ekibi soruları John Holland’ın mesleki ilgi modeline dayanarak hazırladı. Bu soru formunun geçerliliği henüz sınanmadı. Kişiye özel PDF raporu ayrıca satın alınabilir."
+        },
+        "attachment": {
+          "title": "Romantik ilişkiler için ücretsiz bağlanma stili testi",
+          "description": "12 farklı durumda yakınlığa ve mesafeye nasıl tepki verdiğinizi değerlendirin. Üye olmadan ücretsiz sonuç açıklamasına ve konuşma rehberine ulaşın.",
+          "heading": "Partnerim konuşmaya ara vermek istediğinde neden bu kadar zorlanıyorum?",
+          "example": "Bir tartışmadan sonra partneriniz daha sonra konuşmayı önerdi. Belirsizlik sizi kaygılandırıyorsa bir saat belirlemeyi deneyin. “Ne zaman devam edeceğimizi bilirsem içim rahatlar. Akşam yemeğinden sonra konuşalım mı?”",
+          "question": "Beklerken endişelenmem kaygılı bağlandığım anlamına mı gelir?",
+          "answer": "Tek bir olaydan böyle bir sonuç çıkaramayız. Konuşmaya ne zaman döneceğinizi bildiğinizde beklemek nasıl hissettiriyor? Daha kolay geliyorsa bir sonraki moladan önce konuşacağınız saati birlikte belirleyebilirsiniz.",
+          "context": "DISC Test ekibinin hazırladığı bu ankette bazı maddeler ters puanlanır. Kaygı ve kaçınma puanlarının ortalamaları ayrı ayrı hesaplanır. İki ölçeğin birleşiminden dokuz farklı profil çıkabilir. Rehber ücretsiz, ayrıntılı PDF raporu ücretlidir."
+        }
+      },
       "chooseTitle": "Hangi testi seçmeli?",
       "choose": [
         "DISC davranışla ilgilidir: işte, ekipte ve iletişimde nasıl davrandığınızı gösterir. İş görüşmesinden önce, yeni bir ekip birbirini tanırken ya da iş arkadaşlarınızla daha iyi çalışmak istediğinizde işe yarar.",

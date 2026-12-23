@@ -43,12 +43,15 @@ function page(L, esc, payment=null) {
         </div>
         ${read('landscape.svg')}
       </section>
+      ${require('../test-guide').preview(L,'career',esc)}
       <section class="ct-section"><h2>${esc(t.directions)}</h2><p class="ct-explain">${esc(t.intro)}</p>
         <ul class="ct-groups">${groups}</ul>
       </section>
       ${guide.directory(esc)}
     ${L.content.hrKits ? `<p class="no-print"><a href="facilitator-kit/">${esc(L.content.hrKits.career.name)}</a></p>` : ''}
       <section id="method" class="ct-section"><h2>${esc(t.how)}</h2>
+        ${require('../test-guide').method(L,'career',esc)}
+        <p>${esc(t.scoresNote)}</p><p>${esc(L.content.tests.guide.career.privacy)}</p>
         ${t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
       </section>
       ${require('../attachment/site').recommendation(L,esc,'../')}
@@ -59,7 +62,7 @@ function page(L, esc, payment=null) {
   const {groups: groupData, pairs, faq, home, catalog, checkout, sheet, ...copy} = t;
   copy.report={...t.report,lang:L.lang,currency:payment.currency,price:payment.price||payment.regular,regular:payment.regular};
   return { navKey:'nav.career', ldType:'WebApplication', noDate:true, privateInputs:true, disableClickmap:true, noXbar:true, freeTest:true,
-    title:t.title, description:t.description, footer:t.footer, privacy:t.privacy,
+    title:t.title, description:t.description, footer:t.footer, privacy:L.content.tests.guide.career.privacy,
     crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:t.nav}],
     application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,
       offers:{'@type':'Offer',price:'0',priceCurrency:payment.currency}},

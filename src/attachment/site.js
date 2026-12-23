@@ -41,8 +41,10 @@ function pages(L,esc,cfg,form,dir){
   <div class="at-hint">${esc(t.facts)}</div>
   <button class="at-primary" id="at-start" disabled>${esc(t.start)}</button><noscript>${esc(d.nojs)}</noscript></div>
   <div class="at-art">${art}</div></div>
+  ${require('../test-guide').preview(L,'attachment',esc)}
   <div class="at-text"><h2>${esc(t.what)}</h2><p>${esc(t.about)}</p><p>${esc(t.intro)}</p>
-  <p>${esc(t.private)}</p><p>${esc(t.pilot)}</p><p class="at-links">${nav(L,'').filter(([key])=>['att:pdf','att:profiles','att:results','att:report'].includes(key)).map(x=>link(x[1].slice(pathName.length),x[2])).join('')}</p>
+  ${require('../test-guide').method(L,'attachment',esc)}
+  <p>${esc(t.private)}</p><p class="at-links">${nav(L,'').filter(([key])=>['att:pdf','att:profiles','att:results','att:report'].includes(key)).map(x=>link(x[1].slice(pathName.length),x[2])).join('')}</p>
   <h2>${esc(t.faq)}</h2>${faq}</div></section>
   <div id="at-screen" class="ym-hide-content ym-disable-keys" hidden></div></div>`;
  const files=['site.js','site.css','model.js','interpret.js','live.js','checkout.js','birds.svg','lang/'+L.lang+'.json'].map(x=>'src/attachment/'+x);
@@ -60,7 +62,7 @@ function pages(L,esc,cfg,form,dir){
  extra('pdf',t.pdfTest+' · '+name,t.intro,para(t.facts)+form.html+para(t.intro,t.prompt,t.pilot),
      {privateInputs:true,disableClickmap:true,css:form.css,pageJs:form.js});
  extra('what',t.what,t.about,para(t.about,t.intro)+`<h2>${esc(t.aboutProfile)}</h2>`+para(t.zones,t.limit,t.pilot)+link('../profiles/',t.nine));
- extra('profiles',t.nine,t.zones,para(t.zones,t.pilot)+Object.entries(d.profiles).map(([id,a])=>
+ extra('profiles',t.nine,t.zones,para(t.zones,t.pilot)+require('../test-guide').practical(L,'attachment','profiles',esc)+Object.entries(d.profiles).map(([id,a])=>
     `<section id="${id}"><h2>${esc(a.title)}</h2>${para(a.summary,a.example)}<h3>${esc(t.today)}</h3>${para(a.practice,a.phrase)}</section>`).join(''));
  extra('results',t.method,t.limit,para(t.limit,t.zones)+`<h2>${esc(t.why)}</h2>`+para(t.calc,t.near,t.pilot)+link('../profiles/',t.nine));
  extra('report',t.extended+' · '+name,t.pitch,report+para(t.orderInfo,t.focus,t.terms,t.pilot)+link('../../services/',L.ui['nav.services']));

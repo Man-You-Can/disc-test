@@ -49,7 +49,7 @@ module.exports=function guide(L) {
       };
       const content=`<article class="cg-guide"><div class="eyebrow">${esc(t.nav)}</div><h1>${esc(a.title)}</h1>
         <p class="lead">${esc(a.lead)}</p>${pdf?'<div class="card">'+form.html+'</div>':''}
-        ${a.slug==='interests'?groupLinks(esc):''}${sections}${a.group?careers(a.group,esc):''}${practice}${answers}${extra[a.slug]||''}
+        ${a.slug==='interests'?groupLinks(esc):''}${sections}${a.group?careers(a.group,esc):''}${practice}${require('../test-guide').practical(L,'career',a.slug,esc)}${answers}${extra[a.slug]||''}
         <aside class="bf-cta"><p class="bf-ctat">${esc(copy.cta)}</p><p>${esc(copy.ctaText)}</p>
           <a class="btn" href="../" data-goal="career-article-start">${esc(t.start)}</a></aside>
         <h2>${esc(copy.related)}</h2>${links(a.related.map(k=>slugs.get(k)),'../',esc)}</article>`;

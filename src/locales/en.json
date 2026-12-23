@@ -560,7 +560,7 @@
       "manyText": "Three or more areas tied for the highest score. Which two would you like to explore further?",
       "scores": "Interest profile",
       "scoreLabel": "out of 20",
-      "scoresNote": "Each of the five tasks awards 0 to 4 points. The higher the total, the more you enjoy these tasks. Points do not measure ability.",
+      "scoresNote": "For each of six interest areas we add up your ratings for five activities, from 0 to 4 each. A higher total suggests more interest. The test doesn’t measure ability.",
       "pairTitle": "Three jobs to try",
       "pairHint": "These roles combine two of your top interests.",
       "tieHint": "Tie for second place: pick one direction to add to your first choice.",
@@ -569,7 +569,7 @@
         "First interest",
         "Second interest"
       ],
-      "try": "Try it in 20 minutes",
+      "try": "Try this in 20 minutes",
       "after": "When done, ask yourself what part of this task you'd happily repeat tomorrow.",
       "bfEyebrow": "Free test",
       "bfHeading": "What working conditions feel most comfortable to you?",
@@ -752,7 +752,7 @@
             "Data Visualization Specialist",
             "Finds patterns in numbers and displays them using charts and maps."
           ],
-          "Recall a moment when an app screen was confusing. Note three specific details that caused trouble, sketch your fix on paper, show it to a friend, and see if they can navigate without hints."
+          "Think of a screen in an app that left you confused. Jot down three things that got in your way and sketch a new version on paper. Show it to a friend and see if they can complete the task without hints."
         ],
         "IS": [
           "Understanding people and finding solutions",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Printable tests (PDF)",
       "careerWork": "Which tasks would you enjoy doing every day? Rate 30 activities and explore careers that bring your interests together.",
       "careerJobs": "Weighing two job offers? Compare the day-to-day tasks in each role with the activities you enjoy most.",
-      "title": "Career and personality tests · DISC & Big Five",
+      "title": "5 free tests for personality, careers and relationships",
       "description": "Explore your DISC style, temperament, Big Five traits, career interests or attachment style. Five free tests with instant results and no sign-up.",
       "eyebrow": "Tests",
-      "h1": "Free career and personality tests",
-      "lead": "What would you like to understand about yourself? Choose a test and see your results as soon as you finish.",
+      "h1": "5 free tests for personality, careers and relationships",
+      "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
       "items": [
         { "test": "disc", "name": "DISC test", "text": "How you act, communicate and make decisions. You will see your primary style out of four (D, I, S, C), which of the 16 profiles fits you, and your strengths and growth areas.", "facts": ["96 statements · about 10 minutes", "4 styles, 16 profiles", "Free, no sign-up"], "button": "Take the DISC test", "more": "What is DISC?" },
         { "test": "bigfive", "name": "Big Five personality test", "text": "The five core personality traits studied in modern psychology: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.", "facts": ["100 statements · about 15 minutes", "5 traits, 10 aspects", "Free, no sign-up"], "button": "Take the Big Five test", "more": "What is the Big Five?" }
       ],
+      "guide": {
+        "example": "Sample free result",
+        "minutes": "about 6 minutes",
+        "questions": {
+          "disc": {
+            "question": "How do I communicate and make decisions?",
+            "result": "Your behavioral style and tips for working with others"
+          },
+          "bigfive": {
+            "question": "Which personality traits shape my habits?",
+            "result": "Five traits, each broken down into two aspects"
+          },
+          "career": {
+            "question": "What kind of work would I enjoy?",
+            "result": "Three career ideas and a 20-minute activity"
+          },
+          "temperament": {
+            "question": "Can I be a mix of two temperaments?",
+            "result": "Your position on a map of four temperaments"
+          },
+          "attachment": {
+            "question": "How do I handle closeness and distance in a relationship?",
+            "result": "Two scores and a conversation guide"
+          }
+        },
+        "bigfive": {
+          "title": "Free Big Five personality test with all 10 aspects",
+          "description": "Take the Big Five test without signing up. In about 15 minutes, see how you score on five personality traits and the two aspects of each.",
+          "heading": "Easy to meet people, hard to speak up?",
+          "example": "Look at the two sides of extraversion. Someone with high enthusiasm and lower assertiveness might happily introduce new colleagues to the team yet hesitate to disagree in a meeting.",
+          "question": "How can I spot my strengths and weaknesses?",
+          "answer": "Think of two times the same habit worked for you and got in your way. An eye for detail can catch an error in a contract or hold up a first draft. Next time, decide in advance how long the review deserves.",
+          "context": "MBTI describes a personality type. DISC focuses on how you interact with others. The Big Five shows where you fall on each trait."
+        },
+        "temperament": {
+          "title": "Free temperament test with a map of all four types",
+          "description": "Answer 40 questions to see where you fall on a temperament map and why a blend of two types might sound like you.",
+          "heading": "Can I be both sanguine and phlegmatic?",
+          "example": "A dot near the top center suggests you tend to stay calm. You might lead the conversation with friends and hang back to listen when everyone is new to you.",
+          "question": "How can I tell which temperament fits me best?",
+          "answer": "Think of two meetings where plans changed unexpectedly. Who spoke up first with an idea? How long did it take you to feel settled again? These questions separate taking the lead from how you respond to change.",
+          "context": "The DISC Test team built this map using items from the BFAS. The map and its interpretation are free."
+        },
+        "career": {
+          "privacy": "Your free result stays in this browser. If you order a report, we receive the details needed to prepare and send it.",
+          "title": "Free career interest test for adults, no sign-up",
+          "description": "Exploring a career change? Answer 30 questions about activities you enjoy. Get three job ideas and a 20-minute task to try at home.",
+          "heading": "What jobs might come up?",
+          "example": "Suppose you enjoy finding patterns and coming up with ways to show other people what you’ve found. Here are three jobs that bring those interests together.",
+          "question": "How can I change careers at 35 without starting over?",
+          "answer": "Pick one job posting and highlight tasks you’ve already done. If you’ve helped customers use an app, turn a common question into a short how-to guide. That gives you a taste of technical writing and a sample of your work.",
+          "context": "The DISC Test team wrote the questions using John Holland’s model of vocational interests. This questionnaire hasn’t been validated. A personalized PDF report is available for a fee."
+        },
+        "attachment": {
+          "title": "Free attachment style test for romantic relationships",
+          "description": "Explore how you respond to closeness and time apart in 12 situations. Get a free explanation of your scores and a conversation guide without signing up.",
+          "heading": "Why is it so hard when my partner needs a break from a conversation?",
+          "example": "After an argument, your partner suggests talking later. If the uncertainty is what hurts, try asking for a specific time. “I’d feel better if we had a plan. Can we talk after dinner?”",
+          "question": "Does worrying during a break mean I have an anxious attachment style?",
+          "answer": "One incident can’t tell you that. Think about how waiting feels when you know exactly when you’ll talk again. If that makes it easier, agree on a time to reconnect the next time either of you needs a break.",
+          "context": "We average the ratings on the DISC Test questionnaire separately for anxiety and avoidance, reversing some scores. The two scales give nine possible profiles. The guide is free. An in-depth PDF report costs extra."
+        }
+      },
       "chooseTitle": "Which test should I take?",
       "choose": [
         "DISC is about behavior: how you come across at work, on a team and in conversation. It is handy before a job interview, when a new team is getting to know each other, or when you want to work better with colleagues.",

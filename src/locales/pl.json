@@ -560,7 +560,7 @@
       "manyText": "Trzy lub więcej kierunków otrzymały ten sam maksymalny wynik. Z którymi dwoma chciałbyś się bliżej poznać?",
       "scores": "Profil zainteresowań",
       "scoreLabel": "z 20",
-      "scoresNote": "Każde z pięciu zadań daje od 0 do 4 punktów. Im wyższa suma, tym bardziej takie zadania Ci się podoba. Punkty nie oceniają umiejętności.",
+      "scoresNote": "W każdym z sześciu obszarów sumujemy oceny pięciu zajęć, od 0 do 4 punktów za każde. Im wyższa suma, tym większe zainteresowanie. Test nie mierzy zdolności.",
       "pairTitle": "Trzy zawody, które warto poznać",
       "pairHint": "W tych zawodach łączą się dwa Twoje główne zainteresowania.",
       "tieHint": "Drugie miejsce dzielą kilka kierunków. Wybierz jeden z nich jako uzupełnienie pierwszego.",
@@ -752,7 +752,7 @@
             "Specjalista ds. wizualizacji danych",
             "Szuka wzorców w liczbach i przedstawia je za pomocą wykresów i map."
           ],
-          "Pomyśl, na którym ekranie aplikacji Ci było trudno się zorientować. Zaznacz trzy elementy, które Ci przeszkadzały, i narysuj swój własny projekt. Pokaż go znajomemu i sprawdź, czy poradzi sobie bez wskazówek."
+          "Przypomnij sobie ekran aplikacji, na którym trudno było Ci się odnaleźć. Zapisz trzy rzeczy, które Ci przeszkadzały, i naszkicuj na papierze własną wersję. Pokaż ją komuś i sprawdź, czy wykona zadanie bez podpowiedzi."
         ],
         "IS": [
           "Rozumienie ludzi i znajdowanie rozwiązań",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Kwestionariusze do wydruku (PDF)",
       "careerWork": "Jakie zadania chętnie wykonujesz na co dzień? Oceń 30 czynności i sprawdź, w których zawodach możesz połączyć swoje zainteresowania.",
       "careerJobs": "Wahasz się między dwiema ofertami pracy? Porównaj codzienne zadania na obu stanowiskach z czynnościami, które sprawiają Ci najwięcej przyjemności.",
-      "title": "Testy osobowości i zainteresowań zawodowych · DISC & Big Five",
+      "title": "5 bezpłatnych testów o osobowości, pracy i związkach",
       "description": "Poznaj swój styl DISC, temperament, cechy Wielkiej Piątki, zainteresowania zawodowe i styl przywiązania. Pięć bezpłatnych testów bez rejestracji.",
       "eyebrow": "Testy",
-      "h1": "Bezpłatne testy osobowości i zainteresowań zawodowych",
-      "lead": "Czego chcesz się o sobie dowiedzieć? Wybierz test i sprawdź wynik od razu po udzieleniu ostatniej odpowiedzi.",
+      "h1": "5 bezpłatnych testów o osobowości, pracy i związkach",
+      "lead": "Wybierz pytanie, które Cię interesuje. Porównaj czas potrzebny na każdy test i zobacz, jakie wyniki otrzymasz bezpłatnie i bez rejestracji.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Jak działasz, komunikujesz się i podejmujesz decyzje. Zobaczysz swój styl wiodący spośród czterech (D, I, S, C), dowiesz się, który z 16 profili do ciebie pasuje, jakie masz mocne strony i obszary rozwoju.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
         { "test": "bigfive", "name": "Test Wielkiej Piątki (Big Five)", "text": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność.", "facts": ["100 stwierdzeń · około 15 minut", "5 cech i 10 aspektów", "Za darmo, bez rejestracji"], "button": "Zrób test Wielkiej Piątki", "more": "Czym jest Wielka Piątka" }
       ],
+      "guide": {
+        "example": "Przykładowy bezpłatny wynik",
+        "minutes": "około 6 minut",
+        "questions": {
+          "disc": {
+            "question": "Jak rozmawiam z innymi i podejmuję decyzje?",
+            "result": "Twój styl zachowania i wskazówki dotyczące komunikacji"
+          },
+          "bigfive": {
+            "question": "Które cechy osobowości wpływają na moje nawyki?",
+            "result": "Pięć cech i ich dziesięć aspektów"
+          },
+          "career": {
+            "question": "Jaka praca sprawiałaby mi przyjemność?",
+            "result": "Trzy propozycje zawodów i zadanie na 20 minut"
+          },
+          "temperament": {
+            "question": "Czy mogę łączyć w sobie dwa typy temperamentu?",
+            "result": "Twoje miejsce na mapie czterech temperamentów"
+          },
+          "attachment": {
+            "question": "Jak reaguję na bliskość i dystans w związku?",
+            "result": "Wyniki na dwóch skalach i wskazówki do rozmowy"
+          }
+        },
+        "bigfive": {
+          "title": "Bezpłatny test Wielkiej Piątki z 10 aspektami osobowości",
+          "description": "Wypełnij test Big Five bez rejestracji. W około 15 minut poznasz swój profil pięciu cech osobowości i po dwa aspekty każdej z nich.",
+          "heading": "Łatwo Ci nawiązać znajomość, ale trudno wyrazić sprzeciw?",
+          "example": "Przyjrzyj się dwóm aspektom ekstrawersji. Osoba o dużym entuzjazmie i mniejszej asertywności może chętnie przedstawiać nowych współpracowników zespołowi, a na zebraniu wahać się, czy wyrazić odmienne zdanie.",
+          "question": "Jak rozpoznać swoje mocne i słabe strony?",
+          "answer": "Przypomnij sobie, kiedy ten sam nawyk Ci pomógł, a kiedy przeszkodził. Dbałość o szczegóły pomaga wychwycić błąd w umowie, ale bywa też powodem opóźnienia pierwszej wersji tekstu. Z góry ustal, ile czasu poświęcisz na sprawdzanie.",
+          "context": "MBTI opisuje typ osobowości, a DISC skupia się na zachowaniu w kontaktach z ludźmi. Wielka Piątka pokazuje Twoje miejsce na skali każdej cechy."
+        },
+        "temperament": {
+          "title": "Bezpłatny test temperamentu z mapą czterech typów",
+          "description": "Odpowiedz na 40 pytań i znajdź swoje miejsce na mapie temperamentów. Sprawdź, dlaczego możesz dostrzegać u siebie cechy dwóch typów.",
+          "heading": "Czy można być jednocześnie sangwinikiem i flegmatykiem?",
+          "example": "Punkt pośrodku górnej części mapy sugeruje, że zwykle zachowujesz spokój. Wśród znajomych możesz nadawać ton rozmowie, a w nowym gronie wolisz najpierw posłuchać.",
+          "question": "Jak sprawdzić, który temperament u mnie przeważa?",
+          "answer": "Przypomnij sobie dwa spotkania, podczas których nagle zmieniły się plany. Kto pierwszy zaproponował inne rozwiązanie? Ile czasu zajęło Ci odzyskanie spokoju? W ten sposób oddzielisz inicjatywę w rozmowie od reakcji na zmianę.",
+          "context": "Zespół DISC Test przetłumaczył stwierdzenia z kwestionariusza BFAS i opracował mapę. Mapa i jej omówienie są bezpłatne."
+        },
+        "career": {
+          "privacy": "Bezpłatny wynik zapisuje się w przeglądarce. Jeśli zamówisz raport, otrzymamy dane potrzebne do jego przygotowania i wysłania.",
+          "title": "Bezpłatny test zainteresowań zawodowych dla dorosłych",
+          "description": "Myślisz o zmianie zawodu? Odpowiedz bez rejestracji na 30 pytań o zainteresowania. Poznaj trzy propozycje zawodów i wypróbuj zadanie na 20 minut.",
+          "heading": "Jakie zawody mogą pojawić się w wyniku?",
+          "example": "Załóżmy, że lubisz odkrywać prawidłowości w danych i szukać sposobów na pokazanie innym swoich odkryć. Te trzy zawody łączą oba zainteresowania.",
+          "question": "Jak zmienić zawód w wieku 35 lat i wykorzystać dotychczasowe doświadczenie?",
+          "answer": "Wybierz ogłoszenie o pracę i zaznacz zadania, które już znasz z praktyki. Masz doświadczenie w tłumaczeniu klientom, jak korzystać z aplikacji? Napisz krótką instrukcję w odpowiedzi na częste pytanie. Tak możesz spróbować swoich sił w pisaniu dokumentacji technicznej.",
+          "context": "Zespół DISC Test ułożył pytania na podstawie modelu zainteresowań zawodowych Johna Hollanda. Kwestionariusz nie przeszedł jeszcze walidacji. Indywidualny raport PDF można kupić osobno."
+        },
+        "attachment": {
+          "title": "Bezpłatny test stylu przywiązania w związku",
+          "description": "Jak reagujesz na bliskość i dystans? Oceń swoje reakcje w 12 sytuacjach. Bez rejestracji otrzymasz bezpłatne omówienie wyników i wskazówki do rozmowy.",
+          "heading": "Dlaczego tak trudno mi znieść przerwę w rozmowie?",
+          "example": "Po kłótni druga osoba proponuje, żeby wrócić do tematu później. Jeśli niepokoi Cię niepewność, spróbuj ustalić konkretną porę. „Będzie mi łatwiej, jeśli ustalimy, kiedy wrócimy do rozmowy. Może po kolacji?”",
+          "question": "Czy niepokój w czasie przerwy świadczy o lękowym stylu przywiązania?",
+          "answer": "Jedna sytuacja to za mało, żeby to ocenić. Jak się czujesz, gdy dokładnie wiesz, o której wrócicie do rozmowy? Jeśli wtedy łatwiej Ci czekać, następnym razem możecie wcześniej ustalić godzinę.",
+          "context": "W kwestionariuszu DISC Test odwracamy punktację części odpowiedzi i osobno obliczamy średnie dla lęku i unikania bliskości. Dwie skale dają dziewięć możliwych profili. Wskazówki są bezpłatne, a szczegółowy raport PDF jest płatny."
+        }
+      },
       "chooseTitle": "Który test wybrać?",
       "choose": [
         "DISC dotyczy zachowania: tego, jak działasz w pracy, w zespole i w rozmowach z ludźmi. Przydaje się przed rozmową kwalifikacyjną, gdy nowy zespół się poznaje, albo gdy chcesz lepiej współpracować z innymi.",

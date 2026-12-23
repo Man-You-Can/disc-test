@@ -60,7 +60,7 @@ function forLanguage(L) {
       const cta='<aside class="bf-cta"><p class="bf-ctat">'+esc(copy.ctaTitle)+'</p><p>'+esc(copy.ctaText)+'</p>'+
         '<a href="../" class="btn" data-goal="tp-article-start">'+esc(t.start)+'</a></aside>';
       const content='<article class="tp-guide"><div class="eyebrow">'+esc(t.nav)+'</div><h1>'+esc(a.title)+'</h1>'+
-        '<p class="lead">'+esc(a.lead)+'</p>'+(isPdf?'<div class="card">'+form.html+'</div>':'')+map+sections+activity+faq+more+cta+sources+
+        '<p class="lead">'+esc(a.lead)+'</p>'+(isPdf?'<div class="card">'+form.html+'</div>':'')+map+sections+activity+require('../test-guide').practical(L,'temperament',a.slug,esc)+faq+more+cta+sources+
         '<h2>'+esc(copy.related)+'</h2>'+links(a.related.map(slug=>bySlug.get(slug)),'../',esc)+'</article>';
       yield [a.slug,{
         title:a.title,description,article:!isPdf,freeTest:true,navKey:'tp:'+a.slug,

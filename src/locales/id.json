@@ -560,7 +560,7 @@
       "manyText": "Tiga atau lebih bidang mendapat nilai maksimal yang sama. Dua bidang mana yang ingin Anda pelajari lebih dekat?",
       "scores": "Profil minat",
       "scoreLabel": "dari 20",
-      "scoresNote": "Setiap aktivitas mendapat skor 0-4. Semakin tinggi totalnya, semakin menarik tugas tersebut bagi Anda. Skor ini bukan penilaian kemampuan.",
+      "scoresNote": "Untuk setiap bidang dari enam bidang minat, kami menjumlahkan skor lima kegiatan. Setiap kegiatan mendapat 0 hingga 4 poin. Makin tinggi jumlahnya, makin besar minat Anda. Tes ini tidak mengukur kemampuan.",
       "pairTitle": "Tiga pekerjaan untuk dicoba",
       "pairHint": "Di pekerjaan ini, dua minat utama Anda digabungkan.",
       "tieHint": "Beberapa bidang berbagi peringkat kedua. Pilih satu sebagai tambahan dari yang pertama.",
@@ -569,7 +569,7 @@
         "Bidang pertama",
         "Bidang kedua"
       ],
-      "try": "Coba selama 20 menit",
+      "try": "Latihan selama 20 menit",
       "after": "Setelah selesai, tanyakan pada diri sendiri bagian mana dari tugas ini yang Anda sukai untuk diulang besok.",
       "bfEyebrow": "Tes gratis",
       "bfHeading": "Dalam kondisi apa Anda merasa lebih nyaman bekerja?",
@@ -752,7 +752,7 @@
             "Spesialis visualisasi data",
             "Mencari pola dalam angka dan mempresentasikannya lewat grafik serta peta."
           ],
-          "Ingat layar aplikasi mana yang sulit dipahami. Tandai tiga hal yang menghambat, gambarkan solusimu di kertas, lalu tunjukkan pada teman untuk dicoba tanpa petunjuk."
+          "Ingat satu tampilan aplikasi yang membingungkan Anda. Catat tiga hal yang menyulitkan dan buat sketsa tampilan baru di kertas. Tunjukkan kepada teman dan lihat apakah ia bisa menyelesaikan tugasnya tanpa petunjuk."
         ],
         "IS": [
           "Memahami orang dan menemukan solusi",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Kuesioner siap cetak (PDF)",
       "careerWork": "Tugas apa yang ingin Anda lakukan setiap hari? Nilai 30 kegiatan dan temukan pekerjaan yang memadukan minat Anda.",
       "careerJobs": "Bimbang memilih antara dua lowongan? Bandingkan tugas sehari-hari di setiap posisi dengan kegiatan yang paling Anda sukai.",
-      "title": "Tes kepribadian dan minat karier · DISC & Big Five",
+      "title": "5 tes gratis tentang kepribadian, karier, dan hubungan",
       "description": "Kenali gaya DISC, temperamen, sifat Big Five, minat karier, dan gaya kelekatan Anda lewat lima tes gratis. Hasil langsung tanpa registrasi.",
       "eyebrow": "Tes",
-      "h1": "Tes kepribadian dan minat karier gratis",
-      "lead": "Apa yang ingin Anda ketahui tentang diri Anda? Pilih tes dan lihat hasilnya begitu selesai menjawab.",
+      "h1": "5 tes gratis tentang kepribadian, karier, dan hubungan",
+      "lead": "Pilih pertanyaan yang ingin Anda jawab. Bandingkan waktu pengerjaan setiap tes dan lihat hasil yang bisa Anda dapatkan secara gratis tanpa mendaftar.",
       "items": [
         { "test": "disc", "name": "Tes DISC", "text": "Cara Anda bertindak, berkomunikasi, dan mengambil keputusan. Anda akan melihat gaya utama Anda dari empat gaya (D, I, S, C), profil mana dari 16 profil yang paling cocok, serta kekuatan dan area pengembangan Anda.", "facts": ["96 pernyataan · sekitar 10 menit", "4 gaya dan 16 profil", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes DISC", "more": "Apa itu DISC" },
         { "test": "bigfive", "name": "Tes kepribadian Big Five", "text": "Lima sifat utama kepribadian yang diteliti psikologi modern: keterbukaan terhadap pengalaman, kehati-hatian, ekstraversi, keramahan, dan neurotisisme.", "facts": ["100 pernyataan · sekitar 15 menit", "5 sifat dan 10 aspek", "Gratis, tanpa pendaftaran"], "button": "Kerjakan tes Big Five", "more": "Apa itu Big Five" }
       ],
+      "guide": {
+        "example": "Contoh hasil gratis",
+        "minutes": "sekitar 6 menit",
+        "questions": {
+          "disc": {
+            "question": "Bagaimana cara saya berkomunikasi dan mengambil keputusan?",
+            "result": "Gaya perilaku Anda dan kiat berkomunikasi"
+          },
+          "bigfive": {
+            "question": "Sifat apa yang memengaruhi kebiasaan saya sehari-hari?",
+            "result": "Lima sifat kepribadian dan sepuluh aspeknya"
+          },
+          "career": {
+            "question": "Pekerjaan seperti apa yang akan saya nikmati?",
+            "result": "Tiga pilihan profesi dan latihan selama 20 menit"
+          },
+          "temperament": {
+            "question": "Bisakah saya memiliki dua tipe temperamen sekaligus?",
+            "result": "Posisi Anda pada peta empat temperamen"
+          },
+          "attachment": {
+            "question": "Bagaimana reaksi saya saat pasangan ingin dekat atau butuh ruang?",
+            "result": "Skor pada dua skala dan panduan untuk mengobrol dengan pasangan"
+          }
+        },
+        "bigfive": {
+          "title": "Tes kepribadian Big Five gratis dengan 10 aspek",
+          "description": "Ikuti tes Big Five tanpa mendaftar. Dalam sekitar 15 menit, Anda bisa melihat skor lima sifat kepribadian beserta dua aspek dari setiap sifat.",
+          "heading": "Mudah berkenalan, tetapi sulit menyatakan ketidaksetujuan?",
+          "example": "Perhatikan kedua aspek ekstraversi. Orang yang antusias tetapi kurang tegas mungkin senang memperkenalkan rekan baru kepada tim, namun ragu mengutarakan pendapat yang berbeda saat rapat.",
+          "question": "Bagaimana cara mengenali kelebihan dan kekurangan saya?",
+          "answer": "Ingat kapan suatu kebiasaan membantu Anda dan kapan justru menghambat. Ketelitian bisa membantu Anda menemukan kesalahan dalam kontrak, tetapi juga bisa membuat draf awal terlambat dikirim. Coba tentukan dulu batas waktu untuk memeriksa tulisan.",
+          "context": "MBTI menggambarkan tipe kepribadian. DISC membahas cara Anda berinteraksi dengan orang lain. Big Five menunjukkan posisi Anda pada skala masing-masing sifat."
+        },
+        "temperament": {
+          "title": "Tes temperamen gratis dengan peta empat tipe",
+          "description": "Jawab 40 pertanyaan untuk melihat posisi Anda pada peta temperamen dan memahami mengapa dua tipe sekaligus bisa terasa cocok.",
+          "heading": "Bisakah saya memiliki sifat sanguinis sekaligus plegmatis?",
+          "example": "Titik di bagian tengah atas peta menunjukkan bahwa Anda biasanya tetap tenang. Di antara teman dekat, Anda mungkin sering memimpin obrolan. Di lingkungan baru, Anda mungkin lebih suka menyimak dahulu.",
+          "question": "Bagaimana cara mengetahui temperamen saya yang lebih dominan?",
+          "answer": "Ingat dua rapat ketika rencana berubah mendadak. Siapa yang pertama kali mengusulkan alternatif? Berapa lama sampai Anda kembali tenang? Dua pertanyaan ini membantu membedakan inisiatif dalam percakapan dan reaksi terhadap perubahan.",
+          "context": "Tim DISC Test menerjemahkan butir pernyataan BFAS dan menyusun peta ini. Peta beserta penjelasannya tersedia gratis."
+        },
+        "career": {
+          "privacy": "Hasil gratis tersimpan di peramban Anda. Jika Anda memesan laporan, kami menerima data yang diperlukan untuk menyiapkan dan mengirimkannya.",
+          "title": "Tes minat karier gratis untuk orang dewasa",
+          "description": "Ingin beralih karier? Jawab 30 pertanyaan tentang kegiatan yang Anda sukai. Dapatkan tiga pilihan profesi dan latihan selama 20 menit tanpa perlu mendaftar.",
+          "heading": "Profesi apa saja yang mungkin muncul dalam hasil tes?",
+          "example": "Misalnya, Anda suka menemukan pola dalam data dan mencari cara untuk menjelaskan temuan itu kepada orang lain. Ketiga profesi ini memadukan kedua minat tersebut.",
+          "question": "Bagaimana cara beralih karier pada usia 35 tahun tanpa memulai dari nol?",
+          "answer": "Pilih satu lowongan dan tandai tugas yang pernah Anda kerjakan. Jika Anda pernah membantu pelanggan menggunakan aplikasi, coba tulis panduan singkat untuk menjawab satu pertanyaan umum. Dengan begitu, Anda bisa menjajal pekerjaan penulis teknis.",
+          "context": "Tim DISC Test menyusun pertanyaan berdasarkan model minat kerja John Holland. Kuesioner ini belum melalui uji validitas. Laporan pribadi dalam format PDF dapat dibeli secara terpisah."
+        },
+        "attachment": {
+          "title": "Tes gaya kelekatan dalam hubungan romantis gratis",
+          "description": "Kenali reaksi Anda saat pasangan mendekat atau menjaga jarak melalui 12 situasi. Dapatkan penjelasan dan panduan percakapan gratis tanpa mendaftar.",
+          "heading": "Mengapa saya gelisah saat pasangan ingin menunda pembicaraan?",
+          "example": "Setelah bertengkar, pasangan ingin melanjutkan obrolan nanti. Jika ketidakpastian membuat Anda gelisah, coba sepakati waktunya. “Aku lebih tenang kalau tahu kapan kita bisa lanjut ngobrol. Setelah makan malam, boleh?”",
+          "question": "Kalau saya gelisah saat menunggu, apakah gaya kelekatan saya cemas?",
+          "answer": "Satu kejadian saja belum cukup untuk menyimpulkannya. Bagaimana rasanya menunggu saat Anda tahu persis kapan obrolan akan berlanjut? Jika terasa lebih mudah, coba sepakati waktunya saat salah satu dari Anda butuh jeda.",
+          "context": "Dalam kuesioner DISC Test ini, beberapa butir diberi skor terbalik. Kami menghitung rata-rata kecemasan dan penghindaran secara terpisah. Kombinasinya menghasilkan sembilan kemungkinan profil. Panduan tersedia gratis, sedangkan laporan PDF terperinci berbayar."
+        }
+      },
       "chooseTitle": "Tes mana yang sebaiknya dipilih?",
       "choose": [
         "DISC membahas perilaku: cara Anda bersikap di tempat kerja, dalam tim, dan saat berkomunikasi. Tes ini berguna sebelum wawancara kerja, saat tim baru saling mengenal, atau ketika Anda ingin bekerja sama lebih baik dengan rekan kerja.",

@@ -74,7 +74,7 @@
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../manifest.webmanifest">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Cara menjajaki profesi baru sebelum beralih karier","name":"Cara menjajaki profesi baru sebelum beralih karier","description":"Jika ingin pindah kerja, berguna untuk dulu memahami apa yang benar-benar melelahkan. Penyebabnya bisa ada pada tugas, jadwal, jumlah pertemuan, atau cara pengelolaan.","url":"https://disc-test.org/id/career-test/change-career/","inLanguage":"id","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"DISC Test","url":"https://disc-test.org/"},"image":"https://disc-test.org/og/id.png","publisher":{"@type":"Organization","name":"DISC Test","url":"https://disc-test.org/","logo":"https://disc-test.org/icon-512.png"},"isPartOf":{"@type":"WebSite","name":"DISC Test","url":"https://disc-test.org/"}},{"@context":"https://schema.org","@type":"Organization","name":"DISC Test","url":"https://disc-test.org/","logo":"https://disc-test.org/icon-512.png","email":"info@disc-test.org"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://disc-test.org/id/"},{"@type":"ListItem","position":2,"name":"Tes minat karier","item":"https://disc-test.org/id/career-test/"},{"@type":"ListItem","position":3,"name":"Cara beralih karier","item":"https://disc-test.org/id/career-test/change-career/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Cara menjajaki profesi baru sebelum beralih karier","name":"Cara menjajaki profesi baru sebelum beralih karier","description":"Jika ingin pindah kerja, berguna untuk dulu memahami apa yang benar-benar melelahkan. Penyebabnya bisa ada pada tugas, jadwal, jumlah pertemuan, atau cara pengelolaan.","url":"https://disc-test.org/id/career-test/change-career/","inLanguage":"id","datePublished":"2026-12-22","dateModified":"2026-12-23","author":{"@type":"Organization","name":"DISC Test","url":"https://disc-test.org/"},"image":"https://disc-test.org/og/id.png","publisher":{"@type":"Organization","name":"DISC Test","url":"https://disc-test.org/","logo":"https://disc-test.org/icon-512.png"},"isPartOf":{"@type":"WebSite","name":"DISC Test","url":"https://disc-test.org/"}},{"@context":"https://schema.org","@type":"Organization","name":"DISC Test","url":"https://disc-test.org/","logo":"https://disc-test.org/icon-512.png","email":"info@disc-test.org"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://disc-test.org/id/"},{"@type":"ListItem","position":2,"name":"Tes minat karier","item":"https://disc-test.org/id/career-test/"},{"@type":"ListItem","position":3,"name":"Cara beralih karier","item":"https://disc-test.org/id/career-test/change-career/"}]}]</script>
 <link rel="preload" href="/fonts/golos-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Unbounded';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/unbounded-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
@@ -1041,6 +1041,44 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
  .cg-pages a{display:flex;gap:14px;align-items:center}
  .cg-pages img{width:90px}
 }
+
+.test-picker,.sample-result{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-block:24px;overflow-wrap:anywhere}
+.content .test-picker a{display:grid;grid-template-columns:1.55fr 1fr auto;align-items:center;gap:8px 18px;padding:15px 20px;text-decoration:none;color:inherit;line-height:1.38}
+.test-picker a+a{border-block-start:1px solid var(--line)}
+.test-picker a:first-child{border-radius:15px 15px 0 0}.test-picker a:last-child{border-radius:0 0 15px 15px}
+.test-picker a:is(:hover,:focus-visible){background:var(--soft)}
+.test-picker a:is(:hover,:focus-visible) strong,.sample-read a,.sample-context a{text-decoration:underline;text-underline-offset:.2em}
+.test-picker a span{min-width:0}.test-picker b{font-size:.92em}.test-picker span:last-child{font-size:1.3em}
+.test-picker small,.sample-result small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-block-start:4px}
+.content .sample-result{padding:clamp(16px,3vw,26px);text-align:start;font-size:1rem;line-height:1.55;scroll-margin-block-start:80px}
+.content .sample-caption{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+.content .sample-result h2{margin:0 0 12px;font-size:clamp(1.2rem,3vw,1.45rem);line-height:1.26;letter-spacing:normal}
+.content .sample-result p{font-size:inherit;line-height:inherit;margin:10px 0;color:inherit}
+.content .sample-result :last-child{margin-block-end:0}
+.sample-result a,.sample-context a{color:inherit;font-weight:600}
+.content .sample-result .sample-read{margin-block-start:18px}
+.sample-chart,.sample-trait{display:grid;align-items:center;gap:12px 18px;margin-block:14px}
+.sample-trait{grid-template-columns:1.2fr 1fr 1fr;font-size:.92em}
+.sample-trait>*{min-width:0}
+.sample-trait span,.sample-trait strong{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px;line-height:1.32}
+.sample-trait bdi,.sample-chart bdi{font-variant-numeric:tabular-nums;font-weight:600}
+.sample-trait i,.sample-trait i:before{display:block;height:6px;border-radius:4px;grid-column:1/-1;background:var(--soft)}
+.sample-trait i:before{content:"";width:var(--score);background:#44847c}.sample-trait:nth-child(3) i:before{background:#5475bb}
+.sample-chart{grid-template-columns:1.3fr 1fr}.sample-chart span{display:block;margin-top:5px}
+.sample-map{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;border-radius:12px;overflow:hidden}
+.sample-chart .sample-map span{margin:0;padding:16px 4px;min-height:70px;font-weight:600;display:grid;align-items:center;text-align:center;color:#223846;font-size:.85em;line-height:1.25}
+.sample-map span:nth-child(1){background:#cfebdf}.sample-map span:nth-child(2){background:#ffdfa9}
+.sample-map span:nth-child(3){background:#d6e2fc}.sample-map span:nth-child(4){background:#ffceba}
+.sample-map i{position:absolute;background:#152838;border:3px solid white;width:18px;height:18px;border-radius:50%;box-shadow:0 2px 6px #1528384d;transform:translate(-50%,-50%)}
+.content .sample-jobs{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:6px;margin:14px 0 18px}
+.content .sample-jobs li{background:var(--soft);border-radius:8px;padding:6px 12px;margin:0;font-size:.95em;font-weight:600}
+@media(max-width:680px){
+.content .test-picker a{grid-template-columns:1fr auto;padding:14px;gap:6px 10px}
+.test-picker span:last-child{grid-row:1/3;grid-column:2}
+.test-picker span:nth-child(2) small{display:inline}.test-picker span:nth-child(2) small:before{content:" · "}
+.sample-chart{grid-template-columns:1fr}.sample-trait{grid-template-columns:1fr 1fr;align-items:end;gap:8px 14px}
+.sample-trait strong{grid-column:1/-1}.sample-trait span{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -1054,10 +1092,10 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
   <nav class="crumbs"><a href="../../../id/">Beranda</a><span>›</span><a href="../">Tes minat karier</a><span>›</span><span aria-current="page">Cara beralih karier</span></nav>
   <main class="content"><article class="cg-guide"><div class="eyebrow">Pilihan karier</div><h1>Cara menjajaki profesi baru sebelum beralih karier</h1>
         <p class="lead">Jika ingin pindah kerja, berguna untuk dulu memahami apa yang benar-benar melelahkan. Penyebabnya bisa ada pada tugas, jadwal, jumlah pertemuan, atau cara pengelolaan.</p>
-        <h2>Tinjau satu minggu kerja</h2><p>Catat pekerjaan yang Anda lakukan dan perasaan Anda setelah menyelesaikannya. Apakah Anda masih ingin melakukan pekerjaan itu jika jadwal atau lingkungan kerjanya berubah?</p><h2>Pengalaman apa yang bisa Anda gunakan?</h2><p>Baca iklan lowongan di bidang baru. Tandai tugas yang pernah Anda kerjakan, lalu pilih satu keterampilan yang masih perlu dikembangkan.</p><h2>Mulai dari percobaan kecil</h2><p>Coba satu tugas yang menyerupai pekerjaan nyata. Tunjukkan hasilnya kepada orang yang bekerja di bidang itu dan minta satu saran perbaikan.</p>
+        <h2>Tinjau satu minggu kerja</h2><p>Catat pekerjaan yang Anda lakukan dan perasaan Anda setelah menyelesaikannya. Apakah Anda masih ingin melakukan pekerjaan itu jika jadwal atau lingkungan kerjanya berubah?</p><h2>Pengalaman apa yang bisa Anda gunakan?</h2><p>Baca iklan lowongan di bidang baru. Tandai tugas yang pernah Anda kerjakan, lalu pilih satu keterampilan yang masih perlu dikembangkan.</p><h2>Mulai dari percobaan kecil</h2><p>Coba satu tugas yang menyerupai pekerjaan nyata. Tunjukkan hasilnya kepada orang yang bekerja di bidang itu dan minta satu saran perbaikan.</p><section class="sample-result" id="practical"><h2>Bagaimana cara beralih karier pada usia 35 tahun tanpa memulai dari nol?</h2><p>Pilih satu lowongan dan tandai tugas yang pernah Anda kerjakan. Jika Anda pernah membantu pelanggan menggunakan aplikasi, coba tulis panduan singkat untuk menjawab satu pertanyaan umum. Dengan begitu, Anda bisa menjajal pekerjaan penulis teknis.</p></section>
         <aside class="bf-cta"><p class="bf-ctat">Kegiatan apa yang menarik bagi Anda?</p><p>Beri nilai pada 30 kegiatan. Lihat skor di enam bidang, kenali tiga profesi, lalu coba satu tugas singkat.</p>
           <a class="btn" href="../" data-goal="career-article-start">Mulai tes</a></aside>
-        <h2>Baca juga</h2><ul class="cg-links"><li><a href="../choose-a-career/">Cara memilih profesi<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../big-five/">Minat karier dan Big Five<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../report/">Laporan karier dalam PDF<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul></article><p class="updated"><time datetime="2026-12-22">Diperbarui 22 Desember 2026</time></p></main>
+        <h2>Baca juga</h2><ul class="cg-links"><li><a href="../choose-a-career/">Cara memilih profesi<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../big-five/">Minat karier dan Big Five<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="../report/">Laporan karier dalam PDF<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul></article><p class="updated"><time datetime="2026-12-23">Diperbarui 23 Desember 2026</time></p></main>
   <footer class="foot">
     <div class="row2"><span>Profesionalitas Karir · 30 Soal</span><span class="footlinks"><a href="../../../id/about/">Tentang proyek</a> · <a href="../../../id/services/">Layanan</a> · <a href="../../../id/business/">Untuk organisasi</a> · <a href="../../../id/gift/">Voucher hadiah</a> · <a href="../../../id/pair/">DISC Berdua</a> · <a href="../../../id/group/">Tes untuk kelompok</a> · <a href="../../../id/offer/">Syarat dan Ketentuan</a> · <a href="../../../id/contact/">Kontak</a> · <a href="../../../id/privacy/">Privasi</a></span></div>
     <nav class="materials" aria-label="Tes"><span class="mlabel">Tes</span><a href="../../../id/">Tes DISC</a><a href="../../../id/temperament/">Tes temperamen</a><a href="../../../id/big-five/">Big Five</a><a href="../../../id/career-test/">Tes minat karier</a><a href="../../../id/attachment/">Tes gaya kelekatan</a><a href="../../../id/tests/">Semua tes</a></nav><nav class="materials" aria-label="Materi tentang DISC"><span class="mlabel">Materi tentang DISC</span><a href="../../../id/disc/">Apa itu DISC</a><a href="../../../id/styles/">Empat gaya</a><a href="../../../id/profiles/">16 profil</a><a href="../../../id/results/">Cara membaca hasil</a><a href="../../../id/compatibility/">Kecocokan gaya</a><a href="../../../id/colors/">Warna DISC</a><a href="../../../id/teams/">DISC untuk tim</a><a href="../../../id/disc-vs-mbti/">DISC dan MBTI</a><a href="../../../id/pdf/">Tes DISC PDF</a><a href="../../../id/faq/">Tanya jawab</a></nav>

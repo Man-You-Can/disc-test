@@ -560,7 +560,7 @@
       "manyText": "Mindestens drei Bereiche liegen gemeinsam an der Spitze. Welche zwei möchten Sie genauer erkunden?",
       "scores": "Interessenprofil",
       "scoreLabel": "von 20",
-      "scoresNote": "Für jede der fünf Tätigkeiten gibt es 0 bis 4 Punkte. Eine hohe Summe zeigt, dass Sie diese Tätigkeiten interessieren. Sie sagt nichts darüber aus, wie gut Sie sie beherrschen.",
+      "scoresNote": "Für jeden der sechs Bereiche addieren wir die Bewertungen von fünf Tätigkeiten mit jeweils 0 bis 4 Punkten. Eine höhere Summe spricht für mehr Interesse. Der Test misst keine Fähigkeiten.",
       "pairTitle": "Drei Berufe zum Ausprobieren",
       "pairHint": "Diese Berufe verbinden zwei Ihrer wichtigsten Interessen.",
       "tieHint": "Mehrere Bereiche liegen auf Platz zwei. Welchen möchten Sie mit Ihrem stärksten Interesse verbinden?",
@@ -569,7 +569,7 @@
         "Erster Bereich",
         "Zweiter Bereich"
       ],
-      "try": "In 20 Minuten ausprobieren",
+      "try": "Eine Übung für 20 Minuten",
       "after": "Welchen Teil der Aufgabe würden Sie morgen gern noch einmal machen?",
       "bfEyebrow": "Kostenloser Test",
       "bfHeading": "Unter welchen Bedingungen arbeiten Sie gern?",
@@ -752,7 +752,7 @@
             "Spezialist für Datenvisualisierung",
             "Entdeckt Muster in Zahlen und stellt sie mit Diagrammen und Karten dar."
           ],
-          "Denken Sie daran, auf welchem Bildschirm-Interface Ihnen es schwer fiel, sich zurechtzufinden. Markieren Sie drei Hindernisse und skizzieren Sie Ihre Lösung auf Papier. Zeigen Sie es einem Bekannten und prüfen Sie, ob er es ohne Hinweise meistern kann."
+          "Denken Sie an eine App, in der Sie sich schlecht zurechtgefunden haben. Notieren Sie drei Dinge, die Sie gestört haben, und skizzieren Sie eine bessere Ansicht auf Papier. Zeigen Sie die Skizze einem Freund. Kommt er ohne Ihre Hilfe ans Ziel?"
         ],
         "IS": [
           "Menschen verstehen und Lösungen finden",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Fragebögen zum Ausdrucken (PDF)",
       "careerWork": "Welche Aufgaben würden Sie im Alltag gern übernehmen? Bewerten Sie 30 Tätigkeiten und entdecken Sie Berufe, die Ihre Interessen verbinden.",
       "careerJobs": "Sie schwanken zwischen zwei Stellen? Vergleichen Sie die täglichen Aufgaben beider Stellen mit den Tätigkeiten, die Sie besonders gern ausüben.",
-      "title": "Tests zu Persönlichkeit und Berufswahl · DISG & Big Five",
+      "title": "5 kostenlose Tests zu Persönlichkeit, Beruf und Beziehung",
       "description": "Fünf kostenlose Tests zu DISG, Temperament, Big Five, beruflichen Interessen und Bindungsstil. Ergebnisse sofort und ohne Anmeldung.",
       "eyebrow": "Tests",
-      "h1": "Kostenlose Tests zu Persönlichkeit und Berufswahl",
-      "lead": "Was möchten Sie über sich erfahren? Wählen Sie einen Test aus. Ihr Ergebnis sehen Sie gleich im Anschluss.",
+      "h1": "5 kostenlose Tests zu Persönlichkeit, Beruf und Beziehung",
+      "lead": "Was möchten Sie über sich erfahren? Vergleichen Sie, wie lange die Tests dauern und welche Ergebnisse Sie kostenlos und ohne Anmeldung erhalten.",
       "items": [
         { "test": "disc", "name": "DISG-Test", "text": "Wie Sie handeln, kommunizieren und entscheiden. Sie sehen Ihren Hauptstil unter den vier Stilen (D, I, S, C), welches der 16 Profile zu Ihnen passt, Ihre Stärken und Ihre Entwicklungsfelder.", "facts": ["96 Aussagen · etwa 10 Minuten", "4 Stile und 16 Profile", "Kostenlos, ohne Anmeldung"], "button": "DISG-Test starten", "more": "Was ist DISG?" },
         { "test": "bigfive", "name": "Big-Five-Persönlichkeitstest", "text": "Die fünf großen Persönlichkeitsmerkmale, mit denen die moderne Psychologie arbeitet: Offenheit für Erfahrungen, Gewissenhaftigkeit, Extraversion, Verträglichkeit und Neurotizismus.", "facts": ["100 Aussagen · etwa 15 Minuten", "5 Merkmale und 10 Aspekte", "Kostenlos, ohne Anmeldung"], "button": "Big-Five-Test starten", "more": "Was sind die Big Five?" }
       ],
+      "guide": {
+        "example": "Beispiel für ein kostenloses Ergebnis",
+        "minutes": "ca. 6 Minuten",
+        "questions": {
+          "disc": {
+            "question": "Wie kommuniziere ich und wie treffe ich Entscheidungen?",
+            "result": "Ihr Verhaltensstil und Tipps für Gespräche"
+          },
+          "bigfive": {
+            "question": "Welche Eigenschaften prägen meine Gewohnheiten?",
+            "result": "Fünf Persönlichkeitsmerkmale mit je zwei Aspekten"
+          },
+          "career": {
+            "question": "Welche Arbeit würde mir Spaß machen?",
+            "result": "Drei Berufsideen und eine Übung für 20 Minuten"
+          },
+          "temperament": {
+            "question": "Kann ich zwei Temperamente in mir vereinen?",
+            "result": "Ihr Punkt auf der Karte der vier Temperamente"
+          },
+          "attachment": {
+            "question": "Wie gehe ich in meiner Beziehung mit Nähe und Distanz um?",
+            "result": "Zwei Skalenwerte und ein Gesprächsleitfaden"
+          }
+        },
+        "bigfive": {
+          "title": "Kostenloser Big-Five-Test mit allen 10 Aspekten",
+          "description": "Machen Sie den Persönlichkeitstest ohne Anmeldung. In etwa 15 Minuten erhalten Sie Ihr Profil mit fünf Merkmalen und jeweils zwei Aspekten.",
+          "heading": "Leicht ins Gespräch kommen, aber ungern widersprechen?",
+          "example": "Schauen Sie sich die Extraversion an. Wer viel Enthusiasmus und weniger Durchsetzungsvermögen zeigt, stellt neue Kollegen vielleicht gern im Team vor, zögert aber, in einer Besprechung zu widersprechen.",
+          "question": "Wie erkenne ich meine Stärken und Schwächen?",
+          "answer": "Überlegen Sie, wann dieselbe Gewohnheit Ihnen geholfen und wann sie Sie gebremst hat. Wer genau hinsieht, entdeckt Fehler im Vertrag, braucht aber vielleicht zu lange für einen ersten Entwurf. Legen Sie vorher fest, wie viel Zeit Sie für die Prüfung einplanen.",
+          "context": "Der MBTI beschreibt einen Persönlichkeitstyp. Beim DISG geht es um Ihr Verhalten im Umgang mit anderen. Die Big Five zeigen für jedes Merkmal, wo Sie auf der Skala liegen."
+        },
+        "temperament": {
+          "title": "Kostenloser Temperamenttest mit Karte der vier Typen",
+          "description": "Beantworten Sie 40 Fragen und sehen Sie auf der Karte, welche Temperamente Ihnen liegen und warum auch zwei Typen zu Ihnen passen können.",
+          "heading": "Kann ich zugleich sanguinisch und phlegmatisch sein?",
+          "example": "Der Punkt oben in der Mitte deutet darauf hin, dass Sie meist gelassen bleiben. Im Freundeskreis geben Sie vielleicht den Ton an, während Sie in einer neuen Runde erst einmal zuhören.",
+          "question": "Wie finde ich heraus, welches Temperament überwiegt?",
+          "answer": "Denken Sie an zwei Besprechungen, in denen sich die Pläne plötzlich änderten. Wer schlug zuerst eine Alternative vor? Wie lange brauchten Sie, um wieder zur Ruhe zu kommen? So können Sie Eigeninitiative und den Umgang mit Veränderungen getrennt betrachten.",
+          "context": "Das Team von DISC Test hat die Aussagen der BFAS übersetzt und die Karte entwickelt. Karte und Auswertung sind kostenlos."
+        },
+        "career": {
+          "privacy": "Das kostenlose Ergebnis wird in Ihrem Browser gespeichert. Bei einer Bestellung erhalten wir die Angaben, die wir für die Erstellung und den Versand des Berichts benötigen.",
+          "title": "Kostenloser Berufswahltest für Erwachsene ohne Anmeldung",
+          "description": "Sie möchten sich beruflich neu orientieren? Beantworten Sie 30 Fragen zu Ihren Interessen. Sie erhalten drei Berufsvorschläge und eine 20-minütige Übung.",
+          "heading": "Welche Berufe könnte der Test vorschlagen?",
+          "example": "Angenommen, Sie entdecken gern Muster in Daten und überlegen sich, wie Sie anderen Ihre Erkenntnisse vermitteln können. Diese drei Berufe verbinden beides.",
+          "question": "Wie gelingt ein Berufswechsel mit 35, ohne bei null anzufangen?",
+          "answer": "Markieren Sie in einer Stellenanzeige Aufgaben, die Sie schon kennen. Haben Sie Kunden den Umgang mit einer App erklärt? Schreiben Sie zu einer häufigen Frage eine kurze Anleitung. So können Sie die Arbeit in der technischen Redaktion ausprobieren.",
+          "context": "Das Team von DISC Test hat die Fragen nach dem Interessenmodell von John Holland entwickelt. Der Fragebogen ist bislang nicht validiert. Ein persönlicher PDF-Bericht ist gegen Aufpreis erhältlich."
+        },
+        "attachment": {
+          "title": "Kostenloser Bindungsstil-Test für die Partnerschaft",
+          "description": "Wie erleben Sie Nähe und Distanz? Schätzen Sie Ihre Reaktionen in 12 Situationen ein. Sie erhalten eine kostenlose Auswertung und einen Gesprächsleitfaden ohne Anmeldung.",
+          "heading": "Warum fällt mir eine Gesprächspause so schwer?",
+          "example": "Nach einem Streit möchte Ihr Gegenüber erst später weiterreden. Wenn Ihnen die Ungewissheit zu schaffen macht, fragen Sie nach einem Zeitpunkt. „Es würde mir helfen, wenn wir uns verabreden. Reden wir nach dem Essen weiter?“",
+          "question": "Habe ich einen ängstlichen Bindungsstil, wenn mich die Pause beunruhigt?",
+          "answer": "Eine einzelne Situation reicht für diese Einschätzung nicht aus. Wie geht es Ihnen beim Warten, wenn Sie wissen, wann das Gespräch weitergeht? Falls Ihnen das hilft, können Sie den Zeitpunkt beim nächsten Mal gemeinsam festlegen.",
+          "context": "Bei diesem Fragebogen von DISC Test werden einige Werte umgepolt. Aus den getrennten Mittelwerten für Bindungsangst und Vermeidung ergeben sich neun mögliche Profile. Der Leitfaden ist kostenlos, der ausführliche PDF-Bericht kostenpflichtig."
+        }
+      },
       "chooseTitle": "Welcher Test ist der richtige?",
       "choose": [
         "Beim DISG-Test geht es um Verhalten: wie Sie im Beruf, im Team und im Gespräch auftreten. Er hilft vor einem Vorstellungsgespräch, wenn sich ein neues Team kennenlernt, oder wenn Sie besser mit Kolleginnen und Kollegen zusammenarbeiten möchten.",

@@ -560,7 +560,7 @@
       "manyText": "Trois domaines ou plus ont obtenu le même score maximal. Quels deux souhaitez-vous explorer davantage ?",
       "scores": "Profil d'intérêts",
       "scoreLabel": "sur 20",
-      "scoresNote": "Chaque activité donne de 0 à 4 points. Plus la somme est élevée, plus ces tâches vous intéressent. Les points ne mesurent pas les capacités.",
+      "scoresNote": "Pour chacun des six domaines, nous additionnons les notes de cinq activités, de 0 à 4 chacune. Plus le total est élevé, plus ces activités vous attirent. Le test ne mesure pas vos aptitudes.",
       "pairTitle": "Trois métiers à essayer",
       "pairHint": "Ces métiers combinent deux de vos principaux intérêts.",
       "tieHint": "Plusieurs domaines partagent la deuxième place. Choisissez-en un en plus du premier.",
@@ -569,7 +569,7 @@
         "Premier domaine",
         "Deuxième domaine"
       ],
-      "try": "Essayez en 20 minutes",
+      "try": "Un exercice de 20 minutes",
       "after": "Une fois fini, demandez-vous quelle partie de la tâche vous ferait plaisir de répéter demain.",
       "bfEyebrow": "Test gratuit",
       "bfHeading": "Dans quelles conditions travaillez-vous mieux ?",
@@ -752,7 +752,7 @@
             "Spécialiste en visualisation de données",
             "Découvre des motifs dans les chiffres et les présente sous forme de graphiques et cartes."
           ],
-          "Rappelez-vous une interface d'application où vous avez eu du mal. Notez trois obstacles et esquissez une solution sur papier. Montrez-la à un ami et voyez s'il y parvient sans aide."
+          "Repensez à un écran d’application où vous avez eu du mal à vous repérer. Relevez trois difficultés et dessinez votre version sur papier. Montrez-la à un proche et voyez s’il arrive à faire ce que vous aviez prévu sans votre aide."
         ],
         "IS": [
           "Comprendre les gens et trouver des solutions",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Questionnaires à imprimer (PDF)",
       "careerWork": "Qu’aimeriez-vous faire au quotidien ? Évaluez 30 activités et découvrez les métiers qui réunissent vos centres d’intérêt.",
       "careerJobs": "Vous hésitez entre deux postes ? Comparez les missions quotidiennes de chacun avec les activités qui vous plaisent le plus.",
-      "title": "Tests de personnalité et d’orientation · DISC & Big Five",
+      "title": "5 tests gratuits sur la personnalité, le travail et la vie de couple",
       "description": "Découvrez cinq tests gratuits sur le DISC, le tempérament, les Big Five, les intérêts professionnels et le style d’attachement. Résultats immédiats.",
       "eyebrow": "Tests",
-      "h1": "Tests gratuits de personnalité et d’orientation",
-      "lead": "Que souhaitez-vous apprendre sur vous-même ? Choisissez un test et consultez vos résultats dès la dernière réponse.",
+      "h1": "5 tests gratuits sur la personnalité, le travail et la vie de couple",
+      "lead": "Choisissez la question qui vous intéresse. Comparez la durée des tests et découvrez ce que vous obtiendrez gratuitement, sans inscription.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Votre façon d'agir, de communiquer et de décider. Vous découvrirez votre style dominant parmi les quatre (D, I, S, C), celui des 16 profils qui vous correspond, vos points forts et vos axes de progression.", "facts": ["96 affirmations · environ 10 minutes", "4 styles et 16 profils", "Gratuit, sans inscription"], "button": "Passer le test DISC", "more": "Qu'est-ce que le DISC ?" },
         { "test": "bigfive", "name": "Test de personnalité Big Five", "text": "Les cinq grands traits de personnalité qu'étudie la psychologie actuelle : ouverture à l'expérience, conscienciosité, extraversion, agréabilité et névrosisme.", "facts": ["100 affirmations · environ 15 minutes", "5 traits et 10 aspects", "Gratuit, sans inscription"], "button": "Passer le test Big Five", "more": "Qu'est-ce que le Big Five ?" }
       ],
+      "guide": {
+        "example": "Exemple de résultat gratuit",
+        "minutes": "environ 6 minutes",
+        "questions": {
+          "disc": {
+            "question": "Comment est-ce que je communique et prends mes décisions ?",
+            "result": "Votre style de comportement et des conseils pour mieux communiquer"
+          },
+          "bigfive": {
+            "question": "Quels traits de personnalité influencent mes habitudes ?",
+            "result": "Cinq traits de personnalité et leurs dix aspects"
+          },
+          "career": {
+            "question": "Quel métier pourrait me plaire ?",
+            "result": "Trois idées de métiers et un exercice de 20 minutes"
+          },
+          "temperament": {
+            "question": "Est-ce que je peux avoir deux tempéraments à la fois ?",
+            "result": "Votre position sur la carte des quatre tempéraments"
+          },
+          "attachment": {
+            "question": "Comment est-ce que je vis la proximité et la distance dans mon couple ?",
+            "result": "Deux scores et une fiche pour en parler à deux"
+          }
+        },
+        "bigfive": {
+          "title": "Test Big Five gratuit avec les 10 aspects de la personnalité",
+          "description": "Passez le test Big Five en 15 minutes, sans inscription. Découvrez vos cinq grands traits de personnalité et les deux aspects de chacun.",
+          "heading": "À l’aise pour faire connaissance, mais pas pour donner votre avis ?",
+          "example": "Regardez les deux aspects de l’extraversion. Avec beaucoup d’enthousiasme et une affirmation de soi plus discrète, on peut volontiers présenter un nouveau collègue à l’équipe et hésiter à exprimer un désaccord en réunion.",
+          "question": "Comment repérer mes points forts et mes points faibles ?",
+          "answer": "Cherchez deux situations où la même habitude vous a rendu service puis vous a freiné. Le souci du détail permet de déceler une erreur dans un contrat, mais peut retarder l’envoi d’une première ébauche. Fixez à l’avance le temps à consacrer à la relecture.",
+          "context": "Le MBTI décrit un type de personnalité. Le DISC s’intéresse à votre façon d’interagir. Le Big Five permet de situer chaque trait sur une échelle."
+        },
+        "temperament": {
+          "title": "Test de tempérament gratuit et carte des quatre types",
+          "description": "Répondez à 40 questions pour situer votre tempérament sur la carte et comprendre pourquoi vous vous reconnaissez parfois dans deux types.",
+          "heading": "Peut-on être à la fois sanguin et flegmatique ?",
+          "example": "Le point en haut, au milieu de la carte, indique que vous gardez facilement votre calme. Vous pouvez animer la conversation entre amis et préférer écouter quand vous connaissez peu de monde.",
+          "question": "Comment savoir quel tempérament me correspond le mieux ?",
+          "answer": "Repensez à deux réunions où les plans ont changé à l’improviste. Qui a proposé une solution en premier ? Combien de temps vous a-t-il fallu pour retrouver votre calme ? Vous distinguerez ainsi la prise d’initiative de la réaction au changement.",
+          "context": "L’équipe de DISC Test a traduit les énoncés du BFAS et conçu la carte. La carte et son interprétation sont gratuites."
+        },
+        "career": {
+          "privacy": "Le résultat gratuit est enregistré dans votre navigateur. Si vous commandez un rapport, nous recevons les données nécessaires pour le préparer et vous l’envoyer.",
+          "title": "Test d’orientation professionnelle gratuit pour adultes",
+          "description": "Envie de changer de métier ? Répondez à 30 questions sur vos centres d’intérêt, sans inscription. Découvrez trois métiers et un exercice de 20 minutes.",
+          "heading": "Quels métiers le test peut-il me proposer ?",
+          "example": "Imaginez que vous aimiez repérer des liens entre des données et trouver comment les expliquer aux autres. Ces trois métiers font appel à ces deux centres d’intérêt.",
+          "question": "Comment se reconvertir à 35 ans sans repartir de zéro ?",
+          "answer": "Prenez une offre d’emploi et relevez les tâches que vous avez déjà réalisées. Vous avez aidé des clients à utiliser une application ? Rédigez une fiche pratique à partir d’une question fréquente. Voilà une façon d’essayer la rédaction technique.",
+          "context": "L’équipe de DISC Test a conçu ce questionnaire à partir du modèle des intérêts professionnels de John Holland. Il n’a pas encore fait l’objet d’une validation. Le rapport PDF personnalisé est payant et facultatif."
+        },
+        "attachment": {
+          "title": "Test gratuit du style d’attachement dans le couple",
+          "description": "Comment vivez-vous la proximité et l’éloignement ? Évaluez vos réactions dans 12 situations et obtenez gratuitement un bilan et une fiche pratique, sans inscription.",
+          "heading": "Pourquoi est-ce si difficile quand l’autre souhaite interrompre la discussion ?",
+          "example": "Après une dispute, votre partenaire propose d’en reparler plus tard. Si l’incertitude vous pèse, essayez de convenir d’un moment précis. « Ça me rassurerait de savoir quand on va en reparler. Après le dîner, ça te va ? »",
+          "question": "Est-ce un signe d’attachement anxieux si cette pause m’inquiète ?",
+          "answer": "Une seule situation ne suffit pas pour le dire. Que ressentez-vous quand vous savez à quelle heure vous allez reprendre la discussion ? Si l’attente est plus facile, pensez à fixer ce moment ensemble la prochaine fois.",
+          "context": "Pour ce questionnaire de DISC Test, nous calculons une moyenne pour l’anxiété et une pour l’évitement en inversant certaines notes. Leur combinaison donne neuf profils possibles. La fiche est gratuite, le rapport PDF détaillé est payant."
+        }
+      },
       "chooseTitle": "Quel test choisir ?",
       "choose": [
         "Le DISC porte sur le comportement : votre façon d'agir au travail, en équipe et dans vos échanges. Il est utile avant un entretien d'embauche, quand une nouvelle équipe apprend à se connaître ou pour mieux travailler avec vos collègues.",

@@ -560,7 +560,7 @@
       "manyText": "Tres o más áreas alcanzaron el mismo máximo. ¿Con cuáles dos te gustaría conocer mejor?",
       "scores": "Perfil de intereses",
       "scoreLabel": "de 20",
-      "scoresNote": "Cada actividad da de 0 a 4 puntos. Más alta la suma, más te interesan esas tareas. Los puntos no miden habilidades.",
+      "scoresNote": "Para cada una de las seis áreas sumamos las puntuaciones de cinco actividades, de 0 a 4 puntos cada una. Cuanto mayor sea la suma, más te interesan esas actividades. El test no mide tus aptitudes.",
       "pairTitle": "Tres profesiones para probar",
       "pairHint": "En estas profesiones se combinan dos de tus intereses principales.",
       "tieHint": "El segundo lugar lo comparten varias opciones. Elige una para complementar la primera.",
@@ -569,7 +569,7 @@
         "Primera opción",
         "Segunda opción"
       ],
-      "try": "Prueba en 20 minutos",
+      "try": "Un ejercicio de 20 minutos",
       "after": "Cuando termines, pregúntate qué parte de la tarea repetirías con gusto mañana.",
       "bfEyebrow": "Test gratuito",
       "bfHeading": "¿En qué condiciones te sientes más cómodo trabajando?",
@@ -752,7 +752,7 @@
             "Especialista en visualización de datos",
             "Busca patrones en los números y los muestra mediante gráficos y mapas."
           ],
-          "Recuerda en qué pantalla de una aplicación te resultó difícil orientarte. Selecciona tres detalles que te impedían y dibuja tu propia solución. Muéstrala a un conocido y observa si lo resuelve sin ayuda."
+          "Piensa en una pantalla de una aplicación en la que te costó orientarte. Anota tres cosas que te confundieron y dibuja tu propuesta en papel. Enséñasela a alguien y observa si consigue hacer la tarea sin pistas."
         ],
         "IS": [
           "Entender a las personas y encontrar soluciones",
@@ -1038,15 +1038,78 @@
       "paperTitle": "Cuestionarios en PDF para imprimir",
       "careerWork": "¿Qué tareas te gustaría hacer a diario? Valora 30 actividades y descubre en qué profesiones se combinan tus intereses.",
       "careerJobs": "¿Dudas entre dos ofertas de trabajo? Compara las tareas de cada puesto con las actividades que más disfrutas.",
-      "title": "Tests de personalidad y orientación vocacional · DISC & Big Five",
+      "title": "5 tests gratis sobre personalidad, trabajo y relaciones de pareja",
       "description": "Elige entre cinco tests gratuitos sobre DISC, temperamento, los Cinco Grandes, intereses profesionales y estilo de apego. Resultados al instante.",
       "eyebrow": "Tests",
-      "h1": "Tests gratuitos de personalidad y orientación vocacional",
-      "lead": "¿Qué te gustaría saber de ti? Elige un test y consulta tus resultados en cuanto termines.",
+      "h1": "5 tests gratis sobre personalidad, trabajo y relaciones de pareja",
+      "lead": "Elige la pregunta que más te interese. Compara cuánto dura cada test y qué resultados puedes consultar gratis y sin registrarte.",
       "items": [
         { "test": "disc", "name": "Test DISC", "text": "Cómo actúa, se comunica y toma decisiones. Verá su estilo predominante entre los cuatro (D, I, S, C), cuál de los 16 perfiles es el suyo, sus puntos fuertes y sus áreas de mejora.", "facts": ["96 afirmaciones · unos 10 minutos", "4 estilos y 16 perfiles", "Gratis, sin registro"], "button": "Hacer el test DISC", "more": "Qué es DISC" },
         { "test": "bigfive", "name": "Test Big Five (los cinco grandes)", "text": "Los cinco grandes rasgos de personalidad que estudia la psicología actual: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo.", "facts": ["100 afirmaciones · unos 15 minutos", "5 rasgos y 10 aspectos", "Gratis, sin registro"], "button": "Hacer el test Big Five", "more": "Qué es el Big Five" }
       ],
+      "guide": {
+        "example": "Ejemplo de resultado gratuito",
+        "minutes": "unos 6 minutos",
+        "questions": {
+          "disc": {
+            "question": "¿Cómo me comunico y tomo decisiones?",
+            "result": "Tu estilo de comportamiento y consejos para comunicarte"
+          },
+          "bigfive": {
+            "question": "¿Qué rasgos de mi personalidad influyen en mis hábitos?",
+            "result": "Cinco rasgos y sus diez aspectos"
+          },
+          "career": {
+            "question": "¿Qué tipo de trabajo me gustaría hacer?",
+            "result": "Tres profesiones y una actividad de 20 minutos"
+          },
+          "temperament": {
+            "question": "¿Puedo tener una mezcla de dos temperamentos?",
+            "result": "Tu posición en el mapa de los cuatro temperamentos"
+          },
+          "attachment": {
+            "question": "¿Cómo vivo la cercanía y la distancia en pareja?",
+            "result": "Dos puntuaciones y una guía para hablar en pareja"
+          }
+        },
+        "bigfive": {
+          "title": "Test Big Five gratis con los 10 aspectos de la personalidad",
+          "description": "Haz el test de los cinco grandes sin registrarte. En unos 15 minutos verás tu perfil de personalidad y los dos aspectos de cada rasgo.",
+          "heading": "¿Te resulta fácil conocer gente, pero te cuesta expresar tu desacuerdo?",
+          "example": "Fíjate en la extraversión. Una persona con mucho entusiasmo y menos asertividad puede presentar con gusto a un compañero nuevo al resto del equipo y dudar a la hora de discrepar en una reunión.",
+          "question": "¿Cómo identifico mis puntos fuertes y débiles?",
+          "answer": "Piensa en dos ocasiones en las que un mismo hábito te ayudó y te frenó. Fijarte en los detalles puede servirte para detectar un error en un contrato o retrasar la entrega de un borrador. Decide de antemano cuánto tiempo dedicarás a revisarlo.",
+          "context": "El MBTI describe un tipo de personalidad. El DISC se centra en cómo te relacionas con los demás. El Big Five te sitúa en una escala para cada rasgo."
+        },
+        "temperament": {
+          "title": "Test de temperamento gratis con mapa de los cuatro tipos",
+          "description": "Responde a 40 preguntas para ubicarte en el mapa de los temperamentos y entender por qué puedes identificarte con dos tipos a la vez.",
+          "heading": "¿Puedo tener un temperamento sanguíneo y flemático a la vez?",
+          "example": "El punto en el centro de la parte superior indica que sueles mantener la calma. Puede que lleves la conversación entre amigos y prefieras escuchar cuando acabas de conocer al grupo.",
+          "question": "¿Cómo sé qué temperamento predomina en mí?",
+          "answer": "Recuerda dos reuniones en las que los planes cambiaron de repente. ¿Quién propuso primero una alternativa? ¿Cuánto tardaste en recuperar la calma? Así podrás distinguir tu iniciativa al hablar de tu reacción ante los cambios.",
+          "context": "El equipo de DISC Test tradujo los enunciados del BFAS y elaboró el mapa. Tanto el mapa como la interpretación son gratuitos."
+        },
+        "career": {
+          "privacy": "El resultado gratuito se guarda en tu navegador. Si pides un informe, recibimos los datos necesarios para prepararlo y enviártelo.",
+          "title": "Test de orientación vocacional para adultos gratis",
+          "description": "¿Quieres cambiar de profesión? Responde a 30 preguntas sobre tus intereses sin registrarte. Descubre tres opciones profesionales y una actividad de 20 minutos.",
+          "heading": "¿Qué profesiones pueden aparecer en el resultado?",
+          "example": "Imagina que disfrutas buscando patrones en los datos e ideando formas de explicar tus hallazgos. Estas tres profesiones combinan ambos intereses.",
+          "question": "¿Cómo cambiar de profesión a los 35 sin empezar de cero?",
+          "answer": "Elige una oferta de empleo y marca las tareas que ya has realizado. Si ayudabas a clientes a usar una aplicación, convierte una pregunta frecuente en una guía breve. Así puedes probar la redacción técnica.",
+          "context": "El equipo de DISC Test redactó las preguntas a partir del modelo de intereses profesionales de John Holland. El cuestionario aún no se ha validado. El informe personalizado en PDF es opcional y de pago."
+        },
+        "attachment": {
+          "title": "Test de estilo de apego en pareja gratis",
+          "description": "Explora cómo reaccionas ante la cercanía y la distancia en 12 situaciones de pareja. Obtén una explicación y una guía práctica gratis y sin registrarte.",
+          "heading": "¿Por qué me cuesta tanto que mi pareja quiera hablar más tarde?",
+          "example": "Después de una discusión, tu pareja propone retomar la conversación por la noche. Si te inquieta la incertidumbre, prueba a concretar la hora. «Me ayudaría saber cuándo vamos a hablar. ¿Te parece bien después de cenar?»",
+          "question": "¿Tengo apego ansioso si me angustia la espera?",
+          "answer": "Un solo episodio no basta para saberlo. Piensa en cómo te sientes cuando sabes a qué hora van a retomar la conversación. Si así te resulta más fácil esperar, pueden acordar una hora la próxima vez que necesiten una pausa.",
+          "context": "En este cuestionario de DISC Test invertimos algunas puntuaciones y calculamos por separado las medias de ansiedad y evitación. Al combinarlas se obtienen nueve perfiles posibles. La guía es gratuita y el informe detallado en PDF es de pago."
+        }
+      },
       "chooseTitle": "¿Qué test elegir?",
       "choose": [
         "DISC describe cómo actúas en el trabajo, en equipo y al comunicarte. Resulta útil al preparar una entrevista o al conocer a tus compañeros.",

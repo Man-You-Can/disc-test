@@ -565,6 +565,7 @@ function testCatalog(C,L) {
   const { name, catalog } = C.careerTest;
   return { ...tests, items: [...tests.items, {test:'career',name,...catalog},attachment.catalog(L)], choose: [attachment.data(L.lang).ui.catalog,catalog.choose,...tests.choose] };
 }
+const testGuide = require('./src/test-guide');
 const temperament = require('./src/temperament/build');
 const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
 // Шапка с 2026-11-15 (решение заказчика: в шапке было 12 пунктов в три строки): «Главная · Все тесты · О DISC ▾ · Услуги · Обратная связь» (до вечера 2026-11-15 первый пункт — «Тест»).
@@ -992,6 +993,7 @@ function testReferences(L, sub) {
 }
 
 function writeContentPage(L, sub, opts) {
+  opts = testGuide.enhance(L, sub, opts);
   // The embedded DISC question and the printable questionnaires also serve as test entry pages.
   if (hasTests(L) && (opts.content.includes('id="embedTest"') ||
       Object.values(testPaths).some(p => p !== testPaths.attachment && sub === p + 'pdf/'))) {
@@ -1992,6 +1994,7 @@ for (const L of locales) {
         (B.paper?.entry ? `<p class="bf-last"><button type="button" class="linkbtn" id="bfPaper" disabled>${escFull(B.paper.entry.introLink)}</button></p>` : '') +
         '</div></div>' +
         `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · ${practice ? `<a href="#practice">${escFull(practice.heading)}</a> · ` : ''}<a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
+        testGuide.preview(L,'bigfive',escFull) + testGuide.method(L,'bigfive',escFull) +
         sectionsHtml(B.sections.slice(0, -1)) + `<h2>${escFull(bibliography.h)}</h2>` + sources(bibliography.ul) +
         `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + facCard(L, '') + packCard(L, '') + duoCard(L, '') + attachment.recommendation(L,escFull,'../') + `</div>`;
       const {how, heading, question, inside, related} = L.content.situations.display;
@@ -2032,7 +2035,7 @@ for (const L of locales) {
         // статья без разделов («Вопросы и ответы», с 2026-11-16): вопросы сразу после вводного абзаца, без заголовка «Вопросы», призыв к тесту — после них
         const faqHtml = (x.faq && x.faq.length ? (x.sections.length ? `<h2>${escFull(AU.faqTitle)}</h2>` : '') + x.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') : '');
         const content = `<div class="eyebrow">${escFull(AU.eyebrow)}</div><h1>${escFull(x.h1)}</h1><p class="lead">${escFull(x.lead)}</p>` +
-          secs + faqHtml + cta('bf-article-end') +
+          secs + testGuide.practical(L,'bigfive',x.slug,escFull) + faqHtml + cta('bf-article-end') +
           (x.slug === 'disc' ? `<p><a href="../../" data-goal="bf-disc">${escFull(C.tests.items.find(it => it.test === 'disc').button)} ${arrow(L)}</a></p>` : '') +
           (x.sources && x.sources.length ? `<h2>${escFull(AU.sourcesTitle)}</h2>` + sources(x.sources) : '') +
           `<h2>${escFull(AU.relatedTitle)}</h2><ul class="bf-arts">${rel.map(sl => `<li><a href="../${sl}/"><strong>${escFull(artBySlug[sl].h1)}</strong></a></li>`).join('')}</ul>`;
@@ -2090,7 +2093,7 @@ for (const L of locales) {
         // на компьютере плашки и кнопки обеих карточек — на одном уровне (по просьбе заказчика): строки карточек — общие строки сетки (subgrid)
         `@supports(grid-template-rows:subgrid){@media(min-width:720px){.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.tcard .tact{margin-top:0!important}}}`;
       writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.careerTest ? '.tcard{min-width:0;overflow-wrap:anywhere;background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
-        content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p><div class="tcards">${cards}</div>` +
+        content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p>${testGuide.chooser(T, TEST_LINKS, escFull, arrow(L))}<div class="tcards">${cards}</div>` +
           `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + testPaths[it.test] })) }] });
     }
