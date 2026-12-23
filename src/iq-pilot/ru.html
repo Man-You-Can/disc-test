@@ -39,7 +39,7 @@ main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
     <div class="catalog"></div>
     <div class="intro">
       <p>В каждом блоке две тренировки с разбором и шесть основных заданий. Все восемь тренировок вне зачёта.</p>
-      <p>Выбирайте один ответ из шести. Задание можно пропустить и вернуться к нему в конце. После завершения вы увидите число верных ответов и разбор решений. Оценки IQ в этой версии нет.</p>
+      <p>Выбирайте один ответ из шести. Задание можно пропустить и вернуться к нему в конце. После завершения вы увидите балл из 100, число верных ответов и разбор решений. Это задачи в формате IQ-теста. Для этой версии пока нет научно подтверждённой шкалы IQ.</p>
       <p>Тест и разбор решений бесплатны. По желанию после теста можно заказать персональный PDF с программой на 30 дней за 990 ₽.</p>
     </div>
     <label class="known cursor-interaction"><input type="checkbox">Мне уже встречались задания из этого теста</label>
@@ -490,6 +490,13 @@ main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
 #iq-all-ru .part .empty {background:var(--guide)}
 #iq-all-ru.b0 h2.lead {font-size:clamp(23px,4.7cqw,33px);font-weight:675;line-height:1.17;letter-spacing:-.03em;margin:8px 0}
 #iq-all-ru .audithead {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+#iq-all-ru .testscore {background:var(--tone);border-radius:16px;padding:clamp(14px,3cqw,20px);margin:14px 0 18px}
+#iq-all-ru .testscore .scoretitle {font-size:14px;font-weight:650;color:var(--ink)}
+#iq-all-ru .testscore .scorevalue {display:flex;align-items:baseline;color:var(--accent);gap:10px;font-size:19px;font-weight:650}
+#iq-all-ru .testscore .scorevalue b {font-size:clamp(42px,8cqw,55px);line-height:1.26;letter-spacing:-.05em}
+#iq-all-ru .testscore .scorebar {height:7px;border-radius:4px;background:var(--paper);overflow:hidden;margin:6px 0 14px}
+#iq-all-ru .testscore .scorebar span {display:block;height:100%;background:var(--accent);border-radius:4px}
+#iq-all-ru .testscore .scorenote {font-size:14px;line-height:1.48;color:var(--ink)}
 #iq-all-ru .countline {font-size:14px;color:var(--hint)}
 #iq-all-ru .overview {display:grid;gap:19px;margin:20px auto}
 #iq-all-ru .tray {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:7px}
@@ -1182,6 +1189,13 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
   function overview(){
     const done=state.mode==='result', right=main.filter(success).length;
     const skip=24-answered(), flagged=main.filter(t=>state.flags[t.at]).length;
+    const points=Math.round(100*right/24);
+    const score=done?`<div class="testscore">
+      <div class="scoretitle">Балл за тест</div>
+      <div class="scorevalue"><b>${points}</b> из 100*</div>
+      <div class="scorebar" aria-hidden="true"><span style="width:${points}%"></span></div>
+      <p class="scorenote">* Доля верных решений среди 24 заданий, округлённая до целого процента. Пропуски дают 0 баллов. Тест пока не прошёл стандартизацию и не измеряет IQ.</p>
+    </div>`:'';
     const title=done?`Верно решено ${right} из 24`:'Проверьте ответы';
     const details=(done?`Ошибок ${24-right-skip}`:`Ответов ${24-skip} из 24`)+` · Пропущено ${skip} · Отмечено ${flagged}`;
     const sections=banks.map((bank,b)=>{
@@ -1198,19 +1212,19 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       }).join('');
       return `<div><div class="audithead">${topic(b,'h3')}<span class="tally">${done?'Верно':'Ответов'} ${tally} из 6</span></div><div class="tray">${cells}</div></div>`;
     }).join('');
-    const msg=done?'Это число верных решений в данной попытке. Перевода в IQ нет. Нажмите на номер, чтобы открыть разбор.':
+    const msg=done?'Нажмите на номер задания, чтобы открыть разбор.':
       'Выберите номер, чтобы изменить ответ. После завершения исправить ответы уже нельзя.';
     const help=(flagged?'Закладкой отмечены задания, где вы увидели другое решение. ':'')+(skip?'Пропуски отмечены прочерком.':'');
     const buttons=done?action('reset','Начать заново','ghost')+
       action('csv',local?'Скачать CSV':'Протокол CSV','',false,local?'':'aria-expanded="false"')+
       action('jump-2','Разбор решений','spacer cta'):
       action('last','Назад','ghost')+action('finish','Завершить тест','spacer cta');
-    stage.innerHTML=`<div class="overline">${done?'Результат попытки':'Все четыре блока'}</div><h2 class="lead">${title}</h2>
+    stage.innerHTML=`<div class="overline">${done?'Задания в формате IQ-теста':'Все четыре блока'}</div>${score}<h2 class="lead">${title}</h2>
       <div class="countline">${details}</div><div class="overview">${sections}</div>
       <p class="explainrow">${msg}</p>${help?`<div class="weak">${help}</div>`:''}
       <div class="navrow ${done?'tallynav':''}">${buttons}</div>`+
       (done&&!local?`<textarea readonly hidden class="datafile" aria-label="Протокол для копирования">${protocol()}</textarea>`:'');
-    live.textContent=title+'. '+details;
+    live.textContent=(done?'Балл за тест '+points+' из 100. Тест не измеряет IQ. ':'')+title+'. '+details;
   }
   function questionTop(t,review,edit){
     const tag=t.practice?`Тренировка ${t.i+1} из 2`:`${review?'Разбор':edit?'Правка':'Задание'} ${t.no} из 24`;
@@ -1387,7 +1401,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       <h2>Разбор ответов и 30 дней практики</h2>
       <p>${review} ${answered()!==24&&miss.length?'Для пропусков покажем, с чего начать.':''}</p>
       <ul><li>Все 24 задания с объяснениями и приёмами проверки.</li><li>60 новых задач с решениями, по две в день. Для шести тем выделим больше повторений.</li><li>Календарь с полями для отметок. Заполняйте его в PDF или на бумаге.</li></ul>
-      <p class="caption">Программа составлена по этой попытке. Оценка IQ в отчёт не входит.</p>
+      <p class="caption">Балл из 100 уже доступен бесплатно. В стоимость входят персональный разбор и тренировки. Показатель IQ не рассчитывается.</p>
       <div class="buyline">${sample}<button class="cta reveal-order" type="button" aria-expanded="false">Получить за 990 ₽</button></div>
       <form hidden class="buyform"><label class="address">Почта для получения PDF<input name="email" placeholder="name@example.ru" type="email" autocomplete="email" maxlength="64" required></label>
       <label class="checkline"><input type="checkbox" required name="consent"><span>Даю ${pageLink('../consent/#thinking','согласие на обработку данных')} для заказа. На сервер будут переданы адрес почты, ответы на 24 задания, пропуски и отметки. ${pageLink('../privacy/#thinking','Конфиденциальность')}</span></label>
