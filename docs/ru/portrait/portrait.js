@@ -175,15 +175,25 @@ function mountPortrait(endpoint,blocks){
  const errors={limit:'Слишком много попыток. Попробуйте позже.',login:'Войдите заново, чтобы увидеть сохранённые результаты.',email:'Проверьте адрес электронной почты.',mail:'Не удалось отправить письмо. Повторите через минуту.',code:'Код неверный или устарел. После пяти попыток потребуется новый код.',consent:'Укажите имя кириллицей или латиницей и проверьте согласие.',changed:'Результаты или сумма изменились. Обновите страницу перед заказом.',owned:'Портрет уже оформлен. Проверьте раздел отчётов.',open:'Есть незавершённый заказ с другими условиями. Дождитесь окончания срока оплаты в течение часа.',pending:'Платёжная ссылка готовится. Повторите через минуту.',file:'Файл больше не доступен. Проверьте письмо с отчётом.',data:'Не удалось добавить результат. Проверьте данные теста.',missing:'Сохраните все результаты в кабинете.',full:'В истории 200 записей. Удалите старую запись.',disabled:'Сейчас оформление недоступно. Ваш прогресс сохранён.',bank:'Банк не создал ссылку. Повторите позже.'};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let token=get(session,true)||'',account=null,local=[],busy=false;
+ let sessionId='',account=null,local=[],busy=false;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
  if(location.search)history.replaceState(null,'',location.pathname);
- function remember(value){
-   token=value;
-   try{if(value)sessionStorage.setItem(session,JSON.stringify(value));else sessionStorage.removeItem(session)}catch{}
+ const syncKey='disc.portrait.changed';
+ function notifyTabs(){
+   try{localStorage.setItem(syncKey,String(Date.now()))}catch{}
  }
+ function clearLegacy(){
+   try{sessionStorage.removeItem(session)}catch{}
+ }
+ window.addEventListener('storage',e=>{
+   if(e.key===syncKey){
+     clearLegacy();
+     root.replaceChildren();inside.replaceChildren();dialog.close();
+     location.reload();
+   }
+ });
  function read(){
    const data=[],add=(kind,at,v)=>{const x=M.clean({kind,at,v});if(x)data.push(x)};
    const r=get('disc.last');
@@ -215,7 +225,7 @@ function mountPortrait(endpoint,blocks){
    if(s)el.scrollIntoView({block:'nearest'});
  }
  async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){
@@ -225,7 +235,7 @@ function mountPortrait(endpoint,blocks){
    return x;
  }
  function forget(){
-   remember('');account=null;
+   sessionId='';clearLegacy();account=null;
    try{sessionStorage.removeItem(pendingAt)}catch{}
  }
  const fresh=()=>local.filter(x=>!account?.rows.some(y=>y.kind===x.kind&&y.at===x.at));
@@ -244,7 +254,7 @@ function mountPortrait(endpoint,blocks){
    const next=tests.find(k=>!p[k]),available=fresh();
    const canImport=available.length>0;
    const why=next==='bf'&&p.disc?(p.disc.v[1]>2?'Вы легко начинаете разговор. А что происходит, когда собеседник просит уступить? Сравните энтузиазм и напористость.':'Что происходит с вашим стилем общения под давлением? Сопоставьте DISC с чертами характера.'):reasons[next];
-   $('#auth').textContent=account||token?'Выйти':'Войти';
+   $('#auth').textContent=account||sessionId?'Выйти':'Войти';
    const unlocked=M.routes.filter((_,i)=>M.hint(p,i)).length;
    const source=account?esc(account.email):'На этом устройстве';
    const complete=count===5;
@@ -301,14 +311,19 @@ function mountPortrait(endpoint,blocks){
  function login(save=false){
    modal('Войти по почте',`<p>Пришлём одноразовый код. Для доступа к покупкам используйте адрес из заказа.</p>
     <label>Электронная почта<input type="email" name="email" maxlength="64" autocomplete="email" required></label>
-    ${check('Даю '+privacy+' для входа в кабинет и поиска моих заказов.')}<small>Вход на 12 часов в этой вкладке. Подписки на рассылку нет.</small>`,'Получить код',async f=>{
+    ${check('Даю '+privacy+' для входа в кабинет и поиска моих заказов.')}`,'Получить код',async f=>{
       const email=f.get('email').trim(),r=await api('request',{email,consent:true});
       if(!dialog.open)return;
       modal('Код из письма',`<p>Отправили на ${esc(email)}. Код действует 10 минут.</p>
         <label>8 цифр<input name="code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" required></label>
         ${button('login','Другой адрес или новый код','link')}`,'Войти',async g=>{
         const out=await api('verify',{id:r.id,code:g.get('code')});
-        remember(out.token);dialog.close();await refresh();
+        sessionId=out.sessionId;clearLegacy();dialog.close();
+        try{await refresh()}catch(e){
+          if(e.message===errors.login)throw Error('Не удалось сохранить вход. Проверьте, разрешены ли cookie для сайта, и войдите ещё раз.');
+          throw e;
+        }
+        notifyTabs();
         if(save&&fresh().length)importPanel();
       });
    });
@@ -344,11 +359,18 @@ function mountPortrait(endpoint,blocks){
       dialog.close();await refresh();msg('Доплата не требуется. Готовим ваш отчёт.');poll(0);
    });
  }
- async function refresh(){account=await api('me');render()}
+ async function refresh(){
+   const legacy=!sessionId&&get(session,true);
+   const result=await api('me',legacy?{legacy}:{});
+   clearLegacy();
+   sessionId=result.sessionId||'';
+   account=result.guest?null:result;
+   render();
+ }
  function poll(i){
-   if(i>10||!token||account?.orders.some(x=>x.source==='portrait'&&x.until))return;
+   if(i>10||!sessionId||account?.orders.some(x=>x.source==='portrait'&&x.until))return;
    setTimeout(async()=>{
-     if(!token||dialog.open)return;
+     if(!sessionId||dialog.open)return;
      if(!busy)await run(refresh);
      if(account?.orders.some(x=>x.source==='portrait'&&x.until)){msg('Отчёт готов. Скачать его можно в разделе «Мои отчёты».');return}
      poll(i+1);
@@ -356,7 +378,7 @@ function mountPortrait(endpoint,blocks){
  }
  async function run(fn){
    if(busy)return;
-   busy=true;
+   busy=true;$('#auth').disabled=true;
    const submit=inside.querySelector('button[type=submit]');
    if(submit)submit.disabled=true;
    $('#err').textContent='';
@@ -364,12 +386,12 @@ function mountPortrait(endpoint,blocks){
    catch(e){
      const reason=e instanceof TypeError||e.name==='TimeoutError'?'Нет связи с сервером. Проверьте подключение и повторите.':e.message;
      if(dialog.open)$('#err').textContent=reason;else msg(reason,true);
-   }finally{busy=false;if(submit)submit.disabled=false}
+   }finally{busy=false;$('#auth').disabled=false;if(submit)submit.disabled=false}
  }
  $('#close').onclick=()=>dialog.close();
  $('#auth').onclick=()=>run(async()=>{
-   if(!account&&!token)return login();
-   try{await api('logout')}finally{forget();render();msg('Вы вышли. Результаты тестов в этом браузере остаются на устройстве.')}
+   if(!account&&!sessionId)return login();
+   await api('logout');forget();notifyTabs();render();msg('Вы вышли. Результаты тестов в этом браузере остаются на устройстве.');
  });
  document.addEventListener('click',event=>{
    const ctrl=event.target.closest('[data-do]');if(!ctrl)return;
@@ -387,7 +409,7 @@ function mountPortrait(endpoint,blocks){
        const all=action==='erase';
        modal(all?'Удалить профиль?':'Удалить запись?',`<p>${all?'Удалятся все сохранённые результаты, вход на других устройствах завершится.':'Запись исчезнет из истории.'} Заказы и данные тестов на устройстве сохранятся.</p>`,'Удалить',async()=>{
          const r=await api(all?'erase':'delete',{id});
-         if(all)forget();else account=r;
+         if(all){forget();notifyTabs()}else account=r;
          dialog.close();render();msg('Удалено.');
        });
      }
@@ -396,8 +418,7 @@ function mountPortrait(endpoint,blocks){
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{root.replaceChildren();inside.replaceChildren()});
  run(async()=>{
-   render();
-   if(token)await refresh();
+   try{await refresh()}catch(e){render();throw e}
    if(order){
      if(failed)msg('Платёж не завершён. Можно повторить оформление.',true);
      else{msg(account?'Проверяем оплату. Готовый отчёт появится в кабинете и придёт на почту.':'Войдите с почтой из заказа, чтобы проверить готовность отчёта.');poll(0)}

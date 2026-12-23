@@ -21,6 +21,14 @@ for(const key of ['','tests','big-five','temperament','attachment','career-test'
   assert(html(key).includes('portrait/">Мой портрет</a>'),key);
 }
 assert.match(html('portrait'),/noindex/);
+const client=fs.readFileSync(path.join(dir,'portrait/portrait.js'),'utf8');
+assert.doesNotMatch(client,/Вход на 12 часов|Подписки на рассылку нет/);
+assert.match(client,/credentials:'include'/);
+assert.doesNotMatch(client,/sessionStorage\.setItem\(session,/);
+for(const key of ['privacy','consent']){
+  assert.match(html(key),/400 дней с последнего обращения/);
+  assert.doesNotMatch(html(key),/срок сеанса 12 часов/);
+}
 assert.doesNotMatch(html('portrait'),/mc\.yandex|googletagmanager|metrika/i);
 assert.match(html('attachment'),/disc\.portrait\.at/);
 assert.match(html('offer'),/2 990/);
