@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Пилотная версия теста на мышление. Четыре блока, 24 задания без ограничения времени и разбор решений после завершения.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.disc-test.org; form-action 'none'; base-uri 'none'">
 <title>Тест на мышление · Пилотная версия · DISC Test</title>
 <style>
 body{margin:0;background:light-dark(#edf0f6,#10131b)}
@@ -40,6 +40,7 @@ main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
     <div class="intro">
       <p>В каждом блоке две тренировки с разбором и шесть основных заданий. Все восемь тренировок вне зачёта.</p>
       <p>Выбирайте один ответ из шести. Задание можно пропустить и вернуться к нему в конце. После завершения вы увидите число верных ответов и разбор решений. Оценки IQ в этой версии нет.</p>
+      <p>Тест и разбор решений бесплатны. По желанию после теста можно заказать персональный PDF с программой на 30 дней за 990 ₽.</p>
     </div>
     <label class="known cursor-interaction"><input type="checkbox">Мне уже встречались задания из этого теста</label>
     <div class="navrow startRow">
@@ -552,6 +553,26 @@ main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
   #iq-all-ru .audithead .topic svg {display:none}
   #iq-all-ru .navrow button {padding-inline:5px}
 }
+#iq-all-ru .practice{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#iq-all-ru .practice [hidden],#iq-all-ru .practice[hidden]{display:none!important}
+#iq-all-ru .practice:first-child{margin-bottom:20px;padding:18px;border-radius:16px;background:var(--tone)}
+#iq-all-ru .practice .offerbox{margin-top:24px;padding:clamp(15px,3cqw,26px);background:var(--panel);border-radius:16px}
+#iq-all-ru .practice h2{margin:8px 0 12px;font-size:clamp(19px,4cqw,25px);line-height:1.2}
+#iq-all-ru .practice a{color:var(--accent);text-underline-offset:3px}
+#iq-all-ru .practice p{margin:10px 0}
+#iq-all-ru .practice ul{padding-left:20px;margin:12px 0}
+#iq-all-ru .practice li{margin-top:7px}
+#iq-all-ru .practice li::marker{color:var(--accent)}
+#iq-all-ru .practice .buyline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}
+#iq-all-ru .practice form{padding-top:18px;border-top:1px solid var(--line);margin-top:16px}
+#iq-all-ru .practice .address{font-weight:650;display:block}
+#iq-all-ru .practice input[type=email]{font:400 16px system-ui;color:var(--ink);background:var(--paper);width:100%;margin:7px 0;padding:13px;border:1px solid var(--hint);border-radius:10px}
+#iq-all-ru .practice .checkline{font-size:14px;display:flex;align-items:flex-start;gap:10px;margin:12px 0}
+#iq-all-ru .practice input[type=checkbox]{flex-shrink:0;width:19px;height:19px;margin:2px 0;accent-color:var(--accent)}
+#iq-all-ru .practice .order-error{color:var(--red)}
+#iq-all-ru .resume-pay{display:inline-block;margin:12px}
+@container(max-width:480px){#iq-all-ru .practice .cta{width:100%;padding-inline:6px}}
+
 </style>
 <script>
 (()=>{
@@ -1256,6 +1277,148 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       `${banks[t.b].title}. ${stage.querySelector('.flowline').textContent}. `+(show?verdict+'. '+(t.why||t.steps[0][1]):initialPrompt+' '+(t.hint||''));
     if(focus!==undefined)stage.querySelector(`[data-option="${focus}"]`)?.focus({preventScroll:true});
   }
+// TH1 freezes the order of the 24 main items in iq-ru-pilot-0.1.
+  const price=990, api='https://api.disc-test.org/pay/';
+  const get=k=>{try{return JSON.parse(sessionStorage.getItem('disc.thinking.'+k))}catch{return null}};
+  const save=(k,v)=>{try{sessionStorage.setItem('disc.thinking.'+k,JSON.stringify(v));return true}catch{return false}};
+  const payment=document.createElement('section');
+  payment.className='practice';
+  payment.hidden=true;
+  payment.setAttribute('aria-label','Персональная программа');
+  root.insertBefore(payment,stage);
+  const query=new URLSearchParams(location.search);
+  const back=query.get('order');
+  const validOrder=x=>typeof x==='string' && /^TH-\d{6}-[A-Z0-9]{6}$/.test(x);
+  const returning=validOrder(back);
+  const failure=returning && query.get('pay')==='fail';
+  const encoded=()=> 'TH1.'+main.map(t=>(state.answers[t.at]??-1)+1).join('')+'.'+main.map(t=>+state.flags[t.at]).join('');
+  const proofFor=id=>{
+    let s=get('token.'+id);
+    if(!s){
+      s=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+      if(!save('token.'+id,s))return null;
+    }
+    return s;
+  };
+  const pageLink=(where,what)=>`<a href="${where}" target="_blank" rel="noopener noreferrer">${what}</a>`;
+  const support='Если остались вопросы, напишите на <a href="mailto:info@disc-test.org">info@disc-test.org</a> и укажите номер заказа.';
+  const sample=pageLink('example.pdf','Посмотреть фрагмент PDF');
+  const post=async(path,payload)=>{
+    const resp=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(24000)});
+    if(!resp.ok)throw Error('network');
+    return resp;
+  };
+  let timer=0,renderId=0,ordering=false;
+  function showPurchase(){
+    clearTimeout(timer);
+    const generation=++renderId;
+    const complete=state.mode==='result' && answered()>0;
+    const same=returning && get(back)?.attempt===state.id;
+    const orderNo=returning&&!same && !complete ? back : complete?get('order.'+state.id):null;
+    const credential=validOrder(orderNo)?get(orderNo):null;
+    payment.hidden=true;
+    payment.replaceChildren();
+    if(orderNo && (returning||credential)){
+      if(!same&&returning&&state.mode!=='home'&&!complete)return;
+      payment.hidden=false;
+      root.insertBefore(payment,stage);
+      payment.innerHTML=`<div class="overline">Заказ ${orderNo}</div><h2>Разбор и 30 дней практики</h2><div class="order-state" role="status">Проверяем оплату…</div>`;
+      const row=payment.querySelector('.order-state');
+      if(!credential){
+        row.innerHTML='<p>В этой вкладке нет ключа заказа. Проверьте статус в исходной вкладке. После подтверждения оплаты PDF придёт на почту. Повторно платить не нужно.</p>'+support;return;
+      }
+      const payload={order:orderNo,key:credential.key,proof:credential.proof};
+      let tries=0;
+      async function refresh(){
+        clearTimeout(timer);
+        const retry='<button type="button" class="check-pay">Проверить статус</button>';
+        let again=false;
+        try{
+          const r=await (await post('status',payload)).json();
+          if(generation!==renderId)return;
+          if(!r.ok)throw Error('check');
+          if(r.status==='paid'||r.status==='sent'){
+            row.innerHTML='<p>Оплата подтверждена. '+(r.status==='sent'?'Письмо с PDF отправлено. Проверьте также папку «Спам».':'Готовим отчёт и отправим его на вашу почту.')+'</p>'+
+              (r.reportReady?'<button type="button" class="cta get-report">Скачать PDF</button><span class="download-status"></span>':retry)+'<p class="caption">'+support+'</p>';
+            if(r.reportReady)row.querySelector('.get-report').onclick=async e=>{
+              const btn=e.currentTarget;btn.disabled=true;
+              try{
+                const res=await post('report',payload);const file=await res.blob();
+                if(file.type!=='application/pdf'||!file.size)throw Error('pdf');
+                const href=URL.createObjectURL(file),a=document.createElement('a');
+                a.href=href;a.download='Thinking-30-days.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(href),60000);
+              }catch{const el=row.querySelector('.download-status');if(el)el.textContent=' Не получилось скачать. Проверьте почту или повторите попытку.'}
+              finally{btn.disabled=false}
+            };
+            again=!r.reportReady&&r.status==='paid';
+          }else if(r.status==='refunded'){
+            row.textContent='Оплата возвращена. Скачивание недоступно.';
+          }else if(r.status==='failed'){
+            row.innerHTML='<p>Банк не подтвердил оплату. Если деньги списались, сначала уточните статус заказа.</p>'+retry+'<p>'+support+'</p>';
+            if(complete)offer();
+          }else{
+            row.innerHTML='<p>'+(failure?'Вы вернулись без подтверждения платежа.':'Ждём подтверждения от банка.')+' Если деньги списались, дождитесь результата и не платите повторно.</p>'+retry;
+            if(credential.url&&/^https:\/\//.test(credential.url)){
+              const resume=document.createElement('a');resume.textContent='Вернуться к оплате';resume.href=credential.url;resume.className='resume-pay';row.append(resume);
+            }
+            again=!failure;
+          }
+        }catch{
+          if(generation!==renderId)return;
+          row.innerHTML='<p>Статус пока недоступен. Если вы оплатили заказ, дождитесь письма.</p>'+retry+'<p>'+support+'</p>';
+        }
+        const check=row.querySelector('.check-pay');
+        if(check)check.onclick=()=>{check.disabled=true;refresh()};
+        if(again&&++tries<10)timer=setTimeout(refresh,tries<4?4500:11000);
+      }
+      refresh();return;
+    }
+    if(complete){
+      payment.hidden=false;
+      stage.after(payment);
+      offer();
+    }
+    function offer(){
+      const id=state.id,code=encoded();
+      const miss=main.filter(t=>state.answers[t.at]!==null&&!success(t)).map(t=>t.no);
+      const review=miss.length>5?'По каждой ошибке покажем, где ваш ответ расходится с решением и как его проверить.':miss.length?'Сравним ваш ответ с верным '+(miss.length===1?'в задании':'в заданиях')+' № '+miss.join(', ')+'.':answered()===24?'Все ответы верны. В программе будут новые варианты задач для самостоятельной проверки.':'Для каждого пропуска покажем первый шаг и решение.';
+      const section=document.createElement('div');
+      section.innerHTML=`<div class="offerbox"><div class="overline">Персональный PDF · 40 страниц</div>
+      <h2>Разбор ответов и 30 дней практики</h2>
+      <p>${review} ${answered()!==24&&miss.length?'Для пропусков покажем, с чего начать.':''}</p>
+      <ul><li>Все 24 задания с объяснениями и приёмами проверки.</li><li>60 новых задач с решениями, по две в день. Для шести тем выделим больше повторений.</li><li>Календарь с полями для отметок. Заполняйте его в PDF или на бумаге.</li></ul>
+      <p class="caption">Программа составлена по этой попытке. Оценка IQ в отчёт не входит.</p>
+      <div class="buyline">${sample}<button class="cta reveal-order" type="button" aria-expanded="false">Получить за 990 ₽</button></div>
+      <form hidden class="buyform"><label class="address">Почта для получения PDF<input name="email" placeholder="name@example.ru" type="email" autocomplete="email" maxlength="64" required></label>
+      <label class="checkline"><input type="checkbox" required name="consent"><span>Даю ${pageLink('../consent/#thinking','согласие на обработку данных')} для заказа. На сервер будут переданы адрес почты, ответы на 24 задания, пропуски и отметки. ${pageLink('../privacy/#thinking','Конфиденциальность')}</span></label>
+      <label class="checkline"><input type="checkbox" required name="terms"><span>Принимаю ${pageLink('../offer/#thinking','условия оферты')}. Разовый платёж 990 ₽, без подписки.</span></label>
+      <p class="caption">Оплата на странице Т-Банка. После подтверждения пришлём PDF на почту. Его также можно будет скачать в этой вкладке.</p>
+      <button type="submit" class="cta">Перейти к оплате · 990 ₽</button><p class="order-error" role="alert"></p></form></div>`;
+      payment.append(section);
+      const form=section.querySelector('form'),open=section.querySelector('.reveal-order'),submit=form.querySelector('button'),msg=form.querySelector('.order-error');
+      open.onclick=()=>{form.hidden=false;open.hidden=true;open.setAttribute('aria-expanded','true');form.elements.email.focus()};
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        if(ordering||generation!==renderId||!form.reportValidity())return;
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.elements.email.value)){msg.textContent='Проверьте адрес почты.';return}
+        const proof=proofFor(id);
+        if(!proof||!persistent){msg.textContent='Браузер запретил сохранение заказа. Разрешите хранение данных вкладки перед оплатой.';return}
+        ordering=true;submit.disabled=true;msg.textContent='Готовим заказ…';
+        try{
+          const r=await (await post('thinking/order',{code,price,lang:'ru',email:form.elements.email.value.trim(),consent:form.elements.consent.checked,terms:form.elements.terms.checked,from:'result',proof})).json();
+          if(!r.ok){
+            msg.textContent=({'price':'Цена изменилась. Обновите страницу для проверки цены.','bad email':'Проверьте адрес почты.','pending':'Заказ создаётся. Попробуйте через несколько секунд.','too many':'Слишком много попыток. Попробуйте позже.'})[r.error]||'Заказ пока недоступен. Попробуйте позже или напишите на info@disc-test.org.';return;
+          }
+          if(!validOrder(r.order)||!/^[a-zA-Z0-9_-]{24}$/.test(r.key)||(!r.paid&&new URL(r.url).protocol!=='https:'))throw Error('invalid');
+          if(!save(r.order,{attempt:id,key:r.key,proof,url:r.url})||!save('order.'+id,r.order))throw Error('storage');
+          if(generation!==renderId)return;
+          if(r.paid)showPurchase();else location.assign(r.url);
+        }catch{msg.textContent='Не удалось открыть оплату. Проверьте соединение и повторите попытку с тем же адресом.'}
+        finally{submit.disabled=false;ordering=false}
+      };
+    }
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)showPurchase()});
   function render(focus){
     const m=state.mode;
     root.className='b'+(['solve','edit','review'].includes(m)?items[state.pos].b:0);
@@ -1263,6 +1426,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     else if(m==='paused'||m==='reset')breakScreen();
     else if(m==='check'||m==='result')overview();
     else question(focus);
+    showPurchase();
     arm();
   }
   function forward(){
