@@ -1081,8 +1081,8 @@ function writeContentPage(L, sub, opts) {
     { '@context': 'https://schema.org', '@type': opts.ldType || (opts.article ? 'Article' : 'WebPage'), headline: opts.article ? opts.title : undefined, name: opts.title, description: opts.description, url: urlOf(L.lang) + sub, inLanguage: hl(L.lang),
       ...(opts.application || {}),
       datePublished: opts.article ? (published < updated ? published : updated) : undefined, dateModified: opts.article ? updated : undefined, author: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/' } : undefined,
-      image: opts.article ? (opts.ogImage || `${siteUrl}/og/${L.lang}.png`) : undefined,
-      primaryImageOfPage: !opts.article && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
+      image: opts.article ? (opts.ogImage || `${siteUrl}/og/${L.lang}.png`) : opts.application?.image,
+      primaryImageOfPage: !opts.article && opts.ldType !== 'WebApplication' && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
       isPartOf: { '@type': 'WebSite', name: 'DISC Test', url: siteUrl + '/' } },
     ...(opts.article ? [orgRef ? { ...orgLd(), '@id': orgId } : orgLd()] : []),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: i === 0 ? urlOf(L.lang) : urlOf(L.lang) + (c.sub || sub) })) }
@@ -1095,6 +1095,7 @@ function writeContentPage(L, sub, opts) {
   const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
+    .replace('<meta property="og:image:alt" content="__TITLE__">', m => opts.ogAlt ? '<meta property="og:image:alt" content="'+esc(opts.ogAlt)+'">' : m)
     .replace(/__TITLE__/g, esc(opts.title)).replace(/__DESC__/g, esc(opts.description))
     .replace('__ROBOTS__', opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
     .replace(/__CANONICAL__/g, urlOf(L.lang) + sub).replace(/__OG_LOCALE__/g, OG_LOCALE[L.lang] || L.lang)
@@ -2493,6 +2494,8 @@ for (const L of locales) {
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'og', L.lang + '.png')); else console.warn('WARNING: missing og image for ' + L.lang);
 }
 fs.mkdirSync(path.join(OUT,'og','iq'), { recursive:true });
+fs.mkdirSync(path.join(OUT,'og','eq'), { recursive:true });
+for (const L of locales) fs.copyFileSync(path.join(ASSETS,'og','eq',L.lang+'.png'), path.join(OUT,'og','eq',L.lang+'.png'));
 for (const L of locales) fs.copyFileSync(path.join(ASSETS,'og','iq',L.lang+'.png'), path.join(OUT,'og','iq',L.lang+'.png'));
 // og-картинки 10 пар совместимости: src/assets/og/pairs/<язык>-<пара>.png
 const ogPairs = path.join(ASSETS, 'og', 'pairs');

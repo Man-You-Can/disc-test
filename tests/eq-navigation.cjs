@@ -57,7 +57,9 @@ for(const lang of cfg.languages){
   const s=read(f),guide=s.match(/<article class="eq-guide"[^>]*>(.*?)<\/article>/s)[1];
 
   assert.equal((guide.match(/<h1>/g)||[]).length,1,f);
-  assert(!/(undefined|\bNaN\b|\[object Object\]|\bIQ\b|__\w+__)/.test(guide),f);
+  assert(!/(undefined|\bNaN\b|\[object Object\]|__\w+__)/.test(guide),f);
+  if(k==='what')assert(guide.includes('id="eq-vs-iq"')&&guide.includes('href="../../iq-pilot/"'),f);
+  else assert(!/\bIQ\b|iq-pilot\//.test(guide),f);
   titles.add(s.match(/<title>(.*?)<\/title>/s)[1]);descriptions.add(s.match(/<meta name="description" content="(.*?)">/)[1]);
   assert(map.includes('<loc>'+url+'</loc>'),url);
   assert(s.includes('<link rel="canonical" href="'+url+'">'),url);
@@ -78,7 +80,7 @@ for(const lang of cfg.languages){
   else{
    assert(guide.includes('href="../"'),f);
    for(const to of slugs.slice(1))if(k!==to)assert(guide.includes('href="../'+to+'/"'),f+' '+to);
-   if(k==='faq')assert.equal(graph.find(q=>q['@type']==='FAQPage').mainEntity.length,8);
+   if(k==='faq')assert.equal(graph.find(q=>q['@type']==='FAQPage').mainEntity.length,9);
    else if(k==='report'){
     assert.equal((guide.match(/<details/g)||[]).length,10,f);
     const files=[...guide.matchAll(/href="\.\.\/([^"]+\.pdf)"/g)];

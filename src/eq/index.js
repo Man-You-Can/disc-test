@@ -5,6 +5,10 @@ const {product}=require('./product');
 const prefix='emotional-intelligence/';
 const topics=['self-awareness','pause','assumptions','support','feelings'];
 const slugs=['what',...topics,'results','practice','report','faq'];
+const references=[
+ ['APA Dictionary of Psychology — Emotional intelligence','https://dictionary.apa.org/emotional-intelligence'],
+ ['John D. Mayer (2004). What is Emotional Intelligence? University of New Hampshire','https://scholars.unh.edu/personality_lab/8/']
+];
 const route=k=>prefix+(k?k+'/':'');
 const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const css=source('guide.css'), portrait=source('portrait.svg');
@@ -71,8 +75,21 @@ function client(a,lang){
  document.getElementById('eq-sample').addEventListener('click',()=>{start();const demo=root.querySelector('header button');if(demo.dataset.act==='demo')demo.click()});
  })();`;
 }
+// Calculate the illustration from the actual demo answers, never from a visitor.
+function exampleCounts(test){
+ const counts=test.topics.map((_,topic)=>{
+  const answers=test.items.flatMap(([id],i)=>id===topic?[test.sample[i]]:[]);
+  assert.equal(answers.length,4);
+  return answers.filter(n=>n>=3).length;
+ });
+ assert.equal(counts[3],4,'Check support example in content.eqSearch.example');
+ return counts;
+}
 function pages(L,esc,base){
  const a=read(L),{labels:t,ui:u,meta:m,test:d}=a;
+ const search=L.content.eqSearch,sale=product(L.lang);
+ const ogImage=new URL('/og/eq/'+L.lang+'.png',base).href;
+ const app={'@type':'WebApplication','@id':base+prefix+'#test',name:a.title,url:base+prefix};
  const forward=L.dir==='rtl'?'←':'→';
  const txt=s=>esc(s);
  const p=s=>'<p>'+txt(s)+'</p>',h=s=>'<h2>'+txt(s)+'</h2>';
@@ -89,55 +106,73 @@ function pages(L,esc,base){
   return card(u.reports+' · '+m[1],p(u.explain)+docs+journal);
  };
  const fields=['what','results','practice','report','faq'];
- a.faq[5][1]=product(L.lang).retention;
- const faq=a.faq.concat([[a.what,a.definition],[a.reportQuestion,a.report[1]+' '+u.explain]]);
+ const faq=a.faq.map(([q,r],i)=>[q,i===5?sale.retention:r]).concat([
+  [a.what,a.definition],[a.reportQuestion,a.report[1]+' '+u.explain],[search.cost.question,search.cost.answer+' '+sale.once]
+ ]);
  return ['',...slugs].map(k=>{
   const idx=topics.indexOf(k),root=!k,rel=root?'':'../',url=base+route(k);
-  let title=root?a.title:t[k],description='',body='',pageJs='',extra={};
+  const {title,description}=search[k||'test'];
+  let lead=description,body='',pageJs='',extra={};
   if(root){
-   description=a.intro;
-   body='<section class="eq-panel" id="eq-order" hidden></section><div id="eq-welcome"><div class="eq-intro"><div><div class="eyebrow">'+txt(m[4])+'</div><h1>'+txt(a.title)+'</h1></div>'+portrait+'</div>'+
+   const scales='<dl class="eq-profile">'+exampleCounts(d).map((count,i)=>
+    '<div><dt><a href="'+topics[i]+'/">'+txt(topicLabels[i])+'</a></dt><dd><bdi dir="ltr">'+count+' / 4</bdi></dd></div>').join('')+'</dl>';
+   const example=card(search.example.question,scales+p(search.example.answer)+'<a href="results/">'+txt(a.scale)+' '+forward+'</a>','eq-faint');
+   body='<section class="eq-panel" id="eq-order" data-nosnippet hidden></section><div id="eq-welcome"><div class="eq-intro"><div><div class="eyebrow">'+txt(m[4])+'</div><h1>'+txt(a.title)+'</h1></div>'+portrait+'</div>'+
     '<p class="lead" id="summary">'+txt(a.intro)+'</p><ul class="eq-facts">'+[u.minutes,u.items,a.free].map(x=>'<li>'+txt(x)+'</li>').join('')+'</ul>'+
     '<div class="eq-actions"><button class="btn" type="button" id="eq-start">'+txt(a.start)+' '+forward+'</button><button type="button" id="eq-sample">'+txt(u.demo)+'</button></div>'+
-    '<p class="eq-small">'+txt(u.privacy)+'</p></div><div id="eq-runner" hidden></div><section class="eq-panel" id="eq-buy" hidden></section><div id="eq-examples" hidden>'+samplesBox(rel)+'</div>'+
-    h(u.how)+p(u.how1)+strip(topics)+p(u.how2)+strip(fields);
+    '<p class="eq-small">'+txt(u.privacy)+'</p>'+h(u.how)+p(a.faq[0][1])+p(u.how1)+p(u.how2)+example+
+    h(search.cost.question)+p(search.cost.answer)+'<a href="report/">'+txt(a.reportQuestion)+' '+forward+'</a></div>'+
+    '<div id="eq-runner" data-nosnippet hidden></div><section class="eq-panel" id="eq-buy" data-nosnippet hidden></section><div id="eq-examples" hidden>'+samplesBox(rel)+'</div>'+
+    h(t.related)+strip(fields);
    pageJs=client(a,L.lang);
-   extra={ldType:'WebApplication',application:{'@id':url+'#test',applicationCategory:'EducationalApplication',operatingSystem:'Any',isAccessibleForFree:true,hasPart:slugs.map(x=>({'@type':'WebPage',name:t[x],url:base+route(x)}))}};
+   extra={ldType:'WebApplication',application:{...app,applicationCategory:'EducationalApplication',operatingSystem:'Any',
+    isAccessibleForFree:true,offers:{'@type':'Offer',name:a.title,url,price:0,priceCurrency:sale.currency},
+    image:ogImage,hasPart:slugs.map(x=>({'@type':'WebPage',name:search[x].title,url:base+route(x)}))}};
   }else if(k==='what'){
-   description=a.definition;
-   body=card(a.example,p(a.story))+h(u.how)+p(u.how1)+'<ul class="eq-index">'+topics.map((x,j)=>'<li><a href="../'+x+'/">'+txt(topicLabels[j])+'</a>'+p(a.chapters[j][1])+'</li>').join('')+'</ul>'+p(a.result[2]);
+   lead=a.definition;
+   body=card(a.example,p(a.story))+h(u.how)+p(search.method)+'<ul class="eq-index">'+topics.map((x,j)=>'<li><a href="../'+x+'/">'+txt(topicLabels[j])+'</a>'+p(a.chapters[j][1])+'</li>').join('')+'</ul>'+
+    p(a.result[0])+'<a href="../results/">'+txt(a.scale)+' '+forward+'</a>';
+   const {question:q,answer,link}=search.compare;
+   body+='<section id="eq-vs-iq">'+h(q)+p(answer)+'<a href="../../iq-pilot/">'+txt(link)+' '+forward+'</a></section>';
+   body+=h(t.sources)+'<ul>'+references.map(([label,href])=>'<li><a href="'+href+'" lang="en" dir="ltr">'+txt(label)+'</a></li>').join('')+'</ul>';
+   extra.application={citation:references.map(([,href])=>href)};
   }else if(idx>=0){
-   const [heading,lead,story,line,caveat,task]=a.chapters[idx];
-   title=heading;description=lead;
-   body=card(a.example,p(story)+disclosure(a.explore,'<div class="eq-hint">'+txt(a.reply)+'</div><blockquote>'+txt(line)+'</blockquote>'+p(caveat)))+
+   const [,intro,story,line,caveat,task]=a.chapters[idx];
+   lead=intro;
+   body=card(a.example,p(story)+disclosure(a.explore,'<div class="eq-hint">'+txt(a.reply)+'</div><blockquote>'+txt(line)+'</blockquote>'+p(caveat),' open'))+
     h(t.try)+p(task)+card(u.yourself,p(d.journals[idx]),'eq-faint');
   }else if(k==='results'){
-   description=a.result[0];
+   lead=a.result[0];
    const start=[3,4,2,3];
    const rows=d.items.filter(([id])=>id===0).map(([,s],j)=>'<label class="eq-item"><span>'+txt(s)+'</span><select>'+d.freq.map((v,i)=>'<option value="'+i+'"'+(i===start[j]?' selected':'')+'>'+txt(v)+'</option>').join('')+'</select></label>').join('');
-   body=card(a.scale,p(a.result[1])+'<fieldset id="eq-score"><legend>'+txt(d.topics[0])+'</legend>'+rows+'<div class="eq-total"><strong>'+txt(d.freq[3]+' / '+d.freq[4])+'</strong><span class="eq-bars" aria-hidden="true">'+start.map(n=>'<i'+(n>=3?' class="on"':'')+'></i>').join('')+'</span><output aria-live="polite" dir="ltr">3 / 4</output></div></fieldset>')+p(a.result[2])+h(m[7])+p(a.report[2]);
+   body=card(a.scale,p(a.result[1])+'<fieldset id="eq-score"><legend>'+txt(d.topics[0])+'</legend>'+rows+'<div class="eq-total"><strong>'+txt(d.freq[3]+' / '+d.freq[4])+'</strong><span class="eq-bars" aria-hidden="true">'+start.map(n=>'<i'+(n>=3?' class="on"':'')+'></i>').join('')+'</span><output aria-live="polite" dir="ltr">3 / 4</output></div></fieldset>')+p(a.result[2])+h(m[7])+p(a.faq[3][1])+p(a.report[2]);
    pageJs=`(function(){const box=document.querySelector('#eq-score'),bars=box.querySelectorAll('i');box.addEventListener('change',()=>{const n=[...box.querySelectorAll('select')].filter(s=>+s.value>=3).length;box.querySelector('output').textContent=n+' / 4';bars.forEach((b,i)=>b.classList.toggle('on',i<n))})})();`;
   }else if(k==='practice'){
-   description=a.practice[0];
+   lead=a.practice[0];
    body=h(a.week)+topics.map((x,i)=>disclosure(dayName(i+1)+' · '+t[x],p(a.chapters[i][5])+p(d.journals[i])+'<a href="../'+x+'/">'+txt(a.chapters[i][0])+' '+forward+'</a>',i===0?' open':'')).join('')+
    day(6,a.practice[1])+day(7,a.practice[2])+card(t.report,p(a.report[1])+'<a href="../report/">'+txt(u.reports)+' '+forward+'</a>');
   }else if(k==='report'){
-   description=a.report[1]+' '+product(L.lang).once;
-   body=h(m[5])+p(a.report[0])+h(m[7])+p(a.report[2])+samplesBox(rel)+
+   body=h(m[5])+p(a.report[0])+h(m[6])+p(a.report[1])+'<p class="eq-price"><strong>'+txt(sale.once)+'</strong></p>'+
+    samplesBox(rel)+h(m[7])+p(a.report[2])+
     h(d.planweek[2]+' · '+d.planweek[3])+p(d.planweek[4])+
     d.week.map(([subtitle,task],i)=>disclosure(dayName(i+1)+' · '+subtitle,p(task),i===0?' open':'')).join('')+
     h(d.planmonth[0])+p(d.planmonth[4])+d.month.map(([days,subtitle,intro,task,question])=>disclosure(days+' · '+subtitle,p(task)+p(question))).join('')+card(d.planmonth[5],p(d.planmonth[6]));
   }else{
-   description=a.faq[0][1];
-   body=faq.map(([q,r],i)=>disclosure(q,p(r),' id="question-'+(i+1)+'"')).join('');
+   body=faq.map(([q,r],i)=>disclosure(q,p(r),' id="question-'+(i+1)+'"'+(i===0?' open':''))).join('');
    extra={ldType:'FAQPage',application:{mainEntity:faq.map(([q,r],i)=>({'@type':'Question','@id':url+'#question-'+(i+1),name:q,acceptedAnswer:{'@type':'Answer',text:r}}))}};
   }
-  if(!root)body='<div class="eyebrow">'+txt(a.title)+'</div><h1>'+txt(title)+'</h1>'+(k==='faq'?'':'<p class="lead" id="summary">'+txt(description)+'</p>')+body+
+  if(!root)body='<div class="eyebrow">'+txt(a.title)+'</div><h1>'+txt(title)+'</h1><p class="lead" id="summary">'+txt(lead)+'</p>'+body+
     '<div class="eq-actions">'+action+'</div><section class="eq-more">'+h(t.related)+'<div>'+slugs.filter(x=>x!==k).map(x=>'<a href="../'+x+'/">'+txt(t[x])+'</a>').join('')+'</div></section>';
   const crumbs=[{name:L.ui['nav.tests'],href:rel+'../tests/',sub:'tests/'},{name:a.title,href:root?'./':'../',sub:prefix}];
   if(k)crumbs.push({name:t[k],sub:route(k)});
   const article=!root&&!['report','faq'].includes(k);
-  return [route(k),{title:root?a.title+' · '+a.free:title+' · '+a.name,navKey:keyOf(k),description,crumbs,article,freeTest:true,noXbar:true,noDate:root,disableClickmap:true,css,pageJs,
+  if(!root)extra.application={...extra.application,about:app,isAccessibleForFree:true,...(article?{mainEntityOfPage:url,articleSection:m[2]}:{})};
+  if(k==='report')extra.application.hasPart=[false,true].map(paid=>({
+   '@type':'DigitalDocument',name:u.reports+' · '+m[1]+' · '+m[paid?6:5],encodingFormat:'application/pdf',
+   url:base+prefix+paper(L,paid),isAccessibleForFree:true
+  }));
+  const ogAlt=[a.title,u.items,u.minutes].join(' · ');
+  return [route(k),{title,navKey:keyOf(k),description,ogImage,ogAlt,crumbs,article,freeTest:true,noXbar:true,noDate:root,disableClickmap:true,css,pageJs,
    files:['src/eq/index.js','src/eq/copy/'+L.lang+'.txt','src/eq/data/'+L.lang+'.json','src/eq/guide.css','src/eq/test.js','src/eq/checkout.js','src/eq/product.js','src/eq/order-copy.txt'],
    content:'<article class="eq-guide" data-section="'+(k||'test')+'">'+body+'<p class="eq-small"><a href="'+rel+'../about/" rel="author">DISC Test · '+txt(L.ui['nav.about'])+'</a></p></article>',...extra}];
  });

@@ -12,6 +12,8 @@
 #eq-sample{color:var(--ink);font:inherit;font-weight:600;background:none;padding:9px 0;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .eq-guide .eq-small{font-size:.88em;color:var(--muted);margin:16px 0}
 .eq-guide .eq-small a{color:inherit}
+.eq-guide a:not(.btn,.eq-doc){color:var(--eq);text-underline-offset:3px}
+.eq-guide .eq-faint a{font-weight:600}
 .eq-tiles,.eq-more div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px}
 .eq-guide .eq-tiles{margin:20px 0}
 .eq-guide .eq-tiles a,.eq-guide .eq-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;padding:13px 15px;border-radius:12px;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
@@ -22,6 +24,9 @@
 .eq-guide .eq-panel h2:first-child,.eq-guide .eq-panel p:first-child{margin-top:0}
 .eq-guide .eq-panel p:last-child,.eq-guide details p:last-child{margin-bottom:0}
 .eq-guide .eq-faint{background:var(--eq-soft);border-color:transparent}
+.eq-profile>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-block:8px}
+.eq-profile dd{color:var(--eq);font-weight:700;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.eq-price{color:var(--eq)}
 .eq-guide .eq-step{border-top:1px solid var(--line);padding-block:14px}
 .eq-guide .eq-step p,.eq-guide .eq-index p{margin:4px 0}
 .eq-guide .eq-index a{font-weight:600}
