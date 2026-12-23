@@ -176,14 +176,46 @@ function initCommon(c){
     document.addEventListener('click', function(e){ if(!box.contains(e.target)) close(false); });
   })();
 
-  /* выпадающие списки шапки («О DISC», «Большая пятёрка» — <details class="navmenu">): закрываются щелчком мимо и клавишей Esc;
-     открыт всегда только один — при открытии одного остальные закрываются */
+  // Primary menus and nested article indices remain usable as native details without JS.
   (function(){
-    var ds=[].slice.call(document.querySelectorAll('.navmenu')); if(!ds.length) return;
-    document.addEventListener('click', function(e){ ds.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open=false; }); });
-    ds.forEach(function(d){
-      d.addEventListener('toggle', function(){ if(d.open) ds.forEach(function(o){ if(o!==d && o.open) o.open=false; }); });
-      d.addEventListener('keydown', function(e){ if(e.key==='Escape' && d.open){ e.preventDefault(); d.open=false; d.querySelector('summary').focus(); } });
+    var nav=$('.sitenav');
+    if(!nav) return;
+    var sections=nav.querySelectorAll('.nav-section'), topics=nav.querySelectorAll('.navmenu');
+    function close(d,focus){
+      d.open=false;
+      if(focus) d.querySelector('summary').focus({preventScroll:true});
+    }
+    function outside(e){
+      sections.forEach(function(d){ if(d.open && !d.contains(e.target)) close(d); });
+    }
+    document.addEventListener('click',outside);
+    document.addEventListener('focusin',outside);
+    sections.forEach(function(d){
+      var panel=d.querySelector('.nav-panel');
+      d.addEventListener('toggle',function(){
+        if(d.open){
+          sections.forEach(function(o){ if(o!==d && o.open) close(o); });
+          panel.scrollTop=0;
+        }else d.querySelectorAll('details[open]').forEach(function(t){ close(t); });
+      });
+      d.querySelector('.nav-dismiss').addEventListener('click',function(){ close(d,true); });
+      d.addEventListener('click',function(e){ if(e.target.closest('a')) close(d); });
+    });
+    topics.forEach(function(t){
+      t.querySelector('summary').addEventListener('click',function(){
+        topics.forEach(function(o){ if(o!==t && o.open) close(o); });
+      });
+      t.addEventListener('toggle',function(){
+        if(!t.open) return;
+        var panel=t.closest('.nav-panel');
+        panel.scrollTop=t.offsetTop-panel.querySelector('.nav-caption').offsetHeight;
+      });
+    });
+    nav.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        var open=e.target.closest('details[open]');
+        if(open){e.preventDefault();close(open,true);}
+      }
     });
   })();
 

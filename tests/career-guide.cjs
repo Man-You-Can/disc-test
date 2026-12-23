@@ -52,6 +52,10 @@ async function run(){
   });
   const click=sel=>page.locator(sel).click();
   const menu=page.locator('details.ct-menu'),toggle=menu.locator('summary'),box=menu.locator('.navdrop');
+  async function openTopic(){
+    if(!await toggle.isVisible())await click('.nav-library>summary');
+    await toggle.click();
+  }
   async function fit(width,id){
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow '+width);
@@ -64,7 +68,7 @@ async function run(){
     await page.goto(home+sub);
     for(const width of widths){
       await page.setViewportSize({width,height:width<600?844:1060});
-      await toggle.click();
+      await openTopic();
       await box.waitFor();
       await fit(width,sub);
       assert.equal(await menu.locator('a').first().innerText(),'Пройти тест');
@@ -79,13 +83,13 @@ async function run(){
       assert.ok(!await box.isVisible());
     }
   }
-  await toggle.click();
+  await openTopic();
   await page.locator('.navmenu summary').filter({hasText:'Большая пятёрка'}).click();
   assert.ok(!await box.isVisible());
-  await toggle.click();
+  await openTopic();
   await page.mouse.click(10,10);
   assert.ok(!await box.isVisible());
-  await toggle.focus();await page.keyboard.press('Enter');await box.waitFor();
+  await click('.nav-library>summary');await toggle.focus();await page.keyboard.press('Enter');await box.waitFor();
   await menu.locator('a').first().click();await page.waitForURL(test);
   await click('#ct-start');
   await page.locator('.ct-choice').first().click();
@@ -94,7 +98,7 @@ async function run(){
   assert.equal(prior,'[0]');
   await page.setViewportSize({width:360,height:800});
   for(const [,sub,label] of entries.slice(1)){
-    await toggle.click();
+    await openTopic();
     await menu.getByRole('link',{name:label,exact:true}).click();
     await page.waitForURL(home+sub);
     await fit(360,label);

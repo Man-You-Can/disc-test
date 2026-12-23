@@ -45,7 +45,9 @@ for(const l of langs){
   assert.equal((about.match(/class="df-product"/g)||[]).length,5,l);
   const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
   const list=[items].flat().find(x=>x['@type']==='ItemList');
-  assert.equal(list.itemListElement.length,6,l);
+  assert.equal(list.itemListElement.length,7,l);
+  for(const path of ['iq-pilot/','emotional-intelligence/'])
+    assert.ok(list.itemListElement.some(x=>x.url===base+prefix+path),l+path);
   for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/'],['career','career-test/'],['attachment','attachment/']]){
     assert.ok(catalog.includes('data-goal="tests-'+key+'"'),l+key);
     assert.ok(catalog.includes('href="../'+slug+'pdf/"'),l+slug);
@@ -137,6 +139,7 @@ async function browserRun(){
       await card.click();await page.waitForURL(t);await fit('home');
       const menu=page.locator('.tp-menu');
       assert.equal(await menu.locator('a').count(),14);
+      await page.locator('.nav-library>summary').click();
       await menu.locator('summary').click();
       for(const w of [320,390,641,720,768,920,1280]){
         await page.setViewportSize({width:w,height:812});

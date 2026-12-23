@@ -116,35 +116,8 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .langmenu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
 .langmenu a:hover,.langmenu a:focus-visible{background:var(--soft)}
 .langmenu a[aria-selected=true]{font-weight:600;background:var(--line)}
-.sitenav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:-6px 0 18px;font-size:14px}
-.sitenav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.sitenav a:hover{color:var(--ink)}
-.sitenav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-/* выпадающий список «О DISC» в шапке (с 2026-11-15): <details>, ссылки — обычные <a> в разметке */
-.sitenav a{white-space:nowrap}
-.navmenu{position:relative}
-.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
-.navmenu summary::-webkit-details-marker{display:none}
-.navmenu summary:hover,.navmenu[open] summary{color:var(--ink)}
-.navmenu summary.cur{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.navmenu .chev{width:12px;height:12px;flex:none}
-.navmenu[open] .chev{transform:rotate(180deg)}
-.navdrop{position:absolute;top:calc(100% + 6px);inset-inline-start:-10px;z-index:24;min-width:230px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.navdrop{max-height:65vh;max-height:65dvh;overflow-y:auto;width:300px;max-width:100%}
-@media(min-width:641px){.navdrop{max-width:40vw}}
-@media(min-width:641px) and (max-width:760px){.tp-menu .navdrop{inset-inline-start:auto;inset-inline-end:-10px}}
-.sitenav .navdrop a{color:var(--ink);padding:8px 10px;border:0;border-radius:8px;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sitenav .navdrop a:focus-visible,.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.sitenav .navdrop a:hover,.sitenav .navdrop a:focus-visible{background:var(--soft)}
-.sitenav .navdrop a[aria-current]{background:var(--line);font-weight:600}
-.sitenav .navdrop a:first-child{background:var(--ink);color:var(--surface);font-weight:600}
-/* телефон: пять пунктов переносятся на вторую строку; список «О DISC» — во всю ширину колонки под шапкой */
-@media (max-width:640px){
-  .sitenav{position:relative;gap:2px 12px}  /* 12 px с «Главной» (2026-11-15): при 14 px арабская шапка на 375 px уходила на вторую строку */
-  .navmenu{position:static}
-  .navdrop{inset-inline:0;min-width:0;width:auto}
-  .sitenav .navdrop a{white-space:normal}
-}
+__NAV_CSS__
+.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -822,10 +795,10 @@ __FLAG_SPRITE__
 <div class="wrap" id="app">
   <header class="topbar">
     <a class="brand" id="brand" href="./" aria-label="__BRAND__"><span class="dots"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--s)"></i><i style="background:var(--c)"></i></span>__BRAND__</a>
+    <nav class="sitenav no-print" id="sitenav">__NAV__</nav>
     <div class="tools"><div class="step" id="step"></div>
       __LANG_SWITCHER__</div>
   </header>
-  <nav class="sitenav no-print" id="sitenav">__NAV__</nav>
   <div class="progress" id="progress" hidden></div>
   <div class="progmeta" id="progmeta" hidden></div>
   <main id="view">__INTRO_HTML__</main>

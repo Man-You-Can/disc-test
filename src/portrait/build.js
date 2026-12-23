@@ -43,7 +43,6 @@ module.exports=function buildPortrait(out,endpoint,blocks){
      if(next===html)throw Error('Missing portrait anchor '+key+' '+find);
      html=next;
    };
-   put('>Все тесты</a>','>Все тесты</a><a href="'+url+'">Мой портрет</a>');
    if(docs[key]){
      const text='<section id="portrait"><h2>Мой портрет</h2>'+docs[key].map(s=>'<p>'+s+'</p>').join('')+'<p><a href="'+url+'">Перейти в кабинет →</a></p></section>';
      put('</main>',text+'</main>');

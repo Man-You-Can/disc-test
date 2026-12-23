@@ -1,0 +1,123 @@
+'use strict';
+// Run after node build.js. Nothing is sent to analytics or the API.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const config=require('../site.config.json');
+const root=path.resolve(__dirname,'../docs'), origin=config.siteUrl;
+const shots=process.env.HEADER_SHOTS;
+if(shots)fs.mkdirSync(shots,{recursive:true});
+const errors=[];
+async function run(browser,lang){
+  const prefix=lang===config.defaultLang?'':'/'+lang;
+  const page=await browser.newPage({locale:lang,serviceWorkers:'block',colorScheme:'dark'});
+  page.setDefaultTimeout(4500);
+  page.on('pageerror',e=>errors.push([lang,e.message]));
+  await page.addInitScript(lang=>{
+    localStorage.setItem('disc.lang',JSON.stringify(lang));
+    localStorage.setItem('disc.consent','"noted"');
+  },lang);
+  await page.route('**/*',r=>{
+    const url=new URL(r.request().url()), file=path.resolve(root,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+    if(url.origin===origin&&file.startsWith(root+path.sep)&&fs.existsSync(file))return r.fulfill({path:file});
+    return r.abort();
+  });
+  const click=s=>page.locator(s).click();
+  const screenshot=async(name,height=0)=>{
+    if(!shots)return;
+    const clip=height?{x:0,y:0,width:page.viewportSize().width,height}:undefined;
+    await page.mouse.move(1,1);
+    await page.screenshot({path:path.join(shots,lang+'-'+name+'.png'),clip});
+  };
+  const measure=async(width,sub)=>{
+    await page.setViewportSize({width,height:800});
+    const result=await page.evaluate(async()=>{
+      await document.fonts.ready;
+      const nav=document.querySelector('.topbar');
+      const items=Array.from(nav.querySelectorAll('.brand,.nav-section>summary,.nav-pages>.nav-wide a,.nav-accounts a,.langbtn')).filter(el=>el.offsetWidth);
+      const issues=[];
+      for(const [i,el] of items.entries()){
+        const a=el.getBoundingClientRect();
+        if(a.x<0||a.right>innerWidth+.5||el.scrollWidth>el.clientWidth+1)issues.push([el.className,'overflow',a.x,a.right]);
+        for(const other of items.slice(i+1)){
+          const b=other.getBoundingClientRect();
+          if(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1)issues.push([el.className,other.className,'overlap']);
+        }
+      }
+      const account=document.querySelector('.personal-link').getBoundingClientRect();
+      if(Math.abs(account.y-document.querySelector('.company-link').getBoundingClientRect().y)>1)issues.push('accounts');
+      if(nav.offsetHeight>(innerWidth<725?132:90))issues.push(['tall',nav.offsetHeight]);
+      return issues;
+    });
+    if(result.length)errors.push([lang,sub,width,result]);
+  };
+  const fit=async(selector,width)=>{
+    const box=await page.locator(selector).boundingBox();
+    if(!box||box.x<-.5||box.x+box.width>width+.5||box.y+box.height>801) errors.push([lang,width,selector,box]);
+  };
+  const home=origin+prefix+'/';
+  await page.goto(home);
+  for (const w of [320,354,355,360,375,386,390,412,446,600,724,725,765,791,850,925,1024,1100,1200,1366]){
+    await measure(w,'home');
+    if([320,390,791,1366].includes(w))await screenshot('header-'+w,150);
+  }
+  for(const w of [390,1280]){
+    await measure(w,'home');
+    await click('.nav-catalog>summary');
+    await fit('.nav-catalog .nav-panel',w);
+    assert.equal(await page.locator('.nav-list a:visible').count(),8);
+    await screenshot('catalog-'+w);
+    await click('.nav-library>summary');
+    assert(await page.locator('.nav-catalog .nav-panel').isHidden());
+    await click('.eq-menu summary');
+    await fit('.nav-library .nav-panel',w);
+    assert(await page.locator('.eq-menu .navdrop').isVisible());
+    await screenshot('library-'+w);
+    await page.keyboard.press('Escape');
+    assert(await page.locator('.eq-menu .navdrop').isHidden());
+    await page.keyboard.press('Escape');
+    assert(await page.locator('.nav-library .nav-panel').isHidden());
+    await click('#langBtn');
+    await fit('#langMenu',w);
+    await page.keyboard.press('Escape');
+    await page.locator('.nav-catalog>summary').press('Enter');
+    await click('.nav-catalog .nav-dismiss');
+    assert(await page.locator('.nav-catalog .nav-panel').isHidden());
+  }
+  await measure(320,'home');
+  await click('.nav-catalog>summary');
+  await click('.nav-list a:nth-child(2)');
+  await page.waitForURL(home+'big-five/');
+  await page.emulateMedia({colorScheme:'light'});
+  await measure(320,'big-five');
+  await click('.nav-library>summary');
+  await click('.ct-menu summary');
+  await click('.ct-menu a:nth-child(3)');
+  await page.waitForURL(home+'career-test/what/');
+  await measure(791,'career-test/what');
+  await screenshot('article-791',210);
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.goto(home+'career-test/');
+  await measure(390,'career');
+  await screenshot('career-390',200);
+  await page.goto(home);
+  await measure(390,'home');
+  await click('.nav-library>summary');
+  await click('.tp-menu summary');
+  await click('.ct-menu summary');
+  assert(await page.locator('.tp-menu .navdrop').isHidden(),lang);
+  await page.mouse.click(1,1);
+  assert(await page.locator('.nav-library .nav-panel').isHidden(),lang);
+  await click('#start');
+  assert(await page.locator('.nav-accounts').isHidden(),lang);
+  assert(await page.locator('#step').isVisible(),lang);
+  await page.close();
+  console.log(lang,'OK');
+}
+(async()=>{
+  const browser=await require('playwright')[process.env.WEBKIT?'webkit':'chromium'].launch();
+  try{
+    const langs=process.env.LANGS?.split(',')||config.languages;
+    for(let i=0;i<langs.length;i+=3)await Promise.all(langs.slice(i,i+3).map(l=>run(browser,l)));
+  }finally{await browser.close();console.log(JSON.stringify(errors))}
+  assert.equal(errors.length,0);
+})().catch(err=>{console.error(err);process.exitCode=1});

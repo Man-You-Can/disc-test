@@ -83,31 +83,8 @@ const typo = require('./src/typo.js');
 // в русской версии сразу, в остальных — после согласия). Текст уведомления в режиме optin — ui["pd.cookieAsk"], в режиме always — ui["consent.text"].
 const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlwaysLangs || []).includes(L.lang) ? "always" : "optin";
 const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
-// The fourth dropdown can wrap to the start of the second row on tablets.
-const careerNavCss = `
-.sitenav a.company-link{color:var(--surface);background:var(--ink);border:0;border-radius:8px;padding:5px 10px;font-weight:600;align-self:center}
-.sitenav a.company-link:hover,.sitenav a.company-link:focus-visible{color:var(--surface);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:641px) and (max-width:740px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
-}
-@media(min-width:741px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
-  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
-  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
-  @supports (left:anchor(center)){
-    .sitenav .iq-menu summary{anchor-name:--iq-trigger}
-    .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-    .sitenav .eq-menu summary{anchor-name:--eq-trigger}
-    .sitenav .eq-menu .navdrop{position-anchor:--eq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-  }
-}`;
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
-  .concat(L.content.careerTest ? ['<style>' + careerNavCss + '</style>'] : [])
   .concat(cfg.yandexMetrikaId ? [`<script>window.DISC_ANALYTICS=${JSON.stringify({ ym: String(cfg.yandexMetrikaId).replace(/\D/g, ""), mode: analyticsMode(L) })};</script>`] : [])
   // закреплённая кнопка расширенного отчёта на всех страницах (src/common.js) — только в языках, где отчёт продаётся (content.product.promo)
   .concat(L.content.product && L.content.product.promo ? [`<script>window.DISC_XBAR=${JSON.stringify(xbarCfg(L)).replace(/</g, "\\u003c")};</script>`] : [])
@@ -134,7 +111,9 @@ const consentVersion = (L,base=pdVersion) => L.content.temperament?.paper.revisi
 const noticeUi = L => ({ 'consent.text': cfg.yandexMetrikaId && analyticsMode(L) === 'optin' ? L.ui['pd.cookieAsk'] : L.ui['consent.text'], 'consent.details': pdOn ? L.ui['pd.cookieDetails'] : L.ui['consent.details'] });
 const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
 const basePath = new URL(siteUrl + '/').pathname; // например "/disc-test/" или "/"
-const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8');
+const navigation = require('./src/navigation/build');
+const navCss = fs.readFileSync(path.join(SRC, 'navigation/style.css'), 'utf8');
+const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__NAV_CSS__', () => navCss);
 const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
 if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const introJs = fs.readFileSync(path.join(SRC, 'intro.js'), 'utf8');
@@ -578,36 +557,29 @@ function testCatalog(C,L) {
 const testGuide = require('./src/test-guide');
 const temperament = require('./src/temperament/build');
 const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
-// Шапка с 2026-11-15 (решение заказчика: в шапке было 12 пунктов в три строки): «Главная · Все тесты · О DISC ▾ · Услуги · Обратная связь» (до вечера 2026-11-15 первый пункт — «Тест»).
-// Статьи о DISC и «Как готовятся отчёты» — в выпадающем списке «DISC» (ui['nav.aboutDisc']): <details> с обычными ссылками в HTML, без скрипта,
-// чтобы прежние ссылки шапки остались в разметке каждой страницы (private/TESTS-PLAN.md, раздел 2.2). Закрытие по щелчку мимо и Esc — src/common.js.
-const NAV_CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-// Выпадающий список «Большая пятёрка» (с 2026-11-16, по просьбе заказчика; пока русская версия): сразу после «О DISC», там, где в локали есть
-// content.bigfive.nav и ui['nav.bigfive'] (валидатор требует их вместе). Пункты — content.bigfive.nav: slug '' — страница теста, иначе статья big-five/<slug>/;
-// ключ текущей страницы — 'bf:<slug>'.
 const hasBfNav = L => !!(L.content.bigfive && L.content.bigfive.nav && L.ui['nav.bigfive']);
 const bfNavKey = (L, slug) => hasBfNav(L) ? 'bf:' + slug : 'nav.tests';
 const cabinet = process.env.CABINET_SITE !== '0' ? require('./src/cabinet/build') : null;
-const navHtmlFor = (L, base, cur) => {
-  const a = ([k, sub, label]) => `<a href="${base + sub}"${k === 'cabinet' ? ' class="company-link"' : ''}${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
-  const drop = (title, items, cls = '') => `<details class="navmenu${cls}"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
+const navHtmlFor = (L, rootRel, cur) => {
   const guide = L.content.bigfive;
   // Общая подпись первого пункта. Старт DISC остаётся на главной выбранного языка.
   const testLabel = guide?.nav?.find(x => x.slug === '')?.label || L.ui['intro.start'];
   const menu = [['nav.test', '', testLabel], ...DISC_BASICS, DISC_PDF, ...DISC_TOPICS, DISC_FAQ];
   if (hasHowMade(L)) menu.push(['nav.howMade', HOWMADE_SUB]);
-  const companyLink = cabinet ? cabinet.nav(L).map(a).join('') : '';
   const bfMenu = hasBfNav(L) ? guide.nav.concat((guide.articles || [])
     .filter(x => ['mbti', 'personality-change'].includes(x.slug) && !guide.nav.some(n => n.slug === x.slug))
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
-  return a(['nav.home', '']) + companyLink + (hasTests(L) ? a(['nav.tests', 'tests/']) : '') +
-    drop(L.ui['nav.aboutDisc'], menu) + (bfMenu.length ? drop(L.ui['nav.bigfive'], bfMenu) : '') +
-    (L.content.careerTest ? drop(L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu') : '') +
-    (hasTests(L) ? drop(attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu') : '') +
-    (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
-    (hasTests(L) ? drop(L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu') : '') +
-    (hasTests(L) ? drop(eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu') : '') +
-    [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
+  const groups = [
+    ['disc', L.ui['nav.aboutDisc'], menu],
+    bfMenu.length && ['big', L.ui['nav.bigfive'], bfMenu],
+    L.content.careerTest && ['job', L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu'],
+    hasTests(L) && ['heart', attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu'],
+    L.content.temperament && ['wave', L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu'],
+    hasTests(L) && ['iq', L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu'],
+    hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu']
+  ].filter(Boolean);
+  const extra = [hasServices(L) && ['nav.services','services/'], feedbackEmail && ['nav.contact','contact/']].filter(Boolean);
+  return navigation({ L, rootRel, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
@@ -850,7 +822,7 @@ for (const L of locales) {
     L.content.attachmentHome = {name:names[1], text:ui.lead, facts:ui.facts, button:ui.start, href:href(L)+testPaths.attachment};
   }
   if (L.content.careerTest) L.content.careerTest.home.href = href(L) + 'career-test/';
-  const navHtml = navHtmlFor(L, rootRel + pathOf(L.lang), 'nav.home');
+  const navHtml = navHtmlFor(L, rootRel, 'nav.home');
   const footHtml = footLinks(L, rootRel + pathOf(L.lang)), footShortHtml = footShort(L, rootRel + pathOf(L.lang));
   const introBuilt = introHTML({ L, t: tFor(L), esc: escFull, KEYS, colorVar: k => 'var(--' + k.toLowerCase() + ')', progDone: 0, lastDate: '', graphSVG,
     links: { teams: rootRel + pathOf(L.lang) + 'teams/', styles: rootRel + pathOf(L.lang) + 'styles/', profiles: rootRel + pathOf(L.lang) + 'profiles/', pdf: rootRel + pathOf(L.lang) + 'pdf/', results: rootRel + pathOf(L.lang) + 'results/', faq: rootRel + pathOf(L.lang) + 'faq/', profile: k => rootRel + pathOf(L.lang) + 'profiles/' + k.toLowerCase() + '/',
@@ -858,7 +830,7 @@ for (const L of locales) {
   pages.push({ lang: L.lang, sub: '', date: contentDate(L.lang + ':', [L.title, L.description, introBuilt.split(rootRel + pathOf(L.lang)).join('~/')].join('\n'), [`src/locales/${L.lang}.json`, 'src/template.html', 'src/intro.js']) });
   const chevron = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const switcher = `<div class="langsel" id="langSel">` +
-    `<button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(L.ui.langLabel)}: ${esc(L.name)}">${flag(L.lang)}<span class="langname">${esc(L.name)}</span>${chevron}</button>` +
+    `<button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(L.ui.langLabel)}: ${esc(L.name)}">${flag(L.lang)}<span class="langcode" dir="ltr">${L.lang === 'zh-hant' ? '繁中' : L.lang.toUpperCase()}</span><span class="langname">${esc(L.name)}</span>${chevron}</button>` +
     `<ul class="langmenu" id="langMenu" role="listbox" aria-label="${esc(L.ui.langLabel)}" style="--lrows:${LANG_ROWS}" hidden>` +
     locales.map(x => `<li role="none"><a role="option" href="${href(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}" aria-selected="${x.lang === L.lang}" tabindex="-1">${flag(x.lang)}<span>${esc(x.name)}</span></a></li>`).join('') +
     `</ul></div>`;
@@ -1062,11 +1034,11 @@ function writeContentPage(L, sub, opts) {
   // opts.langs — локали, в которых есть эта страница (по умолчанию все): в остальных языках переключатель ведёт на главную, hreflang на них не ставится
   const own = opts.langs || locales, subOf = x => own.includes(x) ? sub : '';
   const switcher = `<div class="langsel" id="langSel">` +
-    `<button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(L.ui.langLabel)}: ${esc(L.name)}">${flag(L.lang)}<span class="langname">${esc(L.name)}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
+    `<button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(L.ui.langLabel)}: ${esc(L.name)}">${flag(L.lang)}<span class="langcode" dir="ltr">${L.lang === 'zh-hant' ? '繁中' : L.lang.toUpperCase()}</span><span class="langname">${esc(L.name)}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
     `<ul class="langmenu" id="langMenu" role="listbox" aria-label="${esc(L.ui.langLabel)}" style="--lrows:${LANG_ROWS}" hidden>` +
     locales.map(x => `<li role="none"><a role="option" href="${rootRel + pathOf(x.lang) + subOf(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}" aria-selected="${x.lang === L.lang}" tabindex="-1">${flag(x.lang)}<span>${esc(x.name)}</span></a></li>`).join('') + `</ul></div>`;
   const links = locales.map(x => `<a href="${rootRel + pathOf(x.lang) + subOf(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}"${x.lang === L.lang ? ' aria-current="page"' : ''}>${flag(x.lang)}<span>${esc(x.name)}</span></a>`).join('');
-  const navHtml = navHtmlFor(L, base, opts.navKey);
+  const navHtml = navHtmlFor(L, rootRel, opts.navKey);
   const footHtml = footLinks(L, base);
   const pageFiles = [`src/locales/${L.lang}.json`, 'src/page.html', 'build.js'].concat(opts.files || []);
   const updated = contentDate(L.lang + ':' + sub, [opts.title, opts.description, opts.content].concat(opts.testCopy || []).join('\n'), pageFiles), published = lmNew[L.lang + ':' + sub].p;
@@ -1091,7 +1063,7 @@ function writeContentPage(L, sub, opts) {
   Object.assign(miniL.ui, noticeUi(L));
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
-    .replace(/\s*<nav class="sitenav no-print">__NAV__<\/nav>/, '').replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
+    .replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
   const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)

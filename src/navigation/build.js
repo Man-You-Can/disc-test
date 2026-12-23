@@ -1,0 +1,61 @@
+'use strict';
+const labels=require('../locales/navigation/header.json');
+const iconPaths = {
+  user:'<circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/>',
+  company:'<path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  hamburger:'<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
+  close:'<path d="M6 6l12 12M6 18 18 6"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  disc:'<path d="M5 19v-8m5 8V4m5 15v-5m5 5V7" stroke-width="2.6"/>',
+  big:'<path d="m12 2 9.5 7-3.6 11H6.1L2.5 9Z"/><path d="m12 8 4 3-1.5 4.5h-5L8 11Z"/>',
+  job:'<rect x="2.5" y="7" width="19" height="13.5" rx="2.4"/><path d="M8 7V5a1.8 1.8 0 0 1 2-1.8h4A1.8 1.8 0 0 1 16 5v2M3 12.5c5 2 13 2 18 0M12 13v3"/>',
+  heart:'<path d="M12 20 4.2 12.4C-1 6.7 6.4.8 11 5.4l1 1.1 1-1.1c4.6-4.6 12 1.3 6.8 7Z"/>',
+  wave:'<path d="M2 12h4l3-9 5 18 3-9h5"/>',
+  iq:'<path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/>',
+  eq:'<path d="M20 14a8 8 0 0 1-8 6c-1.6 0-3.3-.3-4.5-1.2L3 20.4 4.3 16A9 9 0 1 1 20 14Z"/><path d="M9 10h.2m5.6 0h.2m-6.3 3.5a4.4 4.4 0 0 0 6.6 0"/>',
+};
+function icon(name){
+  return '<svg class="nav-icon nav-i-'+name+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[name]+'</svg>';
+}
+
+// The same ordered groups drive both the shortcuts and the full, crawlable article index.
+module.exports=function navigation({L,base,rootRel,cur,groups,company,extra,esc}){
+  const copy=labels[L.lang];
+  function text(key){
+    if(!copy?.[key]) throw Error('Missing header label: '+L.lang+' / '+key);
+    return esc(copy[key]);
+  }
+  const link=([key,sub,label])=>'<a href="'+base+sub+'"'+(key===cur?' aria-current="page"':'')+'>'+esc(label||L.ui[key])+'</a>';
+  const down=icon('down');
+  const topic=([id,title,items,cls=''])=>'<details class="navmenu'+cls+'"><summary'+
+    (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
+  function shortcut(id,title,href,hint,current){
+    return '<a href="'+href+'" class="nav-item"'+(current?' aria-current="page"':'')+'>'+
+      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+text(hint)+'</small></span>'+
+      icon(id==='grid'?'arrow':'right')+'</a>';
+  }
+  const choices=groups.map(([id,title,[[key,sub]]])=>shortcut(id,title,base+sub,id,key===cur||(!sub&&cur==='nav.home')));
+  choices.push(shortcut('grid',copy.compare,base+'tests/','format',cur==='nav.tests'));
+  const all=esc(L.ui['nav.tests']);
+  const panel=(name,summary,heading,content)=>'<details class="nav-section '+name+'"><summary>'+summary+'</summary><div class="nav-panel">'+
+    '<div class="nav-caption"><strong>'+heading+'</strong><button type="button" class="nav-dismiss" aria-label="'+esc(L.ui['share.close'])+'">'+icon('close')+'</button></div>'+content+'</div></details>';
+  const label=copy.short?'<span class="nav-long">'+all+'</span><span class="nav-short">'+text('short')+'</span>':all;
+  const catalog=panel('nav-catalog',icon('grid')+label+down,all,'<div class="nav-list">'+choices.join('')+'</div>');
+  const resources='<span class="nav-wide">'+text('resources')+'</span>';
+  const misc=extra.map(link).join('');
+  const library=panel('nav-library',resources+'<span class="nav-medium">'+text('more')+'</span>'+down+
+    '<span class="nav-narrow" aria-label="'+text('menu')+'" role="img">'+icon('hamburger')+'</span>',
+    resources+'<span class="nav-compact">'+text('menu')+'</span>',
+    '<div class="nav-compact">'+misc+'<strong>'+text('resources')+'</strong></div>'+groups.map(topic).join(''));
+  // The existing private profile is served only in Russian, also on the international site.
+  const ru=L.lang==='ru';
+  const personal='<a href="'+rootRel+'ru/portrait/" class="personal-link" hreflang="ru"'+
+    (ru?'':' aria-label="'+text('account')+' ('+text('language')+')" title="'+text('language')+'"')+'>'+
+    icon('user')+'<span>'+text('account')+'</span>'+(ru?'':'<bdi>RU</bdi>')+'</a>';
+  const business=company.map(([,sub,title])=>'<a href="'+base+sub+'" class="company-link">'+icon('company')+'<span>'+esc(title)+'</span></a>').join('');
+  return '<div class="nav-pages">'+catalog+library+'<div class="nav-wide">'+misc+'</div></div>'+
+    '<div class="nav-accounts">'+personal+business+'</div>';
+};

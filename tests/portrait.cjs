@@ -18,7 +18,7 @@ assert.deepEqual(m.combine([...results,{...p.disc,at:now-1,v:[0,0,0,0]}]),p);
 const dir=path.join(__dirname,'..','docs','ru');
 const html=key=>fs.readFileSync(path.join(dir,key,'index.html'),'utf8');
 for(const key of ['','tests','big-five','temperament','attachment','career-test','extended-report/thanks','offer','services','privacy','consent','refund']){
-  assert(html(key).includes('portrait/">Мой портрет</a>'),key);
+  assert.match(html(key),/<a href="[^"]*ru\/portrait\/" class="personal-link"[^>]*>.*?<span>Личный кабинет<\/span><\/a>/,key);
 }
 assert.match(html('portrait'),/noindex/);
 const client=fs.readFileSync(path.join(dir,'portrait/portrait.js'),'utf8');

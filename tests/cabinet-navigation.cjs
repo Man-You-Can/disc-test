@@ -11,11 +11,19 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   const menu=html.match(/<nav class="sitenav\b[^>]*>(.*?)<\/nav>/s);
   if(!menu)continue;
   const first=file.split('/')[0],lang=languages.includes(first)?first:defaultLang;
-  const links=[...menu[1].matchAll(/<a href="([^"]*)"([^>]*)>([^<]*)<\/a>/g)];
-  assert.equal(links.filter(x=>x[2].includes('company-link')).length,1,file);
-  assert(links[1][2].includes('company-link'),file);
-  assert.equal(links[1][3],copy[lang][0],file);
-  assert.equal(new URL(links[1][1],new URL(file,siteUrl)).pathname,'/'+prefix(lang)+'business/account/',file);
+  const at=new URL(file,siteUrl),body=menu[1];
+  const links=[...body.matchAll(/<a href="([^"]*)" class="(personal|company)-link"([^>]*)>.*?<span>([^<]+)<\/span>(.*?)<\/a>/g)];
+  assert.deepEqual(links.map(m=>m[2]),['personal','company'],file);
+  assert.equal(links[0][4],require('../src/locales/navigation/header.json')[lang].account,file);
+  assert.equal(links[0][5].includes('RU'),lang!=='ru',file);
+  assert.equal(new URL(links[0][1],at).pathname,'/ru/portrait/',file);
+  assert.equal(links[1][4],copy[lang][0],file);
+  assert.equal(new URL(links[1][1],at).pathname,'/'+prefix(lang)+'business/account/',file);
+  const items=[...body.matchAll(/<a href="([^"]*)" class="nav-item"/g)];
+  assert.deepEqual(items.map(m=>new URL(m[1],at).pathname),
+    ['','big-five/','career-test/','attachment/','temperament/','iq-pilot/','emotional-intelligence/','tests/'].map(s=>'/'+prefix(lang)+s),file);
+  assert.equal((body.match(/class="navmenu\b/g)||[]).length,7,file);
+  assert(!body.includes('Мой портрет')&&!body.includes('undefined'),file);
   menus++;
 }
 assert(menus>=languages.length);

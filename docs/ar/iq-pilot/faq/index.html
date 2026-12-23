@@ -8,27 +8,6 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
-<style>
-.sitenav a.company-link{color:var(--surface);background:var(--ink);border:0;border-radius:8px;padding:5px 10px;font-weight:600;align-self:center}
-.sitenav a.company-link:hover,.sitenav a.company-link:focus-visible{color:var(--surface);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:641px) and (max-width:740px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
-}
-@media(min-width:741px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
-  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
-  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
-  @supports (left:anchor(center)){
-    .sitenav .iq-menu summary{anchor-name:--iq-trigger}
-    .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-    .sitenav .eq-menu summary{anchor-name:--eq-trigger}
-    .sitenav .eq-menu .navdrop{position-anchor:--eq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-  }
-}</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"شراء تقرير موسّع باسمك بسعر ⁣9.99⁣ دولار أمريكي","offer":"شراء تقرير موسّع باسمك بسعر ⁢6.99⁢ دولار أمريكي","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"إخفاء"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"ar","loc":"ar-EG-u-nu-latn","packs":[7.49,5.99,4.99]};</script>
@@ -206,35 +185,151 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .langmenu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
 .langmenu a:hover,.langmenu a:focus-visible{background:var(--soft)}
 .langmenu a[aria-selected=true]{font-weight:600;background:var(--line)}
-.sitenav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:-6px 0 18px;font-size:14px}
-.sitenav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.sitenav a:hover{color:var(--ink)}
-.sitenav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-/* выпадающий список «О DISC» в шапке (с 2026-11-15): <details>, ссылки — обычные <a> в разметке */
-.sitenav a{white-space:nowrap}
-.navmenu{position:relative}
-.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
-.navmenu summary::-webkit-details-marker{display:none}
-.navmenu summary:hover,.navmenu[open] summary{color:var(--ink)}
-.navmenu summary.cur{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.navmenu .chev{width:12px;height:12px;flex:none}
-.navmenu[open] .chev{transform:rotate(180deg)}
-.navdrop{position:absolute;top:calc(100% + 6px);inset-inline-start:-10px;z-index:24;min-width:230px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.navdrop{max-height:65vh;max-height:65dvh;overflow-y:auto;width:300px;max-width:100%}
-@media(min-width:641px){.navdrop{max-width:40vw}}
-@media(min-width:641px) and (max-width:760px){.tp-menu .navdrop{inset-inline-start:auto;inset-inline-end:-10px}}
-.sitenav .navdrop a{color:var(--ink);padding:8px 10px;border:0;border-radius:8px;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sitenav .navdrop a:focus-visible,.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.sitenav .navdrop a:hover,.sitenav .navdrop a:focus-visible{background:var(--soft)}
-.sitenav .navdrop a[aria-current]{background:var(--line);font-weight:600}
-.sitenav .navdrop a:first-child{background:var(--ink);color:var(--surface);font-weight:600}
-/* телефон: пять пунктов переносятся на вторую строку; список «О DISC» — во всю ширину колонки под шапкой */
-@media (max-width:640px){
-  .sitenav{position:relative;gap:2px 12px}  /* 12 px с «Главной» (2026-11-15): при 14 px арабская шапка на 375 px уходила на вторую строку */
-  .navmenu{position:static}
-  .navdrop{inset-inline:0;min-width:0;width:auto}
-  .sitenav .navdrop a{white-space:normal}
+/* Keep the narrow content column and the original progress bar during a test. */
+.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short{display:none}
+.sitenav{display:contents;font-size:14px;line-height:1.35}
+.nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
+.sitenav summary{list-style:none;cursor:pointer;user-select:none}
+.sitenav summary::-webkit-details-marker{display:none}
+.sitenav a{text-decoration:none;color:var(--ink)}
+.sitenav :focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.nav-icon{display:block;flex:none;width:20px;height:20px}
+.nav-i-down,.nav-i-right{width:15px;height:15px;stroke-width:2}
+.nav-i-down{color:var(--muted)}
+[dir=rtl] :is(.nav-i-arrow,.nav-i-right){transform:scaleX(-1)}
+.sitenav details[open]>summary>.nav-i-down{transform:rotate(180deg)}
+.nav-pages{grid-area:pages;gap:4px}
+.wrap:has(.nav-section[open])>main{opacity:.35}
+.nav-section>summary,.nav-wide a,.nav-compact a{min-height:42px;padding:0 10px;gap:6px;border-radius:9px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav-catalog>summary,.nav-pages a[aria-current],.navmenu .cur,.nav-section[open]>summary{color:var(--ink)}
+.nav-catalog>summary .nav-i-grid{width:17px}
+.nav-pages :is(summary,a,button):hover,.nav-section[open]>summary,.navmenu[open]>summary,.nav-panel a[aria-current]{background:var(--soft);color:var(--ink)}
+.nav-accounts{grid-area:accounts;gap:9px;justify-content:flex-end}
+.nav-accounts a{min-height:40px;padding:6px 14px;justify-content:center;text-align:center;gap:7px;border-radius:10px;font-weight:500;border:1px solid var(--line-strong);line-height:1.3}
+.nav-accounts .nav-icon{width:17px;height:17px}
+.nav-accounts .personal-link{background:var(--ink);color:var(--paper);border-color:transparent}
+.personal-link:hover{opacity:.86}
+.personal-link bdi{font-size:10px;letter-spacing:.03em;opacity:.8}
+.company-link:hover{border-color:var(--muted);background:var(--soft)}
+.nav-panel{position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:clamp(0px,16%,100% - 568px);width:min(568px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),0 16px 50px #0002;z-index:25;padding:8px;max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:54px;scrollbar-width:thin}
+.nav-library .nav-panel{width:min(382px,100%);inset-inline-start:min(30%,100% - 382px)}
+.nav-caption{position:sticky;top:-8px;background:var(--surface);justify-content:space-between;font-size:16px;padding:0 2px 6px 10px;z-index:1}
+.nav-dismiss{font:inherit;background:transparent;color:var(--muted);border:0;cursor:pointer;justify-content:center;padding:0;width:40px;height:40px;border-radius:9px}
+.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.nav-list a,.navmenu summary,.navdrop a{gap:12px;padding:11px 10px;border-radius:10px;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.nav-item b,.navmenu summary{font-size:15px;font-weight:500}
+.nav-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.nav-item>.nav-icon,.navmenu .nav-i-down{margin-inline-start:auto;color:var(--muted)}
+.nav-mark{display:grid;place-items:center;flex:none;color:var(--tone,var(--muted));background:var(--soft);background:color-mix(in srgb,currentColor 13%,transparent);width:38px;height:38px;border-radius:11px}
+.nav-list a:nth-child(1){--tone:var(--d)}
+.nav-list a:nth-child(2){--tone:#a986e9}
+.nav-list a:nth-child(3){--tone:var(--s)}
+.nav-list a:nth-child(4){--tone:#de7299}
+.nav-list a:nth-child(5){--tone:var(--i)}
+.nav-list a:nth-child(6){--tone:var(--c)}
+.nav-list a:nth-child(7){--tone:#38afa8}
+.navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
+.navmenu .cur::before{background:var(--ink)}
+.navdrop{margin:4px 0 8px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
+.navdrop a:first-child{font-weight:600;background:var(--soft)}
+.navdrop a:first-child:hover{text-decoration:underline}
+@media screen{
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
+    display:grid;position:relative;grid-template-areas:"brand pages tools accounts";grid-template-columns:auto 1fr auto auto;
+    width:min(1150px,100vw - 48px);margin-inline:calc(50% - min(575px,50vw - 24px));padding:16px 0;
+    margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
+  }
+  .topbar:has(.sitenav:not([hidden])) .brand{grid-area:brand;white-space:nowrap}
+  .topbar .tools{grid-area:tools}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .tools{display:flex}
+  .topbar:has(.sitenav:not([hidden])) .step:empty{display:none}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langbtn{border-color:transparent;background:none;min-height:42px;gap:6px;padding:0 5px}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langbtn:is(:hover,[aria-expanded=true]){background:var(--soft)}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langname{display:none}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:inline}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langmenu{inset-inline-end:50%;transform:translateX(50%)}
+  [dir=rtl] .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langmenu{transform:translateX(-50%)}
 }
+@media screen and (max-width:1199px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:10px}
+  .nav-pages{gap:0}
+  .nav-section>summary,.nav-wide a{padding-inline:7px}
+  .nav-accounts a{padding-inline:10px}
+}
+@media screen and (max-width:1099px){
+  .nav-wide{display:none}
+  .nav-medium,.nav-compact{display:block}
+  .nav-compact a{color:var(--ink);font-size:15px;min-height:44px}
+  .nav-compact strong{display:block;margin:6px 10px;padding-block-start:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .nav-pages{justify-content:center}
+}
+@media screen and (max-width:924px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:13px 0}
+  .sitenav{font-size:13px}
+  .nav-accounts{gap:6px}
+  .nav-accounts a{gap:5px;padding-inline:8px}
+  .nav-section>summary{padding-inline:6px;gap:4px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px;gap:7px}
+  .topbar:has(.sitenav:not([hidden])) .dots i{height:7px;width:7px}
+}
+@media screen and (max-width:849px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:none}
+  .nav-accounts a{padding-inline:7px}
+}
+@media screen and (max-width:764px){
+  .nav-catalog>summary .nav-i-grid{display:none}
+}
+@media screen and (max-width:724px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
+    grid-template-areas:"brand tools pages" "accounts accounts accounts";grid-template-columns:1fr auto auto;
+    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:4px 6px;padding:8px 0 12px;margin-bottom:20px
+  }
+  .topbar:has(.sitenav:not([hidden])) .brand{min-height:44px;justify-self:start}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langsel{position:static}
+  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 146px)}
+  .topbar:has(.sitenav:not([hidden])) .langbtn{min-width:44px;justify-content:center}
+  .nav-library>summary :is(.nav-i-down,.nav-medium){display:none}
+  .nav-narrow,.nav-library>summary{display:flex;align-items:center;justify-content:center}
+  .nav-library>summary{width:44px;color:var(--ink);margin-inline-end:-6px}
+  .sitenav{font-size:14px}
+  .nav-section>summary,.nav-dismiss{min-height:44px}
+  .nav-section>summary{padding-inline:4px}
+  .nav-accounts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:8px;width:min(100%,395px);justify-self:end}
+  .nav-accounts a{padding-inline:5px;min-height:44px;align-self:stretch}
+  .nav-accounts a:only-child{grid-column:1/-1}
+  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+  .nav-library .nav-panel{width:min(382px,100% + 12px);inset-inline:auto -6px}
+  .nav-list a{padding-block:7px}
+}
+@media screen and (max-width:620px){
+  .nav-list{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:445px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
+  .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
+  .nav-section>summary{padding-inline:2px}
+  html:not([lang=ru]) .nav-accounts .nav-icon{display:none}
+}
+@media screen and (max-width:410px){
+  .nav-short{display:inline}
+  .nav-long{display:none}
+}
+@media screen and (max-width:385px){
+  .sitenav{font-size:13px}
+  .nav-accounts{gap:6px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
+  .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
+  .nav-accounts a{padding-inline:3px}
+}
+@media screen and (max-width:354px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
+  .nav-accounts .nav-icon{display:none}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
+  .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
+  .nav-catalog>summary .nav-i-down{display:none}
+}
+
+.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -951,9 +1046,9 @@ body.has-consent{padding-bottom:160px}
 <div class="wrap" id="app">
   <header class="topbar">
     <a class="brand" href="../../../ar/" aria-label="اختبار DISC"><span class="dots"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--s)"></i><i style="background:var(--c)"></i></span>اختبار DISC</a>
-    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="اللغة: العربية"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span class="langname">العربية</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="اللغة" style="--lrows:7" hidden><li role="none"><a role="option" href="../../../iq-pilot/faq/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../../es/iq-pilot/faq/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../../zh/iq-pilot/faq/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../../zh-hant/iq-pilot/faq/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../../ru/iq-pilot/faq/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../../ar/iq-pilot/faq/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../../pt/iq-pilot/faq/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../../fr/iq-pilot/faq/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../../de/iq-pilot/faq/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../../ja/iq-pilot/faq/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../../id/iq-pilot/faq/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../../tr/iq-pilot/faq/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../../pl/iq-pilot/faq/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
+    <nav class="sitenav no-print"><div class="nav-pages"><details class="nav-section nav-catalog"><summary><svg class="nav-icon nav-i-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>جميع الاختبارات<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-panel"><div class="nav-caption"><strong>جميع الاختبارات</strong><button type="button" class="nav-dismiss" aria-label="إغلاق"><svg class="nav-icon nav-i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="nav-list"><a href="../../../ar/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-disc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-8m5 8V4m5 15v-5m5 5V7" stroke-width="2.6"/></svg></span><span><b>DISC</b><small>أسلوب التواصل</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/big-five/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-big" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9.5 7-3.6 11H6.1L2.5 9Z"/><path d="m12 8 4 3-1.5 4.5h-5L8 11Z"/></svg></span><span><b>العوامل الخمسة الكبرى</b><small>سمات الشخصية</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/career-test/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-job" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="2.4"/><path d="M8 7V5a1.8 1.8 0 0 1 2-1.8h4A1.8 1.8 0 0 1 16 5v2M3 12.5c5 2 13 2 18 0M12 13v3"/></svg></span><span><b>التوجيه المهني</b><small>المهن والاهتمامات</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/attachment/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.2 12.4C-1 6.7 6.4.8 11 5.4l1 1.1 1-1.1c4.6-4.6 12 1.3 6.8 7Z"/></svg></span><span><b>التعلّق</b><small>التقارب بين الشريكين</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/temperament/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-wave" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></span><span><b>المزاج</b><small>ردود الفعل والعادات</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/iq-pilot/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-iq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg></span><span><b>اختبار الذكاء</b><small>المنطق والاستدلال</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/emotional-intelligence/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-eq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 0 1-8 6c-1.6 0-3.3-.3-4.5-1.2L3 20.4 4.3 16A9 9 0 1 1 20 14Z"/><path d="M9 10h.2m5.6 0h.2m-6.3 3.5a4.4 4.4 0 0 0 6.6 0"/></svg></span><span><b>اختبار EQ</b><small>المشاعر والتواصل</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../ar/tests/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>مقارنة الاختبارات</b><small>المدة وطريقة الاختبار</small></span><svg class="nav-icon nav-i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></details><details class="nav-section nav-library"><summary><span class="nav-wide">الموارد</span><span class="nav-medium">المزيد</span><svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="nav-narrow" aria-label="القائمة" role="img"><svg class="nav-icon nav-i-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></span></summary><div class="nav-panel"><div class="nav-caption"><strong><span class="nav-wide">الموارد</span><span class="nav-compact">القائمة</span></strong><button type="button" class="nav-dismiss" aria-label="إغلاق"><svg class="nav-icon nav-i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="nav-compact"><a href="../../../ar/services/">الخدمات</a><a href="../../../ar/contact/">اتصل بنا</a><strong>الموارد</strong></div><details class="navmenu"><summary>DISC<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/">ابدأ الاختبار</a><a href="../../../ar/disc/">ما هو DISC</a><a href="../../../ar/styles/">الأنماط الأربعة</a><a href="../../../ar/pdf/">الاختبار بصيغة PDF</a><a href="../../../ar/profiles/">16 ملفًا سلوكيًا</a><a href="../../../ar/results/">تفسير النتائج</a><a href="../../../ar/compatibility/">التوافق بين الأنماط</a><a href="../../../ar/colors/">DISC بالألوان</a><a href="../../../ar/teams/">DISC للفرق</a><a href="../../../ar/disc-vs-mbti/">DISC وMBTI</a><a href="../../../ar/faq/">الأسئلة الشائعة</a><a href="../../../ar/how-reports-are-made/">كيف تُعدّ التقارير</a></div></details><details class="navmenu"><summary>العوامل الخمسة الكبرى<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/big-five/">ابدأ الاختبار</a><a href="../../../ar/big-five/pdf/">العوامل الخمسة الكبرى (PDF)</a><a href="../../../ar/big-five/what/">ما «العوامل الخمسة الكبرى»؟</a><a href="../../../ar/big-five/aspects/">الجوانب العشرة</a><a href="../../../ar/big-five/openness/">الانفتاح على التجربة</a><a href="../../../ar/big-five/conscientiousness/">يقظة الضمير</a><a href="../../../ar/big-five/extraversion/">الانبساط</a><a href="../../../ar/big-five/agreeableness/">المقبولية</a><a href="../../../ar/big-five/neuroticism/">العصابية</a><a href="../../../ar/big-five/results/">فهم النتائج</a><a href="../../../ar/big-five/work/">العمل والمسار المهني</a><a href="../../../ar/big-five/relationships/">العلاقات والتوافق</a><a href="../../../ar/big-five/disc/">الفرق بين «العوامل الخمسة الكبرى» وDISC</a><a href="../../../ar/big-five/faq/">أسئلة شائعة</a><a href="../../../ar/big-five/mbti/">ما الفرق بين العوامل الخمسة الكبرى وMBTI؟</a><a href="../../../ar/big-five/personality-change/">كيف تلاحظ تغيّر شخصيتك مع الوقت؟</a></div></details><details class="navmenu ct-menu"><summary>التوجيه المهني<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/career-test/">ابدأ الاختبار</a><a href="../../../ar/career-test/pdf/">نموذج الاختبار بصيغة PDF</a><a href="../../../ar/career-test/what/">ما التوجيه المهني؟</a><a href="../../../ar/career-test/interests/">مجالات الميول الستة</a><a href="../../../ar/career-test/practical/">العمل اليدوي</a><a href="../../../ar/career-test/research/">البحث</a><a href="../../../ar/career-test/creative/">الإبداع</a><a href="../../../ar/career-test/helping/">مساعدة الآخرين</a><a href="../../../ar/career-test/enterprise/">ريادة الأعمال</a><a href="../../../ar/career-test/organizing/">التنظيم</a><a href="../../../ar/career-test/results/">تفسير النتائج</a><a href="../../../ar/career-test/choose-a-career/">كيف تختار مهنة</a><a href="../../../ar/career-test/change-career/">تغيير المسار المهني</a><a href="../../../ar/career-test/big-five/">الميول المهنية والعوامل الخمسة الكبرى</a><a href="../../../ar/career-test/report/">تقرير مهني بصيغة PDF</a><a href="../../../ar/career-test/faq/">الأسئلة الشائعة</a></div></details><details class="navmenu at-menu"><summary>التعلّق<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/attachment/">ابدأ الاختبار</a><a href="../../../ar/attachment/pdf/">اختبار في ملف PDF</a><a href="../../../ar/attachment/what/">ما هو التعلق؟</a><a href="../../../ar/attachment/profiles/">9 أنواع من التعلق</a><a href="../../../ar/attachment/profiles/#LL">آمن</a><a href="../../../ar/attachment/profiles/#HL">قلق</a><a href="../../../ar/attachment/profiles/#LH">تجنّبي</a><a href="../../../ar/attachment/profiles/#HH">خائف تجنّبي</a><a href="../../../ar/attachment/results/">كيفية فهم النتيجة</a><a href="../../../ar/attachment/report/">القرب والابتعاد · PDF</a><a href="../../../ar/attachment/faq/">الأسئلة والإجابات</a></div></details><details class="navmenu tp-menu"><summary>المزاج<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/temperament/">ابدأ الاختبار</a><a href="../../../ar/temperament/pdf/">PDF</a><a href="../../../ar/temperament/what/">ما هو المزاج؟</a><a href="../../../ar/temperament/types/">أنماط المزاج الأربعة</a><a href="../../../ar/temperament/sanguine/">الدموي</a><a href="../../../ar/temperament/choleric/">الصفراوي</a><a href="../../../ar/temperament/phlegmatic/">البلغمي</a><a href="../../../ar/temperament/melancholic/">السوداوي</a><a href="../../../ar/temperament/mixed/">المزاج المختلط</a><a href="../../../ar/temperament/results/">كيف تقرأ نتيجتك؟</a><a href="../../../ar/temperament/work/">في العمل</a><a href="../../../ar/temperament/relationships/">في العلاقات</a><a href="../../../ar/temperament/big-five/">العوامل الخمسة الكبرى</a><a href="../../../ar/temperament/faq/">أسئلة شائعة</a></div></details><details class="navmenu iq-menu"><summary class="cur">اختبار الذكاء<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/iq-pilot/">ابدأ الاختبار</a><a href="../../../ar/iq-pilot/what/">ما هو معامل الذكاء؟</a><a href="../../../ar/iq-pilot/patterns/">اكتشاف الأنماط</a><a href="../../../ar/iq-pilot/spatial/">التفكير المكاني</a><a href="../../../ar/iq-pilot/numbers/">الاستدلال العددي</a><a href="../../../ar/iq-pilot/verbal/">الاستدلال اللفظي</a><a href="../../../ar/iq-pilot/results/">كيف تقرأ نتيجتك؟</a><a href="../../../ar/iq-pilot/practice/">كيف تتدرّب؟</a><a href="../../../ar/iq-pilot/report/">تقرير PDF وخطة 30 يومًا</a><a href="../../../ar/iq-pilot/faq/" aria-current="page">الأسئلة الشائعة</a></div></details><details class="navmenu eq-menu"><summary>اختبار EQ<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../ar/emotional-intelligence/">ابدأ الاختبار</a><a href="../../../ar/emotional-intelligence/what/">ما الذكاء العاطفي؟</a><a href="../../../ar/emotional-intelligence/self-awareness/">الوعي بالذات</a><a href="../../../ar/emotional-intelligence/pause/">التريث قبل الرد</a><a href="../../../ar/emotional-intelligence/assumptions/">التحقق من الافتراضات</a><a href="../../../ar/emotional-intelligence/support/">تقديم الدعم</a><a href="../../../ar/emotional-intelligence/feelings/">التحدث عن المشاعر</a><a href="../../../ar/emotional-intelligence/results/">كيف تقرأ نتيجتك؟</a><a href="../../../ar/emotional-intelligence/practice/">كيف تتدرّب؟</a><a href="../../../ar/emotional-intelligence/report/">تقرير PDF وخطة 30 يومًا</a><a href="../../../ar/emotional-intelligence/faq/">الأسئلة الشائعة</a></div></details></div></details><div class="nav-wide"><a href="../../../ar/services/">الخدمات</a><a href="../../../ar/contact/">اتصل بنا</a></div></div><div class="nav-accounts"><a href="../../../ru/portrait/" class="personal-link" hreflang="ru" aria-label="حسابي (باللغة الروسية)" title="باللغة الروسية"><svg class="nav-icon nav-i-user" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/></svg><span>حسابي</span><bdi>RU</bdi></a><a href="../../../ar/business/account/" class="company-link"><svg class="nav-icon nav-i-company" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/></svg><span>حساب الشركة</span></a></div></nav>
+    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="اللغة: العربية"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span class="langcode" dir="ltr">AR</span><span class="langname">العربية</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="اللغة" style="--lrows:7" hidden><li role="none"><a role="option" href="../../../iq-pilot/faq/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../../es/iq-pilot/faq/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../../zh/iq-pilot/faq/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../../zh-hant/iq-pilot/faq/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../../ru/iq-pilot/faq/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../../ar/iq-pilot/faq/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../../pt/iq-pilot/faq/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../../fr/iq-pilot/faq/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../../de/iq-pilot/faq/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../../ja/iq-pilot/faq/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../../id/iq-pilot/faq/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../../tr/iq-pilot/faq/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../../pl/iq-pilot/faq/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
   </header>
-  <nav class="sitenav no-print"><a href="../../../ar/">الرئيسية</a><a href="../../../ar/business/account/" class="company-link">حساب الشركة</a><a href="../../../ar/tests/">جميع الاختبارات</a><details class="navmenu"><summary>DISC<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/">ابدأ الاختبار</a><a href="../../../ar/disc/">ما هو DISC</a><a href="../../../ar/styles/">الأنماط الأربعة</a><a href="../../../ar/pdf/">الاختبار بصيغة PDF</a><a href="../../../ar/profiles/">16 ملفًا سلوكيًا</a><a href="../../../ar/results/">تفسير النتائج</a><a href="../../../ar/compatibility/">التوافق بين الأنماط</a><a href="../../../ar/colors/">DISC بالألوان</a><a href="../../../ar/teams/">DISC للفرق</a><a href="../../../ar/disc-vs-mbti/">DISC وMBTI</a><a href="../../../ar/faq/">الأسئلة الشائعة</a><a href="../../../ar/how-reports-are-made/">كيف تُعدّ التقارير</a></div></details><details class="navmenu"><summary>العوامل الخمسة الكبرى<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/big-five/">ابدأ الاختبار</a><a href="../../../ar/big-five/pdf/">العوامل الخمسة الكبرى (PDF)</a><a href="../../../ar/big-five/what/">ما «العوامل الخمسة الكبرى»؟</a><a href="../../../ar/big-five/aspects/">الجوانب العشرة</a><a href="../../../ar/big-five/openness/">الانفتاح على التجربة</a><a href="../../../ar/big-five/conscientiousness/">يقظة الضمير</a><a href="../../../ar/big-five/extraversion/">الانبساط</a><a href="../../../ar/big-five/agreeableness/">المقبولية</a><a href="../../../ar/big-five/neuroticism/">العصابية</a><a href="../../../ar/big-five/results/">فهم النتائج</a><a href="../../../ar/big-five/work/">العمل والمسار المهني</a><a href="../../../ar/big-five/relationships/">العلاقات والتوافق</a><a href="../../../ar/big-five/disc/">الفرق بين «العوامل الخمسة الكبرى» وDISC</a><a href="../../../ar/big-five/faq/">أسئلة شائعة</a><a href="../../../ar/big-five/mbti/">ما الفرق بين العوامل الخمسة الكبرى وMBTI؟</a><a href="../../../ar/big-five/personality-change/">كيف تلاحظ تغيّر شخصيتك مع الوقت؟</a></div></details><details class="navmenu ct-menu"><summary>التوجيه المهني<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/career-test/">ابدأ الاختبار</a><a href="../../../ar/career-test/pdf/">نموذج الاختبار بصيغة PDF</a><a href="../../../ar/career-test/what/">ما التوجيه المهني؟</a><a href="../../../ar/career-test/interests/">مجالات الميول الستة</a><a href="../../../ar/career-test/practical/">العمل اليدوي</a><a href="../../../ar/career-test/research/">البحث</a><a href="../../../ar/career-test/creative/">الإبداع</a><a href="../../../ar/career-test/helping/">مساعدة الآخرين</a><a href="../../../ar/career-test/enterprise/">ريادة الأعمال</a><a href="../../../ar/career-test/organizing/">التنظيم</a><a href="../../../ar/career-test/results/">تفسير النتائج</a><a href="../../../ar/career-test/choose-a-career/">كيف تختار مهنة</a><a href="../../../ar/career-test/change-career/">تغيير المسار المهني</a><a href="../../../ar/career-test/big-five/">الميول المهنية والعوامل الخمسة الكبرى</a><a href="../../../ar/career-test/report/">تقرير مهني بصيغة PDF</a><a href="../../../ar/career-test/faq/">الأسئلة الشائعة</a></div></details><details class="navmenu at-menu"><summary>التعلّق<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/attachment/">ابدأ الاختبار</a><a href="../../../ar/attachment/pdf/">اختبار في ملف PDF</a><a href="../../../ar/attachment/what/">ما هو التعلق؟</a><a href="../../../ar/attachment/profiles/">9 أنواع من التعلق</a><a href="../../../ar/attachment/profiles/#LL">آمن</a><a href="../../../ar/attachment/profiles/#HL">قلق</a><a href="../../../ar/attachment/profiles/#LH">تجنّبي</a><a href="../../../ar/attachment/profiles/#HH">خائف تجنّبي</a><a href="../../../ar/attachment/results/">كيفية فهم النتيجة</a><a href="../../../ar/attachment/report/">القرب والابتعاد · PDF</a><a href="../../../ar/attachment/faq/">الأسئلة والإجابات</a></div></details><details class="navmenu tp-menu"><summary>المزاج<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/temperament/">ابدأ الاختبار</a><a href="../../../ar/temperament/pdf/">PDF</a><a href="../../../ar/temperament/what/">ما هو المزاج؟</a><a href="../../../ar/temperament/types/">أنماط المزاج الأربعة</a><a href="../../../ar/temperament/sanguine/">الدموي</a><a href="../../../ar/temperament/choleric/">الصفراوي</a><a href="../../../ar/temperament/phlegmatic/">البلغمي</a><a href="../../../ar/temperament/melancholic/">السوداوي</a><a href="../../../ar/temperament/mixed/">المزاج المختلط</a><a href="../../../ar/temperament/results/">كيف تقرأ نتيجتك؟</a><a href="../../../ar/temperament/work/">في العمل</a><a href="../../../ar/temperament/relationships/">في العلاقات</a><a href="../../../ar/temperament/big-five/">العوامل الخمسة الكبرى</a><a href="../../../ar/temperament/faq/">أسئلة شائعة</a></div></details><details class="navmenu iq-menu"><summary class="cur">اختبار الذكاء<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/iq-pilot/">ابدأ الاختبار</a><a href="../../../ar/iq-pilot/what/">ما هو معامل الذكاء؟</a><a href="../../../ar/iq-pilot/patterns/">اكتشاف الأنماط</a><a href="../../../ar/iq-pilot/spatial/">التفكير المكاني</a><a href="../../../ar/iq-pilot/numbers/">الاستدلال العددي</a><a href="../../../ar/iq-pilot/verbal/">الاستدلال اللفظي</a><a href="../../../ar/iq-pilot/results/">كيف تقرأ نتيجتك؟</a><a href="../../../ar/iq-pilot/practice/">كيف تتدرّب؟</a><a href="../../../ar/iq-pilot/report/">تقرير PDF وخطة 30 يومًا</a><a href="../../../ar/iq-pilot/faq/" aria-current="page">الأسئلة الشائعة</a></div></details><details class="navmenu eq-menu"><summary>اختبار EQ<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../ar/emotional-intelligence/">ابدأ الاختبار</a><a href="../../../ar/emotional-intelligence/what/">ما الذكاء العاطفي؟</a><a href="../../../ar/emotional-intelligence/self-awareness/">الوعي بالذات</a><a href="../../../ar/emotional-intelligence/pause/">التريث قبل الرد</a><a href="../../../ar/emotional-intelligence/assumptions/">التحقق من الافتراضات</a><a href="../../../ar/emotional-intelligence/support/">تقديم الدعم</a><a href="../../../ar/emotional-intelligence/feelings/">التحدث عن المشاعر</a><a href="../../../ar/emotional-intelligence/results/">كيف تقرأ نتيجتك؟</a><a href="../../../ar/emotional-intelligence/practice/">كيف تتدرّب؟</a><a href="../../../ar/emotional-intelligence/report/">تقرير PDF وخطة 30 يومًا</a><a href="../../../ar/emotional-intelligence/faq/">الأسئلة الشائعة</a></div></details><a href="../../../ar/services/">الخدمات</a><a href="../../../ar/contact/">اتصل بنا</a></nav>
   <nav class="crumbs"><a href="../../../ar/">الرئيسية</a><span>›</span><a href="../../tests/">جميع الاختبارات</a><span>›</span><a href="../">اختبار الذكاء</a><span>›</span><span aria-current="page">الأسئلة الشائعة</span></nav>
   <main class="content"><article class="iq-guide"><div class="eyebrow">اختبار الذكاء</div><h1>أسئلة شائعة عن اختبار الذكاء</h1><p class="lead" id="summary">يتكوّن الاختبار من أربعة أقسام في كل منها ستة أسئلة تُحتسب في الدرجة، إضافة إلى ثمانية أمثلة إجمالًا. لا يوجد حد زمني ويمكنك مراجعة إجاباتك قبل الإنهاء.</p><div class="iq-faq"><details id="question-1"><summary>هل يمكنني إجراء اختبار الذكاء مجانًا دون تسجيل؟</summary><p>نعم. تظهر الدرجة والشروح على الشاشة مجانًا. لا يلزم الدفع وإدخال البريد الإلكتروني إلا عند طلب ملف PDF الخاص بك.</p></details><details id="question-2"><summary>ماذا تعني درجة 100 في هذا الاختبار؟</summary><p>تعني أنك أجبت عن 12 سؤالًا من أصل 24 إجابة صحيحة. تعتمد اختبارات مقنّنة كثيرة الرقم 100 متوسطًا. لا تتوفر لهذه النسخة التجريبية بعد معايير عمرية تسمح بمقارنة درجتك بمتوسط أقرانك.</p></details><details id="question-3"><summary>هل أحتاج إلى ضبط مؤقّت؟</summary><p>لا. اختر وقتًا هادئًا. يمكنك التوقّف لأخذ استراحة، ولا تؤثّر سرعة الحل في درجتك.</p></details><details id="question-4"><summary>لماذا يبدأ كل قسم بمثالين؟</summary><p>يساعدانك على فهم طريقة طرح الأسئلة. اقرأ الشرح لتعرف المطلوب. وحدها الأسئلة الستة التالية تدخل في حساب الدرجة.</p></details><details id="question-5"><summary>هل يمكنني تغيير إجابتي؟</summary><p>اختر رقم السؤال من شاشة المراجعة قبل إنهاء الاختبار. بعد إنهائه يفتح الرقم نفسه شرح الحل.</p></details><details id="question-6"><summary>ماذا لو وجدت حلًا آخر؟</summary><p>اختر الإجابة التي تستطيع تبريرها بشكل أفضل وضع علامة على السؤال. قارن قاعدتك بالشرح بعد الانتهاء. العلامة لا تؤثّر في الدرجة.</p></details><details id="question-7"><summary>أي لغة أختار؟</summary><p>اختر اللغة التي يسهل عليك فيها إدراك الفروق الدقيقة بين المعاني. كيّفنا الأسئلة اللفظية مع كل لغة، وما زالت قابلية مقارنة النتائج بين اللغات بحاجة إلى تحقّق.</p></details><details id="question-8"><summary>هل يلزمني إدخال بريدي الإلكتروني لرؤية النتيجة؟</summary><p>لا. تظهر النتائج والشروح على الشاشة مجانًا. لا نطلب بريدك الإلكتروني إلا عند طلب ملف PDF الخاص بك.</p></details></div><section id="references" class="iq-sources"><h2>المراجع</h2><ul><li><a href="https://dictionary.apa.org/iq"><bdi lang="en">APA Dictionary of Psychology · IQ</bdi></a></li><li><a href="https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf"><bdi lang="en">International Test Commission · Guidelines for Translating and Adapting Tests (PDF)</bdi></a></li></ul></section><p class="iq-credit"><a href="../../about/" rel="author">DISC Test · عن المشروع</a></p><p class="iq-start"><a class="btn" href="../" data-goal="iq-article-start">ابدأ اختبار الذكاء</a></p><section class="iq-related"><h2>اقرأ أيضًا</h2><div><a href="../what/">ما هو معامل الذكاء؟</a><a href="../patterns/">اكتشاف الأنماط</a><a href="../spatial/">التفكير المكاني</a><a href="../numbers/">الاستدلال العددي</a><a href="../verbal/">الاستدلال اللفظي</a><a href="../results/">كيف تقرأ نتيجتك؟</a><a href="../practice/">كيف تتدرّب؟</a><a href="../report/">تقرير PDF وخطة 30 يومًا</a></div></section></article><p class="updated"><time datetime="2026-12-23">آخر تحديث: 23 ديسمبر 2026</time></p></main>
   <footer class="foot">
@@ -1158,14 +1253,46 @@ function initCommon(c){
     document.addEventListener('click', function(e){ if(!box.contains(e.target)) close(false); });
   })();
 
-  /* выпадающие списки шапки («О DISC», «Большая пятёрка» — <details class="navmenu">): закрываются щелчком мимо и клавишей Esc;
-     открыт всегда только один — при открытии одного остальные закрываются */
+  // Primary menus and nested article indices remain usable as native details without JS.
   (function(){
-    var ds=[].slice.call(document.querySelectorAll('.navmenu')); if(!ds.length) return;
-    document.addEventListener('click', function(e){ ds.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open=false; }); });
-    ds.forEach(function(d){
-      d.addEventListener('toggle', function(){ if(d.open) ds.forEach(function(o){ if(o!==d && o.open) o.open=false; }); });
-      d.addEventListener('keydown', function(e){ if(e.key==='Escape' && d.open){ e.preventDefault(); d.open=false; d.querySelector('summary').focus(); } });
+    var nav=$('.sitenav');
+    if(!nav) return;
+    var sections=nav.querySelectorAll('.nav-section'), topics=nav.querySelectorAll('.navmenu');
+    function close(d,focus){
+      d.open=false;
+      if(focus) d.querySelector('summary').focus({preventScroll:true});
+    }
+    function outside(e){
+      sections.forEach(function(d){ if(d.open && !d.contains(e.target)) close(d); });
+    }
+    document.addEventListener('click',outside);
+    document.addEventListener('focusin',outside);
+    sections.forEach(function(d){
+      var panel=d.querySelector('.nav-panel');
+      d.addEventListener('toggle',function(){
+        if(d.open){
+          sections.forEach(function(o){ if(o!==d && o.open) close(o); });
+          panel.scrollTop=0;
+        }else d.querySelectorAll('details[open]').forEach(function(t){ close(t); });
+      });
+      d.querySelector('.nav-dismiss').addEventListener('click',function(){ close(d,true); });
+      d.addEventListener('click',function(e){ if(e.target.closest('a')) close(d); });
+    });
+    topics.forEach(function(t){
+      t.querySelector('summary').addEventListener('click',function(){
+        topics.forEach(function(o){ if(o!==t && o.open) close(o); });
+      });
+      t.addEventListener('toggle',function(){
+        if(!t.open) return;
+        var panel=t.closest('.nav-panel');
+        panel.scrollTop=t.offsetTop-panel.querySelector('.nav-caption').offsetHeight;
+      });
+    });
+    nav.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        var open=e.target.closest('details[open]');
+        if(open){e.preventDefault();close(open,true);}
+      }
     });
   })();
 

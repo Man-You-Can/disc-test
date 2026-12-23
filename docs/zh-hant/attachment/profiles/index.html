@@ -8,27 +8,6 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
-<style>
-.sitenav a.company-link{color:var(--surface);background:var(--ink);border:0;border-radius:8px;padding:5px 10px;font-weight:600;align-self:center}
-.sitenav a.company-link:hover,.sitenav a.company-link:focus-visible{color:var(--surface);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:641px) and (max-width:740px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
-}
-@media(min-width:741px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
-  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
-  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
-  @supports (left:anchor(center)){
-    .sitenav .iq-menu summary{anchor-name:--iq-trigger}
-    .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-    .sitenav .eq-menu summary{anchor-name:--eq-trigger}
-    .sitenav .eq-menu .navdrop{position-anchor:--eq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-  }
-}</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"購買你的專屬進階版報告，⁣9.99⁣ 美元","offer":"購買你的專屬進階版報告，⁢6.99⁢ 美元","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"關閉"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"zh-hant","loc":"zh-TW","packs":[7.49,5.99,4.99]};</script>
@@ -169,35 +148,151 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .langmenu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
 .langmenu a:hover,.langmenu a:focus-visible{background:var(--soft)}
 .langmenu a[aria-selected=true]{font-weight:600;background:var(--line)}
-.sitenav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:-6px 0 18px;font-size:14px}
-.sitenav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.sitenav a:hover{color:var(--ink)}
-.sitenav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-/* выпадающий список «О DISC» в шапке (с 2026-11-15): <details>, ссылки — обычные <a> в разметке */
-.sitenav a{white-space:nowrap}
-.navmenu{position:relative}
-.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
-.navmenu summary::-webkit-details-marker{display:none}
-.navmenu summary:hover,.navmenu[open] summary{color:var(--ink)}
-.navmenu summary.cur{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.navmenu .chev{width:12px;height:12px;flex:none}
-.navmenu[open] .chev{transform:rotate(180deg)}
-.navdrop{position:absolute;top:calc(100% + 6px);inset-inline-start:-10px;z-index:24;min-width:230px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.navdrop{max-height:65vh;max-height:65dvh;overflow-y:auto;width:300px;max-width:100%}
-@media(min-width:641px){.navdrop{max-width:40vw}}
-@media(min-width:641px) and (max-width:760px){.tp-menu .navdrop{inset-inline-start:auto;inset-inline-end:-10px}}
-.sitenav .navdrop a{color:var(--ink);padding:8px 10px;border:0;border-radius:8px;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sitenav .navdrop a:focus-visible,.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.sitenav .navdrop a:hover,.sitenav .navdrop a:focus-visible{background:var(--soft)}
-.sitenav .navdrop a[aria-current]{background:var(--line);font-weight:600}
-.sitenav .navdrop a:first-child{background:var(--ink);color:var(--surface);font-weight:600}
-/* телефон: пять пунктов переносятся на вторую строку; список «О DISC» — во всю ширину колонки под шапкой */
-@media (max-width:640px){
-  .sitenav{position:relative;gap:2px 12px}  /* 12 px с «Главной» (2026-11-15): при 14 px арабская шапка на 375 px уходила на вторую строку */
-  .navmenu{position:static}
-  .navdrop{inset-inline:0;min-width:0;width:auto}
-  .sitenav .navdrop a{white-space:normal}
+/* Keep the narrow content column and the original progress bar during a test. */
+.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short{display:none}
+.sitenav{display:contents;font-size:14px;line-height:1.35}
+.nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
+.sitenav summary{list-style:none;cursor:pointer;user-select:none}
+.sitenav summary::-webkit-details-marker{display:none}
+.sitenav a{text-decoration:none;color:var(--ink)}
+.sitenav :focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.nav-icon{display:block;flex:none;width:20px;height:20px}
+.nav-i-down,.nav-i-right{width:15px;height:15px;stroke-width:2}
+.nav-i-down{color:var(--muted)}
+[dir=rtl] :is(.nav-i-arrow,.nav-i-right){transform:scaleX(-1)}
+.sitenav details[open]>summary>.nav-i-down{transform:rotate(180deg)}
+.nav-pages{grid-area:pages;gap:4px}
+.wrap:has(.nav-section[open])>main{opacity:.35}
+.nav-section>summary,.nav-wide a,.nav-compact a{min-height:42px;padding:0 10px;gap:6px;border-radius:9px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav-catalog>summary,.nav-pages a[aria-current],.navmenu .cur,.nav-section[open]>summary{color:var(--ink)}
+.nav-catalog>summary .nav-i-grid{width:17px}
+.nav-pages :is(summary,a,button):hover,.nav-section[open]>summary,.navmenu[open]>summary,.nav-panel a[aria-current]{background:var(--soft);color:var(--ink)}
+.nav-accounts{grid-area:accounts;gap:9px;justify-content:flex-end}
+.nav-accounts a{min-height:40px;padding:6px 14px;justify-content:center;text-align:center;gap:7px;border-radius:10px;font-weight:500;border:1px solid var(--line-strong);line-height:1.3}
+.nav-accounts .nav-icon{width:17px;height:17px}
+.nav-accounts .personal-link{background:var(--ink);color:var(--paper);border-color:transparent}
+.personal-link:hover{opacity:.86}
+.personal-link bdi{font-size:10px;letter-spacing:.03em;opacity:.8}
+.company-link:hover{border-color:var(--muted);background:var(--soft)}
+.nav-panel{position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:clamp(0px,16%,100% - 568px);width:min(568px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),0 16px 50px #0002;z-index:25;padding:8px;max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:54px;scrollbar-width:thin}
+.nav-library .nav-panel{width:min(382px,100%);inset-inline-start:min(30%,100% - 382px)}
+.nav-caption{position:sticky;top:-8px;background:var(--surface);justify-content:space-between;font-size:16px;padding:0 2px 6px 10px;z-index:1}
+.nav-dismiss{font:inherit;background:transparent;color:var(--muted);border:0;cursor:pointer;justify-content:center;padding:0;width:40px;height:40px;border-radius:9px}
+.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.nav-list a,.navmenu summary,.navdrop a{gap:12px;padding:11px 10px;border-radius:10px;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.nav-item b,.navmenu summary{font-size:15px;font-weight:500}
+.nav-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.nav-item>.nav-icon,.navmenu .nav-i-down{margin-inline-start:auto;color:var(--muted)}
+.nav-mark{display:grid;place-items:center;flex:none;color:var(--tone,var(--muted));background:var(--soft);background:color-mix(in srgb,currentColor 13%,transparent);width:38px;height:38px;border-radius:11px}
+.nav-list a:nth-child(1){--tone:var(--d)}
+.nav-list a:nth-child(2){--tone:#a986e9}
+.nav-list a:nth-child(3){--tone:var(--s)}
+.nav-list a:nth-child(4){--tone:#de7299}
+.nav-list a:nth-child(5){--tone:var(--i)}
+.nav-list a:nth-child(6){--tone:var(--c)}
+.nav-list a:nth-child(7){--tone:#38afa8}
+.navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
+.navmenu .cur::before{background:var(--ink)}
+.navdrop{margin:4px 0 8px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
+.navdrop a:first-child{font-weight:600;background:var(--soft)}
+.navdrop a:first-child:hover{text-decoration:underline}
+@media screen{
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
+    display:grid;position:relative;grid-template-areas:"brand pages tools accounts";grid-template-columns:auto 1fr auto auto;
+    width:min(1150px,100vw - 48px);margin-inline:calc(50% - min(575px,50vw - 24px));padding:16px 0;
+    margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
+  }
+  .topbar:has(.sitenav:not([hidden])) .brand{grid-area:brand;white-space:nowrap}
+  .topbar .tools{grid-area:tools}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .tools{display:flex}
+  .topbar:has(.sitenav:not([hidden])) .step:empty{display:none}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langbtn{border-color:transparent;background:none;min-height:42px;gap:6px;padding:0 5px}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langbtn:is(:hover,[aria-expanded=true]){background:var(--soft)}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langname{display:none}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:inline}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langmenu{inset-inline-end:50%;transform:translateX(50%)}
+  [dir=rtl] .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langmenu{transform:translateX(-50%)}
 }
+@media screen and (max-width:1199px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:10px}
+  .nav-pages{gap:0}
+  .nav-section>summary,.nav-wide a{padding-inline:7px}
+  .nav-accounts a{padding-inline:10px}
+}
+@media screen and (max-width:1099px){
+  .nav-wide{display:none}
+  .nav-medium,.nav-compact{display:block}
+  .nav-compact a{color:var(--ink);font-size:15px;min-height:44px}
+  .nav-compact strong{display:block;margin:6px 10px;padding-block-start:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .nav-pages{justify-content:center}
+}
+@media screen and (max-width:924px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:13px 0}
+  .sitenav{font-size:13px}
+  .nav-accounts{gap:6px}
+  .nav-accounts a{gap:5px;padding-inline:8px}
+  .nav-section>summary{padding-inline:6px;gap:4px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px;gap:7px}
+  .topbar:has(.sitenav:not([hidden])) .dots i{height:7px;width:7px}
+}
+@media screen and (max-width:849px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:none}
+  .nav-accounts a{padding-inline:7px}
+}
+@media screen and (max-width:764px){
+  .nav-catalog>summary .nav-i-grid{display:none}
+}
+@media screen and (max-width:724px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
+    grid-template-areas:"brand tools pages" "accounts accounts accounts";grid-template-columns:1fr auto auto;
+    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:4px 6px;padding:8px 0 12px;margin-bottom:20px
+  }
+  .topbar:has(.sitenav:not([hidden])) .brand{min-height:44px;justify-self:start}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langsel{position:static}
+  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 146px)}
+  .topbar:has(.sitenav:not([hidden])) .langbtn{min-width:44px;justify-content:center}
+  .nav-library>summary :is(.nav-i-down,.nav-medium){display:none}
+  .nav-narrow,.nav-library>summary{display:flex;align-items:center;justify-content:center}
+  .nav-library>summary{width:44px;color:var(--ink);margin-inline-end:-6px}
+  .sitenav{font-size:14px}
+  .nav-section>summary,.nav-dismiss{min-height:44px}
+  .nav-section>summary{padding-inline:4px}
+  .nav-accounts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:8px;width:min(100%,395px);justify-self:end}
+  .nav-accounts a{padding-inline:5px;min-height:44px;align-self:stretch}
+  .nav-accounts a:only-child{grid-column:1/-1}
+  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+  .nav-library .nav-panel{width:min(382px,100% + 12px);inset-inline:auto -6px}
+  .nav-list a{padding-block:7px}
+}
+@media screen and (max-width:620px){
+  .nav-list{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:445px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
+  .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
+  .nav-section>summary{padding-inline:2px}
+  html:not([lang=ru]) .nav-accounts .nav-icon{display:none}
+}
+@media screen and (max-width:410px){
+  .nav-short{display:inline}
+  .nav-long{display:none}
+}
+@media screen and (max-width:385px){
+  .sitenav{font-size:13px}
+  .nav-accounts{gap:6px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
+  .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
+  .nav-accounts a{padding-inline:3px}
+}
+@media screen and (max-width:354px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
+  .nav-accounts .nav-icon{display:none}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
+  .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
+  .nav-catalog>summary .nav-i-down{display:none}
+}
+
+.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -910,9 +1005,9 @@ body.has-consent{padding-bottom:160px}
 <div class="wrap" id="app">
   <header class="topbar">
     <a class="brand" href="../../../zh-hant/" aria-label="DISC 測驗"><span class="dots"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--s)"></i><i style="background:var(--c)"></i></span>DISC 測驗</a>
-    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="語言: 繁體中文"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span class="langname">繁體中文</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="語言" style="--lrows:7" hidden><li role="none"><a role="option" href="../../../attachment/profiles/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../../es/attachment/profiles/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../../zh/attachment/profiles/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../../zh-hant/attachment/profiles/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../../ru/attachment/profiles/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../../ar/attachment/profiles/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../../pt/attachment/profiles/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../../fr/attachment/profiles/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../../de/attachment/profiles/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../../ja/attachment/profiles/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../../id/attachment/profiles/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../../tr/attachment/profiles/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../../pl/attachment/profiles/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
+    <nav class="sitenav no-print"><div class="nav-pages"><details class="nav-section nav-catalog"><summary><svg class="nav-icon nav-i-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>所有測驗<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-panel"><div class="nav-caption"><strong>所有測驗</strong><button type="button" class="nav-dismiss" aria-label="關閉"><svg class="nav-icon nav-i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="nav-list"><a href="../../../zh-hant/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-disc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-8m5 8V4m5 15v-5m5 5V7" stroke-width="2.6"/></svg></span><span><b>DISC</b><small>溝通風格</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/big-five/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-big" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9.5 7-3.6 11H6.1L2.5 9Z"/><path d="m12 8 4 3-1.5 4.5h-5L8 11Z"/></svg></span><span><b>五大人格</b><small>人格特質</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/career-test/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-job" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="2.4"/><path d="M8 7V5a1.8 1.8 0 0 1 2-1.8h4A1.8 1.8 0 0 1 16 5v2M3 12.5c5 2 13 2 18 0M12 13v3"/></svg></span><span><b>生涯探索</b><small>職業與興趣</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/attachment/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.2 12.4C-1 6.7 6.4.8 11 5.4l1 1.1 1-1.1c4.6-4.6 12 1.3 6.8 7Z"/></svg></span><span><b>依附</b><small>親密關係</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/temperament/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-wave" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></span><span><b>氣質</b><small>反應與習慣</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/iq-pilot/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-iq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg></span><span><b>智商測驗</b><small>邏輯與推理</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/emotional-intelligence/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-eq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 0 1-8 6c-1.6 0-3.3-.3-4.5-1.2L3 20.4 4.3 16A9 9 0 1 1 20 14Z"/><path d="M9 10h.2m5.6 0h.2m-6.3 3.5a4.4 4.4 0 0 0 6.6 0"/></svg></span><span><b>情商測驗</b><small>情緒與溝通</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../../zh-hant/tests/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>比較測驗</b><small>時間與形式</small></span><svg class="nav-icon nav-i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></details><details class="nav-section nav-library"><summary><span class="nav-wide">學習資源</span><span class="nav-medium">更多</span><svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="nav-narrow" aria-label="選單" role="img"><svg class="nav-icon nav-i-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></span></summary><div class="nav-panel"><div class="nav-caption"><strong><span class="nav-wide">學習資源</span><span class="nav-compact">選單</span></strong><button type="button" class="nav-dismiss" aria-label="關閉"><svg class="nav-icon nav-i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="nav-compact"><a href="../../../zh-hant/services/">服務</a><a href="../../../zh-hant/contact/">聯絡我們</a><strong>學習資源</strong></div><details class="navmenu"><summary>DISC<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/">開始測驗</a><a href="../../../zh-hant/disc/">什麼是 DISC</a><a href="../../../zh-hant/styles/">四種風格</a><a href="../../../zh-hant/pdf/">PDF 列印版</a><a href="../../../zh-hant/profiles/">16 種類型</a><a href="../../../zh-hant/results/">結果解讀</a><a href="../../../zh-hant/compatibility/">風格搭配</a><a href="../../../zh-hant/colors/">DISC 人格色彩</a><a href="../../../zh-hant/teams/">DISC 團隊應用</a><a href="../../../zh-hant/disc-vs-mbti/">DISC 與 MBTI</a><a href="../../../zh-hant/faq/">常見問題</a><a href="../../../zh-hant/how-reports-are-made/">報告製作方式</a></div></details><details class="navmenu"><summary>五大人格<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/big-five/">開始測驗</a><a href="../../../zh-hant/big-five/pdf/">五大人格 (PDF)</a><a href="../../../zh-hant/big-five/what/">什麼是五大人格特質</a><a href="../../../zh-hant/big-five/aspects/">十個面向</a><a href="../../../zh-hant/big-five/openness/">經驗開放性</a><a href="../../../zh-hant/big-five/conscientiousness/">盡責性</a><a href="../../../zh-hant/big-five/extraversion/">外向性</a><a href="../../../zh-hant/big-five/agreeableness/">親和性</a><a href="../../../zh-hant/big-five/neuroticism/">神經質</a><a href="../../../zh-hant/big-five/results/">如何解讀結果</a><a href="../../../zh-hant/big-five/work/">工作與職涯</a><a href="../../../zh-hant/big-five/relationships/">人際關係與契合度</a><a href="../../../zh-hant/big-five/disc/">五大人格特質和 DISC 有什麼不同</a><a href="../../../zh-hant/big-five/faq/">常見問題</a><a href="../../../zh-hant/big-five/mbti/">五大人格和 MBTI 有什麼不同？</a><a href="../../../zh-hant/big-five/personality-change/">個性會改變嗎？怎麼看出自己的變化？</a></div></details><details class="navmenu ct-menu"><summary>生涯探索<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/career-test/">開始測驗</a><a href="../../../zh-hant/career-test/pdf/">紙本測驗（PDF）</a><a href="../../../zh-hant/career-test/what/">什麼是生涯探索</a><a href="../../../zh-hant/career-test/interests/">六大興趣領域</a><a href="../../../zh-hant/career-test/practical/">動手實作</a><a href="../../../zh-hant/career-test/research/">研究探索</a><a href="../../../zh-hant/career-test/creative/">創意表達</a><a href="../../../zh-hant/career-test/helping/">助人服務</a><a href="../../../zh-hant/career-test/enterprise/">創業經營</a><a href="../../../zh-hant/career-test/organizing/">組織管理</a><a href="../../../zh-hant/career-test/results/">結果解讀</a><a href="../../../zh-hant/career-test/choose-a-career/">如何選擇職業</a><a href="../../../zh-hant/career-test/change-career/">如何轉換職業</a><a href="../../../zh-hant/career-test/big-five/">職業興趣與五大人格</a><a href="../../../zh-hant/career-test/report/">職涯報告 PDF</a><a href="../../../zh-hant/career-test/faq/">常見問題</a></div></details><details class="navmenu at-menu"><summary class="cur">依附<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/attachment/">開始測驗</a><a href="../../../zh-hant/attachment/pdf/">PDF 測驗</a><a href="../../../zh-hant/attachment/what/">什麼是依附</a><a href="../../../zh-hant/attachment/profiles/" aria-current="page">9 種依附類型</a><a href="../../../zh-hant/attachment/profiles/#LL">安全型</a><a href="../../../zh-hant/attachment/profiles/#HL">焦慮型</a><a href="../../../zh-hant/attachment/profiles/#LH">逃避型</a><a href="../../../zh-hant/attachment/profiles/#HH">恐懼逃避型</a><a href="../../../zh-hant/attachment/results/">如何解讀結果</a><a href="../../../zh-hant/attachment/report/">親密與疏離 · PDF</a><a href="../../../zh-hant/attachment/faq/">問題與答案</a></div></details><details class="navmenu tp-menu"><summary>氣質<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/temperament/">開始測驗</a><a href="../../../zh-hant/temperament/pdf/">PDF</a><a href="../../../zh-hant/temperament/what/">什麼是氣質？</a><a href="../../../zh-hant/temperament/types/">四種氣質類型</a><a href="../../../zh-hant/temperament/sanguine/">多血質</a><a href="../../../zh-hant/temperament/choleric/">膽汁質</a><a href="../../../zh-hant/temperament/phlegmatic/">黏液質</a><a href="../../../zh-hant/temperament/melancholic/">憂鬱質</a><a href="../../../zh-hant/temperament/mixed/">混合氣質</a><a href="../../../zh-hant/temperament/results/">如何解讀測驗結果</a><a href="../../../zh-hant/temperament/work/">工作上</a><a href="../../../zh-hant/temperament/relationships/">人際關係</a><a href="../../../zh-hant/temperament/big-five/">五大人格特質</a><a href="../../../zh-hant/temperament/faq/">常見問題</a></div></details><details class="navmenu iq-menu"><summary>智商測驗<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/iq-pilot/">開始測驗</a><a href="../../../zh-hant/iq-pilot/what/">什麼是智商？</a><a href="../../../zh-hant/iq-pilot/patterns/">圖形規律</a><a href="../../../zh-hant/iq-pilot/spatial/">空間推理</a><a href="../../../zh-hant/iq-pilot/numbers/">數字推理</a><a href="../../../zh-hant/iq-pilot/verbal/">語文推理</a><a href="../../../zh-hant/iq-pilot/results/">如何解讀測驗結果</a><a href="../../../zh-hant/iq-pilot/practice/">練習方法</a><a href="../../../zh-hant/iq-pilot/report/">PDF 報告與 30 天練習計畫</a><a href="../../../zh-hant/iq-pilot/faq/">常見問題</a></div></details><details class="navmenu eq-menu"><summary>情商測驗<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/emotional-intelligence/">開始測驗</a><a href="../../../zh-hant/emotional-intelligence/what/">什麼是情緒智力？</a><a href="../../../zh-hant/emotional-intelligence/self-awareness/">自我覺察</a><a href="../../../zh-hant/emotional-intelligence/pause/">回應前的停頓</a><a href="../../../zh-hant/emotional-intelligence/assumptions/">確認推測</a><a href="../../../zh-hant/emotional-intelligence/support/">給予支持</a><a href="../../../zh-hant/emotional-intelligence/feelings/">表達感受</a><a href="../../../zh-hant/emotional-intelligence/results/">如何解讀測驗結果</a><a href="../../../zh-hant/emotional-intelligence/practice/">練習方法</a><a href="../../../zh-hant/emotional-intelligence/report/">PDF 報告與 30 天練習計畫</a><a href="../../../zh-hant/emotional-intelligence/faq/">常見問題</a></div></details></div></details><div class="nav-wide"><a href="../../../zh-hant/services/">服務</a><a href="../../../zh-hant/contact/">聯絡我們</a></div></div><div class="nav-accounts"><a href="../../../ru/portrait/" class="personal-link" hreflang="ru" aria-label="個人帳戶 (俄文版)" title="俄文版"><svg class="nav-icon nav-i-user" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/></svg><span>個人帳戶</span><bdi>RU</bdi></a><a href="../../../zh-hant/business/account/" class="company-link"><svg class="nav-icon nav-i-company" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/></svg><span>企業帳戶</span></a></div></nav>
+    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="語言: 繁體中文"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span class="langcode" dir="ltr">繁中</span><span class="langname">繁體中文</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="語言" style="--lrows:7" hidden><li role="none"><a role="option" href="../../../attachment/profiles/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../../es/attachment/profiles/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../../zh/attachment/profiles/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../../zh-hant/attachment/profiles/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../../ru/attachment/profiles/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../../ar/attachment/profiles/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../../pt/attachment/profiles/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../../fr/attachment/profiles/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../../de/attachment/profiles/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../../ja/attachment/profiles/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../../id/attachment/profiles/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../../tr/attachment/profiles/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../../pl/attachment/profiles/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
   </header>
-  <nav class="sitenav no-print"><a href="../../../zh-hant/">首頁</a><a href="../../../zh-hant/business/account/" class="company-link">企業帳戶</a><a href="../../../zh-hant/tests/">所有測驗</a><details class="navmenu"><summary>DISC<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/">開始測驗</a><a href="../../../zh-hant/disc/">什麼是 DISC</a><a href="../../../zh-hant/styles/">四種風格</a><a href="../../../zh-hant/pdf/">PDF 列印版</a><a href="../../../zh-hant/profiles/">16 種類型</a><a href="../../../zh-hant/results/">結果解讀</a><a href="../../../zh-hant/compatibility/">風格搭配</a><a href="../../../zh-hant/colors/">DISC 人格色彩</a><a href="../../../zh-hant/teams/">DISC 團隊應用</a><a href="../../../zh-hant/disc-vs-mbti/">DISC 與 MBTI</a><a href="../../../zh-hant/faq/">常見問題</a><a href="../../../zh-hant/how-reports-are-made/">報告製作方式</a></div></details><details class="navmenu"><summary>五大人格<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/big-five/">開始測驗</a><a href="../../../zh-hant/big-five/pdf/">五大人格 (PDF)</a><a href="../../../zh-hant/big-five/what/">什麼是五大人格特質</a><a href="../../../zh-hant/big-five/aspects/">十個面向</a><a href="../../../zh-hant/big-five/openness/">經驗開放性</a><a href="../../../zh-hant/big-five/conscientiousness/">盡責性</a><a href="../../../zh-hant/big-five/extraversion/">外向性</a><a href="../../../zh-hant/big-five/agreeableness/">親和性</a><a href="../../../zh-hant/big-five/neuroticism/">神經質</a><a href="../../../zh-hant/big-five/results/">如何解讀結果</a><a href="../../../zh-hant/big-five/work/">工作與職涯</a><a href="../../../zh-hant/big-five/relationships/">人際關係與契合度</a><a href="../../../zh-hant/big-five/disc/">五大人格特質和 DISC 有什麼不同</a><a href="../../../zh-hant/big-five/faq/">常見問題</a><a href="../../../zh-hant/big-five/mbti/">五大人格和 MBTI 有什麼不同？</a><a href="../../../zh-hant/big-five/personality-change/">個性會改變嗎？怎麼看出自己的變化？</a></div></details><details class="navmenu ct-menu"><summary>生涯探索<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/career-test/">開始測驗</a><a href="../../../zh-hant/career-test/pdf/">紙本測驗（PDF）</a><a href="../../../zh-hant/career-test/what/">什麼是生涯探索</a><a href="../../../zh-hant/career-test/interests/">六大興趣領域</a><a href="../../../zh-hant/career-test/practical/">動手實作</a><a href="../../../zh-hant/career-test/research/">研究探索</a><a href="../../../zh-hant/career-test/creative/">創意表達</a><a href="../../../zh-hant/career-test/helping/">助人服務</a><a href="../../../zh-hant/career-test/enterprise/">創業經營</a><a href="../../../zh-hant/career-test/organizing/">組織管理</a><a href="../../../zh-hant/career-test/results/">結果解讀</a><a href="../../../zh-hant/career-test/choose-a-career/">如何選擇職業</a><a href="../../../zh-hant/career-test/change-career/">如何轉換職業</a><a href="../../../zh-hant/career-test/big-five/">職業興趣與五大人格</a><a href="../../../zh-hant/career-test/report/">職涯報告 PDF</a><a href="../../../zh-hant/career-test/faq/">常見問題</a></div></details><details class="navmenu at-menu"><summary class="cur">依附<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/attachment/">開始測驗</a><a href="../../../zh-hant/attachment/pdf/">PDF 測驗</a><a href="../../../zh-hant/attachment/what/">什麼是依附</a><a href="../../../zh-hant/attachment/profiles/" aria-current="page">9 種依附類型</a><a href="../../../zh-hant/attachment/profiles/#LL">安全型</a><a href="../../../zh-hant/attachment/profiles/#HL">焦慮型</a><a href="../../../zh-hant/attachment/profiles/#LH">逃避型</a><a href="../../../zh-hant/attachment/profiles/#HH">恐懼逃避型</a><a href="../../../zh-hant/attachment/results/">如何解讀結果</a><a href="../../../zh-hant/attachment/report/">親密與疏離 · PDF</a><a href="../../../zh-hant/attachment/faq/">問題與答案</a></div></details><details class="navmenu tp-menu"><summary>氣質<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/temperament/">開始測驗</a><a href="../../../zh-hant/temperament/pdf/">PDF</a><a href="../../../zh-hant/temperament/what/">什麼是氣質？</a><a href="../../../zh-hant/temperament/types/">四種氣質類型</a><a href="../../../zh-hant/temperament/sanguine/">多血質</a><a href="../../../zh-hant/temperament/choleric/">膽汁質</a><a href="../../../zh-hant/temperament/phlegmatic/">黏液質</a><a href="../../../zh-hant/temperament/melancholic/">憂鬱質</a><a href="../../../zh-hant/temperament/mixed/">混合氣質</a><a href="../../../zh-hant/temperament/results/">如何解讀測驗結果</a><a href="../../../zh-hant/temperament/work/">工作上</a><a href="../../../zh-hant/temperament/relationships/">人際關係</a><a href="../../../zh-hant/temperament/big-five/">五大人格特質</a><a href="../../../zh-hant/temperament/faq/">常見問題</a></div></details><details class="navmenu iq-menu"><summary>智商測驗<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/iq-pilot/">開始測驗</a><a href="../../../zh-hant/iq-pilot/what/">什麼是智商？</a><a href="../../../zh-hant/iq-pilot/patterns/">圖形規律</a><a href="../../../zh-hant/iq-pilot/spatial/">空間推理</a><a href="../../../zh-hant/iq-pilot/numbers/">數字推理</a><a href="../../../zh-hant/iq-pilot/verbal/">語文推理</a><a href="../../../zh-hant/iq-pilot/results/">如何解讀測驗結果</a><a href="../../../zh-hant/iq-pilot/practice/">練習方法</a><a href="../../../zh-hant/iq-pilot/report/">PDF 報告與 30 天練習計畫</a><a href="../../../zh-hant/iq-pilot/faq/">常見問題</a></div></details><details class="navmenu eq-menu"><summary>情商測驗<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../../zh-hant/emotional-intelligence/">開始測驗</a><a href="../../../zh-hant/emotional-intelligence/what/">什麼是情緒智力？</a><a href="../../../zh-hant/emotional-intelligence/self-awareness/">自我覺察</a><a href="../../../zh-hant/emotional-intelligence/pause/">回應前的停頓</a><a href="../../../zh-hant/emotional-intelligence/assumptions/">確認推測</a><a href="../../../zh-hant/emotional-intelligence/support/">給予支持</a><a href="../../../zh-hant/emotional-intelligence/feelings/">表達感受</a><a href="../../../zh-hant/emotional-intelligence/results/">如何解讀測驗結果</a><a href="../../../zh-hant/emotional-intelligence/practice/">練習方法</a><a href="../../../zh-hant/emotional-intelligence/report/">PDF 報告與 30 天練習計畫</a><a href="../../../zh-hant/emotional-intelligence/faq/">常見問題</a></div></details><a href="../../../zh-hant/services/">服務</a><a href="../../../zh-hant/contact/">聯絡我們</a></nav>
   <nav class="crumbs"><a href="../../../zh-hant/">首頁</a><span>›</span><a href="../../tests/">所有測驗</a><span>›</span><a href="../">依附類型測驗</a><span>›</span><span aria-current="page">9 種依附類型</span></nav>
   <main class="content"><h1>9 種依附類型</h1><p>點位越高，代表越擔心伴侶會疏遠。點位越靠右，代表越明顯地想要保持距離。每個量表的平均區間包含 2,50 至 3,50 的分數。由此產生 9 種組合。</p><p>這是專為自我觀察設計的自主問卷。量表與區分邊界尚未通過心理測量驗證。結果不具診斷意義。</p><section class="sample-result" id="practical"><h2>等待時感到焦慮，就表示我是焦慮型依附嗎？</h2><p>光憑一次經驗很難判斷。想想看，如果事先知道幾點能繼續談，等待時會不會輕鬆一些？如果有幫助，下次需要暫停時，可以一起約好繼續聊的時間。</p></section><section id="LL"><h2>較接近安全型</h2><p>在這些關係中，你通常能保持親密感，即使每個人都有自己的計畫。從回答來看，你相當容易提出並接受支持。</p><p>爭吵過後，你仍然可能生氣，但同時感覺自己仍然在一起。或許正因如此，你比較容易讓對話暫停一下。</p><h3>今天該嘗試什麼</h3><p>回想一下上次讓你和解的因素。告訴伴侶一個具體的行為，你希望下次重複。</p><p>我發現，昨天我們散步後回到對話中很有幫助。下次也讓我們保留這樣的機會吧。</p></section><section id="LM"><h2>焦慮較低，逃避程度中等</h2><p>你很少把溝通中的停頓視為關係的威脅。不過，你有多容易分享個人感受，則從個別回答中更明顯。</p><p>你可能會喜歡伴侶在你結束艱難的一天時陪在你身邊，雖然暫時還不想談論發生的事。在這種時刻，你覺得最舒服的是對話、安靜的陪伴，還是獨自時間？</p><h3>今天該嘗試什麼</h3><p>在下一個艱難的夜晚，試著說說看，目前哪種支持最適合你。</p><p>我希望能安靜地待在你身邊。等我整理好思緒，就會告訴你發生了什麼事。</p></section><section id="LH"><h2>較接近逃避型</h2><p>你很少懷疑關係的堅固性。不過，想到必須展現你需要多少支持，可能會讓你感到不自在。</p><p>當親密的人問你狀況時，第一個回答可能是「一切正常」。請觀察，之後你是否真的想獨自面對情緒。</p><h3>今天該嘗試什麼</h3><p>若渴望參與，請選擇一項小請求，無需一次性講出所有細節。</p><p>今天過得很沉重。我暫時不想討論。我們一起走走吧？</p></section><section id="ML"><h2>焦慮程度中等，容易親近他人</h2><p>你對個人議題和接受支持都相當自在。但對伴侶的回應感到確信度較低。</p><p>當預期的溫暖訊息變成簡短的「收到」時，可能會讓你懷疑彼此關係是否良好。這時你願意談論此事的準備度就很重要。</p><h3>今天該嘗試什麼</h3><p>試著從你察覺到的改變開始，然後提出一個開放式問題。這樣伴侶就有機會說明狀況。</p><p>我們這週很少聯絡。我想念我們的對話。你最近過得如何？</p></section><section id="MM"><h2>兩項分數均位於中間範圍</h2><p>兩種傾向在回答中都沒有明顯佔優勢。平均值可能來自許多「部分同意」的回答，也可能來自對不同事件截然不同的反應。</p><p>比較一下你對「兩人共處一室」和「爭吵後的冷處理」的回答。在平靜時刻和爭吵正當時，你談論私事同樣容易嗎？</p><h3>今天該嘗試什麼</h3><p>回想一次你感到容易敞開心扉的對話。是什麼幫助了你——時間、地點，還是伴侶的言語？試著重現其中一個條件。</p><p>當我們不趕時間時，我較容易談論重要事項。我們晚餐後找時間吧？</p></section><section id="MH"><h2>焦慮程度中等，逃避較高</h2><p>回答中明顯有將情緒壓抑在內的傾向。在此過程中，你對伴侶疏遠的恐懼程度如何？請在具體情境中進一步釐清。</p><p>在深入對話後，你可能想退到一旁。值得聆聽內心：你只是需要休息，還是也想了解伴侶如何接收你剛才的話語？</p><h3>今天該嘗試什麼</h3><p>如果你需要冷處理時間，試著說明你何時能自行回到對話中。選擇真正適合你的時間。</p><p>我需要一點時間來思考一切。我晚上會回覆，讓我們約定時間。</p></section><section id="HL"><h2>較接近焦慮型</h2><p>你通常很容易親近他人並接受支持。當慣常的互動改變時，你可能很快產生懷疑：你對伴侶而言，還像以前那樣重要嗎？</p><p>吵架後，等待有時比談話還難。在還不清楚何時會和好時，那段空白期可能讓人覺得關係岌岌可危。</p><h3>今天該嘗試什麼</h3><p>如果很難等待，試著約定下次聯絡的時間吧。這只是個小請求，就算你們兩人都還沒準備好討論爭執本身，也能回答。</p><p>我很難待在這種不確定中。我們定個時間，什麼時候能繼續談話？</p></section><section id="HM"><h2>焦慮較高，逃避程度中等</h2><p>回答中常可見對「自己對伴侶有多重要」的擔憂。展現內心感受的意願屬於中等程度。</p><p>在派對上，你可能覺得伴侶關注不足。這時容易陷入猜測，而忽略更簡單的問題——你現在究竟想要什麼？</p><h3>今天該嘗試什麼</h3><p>試著在心裡想出一項具體需求。如果讓你感到舒服，可以提出一個小小的行動來滿足它。</p><p>我今天沒時間陪在一起。要不要跟我一起走回家？</p></section><section id="HH"><h2>較接近恐懼逃避型</h2><p>回答中明顯看出兩種傾向。你可能因擔心伴侶疏遠而焦慮，同時卻難以表達親密對你有多重要。</p><p>在坦誠對話後，有時既想聽見溫暖的回響，又想獨自待著。這兩種需求都值得被看見。它們可能會在不同時刻出現。</p><h3>今天該嘗試什麼</h3><p>當你覺得安全時，試著說出你想保持聯繫的渴望，以及此刻對你重要的界線。細節可以留到後面再談。</p><p>對我來說，保持聯繫很重要。我現在還不想討論細節。你願意陪我待一小會兒嗎？</p></section><p><a class="btn" href="../" data-goal="attachment-article-start">免費開始測驗</a></p></main>
   <footer class="foot">
@@ -1117,14 +1212,46 @@ function initCommon(c){
     document.addEventListener('click', function(e){ if(!box.contains(e.target)) close(false); });
   })();
 
-  /* выпадающие списки шапки («О DISC», «Большая пятёрка» — <details class="navmenu">): закрываются щелчком мимо и клавишей Esc;
-     открыт всегда только один — при открытии одного остальные закрываются */
+  // Primary menus and nested article indices remain usable as native details without JS.
   (function(){
-    var ds=[].slice.call(document.querySelectorAll('.navmenu')); if(!ds.length) return;
-    document.addEventListener('click', function(e){ ds.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open=false; }); });
-    ds.forEach(function(d){
-      d.addEventListener('toggle', function(){ if(d.open) ds.forEach(function(o){ if(o!==d && o.open) o.open=false; }); });
-      d.addEventListener('keydown', function(e){ if(e.key==='Escape' && d.open){ e.preventDefault(); d.open=false; d.querySelector('summary').focus(); } });
+    var nav=$('.sitenav');
+    if(!nav) return;
+    var sections=nav.querySelectorAll('.nav-section'), topics=nav.querySelectorAll('.navmenu');
+    function close(d,focus){
+      d.open=false;
+      if(focus) d.querySelector('summary').focus({preventScroll:true});
+    }
+    function outside(e){
+      sections.forEach(function(d){ if(d.open && !d.contains(e.target)) close(d); });
+    }
+    document.addEventListener('click',outside);
+    document.addEventListener('focusin',outside);
+    sections.forEach(function(d){
+      var panel=d.querySelector('.nav-panel');
+      d.addEventListener('toggle',function(){
+        if(d.open){
+          sections.forEach(function(o){ if(o!==d && o.open) close(o); });
+          panel.scrollTop=0;
+        }else d.querySelectorAll('details[open]').forEach(function(t){ close(t); });
+      });
+      d.querySelector('.nav-dismiss').addEventListener('click',function(){ close(d,true); });
+      d.addEventListener('click',function(e){ if(e.target.closest('a')) close(d); });
+    });
+    topics.forEach(function(t){
+      t.querySelector('summary').addEventListener('click',function(){
+        topics.forEach(function(o){ if(o!==t && o.open) close(o); });
+      });
+      t.addEventListener('toggle',function(){
+        if(!t.open) return;
+        var panel=t.closest('.nav-panel');
+        panel.scrollTop=t.offsetTop-panel.querySelector('.nav-caption').offsetHeight;
+      });
+    });
+    nav.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        var open=e.target.closest('details[open]');
+        if(open){e.preventDefault();close(open,true);}
+      }
     });
   })();
 

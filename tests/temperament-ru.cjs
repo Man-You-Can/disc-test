@@ -37,6 +37,11 @@ async function open(browser,width=390,setup={}){
 }
 const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),k);
 const nav=p=>p.locator('.sitenav .navmenu').filter({has:p.locator('summary',{hasText:'Темперамент'})});
+async function openTopic(p){
+  const toggle=nav(p).locator('summary');
+  if(!await toggle.isVisible())await p.locator('.nav-library>summary').click();
+  await toggle.click();
+}
 async function shot(p,n,sel,full=false){
   await p.evaluate(()=>document.fonts.ready);
   const size=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
@@ -58,13 +63,14 @@ async function normal(browser,w){
   const p=await open(browser,w);
   await p.goto(start);
   await shot(p,'01-home');
-  await nav(p).locator('summary').click();
+  await openTopic(p);
   await p.mouse.move(1,1);
   await shot(p,'01-menu');
   await nav(p).locator('a').first().click();
   await p.waitForURL(temp);
   await p.goto(start);
   await shot(p,'02-card','#otherTests');
+  await p.locator('.nav-catalog>summary').click();
   await p.locator('.sitenav [href$="tests/"]').click();
   await shot(p,'03-catalog');
   await p.locator('[data-goal=tests-temperament]').click();
@@ -222,7 +228,7 @@ async function checkGuide(browser){
   const p=await open(browser,1280);
   await p.goto(start);
   const drop=nav(p),toggle=drop.locator('summary');
-  await toggle.click();
+  await openTopic(p);
   assert.equal(await drop.locator('a').first().textContent(),'Пройти тест');
   assert.deepEqual(await drop.locator('a').evaluateAll(as=>as.map(a=>a.href)),[temp,...articles.map(a=>temp+a.slug+'/')]);
   await p.keyboard.press('Escape');
@@ -230,13 +236,13 @@ async function checkGuide(browser){
   await toggle.press('Enter');
   await p.locator('.navmenu summary').filter({hasText:'Большая пятёрка'}).click();
   assert.equal(await drop.locator('.navdrop').isVisible(),false);
-  await p.locator('h1').first().click({position:{x:1,y:1}});
-  await toggle.click();
+  await p.mouse.click(2,2);
+  await openTopic(p);
   await p.mouse.move(1,1);
   if(shots)await p.locator('.sitenav').evaluate(el=>el.scrollIntoView({block:'start'}));
   if(shots)await p.screenshot({path:path.join(shots,'menu.png'),clip:{x:261,y:0,width:756,height:612}});
   for(const a of articles){
-    if(!await drop.locator('.navdrop').isVisible())await toggle.click();
+    if(!await drop.locator('.navdrop').isVisible())await openTopic(p);
     await drop.locator('[href$="temperament/'+a.slug+'/"]').click();
     await p.waitForURL(temp+a.slug+'/');
     assert.equal(await p.locator('.tp-guide h1').innerText(),a.title);
@@ -265,7 +271,7 @@ async function checkGuide(browser){
   }
   await p.locator('.tp-guide .bf-cta a').click();await p.waitForURL(temp);
   assert.equal(await drop.locator('a[aria-current=page]').textContent(),'Пройти тест');
-  await toggle.click();
+  await openTopic(p);
   for(const w of [320,360,390,540,640,641,680,720,768,820,960,1280]){
     await p.setViewportSize({width:w,height:750});
     const rect=await drop.locator('.navdrop').boundingBox();

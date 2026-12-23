@@ -1,6 +1,6 @@
 /* Меняем обрамление только после завершения теста. Ширина, график, отчёты
    и рекомендации используют общую вёрстку DISC в situations.css и editions.css. */
-.bf-result-mode>.sitenav,.bf-result-mode>.crumbs,.bf-result-mode>.content>:is(h1,.eyebrow,.updated),
+.bf-result-mode .sitenav,.bf-result-mode>.crumbs,.bf-result-mode>.content>:is(h1,.eyebrow,.updated),
 .wrap:not(.bf-result-mode) .bf-step,.bf-res [hidden]{display:none!important}
 .bf-res{--bf-O:#7852bc;--bf-C:#13848d;--bf-E:#c26710;--bf-A:#26845a;--bf-N:#c54570;overflow-wrap:anywhere}
 :root[data-theme=dark] .bf-res{--bf-O:#ad90ed;--bf-C:#52bec6;--bf-E:#f1a043;--bf-A:#55b382;--bf-N:#ed759a}

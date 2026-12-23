@@ -8,27 +8,6 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
-<style>
-.sitenav a.company-link{color:var(--surface);background:var(--ink);border:0;border-radius:8px;padding:5px 10px;font-weight:600;align-self:center}
-.sitenav a.company-link:hover,.sitenav a.company-link:focus-visible{color:var(--surface);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:641px) and (max-width:740px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
-}
-@media(min-width:741px){
-  .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
-  .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
-  .sitenav .navdrop{font-size:14px;letter-spacing:normal}
-  @supports (left:anchor(center)){
-    .sitenav .iq-menu summary{anchor-name:--iq-trigger}
-    .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-    .sitenav .eq-menu summary{anchor-name:--eq-trigger}
-    .sitenav .eq-menu .navdrop{position-anchor:--eq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
-  }
-}</style>
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
 <script>window.DISC_XBAR={"button":"购买你的专属详细版报告，⁣4.99⁣ 美元","offer":"购买你的专属详细版报告，⁢2.99⁢ 美元","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"关闭"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"zh","loc":"zh-CN","packs":[3.49,2.99,2.49]};</script>
@@ -169,35 +148,151 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .langmenu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
 .langmenu a:hover,.langmenu a:focus-visible{background:var(--soft)}
 .langmenu a[aria-selected=true]{font-weight:600;background:var(--line)}
-.sitenav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:-6px 0 18px;font-size:14px}
-.sitenav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.sitenav a:hover{color:var(--ink)}
-.sitenav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-/* выпадающий список «О DISC» в шапке (с 2026-11-15): <details>, ссылки — обычные <a> в разметке */
-.sitenav a{white-space:nowrap}
-.navmenu{position:relative}
-.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
-.navmenu summary::-webkit-details-marker{display:none}
-.navmenu summary:hover,.navmenu[open] summary{color:var(--ink)}
-.navmenu summary.cur{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.navmenu .chev{width:12px;height:12px;flex:none}
-.navmenu[open] .chev{transform:rotate(180deg)}
-.navdrop{position:absolute;top:calc(100% + 6px);inset-inline-start:-10px;z-index:24;min-width:230px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.navdrop{max-height:65vh;max-height:65dvh;overflow-y:auto;width:300px;max-width:100%}
-@media(min-width:641px){.navdrop{max-width:40vw}}
-@media(min-width:641px) and (max-width:760px){.tp-menu .navdrop{inset-inline-start:auto;inset-inline-end:-10px}}
-.sitenav .navdrop a{color:var(--ink);padding:8px 10px;border:0;border-radius:8px;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sitenav .navdrop a:focus-visible,.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.sitenav .navdrop a:hover,.sitenav .navdrop a:focus-visible{background:var(--soft)}
-.sitenav .navdrop a[aria-current]{background:var(--line);font-weight:600}
-.sitenav .navdrop a:first-child{background:var(--ink);color:var(--surface);font-weight:600}
-/* телефон: пять пунктов переносятся на вторую строку; список «О DISC» — во всю ширину колонки под шапкой */
-@media (max-width:640px){
-  .sitenav{position:relative;gap:2px 12px}  /* 12 px с «Главной» (2026-11-15): при 14 px арабская шапка на 375 px уходила на вторую строку */
-  .navmenu{position:static}
-  .navdrop{inset-inline:0;min-width:0;width:auto}
-  .sitenav .navdrop a{white-space:normal}
+/* Keep the narrow content column and the original progress bar during a test. */
+.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short{display:none}
+.sitenav{display:contents;font-size:14px;line-height:1.35}
+.nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
+.sitenav summary{list-style:none;cursor:pointer;user-select:none}
+.sitenav summary::-webkit-details-marker{display:none}
+.sitenav a{text-decoration:none;color:var(--ink)}
+.sitenav :focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.nav-icon{display:block;flex:none;width:20px;height:20px}
+.nav-i-down,.nav-i-right{width:15px;height:15px;stroke-width:2}
+.nav-i-down{color:var(--muted)}
+[dir=rtl] :is(.nav-i-arrow,.nav-i-right){transform:scaleX(-1)}
+.sitenav details[open]>summary>.nav-i-down{transform:rotate(180deg)}
+.nav-pages{grid-area:pages;gap:4px}
+.wrap:has(.nav-section[open])>main{opacity:.35}
+.nav-section>summary,.nav-wide a,.nav-compact a{min-height:42px;padding:0 10px;gap:6px;border-radius:9px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav-catalog>summary,.nav-pages a[aria-current],.navmenu .cur,.nav-section[open]>summary{color:var(--ink)}
+.nav-catalog>summary .nav-i-grid{width:17px}
+.nav-pages :is(summary,a,button):hover,.nav-section[open]>summary,.navmenu[open]>summary,.nav-panel a[aria-current]{background:var(--soft);color:var(--ink)}
+.nav-accounts{grid-area:accounts;gap:9px;justify-content:flex-end}
+.nav-accounts a{min-height:40px;padding:6px 14px;justify-content:center;text-align:center;gap:7px;border-radius:10px;font-weight:500;border:1px solid var(--line-strong);line-height:1.3}
+.nav-accounts .nav-icon{width:17px;height:17px}
+.nav-accounts .personal-link{background:var(--ink);color:var(--paper);border-color:transparent}
+.personal-link:hover{opacity:.86}
+.personal-link bdi{font-size:10px;letter-spacing:.03em;opacity:.8}
+.company-link:hover{border-color:var(--muted);background:var(--soft)}
+.nav-panel{position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:clamp(0px,16%,100% - 568px);width:min(568px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),0 16px 50px #0002;z-index:25;padding:8px;max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:54px;scrollbar-width:thin}
+.nav-library .nav-panel{width:min(382px,100%);inset-inline-start:min(30%,100% - 382px)}
+.nav-caption{position:sticky;top:-8px;background:var(--surface);justify-content:space-between;font-size:16px;padding:0 2px 6px 10px;z-index:1}
+.nav-dismiss{font:inherit;background:transparent;color:var(--muted);border:0;cursor:pointer;justify-content:center;padding:0;width:40px;height:40px;border-radius:9px}
+.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.nav-list a,.navmenu summary,.navdrop a{gap:12px;padding:11px 10px;border-radius:10px;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.nav-item b,.navmenu summary{font-size:15px;font-weight:500}
+.nav-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.nav-item>.nav-icon,.navmenu .nav-i-down{margin-inline-start:auto;color:var(--muted)}
+.nav-mark{display:grid;place-items:center;flex:none;color:var(--tone,var(--muted));background:var(--soft);background:color-mix(in srgb,currentColor 13%,transparent);width:38px;height:38px;border-radius:11px}
+.nav-list a:nth-child(1){--tone:var(--d)}
+.nav-list a:nth-child(2){--tone:#a986e9}
+.nav-list a:nth-child(3){--tone:var(--s)}
+.nav-list a:nth-child(4){--tone:#de7299}
+.nav-list a:nth-child(5){--tone:var(--i)}
+.nav-list a:nth-child(6){--tone:var(--c)}
+.nav-list a:nth-child(7){--tone:#38afa8}
+.navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
+.navmenu .cur::before{background:var(--ink)}
+.navdrop{margin:4px 0 8px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
+.navdrop a:first-child{font-weight:600;background:var(--soft)}
+.navdrop a:first-child:hover{text-decoration:underline}
+@media screen{
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
+    display:grid;position:relative;grid-template-areas:"brand pages tools accounts";grid-template-columns:auto 1fr auto auto;
+    width:min(1150px,100vw - 48px);margin-inline:calc(50% - min(575px,50vw - 24px));padding:16px 0;
+    margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
+  }
+  .topbar:has(.sitenav:not([hidden])) .brand{grid-area:brand;white-space:nowrap}
+  .topbar .tools{grid-area:tools}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .tools{display:flex}
+  .topbar:has(.sitenav:not([hidden])) .step:empty{display:none}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langbtn{border-color:transparent;background:none;min-height:42px;gap:6px;padding:0 5px}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langbtn:is(:hover,[aria-expanded=true]){background:var(--soft)}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langname{display:none}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:inline}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langmenu{inset-inline-end:50%;transform:translateX(50%)}
+  [dir=rtl] .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langmenu{transform:translateX(-50%)}
 }
+@media screen and (max-width:1199px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:10px}
+  .nav-pages{gap:0}
+  .nav-section>summary,.nav-wide a{padding-inline:7px}
+  .nav-accounts a{padding-inline:10px}
+}
+@media screen and (max-width:1099px){
+  .nav-wide{display:none}
+  .nav-medium,.nav-compact{display:block}
+  .nav-compact a{color:var(--ink);font-size:15px;min-height:44px}
+  .nav-compact strong{display:block;margin:6px 10px;padding-block-start:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .nav-pages{justify-content:center}
+}
+@media screen and (max-width:924px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:13px 0}
+  .sitenav{font-size:13px}
+  .nav-accounts{gap:6px}
+  .nav-accounts a{gap:5px;padding-inline:8px}
+  .nav-section>summary{padding-inline:6px;gap:4px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px;gap:7px}
+  .topbar:has(.sitenav:not([hidden])) .dots i{height:7px;width:7px}
+}
+@media screen and (max-width:849px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:none}
+  .nav-accounts a{padding-inline:7px}
+}
+@media screen and (max-width:764px){
+  .nav-catalog>summary .nav-i-grid{display:none}
+}
+@media screen and (max-width:724px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
+    grid-template-areas:"brand tools pages" "accounts accounts accounts";grid-template-columns:1fr auto auto;
+    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:4px 6px;padding:8px 0 12px;margin-bottom:20px
+  }
+  .topbar:has(.sitenav:not([hidden])) .brand{min-height:44px;justify-self:start}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langsel{position:static}
+  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 146px)}
+  .topbar:has(.sitenav:not([hidden])) .langbtn{min-width:44px;justify-content:center}
+  .nav-library>summary :is(.nav-i-down,.nav-medium){display:none}
+  .nav-narrow,.nav-library>summary{display:flex;align-items:center;justify-content:center}
+  .nav-library>summary{width:44px;color:var(--ink);margin-inline-end:-6px}
+  .sitenav{font-size:14px}
+  .nav-section>summary,.nav-dismiss{min-height:44px}
+  .nav-section>summary{padding-inline:4px}
+  .nav-accounts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:8px;width:min(100%,395px);justify-self:end}
+  .nav-accounts a{padding-inline:5px;min-height:44px;align-self:stretch}
+  .nav-accounts a:only-child{grid-column:1/-1}
+  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+  .nav-library .nav-panel{width:min(382px,100% + 12px);inset-inline:auto -6px}
+  .nav-list a{padding-block:7px}
+}
+@media screen and (max-width:620px){
+  .nav-list{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:445px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
+  .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
+  .nav-section>summary{padding-inline:2px}
+  html:not([lang=ru]) .nav-accounts .nav-icon{display:none}
+}
+@media screen and (max-width:410px){
+  .nav-short{display:inline}
+  .nav-long{display:none}
+}
+@media screen and (max-width:385px){
+  .sitenav{font-size:13px}
+  .nav-accounts{gap:6px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
+  .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
+  .nav-accounts a{padding-inline:3px}
+}
+@media screen and (max-width:354px){
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
+  .nav-accounts .nav-icon{display:none}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
+  .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
+  .nav-catalog>summary .nav-i-down{display:none}
+}
+
+.otest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -878,9 +973,9 @@ body.has-consent{padding-bottom:160px}
 <div class="wrap" id="app">
   <header class="topbar">
     <a class="brand" href="../../zh/" aria-label="DISC 测试"><span class="dots"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--s)"></i><i style="background:var(--c)"></i></span>DISC 测试</a>
-    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="语言: 简体中文"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span class="langname">简体中文</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="语言" style="--lrows:7" hidden><li role="none"><a role="option" href="../../teams/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../es/teams/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../zh/teams/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../zh-hant/teams/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../ru/teams/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../ar/teams/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../pt/teams/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../fr/teams/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../de/teams/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../ja/teams/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../id/teams/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../tr/teams/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../pl/teams/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
+    <nav class="sitenav no-print"><div class="nav-pages"><details class="nav-section nav-catalog"><summary><svg class="nav-icon nav-i-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>全部测试<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-panel"><div class="nav-caption"><strong>全部测试</strong><button type="button" class="nav-dismiss" aria-label="关闭"><svg class="nav-icon nav-i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="nav-list"><a href="../../zh/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-disc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-8m5 8V4m5 15v-5m5 5V7" stroke-width="2.6"/></svg></span><span><b>DISC</b><small>沟通风格</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/big-five/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-big" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9.5 7-3.6 11H6.1L2.5 9Z"/><path d="m12 8 4 3-1.5 4.5h-5L8 11Z"/></svg></span><span><b>大五人格</b><small>性格特质</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/career-test/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-job" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="2.4"/><path d="M8 7V5a1.8 1.8 0 0 1 2-1.8h4A1.8 1.8 0 0 1 16 5v2M3 12.5c5 2 13 2 18 0M12 13v3"/></svg></span><span><b>职业测评</b><small>职业与兴趣</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/attachment/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.2 12.4C-1 6.7 6.4.8 11 5.4l1 1.1 1-1.1c4.6-4.6 12 1.3 6.8 7Z"/></svg></span><span><b>依恋</b><small>亲密关系</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/temperament/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-wave" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></span><span><b>气质</b><small>反应与习惯</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/iq-pilot/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-iq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg></span><span><b>智商测试</b><small>逻辑与推理</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/emotional-intelligence/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-eq" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 0 1-8 6c-1.6 0-3.3-.3-4.5-1.2L3 20.4 4.3 16A9 9 0 1 1 20 14Z"/><path d="M9 10h.2m5.6 0h.2m-6.3 3.5a4.4 4.4 0 0 0 6.6 0"/></svg></span><span><b>情商测试</b><small>情绪与沟通</small></span><svg class="nav-icon nav-i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../../zh/tests/" class="nav-item"><span class="nav-mark"><svg class="nav-icon nav-i-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>对比测试</b><small>时长和形式</small></span><svg class="nav-icon nav-i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></details><details class="nav-section nav-library"><summary><span class="nav-wide">学习资料</span><span class="nav-medium">更多</span><svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="nav-narrow" aria-label="菜单" role="img"><svg class="nav-icon nav-i-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></span></summary><div class="nav-panel"><div class="nav-caption"><strong><span class="nav-wide">学习资料</span><span class="nav-compact">菜单</span></strong><button type="button" class="nav-dismiss" aria-label="关闭"><svg class="nav-icon nav-i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="nav-compact"><a href="../../zh/services/">服务</a><a href="../../zh/contact/">联系我们</a><strong>学习资料</strong></div><details class="navmenu"><summary class="cur">DISC<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/">开始测试</a><a href="../../zh/disc/">什么是 DISC</a><a href="../../zh/styles/">四种风格</a><a href="../../zh/pdf/">PDF 打印版</a><a href="../../zh/profiles/">16 种类型</a><a href="../../zh/results/">结果解读</a><a href="../../zh/compatibility/">风格搭配</a><a href="../../zh/colors/">DISC 性格色彩</a><a href="../../zh/teams/" aria-current="page">DISC 团队应用</a><a href="../../zh/disc-vs-mbti/">DISC 与 MBTI</a><a href="../../zh/faq/">常见问题</a><a href="../../zh/how-reports-are-made/">报告制作方式</a></div></details><details class="navmenu"><summary>大五人格<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/big-five/">开始测试</a><a href="../../zh/big-five/pdf/">大五人格 (PDF)</a><a href="../../zh/big-five/what/">什么是大五人格</a><a href="../../zh/big-five/aspects/">十个方面</a><a href="../../zh/big-five/openness/">开放性</a><a href="../../zh/big-five/conscientiousness/">尽责性</a><a href="../../zh/big-five/extraversion/">外向性</a><a href="../../zh/big-five/agreeableness/">宜人性</a><a href="../../zh/big-five/neuroticism/">神经质</a><a href="../../zh/big-five/results/">如何解读结果</a><a href="../../zh/big-five/work/">工作与职业</a><a href="../../zh/big-five/relationships/">人际关系与契合度</a><a href="../../zh/big-five/disc/">大五人格与 DISC 有什么不同</a><a href="../../zh/big-five/faq/">常见问题</a><a href="../../zh/big-five/mbti/">大五人格和 MBTI 有什么区别？</a><a href="../../zh/big-five/personality-change/">性格会变吗？怎样看出自己变了？</a></div></details><details class="navmenu ct-menu"><summary>职业测评<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/career-test/">开始测试</a><a href="../../zh/career-test/pdf/">打印版测试（PDF）</a><a href="../../zh/career-test/what/">什么是职业测评</a><a href="../../zh/career-test/interests/">六大兴趣方向</a><a href="../../zh/career-test/practical/">动手实践</a><a href="../../zh/career-test/research/">研究探索</a><a href="../../zh/career-test/creative/">创意表达</a><a href="../../zh/career-test/helping/">帮助他人</a><a href="../../zh/career-test/enterprise/">创业经营</a><a href="../../zh/career-test/organizing/">组织管理</a><a href="../../zh/career-test/results/">结果解读</a><a href="../../zh/career-test/choose-a-career/">如何选职业</a><a href="../../zh/career-test/change-career/">如何转行</a><a href="../../zh/career-test/big-five/">职业兴趣与大五人格</a><a href="../../zh/career-test/report/">PDF 职业报告</a><a href="../../zh/career-test/faq/">常见问题</a></div></details><details class="navmenu at-menu"><summary>依恋<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/attachment/">开始测试</a><a href="../../zh/attachment/pdf/">PDF 测试</a><a href="../../zh/attachment/what/">什么是依恋</a><a href="../../zh/attachment/profiles/">9 种依恋类型</a><a href="../../zh/attachment/profiles/#LL">安全型</a><a href="../../zh/attachment/profiles/#HL">焦虑型</a><a href="../../zh/attachment/profiles/#LH">回避型</a><a href="../../zh/attachment/profiles/#HH">恐惧回避型</a><a href="../../zh/attachment/results/">如何解读结果</a><a href="../../zh/attachment/report/">亲密与疏离 · PDF</a><a href="../../zh/attachment/faq/">问题与回答</a></div></details><details class="navmenu tp-menu"><summary>气质<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/temperament/">开始测试</a><a href="../../zh/temperament/pdf/">PDF</a><a href="../../zh/temperament/what/">什么是气质？</a><a href="../../zh/temperament/types/">四种气质类型</a><a href="../../zh/temperament/sanguine/">多血质</a><a href="../../zh/temperament/choleric/">胆汁质</a><a href="../../zh/temperament/phlegmatic/">黏液质</a><a href="../../zh/temperament/melancholic/">抑郁质</a><a href="../../zh/temperament/mixed/">混合气质</a><a href="../../zh/temperament/results/">如何解读测试结果</a><a href="../../zh/temperament/work/">工作中</a><a href="../../zh/temperament/relationships/">人际关系</a><a href="../../zh/temperament/big-five/">大五人格</a><a href="../../zh/temperament/faq/">常见问题</a></div></details><details class="navmenu iq-menu"><summary>智商测试<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/iq-pilot/">开始测试</a><a href="../../zh/iq-pilot/what/">什么是智商？</a><a href="../../zh/iq-pilot/patterns/">图形规律</a><a href="../../zh/iq-pilot/spatial/">空间推理</a><a href="../../zh/iq-pilot/numbers/">数字推理</a><a href="../../zh/iq-pilot/verbal/">言语推理</a><a href="../../zh/iq-pilot/results/">如何看懂测试结果</a><a href="../../zh/iq-pilot/practice/">怎样练习</a><a href="../../zh/iq-pilot/report/">PDF 报告与 30 天练习计划</a><a href="../../zh/iq-pilot/faq/">常见问题</a></div></details><details class="navmenu eq-menu"><summary>情商测试<svg class="nav-icon nav-i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navdrop"><a href="../../zh/emotional-intelligence/">开始测试</a><a href="../../zh/emotional-intelligence/what/">什么是情绪智力？</a><a href="../../zh/emotional-intelligence/self-awareness/">自我觉察</a><a href="../../zh/emotional-intelligence/pause/">回应前的停顿</a><a href="../../zh/emotional-intelligence/assumptions/">核实猜测</a><a href="../../zh/emotional-intelligence/support/">给予支持</a><a href="../../zh/emotional-intelligence/feelings/">表达感受</a><a href="../../zh/emotional-intelligence/results/">如何看懂测试结果</a><a href="../../zh/emotional-intelligence/practice/">怎样练习</a><a href="../../zh/emotional-intelligence/report/">PDF 报告与 30 天练习计划</a><a href="../../zh/emotional-intelligence/faq/">常见问题</a></div></details></div></details><div class="nav-wide"><a href="../../zh/services/">服务</a><a href="../../zh/contact/">联系我们</a></div></div><div class="nav-accounts"><a href="../../ru/portrait/" class="personal-link" hreflang="ru" aria-label="个人账户 (俄语版)" title="俄语版"><svg class="nav-icon nav-i-user" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/></svg><span>个人账户</span><bdi>RU</bdi></a><a href="../../zh/business/account/" class="company-link"><svg class="nav-icon nav-i-company" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/></svg><span>企业账户</span></a></div></nav>
+    <div class="tools"><div class="langsel" id="langSel"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="语言: 简体中文"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span class="langcode" dir="ltr">ZH</span><span class="langname">简体中文</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langmenu" id="langMenu" role="listbox" aria-label="语言" style="--lrows:7" hidden><li role="none"><a role="option" href="../../teams/" hreflang="en" lang="en" data-lang="en" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-en"/></svg><span>English</span></a></li><li role="none"><a role="option" href="../../es/teams/" hreflang="es" lang="es" data-lang="es" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-es"/></svg><span>Español</span></a></li><li role="none"><a role="option" href="../../zh/teams/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-selected="true" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh"/></svg><span>简体中文</span></a></li><li role="none"><a role="option" href="../../zh-hant/teams/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-zh-hant"/></svg><span>繁體中文</span></a></li><li role="none"><a role="option" href="../../ru/teams/" hreflang="ru" lang="ru" data-lang="ru" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ru"/></svg><span>Русский</span></a></li><li role="none"><a role="option" href="../../ar/teams/" hreflang="ar" lang="ar" data-lang="ar" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ar"/></svg><span>العربية</span></a></li><li role="none"><a role="option" href="../../pt/teams/" hreflang="pt" lang="pt" data-lang="pt" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pt"/></svg><span>Português</span></a></li><li role="none"><a role="option" href="../../fr/teams/" hreflang="fr" lang="fr" data-lang="fr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-fr"/></svg><span>Français</span></a></li><li role="none"><a role="option" href="../../de/teams/" hreflang="de" lang="de" data-lang="de" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-de"/></svg><span>Deutsch</span></a></li><li role="none"><a role="option" href="../../ja/teams/" hreflang="ja" lang="ja" data-lang="ja" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-ja"/></svg><span>日本語</span></a></li><li role="none"><a role="option" href="../../id/teams/" hreflang="id" lang="id" data-lang="id" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-id"/></svg><span>Bahasa Indonesia</span></a></li><li role="none"><a role="option" href="../../tr/teams/" hreflang="tr" lang="tr" data-lang="tr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-tr"/></svg><span>Türkçe</span></a></li><li role="none"><a role="option" href="../../pl/teams/" hreflang="pl" lang="pl" data-lang="pl" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pl"/></svg><span>Polski</span></a></li></ul></div></div>
   </header>
-  <nav class="sitenav no-print"><a href="../../zh/">首页</a><a href="../../zh/business/account/" class="company-link">企业账户</a><a href="../../zh/tests/">全部测试</a><details class="navmenu"><summary class="cur">DISC<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/">开始测试</a><a href="../../zh/disc/">什么是 DISC</a><a href="../../zh/styles/">四种风格</a><a href="../../zh/pdf/">PDF 打印版</a><a href="../../zh/profiles/">16 种类型</a><a href="../../zh/results/">结果解读</a><a href="../../zh/compatibility/">风格搭配</a><a href="../../zh/colors/">DISC 性格色彩</a><a href="../../zh/teams/" aria-current="page">DISC 团队应用</a><a href="../../zh/disc-vs-mbti/">DISC 与 MBTI</a><a href="../../zh/faq/">常见问题</a><a href="../../zh/how-reports-are-made/">报告制作方式</a></div></details><details class="navmenu"><summary>大五人格<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/big-five/">开始测试</a><a href="../../zh/big-five/pdf/">大五人格 (PDF)</a><a href="../../zh/big-five/what/">什么是大五人格</a><a href="../../zh/big-five/aspects/">十个方面</a><a href="../../zh/big-five/openness/">开放性</a><a href="../../zh/big-five/conscientiousness/">尽责性</a><a href="../../zh/big-five/extraversion/">外向性</a><a href="../../zh/big-five/agreeableness/">宜人性</a><a href="../../zh/big-five/neuroticism/">神经质</a><a href="../../zh/big-five/results/">如何解读结果</a><a href="../../zh/big-five/work/">工作与职业</a><a href="../../zh/big-five/relationships/">人际关系与契合度</a><a href="../../zh/big-five/disc/">大五人格与 DISC 有什么不同</a><a href="../../zh/big-five/faq/">常见问题</a><a href="../../zh/big-five/mbti/">大五人格和 MBTI 有什么区别？</a><a href="../../zh/big-five/personality-change/">性格会变吗？怎样看出自己变了？</a></div></details><details class="navmenu ct-menu"><summary>职业测评<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/career-test/">开始测试</a><a href="../../zh/career-test/pdf/">打印版测试（PDF）</a><a href="../../zh/career-test/what/">什么是职业测评</a><a href="../../zh/career-test/interests/">六大兴趣方向</a><a href="../../zh/career-test/practical/">动手实践</a><a href="../../zh/career-test/research/">研究探索</a><a href="../../zh/career-test/creative/">创意表达</a><a href="../../zh/career-test/helping/">帮助他人</a><a href="../../zh/career-test/enterprise/">创业经营</a><a href="../../zh/career-test/organizing/">组织管理</a><a href="../../zh/career-test/results/">结果解读</a><a href="../../zh/career-test/choose-a-career/">如何选职业</a><a href="../../zh/career-test/change-career/">如何转行</a><a href="../../zh/career-test/big-five/">职业兴趣与大五人格</a><a href="../../zh/career-test/report/">PDF 职业报告</a><a href="../../zh/career-test/faq/">常见问题</a></div></details><details class="navmenu at-menu"><summary>依恋<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/attachment/">开始测试</a><a href="../../zh/attachment/pdf/">PDF 测试</a><a href="../../zh/attachment/what/">什么是依恋</a><a href="../../zh/attachment/profiles/">9 种依恋类型</a><a href="../../zh/attachment/profiles/#LL">安全型</a><a href="../../zh/attachment/profiles/#HL">焦虑型</a><a href="../../zh/attachment/profiles/#LH">回避型</a><a href="../../zh/attachment/profiles/#HH">恐惧回避型</a><a href="../../zh/attachment/results/">如何解读结果</a><a href="../../zh/attachment/report/">亲密与疏离 · PDF</a><a href="../../zh/attachment/faq/">问题与回答</a></div></details><details class="navmenu tp-menu"><summary>气质<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/temperament/">开始测试</a><a href="../../zh/temperament/pdf/">PDF</a><a href="../../zh/temperament/what/">什么是气质？</a><a href="../../zh/temperament/types/">四种气质类型</a><a href="../../zh/temperament/sanguine/">多血质</a><a href="../../zh/temperament/choleric/">胆汁质</a><a href="../../zh/temperament/phlegmatic/">黏液质</a><a href="../../zh/temperament/melancholic/">抑郁质</a><a href="../../zh/temperament/mixed/">混合气质</a><a href="../../zh/temperament/results/">如何解读测试结果</a><a href="../../zh/temperament/work/">工作中</a><a href="../../zh/temperament/relationships/">人际关系</a><a href="../../zh/temperament/big-five/">大五人格</a><a href="../../zh/temperament/faq/">常见问题</a></div></details><details class="navmenu iq-menu"><summary>智商测试<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/iq-pilot/">开始测试</a><a href="../../zh/iq-pilot/what/">什么是智商？</a><a href="../../zh/iq-pilot/patterns/">图形规律</a><a href="../../zh/iq-pilot/spatial/">空间推理</a><a href="../../zh/iq-pilot/numbers/">数字推理</a><a href="../../zh/iq-pilot/verbal/">言语推理</a><a href="../../zh/iq-pilot/results/">如何看懂测试结果</a><a href="../../zh/iq-pilot/practice/">怎样练习</a><a href="../../zh/iq-pilot/report/">PDF 报告与 30 天练习计划</a><a href="../../zh/iq-pilot/faq/">常见问题</a></div></details><details class="navmenu eq-menu"><summary>情商测试<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="navdrop"><a href="../../zh/emotional-intelligence/">开始测试</a><a href="../../zh/emotional-intelligence/what/">什么是情绪智力？</a><a href="../../zh/emotional-intelligence/self-awareness/">自我觉察</a><a href="../../zh/emotional-intelligence/pause/">回应前的停顿</a><a href="../../zh/emotional-intelligence/assumptions/">核实猜测</a><a href="../../zh/emotional-intelligence/support/">给予支持</a><a href="../../zh/emotional-intelligence/feelings/">表达感受</a><a href="../../zh/emotional-intelligence/results/">如何看懂测试结果</a><a href="../../zh/emotional-intelligence/practice/">怎样练习</a><a href="../../zh/emotional-intelligence/report/">PDF 报告与 30 天练习计划</a><a href="../../zh/emotional-intelligence/faq/">常见问题</a></div></details><a href="../../zh/services/">服务</a><a href="../../zh/contact/">联系我们</a></nav>
   <nav class="crumbs"><a href="../../zh/">首页</a><span>›</span><span aria-current="page">DISC 团队应用</span></nav>
   <main class="content"><div class="eyebrow">DISC</div><h1>DISC 团队与 HR 应用</h1><p class="lead">DISC 通常不是一个人做，而是整个团队一起做：为了理解同事为什么反应各不相同，为了约定沟通规则，也为了合理分配角色。本文汇总了管理者或 HR 如何组织测试、读懂团队的风格分布图，并在不给人贴标签的前提下讨论结果。</p><aside class="cta cta-top no-print"><p>了解你的 DISC 风格：免费测试，约 10 分钟，无需注册。</p><a class="btn" href="../" data-goal="cta-top">开始测试</a></aside><p class="seealso"><b>要主持团队活动吗？</b> <a href="../business/#example" data-goal="workshop-link">查看 60 分钟 DISC 工作坊方案 →</a></p><h2>团队为什么需要 DISC</h2><p>工作中的多数摩擦并不是能力问题，而是风格问题：一个人想尽快拍板，另一个想先核实；一个人说话直接，另一个觉得直接就是失礼。DISC 为这些差异提供了共同语言：“这人真让人受不了”变成了“这人 D 很高，需要简短的回答和结果”。差异并不会消失，但不再被当成针对个人的敌意。</p><p>第二个作用是让期待变得透明。当每个人都知道怎样与自己沟通更有效，而且这一点白纸黑字写在各自的报告里，管理者就不必再靠猜：该给谁自由，该给谁明确的标准，该提前通知谁有变动，又该当众感谢谁。</p><h2>团队分布图：风格构成能说明什么</h2><p>把成员的类型收集起来，看看比例。D 偏多的团队决策快、敢冒险，但也常起争执，听不进谨慎的意见。I 偏多带来活力和创意，但期限和细节会受影响。由 S 组成的团队关系融洽、可靠，却回避难谈的话题、一再推迟变革。C 偏多能保证质量，但决策会被拖长，新事物也常遭到怀疑。</p><p>空白区域比失衡更值得注意。如果团队里没有一个 C 型特质突出的人，就没人核查工作、预估风险；如果没有 I，就没人对外推销想法、维持气氛。这并不是招聘时去找“缺失的类型”的理由，而是有意识补上空缺的理由：指定一个人负责核查或对外沟通，并为此留出相应的时间。</p><h2>常见场景</h2><ul><li>两位同事的冲突。最常见的是一对相反的风格：D 与 S，或者 I 与 C。到风格搭配页面上分析这一组合，并给双方各提出一条具体的沟通调整建议。</li><li>新员工。入职时做的测试能提示带教人该如何把人带进工作：S 需要清晰的规则和适应的时间，D 则需要从第一天起就有一件可以独立负责的任务。</li><li>项目中的角色分工。开局和谈判交给偏 D 型和 I 型的人；持续跟进和质量把关交给 S 和 C。这只是参考，不是禁令，人们同样能完成“不对口”的任务，只是要多花些力气。</li><li>反馈。C 需要事实和思考的时间，I 需要在批评之前先肯定其贡献，S 需要平和的一对一交谈，D 则需要简短、切中要点、不要铺垫。</li><li>销售与谈判。根据行为判断客户的风格，用对方的语言说话：对 D 讲结果和时间，对 I 讲关系和感受，对 S 讲保障和可靠，对 C 讲数据和对比。</li></ul><p class="seealso"><a href="../business/#map-example">查看 DISC 团队地图示例和两条团队约定 →</a></p><p class="seealso">团体邀请文案、测试链接和二维码： <a href="../group/">在团体中开展 DISC 测试 →</a></p><h2>如何在本站为团队组织测试</h2><ol><li>自己先做一遍测试，这样你就知道参与者会看到什么，也能拿自己的报告做示例。</li><li>把对应语言的网站链接发给同事。无需注册，测试大约十分钟；报告会立即显示在屏幕上，每个人都可以把结果链接转发给你。</li><li>请每个人把结果链接或报告中的代码转发给你。结果只有拿到链接的人才能看到；不会有任何数据自动发给管理者。</li><li>打开管理面板（链接在网站页脚），把收到的代码粘贴进去。面板会汇总成一张带姓名、类型和分数的表格，可以复制到 Excel。表格只保存在你的浏览器中。</li><li>安排一次全员会议：介绍四种风格，展示团队分布图，并让每个人说说报告里哪些说中了、哪些没有。</li></ol><h2>如何讨论结果</h2><p>第一条规则：结果属于参与者本人。没有人有义务展示自己的报告，讨论要从本人自己讲起。第二条：风格没有好坏之分，每当有人说“当领导还是 D 更好”，就提醒大家每种风格都有代价，而团队四种风格都需要。</p><p>一个实用的做法是让每个人提出一条请求：“当……的时候，对我很有帮助”和“当……的时候，会妨碍到我”。把这些话说出来并记录下来，对团队的价值超过任何一种类型学。两三个月之后再回过头来看看，有哪些变化。</p><h2>招聘：边界在哪里</h2><p>在面试中，DISC 适合作为谈论工作风格的话题，也能提示该问哪些问题：比如一位 C 很高的候选人如何应对不确定性。但不能依据类型来做录用决定，因为这套方法描述的是行为偏好，而不是能力、动机、经验或岗位匹配度，而且几乎在任何岗位上，任何一种风格都能做得很好。</p><p>关于伦理还要单独说一句：请候选人做测试时，必须说明为什么需要，以及谁会看到结果。本测试不是诊断工具，用它来筛人，既会错失优秀的人，也会让自己的声誉承担风险。</p><h2>应当避免的错误</h2><ul><li>贴标签：“你不就是 S 嘛，你无所谓的”，会把一件用来理解彼此的工具变成怠慢他人的借口。</li><li>要求部门里所有人都是同一种类型。同质化的团队对自己不擅长的地方视而不见。</li><li>只做测试不做讨论。没有人讨论过的报告，一周之后就被忘光了。</li><li>未经同意就公布结果。类型属于个人信息，哪怕其中并没有任何冒犯的内容。</li><li>认为类型一成不变。一年之后换了新角色，结果可能会移动，这很正常。</li></ul><p class="seealso"><a href="../business/">DISC 企业与机构方案：详细版报告套餐 →</a></p><aside class="cta"><div><h2>了解你的 DISC 类型</h2><p>免费测试：24 组题，约 10 分钟，结果即时显示。</p></div><a class="btn" href="../" data-goal="cta-bottom">开始测试</a></aside><p class="seealso"><a href="../big-five/work/">工作中的大五人格：性格与职业发展 →</a></p><p class="seealso"><a href="../disc/">什么是 DISC →</a> · <a href="../styles/">四种风格 →</a> · <a href="../profiles/">16 种类型 →</a> · <a href="../results/">结果解读 →</a> · <a href="../compatibility/">风格搭配 →</a> · <a href="../colors/">DISC 性格色彩 →</a> · <a href="../disc-vs-mbti/">DISC 与 MBTI →</a> · <a href="../pdf/">PDF 打印版 →</a> · <a href="../faq/">常见问题 →</a></p><nav class="guide-links no-print" aria-label="DISC 工作坊带领指南"><strong>DISC 工作坊带领指南</strong><a href="../teams/exercises/">7 个适合团队培训的 DISC 练习<span aria-hidden="true">→</span></a><a href="../teams/workshop/">如何自己带一场 60 分钟的 DISC 团队培训<span aria-hidden="true">→</span></a><a href="../teams/map/">如何制作 DISC 团队地图并和同事一起讨论<span aria-hidden="true">→</span></a></nav><p class="updated"><time datetime="2026-12-15">更新于 2026年12月15日</time></p></main>
   <footer class="foot">
@@ -1085,14 +1180,46 @@ function initCommon(c){
     document.addEventListener('click', function(e){ if(!box.contains(e.target)) close(false); });
   })();
 
-  /* выпадающие списки шапки («О DISC», «Большая пятёрка» — <details class="navmenu">): закрываются щелчком мимо и клавишей Esc;
-     открыт всегда только один — при открытии одного остальные закрываются */
+  // Primary menus and nested article indices remain usable as native details without JS.
   (function(){
-    var ds=[].slice.call(document.querySelectorAll('.navmenu')); if(!ds.length) return;
-    document.addEventListener('click', function(e){ ds.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open=false; }); });
-    ds.forEach(function(d){
-      d.addEventListener('toggle', function(){ if(d.open) ds.forEach(function(o){ if(o!==d && o.open) o.open=false; }); });
-      d.addEventListener('keydown', function(e){ if(e.key==='Escape' && d.open){ e.preventDefault(); d.open=false; d.querySelector('summary').focus(); } });
+    var nav=$('.sitenav');
+    if(!nav) return;
+    var sections=nav.querySelectorAll('.nav-section'), topics=nav.querySelectorAll('.navmenu');
+    function close(d,focus){
+      d.open=false;
+      if(focus) d.querySelector('summary').focus({preventScroll:true});
+    }
+    function outside(e){
+      sections.forEach(function(d){ if(d.open && !d.contains(e.target)) close(d); });
+    }
+    document.addEventListener('click',outside);
+    document.addEventListener('focusin',outside);
+    sections.forEach(function(d){
+      var panel=d.querySelector('.nav-panel');
+      d.addEventListener('toggle',function(){
+        if(d.open){
+          sections.forEach(function(o){ if(o!==d && o.open) close(o); });
+          panel.scrollTop=0;
+        }else d.querySelectorAll('details[open]').forEach(function(t){ close(t); });
+      });
+      d.querySelector('.nav-dismiss').addEventListener('click',function(){ close(d,true); });
+      d.addEventListener('click',function(e){ if(e.target.closest('a')) close(d); });
+    });
+    topics.forEach(function(t){
+      t.querySelector('summary').addEventListener('click',function(){
+        topics.forEach(function(o){ if(o!==t && o.open) close(o); });
+      });
+      t.addEventListener('toggle',function(){
+        if(!t.open) return;
+        var panel=t.closest('.nav-panel');
+        panel.scrollTop=t.offsetTop-panel.querySelector('.nav-caption').offsetHeight;
+      });
+    });
+    nav.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        var open=e.target.closest('details[open]');
+        if(open){e.preventDefault();close(open,true);}
+      }
     });
   })();
 
