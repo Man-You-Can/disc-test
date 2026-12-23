@@ -2124,6 +2124,7 @@ function renderTest(){
 // уходит в общую статистику, открывается экран своего результата. goal — цель Метрики (finish или paper-score)
 function finishResult(r, goal){
   var again = !!lsGet('disc.last');   // в браузере уже есть пройденный тест — повторное прохождение (с 2026-10-26: в «Прошли тест» панели не входит)
+  if(goal==='finish' && !again) r.sticky1=Math.random()<.5?'A':'B';
   lsSet('disc.last', r);
   // специальная цена расширенного отчёта на час после теста (src/pay.js): время первого прохождения на этом устройстве, повторное его не меняет
   var PBo = L.content && L.content.product; if(PBo && PBo.pay && PBo.pay.offer && typeof payOfferMark === 'function') payOfferMark(r, lsGet, lsSet);
@@ -3041,7 +3042,90 @@ function bindSituations(box,T,pf,form){
 // отчёт в этом браузере уже куплен (страница «Спасибо» отметила заказ): закреплённую кнопку и кнопку на главной не показываем
 function extBought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
 // закреплённая кнопка отчёта (общая для всех страниц, src/common.js): каждый экран говорит, видна ли она и что делает её нажатие
-function xbar(p){ if(window.discXbar) window.discXbar.set(p); }
+function xbar(p){
+  if(stopResultBar) stopResultBar();
+  if(window.discXbar) window.discXbar.set(p);
+}
+
+// Sticky DISC trial. Assignment lives with the local result only. Never encode it into a shared link.
+var stopResultBar;
+function resultBar(r, profile, box, wrap, group){
+  var arm=r.sticky1, age=Date.now()-Date.parse(r.t);
+  if((arm!=='A' && arm!=='B') || !(age>=0 && age<604800000)) return;
+  var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), plans=offer.querySelector('.offers');
+  var bar=$('#extBar'), go=$('#extBarGo'), sticky=arm==='B' && bar && go && window.discXbar;
+  var events={}, pending=false, visible=false, stopped=false, obs, observer;
+  function record(event){
+    if(events[event]) return;
+    events[event]=true;
+    // Cumulative flags also survive missing or reordered requests.
+    try{ statPost({action:'sticky1', t:r.t, profile:profile, arm:arm, steps:Object.keys(events)}); }catch(e){}
+  }
+  function jump(){
+    if(!box.isConnected || offer.hidden) return;
+    wrap.discOpts.source='result-bar';
+    record('jump');
+    plans.querySelector('input:checked').focus({preventScroll:true});
+    plans.scrollIntoView({block:'center'});
+  }
+  function shown(el){
+    if(!el || !el.getClientRects().length) return false;
+    var b=el.getBoundingClientRect();
+    return b.height>0 && Math.min(b.bottom,innerHeight)-Math.max(0,b.top)>=.9*b.height;
+  }
+  function sync(){
+    if(stopped) return;
+    if(!box.isConnected){ stop(); return; }
+    var modal=document.querySelector('dialog[open]'), active=document.activeElement;
+    var top=buy.getBoundingClientRect(), near=top.bottom>0 && top.top<innerHeight;
+    var want=sticky && !modal && !offer.hidden && !near && !(active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && active.type!=='radio');
+    if(sticky && want!==visible){
+      visible=want;
+      window.discXbar.set({show:want,src:'result-bar',go:jump});
+    }
+    if(sticky && visible) window.discXbar.text(buy.querySelector('span').textContent);
+    if(modal || document.hidden) return;
+    record('seen');
+    if(!offer.hidden && shown(buy)) record('inline');
+    if(sticky && visible && shown(go)) record('bar');
+  }
+  function schedule(){
+    if(!pending && !stopped){ pending=true; requestAnimationFrame(function(){ pending=false; sync(); }); }
+  }
+  var signals=['scroll','resize','focusin','focusout','pageshow','visibilitychange'];
+  function stop(){
+    stopped=true;
+    if(observer) observer.disconnect();
+    if(obs) obs.disconnect();
+    signals.forEach(function(k){ window.removeEventListener(k,schedule,true); });
+    if(stopResultBar===stop) stopResultBar=null;
+  }
+  stopResultBar=stop;
+  buy.addEventListener('click',function(){ if(!wrap.hidden) record('form'); schedule(); });
+  var form=group.forms[0];
+  form.form.addEventListener('submit',function(){
+    if(form.coding) return;
+    if(!group.busy){ record('invalid'); return; }
+    record('submit');
+  });
+  // This form stores disc.pay only after the server returned a valid checkout URL, just before navigation.
+  group.onDiscRedirect=function(){ record('redirect'); };
+  if(window.MutationObserver){
+    observer=new MutationObserver(function(){
+      if(events.submit && !group.busy && !group.checkout) record('error');
+      schedule();
+    });
+    observer.observe(view,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open']});
+  }
+  signals.forEach(function(k){ window.addEventListener(k,schedule,true); });
+  if(window.IntersectionObserver){
+    obs=new IntersectionObserver(schedule,{threshold:[0,.9]});
+    obs.observe(buy);
+    if(sticky) obs.observe(go);
+  }
+  schedule();
+}
+
 /* Личные зацепки верхнего призыва (content.product.promo.hooks): каждая строка называет то, что расширенный отчёт разбирает по числам
    именно этого участника. Правила те же, что у сборщика отчёта (build-report.py в закрытом хранилище отчётов): самая низкая шкала,
    два слоя ответов (same / diff), вторичный стиль (equal / close / edge / mid), второй по значению стиль чистого профиля выше 60 %,
@@ -3235,7 +3319,10 @@ function renderReport(r, opts){
       var w = box.querySelector('.xinline');
       if(!w){
         // без строки гарантии (она есть на странице отчёта); цена — крупно над кнопкой «Купить»: часть PB.price до « · » («490 ₽», «US$6.99»)
-        if(!pf) pf = payForms({T: Object.assign({}, PP, {guarantee: '', noteHtml: PP.noteHtml.replace(/\{base\}/g, base)}), endpoint: PAY_ENDPOINT, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});
+        if(!pf) pf = payForms({T: Object.assign({}, PP, {guarantee: '', noteHtml: PP.noteHtml.replace(/\{base\}/g, base)}), endpoint: PAY_ENDPOINT, L: L, esc: esc, lsGet: lsGet, lsSet: function(k,v){
+          if(k==='disc.pay' && pf && pf.onDiscRedirect) pf.onDiscRedirect();
+          lsSet(k,v);
+        }});
         var em = $('#em'), fo = {id: 'xpayE' + pf.forms.length, code: code, t: r.t, source: source, price: String(PB.price).split(' · ')[0], email: (em && em.value.trim()) || r.email || who.email || '',
           withName: String(r.name||'').trim() ? null : function(n){ return encodeResult(Object.assign({}, r, {name: n})); }}, f = pf.add(fo);
         w = document.createElement('div'); w.className = 'xinline'; w.discOpts = fo;
@@ -3267,6 +3354,9 @@ function renderReport(r, opts){
     // закреплённая кнопка (общая для всех страниц, src/common.js): на экране результата видна и у чужого результата, пока её не закроют крестиком;
     // с формой на месте нажатие раскрывает её в блоке отчёта и прокручивает к ней (источник покупки result-bar), без формы — ведёт на страницу отчёта
     xbar({show: !!PM && !opts.fromAdmin && !topics, src: 'result-bar', go: PP && !topics ? function(){ buyOpen(xo, xb.parentNode, 'result-bar', xb).scrollIntoView({behavior:'smooth', block:'center'}); } : null});
+    if(topics && opts.own && !opts.fromAdmin && pf && r.sticky1){
+      try{ resultBar(r,cls.key,xo,inlinePay,pf); }catch(e){ xbar({show:false}); }
+    }
     // пока действует специальная цена, на закреплённой кнопке — она (PP.offer.button), потом — обычная (PM.button)
     if(!topics && PM && pf && PP.offer && PP.offer.button) pf.onOffer(function(on){ if(window.discXbar) window.discXbar.text(on ? PP.offer.button : PM.button); });
   }
