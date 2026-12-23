@@ -1,0 +1,690 @@
+{
+  "topics": [
+    "Conscience de soi",
+    "Pause avant de répondre",
+    "Vérifier ses impressions",
+    "Apporter du soutien",
+    "Parler de ses émotions"
+  ],
+  "freq": [
+    "Jamais",
+    "Rarement",
+    "Parfois",
+    "Souvent",
+    "Toujours"
+  ],
+  "items": [
+    [
+      0,
+      "Je sens la colère monter avant même que le ton de ma voix change."
+    ],
+    [
+      3,
+      "Quand un proche traverse une période difficile, je lui demande de quelle aide il a besoin sur le moment."
+    ],
+    [
+      1,
+      "Quand un message me blesse, je prends le temps de me calmer avant de répondre."
+    ],
+    [
+      4,
+      "Je dis directement à la personne que ses paroles m’ont fait plaisir."
+    ],
+    [
+      2,
+      "Si le ton de sa voix me laisse penser que quelqu’un a de la peine, je lui demande si c’est bien le cas."
+    ],
+    [
+      0,
+      "Quand mon humeur change brusquement, j’essaie de comprendre pourquoi."
+    ],
+    [
+      4,
+      "Si une plaisanterie me blesse, je le dis à la personne qui l’a faite."
+    ],
+    [
+      1,
+      "Quand la discussion s’envenime, je fais une courte pause pour rassembler mes idées."
+    ],
+    [
+      3,
+      "Quand quelqu’un me confie un problème, je le laisse aller au bout de son récit avant de lui donner un conseil."
+    ],
+    [
+      2,
+      "Si quelqu’un se tait au cours d’une conversation, je lui demande ce qui se passe."
+    ],
+    [
+      1,
+      "Avant de répondre à une critique pour la contester, je prends un moment pour réfléchir."
+    ],
+    [
+      0,
+      "Pendant une conversation difficile, je peux mettre un nom sur ce que je ressens."
+    ],
+    [
+      2,
+      "Quand une réponse brève me paraît sèche, je demande à la personne ce qu’elle voulait dire."
+    ],
+    [
+      4,
+      "Quand je ressens de l’anxiété, je peux en parler à un proche."
+    ],
+    [
+      0,
+      "Après une conversation importante, je repense au moment où mes émotions ont changé."
+    ],
+    [
+      3,
+      "Quand un ami m’annonce une mauvaise nouvelle, je lui montre que j’entends ce qu’il ressent."
+    ],
+    [
+      4,
+      "Après une dispute, j’explique ce qui m’a fait de la peine."
+    ],
+    [
+      1,
+      "Si j’ai du mal à parler calmement, je demande un peu de temps pour retrouver mon calme."
+    ],
+    [
+      3,
+      "Avant d’intervenir, je vérifie que la personne souhaite mon aide."
+    ],
+    [
+      2,
+      "Si mes paroles suscitent une réaction inattendue, je demande à la personne comment elle les a comprises."
+    ]
+  ],
+  "scenes": [
+    [
+      3,
+      "Après un entretien",
+      "Un ami a longtemps préparé un entretien d’embauche. Le soir, il vous appelle. « Ils n’ont pas retenu ma candidature. Tous ces efforts pour rien. » Vous connaissez une offre similaire.",
+      [
+        [
+          0,
+          "Je lui parle de l’offre et propose de regarder ensemble le profil recherché."
+        ],
+        [
+          1,
+          "Je lui dis « C’est dur après toute cette préparation. Tu veux me raconter comment ça s’est passé ? »"
+        ],
+        [
+          2,
+          "Je lui rappelle tout le bien qu’on disait de lui dans son ancienne équipe."
+        ],
+        [
+          3,
+          "Je lui propose d’aller marcher ensemble pour se changer les idées."
+        ]
+      ]
+    ],
+    [
+      1,
+      "Une remarque devant tout le monde",
+      "Dans la discussion de groupe, un collègue écrit « Il faut encore tout refaire à cause de toi. » Vous voyez qu’il consulte une ancienne version du fichier. Son message vous blesse.",
+      [
+        [
+          1,
+          "J’envoie tout de suite le lien vers le fichier à jour et précise ce qui a été corrigé."
+        ],
+        [
+          3,
+          "Je propose qu’on s’appelle tous les deux pour tout vérifier."
+        ],
+        [
+          0,
+          "Je rédige un brouillon et le relis quelques minutes plus tard."
+        ],
+        [
+          2,
+          "Je dis que ce ton me déplaît et lui demande de vérifier la date du fichier."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Silence en réunion",
+      "Vous proposez de modifier les plans du groupe. Tout le monde accepte, mais la personne que ce changement concerne le plus ne participe plus à la discussion.",
+      [
+        [
+          3,
+          "Je laisse à chacun le temps d’y réfléchir et propose d’en reparler demain."
+        ],
+        [
+          0,
+          "Je lui demande ce qu’elle pense de cette solution et ce qu’elle aimerait changer."
+        ],
+        [
+          2,
+          "Je propose de revenir au plan initial si cela lui convient mieux."
+        ],
+        [
+          1,
+          "Après la réunion, je lui envoie un message en privé pour lui demander son avis."
+        ]
+      ]
+    ],
+    [
+      4,
+      "Une plaisanterie à table",
+      "Au dîner, un ami raconte avec humour une de vos mésaventures. Les autres rient. Vous ressentez une gêne, même si votre ami voulait manifestement faire rire tout le monde.",
+      [
+        [
+          1,
+          "Je lui explique plus tard en privé pourquoi j’ai ressenti cette gêne."
+        ],
+        [
+          2,
+          "Je lui demande de garder ce genre d’histoire entre nous à l’avenir."
+        ],
+        [
+          3,
+          "Je change de sujet."
+        ],
+        [
+          0,
+          "Je dis à table « Ça me met un peu mal à l’aise. On peut changer de sujet ? »"
+        ]
+      ]
+    ],
+    [
+      0,
+      "Une offre d’emploi",
+      "On vous propose un poste que vous visez depuis longtemps. Vous ressentez à la fois de la joie et une certaine tension. Vous avez deux jours pour répondre.",
+      [
+        [
+          2,
+          "J’appelle une personne qui me connaît bien et lui parle de ma réaction."
+        ],
+        [
+          1,
+          "Je dresse la liste des nouvelles responsabilités et des questions à poser à mon responsable."
+        ],
+        [
+          0,
+          "J’essaie de comprendre précisément ce qui provoque cette tension."
+        ],
+        [
+          3,
+          "Je me repose ce soir et reprends ma réflexion demain matin."
+        ]
+      ]
+    ],
+    [
+      3,
+      "Un projet refusé",
+      "Un collègue vous montre la réponse au dossier qu’il a mis un mois à préparer. Le projet a été refusé. Il soupire « Je n’ai même plus envie d’ouvrir ce fichier. »",
+      [
+        [
+          3,
+          "Je lui propose un café et remets la discussion sur le projet à plus tard."
+        ],
+        [
+          2,
+          "Je lui rappelle toutes les bonnes idées qu’il pourra reprendre dans d’autres projets."
+        ],
+        [
+          0,
+          "Je propose de lire ensemble les remarques et de voir ce qui peut être corrigé."
+        ],
+        [
+          1,
+          "Je lui dis que j’imagine sa déception et lui demande s’il veut en parler."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Un simple « OK »",
+      "Vous échangez d’habitude de longs messages avec un proche. Aujourd’hui, vous lui proposez de vous voir et il répond juste « OK ». Vous vous demandez s’il s’est passé quelque chose.",
+      [
+        [
+          0,
+          "Je lui demande tout de suite « Tu n’es pas très bavard aujourd’hui. Tout va bien ? »"
+        ],
+        [
+          2,
+          "Je propose de reporter le rendez-vous pour lui laisser sa soirée."
+        ],
+        [
+          1,
+          "J’attends de le voir pour lui demander tranquillement comment s’est passée sa journée."
+        ],
+        [
+          3,
+          "Je confirme l’heure et lui laisse le choix d’en parler."
+        ]
+      ]
+    ],
+    [
+      0,
+      "Une irritation soudaine",
+      "Vous avez accepté d’aider des amis à déménager. À présent, chaque message du groupe vous agace, alors que vous vous entendez bien avec eux.",
+      [
+        [
+          3,
+          "Je coupe les notifications pendant une heure et passe à autre chose."
+        ],
+        [
+          0,
+          "Je cherche à quel message j’ai commencé à m’agacer et ce qui m’a dérangé."
+        ],
+        [
+          2,
+          "Je confie à un proche à quel point ma réaction à ces messages me surprend."
+        ],
+        [
+          1,
+          "Je compare le travail à faire avec mon emploi du temps pour décider de ce que je peux prendre en charge."
+        ]
+      ]
+    ],
+    [
+      1,
+      "Changement de programme",
+      "Vous êtes presque sur place quand un ami annule à la dernière minute. C’est la deuxième fois ce mois-ci. Vous ouvrez la conversation en colère.",
+      [
+        [
+          2,
+          "J’écris que je suis déjà en route et que ça me fait de la peine de l’apprendre si tard."
+        ],
+        [
+          0,
+          "Je vais jusqu’au lieu du rendez-vous, je me calme un peu, puis je réponds."
+        ],
+        [
+          3,
+          "Je lui demande de me rappeler quand il pourra en discuter."
+        ],
+        [
+          1,
+          "Je lui demande immédiatement quand il est sûr de pouvoir me voir."
+        ]
+      ]
+    ],
+    [
+      4,
+      "Une décision rapide",
+      "Vous aviez parlé de vacances avec un proche. Il a déjà réservé le voyage alors que vous ne vous étiez pas encore mis d’accord. La destination vous plaît, mais cela vous blesse.",
+      [
+        [
+          2,
+          "Je lui demande de vérifier avec moi avant de réserver la prochaine fois."
+        ],
+        [
+          0,
+          "Je dis « L’endroit me plaît. Ça me blesse quand même que tu aies décidé pour nous deux. »"
+        ],
+        [
+          3,
+          "Je parle d’abord des détails du voyage pour voir si ce sentiment persiste."
+        ],
+        [
+          1,
+          "J’attends un moment calme dans la soirée pour expliquer ce qui m’a fait de la peine."
+        ]
+      ]
+    ]
+  ],
+  "sample": [
+    3,
+    3,
+    1,
+    4,
+    3,
+    4,
+    2,
+    2,
+    4,
+    2,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    4,
+    3,
+    0,
+    1,
+    3,
+    0,
+    2,
+    2,
+    2,
+    0,
+    3,
+    0
+  ],
+  "patterns": [
+    [
+      [
+        "Vous cherchez l’origine de votre émotion",
+        "Parfois, il est difficile de trouver la cause immédiatement. On peut commencer par ce qui est déjà clair.",
+        "«Je ne sais pas encore pourquoi, mais en ce moment je me tendais. Qu'est-ce qui a changé alors ?»",
+        "Fixez le moment du changement d'humeur. Notez séparément ce qui s'est passé et comment vous l'avez interprété."
+      ],
+      [
+        "Vous commencez par les faits",
+        "Les détails concrets aident à prendre une décision. Parfois, il est utile de nommer ce qui vous préoccupe même avant de compter.",
+        "«Quelle partie de cette tâche me cause du stress, même si j'ai le temps pour elle ?»",
+        "À côté de chaque argument pratique, notez ce que vous ressentez lorsque vous imaginez cette option."
+      ],
+      [
+        "En parler vous aide à y voir clair",
+        "La conversation peut aider à trouver les mots appropriés. Comparez l'explication proposée à vos sensations.",
+        "«Donne-moi une minute pour dire à voix haute ce que je ressens maintenant. Ensuite, je veux entendre ton avis».",
+        "Avant la conversation, écrivez votre version en une phrase. Ensuite, notez ce qui est devenu plus clair."
+      ],
+      [
+        "Vous vous donnez du temps",
+        "Une pause change le regard sur la situation. Il est utile de décider à l'avance quand revenir au sujet.",
+        "«Je reviendrai à cela après une pause et je vérifierai ce qui me préoccupe toujours».",
+        "Après la pause, comparez votre état avec celui qui était avant. Notez quelles questions restent."
+      ]
+    ],
+    [
+      [
+        "Vous prenez le temps de répondre",
+        "La pause donne le temps de choisir le ton. Si l'interlocuteur attend, il peut être utile de savoir quand vous reviendrez.",
+        "«Je veux répondre calmement. Je reviens à cela dans dix minutes».",
+        "Si une pause est nécessaire, indiquez un temps précis et revenez à la conversation comme promis."
+      ],
+      [
+        "Vous passez vite aux aspects pratiques",
+        "On peut ainsi rapidement atténuer une partie du problème. La rancœur peut cependant rester non exprimée.",
+        "«On va décider maintenant comment agir. Ensuite, j'aimerais discuter de ce qui m'a blessé.»",
+        "Dans le prochain message abrupt, séparez le fait de l'accusation. Décidez sur quoi répondre immédiatement."
+      ],
+      [
+        "Vous dites tout de suite ce qui vous a blessé",
+        "Ainsi, l'autre personne comprend immédiatement que vous êtes déçu. Le ton est particulièrement important dans le moment de l'irritation.",
+        "«Je trouve cela désagréable d'en entendre parler. Commençons par vérifier ce qui s'est passé.»",
+        "Avant d'envoyer un message, relisez-le à voix haute. Vérifiez sur quel acte précis vous demandez une action."
+      ],
+      [
+        "Vous préférez en parler de vive voix",
+        "Dans une conversation, les intonations sont perceptibles. Il vaut mieux indiquer le sujet dès le début pour que l'autre personne ne devine pas la raison de l'appel.",
+        "«Peut-on se parler cinq minutes ? Je veux vérifier comment nous nous sommes compris.»",
+        "Pour la prochaine transition du message à l'appel, formulez l'objectif de l'appel en une seule phrase."
+      ]
+    ],
+    [
+      [
+        "Vous vérifiez votre première impression",
+        "La question permet de corriger une hypothèse erronée. Laissez à la personne la possibilité de répondre plus tard.",
+        "«Je pense que quelque chose a changé. Veux-tu en discuter maintenant ou vaut-il mieux plus tard ?»",
+        "Repérez un seul signal et nommez-le sans supposer la raison. Donnez à l'autre personne la possibilité de décrire la situation elle-même."
+      ],
+      [
+        "Vous cherchez un moment pour parler en privé",
+        "Dans une conversation personnelle, il est plus facile d'aborder un sujet délicat. Il est important que l'autre personne n'ait pas pris de décision à sa place avant cela.",
+        "«Discutons-en les deux ensemble, tant qu'on peut encore modifier les plans.»",
+        "Planifiez une brève conversation avant qu'il ne soit nécessaire de prendre une décision commune."
+      ],
+      [
+        "Vous essayez de faciliter les choses",
+        "Vous proposez une solution avant d'avoir entendu la raison de la réaction. Peut-être que la personne est déjà satisfaite.",
+        "«J'ai pensé que le moment n'était pas opportun. Qu'en penses-tu vraiment ?»",
+        "La prochaine fois, vérifiez une hypothèse avec une question avant de proposer une autre option."
+      ],
+      [
+        "Vous laissez le choix à l’autre",
+        "C'est ainsi que l'interlocuteur choisit lui-même le moment de parler. Parfois, il a besoin de savoir que son opinion compte.",
+        "«Si tu veux revenir sur ce sujet, je suis prêt à t'écouter. Pour moi, c'est important de savoir ce que tu en penses.»",
+        "Laissez la personne l'opportunité de parler plus tard et indiquez jusqu'à quel moment elle peut influencer la décision."
+      ]
+    ],
+    [
+      [
+        "Vous cherchez tout de suite une solution",
+        "Un plan d'action peut faciliter la tâche. Mais si la personne traverse encore une période de déception, le conseil peut sembler trop tôt.",
+        "« Tu préfères que je t’écoute ou qu’on réfléchisse ensemble à la suite ? »",
+        "Attendez la réponse à cette question. Si la personne veut se décharger, essayez de vous passer de conseils tant qu'elle ne s'est pas exprimée."
+      ],
+      [
+        "Vous laissez d’abord l’autre s’exprimer",
+        "Vous donnez à l'interlocuteur le temps de raconter ce qui lui est arrivé. Une fois qu'il aura fini, vous pouvez préciser s'il a besoin d'aide pour la tâche.",
+        "«Je peux encore t'écouter. Et si tu veux, on peut réfléchir ensemble à ce qu'on peut faire.»",
+        "À la fin de la conversation, précisez quelle aide serait utile en ce moment."
+      ],
+      [
+        "Vous lui rappelez ses points forts",
+        "Le soutien peut restaurer la confiance. Avant de chercher le positif, permettez à l'interlocuteur de dire ce qu'il a perdu.",
+        "«Tu as investi tant d'énergie. Qu'est-ce dans ce refus t'a le plus touchée ?»",
+        "Avant de motiver la personne, nommez la raison concrète pour laquelle sa déception est compréhensible."
+      ],
+      [
+        "Vous proposez de passer du temps ensemble",
+        "Changer d'environnement donne une pause. Il est important de laisser la possibilité de parler de ce qui s'est passé.",
+        "«On peut simplement faire une promenade. Si tu veux raconter, je suis là».",
+        "Lorsque vous vous détendrez ensemble de la problématique, précisez si vous souhaitez y revenir."
+      ]
+    ],
+    [
+      [
+        "Vous exprimez tout de suite vos émotions",
+        "L'interlocuteur apprend la réaction en même temps. Une demande précise montrera ce qui peut être modifié.",
+        "«Je me sens mal à l'aise maintenant. On peut en discuter ensemble plus tard ?»",
+        "Ajoutez à la description de l'émotion une demande réalisable."
+      ],
+      [
+        "Vous choisissez un moment calme",
+        "Ainsi, il y a le temps de se rassembler avec ses pensées. Pendant que vous attendez, l'autre personne peut penser que tout va bien.",
+        "«Quelque chose m'a touché. Parlons-en ce soir ?»",
+        "Définissez le sujet maintenant et convenez d'un moment précis pour la discussion."
+      ],
+      [
+        "Vous commencez par une demande",
+        "Une demande claire aide à s'entendre. L'interlocuteur peut mieux comprendre si il sait pourquoi c'est important pour vous.",
+        "«J'ai été blessé car je voulais aussi participer à la résolution. Parlons-en ensemble la prochaine fois».",
+        "Essayez d'expliquer votre demande en une phrase sur ce que vous avez ressenti."
+      ],
+      [
+        "Vous attendez avant de parler de vos émotions",
+        "Ainsi, on peut ne pas exacerber la conversation immédiatement. Si une émotion désagréable persiste, il faut y revenir.",
+        "«Je pense toujours à hier. Puis-je raconter ce qui m'a touché ?»",
+        "Dans une heure, vérifiez si la rancune subsiste. Si oui, notez ce que vous auriez voulu dire."
+      ]
+    ]
+  ],
+  "firstWords": [
+    "«Je viens d'être refusé. J'ai dépensé tant d'énergie et tout pour rien.»",
+    "«Encore à cause de toi, tout doit être refait.»",
+    "\"Si tout le monde est d'accord, faisons-le ainsi...\"",
+    "\"Bon, c'est juste une histoire drôle !\"",
+    "\"Vous avez deux jours pour tout peser.\""
+  ],
+  "openings": [
+    "\"J'ai besoin de réfléchir un peu. Dans cette phrase, que me fait le plus plaisir et ce qui m'inquiète le plus ?\"",
+    "\"Je vois qu'il y a un problème avec le fichier. Donnez-moi quelques minutes pour vérifier la version, et je vous répondrai.\"",
+    "\"Il semble que j'aie hâtivement conclu que tout était réglé. Qu'en penses-tu ?\"",
+    "«Après une telle préparation, recevoir un refus est vraiment blessant. Tu veux raconter ce qui s'est passé ?»",
+    "\"Je comprends que c'est une blague. J'étais gêné. Disons que nous ne racontons plus cette histoire autour de la table.\""
+  ],
+  "replies": [
+    "\"Si je me représente le premier jour de travail, ce qui m'inquiète le plus est la responsabilité envers les autres.\"",
+    "\"D'accord. Je vérifie le fichier du message d'hier.\"",
+    "\"Le plan me convient. Il me suffit juste de partir plus tôt ce jour-là.\"",
+    "\"Pour l'instant, je n'ai pas envie d'en discuter. Reste simplement en contact avec moi.\"",
+    "\"D'accord. Je pensais que tu te moquais de tout ça toi aussi.\""
+  ],
+  "endings": [
+    "\"Alors, avant de répondre, je préciserai qui m'aidera dans les premières semaines de ce nouveau rôle.\"",
+    "\"Il y a déjà une nouvelle version dans le chat. Vérifions-la ensemble. Et la phrase sur 'à nouveau' m'a touché.\"",
+    "\"À quelle heure te convient-il de rester ? Essayons d'abord d'aborder ta partie.\"",
+    "\"Bien sûr. Je suis là. Et parlons du travail quand tu le voudras.\"",
+    "\"Ce jour-là, j'étais aussi drôle. Mais aujourd'hui, en public, je me suis senti autrement.\""
+  ],
+  "practices": [
+    "En cas de réaction forte, accordez-vous une demi-minute. Nommez le sentiment, l'événement qui le précède et une chose à préciser.",
+    "Enregistrez la première version de réponse dans un brouillon. Relisez-la dans quelques minutes et gardez uniquement ce que vous souhaitez transmettre.",
+    "Rappelez un cas où vous avez estimé savoir ce que pensait une personne. Nommez deux autres raisons possibles de son comportement.",
+    "Rappelez-vous la dernière fois où vous avez soutenu quelqu'un. Qu'avez-vous proposé ? De quoi la personne vous a-t-elle demandé elle-même ?",
+    "Formulez une courte phrase en trois parties : ce qui s'est exactement passé, comment vous vous êtes senti et ce que vous souhaitez maintenant."
+  ],
+  "journals": [
+    "Qu'est-ce qui est devenu plus clair après avoir pu nommer le sentiment ?",
+    "En quoi la deuxième version de la réponse diffère-t-elle de la première ?",
+    "Dans quelle mesure ce que vous avez entendu correspondait à votre première hypothèse ?",
+    "De quel type d'aide la personne a-t-elle demandé ? Cela correspondait-il à ce que vous souhaitiez proposer ?",
+    "Avez-vous réussi à nommer votre propre sentiment ? Le interlocuteur a-t-il compris votre demande ?"
+  ],
+  "ui": {
+    "about": "À propos de vous",
+    "cases": "Situation",
+    "demo": "Résultat type",
+    "sample": "Exemple sur réponses fictives",
+    "own": "Votre résultat",
+    "change": "Modifier les réponses",
+    "resume": "Retour au test",
+    "next": "Suivant",
+    "back": "Précédent",
+    "result": "Voir mes résultats",
+    "how": "Comment fonctionne le test",
+    "how1": "Chacun des cinq thèmes comprend quatre affirmations et deux situations. Nous comptons les réponses « Souvent » et « Toujours », puis vérifions si vous avez choisi la même approche dans les deux situations.",
+    "how2": "Un thème s'ouvre d'abord. Vous pouvez consulter les cinq thèmes. Les descriptions sont basées uniquement sur vos réponses. Le score total de l'EQ n'est pas calculé. La précision et la fiabilité du test ne sont pas encore vérifiées.",
+    "privacy": "Vos réponses restent dans cet onglet et disparaissent si vous rechargez la page.",
+    "minutes": "Environ 7 minutes",
+    "items": "30 questions",
+    "price": "Gratuit",
+    "frequency": "À quelle fréquence cela vous arrive-t-il ?",
+    "hint": "Rappelez-vous les trois derniers mois. Choisissez une réponse par ligne.",
+    "first": "Que feriez-vous le plus probablement en premier ?",
+    "missing": "Choisissez une réponse pour continuer.",
+    "chart": "Ce que vous observez chez vous",
+    "count": "Pour chaque thème, la barre indique le nombre de réponses « Souvent » ou « Toujours » sur quatre affirmations.",
+    "select": "Choisissez un thème pour l'analyse.",
+    "your": "Vos réponses",
+    "choice": "Votre choix",
+    "practice": "Pratique",
+    "why": "Qu’est-ce qui pourrait aussi expliquer votre choix ?",
+    "when": "Un indice à repérer",
+    "yourself": "Question pour soi",
+    "check": "Comment vérifier lors d'une conversation",
+    "dialog": "Dialogue",
+    "me": "Vous",
+    "continue": "La suite possible de la conversation",
+    "same": "Réaction similaire",
+    "diff": "Vous avez réagi différemment",
+    "more": "Voir les 6 réponses",
+    "try": "Ce qu'on pourrait essayer",
+    "look": "Sur quoi porter attention",
+    "fragment": "Extrait du rapport complet",
+    "example": "Exemple de conversation",
+    "thinking": "Comment réfléchir à la proposition",
+    "soon": "Dans les deux prochains jours",
+    "end": "À la fin de la semaine",
+    "return": "Au résultat",
+    "other": "Autre sujet",
+    "reports": "Exemples de rapports",
+    "explain": "Les deux PDF illustrent les mêmes 30 réponses fictives. Vos réponses personnelles n’y figurent pas.",
+    "friend": "Ami",
+    "worker": "Collègue",
+    "member": "Participant à la réunion",
+    "thought": "Pensée",
+    "feeling": "Sentiment",
+    "action": "Décision",
+    "start": "Au début",
+    "toProfile": "Au profil",
+    "exact": "Vous avez noté que vous précisez toujours quel type d'aide est nécessaire pour une personne proche. Dans les deux cas, vous avez proposé votre propre option avant de poser cette question.",
+    "often": "Vous avez noté que vous précisez souvent quel type d'aide est nécessaire pour une personne proche. Dans les deux cas, vous avez proposé votre propre option avant de poser cette question.",
+    "again": "Dans les deux cas, vous avez choisi une première étape similaire.",
+    "hide": "Fermer l'exemple",
+    "print": "Imprimer le résultat"
+  },
+  "meta": [
+    "Français",
+    "Anna",
+    "Intelligence émotionnelle",
+    "Test de QE",
+    "Version pilote",
+    "Rapport gratuit",
+    "Rapport complet",
+    "Angles morts émotionnels",
+    "Conscience de soi",
+    "Pause avant de répondre",
+    "Vérifier ses impressions",
+    "Apporter du soutien",
+    "Parler de ses émotions",
+    "Jamais",
+    "Rarement",
+    "Parfois",
+    "Souvent",
+    "Toujours"
+  ],
+  "week": [
+    [
+      "Ressaisissez la conversation",
+      "Rappelez-vous quand une idée pour aider est venue rapidement. Notez la première phrase de l'interlocuteur aussi précisément que possible."
+    ],
+    [
+      "Séparez la demande de l'hypothèse",
+      "Surlignez les mots par lesquels la personne a demandé de l'aide. S'il n'y a pas de demande dans sa réplique, notez sur quoi repose votre hypothèse."
+    ],
+    [
+      "Remplacez la première question",
+      "Demandez d'abord « Regardons les offres ensemble ? ». Essayez maintenant « Qu'est-ce que tu voudrais avoir maintenant ? ». Quelle réponse est plus facile à donner pour la deuxième question ?"
+    ],
+    [
+      "Découvrez ce dont il a besoin",
+      "Posez une question ouverte au bon moment. Si la personne a déjà clairement nommé sa demande, il suffit d'approfondir un détail."
+    ],
+    [
+      "Comparez deux réponses",
+      "Que vous étiez en train de proposer et de quoi vous ont-ils demandé ? Si la personne a choisi une autre option, notez ce qui vous a aidé à le remarquer."
+    ],
+    [
+      "Essayez au travail",
+      "Quand un collègue se plaint d'une tâche difficile, précisez s'il faut chercher ensemble une solution ou s'il veut d'abord raconter comment tout s'est passé."
+    ],
+    [
+      "Trouvez l'exception",
+      "Rappelez-vous quand votre première idée a exactement touché le but. Que saviez-vous sur la personne ou sa demande à ce moment-là ? Gardez cette indice."
+    ]
+  ],
+  "planweek": [
+    "Pratique pour la première semaine",
+    "Pratique pour 30 jours / Jours 1-7",
+    "Semaine 1 / Soutien",
+    "Une question avant de conseiller",
+    "Commencez par deux histoires de refus. À la fin de la semaine, vous aurez votre propre exemple de savoir quand agir immédiatement et quand mieux demander d'abord.",
+    "Si aucun cas approprié ne s'est présenté",
+    "Choisissez l'une des trois répliques d'un ami à la page 11. Fermez la réponse proposée et prononcez votre version à voix haute."
+  ],
+  "month": [
+    [
+      "Jours 8-14",
+      "Le moment avant la réponse",
+      "Vous remarquez souvent l'irritation avant que le ton ne change. Utilisez ce moment dans vos échanges écrits.",
+      "Écrivez la réponse dans un brouillon. Avant d'envoyer, relisez-la et décidez ce qu'il faut dire à tous et ce qui peut être discuté à l'aise.",
+      "À quel moment avez-vous remarqué l'irritation ? Qu'avez-vous changé dans la réponse ?"
+    ],
+    [
+      "Jours 15-21",
+      "Votre place dans l'accord",
+      "Dans les histoires de rencontre et de voyage, vous avez proposé comment procéder la prochaine fois.",
+      "Le soir, rappelez-vous de quoi vous êtes convenu aujourd'hui. Si quelque chose vous dérange toujours, essayez de dire ce que vous avez souhaité à l'époque. Dites-le si cela vous importe.",
+      "L'accord seul a-t-il suffi ?"
+    ],
+    [
+      "Jours 22-28",
+      "Conversation sans témoin",
+      "Vous préférez clarifier à l'aise. Essayez de déterminer à l'avance jusqu'à quel moment la réponse peut encore influencer la décision.",
+      "En réunion, nommez le moment jusqu'auquel on peut modifier le plan. Demandez à l'aise ce que la personne pense. Si elle est d'accord, transmettez au groupe le nécessaire.",
+      "Quelle partie de la décision était encore ouverte au moment de la conversation ?"
+    ]
+  ],
+  "planmonth": [
+    "Comment continuer jusqu'à la fin du mois",
+    "Pratique sur 30 jours    /    Jours 8-30",
+    "Semaines 2, 3 et 4    /    Bilan",
+    "De la pause au dialogue",
+    "Choisissez une seule conversation adaptée par semaine. Pour les notes, vous pouvez utiliser la page de fin du rapport.",
+    "Jours 29 et 30 / Ce que vous retenez",
+    "Choisissez une hypothèse des pages 3 à 5. Repérez un cas où elle s'est confirmée et un cas où tout a été différent. Qu'est-ce qui a permis de remarquer la différence ?"
+  ]
+}

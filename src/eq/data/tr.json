@@ -1,0 +1,690 @@
+{
+  "topics": [
+    "Öz farkındalık",
+    "Yanıt öncesi duraklama",
+    "Varsayımları sınama",
+    "Destek sunma",
+    "Duygulardan bahsetme"
+  ],
+  "freq": [
+    "Hiçbir zaman",
+    "Nadiren",
+    "Bazen",
+    "Sık sık",
+    "Her zaman"
+  ],
+  "items": [
+    [
+      0,
+      "Ses tonum değişmeden önce öfkelenmeye başladığımı fark ederim."
+    ],
+    [
+      3,
+      "Bir yakınım zor bir dönemden geçiyorsa o anda nasıl bir yardıma ihtiyacı olduğunu sorarım."
+    ],
+    [
+      1,
+      "Bir mesaj beni kırdıysa yanıtlamadan önce sakinleşmek için kendime zaman tanırım."
+    ],
+    [
+      4,
+      "Birinin sözleri beni mutlu ettiğinde bunu doğrudan kendisine söylerim."
+    ],
+    [
+      2,
+      "Birinin sesinden üzgün olduğu izlenimine kapılırsam öyle olup olmadığını sorarım."
+    ],
+    [
+      0,
+      "Ruh hâlim aniden değiştiğinde nedenini anlamaya çalışırım."
+    ],
+    [
+      4,
+      "Bir şaka beni kırdığında bunu şakayı yapan kişiye söylerim."
+    ],
+    [
+      1,
+      "Tartışma kızıştığında düşüncelerimi toparlamak için kısa bir ara veririm."
+    ],
+    [
+      3,
+      "Biri sorununu anlattığında öğüt vermeden önce içini dökmesine fırsat tanırım."
+    ],
+    [
+      2,
+      "Konuşma sırasında biri sessizleşirse neler olduğunu sorarım."
+    ],
+    [
+      1,
+      "Bir eleştiriye karşı çıkmadan önce durup yanıtımı düşünürüm."
+    ],
+    [
+      0,
+      "Zor bir konuşma sırasında hissettiğim duygunun adını koyabilirim."
+    ],
+    [
+      2,
+      "Kısa bir yanıt bana sert geldiğinde karşımdaki kişinin ne demek istediğini sorarım."
+    ],
+    [
+      4,
+      "Kaygılandığımda bunu bir yakınıma söyleyebilirim."
+    ],
+    [
+      0,
+      "Önemli bir konuşmadan sonra duygularımın hangi anda değiştiğini hatırlamaya çalışırım."
+    ],
+    [
+      3,
+      "Bir arkadaşım kötü bir haber verdiğinde hissettiklerine kulak verdiğimi belli ederim."
+    ],
+    [
+      4,
+      "Bir tartışmadan sonra beni tam olarak neyin üzdüğünü açıklarım."
+    ],
+    [
+      1,
+      "Sakin konuşmakta zorlanırsam kendimi toparlamak için biraz zaman isterim."
+    ],
+    [
+      3,
+      "Yardım etmeden önce karşımdaki kişinin yardımımı isteyip istemediğini sorarım."
+    ],
+    [
+      2,
+      "Sözlerim beklemediğim bir tepkiye yol açarsa karşımdaki kişiye söylediklerimi nasıl anladığını sorarım."
+    ]
+  ],
+  "scenes": [
+    [
+      3,
+      "İş görüşmesinden sonra",
+      "Bir arkadaşınız iş görüşmesine uzun süre hazırlandı. Akşam sizi arayıp “Beni işe almadılar. Bunca emek boşa gitti” diyor. Benzer bir iş ilanı biliyorsunuz.",
+      [
+        [
+          0,
+          "İlandan söz eder, koşullara birlikte bakmayı öneririm."
+        ],
+        [
+          1,
+          "“Bu kadar hazırlıktan sonra üzülmen çok doğal. Nasıl geçtiğini anlatmak ister misin?” derim."
+        ],
+        [
+          2,
+          "Önceki iş yerinde kendisinden ne kadar övgüyle söz edildiğini hatırlatırım."
+        ],
+        [
+          3,
+          "Biraz kafasını dağıtması için buluşup yürüyüşe çıkmayı öneririm."
+        ]
+      ]
+    ],
+    [
+      1,
+      "Herkesin önünde eleştiri",
+      "Bir iş arkadaşınız grup sohbetine “Yine senin yüzünden her şeyi baştan yapacağız” diye yazıyor. Dosyanın eski sürümüne baktığını görüyorsunuz. Mesajı sizi kırıyor.",
+      [
+        [
+          1,
+          "Hemen güncel dosyanın bağlantısını gönderip nelerin düzeltildiğini belirtirim."
+        ],
+        [
+          3,
+          "İkimizin telefonda konuşup her şeyi birlikte kontrol etmesini öneririm."
+        ],
+        [
+          0,
+          "Önce bir yanıt taslağı yazar, birkaç dakika sonra tekrar okurum."
+        ],
+        [
+          2,
+          "Bu üslubun beni rahatsız ettiğini söyler, dosyanın tarihini kontrol etmesini isterim."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Toplantıda sessizlik",
+      "Ortak planlarda değişiklik öneriyorsunuz. Herkes kabul ediyor ama değişiklikten en çok etkilenen kişi artık konuşmaya katılmıyor.",
+      [
+        [
+          3,
+          "Herkese düşünme fırsatı verir, konuyu yarın yeniden ele almayı öneririm."
+        ],
+        [
+          0,
+          "Öneri hakkında ne düşündüğünü ve neyi değiştirmek istediğini sorarım."
+        ],
+        [
+          2,
+          "Daha uygunsa eski plana dönmeyi öneririm."
+        ],
+        [
+          1,
+          "Toplantıdan sonra kendisine özel mesaj atıp fikrini sorarım."
+        ]
+      ]
+    ],
+    [
+      4,
+      "Sofrada bir şaka",
+      "Akşam yemeğinde bir arkadaşınız başınızdan geçen bir aksiliği komik bir şekilde anlatıyor. Diğerleri gülüyor. Amacının herkesi eğlendirmek olduğu açık ama siz utanıyorsunuz.",
+      [
+        [
+          1,
+          "Daha sonra baş başayken neden utandığımı açıklarım."
+        ],
+        [
+          2,
+          "Bundan sonra böyle hikâyeleri aramızda tutmasını rica ederim."
+        ],
+        [
+          3,
+          "Konuyu değiştiririm."
+        ],
+        [
+          0,
+          "Sofrada “Şu an biraz utanıyorum. Konuyu değiştirelim mi?” derim."
+        ]
+      ]
+    ],
+    [
+      0,
+      "İş teklifi",
+      "Uzun zamandır istediğiniz bir pozisyon size teklif ediliyor. Seviniyor ama aynı zamanda biraz gerginlik hissediyorsunuz. Yanıt vermek için iki gününüz var.",
+      [
+        [
+          2,
+          "Beni iyi tanıyan birini arayıp nasıl tepki verdiğimi anlatırım."
+        ],
+        [
+          1,
+          "Yeni sorumlulukları ve yöneticime soracağım soruları listelerim."
+        ],
+        [
+          0,
+          "Beni tam olarak neyin gerdiğini anlamaya çalışırım."
+        ],
+        [
+          3,
+          "Akşam dinlenir, sabah kararı yeniden düşünürüm."
+        ]
+      ]
+    ],
+    [
+      3,
+      "Proje reddedildi",
+      "Bir iş arkadaşınız bir ay boyunca üzerinde çalıştığı başvuruya gelen yanıtı gösteriyor. Proje kabul edilmemiş. İç çekerek “Artık bu dosyayı açmak bile istemiyorum” diyor.",
+      [
+        [
+          3,
+          "Onu kahve içmeye davet eder, proje konuşmasını bir süre ertelerim."
+        ],
+        [
+          2,
+          "Başka projelerde kullanabileceği ne kadar çok iyi fikir olduğunu hatırlatırım."
+        ],
+        [
+          0,
+          "Geri bildirimleri birlikte inceleyip neleri düzeltebileceğimizi belirlemeyi öneririm."
+        ],
+        [
+          1,
+          "Hayal kırıklığını tahmin edebildiğimi söyler, konuşmak isteyip istemediğini sorarım."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Sadece “tamam”",
+      "Bir yakınınızla genellikle uzun uzun yazışırsınız. Bugün buluşma önerinize yalnızca “tamam” yanıtı geldi. Bir şey olduğunu düşünüyorsunuz.",
+      [
+        [
+          0,
+          "Hemen “Bugün pek konuşmuyorsun. Her şey yolunda mı?” diye sorarım."
+        ],
+        [
+          2,
+          "Akşamı kendine ayırabilmesi için buluşmayı ertelemeyi öneririm."
+        ],
+        [
+          1,
+          "Buluşana kadar bekler, sakince gününün nasıl geçtiğini sorarım."
+        ],
+        [
+          3,
+          "Buluşma saatini teyit eder, konuyu açıp açmamayı ona bırakırım."
+        ]
+      ]
+    ],
+    [
+      0,
+      "Aniden gelen öfke",
+      "Arkadaşlarınıza taşınırken yardım etmeyi kabul ettiniz. Aranız iyi olmasına rağmen şimdi grup sohbetindeki her mesaj sizi sinirlendiriyor.",
+      [
+        [
+          3,
+          "Bildirimleri bir saatliğine kapatıp başka bir şeyle ilgilenirim."
+        ],
+        [
+          0,
+          "Hangi mesajdan sonra sinirlenmeye başladığımı ve neye takıldığımı düşünürüm."
+        ],
+        [
+          2,
+          "Bu mesajlara verdiğim tepkiye ne kadar şaşırdığımı bir yakınıma anlatırım."
+        ],
+        [
+          1,
+          "Yapılacak işleri programımla karşılaştırıp ne kadarını üstlenebileceğime karar veririm."
+        ]
+      ]
+    ],
+    [
+      1,
+      "Planlar değişti",
+      "Buluşma yerine varmak üzereyken bir arkadaşınız son anda buluşmayı iptal ediyor. Bu ay ikinci kez oluyor. Öfkeyle mesajları açıyorsunuz.",
+      [
+        [
+          2,
+          "Yola çoktan çıktığımı ve iptali bu kadar geç öğrenmenin beni kırdığını yazarım."
+        ],
+        [
+          0,
+          "Buluşma yerine kadar gider, biraz sakinleşir ve sonra yanıt veririm."
+        ],
+        [
+          3,
+          "Konuşmaya vakti olduğunda beni aramasını isterim."
+        ],
+        [
+          1,
+          "Ne zaman kesin olarak buluşabileceğini hemen sorarım."
+        ]
+      ]
+    ],
+    [
+      4,
+      "Hızlı bir karar",
+      "Bir yakınınızla tatili nasıl geçireceğinizi konuşuyordunuz. Henüz anlaşmadan seyahat için rezervasyon yaptırmış. Seçim güzel ama kırılmış hissediyorsunuz.",
+      [
+        [
+          2,
+          "Bir dahaki sefere rezervasyon yapmadan önce planları benimle netleştirmesini isterim."
+        ],
+        [
+          0,
+          "“Gideceğimiz yeri beğendim ama ikimiz adına karar vermen beni kırdı” derim."
+        ],
+        [
+          3,
+          "Önce seyahatin ayrıntılarını konuşur, bu duygunun sürüp sürmediğine bakarım."
+        ],
+        [
+          1,
+          "Akşam sakin bir an seçip beni neyin kırdığını açıklarım."
+        ]
+      ]
+    ]
+  ],
+  "sample": [
+    3,
+    3,
+    1,
+    4,
+    3,
+    4,
+    2,
+    2,
+    4,
+    2,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    4,
+    3,
+    0,
+    1,
+    3,
+    0,
+    2,
+    2,
+    2,
+    0,
+    3,
+    0
+  ],
+  "patterns": [
+    [
+      [
+        "Duygunun kaynağını arıyorsunuz",
+        "Bazen hemen nedenini bulmak zor olabilir. Zaten anladıklarınızla başlayabilirsiniz.",
+        "\"Nedenini henüz bilmiyorum ama şu anda gergin hissediyorum. O zaman ne değişti?\"",
+        "Hissiyat değişimini anı not edin. Ayrı ayrı ne olduğunu ve bunu nasıl yorumladığınızı yazın."
+      ],
+      [
+        "Önce somut bilgilere bakıyorsunuz",
+        "Somut detaylar karar vermede yardımcı olur. Bazen hesaplara başlamadan önce sizi endişelendiren şeyi söylemek de faydalı olabilir.",
+        "\"Bu görevin hangi kısmı bana gerilim yaratıyor, hatta zamanım yetiyorsa?\"",
+        "Her pratik argümanın yanına, bu seçeneği hayal ettiğinizde ne hissettiğinizi not edin."
+      ],
+      [
+        "Konuşmak duygularınızı anlamanıza yardımcı oluyor",
+        "Konuşma uygun kelimeleri seçmeye yardımcı olabilir. Önerilen açıklamayı kendi hisslerinize göre kontrol edin.",
+        "\"Şu an ne hissettiğimi sesli olarak bir dakika söyleyeceğim. Sonra senin fikrini duymak istiyorum.\"",
+        "Konuşmadan önce versiyonunuzu bir cümleyle not edin. Sonra ne kadar daha net olduğunu işaretleyin."
+      ],
+      [
+        "Kendinize zaman tanıyorsunuz",
+        "Ara durum durumu bakış açısını değiştirir. Soruya ne zaman döneceğinizi önceden çözmenize yarar.",
+        "\"Bu konuya dinlenmeden sonra döneceğim ve hala beni endişelendiren şeyleri kontrol edeceğim.\"",
+        "Ara duruma sonra kendi durumunuzu onunla karşılaştırın. Hangi soruların kaldığını işaretleyin."
+      ]
+    ],
+    [
+      [
+        "Yanıt vermeden önce duraklıyorsunuz",
+        "Ara durum tonu seçmeye zaman tanır. Dinleyici bekliyorsa, ne zaman döneceğinizi bilmesi ona faydalı olabilir.",
+        "\"Sakin bir şekilde cevap vermek istiyorum. Bu konuya 10 dakika sonra döneceğim.\"",
+        "Ara duruma ihtiyacınız varsa, belirli bir zaman belirleyin ve söz verdiğiniz gibi konuşmaya geri dönün."
+      ],
+      [
+        "Hemen somut adımlara geçiyorsunuz",
+        "Sorunu böylece hızlıca bir kısmını çözebilirsiniz. Ancak öfke hala söylenebilme fırsatından mahrum kalabilir.",
+        "«Şimdi nasıl hareket edeceğimizi çözeceğiz. Daha sonra bana neyi dokunduğunu konuşmak isterim».",
+        "Sonraki sert mesajda, gerçekliği eleştiriyle ayırın. Hemen cevaplanması gereken konuyu belirleyin."
+      ],
+      [
+        "Sizi neyin kırdığını hemen söylüyorsunuz",
+        "Bu şekilde karşı taraf, sizin rahatsız olduğunuzu hemen anlar. Öfke anında tonun çok önemli olduğu unutulmamalıdır.",
+        "«Bunu duymak bana rahatsızlık veriyor. Önce ne olduğunu kontrol edelim».",
+        "Mesajı göndermeden önce, onu sesli olarak tekrar okuyun. Hangi belirli eylem hakkında talep ettiğinizi kontrol edin."
+      ],
+      [
+        "Yazmak yerine konuşmayı tercih ediyorsunuz",
+        "Konuşmada tonlar duyulur. Konuyu hemen belirtin ki karşı taraf aramanın nedenini tahmin etmesin.",
+        "«5 dakikalık bir görüşme yapabilir miyim? Biri-birimizi nasıl anladığımızı netleştirmek istiyorum».",
+        "Mesajlaşmadan aramaya geçişte, aramanın amacını tek cümleyle belirtin."
+      ]
+    ],
+    [
+      [
+        "İlk izleniminizi sınayıp doğruluyorsunuz",
+        "Bu soru yanlış tahmini düzeltmeye olanak tanır. Kişinin cevabı daha sonra vermeye olanak tanıyın.",
+        "«Bazı şeylerin değişmiş gibi görünüyor. Şimdi konuşmak ister misin yoksa daha sonra mı?»",
+        "Bir sinyali fark edin ve neden tahmini yapmadan belirtin. Kişinin durumunu kendisinin açıklamaya olanak tanıyın."
+      ],
+      [
+        "Baş başa konuşmak için uygun bir an arıyorsunuz",
+        "Kişisel konuşmada hassas konulara daha kolay değinilebilir. Önce karşı tarafın karar almadan önce önemli.",
+        "«Bunu birlikte konuşalım, planları değiştirmeye hala zamanımız varken».",
+        "Genel bir karar alınmadan önce kısa bir görüşme planlayın."
+      ],
+      [
+        "Durumu kolaylaştırmaya çalışıyorsunuz",
+        "Cevap vermeden önce çözüm sunuyorsunuz. Belki kişi her şeyi yerinde buluyor.",
+        "\"Zamanın uygun olmadığını düşündüm. Gerçekten ne dersin?\"",
+        "Bir sonraki sefere, başka bir öneri sunmadan önce bir varsayımı soruyla kontrol edin."
+      ],
+      [
+        "Seçimi karşınızdaki kişiye bırakıyorsunuz",
+        "Konuşmacı kendi zamanını seçiyor. Bazen onun fikrinin önemli olduğunu bilmesi gerekir.",
+        "\"Bu konuya dönmek istersen dinliyorum. Benim için bu seçeneğin senin nasıl olduğunu önemli.\".",
+        "Kişinin daha sonra konuşma imkânını bırakın ve karar üzerinde etkisi olabileceği bir zaman sınırlaması belirtin."
+      ]
+    ],
+    [
+      [
+        "Hemen çözüm arıyorsunuz",
+        "Eylem planı görevi kolaylaştırabilir. Ancak kişi hala başarısızlığın ardından geçmiyorsa, tavsiye çok erken gelebilir.",
+        "“Sadece dinlememi mi istersin, yoksa bundan sonra ne yapabileceğimizi birlikte düşünelim mi?”",
+        "Bu soruya cevap bekleyin. Kişi kendini ifade etmek istiyorsa, hikâyesinin bitimine kadar tavsiyeden kaçının."
+      ],
+      [
+        "Önce karşınızdakinin içini dökmesine fırsat tanıyorsunuz",
+        "Konuşmacıya ne olduğunu anlatması için zaman veriyorsunuz. Bittiğinde, işle ilgili yardım gerekip gerekmediğini sormanıza izin verilir.",
+        "\"Dinlemeye devam edebilirim. İsterseniz birlikte ne yapılabilir diye düşünelim.\".",
+        "Konuşmanın sonunda, şu an hangi yardımın faydalı olacağını netleştirin."
+      ],
+      [
+        "Güçlü yanlarını hatırlatıyorsunuz",
+        "Destek güveni geri getirebilir. İyi olanı aramadan önce, konuşmacının ne kaybettiğini söylemesine izin verin.",
+        "\"Bu kadar çaba harcadın. Bu reddedilmede seni en çok nasıl etkiledi?\"",
+        "Kişiye teşvik etmeden, hayal kırıklığının anlaşılır olmasının somut bir nedenini belirtin."
+      ],
+      [
+        "Birlikte vakit geçirmeyi öneriyorsunuz",
+        "Ortam değişimi bir nefes alma fırsatı verir. Olanın hakkında konuşma ihtimalini bırakmak önemlidir.",
+        "\"Sadece yürüyebiliriz. İstersen konuşmak için yanımdayım.\"",
+        "Sorundan uzaklaşmak için birlikteyken, ona geri dönme isteğini sormanızı belirtin."
+      ]
+    ],
+    [
+      [
+        "Duygularınızı hemen ifade ediyorsunuz",
+        "Konuşmacı aynı anda tepkiyi öğrenir. Somut bir talep, değişebileceğini gösterir.",
+        "\"Şu an rahatsız hissediyorum. Bu konuda daha sonra birlikte konuşabilir mi?\"",
+        "Duygu açıklamasına uygulanabilir bir talep ekleyin."
+      ],
+      [
+        "Sakin bir an seçiyorsunuz",
+        "Bu şekilde düşünceleri toplamak için zaman var. Beklerken, diğer kişi her şeyin yolunda olduğunu düşünür.",
+        "\"Bazı şeyler beni etkiledi. Bu konuda akşam konuşalım?\"",
+        "Konuyu şimdi belirleyin ve konuşma için belirli bir zaman anlaşın."
+      ],
+      [
+        "Bir ricayla başlıyorsunuz",
+        "Net bir talep anlaşmaya yardımcı olur. Konuşmacı bunu neden sizin için önemli olduğunu biliyorsa, onu daha iyi anlayabilir.",
+        "\"Üzgün hissettim çünkü deyim yerin yerinde çözümde de katılmak istiyordum. Bir seferde bunu birlikte konuşalım.\"",
+        "Hissediğinizi neden önemli olduğunu anlatan tek bir cümleyle talebinizi açıklamaya çalışın."
+      ],
+      [
+        "Duygularınız hakkında konuşmayı erteliyorsunuz",
+        "Bu şekilde konuşma hemen gerginleşmez. Eğer rahatsız edici bir duygu kalıyorsa, ona geri dönün.",
+        "\"Dün hala düşünüyorum. Etkilendiklerimi anlatabilir miyim?\"",
+        "Saat sonra öfkeyi kaldırmış mı kontrol edin. Evet ise, söylemek istediklerinizi not edin."
+      ]
+    ]
+  ],
+  "firstWords": [
+    "\"İşim reddedildi. Bu kadar çaba harcadım ve hepsi boşuna.\"",
+    "\"Tekrar senin yüzünden her şeyi yeniden yapmamız gerekiyor.\"",
+    "\"Eğer herkes bu yönde karar verirse, öyle yapalım...\"",
+    "\"Tamam tamam, bu sadece komik bir hikaye!\"",
+    "\"Sana her şeyi tartıp değerlendirmek için iki gün var.\""
+  ],
+  "openings": [
+    "\"Biraz düşünmem gerekiyor. Bu cümlede bana ne en çok sevindirdi, ne en çok endişelendirdi?\"",
+    "\"Dosyada bir sorun gördüm. Lütfen versiyonu kontrol etmeye birkaç dakika ver, sonra sana cevap vereceğim.\"",
+    "\"Görünüşe göre sonuç çıkarken acele etmişim. Bu seçenek senin için nasıl?\"",
+    "\"Bu kadar hazırlık sonrası reddetme ve bu kadar üzücü olma gerçekten can sıkıcı. Ne oldu, anlatmak ister misin?\"",
+    "\"Anlıyorum ki bu bir şaka. Benim de rahatsızlık duyduğum oldu. Masada bu hikayeyi daha fazla anlatmayalım.\""
+  ],
+  "replies": [
+    "\"İlk çalışma gününü hayal ettiğimde, başkalarının sorumluluğunu taşımaktan daha çok endişeleniyorum.\"",
+    "\"Tamam. Dün gönderilen e-postadaki dosyaya bakıyorum.\"",
+    "\"Planım beni memnun ediyor. Sadece bu gün erken gitmem gerekiyor.\"",
+    "\"Şu an bile konuşmak istemiyorum. Sadece benimle iletişimde kal.\"",
+    "\"Tamam. Sen de bunu kendin için güldüğünü sanıyordum.\""
+  ],
+  "endings": [
+    "\"O zaman cevabı netleştirmeden önce, yeni rolümde ilk haftalarda bana kimin yardım edeceğini sormak istiyorum.\"",
+    "\"Yeni versiyon zaten chat'te. Ona göre kontrol edelim. Ama 'tekrar' kelimesi beni rahatsız etti.\"",
+    "\"Sana ne zaman kalmak uygun? Önce senin kısmını tartışmaya çalışalım.\"",
+    "\"Elbette. Benim yanındayım. İş konuşmalarını istediğin zaman yapalım.\"",
+    "\"O gün de bana komik geldi. Ama bugün herkesin önünde kendimi farklı hissettim.\""
+  ],
+  "practices": [
+    "Güçlü bir tepki anında kendinize yarım dakika verin. Duygu, ona neden gelen olay ve netleştirmesi gereken tek bir şeyi belirtin.",
+    "İlk cevap varyantını taslak olarak saklayın. Birkaç dakika sonra okuyun ve sadece iletmek istediğiniz kısımları bırakın.",
+    "Bir kişi ne düşündüğünü bildiğinizi düşündüğünüz bir durumu hatırlayın. Davranışının iki başka olası nedeni belirtin.",
+    "Son kez kimse desteklediğiniz zamanı hatırlayın. Ne teklif ettiniz? Kişi size ne hakkında yardım istedi?",
+    "Üç kısımdan oluşan kısa bir cümle oluşturun. Ne oldu, nasıl hissettiniz ve şimdi ne istiyorsunuz."
+  ],
+  "journals": [
+    "Hissi adlandırdıktan sonra ne daha netleşti?",
+    "İkinci cevap versiyonu ilk versiyondan nasıl farklıdır?",
+    "Sizden duyduklarınız, ilk tahmininizle ne kadar örtüşüyor?",
+    "Kişi hangi tür yardıma ihtiyaç duydu? Bu, sizin teklif ettiğinizle örtüşüyor mu?",
+    "Sizin hissinizi adlandırmayı başardınız mı? Konuşmacı isteğinizi anladı mı?"
+  ],
+  "ui": {
+    "about": "Kendiniz hakkında",
+    "cases": "Durumlar",
+    "demo": "Sonuç örneği",
+    "sample": "Kurgusal yanıtlarla örnek",
+    "own": "Sonuçunuz",
+    "change": "Yanıtları düzenle",
+    "resume": "Teste geri dön",
+    "next": "İleri",
+    "back": "Geri",
+    "result": "Sonucumu gör",
+    "how": "Test nasıl çalışır",
+    "how1": "Beş konunun her birinde dört ifade ve iki durum var. Önce “Sık sık” ve “Her zaman” yanıtlarını sayıyor, ardından her iki durumda da benzer bir ilk adım seçip seçmediğinize bakıyoruz.",
+    "how2": "İlk olarak bir konu açılır. Beş konuyu da görebilirsiniz. Açıklamalar sadece yanıtlarınıza dayanır. Genel EQ puanı hesaplanmaz. Testin doğruluğu ve güvenilirliği henüz test edilmedi.",
+    "privacy": "Yanıtlar bu sekmede kalır. Sayfa yenilendiğinde silinir.",
+    "minutes": "Yaklaşık 7 dakika",
+    "items": "30 soru",
+    "price": "Ücretsiz",
+    "frequency": "Bu sizin için ne sıklıkla oluyor?",
+    "hint": "Son üç ayı hatırlayın. Her satırda bir yanıt seçin.",
+    "first": "İlk olarak ne yapmanız daha olası?",
+    "missing": "Devam etmek için bir yanıt seçin.",
+    "chart": "Kendinizde fark ettikleriniz",
+    "count": "Her çubuk, dört ifadeden kaçına “Sık sık” veya “Her zaman” yanıtını verdiğinizi gösterir.",
+    "select": "Analiz edilecek konuyu seçin.",
+    "your": "Cevaplarınız",
+    "choice": "Seçiminiz",
+    "practice": "Pratik",
+    "why": "Seçiminizi başka ne açıklayabilir?",
+    "when": "Ne zaman dikkat etmeli?",
+    "yourself": "Kendinize soru",
+    "check": "Konuşmada nasıl kontrol edilebilir",
+    "dialog": "Diyalog",
+    "me": "Siz",
+    "continue": "Konuşma nasıl devam edebilir",
+    "same": "Benzer tepki",
+    "diff": "İki durumda farklı tepkiler seçtiniz",
+    "more": "Tüm 6 cevabı görüntüleme",
+    "try": "Denenebilecekler",
+    "look": "Dikkat edilmesi gerekenler",
+    "fragment": "Tam rapordan bir bölüm",
+    "example": "Konuşma örneği",
+    "thinking": "Öneriyi nasıl düşünmek gerekir",
+    "soon": "Sonraki iki gün içinde",
+    "end": "Haftanın sonuna kadar",
+    "return": "Sonuca",
+    "other": "Başka bir konu",
+    "reports": "Rapor örnekleri",
+    "explain": "Her iki PDF de aynı 30 kurgusal yanıta dayanır. Kendi yanıtlarınız bu örneklere eklenmez.",
+    "friend": "Arkadaş",
+    "worker": "Yakın çalışma arkadaş",
+    "member": "Toplantı katılımcısı",
+    "thought": "Düşünce",
+    "feeling": "Hissiyat",
+    "action": "Karar",
+    "start": "Profil'e",
+    "toProfile": "Başlangıca",
+    "exact": "Yakın birine hangi yardıma ihtiyacı olduğunu her zaman netleştirdiniz. Her iki durumda da soruyu sormadan önce kendi çözümünüzü önerdiniz.",
+    "often": "Yakın birine hangi yardıma ihtiyacı olduğunu sık sık netleştirdiniz. Her iki durumda da soruyu sormadan önce kendi çözümünüzü önerdiniz.",
+    "again": "Her iki durumda da benzer ilk adımı seçtiniz.",
+    "hide": "Örneği kapat",
+    "print": "Sonucu yazdır"
+  },
+  "meta": [
+    "Türkçe",
+    "Anna",
+    "Duygusal zekâ",
+    "EQ testi",
+    "Pilot sürüm",
+    "Ücretsiz rapor",
+    "Tam rapor",
+    "Duygusal kör noktalar",
+    "Öz farkındalık",
+    "Yanıt öncesi duraklama",
+    "Varsayımları sınama",
+    "Destek sunma",
+    "Duygulardan bahsetme",
+    "Hiçbir zaman",
+    "Nadiren",
+    "Bazen",
+    "Sık sık",
+    "Her zaman"
+  ],
+  "week": [
+    [
+      "Konuşmayı geri getirin",
+      "Yardım etmek için nasıl yardımcı olabileceğinizi hızlıca bulduğunuz anı hatırlayın. Konuşmacının ilk cümlesini hatırladığınız kadarıyla o kadar doğru bir şekilde yazın."
+    ],
+    [
+      "İsteği tahminden ayırın",
+      "Kişi yardım istediği kelimeleri vurgulayın. Eğer cümlesinde bir istek yoksa, tahmininizin neye dayanıklığını işaretleyin."
+    ],
+    [
+      "İlk soruyu değiştirin",
+      "Önce «Birlikte işe bakalım?» diye sorun. Şimdi «Şu an ne istersin?» diye deneyin. İkinci soruya hangi cevabın daha kolay verilebildiğini düşünün?"
+    ],
+    [
+      "Şu an ne gerektiğini öğrenin",
+      "Uygun zamanda açık bir sorun sorun. Kişi zaten isteğini net bir şekilde belirtmişse, tek bir detayı sormak yeterlidir."
+    ],
+    [
+      "İki cevabı eşleştirin",
+      "Ne teklif etmeye çalıştınız ve ne istendi? Kişi farklı bir seçeneği seçerse, bunu fark etmenize yardımcı olan şeyi not edin."
+    ],
+    [
+      "İş ortamında deneyin",
+      "Bir kolega zor bir görevden şikayet ettiğinde, birlikte çözüm aramak mı yoksa henüz nasıl gittiğini anlatmak mı istediğini netleştirin."
+    ],
+    [
+      "İstisnayı bulun",
+      "İlk fikrinizin tam hedefe ulaştığı anı hatırlayın. O anda o kişi veya isteği hakkında ne biliyordunuz? Bu ipucunu saklayın."
+    ]
+  ],
+  "planweek": [
+    "İlk hafta için pratik",
+    "30 günlük pratik / 1-7 gün",
+    "1. hafta / Destek sunma",
+    "Öğüt vermeden önce tek bir soru",
+    "İki reddedilme hikayesiyle başlayın. Haftanın sonunda, ne zaman hemen işe geçilmeli, ne zaman önce sormalı gerektiğine dair kendi örneğinizi oluşturun.",
+    "Eğer uygun bir durum yoksa",
+    "Sayfa 11'deki arkadaşın üç cümlesinden birini seçin. Önerilen cevabı kapatın ve kendi varyantınızı sesli olarak söyleyin."
+  ],
+  "month": [
+    [
+      "8-14 günler",
+      "Cevap verilmeye kadar olan an",
+      "Ses tonunun değişimine kadar öfkeyi sık sık fark ediyorsunuz. Bu anı yazışmalarda kullanın.",
+      "Cevabınızı taslak olarak yazın. Göndermeden önce tekrar okuyun ve herkesle konuşulacak, yalnızca kendi başınıza tartışılacak olanları kararlaştırın.",
+      "Öfkeyi ne zaman fark ettiniz? Cevapta ne değiştirdiniz?"
+    ],
+    [
+      "15-21 günler",
+      "Anlaşmada yeriniz",
+      "Toplantı ve yolculuk hikayelerinde bir sonraki sefer nasıl davranılacağı konusunda öneride bulundunuz.",
+      "Akşam, bugün ne hakkında anlaştığınızı hatırlayın. Eğer bazı şeyler hala sizi rahatsız ediyorsa, o zaman ne istediğinizi belirtmeye çalışın. Eğer bu sizin için önemliyse, bunu söyleyin.",
+      "Sadece anlaşmanın yeterli olup olmadığı?"
+    ],
+    [
+      "22-28 günler",
+      "Tanık olmayan konuşma",
+      "Yalnızca gizli olarak netleştirmeyi tercih ediyorsunuz. Önceden, cevabın karar üzerinde ne kadar süre etkili olacağını belirlemeye çalışın.",
+      "Toplantede planı değiştirebileceğiniz anı belirtin. Gizli olarak kişinin ne düşündüğünü sorun. Eğer onaylarsa, gruba gerekli netleştirme ile iletin.",
+      "Konuşma anında kalan açık çözüm parçası hangisiydi?"
+    ]
+  ],
+  "planmonth": [
+    "Ayın sonuna kadar nasıl devam edilecek?",
+    "30 günlük uygulama / 8-30 günler",
+    "2, 3 ve 4. haftalar / Sonuçların özetlenmesi",
+    "Duraklamadan konuşmaya",
+    "Bir hafta için uygun olan tek bir konuşmayı seçin. Notlar için raporun sonunda bulunan kağıdı kullanabilirsiniz.",
+    "29. ve 30. gün / Neler öğrendiniz?",
+    "3-5. sayfadan bir varsayımı seçin. Onun doğrulandığı bir durum ve bunun aksine olan bir durumu bulun. Farkı fark etmeye ne yardımcı oldu?"
+  ]
+}

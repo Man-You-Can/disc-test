@@ -89,18 +89,20 @@ const careerNavCss = `
 .sitenav a.company-link:hover,.sitenav a.company-link:focus-visible{color:var(--surface);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:641px) and (max-width:740px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline:0;width:auto;max-width:none}
 }
 @media(min-width:741px){
   .sitenav{position:relative}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu){position:static}
-  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu){position:static}
+  .sitenav :is(.ct-menu,.tp-menu,.at-menu,.iq-menu,.eq-menu) .navdrop{inset-inline-start:auto;inset-inline-end:0}
   .wrap:not(:has(#career)) .sitenav{column-gap:8px;font-size:13px;letter-spacing:-.015em}
   .sitenav .navdrop{font-size:14px;letter-spacing:normal}
   @supports (left:anchor(center)){
     .sitenav .iq-menu summary{anchor-name:--iq-trigger}
     .sitenav .iq-menu .navdrop{position-anchor:--iq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
+    .sitenav .eq-menu summary{anchor-name:--eq-trigger}
+    .sitenav .eq-menu .navdrop{position-anchor:--eq-trigger;right:auto;left:clamp(0px,anchor(center) - 150px,100% - 300px)}
   }
 }`;
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
@@ -556,7 +558,8 @@ const careerTest = require('./src/career-test/build');
 const careerGuide = require('./src/career-test/guide');
 const attachment = require('./src/attachment/site');
 const iqGuide = require('./src/iq-pilot/guide');
-const testPaths = {iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+const eqGuide = require('./src/eq');
+const testPaths = {eq:eqGuide.prefix,iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
 function attachmentDocument(L) {
   const {ui,names} = attachment.data(L.lang);
   const name = names[1], h = name+' · '+ui.book;
@@ -603,11 +606,12 @@ const navHtmlFor = (L, base, cur) => {
     (hasTests(L) ? drop(attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu') : '') +
     (L.content.temperament ? drop(L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu') : '') +
     (hasTests(L) ? drop(L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu') : '') +
+    (hasTests(L) ? drop(eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu') : '') +
     [].concat(hasServices(L) ? [['nav.services', 'services/']] : [], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(a).join('');
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],[testPaths.eq,eqGuide.read(L).name],['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -777,6 +781,7 @@ const homeLocale = L => Object.assign({}, L, {
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
+    L.content.eqHome ? {eqHome:L.content.eqHome} : {},
     L.content.iqHome ? {iqHome:L.content.iqHome} : {},
     L.content.attachmentHome ? {attachmentHome:L.content.attachmentHome} : {},
     L.content.careerTest ? {careerTest:{home:L.content.careerTest.home}} : {},
@@ -839,6 +844,8 @@ for (const L of locales) {
   if (hasTests(L)) {
     const {ui, names} = attachment.data(L.lang);
     const iq = L.content.tests.iq;
+    const eq = eqGuide.card(L);
+    L.content.eqHome = {name:eq.name, text:eq.text, facts:eq.facts.slice(0,2).join(' · '), button:eq.button, href:href(L)+testPaths.eq};
     L.content.iqHome = {name:iq.name, text:iq.text, facts:iq.facts[0] + ' · ' + iq.facts[2], button:iq.button, href:href(L)+testPaths.iq};
     L.content.attachmentHome = {name:names[1], text:ui.lead, facts:ui.facts, button:ui.start, href:href(L)+testPaths.attachment};
   }
@@ -1069,7 +1076,7 @@ function writeContentPage(L, sub, opts) {
   const hreflang = own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}">`)).concat(own.includes(def) ? [`<link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}">`] : []).join('\n');
   const bf = sub.startsWith('big-five/') || sub.startsWith('temperament/');
   const orgId = siteUrl + '/#organization';
-  const orgRef = (bf || sub.startsWith(testPaths.iq)) && opts.article ? { '@id': orgId } : null;
+  const orgRef = (bf || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq)) && opts.article ? { '@id': orgId } : null;
   const ld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': opts.ldType || (opts.article ? 'Article' : 'WebPage'), headline: opts.article ? opts.title : undefined, name: opts.title, description: opts.description, url: urlOf(L.lang) + sub, inLanguage: hl(L.lang),
       ...(opts.application || {}),
@@ -1085,7 +1092,7 @@ function writeContentPage(L, sub, opts) {
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="sitenav no-print">__NAV__<\/nav>/, '').replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
-  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(opts.title)).replace(/__DESC__/g, esc(opts.description))
@@ -2083,16 +2090,18 @@ for (const L of locales) {
         for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))
           writeContentPage(L, testPaths.career+slug+'/', article);
       }
+      for(const [sub,page] of eqGuide.pages(L,escFull,urlOf(L.lang))) writeContentPage(L,sub,page);
+      eqGuide.samples(L,path.join(OUT,pathOf(L.lang),testPaths.eq));
       for(const [sub,page] of iqGuide.pages(L,escFull,siteUrl,urlOf(L.lang))) writeContentPage(L,sub,page);
       const atMeta = require('./src/attachment/blank.json')[L.lang];
       const atForm = makePaper('attachment','../../',t('pages.pdf.meta',{pages:4,size:fmtSize(atMeta)}));
       for(const [sub,page] of attachment.pages(L,escFull,{endpoint:payEndpoint,site:cfg.siteUrl,minutes:offerMinutes,
         regular:langPair(L)[0],price:langPair(L)[1],lang:L.lang,currency:C.services.currency},atForm,path.join(OUT,pathOf(L.lang),testPaths.attachment)))
         writeContentPage(L,sub,page);
-      const T = testCatalog(C,L), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
+      const T = eqGuide.catalog(L,testCatalog(C,L)), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
       // IQ has no printable questionnaire. Include it in the interactive directory only.
       T.items.push({test:'iq', ...T.iq, more:T.iqGuide.labels.what});
-      const TEST_LINKS = { iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      const TEST_LINKS = { eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
@@ -2407,6 +2416,7 @@ for (const lang of thinkingIntl.languages) {
   if (!ONLY || ONLY.includes(lang)) thinkingIntl.publish(path.join(OUT, pathOf(lang)), lang);
 }
 for (const L of locales) {
+  if(hasTests(L))require('./src/eq/product').docs(path.join(OUT,pathOf(L.lang)),L.lang,eqGuide.read(L),escFull);
   const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
   const source = fs.readFileSync(file,'utf8');
   const html = iqGuide.welcome(source,L,escFull,{siteUrl,urlOf,hls,locales,def,og:OG_LOCALE});

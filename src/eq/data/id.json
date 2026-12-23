@@ -1,0 +1,690 @@
+{
+  "topics": [
+    "Kesadaran diri",
+    "Jeda sebelum menjawab",
+    "Memeriksa dugaan",
+    "Memberi dukungan",
+    "Mengungkapkan perasaan"
+  ],
+  "freq": [
+    "Tidak pernah",
+    "Jarang",
+    "Kadang-kadang",
+    "Sering",
+    "Selalu"
+  ],
+  "items": [
+    [
+      0,
+      "Saya menyadari bahwa saya mulai marah sebelum nada suara saya berubah."
+    ],
+    [
+      3,
+      "Saat orang terdekat sedang kesulitan, saya bertanya bantuan apa yang ia butuhkan saat itu."
+    ],
+    [
+      1,
+      "Jika sebuah pesan menyinggung perasaan saya, saya menenangkan diri sebelum membalas."
+    ],
+    [
+      4,
+      "Saya berterus terang kepada seseorang jika ucapannya membuat saya senang."
+    ],
+    [
+      2,
+      "Jika seseorang terdengar sedih, saya bertanya apakah kesan saya itu benar."
+    ],
+    [
+      0,
+      "Ketika suasana hati saya tiba-tiba berubah, saya mencoba mencari tahu penyebabnya."
+    ],
+    [
+      4,
+      "Jika sebuah lelucon menyakiti hati saya, saya mengatakannya kepada orang yang bercanda."
+    ],
+    [
+      1,
+      "Ketika perdebatan memanas, saya berhenti sejenak untuk menata pikiran."
+    ],
+    [
+      3,
+      "Ketika seseorang menceritakan masalahnya, saya membiarkannya bercerita sampai selesai sebelum memberi saran."
+    ],
+    [
+      2,
+      "Jika seseorang tiba-tiba diam saat berbincang, saya menanyakan apa yang terjadi."
+    ],
+    [
+      1,
+      "Sebelum menyanggah kritik, saya berhenti sejenak untuk memikirkan tanggapan saya."
+    ],
+    [
+      0,
+      "Saat menjalani percakapan yang sulit, saya bisa menyebutkan emosi yang saya rasakan."
+    ],
+    [
+      2,
+      "Jika balasan singkat terkesan ketus, saya menanyakan maksud orang tersebut."
+    ],
+    [
+      4,
+      "Saat merasa cemas, saya bisa menceritakannya kepada orang terdekat."
+    ],
+    [
+      0,
+      "Setelah percakapan penting, saya mengingat kembali kapan perasaan saya mulai berubah."
+    ],
+    [
+      3,
+      "Ketika teman menyampaikan kabar buruk, saya menunjukkan bahwa saya mendengarkan dan memahami perasaannya."
+    ],
+    [
+      4,
+      "Setelah bertengkar, saya menjelaskan apa tepatnya yang membuat saya kesal."
+    ],
+    [
+      1,
+      "Jika saya sulit berbicara dengan tenang, saya meminta sedikit waktu untuk menenangkan diri."
+    ],
+    [
+      3,
+      "Sebelum membantu, saya memastikan apakah orang tersebut menginginkan bantuan saya."
+    ],
+    [
+      2,
+      "Jika seseorang menanggapi ucapan saya di luar dugaan, saya menanyakan bagaimana ia memaknai ucapan itu."
+    ]
+  ],
+  "scenes": [
+    [
+      3,
+      "Setelah wawancara",
+      "Seorang teman sudah lama mempersiapkan diri untuk wawancara kerja. Malamnya ia menelepon dan berkata, “Aku ditolak. Semua usahaku sia-sia.” Anda tahu ada lowongan serupa.",
+      [
+        [
+          0,
+          "Saya akan memberi tahu dia tentang lowongan itu dan mengajaknya melihat persyaratannya bersama."
+        ],
+        [
+          1,
+          "Saya akan berkata, “Pasti kecewa setelah persiapan selama itu. Mau cerita bagaimana tadi?”"
+        ],
+        [
+          2,
+          "Saya akan mengingatkan dia bahwa rekan-rekan di tempat kerja sebelumnya sering memujinya."
+        ],
+        [
+          3,
+          "Saya akan mengajaknya jalan-jalan agar pikirannya sedikit teralihkan."
+        ]
+      ]
+    ],
+    [
+      1,
+      "Kritik di depan banyak orang",
+      "Rekan kerja menulis di grup, “Gara-gara kamu, semua harus dikerjakan ulang lagi.” Anda melihat bahwa ia membuka berkas versi lama. Pesannya menyinggung perasaan Anda.",
+      [
+        [
+          1,
+          "Saya akan segera mengirim tautan ke berkas terbaru dan menjelaskan apa saja yang sudah diperbaiki."
+        ],
+        [
+          3,
+          "Saya akan mengajaknya menelepon berdua untuk memeriksa semuanya."
+        ],
+        [
+          0,
+          "Saya akan menulis draf balasan dan membacanya lagi beberapa menit kemudian."
+        ],
+        [
+          2,
+          "Saya akan mengatakan bahwa nadanya membuat saya tidak nyaman dan memintanya memeriksa tanggal berkas."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Diam saat rapat",
+      "Anda mengusulkan perubahan pada rencana bersama. Semua setuju, tetapi orang yang paling terdampak oleh perubahan itu tidak lagi ikut berdiskusi.",
+      [
+        [
+          3,
+          "Saya akan memberi semua orang waktu untuk berpikir dan mengusulkan agar kami membahasnya lagi besok."
+        ],
+        [
+          0,
+          "Saya akan menanyakan pendapatnya tentang usulan itu dan apa yang ingin ia ubah."
+        ],
+        [
+          2,
+          "Saya akan menawarkan untuk kembali ke rencana awal jika itu lebih cocok."
+        ],
+        [
+          1,
+          "Setelah rapat, saya akan mengirim pesan pribadi untuk menanyakan pendapatnya."
+        ]
+      ]
+    ],
+    [
+      4,
+      "Candaan saat makan malam",
+      "Saat makan malam, seorang teman menceritakan kegagalan Anda dengan lucu. Yang lain tertawa. Anda merasa malu, meskipun jelas ia hanya ingin menghibur semua orang.",
+      [
+        [
+          1,
+          "Nanti saya akan menjelaskan kepadanya secara pribadi mengapa saya merasa malu."
+        ],
+        [
+          2,
+          "Saya akan memintanya agar lain kali cerita seperti itu cukup kami berdua yang tahu."
+        ],
+        [
+          3,
+          "Saya akan mengalihkan pembicaraan."
+        ],
+        [
+          0,
+          "Saya akan langsung berkata, “Aku agak malu. Kita ganti topik, ya?”"
+        ]
+      ]
+    ],
+    [
+      0,
+      "Tawaran pekerjaan",
+      "Anda ditawari posisi yang sudah lama Anda inginkan. Selain senang, Anda juga merasa sedikit tegang. Anda punya dua hari untuk menjawab.",
+      [
+        [
+          2,
+          "Saya akan menelepon seseorang yang mengenal saya dengan baik dan menceritakan reaksi saya."
+        ],
+        [
+          1,
+          "Saya akan membuat daftar tanggung jawab baru dan pertanyaan untuk atasan."
+        ],
+        [
+          0,
+          "Saya akan mencoba memahami apa persisnya yang membuat saya tegang."
+        ],
+        [
+          3,
+          "Saya akan beristirahat malam ini dan mempertimbangkannya lagi besok pagi."
+        ]
+      ]
+    ],
+    [
+      3,
+      "Proposal ditolak",
+      "Seorang rekan menunjukkan balasan atas proposal yang ia kerjakan selama sebulan. Proyek itu ditolak. Ia menghela napas, “Membuka berkas ini saja aku sudah tidak mau.”",
+      [
+        [
+          3,
+          "Saya akan mengajaknya minum kopi dan menunda pembicaraan tentang proyek itu."
+        ],
+        [
+          2,
+          "Saya akan mengingatkan dia bahwa banyak ide bagusnya masih bisa dipakai di proyek lain."
+        ],
+        [
+          0,
+          "Saya akan mengajaknya meninjau masukan bersama dan menentukan apa yang bisa diperbaiki."
+        ],
+        [
+          1,
+          "Saya akan mengatakan bahwa saya bisa membayangkan kekecewaannya dan bertanya apakah ia ingin bercerita."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Hanya “oke”",
+      "Anda biasanya saling berkirim pesan panjang dengan seseorang yang dekat dengan Anda. Hari ini, ajakan Anda untuk bertemu hanya dibalas “oke”. Anda merasa ada sesuatu yang terjadi.",
+      [
+        [
+          0,
+          "Saya akan langsung bertanya, “Kamu kok lebih diam hari ini? Semua baik-baik saja?”"
+        ],
+        [
+          2,
+          "Saya akan mengusulkan hari lain agar ia punya waktu luang malam ini."
+        ],
+        [
+          1,
+          "Saya akan menunggu sampai kami bertemu lalu menanyakan dengan santai bagaimana harinya."
+        ],
+        [
+          3,
+          "Saya akan memastikan jam pertemuan dan membiarkannya memilih apakah ingin membahasnya."
+        ]
+      ]
+    ],
+    [
+      0,
+      "Tiba-tiba kesal",
+      "Anda sudah setuju membantu teman-teman pindah rumah. Kini setiap pesan di grup membuat Anda kesal, padahal hubungan kalian baik.",
+      [
+        [
+          3,
+          "Saya akan mematikan notifikasi selama satu jam dan melakukan hal lain."
+        ],
+        [
+          0,
+          "Saya akan mengingat pesan mana yang pertama membuat saya kesal dan apa yang mengganggu saya."
+        ],
+        [
+          2,
+          "Saya akan bercerita kepada orang terdekat betapa terkejutnya saya dengan reaksi saya sendiri."
+        ],
+        [
+          1,
+          "Saya akan membandingkan banyaknya pekerjaan dengan jadwal saya dan menentukan seberapa banyak yang bisa saya bantu."
+        ]
+      ]
+    ],
+    [
+      1,
+      "Rencana berubah",
+      "Anda hampir tiba ketika seorang teman membatalkan janji di saat terakhir. Ini kali kedua bulan ini. Anda membuka percakapan dengan perasaan marah.",
+      [
+        [
+          2,
+          "Saya akan menulis bahwa saya sudah di jalan dan kecewa karena baru diberi tahu sekarang."
+        ],
+        [
+          0,
+          "Saya akan sampai di tempat tujuan, menenangkan diri sebentar, lalu membalas."
+        ],
+        [
+          3,
+          "Saya akan memintanya menelepon saat ia punya waktu untuk membicarakannya."
+        ],
+        [
+          1,
+          "Saya akan langsung menanyakan kapan ia benar-benar bisa bertemu."
+        ]
+      ]
+    ],
+    [
+      4,
+      "Keputusan cepat",
+      "Anda dan orang terdekat sedang membahas rencana liburan. Ia sudah memesan perjalanan sebelum kalian sepakat. Pilihannya bagus, tetapi Anda merasa kecewa.",
+      [
+        [
+          2,
+          "Saya akan memintanya membahas rencana dengan saya sebelum memesan lain kali."
+        ],
+        [
+          0,
+          "Saya akan berkata, “Aku suka tempatnya, tapi aku kecewa kamu memutuskan untuk kita berdua.”"
+        ],
+        [
+          3,
+          "Saya akan membahas detail perjalanan dulu dan melihat apakah perasaan itu bertahan."
+        ],
+        [
+          1,
+          "Saya akan mencari waktu yang tenang malam ini untuk menjelaskan apa yang membuat saya kecewa."
+        ]
+      ]
+    ]
+  ],
+  "sample": [
+    3,
+    3,
+    1,
+    4,
+    3,
+    4,
+    2,
+    2,
+    4,
+    2,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    4,
+    3,
+    0,
+    1,
+    3,
+    0,
+    2,
+    2,
+    2,
+    0,
+    3,
+    0
+  ],
+  "patterns": [
+    [
+      [
+        "Anda mencari pemicu perasaan itu",
+        "Kadang-kadang sulit menemukan alasan segera. Anda bisa mulai dari apa yang sudah jelas.",
+        "\"Saya belum tahu kenapa, tapi saat ini saya tegang. Apa yang berubah saat itu?\"",
+        "Tetapkan momen perubahan suasana hati. Catat terpisah apa yang terjadi dan bagaimana Anda menafsirkannya."
+      ],
+      [
+        "Anda mulai dari fakta",
+        "Detail konkret membantu mengambil keputusan. Kadang-kadang sebelum menghitung, berguna untuk menyebutkan apa yang mengganggukan Anda.",
+        "\"Bagian dari tugas ini yang membuat saya tegang, bahkan jika ada waktu untuk itu?\"",
+        "Di samping setiap argumen praktis, catat apa yang Anda rasakan saat membayangkan opsi tersebut."
+      ],
+      [
+        "Berbicara membantu Anda memahami perasaan",
+        "Percakapan dapat membantu memilih kata-kata. Bandingkan penjelasan yang ditawarkan dengan perasaan Anda sendiri.",
+        "\"Berikan saya satu menit untuk mengatakan keras-keras apa yang saya rasakan sekarang. Kemudian saya ingin mendengar pendapatmu.\"",
+        "Sebelum percakapan, tulis versi Anda dalam satu kalimat. Setelahnya, tandai apa yang menjadi lebih jelas."
+      ],
+      [
+        "Anda memberi diri sendiri waktu",
+        "Jeda mengubah pandangan terhadap situasi. Berguna untuk memutuskan sebelumnya kapan kembali ke pertanyaan tersebut.",
+        "\"Saya akan kembali ke ini setelah istirahat dan memeriksa apakah saya masih khawatir.\"",
+        "Setelah jeda, bandingkan kondisi Anda dengan apa yang ada sebelum itu. Tandai pertanyaan apa yang masih tersisa."
+      ]
+    ],
+    [
+      [
+        "Anda mengambil jeda sebelum menjawab",
+        "Jeda memberi waktu untuk memilih nada. Jika lawan bicara menunggu, mungkin berguna bagi mereka untuk tahu kapan Anda akan kembali.",
+        "\"Saya ingin menjawab dengan tenang. Saya akan kembali ke ini dalam sepuluh menit.\"",
+        "Jika jeda diperlukan, sebutkan waktu spesifik dan kembali ke percakapan seperti yang dijanjikan."
+      ],
+      [
+        "Anda langsung membahas langkah praktis",
+        "Ini bisa dengan cepat mengurangi sebagian masalah. Namun, rasa marah bisa tetap tersisa tanpa diungkapkan.",
+        "\"Kita akan segera memutuskan apa yang harus dilakukan. Kemudian saya ingin mendiskusikan apa yang membuat saya tidak nyaman.\"",
+        "Dalam pesan berikutnya yang tajam, pisahkan fakta dari tuduhan. Putuskan apa yang harus dijawab segera."
+      ],
+      [
+        "Anda segera mengatakan apa yang menyakiti Anda",
+        "Dengan demikian, lawan bicara langsung tahu bahwa Anda tidak nyaman. Pada saat marah, nada bicara sangat penting.",
+        "\"Saya tidak nyaman mendengar ini. Mari kita periksa dulu apa yang terjadi.\"",
+        "Sebelum mengirim pesan, bacalah pesan tersebut dengan suara keras. Periksa tindakan spesifik apa yang Anda minta."
+      ],
+      [
+        "Anda lebih suka berbicara langsung",
+        "Dalam percakapan terdengar nada suara. Lebih baik langsung jelaskan topik agar lawan bicara tidak menebak alasan panggilan.",
+        "\"Bisa kita telepon selama lima menit? Saya ingin mengklarifikasi bagaimana kita saling memahami.\"",
+        "Pada transisi berikutnya dari chat ke telepon, rumuskan tujuan telepon dalam satu kalimat."
+      ]
+    ],
+    [
+      [
+        "Anda memeriksa kesan pertama",
+        "Pertanyaan ini memungkinkan koreksi dugaan yang salah. Berikan orang kesempatan untuk menjawab nanti.",
+        "\"Sepertinya ada yang berubah. Apakah Anda ingin mendiskusikannya sekarang atau lebih baik nanti?\"",
+        "Perhatikan satu sinyal dan sebutkan tanpa menebak alasannya. Biarkan lawan bicara sendiri menggambarkan situasinya."
+      ],
+      [
+        "Anda mencari kesempatan untuk bicara empat mata",
+        "Dalam percakapan pribadi lebih mudah menyentuh topik sensitif. Penting agar tidak mengambil keputusan atas nama lawan bicara sebelumnya.",
+        "\"Mari kita diskusikan ini berdua, sebelum masih bisa mengubah rencana.\"",
+        "Jadwalkan percakapan singkat sebelum diperlukan keputusan bersama."
+      ],
+      [
+        "Anda mencoba meringankan situasi",
+        "Anda menawarkan solusi sebelum memahami alasan di balik reaksi orang tersebut. Mungkin orang itu sebenarnya sudah merasa puas.",
+        "\"Aku kira waktu ini tidak tepat. Apa yang sebenarnya kamu pikirkan?\"",
+        "Kali berikutnya, verifikasi satu dugaan dengan pertanyaan sebelum menawarkan alternatif lain."
+      ],
+      [
+        "Anda membiarkan orang lain memilih",
+        "Seorang lawan bicara sendiri memilih waktu untuk berbicara. Kadang-kadang ia perlu tahu bahwa pendapatnya penting.",
+        "\"Jika ingin kembali membahas ini, aku siap mendengarkan. Bagi aku, bagaimana kamu menilai opsi ini sangat penting.\"",
+        "Biarkan orang tersebut memiliki kesempatan untuk berbicara nanti dan tentukan batas waktu di mana ia masih dapat mempengaruhi keputusan."
+      ]
+    ],
+    [
+      [
+        "Anda langsung mencari solusi",
+        "Rencana tindakan dapat mempermudah tugas. Namun jika seseorang masih sedang mengalami kegagalan, saran bisa terdengar terlalu dini.",
+        "“Kamu ingin aku mendengarkan saja atau kita pikirkan bersama langkah selanjutnya?”",
+        "Tunggu jawaban atas pertanyaan ini. Jika seseorang ingin menguapakan perasaannya, cobalah hindari memberikan saran sampai akhir ceritanya."
+      ],
+      [
+        "Anda memberi kesempatan untuk bercerita dulu",
+        "Anda memberikan lawan bicara waktu untuk menceritakan apa yang terjadi padanya. Setelah ia selesai, Anda bisa bertanya apakah ia membutuhkan bantuan terkait hal tersebut.",
+        "\"Aku masih bisa mendengarkan. Dan jika ingin, mari kita pikirkan bersama apa yang bisa dilakukan.\"",
+        "Di akhir percakapan, jelaskan bantuan apa yang akan paling berguna saat ini."
+      ],
+      [
+        "Anda mengingatkan orang itu akan kelebihannya",
+        "Dukungan dapat mengembalikan kepercayaan diri. Sebelum mencari hal-hal baik, biarkan lawan bicara mengatakan apa yang ia hilangkan.",
+        "\"Kamu telah memasukkan begitu banyak tenaga. Apa dalam penolakan ini yang paling menyakitkan bagi kamu?\"",
+        "Sebelum memotivasi seseorang, sebutkan alasan spesifik mengapa kecewaannya dapat dipahami."
+      ],
+      [
+        "Anda menawarkan diri untuk menemani",
+        "Mengganti suasana memberikan jeda. Penting untuk menyisakan kesempatan untuk berbicara tentang apa yang terjadi.",
+        "«Kita bisa sekadar berjalan-jalan. Jika ingin bercerita, aku ada di sini».",
+        "Ketika Anda berdua mengalihkan perhatian dari masalah, pastikan apakah ingin kembali membahasnya."
+      ]
+    ],
+    [
+      [
+        "Anda langsung mengungkapkan perasaan",
+        "Pembicaraan mengetahui reaksi pada saat yang sama. Permintaan spesifik akan menunjukkan apa yang bisa diubah.",
+        "«Aku merasa tidak nyaman sekarang. Kita bisa membicarakan ini berdua nanti?»",
+        "Tambahkan satu permintaan yang dapat dilakukan ke dalam deskripsi perasaan."
+      ],
+      [
+        "Anda memilih saat yang tenang",
+        "Dengan demikian ada waktu untuk mengumpulkan pikiran. Sementara Anda menunggu, orang lain mungkin menganggap semuanya sudah beres.",
+        "«Ada sesuatu yang menyentuhku. Mari kita bicarakan nanti malam?»",
+        "Tentukan topik sekarang dan sepakat pada waktu spesifik untuk berbicara."
+      ],
+      [
+        "Anda mulai dengan sebuah permintaan",
+        "Permintaan yang jelas membantu mencapai kesepakatan. Pembicaraan dapat lebih memahami jika mengetahui mengapa itu penting bagi Anda.",
+        "«Aku merasa tersinggung karena aku juga ingin terlibat dalam penyelesaian. Mari kita bahas ini berdua di kesempatan berikutnya».",
+        "Cobalah jelaskan permintaan Anda dengan satu kalimat tentang apa yang Anda rasakan."
+      ],
+      [
+        "Anda menunda pembicaraan tentang perasaan",
+        "Dengan demikian tidak perlu memperburuk percakapan segera. Jika perasaan tidak menyenangkan tetap ada, sebaiknya dikembalikan.",
+        "«Aku masih memikirkan kemarin. Bisakah menceritakan apa yang menyentuhku?»",
+        "Setelah satu jam, periksa apakah masih ada rasa tersinggung. Jika ya, catat apa yang ingin Anda katakan."
+      ]
+    ]
+  ],
+  "firstWords": [
+    "\"Saya ditolak. Saya sudah mengeluarkan banyak tenaga, dan semuanya sia-sia.\"",
+    "\"Lagi-lagi karena kamu semua harus diperbaiki.\"",
+    "\"Jika semua setuju, mari kita lakukan begitu…\"",
+    "\"Yah, biarkan saja, ini cuma cerita lucu!\"",
+    "\"Anda punya dua hari untuk mempertimbangkan semuanya.\""
+  ],
+  "openings": [
+    "\"Aku perlu berpikir sebentar. Apa dalam kalimat ini yang paling membuatku senang, dan apa yang membuatku khawatir?\"",
+    "\"Aku melihat ada masalah dengan file. Berikan aku beberapa menit untuk memeriksa versi, dan aku akan kembali dengan jawaban.\"",
+    "\"Sepertinya aku terburu-buru menyimpulkan bahwa semuanya sudah selesai. Bagaimana menurutmu opsi ini?\"",
+    "\"Setelah persiapan seperti itu, menerima penolakan memang menyakitkan. Apakah kamu ingin menceritakan apa yang terjadi?\"",
+    "\"Aku mengerti itu cuma lelucon. Aku merasa tidak nyaman. Mari kita tidak lagi menceritakan kisah ini di meja makan.\""
+  ],
+  "replies": [
+    "\"Jika membayangkan hari kerja pertama, yang paling mengkhawatirkanku adalah tanggung jawab terhadap orang lain.\"",
+    "\"Baik. Aku memeriksa berdasarkan file dari surat kemarin.\"",
+    "\"Rencana itu sudah sesuai dengan keinginanku. Hanya saja, pada hari itu aku perlu pulang lebih awal.\"",
+    "\"Saat ini bahkan tidak ingin membahasnya. Cukup tetap terhubung denganku.\"",
+    "\"Baik. Aku kira kau sendiri yang tertawa atas hal itu.\""
+  ],
+  "endings": [
+    "\"Maka, sebelum menjawab, aku akan mengklarifikasi siapa yang akan membantuku di minggu-minggu pertama peran baru ini.\"",
+    "\"Versi baru sudah ada di grup chat. Mari kita bandingkan. Tapi kalimat tentang 'lagi' itu membuatku tersinggung.\"",
+    "\"Berapa jam kamu nyaman untuk tetap berada di sini? Mari kita coba dulu membahas bagianmu.\"",
+    "\"Tentu saja. Aku di sini. Dan tentang pekerjaan, kita akan bicara saat kau mau.\"",
+    "\"Pada hari itu aku juga tertawa. Tapi hari ini di depan umum, aku merasa berbeda.\""
+  ],
+  "practices": [
+    "Saat terjadi reaksi kuat, berikan diri Anda setengah menit. Sebutkan perasaan, peristiwa sebelumnya, dan satu hal yang perlu diklarifikasi.",
+    "Simpan jawaban pertama sebagai draf. Baca beberapa menit kemudian, dan hanya pertahankan apa yang ingin Anda sampaikan.",
+    "Ingat satu kejadian di mana Anda memutuskan bahwa Anda tahu apa yang dipikirkan seseorang. Sebutkan dua alasan lain yang mungkin untuk perilakunya.",
+    "Ingatlah kapan terakhir kali Anda mendukung seseorang. Apa yang Anda tawarkan? Apa yang orang itu meminta Anda lakukan sendiri?",
+    "Buatlah satu kalimat pendek dari tiga bagian. Apa yang secara spesifik terjadi, bagaimana Anda merasa, dan apa yang sekarang Anda inginkan."
+  ],
+  "journals": [
+    "Apa yang menjadi lebih jelas setelah berhasil menamai perasaan tersebut?",
+    "Bagaimana versi kedua jawaban berbeda dari yang pertama?",
+    "Seberapa besar apa yang Anda dengar sesuai dengan tebakan pertama Anda?",
+    "Apa bantuan yang diminta orang tersebut? Apakah itu sesuai dengan apa yang Anda ingin tawarkan?",
+    "Apakah Anda berhasil menamai perasaan Anda? Bagaimana lawan bicara memahami permintaan Anda?"
+  ],
+  "ui": {
+    "about": "Tentang diri Anda",
+    "cases": "Situasi",
+    "demo": "Contoh hasil",
+    "sample": "Contoh dengan jawaban fiktif",
+    "own": "Hasil Anda",
+    "change": "Ubah jawaban",
+    "resume": "Kembali ke tes",
+    "next": "Lanjut",
+    "back": "Kembali",
+    "result": "Lihat hasil saya",
+    "how": "Cara kerja tes",
+    "how1": "Masing-masing dari lima topik terdiri atas empat pernyataan dan dua situasi. Kami menghitung jawaban “Sering” dan “Selalu”, lalu melihat apakah Anda memilih pendekatan yang sama dalam kedua situasi.",
+    "how2": "Awalnya, satu topik terbuka. Anda bisa melihat kelima topik. Deskripsi hanya berdasarkan jawaban Anda. Skor total EQ tidak dihitung. Akurasi dan keandalan tes belum diverifikasi.",
+    "privacy": "Jawaban Anda hanya ada di tab ini dan akan hilang saat halaman dimuat ulang.",
+    "minutes": "Sekitar 7 menit",
+    "items": "30 soal",
+    "price": "Gratis",
+    "frequency": "Seberapa sering ini terjadi pada Anda?",
+    "hint": "Ingat tiga bulan terakhir. Pilih satu jawaban per baris.",
+    "first": "Apa yang kemungkinan besar Anda lakukan pertama kali?",
+    "missing": "Pilih jawaban untuk melanjutkan.",
+    "chart": "Yang Anda amati pada diri sendiri",
+    "count": "Setiap batang menunjukkan berapa kali Anda memilih “Sering” atau “Selalu” dari empat pernyataan.",
+    "select": "Pilih topik untuk dianalisis.",
+    "your": "Jawaban Anda",
+    "choice": "Pilihan Anda",
+    "practice": "Praktik",
+    "why": "Apa lagi yang dapat menjelaskan pilihan Anda?",
+    "when": "Kapan perlu lebih cermat",
+    "yourself": "Pertanyaan untuk diri sendiri",
+    "check": "Cara memeriksa dalam percakapan",
+    "dialog": "Dialog",
+    "me": "Anda",
+    "continue": "Bagaimana percakapan bisa berlanjut",
+    "same": "Reaksi serupa",
+    "diff": "Reaksi Anda berbeda",
+    "more": "Lihat semua 6 jawaban",
+    "try": "Apa yang bisa dicoba",
+    "look": "Apa yang perlu diperhatikan",
+    "fragment": "Cuplikan laporan lengkap",
+    "example": "Contoh percakapan",
+    "thinking": "Cara memikirkan usulan",
+    "soon": "Dalam dua hari ke depan",
+    "end": "Sampai akhir minggu",
+    "return": "Ke hasil",
+    "other": "Topik lain",
+    "reports": "Contoh laporan",
+    "explain": "Kedua contoh PDF menggunakan 30 jawaban fiktif yang sama. Jawaban pribadi Anda tidak dimasukkan ke dalam contoh ini.",
+    "friend": "Teman",
+    "worker": "Rekan kerja",
+    "member": "Peserta pertemuan",
+    "thought": "Pikiran",
+    "feeling": "Perasaan",
+    "action": "Keputusan",
+    "start": "Ke awal",
+    "toProfile": "Ke profil",
+    "exact": "Anda mencatat bahwa Anda selalu memperjelas bantuan apa yang dibutuhkan orang dekat. Dalam kedua kasus, Anda menawarkan pilihan Anda sendiri sebelum mengajukan pertanyaan ini.",
+    "often": "Anda mencatat bahwa Anda sering memperjelas bantuan apa yang dibutuhkan orang dekat. Dalam kedua kasus, Anda menawarkan pilihan Anda sendiri sebelum mengajukan pertanyaan ini.",
+    "again": "Dalam kedua kasus, Anda memilih langkah awal yang serupa.",
+    "hide": "Tutup contoh",
+    "print": "Cetak hasil"
+  },
+  "meta": [
+    "Bahasa Indonesia",
+    "Anna",
+    "Kecerdasan emosional",
+    "Tes EQ",
+    "Versi uji coba",
+    "Laporan gratis",
+    "Laporan lengkap",
+    "Titik buta emosional",
+    "Kesadaran diri",
+    "Jeda sebelum menjawab",
+    "Memeriksa dugaan",
+    "Memberi dukungan",
+    "Mengungkapkan perasaan",
+    "Tidak pernah",
+    "Jarang",
+    "Kadang-kadang",
+    "Sering",
+    "Selalu"
+  ],
+  "week": [
+    [
+      "Kembalikan percakapan",
+      "Ingatlah kapan Anda dengan cepat mendapatkan ide untuk membantu. Catat kalimat pertama lawan bicara seakurat mungkin sesuai ingatan Anda."
+    ],
+    [
+      "Pisahkan permintaan dari dugaan",
+      "Tandai kata-kata yang digunakan seseorang untuk meminta bantuan. Jika tidak ada permintaan dalam kalimatnya, tandai apa dasar dugaan Anda."
+    ],
+    [
+      "Ganti pertanyaan pertama",
+      "Pertama tanyakan «Mari kita lihat lowongan kerja bersama?». Sekarang coba «Apa yang ingin kamu lakukan saat ini?». Mana jawaban yang lebih mudah diberikan pada pertanyaan kedua?"
+    ],
+    [
+      "Cari tahu apa yang dibutuhkan sekarang",
+      "Di saat yang tepat, ajukan pertanyaan terbuka. Jika seseorang sudah jelas menyatakan permintaannya, cukup klarifikasi satu detail."
+    ],
+    [
+      "Sesuaikan dua jawaban",
+      "Apa yang Anda rencanakan untuk ditawarkan dan apa yang diminta orang tersebut? Jika orang tersebut memilih opsi lain, catat apa yang membantu Anda menyadarinya."
+    ],
+    [
+      "Cobalah di tempat kerja",
+      "Saat rekan kerja mengeluhkan tugas yang sulit, klarifikasi apakah sebaiknya mencari solusi bersama atau dia masih ingin menceritakan bagaimana semuanya terjadi."
+    ],
+    [
+      "Cari pengecualian",
+      "Ingatlah kapan ide pertama Anda tepat sasaran. Apa yang Anda ketahui tentang orang tersebut atau permintaannya pada saat itu? Simpan petunjuk ini."
+    ]
+  ],
+  "planweek": [
+    "Praktik untuk minggu pertama",
+    "Praktik selama 30 hari    /    Hari 1-7",
+    "Minggu 1    /    Dukungan",
+    "Satu pertanyaan sebelum memberi saran",
+    "Mulailah dengan dua cerita tentang penolakan. Pada akhir minggu, Anda akan memiliki contoh sendiri kapan sebaiknya langsung membantu dengan tindakan, dan kapan lebih baik terlebih dahulu bertanya.",
+    "Jika tidak ada kesempatan yang tepat",
+    "Pilih salah satu dari tiga kalimat teman di halaman 11. Tutup jawaban yang disarankan dan ucapkan pilihan Anda secara lantang."
+  ],
+  "month": [
+    [
+      "Hari 8-14",
+      "Momen sebelum menjawab",
+      "Anda sering merasakan iritasi sebelum nada berubah. Gunakan momen ini dalam komunikasi.",
+      "Tulis jawaban dalam draf. Sebelum dikirim, bacalah ulang dan putuskan apa yang harus dikatakan kepada semua orang dan apa yang bisa didiskusikan secara pribadi.",
+      "Pada momen apa Anda menyadari iritasi? Apa yang diubah dalam jawaban?"
+    ],
+    [
+      "Hari 15-21",
+      "Posisi Anda dalam kesepakatan",
+      "Dalam cerita tentang pertemuan dan perjalanan, Anda mengusulkan bagaimana bertindak pada kesempatan berikutnya.",
+      "Di malam hari, ingatlah tentang apa yang Anda sepakati hari ini. Jika ada sesuatu yang masih menyakitkan, cobalah sebutkan apa yang Anda inginkan pada saat itu. Beritahu orang tersebut jika hal itu penting bagi Anda.",
+      "Apakah kesepakatan itu sudah cukup?"
+    ],
+    [
+      "Hari 22-28",
+      "Percakapan tanpa saksi",
+      "Anda lebih suka mengklarifikasi secara pribadi. Cobalah tentukan terlebih dahulu hingga kapan jawaban masih dapat mempengaruhi keputusan.",
+      "Dalam pertemuan, sebutkan momen di mana rencana masih bisa diubah. Tanyakan secara pribadi apa yang orang tersebut pikirkan. Jika ia setuju, sampaikan klarifikasi yang diperlukan kepada kelompok.",
+      "Bagian manakah dari solusi yang masih terbuka pada saat percakapan?"
+    ]
+  ],
+  "planmonth": [
+    "Bagaimana melanjutkan hingga akhir bulan",
+    "Praktik selama 30 hari    /    Hari 8-30",
+    "Minggu 2, 3, dan 4    /    Meninjau hasil",
+    "Dari jeda ke percakapan",
+    "Pilih satu percakapan yang cocok untuk setiap minggu. Untuk catatan, Anda bisa menggunakan halaman di akhir laporan.",
+    "Hari 29 dan 30 / Pelajaran yang Anda petik",
+    "Pilih satu dugaan dari halaman 3-5. Temukan situasi di mana dugaan tersebut terbukti benar dan situasi di mana semuanya berbeda. Apa yang membantu Anda melihat perbedaannya?"
+  ]
+}
