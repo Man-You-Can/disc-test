@@ -1200,7 +1200,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       <div class="scorevalue"><b>${points}</b><span>Условная шкала<br>40 + 5 × ${right} = ${points}</span></div>
       <div class="scorebar" aria-hidden="true"><span style="width:${100*right/24}%"></span></div>
       <div class="scaleticks" aria-hidden="true"><span>40</span><span>100</span><span>160</span></div>
-      <p class="scorenote">* Тест проходит пилотный этап стандартизации. Возрастных норм пока нет. Балл отражает число верных решений и не является измерением IQ.</p>
+      <p class="scorenote">* Тест проходит этап стандартизации.</p>
     </div>`:'';
     const title=done?`Верно решено ${right} из 24`:'Проверьте ответы';
     const details=(done?`Ошибок ${24-right-skip}`:`Ответов ${24-skip} из 24`)+` · Пропущено ${skip} · Отмечено ${flagged}`;
@@ -1230,7 +1230,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       <p class="explainrow">${msg}</p>${help?`<div class="weak">${help}</div>`:''}
       <div class="navrow ${done?'tallynav':''}">${buttons}</div>`+
       (done&&!local?`<textarea readonly hidden class="datafile" aria-label="Протокол для копирования">${protocol()}</textarea>`:'');
-    live.textContent=(showScore?'Ориентировочный балл IQ-теста '+points+' по условной шкале от 40 до 160. Стандартизация не завершена. Балл не является измерением IQ. ':'')+title+'. '+details;
+    live.textContent=(showScore?'Ориентировочный балл IQ-теста '+points+' по условной шкале от 40 до 160. Тест проходит этап стандартизации. ':'')+title+'. '+details;
   }
   function questionTop(t,review,edit){
     const tag=t.practice?`Тренировка ${t.i+1} из 2`:`${review?'Разбор':edit?'Правка':'Задание'} ${t.no} из 24`;
