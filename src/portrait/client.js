@@ -10,14 +10,16 @@ function mountPortrait(endpoint,blocks){
  const tests=['disc','bf','career','at'];
  const reasons={disc:'Узнайте, как вы ведёте себя в разговоре.',bf:'Узнайте, что помогает вам отстаивать свои условия и как вы реагируете на давление.',career:'Сравните свои интересы с привычным способом решать задачи.',at:'Посмотрите, как вы говорите о поддержке и личных границах.',tp:'Узнайте, как вы реагируете на перемены.'};
  const products={disc:'DISC',bigfive:'Большая пятёрка',career:'Мой карьерный профиль',attachment:'Близость и дистанция',portrait:'Полный портрет личности'};
- const errors={limit:'Слишком много попыток. Попробуйте позже.',login:'Войдите заново, чтобы увидеть сохранённые результаты.',email:'Проверьте адрес электронной почты.',mail:'Не удалось отправить письмо. Повторите через минуту.',code:'Код неверный или устарел. После пяти попыток потребуется новый код.',consent:'Укажите имя кириллицей или латиницей и проверьте согласие.',changed:'Результаты или сумма изменились. Обновите страницу перед заказом.',owned:'Портрет уже оформлен. Проверьте раздел отчётов.',open:'Есть незавершённый заказ с другими условиями. Дождитесь окончания срока оплаты в течение часа.',pending:'Платёжная ссылка готовится. Повторите через минуту.',file:'Файл больше не доступен. Проверьте письмо с отчётом.',data:'Не удалось добавить результат. Проверьте данные теста.',missing:'Сохраните все результаты в кабинете.',full:'В истории 200 записей. Удалите старую запись.',disabled:'Сейчас оформление недоступно. Ваш прогресс сохранён.',bank:'Банк не создал ссылку. Повторите позже.'};
+ const errors={limit:'Слишком много попыток. Попробуйте позже.',login:'Войдите заново, чтобы увидеть сохранённые результаты.',email:'Проверьте адрес электронной почты.',mail:'Не удалось отправить письмо. Повторите через минуту.',code:'Проверьте код. Если прошло 10 минут, запросите новое письмо.',codeLimit:'Попытки ввода кода закончились. Войдите по ссылке из письма.',link:'Ссылка недействительна или уже использована. Если вы ещё не вошли, запросите новое письмо.',switchAccount:'Ссылка ведёт в другой кабинет.',consent:'Укажите имя кириллицей или латиницей и проверьте согласие.',changed:'Результаты или сумма изменились. Обновите страницу перед заказом.',owned:'Портрет уже оформлен. Проверьте раздел отчётов.',open:'Есть незавершённый заказ с другими условиями. Дождитесь окончания срока оплаты в течение часа.',pending:'Платёжная ссылка готовится. Повторите через минуту.',file:'Файл больше не доступен. Проверьте письмо с отчётом.',data:'Не удалось добавить результат. Проверьте данные теста.',missing:'Сохраните все результаты в кабинете.',full:'В истории 200 записей. Удалите старую запись.',disabled:'Сейчас оформление недоступно. Ваш прогресс сохранён.',bank:'Банк не создал ссылку. Повторите позже.'};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
  let sessionId='',account=null,local=[],busy=false;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
- if(location.search)history.replaceState(null,'',location.pathname);
+ // Remove the credential from the address bar before any network request.
+ let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
+ if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
    try{localStorage.setItem(syncKey,String(Date.now()))}catch{}
@@ -68,7 +70,7 @@ function mountPortrait(endpoint,blocks){
    const x=await r.json();
    if(!x.ok){
      if(x.error==='login'){forget();dialog.close();render()}
-     throw new Error(errors[x.error]||'Сервис временно недоступен. Повторите позже.');
+     throw Object.assign(new Error(errors[x.error]||'Сервис временно недоступен. Повторите позже.'),{code:x.error});
    }
    return x;
  }
@@ -146,23 +148,46 @@ function mountPortrait(endpoint,blocks){
    if(!dialog.open)dialog.showModal();
    inside.querySelector('input,button')?.focus();
  }
+ async function finishLogin(out,save=false){
+   sessionId=out.sessionId;clearLegacy();dialog.close();
+   try{await refresh()}catch(e){
+     if(e.code==='login')throw Error('Не удалось сохранить вход. Проверьте, разрешены ли cookie для сайта, и войдите ещё раз.');
+     throw e;
+   }
+   notifyTabs();
+   if(save&&fresh().length)importPanel();
+ }
+ async function openEmail(ticket){
+   // A passive preview or prerender should not spend a one-time link.
+   if(window.top!==window.self)throw Error(errors.link);
+   while(document.visibilityState!=='visible'){
+     await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}));
+   }
+   let out;
+   try{
+     if(!/^[a-f0-9]{64}$/.test(ticket))throw Error(errors.link);
+     out=await api('link',{ticket});
+   }catch(e){
+     await refresh();
+     if(e.code!=='switchAccount'||!account)throw e;
+     return modal('Сменить кабинет?',`<p>Сейчас вы вошли как ${esc(account.email)}. Ссылка из письма ведёт в другой кабинет.</p>`,
+       'Перейти в другой кабинет',async()=>finishLogin(await api('link',{ticket,switchAccount:true})));
+   }
+   await finishLogin(out);
+ }
  function login(save=false){
-   modal('Войти по почте',`<p>Пришлём одноразовый код. Для доступа к покупкам используйте адрес из заказа.</p>
+   modal('Войти по почте',`<p>Пришлём ссылку для входа и код. Для доступа к покупкам используйте адрес из заказа.</p>
     <label>Электронная почта<input type="email" name="email" maxlength="64" autocomplete="email" required></label>
-    ${check('Даю '+privacy+' для входа в кабинет и поиска моих заказов.')}`,'Получить код',async f=>{
+    ${check('Даю '+privacy+' для входа в кабинет и поиска моих заказов.')}`,'Получить ссылку и код',async f=>{
       const email=f.get('email').trim(),r=await api('request',{email,consent:true});
       if(!dialog.open)return;
-      modal('Код из письма',`<p>Отправили на ${esc(email)}. Код действует 10 минут.</p>
-        <label>8 цифр<input name="code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" required></label>
-        ${button('login','Другой адрес или новый код','link')}`,'Войти',async g=>{
-        const out=await api('verify',{id:r.id,code:g.get('code')});
-        sessionId=out.sessionId;clearLegacy();dialog.close();
-        try{await refresh()}catch(e){
-          if(e.message===errors.login)throw Error('Не удалось сохранить вход. Проверьте, разрешены ли cookie для сайта, и войдите ещё раз.');
-          throw e;
-        }
-        notifyTabs();
-        if(save&&fresh().length)importPanel();
+      // The previous API omits digits while the site and API roll out separately.
+      const digits=r.digits===4?4:8;
+      const hint=digits===4?'Нажмите «Войти в кабинет» в письме или введите код здесь. Ссылка и код действуют 10 минут.':'Код действует 10 минут.';
+      modal('Проверьте почту',`<p>Письмо отправлено на <b>${esc(email)}</b>.</p><p>${hint}</p>
+        <label>Код из письма · ${digits} ${digits===4?'цифры':'цифр'}<input name="code" inputmode="numeric" pattern="[0-9]{${digits}}" maxlength="${digits}" autocomplete="one-time-code" required></label>
+        ${button('login','Другой адрес или новое письмо','link')}`,'Войти',async g=>{
+        await finishLogin(await api('verify',{id:r.id,code:g.get('code')}),save);
       });
    });
  }
@@ -256,7 +281,13 @@ function mountPortrait(endpoint,blocks){
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{root.replaceChildren();inside.replaceChildren()});
  run(async()=>{
-   try{await refresh()}catch(e){render();throw e}
+   try{
+     if(loginTicket!==null){
+       const ticket=loginTicket;loginTicket=null;
+       return await openEmail(ticket);
+     }
+     await refresh();
+   }catch(e){render();throw e}
    if(order){
      if(failed)msg('Платёж не завершён. Можно повторить оформление.',true);
      else{msg(account?'Проверяем оплату. Готовый отчёт появится в кабинете и придёт на почту.':'Войдите с почтой из заказа, чтобы проверить готовность отчёта.');poll(0)}

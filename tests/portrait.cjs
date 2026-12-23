@@ -24,8 +24,13 @@ assert.match(html('portrait'),/noindex/);
 const client=fs.readFileSync(path.join(dir,'portrait/portrait.js'),'utf8');
 assert.doesNotMatch(client,/Вход на 12 часов|Подписки на рассылку нет/);
 assert.match(client,/credentials:'include'/);
+assert.match(client,/Получить ссылку и код/);
+assert.match(client,/api\('link'/);
+assert.match(client,/autocomplete="one-time-code"/);
+assert.doesNotMatch(client,/После пяти попыток|8 цифр<input/);
 assert.doesNotMatch(client,/sessionStorage\.setItem\(session,/);
 for(const key of ['privacy','consent']){
+  assert.match(html(key),/по ссылке или четырёхзначному коду/);
   assert.match(html(key),/400 дней с последнего обращения/);
   assert.doesNotMatch(html(key),/срок сеанса 12 часов/);
 }
