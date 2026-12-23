@@ -1,0 +1,67 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const copy=require('../locales/cabinet/public.json');
+const enabled=process.env.CABINET_SITE!=='0';
+const languages=require('./languages.json');
+const account=lang=>(lang==='en'?'':'/'+lang)+'/business/account/';
+const nav=L=>enabled?[['cabinet',account(L.lang).slice(1),copy[L.lang][0]]]:[];
+function entry(L,esc) {
+  if(!enabled)return '';
+  const [name,lead,create,enter,contact]=copy[L.lang],url=account(L.lang);
+  return `<aside id="cabinet" class="card" style="padding:20px;margin-block:24px;border:1px solid var(--line,#ddd);border-radius:18px"><strong>${esc(name)}</strong>
+    <p>${esc(lead)}</p><p><a class="btn" href="${url}#register">${esc(create)}</a> · <a href="${url}">${esc(enter)}</a> · <a href="${url}#consult">${esc(contact)}</a></p></aside>`;
+}
+function questions(L,lang){
+  if(!L.content.temperament)require('../temperament/build').prepare(L);
+  const {bigfive:bf,careerTest:cr,temperament:tp}=L.content;
+  const at=require('../attachment/lang/'+lang+'.json');
+  const common=id=>['EN','AS','VO','WI'].includes(id.slice(0,2));
+  const order=require('../bigfive')().ORDER;
+  const items=[...order.filter(common),...order.filter(id=>!common(id))].map(id=>bf.items[id]);
+  const career=require('../career-test/model')();
+  const names=obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,v.name]));
+  const prompts=career.order.map(id=>cr.groups[id[0]].items[id[1]]);
+  if([...items,...prompts].some(s=>!s))throw Error('Missing questionnaire text');
+  return {bf:{items,scale:bf.scale,names:names(bf.traits)},tp:tp.profiles,
+    cr:{items:prompts,scale:cr.options,names:names(cr.groups),prompt:cr.prompt},
+    at:{items:at.questions,scale:at.ui.labels,profiles:at.profiles,intro:at.ui.intro,names:{anx:at.ui.anx,avo:at.ui.avo}}};
+}
+function build(out,locales,endpoint,keys){
+  if(!enabled)return;
+  const dir=path.join(out,'cabinet');
+  fs.mkdirSync(dir,{recursive:true});
+  const data={};
+  for(const lang of Object.keys(languages)){
+    const L=require('../locales/'+lang+'.json');
+    data[lang]={questions:questions(L,lang),t:require('../locales/cabinet/'+lang+'.json'),
+      profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),
+      most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
+      blocks:JSON.parse(keys.replaceAll("'",'"')).map((k,i)=>[...k].map(c=>L.blocks[i][c]))};
+  }
+  for(const [lang,pack] of Object.entries(data)){
+    if(Object.keys(pack.t).join()!==Object.keys(data.pt.t).join()||Object.values(pack.t).some(x=>!x?.trim()))throw Error('Cabinet locale mismatch '+lang);
+    const thinking=require('./thinking-'+lang+'.json');
+    if(thinking.version!=='iq-'+lang+'-pilot-0.1'||thinking.items.length!==32)throw Error('Thinking form mismatch '+lang);
+    fs.writeFileSync(path.join(dir,'locale-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+']='+JSON.stringify(pack)+';');
+    fs.writeFileSync(path.join(dir,'thinking-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+'].questions.thinking='+JSON.stringify(thinking)+';');
+  }
+  fs.writeFileSync(path.join(dir,'data.js'),'const CABINET='+JSON.stringify({data:{},languages,endpoint:endpoint+'/business/v1/'})+';\nconst careerModel='+require('../career-test/model').toString()+';');
+  for(const file of ['app.js','style.css'])fs.copyFileSync(path.join(__dirname,file),path.join(dir,file));
+  const fonts=fs.readFileSync(path.join(__dirname,'../assets/fonts/fonts.css'),'utf8').replaceAll('__FONTS__','/fonts/');
+  fs.writeFileSync(path.join(dir,'fonts.css'),fonts);
+  for(const L of locales.filter(l=>data[l.lang]))for(const sub of ['','tests/']){
+    const base=path.join(out,account(L.lang),sub);
+    fs.mkdirSync(base,{recursive:true});
+    const {t}=data[L.lang];
+    const html=`<!doctype html><html lang="${L.lang==='pt'?'pt-BR':L.lang}" data-locale="${L.lang}" dir="${L.lang==='ar'?'rtl':'ltr'}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ${new URL(endpoint).origin}; base-uri 'none'; form-action 'none'; img-src 'self' data:; frame-src blob:">
+<title>${sub?t.mine:t.title} · DISC</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/cabinet/fonts.css"><link rel="stylesheet" href="/cabinet/style.css">
+<script defer src="/cabinet/data.js"></script><script defer src="/cabinet/locale-${L.lang}.js"></script><script defer src="/cabinet/app.js"></script></head>
+<body><header></header><div id="notice" role="status"></div><main tabindex="-1">${t.loading}</main><dialog></dialog></body></html>`;
+    fs.writeFileSync(path.join(base,'index.html'),html);
+  }
+}
+module.exports={entry,nav,build};

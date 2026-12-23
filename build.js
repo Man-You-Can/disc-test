@@ -582,6 +582,7 @@ const NAV_CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path
 // ключ текущей страницы — 'bf:<slug>'.
 const hasBfNav = L => !!(L.content.bigfive && L.content.bigfive.nav && L.ui['nav.bigfive']);
 const bfNavKey = (L, slug) => hasBfNav(L) ? 'bf:' + slug : 'nav.tests';
+const cabinet = process.env.CABINET_SITE !== '0' ? require('./src/cabinet/build') : null;
 const navHtmlFor = (L, base, cur) => {
   const a = ([k, sub, label]) => `<a href="${base + sub}"${cur === k ? ' aria-current="page"' : ''}>${esc(label || L.ui[k])}</a>`;
   const drop = (title, items, cls = '') => `<details class="navmenu${cls}"><summary${items.some(([k]) => k === cur) ? ' class="cur"' : ''}>${esc(title)}${NAV_CHEV}</summary><div class="navdrop">${items.map(a).join('')}</div></details>`;
@@ -590,6 +591,7 @@ const navHtmlFor = (L, base, cur) => {
   const testLabel = guide?.nav?.find(x => x.slug === '')?.label || L.ui['intro.start'];
   const menu = [['nav.test', '', testLabel], ...DISC_BASICS, DISC_PDF, ...DISC_TOPICS, DISC_FAQ];
   if (hasHowMade(L)) menu.push(['nav.howMade', HOWMADE_SUB]);
+  if (cabinet) for (const [k, sub, label] of cabinet.nav(L)) menu.splice(1,0,[k, relRoot(L, '') + sub, label]);
   const bfMenu = hasBfNav(L) ? guide.nav.concat((guide.articles || [])
     .filter(x => ['mbti', 'personality-change'].includes(x.slug) && !guide.nav.some(n => n.slug === x.slug))
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
@@ -1745,6 +1747,7 @@ for (const L of locales) {
           `<h2>${escFull(B.forTitle)}</h2>` + listHtml('ul', B.for) +
           `<h2>${escFull(B.packsTitle)}</h2><p>${escFull(B.packsText)}</p>` + packs + `<p class="small muted">${escFull(B.packsNote)}</p>` +
           (hasBizBuy(L) ? `<h2 id="buy" class="kitbuyh">${escFull(B.buy.title)}</h2><p>${escFull(B.buy.lead)}</p>` + bizBuyHTML(L) : ''))) +
+          (cabinet ? cabinet.entry(L, escFull) : '') +
           `<h2>${escFull(B.howTitle)}</h2>` + listHtml('ol', how) + (hasBizBuy(L) && B.guide ? bizGuideHTML(L, bv, B.guide, 'code') : '') + (hasBizBuy(L) && B.guideTeam ? bizGuideHTML(L, bv, B.guideTeam, 'team-report') : '') +
           `<h2>${escFull(B.privacyTitle)}</h2>` + B.privacy.map(x => `<p>${escFull(x)}</p>`).join('') +
           `<h2>${escFull(B.boundsTitle)}</h2><p>${escFull(B.bounds)}</p>` +
@@ -2389,6 +2392,7 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
   .replace('__MAIL_LABELS__', () => JSON.stringify(mailLabels).replace(/</g, '\\u003c'))
   .replace(/__CONTACT__/g, escFull(feedbackEmail)));
 
+if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS);
 if(!ONLY||ONLY.includes('ru')) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS);
 // The free IQ result stays local. Only the optional order submits responses.
 if (!ONLY || ONLY.includes('ru')) {
