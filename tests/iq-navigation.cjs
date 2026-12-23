@@ -51,7 +51,7 @@ for (const lang of cfg.languages) {
   const home = prefix(lang), catalog = home+'tests/';
   const iq = read(home+'iq-pilot/index.html');
   assert.match(iq,/data-go="begin"/);
-  const welcome = iq.match(/<template class="welcome"><nav class="iq-directory".*?<\/nav>/s);
+  const welcome = iq.match(/<div class="welcome"><nav class="iq-directory".*?<\/nav>/s);
   assert(welcome,lang);
   assert.deepEqual([...welcome[0].matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['../',...slugs.map(s=>s+'/')]);
   const sitemap = read('sitemap-'+lang+'.xml');
@@ -64,12 +64,12 @@ for (const lang of cfg.languages) {
     assert.equal((article.match(/<a href="\.\.\/[a-z]+\/">/g)||[]).filter(a=>slugs.includes(a.split('/')[1])).length,8,url);
     assert(!article.match(/<article class="iq-guide">.*?undefined.*?<\/article>/s),url);
     const ld = structured(article);
-    if(slug==='faq') assert.equal(ld.find(it=>it['@type']==='FAQPage').mainEntity.length,6);
+    if(slug==='faq') assert.equal(ld.find(it=>it['@type']==='FAQPage').mainEntity.length,8);
     else if(slug==='report') assert(article.includes('href="../example.pdf"'),url);
     else {
       assert(ld.some(it=>it['@type']==='Article'),url);
       if(slug==='results') assert(article.includes('id="iq-count"'),url);
-      else if(slug!=='what') assert.match(article,/<section class="iq-task">.*?<details><summary>/s);
+      else if(slug!=='what') assert.match(article,/<section class="iq-task" id="example">.*?<details><summary>/s);
     }
   }
   const tag = iq.match(/<html lang="([^"]+)"/)[1].toLowerCase();

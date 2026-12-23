@@ -1045,6 +1045,61 @@
       "lead": "Merak ettiğiniz soruyu seçin. Testlerin ne kadar sürdüğünü ve üye olmadan hangi sonuçları ücretsiz görebileceğinizi karşılaştırın.",
       "iq": {"name": "IQ testi", "text": "Şekiller, sayılar ve sözcüklerle ilgili soruları çözün. Tahmini IQ puanınızı ve her sorunun adım adım çözümünü ücretsiz görün.", "facts": ["24 soru · Süre sınırı yok", "Ücretsiz çözümler", "Pilot sürüm"], "button": "IQ testine başla"},
       "iqGuide": {
+        "seo": {
+          "test": {
+            "title": "Ücretsiz online IQ testi ve açıklamalı sonuçlar",
+            "h1": "Ücretsiz IQ testi",
+            "answer": "Şekiller, sayılar ve sözcüklerle ilgili 24 soruyu süre sınırı olmadan çözün. Üye olmadan her bölümün puanını ve çözümleri hemen görün."
+          },
+          "points": "Test puanı",
+          "table": "24 soru için örnek puanlar",
+          "questions": [
+            {
+              "q": "Üye olmadan ücretsiz IQ testi çözebilir miyim?",
+              "a": "Evet. Puanınızı ve açıklamaları doğrudan ekranda görürsünüz. Sadece size özel PDF sipariş ederseniz ödeme yapmanız ve e-posta adresi vermeniz gerekir."
+            },
+            {
+              "q": "Burada 100 puan ne anlama geliyor?",
+              "a": "24 sorudan 12’sini doğru yanıtladığınız anlamına gelir. Birçok standart testte ortalama 100 olarak belirlenir. Bu pilot sürümde henüz yaşıtlarınızla karşılaştırma yapmayı sağlayacak normlar yok."
+            }
+          ],
+          "what": {
+            "title": "IQ nedir ve ortalama neden genellikle 100’dür?",
+            "answer": "IQ, zekâ katsayısını ifade eder. Standartlaştırılmış bir testte bu puan, performansınızı bir referans grubunun sonuçlarıyla karşılaştırarak gösterir."
+          },
+          "patterns": {
+            "title": "IQ testinde şekil matrisi soruları nasıl çözülür?",
+            "answer": "Şeklin türünü, konumunu ve dolgusunu ayrı ayrı inceleyin. Matrisin satırlarında bulduğunuz kuralın sütunlarda da geçerli olup olmadığını kontrol edin."
+          },
+          "spatial": {
+            "title": "Uzamsal düşünme ve zihinde 90 derece döndürme",
+            "answer": "Şekli zihninizde döndürürken bir noktayı izleyin. Noktanın son konumu, çeyrek dönüşü ayna görüntüsünden ayırt etmenize yardımcı olur."
+          },
+          "numbers": {
+            "title": "IQ testinde sayı dizileri nasıl tamamlanır?",
+            "answer": "Ardışık sayılar arasındaki farkları bulun. Farklar sabit bir miktarda artıyorsa eksik sayıyı hesaplayıp dizinin son sayısıyla kontrol edin."
+          },
+          "verbal": {
+            "title": "Örnek soruyla sözel benzetmeleri çözme yöntemi",
+            "answer": "İlk sözcük çiftiyle bir cümle kurun. Sözcük sırasını koruyarak ikinci çifti yerine koyun. Aynı fiille anlamlı bir cümle kurabiliyor musunuz?"
+          },
+          "results": {
+            "title": "IQ testi puanı 40 ile 160 arasında nasıl hesaplanır?",
+            "answer": "Bu testte 24 soruda 17 doğru yanıt 125 puan getirir. Sonucu yaşıtlarınızın sonuçlarıyla karşılaştırmak için gereken yaş normları henüz yok."
+          },
+          "practice": {
+            "title": "IQ testinden sonra nasıl pratik yapılır?",
+            "answer": "Sizi yanlış yanıta götüren kuralı yazın. Bir koşulu değiştirin ve yöntemi daha önce görmediğiniz bir soruda uygulayıp uygulayamadığınızı sınayın."
+          },
+          "report": {
+            "title": "Ücretsiz IQ testi sonucu ve 30 günlük çalışma planı",
+            "answer": "Puanınızı ve 24 sorunun çözümünü ücretsiz görebilirsiniz. Ücretli PDF’de kişisel yanıt analiziniz ve 30 güne yayılan 60 yeni alıştırma bulunur."
+          },
+          "faq": {
+            "title": "IQ testi süresi ve sonuçları hakkında sık sorulan sorular",
+            "answer": "Dört bölümün her birinde puana katılan altı soru var. Toplam sekiz örnek çözersiniz. Süre sınırı yok. Bitirmeden önce yanıtlarınızı gözden geçirebilirsiniz."
+          }
+        },
         "labels": {
           "what": "IQ nedir?",
           "results": "Sonucunuzu yorumlama",

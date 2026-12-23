@@ -1065,7 +1065,7 @@ function writeContentPage(L, sub, opts) {
   const hreflang = own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}">`)).concat(own.includes(def) ? [`<link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}">`] : []).join('\n');
   const bf = sub.startsWith('big-five/') || sub.startsWith('temperament/');
   const orgId = siteUrl + '/#organization';
-  const orgRef = bf && opts.article ? { '@id': orgId } : null;
+  const orgRef = (bf || sub.startsWith(testPaths.iq)) && opts.article ? { '@id': orgId } : null;
   const ld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': opts.ldType || (opts.article ? 'Article' : 'WebPage'), headline: opts.article ? opts.title : undefined, name: opts.title, description: opts.description, url: urlOf(L.lang) + sub, inLanguage: hl(L.lang),
       ...(opts.application || {}),
@@ -1073,7 +1073,7 @@ function writeContentPage(L, sub, opts) {
       image: opts.article ? (opts.ogImage || `${siteUrl}/og/${L.lang}.png`) : undefined,
       primaryImageOfPage: !opts.article && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
       isPartOf: { '@type': 'WebSite', name: 'DISC Test', url: siteUrl + '/' } },
-    ...(opts.article ? [bf ? { ...orgLd(), '@id': orgId } : orgLd()] : []),
+    ...(opts.article ? [orgRef ? { ...orgLd(), '@id': orgId } : orgLd()] : []),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: i === 0 ? urlOf(L.lang) : urlOf(L.lang) + (c.sub || sub) })) }
   ].concat(opts.ldExtra || [])).replace(/</g, '\\u003c');
   const miniL = { lang: L.lang, name: L.name, dir: L.dir, dateLocale: L.dateLocale, ui: Object.fromEntries(Object.entries(L.ui).filter(([k]) => k === 'langLabel' || k === 'root.continue' || k.startsWith('consent.') || (opts.uiKeys && opts.uiKeys.test(k)) || (opts.content.includes('id="embedTest"') && EMBED_UI.test(k)))) };
@@ -1081,7 +1081,7 @@ function writeContentPage(L, sub, opts) {
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="sitenav no-print">__NAV__<\/nav>/, '').replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
-  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(opts.title)).replace(/__DESC__/g, esc(opts.description))
@@ -2078,7 +2078,7 @@ for (const L of locales) {
         for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))
           writeContentPage(L, testPaths.career+slug+'/', article);
       }
-      for(const [sub,page] of iqGuide.pages(L,escFull)) writeContentPage(L,sub,page);
+      for(const [sub,page] of iqGuide.pages(L,escFull,siteUrl,urlOf(L.lang))) writeContentPage(L,sub,page);
       const atMeta = require('./src/attachment/blank.json')[L.lang];
       const atForm = makePaper('attachment','../../',t('pages.pdf.meta',{pages:4,size:fmtSize(atMeta)}));
       for(const [sub,page] of attachment.pages(L,escFull,{endpoint:payEndpoint,site:cfg.siteUrl,minutes:offerMinutes,
@@ -2402,7 +2402,13 @@ for (const lang of thinkingIntl.languages) {
 }
 for (const L of locales) {
   const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
-  fs.writeFileSync(file, iqGuide.welcome(fs.readFileSync(file,'utf8'), L, escFull));
+  const source = fs.readFileSync(file,'utf8');
+  const html = iqGuide.welcome(source,L,escFull,{siteUrl,urlOf,hls,locales,def,og:OG_LOCALE});
+  fs.writeFileSync(file,html);
+  const date = contentDate(L.lang+':'+testPaths.iq, html, [
+    'src/locales/'+L.lang+'.json','src/iq-pilot/ru.html','src/iq-pilot/guide.js','src/iq-pilot/international.js'
+  ]);
+  pages.push({lang:L.lang,sub:testPaths.iq,date});
 }
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
@@ -2470,6 +2476,8 @@ for (const L of locales) {
   const src = path.join(ASSETS, 'og', L.lang + '.png');
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'og', L.lang + '.png')); else console.warn('WARNING: missing og image for ' + L.lang);
 }
+fs.mkdirSync(path.join(OUT,'og','iq'), { recursive:true });
+for (const L of locales) fs.copyFileSync(path.join(ASSETS,'og','iq',L.lang+'.png'), path.join(OUT,'og','iq',L.lang+'.png'));
 // og-картинки 10 пар совместимости: src/assets/og/pairs/<язык>-<пара>.png
 const ogPairs = path.join(ASSETS, 'og', 'pairs');
 if (fs.existsSync(ogPairs)) { fs.mkdirSync(path.join(OUT, 'og', 'pairs'), { recursive: true });

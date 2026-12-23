@@ -1045,6 +1045,61 @@
       "lead": "Choisissez la question qui vous intéresse. Comparez la durée des tests et découvrez ce que vous obtiendrez gratuitement, sans inscription.",
       "iq": {"name": "Test de QI", "text": "Résolvez des problèmes avec des formes, des nombres et des mots. Découvrez gratuitement une estimation de votre QI et le corrigé détaillé de chaque exercice.", "facts": ["24 questions · Sans limite de temps", "Corrigé gratuit", "Version pilote"], "button": "Passer le test de QI"},
       "iqGuide": {
+        "seo": {
+          "test": {
+            "title": "Test de QI gratuit en ligne avec corrigé détaillé",
+            "h1": "Test de QI gratuit en ligne",
+            "answer": "Résolvez 24 exercices de logique sans limite de temps. Consultez aussitôt votre score par partie et les explications de chaque réponse, sans inscription."
+          },
+          "points": "Score",
+          "table": "Exemples de scores sur 24 questions",
+          "questions": [
+            {
+              "q": "Puis-je passer le test de QI gratuitement et sans inscription ?",
+              "a": "Oui. Le résultat et les explications s’affichent à l’écran. Seule la commande du PDF personnalisé nécessite un paiement et une adresse e-mail."
+            },
+            {
+              "q": "Que signifie un score de 100 ici ?",
+              "a": "Vous avez répondu correctement à 12 questions sur 24. Dans de nombreux tests étalonnés, 100 correspond à la moyenne. Ce test pilote ne dispose pas encore de normes par âge permettant une telle comparaison."
+            }
+          ],
+          "what": {
+            "title": "Qu’est-ce que le QI et pourquoi la moyenne est-elle de 100 ?",
+            "answer": "Le quotient intellectuel (QI) est un score qui, dans un test étalonné, situe votre performance par rapport à celle d’un groupe de référence."
+          },
+          "patterns": {
+            "title": "Comment résoudre une matrice de formes dans un test de QI ?",
+            "answer": "Observez séparément la forme, la position et le remplissage des figures. Cherchez une règle sur les lignes de la matrice, puis vérifiez-la sur les colonnes."
+          },
+          "spatial": {
+            "title": "Raisonnement spatial et rotation mentale de 90 degrés",
+            "answer": "Suivez un point pendant que vous faites tourner la figure en pensée. Sa position finale permet de distinguer un quart de tour d’une image en miroir."
+          },
+          "numbers": {
+            "title": "Comment compléter une suite de nombres dans un test de QI ?",
+            "answer": "Calculez les écarts entre les nombres successifs. S’ils augmentent d’une quantité constante, déduisez le terme manquant et vérifiez-le à l’aide du dernier."
+          },
+          "verbal": {
+            "title": "Résoudre une analogie verbale à l’aide d’une phrase",
+            "answer": "Construisez une phrase avec les deux premiers mots. Remplacez-les par la seconde paire et vérifiez si le verbe et l’ordre des mots restent les mêmes."
+          },
+          "results": {
+            "title": "Calcul du score au test de QI sur notre échelle de 40 à 160",
+            "answer": "Ici, 17 bonnes réponses sur 24 donnent 125 points. Faute de normes par âge, ce score ne permet pas de vous situer parmi les personnes de votre âge."
+          },
+          "practice": {
+            "title": "Comment s’entraîner après un test de QI ?",
+            "answer": "Notez la règle qui vous a conduit à une erreur, modifiez une condition et essayez un autre exercice. Vous verrez si vous savez réutiliser la méthode."
+          },
+          "report": {
+            "title": "Résultat gratuit du test de QI et programme de 30 jours",
+            "answer": "Le score et le corrigé des 24 questions sont gratuits. Le PDF payant comprend une analyse personnalisée et 60 nouveaux exercices répartis sur 30 jours."
+          },
+          "faq": {
+            "title": "Test de QI en ligne, durée et accès aux résultats",
+            "answer": "Le test compte quatre parties de six questions notées et huit exemples en tout. Il n’y a pas de chronomètre. Vous pouvez revoir vos réponses avant de terminer."
+          }
+        },
         "labels": {
           "what": "Qu’est-ce que le QI ?",
           "results": "Interpréter son résultat",

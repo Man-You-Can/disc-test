@@ -33,3 +33,10 @@
 .iq-guide .iq-related div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:5px 16px}
 .iq-guide .iq-related a{display:block;color:var(--ink);font-weight:500;line-height:1.4;padding-block:9px;text-underline-offset:3px}
 @media print{.iq-guide .iq-start,.iq-guide .iq-related,.iq-guide #iq-count{display:none}}
+.iq-guide .iq-credit{font-size:.92em;color:var(--muted);margin:18px 0}
+.iq-guide .iq-credit a{color:inherit;text-underline-offset:3px}
+.iq-guide #score-table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;margin-block:20px;font-variant-numeric:tabular-nums}
+.iq-guide #score-table caption{font-weight:600;margin-bottom:8px}
+.iq-guide #score-table :is(th,td){padding:8px 10px;white-space:normal;text-align:center;border:1px solid var(--line-strong)}
+.iq-guide #score-table thead,.iq-guide #score-table tr:nth-child(even){background:var(--soft)}
+.iq-guide #score-table tbody th{font-weight:400}

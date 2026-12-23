@@ -20,17 +20,65 @@ function nav(L,start) {
   return [['iq',prefix,start], ...slugs.map(slug=>['iq:'+slug,route(slug),labels[slug]])];
 }
 
-// The standalone test keeps its own privacy and storage rules. Only the welcome
-// screen shows this compact version of the directory, never a scored question.
-function welcome(html,L,esc) {
-  const label=L.content.tests.iq.name;
-  const items=nav(L,L.content.tests.iq.button).slice(1);
-  const links=items.map(([,url,name])=>'<a href="'+url.slice(prefix.length)+'">'+esc(name)+'</a>').join('');
-  const head='<template class="welcome">';
+const cover=(site,lang)=>site+'/og/iq/'+lang+'.png';
+const ldJson = value => JSON.stringify(value).replace(/</g,'\\u003c');
+
+// Only the public welcome screen is in the initial document. The test runner
+// replaces it with the current private session when someone resumes the test.
+function welcome(html,L,esc,{siteUrl,urlOf,hls,locales,def,og}) {
+  const {d,labels}=data(L);
+  const label=L.content.tests.iq.name, seo=d.seo.test;
+  const url=urlOf(L.lang)+prefix, image=cover(siteUrl,L.lang);
+  const lang=x=>hls(x.lang)[0];
+  const alternates=locales.flatMap(x=>hls(x.lang).map(tag=>[tag,urlOf(x.lang)+prefix]));
+  if(locales.includes(def))alternates.push(['x-default',urlOf(def.lang)+prefix]);
+  const structured=[
+    {'@context':'https://schema.org','@type':'WebApplication','@id':url+'#test',
+     name:seo.h1,url,description:seo.answer,inLanguage:lang(L),image,
+     applicationCategory:'EducationalApplication',operatingSystem:'Any',browserRequirements:'JavaScript',
+     isAccessibleForFree:true,author:{'@type':'Organization',name:'DISC Test',url:siteUrl+'/'},
+     hasPart:slugs.map(slug=>({'@type':'WebPage',name:labels[slug],url:url+slug+'/'}))},
+    {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+      [L.ui['nav.home'],urlOf(L.lang)],[L.ui['nav.tests'],urlOf(L.lang)+'tests/'],[label,url]
+    ].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
+  ];
+  const headTags=[
+    '<link rel="canonical" href="'+url+'">',
+    ...alternates.map(([tag,href])=>'<link rel="alternate" hreflang="'+tag+'" href="'+href+'">'),
+    ...Object.entries({type:'website',site_name:'DISC Test',title:seo.title,description:seo.answer,url,
+      locale:og[L.lang],image,'image:width':1200,'image:height':630,'image:alt':seo.h1})
+      .map(([k,v])=>'<meta property="og:'+k+'" content="'+esc(v)+'">'),
+    ...locales.filter(x=>x.lang!==L.lang).map(x=>'<meta property="og:locale:alternate" content="'+og[x.lang]+'">'),
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:title" content="'+esc(seo.title)+'">',
+    '<meta name="twitter:description" content="'+esc(seo.answer)+'">',
+    '<meta name="twitter:image" content="'+image+'">',
+    '<script type="application/ld+json">'+ldJson(structured)+'</script>'
+  ].join('\n');
+  const links=slugs.map(key=>'<a href="'+key+'/">'+esc(labels[key])+'</a>').join('');
+  const head='<div class="welcome">';
   if(!html.includes(head)||html.includes('class="iq-directory"'))throw Error('Missing or duplicate IQ welcome screen for '+L.lang);
   const menu='<nav class="iq-directory" aria-label="'+esc(label)+'"><a href="../">'+esc(L.ui['nav.home'])+'</a>'+
     '<details class="navmenu iq-menu"><summary>'+esc(label)+'</summary><div class="navdrop">'+links+'</div></details></nav>';
+  const switcher='<details class="iq-langs"><summary>'+esc(L.ui.langLabel)+' · '+esc(L.name)+'</summary><div>'+
+    locales.map(x=>'<a href="'+urlOf(x.lang)+prefix+'" lang="'+lang(x)+'" hreflang="'+lang(x)+'" dir="'+x.dir+'"'+
+      (x.lang===L.lang?' aria-current="page"':'')+'>'+esc(x.name)+'</a>').join('')+'</div></details>';
+  const catalog=topics.map(key=>'<a class="topic" href="'+key+'/"><strong>'+esc(labels[key])+'</strong></a>').join('');
+  const more='<footer class="iq-more"><div><a href="../tests/">'+esc(L.ui['nav.tests'])+'</a>'+
+    ['results','report','faq'].map(key=>'<a href="'+key+'/">'+esc(labels[key])+'</a>').join('')+
+    '</div>'+switcher+'</footer>';
   const style=`<style>
+.iq-more{font-size:14px;margin:18px 6px 0;padding-top:12px;border-top:1px solid var(--line);line-height:1.55}
+.iq-more div{display:flex;flex-wrap:wrap;column-gap:18px}
+.iq-more a,.welcome .catalog a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+.iq-more a,.iq-more summary{display:inline-block;padding-block:8px}
+.iq-more summary{display:list-item;cursor:pointer}
+.iq-more a[aria-current]{font-weight:700}
+.welcome :is(.iq-more,.catalog) a:hover{text-decoration-color:currentColor}
+main .welcome .iq-summary{margin:16px 0;line-height:1.5;font-size:16px}
+main .welcome .startRow + .iq-topics{padding-top:22px}
+.welcome .catalog a{min-height:29px}
+.welcome h1,.welcome a{overflow-wrap:anywhere}
 .iq-directory{display:flex;align-items:center;gap:1.2em;margin:0 6px 14px;font-size:15px;position:relative}
 .iq-directory a,.iq-directory summary{display:block;color:var(--ink);cursor:pointer;text-decoration:none;padding-block:9px}
 .iq-directory summary{list-style:none;font-weight:600}.iq-directory summary::-webkit-details-marker{display:none}
@@ -49,7 +97,16 @@ document.addEventListener('click', function(e) {
   if(d&&!d.contains(e.target))d.open=false;
 });
 </script>`;
-  return html.replace(head,()=>head+menu).replace('</head>',()=>style+events+'</head>');
+  return html
+    .replace(/<meta name="robots"[^>]+>/,'<meta name="robots" content="index, follow, max-image-preview:large">')
+    .replace(/<title>.*?<\/title>/,()=>'<title>'+esc(seo.title)+'</title>')
+    .replace(/<meta name="description"[^>]+>/,()=>'<meta name="description" content="'+esc(seo.answer)+'">')
+    .replace('</head>',()=>headTags+'\n'+style+events+'</head>')
+    .replace(head,()=>head+menu)
+    .replace(/<h1>.*?<\/h1>/,()=>'<h1>'+esc(seo.h1)+'</h1>')
+    .replace('<div class="iq-summary"></div>',()=>'<div class="iq-summary">'+esc(seo.answer)+'</div>')
+    .replace('<div class="catalog"></div>',()=>'<h2 class="iq-topics">'+esc(labels.try)+'</h2><div class="catalog">'+catalog+'</div>'+more)
+    .replace('</head>','<noscript><style>.welcome .known,.welcome .startRow{display:none!important}</style></noscript></head>');
 }
 
 // These illustrations are independent examples, unrelated to the scored item bank.
@@ -77,11 +134,11 @@ const sliderJs=`(function(){
 })();`;
 const references = {
   what:[['https://dictionary.apa.org/iq','APA Dictionary of Psychology · IQ'],['https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf','International Test Commission · Guidelines for Translating and Adapting Tests (PDF)']],
-  results:[['https://dictionary.apa.org/deviation-iq','APA Dictionary of Psychology · Deviation IQ']],
+  results:[['https://dictionary.apa.org/iq','APA Dictionary of Psychology · IQ'],['https://dictionary.apa.org/deviation-iq','APA Dictionary of Psychology · Deviation IQ']],
   practice:[['https://doi.org/10.1016/j.intell.2018.01.003','Scharfen, Peters & Holling (2018) · Retest effects in cognitive ability tests']],
-  faq:[['https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf','International Test Commission · Guidelines for Translating and Adapting Tests (PDF)']]
+  faq:[['https://dictionary.apa.org/iq','APA Dictionary of Psychology · IQ'],['https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf','International Test Commission · Guidelines for Translating and Adapting Tests (PDF)']]
 };
-function pages(L,esc){
+function pages(L,esc,siteUrl,base){
   const {d,labels:t,sale}=data(L), iq=L.content.tests.iq;
   const p=s=>'<p>'+esc(s)+'</p>', h=s=>'<h2>'+esc(s)+'</h2>';
   const button='<a class="btn" href="../" data-goal="iq-article-start">'+esc(iq.button)+'</a>';
@@ -90,8 +147,13 @@ function pages(L,esc){
   const link=k=>'<a href="../'+k+'/">'+esc(t[k])+'</a>';
   const files=['src/iq-pilot/guide.js','src/iq-pilot/guide.css'];
   return slugs.map(key=>{
-    const a=d[key],title=a.title;
-    let body='',pageJs='',ldExtra=[];
+    const a=d[key],{title,answer}=d.seo[key],url=base+route(key);
+    const article=key!=='faq'&&key!=='report';
+    const application={'@id':url+'#'+(article?'article':'page'),isAccessibleForFree:true,
+      about:{'@type':'WebApplication','@id':base+prefix+'#test',name:iq.name,url:base+prefix}};
+    if(article)Object.assign(application,{headline:a.title,mainEntityOfPage:url});
+    if(references[key])application.citation=references[key].map(([href])=>href);
+    let body='',pageJs='';
     if(topics.includes(key)){
       let task='',solution='';
       if(key==='patterns')task=figure(key,esc(a.alt));
@@ -104,11 +166,12 @@ function pages(L,esc){
         const pair=(x,y)=>'<div class="iq-pair"><b>'+esc(x)+'</b><span aria-hidden="true">'+(L.dir==='rtl'?'←':'→')+'</span><b>'+esc(y)+'</b></div>';
         task=pair(a.from,a.to)+pair(a.tool,'?')+'<ul class="iq-options">'+[a.x,a.y,a.z].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
       }
-      body=p(a.method)+'<section class="iq-task">'+h(t.try)+p(a.prompt)+task+
+      body=p(a.method)+'<section class="iq-task" id="example">'+h(t.try)+p(a.prompt)+task+
         disclosure(t.reveal,solution+p(a.answer))+'</section>'+h(t.check)+p(a.tip);
     } else if(key==='faq'){
-      body='<div class="iq-faq">'+a.items.map(x=>disclosure(x.q,p(x.a))).join('')+'</div>';
-      ldExtra=[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:a.items.map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))}];
+      const questions=d.seo.questions.concat(a.items);
+      body='<div class="iq-faq">'+questions.map((x,i)=>'<details id="question-'+(i+1)+'"><summary>'+esc(x.q)+'</summary>'+p(x.a)+'</details>').join('')+'</div>';
+      application.mainEntity=questions.map((x,i)=>({'@type':'Question','@id':url+'#question-'+(i+1),name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}));
     } else if(key==='report'){
       body=h(t.free)+p(a.free)+h(t.paid)+p(a.paid)+p(a.example)+h(a.heading)+p(a.step)+
         '<section class="iq-task"><a href="../example.pdf" data-goal="iq-report-example">'+esc(sale.preview)+'</a>'+
@@ -120,14 +183,23 @@ function pages(L,esc){
           '<output class="iq-series" dir="ltr" for="iq-count" id="iq-equation">40 + 5 × 17 = 125</output></div>';
         pageJs=sliderJs;
       }
-      body+=h(a.first)+p(a.p)+h(a.second)+p(a.q)+h(a.third)+p(a.r);
-      if(key==='practice')body+='<section class="iq-task">'+h(t.try)+p(a.challenge)+series('5, 9, 17, 29, 45, ?, ?')+disclosure(t.reveal,p(a.answer))+'</section>';
+      body+=h(a.first)+p(a.p);
+      if(key==='results'){
+        const rows=[0,6,12,17,20,24].map(n=>'<tr><th scope="row">'+n+'</th><td>'+(40+5*n)+'</td></tr>');
+        body+='<table id="score-table"><caption>'+esc(d.seo.table)+'</caption><thead><tr><th scope="col">'+esc(t.correct)+
+          '</th><th scope="col">'+esc(d.seo.points)+'</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+      }
+      body+=h(a.second)+p(a.q)+h(a.third)+p(a.r);
+      if(key==='practice')body+='<section class="iq-task" id="example">'+h(t.try)+p(a.challenge)+series('5, 9, 17, 29, 45, ?, ?')+disclosure(t.reveal,p(a.answer))+'</section>';
     }
-    if(references[key])body+='<section class="iq-sources">'+h(t.sources)+'<ul>'+references[key].map(([url,name])=>'<li><a href="'+url+'"><bdi lang="en">'+esc(name)+'</bdi></a></li>').join('')+'</ul></section>';
+    if(references[key])body+='<section id="references" class="iq-sources">'+h(t.sources)+'<ul>'+references[key].map(([url,name])=>'<li><a href="'+url+'"><bdi lang="en">'+esc(name)+'</bdi></a></li>').join('')+'</ul></section>';
     const related='<section class="iq-related">'+h(t.related)+'<div>'+slugs.filter(k=>k!==key).map(link).join('')+'</div></section>';
-    return [route(key),{title,description:a.lead,navKey:'iq:'+key,article:key!=='faq'&&key!=='report',files,css,pageJs,ldExtra,
+    const byline='<p class="iq-credit"><a href="../../about/" rel="author">DISC Test · '+esc(L.ui['nav.about'])+'</a></p>';
+    const lead=['what','practice','verbal'].includes(key)?p(a.lead):'';
+    return [route(key),{title,description:answer,navKey:'iq:'+key,article,files,css,pageJs,application,
+      ldType:key==='faq'?'FAQPage':undefined,ogImage:cover(siteUrl,L.lang),
       crumbs:[{name:L.ui['nav.tests'],href:'../../tests/',sub:'tests/'},{name:iq.name,href:'../',sub:prefix},{name:t[key]}],
-      content:'<article class="iq-guide"><div class="eyebrow">'+esc(iq.name)+'</div><h1>'+esc(title)+'</h1><p class="lead">'+esc(a.lead)+'</p>'+body+
+      content:'<article class="iq-guide"><div class="eyebrow">'+esc(iq.name)+'</div><h1>'+esc(a.title)+'</h1><p class="lead" id="summary">'+esc(answer)+'</p>'+lead+body+byline+
         '<p class="iq-start">'+button+'</p>'+related+'</article>'}];
   });
 }

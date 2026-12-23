@@ -1045,6 +1045,61 @@
       "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
       "iq": {"name": "IQ test", "text": "Solve puzzles with shapes, numbers and words. Get an IQ estimate and see how to solve each question for free.", "facts": ["24 questions · No time limit", "Free solutions", "Pilot version"], "button": "Take the IQ test"},
       "iqGuide": {
+        "seo": {
+          "test": {
+            "title": "Free Online IQ Test with 24 Questions and Explanations",
+            "h1": "Take a free IQ test online",
+            "answer": "Try 24 untimed questions on shapes, numbers and words. See your score for each section and every solution right away. No sign-up or email required."
+          },
+          "points": "Test score",
+          "table": "Sample scores for a 24-question test",
+          "questions": [
+            {
+              "q": "Can I take the IQ test for free without signing up?",
+              "a": "Yes. You can see your score and all the explanations on screen. Only the optional personalized PDF requires payment and an email address."
+            },
+            {
+              "q": "What does a score of 100 mean here?",
+              "a": "It means you got 12 out of 24 right. Many standardized IQ tests set the average at 100. This pilot has no age norms, so 100 does not establish how you compare with your peers."
+            }
+          ],
+          "what": {
+            "title": "What is IQ and why is the average often 100?",
+            "answer": "IQ stands for intelligence quotient. A standardized IQ score compares your performance on a set of tasks with that of a reference group."
+          },
+          "patterns": {
+            "title": "How to solve IQ matrix puzzles with two rules",
+            "answer": "In a matrix puzzle, track shape, position and shading separately. Look for a rule across each row and check it down the columns before you pick a tile."
+          },
+          "spatial": {
+            "title": "Spatial reasoning practice with a 90° mental rotation",
+            "answer": "Track one corner as you turn a shape in your head. A quarter turn and a mirror reflection move that corner in different ways. Try it on a three-by-three grid."
+          },
+          "numbers": {
+            "title": "Number sequence questions on IQ tests, step by step",
+            "answer": "Subtract each number from the next. If the gaps grow by a fixed amount, use that pattern to fill the gap and check your answer against the final number."
+          },
+          "verbal": {
+            "title": "How to solve verbal analogies on an IQ test",
+            "answer": "Turn the first pair of words into a sentence. If the same verb works with both pairs in the same order, you have a relationship you can test."
+          },
+          "results": {
+            "title": "IQ test score calculator for our 40–160 scale",
+            "answer": "On this test, 17 correct answers out of 24 give 125 points. The score is based on your correct answers. There are no age norms for comparing it with your peers."
+          },
+          "practice": {
+            "title": "How to practice IQ questions and learn from mistakes",
+            "answer": "Write down the rule behind a wrong answer, change one condition and try a fresh problem. This helps you check what you learned even if you remember the old answer."
+          },
+          "report": {
+            "title": "Free IQ results and the 30-day PDF practice plan",
+            "answer": "The score and solutions to all 24 questions are free. The optional paid PDF adds a review of your answers and 60 new exercises with solutions over 30 days."
+          },
+          "faq": {
+            "title": "IQ test FAQ on timing, questions and free results",
+            "answer": "The test has four sections of six scored questions and eight practice examples in total. There’s no timer, and you can review your answers before finishing."
+          }
+        },
         "labels": {
           "what": "What is IQ?",
           "results": "Understanding your score",

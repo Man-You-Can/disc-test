@@ -1045,6 +1045,61 @@
       "lead": "Was möchten Sie über sich erfahren? Vergleichen Sie, wie lange die Tests dauern und welche Ergebnisse Sie kostenlos und ohne Anmeldung erhalten.",
       "iq": {"name": "IQ-Test", "text": "Lösen Sie Aufgaben mit Figuren, Zahlen und Wörtern. Sie erhalten kostenlos eine erste Einschätzung Ihres IQ und die Lösungswege zu allen Aufgaben.", "facts": ["24 Aufgaben · Ohne Zeitlimit", "Kostenlose Lösungswege", "Pilotversion"], "button": "IQ-Test starten"},
       "iqGuide": {
+        "seo": {
+          "test": {
+            "title": "Kostenloser IQ-Test online mit Lösungen und Auswertung",
+            "h1": "Kostenloser IQ-Test online",
+            "answer": "Lösen Sie 24 Aufgaben zu Figuren, Zahlen und Wörtern ohne Zeitdruck. Die Ergebnisse für alle vier Teile und die Lösungswege sehen Sie sofort, ohne Anmeldung."
+          },
+          "points": "Punktwert",
+          "table": "Beispiele für die Auswertung von 24 Aufgaben",
+          "questions": [
+            {
+              "q": "Kann ich den IQ-Test kostenlos und ohne Anmeldung machen?",
+              "a": "Ja. Sie sehen Ihr Ergebnis und alle Erklärungen direkt am Bildschirm. Nur das persönliche PDF ist kostenpflichtig und erfordert eine E-Mail-Adresse."
+            },
+            {
+              "q": "Was bedeuten hier 100 Punkte?",
+              "a": "Sie haben 12 von 24 Aufgaben richtig gelöst. Bei vielen normierten Tests ist 100 der Mittelwert. Für diesen Pilotversuch gibt es noch keine Altersnormen, die einen solchen Vergleich erlauben."
+            }
+          ],
+          "what": {
+            "title": "Was ist der IQ und warum liegt der Durchschnitt oft bei 100?",
+            "answer": "IQ steht für Intelligenzquotient. Bei einem normierten Test zeigt der Wert, wie Ihre Leistung im Vergleich zu der einer Bezugsgruppe ausfällt."
+          },
+          "patterns": {
+            "title": "Matrizen im IQ-Test lösen und Figurenmuster erkennen",
+            "answer": "Betrachten Sie Form, Lage und Füllung getrennt. Suchen Sie in den Zeilen der Matrix nach einer Regel und prüfen Sie diese anschließend in den Spalten."
+          },
+          "spatial": {
+            "title": "Räumliches Denken üben mit einer Drehung um 90 Grad",
+            "answer": "Verfolgen Sie einen Punkt, während Sie die Figur im Kopf drehen. An seiner neuen Position können Sie eine Vierteldrehung von einer Spiegelung unterscheiden."
+          },
+          "numbers": {
+            "title": "Zahlenreihen im IQ-Test mit Differenzen lösen",
+            "answer": "Bilden Sie die Differenzen benachbarter Zahlen. Steigen sie gleichmäßig an, lässt sich die fehlende Zahl berechnen und mit der letzten Zahl überprüfen."
+          },
+          "verbal": {
+            "title": "Wortanalogien im IQ-Test mit Lösungsbeispiel",
+            "answer": "Bilden Sie aus dem ersten Wortpaar einen Satz. Setzen Sie das zweite Paar ein und prüfen Sie, ob das Verb bei gleicher Reihenfolge noch passt."
+          },
+          "results": {
+            "title": "So berechnen wir den Testwert auf der Skala von 40 bis 160",
+            "answer": "17 von 24 richtigen Antworten ergeben in diesem IQ-Test 125 Punkte. Für einen Vergleich mit Gleichaltrigen fehlen bisher die Altersnormen."
+          },
+          "practice": {
+            "title": "Nach dem IQ-Test gezielt üben und Fehler verstehen",
+            "answer": "Schreiben Sie die Regel auf, die zum Fehler geführt hat. Ändern Sie eine Bedingung und testen Sie an einer neuen Aufgabe, ob Sie die Methode anwenden können."
+          },
+          "report": {
+            "title": "IQ-Test mit kostenloser Auswertung und 30-Tage-Plan",
+            "answer": "Den Punktwert und die Lösungen aller 24 Aufgaben sehen Sie kostenlos. Das kostenpflichtige PDF enthält eine persönliche Analyse und 60 neue Übungen für 30 Tage."
+          },
+          "faq": {
+            "title": "Häufige Fragen zu Dauer und Auswertung des IQ-Tests",
+            "answer": "Der Test hat vier Teile mit je sechs gewerteten Aufgaben und insgesamt acht Beispielen. Es gibt kein Zeitlimit. Antworten lassen sich vor dem Abschluss ändern."
+          }
+        },
         "labels": {
           "what": "Was ist der IQ?",
           "results": "Ergebnis verstehen",

@@ -1045,6 +1045,61 @@
       "lead": "Wybierz pytanie, które Cię interesuje. Porównaj czas potrzebny na każdy test i zobacz, jakie wyniki otrzymasz bezpłatnie i bez rejestracji.",
       "iq": {"name": "Test IQ", "text": "Rozwiąż zadania z figurami, liczbami i słowami. Bezpłatnie poznasz swoje szacunkowe IQ i zobaczysz, jak krok po kroku rozwiązać każde zadanie.", "facts": ["24 zadania · Bez limitu czasu", "Bezpłatne omówienie", "Wersja pilotażowa"], "button": "Rozwiąż test IQ"},
       "iqGuide": {
+        "seo": {
+          "test": {
+            "title": "Darmowy test IQ online z wynikiem i wyjaśnieniami",
+            "h1": "Darmowy test IQ online",
+            "answer": "Rozwiąż 24 zadania z figurami, liczbami i słowami bez limitu czasu. Od razu zobaczysz wynik każdej części i wyjaśnienia odpowiedzi, bez rejestracji."
+          },
+          "points": "Liczba punktów",
+          "table": "Przykładowe wyniki dla 24 zadań",
+          "questions": [
+            {
+              "q": "Czy mogę rozwiązać test IQ za darmo i bez rejestracji?",
+              "a": "Tak. Wynik i wyjaśnienia zobaczysz od razu na ekranie. Płatność i adres e-mail są potrzebne tylko przy zamówieniu indywidualnego raportu PDF."
+            },
+            {
+              "q": "Co oznacza tutaj 100 punktów?",
+              "a": "To 12 poprawnych odpowiedzi na 24. W wielu testach z ustalonymi normami 100 oznacza średnią. W tej wersji pilotażowej nie mamy jeszcze norm pozwalających na porównanie wyniku z wynikami rówieśników."
+            }
+          ],
+          "what": {
+            "title": "Czym jest iloraz inteligencji i skąd średnia IQ 100?",
+            "answer": "IQ to iloraz inteligencji. W teście z ustalonymi normami pokazuje, jak wynik danej osoby wypada na tle wyników grupy odniesienia."
+          },
+          "patterns": {
+            "title": "Jak rozwiązywać matryce z figurami w teście IQ?",
+            "answer": "Przeanalizuj osobno kształt, położenie i wypełnienie figur. Poszukaj reguły w wierszach matrycy, a następnie sprawdź, czy działa także w kolumnach."
+          },
+          "spatial": {
+            "title": "Wyobraźnia przestrzenna i obrót figury o 90 stopni",
+            "answer": "Śledź jeden punkt podczas obracania figury w myślach. Jego końcowe położenie pomoże Ci odróżnić ćwierć obrotu od odbicia lustrzanego."
+          },
+          "numbers": {
+            "title": "Jak uzupełniać ciągi liczbowe w teście IQ?",
+            "answer": "Oblicz różnice między sąsiednimi liczbami. Jeśli rosną o stałą wartość, wyznacz brakującą liczbę i sprawdź wynik za pomocą ostatniego wyrazu ciągu."
+          },
+          "verbal": {
+            "title": "Analogie słowne w teście IQ na przykładzie",
+            "answer": "Ułóż zdanie z pierwszą parą słów. Wstaw w ich miejsce drugą parę i sprawdź, czy przy tej samej kolejności nadal pasuje ten sam czasownik."
+          },
+          "results": {
+            "title": "Jak obliczamy wynik testu IQ w skali od 40 do 160?",
+            "answer": "W tym teście 17 poprawnych odpowiedzi na 24 daje 125 punktów. Brakuje jeszcze norm wiekowych, które pozwoliłyby porównać wynik z wynikami rówieśników."
+          },
+          "practice": {
+            "title": "Jak ćwiczyć po teście IQ i uczyć się na błędach?",
+            "answer": "Zapisz regułę, która doprowadziła do błędu. Zmień jeden warunek i sprawdź na nowym zadaniu, czy umiesz zastosować poznaną metodę."
+          },
+          "report": {
+            "title": "Bezpłatny wynik testu IQ i plan ćwiczeń na 30 dni",
+            "answer": "Wynik i rozwiązania wszystkich 24 zadań są bezpłatne. Płatny PDF zawiera indywidualną analizę odpowiedzi i 60 nowych ćwiczeń na 30 dni."
+          },
+          "faq": {
+            "title": "Test IQ online — pytania o czas i dostęp do wyniku",
+            "answer": "Test obejmuje cztery części po sześć punktowanych zadań oraz łącznie osiem przykładów. Nie ma limitu czasu. Przed zakończeniem możesz sprawdzić odpowiedzi."
+          }
+        },
         "labels": {
           "what": "Czym jest IQ?",
           "results": "Jak odczytać wynik",
