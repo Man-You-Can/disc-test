@@ -54,10 +54,12 @@ for(const lang of cfg.languages){
   assert(page.includes('dir="'+(lang==='ar'?'rtl':'ltr')+'"'),lang);
   assert(page.includes('<h1>'+copy.title+'</h1>'),lang);
   assert(js.includes('lang:T.lang')&&js.includes('"lang":"'+lang+'"')&&js.includes(copy.pages),lang);
-  const options=[...page.matchAll(/<option [^>]+value="([^"]+)" data-lang="([^"]+)"( selected)?>/g)];
+  assert(page.match(/<summary[^>]*>[\s\S]*?<\/summary>/)?.[0].includes('href="#flag-'+lang+'"'),lang);
+  const options=[...page.matchAll(/<a href="([^"]+)" [^>]*data-lang="([^"]+)"( aria-current="page")?>(.*?)<\/a>/g)];
   assert.deepEqual(options.map(x=>x[2]),cfg.languages);
   const current=new URL(prefix+'portrait/',cfg.siteUrl);
-  for(const [,value,target,selected] of options){
+  for(const [,value,target,selected,content] of options){
+    assert(content.includes('href="#flag-'+target+'"')&&page.includes('<symbol id="flag-'+target+'"'),lang+' '+target);
     assert.equal(new URL(value,current).pathname,'/'+(target===cfg.defaultLang?'':target+'/')+'portrait/');
     assert.equal(!!selected,target===lang);
   }

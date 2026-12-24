@@ -15,7 +15,7 @@ const russianDocs={
   refund:['Для полного портрета личности применяются общие правила возврата персональных отчётов. При расчёте возврата учитывается фактически внесённая доплата.']
 };
 const literal=x=>JSON.stringify(x).replace(/</g,'\\u003c');
-module.exports=function buildPortrait(out,endpoint,blocks,{L,locales,pathOf,hl,escFull,arrow}){
+module.exports=function buildPortrait(out,endpoint,blocks,{L,locales,pathOf,hl,escFull,arrow,flag,flagSprite}){
  const {lang,ui,content:c}=L,base=path.join(out,pathOf(lang)),folder=path.join(base,'portrait');
  const copy=require('../locales/portrait/'+lang+'.json');
  const a=require('../attachment/lang/'+lang+'.json'),bf=c.bigfive,career=c.careerTest;
@@ -55,10 +55,12 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,locales,pathOf,hl,e
    return file+'?v='+crypto.createHash('sha256').update(data).digest('hex').slice(0,12);
  };
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,TESTS:ui['nav.tests'],LOGIN:copy.login,
-   LOADING:copy.loading,NOSCRIPT:copy.noscript,LANGUAGE:ui.langLabel,PRIVACY:ui['nav.privacy'],
+   LOADING:copy.loading,NOSCRIPT:copy.noscript,LANGUAGE:ui.langLabel,NAME:L.name,PRIVACY:ui['nav.privacy'],
    OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',read('page.css'))};
- const options=locales.map(x=>`<option lang="${hl(x.lang)}" dir="${x.dir}" value="${root+pathOf(x.lang)}portrait/" data-lang="${x.lang}"${lang===x.lang?' selected':''}>${escFull(x.name)}</option>`).join('');
+ const options=locales.map(x=>`<a href="${root+pathOf(x.lang)}portrait/" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}"${lang===x.lang?' aria-current="page"':''}>${flag(x.lang)}<bdi>${escFull(x.name)}</bdi></a>`).join('');
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
+   if(key==='FLAGS')return flagSprite(locales.map(x=>x.lang));
+   if(key==='FLAG')return flag(lang);
    if(key==='OPTIONS')return options;
    if(!vars[key])throw Error(lang+' portrait: '+key);
    return escFull(vars[key]);
