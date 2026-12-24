@@ -1303,7 +1303,7 @@ html:has(#checkout[open]){overflow:hidden}
 #checkout .co-count button{width:37px;min-height:42px;font-size:20px}
 #checkout #co-n{width:48px;appearance:textfield;text-align:center;font-size:16px}
 #checkout #co-n::-webkit-inner-spin-button,#checkout #co-n::-webkit-outer-spin-button{appearance:none;margin:0}
-#checkout .co-total{border-top:1px solid var(--line);padding-block:15px 7px;margin-top:16px}
+#checkout .co-total{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
 #checkout [data-amount]{font-size:23px;line-height:1.15;font-weight:600;text-align:end}
 #checkout .co-panel,#checkout fieldset{display:grid;gap:14px;border:none;padding:0;margin:0}
 #checkout .co-panel{padding-block:6px}
@@ -1319,6 +1319,8 @@ html:has(#checkout[open]){overflow:hidden}
 #checkout .co-legal{display:flex;flex-wrap:wrap;gap:6px 16px}
 #checkout .co-check{display:flex;align-items:flex-start;font-weight:400;gap:10px;cursor:pointer;line-height:1.42}
 #checkout .co-check input{flex-shrink:0;width:19px;height:19px;min-height:0;margin:1px 0;accent-color:var(--accent);cursor:pointer;padding:0;appearance:auto}
+#checkout .co-sent{padding:12px 14px;border-radius:10px;background:var(--soft-blue);font-size:14px}
+#checkout .co-sent bdi{font-weight:600;overflow-wrap:anywhere}
 #checkout .co-pin{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
 #checkout .co-pin button{min-height:44px}
 #checkout .co-panel small,#checkout .co-panel details p{font-size:13px;font-weight:400;color:var(--muted)}
@@ -1417,7 +1419,6 @@ html:has(#checkout[open]){overflow:hidden}
     <div id="home"><div class="heading"><h2>Dla siebie i bliskich</h2><a class="under" href="#personal-catalog">Pełny katalog <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
     <p class="subtitle">Wszystkie testy i krótkie wyniki są bezpłatne. Możesz zamówić szczegółowy raport PDF dla siebie lub dla dwóch osób.</p><div class="tasks" role="group" aria-label="Dla siebie i bliskich"><button type="button" data-cat="person" aria-pressed="false"><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-1a7 7 0 0 1 14 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8Z"/></svg></span><b>Raporty indywidualne</b></button><button type="button" data-cat="pairs" aria-pressed="false"><span class="mark red"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-1a6 6 0 0 0-12 0v1M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4a3.5 3.5 0 0 1 0 6.7M17 14a5 5 0 0 1 4 5v1"/></svg></span><b>Raporty dla dwojga</b></button><button type="button" data-cat="gift" aria-pressed="false"><span class="mark orange"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v9h16v-9M3 8h18v4H3ZM12 8v13M12 8C1 8 6-4 12 8c11 0 6-12 0 0Z"/></svg></span><b>Bony podarunkowe</b></button></div></div><section id="calc" hidden>
     <div class="heading"><h2>Ile kosztują testy?</h2><a class="under" href="#catalog">Pełny katalog <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-    <p class="subtitle">Firmy zarejestrowane w Rosji płacą w rublach (RUB), pozostałe w dolarach amerykańskich (USD).</p>
     <div class="estimate"><div class="configure">
       <div class="person-count"><label for="svc-market">Kraj rejestracji</label>
         <select id="svc-market"><option value="RUB">Rosja · RUB</option><option value="USD" selected>Inny kraj · USD</option></select></div>
@@ -1654,8 +1655,6 @@ html:has(#checkout[open]){overflow:hidden}
           <div><span>Razem</span><bdi data-amount></bdi></div>
           <small data-per></small>
         </div>
-        <small data-hint>Kwota zależy od kraju rejestracji firmy. Zobaczysz ją przed płatnością.</small>
-        <small data-fx hidden>Firmy zarejestrowane w Rosji płacą w rublach (RUB), pozostałe w dolarach amerykańskich (USD).</small>
       </div>
       <div class="co-panel">
         <fieldset hidden disabled data-stages="choose login signup register" class=""><b>Masz konto firmowe?</b>
@@ -1664,8 +1663,8 @@ html:has(#checkout[open]){overflow:hidden}
         <fieldset hidden disabled data-stages="forgot reset" class="co-line"><b>Zresetuj hasło</b><button type="button" class="co-link" data-co="login">Wstecz</button></fieldset>
         <fieldset hidden disabled data-stages="login signup forgot" class=""><label><span>Służbowy adres e-mail</span><input name="email" required type="email" autocomplete="username" maxlength="120" dir="ltr"></label></fieldset>
         <fieldset hidden disabled data-stages="signup" class=""><small>Wyślemy kod na służbowy adres e-mail, aby potwierdzić rejestrację.</small></fieldset>
-        <fieldset hidden disabled data-stages="register reset" class=""><div><span data-code-note></span> <button type="button" class="co-link" data-co="edit">Edytuj</button></div>
-          <div class="co-pin"><label><span>8-cyfrowy kod</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" dir="ltr"></label>
+        <fieldset hidden disabled data-stages="register reset" class=""><div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> <button type="button" class="co-link" data-co="edit">Edytuj</button></div>
+          <div class="co-pin"><label><span>8-cyfrowy kod</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
           <button type="button" class="co-link" data-co="resend">Wyślij kod ponownie</button></div></fieldset>
         <fieldset hidden disabled data-stages="login register reset" class=""><label><span>Hasło (co najmniej 10 znaków)</span><input name="password" required type="password" minlength="10" maxlength="200" autocomplete="current-password"></label></fieldset>
         <fieldset hidden disabled data-stages="owner company limited" class=""><div class="co-line"><bdi data-mail></bdi><button type="button" class="co-link" data-co="logout">Wyloguj się</button></div></fieldset>
@@ -1679,7 +1678,7 @@ html:has(#checkout[open]){overflow:hidden}
         </div>
         <label><span>Pełna nazwa firmy</span><input name="legal" required autocomplete="organization" maxlength="150"></label>
         <small>Po rejestracji nie można zmienić kraju, numeru rejestracyjnego ani pełnej nazwy firmy.</small>
-        <details><summary>Warunki korzystania z konta</summary><p>Wyniki i pliki PDF są dostępne przez dwa lata. Zaproszenia wygasają po siedmiu dniach. Szkice są usuwane po ukończeniu, anulowaniu lub wygaśnięciu testu. Nie wykorzystujemy danych do reklam ani list mailingowych. W dziale Pomoc możesz poprosić o kopię, poprawienie lub usunięcie danych.</p><p>Tylko Ty widzisz swoje odpowiedzi i osobiste pliki PDF. Firma widzi status i datę ukończenia testu. Możesz udostępnić podsumowania DISC, Wielkiej Piątki i profilu zawodowego. Raport zespołowy DISC wymaga osobnej zgody.</p><p>Wykorzystuj wyniki do rozmów o rozwoju. Unikaj podejmowania decyzji kadrowych wyłącznie na podstawie testów.</p><p>Kup od 3 do 1000 raportów w jednym zamówieniu. Rabat obejmuje cały koszyk od 50 i 100 raportów. Kredyty są ważne przez 12 miesięcy od płatności.</p><p>Firmy zarejestrowane w Rosji płacą w rublach (RUB), pozostałe w dolarach amerykańskich (USD).</p></details></fieldset>
+        <details><summary>Warunki korzystania z konta</summary><p>Wyniki i pliki PDF są dostępne przez dwa lata. Zaproszenia wygasają po siedmiu dniach. Szkice są usuwane po ukończeniu, anulowaniu lub wygaśnięciu testu. Nie wykorzystujemy danych do reklam ani list mailingowych. W dziale Pomoc możesz poprosić o kopię, poprawienie lub usunięcie danych.</p><p>Tylko Ty widzisz swoje odpowiedzi i osobiste pliki PDF. Firma widzi status i datę ukończenia testu. Możesz udostępnić podsumowania DISC, Wielkiej Piątki i profilu zawodowego. Raport zespołowy DISC wymaga osobnej zgody.</p><p>Wykorzystuj wyniki do rozmów o rozwoju. Unikaj podejmowania decyzji kadrowych wyłącznie na podstawie testów.</p><p>Kup od 3 do 1000 raportów w jednym zamówieniu. Rabat obejmuje cały koszyk od 50 i 100 raportów. Kredyty są ważne przez 12 miesięcy od płatności.</p></details></fieldset>
         <fieldset hidden disabled data-stages="register" class=""><label class="co-check"><input type="checkbox" required name="accountTerms"><span>Akceptuję warunki korzystania z konta. Utworzenie konta nie oznacza zgody na udostępnianie moich wyników.</span></label></fieldset>
         <fieldset hidden disabled data-stages="register company" class=""><label class="co-check"><input type="checkbox" required name="authorized"><span>Potwierdzam, że mam prawo reprezentować firmę. Zaproszone osoby zobaczą mój służbowy adres e-mail.</span></label></fieldset>
         <fieldset hidden disabled data-stages="owner company register" class=""><div class="co-legal"><a href="../offer/" target="_blank" rel="noopener">Regulamin sprzedaży</a>
@@ -2298,7 +2297,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   window.addEventListener('hashchange',()=>route());
   route(false);
-})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"pl-PL","labels":{"workKit":"Profil pracy","careerKit":"Rozwój zawodowy","leadKit":"Rozwój przywództwa","fullKit":"Kompleksowa ocena","DISC":"DISC · standard","BF":"Wielka Piątka · standard","CAREER":"Profil zawodowy","DISC_PLUS":"DISC · premium","BF_PLUS":"Wielka Piątka · premium","THINKING":"Rozumowanie · 30 dni ćwiczeń","participants":"Uczestnicy","total":"Razem","offer":"Kup więcej za mniej","qty":"Liczba testów","tierHint":"Cena zależy od wielkości zamówienia. Dla standardowej Wielkiej Piątki cena {bf} za raport obowiązuje także od 10 raportów tej wersji.","invalid":"Sprawdź wprowadzone dane.","size":"Wybierz od 1 do 200 osób na grupę."},"per":"Za osobę","checkout":{"lang":"pl","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"Wyślij kod","login":"Zaloguj się","pay":"Przejdź do płatności","reset":"Zresetuj hasło","retry":"Spróbuj ponownie","loading":"Wczytywanie…","registration":"Numer rejestrowy lub podatkowy firmy","price":"Cena się zmieniła. Oblicz ponownie i potwierdź.","invalidPin":"Kod jest nieprawidłowy lub wygasł.","credentials":"Nieprawidłowy e-mail lub hasło.","invalidRegistration":"Sprawdź numer firmy.","invalidInn":"Sprawdź rosyjski numer podatkowy INN (10 lub 12 cyfr).","cnpj":"Nieprawidłowy CNPJ. Sprawdź cyfry.","duplicate":"Firma jest już zarejestrowana. Poproś HR o zaproszenie lub skontaktuj się z pomocą techniczną.","invalid":"Sprawdź wprowadzone dane.","conflict":"Dane się zmieniły. Odśwież stronę.","pending":"W trakcie weryfikacji","blocked":"Dostęp zawieszony","unavailable":"Usługa niedostępna. Spróbuj ponownie.","session":"Sesja wygasła. Zaloguj się ponownie.","forbidden":"Brak uprawnień do tej czynności.","missing":"Element jest niedostępny lub dostęp wygasł.","pilot":"Aby uzyskać dostęp, skontaktuj się z doradcą.","rate":"Zbyt wiele prób. Spróbuj ponownie później.","range":"Wpisz liczbę całkowitą od 3 do 1000.","countryFixed":"Po rejestracji nie można zmienić kraju, numeru rejestracyjnego ani pełnej nazwy firmy.","market":"Wybierz kraj rejestracji.","createPay":"Utwórz konto i przejdź do płatności","newPassword":"Nowe hasło (min. 10 znaków)","received":"Kod został wysłany na adres {email}. Jest ważny przez 10 minut.","signupCode":"Wpisz kod z wiadomości na adres {email} w ciągu 10 minut. Jeśli masz już konto, wybierz „Tak, zaloguj się”.","password":"Hasło (co najmniej 10 znaków)"}}},(function quote(skus,n,rates) {
+})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"pl-PL","labels":{"workKit":"Profil pracy","careerKit":"Rozwój zawodowy","leadKit":"Rozwój przywództwa","fullKit":"Kompleksowa ocena","DISC":"DISC · standard","BF":"Wielka Piątka · standard","CAREER":"Profil zawodowy","DISC_PLUS":"DISC · premium","BF_PLUS":"Wielka Piątka · premium","THINKING":"Rozumowanie · 30 dni ćwiczeń","participants":"Uczestnicy","total":"Razem","offer":"Kup więcej za mniej","qty":"Liczba testów","tierHint":"Cena zależy od wielkości zamówienia. Dla standardowej Wielkiej Piątki cena {bf} za raport obowiązuje także od 10 raportów tej wersji.","invalid":"Sprawdź wprowadzone dane.","size":"Wybierz od 1 do 200 osób na grupę."},"per":"Za osobę","checkout":{"lang":"pl","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"Wyślij kod","login":"Zaloguj się","pay":"Przejdź do płatności","reset":"Zresetuj hasło","retry":"Spróbuj ponownie","loading":"Wczytywanie…","registration":"Numer rejestrowy lub podatkowy firmy","price":"Cena się zmieniła. Oblicz ponownie i potwierdź.","invalidPin":"Kod jest nieprawidłowy lub wygasł.","credentials":"Nieprawidłowy e-mail lub hasło.","invalidRegistration":"Sprawdź numer firmy.","invalidInn":"Sprawdź rosyjski numer podatkowy INN (10 lub 12 cyfr).","cnpj":"Nieprawidłowy CNPJ. Sprawdź cyfry.","duplicate":"Firma jest już zarejestrowana. Poproś HR o zaproszenie lub skontaktuj się z pomocą techniczną.","invalid":"Sprawdź wprowadzone dane.","conflict":"Dane się zmieniły. Odśwież stronę.","pending":"W trakcie weryfikacji","blocked":"Dostęp zawieszony","unavailable":"Usługa niedostępna. Spróbuj ponownie.","session":"Sesja wygasła. Zaloguj się ponownie.","forbidden":"Brak uprawnień do tej czynności.","missing":"Element jest niedostępny lub dostęp wygasł.","pilot":"Aby uzyskać dostęp, skontaktuj się z doradcą.","rate":"Zbyt wiele prób. Spróbuj ponownie później.","range":"Wpisz liczbę całkowitą od 3 do 1000.","countryFixed":"Po rejestracji nie można zmienić kraju, numeru rejestracyjnego ani pełnej nazwy firmy.","market":"Wybierz kraj rejestracji.","createPay":"Utwórz konto i przejdź do płatności","newPassword":"Nowe hasło (min. 10 znaków)","received":"Jeśli masz już konto, kod został wysłany na adres {email}. Jest ważny przez 10 minut.","signupCode":"Jeśli ten adres nie jest jeszcze zarejestrowany, kod został wysłany na adres {email}. Jest ważny przez 10 minut.","password":"Hasło (co najmniej 10 znaków)"}}},(function quote(skus,n,rates) {
   const count=skus.length*n;
   if(!Number.isInteger(n)||count<3||count>1000)return null;
   const tier=count>=100?2:count>=50?1:0;
@@ -2341,8 +2340,6 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     command('plus').disabled=n>=max;
     get('[data-parts]').textContent=skus.length>1?skus.map(k=>labels[k]).join(' + '):'';
     get('#co-range').textContent=p?labels.qty+' · '+p.count:labels.participants+' · '+min+'–'+max;
-    get('[data-hint]').hidden=!!country();
-    get('[data-fx]').hidden=!country();
     const amount=revised?.amount??p?.amount;
     get('[data-amount]').textContent=p?fmt(amount):'—';
     get('[data-per]').textContent=p?c.per+' · '+fmt(amount/n):'';
@@ -2367,8 +2364,13 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     f.password.previousElementSibling.textContent=stage==='login'?t.password:t.newPassword;
     if(stage==='company'&&!f.name.value)f.name.value=user.name;
     if(stage==='owner'||stage==='company'||stage==='limited')get('[data-mail]').textContent=user.email;
-    if(stage==='register'||stage==='reset')get('[data-code-note]').textContent=
-      (stage==='register'?t.signupCode:t.received).replace('{email}',()=>'\u2066'+f.email.value+'\u2069');
+    if(stage==='register'||stage==='reset'){
+      const [before,after]=(stage==='register'?t.signupCode:t.received).split('{email}');
+      const address=document.createElement('bdi');
+      address.dir='ltr';
+      address.textContent=f.email.value;
+      get('[data-code-note]').replaceChildren(before,address,after);
+    }
     if(stage==='company'||stage==='register'){
       if(f.country.options.length===1){
         const collator=new Intl.Collator(loc);

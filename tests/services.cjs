@@ -15,6 +15,11 @@ for (const lang of cfg.languages) {
   assert.ok(content.includes('<h1>'+escape(copy.title)+'</h1>'),lang);
   assert.doesNotMatch(content,/\{[a-zA-Z_]\w*\}|undefined|\[object Object\]|__\w+__|<!--svc-/);
   assert.equal((content.match(/data-buy="/g)||[]).length,7);
+  assert(!content.includes(escape(t.fx))&&!content.includes('data-fx'),lang+' currency footnote');
+  for(const key of ['received','signupCode']){
+    const template=require('../src/locales/services/checkout.json')[lang][key];
+    assert.equal(template.split('{email}').length,2,lang+' '+key);
+  }
   for(const key of ['workKit','careerKit','leadKit','fullKit','DISC','calc']){
     assert(content.includes('data-buy="'+key+'" aria-haspopup="dialog">'+escape(c.product.pay.button)),lang+' '+key);
   }

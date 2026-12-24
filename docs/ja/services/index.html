@@ -1272,7 +1272,7 @@ html:has(#checkout[open]){overflow:hidden}
 #checkout .co-count button{width:37px;min-height:42px;font-size:20px}
 #checkout #co-n{width:48px;appearance:textfield;text-align:center;font-size:16px}
 #checkout #co-n::-webkit-inner-spin-button,#checkout #co-n::-webkit-outer-spin-button{appearance:none;margin:0}
-#checkout .co-total{border-top:1px solid var(--line);padding-block:15px 7px;margin-top:16px}
+#checkout .co-total{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
 #checkout [data-amount]{font-size:23px;line-height:1.15;font-weight:600;text-align:end}
 #checkout .co-panel,#checkout fieldset{display:grid;gap:14px;border:none;padding:0;margin:0}
 #checkout .co-panel{padding-block:6px}
@@ -1288,6 +1288,8 @@ html:has(#checkout[open]){overflow:hidden}
 #checkout .co-legal{display:flex;flex-wrap:wrap;gap:6px 16px}
 #checkout .co-check{display:flex;align-items:flex-start;font-weight:400;gap:10px;cursor:pointer;line-height:1.42}
 #checkout .co-check input{flex-shrink:0;width:19px;height:19px;min-height:0;margin:1px 0;accent-color:var(--accent);cursor:pointer;padding:0;appearance:auto}
+#checkout .co-sent{padding:12px 14px;border-radius:10px;background:var(--soft-blue);font-size:14px}
+#checkout .co-sent bdi{font-weight:600;overflow-wrap:anywhere}
 #checkout .co-pin{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
 #checkout .co-pin button{min-height:44px}
 #checkout .co-panel small,#checkout .co-panel details p{font-size:13px;font-weight:400;color:var(--muted)}
@@ -1386,7 +1388,6 @@ html:has(#checkout[open]){overflow:hidden}
     <div id="home"><div class="heading"><h2>個人・ご家族向け</h2><a class="under" href="#personal-catalog">サービス一覧 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
     <p class="subtitle">すべてのテストと結果の概要は無料です。詳しいPDFレポートは、個人用またはふたり用を購入できます。</p><div class="tasks" role="group" aria-label="個人・ご家族向け"><button type="button" data-cat="person" aria-pressed="false"><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-1a7 7 0 0 1 14 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8Z"/></svg></span><b>個人用レポート</b></button><button type="button" data-cat="pairs" aria-pressed="false"><span class="mark red"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-1a6 6 0 0 0-12 0v1M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4a3.5 3.5 0 0 1 0 6.7M17 14a5 5 0 0 1 4 5v1"/></svg></span><b>ふたり用レポート</b></button><button type="button" data-cat="gift" aria-pressed="false"><span class="mark orange"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v9h16v-9M3 8h18v4H3ZM12 8v13M12 8C1 8 6-4 12 8c11 0 6-12 0 0Z"/></svg></span><b>ギフト券</b></button></div></div><section id="calc" hidden>
     <div class="heading"><h2>テストの料金はいくらですか？</h2><a class="under" href="#catalog">サービス一覧 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-    <p class="subtitle">ロシアで登記された企業のお支払いはルーブル（RUB）、その他の企業は米ドル（USD）です。</p>
     <div class="estimate"><div class="configure">
       <div class="person-count"><label for="svc-market">登記国・地域</label>
         <select id="svc-market"><option value="RUB">ロシア · RUB</option><option value="USD" selected>その他の国 · USD</option></select></div>
@@ -1623,8 +1624,6 @@ html:has(#checkout[open]){overflow:hidden}
           <div><span>合計</span><bdi data-amount></bdi></div>
           <small data-per></small>
         </div>
-        <small data-hint>合計金額は企業の登録国により異なります。お支払い前にご確認いただけます。</small>
-        <small data-fx hidden>ロシアで登記された企業のお支払いはルーブル（RUB）、その他の企業は米ドル（USD）です。</small>
       </div>
       <div class="co-panel">
         <fieldset hidden disabled data-stages="choose login signup register" class=""><b>法人アカウントをお持ちですか？</b>
@@ -1633,8 +1632,8 @@ html:has(#checkout[open]){overflow:hidden}
         <fieldset hidden disabled data-stages="forgot reset" class="co-line"><b>パスワード再設定</b><button type="button" class="co-link" data-co="login">戻る</button></fieldset>
         <fieldset hidden disabled data-stages="login signup forgot" class=""><label><span>勤務先のメールアドレス</span><input name="email" required type="email" autocomplete="username" maxlength="120" dir="ltr"></label></fieldset>
         <fieldset hidden disabled data-stages="signup" class=""><small>登録を確認するため、勤務先のメールアドレスにコードを送信します。</small></fieldset>
-        <fieldset hidden disabled data-stages="register reset" class=""><div><span data-code-note></span> <button type="button" class="co-link" data-co="edit">編集</button></div>
-          <div class="co-pin"><label><span>8桁のコード</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" dir="ltr"></label>
+        <fieldset hidden disabled data-stages="register reset" class=""><div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> <button type="button" class="co-link" data-co="edit">編集</button></div>
+          <div class="co-pin"><label><span>8桁のコード</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
           <button type="button" class="co-link" data-co="resend">コードを再送信</button></div></fieldset>
         <fieldset hidden disabled data-stages="login register reset" class=""><label><span>パスワード（10文字以上）</span><input name="password" required type="password" minlength="10" maxlength="200" autocomplete="current-password"></label></fieldset>
         <fieldset hidden disabled data-stages="owner company limited" class=""><div class="co-line"><bdi data-mail></bdi><button type="button" class="co-link" data-co="logout">ログアウト</button></div></fieldset>
@@ -1648,7 +1647,7 @@ html:has(#checkout[open]){overflow:hidden}
         </div>
         <label><span>登記上の会社名</span><input name="legal" required autocomplete="organization" maxlength="150"></label>
         <small>登録後は国・地域、登録番号、法人の正式名称を変更できません。</small>
-        <details><summary>アカウント利用規約</summary><p>結果とPDFは2年間、招待は7日間有効です。テストの完了、キャンセル、期限切れで下書きを削除します。広告やメルマガ登録には使用しません。データの写し、訂正、削除はヘルプから依頼できます。</p><p>回答と個人用PDFは本人だけが閲覧できます。会社には割り当てたテストの状態と完了日が表示されます。DISC、ビッグファイブ、職業興味の概要は任意で共有できます。DISCチームレポートには別途同意が必要です。</p><p>結果は成長について話し合うための資料です。テストだけで人事判断をしないでください。</p><p>有料レポートは1注文3～1,000件。50件と100件から注文全体に割引が適用されます。支払いから12か月間有効です。</p><p>ロシアで登記された企業のお支払いはルーブル（RUB）、その他の企業は米ドル（USD）です。</p></details></fieldset>
+        <details><summary>アカウント利用規約</summary><p>結果とPDFは2年間、招待は7日間有効です。テストの完了、キャンセル、期限切れで下書きを削除します。広告やメルマガ登録には使用しません。データの写し、訂正、削除はヘルプから依頼できます。</p><p>回答と個人用PDFは本人だけが閲覧できます。会社には割り当てたテストの状態と完了日が表示されます。DISC、ビッグファイブ、職業興味の概要は任意で共有できます。DISCチームレポートには別途同意が必要です。</p><p>結果は成長について話し合うための資料です。テストだけで人事判断をしないでください。</p><p>有料レポートは1注文3～1,000件。50件と100件から注文全体に割引が適用されます。支払いから12か月間有効です。</p></details></fieldset>
         <fieldset hidden disabled data-stages="register" class=""><label class="co-check"><input type="checkbox" required name="accountTerms"><span>アカウント利用規約に同意します。アカウント作成で結果の共有に同意したことにはなりません。</span></label></fieldset>
         <fieldset hidden disabled data-stages="register company" class=""><label class="co-check"><input type="checkbox" required name="authorized"><span>会社を代表する権限があることを確認します。招待された方には私の勤務先のメールアドレスが表示されます。</span></label></fieldset>
         <fieldset hidden disabled data-stages="owner company register" class=""><div class="co-legal"><a href="../offer/" target="_blank" rel="noopener">有料サービス規約</a>
@@ -2267,7 +2266,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   window.addEventListener('hashchange',()=>route());
   route(false);
-})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"ja-JP","labels":{"workKit":"仕事の特性","careerKit":"キャリア開発","leadKit":"リーダー育成","fullKit":"総合評価","DISC":"DISC · 標準版","BF":"ビッグファイブ · 標準版","CAREER":"職業興味診断","DISC_PLUS":"DISC · プレミアム版","BF_PLUS":"ビッグファイブ · プレミアム版","THINKING":"思考力 · 30日間の練習","participants":"参加者","total":"合計","offer":"数量を増やすと合計が下がります","qty":"テスト数","tierHint":"注文総数による料金です。ビッグファイブ標準版は同版10件からも{bf}になります。","invalid":"入力内容を確認してください。","size":"1グループ1～200名を選んでください。"},"per":"1人あたり","checkout":{"lang":"ja","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"コードを送信","login":"ログイン","pay":"支払いへ","reset":"パスワード再設定","retry":"再試行","loading":"読み込み中…","registration":"法人登録番号または納税者番号","price":"価格が変わりました。再計算して確認してください。","invalidPin":"コードが無効か期限切れです。","credentials":"メールまたはパスワードが違います。","invalidRegistration":"法人番号をご確認ください。","invalidInn":"ロシアの納税者番号（INN）を10桁または12桁で入力してください。","cnpj":"CNPJが無効です。数字を確認してください。","duplicate":"登録済みの会社です。人事に招待を依頼するかサポートに連絡してください。","invalid":"入力内容を確認してください。","conflict":"データが変わりました。ページを更新してください。","pending":"審査中","blocked":"利用停止","unavailable":"サービスを利用できません。再試行してください。","session":"セッションが切れました。再ログインしてください。","forbidden":"操作権限がありません。","missing":"項目が見つからないか、アクセスが終了しました。","pilot":"利用開始については担当者にご相談ください。","rate":"しばらく待ってから再試行してください。","range":"3～1,000の整数を入力してください。","countryFixed":"登録後は国・地域、登録番号、法人の正式名称を変更できません。","market":"登記国・地域を選択してください。","createPay":"アカウントを作成して支払いへ","newPassword":"新しいパスワード（10文字以上）","received":"{email} にコードを送信しました。有効期限は10分です。","signupCode":"{email} に届いたコードを10分以内に入力してください。登録済みの場合は「はい、ログイン」を選んでください。","password":"パスワード（10文字以上）"}}},(function quote(skus,n,rates) {
+})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"ja-JP","labels":{"workKit":"仕事の特性","careerKit":"キャリア開発","leadKit":"リーダー育成","fullKit":"総合評価","DISC":"DISC · 標準版","BF":"ビッグファイブ · 標準版","CAREER":"職業興味診断","DISC_PLUS":"DISC · プレミアム版","BF_PLUS":"ビッグファイブ · プレミアム版","THINKING":"思考力 · 30日間の練習","participants":"参加者","total":"合計","offer":"数量を増やすと合計が下がります","qty":"テスト数","tierHint":"注文総数による料金です。ビッグファイブ標準版は同版10件からも{bf}になります。","invalid":"入力内容を確認してください。","size":"1グループ1～200名を選んでください。"},"per":"1人あたり","checkout":{"lang":"ja","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"コードを送信","login":"ログイン","pay":"支払いへ","reset":"パスワード再設定","retry":"再試行","loading":"読み込み中…","registration":"法人登録番号または納税者番号","price":"価格が変わりました。再計算して確認してください。","invalidPin":"コードが無効か期限切れです。","credentials":"メールまたはパスワードが違います。","invalidRegistration":"法人番号をご確認ください。","invalidInn":"ロシアの納税者番号（INN）を10桁または12桁で入力してください。","cnpj":"CNPJが無効です。数字を確認してください。","duplicate":"登録済みの会社です。人事に招待を依頼するかサポートに連絡してください。","invalid":"入力内容を確認してください。","conflict":"データが変わりました。ページを更新してください。","pending":"審査中","blocked":"利用停止","unavailable":"サービスを利用できません。再試行してください。","session":"セッションが切れました。再ログインしてください。","forbidden":"操作権限がありません。","missing":"項目が見つからないか、アクセスが終了しました。","pilot":"利用開始については担当者にご相談ください。","rate":"しばらく待ってから再試行してください。","range":"3～1,000の整数を入力してください。","countryFixed":"登録後は国・地域、登録番号、法人の正式名称を変更できません。","market":"登記国・地域を選択してください。","createPay":"アカウントを作成して支払いへ","newPassword":"新しいパスワード（10文字以上）","received":"登録済みのメールアドレスの場合、{email} にコードを送信しました。有効期限は10分です。","signupCode":"未登録のメールアドレスの場合、{email} にコードを送信しました。有効期限は10分です。","password":"パスワード（10文字以上）"}}},(function quote(skus,n,rates) {
   const count=skus.length*n;
   if(!Number.isInteger(n)||count<3||count>1000)return null;
   const tier=count>=100?2:count>=50?1:0;
@@ -2310,8 +2309,6 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     command('plus').disabled=n>=max;
     get('[data-parts]').textContent=skus.length>1?skus.map(k=>labels[k]).join(' + '):'';
     get('#co-range').textContent=p?labels.qty+' · '+p.count:labels.participants+' · '+min+'–'+max;
-    get('[data-hint]').hidden=!!country();
-    get('[data-fx]').hidden=!country();
     const amount=revised?.amount??p?.amount;
     get('[data-amount]').textContent=p?fmt(amount):'—';
     get('[data-per]').textContent=p?c.per+' · '+fmt(amount/n):'';
@@ -2336,8 +2333,13 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     f.password.previousElementSibling.textContent=stage==='login'?t.password:t.newPassword;
     if(stage==='company'&&!f.name.value)f.name.value=user.name;
     if(stage==='owner'||stage==='company'||stage==='limited')get('[data-mail]').textContent=user.email;
-    if(stage==='register'||stage==='reset')get('[data-code-note]').textContent=
-      (stage==='register'?t.signupCode:t.received).replace('{email}',()=>'\u2066'+f.email.value+'\u2069');
+    if(stage==='register'||stage==='reset'){
+      const [before,after]=(stage==='register'?t.signupCode:t.received).split('{email}');
+      const address=document.createElement('bdi');
+      address.dir='ltr';
+      address.textContent=f.email.value;
+      get('[data-code-note]').replaceChildren(before,address,after);
+    }
     if(stage==='company'||stage==='register'){
       if(f.country.options.length===1){
         const collator=new Intl.Collator(loc);

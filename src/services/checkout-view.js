@@ -12,7 +12,7 @@ module.exports=function view({L,e,t,x,packNames,payEndpoint}){
   const check=k=>`<label class="co-check"><input type="checkbox" required name="${k}"><span>${e(t[k])}</span></label>`;
   const button=(a,label)=>`<button type="button" class="co-link" data-co="${a}">${e(label)}</button>`;
   const group=(stages,body,cls='')=>`<fieldset hidden disabled data-stages="${stages}" class="${cls}">${body}</fieldset>`;
-  const legal=`<details><summary>${e(t.terms)}</summary>${[t.notice,t.privacy,t.limits,t.package,t.fx].map(v=>`<p>${e(v)}</p>`).join('')}</details>`;
+  const legal=`<details><summary>${e(t.terms)}</summary>${[t.notice,t.privacy,t.limits,t.package].map(v=>`<p>${e(v)}</p>`).join('')}</details>`;
   const html=`<dialog id="checkout" aria-labelledby="co-title" class="ym-hide-content ym-disable-keys">
     <div class="co-top"><h2 id="co-title">${e(i.title)}</h2>
       <button type="button" autofocus aria-label="${e(t.close)}" data-co="close">×</button></div>
@@ -33,8 +33,6 @@ module.exports=function view({L,e,t,x,packNames,payEndpoint}){
           <div><span>${e(t.total)}</span><bdi data-amount></bdi></div>
           <small data-per></small>
         </div>
-        <small data-hint>${e(i.hint)}</small>
-        <small data-fx hidden>${e(t.fx)}</small>
       </div>
       <div class="co-panel">
         ${group('choose login signup register',`<b>${e(i.ask)}</b>
@@ -43,8 +41,8 @@ module.exports=function view({L,e,t,x,packNames,payEndpoint}){
         ${group('forgot reset',`<b>${e(t.reset)}</b>${button('login',t.back)}`,'co-line')}
         ${group('login signup forgot',input('email','type="email" autocomplete="username" maxlength="120" dir="ltr"'))}
         ${group('signup',`<small>${e(i.otp)}</small>`)}
-        ${group('register reset',`<div><span data-code-note></span> ${button('edit',t.edit)}</div>
-          <div class="co-pin">${input('pin','pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" dir="ltr"')}
+        ${group('register reset',`<div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> ${button('edit',t.edit)}</div>
+          <div class="co-pin">${input('pin','pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"')}
           ${button('resend',i.resend)}</div>`)}
         ${group('login register reset',input('password','type="password" minlength="10" maxlength="200" autocomplete="current-password"'))}
         ${group('owner company limited',`<div class="co-line"><bdi data-mail></bdi>${button('logout',t.logout)}</div>`)}

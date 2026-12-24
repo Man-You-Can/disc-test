@@ -8,11 +8,11 @@
     "otp": "Отправим код на рабочую почту. Он нужен для подтверждения регистрации.",
     "resend": "Отправить код ещё раз",
     "owner": "Оплатить заказ может владелец кабинета компании.",
-    "received": "Код отправлен на {email}. Он действует 10 минут.",
+    "received": "Если у вас есть аккаунт, код отправлен на {email}. Он действует 10 минут.",
     "hint": "Сумма зависит от страны регистрации компании. Вы увидите её до оплаты.",
     "newPassword": "Новый пароль (от 10 символов)",
     "fullName": "Имя и фамилия",
-    "signupCode": "Введите код из письма на {email}. Он действует 10 минут. Если уже регистрировались, выберите «Да, войти»."
+    "signupCode": "Код отправлен на {email}, если этот адрес ещё не зарегистрирован. Код действует 10 минут."
   },
   "en": {
     "title": "Checkout",
@@ -23,11 +23,11 @@
     "otp": "We’ll send a code to your work email to confirm your registration.",
     "resend": "Resend code",
     "owner": "Only the company account owner can pay for this order.",
-    "received": "We sent a code to {email}. It’s valid for 10 minutes.",
+    "received": "If you have an account, we sent a code to {email}. It’s valid for 10 minutes.",
     "hint": "The total depends on where your company is registered. You’ll see it before payment.",
     "newPassword": "New password (at least 10 characters)",
     "fullName": "Full name",
-    "signupCode": "Enter the code from the email to {email} within 10 minutes. If you already have an account, choose “Yes, sign in”."
+    "signupCode": "We sent a code to {email} if this address isn’t registered yet. The code is valid for 10 minutes."
   },
   "es": {
     "title": "Tu pedido",
@@ -38,11 +38,11 @@
     "otp": "Te enviaremos un código a tu correo de trabajo para confirmar el registro.",
     "resend": "Reenviar código",
     "owner": "Solo el titular de la cuenta de empresa puede pagar el pedido.",
-    "received": "Enviamos un código a {email}. Es válido durante 10 minutos.",
+    "received": "Si ya tienes cuenta, enviamos un código a {email}. Es válido durante 10 minutos.",
     "hint": "El total depende del país de registro de la empresa. Lo verás antes de pagar.",
     "newPassword": "Nueva contraseña (mínimo 10 caracteres)",
     "fullName": "Nombre y apellidos",
-    "signupCode": "Introduce el código enviado a {email} en 10 minutos. Si ya tienes cuenta, elige «Sí, iniciar sesión»."
+    "signupCode": "Si esta dirección aún no está registrada, enviamos un código a {email}. Es válido durante 10 minutos."
   },
   "zh": {
     "title": "确认订单",
@@ -53,11 +53,11 @@
     "otp": "我们将向你的工作邮箱发送验证码以确认注册。",
     "resend": "重新发送验证码",
     "owner": "只有企业账号所有者才能支付此订单。",
-    "received": "验证码已发送至 {email}，10 分钟内有效。",
+    "received": "如果该邮箱已注册，验证码已发送至 {email}，10 分钟内有效。",
     "hint": "总额取决于企业注册地，支付前可查看最终金额。",
     "newPassword": "新密码（至少 10 个字符）",
     "fullName": "姓名",
-    "signupCode": "请在 10 分钟内输入 {email} 收到的验证码。已有账号请选“有，登录”。"
+    "signupCode": "如果该邮箱尚未注册，验证码已发送至 {email}，10 分钟内有效。"
   },
   "zh-hant": {
     "title": "確認訂單",
@@ -68,11 +68,11 @@
     "otp": "我們會將驗證碼寄到你的工作信箱，以確認註冊。",
     "resend": "重新傳送驗證碼",
     "owner": "只有企業帳號擁有者才能支付此訂單。",
-    "received": "驗證碼已寄至 {email}，10 分鐘內有效。",
+    "received": "若此信箱已註冊，驗證碼已寄至 {email}，10 分鐘內有效。",
     "hint": "總額依企業註冊地而定，付款前可查看最終金額。",
     "newPassword": "新密碼（至少 10 個字元）",
     "fullName": "姓名",
-    "signupCode": "請在 10 分鐘內輸入 {email} 收到的驗證碼。已有帳號請選「有，登入」。"
+    "signupCode": "若此信箱尚未註冊，驗證碼已寄至 {email}，10 分鐘內有效。"
   },
   "ar": {
     "title": "إتمام الطلب",
@@ -83,11 +83,11 @@
     "otp": "سنرسل رمزًا إلى بريد العمل لتأكيد التسجيل.",
     "resend": "إعادة إرسال الرمز",
     "owner": "يمكن لمالك حساب الشركة فقط دفع قيمة الطلب.",
-    "received": "أرسلنا رمزًا إلى {email} صالحًا لمدة 10 دقائق.",
+    "received": "إذا كان لديك حساب، أرسلنا رمزًا إلى {email} صالحًا لمدة 10 دقائق.",
     "hint": "يعتمد المجموع على بلد تسجيل الشركة. ستراه قبل الدفع.",
     "newPassword": "كلمة مرور جديدة (10 أحرف على الأقل)",
     "fullName": "الاسم الكامل",
-    "signupCode": "أدخل الرمز الذي وصلك على {email} خلال 10 دقائق. إذا كان لديك حساب، اختر «نعم، تسجيل الدخول»."
+    "signupCode": "إذا لم يكن هذا البريد مسجّلًا بعد، أرسلنا رمزًا إلى {email} صالحًا لمدة 10 دقائق."
   },
   "pt": {
     "title": "Finalizar pedido",
@@ -98,11 +98,11 @@
     "otp": "Enviaremos um código ao seu e-mail de trabalho para confirmar o cadastro.",
     "resend": "Reenviar código",
     "owner": "Apenas o titular da conta empresarial pode pagar o pedido.",
-    "received": "Enviamos um código para {email}. Ele é válido por 10 minutos.",
+    "received": "Se você já tem uma conta, enviamos um código para {email}. Ele é válido por 10 minutos.",
     "hint": "O total depende do país de registro da empresa. Você verá o valor antes de pagar.",
     "newPassword": "Nova senha (mínimo de 10 caracteres)",
     "fullName": "Nome completo",
-    "signupCode": "Digite o código enviado para {email} em até 10 minutos. Se já tem uma conta, escolha “Sim, entrar”."
+    "signupCode": "Se este e-mail ainda não estiver cadastrado, enviamos um código para {email}. Ele é válido por 10 minutos."
   },
   "fr": {
     "title": "Finaliser la commande",
@@ -113,11 +113,11 @@
     "otp": "Nous vous enverrons un code à votre adresse professionnelle pour confirmer votre inscription.",
     "resend": "Renvoyer le code",
     "owner": "Seul le titulaire du compte entreprise peut régler la commande.",
-    "received": "Un code a été envoyé à {email}. Il est valable 10 minutes.",
+    "received": "Si vous avez déjà un compte, un code a été envoyé à {email}. Il est valable 10 minutes.",
     "hint": "Le total dépend du pays d’immatriculation de l’entreprise. Il sera affiché avant le paiement.",
     "newPassword": "Nouveau mot de passe (10 caractères minimum)",
     "fullName": "Prénom et nom",
-    "signupCode": "Saisissez le code reçu à l’adresse {email} dans les 10 minutes. Si vous avez déjà un compte, choisissez « Oui, me connecter »."
+    "signupCode": "Si cette adresse n’est pas encore enregistrée, un code a été envoyé à {email}. Il est valable 10 minutes."
   },
   "de": {
     "title": "Bestellung abschließen",
@@ -128,11 +128,11 @@
     "otp": "Wir senden einen Code an Ihre geschäftliche E-Mail-Adresse, um Ihre Registrierung zu bestätigen.",
     "resend": "Code erneut senden",
     "owner": "Nur der Inhaber des Firmenkontos kann die Bestellung bezahlen.",
-    "received": "Wir haben einen Code an {email} gesendet. Er ist 10 Minuten gültig.",
+    "received": "Falls Sie bereits ein Konto haben, haben wir einen Code an {email} gesendet. Er ist 10 Minuten gültig.",
     "hint": "Der Gesamtbetrag hängt vom Land der Firmenregistrierung ab. Sie sehen ihn vor der Zahlung.",
     "newPassword": "Neues Passwort (mind. 10 Zeichen)",
     "fullName": "Vor- und Nachname",
-    "signupCode": "Geben Sie den Code aus der E-Mail an {email} innerhalb von 10 Minuten ein. Schon registriert? Wählen Sie „Ja, anmelden“."
+    "signupCode": "Falls diese Adresse noch nicht registriert ist, haben wir einen Code an {email} gesendet. Er ist 10 Minuten gültig."
   },
   "ja": {
     "title": "ご注文手続き",
@@ -143,11 +143,11 @@
     "otp": "登録を確認するため、勤務先のメールアドレスにコードを送信します。",
     "resend": "コードを再送信",
     "owner": "お支払いは法人アカウントの所有者のみ可能です。",
-    "received": "{email} にコードを送信しました。有効期限は10分です。",
+    "received": "登録済みのメールアドレスの場合、{email} にコードを送信しました。有効期限は10分です。",
     "hint": "合計金額は企業の登録国により異なります。お支払い前にご確認いただけます。",
     "newPassword": "新しいパスワード（10文字以上）",
     "fullName": "氏名",
-    "signupCode": "{email} に届いたコードを10分以内に入力してください。登録済みの場合は「はい、ログイン」を選んでください。"
+    "signupCode": "未登録のメールアドレスの場合、{email} にコードを送信しました。有効期限は10分です。"
   },
   "id": {
     "title": "Selesaikan pesanan",
@@ -158,11 +158,11 @@
     "otp": "Kami akan mengirim kode ke email kantor Anda untuk mengonfirmasi pendaftaran.",
     "resend": "Kirim ulang kode",
     "owner": "Hanya pemilik akun perusahaan yang dapat membayar pesanan ini.",
-    "received": "Kode dikirim ke {email} dan berlaku selama 10 menit.",
+    "received": "Jika Anda sudah memiliki akun, kami telah mengirim kode ke {email}. Kode berlaku selama 10 menit.",
     "hint": "Total bergantung pada negara tempat perusahaan terdaftar. Anda akan melihatnya sebelum membayar.",
     "newPassword": "Kata sandi baru (minimal 10 karakter)",
     "fullName": "Nama lengkap",
-    "signupCode": "Masukkan kode yang dikirim ke {email} dalam 10 menit. Jika sudah punya akun, pilih “Ya, masuk”."
+    "signupCode": "Jika alamat ini belum terdaftar, kami telah mengirim kode ke {email}. Kode berlaku selama 10 menit."
   },
   "tr": {
     "title": "Siparişi tamamla",
@@ -173,11 +173,11 @@
     "otp": "Kaydınızı doğrulamak için iş e-postanıza bir kod göndereceğiz.",
     "resend": "Kodu yeniden gönder",
     "owner": "Siparişin ödemesini yalnızca şirket hesabının sahibi yapabilir.",
-    "received": "{email} adresine bir kod gönderdik. Kod 10 dakika geçerlidir.",
+    "received": "Hesabınız varsa {email} adresine bir kod gönderdik. Kod 10 dakika geçerlidir.",
     "hint": "Toplam tutar şirketin kayıtlı olduğu ülkeye göre değişir. Tutarı ödeme öncesinde göreceksiniz.",
     "newPassword": "Yeni parola (en az 10 karakter)",
     "fullName": "Ad ve soyad",
-    "signupCode": "{email} adresine gelen kodu 10 dakika içinde girin. Hesabınız varsa “Evet, giriş yap”ı seçin."
+    "signupCode": "Bu adres henüz kayıtlı değilse {email} adresine bir kod gönderdik. Kod 10 dakika geçerlidir."
   },
   "pl": {
     "title": "Złóż zamówienie",
@@ -188,10 +188,10 @@
     "otp": "Wyślemy kod na służbowy adres e-mail, aby potwierdzić rejestrację.",
     "resend": "Wyślij kod ponownie",
     "owner": "Tylko właściciel konta firmowego może opłacić zamówienie.",
-    "received": "Kod został wysłany na adres {email}. Jest ważny przez 10 minut.",
+    "received": "Jeśli masz już konto, kod został wysłany na adres {email}. Jest ważny przez 10 minut.",
     "hint": "Kwota zależy od kraju rejestracji firmy. Zobaczysz ją przed płatnością.",
     "newPassword": "Nowe hasło (min. 10 znaków)",
     "fullName": "Imię i nazwisko",
-    "signupCode": "Wpisz kod z wiadomości na adres {email} w ciągu 10 minut. Jeśli masz już konto, wybierz „Tak, zaloguj się”."
+    "signupCode": "Jeśli ten adres nie jest jeszcze zarejestrowany, kod został wysłany na adres {email}. Jest ważny przez 10 minut."
   }
 }

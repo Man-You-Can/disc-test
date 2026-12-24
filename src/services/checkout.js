@@ -28,8 +28,6 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     command('plus').disabled=n>=max;
     get('[data-parts]').textContent=skus.length>1?skus.map(k=>labels[k]).join(' + '):'';
     get('#co-range').textContent=p?labels.qty+' · '+p.count:labels.participants+' · '+min+'–'+max;
-    get('[data-hint]').hidden=!!country();
-    get('[data-fx]').hidden=!country();
     const amount=revised?.amount??p?.amount;
     get('[data-amount]').textContent=p?fmt(amount):'—';
     get('[data-per]').textContent=p?c.per+' · '+fmt(amount/n):'';
@@ -54,8 +52,13 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     f.password.previousElementSibling.textContent=stage==='login'?t.password:t.newPassword;
     if(stage==='company'&&!f.name.value)f.name.value=user.name;
     if(stage==='owner'||stage==='company'||stage==='limited')get('[data-mail]').textContent=user.email;
-    if(stage==='register'||stage==='reset')get('[data-code-note]').textContent=
-      (stage==='register'?t.signupCode:t.received).replace('{email}',()=>'\u2066'+f.email.value+'\u2069');
+    if(stage==='register'||stage==='reset'){
+      const [before,after]=(stage==='register'?t.signupCode:t.received).split('{email}');
+      const address=document.createElement('bdi');
+      address.dir='ltr';
+      address.textContent=f.email.value;
+      get('[data-code-note]').replaceChildren(before,address,after);
+    }
     if(stage==='company'||stage==='register'){
       if(f.country.options.length===1){
         const collator=new Intl.Collator(loc);

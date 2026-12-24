@@ -96,7 +96,6 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   </div>`;
   const calculator=cabinet?`<section id="calc" hidden>
     <div class="heading"><h2>${e(x.estimate)}</h2>${a('#catalog',x.catalog,'under')}</div>
-    <p class="subtitle">${e(t.fx)}</p>
     <div class="estimate"><div class="configure">
       <div class="person-count"><label for="svc-market">${e(t.country)}</label>
         <select id="svc-market">${['RUB','USD'].map(cur=>`<option value="${cur}"${currency===cur?' selected':''}>${e(cur==='RUB'?new Intl.DisplayNames([loc],{type:'region'}).of('RU'):t.other)} · ${cur}</option>`).join('')}</select></div>

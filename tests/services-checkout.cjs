@@ -95,6 +95,14 @@ async function run(browser,lang,backend=mock()){
   }
   const email=lang+'@example.invalid',password='Example12345!';
   const country=lang==='ru'?'RU':'US';
+  const copy=require('../src/locales/services/checkout.json')[lang];
+  const codeNote=async key=>{
+    const note=$('[data-code-note]');
+    assert(await note.isVisible());
+    assert.equal(await note.textContent(),copy[key].replace('{email}',email));
+    assert.equal(await $('[data-code-note] bdi').textContent(),email);
+    assert.equal(await $('[name=pin]').getAttribute('aria-describedby'),await note.getAttribute('id'));
+  };
   try{
     await page.goto(service+'#calc-careerKit');
     await page.fill('#quantity','25');
@@ -102,7 +110,12 @@ async function run(browser,lang,backend=mock()){
     assert.equal(await $('[name=orderItem]').inputValue(),'careerKit');
     assert.equal(await $('[name=n]').inputValue(),'25');
     await fit('choice');
-    await act('signup');await fill('email',email);await submit();await stage('register');
+    await act('signup');await fill('email',email);
+    assert(!await $('[data-code-note]').isVisible());
+    await submit();await stage('register');await codeNote('signupCode');
+    await fill('pin','1234');await act('resend');await stage('register');
+    assert.equal(stepCount('pin'),2);assert.equal(await $('[name=pin]').inputValue(),'');
+    await codeNote('signupCode');
     if(country==='RU')assert.equal(await $('[name=country]').inputValue(),'RU');
     await fit('registration');
     await fill('name','Alex');await fill('password',password);await fill('pin','00000000');
@@ -143,6 +156,7 @@ async function run(browser,lang,backend=mock()){
     assert.equal(await $('[name=orderItem]').inputValue(),'DISC');
     await act('logout');await stage('choose');await act('login');await act('forgot');
     await fill('email',email);await submit();await stage('reset');
+    await codeNote('received');
     await fill('pin',await backend.pin(email));await fill('password','AnotherPass123!');await submit();await stage('owner');
     await page.keyboard.press('Escape');
     assert.equal(await $('[name=password]').inputValue(),'');
