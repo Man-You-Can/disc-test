@@ -157,6 +157,43 @@ function careerModel() {
   return { keys, order, valid, profile, pairKey, directions };
 }
 
+function initAccountHeader(){
+  const bar=document.querySelector('.topbar');
+  function closeOutside(e){
+    for(const section of document.querySelectorAll('.topbar .nav-section[open],#company-controls .user[open]')){
+      if(!section.contains(e.target))section.open=false;
+    }
+  }
+  document.addEventListener('focusin',closeOutside);
+  document.addEventListener('click',closeOutside);
+  bar.addEventListener('toggle',e=>{
+    const d=e.target;
+    if(d.matches('.nav-section')){
+      if(d.open){
+        closeOutside(e);
+        d.querySelector('.nav-panel').scrollTop=0;
+      }else for(const item of d.querySelectorAll('details[open]'))item.open=false;
+    }else if(d.matches('.navmenu[open]')){
+      const panel=d.closest('.nav-panel');
+      for(const other of panel.querySelectorAll('.navmenu[open]'))if(other!==d)other.open=false;
+      panel.scrollTop=d.offsetTop-panel.querySelector('.nav-caption').offsetHeight;
+    }
+  },true);
+  function close(d){
+    d.open=false;
+    d.querySelector('summary').focus({preventScroll:true});
+  }
+  bar.addEventListener('click',e=>{
+    const section=e.target.closest('.nav-section');
+    if(!section)return;
+    if(e.target.closest('.nav-dismiss'))close(section);
+    if(e.target.closest('a'))section.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+    const current=e.target.closest('.sitenav details[open],#company-controls .user[open]');
+    if(current&&e.key==='Escape'){e.preventDefault();close(current)}
+  });
+}
 function initAccountLanguage(picker,onChange){
   const trigger=picker.querySelector('summary'),links=[...picker.querySelectorAll('a[data-lang]')];
   for(const link of links)link.addEventListener('click',e=>{
@@ -194,7 +231,11 @@ function mountPortrait(endpoint,blocks,T){
  const date=n=>new Date(n).toLocaleDateString(T.locale);
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
  const countOf=n=>T.lang==='ru'?n+' из 5':T.lang==='ar'?n+' من 5':n+' / 5';
+ initAccountHeader();
+ $('.personal-link').setAttribute('aria-current','page');
  initAccountLanguage($('#language'));
+ const auth=document.createElement('button');
+ auth.type='button';auth.id='auth';
  const paths={disc:'../',bf:'../big-five/',tp:'../temperament/',career:'../career-test/',at:'../attachment/'};
  const durations={disc:10,bf:15,tp:6,career:5,at:5};
  const tests=['disc','bf','career','at'];
@@ -286,12 +327,14 @@ function mountPortrait(endpoint,blocks,T){
    const next=tests.find(k=>!p[k]),available=fresh();
    const canImport=available.length>0;
    const resume=next==='bf'&&p.tp&&local.some(x=>x.kind==='tp');
-   $('#auth').textContent=account||sessionId?T.logout:T.login;
+   const primaryLogin=!canImport&&!account&&!sessionId;
+   auth.className=primaryLogin?'':'link';
+   auth.textContent=primaryLogin?T.mailLogin:account||sessionId?T.logout:T.login;
    const unlocked=M.routes.filter((_,i)=>M.hint(p,i)).length;
    const source=account?address(account.email):T.device;
    const complete=count===5;
    const headline=resume?T.continueTest:next?T.next+' · '+M.titles[next]:'';
-   const actions=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):!account?button('login',T.mailLogin):'';
+   const actions=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):'';
    const nextCard=(!complete&&(!account||!canImport||!available.some(x=>x.kind===next)))?`<section class="panel"><h2>${headline}</h2><p>${reasons[next]}</p>
    <div class="controls">${cta(next,p,resume?T.resume:T.take)}<small>${T.minutes.replace('{n}',resume?9:durations[next])}</small></div></section>`:'';
    const methods=M.keys.map(k=>{
@@ -309,7 +352,7 @@ function mountPortrait(endpoint,blocks,T){
      ${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
    const reports=`<section class="panel" id="reports"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
      <small>${T.retention}</small>${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</section>`;
-   root.innerHTML=`<div class="hero"><div class="stack"><div class="small">${source}</div><h1>${T.title}</h1>
+   root.innerHTML=`<div class="hero"><div class="stack"><div class="small source">${source}</div><h1>${T.title}</h1>
    <p>${complete?T.ready:account?T.savedIntro:T.intro}</p>
    <div class="controls">${actions}${account?'<a href="#reports">'+T.reports+' ↓</a>':''}</div>
    ${canImport?'<small>'+T.found+'</small>':''}</div>
@@ -320,6 +363,7 @@ function mountPortrait(endpoint,blocks,T){
    <section class="panel"><h2>${T.myTests}</h2>${methods}<small>${T.overlap}</small></section>
    ${reports}${account?'<section class="panel"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}
    </div></div>`;
+   root.querySelector(primaryLogin?'.hero .controls':'.hero .source').append(auth);
  }
  function premium(complete){
    const price=account?.due??M.price;
@@ -432,7 +476,7 @@ function mountPortrait(endpoint,blocks,T){
  }
  async function run(fn){
    if(busy)return;
-   busy=true;$('#auth').disabled=true;
+   busy=true;auth.disabled=true;
    const submit=inside.querySelector('button[type=submit]');
    if(submit)submit.disabled=true;
    $('#err').textContent='';
@@ -440,10 +484,10 @@ function mountPortrait(endpoint,blocks,T){
    catch(e){
      const reason=e instanceof TypeError||e.name==='TimeoutError'?T.offline:e.message;
      if(dialog.open)$('#err').textContent=reason;else msg(reason,true);
-   }finally{busy=false;$('#auth').disabled=false;if(submit)submit.disabled=false}
+   }finally{busy=false;auth.disabled=false;if(submit)submit.disabled=false}
  }
  $('#close').onclick=()=>dialog.close();
- $('#auth').onclick=()=>run(async()=>{
+ auth.onclick=()=>run(async()=>{
    if(!account&&!sessionId)return login();
    await api('logout');forget();notifyTabs();render();msg(T.signedOut);
  });

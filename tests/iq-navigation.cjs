@@ -22,8 +22,6 @@ for (const file of fs.readdirSync(root,{recursive:true}).filter(p=>path.basename
   const menu = html.match(/<nav class="sitenav\b[^>]*>(.*?)<\/nav>/s);
   if (!menu) continue;
   const lang = file.includes('/') && cfg.languages.includes(file.split('/')[0]) ? file.split('/')[0] : cfg.defaultLang;
-  const foot = html.match(/<nav class="materials"[^>]*>(.*?)<\/nav>/s);
-  assert(foot,file);
   const dropdowns = [...menu[1].matchAll(/<details class="navmenu iq-menu"><summary(.*?)>(.*?)<svg.*?<\/summary><div class="navdrop">(.*?)<\/div><\/details>/gs)];
   assert.equal(dropdowns.length,1,file);
   const [,active,label,body] = dropdowns[0];
@@ -41,10 +39,14 @@ for (const file of fs.readdirSync(root,{recursive:true}).filter(p=>path.basename
     assert.equal(new URL(href,base).href,url,file);
     assert.equal(attrs.includes('aria-current="page"'),base.href===url+'index.html',file);
   }
-  const direct = [...foot[1].matchAll(/<a href="([^"]*iq-pilot\/)"[^>]*>([^<]+)<\/a>/g)];
-  assert.equal(direct.length,1,file);
-  assert.equal(new URL(direct[0][1],base).href,target(lang),file);
-  assert.equal(direct[0][2],locales[lang].content.tests.iq.name,file);
+  if(!html.includes('class="wrap account-site"')){
+    const foot = html.match(/<nav class="materials"[^>]*>(.*?)<\/nav>/s);
+    assert(foot,file);
+    const direct = [...foot[1].matchAll(/<a href="([^"]*iq-pilot\/)"[^>]*>([^<]+)<\/a>/g)];
+    assert.equal(direct.length,1,file);
+    assert.equal(new URL(direct[0][1],base).href,target(lang),file);
+    assert.equal(direct[0][2],locales[lang].content.tests.iq.name,file);
+  }
   menus++;
 }
 for (const lang of cfg.languages) {

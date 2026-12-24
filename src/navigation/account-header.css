@@ -1,0 +1,29 @@
+/* Keep the site theme local to the header, including in the light company app. */
+.account-site.wrap{
+  --paper:#F3F4F6;--surface:#fff;--ink:#1B2027;--muted:#5B6470;
+  --line:#D9DDE3;--line-strong:#B4BBC5;--soft:#E9EBEF;
+  --d:#C9453D;--i:#D6961F;--s:#3A9A69;--c:#3B6FB6;--focus:var(--c);
+  --shadow:0 1px 2px #1b20270d,0 10px 30px -18px #1b202740;
+  font:16px/1.55 var(--font-body,system-ui);-webkit-font-smoothing:antialiased;
+  max-width:none;padding:0;background:var(--paper);color:var(--ink)
+}
+@media(prefers-color-scheme:dark){
+  .account-site.wrap{
+    --paper:#14171B;--surface:#1C2026;--ink:#ECEEF1;--muted:#9AA3AE;
+    --line:#2C323A;--line-strong:#4A525C;--soft:#242930;
+    --d:#E2665E;--i:#E8B048;--s:#55B382;--c:#6390D4;
+    --shadow:0 1px 2px #0005,0 10px 30px -18px #0009
+  }
+}
+.account-site:lang(ar){font-size:17px;line-height:1.65}
+#app.account-site .topbar{margin-bottom:0}
+.account-site a:hover{text-decoration:none}
+.account-site :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sitenav :is(a,summary){font-weight:400;color:inherit}
+.sitenav .nav-item small{margin-bottom:0}
+.sitenav .nav-dismiss{color:var(--muted);min-height:40px}
+.topbar[data-account=company] .personal-link{background:none;color:var(--ink);border-color:var(--line-strong)}
+.topbar[data-account=company] .personal-link:hover{background:var(--soft)}
+.topbar[data-account=company] .company-link{background:var(--ink);color:var(--paper);border-color:transparent}
+.topbar[data-account=company] .company-link:hover{opacity:.86}
+@media print{.account-site{display:none}}

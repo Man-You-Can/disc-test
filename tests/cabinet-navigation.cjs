@@ -32,11 +32,22 @@ for(const lang of languages){
   const entry=read('business').match(/<aside id="cabinet"[\s\S]*?<\/aside>/)?.[0];
   assert(entry?.includes('RUB')&&entry.includes('USD'),lang);
   const personal=read('portrait');
+  // The company app swaps this same navigation in place when the language changes.
+  const top=html=>html.match(/<a class="brand" id="brand".*?<\/nav>/s)?.[0];
+  const pack=fs.readFileSync(path.join(root,'cabinet','locale-'+lang+'.js'),'utf8');
+  const companyNav=JSON.parse(pack.slice(pack.indexOf('=')+1,-1)).navigation;
+  assert.equal(companyNav,top(personal),lang+' account menus');
+  const normalize=(html,page)=>top(html).replace(/href="([^"]*)"/g,(_,url)=>'href="'+new URL(url,new URL(page,siteUrl)).pathname+'"')
+    .replaceAll(' aria-current="page"','').replace(/>\s+</g,'><');
+  assert.equal(normalize(personal,prefix(lang)+'portrait/'),normalize(read(''),prefix(lang)),lang+' home header');
+  assert(personal.includes('data-account="personal"')&&personal.includes('id="brand" href="/'+prefix(lang)+'"'),lang);
   const picker=html=>html.match(/<details id="language"[\s\S]*?<\/details>/)?.[0];
   const appearance=html=>picker(html).replace(/aria-label="[^"]+"| href="[^"]*\/"/g,'');
   for(const sub of ['business/account','business/account/tests']){
     const html=read(sub);
     assert(html.includes('noindex')&&html.includes('/cabinet/locale-'+lang+'.js?v='),lang);
+    assert(html.includes('data-account="company"')&&html.includes('id="company-controls"'),lang);
+    assert.equal(top(html),companyNav,lang+' '+sub+' static header');
     assert.equal(appearance(html),appearance(personal),lang+' '+sub);
     const options=[...picker(html).matchAll(/<a href="([^"]+)" [^>]+data-lang="([^"]+)"( aria-current="page")?>/g)];
     assert.deepEqual(options.map(x=>x[2]),languages);

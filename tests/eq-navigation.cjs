@@ -20,13 +20,16 @@ for(const f of fs.readdirSync(stage,{recursive:true}).filter(s=>path.basename(s)
  assert(box,f);assert.equal(box[1].includes('cur'),f.startsWith(base(l)),f);
  const targets=[...box[3].matchAll(/<a href="([^"]+)"([^>]*)>([^<]+)<\/a>/g)];
  assert.equal(targets.length,11,f);assert.equal(new Set(targets.map(x=>x[3])).size,11,f);
- const foot=s.match(/<nav class="materials"[^>]*>(.*?)<\/nav>/s);
- assert(foot,f);
- const fl=[...foot[1].matchAll(/<a href="([^"]*emotional-intelligence\/)"[^>]*>([^<]+)<\/a>/g)];
  const at=new URL(f,site);
- if(f===base(l)+'index.html')assert(foot[1].includes('<span aria-current="page">'+box[2]+'</span>'),f);
- else{
-  assert.equal(fl.length,1,f);assert.equal(fl[0][2],box[2]);assert.equal(new URL(fl[0][1],at).href,route(l));
+ // Private accounts share the header but have a separate legal footer.
+ if(!s.includes('class="wrap account-site"')){
+  const foot=s.match(/<nav class="materials"[^>]*>(.*?)<\/nav>/s);
+  assert(foot,f);
+  const fl=[...foot[1].matchAll(/<a href="([^"]*emotional-intelligence\/)"[^>]*>([^<]+)<\/a>/g)];
+  if(f===base(l)+'index.html')assert(foot[1].includes('<span aria-current="page">'+box[2]+'</span>'),f);
+  else{
+   assert.equal(fl.length,1,f);assert.equal(fl[0][2],box[2]);assert.equal(new URL(fl[0][1],at).href,route(l));
+  }
  }
  targets.forEach(([,href,attrs],i)=>{
   assert.equal(new URL(href,at).href,route(l,slugs[i]),f);

@@ -41,10 +41,10 @@ module.exports=function accountLanguage(locales){
   function render(L,href,label=L.ui.langLabel){
     const options=locales.map(x=>`<a href="${href(x.lang)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}"${L.lang===x.lang?' aria-current="page"':''}>${flag(x.lang)}<bdi>${escFull(names.get(x.lang))}</bdi></a>`).join('');
     return `<details id="language" name="account-menu">
-    <summary aria-label="${escFull(label)} · ${escFull(names.get(L.lang))}">${flag(L.lang)}<bdi>${escFull(names.get(L.lang))}</bdi>
-      <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <summary class="langbtn" aria-label="${escFull(label)} · ${escFull(names.get(L.lang))}">${flag(L.lang)}<span class="langcode" dir="ltr">${L.lang==='zh-hant'?'繁中':L.lang.toUpperCase()}</span>
+      <svg class="chevron chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </summary>
-    <div class="languages" style="--language-rows:${Math.ceil(locales.length/2)}">${options}</div>
+    <div class="languages langmenu" style="--language-rows:${Math.ceil(locales.length/2)}">${options}</div>
   </details>`;
   }
   return {sprite,render,css,script:initAccountLanguage.toString()};

@@ -54,7 +54,7 @@ for(const lang of cfg.languages){
   assert(page.includes('dir="'+(lang==='ar'?'rtl':'ltr')+'"'),lang);
   assert(page.includes('<h1>'+copy.title+'</h1>'),lang);
   assert(js.includes('lang:T.lang')&&js.includes('"lang":"'+lang+'"')&&js.includes(copy.pages),lang);
-  assert(page.match(/<summary[^>]*>[\s\S]*?<\/summary>/)?.[0].includes('href="#flag-'+lang+'"'),lang);
+  assert(page.match(/<details id="language"[^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>/)?.[0].includes('href="#flag-'+lang+'"'),lang);
   const options=[...page.matchAll(/<a href="([^"]+)" [^>]*data-lang="([^"]+)"( aria-current="page")?>(.*?)<\/a>/g)];
   assert.deepEqual(options.map(x=>x[2]),cfg.languages);
   const current=new URL(prefix+'portrait/',cfg.siteUrl);

@@ -56,7 +56,7 @@ async function switchLanguage(next){
     if(quote){tmp.quote=quote;$('#price').innerHTML=quoteBox(quote);}
   }
 }
-const $=s=>document.querySelector(s),main=$('main'),head=$('header'),modal=$('dialog'),notice=$('#notice');
+const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),modal=$('dialog'),notice=$('#notice');
 let base=account(lang);
 const tabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-business-session'):null;
 if(tabs)tabs.onmessage=()=>{forget();auth('login');};
@@ -85,7 +85,6 @@ const small=v=>`<small>${E(v)}</small>`;
 const list=(rows,render,paging=true)=>rows.length?rows.slice(0,50).map(render).join('')+(paging?'<div class="actions pager">'+
   (filters.page?btn('page','back',-1):'')+(rows.length>50?btn('page','next',1):'')+'</div>':''):'<p class="empty">'+T.empty+'</p>';
 const bar=(keys)=>'<div class="tabs">'+keys.map(k=>btn('tab',k,k,(filters.tab||keys[0])===k?'selected':'')).join('')+'</div>';
-const brand=`<div class="brand"><i></i>DISC</div>`;
 const owner=()=>org?.role==='owner',hr=()=>org?.status==='active'&&org.role!=='member'&&!!org;
 const terms=()=>`<details><summary>${T.terms}</summary><p>${T.notice}</p><p>${T.privacy}</p><p>${T.limits}</p>${!session||hr()?'<p>'+T.package+'</p><p>'+T.fx+'</p>':''}</details>`;
 const textArea=(k,label=k,attrs='')=>`<label>${tr(label)}<textarea name="${k}" ${attrs}></textarea></label>`;
@@ -137,10 +136,18 @@ function error(e) {
   }
   toast(msg,true);
 }
-// Reuse the same disclosure when navigation rebuilds the header.
-const localePicker=$('#account-language').content.querySelector('#language');
+const localePicker=$('#language'),topbar=$('.topbar');
+initAccountHeader();
 initAccountLanguage(localePicker,code=>run(localePicker,()=>switchLanguage(code)));
+renderLanguage();
 function renderLanguage(){
+  if(topbar.dataset.lang!==lang){
+    topbar.querySelector('.brand')?.remove();
+    topbar.querySelector('.sitenav')?.remove();
+    topbar.insertAdjacentHTML('afterbegin',dict.navigation);
+    topbar.dataset.lang=lang;
+  }
+  topbar.querySelector('.company-link')?.setAttribute('aria-current','page');
   localePicker.open=false;
   for(const link of localePicker.querySelectorAll('a[data-lang]')){
     const code=link.dataset.lang;
@@ -149,18 +156,18 @@ function renderLanguage(){
     link.setAttribute('aria-current','page');
     const trigger=localePicker.querySelector('summary');
     trigger.querySelector('use').setAttribute('href','#flag-'+code);
-    trigger.querySelector('bdi').textContent=link.textContent;
+    trigger.querySelector('.langcode').textContent=code==='zh-hant'?'繁中':code.toUpperCase();
     trigger.setAttribute('aria-label',T.locale+' · '+link.textContent);
   }
-  head.querySelector('.header').append(localePicker);
 }
 function header(){
-  const pages=hr()?['home','people','tasks','results','payments',...(owner()?['details']:[]),'mine']:owner()?['details','mine']:['mine'];
-  head.innerHTML=`<div class="wrap header">${brand}
-    ${session?`<div class="switch">${session.orgs.length?select('org',session.orgs.map(x=>[x.id,x.brand||x.legal]),org?.id,'company'):''}${org?badge(org.role):''}</div>
-    <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details>`:`<span class="company-title">${T.title}</span>`}</div>
-    ${session?`<nav class="wrap">${pages.map(k=>go(k,k,k===screen?'current':'')).join('')}</nav>`:''}`;
   renderLanguage();
+  if(!session){head.replaceChildren();return;}
+  const pages=hr()?['home','people','tasks','results','payments',...(owner()?['details']:[]),'mine']:owner()?['details','mine']:['mine'];
+  head.innerHTML=`<div class="wrap header">
+    <div class="switch">${session.orgs.length?select('org',session.orgs.map(x=>[x.id,x.brand||x.legal]),org?.id,'company'):''}${org?badge(org.role):''}</div>
+    <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details></div>
+    <nav class="wrap company-nav">${pages.map(k=>go(k,k,k===screen?'current':'')).join('')}</nav>`;
 }
 function auth(mode='login',addr=''){
   main.removeAttribute('aria-busy');main.className='';
