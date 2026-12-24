@@ -31,9 +31,20 @@ for(const lang of languages){
   const read=s=>fs.readFileSync(path.join(root,prefix(lang),s,'index.html'),'utf8');
   const entry=read('business').match(/<aside id="cabinet"[\s\S]*?<\/aside>/)?.[0];
   assert(entry?.includes('RUB')&&entry.includes('USD'),lang);
+  const personal=read('portrait');
+  const picker=html=>html.match(/<details id="language"[\s\S]*?<\/details>/)?.[0];
+  const appearance=html=>picker(html).replace(/aria-label="[^"]+"| href="[^"]*\/"/g,'');
   for(const sub of ['business/account','business/account/tests']){
     const html=read(sub);
     assert(html.includes('noindex')&&html.includes('/cabinet/locale-'+lang+'.js?v='),lang);
+    assert.equal(appearance(html),appearance(personal),lang+' '+sub);
+    const options=[...picker(html).matchAll(/<a href="([^"]+)" [^>]+data-lang="([^"]+)"( aria-current="page")?>/g)];
+    assert.deepEqual(options.map(x=>x[2]),languages);
+    for(const [,url,code,current] of options){
+      assert.equal(url,'/'+prefix(code)+sub+'/');
+      assert.equal(!!current,code===lang);
+      assert(html.includes('<symbol id="flag-'+code+'"'));
+    }
   }
 }
 console.log(menus,'direct company links and',languages.length,'localized account entry points OK');

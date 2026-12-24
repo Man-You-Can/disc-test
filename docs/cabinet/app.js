@@ -18,6 +18,7 @@ async function loadLocale(l,logic=false){
     if(current!==epoch)throw new DOMException('','AbortError');
   }
 }
+const testsPath=()=>screen==='mine'||(!session&&location.pathname.endsWith('/tests/'))?'tests/':'';
 async function switchLanguage(next){
   const mode=screen;
   await loadLocale(next);
@@ -27,7 +28,7 @@ async function switchLanguage(next){
   lang=next;dict=CABINET.data[next];T=dict.t;base=account(next);
   root.lang=lang==='pt'?'pt-BR':lang;root.dataset.locale=lang;root.dir=lang==='ar'?'rtl':'ltr';
   document.title=(mode==='mine'?T.mine:T.title)+' · DISC';
-  history.replaceState(null,'',base+(mode==='mine'?'tests/':''));
+  history.replaceState(null,'',base+testsPath());
   if(!session&&mode!=='consult')return auth(mode,$('[name=email]')?.value);
   if(test){
     const inputs=[...main.querySelectorAll('input,select')].map(x=>({name:x.name,value:x.value,checked:x.checked}));
@@ -136,14 +137,30 @@ function error(e) {
   }
   toast(msg,true);
 }
+// Reuse the same disclosure when navigation rebuilds the header.
+const localePicker=$('#account-language').content.querySelector('#language');
+initAccountLanguage(localePicker,code=>run(localePicker,()=>switchLanguage(code)));
+function renderLanguage(){
+  localePicker.open=false;
+  for(const link of localePicker.querySelectorAll('a[data-lang]')){
+    const code=link.dataset.lang;
+    link.href=account(code)+testsPath();
+    if(code!==lang){link.removeAttribute('aria-current');continue;}
+    link.setAttribute('aria-current','page');
+    const trigger=localePicker.querySelector('summary');
+    trigger.querySelector('use').setAttribute('href','#flag-'+code);
+    trigger.querySelector('bdi').textContent=link.textContent;
+    trigger.setAttribute('aria-label',T.locale+' · '+link.textContent);
+  }
+  head.querySelector('.header').append(localePicker);
+}
 function header(){
   const pages=hr()?['home','people','tasks','results','payments',...(owner()?['details']:[]),'mine']:owner()?['details','mine']:['mine'];
   head.innerHTML=`<div class="wrap header">${brand}
     ${session?`<div class="switch">${session.orgs.length?select('org',session.orgs.map(x=>[x.id,x.brand||x.legal]),org?.id,'company'):''}${org?badge(org.role):''}</div>
-    <details class="user"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details>`:`<span>${T.title}</span>`}
-    <div class="locale">${select('locale',languages,lang,'🌐')}</div></div>
+    <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details>`:`<span class="company-title">${T.title}</span>`}</div>
     ${session?`<nav class="wrap">${pages.map(k=>go(k,k,k===screen?'current':'')).join('')}</nav>`:''}`;
-  $('[name=locale]').setAttribute('aria-label',T.locale);
+  renderLanguage();
 }
 function auth(mode='login',addr=''){
   main.removeAttribute('aria-busy');main.className='';
@@ -759,7 +776,6 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const x=e.target;
-  if(x.name==='locale')return run(x,()=>switchLanguage(x.value));
   if(x.name==='org'){const selected=x.value;clear();run(null,async()=>{await api('select',{org:selected});await boot('',selected);});}
   if(x.name==='product')drawPick();
   if(x.name==='person'){tmp.selected[x.checked?'add':'delete'](x.value);$('#amount').textContent=tmp.selected.size;}
@@ -778,3 +794,32 @@ window.addEventListener('pageshow',e=>{if(e.persisted)run(null,()=>boot());});
 run(null,()=>boot(location.pathname.includes('/tests/')?'mine':initial));
 initial='';
 })();
+
+function initAccountLanguage(picker,onChange){
+  const trigger=picker.querySelector('summary'),links=[...picker.querySelectorAll('a[data-lang]')];
+  for(const link of links)link.addEventListener('click',e=>{
+    const code=link.dataset.lang;
+    try{localStorage.setItem('disc.lang',JSON.stringify(code))}catch{}
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const current=link.hasAttribute('aria-current');
+    if(current||onChange){
+      e.preventDefault();picker.open=false;trigger.focus({preventScroll:true});
+      if(!current)onChange(code);
+    }
+  });
+  function closePicker(e){if(picker.open&&!picker.contains(e.target))picker.open=false}
+  document.addEventListener('click',closePicker);
+  document.addEventListener('focusin',closePicker);
+  picker.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&picker.open){
+      e.preventDefault();picker.open=false;trigger.focus();return;
+    }
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+    e.preventDefault();picker.open=true;
+    const i=links.indexOf(document.activeElement),n=links.length;
+    if(e.key==='Home')links[0].focus();
+    else if(e.key==='End')links[n-1].focus();
+    else if(i<0)picker.querySelector('[aria-current]').focus();
+    else links[(i+(e.key==='ArrowDown'?1:n-1))%n].focus();
+  });
+}

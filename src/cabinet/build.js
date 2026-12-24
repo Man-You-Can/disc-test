@@ -28,6 +28,7 @@ function questions(L,lang){
 }
 function build(out,locales,endpoint,keys){
   if(!enabled)return;
+  const accountLanguage=require('../navigation/account-language')(locales);
   const dir=path.join(out,'cabinet');
   fs.mkdirSync(dir,{recursive:true});
   const data={};
@@ -45,7 +46,9 @@ function build(out,locales,endpoint,keys){
     fs.writeFileSync(path.join(dir,'locale-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+']='+JSON.stringify(pack)+';');
     fs.writeFileSync(path.join(dir,'thinking-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+'].questions.thinking='+JSON.stringify(thinking)+';');
   }
-  for(const file of ['app.js','style.css'])fs.copyFileSync(path.join(__dirname,file),path.join(dir,file));
+  const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
+  fs.writeFileSync(path.join(dir,'app.js'),source('app.js')+'\n'+accountLanguage.script+'\n');
+  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+accountLanguage.css);
   const hash=require('node:crypto').createHash('sha256');
   const models=';\nconst markets=('+require('./markets').toString()+')();\nconst careerModel='+require('../career-test/model').toString()+';';
   for(const file of ['app.js','style.css'])hash.update(fs.readFileSync(path.join(dir,file)));
@@ -64,7 +67,9 @@ function build(out,locales,endpoint,keys){
 <title>${sub?t.mine:t.title} · DISC</title><link rel="icon" href="data:,">
 <link rel="stylesheet" href="/cabinet/fonts.css"><link rel="stylesheet" href="/cabinet/style.css?v=${version}">
 <script defer src="/cabinet/data.js?v=${version}"></script><script defer src="/cabinet/locale-${L.lang}.js?v=${version}"></script><script defer src="/cabinet/app.js?v=${version}"></script></head>
-<body><header></header><div id="notice" role="status"></div><main tabindex="-1">${t.loading}</main><dialog></dialog></body></html>`;
+<body>${accountLanguage.sprite}
+<template id="account-language">${accountLanguage.render(L,code=>account(code)+sub,t.locale)}</template>
+<header></header><div id="notice" role="status"></div><main tabindex="-1">${t.loading}</main><dialog></dialog></body></html>`;
     fs.writeFileSync(path.join(base,'index.html'),html);
   }
 }

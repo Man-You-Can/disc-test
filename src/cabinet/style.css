@@ -11,7 +11,7 @@ header{background:white;border-bottom:1px solid var(--rule)}
 .switch label{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
 .switch select{max-width:260px;width:auto;padding-block:6px;min-height:36px;font-weight:600;border:1px solid var(--rule)}
 .user{margin-left:auto;position:relative}.user div{position:absolute;right:0;top:125%;border:1px solid var(--rule);background:white;box-shadow:0 12px 30px #23334517;border-radius:16px;padding:14px;min-width:250px;z-index:3;display:grid;gap:6px}
-.user summary,.locale{font-size:14px;font-weight:600;color:var(--ink)}.locale{margin-left:4px}
+.user summary{font-size:14px;font-weight:600;color:var(--ink)}
 main{padding-block:34px 60px;outline:none}
 main:focus{outline:none}
 h1{font-size:clamp(23px,3vw,34px);font-weight:550}
@@ -81,7 +81,7 @@ progress{width:100%;height:10px;accent-color:var(--green)}
   section,dialog,.auth section{padding:18px;border-radius:16px}
   section,.auth section{margin:14px 0}
   .header{gap:10px;padding-block:14px}.brand{font-size:19px;gap:5px;margin:0}.brand i{width:21px;height:21px}
-  .user{max-width:47%}.user div{right:-32px}.locale{margin-left:auto}
+  .user{max-width:47%}.user div{right:-32px}
   .switch{order:4;flex-basis:100%}.switch select{max-width:48vw}.switch label{gap:6px}
   nav{gap:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav button{white-space:nowrap;flex-shrink:0;font-size:14px}
   .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -151,8 +151,6 @@ dialog button[data-a=editPlan]{margin-right:12px}
 @media(min-width:851px){.ledger+small{margin-top:12px}}
 
 
-.locale label{display:flex;align-items:center;margin:0;gap:4px}
-.locale select{width:auto;max-width:155px;min-height:36px;font-size:14px;padding-block:6px;cursor:pointer}
 nav{flex-wrap:wrap;column-gap:16px;row-gap:2px}
 [dir=rtl] .user{margin-inline: auto 0}
 [dir=rtl] .user div{right:auto;left:0;text-align:start}
@@ -166,8 +164,6 @@ nav{flex-wrap:wrap;column-gap:16px;row-gap:2px}
 @media(max-width:850px){
  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
  nav button{flex-shrink:0;white-space:nowrap}
- .locale{margin-inline:auto 0}
- .locale select{max-width:116px;padding-inline:5px}
  .user{min-width:0}
  .switch label{max-width:100%}
  .header{gap:10px}
@@ -176,7 +172,6 @@ nav{flex-wrap:wrap;column-gap:16px;row-gap:2px}
 }
 @media(max-width:500px){
  :lang(de).kits,:lang(tr).kits,:lang(pl).kits{grid-template-columns:1fr}
- .locale label{font-size:0;gap:0}
  .header .user{max-width:36%}
  .header .user summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .header .user div{position:fixed;inset:64px 14px auto;min-width:0}
@@ -184,3 +179,16 @@ nav{flex-wrap:wrap;column-gap:16px;row-gap:2px}
  .header .switch select{max-width:46vw}
  .header .switch label{font-size:13px}
 }
+/* Match the light account picker against this cabinet's white header. */
+#language{--paper:#fff;--line:#dce4ef;--fg:#1a293e;--accent:#245ac0;--muted:#516278;--bg:#f4f6fa;--ice:#e9f1ff}
+#language :focus-visible{outline-color:#ca8316}
+@media(max-width:850px){#language{margin-inline-start:auto}}
+@media(max-width:600px){
+  .header{display:grid;grid-template-columns:1fr auto}
+  .header #language{grid-row:1;grid-column:2;justify-self:end}
+  .company-title,.header .user,.header .switch{grid-column:1/-1}
+  .header .user{max-width:100%;margin-inline:0;justify-self:start}
+  .header .user div{inset-inline-start:0;inset-inline-end:auto}
+  .header .switch{min-width:0}
+}
+@media(max-width:500px){.header .user div{inset:96px 14px auto}}
