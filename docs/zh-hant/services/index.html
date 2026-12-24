@@ -1636,7 +1636,7 @@ html:has(#checkout[open]){overflow:hidden}
         <fieldset hidden disabled data-stages="signup" class=""><small>我們會將驗證碼寄到你的工作信箱，以確認註冊。</small></fieldset>
         <fieldset hidden disabled data-stages="register reset" class=""><div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> <button type="button" class="co-link" data-co="edit">編輯</button>
           <small data-link-hint>點選郵件中的按鈕或在下方輸入驗證碼。</small></div>
-          <div class="co-pin"><label><span>8 位驗證碼</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
+          <div class="co-pin"><label><span>4 位驗證碼</span><input name="pin" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
           <button type="button" class="co-link" data-co="resend">重新傳送驗證碼</button></div></fieldset>
         <fieldset hidden disabled data-stages="login register reset" class=""><label><span>密碼（至少 10 個字符）</span><input name="password" required type="password" minlength="10" maxlength="200" autocomplete="current-password"></label></fieldset>
         <fieldset hidden disabled data-stages="owner company limited" class=""><div class="co-line"><bdi data-mail></bdi><button type="button" class="co-link" data-co="logout">登出</button></div></fieldset>

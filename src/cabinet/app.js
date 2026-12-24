@@ -197,7 +197,7 @@ function auth(mode='login',addr='',confirmed=false){
       (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
         `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
       input('password','password','',`required minlength="10" maxlength="200" autocomplete="${mode==='login'?'current':'new'}-password"`)+
-      (pin?btn('pin','code',mode)+input('pin','text','','required pattern="[0-9]{8}" inputmode="numeric" autocomplete="one-time-code"'):'')+
+      (pin?btn('pin','code',mode)+input('pin','text','','required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code"'):'')+
       (mode==='register'?terms()+check('terms','accountTerms',false,'required'):''),mode)+
       '<div class="actions">'+['login','register','reset'].filter(m=>m!==mode).map(m=>btn('auth',m,m,'quiet')).join('')+'</div>')}</div>`;
 }

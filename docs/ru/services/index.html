@@ -1665,7 +1665,7 @@ html:has(#checkout[open]){overflow:hidden}
         <fieldset hidden disabled data-stages="signup" class=""><small>Отправим код на рабочую почту. Он нужен для подтверждения регистрации.</small></fieldset>
         <fieldset hidden disabled data-stages="register reset" class=""><div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> <button type="button" class="co-link" data-co="edit">Изменить</button>
           <small data-link-hint>Нажмите кнопку в письме или введите код ниже.</small></div>
-          <div class="co-pin"><label><span>Код из 8 цифр</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
+          <div class="co-pin"><label><span>Код из 4 цифр</span><input name="pin" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
           <button type="button" class="co-link" data-co="resend">Отправить код ещё раз</button></div></fieldset>
         <fieldset hidden disabled data-stages="login register reset" class=""><label><span>Пароль (от 10 символов)</span><input name="password" required type="password" minlength="10" maxlength="200" autocomplete="current-password"></label></fieldset>
         <fieldset hidden disabled data-stages="owner company limited" class=""><div class="co-line"><bdi data-mail></bdi><button type="button" class="co-link" data-co="logout">Выйти</button></div></fieldset>

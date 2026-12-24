@@ -1667,7 +1667,7 @@ html:has(#checkout[open]){overflow:hidden}
         <fieldset hidden disabled data-stages="signup" class=""><small>Wyślemy kod na służbowy adres e-mail, aby potwierdzić rejestrację.</small></fieldset>
         <fieldset hidden disabled data-stages="register reset" class=""><div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> <button type="button" class="co-link" data-co="edit">Edytuj</button>
           <small data-link-hint>Użyj przycisku w wiadomości lub wpisz kod poniżej.</small></div>
-          <div class="co-pin"><label><span>8-cyfrowy kod</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
+          <div class="co-pin"><label><span>4-cyfrowy kod</span><input name="pin" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"></label>
           <button type="button" class="co-link" data-co="resend">Wyślij kod ponownie</button></div></fieldset>
         <fieldset hidden disabled data-stages="login register reset" class=""><label><span>Hasło (co najmniej 10 znaków)</span><input name="password" required type="password" minlength="10" maxlength="200" autocomplete="current-password"></label></fieldset>
         <fieldset hidden disabled data-stages="owner company limited" class=""><div class="co-line"><bdi data-mail></bdi><button type="button" class="co-link" data-co="logout">Wyloguj się</button></div></fieldset>

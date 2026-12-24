@@ -43,7 +43,7 @@ module.exports=function view({L,e,t,x,packNames,payEndpoint}){
         ${group('signup',`<small>${e(i.otp)}</small>`)}
         ${group('register reset',`<div class="co-sent"><span id="co-code-note" data-code-note role="status"></span> ${button('edit',t.edit)}
           <small data-link-hint>${e(require('../locales/cabinet/confirmation.json')[lang].linkHint)}</small></div>
-          <div class="co-pin">${input('pin','pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"')}
+          <div class="co-pin">${input('pin','pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code" aria-describedby="co-code-note" dir="ltr"')}
           ${button('resend',i.resend)}</div>`)}
         ${group('login register reset',input('password','type="password" minlength="10" maxlength="200" autocomplete="current-password"'))}
         ${group('owner company limited',`<div class="co-line"><bdi data-mail></bdi>${button('logout',t.logout)}</div>`)}

@@ -14,7 +14,7 @@ function mock(){
       case 'session':return user?{user,orgs,invites:[]}:{error:'session'};
       case 'pin':return {};
       case 'register':case 'reset':case 'login':
-        if(op!=='login'&&b.pin!=='12345678')return {error:'pin'};
+        if(op!=='login'&&b.pin!=='0123')return {error:'pin'};
         if(op==='login'&&b.password==='wrongpassword')return {error:'credentials'};
         user={email:b.email,id:'owner',name:'Alex'};
         if(b.email==='staff@example.invalid')orgs=[{country:'RU',role:'hr',status:'active'}];
@@ -34,7 +34,7 @@ function mock(){
       default:return {error:'unavailable'};
     }
   };
-  return {pin:()=> '12345678',response,reprice:()=>changePrice=true};
+  return {pin:()=> '0123',response,reprice:()=>changePrice=true};
 }
 async function run(browser,lang,backend=mock()){
   const page=await browser.newPage({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width:390,height:844}});
@@ -118,7 +118,7 @@ async function run(browser,lang,backend=mock()){
     await codeNote('signupCode');
     if(country==='RU')assert.equal(await $('[name=country]').inputValue(),'RU');
     await fit('registration');
-    await fill('name','Alex');await fill('password',password);await fill('pin','00000000');
+    await fill('name','Alex');await fill('password',password);await fill('pin',(await backend.pin(email))==='0000'?'1111':'0000');
     await fill('position','Director');
     await $('[name=country]').selectOption(country);
     await fill('registration',country==='RU'?'1234567890':'test-'+lang);
