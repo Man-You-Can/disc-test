@@ -579,7 +579,7 @@ const navHtmlFor = (L, rootRel, cur) => {
     hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu']
   ].filter(Boolean);
   const extra = [hasServices(L) && ['nav.services','services/'], feedbackEmail && ['nav.contact','contact/']].filter(Boolean);
-  return navigation({ L, rootRel, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
+  return navigation({ L, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
@@ -2377,7 +2377,7 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
   .replace(/__CONTACT__/g, escFull(feedbackEmail)));
 
 if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS);
-if(!ONLY||ONLY.includes('ru')) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS);
+for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS,{L,locales,pathOf,hl,escFull,arrow});
 // The free IQ result stays local. Only the optional order submits responses.
 if (!ONLY || ONLY.includes('ru')) {
   const pilot = path.join(OUT, pathOf('ru'), 'iq-pilot');

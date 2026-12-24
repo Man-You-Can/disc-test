@@ -1,0 +1,465 @@
+(()=>{
+'use strict';
+// Only scale totals. No names, item responses, result links or free text in a profile.
+function portraitModel(T=require('../locales/portrait/ru.json')){
+  const price=299000;
+  const titles=T.titles||{disc:'DISC',bf:'Большая пятёрка',tp:'Темперамент',career:'Профориентация',at:'Тип привязанности'};
+  const names=T.names||{
+    disc:['Доминирование','Влияние','Постоянство','Добросовестность'],
+    bf:['Открытость опыту','Добросовестность','Экстраверсия','Доброжелательность','Нейротизм','Интеллект','Открытость','Трудолюбие','Организованность','Энтузиазм','Напористость','Сострадание','Вежливость','Эмоциональная изменчивость','Склонность к беспокойству'],
+    tp:['Экстраверсия','Эмоциональная устойчивость'],
+    career:['Практика','Исследования','Творчество','Помощь людям','Предпринимательство','Организация'],
+    at:['Тревога за отношения','Избегание близости']
+  };
+  const keys=Object.keys(titles);
+  function clean(x){
+    if(!x||!keys.includes(x.kind)||!Number.isSafeInteger(x.at)||x.at<1609459200000||x.at>Date.now()+600000)return null;
+    const k=x.kind,v=x.v,range=(lo,hi)=>n=>Number.isInteger(n)&&n>=lo&&n<=hi;
+    if(!Array.isArray(v)||v.length!==names[k].length)return null;
+    if(k==='disc'){
+      if(!v.every(range(-24,24))||v.reduce((a,b)=>a+b,0)!==0||v.reduce((a,b)=>a+Math.abs(b),0)>48)return null;
+    }else if(!v.every(k==='career'?range(0,20):k==='at'?range(100,500):range(1,99)))return null;
+    return {kind:k,at:x.at,v:v.slice()};
+  }
+  function combine(rows){
+    const p={};
+    for(const row of rows){
+      const x=clean(row);
+      if(x&&(!p[x.kind]||p[x.kind].at<x.at))p[x.kind]=x;
+    }
+    // Temperament describes two of the five traits. Never count them twice as evidence.
+    if(p.bf)p.tp={kind:'tp',at:p.bf.at,v:[p.bf.v[2],100-p.bf.v[4]],derived:true};
+    return p;
+  }
+  const rank=v=>v.map((_,i)=>i).sort((a,b)=>v[b]-v[a]);
+  const level=n=>n<=35?T.below:n>=65?T.above:T.average;
+  const decimals=new Intl.NumberFormat(T.locale||'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const mean=v=>decimals.format(v/100);
+  function summary(x){
+    const v=x.v,n=names[x.kind],[i,j]=rank(v);
+    if(x.kind==='disc'){
+      if(v[i]<=2||v[i]===v[j])return T.mixed;
+      return 'DISC'[i]+(v[j]>=Math.max(3,Math.round(v[i]*.4))?'DISC'[j]:'')+' · '+n[i];
+    }
+    if(x.kind==='bf')return n[rank(v.slice(0,5))[0]]+' · '+level(Math.max(...v.slice(0,5)));
+    if(x.kind==='career')return Math.min(...v)===v[i]?(T.flat||'Интересы выражены одинаково'):v[i]<=10?(T.weak||'Пока нет ярко выраженного интереса'):n.filter((_,k)=>v[k]===v[i]).join(' · ');
+    return n.map((name,k)=>name+' · '+(x.kind==='at'?mean(v[k])+'/5':level(v[k]))).join(' / ');
+  }
+  const routes=[
+    [T.negotiation,'disc','bf'],[T.tasks,'career','bf'],
+    [T.intimacy,'at','bf'],[T.pressure,'disc','tp'],[T.team,'disc','career']
+  ];
+  function hint(p,i){
+    if(!routes[i].slice(1).every(k=>p[k]))return '';
+    const b=p.bf?.v,d=p.disc?.v,a=p.at?.v;
+    if(i===0){
+      if(d[1]>2&&b[9]>=65&&b[10]<=35)return T.social;
+      return summary(p.disc)+' · '+names.bf[10]+' · '+level(b[10])+' — '+(b[10]>=65?T.ask:d[2]>2?T.pause:T.terms);
+    }
+    if(i===1)return summary(p.career)+' — '+(b[8]>=65?T.plan:T.trial);
+    if(i===2)return (a[0]>350?T.anxiety:a[1]>350?T.distance:T.support)+' '+(b[10]<=35?T.simple:T.clarify);
+    if(i===3)return (d[0]>2?T.rush:T.usual)+' '+(p.tp.v[1]<=35?T.rethink:T.urgent);
+    return summary(p.career)+' — '+(d[1]>2?T.pitch:T.project);
+  }
+  return {price,titles,keys,names,clean,combine,summary,level,mean,routes,hint,rank};
+}
+if(typeof module!=='undefined')module.exports=portraitModel;
+
+/* Тест «Большая пятёрка» (/<язык>/big-five/, с 2026-11-14, по решению заказчика; сначала только русская версия — content.bigfive в локали).
+   Вопросник — BFAS (Big Five Aspect Scales; DeYoung, Quilty, Peterson, 2007): 100 утверждений из открытого банка IPIP (ipip.ori.org —
+   разрешено любое использование, в том числе коммерческое), 10 аспектов по 10 утверждений, ответ — по шкале 1–5. Перевод — свой
+   (content.bigfive.items, ключи — код аспекта и номер утверждения в порядке страницы BFAS на сайте IPIP: сначала прямые, потом обратные).
+   Место среди других («выше, чем у N из 100») — по средним и разбросу из Weisberg, DeYoung, Hirsh (2011), табл. 2, сырые баллы мужчин и
+   женщин поровну (около 2600 англоязычных участников): приблизительно (об этом — вопрос в FAQ страницы; оговорку под результатом заказчик убрал 2026-11-15).
+   Всё считается в браузере; на сервер ничего не уходит. Ответы и прогресс — в disc.bf, последний результат — в disc.bfLast
+   (тексты о данных говорят о хранении ответов, прогресса и последнего результата в браузере). Цели: bf-start, bf-finish, bf-disc.
+   Расширенный отчёт (с 2026-11-16, o.buy — где он продаётся): выбор ситуации и форма покупки (payForms из src/pay.js —
+   те же цены, специальная цена и распродажа, что у отчёта DISC). На сервер оплаты уходят только при нажатии «Купить»: код BF1.<суммы десяти аспектов>.<дата и
+   время прохождения по Москве>, имя для отчёта и e-mail. После оплаты банк возвращает на эту страницу с ?order=…&pay=ok|fail — карточка с состоянием заказа.
+   Цели: bf-ext-buy, bf-ext-start, bf-ext-error (форма), bf-ext-done, bf-ext-fail (возврат с оплаты). Заказ в браузере — disc.bfpay. */
+// Один расчёт для самого теста и старых результатов без готового кода на главной.
+function bfScoring(){
+  // аспекты по чертам; POS — сколько первых утверждений аспекта прямые (остальные — обратные), как на странице BFAS
+  var TRAITS = [['O', ['IT','OP']], ['C', ['IN','OR']], ['E', ['EN','AS']], ['A', ['CO','PO']], ['N', ['VO','WI']]];   // порядок OCEAN
+  var POS = {VO:6, WI:6, CO:5, PO:4, IN:4, OR:6, EN:5, AS:6, IT:6, OP:6};
+  // нормы [среднее, ст. отклонение] по шкале 1–5: Weisberg, DeYoung, Hirsh (2011), Frontiers in Psychology 2:178, табл. 2 (мужчины и женщины поровну)
+  var NORM_MF = {EN:[3.40,.66,3.56,.68], AS:[3.34,.64,3.28,.68], CO:[3.78,.60,4.04,.56], PO:[3.52,.61,3.74,.61], IN:[3.25,.68,3.21,.73],
+    OR:[3.38,.61,3.49,.63], VO:[2.63,.75,2.86,.77], WI:[2.73,.69,3.02,.71], IT:[3.62,.61,3.48,.63], OP:[3.57,.61,3.74,.60],
+    E:[3.37,.55,3.42,.59], A:[3.65,.50,3.89,.50], C:[3.32,.54,3.35,.58], N:[2.68,.65,2.94,.67], O:[3.60,.51,3.61,.52]};
+  var NORM = {};
+  Object.keys(NORM_MF).forEach(function(k){ var x = NORM_MF[k], d = (x[0] - x[2]) / 2;
+    NORM[k] = [(x[0] + x[2]) / 2, Math.sqrt((x[1] * x[1] + x[3] * x[3]) / 2 + d * d)]; });
+  // порядок показа — перемешан один раз и закреплён (два утверждения одного аспекта подряд не идут)
+  var ORDER = ["VO9","OP3","OR4","IN7","PO4","CO6","AS5","EN9","IN1","CO5","AS10","WI8","IT1","VO7","WI3","IN10","OR1","WI10","AS1","EN8",
+    "AS8","EN3","PO1","IN3","CO8","IT9","OP6","VO5","OP4","VO2","AS3","EN1","PO8","EN4","IT7","PO9","IT8","AS4","CO4","IN4",
+    "OR7","OP5","EN10","CO2","OR9","PO7","CO10","WI9","EN5","VO8","WI5","OP10","AS9","OR2","IT5","IN6","OR10","IN5","OP8","WI4",
+    "IT10","OP7","PO2","OP9","PO10","VO3","CO9","VO6","WI7","IT6","CO1","WI1","OP2","VO10","EN7","AS2","WI6","CO7","OR5","PO3",
+    "IT3","AS6","CO3","IN8","PO6","EN6","VO1","IT4","PO5","OR3","AS7","IN2","EN2","IT2","OR6","WI2","VO4","OR8","OP1","IN9"];
+  var PER = 10, PAGES = ORDER.length / PER, N = ORDER.length;
+  // норм. распределение: доля людей ниже z (Абрамовиц — Стиган, 7.1.26)
+  function cdf(z){ var t = 1 / (1 + .3275911 * Math.abs(z) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-z * z / 2);
+    return z < 0 ? (1 - y) / 2 : (1 + y) / 2; }
+  function pctl(key, raw){ var nm = NORM[key]; return Math.max(1, Math.min(99, Math.round(100 * cdf((raw - nm[0]) / nm[1])))); }
+  // r.a — 100 ответов онлайн-теста; r.s — суммы десяти аспектов (10–50) с бумажного бланка (#paper, с 2026-11-16)
+  function sums(r){
+    var raw = {}, a = r.a;
+    Object.keys(POS).forEach(function(k){ raw[k] = r.s ? +r.s[k] : 0; });
+    if(!r.s) ORDER.forEach(function(id, i){ var k = id.slice(0, 2), n = +id.slice(2), v = +a.charAt(i); raw[k] += n <= POS[k] ? v : 6 - v; });
+    return raw;
+  }
+  // код результата для покупки отчёта: суммы аспектов в порядке сервера и время прохождения по Москве (ГГГГММДДЧЧММ)
+  var CODE_ORDER = ['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'];
+  function bfCode(r){ var x = sums(r), t = Math.min(+r.d || Date.now(), Date.now());
+    return 'BF1.' + CODE_ORDER.map(function(k){ return (x[k] < 10 ? '0' : '') + x[k]; }).join('') + '.' + new Date(t + 3 * 3600000).toISOString().slice(0, 16).replace(/[-T:]/g, ''); }
+  function score(r){
+    var asp = {}, raw = sums(r);
+    Object.keys(raw).forEach(function(k){ raw[k] /= 10; asp[k] = pctl(k, raw[k]); });
+    var tr = {};
+    TRAITS.forEach(function(t){ tr[t[0]] = pctl(t[0], (raw[t[1][0]] + raw[t[1][1]]) / 2); });
+    return {tr: tr, asp: asp};
+  }
+  function validSums(s){ return !!s && Object.keys(POS).every(function(k){ var v = s[k]; return typeof v === 'number' && v >= 10 && v <= 50 && v === Math.round(v); }); }
+  return {TRAITS, POS, ORDER, PER, PAGES, N, validSums, score, bfCode, pctl};
+}
+if(typeof module !== 'undefined') module.exports = bfScoring;
+
+
+'use strict';
+// Stable item keys. Each block contains one activity for each interest.
+// Changing the wording or order non-trivially requires a new storage version.
+function careerModel() {
+  const keys = Array.from('RIASEC');
+  const order = ['IARSEC', 'AECIRS', 'CREASI', 'SEIACR', 'ECRISA']
+    .flatMap((set, i) => Array.from(set, id => id + i));
+  const pairKey = (x, y) => keys.filter(k => k === x || k === y).join('');
+  const valid = a => Array.isArray(a) && a.length <= order.length &&
+    Array.from(a).every(v => Number.isInteger(v) && v >= 0 && v <= 4);
+  function profile(a) {
+    if (!valid(a) || a.length !== order.length) throw Error('Incomplete career profile');
+    const scores = Object.fromEntries(keys.map(id => [id, 0]));
+    order.forEach((key, i) => { scores[key[0]] += a[i]; });
+    const rank = keys.slice().sort((x, y) => scores[y] - scores[x]);
+    const [first, second, third] = rank.map(k => scores[k]);
+    const flat = first === scores[rank[5]];
+    const mode = flat ? 'flat' : first <= 10 ? 'weak' : first === third ? 'many' : second <= 10 || second === third ? 'single' : 'pair';
+    return { scores, rank, mode, tie: second === third };
+  }
+  // Keep the leaders. Ask only about the part the scores cannot resolve.
+  function directions({scores,rank,mode}) {
+    const [a,b] = rank;
+    if (mode === 'pair') return [[a],[b]];
+    if (mode === 'single') {
+      return [[a], rank.slice(1).filter(k=>scores[b]<=10 || scores[k]===scores[b])];
+    }
+    const possible = mode === 'many' ? rank.filter(k=>scores[k]===scores[a]) : rank;
+    return [possible,possible];
+  }
+  return { keys, order, valid, profile, pairKey, directions };
+}
+
+'use strict';
+function mountPortrait(endpoint,blocks,T){
+ const $=s=>document.querySelector(s),root=$('#profile'),dialog=$('#modal'),inside=$('#inside');
+ const M=portraitModel(T),bf=bfScoring(),career=careerModel();
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ const money=n=>'<bdi>'+new Intl.NumberFormat(T.locale,{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+'</bdi>';
+ const date=n=>new Date(n).toLocaleDateString(T.locale);
+ const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
+ const countOf=n=>T.lang==='ru'?n+' из 5':T.lang==='ar'?n+' من 5':n+' / 5';
+ $('#language').onchange=e=>{
+   const selected=e.target.selectedOptions[0];
+   try{localStorage.setItem('disc.lang',JSON.stringify(selected.dataset.lang))}catch{}
+   location.assign(selected.value);
+ };
+ const paths={disc:'../',bf:'../big-five/',tp:'../temperament/',career:'../career-test/',at:'../attachment/'};
+ const durations={disc:10,bf:15,tp:6,career:5,at:5};
+ const tests=['disc','bf','career','at'];
+ const reasons=T.reasons;
+ const products={disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
+ const errors={limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
+   switchAccount:T.wrongAccount,consent:T.badName,changed:T.changed,owned:T.owned,open:T.open,pending:T.pending,file:T.file,
+   data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
+ const session='disc.portrait.session',pendingAt='disc.portrait.at';
+ const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
+ let sessionId='',account=null,local=[],busy=false;
+ let order=new URLSearchParams(location.search).get('order');
+ if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
+ const failed=new URLSearchParams(location.search).has('failed');
+ // Remove the credential from the address bar before any network request.
+ let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
+ if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ const syncKey='disc.portrait.changed';
+ function notifyTabs(){
+   try{localStorage.setItem(syncKey,String(Date.now()))}catch{}
+ }
+ function clearLegacy(){
+   try{sessionStorage.removeItem(session)}catch{}
+ }
+ window.addEventListener('storage',e=>{
+   if(e.key===syncKey){
+     clearLegacy();
+     root.replaceChildren();inside.replaceChildren();dialog.close();
+     location.reload();
+   }
+ });
+ function read(){
+   const data=[],add=(kind,at,v)=>{const x=M.clean({kind,at,v});if(x)data.push(x)};
+   const r=get('disc.last');
+   if(r&&Array.isArray(r.m)&&Array.isArray(r.l)&&r.m.length===24&&r.l.length===24){
+     const score={D:0,I:0,S:0,C:0};
+     if(blocks.every((set,i)=>set[r.m[i]]&&set[r.l[i]]&&r.m[i]!==r.l[i])){
+       blocks.forEach((s,i)=>{score[s[r.m[i]]]++;score[s[r.l[i]]]--});
+       add('disc',Date.parse(r.t),Object.values(score));
+     }
+   }
+   const b=get('disc.bfLast'),tp=get('disc.temperament.v1')||get('disc.temperament.v1',true);
+   if(b&&(/^[1-5]{100}$/.test(b.a)||bf.validSums(b.s))){
+     const s=bf.score(bf.validSums(b.s)?{s:b.s}:{a:b.a});
+     add('bf',Number(b.d),['O','C','E','A','N'].map(k=>s.tr[k]).concat(['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'].map(k=>s.asp[k])));
+   }else if(tp?.done&&/^[0-5]{100}$/.test(tp.a)&&bf.ORDER.every((item,i)=>!['EN','AS','VO','WI'].includes(item.slice(0,2))||tp.a[i]!=='0')){
+     const t=bf.score({a:tp.a}).tr;
+     let stamp=tp.portraitAt||tp.completed||get('disc.portrait.tp.time',true);
+     if(!stamp){stamp=Date.now();try{sessionStorage.setItem('disc.portrait.tp.time',String(stamp))}catch{}}
+     add('tp',stamp,[t.E,100-t.N]);
+   }
+   const key='disc.career.interests.v1',v=get(key);
+   if(career.valid(v)&&v.length===30)add('career',Number(get(key+'.completed')),Object.values(career.profile(v).scores));
+   const a=M.clean(get(pendingAt,true));
+   if(a?.kind==='at')data.push(a);
+   return data;
+ }
+ function msg(s,alert=false){
+   const el=$('#msg');el.textContent=s;el.hidden=!s;el.classList.toggle('alert',alert);
+   if(s)el.scrollIntoView({block:'nearest'});
+ }
+ async function api(op,body={}){
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
+   const x=await r.json();
+   if(!x.ok){
+     if(x.error==='login'){forget();dialog.close();render()}
+     throw Object.assign(new Error(errors[x.error]||T.offline),{code:x.error});
+   }
+   return x;
+ }
+ function forget(){
+   sessionId='';clearLegacy();account=null;
+   try{sessionStorage.removeItem(pendingAt)}catch{}
+ }
+ const fresh=()=>local.filter(x=>!account?.rows.some(y=>y.kind===x.kind&&y.at===x.at));
+ const button=(act,txt,cls='')=>`<button type="button" class="${cls}" data-do="${act}">${txt}</button>`;
+ const cta=(k,p,label)=>`<a class="btn" href="${paths[k]+(k==='bf'&&p.tp&&!p.bf&&local.some(x=>x.kind==='tp')?'#temperament':'')}">${label||T.take}</a>`;
+ const check=text=>`<label class="check"><input type="checkbox" required name="consent"><span>${text}</span></label>`;
+ const consent=text=>check(text+' <a target="_blank" rel="noopener" href="../consent/#portrait">'+T.consentTitle+'</a>');
+ function details(x){
+   const k=x.kind,unit={disc:T.diff,bf:T.percentiles,career:T.scales,tp:T.percentiles,at:T.means}[k];
+   return `<div class="table"><small>${unit}</small>`+M.names[k].map((n,i)=>`<div class="row"><span>${n}</span><b>${k==='at'?M.mean(x.v[i]):x.v[i]}</b></div>`).join('')+'</div>';
+ }
+ function render(){
+   local=read();
+   const saved=account?.rows||[],p=M.combine(account?saved:local),todo=M.keys.filter(k=>!p[k]);
+   const count=5-todo.length;
+   const next=tests.find(k=>!p[k]),available=fresh();
+   const canImport=available.length>0;
+   const resume=next==='bf'&&p.tp&&local.some(x=>x.kind==='tp');
+   $('#auth').textContent=account||sessionId?T.logout:T.login;
+   const unlocked=M.routes.filter((_,i)=>M.hint(p,i)).length;
+   const source=account?address(account.email):T.device;
+   const complete=count===5;
+   const headline=resume?T.continueTest:next?T.next+' · '+M.titles[next]:'';
+   const actions=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):!account?button('login',T.mailLogin):'';
+   const nextCard=(!complete&&(!account||!canImport||!available.some(x=>x.kind===next)))?`<section class="panel"><h2>${headline}</h2><p>${reasons[next]}</p>
+   <div class="controls">${cta(next,p,resume?T.resume:T.take)}<small>${T.minutes.replace('{n}',resume?9:durations[next])}</small></div></section>`:'';
+   const methods=M.keys.map(k=>{
+     const x=p[k],data=x?`<details><summary>${M.summary(x)}</summary>${details(x)}</details>`:'';
+     return `<article class="line"><div class="row"><h3>${M.titles[k]}</h3><span class="pill ${x?'ok':''}">${x?x.derived?T.derived:date(x.at):T.ahead}</span></div>
+       ${data||'<p class="small">'+reasons[k]+'</p>'}<a href="${paths[k]}">${x?T.take:T.free} ${T.arrow}</a></article>`;
+   }).join('');
+   const routes=M.routes.map(([title,...ks],i)=>{
+     const hint=M.hint(p,i),missing=ks.filter(k=>!p[k]);
+     return `<article class="line"><h3>${title}</h3><small>${ks.map(k=>M.titles[k]).join(' + ')}</small>
+       ${hint?'<p>'+hint+'</p>':'<a href="'+paths[missing[0]]+'">'+(missing.length>1?T.start:T.unlock)+' · '+M.titles[missing[0]]+' '+T.arrow+'</a>'}</article>`;
+   }).join('');
+   const archive=saved.map(x=>`<details class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+x.id,T.remove,'link danger')}</details>`).join('');
+   const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
+     ${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
+   const reports=`<section class="panel" id="reports"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
+     <small>${T.retention}</small>${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</section>`;
+   root.innerHTML=`<div class="hero"><div class="stack"><div class="small">${source}</div><h1>${T.title}</h1>
+   <p>${complete?T.ready:account?T.savedIntro:T.intro}</p>
+   <div class="controls">${actions}${account?'<a href="#reports">'+T.reports+' ↓</a>':''}</div>
+   ${canImport?'<small>'+T.found+'</small>':''}</div>
+   <div class="ring" style="--p:${count*20}%"><b>${countOf(count)} <small>${T.myTests}</small></b></div></div>
+   <div class="columns"><div class="column">${nextCard}${complete?premium(true):''}
+   <section class="panel"><div class="row"><h2>${T.insights}</h2><span class="pill ok">${T.unlocked} ${countOf(unlocked)}</span></div>${routes}<small>${T.caution}</small></section>
+   ${!complete?premium(false):''}</div><div class="column">
+   <section class="panel"><h2>${T.myTests}</h2>${methods}<small>${T.overlap}</small></section>
+   ${reports}${account?'<section class="panel"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}
+   </div></div>`;
+ }
+ function premium(complete){
+   const price=account?.due??M.price;
+   return `<section class="panel premium"><span class="pill">${T.pages}</span><h2>${T.full}</h2>
+   <p>${T.pitchPdf}</p>
+   <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
+   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
+   ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
+   <small>${T.creditRule}</small>
+   ${!account?button('login',T.calc):complete?button('purchase',price?T.checkout+' '+money(price):T.noCharge):'<p class="small">'+T.needAll+'</p>'}`}
+   </section>`;
+ }
+ function modal(title,body,ok,action){
+   inside.innerHTML='<h2 id="modalHeading">'+title+'</h2><form>'+body+'<button type="submit">'+ok+'</button></form>';
+   $('#err').textContent='';
+   inside.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.currentTarget;run(()=>action(new FormData(f)))};
+   if(!dialog.open)dialog.showModal();
+   inside.querySelector('input,button')?.focus();
+ }
+ async function finishLogin(out,save=false){
+   sessionId=out.sessionId;clearLegacy();dialog.close();
+   try{await refresh()}catch(e){
+     if(e.code==='login')throw Error(T.cookie);
+     throw e;
+   }
+   notifyTabs();
+   if(save&&fresh().length)importPanel();
+ }
+ async function openEmail(ticket){
+   // A passive preview or prerender should not spend a one-time link.
+   if(window.top!==window.self)throw Error(errors.link);
+   while(document.visibilityState!=='visible'){
+     await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}));
+   }
+   let out;
+   try{
+     if(!/^[a-f0-9]{64}$/.test(ticket))throw Error(errors.link);
+     out=await api('link',{ticket});
+   }catch(e){
+     await refresh();
+     if(e.code!=='switchAccount'||!account)throw e;
+     return modal(T.switchQ,`<p>${address(account.email)} · ${T.wrongAccount}</p>`,
+       T.switchTo,async()=>finishLogin(await api('link',{ticket,switchAccount:true})));
+   }
+   await finishLogin(out);
+ }
+ function login(save=false){
+   modal(T.mailLogin,`<p>${T.send}</p>
+    <label>${T.email}<input type="email" name="email" dir="ltr" maxlength="64" autocomplete="email" required></label>
+    ${consent(T.consentLogin)}`,T.getLink,async f=>{
+      const email=f.get('email').trim(),r=await api('request',{email,consent:true});
+      if(!dialog.open)return;
+      // The previous API omits digits while the site and API roll out separately.
+      const digits=r.digits===4?4:8;
+      modal(T.inbox,`<p>${address(email)}</p><p>${T.codeHint}</p>
+        <label>${T.code}<input dir="ltr" name="code" inputmode="numeric" pattern="[0-9]{${digits}}" maxlength="${digits}" autocomplete="one-time-code" required></label>
+        ${button('login',T.resend,'link')}`,T.login,async g=>{
+        await finishLogin(await api('verify',{id:r.id,code:g.get('code')}),save);
+      });
+   });
+ }
+ function importPanel(){
+   if(!account)return login(true);
+   const options=fresh();
+   modal(T.saveTitle,`<p>${T.choose}</p>
+   ${options.map((x,i)=>`<label class="check"><input type="checkbox" name="kind" value="${i}"><span>${M.titles[x.kind]} · ${date(x.at)}<br><small>${M.summary(x)}</small></span></label>`).join('')}
+   ${consent(T.consentSave)}
+   <small>${address(account.email)}</small>`,T.save,async f=>{
+     const items=f.getAll('kind').map(i=>options[i]);
+     if(!items.length)throw Error(T.select);
+     const before=M.combine(account.rows);
+     account=await api('save',{items,consent:true});
+     const after=M.combine(account.rows);
+     const unlocked=M.routes.filter((_,i)=>!M.hint(before,i)&&M.hint(after,i)).map(x=>x[0]);
+     if(items.some(x=>x.kind==='at'))try{sessionStorage.removeItem(pendingAt)}catch{}
+     dialog.close();render();msg(unlocked.length?T.newHint+' — '+unlocked.join(' · '):T.saved);
+   });
+ }
+ function purchase(){
+   const {due,email,credit,snapshot}=account;
+   modal(T.full,`<p>${T.pages}. ${T.snapshot}</p>
+    <small>${T.delivery} ${address(email)}</small>
+    <label>${T.name}<input name="name" dir="auto" maxlength="60" required autocomplete="given-name"></label>
+    <div>${T.price} ${money(M.price)} · ${T.credited} ${money(credit)}<br><b>${T.due} ${money(due)}</b></div>
+    ${consent(T.consentBuy)}
+    ${check(T.accept+' <a href="../offer/#portrait" target="_blank" rel="noopener">'+T.offer+'</a>')}`,due?T.pay+' '+money(due):T.noCharge,async f=>{
+      const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
+      if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
+      if(!r.covered)throw Error(T.bank);
+      dialog.close();await refresh();msg(T.preparing);poll(0);
+   });
+ }
+ async function refresh(){
+   const legacy=!sessionId&&get(session,true);
+   const result=await api('me',legacy?{legacy}:{});
+   clearLegacy();
+   sessionId=result.sessionId||'';
+   account=result.guest?null:result;
+   render();
+ }
+ function poll(i){
+   if(i>10||!sessionId||account?.orders.some(x=>x.source==='portrait'&&x.until))return;
+   setTimeout(async()=>{
+     if(!sessionId||dialog.open)return;
+     if(!busy)await run(refresh);
+     if(account?.orders.some(x=>x.source==='portrait'&&x.until)){msg(T.readyPdf);return}
+     poll(i+1);
+   },5000);
+ }
+ async function run(fn){
+   if(busy)return;
+   busy=true;$('#auth').disabled=true;
+   const submit=inside.querySelector('button[type=submit]');
+   if(submit)submit.disabled=true;
+   $('#err').textContent='';
+   try{await fn()}
+   catch(e){
+     const reason=e instanceof TypeError||e.name==='TimeoutError'?T.offline:e.message;
+     if(dialog.open)$('#err').textContent=reason;else msg(reason,true);
+   }finally{busy=false;$('#auth').disabled=false;if(submit)submit.disabled=false}
+ }
+ $('#close').onclick=()=>dialog.close();
+ $('#auth').onclick=()=>run(async()=>{
+   if(!account&&!sessionId)return login();
+   await api('logout');forget();notifyTabs();render();msg(T.signedOut);
+ });
+ document.addEventListener('click',event=>{
+   const ctrl=event.target.closest('[data-do]');if(!ctrl)return;
+   const [action,id]=ctrl.dataset.do.split(':');
+   run(async()=>{
+     if(action==='login')login();
+     if(action==='save')importPanel();
+     if(action==='purchase')purchase();
+     if(action==='refresh'){await refresh();msg(T.refreshed)}
+     if(action==='file'){
+       const blob=await api('file',{num:id});
+       const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=id+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+     }
+     if(action==='remove'||action==='erase'){
+       const all=action==='erase';
+       modal(all?T.eraseQ:T.removeQ,`<p>${all?T.eraseInfo:T.removeInfo} ${T.stays}</p>`,T.delete,async()=>{
+         const r=await api(all?'erase':'delete',{id});
+         if(all){forget();notifyTabs()}else account=r;
+         dialog.close();render();msg(T.deleted);
+       });
+     }
+   });
+ });
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ window.addEventListener('pagehide',()=>{root.replaceChildren();inside.replaceChildren()});
+ run(async()=>{
+   try{
+     if(loginTicket!==null){
+       const ticket=loginTicket;loginTicket=null;
+       return await openEmail(ticket);
+     }
+     await refresh();
+   }catch(e){render();throw e}
+   if(order){
+     if(failed)msg(T.failed,true);
+     else{msg(account?T.verifying:T.orderEmail);poll(0)}
+   }
+ });
+}
+
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"My profile","login":"Sign in","logout":"Sign out","loading":"Loading results from this device…","noscript":"Enable JavaScript to sign in and save results.","go":"Open my account","intro":"Save your results, see how they fit together and find your purchased reports.","savedIntro":"Your saved results and personal reports.","ready":"See how your results across all five tests fit together.","device":"On this device","importLocal":"Add results from this device","saveLogin":"Sign in and save results","mailLogin":"Sign in by email","found":"You choose which results to add from this device.","next":"Next test","resume":"Continue from question 41","minutes":"Free · {n} min","ahead":"To do","derived":"From Big Five","free":"Take for free","myTests":"My tests","overlap":"The Big Five includes all 40 temperament questions. Completing it gives you both results.","reports":"My reports","emptyReports":"Your paid personal reports will appear here.","orderEmail":"Sign in with the email you used for your purchase.","retention":"Download your PDFs within 30 days of delivery.","refresh":"Check status","findReports":"Sign in to find reports","download":"Download PDF by","checkMail":"Check your email. New reports appear here when ready.","insights":"What your results suggest","unlocked":"Unlocked","caution":"Compare these ideas with your experience. These tests cannot diagnose you or determine job suitability.","start":"Start with","unlock":"Unlock with","history":"History","historyInfo":"Your profile uses the latest saved results. Each entry is kept for 365 days.","remove":"Delete entry","erase":"Delete profile and sign out","removeQ":"Delete this entry?","eraseQ":"Delete your profile?","removeInfo":"This entry will disappear from your history.","eraseInfo":"All saved results will be deleted and you will be signed out on all devices.","stays":"Orders and test data on this device will remain.","deleted":"Deleted.","stable":"Emotional stability","mixed":"Mixed style with no clear lead","below":"below average","average":"average","above":"above average","diff":"Difference in choices from −24 to +24","percentiles":"Approximate BFAS percentiles","scales":"Scores out of 20","means":"Average scores out of 5","negotiation":"How I negotiate","tasks":"Tasks that interest me","intimacy":"How I talk about closeness","pressure":"What changes under pressure","team":"How I work in a team","social":"Your DISC style shows influence and your enthusiasm exceeds your assertiveness. Connecting may feel easier than naming a price. Write down your minimum terms beforehand.","ask":"Ask what matters most to the other person before making an offer.","pause":"If you want to agree to keep the peace, ask for time to check deadlines.","terms":"State one key requirement, then suggest options.","plan":"Compare two tasks in this field. Does having a clear plan make it easier to start?","trial":"Try a small task in this field. What helps you start without a detailed plan?","anxiety":"Waiting for a reply may make you anxious.","distance":"You may need space in a difficult conversation.","support":"Recall a time you asked for support.","simple":"Start with one specific request that feels easy to say.","clarify":"Make your request and ask what works for the other person.","rush":"You may prefer to settle things immediately.","usual":"Think about how you usually reach an agreement.","rethink":"Under pressure, wait ten minutes before replying and compare both drafts.","urgent":"Check whether a colleague sees the same urgency as you do.","pitch":"Pitch an idea to your team and then consider whether you enjoyed the work itself.","project":"Choose a project task that interests you and clarify the expected result.","send":"We’ll email a link and a code. Use your order email to access purchases.","consentLogin":"I consent to data processing for sign-in and order lookup.","getLink":"Send link and code","inbox":"Check your email","codeHint":"Use the link in the email or enter the code here. Both expire in 10 minutes.","code":"Email code","resend":"Change email or resend","cookie":"Allow cookies for this site and sign in again.","switchQ":"Switch accounts?","switchTo":"Switch account","saveTitle":"Save my results","choose":"Select only your own tests. We’ll save the date and scale scores.","consentSave":"I agree to store these results for 365 days and use them to build my profile.","save":"Save selection","select":"Select at least one result.","saved":"Results saved. Profile updated.","newHint":"New insights","consentTitle":"Data processing","signedOut":"Signed out. Test data remains on this device.","refreshed":"Reports updated.","full":"Full personality profile","pages":"Personal PDF in Russian · 10 pages","pitchPdf":"Discuss prices, choose tasks and take a break during disagreements. Includes sample phrases and a four-week plan.","sample":"Preview PDF","price":"Price","credited":"Credit","due":"Amount due","creditRule":"We credit paid personal reports in rubles for this email, excluding refunds. One-time purchase, one profile per address.","calc":"Sign in to check your balance","checkout":"Order for","noCharge":"Get at no extra cost","needAll":"Save all test results to order.","snapshot":"The PDF uses your latest saved results. Retaking tests won’t change it.","delivery":"We’ll email your PDF in Russian within 24 hours.","name":"Cover name in Latin or Cyrillic letters","consentBuy":"I consent to data processing to prepare and deliver the report.","accept":"I accept the terms of sale.","pay":"Pay","preparing":"No payment needed. Preparing your report.","readyPdf":"Your report is ready in My reports.","failed":"Payment incomplete. Try again.","verifying":"Checking payment. Your report will be available here and by email.","transfer":"Add scores to my profile","transferNote":"Two scores and the date will move to your profile in this tab. Choose separately whether to save them online.","storage":"Allow site storage to transfer your scores.","authPolicy":"Sign in by email link or four-digit code. Both expire in 10 minutes and using either invalidates both. Email identifies orders and credits. A secure cookie keeps you signed in for up to 400 days after each visit. Sign out on shared devices.","historyPolicy":"With separate consent we save test type, date and scores for 365 days for history and recommendations. Individual answers stay out of your profile. Delete entries or the profile at any time. Orders and local data remain. Contact us about order data.","orderPolicy":"Includes DISC, Big Five, careers and attachment. Temperament comes from two Big Five traits. Separate reports, gifts, bundles, couples and business orders are excluded. Credit cannot exceed the price. Full credit means no payment.","deliveryPolicy":"We use your email, cover name and scores. The PDF is downloadable for 30 days. Production data is deleted 30 days after delivery or after 7 days for unpaid orders. Standard billing retention applies.","consentPolicy":"I consent separately to collecting, storing, using and deleting data for sign-in, saving results and ordering. Contact the operator to withdraw consent.","refundPolicy":"Personal report refund rules apply to the amount actually paid.","limit":"Too many attempts. Try later.","relogin":"Sign in again to see saved results.","emailError":"Check your email address.","mailError":"Email could not be sent. Retry in a minute.","badCode":"Check the code. Request a new email after 10 minutes.","codeLimit":"No attempts left. Use the email link.","badLink":"Invalid or used link. Request a new email.","wrongAccount":"This link opens another account.","badName":"Use Latin or Cyrillic letters and confirm consent.","changed":"Results or price changed. Refresh first.","owned":"Already ordered. Check My reports.","open":"Another order is open. Retry in an hour.","pending":"Payment link pending. Retry in a minute.","file":"File unavailable. Check your email.","data":"Check the test data and try again.","missing":"Save all results first.","fullHistory":"History has 200 entries. Delete an old one.","disabled":"Ordering unavailable. Progress saved.","bank":"The bank could not create a link. Try later.","offline":"Check your connection and try again.","whyDisc":"How do you communicate with others?","whyBigFive":"What helps you stand your ground under pressure?","whyTemperament":"How do you respond to change?","whyCareer":"Compare your interests with the way you solve problems.","whyAttachment":"How do you ask for support and set boundaries?","lang":"en","locale":"en-US","arrow":"→","names":{"disc":["Dominance","Influence","Steadiness","Conscientiousness"],"bf":["Openness to experience","Conscientiousness","Extraversion","Agreeableness","Neuroticism","Intellect","Openness","Industriousness","Orderliness","Enthusiasm","Assertiveness","Compassion","Politeness","Volatility","Withdrawal"],"tp":["Extraversion","Emotional stability"],"career":["Practical work","Research","Creativity","Helping others","Entrepreneurship","Organization"],"at":["Relationship anxiety","Avoidance of intimacy"]},"titles":{"disc":"DISC","bf":"Big Five","tp":"Temperament","career":"Careers","at":"Attachment"},"flat":"All areas scored equally","weak":"No clear interest yet","reasons":{"disc":"How do you communicate with others?","bf":"What helps you stand your ground under pressure?","tp":"How do you respond to change?","career":"Compare your interests with the way you solve problems.","at":"How do you ask for support and set boundaries?"},"sampleUrl":"../ru/portrait/example.pdf","take":"Start the test","continueTest":"Continue the Big Five","email":"Email","delete":"Delete","offer":"Terms of sale"});})();

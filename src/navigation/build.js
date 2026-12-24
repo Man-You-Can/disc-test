@@ -22,7 +22,7 @@ function icon(name){
 }
 
 // The same ordered groups drive both the shortcuts and the full, crawlable article index.
-module.exports=function navigation({L,base,rootRel,cur,groups,company,extra,esc}){
+module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
   const copy=labels[L.lang];
   function text(key){
     if(!copy?.[key]) throw Error('Missing header label: '+L.lang+' / '+key);
@@ -50,11 +50,7 @@ module.exports=function navigation({L,base,rootRel,cur,groups,company,extra,esc}
     '<span class="nav-narrow" aria-label="'+text('menu')+'" role="img">'+icon('hamburger')+'</span>',
     resources+'<span class="nav-compact">'+text('menu')+'</span>',
     '<div class="nav-compact">'+misc+'<strong>'+text('resources')+'</strong></div>'+groups.map(topic).join(''));
-  // The existing private profile is served only in Russian, also on the international site.
-  const ru=L.lang==='ru';
-  const personal='<a href="'+rootRel+'ru/portrait/" class="personal-link" hreflang="ru"'+
-    (ru?'':' aria-label="'+text('account')+' ('+text('language')+')" title="'+text('language')+'"')+'>'+
-    icon('user')+'<span>'+text('account')+'</span>'+(ru?'':'<bdi>RU</bdi>')+'</a>';
+  const personal='<a href="'+base+'portrait/" class="personal-link">'+icon('user')+'<span>'+text('account')+'</span></a>';
   const business=company.map(([,sub,title])=>'<a href="'+base+sub+'" class="company-link">'+icon('company')+'<span>'+esc(title)+'</span></a>').join('');
   return '<div class="nav-pages">'+catalog+library+'<div class="nav-wide">'+misc+'</div></div>'+
     '<div class="nav-accounts">'+personal+business+'</div>';

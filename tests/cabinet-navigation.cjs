@@ -15,8 +15,8 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   const links=[...body.matchAll(/<a href="([^"]*)" class="(personal|company)-link"([^>]*)>.*?<span>([^<]+)<\/span>(.*?)<\/a>/g)];
   assert.deepEqual(links.map(m=>m[2]),['personal','company'],file);
   assert.equal(links[0][4],require('../src/locales/navigation/header.json')[lang].account,file);
-  assert.equal(links[0][5].includes('RU'),lang!=='ru',file);
-  assert.equal(new URL(links[0][1],at).pathname,'/ru/portrait/',file);
+  assert.equal(links[0][3]+links[0][5],'',file);
+  assert.equal(new URL(links[0][1],at).pathname,'/'+prefix(lang)+'portrait/',file);
   assert.equal(links[1][4],copy[lang][0],file);
   assert.equal(new URL(links[1][1],at).pathname,'/'+prefix(lang)+'business/account/',file);
   const items=[...body.matchAll(/<a href="([^"]*)" class="nav-item"/g)];

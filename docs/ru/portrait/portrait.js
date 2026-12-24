@@ -1,10 +1,10 @@
 (()=>{
 'use strict';
 // Only scale totals. No names, item responses, result links or free text in a profile.
-function portraitModel(){
+function portraitModel(T=require('../locales/portrait/ru.json')){
   const price=299000;
-  const titles={disc:'DISC',bf:'Большая пятёрка',tp:'Темперамент',career:'Профориентация',at:'Тип привязанности'};
-  const names={
+  const titles=T.titles||{disc:'DISC',bf:'Большая пятёрка',tp:'Темперамент',career:'Профориентация',at:'Тип привязанности'};
+  const names=T.names||{
     disc:['Доминирование','Влияние','Постоянство','Добросовестность'],
     bf:['Открытость опыту','Добросовестность','Экстраверсия','Доброжелательность','Нейротизм','Интеллект','Открытость','Трудолюбие','Организованность','Энтузиазм','Напористость','Сострадание','Вежливость','Эмоциональная изменчивость','Склонность к беспокойству'],
     tp:['Экстраверсия','Эмоциональная устойчивость'],
@@ -32,39 +32,36 @@ function portraitModel(){
     return p;
   }
   const rank=v=>v.map((_,i)=>i).sort((a,b)=>v[b]-v[a]);
-  const level=n=>n<=35?'ниже среднего':n>=65?'выше среднего':'в среднем диапазоне';
-  const band=n=>n<250?'низкий':n>350?'высокий':'средний';
+  const level=n=>n<=35?T.below:n>=65?T.above:T.average;
+  const decimals=new Intl.NumberFormat(T.locale||'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const mean=v=>decimals.format(v/100);
   function summary(x){
     const v=x.v,n=names[x.kind],[i,j]=rank(v);
     if(x.kind==='disc'){
-      if(v[i]<=2||v[i]===v[j])return 'Смешанный стиль без явного лидера';
+      if(v[i]<=2||v[i]===v[j])return T.mixed;
       return 'DISC'[i]+(v[j]>=Math.max(3,Math.round(v[i]*.4))?'DISC'[j]:'')+' · '+n[i];
     }
-    if(x.kind==='bf')return n[i<5?i:rank(v.slice(0,5))[0]]+' · '+level(Math.max(...v.slice(0,5)));
-    if(x.kind==='career')return Math.min(...v)===v[i]?'Интересы выражены одинаково':v[i]<=10?'Пока нет ярко выраженного интереса':n.filter((_,k)=>v[k]===v[i]).join(' и ');
-    if(x.kind==='at')return 'Тревога и избегание · '+v.map(z=>(z/100).toFixed(2).replace('.',',')).join(' и ')+' из 5';
-    return 'Общительность '+level(v[0])+', устойчивость '+level(v[1]);
+    if(x.kind==='bf')return n[rank(v.slice(0,5))[0]]+' · '+level(Math.max(...v.slice(0,5)));
+    if(x.kind==='career')return Math.min(...v)===v[i]?(T.flat||'Интересы выражены одинаково'):v[i]<=10?(T.weak||'Пока нет ярко выраженного интереса'):n.filter((_,k)=>v[k]===v[i]).join(' · ');
+    return n.map((name,k)=>name+' · '+(x.kind==='at'?mean(v[k])+'/5':level(v[k]))).join(' / ');
   }
   const routes=[
-    ['Как я веду переговоры','disc','bf'],['Какие задачи меня увлекают','career','bf'],
-    ['Как я говорю о близости','at','bf'],['Что меняется под нагрузкой','disc','tp'],
-    ['Как я работаю в команде','disc','career']
+    [T.negotiation,'disc','bf'],[T.tasks,'career','bf'],
+    [T.intimacy,'at','bf'],[T.pressure,'disc','tp'],[T.team,'disc','career']
   ];
   function hint(p,i){
     if(!routes[i].slice(1).every(k=>p[k]))return '';
     const b=p.bf?.v,d=p.disc?.v,a=p.at?.v;
     if(i===0){
-      const sociable=d[1]>2&&b[9]>=65;
-      if(sociable&&b[10]<=35)return 'В DISC заметен стиль I, а энтузиазм выражен сильнее напористости. Вам может быть легче установить контакт, чем назвать цену. Запишите минимально приемлемые условия до встречи.';
-      const lead=summary(p.disc);
-      return lead+'. Напористость '+level(b[10])+'. '+(b[10]>=65?'Перед тем как предложить свой вариант, спросите, что для собеседника важнее всего.':d[2]>2?'Если хочется согласиться ради спокойствия, попросите время сверить сроки.':'Сначала назовите одно важное для вас условие, затем предложите варианты.');
+      if(d[1]>2&&b[9]>=65&&b[10]<=35)return T.social;
+      return summary(p.disc)+' · '+names.bf[10]+' · '+level(b[10])+' — '+(b[10]>=65?T.ask:d[2]>2?T.pause:T.terms);
     }
-    if(i===1)return summary(p.career)+'. '+(b[8]>=65?'Сравните две задачи из интересующей области по чёткости требований. Как меняется ваше желание начать, когда есть план?':'Выберите короткую пробу в этой области. Отметьте, что помогло начать работу без подробного плана.');
-    if(i===2)return (a[0]>350?'Ожидание ответа может вызывать тревогу. ':a[1]>350?'В непростом разговоре может понадобиться дистанция. ':'Вспомните, как вы просили о поддержке. ')+(b[10]<=35?'Начните с одной конкретной просьбы, которую легко произнести.':'Сформулируйте просьбу и уточните, что сейчас удобно другому человеку.');
-    if(i===3)return (d[0]>2?'Привычное стремление решить вопрос сразу':'Ваш привычный способ договариваться')+(p.tp.v[1]<=35?' под нагрузкой стоит проверить паузой. Отложите ответ на десять минут и сравните обе версии.':' можно проверить на срочной задаче. Уточните у коллеги, совпадает ли ваше ощущение срочности.');
-    return summary(p.career)+'. '+(d[1]>2?'Попробуйте представить идею команде и отдельно оцените, понравилась ли сама работа.':'Возьмите в проекте одну задачу из близкой вам области. Уточните, какой результат от вас ждут.');
+    if(i===1)return summary(p.career)+' — '+(b[8]>=65?T.plan:T.trial);
+    if(i===2)return (a[0]>350?T.anxiety:a[1]>350?T.distance:T.support)+' '+(b[10]<=35?T.simple:T.clarify);
+    if(i===3)return (d[0]>2?T.rush:T.usual)+' '+(p.tp.v[1]<=35?T.rethink:T.urgent);
+    return summary(p.career)+' — '+(d[1]>2?T.pitch:T.project);
   }
-  return {price,titles,keys,names,clean,combine,summary,level,band,routes,hint,rank};
+  return {price,titles,keys,names,clean,combine,summary,level,mean,routes,hint,rank};
 }
 if(typeof module!=='undefined')module.exports=portraitModel;
 
@@ -161,18 +158,27 @@ function careerModel() {
 }
 
 'use strict';
-function mountPortrait(endpoint,blocks){
+function mountPortrait(endpoint,blocks,T){
  const $=s=>document.querySelector(s),root=$('#profile'),dialog=$('#modal'),inside=$('#inside');
- const M=portraitModel(),bf=bfScoring(),career=careerModel();
+ const M=portraitModel(T),bf=bfScoring(),career=careerModel();
  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
- const money=n=>(n/100).toLocaleString('ru-RU')+' ₽';
- const date=n=>new Date(n).toLocaleDateString('ru-RU');
+ const money=n=>'<bdi>'+new Intl.NumberFormat(T.locale,{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+'</bdi>';
+ const date=n=>new Date(n).toLocaleDateString(T.locale);
+ const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
+ const countOf=n=>T.lang==='ru'?n+' из 5':T.lang==='ar'?n+' من 5':n+' / 5';
+ $('#language').onchange=e=>{
+   const selected=e.target.selectedOptions[0];
+   try{localStorage.setItem('disc.lang',JSON.stringify(selected.dataset.lang))}catch{}
+   location.assign(selected.value);
+ };
  const paths={disc:'../',bf:'../big-five/',tp:'../temperament/',career:'../career-test/',at:'../attachment/'};
  const durations={disc:10,bf:15,tp:6,career:5,at:5};
  const tests=['disc','bf','career','at'];
- const reasons={disc:'Узнайте, как вы ведёте себя в разговоре.',bf:'Узнайте, что помогает вам отстаивать свои условия и как вы реагируете на давление.',career:'Сравните свои интересы с привычным способом решать задачи.',at:'Посмотрите, как вы говорите о поддержке и личных границах.',tp:'Узнайте, как вы реагируете на перемены.'};
- const products={disc:'DISC',bigfive:'Большая пятёрка',career:'Мой карьерный профиль',attachment:'Близость и дистанция',portrait:'Полный портрет личности'};
- const errors={limit:'Слишком много попыток. Попробуйте позже.',login:'Войдите заново, чтобы увидеть сохранённые результаты.',email:'Проверьте адрес электронной почты.',mail:'Не удалось отправить письмо. Повторите через минуту.',code:'Проверьте код. Если прошло 10 минут, запросите новое письмо.',codeLimit:'Попытки ввода кода закончились. Войдите по ссылке из письма.',link:'Ссылка недействительна или уже использована. Если вы ещё не вошли, запросите новое письмо.',switchAccount:'Ссылка ведёт в другой кабинет.',consent:'Укажите имя кириллицей или латиницей и проверьте согласие.',changed:'Результаты или сумма изменились. Обновите страницу перед заказом.',owned:'Портрет уже оформлен. Проверьте раздел отчётов.',open:'Есть незавершённый заказ с другими условиями. Дождитесь окончания срока оплаты в течение часа.',pending:'Платёжная ссылка готовится. Повторите через минуту.',file:'Файл больше не доступен. Проверьте письмо с отчётом.',data:'Не удалось добавить результат. Проверьте данные теста.',missing:'Сохраните все результаты в кабинете.',full:'В истории 200 записей. Удалите старую запись.',disabled:'Сейчас оформление недоступно. Ваш прогресс сохранён.',bank:'Банк не создал ссылку. Повторите позже.'};
+ const reasons=T.reasons;
+ const products={disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
+ const errors={limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
+   switchAccount:T.wrongAccount,consent:T.badName,changed:T.changed,owned:T.owned,open:T.open,pending:T.pending,file:T.file,
+   data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
  let sessionId='',account=null,local=[],busy=false;
@@ -227,12 +233,12 @@ function mountPortrait(endpoint,blocks){
    if(s)el.scrollIntoView({block:'nearest'});
  }
  async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){
      if(x.error==='login'){forget();dialog.close();render()}
-     throw Object.assign(new Error(errors[x.error]||'Сервис временно недоступен. Повторите позже.'),{code:x.error});
+     throw Object.assign(new Error(errors[x.error]||T.offline),{code:x.error});
    }
    return x;
  }
@@ -242,12 +248,12 @@ function mountPortrait(endpoint,blocks){
  }
  const fresh=()=>local.filter(x=>!account?.rows.some(y=>y.kind===x.kind&&y.at===x.at));
  const button=(act,txt,cls='')=>`<button type="button" class="${cls}" data-do="${act}">${txt}</button>`;
- const cta=(k,p,label)=>`<a class="btn" href="${paths[k]+(k==='bf'&&p.tp&&!p.bf&&local.some(x=>x.kind==='tp')?'#temperament':'')}">${label||'Пройти тест'}</a>`;
+ const cta=(k,p,label)=>`<a class="btn" href="${paths[k]+(k==='bf'&&p.tp&&!p.bf&&local.some(x=>x.kind==='tp')?'#temperament':'')}">${label||T.take}</a>`;
  const check=text=>`<label class="check"><input type="checkbox" required name="consent"><span>${text}</span></label>`;
- const privacy='<a target="_blank" rel="noopener" href="../consent/#portrait">согласие на обработку данных</a>';
+ const consent=text=>check(text+' <a target="_blank" rel="noopener" href="../consent/#portrait">'+T.consentTitle+'</a>');
  function details(x){
-   const k=x.kind,unit={disc:'Разница выборов от −24 до +24',bf:'Ориентировочные процентили BFAS',career:'Баллы из 20',tp:'Ориентировочные процентили BFAS',at:'Средние оценки из 5'}[k];
-   return `<div class="table"><small>${unit}</small>`+M.names[k].map((n,i)=>`<div class="row"><span>${n}</span><b>${k==='at'?(x.v[i]/100).toFixed(2).replace('.',','):x.v[i]}</b></div>`).join('')+'</div>';
+   const k=x.kind,unit={disc:T.diff,bf:T.percentiles,career:T.scales,tp:T.percentiles,at:T.means}[k];
+   return `<div class="table"><small>${unit}</small>`+M.names[k].map((n,i)=>`<div class="row"><span>${n}</span><b>${k==='at'?M.mean(x.v[i]):x.v[i]}</b></div>`).join('')+'</div>';
  }
  function render(){
    local=read();
@@ -255,52 +261,52 @@ function mountPortrait(endpoint,blocks){
    const count=5-todo.length;
    const next=tests.find(k=>!p[k]),available=fresh();
    const canImport=available.length>0;
-   const why=next==='bf'&&p.disc?(p.disc.v[1]>2?'Вы легко начинаете разговор. А что происходит, когда собеседник просит уступить? Сравните энтузиазм и напористость.':'Что происходит с вашим стилем общения под давлением? Сопоставьте DISC с чертами характера.'):reasons[next];
-   $('#auth').textContent=account||sessionId?'Выйти':'Войти';
+   const resume=next==='bf'&&p.tp&&local.some(x=>x.kind==='tp');
+   $('#auth').textContent=account||sessionId?T.logout:T.login;
    const unlocked=M.routes.filter((_,i)=>M.hint(p,i)).length;
-   const source=account?esc(account.email):'На этом устройстве';
+   const source=account?address(account.email):T.device;
    const complete=count===5;
-   const headline=complete?'Все разделы открыты':next==='bf'&&p.tp?'Продолжите «Большую пятёрку»':next?'Следующий тест · '+M.titles[next]:'';
-   const actions=canImport?button('save',account?'Добавить результаты с устройства ('+available.length+')':'Войти и сохранить результаты'):!account?button('login','Войти по почте'):'';
-   const nextCard=(!complete&&(!account||!canImport||!available.some(x=>x.kind===next)))?`<section class="panel"><h2>${headline}</h2><p>${why}</p>
-   <div class="controls">${cta(next,p,next==='bf'&&p.tp&&local.some(x=>x.kind==='tp')?'Продолжить с 41-го вопроса':'Пройти тест')}<small>Бесплатно · ${next==='bf'&&p.tp&&local.some(x=>x.kind==='tp')?9:durations[next]} мин</small></div></section>`:'';
+   const headline=resume?T.continueTest:next?T.next+' · '+M.titles[next]:'';
+   const actions=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):!account?button('login',T.mailLogin):'';
+   const nextCard=(!complete&&(!account||!canImport||!available.some(x=>x.kind===next)))?`<section class="panel"><h2>${headline}</h2><p>${reasons[next]}</p>
+   <div class="controls">${cta(next,p,resume?T.resume:T.take)}<small>${T.minutes.replace('{n}',resume?9:durations[next])}</small></div></section>`:'';
    const methods=M.keys.map(k=>{
      const x=p[k],data=x?`<details><summary>${M.summary(x)}</summary>${details(x)}</details>`:'';
-     return `<article class="line"><div class="row"><h3>${M.titles[k]}</h3><span class="pill ${x?'ok':''}">${x?x.derived?'Из «Большой пятёрки»':date(x.at):'Впереди'}</span></div>
-       ${data||'<p class="small">'+reasons[k]+'</p>'}<a href="${paths[k]}">${x?'К тесту':'Пройти бесплатно'} →</a></article>`;
+     return `<article class="line"><div class="row"><h3>${M.titles[k]}</h3><span class="pill ${x?'ok':''}">${x?x.derived?T.derived:date(x.at):T.ahead}</span></div>
+       ${data||'<p class="small">'+reasons[k]+'</p>'}<a href="${paths[k]}">${x?T.take:T.free} ${T.arrow}</a></article>`;
    }).join('');
    const routes=M.routes.map(([title,...ks],i)=>{
      const hint=M.hint(p,i),missing=ks.filter(k=>!p[k]);
      return `<article class="line"><h3>${title}</h3><small>${ks.map(k=>M.titles[k]).join(' + ')}</small>
-       ${hint?'<p>'+hint+'</p>':'<a href="'+paths[missing[0]]+'">'+(missing.length>1?'Начать с теста «':'Открыть после теста «')+M.titles[missing[0]]+'» →</a>'}</article>`;
+       ${hint?'<p>'+hint+'</p>':'<a href="'+paths[missing[0]]+'">'+(missing.length>1?T.start:T.unlock)+' · '+M.titles[missing[0]]+' '+T.arrow+'</a>'}</article>`;
    }).join('');
-   const archive=saved.map(x=>`<details class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+x.id,'Удалить запись','link danger')}</details>`).join('');
-   const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]}</strong><small>${date(o.date)} · ${esc(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
-     ${o.until?button('file:'+esc(o.num),'Скачать PDF до '+date(o.until),'link'):'<small>Проверьте письмо с отчётом. Новые файлы появляются после сборки.</small>'}</div>`).join('');
-   const reports=`<section class="panel" id="reports"><h2>Мои отчёты</h2>${orders||'<p>'+(account?'Здесь появятся оплаченные личные отчёты.':'Войдите с почтой, которую указали при покупке.')+'</p>'}
-     <small>Готовые PDF доступны для скачивания 30 дней. Сохраните нужные файлы.</small>${button(account?'refresh':'login',account?'Проверить готовность':'Войти и найти отчёты','link')}</section>`;
-   root.innerHTML=`<div class="hero"><div class="stack"><div class="small">${source}</div><h1>Мой портрет</h1>
-   <p>${complete?'Пять методик в одном профиле. Посмотрите, как связаны ваши результаты.':account?'Ваши сохранённые результаты и личные отчёты.':'Открывайте новые выводы о себе с каждым тестом. Войдите, чтобы сохранить прогресс и открыть отчёты на другом устройстве.'}</p>
-   <div class="controls">${actions}${account?'<a href="#reports">Мои отчёты ↓</a>':''}</div>
-   ${canImport?'<small>На устройстве есть результаты. Вы сами выбираете, какие добавить.</small>':''}</div>
-   <div class="ring" style="--p:${count*20}%"><b>${count} из 5 <small>методик</small></b></div></div>
+   const archive=saved.map(x=>`<details class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+x.id,T.remove,'link danger')}</details>`).join('');
+   const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
+     ${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
+   const reports=`<section class="panel" id="reports"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
+     <small>${T.retention}</small>${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</section>`;
+   root.innerHTML=`<div class="hero"><div class="stack"><div class="small">${source}</div><h1>${T.title}</h1>
+   <p>${complete?T.ready:account?T.savedIntro:T.intro}</p>
+   <div class="controls">${actions}${account?'<a href="#reports">'+T.reports+' ↓</a>':''}</div>
+   ${canImport?'<small>'+T.found+'</small>':''}</div>
+   <div class="ring" style="--p:${count*20}%"><b>${countOf(count)} <small>${T.myTests}</small></b></div></div>
    <div class="columns"><div class="column">${nextCard}${complete?premium(true):''}
-   <section class="panel"><div class="row"><h2>Что говорят результаты</h2><span class="pill ok">Открыто ${unlocked} из 5</span></div>${routes}<small>Сверяйте предположения с личным опытом. Методики не дают диагноза или оценки профпригодности.</small></section>
+   <section class="panel"><div class="row"><h2>${T.insights}</h2><span class="pill ok">${T.unlocked} ${countOf(unlocked)}</span></div>${routes}<small>${T.caution}</small></section>
    ${!complete?premium(false):''}</div><div class="column">
-   <section class="panel"><h2>Мои тесты</h2>${methods}<small>40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.</small></section>
-   ${reports}${account?'<section class="panel"><h2>История · '+saved.length+'</h2><small>Портрет использует последние сохранённые результаты. Записи хранятся 365 дней.</small>'+archive+button('erase','Удалить профиль и выйти','link danger')+'</section>':''}
+   <section class="panel"><h2>${T.myTests}</h2>${methods}<small>${T.overlap}</small></section>
+   ${reports}${account?'<section class="panel"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}
    </div></div>`;
  }
  function premium(complete){
    const price=account?.due??M.price;
-   return `<section class="panel premium"><span class="pill">Персональный PDF · 10 страниц</span><h2>Полный портрет личности</h2>
-   <p>Как обсудить цену, подобрать рабочие задачи и договориться о паузе в споре. С примерами фраз и планом на четыре недели.</p>
-   <a href="example.pdf" target="_blank" rel="noopener">Посмотреть пример PDF →</a>
-   ${account?.owned?'<a href="#reports">Уже оформлен · к отчётам ↓</a>':`
-   <div class="line"><div class="row"><span>Цена</span><b>${money(M.price)}</b></div>
-   ${account?'<div class="row"><span>Зачтено покупок</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>К доплате</b><span class="sum">'+money(price)+'</span></div>':''}</div>
-   <small>Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.</small>
-   ${!account?button('login','Войти и узнать доплату'):complete?button('purchase',price?'Оформить за '+money(price):'Получить без доплаты'):'<p class="small">Для заказа сохраните результаты всех методик.</p>'}`}
+   return `<section class="panel premium"><span class="pill">${T.pages}</span><h2>${T.full}</h2>
+   <p>${T.pitchPdf}</p>
+   <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
+   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
+   ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
+   <small>${T.creditRule}</small>
+   ${!account?button('login',T.calc):complete?button('purchase',price?T.checkout+' '+money(price):T.noCharge):'<p class="small">'+T.needAll+'</p>'}`}
    </section>`;
  }
  function modal(title,body,ok,action){
@@ -313,7 +319,7 @@ function mountPortrait(endpoint,blocks){
  async function finishLogin(out,save=false){
    sessionId=out.sessionId;clearLegacy();dialog.close();
    try{await refresh()}catch(e){
-     if(e.code==='login')throw Error('Не удалось сохранить вход. Проверьте, разрешены ли cookie для сайта, и войдите ещё раз.');
+     if(e.code==='login')throw Error(T.cookie);
      throw e;
    }
    notifyTabs();
@@ -332,23 +338,22 @@ function mountPortrait(endpoint,blocks){
    }catch(e){
      await refresh();
      if(e.code!=='switchAccount'||!account)throw e;
-     return modal('Сменить кабинет?',`<p>Сейчас вы вошли как ${esc(account.email)}. Ссылка из письма ведёт в другой кабинет.</p>`,
-       'Перейти в другой кабинет',async()=>finishLogin(await api('link',{ticket,switchAccount:true})));
+     return modal(T.switchQ,`<p>${address(account.email)} · ${T.wrongAccount}</p>`,
+       T.switchTo,async()=>finishLogin(await api('link',{ticket,switchAccount:true})));
    }
    await finishLogin(out);
  }
  function login(save=false){
-   modal('Войти по почте',`<p>Пришлём ссылку для входа и код. Для доступа к покупкам используйте адрес из заказа.</p>
-    <label>Электронная почта<input type="email" name="email" maxlength="64" autocomplete="email" required></label>
-    ${check('Даю '+privacy+' для входа в кабинет и поиска моих заказов.')}`,'Получить ссылку и код',async f=>{
+   modal(T.mailLogin,`<p>${T.send}</p>
+    <label>${T.email}<input type="email" name="email" dir="ltr" maxlength="64" autocomplete="email" required></label>
+    ${consent(T.consentLogin)}`,T.getLink,async f=>{
       const email=f.get('email').trim(),r=await api('request',{email,consent:true});
       if(!dialog.open)return;
       // The previous API omits digits while the site and API roll out separately.
       const digits=r.digits===4?4:8;
-      const hint=digits===4?'Нажмите «Войти в кабинет» в письме или введите код здесь. Ссылка и код действуют 10 минут.':'Код действует 10 минут.';
-      modal('Проверьте почту',`<p>Письмо отправлено на <b>${esc(email)}</b>.</p><p>${hint}</p>
-        <label>Код из письма · ${digits} ${digits===4?'цифры':'цифр'}<input name="code" inputmode="numeric" pattern="[0-9]{${digits}}" maxlength="${digits}" autocomplete="one-time-code" required></label>
-        ${button('login','Другой адрес или новое письмо','link')}`,'Войти',async g=>{
+      modal(T.inbox,`<p>${address(email)}</p><p>${T.codeHint}</p>
+        <label>${T.code}<input dir="ltr" name="code" inputmode="numeric" pattern="[0-9]{${digits}}" maxlength="${digits}" autocomplete="one-time-code" required></label>
+        ${button('login',T.resend,'link')}`,T.login,async g=>{
         await finishLogin(await api('verify',{id:r.id,code:g.get('code')}),save);
       });
    });
@@ -356,32 +361,32 @@ function mountPortrait(endpoint,blocks){
  function importPanel(){
    if(!account)return login(true);
    const options=fresh();
-   modal('Сохранить мои результаты',`<p>Выберите только свои прохождения на этом устройстве. В кабинет попадут дата и баллы по шкалам.</p>
+   modal(T.saveTitle,`<p>${T.choose}</p>
    ${options.map((x,i)=>`<label class="check"><input type="checkbox" name="kind" value="${i}"><span>${M.titles[x.kind]} · ${date(x.at)}<br><small>${M.summary(x)}</small></span></label>`).join('')}
-   ${check('Даю '+privacy+' для хранения выбранных результатов в течение 365 дней и составления портрета.')}
-   <small>Адрес кабинета · ${esc(account.email)}</small>`,'Сохранить выбранные',async f=>{
+   ${consent(T.consentSave)}
+   <small>${address(account.email)}</small>`,T.save,async f=>{
      const items=f.getAll('kind').map(i=>options[i]);
-     if(!items.length)throw Error('Выберите хотя бы один результат.');
+     if(!items.length)throw Error(T.select);
      const before=M.combine(account.rows);
      account=await api('save',{items,consent:true});
      const after=M.combine(account.rows);
-     const unlocked=M.routes.filter((_,i)=>!M.hint(before,i)&&M.hint(after,i)).map(x=>'«'+x[0]+'»');
+     const unlocked=M.routes.filter((_,i)=>!M.hint(before,i)&&M.hint(after,i)).map(x=>x[0]);
      if(items.some(x=>x.kind==='at'))try{sessionStorage.removeItem(pendingAt)}catch{}
-     dialog.close();render();msg(unlocked.length?'Открыто новое в портрете — '+unlocked.join(', ')+'.':'Результаты сохранены. Портрет обновлён.');
+     dialog.close();render();msg(unlocked.length?T.newHint+' — '+unlocked.join(' · '):T.saved);
    });
  }
  function purchase(){
    const {due,email,credit,snapshot}=account;
-   modal('Полный портрет личности',`<p>Один PDF по последним сохранённым результатам. Повторное прохождение не изменит купленный отчёт.</p>
-    <small>Отправим на ${esc(email)} после оформления, в течение 24 часов.</small>
-    <label>Имя для обложки<input name="name" maxlength="60" required autocomplete="given-name"></label>
-    <div>Цена ${money(M.price)} · зачтено ${money(credit)}<br><b>К доплате ${money(due)}</b></div>
-    ${check('Даю '+privacy+' для подготовки и получения отчёта.')}
-    ${check('Принимаю <a href="../offer/#portrait" target="_blank" rel="noopener">условия оферты</a>.')}`,due?'Оплатить '+money(due):'Получить без доплаты',async f=>{
+   modal(T.full,`<p>${T.pages}. ${T.snapshot}</p>
+    <small>${T.delivery} ${address(email)}</small>
+    <label>${T.name}<input name="name" dir="auto" maxlength="60" required autocomplete="given-name"></label>
+    <div>${T.price} ${money(M.price)} · ${T.credited} ${money(credit)}<br><b>${T.due} ${money(due)}</b></div>
+    ${consent(T.consentBuy)}
+    ${check(T.accept+' <a href="../offer/#portrait" target="_blank" rel="noopener">'+T.offer+'</a>')}`,due?T.pay+' '+money(due):T.noCharge,async f=>{
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
       if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
-      if(!r.covered)throw Error('Не удалось получить ссылку на оплату.');
-      dialog.close();await refresh();msg('Доплата не требуется. Готовим ваш отчёт.');poll(0);
+      if(!r.covered)throw Error(T.bank);
+      dialog.close();await refresh();msg(T.preparing);poll(0);
    });
  }
  async function refresh(){
@@ -397,7 +402,7 @@ function mountPortrait(endpoint,blocks){
    setTimeout(async()=>{
      if(!sessionId||dialog.open)return;
      if(!busy)await run(refresh);
-     if(account?.orders.some(x=>x.source==='portrait'&&x.until)){msg('Отчёт готов. Скачать его можно в разделе «Мои отчёты».');return}
+     if(account?.orders.some(x=>x.source==='portrait'&&x.until)){msg(T.readyPdf);return}
      poll(i+1);
    },5000);
  }
@@ -409,14 +414,14 @@ function mountPortrait(endpoint,blocks){
    $('#err').textContent='';
    try{await fn()}
    catch(e){
-     const reason=e instanceof TypeError||e.name==='TimeoutError'?'Нет связи с сервером. Проверьте подключение и повторите.':e.message;
+     const reason=e instanceof TypeError||e.name==='TimeoutError'?T.offline:e.message;
      if(dialog.open)$('#err').textContent=reason;else msg(reason,true);
    }finally{busy=false;$('#auth').disabled=false;if(submit)submit.disabled=false}
  }
  $('#close').onclick=()=>dialog.close();
  $('#auth').onclick=()=>run(async()=>{
    if(!account&&!sessionId)return login();
-   await api('logout');forget();notifyTabs();render();msg('Вы вышли. Результаты тестов в этом браузере остаются на устройстве.');
+   await api('logout');forget();notifyTabs();render();msg(T.signedOut);
  });
  document.addEventListener('click',event=>{
    const ctrl=event.target.closest('[data-do]');if(!ctrl)return;
@@ -425,17 +430,17 @@ function mountPortrait(endpoint,blocks){
      if(action==='login')login();
      if(action==='save')importPanel();
      if(action==='purchase')purchase();
-     if(action==='refresh'){await refresh();msg('Список отчётов обновлён.')}
+     if(action==='refresh'){await refresh();msg(T.refreshed)}
      if(action==='file'){
        const blob=await api('file',{num:id});
        const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=id+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
      }
      if(action==='remove'||action==='erase'){
        const all=action==='erase';
-       modal(all?'Удалить профиль?':'Удалить запись?',`<p>${all?'Удалятся все сохранённые результаты, вход на других устройствах завершится.':'Запись исчезнет из истории.'} Заказы и данные тестов на устройстве сохранятся.</p>`,'Удалить',async()=>{
+       modal(all?T.eraseQ:T.removeQ,`<p>${all?T.eraseInfo:T.removeInfo} ${T.stays}</p>`,T.delete,async()=>{
          const r=await api(all?'erase':'delete',{id});
          if(all){forget();notifyTabs()}else account=r;
-         dialog.close();render();msg('Удалено.');
+         dialog.close();render();msg(T.deleted);
        });
      }
    });
@@ -451,10 +456,10 @@ function mountPortrait(endpoint,blocks){
      await refresh();
    }catch(e){render();throw e}
    if(order){
-     if(failed)msg('Платёж не завершён. Можно повторить оформление.',true);
-     else{msg(account?'Проверяем оплату. Готовый отчёт появится в кабинете и придёт на почту.':'Войдите с почтой из заказа, чтобы проверить готовность отчёта.');poll(0)}
+     if(failed)msg(T.failed,true);
+     else{msg(account?T.verifying:T.orderEmail);poll(0)}
    }
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS']);})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Мой портрет","login":"Войти","logout":"Выйти","loading":"Загружаем результаты с этого устройства…","noscript":"Для входа и сохранения результатов включите JavaScript.","go":"Перейти в кабинет","intro":"Сохраните результаты, откройте общие выводы и найдите купленные отчёты.","savedIntro":"Ваши сохранённые результаты и личные отчёты.","ready":"Пять методик в одном профиле. Посмотрите, как связаны ваши результаты.","device":"На этом устройстве","importLocal":"Добавить результаты с устройства","saveLogin":"Войти и сохранить результаты","mailLogin":"Войти по почте","found":"На устройстве есть результаты. Вы сами выбираете, какие добавить.","next":"Следующий тест","resume":"Продолжить с 41-го вопроса","minutes":"Бесплатно · {n} мин","ahead":"Впереди","derived":"Из «Большой пятёрки»","free":"Пройти бесплатно","myTests":"Мои тесты","overlap":"40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.","reports":"Мои отчёты","emptyReports":"Здесь появятся оплаченные личные отчёты.","orderEmail":"Войдите с почтой, которую указали при покупке.","retention":"Готовые PDF доступны для скачивания 30 дней. Сохраните нужные файлы.","refresh":"Проверить готовность","findReports":"Войти и найти отчёты","download":"Скачать PDF до","checkMail":"Проверьте письмо с отчётом. Новые файлы появляются после сборки.","insights":"Что говорят результаты","unlocked":"Открыто","caution":"Сверяйте предположения с личным опытом. Методики не дают диагноза или оценки профпригодности.","start":"Начать с теста","unlock":"Открыть после теста","history":"История","historyInfo":"Портрет использует последние сохранённые результаты. Записи хранятся 365 дней.","remove":"Удалить запись","erase":"Удалить профиль и выйти","removeQ":"Удалить запись?","eraseQ":"Удалить профиль?","removeInfo":"Запись исчезнет из истории.","eraseInfo":"Удалятся все сохранённые результаты, вход на других устройствах завершится.","stays":"Заказы и данные тестов на устройстве сохранятся.","deleted":"Удалено.","stable":"Эмоциональная устойчивость","mixed":"Смешанный стиль без явного лидера","below":"ниже среднего","average":"в среднем диапазоне","above":"выше среднего","diff":"Разница выборов от −24 до +24","percentiles":"Ориентировочные процентили BFAS","scales":"Баллы из 20","means":"Средние оценки из 5","negotiation":"Как я веду переговоры","tasks":"Какие задачи меня увлекают","intimacy":"Как я говорю о близости","pressure":"Что меняется под нагрузкой","team":"Как я работаю в команде","social":"В DISC заметен стиль I, а энтузиазм выражен сильнее напористости. Вам может быть легче установить контакт, чем назвать цену. Запишите минимально приемлемые условия до встречи.","ask":"Прежде чем предложить свой вариант, спросите, что для собеседника важнее всего.","pause":"Если хочется согласиться ради спокойствия, попросите время сверить сроки.","terms":"Сначала назовите одно важное для вас условие, затем предложите варианты.","plan":"Сравните две задачи из интересующей области по чёткости требований. Как меняется ваше желание начать, когда есть план?","trial":"Выберите короткую пробу в этой области. Отметьте, что помогло начать работу без подробного плана.","anxiety":"Ожидание ответа может вызывать тревогу.","distance":"В непростом разговоре может понадобиться дистанция.","support":"Вспомните, как вы просили о поддержке.","simple":"Начните с одной конкретной просьбы, которую легко произнести.","clarify":"Сформулируйте просьбу и уточните, что сейчас удобно другому человеку.","rush":"Возможно, вам хочется решить вопрос сразу.","usual":"Вспомните, как вы обычно договариваетесь.","rethink":"Под нагрузкой отложите ответ на десять минут и сравните обе версии.","urgent":"На срочной задаче уточните у коллеги, совпадает ли ваше ощущение срочности.","pitch":"Попробуйте представить идею команде и отдельно оцените, понравилась ли сама работа.","project":"Возьмите в проекте одну задачу из близкой вам области. Уточните, какой результат от вас ждут.","send":"Пришлём ссылку для входа и код. Для доступа к покупкам используйте адрес из заказа.","consentLogin":"Даю согласие на обработку данных для входа в кабинет и поиска моих заказов.","getLink":"Получить ссылку и код","inbox":"Проверьте почту","codeHint":"Нажмите «Войти в кабинет» в письме или введите код здесь. Ссылка и код действуют 10 минут.","code":"Код из письма","resend":"Другой адрес или новое письмо","cookie":"Разрешите cookie для сайта и войдите ещё раз.","switchQ":"Сменить кабинет?","switchTo":"Перейти в другой кабинет","saveTitle":"Сохранить мои результаты","choose":"Выберите только свои прохождения на этом устройстве. В кабинет попадут дата и баллы по шкалам.","consentSave":"Даю согласие на хранение выбранных результатов в течение 365 дней и составление портрета.","save":"Сохранить выбранные","select":"Выберите хотя бы один результат.","saved":"Результаты сохранены. Портрет обновлён.","newHint":"Открыто новое в портрете","consentTitle":"Обработка данных","signedOut":"Вы вышли. Результаты тестов в этом браузере остаются на устройстве.","refreshed":"Список отчётов обновлён.","full":"Полный портрет личности","pages":"Персональный PDF на русском · 10 страниц","pitchPdf":"Как обсудить цену, подобрать рабочие задачи и договориться о паузе в споре. С примерами фраз и планом на четыре недели.","sample":"Посмотреть пример PDF","price":"Цена","credited":"Зачтено покупок","due":"К доплате","creditRule":"Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.","calc":"Войти и узнать доплату","checkout":"Оформить за","noCharge":"Получить без доплаты","needAll":"Для заказа сохраните результаты всех методик.","snapshot":"Один PDF по последним сохранённым результатам. Повторное прохождение не изменит купленный отчёт.","delivery":"Отправим на почту в течение 24 часов.","name":"Имя для обложки","consentBuy":"Даю согласие на обработку данных для подготовки и получения отчёта.","accept":"Принимаю условия оферты.","pay":"Оплатить","preparing":"Доплата не требуется. Готовим ваш отчёт.","readyPdf":"Отчёт готов. Скачать его можно в разделе «Мои отчёты».","failed":"Платёж не завершён. Можно повторить оформление.","verifying":"Проверяем оплату. Готовый отчёт появится в кабинете и придёт на почту.","transfer":"Перенести баллы в «Мой портрет»","transferNote":"Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.","storage":"Хранилище вкладки недоступно. Разрешите хранение данных сайта.","limit":"Слишком много попыток. Попробуйте позже.","relogin":"Войдите заново, чтобы увидеть сохранённые результаты.","emailError":"Проверьте адрес электронной почты.","mailError":"Не удалось отправить письмо. Повторите через минуту.","badCode":"Проверьте код. Если прошло 10 минут, запросите новое письмо.","codeLimit":"Попытки ввода кода закончились. Войдите по ссылке из письма.","badLink":"Ссылка недействительна или уже использована. Запросите новое письмо.","wrongAccount":"Ссылка ведёт в другой кабинет.","badName":"Укажите имя кириллицей или латиницей и проверьте согласие.","changed":"Результаты или сумма изменились. Обновите страницу перед заказом.","owned":"Портрет уже оформлен. Проверьте раздел отчётов.","open":"Есть незавершённый заказ с другими условиями. Повторите через час.","pending":"Платёжная ссылка готовится. Повторите через минуту.","file":"Файл больше не доступен. Проверьте письмо с отчётом.","data":"Не удалось добавить результат. Проверьте данные теста.","missing":"Сохраните все результаты в кабинете.","fullHistory":"В истории 200 записей. Удалите старую запись.","disabled":"Сейчас оформление недоступно. Ваш прогресс сохранён.","bank":"Банк не создал ссылку. Повторите позже.","offline":"Нет связи с сервером. Проверьте подключение и повторите.","whyDisc":"Узнайте, как вы ведёте себя в разговоре.","whyBigFive":"Что помогает вам отстаивать свои условия и как вы реагируете на давление?","whyTemperament":"Узнайте, как вы реагируете на перемены.","whyCareer":"Сравните свои интересы с привычным способом решать задачи.","whyAttachment":"Посмотрите, как вы говорите о поддержке и личных границах.","lang":"ru","locale":"ru-RU","arrow":"→","names":{"disc":["Доминирование","Влияние","Постоянство","Добросовестность"],"bf":["Открытость опыту","Добросовестность","Экстраверсия","Доброжелательность","Нейротизм","Интеллектуальность","Восприимчивость","Собранность","Упорядоченность","Энтузиазм","Напористость","Сочувствие","Уважительность","Вспыльчивость","Тревожность"],"tp":["Экстраверсия","Эмоциональная устойчивость"],"career":["Практика","Исследования","Творчество","Помощь людям","Предпринимательство","Организация"],"at":["Тревога за отношения","Избегание близости"]},"titles":{"disc":"DISC","bf":"Большая пятёрка","tp":"Темперамент","career":"Профориентация","at":"Привязанность"},"flat":"Все направления набрали поровну","weak":"Пока нет ярко выраженного интереса","reasons":{"disc":"Узнайте, как вы ведёте себя в разговоре.","bf":"Что помогает вам отстаивать свои условия и как вы реагируете на давление?","tp":"Узнайте, как вы реагируете на перемены.","career":"Сравните свои интересы с привычным способом решать задачи.","at":"Посмотрите, как вы говорите о поддержке и личных границах."},"sampleUrl":"example.pdf","take":"Пройти тест","continueTest":"Пройти «Большую пятёрку»","email":"E-mail","delete":"Удалить","offer":"Оферта"});})();

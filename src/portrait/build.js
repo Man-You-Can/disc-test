@@ -7,49 +7,83 @@ const history='По отдельному выбору пользователя �
 const order='Полный портрет личности — персональный PDF на русском языке из 10 разделов по последним сохранённым результатам DISC, «Большой пятёрки», профориентации и привязанности. Темперамент рассчитывается по двум шкалам «Большой пятёрки». Включены совместный разбор, примеры фраз и план практики. Самостоятельные платные отчёты по тестам в стоимость не входят.';
 const terms='Цена 2 990 ₽. Из неё вычитается стоимость оплаченных личных отчётов по отдельным тестам в рублях на подтверждённый адрес, кроме заказов с возвратами. Сертификаты, парные и корпоративные заказы, наборы исключены. Зачёт ограничен стоимостью портрета. При полном зачёте оплата не нужна. Покупка разовая, один портрет на адрес. Изменения в истории не меняют оформленный отчёт.';
 const delivery='Для выполнения заказа используются адрес, имя с обложки и показатели на момент оформления. PDF направляется на почту в течение 24 часов с оплаты или оформления без доплаты. Скачать готовый файл можно в течение 30 дней. Данные для изготовления портрета в заказе удаляются через 30 дней после отправки, по неоплаченному заказу через 7 дней. Сведения о расчётах хранятся на общих условиях.';
-const docs={
+const russianDocs={
   offer:[order,terms,delivery],
   services:[order,terms,delivery],
   privacy:[policy,history,delivery],
   consent:['Я разрешаю оператору собирать, записывать, хранить, использовать, извлекать, удалять и уничтожать данные в объёме выбранного мной действия. Согласие на вход, сохранение результатов и оформление заказа даётся раздельно. Отзыв возможен через обращение к оператору.',policy,history,delivery],
   refund:['Для полного портрета личности применяются общие правила возврата персональных отчётов. При расчёте возврата учитывается фактически внесённая доплата.']
 };
-module.exports=function buildPortrait(out,endpoint,blocks){
- const ru=fs.existsSync(path.join(out,'ru/tests/index.html'))?path.join(out,'ru'):out,folder=path.join(ru,'portrait');
+const literal=x=>JSON.stringify(x).replace(/</g,'\\u003c');
+module.exports=function buildPortrait(out,endpoint,blocks,{L,locales,pathOf,hl,escFull,arrow}){
+ const {lang,ui,content:c}=L,base=path.join(out,pathOf(lang)),folder=path.join(base,'portrait');
+ const copy=require('../locales/portrait/'+lang+'.json');
+ const a=require('../attachment/lang/'+lang+'.json'),bf=c.bigfive,career=c.careerTest;
+ const required=Object.keys(require('../locales/portrait/en.json'));
+ for(const key of required){
+   if(lang==='ru'&&key.endsWith('Policy'))continue;
+   if(!copy[key]||/[<>]/.test(copy[key]))throw Error(lang+' portrait: '+key);
+ }
+ const docs=lang==='ru'?russianDocs:{
+   privacy:[copy.authPolicy,copy.historyPolicy,copy.deliveryPolicy],
+   consent:[copy.consentPolicy,copy.authPolicy,copy.historyPolicy,copy.deliveryPolicy],
+   offer:[copy.pages,copy.pitchPdf,copy.snapshot,copy.orderPolicy,'2 990 ₽. '+copy.creditRule,copy.delivery,copy.deliveryPolicy],
+   refund:[copy.refundPolicy]
+ };
+ if(!docs.services)docs.services=docs.offer;
+ const root=pathOf(lang)?'../../':'../';
+ const namesOf=(obj,keys)=>keys.map(k=>obj[k].name);
+ const names={disc:[...'DISC'].map(k=>L.keys[k]),
+   bf:[...namesOf(bf.traits,[...'OCEAN']),...namesOf(bf.aspects,['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'])],
+   tp:[bf.traits.E.name,copy.stable],career:namesOf(career.groups,[...'RIASEC']),at:[a.ui.anx,a.ui.avo]};
+ const titles={disc:'DISC',bf:ui['nav.bigfive'],tp:c.temperament.nav,career:career.nav,at:a.names[0]};
+ const T={...copy,lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
+   reasons:{disc:copy.whyDisc,bf:copy.whyBigFive,tp:copy.whyTemperament,career:copy.whyCareer,at:copy.whyAttachment},
+   sampleUrl:lang==='ru'?'example.pdf':root+'ru/portrait/example.pdf',
+   take:bf.nav[0].label,continueTest:c.temperament.cta,email:ui['mail.email'],delete:ui['admin.delete'],offer:ui['nav.offer']};
+ for(const value of [...Object.values(names).flat(),...Object.values(titles),T.take,T.continueTest,T.email,T.delete,T.offer]){
+   if(typeof value!=='string'||!value||/[<>]/.test(value))throw Error('Missing scale or label '+lang+' '+value);
+ }
  fs.mkdirSync(folder,{recursive:true});
- if(model().price!==299000)throw Error('Refresh portrait terms');
+ if(model(T).price!==299000)throw Error('Refresh portrait terms');
  const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],read('client.js'),
-   'mountPortrait('+JSON.stringify(endpoint)+','+blocks+');})();'].join('\n');
+   'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
  const resource=(ext,data)=>{
    const file='portrait.'+ext;
    fs.writeFileSync(path.join(folder,file),data);
    return file+'?v='+crypto.createHash('sha256').update(data).digest('hex').slice(0,12);
  };
- fs.writeFileSync(path.join(folder,'index.html'),read('page.html').replace('__JS__',resource('js',js)).replace('__CSS__',resource('css',read('page.css'))));
- fs.copyFileSync(path.join(__dirname,'example.pdf'),path.join(folder,'example.pdf'));
- const links={
-   '':['#view .share.no-print h2','Легко ли вам отстаивать свои условия? Сопоставьте DISC с «Большой пятёркой».'],
-   'big-five':['#bfRelated','Сравните свои черты со стилем общения и интересами.'],
-   'temperament':['#tp-result','40 ответов уже готовы. Посмотрите, какие разделы можно открыть дальше.'],
-   'career-test':['#ct-offer:not([hidden])','Узнайте, как ваши интересы сочетаются со стилем работы.']
- };
+ const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,TESTS:ui['nav.tests'],LOGIN:copy.login,
+   LOADING:copy.loading,NOSCRIPT:copy.noscript,LANGUAGE:ui.langLabel,PRIVACY:ui['nav.privacy'],
+   OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',read('page.css'))};
+ const options=locales.map(x=>`<option lang="${hl(x.lang)}" dir="${x.dir}" value="${root+pathOf(x.lang)}portrait/" data-lang="${x.lang}"${lang===x.lang?' selected':''}>${escFull(x.name)}</option>`).join('');
+ const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
+   if(key==='OPTIONS')return options;
+   if(!vars[key])throw Error(lang+' portrait: '+key);
+   return escFull(vars[key]);
+ });
+ fs.writeFileSync(path.join(folder,'index.html'),page);
+ if(lang==='ru')fs.copyFileSync(path.join(__dirname,'example.pdf'),path.join(folder,'example.pdf'));
+ const links={'':'#view .share.no-print h2','big-five':'#bfRelated','temperament':'#tp-result','career-test':'#ct-offer:not([hidden])'};
  for(const key of [...Object.keys(links),'tests','attachment','extended-report/thanks',...Object.keys(docs)]){
-   const file=path.join(ru,key,'index.html');
+   const file=path.join(base,key,'index.html');
    let html=fs.readFileSync(file,'utf8');
    const url=key.includes('/')?'../../portrait/':key?'../portrait/':'portrait/';
    const put=(find,insert)=>{
-     const next=html.replace(find,insert);
+     const next=html.replace(find,()=>insert);
      if(next===html)throw Error('Missing portrait anchor '+key+' '+find);
      html=next;
    };
+   const title=escFull(copy.title),link='<a href="'+url+'">'+escFull(copy.go)+' '+T.arrow+'</a>';
+   const panel='<h2>'+title+'</h2><p>'+escFull(copy.intro)+'</p>'+link;
    if(docs[key]){
-     const text='<section id="portrait"><h2>Мой портрет</h2>'+docs[key].map(s=>'<p>'+s+'</p>').join('')+'<p><a href="'+url+'">Перейти в кабинет →</a></p></section>';
+     const text='<section id="portrait"><h2>'+title+'</h2>'+docs[key].map(s=>'<p>'+escFull(s)+'</p>').join('')+'<p>'+link+'</p></section>';
      put('</main>',text+'</main>');
    }
-   if(key==='tests'||key==='extended-report/thanks')put('</main>','<section class="card no-print"><h2>Мой портрет</h2><p>Сохраните результаты, откройте общие выводы и найдите купленные отчёты.</p><a href="'+url+'">Перейти в кабинет →</a></section></main>');
+   if(key==='tests'||key==='extended-report/thanks')put('</main>','<section class="card no-print">'+panel+'</section></main>');
    if(Object.hasOwn(links,key)){
-     const [selector,line]=links[key];
+     const selector=links[key];
      const script=`(function(){
       function show(){
         const el=document.querySelector('${selector}');
@@ -58,7 +92,7 @@ module.exports=function buildPortrait(out,endpoint,blocks){
         const dest=el.closest('.share,.nextsteps')||el;
         const box=document.createElement('section');
         box.id='portrait-next';box.className='card no-print';box.style.marginBlock='20px';
-        box.innerHTML='<h2>Мой портрет</h2><p>${line}</p><a href="${url}">Открыть мой портрет →</a>';
+        box.innerHTML=${literal(panel)};
         if(el.id==='tp-result')el.append(box);else dest.after(box);
       }
       show();new MutationObserver(show).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
@@ -71,16 +105,16 @@ module.exports=function buildPortrait(out,endpoint,blocks){
    if(key==='attachment'){
      put("const stamp=completed;",`const stamp=completed;
        const portrait=document.createElement('button');
-       portrait.type='button';portrait.className='at-primary';portrait.textContent='Перенести баллы в «Мой портрет»';
+       portrait.type='button';portrait.className='at-primary';portrait.textContent=${literal(copy.transfer)};
        const note=document.createElement('p');note.className='at-hint';
-       note.textContent='Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.';
+       note.textContent=${literal(copy.transferNote)};
        area.after(portrait,note);
        portrait.onclick=()=>{
          if(!completed||completed!==stamp)return;
          try{
            sessionStorage.setItem('disc.portrait.at',JSON.stringify({kind:'at',at:stamp,v:[result.anxiety,result.avoidance].map(v=>Math.round(v.mean*100))}));
            location.assign('../portrait/');
-         }catch{note.textContent='Хранилище вкладки недоступно. Разрешите хранение данных сайта.'}
+         }catch{note.textContent=${literal(copy.storage)}}
        };`);
    }
    fs.writeFileSync(file,html);

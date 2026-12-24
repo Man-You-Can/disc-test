@@ -40,3 +40,36 @@ assert.match(html('offer'),/2 990/);
 assert.match(html('privacy'),/365 дней/);
 assert.equal(fs.readFileSync(path.join(dir,'portrait/example.pdf')).subarray(0,5).toString(),'%PDF-');
 console.log('Portrait: links, private page, derived temperament, hints, validation, sample OK');
+
+const cfg=require('../site.config.json');
+for(const lang of cfg.languages){
+  const prefix=lang===cfg.defaultLang?'':lang+'/';
+  const base=path.join(__dirname,'..','docs',prefix);
+  const read=sub=>fs.readFileSync(path.join(base,sub,'index.html'),'utf8');
+  const page=read('portrait'),copy=require('../src/locales/portrait/'+lang+'.json');
+  const js=fs.readFileSync(path.join(base,'portrait/portrait.js'),'utf8');
+  assert.match(page,/noindex,nofollow/);
+  assert.match(page,/name="referrer" content="no-referrer"/);
+  assert.doesNotMatch(page,/mc\.yandex|googletagmanager|metrika|__\w+__|undefined/i);
+  assert(page.includes('dir="'+(lang==='ar'?'rtl':'ltr')+'"'),lang);
+  assert(page.includes('<h1>'+copy.title+'</h1>'),lang);
+  assert(js.includes('lang:T.lang')&&js.includes('"lang":"'+lang+'"')&&js.includes(copy.pages),lang);
+  const options=[...page.matchAll(/<option [^>]+value="([^"]+)" data-lang="([^"]+)"( selected)?>/g)];
+  assert.deepEqual(options.map(x=>x[2]),cfg.languages);
+  const current=new URL(prefix+'portrait/',cfg.siteUrl);
+  for(const [,value,target,selected] of options){
+    assert.equal(new URL(value,current).pathname,'/'+(target===cfg.defaultLang?'':target+'/')+'portrait/');
+    assert.equal(!!selected,target===lang);
+  }
+  for(const key of ['privacy','consent','offer','services','refund','tests','extended-report/thanks']){
+    const html=read(key);
+    const href=html.match(/<a href="([^"]*portrait\/)">[^<]*<\/a><\/(?:p><\/)?section>/)?.[1];
+    assert(href,lang+' '+key);
+    assert.equal(new URL(href,new URL(prefix+key+'/',cfg.siteUrl)).href,current.href);
+  }
+  for(const key of ['','big-five','temperament','career-test'])assert(read(key).includes("box.id='portrait-next'"),lang+key);
+  assert(read('attachment').includes("location.assign('../portrait/')"),lang);
+  const test=require('../src/portrait/model')(copy);
+  assert(test.routes.every((_,i)=>test.hint(p,i)&&!test.hint(p,i).includes('undefined')),lang);
+}
+console.log('Verified private account, language picker, disclosures and result links in',cfg.languages.length,'languages');
