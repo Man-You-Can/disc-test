@@ -77,6 +77,8 @@ async function run(){
    u=site+href(l,folder);order=code+'-261222-LANG01';sku=id;phase='paid';submitted=null;record=null;
    await p.goto(site+prefix(l)+'services/');
    await fit(320);
+   await click('#org [data-cat="training"]');
+   await click('section.service:has(a[href="../'+folder+'/facilitator-kit/"]) > details > summary');
    await click('section.service a[href="../'+folder+'/facilitator-kit/"]');
    await p.waitForURL(u);await p.evaluate(()=>document.fonts.ready);
    for(const width of [320,390,1280]){

@@ -1607,24 +1607,6 @@ for (const L of locales) {
         body: `<p>${escFull(d.tagline)}</p><p><a class="more" href="../big-five/duo/">${detailsLink ? escFull(detailsLink) + ' ' + arrow(L) : escFull(d.shop[23])}</a> · ` +
           `<a class="more" href="../big-five/duo/example.pdf" target="_blank" rel="noopener">${escFull(d.shop[31])}</a></p>` });
     }
-    function reportList(title, reports) {
-      if (!reports.length) return '';
-      return `<h2>${escFull(title)}</h2>` + reports.map(({id, name, amount}) =>
-        `<a href="#report-${id}"><span>${escFull(name)}</span><bdi>${escFull(amount)}</bdi><span aria-hidden="true">${arrow(L)}</span></a>`).join('');
-    }
-    function reportGroup(id, title, reports) {
-      if (!reports.length) return '';
-      return `<h2 class="svcpart" id="${id}">${escFull(title)}</h2>` + reports.map(r =>
-        `<div class="report-item" id="report-${r.id}"><section class="service"><div><h3>${escFull(r.name)}</h3>${r.body}</div>` +
-        `<p class="price"><small>${escFull(r.label || sv.priceLabel)}</small><bdi>${escFull(r.amount)}</bdi></p></section></div>`).join('');
-    }
-    // подарочные сертификаты (hasGift, с 2026-11-14): карточка рядом с карточкой отчёта
-    function giftCard() {
-      if (!hasGift(L)) return '';
-      const GS = C.gift.services, gv = str => String(str).replace(/\{price\}/g, price).replace(/\{months\}/g, GIFT.months).replace(/\{from\}/g, GIFT.offFrom).replace(/\{pct\}/g, GIFT.offPct);
-      return `<section class="service"><div><h2>${escFull(GS.name)}</h2><p>${escFull(gv(GS.text))}</p><p><a class="more" href="../gift/">${escFull(GS.more)} ${arrow(L)}</a></p></div>` +
-        `<p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(gv(GS.price))}</p></section>`;
-    }
     // сервис «Резюме под каждую вакансию» (с 2026-10-24, по просьбе заказчика; где есть content.cvPromo): раздел «Поиск работы» с карточкой —
     // название, анонс, тарифы и цены (из content.cv.plans лендинга, чтобы не расходились), кнопка на лендинг (цель Метрики cv-promo-services)
     function cvPart() {
@@ -1636,21 +1618,43 @@ for (const L of locales) {
         `<p class="price"><small>${escFull(sv.priceLabel)}</small>${escFull(cvFrom)}</p>` +
         `<a class="btn" href="../cv/" data-goal="cv-promo-services">${escFull(CP.button)}</a></section>`;
     }
-    function businessCards() {
-      if (!hasBusiness(L)) return '';
-      const S = C.business.services, retail = packRetail(L), minPrice = Math.min(...packPrices(L));
-      const maxDiscount = markPct('max', Math.max(...packPrices(L).map(v => Math.floor((1 - v / retail) * 100))));
-      const fillS = str => String(str).replace(/\{minPrice\}/g, fmtPrice(L, minPrice)).replace(/\{maxDiscount\}/g, maxDiscount);
-      const kit = hasKitBuy(L) ? `<section class="service"><div><h2>${escFull(C.kit.h1)}</h2><p>${escFull(C.kit.lead)}</p>` +
-        `<p><a class="more" href="../kit/">${escFull(S.orgButton)} ${arrow(L)}</a></p></div>` +
-        `<p class="price"><small>${escFull(sv.priceLabel)}</small><bdi>${escFull(pairMoney(L, kitPrice(L)))}</bdi></p></section>` : '';
-      return `<h2 class="svcpart" id="org">${escFull(S.org)}</h2>` +
-        `<section class="service"><div><h2>${escFull(S.orgName)}</h2><p>${escFull(fillS(S.orgText))}</p></div>` +
-        `<p class="price"><small>${escFull(S.orgPriceLabel)}</small>${escFull(fillS(S.orgPrice))}</p>` +
-        `<a class="btn" href="../business/">${escFull(S.orgButton)}</a></section>` + packCard(L, '../big-five/') +
-        kit + facCard(L, '../big-five/') + careerCard(L, '../big-five/') +
-        hrProducts(L).map(p=>hrKits.card(p,L,escFull)).join('') +
-        (hasWorkshop(L) ? workshopLinks.teaser + `<p>${workshopLinks.priceLink}</p>` : '');
+    function companyOffers() {
+      const offers=[], w=C.workshop, x=require('./src/locales/services/catalog.json')[L.lang];
+      const people=w.people.replace('{n}','10');
+      if(hasBusiness(L)){
+        const S=C.business.services, retail=packRetail(L), minPrice=Math.min(...packPrices(L));
+        const maxDiscount=markPct('max',Math.max(...packPrices(L).map(v=>Math.floor((1-v/retail)*100))));
+        const fill=str=>str.replace(/\{minPrice\}/g,fmtPrice(L,minPrice)).replace(/\{maxDiscount\}/g,maxDiscount);
+        const fee=n=>n*packPrice(L,businessPacks.filter(p=>p.from<=n).at(-1));
+        const min=businessPacks[0].from;
+        offers.push({id:'disc-codes',tags:'codes',name:x.codeName,info:fill(S.orgPrice),lead:fill(S.orgText),
+          price:pairMoney(L,fee(min)),unit:C.business.packRow.replace('{n}',min),href:'../business/',action:S.orgButton,image:'chart'});
+        if(hasWorkshop(L))offers.push({id:'disc-workshop',tags:'training',name:w.headline,info:w.bundle+' · '+w.duration,lead:w.lead,
+          price:pairMoney(L,fee(10)+kitPrice(L)),unit:people,href:'../business/#buy',action:w.choose,
+          extra:[['../business/#example',w.example],['../business/#workshop-prices',w.costTitle]]});
+        if(hasKitBuy(L))offers.push({id:'disc-kit',tags:'training',name:C.kit.h1,info:C.kit.facts.slice(0,2).join(' · '),
+          price:pairMoney(L,kitPrice(L)),lead:C.kit.lead,href:'../kit/',action:S.orgButton,image:'chart'});
+        for(const [copy,mod,slug,tags,image] of [
+          [packCopy(L),pack,'report-pack','codes','pentagon'],
+          [facCopy(L),facilitator,'facilitator-kit','training','pentagon'],
+          [careerCopy(L),careerKit,'career-kit','career','bag']
+        ])if(copy){
+          const {cost,each}=mod.rate(L,cfg);
+          offers.push({id:'bf-'+slug,tags,name:copy.h1,info:each?copy.each.replace('{each}',each):copy.meta,
+            price:cost,lead:copy.tagline,href:'../big-five/'+slug+'/',action:copy.more,image});
+        }
+        for(const p of hrProducts(L))offers.push({id:'guide-'+p.id,tags:p.id==='career'?'career training':'training',
+          name:p.copy.name,price:p.cost,info:p.copy.meta,lead:p.copy.lead,href:'../'+p.page,
+          action:C.bigfive.facilitatorKit.more,image:p.id==='career'?'sign':'pulse'});
+        if(C.group&&L.ui['nav.group'])offers.push({id:'group',tags:'training',name:C.group.h1,lead:C.group.lead,
+          price:require('./src/locales/cabinet/'+L.lang+'.json').free,href:'../group/',action:t('nav.group'),image:'grid'});
+      }
+      if(hasGift(L)){
+        const g=C.gift.services, fill=str=>str.replace(/\{price\}/g,price).replace(/\{months\}/g,GIFT.months)
+          .replace(/\{from\}/g,GIFT.offFrom).replace(/\{pct\}/g,GIFT.offPct);
+        offers.push({id:'gift-card',tags:'codes gift',name:g.name,lead:fill(g.text),price:fill(g.price),href:'../gift/',action:g.more,image:'gift'});
+      }
+      return offers;
     }
     for(const product of hrProducts(L)){
       const {id,root,nav,page,copy}=product;
@@ -1661,17 +1665,14 @@ for (const L of locales) {
         crumbs:[{name:title,href:'../',sub:root},{name:copy.name}]
       });
     }
-    const extras = giftCard() + businessCards() + cvPart();
-    const jump = (id, title) => `<a class="more" href="#${id}">${escFull(title)} ${arrow(L)}</a>`;
-    writeContentPage(L, 'services/', { navKey: 'nav.services', langs: locales.filter(hasServices),
-      css: fs.readFileSync(path.join(SRC, 'services.css'), 'utf8'), title: sv.title, description: sv.description, crumbs: [{ name: t('nav.services') }],
-      content: fillHtml(`<h1>${escFull(sv.h1)}</h1><p class="lead">${escFull(sv.lead)}</p>` +
-        `<nav class="report-list" aria-label="${escFull(sv.title)}">` + reportList(catalog.personal, personal) + reportList(catalog.pairs, pairs) + '</nav>' +
-        (extras ? `<p class="service-links">${jump('extras', catalog.extras)}${hasBusiness(L) ? jump('org', C.business.services.org) : ''}${CP ? jump('cv', CP.part) : ''}</p>` : '') +
-        reportGroup('person', catalog.personal, personal) + reportGroup('pairs', catalog.pairs, pairs) +
-        sectionsHtml(sv.sections) + (docs && sv.docs ? `<p>${escFull(sv.docs)}</p>` : '') +
-        (extras ? `<h2 class="svcpart" id="extras">${escFull(catalog.extras)}</h2>` + extras : '')) +
-        (docs ? `<p class="seealso">${hasBusiness(L) ? docLink('business/', C.business) + ' · ' : ''}${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>` : '') + freeTests() });
+    const papers=testCatalog(C,L).items.filter(it=>['disc','bigfive','temperament','career','attachment'].includes(it.test))
+      .map(({name,test})=>({test,name,href:'../'+testPaths[test]+'pdf/'}));
+    const shop=require('./src/services/build').render({L,e:escFull,personal,pairs,cabinet:!!cabinet&&hasBusiness(L),
+      offers:companyOffers(),papers,freeTests:freeTests(),cv:cvPart(),
+      terms:sectionsHtml(sv.sections)+(docs&&sv.docs?`<p>${escFull(sv.docs)}</p>`:'')+
+        (docs?`<p class="seealso">${hasBusiness(L)?docLink('business/',C.business)+' · ':''}${docLink('offer/',of)} · ${docLink('refund/',rf)}</p>`:'')});
+    writeContentPage(L,'services/',{...shop,navKey:'nav.services',langs:locales.filter(hasServices),
+      privateInputs:true,crumbs:[{name:t('nav.services')}],content:fillHtml(shop.content)});
     // /business/ — «Для организаций»: пакеты кодов доступа к расширенному отчёту (цены — businessPacks), как это работает, данные участников,
     // границы применения, оплата по счёту, вопросы и форма заявки (src/business.js → форма обратной связи сервера, тема «Заявка для организации: …»)
     if (hasBusiness(L)) {
@@ -2358,6 +2359,7 @@ for (const lang of thinkingIntl.languages) {
 }
 for (const L of locales) {
   if(hasTests(L))require('./src/eq/product').docs(path.join(OUT,pathOf(L.lang)),L.lang,eqGuide.read(L),escFull);
+  if(hasServices(L))require('./src/services/build').finish(path.join(OUT,pathOf(L.lang)),L,escFull);
   const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
   const source = fs.readFileSync(file,'utf8');
   const html = iqGuide.welcome(source,L,escFull,{siteUrl,urlOf,hls,locales,def,og:OG_LOCALE});

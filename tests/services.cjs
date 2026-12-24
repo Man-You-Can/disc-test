@@ -1,5 +1,5 @@
 'use strict';
-// Run after build.js. Check the visible price list against the detailed cards and actual destinations.
+// Verify the shared static catalog, including tables supplied by the other product builders.
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const cfg = require('../site.config.json');
@@ -9,7 +9,29 @@ for (const lang of cfg.languages) {
   const c = require('../src/locales/' + lang + '.json').content;
   const dir = path.join(__dirname, '../docs', lang === cfg.defaultLang ? '' : lang, 'services');
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  const list = html.match(/<nav class="report-list"[^>]*>(.*?)<\/nav>/)[1];
+  const copy=require('../src/locales/services/catalog.json')[lang];
+  const t=require('../src/locales/cabinet/'+lang+'.json');
+  const content=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.ok(content.includes('<h1>'+escape(copy.title)+'</h1>'),lang);
+  assert.doesNotMatch(content,/\{\w+\}|undefined|\[object Object\]|__\w+__|<!--svc-/);
+  const ids=[...content.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,lang+' duplicate IDs');
+  assert.equal((content.match(/data-sheet="/g)||[]).length,5);
+  for(const [test,base] of Object.entries({disc:'',bigfive:'big-five/',attachment:'attachment/',temperament:'temperament/',career:'career-test/'})){
+    const href='../'+base+'pdf/';
+    const sheet=content.split('href="'+href+'#paper-request" data-sheet="'+test+'"')[1]?.split('</a>')[0];
+    assert.ok(sheet?.includes(escape(t.free))&&sheet.includes(escape(c.paper.mail.button)),lang+' '+test);
+    const form=fs.readFileSync(path.resolve(dir,href,'index.html'),'utf8');
+    assert(form.includes('id="paper-request"')&&form.includes('id="pmForm"')&&form.includes('id="pmNl"')&&form.includes('"product":"'+test+'"'));
+  }
+  assert.ok(content.includes(escape(copy.pdf))&&html.includes('rel="canonical" href="'+cfg.siteUrl+'/'+(lang==='en'?'':lang+'/')+'services/"'));
+  for(const k of ['team','codes','training','career','org','extras','person','pairs','pdf','calc','gift','thinking','portrait','eq','report-attachment','single','workKit','leadKit','fullKit','careerKit'])assert(ids.includes(k),lang+' '+k);
+  assert.ok(content.includes('href="../business/account/"')&&content.includes('href="../business/account/#consult"'));
+  for(const k of ['portrait','thinking','eq','report-attachment']) {
+    const body=content.split('id="'+k+'"')[1].split('</section>')[0];
+    assert.match(body,/<bdi class="price">[^<]*\p{N}/u);
+    assert.ok(body.includes('href="../'),lang+' '+k);
+  }
   const reports = [
     ['disc-standard', disc[lang].standardName, '../extended-report/?edition=standard#buy', 8],
     ['disc-premium', disc[lang].premiumName, '../extended-report/?edition=premium#buy', 13],
@@ -19,26 +41,47 @@ for (const lang of cfg.languages) {
     ['disc-pair', c.pair.services.name, '../pair/', 0],
     ['big-five-duo', c.bigfive.duo.h1, '../big-five/duo/', 0]
   ];
-  assert.equal((list.match(/<a /g) || []).length, reports.length, lang);
-  const price = s => s.match(/<bdi>([^<]+)<\/bdi>/)[1];
-  for (const [id, name, link, count] of reports) {
-    const row = list.split('href="#report-' + id + '"')[1].split('</a>')[0];
-    const parts = html.split('id="report-' + id + '"');
-    assert.equal(parts.length, 2, lang + ' ' + id);
-    const card = parts[1].split('</section>')[0];
-    assert.ok(row.includes(escape(name)) && card.includes(escape(name)), lang + ' ' + name);
-    assert.ok(card.includes('href="' + link + '"'), lang + ' ' + link);
-    assert.equal((card.match(/<li>/g) || []).length, count, lang + ' ' + id);
-    assert.equal(price(row), price(card), lang + ' ' + id);
-    assert.match(price(row), /\p{N}/u);
-    assert.doesNotMatch(row + card, /\{\w+\}|undefined/);
+  for (const [id,name,link,count] of reports) {
+    const card=content.split('id="report-'+id+'"')[1].split('</section>')[0];
+    assert.ok(card.includes(escape(name))&&card.includes('href="'+link+'"'),lang+' '+id);
+    assert.equal((card.match(/<li>/g)||[]).length,count,lang+' '+id);
+    assert.match(card,/<bdi class="price">[^<]*\p{N}/u);
   }
   const extras = html.split('id="extras"')[1];
   for (const sub of ['gift','business','kit','big-five/report-pack','big-five/facilitator-kit','big-five/career-kit'])
     assert.ok(extras.includes('href="../' + sub + '/"'), lang + ' ' + sub);
-  const content = html.slice(html.indexOf('<nav class="report-list"'), html.indexOf('</main>'));
   assert.ok(content.includes('href="../career-test/"') && content.includes('href="../offer/"') && content.includes('href="../refund/"'), lang);
   for (const [, href] of content.matchAll(/href="(\.\.\/[^"?#]+)/g))
     assert.ok(fs.existsSync(path.resolve(dir, href, href.endsWith('/') ? 'index.html' : '')), lang + ' ' + href);
 }
-console.log('Services OK: 7 reports, contents, prices, links and extras in ' + cfg.languages.length + ' languages');
+const {quote,kits,tariffs}=require('../src/services/pricing');
+const app=fs.readFileSync(path.join(__dirname,'../src/cabinet/app.js'),'utf8');
+const serverFile=process.env.CABINET_CATALOG||path.join(__dirname,'../private/server/src/cabinet/catalog.js');
+let reference;
+if(fs.existsSync(serverFile)){
+  // The price module only needs the argument validator. No database or credentials.
+  const db=require.resolve(path.join(path.dirname(serverFile),'../db.js'));
+  require.cache[db]={exports:{},loaded:true};
+  reference=require(serverFile);
+}
+let verified=0;
+for(const [id,skus] of Object.entries(kits)){
+  assert.ok(app.includes(id+":["+skus.map(x=>"'"+x+"'").join(',')+"]"),id+' must match the company account');
+  for(const [cur,country] of [['RUB','RU'],['USD','US']]){
+    for(let n=0;n<=501;n++){
+      const q=quote(skus,n,tariffs[cur]);
+      if(n*skus.length<3||n*skus.length>1000){assert.equal(q,null);continue}
+      assert.equal(q.amount,n*q.unit);
+      if(reference){
+        const check=reference.price(skus.map(sku=>({sku,qty:n})),country);
+        assert.equal(q.amount,check.amount);
+        assert.deepEqual(q.lines.map(x=>x.unit),check.cart.map(x=>x.unit));
+        verified++;
+      }
+    }
+  }
+}
+assert.equal(quote(kits.workKit,10,tariffs.RUB).amount,1080000);
+assert.equal(quote(kits.workKit,10,tariffs.USD).amount,6480);
+assert.equal(quote(kits.fullKit,25,tariffs.RUB).amount,4400000);
+console.log('Services:',cfg.languages.length,'languages, 11 personal/pair reports and 5 paper forms per language.',verified,'server quote comparisons.');

@@ -65,7 +65,8 @@ for(const lang of cfg.languages){
   }
   for(const key of ['privacy','consent','offer','services','refund','tests','extended-report/thanks']){
     const html=read(key);
-    const href=html.match(/<a href="([^"]*portrait\/)">[^<]*<\/a><\/(?:p><\/)?section>/)?.[1];
+    const href=key==='services' ? html.match(/<details class="product" id="portrait"[^>]*>[\s\S]*?<a href="([^"]*portrait\/)">[^<]*<\/a><\/p><\/div>/)?.[1]
+      : html.match(/<a href="([^"]*portrait\/)">[^<]*<\/a><\/(?:p><\/)?section>/)?.[1];
     assert(href,lang+' '+key);
     assert.equal(new URL(href,new URL(prefix+key+'/',cfg.siteUrl)).href,current.href);
   }

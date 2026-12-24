@@ -9,13 +9,14 @@ const site = cfg.siteUrl.replace(/\/+$/, '') + '/';
 const read = file => fs.readFileSync(path.join(docs, file), 'utf8');
 const sitemap = cfg.languages.map(lang => read('sitemap-' + lang + '.xml')).join('');
 
-// Temperament never had public downloads. A direct file or redirect must not appear.
-for(const lang of cfg.languages){
-  const name='temperament-test-'+lang+'.pdf';
+// These paper tests have always been sent by email only.
+for(const lang of cfg.languages)for(const test of ['temperament','career']){
+  const name=test+'-test-'+lang+'.pdf';
   assert.equal(files[name].pages,3);
   assert.ok(!fs.existsSync(path.join(docs,'pdf',name)) && !sitemap.includes('/pdf/'+name));
 }
-const legacy=Object.keys(files).filter(name=>!name.startsWith('temperament-'));
+const legacy=Object.keys(files).filter(name=>/^(disc|big-five)-test-/.test(name));
+assert.equal(legacy.length,2*cfg.languages.length);
 for (const name of legacy) {
   const [, test, lang] = name.match(/^(disc|big-five)-test-([a-z-]+)\.pdf$/);
   const src = 'pdf/' + name + '/';
