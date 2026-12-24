@@ -1282,6 +1282,73 @@ html[lang=ru] #shop .feature h1{text-wrap:wrap}
   #shop .tasks small{font-size:12px}
   #shop .st-head{margin-bottom:11px}
 }
+html:has(#checkout[open]){overflow:hidden}
+#shop #checkout{
+  width:min(896px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:0;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 24px 100px #101d3950;font:400 15px/1.45 var(--font-body);overscroll-behavior:contain;
+}
+#checkout::backdrop{background:#0b152d70}
+#checkout .co-top,#checkout .co-line,#checkout .co-count,#checkout .co-total>div{
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+#checkout .co-top{position:sticky;top:0;padding:16px 22px 16px 28px;background:var(--surface);z-index:1;border-bottom:1px solid var(--line)}
+#checkout [data-co=close]{width:40px;height:40px;flex-shrink:0;color:var(--muted);background:var(--paper);border-radius:50%;font:400 26px/1 var(--font-body)}
+#checkout .co-layout{display:grid;grid-template-columns: minmax(0, .87fr) minmax(0,1.13fr);align-items:start;gap:28px;padding:26px 28px 30px}
+#checkout .co-summary{background:var(--paper);padding:20px;border-radius:16px;position:sticky;top:92px}
+#checkout label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;color:var(--ink);font:500 14px/1.3 var(--font-body);margin:0}
+#checkout :is(label input,select){border-radius:10px;border:1px solid var(--line-strong);color:var(--ink);background:var(--surface);width:100%;padding:10px 12px;min-height:44px;font:400 16px/1.24 var(--font-body);text-overflow:ellipsis}
+#checkout label:has(select){position:relative}
+#checkout label:has(select)::after{content:"";position:absolute;inset-inline-end:16px;bottom:19px;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+#checkout label select{appearance:none;min-width:0;max-width:100%;overflow:hidden;padding-inline-end:34px}
+#checkout .co-summary small:not(:empty){margin-top:7px}
+#checkout .co-count{margin-top:17px}
+#checkout .co-count>div{
+  display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);flex:none
+}
+#checkout .co-count button{width:37px;min-height:42px;font-size:20px}
+#checkout #co-n{width:48px;appearance:textfield;text-align:center;font-size:16px}
+#checkout #co-n::-webkit-inner-spin-button,#checkout #co-n::-webkit-outer-spin-button{appearance:none;margin:0}
+#checkout .co-total{border-top:1px solid var(--line);padding-block:15px 7px;margin-top:16px}
+#checkout [data-amount]{font-size:23px;line-height:1.15;font-weight:600;text-align:end}
+#checkout .co-panel,#checkout fieldset{display:grid;gap:14px;border:none;padding:0;margin:0}
+#checkout .co-panel{padding-block:6px}
+#checkout .co-panel b{font-size:18px}
+#checkout :is(.co-choices,.co-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#checkout .co-grid{align-items:end;gap:12px}
+#checkout .co-choices button{padding:10px 8px;min-height:48px;border-radius:11px;line-height:1.3;font-weight:500;border:1px solid var(--line-strong)}
+#checkout .co-choices button:is([aria-pressed=true],:hover){
+  background:var(--soft-blue);border-color:var(--accent);color:var(--accent)
+}
+#checkout .co-link,#checkout .co-legal a,#checkout summary{color:var(--accent);font-size:14px;justify-self:start;text-align:start}
+#checkout :is(.co-link,summary):hover{text-decoration:underline}
+#checkout .co-legal{display:flex;flex-wrap:wrap;gap:6px 16px}
+#checkout .co-check{display:flex;align-items:flex-start;font-weight:400;gap:10px;cursor:pointer;line-height:1.42}
+#checkout .co-check input{flex-shrink:0;width:19px;height:19px;min-height:0;margin:1px 0;accent-color:var(--accent);cursor:pointer;padding:0;appearance:auto}
+#checkout .co-pin{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+#checkout .co-pin button{min-height:44px}
+#checkout .co-panel small,#checkout .co-panel details p{font-size:13px;font-weight:400;color:var(--muted)}
+#checkout .co-panel details p{margin-top:8px}
+#checkout [data-error]{padding:10px 12px;border-radius:10px;color:color-mix(in srgb,var(--d) 78%,var(--ink));background:color-mix(in srgb,var(--d) 8%,var(--surface))}
+#checkout [data-progress]{color:var(--muted)}
+#checkout input[aria-invalid=true]{outline:2px solid var(--d)}
+#checkout :where(input,select,button,[data-error]){scroll-margin-block:86px 15px}
+@media(max-height:590px){#checkout .co-summary{position:static}}
+@media(max-width:760px){
+  #shop #checkout{width:min(520px,calc(100% - 16px));max-height:calc(100dvh - 20px);border-radius:18px}
+  #checkout .co-top{padding:8px 12px 8px 17px}
+  #checkout .co-top h2{font-size:18px}
+  #checkout .co-layout{display:block;padding:14px}
+  #checkout .co-summary{position:static;padding:13px}
+  #checkout .co-panel{margin-top:14px}
+  #checkout .co-total{padding-block:10px 0;margin-top:10px}
+  #checkout .co-count{margin-top:12px}
+  #checkout [data-amount]{font-size:21px}
+  #checkout .co-panel b{font-size:16px}
+  #checkout .co-choices button{font-size:14px}
+  #checkout .co-grid{grid-template-columns:1fr}
+  #checkout .co-pin{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
 
 .test-links,.career-interest,.free-tests{margin-block:28px;overflow-wrap:anywhere}
 .content :is(.test-links,.career-guide,.free-tests) a{color:var(--ink);text-underline-offset:.2em;text-decoration-color:var(--muted)}
@@ -1310,7 +1377,7 @@ html[lang=ru] #shop .feature h1{text-wrap:wrap}
     <div id="org">
       <section class="feature">
         <div><h1>اختبارات للموظفين والفرق</h1><p>تعرّف على أساليب زملائك في اتخاذ القرارات والتوصل إلى اتفاق. أسند الاختبارات وأنشئ تقرير DISC للفريق بموافقة المشاركين.</p>
-          <div class="act"><a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="act"><a href="../business/account/" class="primary" data-buy="workKit" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
         </div><div class="illustration"><svg viewBox="0 0 442 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
  <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#809eaa" opacity=".39"/></pattern>
@@ -1374,8 +1441,8 @@ html[lang=ru] #shop .feature h1{text-wrap:wrap}
     <div class="bill" tabindex="-1">
       <div class="bill-output" aria-live="polite" aria-atomic="true"></div>
       <button type="button" class="saving" hidden></button>
-      <a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-      <small>هذه تكلفة تقديرية. اختر الباقة نفسها وحدّد المشاركين في حساب الشركة.</small>
+      <a href="../business/account/" class="primary" data-buy="calc" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <small>يعتمد المجموع على بلد تسجيل الشركة. ستراه قبل الدفع.</small>
     </div></div>
     <p class="subtitle">من 3 إلى 1000 تقرير مدفوع في الطلب. خصم على السلة عند 50 و100 تقرير. الرصيد صالح 12 شهرًا من الدفع. <span id="tier-note"></span></p>
   </section><div class="catalog-head">
@@ -1391,35 +1458,35 @@ html[lang=ru] #shop .feature h1{text-wrap:wrap}
       <span class="money"><bdi class="price" data-sum="workKit">‏64.80 USD</bdi><small>عدد المشاركين 10</small></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
-    <div class="more-info"><p>قارن بين أساليب الزملاء في التواصل والتعامل مع التغيير وتنظيم العمل.</p><div class="act"><a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-workKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
+    <div class="more-info"><p>قارن بين أساليب الزملاء في التواصل والتعامل مع التغيير وتنظيم العمل.</p><div class="act"><a href="../business/account/" class="primary" data-buy="workKit" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-workKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="careerKit" data-categories="team career">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 6v3m0 6v3M4 4h14l3 3-3 3H4ZM20 13H6l-3 3 3 3h14Z"/></svg></span>
       <span class="about"><b>التطور المهني</b><span>العوامل الخمسة · قياسي + الميول المهنية</span></span>
       <span class="money"><bdi class="price" data-sum="careerKit">‏64.80 USD</bdi><small>عدد المشاركين 10</small></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
-    <div class="more-info"><p>ناقش المهام التي تهم الموظف ومدى توافقها مع عاداته في العمل.</p><div class="act"><a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-careerKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
+    <div class="more-info"><p>ناقش المهام التي تهم الموظف ومدى توافقها مع عاداته في العمل.</p><div class="act"><a href="../business/account/" class="primary" data-buy="careerKit" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-careerKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="leadKit" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h6v-5h6v-5h6M3 12l9-9M6 3h6v6"/></svg></span>
       <span class="about"><b>تطوير القيادة</b><span>DISC · مميز + العوامل الخمسة · مميز + التفكير · تدريب لمدة 30 يومًا</span></span>
       <span class="money"><bdi class="price" data-sum="leadKit">‏174.70 USD</bdi><small>عدد المشاركين 10</small></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
-    <div class="more-info"><p>استكشف أسلوب القيادة والاستجابة للضغوط. لا يطّلع على نتيجة اختبار الاستدلال إلا الموظف نفسه.</p><div class="act"><a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-leadKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
+    <div class="more-info"><p>استكشف أسلوب القيادة والاستجابة للضغوط. لا يطّلع على نتيجة اختبار الاستدلال إلا الموظف نفسه.</p><div class="act"><a href="../business/account/" class="primary" data-buy="leadKit" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-leadKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="fullKit" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg></span>
       <span class="about"><b>تقييم شامل</b><span>DISC · قياسي + العوامل الخمسة · قياسي + الميول المهنية + التفكير · تدريب لمدة 30 يومًا</span></span>
       <span class="money"><bdi class="price" data-sum="fullKit">‏144.60 USD</bdi><small>عدد المشاركين 10</small></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
-    <div class="more-info"><p>قارن بين أساليب التواصل وسمات الشخصية والاهتمامات المهنية. يظل تحليل الاستدلال خاصًا بالموظف.</p><div class="act"><a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-fullKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
+    <div class="more-info"><p>قارن بين أساليب التواصل وسمات الشخصية والاهتمامات المهنية. يظل تحليل الاستدلال خاصًا بالموظف.</p><div class="act"><a href="../business/account/" class="primary" data-buy="fullKit" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-fullKit">حساب التكلفة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="single" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h.1M8 6h12M4 12h.1M8 12h12M4 18h.1M8 18h12"/></svg></span>
       <span class="about"><b>اختبارات منفردة</b><span>DISC · العوامل الخمسة · الميول المهنية · التفكير · تدريب لمدة 30 يومًا</span></span>
       <span class="money"><bdi class="price">الأسعار حسب الكمية</bdi></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
-    <div class="more-info"><p>ادعُ فريقك وأسند الاختبارات. اختبار المزاج مجاني.</p><p>أنت وحدك ترى إجاباتك وملفات PDF الشخصية. ترى الشركة حالة الاختبارات المسندة وتاريخ إكمالها. يمكنك مشاركة ملخصات DISC والعوامل الخمسة والميول المهنية. يتطلب تقرير فريق DISC موافقة منفصلة.</p><div class="act"><a class="primary" href="../business/account/">فتح حساب الشركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
+    <div class="more-info"><p>ادعُ فريقك وأسند الاختبارات. اختبار المزاج مجاني.</p><p>أنت وحدك ترى إجاباتك وملفات PDF الشخصية. ترى الشركة حالة الاختبارات المسندة وتاريخ إكمالها. يمكنك مشاركة ملخصات DISC والعوامل الخمسة والميول المهنية. يتطلب تقرير فريق DISC موافقة منفصلة.</p><div class="act"><a href="../business/account/" class="primary" data-buy="DISC" aria-haspopup="dialog">شراء <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="disc-codes" data-categories="codes">
     <summary><span class="mark green"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-9m5 9V4m6 16v-6m5 6V7"/></svg></span>
       <span class="about"><b>رموز DISC</b><span>ابتداءً من 4.99 دولار أمريكي للتقرير</span></span>
@@ -1573,7 +1640,63 @@ html[lang=ru] #shop .feature h1{text-wrap:wrap}
   </section><section id="pdf" tabindex="-1"><h2>اختبارات PDF مجانية</h2><p class="subtitle">سنرسل رابط ملف PDF إلى بريدك. الرابط صالح لمدة 7 أيام والاشتراك اختياري.</p>
     <div class="pdf-grid"><a href="../temperament/pdf/#paper-request" data-sheet="temperament" data-goal="services-pdf-temperament"><span><small>PDF · مجاني</small><b>اختبار أنماط المزاج</b></span><span>أرسل الرابط إلى بريدي <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a href="../pdf/#paper-request" data-sheet="disc" data-goal="services-pdf-disc"><span><small>PDF · مجاني</small><b>اختبار DISC</b></span><span>أرسل الرابط إلى بريدي <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a href="../big-five/pdf/#paper-request" data-sheet="bigfive" data-goal="services-pdf-bigfive"><span><small>PDF · مجاني</small><b>اختبار العوامل الخمسة الكبرى (Big Five)</b></span><span>أرسل الرابط إلى بريدي <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a href="../career-test/pdf/#paper-request" data-sheet="career" data-goal="services-pdf-career"><span><small>PDF · مجاني</small><b>اختبار الميول المهنية</b></span><span>أرسل الرابط إلى بريدي <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a href="../attachment/pdf/#paper-request" data-sheet="attachment" data-goal="services-pdf-attachment"><span><small>PDF · مجاني</small><b>اختبار نمط التعلّق</b></span><span>أرسل الرابط إلى بريدي <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></div>
   </section><div id="help"><b>هل تحتاج إلى مساعدة في الاختيار؟</b><div><a class="outlined" href="../business/account/#consult">تواصل مع مستشار <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="../contact/">اتصل بنا <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
-    <div class="personal-info"><h2>كيف تحصل على تقريرك؟</h2><p>أكمل الاختبار المطلوب واختر التقرير من صفحة النتائج. يحتاج التقرير المشترك إلى نتيجتي الشخصين. سنرسل ملف PDF إلى البريد الإلكتروني الذي تدخله عند الدفع.</p><p>للاستفسار عن الدفع أو استلام التقرير، استخدم نموذج «<a href="../contact/">اتصل بنا</a>».</p><p>تُقدَّم الخدمة وفق <a href="../offer/">شروط البيع</a>؛ وحالات استرداد المبلغ وإجراءاته مبيّنة في <a href="../refund/">سياسة الاسترداد</a>.</p><p class="seealso"><a href="../business/">DISC للمؤسسات ←</a> · <a href="../offer/">شروط البيع (إيجاب عام) ←</a> · <a href="../refund/">سياسة الاسترداد ←</a></p></div><section class="free-tests"><h2><a href="../tests/">جميع الاختبارات</a></h2><p>مجانًا، دون تسجيل</p><ul><li><a href="../temperament/">اختبار أنماط المزاج</a></li><li><a href="../">اختبار DISC</a></li><li><a href="../big-five/">اختبار العوامل الخمسة الكبرى (Big Five)</a></li><li><a href="../career-test/">اختبار الميول المهنية</a></li><li><a href="../attachment/">اختبار نمط التعلّق</a></li></ul></section></div><p class="updated"><time datetime="2026-12-24">آخر تحديث: 24 ديسمبر 2026</time></p></main>
+    <div class="personal-info"><h2>كيف تحصل على تقريرك؟</h2><p>أكمل الاختبار المطلوب واختر التقرير من صفحة النتائج. يحتاج التقرير المشترك إلى نتيجتي الشخصين. سنرسل ملف PDF إلى البريد الإلكتروني الذي تدخله عند الدفع.</p><p>للاستفسار عن الدفع أو استلام التقرير، استخدم نموذج «<a href="../contact/">اتصل بنا</a>».</p><p>تُقدَّم الخدمة وفق <a href="../offer/">شروط البيع</a>؛ وحالات استرداد المبلغ وإجراءاته مبيّنة في <a href="../refund/">سياسة الاسترداد</a>.</p><p class="seealso"><a href="../business/">DISC للمؤسسات ←</a> · <a href="../offer/">شروط البيع (إيجاب عام) ←</a> · <a href="../refund/">سياسة الاسترداد ←</a></p></div><section class="free-tests"><h2><a href="../tests/">جميع الاختبارات</a></h2><p>مجانًا، دون تسجيل</p><ul><li><a href="../temperament/">اختبار أنماط المزاج</a></li><li><a href="../">اختبار DISC</a></li><li><a href="../big-five/">اختبار العوامل الخمسة الكبرى (Big Five)</a></li><li><a href="../career-test/">اختبار الميول المهنية</a></li><li><a href="../attachment/">اختبار نمط التعلّق</a></li></ul></section><dialog id="checkout" aria-labelledby="co-title" class="ym-hide-content ym-disable-keys">
+    <div class="co-top"><h2 id="co-title">إتمام الطلب</h2>
+      <button type="button" autofocus aria-label="إغلاق" data-co="close">×</button></div>
+    <form method="dialog" class="co-layout">
+      <div class="co-summary">
+        <label><span>الخدمات</span><select name="orderItem">
+          <optgroup label="مجموعات الاختبارات"><option value="workKit">الملف المهني</option><option value="careerKit">التطور المهني</option><option value="leadKit">تطوير القيادة</option><option value="fullKit">تقييم شامل</option></optgroup>
+          <optgroup label="اختبارات منفردة"><option value="DISC">DISC · قياسي</option><option value="DISC_PLUS">DISC · مميز</option><option value="BF">العوامل الخمسة · قياسي</option><option value="BF_PLUS">العوامل الخمسة · مميز</option><option value="CAREER">الميول المهنية</option><option value="THINKING">التفكير · تدريب لمدة 30 يومًا</option></optgroup>
+        </select></label>
+        <small data-parts></small>
+        <div class="co-count"><label for="co-n">المشاركون</label>
+          <div dir="ltr"><button type="button" data-co="minus" aria-label="المشاركون −">−</button>
+          <input type="number" id="co-n" name="n" required step="1" inputmode="numeric" aria-describedby="co-range">
+          <button type="button" data-co="plus" aria-label="المشاركون +">+</button></div>
+        </div>
+        <small id="co-range"></small>
+        <div class="co-total" aria-live="polite">
+          <div><span>المجموع</span><bdi data-amount></bdi></div>
+          <small data-per></small>
+        </div>
+        <small data-hint>يعتمد المجموع على بلد تسجيل الشركة. ستراه قبل الدفع.</small>
+        <small data-fx hidden>تدفع الشركات المسجلة في روسيا بالروبل (RUB)، وتدفع سائر الشركات بالدولار الأمريكي (USD).</small>
+      </div>
+      <div class="co-panel">
+        <fieldset hidden disabled data-stages="choose login signup register" class=""><b>هل لديك حساب شركة؟</b>
+          <div class="co-choices"><button type="button" data-co="login">نعم، تسجيل الدخول</button>
+          <button type="button" data-co="signup">لا، إنشاء حساب</button></div></fieldset>
+        <fieldset hidden disabled data-stages="forgot reset" class="co-line"><b>إعادة تعيين كلمة المرور</b><button type="button" class="co-link" data-co="login">رجوع</button></fieldset>
+        <fieldset hidden disabled data-stages="login signup forgot" class=""><label><span>البريد الإلكتروني للعمل</span><input name="email" required type="email" autocomplete="username" maxlength="120" dir="ltr"></label></fieldset>
+        <fieldset hidden disabled data-stages="signup" class=""><small>سنرسل رمزًا إلى بريد العمل لتأكيد التسجيل.</small></fieldset>
+        <fieldset hidden disabled data-stages="register reset" class=""><div><span data-code-note></span> <button type="button" class="co-link" data-co="edit">تعديل</button></div>
+          <div class="co-pin"><label><span>رمز من 8 أرقام</span><input name="pin" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code" dir="ltr"></label>
+          <button type="button" class="co-link" data-co="resend">إعادة إرسال الرمز</button></div></fieldset>
+        <fieldset hidden disabled data-stages="login register reset" class=""><label><span>كلمة المرور (10 أحرف على الأقل)</span><input name="password" required type="password" minlength="10" maxlength="200" autocomplete="current-password"></label></fieldset>
+        <fieldset hidden disabled data-stages="owner company limited" class=""><div class="co-line"><bdi data-mail></bdi><button type="button" class="co-link" data-co="logout">تسجيل الخروج</button></div></fieldset>
+        <fieldset hidden disabled data-stages="owner" class=""><label>الشركة<select required name="org"></select></label><small data-country></small></fieldset>
+        <fieldset hidden disabled data-stages="limited" class=""><p>يمكن لمالك حساب الشركة فقط دفع قيمة الطلب.</p><a class="co-link" href="../business/account/">فتح حساب الشركة</a><button type="button" class="co-link" data-co="company">تسجيل شركة</button></fieldset>
+        <fieldset hidden disabled data-stages="register company" class=""><div class="co-grid">
+          <label><span>الاسم الكامل</span><input name="name" required autocomplete="name" maxlength="80"></label>
+          <label><span>المنصب</span><input name="position" required autocomplete="organization-title" maxlength="100"></label>
+          <label>بلد التسجيل<select required name="country" title="اختر بلد التسجيل."><option value="">—</option></select></label>
+          <label><span>رقم تسجيل الشركة أو الرقم الضريبي</span><input name="registration" required autocomplete="off" maxlength="96"></label>
+        </div>
+        <label><span>الاسم القانوني</span><input name="legal" required autocomplete="organization" maxlength="150"></label>
+        <small>لا يمكن تغيير البلد أو رقم التسجيل أو الاسم القانوني بعد التسجيل.</small>
+        <details><summary>شروط الحساب</summary><p>تتاح النتائج وملفات PDF لسنتين. تنتهي الدعوات بعد 7 أيام. تحذف المسودات عند إكمال الاختبار أو إلغائه أو انتهاء صلاحيته. لا نستخدم البيانات للإعلانات أو قوائم التسويق. اطلب نسخة أو تصحيحًا أو حذفًا من قسم المساعدة.</p><p>أنت وحدك ترى إجاباتك وملفات PDF الشخصية. ترى الشركة حالة الاختبارات المسندة وتاريخ إكمالها. يمكنك مشاركة ملخصات DISC والعوامل الخمسة والميول المهنية. يتطلب تقرير فريق DISC موافقة منفصلة.</p><p>استخدم النتائج لمناقشة التطور المهني. تجنب اتخاذ قرارات وظيفية بناءً على الاختبارات وحدها.</p><p>من 3 إلى 1000 تقرير مدفوع في الطلب. خصم على السلة عند 50 و100 تقرير. الرصيد صالح 12 شهرًا من الدفع.</p><p>تدفع الشركات المسجلة في روسيا بالروبل (RUB)، وتدفع سائر الشركات بالدولار الأمريكي (USD).</p></details></fieldset>
+        <fieldset hidden disabled data-stages="register" class=""><label class="co-check"><input type="checkbox" required name="accountTerms"><span>أوافق على شروط الحساب. لا يخول إنشاء الحساب مشاركة نتائجي.</span></label></fieldset>
+        <fieldset hidden disabled data-stages="register company" class=""><label class="co-check"><input type="checkbox" required name="authorized"><span>أؤكد أنني مخوّل بتمثيل الشركة. سيظهر بريد عملي الإلكتروني للمدعوين.</span></label></fieldset>
+        <fieldset hidden disabled data-stages="owner company register" class=""><div class="co-legal"><a href="../offer/" target="_blank" rel="noopener">شروط البيع</a>
+          <a href="../privacy/" target="_blank" rel="noopener">الخصوصية</a></div></fieldset>
+        <div data-error role="alert" hidden tabindex="-1"></div>
+        <div data-progress role="status" hidden>جارٍ التحميل…</div>
+        <button type="submit" class="primary" hidden></button>
+        <fieldset hidden disabled data-stages="login" class=""><button type="button" class="co-link" data-co="forgot">إعادة تعيين كلمة المرور</button></fieldset>
+      </div>
+    </form>
+  </dialog></div><p class="updated"><time datetime="2026-12-24">آخر تحديث: 24 ديسمبر 2026</time></p></main>
   <footer class="foot">
     <div class="row2"><span>24 مجموعة · نحو 10 دقائق · لا توجد إجابات صحيحة أو خاطئة</span><span class="footlinks"><a href="../../ar/about/">عن المشروع</a> · <a href="../../ar/services/">الخدمات</a> · <a href="../../ar/business/">للمؤسسات</a> · <a href="../../ar/gift/">قسائم الإهداء</a> · <a href="../../ar/pair/">DISC لشخصين</a> · <a href="../../ar/group/">اختبار لمجموعة</a> · <a href="../../ar/offer/">شروط البيع</a> · <a href="../../ar/contact/">اتصل بنا</a> · <a href="../../ar/privacy/">الخصوصية</a></span></div>
     <nav class="materials" aria-label="الاختبارات"><span class="mlabel">الاختبارات</span><a href="../../ar/">اختبار DISC</a><a href="../../ar/temperament/">اختبار أنماط المزاج</a><a href="../../ar/big-five/">العوامل الخمسة الكبرى</a><a href="../../ar/career-test/">اختبار الميول المهنية</a><a href="../../ar/attachment/">اختبار نمط التعلّق</a><a href="../../ar/iq-pilot/">اختبار الذكاء</a><a href="../../ar/emotional-intelligence/">اختبار EQ</a><a href="../../ar/tests/">جميع الاختبارات</a></nav><nav class="materials" aria-label="مواد عن DISC"><span class="mlabel">مواد عن DISC</span><a href="../../ar/disc/">ما هو DISC</a><a href="../../ar/styles/">الأنماط الأربعة</a><a href="../../ar/profiles/">16 ملفًا سلوكيًا</a><a href="../../ar/results/">تفسير النتائج</a><a href="../../ar/compatibility/">التوافق بين الأنماط</a><a href="../../ar/colors/">DISC بالألوان</a><a href="../../ar/teams/">DISC للفرق</a><a href="../../ar/disc-vs-mbti/">DISC وMBTI</a><a href="../../ar/pdf/">الاختبار بصيغة PDF</a><a href="../../ar/faq/">الأسئلة الشائعة</a></nav>
@@ -1990,7 +2113,7 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/', noXbar:false});
-(function services(c,quote,money){
+(function services(c,quote,money,checkout,markets){
   const root=document.getElementById('shop');
   const get=sel=>root.querySelector(sel), all=sel=>Array.from(root.querySelectorAll(sel));
   const rows=all('.product'), sheets=all('[data-sheet]'), search=get('#svc-search');
@@ -2009,6 +2132,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   let mode='tasks',personal=false,category=b2b[0],limit=pageSize;
   let activeKit=Object.keys(kits)[0];
   const calc=get('#calc'),field=get('#quantity'),market=get('#svc-market');
+  const openCheckout=checkout&&checkout(get('#checkout'),c,quote,money,markets());
   const setPressed=(name,value)=>all('[data-'+name+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute('data-'+name)===value));
   const track=name=>{if(typeof window.discTrack==='function')window.discTrack('services-'+name)};
   function filter(){
@@ -2133,6 +2257,13 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     const d=button.dataset;
     if(button.tagName==='A'){
       const href=button.getAttribute('href');
+      if(d.buy&&openCheckout){
+        event.preventDefault();
+        const fromCalc=d.buy==='calc';
+        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,market.value);
+        track('buy');
+        return;
+      }
       if(href.startsWith('../business/account/'))track('cabinet');
       if(href.startsWith('#calc'))track('calculator');
       if(href==='#catalog'||href==='#personal-catalog')track('catalog');
@@ -2173,7 +2304,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   window.addEventListener('hashchange',()=>route());
   route(false);
-})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"ar-EG-u-nu-latn","labels":{"workKit":"الملف المهني","careerKit":"التطور المهني","leadKit":"تطوير القيادة","fullKit":"تقييم شامل","DISC":"DISC · قياسي","BF":"العوامل الخمسة · قياسي","CAREER":"الميول المهنية","DISC_PLUS":"DISC · مميز","BF_PLUS":"العوامل الخمسة · مميز","THINKING":"التفكير · تدريب لمدة 30 يومًا","participants":"المشاركون","total":"المجموع","offer":"اشترِ أكثر وادفع أقل","qty":"عدد الاختبارات","tierHint":"السعر حسب العدد الإجمالي. يسري سعر {bf} أيضًا عند شراء 10 تقارير قياسية للعوامل الخمسة.","invalid":"راجع البيانات.","size":"اختر من شخص إلى 200 شخص للمجموعة."},"per":"لكل شخص"},(function quote(skus,n,rates) {
+})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"ar-EG-u-nu-latn","labels":{"workKit":"الملف المهني","careerKit":"التطور المهني","leadKit":"تطوير القيادة","fullKit":"تقييم شامل","DISC":"DISC · قياسي","BF":"العوامل الخمسة · قياسي","CAREER":"الميول المهنية","DISC_PLUS":"DISC · مميز","BF_PLUS":"العوامل الخمسة · مميز","THINKING":"التفكير · تدريب لمدة 30 يومًا","participants":"المشاركون","total":"المجموع","offer":"اشترِ أكثر وادفع أقل","qty":"عدد الاختبارات","tierHint":"السعر حسب العدد الإجمالي. يسري سعر {bf} أيضًا عند شراء 10 تقارير قياسية للعوامل الخمسة.","invalid":"راجع البيانات.","size":"اختر من شخص إلى 200 شخص للمجموعة."},"per":"لكل شخص","checkout":{"lang":"ar","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"إرسال الرمز","login":"تسجيل الدخول","pay":"الانتقال للدفع","reset":"إعادة تعيين كلمة المرور","retry":"إعادة المحاولة","loading":"جارٍ التحميل…","registration":"رقم تسجيل الشركة أو الرقم الضريبي","price":"تغير السعر. أعد الحساب وأكد الطلب.","invalidPin":"الرمز خاطئ أو منتهي الصلاحية.","credentials":"البريد أو كلمة المرور غير صحيحة.","invalidRegistration":"تحقق من رقم الشركة.","invalidInn":"تحقق من الرقم الضريبي الروسي (INN) المكوّن من 10 أو 12 رقمًا.","cnpj":"رقم CNPJ غير صالح. راجع الأرقام.","duplicate":"الشركة مسجلة. اطلب دعوة من الموارد البشرية أو تواصل مع الدعم.","invalid":"راجع البيانات.","conflict":"تغيرت البيانات. حدّث الصفحة.","pending":"قيد المراجعة","blocked":"الدخول موقوف","unavailable":"الخدمة غير متاحة. حاول مجددًا.","session":"انتهت الجلسة. سجل الدخول مجددًا.","forbidden":"ليست لديك صلاحية لهذا الإجراء.","missing":"العنصر غير متاح أو انتهت الصلاحية.","pilot":"تواصل مع مستشار لتفعيل الوصول.","rate":"محاولات كثيرة. حاول لاحقًا.","range":"أدخل عددًا صحيحًا من 3 إلى 1000.","countryFixed":"لا يمكن تغيير البلد أو رقم التسجيل أو الاسم القانوني بعد التسجيل.","market":"اختر بلد التسجيل.","createPay":"إنشاء الحساب والمتابعة للدفع","newPassword":"كلمة مرور جديدة (10 أحرف على الأقل)","received":"أرسلنا رمزًا إلى {email} صالحًا لمدة 10 دقائق.","signupCode":"أدخل الرمز الذي وصلك على {email} خلال 10 دقائق. إذا كان لديك حساب، اختر «نعم، تسجيل الدخول».","password":"كلمة المرور (10 أحرف على الأقل)"}}},(function quote(skus,n,rates) {
   const count=skus.length*n;
   if(!Number.isInteger(n)||count<3||count>1000)return null;
   const tier=count>=100?2:count>=50?1:0;
@@ -2189,6 +2320,303 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   const digits=currency==='RUB'?0:2;
   return new Intl.NumberFormat(loc,{style:'currency',currency,currencyDisplay:currency==='RUB'?'narrowSymbol':'code',
     minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value/100);
+}),(function checkout(dialog,c,quote,money,markets){
+  if(!dialog?.showModal)return;
+  const {lang,endpoint,labels:t}=c.checkout;
+  const {loc,kits,tariffs,labels}=c;
+  const get=selector=>dialog.querySelector(selector);
+  const form=get('form'),f=form.elements,submit=get('[type=submit]');
+  const command=a=>get('[data-co="'+a+'"]');
+  const err=get('[data-error]'),status=get('[data-progress]');
+  const names=new Intl.DisplayNames([loc],{type:'region'});
+  const product=()=>kits[f.orderItem.value]||[f.orderItem.value];
+  const cart=()=>product().map(sku=>({sku,qty:f.n.valueAsNumber}));
+  const paying=()=>['register','company','owner'].includes(stage);
+  const company=()=>owners.find(o=>o.id===f.org.value);
+  const country=()=>stage==='owner'?company()?.country:paying()?f.country.value:'';
+  const currency=()=>country()?markets.currency(country()):initial;
+  const fmt=amount=>money(loc,currency(),amount);
+  let stage,initial,owners,user,controller,busy=false,revised,companyAttempt;
+  function summary(){
+    const skus=product(),n=f.n.valueAsNumber;
+    const min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
+    f.n.min=min;f.n.max=max;
+    const p=quote(skus,n,tariffs[currency()]);
+    f.n.setAttribute('aria-invalid',!p);
+    command('minus').disabled=n<=min;
+    command('plus').disabled=n>=max;
+    get('[data-parts]').textContent=skus.length>1?skus.map(k=>labels[k]).join(' + '):'';
+    get('#co-range').textContent=p?labels.qty+' · '+p.count:labels.participants+' · '+min+'–'+max;
+    get('[data-hint]').hidden=!!country();
+    get('[data-fx]').hidden=!country();
+    const amount=revised?.amount??p?.amount;
+    get('[data-amount]').textContent=p?fmt(amount):'—';
+    get('[data-per]').textContent=p?c.per+' · '+fmt(amount/n):'';
+    if(company())get('[data-country]').textContent=names.of(company().country);
+    const action={login:t.login,signup:t.code,forgot:t.code,reset:t.reset,register:t.createPay,company:t.pay,owner:t.pay,retry:t.retry}[stage];
+    submit.hidden=!action||busy;
+    submit.disabled=paying()&&!p;
+    submit.textContent=(action||'')+(paying()&&p?' · '+fmt(amount):'');
+    return amount;
+  }
+  function show(next){
+    stage=next;
+    err.hidden=true;
+    dialog.dataset.stage=next;
+    for(const field of form.querySelectorAll('fieldset')){
+      field.disabled=field.hidden=!field.dataset.stages.split(' ').includes(stage);
+    }
+    for(const a of ['login','signup']){
+      command(a).setAttribute('aria-pressed',stage===a||a==='signup'&&stage==='register');
+    }
+    f.password.autocomplete=stage==='login'?'current-password':'new-password';
+    f.password.previousElementSibling.textContent=stage==='login'?t.password:t.newPassword;
+    if(stage==='company'&&!f.name.value)f.name.value=user.name;
+    if(stage==='owner'||stage==='company'||stage==='limited')get('[data-mail]').textContent=user.email;
+    if(stage==='register'||stage==='reset')get('[data-code-note]').textContent=
+      (stage==='register'?t.signupCode:t.received).replace('{email}',()=>'\u2066'+f.email.value+'\u2069');
+    if(stage==='company'||stage==='register'){
+      if(f.country.options.length===1){
+        const collator=new Intl.Collator(loc);
+        const list=markets.countries.map(k=>[k,names.of(k)||k]).sort((a,b)=>collator.compare(a[1],b[1]));
+        for(const [k,name] of list)f.country.add(new Option(name,k));
+        if(initial==='RUB')f.country.value='RU';
+      }
+      registration();
+    }
+    summary();
+  }
+  function registration(){
+    const code=f.country.value;
+    f.registration.previousElementSibling.textContent=code==='RU'?(lang==='ru'?'ИНН':'INN'):code==='BR'?'CNPJ':t.registration;
+    f.registration.inputMode=code==='RU'?'numeric':'text';
+    f.registration.setCustomValidity('');
+  }
+  function report(code){
+    err.textContent=Object.hasOwn(t,code)?t[code]:t.unavailable;
+    err.hidden=false;
+    err.focus({preventScroll:true});
+    err.scrollIntoView({block:'nearest'});
+  }
+  const fail=code=>{throw Object.assign(new Error(code),{api:code})};
+  async function api(op,args={}){
+    const sender=controller;
+    const timer=setTimeout(()=>sender.abort(),30000);
+    try{
+      // The session cookie belongs to the account API host. Use a URL object so the
+      // retail failover wrapper does not switch this request to a different hostname.
+      const response=await fetch(new URL(endpoint+op),{method:'POST',credentials:'include',cache:'no-store',redirect:'error',
+        signal:sender.signal,headers:{'Content-Type':'application/json','X-DISC-Account':'1'},
+        body:JSON.stringify({lang,key:crypto.randomUUID(),...args})});
+      const data=await response.json();
+      if(sender!==controller||sender.signal.aborted)fail('unavailable');
+      if(!response.ok||!data.ok)fail(data.error||'unavailable');
+      return data;
+    }finally{clearTimeout(timer)}
+  }
+  function clearIdentity(){
+    user=null;owners=[];companyAttempt=null;revised=null;
+    f.org.replaceChildren();
+    for(const input of form.querySelectorAll('.co-panel input')){
+      input.value='';input.checked=false;input.setCustomValidity('');
+    }
+    f.country.value=initial==='RUB'?'RU':'';
+    get('[data-mail]').textContent=get('[data-code-note]').textContent=get('[data-country]').textContent='';
+    err.textContent='';
+  }
+  function chooseOwner(list,current){
+    owners=list;
+    f.org.replaceChildren(...owners.map(o=>new Option(o.legal,o.id)));
+    if(owners.some(o=>o.id===current))f.org.value=current;
+    show('owner');
+  }
+  async function session(guest=false){
+    const sender=controller;
+    let data;
+    try{data=await api('session')}
+    catch(e){
+      if(sender!==controller)throw e;
+      if(guest&&e.api==='session'){show('choose');return}
+      show('retry');throw e;
+    }
+    user=data.user;
+    const active=data.orgs.filter(o=>o.role==='owner'&&o.status==='active');
+    if(active.length)chooseOwner(active,data.current);
+    else show(data.orgs.length||data.invites.length?'limited':'company');
+  }
+  async function run(work){
+    if(busy)return;
+    const sender=controller;
+    busy=form.inert=true;
+    err.hidden=submit.hidden=true;status.hidden=false;
+    dialog.setAttribute('aria-busy','true');
+    try{await work()}
+    catch(e){
+      if(sender!==controller)return;
+      if(e.api==='session'){clearIdentity();show('login')}
+      if(stage==='loading')show('retry');
+      report(e.api==='pin'?'invalidPin':e.api);
+    }finally{
+      if(dialog.open&&sender===controller){
+        if(sender.signal.aborted)controller=new AbortController();
+        busy=form.inert=false;
+        dialog.removeAttribute('aria-busy');status.hidden=true;
+        summary();
+        if(!err.hidden){err.focus();err.scrollIntoView({block:'nearest'})}
+        else if(['reset','register'].includes(stage))f.pin.focus();
+        else if(['owner','company','limited'].includes(stage))dialog.scrollTop=0;
+      }
+    }
+  }
+  async function sendCode(){
+    const reset=['forgot','reset'].includes(stage);
+    await api('pin',{purpose:reset?'reset':'register',email:f.email.value});
+    f.pin.value='';
+    show(reset?'reset':'register');
+  }
+  async function authenticate(op){
+    const creating=op==='register';
+    await api(op,{email:f.email.value,password:f.password.value,
+      pin:op==='login'?undefined:f.pin.value,...(creating?{name:f.name.value,terms:f.accountTerms.checked}:{})});
+    f.password.value=f.pin.value='';
+    await session();
+    if(creating&&(stage!=='company'||user.email!==f.email.value.trim().toLowerCase()))fail('conflict');
+  }
+  async function createCompany(){
+    const data={country:f.country.value,registration:f.registration.value,legal:f.legal.value,brand:'',
+      representative:f.name.value,position:f.position.value,language:lang,
+      zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',authorized:f.authorized.checked};
+    // A lost response must not create another company on retry.
+    const fingerprint=JSON.stringify(data);
+    if(companyAttempt?.fingerprint!==fingerprint)companyAttempt={key:crypto.randomUUID(),fingerprint};
+    const created=await api('company',{...data,key:companyAttempt.key});
+    chooseOwner([{id:created.id,legal:data.legal,country:data.country}],created.id);
+  }
+  async function pay(){
+    const expected=summary(),org=company().id,items=cart();
+    const p=await api('price',{org,cart:items});
+    if(!Number.isSafeInteger(p.amount)||p.amount<=0||p.cart.length!==items.length||
+      !items.every(x=>p.cart.some(y=>y.sku===x.sku&&y.qty===x.qty)))fail('unavailable');
+    if(p.currency!==currency()){await session();fail('price')}
+    if(p.amount!==expected){revised=p;fail('price')}
+    const {amount,currency:cur,cart:lines,qty,unit}=p;
+    const order=await api('order',{org,cart:lines,qty,unit,amount,currency:cur});
+    const url=new URL(order.payment_url);
+    if(url.protocol!=='https:')fail('unavailable');
+    location.assign(url.href);
+  }
+  async function proceed(){
+    switch(stage){
+      case 'retry':return session(true);
+      case 'signup':case 'forgot':return sendCode();
+      case 'login':case 'reset':return authenticate(stage);
+      case 'register':await authenticate('register');break;
+      case 'company':{
+        const check=await api('session');
+        if(check.user.id!==user.id)fail('session');
+        break;
+      }
+      case 'owner':return pay();
+      default:return;
+    }
+    await createCompany();
+    await pay();
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(busy||submit.hidden||submit.disabled)return;
+    if(stage==='register'||stage==='company'){
+      for(const field of [f.name,f.position,f.legal]){
+        if(!field.value.trim()||/[<>]/.test(field.value)){
+          field.setCustomValidity(t.invalid);field.reportValidity();return;
+        }
+      }
+      const code=f.country.value;
+      if(!markets.registration(code,f.registration.value)){
+        f.registration.setCustomValidity(code==='RU'?t.invalidInn:code==='BR'?t.cnpj:t.invalidRegistration);
+        f.registration.reportValidity();return;
+      }
+    }
+    run(proceed);
+  });
+  form.addEventListener('input',event=>{
+    const field=event.target;
+    if([f.name,f.position,f.legal].includes(field))field.setCustomValidity('');
+    if(field===f.registration||field===f.country)registration();
+    if([f.country,f.org,f.orderItem,f.n].includes(field)){
+      revised=null;err.hidden=true;
+      summary();
+    }
+  });
+  function close(){
+    controller?.abort();controller=null;
+    busy=form.inert=false;
+    dialog.removeAttribute('aria-busy');
+    clearIdentity();
+    dialog.close();
+  }
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+  window.addEventListener('pagehide',()=>{if(dialog.open)close()});
+  dialog.addEventListener('click',e=>{
+    const a=e.target.closest('[data-co]')?.dataset.co;
+    if(!a)return;
+    e.stopPropagation();
+    if(a==='close')return close();
+    if(busy)return;
+    if(a==='minus'||a==='plus'){
+      f.n.value=Math.max(+f.n.min,Math.min(+f.n.max,Math.round(f.n.valueAsNumber||0)+(a==='plus'?1:-1)));
+      f.n.dispatchEvent(new Event('input',{bubbles:true}));return;
+    }
+    if(a==='resend')return run(sendCode);
+    if(a==='logout')return run(async()=>{await api('logout');clearIdentity();show('choose')});
+    if(a==='signup'&&stage==='register')return;
+    f.password.value=f.pin.value='';
+    show(a==='edit'?(stage==='reset'?'forgot':'signup'):a);
+    if(['login','signup','forgot'].includes(stage))f.email.focus();
+  });
+  return (item,n,cur)=>{
+    if(dialog.open)return;
+    controller=new AbortController();initial=cur;
+    clearIdentity();
+    f.orderItem.value=item;f.n.value=n;
+    show('loading');
+    dialog.showModal();
+    dialog.scrollTop=0;
+    run(()=>session(true));
+  };
+}),(function markets(){
+  const countries='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK'.split(' ');
+  function cnpj(input){
+    const x=input.replace(/[.\/ -]/g,'');
+    if(!/^[a-zA-Z0-9]{12}\d{2}$/.test(x)||/^(\d)\1{13}$/.test(x))return '';
+    const n=x.toUpperCase();
+    for(let size=12;size<=13;size++){
+      let sum=0;
+      for(let i=0;i<size;i++) sum+=(n.charCodeAt(size-1-i)-48)*(2+i%8);
+      if((11-sum%11)%11%10!==Number(n[size]))return '';
+    }
+    return n;
+  }
+  function inn(input){
+    const n=input.replace(/[ -]/g,'');
+    if(!/^(?:\d{10}|\d{12})$/.test(n)||/^(\d)\1+$/.test(n))return '';
+    const digit=weights=>weights.reduce((sum,w,i)=>sum+w*Number(n[i]),0)%11%10===Number(n[weights.length]);
+    const valid=n.length===10?digit([2,4,10,3,5,9,4,6,8]):
+      digit([7,2,4,10,3,5,9,4,6,8])&&digit([3,7,2,4,10,3,5,9,4,6,8]);
+    return valid?n:'';
+  }
+  function registration(country,input){
+    if(!countries.includes(country)||typeof input!=='string'||input.length>96)return '';
+    const s=input.trim().normalize('NFKC');
+    if(country==='BR')return cnpj(s);
+    if(country==='RU')return inn(s);
+    // Keep local scripts and leading zeroes, ignore separators for duplicate checks.
+    if(!/^[\p{L}\p{M}\p{N} .()/_‐‑–—-]+$/u.test(s))return '';
+    const n=s.replace(/[ .()/_‐‑–—-]/g,'').toUpperCase();
+    return /[\p{L}\p{N}]/u.test(n)&&n.length<=64?n:'';
+  }
+  const currency=country=>country==='RU'?'RUB':'USD';
+  return {countries,registration,currency,cnpj};
 }));
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,

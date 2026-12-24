@@ -18,7 +18,7 @@ function card(p,e) {
     <div class="more-info">${body}</div>
   </details></section>`;
 }
-function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv}) {
+function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,payEndpoint}) {
   const {lang,content:c,ui,dateLocale:loc}=L, x=texts[lang], s=c.services, w=c.workshop;
   const t=require('../locales/cabinet/'+lang+'.json');
   const account='../business/account/', currency=lang==='ru'?'RUB':'USD';
@@ -50,16 +50,18 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv}) {
   const methods=skus=>skus.map(k=>t[k]).join(' + ');
   const packNames=Object.keys(kits);
   const estimate=id=>a('#calc-'+id,x.cost,'under');
+  const checkout=cabinet&&require('./checkout-view')({L,e,t,x,packNames,payEndpoint});
+  const buy=id=>`<a href="${account}" class="primary" data-buy="${id}" aria-haspopup="dialog">${e(c.product.pay.button)} ${icon('arrow')}</a>`;
   if(cabinet){
     for(const id of packNames){
       const skus=kits[id];
       add({id,tags:id==='careerKit'?'team career':'team',name:t[id],info:methods(skus),kit:id,
         image:{workKit:'people',leadKit:'stairs',careerKit:'sign',fullKit:'grid'}[id],
         price:money(loc,currency,quote(skus,10,tariffs[currency]).amount),unit:people,
-        body:`<p>${e(x[id])}</p><div class="act">${a(account,x.account,'primary')}${estimate(id)}</div>`});
+        body:`<p>${e(x[id])}</p><div class="act">${buy(id)}${estimate(id)}</div>`});
     }
     add({id:'single',tags:'team',name:x.single,info:[t.shortDISC,t.BF.split(' · ')[0],t.CAREER,t.THINKING].join(' · '),
-      price:t.allPrices,image:'list',body:`<p>${e(t.guide)}</p><p>${e(t.privacy)}</p><div class="act">${a(account,x.account,'primary')}</div>`});
+      price:t.allPrices,image:'list',body:`<p>${e(t.guide)}</p><p>${e(t.privacy)}</p><div class="act">${buy('DISC')}</div>`});
   }
   for(const item of offers){
     const {lead,href,action,extra=[]}=item;
@@ -76,7 +78,7 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv}) {
     <div id="org">
       <section class="feature">
         <div><h1>${e(x.title)}</h1><p>${e(cabinet?x.lead:w.lead)}</p>
-          <div class="act">${cabinet?a(account,x.account,'primary')+a('#calc',x.cost,'under'):a('../business/',w.choose,'primary')}</div>
+          <div class="act">${cabinet?buy('workKit')+a('#calc',x.cost,'under'):a('../business/',w.choose,'primary')}</div>
         </div><div class="illustration">${art}</div>
       </section>
       <div class="heading" id="tasks-heading"><h2>${e(x.question)}</h2>${a('#catalog',x.catalog,'under')}</div>
@@ -112,8 +114,8 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv}) {
     <div class="bill" tabindex="-1">
       <div class="bill-output" aria-live="polite" aria-atomic="true"></div>
       <button type="button" class="saving" hidden></button>
-      ${a(account,x.account,'primary')}
-      <small>${e(x.note)}</small>
+      ${buy('calc')}
+      <small>${e(checkout.hint)}</small>
     </div></div>
     <p class="subtitle">${e(t.package)} <span id="tier-note"></span></p>
   </section>`:'';
@@ -130,11 +132,12 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv}) {
   </section>`;
   const help=`<div id="help"><b>${e(x.help)}</b><div>${cabinet?a(account+'#consult',t.consult,'outlined'):''}${a('../contact/',ui['nav.contact'],'under')}</div></div>`;
   const content=`<div id="shop"><span id="extras"></span>${heading}${calculator}${filters}${panel}${pdf}${help}
-    <div class="personal-info">${terms}${cv}</div>${freeTests}</div>`;
+    <div class="personal-info">${terms}${cv}</div>${freeTests}${checkout?.html||''}</div>`;
   const labels=Object.fromEntries([...packNames,...new Set(Object.values(kits).flat()),'participants','total','offer','qty','tierHint','invalid','size'].map(k=>[k,t[k]]));
-  const options={b2b,b2c,kits,tariffs,loc,labels,per:x.per};
-  return {content,css:read('../services.css'),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
-    pageJs:`${fn(client)}(${JSON.stringify(options).replaceAll('<','\\u003c')},${fn(quote)},${fn(money)});`};
+  const options={b2b,b2c,kits,tariffs,loc,labels,per:x.per,checkout:checkout?.settings};
+  const extras=checkout?','+fn(require('./checkout'))+','+fn(require('../cabinet/markets')):'';
+  return {content,css:read('../services.css')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
+    pageJs:`${fn(client)}(${JSON.stringify(options).replaceAll('<','\\u003c')},${fn(quote)},${fn(money)}${extras});`};
 }
 
 // The account, IQ and EQ builders add the same product terms to several documents.

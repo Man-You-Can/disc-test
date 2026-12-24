@@ -1668,7 +1668,7 @@ for (const L of locales) {
     const papers=testCatalog(C,L).items.filter(it=>['disc','bigfive','temperament','career','attachment'].includes(it.test))
       .map(({name,test})=>({test,name,href:'../'+testPaths[test]+'pdf/'}));
     const shop=require('./src/services/build').render({L,e:escFull,personal,pairs,cabinet:!!cabinet&&hasBusiness(L),
-      offers:companyOffers(),papers,freeTests:freeTests(),cv:cvPart(),
+      offers:companyOffers(),papers,freeTests:freeTests(),cv:cvPart(),payEndpoint,
       terms:sectionsHtml(sv.sections)+(docs&&sv.docs?`<p>${escFull(sv.docs)}</p>`:'')+
         (docs?`<p class="seealso">${hasBusiness(L)?docLink('business/',C.business)+' · ':''}${docLink('offer/',of)} · ${docLink('refund/',rf)}</p>`:'')});
     writeContentPage(L,'services/',{...shop,navKey:'nav.services',langs:locales.filter(hasServices),

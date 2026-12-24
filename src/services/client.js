@@ -1,6 +1,6 @@
 'use strict';
 // Catalog HTML is rendered during the build. Filtering never removes a product or rewrites prices.
-module.exports=function services(c,quote,money){
+module.exports=function services(c,quote,money,checkout,markets){
   const root=document.getElementById('shop');
   const get=sel=>root.querySelector(sel), all=sel=>Array.from(root.querySelectorAll(sel));
   const rows=all('.product'), sheets=all('[data-sheet]'), search=get('#svc-search');
@@ -19,6 +19,7 @@ module.exports=function services(c,quote,money){
   let mode='tasks',personal=false,category=b2b[0],limit=pageSize;
   let activeKit=Object.keys(kits)[0];
   const calc=get('#calc'),field=get('#quantity'),market=get('#svc-market');
+  const openCheckout=checkout&&checkout(get('#checkout'),c,quote,money,markets());
   const setPressed=(name,value)=>all('[data-'+name+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute('data-'+name)===value));
   const track=name=>{if(typeof window.discTrack==='function')window.discTrack('services-'+name)};
   function filter(){
@@ -143,6 +144,13 @@ module.exports=function services(c,quote,money){
     const d=button.dataset;
     if(button.tagName==='A'){
       const href=button.getAttribute('href');
+      if(d.buy&&openCheckout){
+        event.preventDefault();
+        const fromCalc=d.buy==='calc';
+        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,market.value);
+        track('buy');
+        return;
+      }
       if(href.startsWith('../business/account/'))track('cabinet');
       if(href.startsWith('#calc'))track('calculator');
       if(href==='#catalog'||href==='#personal-catalog')track('catalog');

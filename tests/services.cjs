@@ -13,7 +13,12 @@ for (const lang of cfg.languages) {
   const t=require('../src/locales/cabinet/'+lang+'.json');
   const content=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   assert.ok(content.includes('<h1>'+escape(copy.title)+'</h1>'),lang);
-  assert.doesNotMatch(content,/\{\w+\}|undefined|\[object Object\]|__\w+__|<!--svc-/);
+  assert.doesNotMatch(content,/\{[a-zA-Z_]\w*\}|undefined|\[object Object\]|__\w+__|<!--svc-/);
+  assert.equal((content.match(/data-buy="/g)||[]).length,7);
+  for(const key of ['workKit','careerKit','leadKit','fullKit','DISC','calc']){
+    assert(content.includes('data-buy="'+key+'" aria-haspopup="dialog">'+escape(c.product.pay.button)),lang+' '+key);
+  }
+  assert(content.includes('id="checkout"')&&content.includes('pattern="[0-9]{8}"')&&html.includes('webvisor:false'),lang);
   const ids=[...content.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,lang+' duplicate IDs');
   assert.equal((content.match(/data-sheet="/g)||[]).length,5);
