@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+.verified-email{background:#edf8f3;color:#09654e;font-weight:600;overflow-wrap:anywhere;border-radius:12px;padding:12px 16px}
 :root{--ink:#1b2027;--muted:#586373;--rule:#dfe3e9;--green:#09654e;--paper:#f3f4f6;--d:#c9453d;--i:#d6961f;--s:#3a9a69;--c:#3b6fb6;color:var(--ink);font:16px/1.5 'Golos Text',system-ui,sans-serif;background:var(--paper);overflow-wrap:anywhere}
 body,h1,h2,p{margin:0}body:has(dialog[open]){overflow:hidden}
 main,.wrap,.error{max-width:1120px;margin:auto;padding-inline:24px}

@@ -43,6 +43,8 @@ html:has(#checkout[open]){overflow:hidden}
 #checkout .co-check input{flex-shrink:0;width:19px;height:19px;min-height:0;margin:1px 0;accent-color:var(--accent);cursor:pointer;padding:0;appearance:auto}
 #checkout .co-sent{padding:12px 14px;border-radius:10px;background:var(--soft-blue);font-size:14px}
 #checkout .co-sent bdi{font-weight:600;overflow-wrap:anywhere}
+#checkout .co-sent small{margin-top:5px}
+#checkout .co-sent.is-confirmed{background:color-mix(in srgb,var(--s) 10%,var(--surface));color:var(--most)}
 #checkout .co-pin{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
 #checkout .co-pin button{min-height:44px}
 #checkout .co-panel small,#checkout .co-panel details p{font-size:13px;font-weight:400;color:var(--muted)}

@@ -35,6 +35,7 @@ function build(out,locales,endpoint,keys,accountHeader){
   for(const lang of Object.keys(languages)){
     const L=require('../locales/'+lang+'.json');
     data[lang]={questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
+      confirmation:require('../locales/cabinet/confirmation.json')[lang],
       profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),
       most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
       blocks:JSON.parse(keys.replaceAll("'",'"')).map((k,i)=>[...k].map(c=>L.blocks[i][c]))};

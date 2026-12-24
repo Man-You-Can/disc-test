@@ -17,7 +17,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
   const country=()=>stage==='owner'?company()?.country:paying()?f.country.value:'';
   const currency=()=>country()?markets.currency(country()):initial;
   const fmt=amount=>money(loc,currency(),amount);
-  let stage,initial,owners,user,controller,busy=false,revised,companyAttempt;
+  let stage,initial,owners,user,controller,busy=false,revised,companyAttempt,confirmed=false;
   function summary(){
     const skus=product(),n=f.n.valueAsNumber;
     const min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
@@ -53,11 +53,14 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     if(stage==='company'&&!f.name.value)f.name.value=user.name;
     if(stage==='owner'||stage==='company'||stage==='limited')get('[data-mail]').textContent=user.email;
     if(stage==='register'||stage==='reset'){
-      const [before,after]=(stage==='register'?t.signupCode:t.received).split('{email}');
+      const [before,after]=(confirmed?'✓ '+t.verified+' · {email}':stage==='register'?t.signupCode:t.received).split('{email}');
       const address=document.createElement('bdi');
       address.dir='ltr';
       address.textContent=f.email.value;
       get('[data-code-note]').replaceChildren(before,address,after);
+      get('.co-pin').hidden=f.pin.disabled=confirmed;
+      get('[data-link-hint]').hidden=confirmed;
+      get('.co-sent').classList.toggle('is-confirmed',confirmed);
     }
     if(stage==='company'||stage==='register'){
       if(f.country.options.length===1){
@@ -99,7 +102,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     }finally{clearTimeout(timer)}
   }
   function clearIdentity(){
-    user=null;owners=[];companyAttempt=null;revised=null;
+    user=null;owners=[];companyAttempt=null;revised=null;confirmed=false;
     f.org.replaceChildren();
     for(const input of form.querySelectorAll('.co-panel input')){
       input.value='';input.checked=false;input.setCustomValidity('');
@@ -138,6 +141,11 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     catch(e){
       if(sender!==controller)return;
       if(e.api==='session'){clearIdentity();show('login')}
+      if(e.api==='link'){
+        confirmed=false;
+        if(stage==='loading')show('signup');
+        else if(['reset','register'].includes(stage))show(stage);
+      }
       if(stage==='loading')show('retry');
       report(e.api==='pin'?'invalidPin':e.api);
     }finally{
@@ -147,21 +155,26 @@ module.exports=function checkout(dialog,c,quote,money,markets){
         dialog.removeAttribute('aria-busy');status.hidden=true;
         summary();
         if(!err.hidden){err.focus();err.scrollIntoView({block:'nearest'})}
-        else if(['reset','register'].includes(stage))f.pin.focus();
+        else if(['reset','register'].includes(stage)){
+          if(confirmed)get('.co-sent').scrollIntoView({block:'nearest'});
+          else f.pin.focus();
+        }
         else if(['owner','company','limited'].includes(stage))dialog.scrollTop=0;
       }
     }
   }
   async function sendCode(){
     const reset=['forgot','reset'].includes(stage);
-    await api('pin',{purpose:reset?'reset':'register',email:f.email.value});
+    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:initial};
+    await api('pin',{purpose:reset?'reset':'register',email:f.email.value,checkout});
+    confirmed=false;
     f.pin.value='';
     show(reset?'reset':'register');
   }
   async function authenticate(op){
     const creating=op==='register';
     await api(op,{email:f.email.value,password:f.password.value,
-      pin:op==='login'?undefined:f.pin.value,...(creating?{name:f.name.value,terms:f.accountTerms.checked}:{})});
+      ...(op==='login'?{}:confirmed?{confirmed:true}:{pin:f.pin.value}),...(creating?{name:f.name.value,terms:f.accountTerms.checked}:{})});
     f.password.value=f.pin.value='';
     await session();
     if(creating&&(stage!=='company'||user.email!==f.email.value.trim().toLowerCase()))fail('conflict');
@@ -254,11 +267,12 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     if(a==='resend')return run(sendCode);
     if(a==='logout')return run(async()=>{await api('logout');clearIdentity();show('choose')});
     if(a==='signup'&&stage==='register')return;
+    confirmed=false;
     f.password.value=f.pin.value='';
     show(a==='edit'?(stage==='reset'?'forgot':'signup'):a);
     if(['login','signup','forgot'].includes(stage))f.email.focus();
   });
-  return (item,n,cur)=>{
+  const open=(item,n,cur,fromMail=false)=>{
     if(dialog.open)return;
     controller=new AbortController();initial=cur;
     clearIdentity();
@@ -266,6 +280,35 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     show('loading');
     dialog.showModal();
     dialog.scrollTop=0;
-    run(()=>session(true));
+    if(!fromMail)return run(()=>session(true));
+    run(async()=>{
+      const result=await api('confirm');
+      const order=result.checkout;
+      if(!order||!['reset','register'].includes(result.purpose))fail('link');
+      f.orderItem.value=order.item;
+      if(!f.orderItem.value)fail('link');
+      f.n.value=order.n;
+      initial=order.cur;
+      f.country.value=initial==='RUB'?'RU':'';
+      f.email.value=result.email;
+      confirmed=true;
+      show(result.purpose);
+    });
   };
+  if(typeof BroadcastChannel==='function'){
+    const verifiedTabs=new BroadcastChannel('disc-company-confirmation');
+    verifiedTabs.onmessage=async()=>{
+      if(!dialog.open||busy||confirmed||!['register','reset'].includes(stage))return;
+      try{
+        const info=await api('confirm');
+        if(busy||info.purpose!==stage||info.email!==f.email.value.trim().toLowerCase())return;
+        confirmed=true;f.pin.value='';show(stage);
+      }catch{/* Keep the original PIN flow available. */}
+    };
+  }
+  if(location.hash==='#mail-confirmed'){
+    history.replaceState(history.state,'',location.pathname);
+    open('workKit',10,lang==='ru'?'RUB':'USD',true);
+  }
+  return open;
 };

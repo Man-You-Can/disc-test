@@ -29,7 +29,7 @@ async function switchLanguage(next){
   root.lang=lang==='pt'?'pt-BR':lang;root.dataset.locale=lang;root.dir=lang==='ar'?'rtl':'ltr';
   document.title=(mode==='mine'?T.mine:T.title)+' · DISC';
   history.replaceState(null,'',base+testsPath());
-  if(!session&&mode!=='consult')return auth(mode,$('[name=email]')?.value);
+  if(!session&&mode!=='consult')return auth(mode,$('[name=email]')?.value,!!$('[data-confirmed]'));
   if(test){
     const inputs=[...main.querySelectorAll('input,select')].map(x=>({name:x.name,value:x.value,checked:x.checked}));
     const offset=scrollY;
@@ -60,6 +60,23 @@ const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),
 let base=account(lang);
 const tabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-business-session'):null;
 if(tabs)tabs.onmessage=()=>{forget();auth('login');};
+// Only signal that this browser received a confirmation cookie. No address,
+// token or form values travel between tabs.
+const verifiedTabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-company-confirmation'):null;
+if(verifiedTabs)verifiedTabs.onmessage=async()=>{
+  const f=main.querySelector('form[data-op=register],form[data-op=reset]');
+  if(!f?.elements.pin)return;
+  try{
+    const info=await api('confirm');
+    if(!f.isConnected||info.purpose!==f.dataset.op||info.email!==f.elements.email.value.trim().toLowerCase())return;
+    f.elements.email.readOnly=true;
+    f.elements.pin.closest('label').remove();
+    const note=document.createElement('div');
+    note.className='verified-email';note.dataset.confirmed='';
+    note.textContent='✓ '+dict.confirmation.verified;
+    f.querySelector('[data-a=pin]').replaceWith(note);
+  }catch{/* The code remains available if this tab has no valid proof. */}
+};
 let initial=location.hash.slice(1);
 let token=initial.startsWith('invite=')?initial.slice(7):'';
 history.replaceState(null,'',location.pathname);
@@ -169,16 +186,17 @@ function header(){
     <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details></div>
     <nav class="wrap company-nav">${pages.map(k=>go(k,k,k===screen?'current':'')).join('')}</nav>`;
 }
-function auth(mode='login',addr=''){
+function auth(mode='login',addr='',confirmed=false){
   main.removeAttribute('aria-busy');main.className='';
   screen=mode;
   header();
-  const pin=mode!=='login';
+  const pin=mode!=='login'&&!confirmed;
   main.innerHTML=`<div class="auth"><div><div class="mark"><i></i><i></i><i></i><i></i></div><h1>${T.title}</h1>
     <p>${T.intro}</p><p>${T.introHint}</p>${go('consult')}</div>
     ${section(mode,form(mode,(mode==='register'?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
-      input('email','email',addr,'required autocomplete="email"')+
-      input('password','password','',`required minlength="10" maxlength="200" autocomplete="${pin?'new':'current'}-password"`)+
+      (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
+        `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
+      input('password','password','',`required minlength="10" maxlength="200" autocomplete="${mode==='login'?'current':'new'}-password"`)+
       (pin?btn('pin','code',mode)+input('pin','text','','required pattern="[0-9]{8}" inputmode="numeric" autocomplete="one-time-code"'):'')+
       (mode==='register'?terms()+check('terms','accountTerms',false,'required'):''),mode)+
       '<div class="actions">'+['login','register','reset'].filter(m=>m!==mode).map(m=>btn('auth',m,m,'quiet')).join('')+'</div>')}</div>`;
@@ -592,7 +610,7 @@ async function click(a,v,el){
     case 'pin':{
       const addr=$('input[name=email]');
       if(!addr.reportValidity())return;
-      await api('pin',{email:addr.value,purpose:v});return toast(T.pinHint);
+      await api('pin',{email:addr.value,purpose:v});return toast(dict.confirmation.linkHint);
     }
     case 'accept':{
       const joined=await api('accept',{invite:v});token='';return boot('',joined.id);
@@ -717,7 +735,12 @@ async function submitForm(f){
   const op=f.dataset.op,b=Object.fromEntries(new FormData(f));
   for(const field of f.querySelectorAll('input[type=checkbox]'))b[field.name]=field.checked;
   if(['login','register','reset'].includes(op)){
-    await api(op,b);tabs?.postMessage('clear');return boot(location.pathname.includes('/tests/')?'mine':'');
+    if(f.querySelector('[data-confirmed]'))b.confirmed=true;
+    try{await api(op,b)}catch(e){
+      if(e.api!=='link')throw e;
+      auth(op,b.email);return toast(dict.confirmation.link,true);
+    }
+    tabs?.postMessage('clear');return boot(location.pathname.includes('/tests/')?'mine':'');
   }
   if(op==='filter')return navigate(screen,{tab:filters.tab,group:filters.group,...b});
   if(op==='company'||op==='edit'){
@@ -794,11 +817,23 @@ document.addEventListener('change',e=>{
   }
 });
 window.addEventListener('hashchange',()=>{
-  if(/^#(consult|payments|register|invite=[\w-]+)$/.test(location.hash))location.reload();
+  if(/^#(consult|payments|register|invite=[\w-]+|confirm=[\w.-]+)$/.test(location.hash))location.reload();
 });
 window.addEventListener('pagehide',forget);
 window.addEventListener('pageshow',e=>{if(e.persisted)run(null,()=>boot());});
-run(null,()=>boot(location.pathname.includes('/tests/')?'mine':initial));
+async function openConfirmation(ticket){
+  try{
+    const result=await api('confirm',{ticket:ticket.replace(/^(register|reset)\./,'')});
+    verifiedTabs?.postMessage('confirmed');
+    if(result.checkout)return location.replace(base.replace('business/account/','services/#mail-confirmed'));
+    auth(result.purpose,result.email,true);
+  }catch(e){
+    if(e.name==='AbortError')return;
+    auth(ticket.startsWith('reset.')?'reset':'register');
+    toast(e.api==='link'?dict.confirmation.link:T.unavailable,true);
+  }
+}
+run(null,()=>initial.startsWith('confirm=')?openConfirmation(initial.slice(8)):boot(location.pathname.includes('/tests/')?'mine':initial));
 initial='';
 })();
 
