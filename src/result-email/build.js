@@ -23,6 +23,7 @@ function catalog(L){
    career:{kind:'interest',name:g.name,labels:groups.map(x=>x.name),max:20,note:g.scoresNote,readings:groups.map(x=>x.detail)},
    attachment:{kind:'pair',attachment:true,name:a.names[1],labels:[a.ui.anx,a.ui.avo],max:100,note:a.ui.limit,
      profiles:Object.fromEntries(Object.entries(a.profiles).map(([k,p])=>[k,[p.title,p.summary]]))},
+   types:require('../types').descriptor(lang),
    eq:{kind:'emotion',name:eq.meta[2],labels:eq.topics,max:4,note:eq.ui.count,readings:eq.practices},
    iq:{kind:'tasks',name:C.tests.iq.name,labels:Array.from('msnv').map(k=>(iq.form||require('../iq-pilot/international').pack(lang).L)[k]),max:6,note:scale,points:iq.seo.points,correct}
  };

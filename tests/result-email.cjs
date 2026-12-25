@@ -3,12 +3,15 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const docs=path.resolve(process.env.DOCS||'docs'),base='https://disc-test.org/';
-const paths={disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
+const paths={types:'personality-types/',disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
 const langList=process.argv.slice(2);
 const languages=langList.length?langList:require('../site.config.json').languages;
 function complete(test){
  const click=(s,r=document)=>{const n=r.querySelector(s);if(!n)throw Error('Missing '+s);n.click()};
- if(test==='disc'){
+ if(test==='types'){
+   click('#ty-start');
+   for(let i=0;i<20;i++){click('#ty-form input');click('#ty-form [type=submit]')}
+ }else if(test==='disc'){
    click('#start');
    for(let i=0;i<24;i++){click('.pick.most[data-j="0"]');click('.pick.least[data-j="1"]');click('#next')}
  }else if(test==='bigfive'||test==='temperament'){
@@ -114,7 +117,7 @@ async function run(b,lang,test,mode){
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
  try{
    for(const l of languages){
-     const jobs=Object.keys(paths).flatMap(t=>(process.env.FULL?['skip','plain',t==='disc'?'sub':'retry']:['sub']).map(m=>[t,m]));
+     const jobs=Object.keys(paths).filter(t=>!process.env.ONLY_TEST||t===process.env.ONLY_TEST).flatMap(t=>(process.env.FULL?['skip','plain',t==='disc'?'sub':'retry']:['sub']).map(m=>[t,m]));
      const worker=async()=>{while(jobs.length)await run(b,l,...jobs.shift())};
      await Promise.all([worker(),worker(),worker()]);console.log(l,process.exitCode?'check failures':'ok');
      if(process.exitCode)break;

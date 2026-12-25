@@ -141,14 +141,15 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
 
 // The account, IQ and EQ builders add the same product terms to several documents.
 // Place their services sections inside the catalog, preserving all localized copy and links.
-function finish(dir,L,e){
+function finish(dir,L,e,regular){
+  const types=require('../types').price(L.lang,regular,L.content.services.currency);
   const file=path.join(dir,'services/index.html');
   let html=fs.readFileSync(file,'utf8');
   const portrait=money(L.dateLocale,'RUB',require('../portrait/model')().price);
   const eq=require('../eq/product').product(L.lang).price;
   const iq=L.lang==='ru'?'990 ₽':require('../iq-pilot/international').pack(L.lang).price;
   let cards='';
-  for(const [id,price,image] of [['portrait',portrait,'user'],['thinking',iq,'grid'],['eq',eq,'pulse']]){
+  for(const [id,price,image] of [['portrait',portrait,'user'],['thinking',iq,'grid'],['eq',eq,'pulse'],['types',types,'grid']]){
     const re=new RegExp('<section id="'+id+'"><h2>(.*?)</h2>(.*?)</section>','s');
     const m=html.match(re);
     if(!m||!html.includes('<!--svc-additional-->'))throw Error('Missing services entry '+L.lang+' '+id);
