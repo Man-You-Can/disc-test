@@ -248,6 +248,13 @@
 #loyalty .lo-card details>summary{cursor:pointer;padding:12px 0;font-weight:600}
 #loyalty button[data-lo=Delete]{color:#932f2d}
 .lo-answer .lo-card:empty{min-height:120px}
+.lo-prices{border-collapse:collapse;margin-block:1.2em;line-height:1.35;font-variant-numeric:tabular-nums}
+.lo-prices caption{font-weight:680;text-align:start;padding-block:.4em}
+.lo-prices :is(th,td){padding:.55em .25em;border-bottom:1px solid var(--line);text-align:start}
+.lo-prices thead th{font-weight:550;font-size:.92em;color:#3c5867}
+.lo-prices tbody td{font-weight:650;color:var(--teal)}
+.lo-card details>.lo-consent{font-size:.94rem}
+.lo-prices bdi{direction:ltr}
 .lo-report{overflow-wrap:anywhere;line-height:1.55}.lo-big{font-size:48px;color:#045c58;font-weight:700;letter-spacing:-.03em}.lo-dist,.lo-hist{display:flex;align-items:end;gap:2px;direction:ltr;margin:16px 0}.lo-dist i{height:12px}.lo-color0{background:#087967}.lo-color1{background:#778aab}.lo-color2{background:#b86836}.lo-hist div{flex:1;text-align:center;font-size:.81em}.lo-hist i{display:block;background:#35756f;margin:6px auto;width:70%;border-radius:3px 3px 0 0}.lo-table{overflow:auto}.lo-table table{border-collapse:collapse;font:inherit;width:100%;margin:12px 0 18px;font-size:.95em}.lo-table th,.lo-table td{text-align:start;padding:9px 10px;border-bottom:1px solid #dfe9eb}.lo-table th{background:#e8f4f3;color:#144647}.lo-report tr,.lo-hist{break-inside:avoid}.lo-report h2,.lo-report h3{break-after:avoid}.lo-report h3{margin:22px 0 8px}.lo-report p{margin:9px 0}@media print{.lo-table{overflow:visible}.lo-report{print-color-adjust:exact;-webkit-print-color-adjust:exact}.lo-table th,.lo-table td{padding:6px}}
 
 .lo-range,.lo-trend{position:relative;background:#d7e5e9;border-radius:6px;margin:12px 6px 6px;height:7px}.lo-range i,.lo-trend i{position:absolute;height:14px;width:14px;background:#075e61;border-radius:50%;transform:translate(-50%,-25%)}.lo-ticks{display:flex;justify-content:space-between;font-size:.85em;color:#3e5b6d}

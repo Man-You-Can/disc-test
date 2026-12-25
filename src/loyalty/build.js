@@ -7,7 +7,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
   const p=path.join(OUT,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body);
  };
  const ui='loyalty-ui/',publicSite=process.env.LOYALTY_VISIBLE==='1';
- const cabinet=process.env.LOYALTY_CABINET!=='0',selling=process.env.LOYALTY_PUBLIC_SALES==='1';
+ const cabinet=process.env.LOYALTY_CABINET!=='0',selling=require('./sale').selling();
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
  const asset=(list)=>list.map(read).join('\n;\n');
  write(ui+'company.js',asset(['../qr.js','report.js','form.js','company.js']));
@@ -45,23 +45,23 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
        '@type':'ListItem',position:i+1,name:x.name,item:x.url}))}};
     const card=k=>`<article class="lo-card"><p class="lo-eyebrow">${k==='customer'?t.openMode+' · ':''}${t.personal}</p>
      <h2>${kind?t.survey:'<a href="'+home+k+'s/">'+t[k].title+'</a>'}</h2><p>${t[k].question}</p>
-     <p>${t[k].topics.join(' · ')}</p><div class="lo-row"><a class="lo-primary" href="${prefix}loyalty/respond/#demo=${k}">${t.demo}</a>
+     <p>${t[k].topics.join(' · ')}</p><div class="lo-row"><a class="${selling&&cabinet?'':'lo-primary'}" href="${prefix}loyalty/respond/#demo=${k}">${t.demo}</a>
      <a href="/loyalty-ui/${l}-${k}.pdf">${u.download}</a>
-     ${cabinet?`<a href="${prefix}business/account/#loyalty-${k}">${selling?t.create:t.draftLink}</a>
+     ${cabinet?`<a class="${selling?'lo-primary':''}" href="${prefix}business/account/#loyalty-${k}">${selling?t.create:t.draftLink}</a>
      <a href="${prefix}business/account/?survey=${k}#consult">${u.consult}</a>`:''}</div></article>`;
     if(kind)fs.copyFileSync(path.join(__dirname,'samples',l+'-'+kind+'.pdf'),path.join(OUT,ui,l+'-'+kind+'.pdf'));
     const other=kind==='customer'?'employee':'customer';
     const body=`<main class="lo-wrap"><nav class="lo-crumb">${crumbs.map((x,i)=>i===crumbs.length-1?x.name:'<a href="'+x.url+'">'+x.name+'</a>').join(' / ')}</nav>
-      <h1>${title}</h1><p class="lo-lead">${description}</p>
-      ${selling?'':'<p class="lo-status">'+(cabinet?t.availability:t.previewOnly)+'</p>'}
+      <h1>${title}</h1><p class="lo-lead">${description}</p>${selling?'':'<p class="lo-status">'+(cabinet?t.availability:t.previewOnly)+'</p>'}
       <div class="lo-grid">${kind?card(kind)+`<section class="lo-card"><h2>${u.purpose}</h2><p>${kind==='customer'?t.useC:t.useE}</p><p>${kind==='customer'?t.openHint:t.teams}</p></section>`:products.map(card).join('')}</div>
+      ${selling?require('./sale').priceBlock(t,kind):''}
       <section class="lo-card" id="calculation"><h2>${t.how}</h2><p>${t.meaning}</p>
       <div class="lo-example" dir="ltr">100 × (60 − 15) / 100 = +45</div>
       <p>${t.supporters} (9–10) 60 · ${t.neutral} (7–8) 25 · ${t.critics} (0–6) 15</p><p>${t.guide}</p>
       <h2>${t.privacyQ}</h2><p>${t.limit} ${t.commentHint}</p>
       <details><summary>${t.insufficient}</summary><p>${t.protect} ${t.small}</p></details>
       <details><summary>${t.withdraw}</summary><p>${t.withdrawHint} ${t.storage}</p></details>
-      ${selling?`<details><summary>${t.capacity}</summary><p>100 · 500 · 2 000</p><p>${t.cost} ${t.free}</p></details>`:''}</section>
+      </section>
       <div class="lo-row"><a href="${prefix}business/">DISC · ${u.company}</a>${kind?'<a href="'+home+other+'s/">'+t[other].title+'</a>':''}</div></main>`;
     write(pathOf(l)+sub+'index.html',`${html}>${head}<title>${title} · DISC</title><meta name="description" content="${esc(description)}">
       <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}">

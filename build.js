@@ -959,6 +959,8 @@ function testReferences(L, sub) {
 }
 
 function writeContentPage(L, sub, opts) {
+  if(process.env.LOYALTY_SITE==='1' && ['offer/','privacy/','refund/'].includes(sub))
+    opts=require('./src/loyalty/sale').amend(L,sub,opts);
   opts = testGuide.enhance(L, sub, opts);
   // The embedded DISC question and the printable questionnaires also serve as test entry pages.
   if (hasTests(L) && (opts.content.includes('id="embedTest"') ||

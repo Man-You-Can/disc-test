@@ -48,3 +48,10 @@
 #loyalty .lo-card details>summary{cursor:pointer;padding:12px 0;font-weight:600}
 #loyalty button[data-lo=Delete]{color:#932f2d}
 .lo-answer .lo-card:empty{min-height:120px}
+.lo-prices{border-collapse:collapse;margin-block:1.2em;line-height:1.35;font-variant-numeric:tabular-nums}
+.lo-prices caption{font-weight:680;text-align:start;padding-block:.4em}
+.lo-prices :is(th,td){padding:.55em .25em;border-bottom:1px solid var(--line);text-align:start}
+.lo-prices thead th{font-weight:550;font-size:.92em;color:#3c5867}
+.lo-prices tbody td{font-weight:650;color:var(--teal)}
+.lo-card details>.lo-consent{font-size:.94rem}
+.lo-prices bdi{direction:ltr}

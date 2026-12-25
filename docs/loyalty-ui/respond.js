@@ -81,7 +81,12 @@ function loySync(el,model,t,kind){
      <small>${E(f.legal)} · ${E(f.contact)} ${data.due?' · '+t.ui.deadline+' '+new Date(data.due).toLocaleString(t.lang,{timeZone:f.zone})+' '+E(f.zone):''}</small>
      <form autocomplete="off">${loyForm(t,k,f,model,demo)}
      ${demo?`<p><a href="${t.prefix}business/loyalty/${k}s/">${t.demoEnd}</a></p>`:`<p>${t.storage} · ${E(data.policyVersion)}</p>
-     <label class="lo-check"><input name="accepted" type="checkbox" required>${t.terms}</label>
+     <details id="lo-consent"><summary>${E(t.sales.consent)}</summary><div class="lo-consent">
+       <p>${E(f.legal)} · ${E(f.contact)}</p><p>${E(t.sales.seller)} · ${E(t.sales.contact)}</p>
+       <p>${E(t.sales.purpose)}</p><p>${E(t.sales.private)}</p><p>${E(t.sales.processing)}</p>
+       <p>${E(t.sales.retention)}</p></div></details>
+     <p><a target="_blank" rel="noopener noreferrer" href="${t.prefix}privacy/#loyalty">${E(t.sales.policy)}</a></p>
+     <label class="lo-check"><input name="accepted" type="checkbox" required>${E(t.sales.agree)}</label>
      <div class="lo-row"><button type="submit" class="lo-primary">${t.submit}</button>
      ${data.personal?'<button type="button" id="lo-decline">'+t.decline+'</button>':''}</div>`}</form>`;
    loySync(area,model,t,k);

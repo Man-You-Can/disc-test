@@ -50,7 +50,7 @@ function loyaltyInstant(local,zone){
 if(typeof module!=='undefined')module.exports={loyaltyRoster,loyaltyInstant};
 else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,languages,money,error,filters:s,signal,mine}){
  const u=t.ui,E=loyEscape,owner=org.role==='owner',kinds=['customer','employee'],names=Object.fromEntries(languages);
- const call=(op,b)=>api('loyalty'+op,b),$=selector=>el.querySelector(selector);
+ const call=(op,b)=>api('loyalty'+op,{...b,...(d?.mandate?{mandateVersion:t.sales.version}:{})}),$=selector=>el.querySelector(selector);
  const btn=(a,label,v='',primary=false)=>`<button type="button" class="${primary?'lo-primary':''}" data-lo="${a}" data-v="${E(v)}">${E(label)}</button>`;
  const attr=(k,m)=>`name="lo-${k}" data-model="${k}" ${m||''}`;
  const input=(k,label,v='',type='text',extra='')=>`<label>${E(label)}<input ${attr(k,extra)} type="${type}" value="${E(v)}"></label>`;
@@ -59,6 +59,8 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
    const [key,name]=Array.isArray(item)?item:[item,item];
    return `<option value="${E(key)}" ${String(key)===String(v)?'selected':''}>${E(name)}</option>`;
  }).join('')}</select></label>`;
+ const sales=t.sales;
+ const legalLinks=()=>'<p>'+[['offer',sales.offer],['refund',sales.returns],['privacy',sales.policy]].map(([path,label])=>`<a target="_blank" rel="noopener noreferrer" href="${t.prefix}${path}/#loyalty">${E(label)}</a>`).join(' · ')+'</p>';
  const row=html=>'<div class="lo-row">'+html+'</div>',card=html=>'<section class="lo-card">'+html+'</section>';
  const box=(k,label,value)=>`<label>${label}<textarea ${attr(k)} rows="6" dir="auto">${E(value)}</textarea></label>`;
  const when=(date,zone)=>date?new Date(date).toLocaleString(lang,{timeZone:zone,timeZoneName:'shortOffset'}):'—';
@@ -136,6 +138,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     raw:encode(x?.people||[]),points:c?.segments?.join('\n')||'',id:x?.id,revision:x?.revision,logo:x?.logo,
     begin:loyaltyWall(c?.start,c?.zone),until:loyaltyWall(c?.end||Date.now()+7*86400000,c?.zone||org.zone),locale:c?.lang||lang};
    // The language of the cabinet stays separate from the language of the survey.
+   d.mandate=!!x?.people?.length&&c?.mandateVersion===sales.version;
    delete d.lang;
    wizard();
  }
@@ -164,9 +167,9 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
       ${language}${input('intro.'+d.locale,t.intro,d.intro?.[d.locale],'text','maxlength="300"')+localeSettings()}`,
     ()=>row(cap+(d.kind==='customer'?select('mode',t.section,d.mode,[['open',t.openMode],['personal',t.personal]]):t.personal))+
       (list.draftsOnly?'<p>'+t.draftMode+'</p>':d.mode==='open'?'<p>'+t.openHint+' '+t.sharing+'</p>'+box('points',t.segment+' (1–50)',d.points)+check('kiosk',t.kiosk,d.kiosk):
-       `<label>CSV · UTF-8 · 2 MB<input type="file" accept=".csv,text/csv" id="lo-csv"></label>
+       legalLinks()+check('mandate',sales.mandate,!!d.mandate)+(!d.mandate?'':`<label>CSV · UTF-8 · 2 MB<input type="file" accept=".csv,text/csv" id="lo-csv"></label>
        ${box('raw','email,lang,'+(d.kind==='customer'?'segment':'dept'),d.raw)}<div id="lo-stats">${stats()}</div>
-       ${d.kind==='employee'?row(input('find',u.search,d.find)+input('dept',u.dept,d.dept)+btn('people',u.people,0))+'<div id="lo-pick"></div>':''}`),
+       ${d.kind==='employee'?row(input('find',u.search,d.find)+input('dept',u.dept,d.dept)+btn('people',u.people,0))+'<div id="lo-pick"></div>':''}`)),
     ()=>`<p>${t[d.kind].question}</p><p>${t[d.kind].topics.join(' · ')}</p>${check('comments',t.comment,d.comments)}<small>${t.commentHint}</small>
       ${localeSettings()}${language}${d.extra.map((x,i)=>card(input('extra.'+i+'.question.'+d.locale,t.extra+' '+(i+1),x.question[d.locale],'text','maxlength="180" required')+
        select('scale'+i,t.survey,x.scale?'scale':x.options.length,[['scale','1–5'],2,3,4,5,6])+x.options.map((o,j)=>input('extra.'+i+'.options.'+j+'.'+d.locale,x.scale?(j?'5':'1'):j+1,o[d.locale],'text','maxlength="80" required')).join('')+btn('remove','×',i))).join('')}
@@ -209,19 +212,20 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
      let end=Math.min(i+48000,data.length);
      while(new Blob([data.slice(i,end)]).size>95000)end=i+Math.floor((end-i)*.65);
      if(/[\ud800-\udbff]/.test(data[end-1]))end--;
-     await call('Import',{batch,part:parts++,data:data.slice(i,end)});i=end;
+     await call('Import',{batch,part:parts++,purpose:'logo',data:data.slice(i,end)});i=end;
    }
    return {batch,parts};
  }
  const fail=api=>{throw Object.assign(Error(),{api});};
  async function save(){
    const {people,errors}=roster();
+   if(d.mode==='personal'&&people.length&&!d.mandate)fail('pendingConsent');
    if(d.mode==='personal'&&(errors.length||people.length>d.capacity))fail(errors.length?'invalid':'size');
    d.start=loyaltyInstant(d.begin,d.zone);d.end=loyaltyInstant(d.until,d.zone);
    const intro=Object.values(d.intro||{}).some(v=>v.trim())?d.intro:null;
    const obj={...d,intro,segments:d.points.trim()?d.points.split(/\r?\n/).map(x=>x.trim()).filter(Boolean):[''],
     reminders:d.mode==='personal'?d.reminders.filter(Boolean).map(Number):[]};
-   for(const k of ['dirty','raw','points','begin','until','locale','logo','find','dept','logoFile','clearLogo','saved'])delete obj[k];
+   for(const k of ['mandate','dirty','raw','points','begin','until','locale','logo','find','dept','logoFile','clearLogo','saved'])delete obj[k];
    if(d.mode==='personal'){
      if(people.length>100)Object.assign(obj,await batchRoster(people));
      else obj.people=people;
@@ -250,7 +254,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
    page(row(btn('list',t.section)+btn('prev',u.back)+btn('review',u.refresh))+
     card(`<h2>7 / 7 · ${E(w.title)}</h2><p>${t[w.kind].title} · ${E(c.brand)} · ${w.mode==='personal'?t.personal+' '+w.invited:t.openMode+' '+c.segments.length}</p>
     <p>${when(now,c.zone)} — ${when(c.end,c.zone)} · ${E(c.zone)}</p>
-    <p>${t.capacity} ${w.capacity} · ${u.available} ${w.available}</p><p>${t.cost} ${t.storage}</p>
+    <p>${t.capacity} ${w.capacity} · ${u.available} ${w.available}</p><p>${t.cost} ${t.storage}</p>${legalLinks()}<p>${sales.deal} ${sales.delivery}</p>
     ${order?'<p>'+u.orders+' '+E(order.order_no)+' · '+say(order.status)+' · '+money(order.amount,order.currency)+'</p>':''}
     ${w.available?check('approved',t.confirm,false)+btn('launch',t.launch,'',true):
      owner?current?'<a class="lo-primary" rel="noreferrer" href="'+E(current)+'">'+u.pay+'</a>':btn('quote',u.quote,'',true)+'<div id="lo-quote"></div>':
@@ -363,6 +367,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
    case 'clone':d.id=d.revision=null;return save();
    case 'next':
     for(const node of el.querySelectorAll('input,textarea'))if(!node.reportValidity())return;
+    if(!list.draftsOnly&&step===2&&d.mode==='personal'&&!d.mandate)fail('pendingConsent');
     if(!list.draftsOnly&&step===2&&d.mode==='personal'&&roster().people.length<5)fail('conflictGroup');
     await save();step=s.step=step+1;return wizard();
    case 'prev':step=s.step=step-1;return wizard();
@@ -386,7 +391,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
    case 'quote':
     quote=await call('Quote',ref(w));
     $('#lo-quote').innerHTML='<p>'+u.total+' · '+money(quote.amount,quote.currency)+' · '+u.valid+' '+when(quote.expires,w.zone)+'</p>'+
-      check('purchase',t.permission,false)+btn('order',u.pay);
+      '<p>'+t[w.kind].title+' · '+t.capacity+' '+w.capacity+'</p><p>'+sales.refund+'</p>'+legalLinks()+check('purchase',sales.purchase,false)+btn('order',u.pay);
     return;
    case 'order':
     if(!flags.purchase)fail('pendingConsent');
@@ -437,7 +442,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
      if(k==='defaultLang'&&!d.langs.includes(value))d.langs.push(value);
    }
    if(k==='raw')$('#lo-stats').innerHTML=stats();
-   if((k.startsWith('allow.')&&!d.langs.includes($('[data-model=locale]')?.value)&&step!==4)||['mode','locale','defaultLang'].includes(k)||k.startsWith('scale'))wizard();
+   if((k.startsWith('allow.')&&!d.langs.includes($('[data-model=locale]')?.value)&&step!==4)||['mandate','mode','locale','defaultLang'].includes(k)||k.startsWith('scale'))wizard();
    clearTimeout(timer);
    if(!['locale','find','dept'].includes(k)&&step<5)timer=setTimeout(()=>{
      if(!busy&&!signal.aborted&&d){
