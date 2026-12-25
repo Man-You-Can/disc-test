@@ -1,5 +1,5 @@
 'use strict';
-// Exercise both public menus. No session, analytics, submissions or API calls.
+// Exercise both public menus. No sessions, analytics or submissions. Stub the unrelated home page counter even in online checks.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {languages,siteUrl}=require('../site.config.json');
@@ -18,7 +18,11 @@ async function run(browser,lang){
   },lang);
   await p.route('**/*',r=>{
     const u=new URL(r.request().url());
-    if(u.origin!==siteUrl||r.request().method()!=='GET')return r.abort();
+    if(r.request().method()!=='GET')return r.abort();
+    if(/^https:\/\/api[12]?\.disc-test\.org\/stats$/.test(u.href)){
+      return r.fulfill({json:{},headers:{'access-control-allow-origin':siteUrl}});
+    }
+    if(u.origin!==siteUrl)return r.abort();
     if(live)return r.continue();
     const f=path.join(root,u.pathname,u.pathname.endsWith('/')?'index.html':'');
     return fs.existsSync(f)?r.fulfill({path:f}):r.abort();
