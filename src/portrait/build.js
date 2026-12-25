@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const youtubeLink = require('../navigation/youtube');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const model=require('./model');
 const policy='Войти в кабинет «Мой портрет» можно по ссылке или четырёхзначному коду из письма. Адрес нужен для входа, поиска личных заказов и зачёта покупок. Ссылка и код действуют 10 минут. После входа оба становятся недействительными. Для сохранения входа используется защищённый файл cookie. Сеанс действует до 400 дней с последнего обращения к кабинету и продлевается при использовании. На общем устройстве после работы нажмите «Выйти».';
@@ -59,6 +60,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',read('page.css')+accountHeader.css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
+   if(key==='YOUTUBE')return youtubeLink(L);
    if(key==='HEADER')return accountHeader.render(L,code=>root+pathOf(code)+'portrait/','personal');
    if(!vars[key])throw Error(lang+' portrait: '+key);
    return escFull(vars[key]);

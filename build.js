@@ -603,10 +603,23 @@ const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav clas
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
 const PAIRS = ['DD', 'DI', 'DS', 'DC', 'II', 'IS', 'IC', 'SS', 'SC', 'CC'], pairSlug = k => (k[0] + '-' + k[1]).toLowerCase();
 const ltr = str => `<span dir="ltr">${str}</span>`; // латиница внутри арабского текста: без изоляции «D · I» читается как «I · D»
-const FOOT_ITEMS = [['nav.about', 'about/']].concat(feedbackEmail ? [['nav.contact', 'contact/']] : []).concat([['nav.privacy', 'privacy/']]);
+const youtubeLink = require('./src/navigation/youtube');
 // Короткий подвал экрана результата (с 2026-10-21, решение заказчика): только оферта, конфиденциальность и обратная связь + строка ©
 const footShort = (L, base) => (hasOffer(L) ? [['nav.offer', 'offer/']] : []).concat([['nav.privacy', 'privacy/']], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
-const footLinks = (L, base) => FOOT_ITEMS.slice(0, 1).concat(hasServices(L) ? [['nav.services', 'services/']] : [], hasBusiness(L) ? [['nav.business', 'business/']] : [], hasGift(L) ? [['nav.gift', 'gift/']] : [], hasPair(L) ? [['nav.pair', 'pair/']] : [], L.content.group && L.ui['nav.group'] ? [['nav.group', 'group/']] : [], hasOffer(L) ? [['nav.offer', 'offer/']] : [], FOOT_ITEMS.slice(1)).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
+const footLinks = (L, base) => {
+  const link = (key, sub) => `<a href="${base + sub}">${esc(L.ui[key])}</a>`;
+  return [
+    link('nav.about', 'about/'), youtubeLink(L),
+    hasServices(L) && link('nav.services', 'services/'),
+    hasBusiness(L) && link('nav.business', 'business/'),
+    hasGift(L) && link('nav.gift', 'gift/'),
+    hasPair(L) && link('nav.pair', 'pair/'),
+    L.content.group && L.ui['nav.group'] && link('nav.group', 'group/'),
+    hasOffer(L) && link('nav.offer', 'offer/'),
+    feedbackEmail && link('nav.contact', 'contact/'),
+    link('nav.privacy', 'privacy/')
+  ].filter(Boolean).join(' · ');
+};
 const PROFILE_KEYS = ['D', 'DI', 'DC', 'DS', 'I', 'ID', 'IS', 'IC', 'S', 'SI', 'SC', 'SD', 'C', 'CD', 'CS', 'CI'];
 // Источники к странице «Что такое DISC». Библиографические описания одинаковы во всех языках
 // (названия работ приводятся на языке оригинала), поэтому живут здесь, а не в локалях;

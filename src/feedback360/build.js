@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
+const youtubeLink = require('../navigation/youtube');
 const spec=require('./form.json'),content=require('./content'),report=require('./report');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const names=require('../cabinet/languages.json');
@@ -74,7 +75,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
      <script src="/360-feedback/ui.js" defer></script>${header}<main class="f-main">
      <div id="alert" role="alert"></div>${guide?.trail||''}<div id="view">${!kind?hero:example||guide?.article||u.loading}</div>${guide?.related||''}
      <details class="tile" id="terms"><summary>${t.terms} · pilot-1</summary><p>${t.accessNote}</p><p>${t.revokeNote}</p><p>${t.storage}</p><p>${t.sales}</p></details>
-     ${guide?.opt||''}<footer><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}contact/">${u.support}</a></footer>
+     ${guide?.opt||''}<footer><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}contact/">${u.support}</a>${youtubeLink(L)}</footer>
      </main></body></html>`);
      if(index)pages.push({lang:t.lang,sub,date:'2026-12-25'});
    }

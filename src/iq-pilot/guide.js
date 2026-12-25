@@ -1,5 +1,6 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
+const youtubeLink = require('../navigation/youtube');
 const prefix = 'iq-pilot/';
 const topics = ['patterns','spatial','numbers','verbal'];
 const slugs = ['what',...topics,'results','practice','report','faq'];
@@ -66,7 +67,7 @@ function welcome(html,L,esc,{siteUrl,urlOf,hls,locales,def,og}) {
   const catalog=topics.map(key=>'<a class="topic" href="'+key+'/"><strong>'+esc(labels[key])+'</strong></a>').join('');
   const more='<footer class="iq-more"><div><a href="../tests/">'+esc(L.ui['nav.tests'])+'</a>'+
     ['results','report','faq'].map(key=>'<a href="'+key+'/">'+esc(labels[key])+'</a>').join('')+
-    '</div>'+switcher+'</footer>';
+    youtubeLink(L)+'</div>'+switcher+'</footer>';
   const style=`<style>
 .iq-more{font-size:14px;margin:18px 6px 0;padding-top:12px;border-top:1px solid var(--line);line-height:1.55}
 .iq-more div{display:flex;flex-wrap:wrap;column-gap:18px}

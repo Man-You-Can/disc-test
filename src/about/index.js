@@ -1,5 +1,6 @@
 // Статический HTML на языке страницы. Русская версия содержит отдельную биографию и ссылки.
 const fs = require('fs');
+const youtubeLink = require('../navigation/youtube');
 const path = require('path');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8').trim();
 const template = read('international.html');
@@ -23,7 +24,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   if (ru) {
     files.push('src/about-ru.html');
     const c = L.content.careerTest;
-    const content = read('../about-ru.html').replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
+    const content = read('../about-ru.html').replace('{{youtubeLink}}',youtubeLink(L)).replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
       .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
       .replace('{{attachmentMethod}}',attachmentMethod).replace('{{attachmentPrivacy}}',attachmentPrivacy)
       .replace('{{careerMethod}}',escFull(c.aboutMethod));
@@ -44,6 +45,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   const content = localize(template).replaceAll('__ROOT_REL__', pathOf(L.lang) ? '../../' : '../')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (key === 'accountLinks') return accountLinks;
+      if (key === 'youtubeLink') return youtubeLink(L);
       if (key === 'attachmentMethod') return attachmentMethod;
       if (key === 'attachmentPrivacy') return attachmentPrivacy;
       if (key === 'attachmentCard') return attachmentCard;
