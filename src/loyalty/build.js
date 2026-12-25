@@ -12,8 +12,11 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
  const asset=(list)=>list.map(read).join('\n;\n');
  write(ui+'company.js',asset(['../qr.js','report.js','form.js','company.js']));
  write(ui+'respond.js',asset(['form.js','respond.js']));
- write(ui+'site.css',(accountHeader?.css||'')+read('style.css')+read('report.css'));
- if(accountHeader)write(ui+'nav.js',accountHeader.script);
+ const styles=(accountHeader?.css||'')+read('style.css')+read('report.css');
+ const navScript=accountHeader?accountHeader.script+"\ninitAccountHeader();\ninitAccountLanguage(document.getElementById('language'));\n":'';
+ const navVersion=require('node:crypto').createHash('sha256').update(styles).update(navScript).digest('hex').slice(0,12);
+ write(ui+'site.css',styles);
+ if(accountHeader)write(ui+'nav.js',navScript);
  const keys=o=>Object.keys(o).sort().flatMap(k=>!o[k]?(()=>{throw Error('Missing '+k);})():typeof o[k]==='object'?[k,...keys(o[k])]:[k]).join('.');
  const base=keys(require('../locales/loyalty/en.json'));
  for(const L of locales){
@@ -66,8 +69,8 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
     write(pathOf(l)+sub+'index.html',`${html}>${head}<title>${title} · DISC</title><meta name="description" content="${esc(description)}">
       <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}">
       <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
-      <link rel="canonical" href="${urlOf(l)+sub}">${links}<link rel="alternate" hreflang="x-default" href="${urlOf('en')+sub}">${css}
-      ${accountHeader?'<script defer src="/loyalty-ui/nav.js"></script>':''}</head><body class="lo-page">${nav}${body}</body></html>`);
+      <link rel="canonical" href="${urlOf(l)+sub}">${links}<link rel="alternate" hreflang="x-default" href="${urlOf('en')+sub}"><link rel="stylesheet" href="/loyalty-ui/site.css?v=${navVersion}">
+      ${accountHeader?'<script defer src="/loyalty-ui/nav.js?v='+navVersion+'"></script>':''}</head><body class="lo-page">${nav}${body}</body></html>`);
     pages.push({lang:l,sub,date:'2026-12-25'});
   }
   for(const d of ['business','services']){

@@ -1,11 +1,12 @@
 
+.lo-page .account-site,.lo-page .account-site *{box-sizing:border-box}
 .lo-page{margin:0;background:#f2f6f7;font:16px/1.55 system-ui,sans-serif;color:#142e41}
 .lo-wrap,#loyalty,#lo-mine{--teal:#086760;--line:#cbdadc;color:#142e41;overflow-wrap:anywhere;line-height:1.55;min-width:0}
 .lo-wrap{width:min(1080px,94%);margin:clamp(20px,5vw,70px) auto}
 .lo-answer{max-width:780px}.lo-answer .lo-card{margin:0}
 .lo-page h1{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1.08;letter-spacing:-.03em;max-width:21em;margin:.55em 0}
-.lo-page h2{line-height:1.2}.lo-page a,.lo-page summary,#loyalty a{color:var(--teal);font-weight:620;text-underline-offset:.2em}
-.lo-page summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--line)}
+.lo-page h2{line-height:1.2}.lo-wrap a,.lo-wrap summary,#loyalty a{color:var(--teal);font-weight:620;text-underline-offset:.2em}
+.lo-wrap summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--line)}
 .lo-crumb,.lo-status{font-size:.94rem;color:#395360}.lo-status{border-inline-start:3px solid var(--teal);padding-inline-start:14px;max-width:60em}.lo-lead{font-size:1.22em;max-width:42em}.lo-example{font-size:clamp(1rem,3.6vw,2.1rem);color:var(--teal);font-weight:650}
 .lo-card{padding:clamp(15px,3vw,32px);border:1px solid #d5e0e3;border-radius:20px;background:white;margin:15px 0;min-width:0}
 .lo-card>:first-child{margin-top:0}.lo-card>:last-child{margin-bottom:0}

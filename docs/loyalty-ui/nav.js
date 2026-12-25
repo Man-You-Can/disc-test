@@ -63,3 +63,5 @@ function initAccountLanguage(picker,onChange){
     else links[(i+(e.key==='ArrowDown'?1:n-1))%n].focus();
   });
 }
+initAccountHeader();
+initAccountLanguage(document.getElementById('language'));

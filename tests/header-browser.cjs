@@ -64,15 +64,32 @@ async function run(browser,lang){
     await measure(w,'home');
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
-    assert.equal(await page.locator('.nav-list a:visible').count(),9);
+    assert.equal(await page.locator('.nav-list a:visible').count(),11);
     assert.equal(await page.locator('.nav-list a:nth-child(8)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
     assert.equal(await page.locator('.nav-list a:last-child').evaluate(a=>a.pathname),prefix+'/tests/');
+    const t=require('../src/locales/loyalty/'+lang+'.json');
+    for(const kind of ['customer','employee']){
+      const card=page.locator('.nav-list a:has(.nav-i-'+kind+'s)');
+      assert.equal(await card.locator('b').textContent(),t[kind].title);
+      assert.equal(await card.evaluate(a=>a.pathname),prefix+'/business/loyalty/'+kind+'s/');
+      assert((await card.locator('small').textContent()).trim());
+    }
     await screenshot('catalog-'+w);
     await click('.nav-library>summary');
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
     await click('.f360-menu summary');
     assert(await page.locator('.f360-menu .navdrop').isVisible());
     assert.equal(await page.locator('.f360-menu a').count(),5);
+    for(const kind of ['customer','employee']){
+      const group=page.locator('.'+kind+'s-menu');
+      await group.locator('summary').click();
+      await group.locator('.navdrop').waitFor();
+      assert.equal(await group.locator('a').count(),5);
+      assert.equal(await group.locator('summary').textContent(),t[kind].title);
+      assert.equal(await page.locator('.navmenu[open]').count(),1);
+      assert(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await screenshot(kind+'-materials-'+w);
+    }
     await click('.eq-menu summary');
     await fit('.nav-library .nav-panel',w);
     assert(await page.locator('.eq-menu .navdrop').isVisible());

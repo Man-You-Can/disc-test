@@ -21,8 +21,16 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   assert.equal(new URL(links[1][1],at).pathname,'/'+prefix(lang)+'business/account/',file);
   const items=[...body.matchAll(/<a href="([^"]*)" class="nav-item"/g)];
   assert.deepEqual(items.map(m=>new URL(m[1],at).pathname),
-    ['','big-five/','career-test/','attachment/','temperament/','iq-pilot/','emotional-intelligence/','360-feedback/','tests/'].map(s=>'/'+prefix(lang)+s),file);
-  assert.equal((body.match(/class="navmenu\b/g)||[]).length,8,file);
+    ['','big-five/','career-test/','attachment/','temperament/','iq-pilot/','emotional-intelligence/','360-feedback/','business/loyalty/customers/','business/loyalty/employees/','tests/'].map(s=>'/'+prefix(lang)+s),file);
+  assert.equal((body.match(/class="navmenu\b/g)||[]).length,10,file);
+  const t=require('../src/locales/loyalty/'+lang+'.json');
+  for(const kind of ['customer','employee']){
+    const sub='/'+prefix(lang)+'business/loyalty/'+kind+'s/';
+    const group=body.split('class="navmenu '+kind+'s-menu">')[1]?.split('</details>')[0];
+    assert(group?.includes(t[kind].title),file);
+    assert.deepEqual([...group.matchAll(/<a href="([^"]+)"/g)].map(m=>new URL(m[1],at).href),
+      [sub,'/'+prefix(lang)+'loyalty/respond/#demo='+kind,sub+'#calculation','/loyalty-ui/'+lang+'-'+kind+'.pdf',sub+'#prices'].map(path=>new URL(path,siteUrl).href),file);
+  }
   assert(!body.includes('Мой портрет')&&!body.includes('undefined'),file);
   menus++;
 }

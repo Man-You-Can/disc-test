@@ -40,8 +40,10 @@
 .nav-list a:nth-child(5){--tone:var(--i)}
 .nav-list a:nth-child(6){--tone:var(--c)}
 .nav-list a:nth-child(7){--tone:#38afa8}
-.nav-list a:nth-child(8):not(:last-child){--tone:#5a68d1}
-.nav-list a:nth-child(9){grid-column:1/-1;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+.nav-list a:has(.nav-i-circle){--tone:#5a68d1}
+.nav-list a:has(.nav-i-customers){--tone:#15978c}
+.nav-list a:has(.nav-i-employees){--tone:#a26ac7}
+.nav-list a:last-child{grid-column:1/-1;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
 .navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
 .navmenu .cur::before{background:var(--ink)}
 .navdrop{margin:4px 0 8px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
@@ -117,6 +119,7 @@
 }
 @media screen and (max-width:620px){
   .nav-list{grid-template-columns:minmax(0,1fr)}
+  .nav-list a{padding-block:5px}
 }
 @media screen and (max-width:445px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
