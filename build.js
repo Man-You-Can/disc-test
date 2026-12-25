@@ -545,6 +545,8 @@ const attachment = require('./src/attachment/site');
 const iqGuide = require('./src/iq-pilot/guide');
 const eqGuide = require('./src/eq');
 const types = require('./src/types');
+const soc=require('./src/socionics');
+const pathsFor=L=>L.lang==='ru'?{...testPaths,socionics:soc.prefix}:testPaths;
 const testPaths = {types:types.prefix,eq:eqGuide.prefix,iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
 function attachmentDocument(L) {
   const {ui,names} = attachment.data(L.lang);
@@ -584,6 +586,7 @@ const navHtmlFor = (L, rootRel, cur) => {
     L.content.temperament && ['wave', L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu'],
     hasTests(L) && ['iq', L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu'],
     hasTests(L) && types.nav(L,testLabel),
+    hasTests(L) && L.lang==='ru' && soc.nav(testLabel),
     hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu'],
     process.env.F360_SITE==='1' && process.env.F360_VISIBLE==='1' && require('./src/feedback360/search').menu(L.lang),
     ...(process.env.LOYALTY_SITE==='1' && process.env.LOYALTY_VISIBLE==='1' ? require('./src/navigation/loyalty')(L.lang) : [])
@@ -593,7 +596,7 @@ const navHtmlFor = (L, rootRel, cur) => {
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],[testPaths.eq,eqGuide.read(L).name],[types.prefix,types.read(L.lang).ui[0]],['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],[testPaths.eq,eqGuide.read(L).name],[types.prefix,types.read(L.lang).ui[0]],...(L.lang==='ru'?[[soc.prefix,'Соционика']]:[]),['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -730,7 +733,7 @@ const homeLocale = L => Object.assign({}, L, {
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
-    L.content.eqHome ? {eqHome:L.content.eqHome,typesHome:L.content.typesHome} : {},
+    L.content.eqHome ? {eqHome:L.content.eqHome,typesHome:L.content.typesHome,socHome:L.content.socHome} : {},
     L.content.iqHome ? {iqHome:L.content.iqHome} : {},
     L.content.attachmentHome ? {attachmentHome:L.content.attachmentHome} : {},
     L.content.careerTest ? {careerTest:{home:L.content.careerTest.home}} : {},
@@ -793,6 +796,7 @@ for (const L of locales) {
   if (hasTests(L)) {
     const {ui, names} = attachment.data(L.lang);
     const iq = L.content.tests.iq;
+    if(L.lang==='ru')L.content.socHome={...soc.card, facts:soc.card.facts.slice(0,2).join(' · '),href:href(L)+soc.prefix};
     const typeCard = types.card(L);
     L.content.typesHome={...typeCard, facts:typeCard.facts.slice(0,2).join(' · '),href:href(L)+types.prefix};
     const eq = eqGuide.card(L);
@@ -944,7 +948,7 @@ function testReferences(L, sub) {
   if (!directory && !papers && !work) return '';
   const base = '../'.repeat(sub.split('/').length - 1);
   const link = (path, label) => `<a href="${base}${path}">${escFull(label)}</a>`;
-  const paths = testCatalog(C,L).items.map(it => ({name:it.name, path:testPaths[it.test]}));
+  const paths = testCatalog(C,L).items.map(it => ({name:it.name, path:pathsFor(L)[it.test]}));
   const section = (kind, title, rows) =>
     `<section class="test-links ${kind}"><h2>${title}</h2><ul>${rows.map(row => `<li>${row}</li>`).join('')}</ul></section>`;
   if (directory) {
@@ -1183,8 +1187,8 @@ for (const L of locales) {
   // Keep the free tests separate from paid reports and group services.
   const freeTests = (explain = false) => {
     if (!C.temperament || !hasTests(L)) return '';
-    const items = testCatalog(C,L).items.concat(types.card(L)).map(it =>
-      `<li><a href="../${testPaths[it.test]}">${escFull(it.name)}</a>${explain ? `<p>${escFull(it.text)}</p>` : ''}</li>`).join('');
+    const items = testCatalog(C,L).items.concat(types.card(L),L.lang==='ru'?[soc.card]:[]).map(it =>
+      `<li><a href="../${pathsFor(L)[it.test]}">${escFull(it.name)}</a>${explain ? `<p>${escFull(it.text)}</p>` : ''}</li>`).join('');
     return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
       `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
   };
@@ -2050,6 +2054,7 @@ for (const L of locales) {
           writeContentPage(L, testPaths.career+slug+'/', article);
       }
       writeContentPage(L,types.prefix,types.page(L,escFull,langPair(L)[0],payEndpoint));
+      if(L.lang==='ru')for(const [sub,page] of soc.pages(L,escFull,payEndpoint))writeContentPage(L,sub,page);
       for(const [sub,page] of eqGuide.pages(L,escFull,urlOf(L.lang))) writeContentPage(L,sub,page);
       eqGuide.samples(L,path.join(OUT,pathOf(L.lang),testPaths.eq));
       for(const [sub,page] of iqGuide.pages(L,escFull,siteUrl,urlOf(L.lang))) writeContentPage(L,sub,page);
@@ -2058,11 +2063,11 @@ for (const L of locales) {
       for(const [sub,page] of attachment.pages(L,escFull,{endpoint:payEndpoint,site:cfg.siteUrl,minutes:offerMinutes,
         regular:langPair(L)[0],price:langPair(L)[1],lang:L.lang,currency:C.services.currency},atForm,path.join(OUT,pathOf(L.lang),testPaths.attachment)))
         writeContentPage(L,sub,page);
-      const T = types.catalog(L,eqGuide.catalog(L,testCatalog(C,L))), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
+      const T = soc.catalog(L,types.catalog(L,eqGuide.catalog(L,testCatalog(C,L)))), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
       // IQ has no printable questionnaire. Include it in the interactive directory only.
       T.items.push({test:'iq', ...T.iq, more:T.iqGuide.labels.what});
-      for(const item of T.items)if(!Object.hasOwn(testPaths,item.test))throw Error('Missing test route and result email configuration: '+item.test);
-      const TEST_LINKS = { types:{href:'../'+types.prefix,more:'../'+types.prefix+'#method',worksheet:false}, eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      for(const item of T.items)if(!Object.hasOwn(pathsFor(L),item.test))throw Error('Missing test route and result email configuration: '+item.test);
+      const TEST_LINKS = { socionics:{href:'../socionics/',more:'../socionics/method/',worksheet:false}, types:{href:'../'+types.prefix,more:'../'+types.prefix+'#method',worksheet:false}, eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
@@ -2082,7 +2087,7 @@ for (const L of locales) {
       writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.careerTest ? '.tcard{min-width:0;overflow-wrap:anywhere;background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
         content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p>${testGuide.chooser(T, TEST_LINKS, escFull, arrow(L))}<div class="tcards">${cards}</div>` +
           `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
-        ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + testPaths[it.test] })) }] });
+        ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + pathsFor(L)[it.test] })) }] });
     }
     // /extended-report/ — страница расширенного отчёта: что внутри, листы образца картинками, сравнение с кратким отчётом, цена.
     // Блок покупки по умолчанию ведёт на тест. У кого результат сохранён на этом устройстве (disc.last), тому скрипт страницы меняет его:
@@ -2379,6 +2384,7 @@ for (const lang of thinkingIntl.languages) {
 }
 for (const L of locales) {
   if(hasTests(L))require('./src/eq/product').docs(path.join(OUT,pathOf(L.lang)),L.lang,eqGuide.read(L),escFull);
+  if(hasTests(L)&&L.lang==='ru')soc.docs(path.join(OUT,pathOf(L.lang)));
   if(hasTests(L))types.docs(path.join(OUT,pathOf(L.lang)),L.lang,langPair(L)[0],escFull);
   if(hasServices(L))require('./src/services/build').finish(path.join(OUT,pathOf(L.lang)),L,escFull,langPair(L)[0]);
   const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
@@ -2394,7 +2400,7 @@ if(process.env.F360_SITE==='1') require('./src/feedback360/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
 });
 // Common optional email step for every individual online test.
-require('./src/result-email/build').publish({OUT,locales,testPaths,pathOf,endpoint:cfg.sendEndpoint,
+require('./src/result-email/build').publish({OUT,locales,pathsFor,pathOf,endpoint:cfg.sendEndpoint,
   token:cfg.sendToken,enabled:!!(pdOn && resultEmail && emailStep && cfg.sendEndpoint),newsletter,pdConsentText,escFull});
 if(process.env.LOYALTY_SITE==='1') require('./src/loyalty/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader

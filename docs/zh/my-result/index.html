@@ -7,7 +7,14 @@ function resultSummary(test, scores) {
   let title=test.name, text=test.note, extra='';
   const top=scores.indexOf(Math.max(...scores));
   const band=n=>n<=(test.attachment?37:35)?'L':n>=(test.attachment?63:65)?'H':'M';
-  if(test.kind==='types'){
+  if(test.kind==='socionics'){
+    const sides=scores.map(n=>n<14?0:n>18?1:null);
+    const ids=sides.reduce((ids,v)=>ids.flatMap(i=>v===null?[i*2,i*2+1]:[i*2+v]),[0]);
+    title=ids.length<=2?ids.map(i=>test.names[i]).join(' / '):'Смешанный профиль';
+    text=sides.map((v,i)=>test.axes[i][2+(v??2)]).join(' ');
+    extra='Чем выше балл, тем ближе правый полюс. '+test.note;
+    test={...test,labels:test.axes.map(row=>row[0]+' → '+row[1])};
+  }else if(test.kind==='types'){
     const poles=scores.map((n,i)=>2*i+Number(n>=3));
     title=test.names[poles.reduce((n,k)=>2*n+k%2,0)];
     text=poles.map(k=>test.summary[k]).join(' ');

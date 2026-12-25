@@ -23,6 +23,7 @@ function catalog(L){
    career:{kind:'interest',name:g.name,labels:groups.map(x=>x.name),max:20,note:g.scoresNote,readings:groups.map(x=>x.detail)},
    attachment:{kind:'pair',attachment:true,name:a.names[1],labels:[a.ui.anx,a.ui.avo],max:100,note:a.ui.limit,
      profiles:Object.fromEntries(Object.entries(a.profiles).map(([k,p])=>[k,[p.title,p.summary]]))},
+   ...(lang==='ru'?{socionics:require('../socionics').descriptor()}:{}),
    types:require('../types').descriptor(lang),
    eq:{kind:'emotion',name:eq.meta[2],labels:eq.topics,max:4,note:eq.ui.count,readings:eq.practices},
    iq:{kind:'tasks',name:C.tests.iq.name,labels:Array.from('msnv').map(k=>(iq.form||require('../iq-pilot/international').pack(lang).L)[k]),max:6,note:scale,points:iq.seo.points,correct}
@@ -32,7 +33,7 @@ function catalog(L){
  const style='*{box-sizing:border-box}body{max-width:680px;margin:6vh auto;padding:24px;color:#1b2735;background:white;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid #dfe4ea;font-size:15px}.brand{font-weight:bold;letter-spacing:1px;color:#36546c}h1,h2{line-height:1.28}a{color:#215388}@page{size:A4;margin:16mm}@media print{body{margin:0;padding:0;font-size:11pt}a{display:none}}';
  return {form,terms,tests,style};
 }
-function publish({OUT,locales,testPaths,pathOf,endpoint,token,enabled,newsletter,pdConsentText,escFull}){
+function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,pdConsentText,escFull}){
  const all={},script=read('client.js'),summary=read('summary.js').split("if(typeof module")[0],css=read('style.css');
  for(const L of locales){
    const {lang}=L,dir=path.join(OUT,pathOf(lang)),d=catalog(L),f=d.form;
@@ -50,7 +51,7 @@ function publish({OUT,locales,testPaths,pathOf,endpoint,token,enabled,newsletter
    const hash=require('node:crypto').createHash('sha256').update(shared).digest('hex').slice(0,14);
    const js='result-email-'+lang+'-'+hash+'.js';
    fs.writeFileSync(path.join(OUT,js),shared);
-   for(const [key,sub] of Object.entries(testPaths)){
+   for(const [key,sub] of Object.entries(pathsFor(L))){
      const file=path.join(dir,sub,'index.html'),old=fs.readFileSync(file,'utf8');
      const descriptor=d.tests[key];
      if(!descriptor?.name || (key!=='disc' && (!descriptor.labels?.length || !descriptor.max)) ||
