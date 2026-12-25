@@ -5,7 +5,7 @@
 #result-email .ehead,#result-email .brand,#result-email .completed,#result-email .wordmark,#result-email .heading{display:flex;align-items:center}
 #result-email .ehead{justify-content:space-between;padding:21px 0;gap:8px}
 #result-email .brand{font-family:Unbounded,Arial,sans-serif;font-size:15px;letter-spacing:.015em;font-weight:500;gap:9px}
-#result-email .wordmark{font:600 16px/1.1 Unbounded,Arial,sans-serif;gap:.32em;letter-spacing:-.04em}
+#result-email .wordmark{font:600 16px/1.1 Unbounded,Arial,sans-serif;gap:.32em;letter-spacing:.06em}
 #result-email .wordmark svg{flex:none;width:1.35em;height:1.35em}
 #result-email .completed{gap:5px;font:13px 'Golos Text',Arial; color:var(--green)}
 #result-email .completed svg{height:16px;width:16px}

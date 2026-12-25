@@ -42,7 +42,7 @@
 }
 #disc-founder-__LANG__ .df-top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
 #disc-founder-__LANG__ .df-brand>svg{stroke:none;flex:none;width:1.35em;height:1.35em}
-#disc-founder-__LANG__ .df-brand{display:inline-flex;align-items:center;gap:.32em;font:600 18px/1.1 var(--font-head);letter-spacing:-.04em;white-space:nowrap}
+#disc-founder-__LANG__ .df-brand{display:inline-flex;align-items:center;gap:.32em;font:600 18px/1.1 var(--font-head);letter-spacing:.06em;white-space:nowrap}
 #disc-founder-__LANG__ .df-nav{display:flex;gap:clamp(16px,2.65vw,34px);align-items:stretch;font:500 14px/1.4 var(--font-body);align-self:stretch}
 #disc-founder-__LANG__ .df-nav a{display:flex;align-items:center;position:relative}
 #disc-founder-__LANG__ .df-nav[data-shown] .nav-mobile-accounts{display:block;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}

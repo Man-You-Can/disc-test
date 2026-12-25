@@ -138,7 +138,7 @@ function senderName() {
   return SENDER_NAME || 'Selfmio';
 }
 function mailLogo() {
-  return '<img src="https://disc-test.org/img/selfmio-mail.png" width="134" height="32" alt="Selfmio" dir="ltr" style="display:inline-block;vertical-align:middle;border:0;border-radius:4px;background:#fff;color:#1b2027;font:bold 20px/32px Arial,sans-serif">';
+  return '<img src="https://disc-test.org/img/selfmio-mail-v3.png" width="150" height="32" alt="Selfmio" dir="ltr" style="display:inline-block;vertical-align:middle;border:0;border-radius:4px;background:#fff;color:#1b2027;font:bold 20px/32px Arial,sans-serif">';
 }
 function sendMail(o) {
   var opts = { name: o.name || senderName('en'), htmlBody: o.htmlBody }, from = senderAlias();

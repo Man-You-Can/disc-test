@@ -62,7 +62,7 @@ button,.btn,.pill{overflow-wrap:anywhere;white-space:normal}
 :lang(ar) :is(h1,h2,h3,.sum){letter-spacing:normal;line-height:1.55}
 @media(max-width:740px){html[dir=rtl] .ring:after{transform:scaleX(-1)}}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 16px}
-.brand{font:600 18px/1.1 var(--font-head);letter-spacing:-.04em;display:flex;align-items:center;gap:.32em;white-space:nowrap;color:inherit;text-decoration:none;border-radius:6px}
+.brand{font:600 18px/1.1 var(--font-head);letter-spacing:.06em;display:flex;align-items:center;gap:.32em;white-space:nowrap;color:inherit;text-decoration:none;border-radius:6px}
 .brand:hover{opacity:.75}
 .brand>svg{flex:none;width:1.35em;height:1.35em}
 .tools{display:flex;align-items:center;gap:12px;min-width:0}

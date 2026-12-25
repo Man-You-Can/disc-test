@@ -95,7 +95,7 @@ check('Selfmio sender in every language', mail.name === 'Selfmio' && Object.keys
 function onlyLogo(html) {
   const images = html.match(/<img [^>]+>/g) || [];
   return images.length === 1 && images[0] === ctx.mailLogo() &&
-    images[0].includes('src="https://disc-test.org/img/selfmio-mail.png"') && images[0].includes('alt="Selfmio"');
+    images[0].includes('src="https://disc-test.org/img/selfmio-mail-v3.png" width="150" height="32"') && images[0].includes('alt="Selfmio"');
 }
 check('result has one static Selfmio logo', onlyLogo(mail.htmlBody));
 check('sent from the domain address', mail.from === 'info@disc-test.org');
