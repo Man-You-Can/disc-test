@@ -54,18 +54,37 @@ async function run(browser,lang){
     const box=await page.locator(selector).boundingBox();
     if(!box||box.x<-.5||box.x+box.width>width+.5||box.y+box.height>801) errors.push([lang,width,selector,box]);
   };
+  const checkScroll=async()=>{
+    await page.waitForFunction(()=>document.documentElement.scrollHeight>innerHeight);
+    const state=await page.evaluate(async()=>{
+      await document.fonts.ready;
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+      const bar=document.querySelector('.topbar,.df-header').getBoundingClientRect();
+      return {y:scrollY,top:bar.top,height:bar.height,padding:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)};
+    });
+    const mobile=page.viewportSize().width<=724;
+    const where=lang+' '+page.url()+' '+page.viewportSize().width;
+    assert(state.y>0,where+' must scroll');
+    assert(Math.abs(state.top+(mobile?0:state.y))<1,where+' header position');
+    if(mobile)assert(state.padding>=state.height,where+' anchor clearance');
+  };
   const home=origin+prefix+'/';
   await page.goto(home);
   for (const w of [320,354,355,360,375,386,390,412,446,600,724,725,765,791,850,925,1024,1100,1200,1366]){
     await measure(w,'home');
     if([320,390,791,1366].includes(w))await screenshot('header-'+w,150);
+    if([320,724,725,1366].includes(w)){
+      await checkScroll();
+      await page.evaluate(()=>window.scrollTo(0,0));
+    }
   }
   for(const w of [390,1280]){
     await measure(w,'home');
+    if(w===390)await checkScroll();
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
-    assert.equal(await page.locator('.nav-list a:visible').count(),11);
-    assert.equal(await page.locator('.nav-list a:nth-child(8)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
+    assert.equal(await page.locator('.nav-list a:visible').count(),lang==='ru'?13:12);
+    assert.equal(await page.locator('.nav-list a:has(.nav-i-circle)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
     assert.equal(await page.locator('.nav-list a:last-child').evaluate(a=>a.pathname),prefix+'/tests/');
     const t=require('../src/locales/loyalty/'+lang+'.json');
     for(const kind of ['customer','employee']){
@@ -104,6 +123,7 @@ async function run(browser,lang){
     await page.locator('.nav-catalog>summary').press('Enter');
     await click('.nav-catalog .nav-dismiss');
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
+    await page.evaluate(()=>window.scrollTo(0,0));
   }
   await measure(320,'home');
   await click('.nav-catalog>summary');
@@ -132,6 +152,12 @@ async function run(browser,lang){
   await click('#start');
   assert(await page.locator('.nav-accounts').isHidden(),lang);
   assert(await page.locator('#step').isVisible(),lang);
+  for(const sub of ['portrait/','business/loyalty/customers/','about/']){
+    await page.goto(home+sub);
+    await checkScroll();
+  }
+  await click('.df-topjump');
+  await page.waitForFunction(()=>window.scrollY===0);
   await page.close();
   console.log(lang,'OK');
 }

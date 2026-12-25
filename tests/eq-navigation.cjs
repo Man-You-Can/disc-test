@@ -51,7 +51,7 @@ for(const lang of cfg.languages){
   for(const [,href] of cards)assert.equal(new URL(href,new URL(f,site)).href,route(lang),f);
   if(sub){
     const collect=ld(s).find(t=>t['@type']==='ItemList').itemListElement;
-    assert.equal(collect.length,8,f);assert.equal(collect.filter(o=>o.url===route(lang)).length,1,f);
+    assert.equal(collect.length,lang==='ru'?9:8,f);assert.equal(collect.filter(o=>o.url===route(lang)).length,1,f);
     assert(main.includes('href="../emotional-intelligence/what/"'),f);
   }
  }

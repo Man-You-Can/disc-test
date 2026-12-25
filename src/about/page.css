@@ -35,6 +35,11 @@
 #disc-founder-__LANG__ .df-space{padding-block:clamp(46px,6.6vw,80px)}
 #disc-founder-__LANG__ .df-white{background:var(--surface)}
 #disc-founder-__LANG__ .df-header{border-bottom:1px solid var(--rule);position:relative;z-index:3}
+@media screen and (max-width:724px){
+  html{scroll-padding-top:74px}
+  #disc-founder-__LANG__ .df-header{position:sticky;top:0;background:var(--paper)}
+  #disc-founder-__LANG__ .df-nav[data-shown]{max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}
+}
 #disc-founder-__LANG__ .df-top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
 #disc-founder-__LANG__ .df-brand{display:inline-flex;align-items:center;gap:10px;font:500 16px/1.4 var(--font-head);letter-spacing:-.025em;white-space:nowrap}
 #disc-founder-__LANG__ .df-dots{display:flex;align-items:center;gap:3px}

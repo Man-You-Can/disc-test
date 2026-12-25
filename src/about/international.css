@@ -70,6 +70,7 @@
   #disc-founder-__LANG__ .df-cta{padding-inline:15px}
   #disc-founder-__LANG__[dir="rtl"] .df-choose select{font-size:15px}
 }
+@media screen and (max-width:535px){html{scroll-padding-top:120px}}
 @media (max-width:535px){
   #disc-founder-__LANG__ .df-top{display:grid;grid-template-rows:56px auto;padding-bottom:10px}
   #disc-founder-__LANG__ .df-utilities{display:contents}

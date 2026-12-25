@@ -14,7 +14,8 @@ function run(data){
    const heading=stage.querySelector('h1');
    heading.focus({preventScroll:true});
    const top=stage.getBoundingClientRect().top;
-   if(top<55||top>innerHeight*.32)scrollTo(0,Math.max(0,scrollY+top-84));
+   const padding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+   if(top<Math.max(55,padding)||top>innerHeight*.32)scrollTo(0,Math.max(0,scrollY+top-Math.max(84,padding)));
  }
  function showScreen(){
    welcome.hidden=true;stage.hidden=false;el('buy').hidden=true;

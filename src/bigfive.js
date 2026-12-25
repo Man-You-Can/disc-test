@@ -107,7 +107,10 @@ function initBigFive(o){
 
   function level(p){ return p <= 15 ? 0 : p <= 35 ? 1 : p <= 64 ? 2 : p <= 84 ? 3 : 4; }
   function tier(p){ return p <= 35 ? 'low' : p >= 65 ? 'high' : 'mid'; }
-  function top(offset){ try{ window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - (offset || 70))); }catch(e){} }
+  function top(offset){
+    var padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - Math.max(offset || 70, padding)));
+  }
   function showAbout(on){ if(about) about.hidden = !on; }
 
   /* ---- стартовый экран: продолжить / прошлый результат ---- */
