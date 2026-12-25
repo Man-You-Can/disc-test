@@ -132,10 +132,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-bo
 html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 16px}
-.brand{font-family:var(--font-head);font-weight:500;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:6px}
+.brand{font:600 18px/1.1 var(--font-head);letter-spacing:-.04em;display:flex;align-items:center;gap:.32em;white-space:nowrap;color:inherit;text-decoration:none;border-radius:6px}
 .brand:hover{opacity:.75}
-.brand .dots{display:inline-flex;gap:3px;direction:ltr}
-.brand .dots i{width:8px;height:8px;border-radius:50%;display:block}
+.brand>svg{flex:none;width:1.35em;height:1.35em}
 .tools{display:flex;align-items:center;gap:12px;min-width:0}
 .step{font-family:var(--font-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* телефон: подпись экрана («Результат участника», «Администратор») вместе с названием и кнопкой языка шире экрана — ставим её отдельной строкой под названием */
@@ -264,8 +263,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
   .nav-accounts{gap:6px}
   .nav-accounts a{gap:5px;padding-inline:8px}
   .nav-section>summary{padding-inline:6px;gap:4px}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px;gap:7px}
-  .topbar:has(.sitenav:not([hidden])) .dots i{height:7px;width:7px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:16px}
 }
 @media screen and (max-width:849px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:none}
@@ -314,7 +312,6 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 }
 @media screen and (max-width:445px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
-  .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
   .nav-section>summary{padding-inline:2px}
 }
 @media screen and (max-width:410px){
@@ -323,13 +320,12 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 }
 @media screen and (max-width:385px){
   .sitenav{font-size:13px}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:15px}
   .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
 }
 @media screen and (max-width:354px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
-  .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px}
   .nav-catalog>summary .nav-i-down{display:none}
 }
 
@@ -1044,12 +1040,8 @@ body.has-consent{padding-bottom:160px}
   #disc-founder-ru .df-nav[data-shown]{max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}
 }
 #disc-founder-ru .df-top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
-#disc-founder-ru .df-brand{display:inline-flex;align-items:center;gap:10px;font:500 16px/1.4 var(--font-head);letter-spacing:-.025em;white-space:nowrap}
-#disc-founder-ru .df-dots{display:flex;align-items:center;gap:3px}
-#disc-founder-ru .df-dots i{width:9px;height:9px;border-radius:50%;background:var(--d)}
-#disc-founder-ru .df-dots i:nth-child(2){background:var(--i)}
-#disc-founder-ru .df-dots i:nth-child(3){background:var(--s)}
-#disc-founder-ru .df-dots i:nth-child(4){background:var(--c)}
+#disc-founder-ru .df-brand>svg{stroke:none;flex:none;width:1.35em;height:1.35em}
+#disc-founder-ru .df-brand{display:inline-flex;align-items:center;gap:.32em;font:600 18px/1.1 var(--font-head);letter-spacing:-.04em;white-space:nowrap}
 #disc-founder-ru .df-nav{display:flex;gap:clamp(16px,2.65vw,34px);align-items:stretch;font:500 14px/1.4 var(--font-body);align-self:stretch}
 #disc-founder-ru .df-nav a{display:flex;align-items:center;position:relative}
 #disc-founder-ru .df-nav[data-shown] .nav-mobile-accounts{display:block;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}
@@ -1140,8 +1132,7 @@ body.has-consent{padding-bottom:160px}
 @media (max-width:860px){
   #disc-founder-ru .df-shell{width:90%}
   #disc-founder-ru .df-top{gap:12px;min-height:64px}
-  #disc-founder-ru .df-brand{gap:7px;font-size:14px}
-  #disc-founder-ru .df-brand i{width:8px;height:8px}
+  #disc-founder-ru .df-brand{font-size:14px}
   #disc-founder-ru .df-nav{gap:2.5vw;font-size:13px}
   #disc-founder-ru .df-utilities{gap:4px}
   #disc-founder-ru .df-topmail{font-size:13px;padding:0 12px}
@@ -1216,8 +1207,8 @@ body.has-consent{padding-bottom:160px}
 <div id="df-start"></div>
 <header class="df-header">
   <div class="df-shell df-top">
-    <a class="df-brand" href="../">
-      <span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Тест DISC
+    <a class="df-brand" dir="ltr" href="../">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="#D65346" d="M2 19C2 8.5 9.5 2 19 2H22V19Q22 22 19 22H2Z"/><circle fill="#E59C1B" cx="36" cy="12" r="10"/><path fill="#30936A" d="M2 26H19Q22 26 22 29V46H19C9.5 46 2 39.5 2 29Z"/><path fill="#3B6FB6" d="M26 26H46C46 38 38 46 26 46Z"/></svg>Selfmio
     </a>
     <nav class="df-nav" id="df-menu" aria-label="Разделы страницы">
       <div class="nav-mobile-accounts"><a href="../portrait/" class="personal-link"><svg class="nav-icon nav-i-user" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/></svg><span>Личный кабинет</span></a><a href="../business/account/" class="company-link"><svg class="nav-icon nav-i-company" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/></svg><span>Кабинет компании</span></a></div>
@@ -1458,7 +1449,7 @@ body.has-consent{padding-bottom:160px}
   </section>
 </article>
 <footer class="df-shell df-footer">
-  <a class="df-brand" href="#df-start"><span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Тест DISC</a>
+  <a class="df-brand" dir="ltr" href="#df-start"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="#D65346" d="M2 19C2 8.5 9.5 2 19 2H22V19Q22 22 19 22H2Z"/><circle fill="#E59C1B" cx="36" cy="12" r="10"/><path fill="#30936A" d="M2 26H19Q22 26 22 29V46H19C9.5 46 2 39.5 2 29Z"/><path fill="#3B6FB6" d="M26 26H46C46 38 38 46 26 46Z"/></svg>Selfmio</a>
   <div class="df-legal">
     <span>© 2026 disc-test.org</span>
     <a href="../tests/">Все тесты</a>

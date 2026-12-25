@@ -41,12 +41,8 @@
   #disc-founder-__LANG__ .df-nav[data-shown]{max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}
 }
 #disc-founder-__LANG__ .df-top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
-#disc-founder-__LANG__ .df-brand{display:inline-flex;align-items:center;gap:10px;font:500 16px/1.4 var(--font-head);letter-spacing:-.025em;white-space:nowrap}
-#disc-founder-__LANG__ .df-dots{display:flex;align-items:center;gap:3px}
-#disc-founder-__LANG__ .df-dots i{width:9px;height:9px;border-radius:50%;background:var(--d)}
-#disc-founder-__LANG__ .df-dots i:nth-child(2){background:var(--i)}
-#disc-founder-__LANG__ .df-dots i:nth-child(3){background:var(--s)}
-#disc-founder-__LANG__ .df-dots i:nth-child(4){background:var(--c)}
+#disc-founder-__LANG__ .df-brand>svg{stroke:none;flex:none;width:1.35em;height:1.35em}
+#disc-founder-__LANG__ .df-brand{display:inline-flex;align-items:center;gap:.32em;font:600 18px/1.1 var(--font-head);letter-spacing:-.04em;white-space:nowrap}
 #disc-founder-__LANG__ .df-nav{display:flex;gap:clamp(16px,2.65vw,34px);align-items:stretch;font:500 14px/1.4 var(--font-body);align-self:stretch}
 #disc-founder-__LANG__ .df-nav a{display:flex;align-items:center;position:relative}
 #disc-founder-__LANG__ .df-nav[data-shown] .nav-mobile-accounts{display:block;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}
@@ -137,8 +133,7 @@
 @media (max-width:860px){
   #disc-founder-__LANG__ .df-shell{width:90%}
   #disc-founder-__LANG__ .df-top{gap:12px;min-height:64px}
-  #disc-founder-__LANG__ .df-brand{gap:7px;font-size:14px}
-  #disc-founder-__LANG__ .df-brand i{width:8px;height:8px}
+  #disc-founder-__LANG__ .df-brand{font-size:14px}
   #disc-founder-__LANG__ .df-nav{gap:2.5vw;font-size:13px}
   #disc-founder-__LANG__ .df-utilities{gap:4px}
   #disc-founder-__LANG__ .df-topmail{font-size:13px;padding:0 12px}

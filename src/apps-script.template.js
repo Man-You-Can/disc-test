@@ -42,7 +42,7 @@
 var SITE_URL = '__SITE_URL__';
 var TOKEN = '__SEND_TOKEN__';        // '' — без проверки токена
 var OWNER_COPY = '';                 // e-mail для скрытой копии каждого результата; '' — не отправлять
-var SENDER_NAME = '';                // имя отправителя; '' — название теста на языке участника и домен: «Тест DISC · disc-test.org»
+var SENDER_NAME = '';                // необязательное переопределение имени Selfmio
 var SENDER_EMAIL = '__SENDER_EMAIL__';  // адрес отправителя: должен быть добавлен в Gmail → Настройки → Аккаунты → «Отправлять письма как»; '' — основной адрес аккаунта
 var ATTACH_PDF = true;               // прикладывать к письму PDF с полным отчётом
 var EXTENDED_PRICE_RUB = __PRICE_RUB__;  // цена расширенного отчёта в рублях (servicePriceRub в site.config.json): по ней свой сервер создаёт заказ; 0 — услуги нет
@@ -133,11 +133,12 @@ function senderAlias() {
   cache.put(key, ok ? '1' : '0', 600);
   return ok ? SENDER_EMAIL : '';
 }
-/** Имя отправителя: SENDER_NAME, а если оно пустое — бренд на языке письма и домен сайта. */
-function senderName(lang) {
-  if (SENDER_NAME) return SENDER_NAME;
-  var L = DATA[lang] || DATA.en;
-  return ((L && L.brand) || 'DISC Test') + ' · ' + SITE_URL.replace(/^https?:\/\//, '');
+// Имя сервиса общее для всех языков. Названия методик остаются в DATA.
+function senderName() {
+  return SENDER_NAME || 'Selfmio';
+}
+function mailLogo() {
+  return '<img src="https://disc-test.org/img/selfmio-mail.png" width="134" height="32" alt="Selfmio" dir="ltr" style="display:inline-block;vertical-align:middle;border:0;border-radius:4px;background:#fff;color:#1b2027;font:bold 20px/32px Arial,sans-serif">';
 }
 function sendMail(o) {
   var opts = { name: o.name || senderName('en'), htmlBody: o.htmlBody }, from = senderAlias();
@@ -314,7 +315,7 @@ function composePayRemindMail(r, lang, o) {
   var html = '<!DOCTYPE html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="margin:0;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#1B2027">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5B6470;font-weight:bold">DISC</p>' +
+    '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<p style="margin:0 0 8px">' + esc(greeting) + '</p>' +
     '<p style="margin:0 0 14px">' + esc(fmt(X.intro, vars)) + '</p>' +
     '<p style="margin:0 0 2px;font-size:34px;font-weight:bold;line-height:1">' + badge + '&nbsp; ' + esc(prof.name) + '</p>' +
@@ -339,7 +340,7 @@ function composeSubscribeMail(lang, url) {
   var html = '<!DOCTYPE html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="margin:0;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#1B2027">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5B6470;font-weight:bold">DISC</p>' +
+    '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<p style="margin:0 0 14px">' + esc(fmt(X.intro, vars)) + '</p>' +
     '<p style="margin:0 0 14px">' + esc(fmt(X.action, vars)) + '</p>' +
     '<p style="margin:0 0 22px"><a href="' + esc(url) + '" style="display:inline-block;background:#1B2027;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px">' + esc(X.button) + '</a></p>' +
@@ -357,6 +358,7 @@ function composePaperMail(lang, product, link, unsubUrl) {
   var intro = custom && X.intro || fmt(M.intro,vars), guide = X.guide.map(function(g){return fmt(g,vars);});
   var html = '<!doctype html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="background:#f3f4f6;padding:20px">' +
     '<div style="max-width:540px;margin:auto;background:white;color:#1b2027;padding:24px;border-radius:12px;font:16px/1.5 Arial,sans-serif">' +
+    '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<b>' + esc(custom ? X.title : vars.test) + '</b><p>' + esc(intro) + '</p><p><a style="display:inline-block;background:#1b2027;color:white;text-decoration:none;padding:12px 20px;border-radius:8px" href="' +
     esc(link) + '">' + esc(P.download) + '</a></p>' +
     '<h3>' + esc(X.guideTitle) + '</h3><ol>' + guide.map(function(g){return '<li>' + esc(g) + '</li>';}).join('') + '</ol>' +
@@ -388,7 +390,7 @@ function composeKitMail(lang, o) {
   var html = '<!DOCTYPE html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="margin:0;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#1B2027">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5B6470;font-weight:bold">DISC</p>' +
+    '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<p style="margin:0 0 8px">' + esc(X.hello) + '</p>' +
     '<p style="margin:0 0 18px">' + esc(intro) + '</p>' +
     '<p style="margin:0 0 18px"><a href="' + esc(o.zip) + '" style="display:inline-block;background:#1B2027;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px">' + esc(X.zip) + '</a></p>' +
@@ -450,7 +452,6 @@ function composePromoMail(r, lang, o) {
   var price = fmt(X.priceLine, { price: '\u0000' }).split('\u0000');
   // {site} в тексте — ссылка на главную версии (решение заказчика: «disc-test.org» в письме — всегда ссылкой)
   function withSite(s, vars, color) { return esc(fmt(s, Object.assign({ site: '\u0001' }, vars))).replace('\u0001', '<a href="' + esc(home) + '" style="color:' + color + '">' + esc(site) + '</a>'); }
-  var dot = function (k, m) { return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + COLORS[k] + ';margin-' + (rtl ? 'left' : 'right') + ':' + m + ';vertical-align:middle"></span>'; };
   var badge = '<span style="color:' + COLORS[c.p] + '">' + c.p + '</span>' + (c.s ? '<span style="color:' + COLORS[c.s] + ';font-size:22px">' + c.s + '</span>' : '');
   var rows = KEYS.map(function (k) {
     var p = pct(sc.net[k]);
@@ -466,8 +467,8 @@ function composePromoMail(r, lang, o) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
     // логотип сайта — четыре точки D, I, S, C разметкой, без картинки
-    '<p style="margin:0 0 16px;font-size:12px;line-height:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold"><a href="' + esc(home) + '" style="color:#5B6470;text-decoration:none">' +
-      dot('D', '3px') + dot('I', '3px') + dot('S', '3px') + dot('C', '10px') + '<span style="vertical-align:middle">DISC</span></a></p>' +
+    '<p style="margin:0 0 16px"><a href="' + esc(home) + '" style="color:#5B6470;text-decoration:none">' +
+      mailLogo() + '</a></p>' +
     '<p style="margin:0 0 8px">' + esc(greeting) + '</p>' +
     '<p style="margin:0 0 14px">' + withSite(X.intro, { date: day(tested) }, '#1B2027') + '</p>' +
     '<p style="margin:0 0 2px;font-size:34px;font-weight:bold;line-height:1">' + badge + '&nbsp; ' + esc(prof.name) + '</p>' +
@@ -545,7 +546,6 @@ function composePairMail(r, lang, o) {
   var subject = home ? X.subjectHome : name ? fmt(X.subject, { name: name }) : X.subjectNoName;
   var preheader = plain(X.preheader);
   var greeting = name ? fmt(L.email.greeting, { name: name }) : (L.promo && L.promo.greetingNoName) || L.email.greetingNoName || '';
-  var dot = function (k, m) { return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + COLORS[k] + ';margin-' + (rtl ? 'left' : 'right') + ':' + m + ';vertical-align:middle"></span>'; };
   var btn = function (href, t) { return '<a href="' + esc(href) + '" style="display:block;background:#1B2027;color:#ffffff;text-decoration:none;font-size:15px;font-weight:bold;text-align:center;padding:13px 8px;border-radius:8px">' + esc(t) + '</a>'; };
   var profile = '', textProfile = '';
   if (!home) {
@@ -575,8 +575,8 @@ function composePairMail(r, lang, o) {
     '<div style="display:none;max-height:0;max-width:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3F4F6;opacity:0">' + esc(preheader) + new Array(41).join('&#8199;&#847;') + '</div>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;line-height:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold"><a href="' + esc(link(homeUrl, 'logo')) + '" style="color:#5B6470;text-decoration:none">' +
-      dot('D', '3px') + dot('I', '3px') + dot('S', '3px') + dot('C', '10px') + '<span style="vertical-align:middle">DISC</span></a></p>' +
+    '<p style="margin:0 0 16px"><a href="' + esc(link(homeUrl, 'logo')) + '" style="color:#5B6470;text-decoration:none">' +
+      mailLogo() + '</a></p>' +
     '<p style="margin:0 0 8px">' + esc(greeting) + '</p>' + profile +
     '<p style="margin:0 0 14px">' + rich(home ? X.newsHome : X.news, {}, '#1B2027', 'site') + '</p>' +
     '<p style="margin:0 0 6px;font-weight:bold">' + esc(X.howTitle) + '</p>' +
@@ -642,7 +642,6 @@ function composeSaleMail(r, lang, o) {
     return Utilities.formatDate(d, 'Europe/Moscow', 'dd.MM.yyyy');
   }
   function withSite(s, v, color) { return esc(fmt(s, Object.assign({ site: '\u0001' }, v))).replace('\u0001', '<a href="' + esc(home) + '" style="color:' + color + '">' + esc(site) + '</a>'); }
-  var dot = function (k, m) { return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + COLORS[k] + ';margin-' + (rtl ? 'left' : 'right') + ':' + m + ';vertical-align:middle"></span>'; };
   var badge = '<span style="color:' + COLORS[c.p] + '">' + c.p + '</span>' + (c.s ? '<span style="color:' + COLORS[c.s] + ';font-size:22px">' + c.s + '</span>' : '');
   var price = fmt(P.priceLine, { price: '\u0000' }).split('\u0000');
   var image = P.image ? SITE_URL + '/extended/' + lang + '-mail.jpg' : '';
@@ -672,8 +671,8 @@ function composeSaleMail(r, lang, o) {
     '<div style="display:none;max-height:0;max-width:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3F4F6;opacity:0">' + esc(preheader) + new Array(41).join('&#8199;&#847;') + '</div>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;line-height:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold"><a href="' + esc(home) + '" style="color:#5B6470;text-decoration:none">' +
-      dot('D', '3px') + dot('I', '3px') + dot('S', '3px') + dot('C', '10px') + '<span style="vertical-align:middle">DISC</span></a></p>' +
+    '<p style="margin:0 0 16px"><a href="' + esc(home) + '" style="color:#5B6470;text-decoration:none">' +
+      mailLogo() + '</a></p>' +
     body + '<p style="margin:0 0 22px;font-size:13px;color:#5B6470">' + esc(P.free) + '</p>' + footer +
     '</td></tr></table></td></tr></table></body></html>';
   var text = greeting + '\n\n' + intro + '\n' + c.key + ' · ' + prof.name + ' (' + styleName + ')\n\n' +
@@ -708,7 +707,7 @@ function composeExtendedMail(r, lang, o) {
   var html = '<!DOCTYPE html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="margin:0;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#1B2027">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5B6470;font-weight:bold">DISC</p>' +
+    '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<p style="margin:0 0 8px">' + esc(greeting) + '</p>' +
     '<p style="margin:0 0 14px">' + esc(intro) + '</p>' +
     '<p style="margin:0 0 2px;font-size:34px;font-weight:bold;line-height:1">' + badge + '&nbsp; ' + esc(prof.name) + '</p>' +
@@ -1011,7 +1010,7 @@ function composeMail(r, lang, code, hasPdf, unsub) {
   var html = '<!DOCTYPE html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="margin:0;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#1B2027">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F4F6"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9DDE3;border-radius:14px"><tr><td style="padding:28px;font-size:16px;line-height:1.5">' +
-    '<p style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5B6470;font-weight:bold">DISC</p>' +
+    '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<p style="margin:0 0 8px">' + esc(greet(L, r.name)) + '</p>' +
     '<p style="margin:0 0 14px">' + esc(E.intro) + '</p>' +
     '<p style="margin:0 0 2px;font-size:34px;font-weight:bold;line-height:1">' + badge + '&nbsp; ' + esc(prof.name) + '</p>' +

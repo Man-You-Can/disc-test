@@ -119,7 +119,8 @@ const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
 const basePath = new URL(siteUrl + '/').pathname; // например "/disc-test/" или "/"
 const navigation = require('./src/navigation/build');
 const navCss = fs.readFileSync(path.join(SRC, 'navigation/style.css'), 'utf8');
-const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__NAV_CSS__', () => navCss);
+const selfmio = require('./src/selfmio');
+const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__SELFMIO__', selfmio).replace('__NAV_CSS__', () => navCss);
 const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
 if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const introJs = fs.readFileSync(path.join(SRC, 'intro.js'), 'utf8');
@@ -631,7 +632,7 @@ const writtenSubs = {}; // все записанные контентные ст
 const goneSubs = {};    // снятые страницы языка, на месте которых переадресация на главную (сейчас cv/): снятый язык ведёт туда же, сразу на главную
 const extraUrls = []; // для sitemap: файлы PDF {lang, loc, date}
 const ASSETS = path.join(SRC, 'assets');
-const nfTpl = fs.readFileSync(path.join(SRC, '404.html'), 'utf8');
+const nfTpl = fs.readFileSync(path.join(SRC, '404.html'), 'utf8').replace('__SELFMIO__', selfmio);
 
 // Шрифты размещены на самом сайте (src/assets/fonts, скачиваются scripts/fetch-fonts.js): нет запросов к Google,
 // что важно для GDPR (Германия) и для надёжности там, где Google Fonts блокируется или тормозит.
@@ -1069,6 +1070,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__LANG_SWITCHER__', () => switcher).replace('__NAV__', () => navHtml).replace('__CRUMBS__', () => crumbsHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__MATERIALS__', () => filterNav(materialsHtml(L, base, sub)))
     // **текст** в локали — жирный (с 2026-11-16: «отчёт о команде бесплатно» на «Для организаций» и «Услугах»); экранирование звёздочки не трогает
     .replace('__CONTENT__', () => opts.content.replace(/\*\*([^*<>]+?)\*\*/g, '<b>$1</b>') + updatedHtml)
+    .replaceAll('__SELFMIO__', selfmio)
     .replace('__CTA_FLOAT__', () => opts.content.includes('class="cta cta-top') || opts.content.includes('id="embedTest"') ? `<a class="btn ctafloat no-print" id="ctaFloat" href="${homeHref}" data-goal="cta-float">${esc(t('cta.button'))}</a>` : '')
     .replace(/__FOOTER__/g, esc(opts.footer || L.ui.footer)).replace(/__PRIVACY__/g, esc(opts.privacy || L.ui.privacy)).replace('__LEGAL__', () => (opts.freeTest ? '' : payMethodsHtml(L)) + (sub === 'contact/' ? legalHtml(L) : '') + rightsHtml(L)).replace('__LANG_LINKS__', () => links)
     .replace('__LOCALE_JSON__', () => JSON.stringify(miniL).replace(/</g, '\\u003c'))

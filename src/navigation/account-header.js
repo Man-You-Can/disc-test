@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const {escFull}=require('./languages');
+const selfmio=require('../selfmio');
 
 // Company locale changes replace the contents of the navigation, so attach
 // listeners only once, on the persistent header. No public page analytics here.
@@ -60,7 +60,7 @@ module.exports=function accountHeader(locales,{nav,fonts}={}){
     if(menus.has(code))return menus.get(code);
     const L=locales.find(x=>x.lang===code&&x.content)||require('../locales/'+code+'.json');
     const home=code==='en'?'/':'/'+code+'/';
-    const logo=brand.replace('href="./"','href="'+home+'"').replaceAll('__BRAND__',()=>escFull(L.brand));
+    const logo=brand.replace('href="./"','href="'+home+'"').replace('__SELFMIO__',selfmio);
     const markup=logo+'<nav class="sitenav no-print" id="sitenav">'+(nav?nav(L):'')+'</nav>';
     menus.set(code,markup);
     return markup;

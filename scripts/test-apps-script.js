@@ -91,7 +91,13 @@ check('html has link with code', mail.htmlBody.includes('/ru/#r=' + code));
 check('html has greeting with name', mail.htmlBody.includes('Иван Петров'));
 check('html has scores 83%', mail.htmlBody.includes('83%') && mail.htmlBody.includes('25%'));
 check('text body present', /Первопроходец/.test(mail.body) && mail.body.includes(code));
-check('sender name: brand in the mail language + domain', mail.name === 'Тест DISC · disc-test.org');
+check('Selfmio sender in every language', mail.name === 'Selfmio' && Object.keys(ctx.DATA).every(lang => ctx.senderName(lang) === 'Selfmio'));
+function onlyLogo(html) {
+  const images = html.match(/<img [^>]+>/g) || [];
+  return images.length === 1 && images[0] === ctx.mailLogo() &&
+    images[0].includes('src="https://disc-test.org/img/selfmio-mail.png"') && images[0].includes('alt="Selfmio"');
+}
+check('result has one static Selfmio logo', onlyLogo(mail.htmlBody));
 check('sent from the domain address', mail.from === 'info@disc-test.org');
 const pdf = (mail.attachments || [])[0];
 check('pdf attached, named by profile', mail.attachments.length === 1 && pdf.getContentType() === 'application/pdf' && pdf.getName() === 'DISC-DI.pdf');
@@ -127,7 +133,7 @@ check('row: percents', row[13] === 83 && row[14] === 67 && row[15] === 25 && row
 check('row: mail status sent', /^отправлено 2026-09-07 12:00$/.test(row[17]));
 check('row: link and code', row[18] === 'https://disc-test.org/ru/#r=' + code && row[19] === code);
 
-check('ja works', post({ to: 'ivan@example.com', lang: 'ja', code }).ok === true && /開拓者/.test(sent[1].subject) && sent[1].name === 'DISC診断 · disc-test.org');
+check('ja works', post({ to: 'ivan@example.com', lang: 'ja', code }).ok === true && /開拓者/.test(sent[1].subject) && sent[1].name === 'Selfmio');
 check('same code not duplicated', rows().length === 2);
 check('ar rtl', post({ to: 'ivan@example.com', lang: 'ar', code }).ok === true && sent[2].htmlBody.includes('dir="rtl"') && sent[2].attachments[0].source.includes('<html lang="ar" dir="rtl">'));
 const r4 = post({ to: 'ivan@example.com', lang: 'xx', code });
@@ -200,7 +206,7 @@ const cr = post({ action: 'contact', name: '  Мария   Иванова ', ema
   files: [{ name: longName, type: 'application/pdf', data: Buffer.from('%PDF-1.4 test').toString('base64') }, { name: 'note.txt', type: 'text/plain', data: Buffer.from('hi').toString('base64') }] });
 check('contact: ok, one mail, nothing saved to sheet', !CONTACT_TO || (cr.ok === true && sent.length === sentBefore + 1 && rows().length === rowsBefore));
 const cm = sent[sent.length - 1];
-check('contact: to feedback address, replyTo sender', !CONTACT_TO || (cm.to === CONTACT_TO && cm.replyTo === 'maria@example.com' && cm.name === 'DISC Test · disc-test.org' && cm.from === 'info@disc-test.org'));
+check('contact: to feedback address, replyTo sender', !CONTACT_TO || (cm.to === CONTACT_TO && cm.replyTo === 'maria@example.com' && cm.name === 'Selfmio' && cm.from === 'info@disc-test.org'));
 check('contact: subject has site and normalized name', !CONTACT_TO || cm.subject === 'Сообщение с сайта disc-test.org: Мария Иванова');
 check('contact: text body has message and meta', !CONTACT_TO || (cm.body.includes('В переводе <b>опечатка</b>.') && cm.body.includes('E-mail: maria@example.com') && cm.body.includes('Язык: ru') && cm.body.includes('Вложения: ' + longName + ', note.txt')));
 check('contact: html body escaped with line breaks', !CONTACT_TO || cm.htmlBody.includes('Здравствуйте!<br>В переводе &lt;b&gt;опечатка&lt;/b&gt;.'));
@@ -290,7 +296,7 @@ check('extended: bad address, bad code, not a pdf, language without the report',
   ext({ pdf: Buffer.alloc(3000, 65).toString('base64') }).error === 'bad pdf' && ext({ pdf: '***' }).error === 'bad pdf' && ext({ pdf: '' }).error === 'bad pdf' && /^no extended report/.test(ext({ lang: 'xx' }).error) && sent.length === nX);
 const rX = ext({ order: '1042' }), mX = sent[sent.length - 1];
 check('extended: accepted without the site token, one mail to the buyer', rX.ok === true && rX.saved === true && rX.warned === false && sent.length === nX + 1 && mX.to === 'buyer@b.co');
-check('extended mail: subject with profile, from the domain address, brand name', mX.subject === 'Ваш расширенный отчёт DISC: DI · Первопроходец' && mX.from === 'info@disc-test.org' && mX.name === 'Тест DISC · disc-test.org');
+check('extended mail: subject with profile, from the domain address, brand name', mX.subject === 'Ваш расширенный отчёт DISC: DI · Первопроходец' && mX.from === 'info@disc-test.org' && mX.name === 'Selfmio');
 check('extended mail: pdf attached under the report name, bytes intact', mX.attachments.length === 1 && mX.attachments[0].getContentType() === 'application/pdf' && mX.attachments[0].getName() === fX && mX.attachments[0].getBytes().length === 3009);
 check('extended mail: greeting and texts in html and text, no link to the short report on the site', [mX.htmlBody, mX.body].every(s => s.includes('Пётр Буянов') && s.includes('во вложении') && s.includes('Начните с раздела 1') && s.includes('ответьте на это письмо') && !s.includes('#r=')) && !/\{\w+\}|undefined/.test(mX.htmlBody + mX.body));
 check('extended mail: invitation to share the test, the only link goes to the test with campaign tags', [mX.htmlBody, mX.body].every(s => s.includes('предложите им пройти тест')) && (mX.htmlBody.match(/href=/g) || []).length === 1 &&
@@ -348,8 +354,8 @@ function checkPromoEditions(lg, mail, home) {
     inBoth(mP, 'Пригодится перед собеседованием'), mP.text.slice(0, 400));
   check('promo (ru): delivery, no refund guarantee', inBoth(mP, 'сразу после оплаты.') &&
     !/вернём|7 дней|PDF на e-mail/.test(mP.html + mP.text));
-  check('promo (ru): logo dots, footer with the consent date, site link and unsubscribe link',
-    mP.html.includes('border-radius:50%;background:#C9453D') && mP.html.includes('потому что ' + dP + ' согласились получать рассылку <a href="https://disc-test.org/ru/" style="color:#5B6470">disc-test.org</a>') &&
+  check('promo (ru): linked Selfmio logo, footer with the consent date, site link and unsubscribe link',
+    mP.html.includes('href="https://disc-test.org/ru/" style="color:#5B6470;text-decoration:none">' + ctx.mailLogo() + '</a>') && mP.html.includes('потому что ' + dP + ' согласились получать рассылку <a href="https://disc-test.org/ru/" style="color:#5B6470">disc-test.org</a>') &&
     mP.html.includes('<a href="' + unsubP + '" style="color:#5B6470">Отписаться от рассылки</a>') && mP.text.includes('Отписаться от рассылки: ' + unsubP) && !/ИНН|Отправитель/.test(mP.html), mP.html.slice(-700));
   check('promo (ru): nothing unfilled, no e-mail of the participant in the visible text', ![mP.subject, mP.preheader, mP.html, mP.text].some(s => /\{\w+\}|undefined|null/.test(s)) && !mP.text.includes('@b.co'));
   const mP0 = ctx.composePromoMail(Object.assign({}, rP, { name: '' }), 'ru', { code: cX, consentAt: new Date('2026-10-01T10:05:00Z'), unsubUrl: unsubP });
@@ -468,9 +474,9 @@ check('short report with the block: lowest scale of the participant, volume, sam
   hAd.includes('>28<') && hAd.includes('листов A4') && (hAd.match(/<img /g) || []).length === 2 && hAd.includes('490 ₽ · PDF на e-mail') && hAd.includes('«какой&nbsp;у&nbsp;меня&nbsp;тип»') && hAd.includes('>disc-test.org/ru/extended-report/</a>') && !/\{\w+\}|undefined/.test(hAd));
 check('short report with the block: link carries the result without the e-mail', !!rM && rM.email === '' && rM.name === r0.name && rM.t === r0.t && rM.m.join('') === r0.m.join('') && rM.l.join('') === r0.l.join('') && !hAd.includes(cM) && !hAd.includes('maria@example.com'));
 check('result mail without the block data: no word about the extended report', !/extended-report/.test(mailAdOff.html + mailAdOff.text) && mailAdOff.subject === mailAdOn.subject);
-check('result mail with the block: lowest scale, volume, three points, price, button link with source mark and the result code; no images', [mailAdOn.html, mailAdOn.text].every(x => x.includes('Ваша самая низкая шкала — ' + lowM + ', ' + ctx.DATA.ru.keys[lowM] + ': ' + ctx.pct(scM.net[lowM]) + ' %.') &&
+check('result mail with the block: lowest scale, volume, three points, price, button link with source mark and the result code; no images except the logo', [mailAdOn.html, mailAdOn.text].every(x => x.includes('Ваша самая низкая шкала — ' + lowM + ', ' + ctx.DATA.ru.keys[lowM] + ': ' + ctx.pct(scM.net[lowM]) + ' %.') &&
   x.includes('листов A4') && x.includes('один') && x.includes('три') && x.includes('490 ₽ · PDF на e-mail') && x.includes('Получить') && !/\{\w+\}|undefined/.test(x)) &&
-  mailAdOn.html.includes('href="https://disc-test.org/ru/extended-report/?src=mail&amp;v=2#r=' + cM + '"') && mailAdOn.text.includes('https://disc-test.org/ru/extended-report/?src=mail&v=2#r=' + cM) && !/<img /.test(mailAdOn.html) &&
+  mailAdOn.html.includes('href="https://disc-test.org/ru/extended-report/?src=mail&amp;v=2#r=' + cM + '"') && mailAdOn.text.includes('https://disc-test.org/ru/extended-report/?src=mail&v=2#r=' + cM) && onlyLogo(mailAdOn.html) &&
   mailAdOn.html.indexOf('extended-report') > mailAdOn.html.indexOf('/ru/#r=' + cM) && mailAdOn.html.indexOf('extended-report') < mailAdOn.html.indexOf(ctx.DATA.ru.email.footer.slice(0, 20)));
 // Блок по языкам. Листы образца, покупка и письмо покупателю — только там, где расширенный отчёт написан (сейчас русский). В языках, где есть
 // страница отчёта, но самого отчёта ещё нет, блок строится без листов: на их месте строка о заявке, цена в валюте языка, ссылка на страницу отчёта
@@ -485,9 +491,9 @@ if (realAd) {
     bareLangs.every(lg => { const A = ctx.DATA[lg].reportAd; return !A.soon && !A.sample && !A.captions && ctx.DATA[lg].extended; }) &&
     soonLangs.every(lg => { const A = ctx.DATA[lg].reportAd; return typeof A.soon === 'string' && A.soon.trim() && !A.sample && !A.captions && !ctx.DATA[lg].pay && !ctx.DATA[lg].extended; }) &&
     sheetLangs.every(lg => !ctx.DATA[lg].reportAd.soon));
-  check('report block without sheets: PDF and mail carry the request line, the price of the language, no images, nothing unfilled; link to the report page of the language', soonLangs.every(lg => {
+  check('report block without sheets: PDF and mail carry the request line, the price of the language, no sample images, nothing unfilled; link to the report page of the language', soonLangs.every(lg => {
     const A = ctx.withExtPrice(ctx.DATA[lg].reportAd), h = ctx.reportHtml(r0, lg), m = ctx.composeMail(r0, lg, cM, true, ''), link = (new RegExp('href="' + pageOf(lg).replace(/[.\/]/g, '\\$&') + '\\?src=pdf&amp;v=2#r=(DISC1\\.[A-Za-z0-9_-]+)"').exec(h) || [])[1], rL = link && ctx.decodeResult(link);
-    return !/<img /.test(h) && !/<img /.test(m.html) && [h, m.html].every(x => x.includes(ctx.esc(A.soon)) && x.includes(ctx.esc(A.price)) && x.includes(ctx.esc(A.button)) && !/\{\w+\}|undefined/.test(x)) && m.text.includes(A.soon) &&
+    return !/<img /.test(h) && onlyLogo(m.html) && [h, m.html].every(x => x.includes(ctx.esc(A.soon)) && x.includes(ctx.esc(A.price)) && x.includes(ctx.esc(A.button)) && !/\{\w+\}|undefined/.test(x)) && m.text.includes(A.soon) &&
       !!rL && rL.email === '' && rL.name === r0.name && !h.includes(cM) && !h.includes('maria@example.com') &&
       m.html.includes('href="' + pageOf(lg) + '?src=mail&amp;v=2#r=' + cM + '"') && m.text.includes(pageOf(lg) + '?src=mail&v=2#r=' + cM) && !/₽|[А-Яа-яЁё]/.test(JSON.stringify(A)) && !/\/en\/extended-report/.test(h + m.html + m.text);
   }));

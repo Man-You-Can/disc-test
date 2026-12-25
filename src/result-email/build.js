@@ -46,7 +46,7 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    d.consent=[f.pd,d.terms,VERSION,pdConsentText(L)].join('\n\n');
    d.unsubscribe=L.ui['email.unsubscribe'];
    all[lang]=d;
-   const browser={...f,correct:d.tests.iq.correct,home:'/'+pathOf(lang),endpoint,token,newsletter,tests:Object.fromEntries(Object.entries(d.tests).map(([k,t])=>[k,t.name]))};
+   const browser={...f,logo:require('../selfmio'),correct:d.tests.iq.correct,home:'/'+pathOf(lang),endpoint,token,newsletter,tests:Object.fromEntries(Object.entries(d.tests).map(([k,t])=>[k,t.name]))};
    const shared='(function(){\n'+script+'\nmountResultEmail('+safe(browser)+','+safe(css)+');\n})();';
    const hash=require('node:crypto').createHash('sha256').update(shared).digest('hex').slice(0,14);
    const js='result-email-'+lang+'-'+hash+'.js';

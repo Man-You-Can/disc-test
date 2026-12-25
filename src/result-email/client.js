@@ -20,7 +20,7 @@ function mountResultEmail(t,css){
       dialog.id='result-email';dialog.dir=t.dir;dialog.className='ym-hide-content';
       dialog.setAttribute('aria-labelledby','esTitle');
       dialog.innerHTML='<style>'+css+'</style><div class="frame"><div class="ehead">'+
-        '<div class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'+esc(t.tests[test])+'</div>'+
+        '<div class="brand"><span class="wordmark" dir="ltr">'+t.logo+'</span>'+esc(t.tests[test])+'</div>'+
         '<div class="completed"><span aria-hidden="true">✓</span>'+esc(t.done)+'</div></div>'+
         '<h1 id="esTitle" tabindex="-1" autofocus class="etitle">'+esc(t.title)+'</h1><p class="hook">'+esc(first(intro))+'</p>'+
         '<div class="card"><div class="heading"><div class="preview" aria-hidden="true">'+

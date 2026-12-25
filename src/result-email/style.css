@@ -2,12 +2,11 @@
 #result-email{color-scheme:light;--ink:#1b2027;--muted:#505b6b;--green:#146047;--line:#d9dde3;--paper:#f3f4f6;--surface:#fff;--link:#275b9a}
 #result-email{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 'Golos Text',Arial,sans-serif}
 #result-email .frame{width:min(100%,598px);margin:0 auto;padding:0 18px 26px}
-#result-email .ehead,#result-email .brand,#result-email .completed,#result-email .dots,#result-email .heading{display:flex;align-items:center}
+#result-email .ehead,#result-email .brand,#result-email .completed,#result-email .wordmark,#result-email .heading{display:flex;align-items:center}
 #result-email .ehead{justify-content:space-between;padding:21px 0;gap:8px}
 #result-email .brand{font-family:Unbounded,Arial,sans-serif;font-size:15px;letter-spacing:.015em;font-weight:500;gap:9px}
-#result-email .dots{gap:3px}
-#result-email i{display:block;width:8px;height:8px;border-radius:100%}
-#result-email i:nth-child(1){background:#c9453d}#result-email i:nth-child(2){background:#d6961f}#result-email i:nth-child(3){background:#3a9a69}#result-email i:nth-child(4){background:#3b6fb6}
+#result-email .wordmark{font:600 16px/1.1 Unbounded,Arial,sans-serif;gap:.32em;letter-spacing:-.04em}
+#result-email .wordmark svg{flex:none;width:1.35em;height:1.35em}
 #result-email .completed{gap:5px;font:13px 'Golos Text',Arial; color:var(--green)}
 #result-email .completed svg{height:16px;width:16px}
 #result-email .etitle{font:500 clamp(23px,6.6vw,32px)/1.2 Unbounded,Arial,sans-serif;margin:8px 0 12px;letter-spacing:-.02em}

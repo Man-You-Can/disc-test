@@ -1,8 +1,7 @@
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 16px}
-.brand{font-family:var(--font-head);font-weight:500;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:6px}
+.brand{font:600 18px/1.1 var(--font-head);letter-spacing:-.04em;display:flex;align-items:center;gap:.32em;white-space:nowrap;color:inherit;text-decoration:none;border-radius:6px}
 .brand:hover{opacity:.75}
-.brand .dots{display:inline-flex;gap:3px;direction:ltr}
-.brand .dots i{width:8px;height:8px;border-radius:50%;display:block}
+.brand>svg{flex:none;width:1.35em;height:1.35em}
 .tools{display:flex;align-items:center;gap:12px;min-width:0}
 .account-site{--font-head:'Unbounded',sans-serif;--font-body:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .account-site:lang(tr){--font-head:'Unbounded',sans-serif;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
@@ -141,8 +140,7 @@
   .nav-accounts{gap:6px}
   .nav-accounts a{gap:5px;padding-inline:8px}
   .nav-section>summary{padding-inline:6px;gap:4px}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px;gap:7px}
-  .topbar:has(.sitenav:not([hidden])) .dots i{height:7px;width:7px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:16px}
 }
 @media screen and (max-width:849px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:none}
@@ -191,7 +189,6 @@
 }
 @media screen and (max-width:445px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
-  .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
   .nav-section>summary{padding-inline:2px}
 }
 @media screen and (max-width:410px){
@@ -200,13 +197,12 @@
 }
 @media screen and (max-width:385px){
   .sitenav{font-size:13px}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:15px}
   .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
 }
 @media screen and (max-width:354px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
-  .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px}
   .nav-catalog>summary .nav-i-down{display:none}
 }
 

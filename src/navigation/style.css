@@ -85,8 +85,7 @@
   .nav-accounts{gap:6px}
   .nav-accounts a{gap:5px;padding-inline:8px}
   .nav-section>summary{padding-inline:6px;gap:4px}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px;gap:7px}
-  .topbar:has(.sitenav:not([hidden])) .dots i{height:7px;width:7px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:16px}
 }
 @media screen and (max-width:849px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langcode{display:none}
@@ -135,7 +134,6 @@
 }
 @media screen and (max-width:445px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
-  .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
   .nav-section>summary{padding-inline:2px}
 }
 @media screen and (max-width:410px){
@@ -144,12 +142,11 @@
 }
 @media screen and (max-width:385px){
   .sitenav{font-size:13px}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:15px}
   .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
 }
 @media screen and (max-width:354px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
-  .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
-  .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
+  .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px}
   .nav-catalog>summary .nav-i-down{display:none}
 }

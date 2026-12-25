@@ -33,7 +33,7 @@
 #disc-founder-__LANG__:is(:lang(zh),:lang(ja)) .df-label{font-size:13px;font-weight:600}
 #disc-founder-__LANG__:is(:lang(zh),:lang(ja)) p{line-height:1.85}
 #disc-founder-__LANG__:is(:lang(zh),:lang(ja)) .df-intro{line-height:1.65}
-#disc-founder-__LANG__[dir="rtl"] :is(.df-label,.df-brand,h1,h2,h3,.df-byline strong,.df-history b,p){letter-spacing:normal;word-spacing:normal}
+#disc-founder-__LANG__[dir="rtl"] :is(.df-label,h1,h2,h3,.df-byline strong,.df-history b,p){letter-spacing:normal;word-spacing:normal}
 #disc-founder-__LANG__[dir="rtl"] :is(h1,h2,h3,.df-byline strong,.df-history b){line-height:1.58}
 #disc-founder-__LANG__[dir="rtl"] :is(.df-nav,.df-topmail,.df-label,.df-legal,.df-choose select){font-size:16px}
 #disc-founder-__LANG__[dir="rtl"] p:not(.df-intro){font-size:clamp(18px,1.95vw,21px);line-height:1.8}
@@ -42,7 +42,6 @@
 #disc-founder-__LANG__[dir="rtl"] .df-byline svg{transform:scaleX(-1)}
 #disc-founder-__LANG__[dir="rtl"] .df-answer{padding:0 0 22px 6%}
 #disc-founder-__LANG__[dir="rtl"] .df-history a{text-underline-offset:5px}
-#disc-founder-__LANG__[dir="rtl"] .df-dots{direction:ltr}
 @media (min-width:621px){
   #disc-founder-__LANG__[dir="rtl"] .df-bioarticle{border-left:0;border-right:1px solid var(--rule);padding:0 10% 0 0}
 }
@@ -83,8 +82,7 @@
   #disc-founder-__LANG__ .df-hamb{grid-column:4;grid-row:1}
 }
 @media (max-width:355px){
-  #disc-founder-__LANG__ .df-top .df-brand{font-size:12px;gap:6px}
-  #disc-founder-__LANG__ .df-top .df-brand i{height:7px;width:7px}
+  #disc-founder-__LANG__ .df-top .df-brand{font-size:14px}
 }
 @media (pointer:coarse){
   #disc-founder-__LANG__ .df-choose select{min-height:44px}
