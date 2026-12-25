@@ -711,7 +711,10 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-vis
 .startrow{gap:10px 16px;margin:0 0 6px}
 @media (max-width:480px){.startrow .btn.big{flex:1 1 100%}}
 .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.foot .row2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
+.foot .row2 .footlinks{grid-column:1/-1}
+.foot .youtube-link{margin-block:-11px;margin-inline-end:-8px}
+.foot .youtube-link:hover{background:var(--soft)}
 .foot .privacy,.foot .legal,.foot .rights{margin-top:6px}
 /* короткий подвал на экране результата (класс short ставит renderReport): только оферта, конфиденциальность, обратная связь и строка © */
 .foot .footshort{display:none}
@@ -1506,7 +1509,10 @@ html:has(#career dialog[open]){overflow:hidden}
     <div id="ct-alert" role="status"></div>
     </div></main>
   <footer class="foot">
-    <div class="row2"><span>Profesionalitas Karir · 30 Soal</span><span class="footlinks"><a href="../../id/about/">Tentang proyek</a> · <a href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" dir="auto" style="white-space:nowrap">Kanal YouTube</a> · <a href="../../id/services/">Layanan</a> · <a href="../../id/business/">Untuk organisasi</a> · <a href="../../id/gift/">Voucher hadiah</a> · <a href="../../id/pair/">DISC Berdua</a> · <a href="../../id/group/">Tes untuk kelompok</a> · <a href="../../id/offer/">Syarat dan Ketentuan</a> · <a href="../../id/contact/">Kontak</a> · <a href="../../id/privacy/">Privasi</a></span></div>
+    <div class="row2"><span>Profesionalitas Karir · 30 Soal</span><a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="32" height="23" viewBox="8 34 176 124">
+  <path fill="#f00" d="M 180.324219 53.363281 C 178.296875 45.742188 172.335938 39.738281 164.761719 37.703125 C 151.039062 34 96 34 96 34 C 96 34 40.964844 34 27.238281 37.703125 C 19.664062 39.738281 13.703125 45.742188 11.675781 53.363281 C 8 67.175781 8 96 8 96 C 8 96 8 124.820312 11.675781 138.636719 C 13.703125 146.257812 19.664062 152.261719 27.238281 154.296875 C 40.964844 158 96 158 96 158 C 96 158 151.039062 158 164.761719 154.296875 C 172.335938 152.261719 178.296875 146.257812 180.324219 138.636719 C 184 124.820312 184 96 184 96 C 184 96 184 67.175781 180.324219 53.363281 "/>
+  <path fill="#fff" d="M 78 122.167969 L 124 96 L 78 69.832031 Z M 78 122.167969 "/>
+</svg></a><span class="footlinks"><a href="../../id/about/">Tentang proyek</a> · <a href="../../id/services/">Layanan</a> · <a href="../../id/business/">Untuk organisasi</a> · <a href="../../id/gift/">Voucher hadiah</a> · <a href="../../id/pair/">DISC Berdua</a> · <a href="../../id/group/">Tes untuk kelompok</a> · <a href="../../id/offer/">Syarat dan Ketentuan</a> · <a href="../../id/contact/">Kontak</a> · <a href="../../id/privacy/">Privasi</a></span></div>
     <nav class="materials" aria-label="Tes"><span class="mlabel">Tes</span><a href="../../id/">Tes DISC</a><a href="../../id/temperament/">Tes temperamen</a><a href="../../id/big-five/">Big Five</a><span aria-current="page">Tes minat karier</span><a href="../../id/attachment/">Tes gaya kelekatan</a><a href="../../id/iq-pilot/">Tes IQ</a><a href="../../id/emotional-intelligence/">Tes EQ</a><a href="../../id/personality-types/">16 tipe kepribadian</a><a href="../../id/tests/">Semua tes</a></nav><nav class="materials" aria-label="Materi tentang DISC"><span class="mlabel">Materi tentang DISC</span><a href="../../id/disc/">Apa itu DISC</a><a href="../../id/styles/">Empat gaya</a><a href="../../id/profiles/">16 profil</a><a href="../../id/results/">Cara membaca hasil</a><a href="../../id/compatibility/">Kecocokan gaya</a><a href="../../id/colors/">Warna DISC</a><a href="../../id/teams/">DISC untuk tim</a><a href="../../id/disc-vs-mbti/">DISC dan MBTI</a><a href="../../id/pdf/">Tes DISC PDF</a><a href="../../id/faq/">Tanya jawab</a></nav>
     <div class="privacy">Hasil gratis tersimpan di peramban Anda. Jika Anda memesan laporan, kami menerima data yang diperlukan untuk menyiapkan dan mengirimkannya.</div>
     <div class="rights">© 2026 disc-test.org. Dilarang menyalin teks situs dan laporan tanpa izin tertulis.</div>

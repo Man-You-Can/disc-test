@@ -67,9 +67,10 @@ function welcome(html,L,esc,{siteUrl,urlOf,hls,locales,def,og}) {
   const catalog=topics.map(key=>'<a class="topic" href="'+key+'/"><strong>'+esc(labels[key])+'</strong></a>').join('');
   const more='<footer class="iq-more"><div><a href="../tests/">'+esc(L.ui['nav.tests'])+'</a>'+
     ['results','report','faq'].map(key=>'<a href="'+key+'/">'+esc(labels[key])+'</a>').join('')+
-    youtubeLink(L)+'</div>'+switcher+'</footer>';
+    '</div>'+youtubeLink+switcher+'</footer>';
   const style=`<style>
-.iq-more{font-size:14px;margin:18px 6px 0;padding-top:12px;border-top:1px solid var(--line);line-height:1.55}
+.iq-more{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;font-size:14px;margin:18px 6px 0;padding-top:12px;border-top:1px solid var(--line);line-height:1.55}
+.iq-more .iq-langs{grid-column:1/-1}
 .iq-more div{display:flex;flex-wrap:wrap;column-gap:18px}
 .iq-more a,.welcome .catalog a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
 .iq-more a,.iq-more summary{display:inline-block;padding-block:8px}

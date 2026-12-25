@@ -1,9 +1,9 @@
 'use strict';
 
-const { escFull } = require('./languages');
+const fs = require('node:fs');
+const path = require('node:path');
 
-module.exports = function youtubeLink(L) {
-  const label = L.ui['nav.youtube'];
-  if (!label) throw new Error(L.lang + ': missing nav.youtube');
-  return `<a href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" dir="auto" style="white-space:nowrap">${escFull(label)}</a>`;
-};
+// Inline the official icon so standalone pages need no external image request.
+const icon = fs.readFileSync(path.join(__dirname, '../assets/youtube.svg'), 'utf8').trim();
+module.exports = '<a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" ' +
+  'style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px">' + icon + '</a>';

@@ -54,7 +54,7 @@ label:not(.check){display:grid;gap:6px;font-weight:550}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:14px}
 .check input{min-width:19px;width:19px;height:19px;margin:2px 0;accent-color:var(--accent)}
 input:not([type=checkbox]){background:var(--paper);color:var(--fg);padding:11px 12px;width:100%;min-height:46px;border:1px solid var(--muted);border-radius:10px;font-size:16px}
-footer{padding-block:8px 38px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:8px 38px}
 @media(max-width:740px){.shell{padding-inline:15px}.hero,.panel,dialog{padding:18px}.columns{grid-template-columns:1fr}#profile,.column,.columns{gap:15px}main{padding-block:18px}.hero{grid-template-columns:1fr;gap:12px}.ring{grid-row:1;width:auto;height:auto;display:block;background:transparent}.ring b{font-size:16px;width:100%;height:auto;background:transparent;display:flex;justify-content:flex-start;align-items:center;gap:6px}.ring:after{display:block;content:'';margin-top:8px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--green) var(--p),var(--line) var(--p))}h2{font-size:21px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a26;--fg:#edf3ff;--paper:#1c293b;--muted:#bccce3;--accent:#a9c8ff;--green:#83dfca;--mint:#163b39;--ice:#243c5f;--line:#38495d;--warning:#ffac9f}button:not(.link,.nav-dismiss),.btn{color:#102032}}
 .stack,.line,.column,.controls,.panel,form,label,input{min-width:0}

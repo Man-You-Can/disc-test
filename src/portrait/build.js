@@ -60,7 +60,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',read('page.css')+accountHeader.css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
-   if(key==='YOUTUBE')return youtubeLink(L);
+   if(key==='YOUTUBE')return youtubeLink;
    if(key==='HEADER')return accountHeader.render(L,code=>root+pathOf(code)+'portrait/','personal');
    if(!vars[key])throw Error(lang+' portrait: '+key);
    return escFull(vars[key]);

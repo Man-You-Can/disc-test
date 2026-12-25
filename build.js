@@ -118,9 +118,10 @@ const noticeUi = L => ({ 'consent.text': cfg.yandexMetrikaId && analyticsMode(L)
 const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
 const basePath = new URL(siteUrl + '/').pathname; // например "/disc-test/" или "/"
 const navigation = require('./src/navigation/build');
+const youtubeLink = require('./src/navigation/youtube');
 const navCss = fs.readFileSync(path.join(SRC, 'navigation/style.css'), 'utf8');
 const selfmio = require('./src/selfmio');
-const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__SELFMIO__', selfmio).replace('__NAV_CSS__', () => navCss);
+const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__SELFMIO__', selfmio).replace('__NAV_CSS__', () => navCss).replace('__YOUTUBE__', youtubeLink);
 const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
 if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const introJs = fs.readFileSync(path.join(SRC, 'intro.js'), 'utf8');
@@ -528,7 +529,7 @@ const SAMPLE_NET = require(path.join(SRC, 'samples.js'));
 const sampleScore = net => { const most = {}, least = {}; const pos = Object.values(net).filter(v => v > 0).reduce((a, b) => a + b, 0), base = (24 - pos) / 4;
   for (const k of Object.keys(net)) { most[k] = Math.max(0, net[k]) + base; least[k] = Math.max(0, -net[k]) + base; } return { most, least, net }; };
 const pct = net => Math.round((net + 24) / 48 * 100);
-const pageTpl = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8');
+const pageTpl = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8').replace('__YOUTUBE__', youtubeLink);
 const styleBlock = (tpl.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
 // Общие ссылки меню и подвала. В меню бланк идёт после четырёх стилей, в подвале — перед вопросами.
 const DISC_BASICS = [['nav.disc', 'disc/'], ['nav.styles', 'styles/']];
@@ -603,23 +604,10 @@ const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav clas
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
 const PAIRS = ['DD', 'DI', 'DS', 'DC', 'II', 'IS', 'IC', 'SS', 'SC', 'CC'], pairSlug = k => (k[0] + '-' + k[1]).toLowerCase();
 const ltr = str => `<span dir="ltr">${str}</span>`; // латиница внутри арабского текста: без изоляции «D · I» читается как «I · D»
-const youtubeLink = require('./src/navigation/youtube');
+const FOOT_ITEMS = [['nav.about', 'about/']].concat(feedbackEmail ? [['nav.contact', 'contact/']] : []).concat([['nav.privacy', 'privacy/']]);
 // Короткий подвал экрана результата (с 2026-10-21, решение заказчика): только оферта, конфиденциальность и обратная связь + строка ©
 const footShort = (L, base) => (hasOffer(L) ? [['nav.offer', 'offer/']] : []).concat([['nav.privacy', 'privacy/']], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
-const footLinks = (L, base) => {
-  const link = (key, sub) => `<a href="${base + sub}">${esc(L.ui[key])}</a>`;
-  return [
-    link('nav.about', 'about/'), youtubeLink(L),
-    hasServices(L) && link('nav.services', 'services/'),
-    hasBusiness(L) && link('nav.business', 'business/'),
-    hasGift(L) && link('nav.gift', 'gift/'),
-    hasPair(L) && link('nav.pair', 'pair/'),
-    L.content.group && L.ui['nav.group'] && link('nav.group', 'group/'),
-    hasOffer(L) && link('nav.offer', 'offer/'),
-    feedbackEmail && link('nav.contact', 'contact/'),
-    link('nav.privacy', 'privacy/')
-  ].filter(Boolean).join(' · ');
-};
+const footLinks = (L, base) => FOOT_ITEMS.slice(0, 1).concat(hasServices(L) ? [['nav.services', 'services/']] : [], hasBusiness(L) ? [['nav.business', 'business/']] : [], hasGift(L) ? [['nav.gift', 'gift/']] : [], hasPair(L) ? [['nav.pair', 'pair/']] : [], L.content.group && L.ui['nav.group'] ? [['nav.group', 'group/']] : [], hasOffer(L) ? [['nav.offer', 'offer/']] : [], FOOT_ITEMS.slice(1)).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
 const PROFILE_KEYS = ['D', 'DI', 'DC', 'DS', 'I', 'ID', 'IS', 'IC', 'S', 'SI', 'SC', 'SD', 'C', 'CD', 'CS', 'CI'];
 // Источники к странице «Что такое DISC». Библиографические описания одинаковы во всех языках
 // (названия работ приводятся на языке оригинала), поэтому живут здесь, а не в локалях;

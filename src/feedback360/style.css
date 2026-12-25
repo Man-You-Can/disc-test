@@ -22,8 +22,8 @@ body{margin:0;color:#182b45;background:#f4f6fa;font:16px/1.53 "Golos Text","IBM 
 .f-main .tile{margin:12px 0;background:#fff;border:1px solid #dce4ef;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 12px 32px -28px #2b446c}
 .f-main .tile>:first-child{margin-top:0}.f-main .tile>:last-child{margin-bottom:0}
 .f-main .eyebrow{font-size:14px;color:#245ac0;font-weight:650}
-.actions,.f-main footer,.stat,.f-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.actions{margin-block:18px}.f-main footer{border-top:1px solid #dce4ef;margin-top:35px;padding:16px 0;gap:20px;font-size:14px}
+.actions,.f-main footer>div,.stat,.f-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.actions{margin-block:18px}.f-main footer>div{gap:inherit}.f-main footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dce4ef;margin-top:35px;padding:16px 0;gap:20px;font-size:14px}
 .stat{justify-content:space-between;margin-top:18px}.meter{height:9px;background:#e8eef5;overflow:hidden;border-radius:10px;margin-block:7px}.meter div{background:#235bbe;border-radius:10px;height:100%}
 .f-main .quiz{max-width:730px;margin:12px auto}.quiz h2{margin-block:24px}
 .choices{display:grid;gap:8px}.choices button{justify-content:flex-start;gap:15px;text-align:start}.choices b{font-variant-numeric:tabular-nums;color:#245ac0}.choices button[aria-pressed=true]{border:2px solid #235bbe;padding:9px 14px;background:#e9f1ff}

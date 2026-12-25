@@ -75,7 +75,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
      <script src="/360-feedback/ui.js" defer></script>${header}<main class="f-main">
      <div id="alert" role="alert"></div>${guide?.trail||''}<div id="view">${!kind?hero:example||guide?.article||u.loading}</div>${guide?.related||''}
      <details class="tile" id="terms"><summary>${t.terms} · pilot-1</summary><p>${t.accessNote}</p><p>${t.revokeNote}</p><p>${t.storage}</p><p>${t.sales}</p></details>
-     ${guide?.opt||''}<footer><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}contact/">${u.support}</a>${youtubeLink(L)}</footer>
+     ${guide?.opt||''}<footer><div><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}contact/">${u.support}</a></div>${youtubeLink}</footer>
      </main></body></html>`);
      if(index)pages.push({lang:t.lang,sub,date:'2026-12-25'});
    }
