@@ -734,7 +734,8 @@ const homeLocale = L => Object.assign({}, L, {
   profiles: Object.fromEntries(Object.entries(L.profiles).map(([k, p]) => [k, { name: p.name, summary: p.summary }])),
   // product — тексты блока «Расширенный отчёт» на экране результата (цена уже подставлена); страница отчёта в скрипт не идёт
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
-    // «Другие тесты» на главной (с 2026-11-15): только тексты карточки, без утверждений теста
+    // «Другие тесты» на главной, без утверждений теста
+    {testNav:L.content.testNav},
     L.content.eqHome ? {eqHome:L.content.eqHome,typesHome:L.content.typesHome,socHome:L.content.socHome} : {},
     L.content.iqHome ? {iqHome:L.content.iqHome} : {},
     L.content.attachmentHome ? {attachmentHome:L.content.attachmentHome} : {},
@@ -794,6 +795,7 @@ for (const L of locales) {
   const f = FONTS[L.lang] || FONTS.default;
   const isRoot = L.lang === def.lang, rootRel = isRoot ? './' : '../';
   const href = x => rootRel + pathOf(x.lang);
+  L.content.testNav = navigation.homeTests(L.lang,href(L));
   if (L.content.temperament) L.content.temperament.home.href = href(L) + 'temperament/';
   if (hasTests(L)) {
     const {ui, names} = attachment.data(L.lang);

@@ -793,6 +793,26 @@ body.has-consent{padding-bottom:160px}
 /* «Другие тесты» на главной. Описание заполняет свободное место над ссылкой. */
 .otest-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .otest-grid .otest{max-width:none;grid-template-rows:auto 1fr;overflow-wrap:anywhere}
+.otest strong,.otest-compare{display:flex;align-items:center;gap:12px}
+.otest .nav-mark{color:var(--tone,var(--muted))}
+.otest[data-goal="home-iq"]{--tone:var(--c)}
+.otest[data-goal="home-types"]{--tone:#38afa8}
+.otest[data-goal="home-attachment"]{--tone:#de7299}
+.otest[data-goal="home-career"]{--tone:var(--s)}
+.otest[data-goal="home-temperament"]{--tone:var(--i)}
+.otest[data-goal="home-bigfive"]{--tone:#a986e9}
+.otest-compare{--tone:var(--c);margin-top:14px;padding:14px 18px;border-radius:12px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;
+  background:var(--soft);background:color-mix(in srgb,var(--tone) 8%,var(--surface));border:1px solid var(--line-strong);border-color:color-mix(in srgb,var(--tone) 36%,var(--line))}
+.otest-compare strong{font-size:17px}
+.otest-compare small{display:block;color:var(--muted);font-size:14px}
+.otest-compare>.nav-icon{margin-inline-start:auto;color:var(--tone)}
+.otest-compare:hover{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,var(--surface))}
+.otest-compare:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (max-width:480px){
+  .otest-grid .otest,.otest-compare{padding:14px}
+  .otest strong,.otest-compare{gap:10px;line-height:1.35}
+  .otest-compare strong{font-size:16px}
+}
 @media (min-width:725px){
   .otest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .otest-grid .otest:last-child:nth-child(odd){grid-column:1/-1}

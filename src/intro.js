@@ -81,18 +81,16 @@ function cvPromoHTML(o){
     (P.note ? '<p class="cvnote">'+esc(P.note)+'</p>' : '')+'</div>'+
     '<a class="btn" href="'+esc(o.href)+'" data-goal="cv-promo-'+o.kind+'">'+esc(P.button)+'</a></aside>';
 }
-/* Подписка на рассылку (с 2026-10-22, по просьбе заказчика): поле e-mail, «Подписаться», галочки согласия на обработку данных (c.sub.pdHtml)
-   и на рассылку. Собирает только сама страница (c.sub), в сборке формы нет. Подписка действует после подтверждения по ссылке из письма. */
-/* «Другие тесты» на главной (с 2026-11-15, решение заказчика; где в локали есть content.bigfive.home): карточка со ссылкой на тест
-   «Большая пятёрка» (/big-five/). Обычная ссылка в HTML сборки — её видят поисковики; цель home-bigfive. На экране результата DISC
-   нового теста нет (решение заказчика от 2026-11-15: не отвлекать от расширенного отчёта). */
+/* Карточки главной и сравнение ведут на те же страницы, что и меню «Все тесты». */
 function testsHTML(c){
   var L=c.L, esc=c.esc, links=c.links||{}, B=L.content && L.content.bigfive && L.content.bigfive.home, arr=L.dir==='rtl'?'←':'→';
   if(!B || !links.bigfive) return '';
+  var nav=L.content.testNav;
+  function mark(key){ return '<span class="nav-mark">'+nav.icons[key]+'</span>'; }
   function card(home,goal,href){
     if(!home) return '';
     return '<a class="otest" href="'+esc(href||home.href)+'" data-goal="home-'+goal+'">'+
-      '<strong>'+esc(home.name)+'</strong><span>'+esc(home.text)+'</span>'+(home.facts?'<span style="text-wrap:balance">'+esc(home.facts)+'</span>':'')+
+      '<strong>'+mark(goal)+esc(home.name)+'</strong><span>'+esc(home.text)+'</span>'+(home.facts?'<span style="text-wrap:balance">'+esc(home.facts)+'</span>':'')+
       '<span class="more">'+esc(home.button)+' '+arr+'</span></a>';
   }
   return '<section class="share othertests" id="otherTests"><h2>'+esc(B.title)+'</h2><div class="otest-grid">'+
@@ -103,8 +101,12 @@ function testsHTML(c){
     card(L.content.attachmentHome,'attachment')+
     card(L.content.careerTest && L.content.careerTest.home,'career')+
     card(L.content.temperament && L.content.temperament.home,'temperament')+
-    card(B,'bigfive',links.bigfive)+'</div></section>';
+    card(B,'bigfive',links.bigfive)+'</div>'+
+    '<a class="otest-compare" href="'+esc(nav.href)+'" data-goal="home-compare">'+mark('grid')+
+      '<span><strong>'+esc(nav.compare)+'</strong><small>'+esc(nav.format)+'</small></span>'+nav.icons.arrow+'</a></section>';
 }
+/* Подписка на рассылку (с 2026-10-22, по просьбе заказчика): поле e-mail, «Подписаться», галочки согласия на обработку данных (c.sub.pdHtml)
+   и на рассылку. Собирает только сама страница (c.sub), в сборке формы нет. Подписка действует после подтверждения по ссылке из письма. */
 function subHTML(c){
   var s=c.sub, t=c.t, esc=c.esc;
   if(!s) return '';

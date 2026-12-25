@@ -67,3 +67,12 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
     '<div class="nav-accounts">'+accounts+'</div>';
 };
 module.exports.accountLinks=accountLinks;
+
+// Share the menu's SVGs and comparison labels with both renders of the home page.
+module.exports.homeTests=function homeTests(lang,base){
+  const {compare,format}=labels[lang];
+  const icons={iq:icon('iq'),eq:icon('eq'),types:icon('types'),attachment:icon('heart'),
+    career:icon('job'),temperament:icon('wave'),bigfive:icon('big'),grid:icon('grid'),arrow:icon('arrow')};
+  if(lang==='ru')icons.socionics=icon('socionics');
+  return {compare,format,href:base+'tests/',icons};
+};
