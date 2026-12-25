@@ -23,6 +23,8 @@ module.exports=function bridge({dir,data}){
  hook("title('mine',btn('refresh'))+feedback","title('mine',btn('refresh'))+'<div id=\"lo-mine\"></div>'+feedback");
  hook("?.includes('application/pdf')","?.match(/application\\/pdf|text\\/csv/)");
  hook('let initial=location.hash.slice(1);',`let initial=location.hash.slice(1);
+ const requestedSurvey=initial==='consult'?new URLSearchParams(location.search).get('survey'):null;
+ let surveyTopic=['customer','employee'].includes(requestedSurvey)?requestedSurvey:null;
  const loyaltyEntry='disc.loyalty.entry';
  if(/^loyalty(-customer|-employee)?$/.test(initial))try{
    sessionStorage.setItem(loyaltyEntry,JSON.stringify({kind:initial.split('-')[1],until:Date.now()+1800000}));
@@ -33,6 +35,25 @@ module.exports=function bridge({dir,data}){
    if(entry?.until>Date.now())return navigate('loyalty',{kind:entry.kind});
  }
  const start=hr()?'home'`);
+ hook("if(k==='consult'){main.removeAttribute('aria-busy');return consultation();}",`if(k==='consult'){
+   main.removeAttribute('aria-busy');consultation();
+   if(surveyTopic){main.querySelector('[name=question]').value=dict.loyalty[surveyTopic].title;surveyTopic=null;}
+   return;
+ }`);
+ hook('  const mode=screen;',`  const mode=screen;
+  const inquiry=mode==='consult'&&requestedSurvey&&main.querySelector('form[data-op="consult"]');
+  const contactDraft=inquiry&&Object.fromEntries(new FormData(inquiry));`);
+ hook('  if(draft){\n    const f=',`  if(contactDraft){
+    const inquiry=main.querySelector('form[data-op="consult"]');
+    if(inquiry){
+      for(const field of ['name','company','email','channel','phone','volume','frequency','time','question']){
+        if(Object.hasOwn(contactDraft,field))inquiry.elements[field].value=contactDraft[field];
+      }
+      inquiry.elements.channel.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+  }
+  if(draft){
+    const f=`);
  const done="main.removeAttribute('aria-busy');main.focus();window.scrollTo(0,0);";
  hook(done,done+`
  if(${visible}&&hr()&&['home','payments','results'].includes(k))

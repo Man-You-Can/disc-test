@@ -21,6 +21,8 @@ async function loadLocale(l,logic=false){
 const testsPath=()=>screen==='mine'||(!session&&location.pathname.endsWith('/tests/'))?'tests/':'';
 async function switchLanguage(next){
   const mode=screen;
+  const inquiry=mode==='consult'&&requestedSurvey&&main.querySelector('form[data-op="consult"]');
+  const contactDraft=inquiry&&Object.fromEntries(new FormData(inquiry));
   await loadLocale(next);
   const checkout=mode==='payments'&&owner()&&$('[data-op=quote]');
   const cart=checkout?cartValues():null,quote=tmp.quote;
@@ -46,6 +48,15 @@ async function switchLanguage(next){
     return;
   }
   await navigate(mode,filters);
+  if(contactDraft){
+    const inquiry=main.querySelector('form[data-op="consult"]');
+    if(inquiry){
+      for(const field of ['name','company','email','channel','phone','volume','frequency','time','question']){
+        if(Object.hasOwn(contactDraft,field))inquiry.elements[field].value=contactDraft[field];
+      }
+      inquiry.elements.channel.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+  }
   if(draft){
     const f=$('[data-op=company]');
     for(const [key,value] of Object.entries(draft))if(key!=='authorized')f.elements[key].value=value;
@@ -78,6 +89,8 @@ if(verifiedTabs)verifiedTabs.onmessage=async()=>{
   }catch{/* The code remains available if this tab has no valid proof. */}
 };
 let initial=location.hash.slice(1);
+ const requestedSurvey=initial==='consult'?new URLSearchParams(location.search).get('survey'):null;
+ let surveyTopic=['customer','employee'].includes(requestedSurvey)?requestedSurvey:null;
  const loyaltyEntry='disc.loyalty.entry';
  if(/^loyalty(-customer|-employee)?$/.test(initial))try{
    sessionStorage.setItem(loyaltyEntry,JSON.stringify({kind:initial.split('-')[1],until:Date.now()+1800000}));
@@ -598,7 +611,11 @@ async function navigate(k,f={}){
   clear();filters=k==='results'&&!f.tab&&f.state===undefined?{...f,state:'completed'}:f;screen=k;header();
   main.className='';main.setAttribute('aria-busy','true');main.innerHTML='<p>'+T.loading+'</p>';
   history.replaceState(null,'',base+(k==='mine'?'tests/':''));
-  if(k==='consult'){main.removeAttribute('aria-busy');return consultation();}
+  if(k==='consult'){
+   main.removeAttribute('aria-busy');consultation();
+   if(surveyTopic){main.querySelector('[name=question]').value=dict.loyalty[surveyTopic].title;surveyTopic=null;}
+   return;
+ }
   const turn=epoch;
   const html=await screens[k]();
   if(turn!==epoch)return;

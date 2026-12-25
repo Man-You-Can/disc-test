@@ -47,7 +47,8 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
      <h2>${kind?t.survey:'<a href="'+home+k+'s/">'+t[k].title+'</a>'}</h2><p>${t[k].question}</p>
      <p>${t[k].topics.join(' · ')}</p><div class="lo-row"><a class="lo-primary" href="${prefix}loyalty/respond/#demo=${k}">${t.demo}</a>
      <a href="/loyalty-ui/${l}-${k}.pdf">${u.download}</a>
-     ${cabinet?`<a href="${prefix}business/account/#loyalty-${k}">${selling?t.create:t.draftLink}</a>`:''}</div></article>`;
+     ${cabinet?`<a href="${prefix}business/account/#loyalty-${k}">${selling?t.create:t.draftLink}</a>
+     <a href="${prefix}business/account/?survey=${k}#consult">${u.consult}</a>`:''}</div></article>`;
     if(kind)fs.copyFileSync(path.join(__dirname,'samples',l+'-'+kind+'.pdf'),path.join(OUT,ui,l+'-'+kind+'.pdf'));
     const other=kind==='customer'?'employee':'customer';
     const body=`<main class="lo-wrap"><nav class="lo-crumb">${crumbs.map((x,i)=>i===crumbs.length-1?x.name:'<a href="'+x.url+'">'+x.name+'</a>').join(' / ')}</nav>
