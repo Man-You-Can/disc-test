@@ -836,7 +836,6 @@ __FLAG_SPRITE__
   <footer class="foot">
     <div class="row2"><span>__FOOTER__</span>__YOUTUBE__<span class="footlinks">__FOOT_LINKS__ · <button class="link" id="adminLink" type="button">__ADMIN_LINK__</button></span></div>
     __MATERIALS__
-    <div class="privacy">__PRIVACY__</div>
     <div class="footshort footlinks">__FOOT_SHORT__</div>
     __LEGAL__
     <nav class="langs" aria-label="__LANG_LABEL__">__LANG_LINKS__</nav>
@@ -1796,7 +1795,7 @@ function pairBind(r, base){
 function shareButtons(mail){
   return '<div class="actions"><button class="btn secondary" type="button" id="shareOpen" aria-haspopup="dialog">'+t('share.profile')+'</button>'+
     // кнопка «Сохранить профиль» (#print, скачивание краткого отчёта — savePdf) убрана 2026-10-25 по просьбе заказчика;
-    // тексты о данных про «Сохранить в PDF» (ui.privacy, pd.cookieDetails, content.policy) по его решению пока не менялись
+    // тексты о данных про «Сохранить в PDF» (pd.cookieDetails, content.policy) по его решению пока не менялись
     // «Отправить на e-mail» — второстепенная кнопка, как «Поделиться профилем» (с 2026-11-14 по просьбе заказчика;
     // с 2026-10-25 была основной — белой в тёмной теме)
     (mail ? '<button class="btn secondary" type="button" id="mailOpen" aria-expanded="'+(mail==='open')+'" aria-controls="sendBox"'+(mail==='open' ? ' hidden' : '')+'>'+t('share.send')+'</button>' : '')+'</div>'+

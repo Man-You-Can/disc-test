@@ -482,16 +482,16 @@ const descAB = Math.max(0, Math.min(1, +cfg.descAB || 0)), descABFrom = /^\d{4}-
 // Обезличенный счёт прохождений: profileStats в site.config.json — в момент, когда тест пройден, страница шлёт на sendEndpoint профиль и язык версии
 // (action: 'stat'), без имени, адреса, ответов и кода результата; сервер пишет их в таблицу счёта, панель показывает на странице «Профили».
 // По кнопке «Начать тест» уходит вторая запись — только язык версии (action: 'start'): панель показывает на странице «Прохождения», сколько раз тест начали.
-// Тексты о данных (ui.privacy, content.policy, pd.cookieDetails) об этой записи говорят: ключ и тексты меняются только вместе.
+// Тексты о данных (content.policy, pd.cookieDetails) об этой записи говорят: ключ и тексты меняются только вместе.
 const profileStats = !!(cfg.profileStats && cfg.sendEndpoint);
 // Скачивание краткого отчёта: pdfDownload в site.config.json — кнопка «Сохранить в PDF» на экране результата шлёт на <sendEndpoint>pdf ответы и дату
 // без имени и e-mail и сохраняет файл, который собрал сервер (тот же PDF, что в письме); без ключа или при сбое — окно печати браузера.
-// Тексты о данных (ui.privacy, content.policy, pd.cookieDetails, пункт 2.8 русской политики) об этом запросе говорят: ключ и тексты меняются только вместе.
+// Тексты о данных (content.policy, pd.cookieDetails, пункт 2.8 русской политики) об этом запросе говорят: ключ и тексты меняются только вместе.
 const pdfDownload = !!(cfg.pdfDownload && cfg.sendEndpoint);
 // Свой счёт посетителей: visitStats в site.config.json — раз в сутки по Москве каждая страница сайта шлёт на sendEndpoint отметку о посещении
 // (action: 'visit') — только язык версии; дату последней отметки браузер хранит в localStorage disc.visit (код — в src/common.js, window.DISC_VISIT).
 // Сервер пишет язык и время получения — «Сводка» панели сравнивает посетителей «к этому часу» без задержки системы веб-аналитики.
-// Тексты о данных (ui.privacy, content.policy, pd.cookieDetails, пункт 2.7 русской политики) об этой отметке говорят: ключ и тексты меняются только вместе.
+// Тексты о данных (content.policy, pd.cookieDetails, пункт 2.7 русской политики) об этой отметке говорят: ключ и тексты меняются только вместе.
 const visitStats = !!(cfg.visitStats && cfg.sendEndpoint);
 // Оплата расширенного отчёта: payEndpoint — адрес сервера оплаты (README → «Оплата расширенного отчёта»). Пока он пустой, на странице
 // отчёта остаётся заявка через форму обратной связи, страниц «Спасибо» и «Оплата не прошла» нет. Для локальной проверки адрес можно
@@ -839,7 +839,7 @@ for (const L of locales) {
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body)
     .replace(/__BRAND__/g, esc(L.brand)).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
     .replace('__LANG_SWITCHER__', () => switcher).replace('__LANG_LINKS__', () => links).replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
-    .replace(/__FOOTER__/g, esc(L.ui.footer)).replace(/__ADMIN_LINK__/g, esc(L.ui.adminLink)).replace(/__PRIVACY__/g, esc(L.ui.privacy)).replace('__LEGAL__', () => payMethodsHtml(L) + rightsHtml(L))
+    .replace(/__FOOTER__/g, esc(L.ui.footer)).replace(/__ADMIN_LINK__/g, esc(L.ui.adminLink)).replace('__LEGAL__', () => payMethodsHtml(L) + rightsHtml(L))
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
     .replace('__BF_SCORING_JS__', () => hasBfBuy(L) ? require('./src/bigfive').toString() : '')
@@ -1075,7 +1075,9 @@ function writeContentPage(L, sub, opts) {
     .replace('__CONTENT__', () => opts.content.replace(/\*\*([^*<>]+?)\*\*/g, '<b>$1</b>') + updatedHtml)
     .replaceAll('__SELFMIO__', selfmio)
     .replace('__CTA_FLOAT__', () => opts.content.includes('class="cta cta-top') || opts.content.includes('id="embedTest"') ? `<a class="btn ctafloat no-print" id="ctaFloat" href="${homeHref}" data-goal="cta-float">${esc(t('cta.button'))}</a>` : '')
-    .replace(/__FOOTER__/g, esc(opts.footer || L.ui.footer)).replace(/__PRIVACY__/g, esc(opts.privacy || L.ui.privacy)).replace('__LEGAL__', () => (opts.freeTest ? '' : payMethodsHtml(L)) + (sub === 'contact/' ? legalHtml(L) : '') + rightsHtml(L)).replace('__LANG_LINKS__', () => links)
+    .replace(/__FOOTER__/g, esc(opts.footer || L.ui.footer))
+    .replace(/^ *__FOOT_NOTE__\r?\n/m, () => opts.privacy ? `    <div class="privacy">${esc(opts.privacy)}</div>\n` : '')
+    .replace('__LEGAL__', () => (opts.freeTest ? '' : payMethodsHtml(L)) + (sub === 'contact/' ? legalHtml(L) : '') + rightsHtml(L)).replace('__LANG_LINKS__', () => links)
     .replace('__LOCALE_JSON__', () => JSON.stringify(miniL).replace(/</g, '\\u003c'))
     .replace(/__SUBPATH__/g, sub).replace('__PAGE_LANGS_JSON__', () => opts.langs ? JSON.stringify(own.map(x => x.lang)) : 'null')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
