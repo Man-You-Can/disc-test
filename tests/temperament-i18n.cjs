@@ -147,6 +147,7 @@ async function browserRun(){
         if(!a||a.x< -1||a.x+a.width>w+1)errors.push([lang,'menu',w,a?.x,a?.width]);
       }
       await page.keyboard.press('Escape');
+      await page.locator('.topbar details[open]').evaluateAll(nodes=>nodes.forEach(node=>node.open=false));
       await page.setViewportSize({width:360,height:800});
       await page.locator('#tp-actions .btn').click();
       const answered=new Set(),items=require('../src/locales/'+lang+'.json').content.bigfive.items;
@@ -165,6 +166,7 @@ async function browserRun(){
         }
         await fit('questions');
         await page.locator('#tp-forward').click();
+        if(i===3||i===9)await page.click('#esSkip');
         if(i===3){
           assert.equal(answered.size,40);await page.locator('#tp-heading').waitFor();
           await page.locator('#tp-about').click();
@@ -205,6 +207,7 @@ async function browserRun(){
         for(let i=0;i<10;i++){
           await page.locator('.tp-test .bf-item').evaluateAll(rows=>rows.forEach((li,j)=>li.querySelectorAll('input')[j%5].click()));
           await page.locator('#tp-forward').click();
+          if(i===3||i===9)await page.click('#esSkip');
           if(i===3){
             await page.locator('#tp-next').click();
             await page.locator('.tp-stay').click();

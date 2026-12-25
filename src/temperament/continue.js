@@ -39,7 +39,9 @@ function resumeTemperament({app,T,track,showAbout,lsGet,lsSet,result,esc}){
     const r={a:state.a,d:state.completed};
     // A previous independent disc.bf attempt must survive this route.
     lsSet('disc.bfLast',r);
-    track('bf-finish');track('tp-bf-finish');finish(r);
+    track('bf-finish');track('tp-bf-finish');
+    const tr=bfScoring().score(r).tr;
+    if(!window.resultEmailStep?.('bigfive',Array.from('OCEAN',k=>tr[k]),()=>finish(r)))finish(r);
   },()=>location.assign('../temperament/#result'));
   return true;
 }

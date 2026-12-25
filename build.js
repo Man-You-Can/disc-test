@@ -2047,6 +2047,7 @@ for (const L of locales) {
       const T = eqGuide.catalog(L,testCatalog(C,L)), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
       // IQ has no printable questionnaire. Include it in the interactive directory only.
       T.items.push({test:'iq', ...T.iq, more:T.iqGuide.labels.what});
+      for(const item of T.items)if(!Object.hasOwn(testPaths,item.test))throw Error('Missing test route and result email configuration: '+item.test);
       const TEST_LINKS = { eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
@@ -2377,6 +2378,9 @@ for (const L of locales) {
 if(process.env.F360_SITE==='1') require('./src/feedback360/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
 });
+// Common optional email step for every individual online test.
+require('./src/result-email/build').publish({OUT,locales,testPaths,pathOf,endpoint:cfg.sendEndpoint,
+  token:cfg.sendToken,enabled:!!(pdOn && resultEmail && emailStep && cfg.sendEndpoint),newsletter,pdConsentText,escFull});
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.

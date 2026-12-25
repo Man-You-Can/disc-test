@@ -226,7 +226,9 @@ function initBigFive(o){
       var r = {a: s.a, d: Date.now()};
       lsSet('disc.bfLast', r); lsSet('disc.bf', null); track('bf-finish');
       if (s.fromCareer === true && answered(s) === N) track('career-bf-finish');
-      result(r);
+      const tr=score(r).tr, keys=Array.from('OCEAN');
+      const k=keys.reduce((a,b)=>Math.abs(tr[a]-50)>=Math.abs(tr[b]-50)?a:b);
+      if(!window.resultEmailStep?.('bigfive',keys.map(k=>tr[k]),()=>result(r),T.traits[k][tier(tr[k])]))result(r);
     };
   }
 

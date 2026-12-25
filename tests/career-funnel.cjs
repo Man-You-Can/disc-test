@@ -47,11 +47,13 @@ async function run(){
    await page.reload();
    await page.click('#bfResume');
    for(let p=1;p<10;p++)await answerPage();
+   await page.click('#esSkip');
    await page.locator('#bfTitle').waitFor();
    assert.deepEqual(['click','open','start','finish'].map(count),[1,1,1,1],lang);
    await page.goto(bf+'#last');await page.locator('#bfTitle').waitFor();
    await page.click('#bfAgain');
    for(let p=0;p<10;p++)await answerPage();
+   await page.click('#esSkip');
    await page.locator('#bfTitle').waitFor();
    assert.equal(count('finish'),1);
    assert.equal(goals.filter(k=>k==='bf-finish').length,2);
@@ -62,6 +64,7 @@ async function run(){
     assert.equal(count('start'),2);
     await page.reload();await page.click('#bfRestart');
     for(let p=0;p<10;p++)await answerPage();
+    await page.click('#esSkip');
     await page.locator('#bfTitle').waitFor();
     assert.equal(count('finish'),1,'restarting from an independent visit clears attribution');
    }

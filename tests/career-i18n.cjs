@@ -90,6 +90,7 @@ async function run(){
     const n=k==='I'?4:k==='A'?3:1;
     await page.locator('.ct-choice').nth(n).evaluate(b=>b.click());
   }
+  await click('#esSkip');
   await fit('results');await shot('result');
   assert.deepEqual(await page.locator('.ct-roles strong').allTextContents(),t.pairs.IA.slice(1,4).map(r=>r[0]));
   assert.equal(await page.locator('#ct-bf').getAttribute('href'),'../big-five/#from-career');

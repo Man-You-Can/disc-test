@@ -119,6 +119,7 @@ async function browserRun() {
       actual.push(n);
       await answer(n);
     }
+    await click('#esSkip');
     assert.deepEqual(await get(),actual);
     assert.deepEqual(await page.locator('.ct-bars strong').evaluateAll(nodes=>nodes.map(el=>parseInt(el.textContent))),[16,13,5,5,5,5]);
     assert.equal(await page.locator('.ct-result h1').innerText(),t.pairs.IA[0]);
@@ -158,7 +159,7 @@ async function browserRun() {
     await click('#ct-bf');
     await page.waitForURL(home+'big-five/');
     await page.locator('#bfStart').waitFor();
-    assert.deepEqual(goals.filter(k=>k.startsWith('career-')),['career-start','career-finish','career-report-preview','career-report-click','career-bf-click','career-bf-open']);
+    assert.deepEqual(goals.filter(k=>k.startsWith('career-')),['career-start','career-finish','career-estep-show','career-estep-skip','career-report-preview','career-report-click','career-bf-click','career-bf-open']);
     await page.goto(url+'#result');
     page.once('dialog',d=>d.accept());
     await click('#ct-forget');
@@ -224,6 +225,7 @@ async function browserRun() {
     await page.goto(url);
     await click('#ct-start');
     for(let i=0;i<30;i++)await answer(2);
+    await click('#esSkip');
     assert.equal(await page.locator('.ct-result h1').textContent(),t.flat);
     assert.equal(await page.locator('#ct-alert').textContent(),t.storageOff);
     await page.selectOption('#ct-s0','I');

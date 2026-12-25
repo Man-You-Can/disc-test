@@ -91,6 +91,7 @@ async function normal(browser,w){
     if(i===3)await shot(p,'06-finish','.tp-test .bf-item:nth-last-child(3)');
     await p.locator('#tp-forward').click();
   }
+  await p.click('#esSkip');
   assert.equal(new Set(ids).size,40);
   assert.ok(ids.every(i=>short(bf.ORDER[i])));
   assert.equal(await p.locator('#tp-heading').innerText(),'Сангвиник');
@@ -125,6 +126,7 @@ async function normal(browser,w){
     }
     await p.locator('#tp-forward').click();
   }
+  await p.click('#esSkip');
   assert.equal(ids.length,100);assert.equal(new Set(ids).size,100);
   const last=await read(p,'disc.bfLast');
   assert.equal(last.a,sample);

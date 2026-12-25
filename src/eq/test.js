@@ -6,7 +6,7 @@ const illustration=document.querySelector('template').innerHTML;
 const arrow='<span class="arw" aria-hidden="true">→</span>';
 const back='<span class="arw" aria-hidden="true">←</span>';
 const answers=Array(30).fill(null);
-let step=0,mode='test',topic=3,demo=false;
+let offered=false,step=0,mode='test',topic=3,demo=false;
 const order=[3,1,2,4,0];
 const button=(key,text,cl='')=>'<button type="button" class="'+cl+'" data-act="'+key+'">'+text+'</button>';
 const hero=(cap,title,detail)=>'<div class="hero"><div><div class="cap">'+cap+'</div><h1>'+title+'</h1>'+detail+'</div>'+illustration+'</div>';
@@ -95,7 +95,13 @@ page.addEventListener('submit',e=>{
  const missing=[...page.querySelectorAll('fieldset')].find(el=>!el.querySelector(':checked'));
  if(missing){page.querySelector('#error').textContent=u.missing;missing.querySelector('input').focus();return;}
  if(step<14)step++;
- else{topic=featured(answers);mode='summary';}
+ else{
+   topic=featured(answers);mode='summary';
+   if(!offered){
+     offered=true;
+     if(window.resultEmailStep?.('eq',topics.map((_,k)=>profile(answers,k).count),()=>render(),DATA.practices[topic]))return;
+   }
+ }
  render();
 });
 document.addEventListener('click',e=>{

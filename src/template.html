@@ -1206,52 +1206,19 @@ function finishResult(r, goal){
   if(window.discTrack) window.discTrack(goal);
   friendGoal('friend-finish');
   sendStat(r, again);
-  // экран «Куда прислать результат?» — части прошедших тест (жребий при каждом прохождении, не хранится); цель estep-none — подходившие, но без экрана:
-  // по двум целям в системе веб-аналитики сравниваются покупки с экраном и без него
-  if(emailStepWanted(goal)){ var es = Math.random() < EMAIL_STEP; if(window.discTrack) window.discTrack(es ? 'estep-show' : 'estep-none'); if(es){ renderEmailStep(r); window.scrollTo(0,0); return; } }
-  renderReport(r, {own:true});
-  window.scrollTo(0,0);
-}
-
-/* ====== экран «Куда прислать результат?» (с 2026-11-01, по просьбе заказчика; доля посетителей — EMAIL_STEP) ======
-   Между последним вопросом теста и результатом, в оформлении теста (шапка с шагом, полная полоса прогресса, без меню разделов и подвала).
-   Только после ответа на вопросы на сайте (не с бумажного бланка), только когда результат можно отправить письмом (RESULT_EMAIL, SEND_ENDPOINT)
-   и в браузере ещё нет e-mail (disc.who). Поле e-mail и галочки — те же, что у формы «Отправить на e-mail» в карточке «Сохраните результат»
-   (то же письмо, та же запись на сервере, тексты о данных не меняются), но без имени: решение заказчика. «Показать результат без e-mail» — сразу результат.
-   Цели: estep-show, estep-none (см. finishResult), estep-send, estep-skip. */
-function emailStepWanted(goal){ return EMAIL_STEP > 0 && goal === 'finish' && RESULT_EMAIL && !!SEND_ENDPOINT && !((lsGet('disc.who')||{}).email); }
-function renderEmailStep(r){
-  setStep(t('estep.step'));
-  var h=''; for(var k=0;k<24;k++) h+='<i class="done"></i>';
-  progEl.innerHTML=h; progEl.hidden=false;
-  metaEl.innerHTML='<span>'+t('test.done',{n:'<b>100</b>'})+'</span><span></span>'; metaEl.hidden=false;
-  if(footEl) footEl.hidden=true;
-  if(typeof xbar === 'function') xbar({show:false});
-  var base = ROOT_REL+LANG_PATH[L.lang];
-  view.innerHTML = '<h1>'+esc(t('estep.title'))+'</h1><p class="lead">'+esc(t('estep.lead'))+'</p>'+
-    '<div class="card estep"><form class="form" id="esForm" autocomplete="on" novalidate>'+
-      '<div class="field"><label for="esEm">'+esc(t('intro.emailLabel'))+'<span class="req" aria-hidden="true">*</span></label><input type="email" id="esEm" name="email" class="ym-disable-keys" autocomplete="email" inputmode="email" required maxlength="120"><span class="hint">'+esc(t('estep.hint'))+'</span></div>'+
-      (PD ? '<div class="subbox"><label class="check"><input type="checkbox" id="esPd" name="consent"><span>'+pdLabel(base)+'</span></label></div>' : '')+
-      (NEWSLETTER ? '<div class="subbox"><label class="check"><input type="checkbox" id="esSub" name="subscribe"><span>'+esc(subLabel())+'</span></label></div>' : '')+
-      '<div class="actions"><button class="btn big" type="submit">'+esc(t('estep.send'))+'</button></div>'+
-    '</form><p class="estep-skip"><button class="link" type="button" id="esSkip">'+esc(t('estep.skip'))+'</button></p></div>';
-  $('#esSkip').addEventListener('click', function(){
-    if(window.discTrack) window.discTrack('estep-skip');
-    renderReport(r, {own:true}); window.scrollTo(0,0);
-  });
-  $('#esForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var email = $('#esEm').value.trim();
-    if(!EMAIL_RE.test(email) || email.length>120){ $('#esEm').focus(); toast(t('intro.emailRequired')); return; }
-    if(PD){ r.pd = $('#esPd').checked; if(!r.pd){ $('#esPd').focus(); toast(t('pd.required')); return; } }
-    r.sub = !!($('#esSub') && $('#esSub').checked);
-    r.email = email; delete r.sent; delete r.subOk;
-    lsSet('disc.who', {name: r.name||'', email: email});
-    var last = lsGet('disc.last'); if(last && last.t===r.t) lsSet('disc.last', r);
-    if(window.discTrack){ window.discTrack('email'); window.discTrack('estep-send'); }
-    renderReport(r, {own:true, send:true}); window.scrollTo(0,0);
-    toast(t('share.sending', {email: email}), 4000);
-  });
+  function openResult(){renderReport(r,{own:true});window.scrollTo(0,0)}
+  if(goal==='finish' && EMAIL_STEP>0 && RESULT_EMAIL && SEND_ENDPOINT && PD){
+    if(Math.random()<EMAIL_STEP && window.resultEmailStep?.('disc',[],openResult,analyze(r).profile.summary,function(email,subscribe,version){
+      r.pd=true; r.sub=subscribe; r.email=email; r.resultForm=version; delete r.sent; delete r.subOk;
+      lsSet('disc.who',{name:r.name||'', email:email});
+      var last=lsGet('disc.last'); if(last && last.t===r.t)lsSet('disc.last',r);
+      if(window.discTrack)window.discTrack('email');
+      renderReport(r,{own:true,send:true});window.scrollTo(0,0);
+      toast(t('share.sending',{email:email}),4000);
+    }))return;
+    if(window.discTrack)window.discTrack('estep-none');
+  }
+  openResult();
 }
 
 /* ====== ввод результата с бумажного бланка (#paper, с 2026-10-25; тексты content.paper.score — пока русская версия) ======
@@ -1665,6 +1632,7 @@ function renderReport(r, opts){
       if(!EMAIL_RE.test(email) || email.length>120){ $('#em').focus(); toast(t('intro.emailRequired')); return; }
       // согласие на обработку данных — отдельная галочка: без неё на сервер ничего не уходит
       if(PD){ r.pd = $('#pdOk').checked; if(!r.pd){ $('#pdOk').focus(); toast(t('pd.required')); return; } }
+      delete r.resultForm;
       lsSet('disc.who',{name:name,email:email});
       // имя и e-mail входят в код результата и ссылку: сервер сверяет адрес письма с кодом
       if(name!==r.name || email!==r.email){ r.name=name; r.email=email; delete r.sent; delete r.subOk; }
@@ -1910,8 +1878,9 @@ function sendResult(r, code){
   showSendStatus(r, code, 'sending');
   var data = {token:SEND_TOKEN, to:r.email, lang:L.lang, code:code}, sub = wantsSub(r);
   if(sub){ data.subscribe = true; data.subV = SUB_V; }
-  if(NEWSLETTER && SUB_AB > 0 && !r.subOk && !r.sent && window.discTrack) window.discTrack('nl-'+SUB_V);
+  if(!r.resultForm && NEWSLETTER && SUB_AB > 0 && !r.subOk && !r.sent && window.discTrack) window.discTrack('nl-'+SUB_V);
   if(PD){ if(!r.pd){ showSendStatus(r, code, 'failed'); return; } data.consent = true; data.consentV = PD_VERSION; }
+  if(r.resultForm){data.resultForm=r.resultForm;data.consentV=r.resultForm;}
   postJSON(SEND_ENDPOINT, data).then(function(j){
     r.sent = new Date().toISOString();
     if(sub && j.subscribed) subscribed(r);
@@ -1930,7 +1899,7 @@ function wantsSub(r){ return NEWSLETTER && !!r.sub && !r.subOk; }
 function subscribed(r){
   r.subOk = new Date().toISOString();
   var last = lsGet('disc.last'); if(last && last.t===r.t){ last.sub = true; last.subOk = r.subOk; lsSet('disc.last', last); }
-  if(window.discTrack){ window.discTrack('subscribe'); if(SUB_AB > 0) window.discTrack('nl-'+SUB_V+'-yes'); }
+  if(window.discTrack){ window.discTrack('subscribe'); if(!r.resultForm && SUB_AB > 0) window.discTrack('nl-'+SUB_V+'-yes'); }
 }
 function renderSub(r, failed){
   var el = $('#subBox'); if(!el) return;

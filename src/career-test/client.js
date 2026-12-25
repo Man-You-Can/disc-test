@@ -118,7 +118,12 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
     $('#ct-pause').onclick = () => editing ? review() : intro(true);
     const advance = () => {
       if (editing) result(false);
-      else if (i===total-1) { track('finish'); result(false); }
+      else if (i===total-1) {
+        track('finish');
+        const {rank,mode,scores}=profile(answers);
+        const text=mode==='pair'?t.insights[pairKey(...rank)]:mode==='single'?t.groups[rank[0]].detail:t[mode+'Text'];
+        if(!window.resultEmailStep?.('career',Array.from('RIASEC',k=>scores[k]),()=>result(false),text))result(false);
+      }
       else question(i+1, false);
     };
     if (current != null) $('#ct-next').onclick = advance;

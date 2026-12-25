@@ -1507,7 +1507,11 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     }else if(go==='cancel')state.mode=state.previous==='result'?'result':'paused';
     else if(go==='restart')state=empty();
     else if(go==='last'){state.mode='solve';state.pos=main.at(-1).at}
-    else if(go==='finish'||go==='overview')state.mode='result';
+    else if(go==='finish'||go==='overview'){
+      state.mode='result';
+      persist();
+      if(go==='finish' && answered() && window.resultEmailStep?.('iq',banks.map((_,b)=>main.filter(item=>item.b===b&&success(item)).length),()=>render(focus)))return;
+    }
     else if(go?.startsWith('jump-')){
       state.pos=Number(go.slice(5));
       state.mode=state.mode==='result'?'review':'edit';
