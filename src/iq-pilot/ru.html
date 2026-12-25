@@ -1493,6 +1493,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       state.id='p'+seq(12).map(()=>Math.floor(Math.random()*36).toString(36)).join('');
       state.known=stage.querySelector('.known input').checked;
       state.mode='solve';
+      window.testActivity?.('start');
     }else if(go==='verify'){
       state.verified=t.training;
     }else if(go==='clear'&&selected!==null){
@@ -1510,7 +1511,10 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     else if(go==='finish'||go==='overview'){
       state.mode='result';
       persist();
-      if(go==='finish' && answered() && window.resultEmailStep?.('iq',banks.map((_,b)=>main.filter(item=>item.b===b&&success(item)).length),()=>render(focus)))return;
+      if(go==='finish' && answered()){
+        window.testActivity?.('finish');
+        if(window.resultEmailStep?.('iq',banks.map((_,b)=>main.filter(item=>item.b===b&&success(item)).length),()=>render(focus)))return;
+      }
     }
     else if(go?.startsWith('jump-')){
       state.pos=Number(go.slice(5));

@@ -7,6 +7,12 @@ const arrow='<span class="arw" aria-hidden="true">→</span>';
 const back='<span class="arw" aria-hidden="true">←</span>';
 const answers=Array(30).fill(null);
 let offered=false,step=0,mode='test',topic=3,demo=false;
+// Opening the example alone is not a start. Its return button can begin the test.
+let started=false;
+function begin(){
+ if(!started){started=true;window.testActivity?.('start')}
+}
+if(typeof example==='undefined'||!example)begin();
 const order=[3,1,2,4,0];
 const button=(key,text,cl='')=>'<button type="button" class="'+cl+'" data-act="'+key+'">'+text+'</button>';
 const hero=(cap,title,detail)=>'<div class="hero"><div><div class="cap">'+cap+'</div><h1>'+title+'</h1>'+detail+'</div>'+illustration+'</div>';
@@ -99,6 +105,7 @@ page.addEventListener('submit',e=>{
    topic=featured(answers);mode='summary';
    if(!offered){
      offered=true;
+     window.testActivity?.('finish');
      if(window.resultEmailStep?.('eq',topics.map((_,k)=>profile(answers,k).count),()=>render(),DATA.practices[topic]))return;
    }
  }
@@ -111,7 +118,10 @@ document.addEventListener('click',e=>{
  if(/^t[0-4]$/.test(action)){topic=+action[1];render(true);return;}
  if(action==='prev'){step=Math.max(step-1,0);}
  if(action==='demo'){mode='summary';demo=true;topic=featured(sample);}
- if(action==='resume'){mode='test';demo=false;}
+ if(action==='resume'){
+   begin();
+   mode='test';demo=false;
+ }
  if(action==='result'){mode='summary';topic=featured(answers);}
  if(action==='summary')mode='summary';
  if(action==='paper')mode='paper';

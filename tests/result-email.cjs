@@ -49,11 +49,14 @@ function complete(test){
  }
 }
 async function run(b,lang,test,mode){
- const errors=[],posts=[],prefix=lang==='en'?'':lang+'/';
+ const errors=[],posts=[],activity=[],prefix=lang==='en'?'':lang+'/';
+ const counted=['types','socionics','iq','eq'].includes(test);
  const c=await b.newContext({locale:'en',serviceWorkers:'block',viewport:{width:mode==='skip'?1366:390,height:844},isMobile:mode!=='skip'});
  const p=await c.newPage();
  p.setDefaultTimeout(2500);p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
  try{
+   // Only in this fully mocked context, exercise the counters as a regular browser.
+   if(counted)await p.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false}));
    await c.route('**/*',async r=>{
      const q=r.request(),u=new URL(q.url());
      if(q.method()==='GET'&&u.origin+'/'===base){
@@ -63,6 +66,7 @@ async function run(b,lang,test,mode){
      let data={ok:true};
      if(q.method()==='POST'){
        let a={};try{a=JSON.parse(q.postData())}catch{}
+       if(a.action==='testActivity')activity.push(a);
        if(a.to||a.action==='testResult'){
          posts.push(a);data={ok:true,subscribed:!!a.subscribe,pdf:true};
          if(mode==='retry'&&posts.length===1)data={ok:false};
@@ -86,6 +90,7 @@ async function run(b,lang,test,mode){
    if(process.env.SHOTS&&['ru','ar'].includes(lang))await p.screenshot({path:process.env.SHOTS+'/'+lang+'-'+test+'-'+mode+'.png'});
    if(mode==='skip'){
      await p.click('#esSkip');assert.equal(posts.length,0);
+     if(counted)await p.reload({waitUntil:'domcontentloaded'});
    }else{
      await p.fill('#esEm','invalid');await p.click('#esForm button');
      await p.fill('#esEm','qa@example.invalid');await p.click('#esForm button');assert.equal(posts.length,0);
@@ -113,6 +118,20 @@ async function run(b,lang,test,mode){
      }
    }
    assert.equal(await form.count(),0);assert.deepEqual(errors,[]);
+   assert.deepEqual(activity.map(a=>[a.test,a.step,a.again]),counted?[[test,'start',false],[test,'finish',false]]:[]);
+   for(const a of activity)assert.deepEqual(Object.keys(a).sort(),['action','again','step','test','token']);
+   if(counted&&mode==='skip'){
+     if(test==='eq'){
+       await p.evaluate(()=>document.querySelector('#eq-sample').click());
+       assert.equal(activity.length,2);
+       await p.reload({waitUntil:'domcontentloaded'});
+     }
+     if(test==='types')await p.evaluate(()=>document.querySelector('#ty-restart').click());
+     if(test==='iq')await p.evaluate(()=>{for(const go of ['reset','restart'])document.querySelector('[data-go='+go+']').click()});
+     await p.evaluate(complete,test);
+     await p.click('#esSkip');
+     assert.deepEqual(activity.slice(2).map(a=>[a.step,a.again]),[['start',true],['finish',true]]);
+   }
  }catch(e){console.error(lang,test,mode,String(e.message).slice(0,205),errors.slice(0,2));process.exitCode=1}
  finally{await c.close()}
 }

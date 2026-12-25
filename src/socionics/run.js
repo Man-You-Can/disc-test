@@ -30,12 +30,13 @@ function startSocionics(data){
      step++;save();
      if(step<8)return render();
      const scores=evaluateSocionics(items,answers),show=()=>result(scores,true);
+     window.testActivity?.('finish');
      track('complete');
      if(!window.resultEmailStep?.('socionics',scores,show,'Ваши четыре шкалы и близкие социотипы'))show();
    };
    focus(stage);
  }
- function start(){step=0;answers.fill(null);clearPair();save();track('start');render()}
+ function start(){step=0;answers.fill(null);clearPair();save();window.testActivity?.('start');track('start');render()}
  function result(scores,scroll){
    const {sides,ids}=classifySocionics(scores);
    $('intro').hidden=true;stage.hidden=$('more').hidden=false;

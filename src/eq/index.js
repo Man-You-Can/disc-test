@@ -66,13 +66,13 @@ function client(a,lang){
  ${source('checkout.js')}
  const offer=checkout(${local(product(lang))},${local(a.report[1])});
  let ready=false;
- function start(){
+ function start(example=false){
   intro.hidden=true;host.hidden=false;
   if(!ready){ready=true;root.innerHTML=${local(markup)};${script}
   }else host.scrollIntoView({block:'start'});
  }
- document.getElementById('eq-start').addEventListener('click',start);
- document.getElementById('eq-sample').addEventListener('click',()=>{start();const demo=root.querySelector('header button');if(demo.dataset.act==='demo')demo.click()});
+ document.getElementById('eq-start').addEventListener('click',()=>start());
+ document.getElementById('eq-sample').addEventListener('click',()=>{start(true);const demo=root.querySelector('header button');if(demo.dataset.act==='demo')demo.click()});
  })();`;
 }
 // Calculate the illustration from the actual demo answers, never from a visitor.

@@ -2402,6 +2402,21 @@ if(process.env.F360_SITE==='1') require('./src/feedback360/build').build({
 // Common optional email step for every individual online test.
 require('./src/result-email/build').publish({OUT,locales,pathsFor,pathOf,endpoint:cfg.sendEndpoint,
   token:cfg.sendToken,enabled:!!(pdOn && resultEmail && emailStep && cfg.sendEndpoint),newsletter,pdConsentText,escFull});
+// Independent of the optional email form. IQ permits inline scripts only.
+if (profileStats) {
+  const counter = require('./src/test-activity');
+  for (const L of locales) for (const [test, sub] of Object.entries(pathsFor(L))) {
+    if (['disc','bigfive','temperament','career','attachment'].includes(test)) continue;
+    const file = path.join(OUT, pathOf(L.lang), sub, 'index.html');
+    const html = fs.readFileSync(file, 'utf8');
+    for (const step of ['start','finish']) {
+      if (!html.includes("window.testActivity?.('" + step + "')")) throw Error('Missing ' + step + ' counter for ' + file);
+    }
+    const args = JSON.stringify([test, cfg.sendEndpoint, cfg.sendToken || '', new URL(cfg.siteUrl).hostname]).replace(/</g,'\\u003c');
+    const tag = '<script>(' + counter + ')(...' + args + ');</script>';
+    fs.writeFileSync(file, html.replace('</head>', () => tag + '</head>'));
+  }
+}
 if(process.env.LOYALTY_SITE==='1') require('./src/loyalty/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
 });

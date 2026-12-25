@@ -36,6 +36,7 @@ function run(data){
      answers[at]=+form.elements.choice.value;
      if(at<19){at++;save();question();return}
      time=Date.now();save();const r=evaluate(answers);
+     window.testActivity?.('finish');
      track('complete');form.querySelector('[type=submit]').disabled=true;
      const show=()=>result(r);
      if(!window.resultEmailStep?.('types',r.scores.slice(),show,summary[r.poles[0]]))show();
@@ -84,7 +85,7 @@ function run(data){
    payment.show('TY1.'+answers.join('')+'.'+time);
    focus();
  }
- startButton.onclick=()=>{answers=[];time=0;at=0;save();track('start');question()};
+ startButton.onclick=()=>{answers=[];time=0;at=0;save();window.testActivity?.('start');track('start');question()};
  resume.onclick=()=>{if(time)return result(evaluate(answers));at=Math.min(answers.length,19);question()};
  try{
    const st=JSON.parse(sessionStorage.getItem(key));
