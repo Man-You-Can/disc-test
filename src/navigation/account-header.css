@@ -22,8 +22,4 @@
 .sitenav :is(a,summary){font-weight:400;color:inherit}
 .sitenav .nav-item small{margin-bottom:0}
 .sitenav .nav-dismiss{color:var(--muted);min-height:40px}
-.topbar[data-account=company] .nav-accounts .personal-link{background:none;color:var(--ink);border-color:var(--line-strong)}
-.topbar[data-account=company] .nav-accounts .personal-link:hover{background:var(--soft)}
-.topbar[data-account=company] .nav-accounts .company-link{background:var(--ink);color:var(--paper);border-color:transparent}
-.topbar[data-account=company] .nav-accounts .company-link:hover{opacity:.86}
 @media print{.account-site{display:none}}
