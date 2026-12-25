@@ -164,7 +164,7 @@ function renderLanguage(){
     topbar.insertAdjacentHTML('afterbegin',dict.navigation);
     topbar.dataset.lang=lang;
   }
-  topbar.querySelector('.company-link')?.setAttribute('aria-current','page');
+  topbar.querySelectorAll('.company-link').forEach(a=>a.setAttribute('aria-current','page'));
   localePicker.open=false;
   for(const link of localePicker.querySelectorAll('a[data-lang]')){
     const code=link.dataset.lang;

@@ -26,6 +26,13 @@ function icon(name){
   return '<svg class="nav-icon nav-i-'+name+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[name]+'</svg>';
 }
 
+function accountLinks({L,base,company,esc}){
+  const personal=labels[L.lang]?.account;
+  if(!personal)throw Error('Missing header label: '+L.lang+' / account');
+  const link=(kind,sub,mark,title)=>'<a href="'+base+sub+'" class="'+kind+'-link">'+icon(mark)+'<span>'+esc(title)+'</span></a>';
+  return link('personal','portrait/','user',personal)+company.map(([,sub,title])=>link('company',sub,'company',title)).join('');
+}
+
 // The same ordered groups drive both the shortcuts and the full, crawlable article index.
 module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
   const copy=labels[L.lang];
@@ -51,12 +58,12 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
   const catalog=panel('nav-catalog',icon('grid')+label+down,all,'<div class="nav-list">'+choices.join('')+'</div>');
   const resources='<span class="nav-wide">'+text('resources')+'</span>';
   const misc=extra.map(link).join('');
+  const accounts=accountLinks({L,base,company,esc});
   const library=panel('nav-library',resources+'<span class="nav-medium">'+text('more')+'</span>'+down+
     '<span class="nav-narrow" aria-label="'+text('menu')+'" role="img">'+icon('hamburger')+'</span>',
     resources+'<span class="nav-compact">'+text('menu')+'</span>',
-    '<div class="nav-compact">'+misc+'<strong>'+text('resources')+'</strong></div>'+groups.map(topic).join(''));
-  const personal='<a href="'+base+'portrait/" class="personal-link">'+icon('user')+'<span>'+text('account')+'</span></a>';
-  const business=company.map(([,sub,title])=>'<a href="'+base+sub+'" class="company-link">'+icon('company')+'<span>'+esc(title)+'</span></a>').join('');
+    '<div class="nav-compact"><div class="nav-mobile-accounts">'+accounts+'</div>'+misc+'<strong>'+text('resources')+'</strong></div>'+groups.map(topic).join(''));
   return '<div class="nav-pages">'+catalog+library+'<div class="nav-wide">'+misc+'</div></div>'+
-    '<div class="nav-accounts">'+personal+business+'</div>';
+    '<div class="nav-accounts">'+accounts+'</div>';
 };
+module.exports.accountLinks=accountLinks;

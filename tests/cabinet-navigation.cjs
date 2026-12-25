@@ -12,7 +12,10 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   if(!menu)continue;
   const first=file.split('/')[0],lang=languages.includes(first)?first:defaultLang;
   const at=new URL(file,siteUrl),body=menu[1];
-  const links=[...body.matchAll(/<a href="([^"]*)" class="(personal|company)-link"([^>]*)>.*?<span>([^<]+)<\/span>(.*?)<\/a>/g)];
+  const desktop=body.match(/<div class="nav-accounts">(.*?)<\/div>/s)?.[1];
+  const mobile=body.match(/<div class="nav-compact"><div class="nav-mobile-accounts">(.*?)<\/div>/s)?.[1];
+  assert(desktop&&mobile===desktop,file+' mobile and desktop account links');
+  const links=[...desktop.matchAll(/<a href="([^"]*)" class="(personal|company)-link"([^>]*)>.*?<span>([^<]+)<\/span>(.*?)<\/a>/g)];
   assert.deepEqual(links.map(m=>m[2]),['personal','company'],file);
   assert.equal(links[0][4],require('../src/locales/navigation/header.json')[lang].account,file);
   assert.equal(links[0][3]+links[0][5],'',file);

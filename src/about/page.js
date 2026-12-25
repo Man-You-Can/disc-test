@@ -23,7 +23,10 @@
     menu.toggleAttribute('data-shown', open);
     toggle.setAttribute('aria-expanded', String(open));
     icon.setAttribute('d', open ? 'M5 5 19 19M19 5 5 19' : bars);
-    if (open) menu.querySelector('a').focus({ preventScroll: true });
+    if (open) {
+      menu.scrollTop = 0;
+      menu.querySelector('a').focus({ preventScroll: true });
+    }
   }
   toggle.addEventListener('click', () => showMenu(!menu.hasAttribute('data-shown')));
   document.addEventListener('click', event => {

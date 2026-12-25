@@ -6,7 +6,7 @@ const template = read('international.html');
 const css = read('page.css'), js = read('page.js');
 const internationalCss = read('international.css'), internationalJs = read('international.js');
 
-module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail }) {
+module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail, accountLinks }) {
   const at = require('../attachment/site').data(L.lang);
   const attachmentMethod = `<p><a href="../attachment/what/">${escFull(at.names[1])}</a> · ${escFull(L.content.attachment.method)}</p>
     <p>${escFull(at.ui.pilot)} <a href="../attachment/results/">${escFull(at.ui.method)}</a></p>`;
@@ -23,7 +23,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   if (ru) {
     files.push('src/about-ru.html');
     const c = L.content.careerTest;
-    const content = read('../about-ru.html').replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
+    const content = read('../about-ru.html').replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
       .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
       .replace('{{attachmentMethod}}',attachmentMethod).replace('{{attachmentPrivacy}}',attachmentPrivacy)
       .replace('{{careerMethod}}',escFull(c.aboutMethod));
@@ -43,6 +43,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   ).join('');
   const content = localize(template).replaceAll('__ROOT_REL__', pathOf(L.lang) ? '../../' : '../')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (key === 'accountLinks') return accountLinks;
       if (key === 'attachmentMethod') return attachmentMethod;
       if (key === 'attachmentPrivacy') return attachmentPrivacy;
       if (key === 'attachmentCard') return attachmentCard;

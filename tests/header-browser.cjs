@@ -18,6 +18,9 @@ async function run(browser,lang){
   },lang);
   await page.route('**/*',r=>{
     const url=new URL(r.request().url()), file=path.resolve(root,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+    if(/^https:\/\/api[12]?\.disc-test\.org\/stats$/.test(url.href)){
+      return r.fulfill({json:{},headers:{'access-control-allow-origin':origin}});
+    }
     if(url.origin===origin&&file.startsWith(root+path.sep)&&fs.existsSync(file))return r.fulfill({path:file});
     return r.abort();
   });
@@ -43,9 +46,11 @@ async function run(browser,lang){
           if(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1)issues.push([el.className,other.className,'overlap']);
         }
       }
-      const account=document.querySelector('.personal-link').getBoundingClientRect();
-      if(Math.abs(account.y-document.querySelector('.company-link').getBoundingClientRect().y)>1)issues.push('accounts');
-      if(nav.offsetHeight>(innerWidth<725?132:90))issues.push(['tall',nav.offsetHeight]);
+      const mobile=innerWidth<=724;
+      const accounts=items.filter(a=>a.closest('.nav-accounts'));
+      if(accounts.length!==(mobile?0:2))issues.push('account buttons');
+      if(!mobile&&accounts.length===2&&Math.abs(accounts[0].offsetTop-accounts[1].offsetTop)>1)issues.push('accounts');
+      if(nav.offsetHeight>(mobile?65:90))issues.push(['tall',nav.offsetHeight]);
       return issues;
     });
     if(result.length)errors.push([lang,sub,width,result]);
@@ -69,6 +74,17 @@ async function run(browser,lang){
     if(mobile)assert(state.padding>=state.height,where+' anchor clearance');
   };
   const home=origin+prefix+'/';
+  const checkAccounts=async(panel='.nav-library .nav-panel')=>{
+    const links=page.locator(panel+' a:visible');
+    const accounts=page.locator('.nav-mobile-accounts a:visible');
+    assert.equal(await accounts.count(),2,lang+' mobile accounts');
+    assert.deepEqual(await links.evaluateAll(as=>as.slice(0,2).map(a=>a.href)),[home+'portrait/',home+'business/account/'],lang);
+    assert(await accounts.evaluateAll(as=>as.every(a=>{
+      const r=a.getBoundingClientRect();
+      return r.height>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&a.scrollWidth<=a.clientWidth+1&&
+        a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    })),lang+' tappable account rows');
+  };
   await page.goto(home);
   for (const w of [320,354,355,360,375,386,390,412,446,600,724,725,765,791,850,925,1024,1100,1200,1366]){
     await measure(w,'home');
@@ -96,6 +112,10 @@ async function run(browser,lang){
     await screenshot('catalog-'+w);
     await click('.nav-library>summary');
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
+    if(w===390){
+      await checkAccounts();
+      await screenshot('mobile-menu');
+    }else assert(await page.locator('.nav-mobile-accounts').isHidden());
     await click('.f360-menu summary');
     assert(await page.locator('.f360-menu .navdrop').isVisible());
     assert.equal(await page.locator('.f360-menu a').count(),5);
@@ -132,6 +152,7 @@ async function run(browser,lang){
   await page.emulateMedia({colorScheme:'light'});
   await measure(320,'big-five');
   await click('.nav-library>summary');
+  await checkAccounts();
   await click('.ct-menu summary');
   await click('.ct-menu a:nth-child(3)');
   await page.waitForURL(home+'career-test/what/');
@@ -152,10 +173,26 @@ async function run(browser,lang){
   await click('#start');
   assert(await page.locator('.nav-accounts').isHidden(),lang);
   assert(await page.locator('#step').isVisible(),lang);
-  for(const sub of ['portrait/','business/loyalty/customers/','about/']){
+  await page.goto(home);
+  await click('.nav-library>summary');
+  await click('.nav-mobile-accounts .personal-link');
+  await page.waitForURL(home+'portrait/');
+  await checkScroll();
+  await click('.nav-library>summary');
+  await checkAccounts();
+  assert.equal(await page.locator('.nav-mobile-accounts .personal-link').getAttribute('aria-current'),'page');
+  await click('.nav-mobile-accounts .company-link');
+  await page.waitForURL(home+'business/account/');
+  await click('.nav-library>summary');
+  await checkAccounts();
+  assert.equal(await page.locator('.nav-mobile-accounts .company-link').getAttribute('aria-current'),'page');
+  for(const sub of ['business/loyalty/customers/','about/']){
     await page.goto(home+sub);
     await checkScroll();
   }
+  await click('.df-hamb');
+  await checkAccounts('#df-menu');
+  await page.keyboard.press('Escape');
   await click('.df-topjump');
   await page.waitForFunction(()=>window.scrollY===0);
   await page.close();

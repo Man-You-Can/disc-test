@@ -217,10 +217,10 @@ dialog button[data-a=editPlan]{margin-right:12px}
 .sitenav :is(a,summary){font-weight:400;color:inherit}
 .sitenav .nav-item small{margin-bottom:0}
 .sitenav .nav-dismiss{color:var(--muted);min-height:40px}
-.topbar[data-account=company] .personal-link{background:none;color:var(--ink);border-color:var(--line-strong)}
-.topbar[data-account=company] .personal-link:hover{background:var(--soft)}
-.topbar[data-account=company] .company-link{background:var(--ink);color:var(--paper);border-color:transparent}
-.topbar[data-account=company] .company-link:hover{opacity:.86}
+.topbar[data-account=company] .nav-accounts .personal-link{background:none;color:var(--ink);border-color:var(--line-strong)}
+.topbar[data-account=company] .nav-accounts .personal-link:hover{background:var(--soft)}
+.topbar[data-account=company] .nav-accounts .company-link{background:var(--ink);color:var(--paper);border-color:transparent}
+.topbar[data-account=company] .nav-accounts .company-link:hover{opacity:.86}
 @media print{.account-site{display:none}}
 
 #language{position:relative;padding:0;margin:0}
@@ -238,7 +238,7 @@ dialog button[data-a=editPlan]{margin-right:12px}
 @media(max-width:724px){#app #language{position:static}}
 
 /* Keep the narrow content column and the original progress bar during a test. */
-.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short{display:none}
+.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short,.nav-mobile-accounts{display:none}
 .sitenav{display:contents;font-size:14px;line-height:1.35}
 .nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
 .sitenav summary{list-style:none;cursor:pointer;user-select:none}
@@ -335,9 +335,9 @@ dialog button[data-a=editPlan]{margin-right:12px}
   .nav-catalog>summary .nav-i-grid{display:none}
 }
 @media screen and (max-width:724px){
-  /* The two rows take 113–115px. Leave room for anchors and keyboard focus. */
+  /* Leave room for the 61–63px bar when following links or focusing fields. */
   html:has(.wrap:not(.bf-result-mode,.tp-result-mode) > .topbar > .sitenav:not([hidden])){
-    --site-header-offset:124px;scroll-padding-top:var(--site-header-offset)
+    --site-header-offset:72px;scroll-padding-top:var(--site-header-offset)
   }
   /* Account pages wrap only the header, so pin that wrapper instead. */
   .account-site.wrap,
@@ -348,12 +348,12 @@ dialog button[data-a=editPlan]{margin-right:12px}
     content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--paper)
   }
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
-    grid-template-areas:"brand tools pages" "accounts accounts accounts";grid-template-columns:1fr auto auto;
-    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:4px 6px;padding:8px 0 12px;margin-bottom:20px
+    grid-template-areas:"brand tools pages";grid-template-columns:1fr auto auto;
+    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:8px 0;margin-bottom:20px
   }
   .topbar:has(.sitenav:not([hidden])) .brand{min-height:44px;justify-self:start}
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langsel{position:static}
-  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 146px)}
+  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 94px)}
   .topbar:has(.sitenav:not([hidden])) .langbtn{min-width:44px;justify-content:center}
   .nav-library>summary :is(.nav-i-down,.nav-medium){display:none}
   .nav-narrow,.nav-library>summary{display:flex;align-items:center;justify-content:center}
@@ -361,10 +361,10 @@ dialog button[data-a=editPlan]{margin-right:12px}
   .sitenav{font-size:14px}
   .nav-section>summary,.nav-dismiss{min-height:44px}
   .nav-section>summary{padding-inline:4px}
-  .nav-accounts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:8px;width:min(100%,395px);justify-self:end}
-  .nav-accounts a{padding-inline:5px;min-height:44px;align-self:stretch}
-  .nav-accounts a:only-child{grid-column:1/-1}
-  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+  .nav-accounts{display:none}
+  .nav-mobile-accounts{display:block;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:6px}
+  .nav-mobile-accounts a{gap:12px;white-space:normal;overflow-wrap:anywhere}
+  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px)}
   .nav-library .nav-panel{width:min(382px,100% + 12px);inset-inline:auto -6px}
   .nav-list a{padding-block:7px}
 }
@@ -376,7 +376,6 @@ dialog button[data-a=editPlan]{margin-right:12px}
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
   .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
   .nav-section>summary{padding-inline:2px}
-  html:not([lang=ru]) .nav-accounts .nav-icon{display:none}
 }
 @media screen and (max-width:410px){
   .nav-short{display:inline}
@@ -384,14 +383,11 @@ dialog button[data-a=editPlan]{margin-right:12px}
 }
 @media screen and (max-width:385px){
   .sitenav{font-size:13px}
-  .nav-accounts{gap:6px}
   .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
   .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
-  .nav-accounts a{padding-inline:3px}
 }
 @media screen and (max-width:354px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
-  .nav-accounts .nav-icon{display:none}
   .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
   .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
   .nav-catalog>summary .nav-i-down{display:none}

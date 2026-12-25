@@ -232,7 +232,7 @@ function mountPortrait(endpoint,blocks,T){
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
  const countOf=n=>T.lang==='ru'?n+' из 5':T.lang==='ar'?n+' من 5':n+' / 5';
  initAccountHeader();
- $('.personal-link').setAttribute('aria-current','page');
+ document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
  initAccountLanguage($('#language'));
  const auth=document.createElement('button');
  auth.type='button';auth.id='auth';

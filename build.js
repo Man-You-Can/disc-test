@@ -1200,7 +1200,8 @@ for (const L of locales) {
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
   const a = C.about;
   const aboutMeta = { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }] };
-  writeContentPage(L, 'about/', { ...aboutMeta, ...aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail }) });
+  const accountLinks = navigation.accountLinks({ L, base: '../', company: cabinet ? cabinet.nav(L) : [], esc: escFull });
+  writeContentPage(L, 'about/', { ...aboutMeta, ...aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail, accountLinks }) });
   // /how-reports-are-made/ — «Как готовятся отчёты»: тексты отчётов написал ИИ по правилам редакции, расчёт и сборку делает программа, правила и
   // проверка — за человеком. Утверждения страницы описывают то, как отчёты готовятся на самом деле (сборщик расширенного отчёта, расчёт на сайте):
   // после смены порядка подготовки отчётов текст страницы править вместе с ним. {results}, {contact}, {privacy} — ссылки, {price} — цена услуги

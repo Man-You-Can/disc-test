@@ -178,7 +178,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .langmenu a:hover,.langmenu a:focus-visible{background:var(--soft)}
 .langmenu a[aria-selected=true]{font-weight:600;background:var(--line)}
 /* Keep the narrow content column and the original progress bar during a test. */
-.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short{display:none}
+.langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short,.nav-mobile-accounts{display:none}
 .sitenav{display:contents;font-size:14px;line-height:1.35}
 .nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
 .sitenav summary{list-style:none;cursor:pointer;user-select:none}
@@ -275,9 +275,9 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
   .nav-catalog>summary .nav-i-grid{display:none}
 }
 @media screen and (max-width:724px){
-  /* The two rows take 113–115px. Leave room for anchors and keyboard focus. */
+  /* Leave room for the 61–63px bar when following links or focusing fields. */
   html:has(.wrap:not(.bf-result-mode,.tp-result-mode) > .topbar > .sitenav:not([hidden])){
-    --site-header-offset:124px;scroll-padding-top:var(--site-header-offset)
+    --site-header-offset:72px;scroll-padding-top:var(--site-header-offset)
   }
   /* Account pages wrap only the header, so pin that wrapper instead. */
   .account-site.wrap,
@@ -288,12 +288,12 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
     content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--paper)
   }
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
-    grid-template-areas:"brand tools pages" "accounts accounts accounts";grid-template-columns:1fr auto auto;
-    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:4px 6px;padding:8px 0 12px;margin-bottom:20px
+    grid-template-areas:"brand tools pages";grid-template-columns:1fr auto auto;
+    width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:8px 0;margin-bottom:20px
   }
   .topbar:has(.sitenav:not([hidden])) .brand{min-height:44px;justify-self:start}
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(.sitenav:not([hidden])) .langsel{position:static}
-  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 146px)}
+  #app .topbar:has(.sitenav:not([hidden])) .langmenu{transform:none;inset-inline-end:0;max-width:100%;max-height:calc(100dvh - 94px)}
   .topbar:has(.sitenav:not([hidden])) .langbtn{min-width:44px;justify-content:center}
   .nav-library>summary :is(.nav-i-down,.nav-medium){display:none}
   .nav-narrow,.nav-library>summary{display:flex;align-items:center;justify-content:center}
@@ -301,10 +301,10 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
   .sitenav{font-size:14px}
   .nav-section>summary,.nav-dismiss{min-height:44px}
   .nav-section>summary{padding-inline:4px}
-  .nav-accounts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:8px;width:min(100%,395px);justify-self:end}
-  .nav-accounts a{padding-inline:5px;min-height:44px;align-self:stretch}
-  .nav-accounts a:only-child{grid-column:1/-1}
-  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+  .nav-accounts{display:none}
+  .nav-mobile-accounts{display:block;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:6px}
+  .nav-mobile-accounts a{gap:12px;white-space:normal;overflow-wrap:anywhere}
+  .nav-panel,.nav-library .nav-panel{width:calc(100% + 12px);inset-inline-start:-6px;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px)}
   .nav-library .nav-panel{width:min(382px,100% + 12px);inset-inline:auto -6px}
   .nav-list a{padding-block:7px}
 }
@@ -316,7 +316,6 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:4px 1px}
   .topbar:has(.sitenav:not([hidden])) .dots{gap:2.5px}
   .nav-section>summary{padding-inline:2px}
-  html:not([lang=ru]) .nav-accounts .nav-icon{display:none}
 }
 @media screen and (max-width:410px){
   .nav-short{display:inline}
@@ -324,14 +323,11 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 }
 @media screen and (max-width:385px){
   .sitenav{font-size:13px}
-  .nav-accounts{gap:6px}
   .topbar:has(.sitenav:not([hidden])) .brand{font-size:13px}
   .topbar:has(.sitenav:not([hidden])) .langbtn .chev{display:none}
-  .nav-accounts a{padding-inline:3px}
 }
 @media screen and (max-width:354px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px)}
-  .nav-accounts .nav-icon{display:none}
   .topbar:has(.sitenav:not([hidden])) .brand{font-size:12px;gap:5px}
   .topbar:has(.sitenav:not([hidden])) .dots i{height:6px;width:6px}
   .nav-catalog>summary .nav-i-down{display:none}
@@ -1056,6 +1052,8 @@ body.has-consent{padding-bottom:160px}
 #disc-founder-ru .df-dots i:nth-child(4){background:var(--c)}
 #disc-founder-ru .df-nav{display:flex;gap:clamp(16px,2.65vw,34px);align-items:stretch;font:500 14px/1.4 var(--font-body);align-self:stretch}
 #disc-founder-ru .df-nav a{display:flex;align-items:center;position:relative}
+#disc-founder-ru .df-nav[data-shown] .nav-mobile-accounts{display:block;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}
+#disc-founder-ru .nav-mobile-accounts a{gap:12px;white-space:normal}
 #disc-founder-ru .df-nav a[aria-current]{color:var(--blue)}
 #disc-founder-ru .df-nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
 #disc-founder-ru .df-utilities{display:flex;align-items:center;gap:10px}
@@ -1222,6 +1220,7 @@ body.has-consent{padding-bottom:160px}
       <span class="df-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Тест DISC
     </a>
     <nav class="df-nav" id="df-menu" aria-label="Разделы страницы">
+      <div class="nav-mobile-accounts"><a href="../portrait/" class="personal-link"><svg class="nav-icon nav-i-user" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/></svg><span>Личный кабинет</span></a><a href="../business/account/" class="company-link"><svg class="nav-icon nav-i-company" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/></svg><span>Кабинет компании</span></a></div>
       <a href="#df-start" aria-current="page">О проекте</a>
       <a href="#df-author">Об основателе</a>
       <a href="#df-tests">Тесты</a>
@@ -1903,7 +1902,10 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     menu.toggleAttribute('data-shown', open);
     toggle.setAttribute('aria-expanded', String(open));
     icon.setAttribute('d', open ? 'M5 5 19 19M19 5 5 19' : bars);
-    if (open) menu.querySelector('a').focus({ preventScroll: true });
+    if (open) {
+      menu.scrollTop = 0;
+      menu.querySelector('a').focus({ preventScroll: true });
+    }
   }
   toggle.addEventListener('click', () => showMenu(!menu.hasAttribute('data-shown')));
   document.addEventListener('click', event => {

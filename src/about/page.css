@@ -49,6 +49,8 @@
 #disc-founder-__LANG__ .df-dots i:nth-child(4){background:var(--c)}
 #disc-founder-__LANG__ .df-nav{display:flex;gap:clamp(16px,2.65vw,34px);align-items:stretch;font:500 14px/1.4 var(--font-body);align-self:stretch}
 #disc-founder-__LANG__ .df-nav a{display:flex;align-items:center;position:relative}
+#disc-founder-__LANG__ .df-nav[data-shown] .nav-mobile-accounts{display:block;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}
+#disc-founder-__LANG__ .nav-mobile-accounts a{gap:12px;white-space:normal}
 #disc-founder-__LANG__ .df-nav a[aria-current]{color:var(--blue)}
 #disc-founder-__LANG__ .df-nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
 #disc-founder-__LANG__ .df-utilities{display:flex;align-items:center;gap:10px}
