@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /* Сборка сайта: src/template.html + src/locales/*.json → docs/<lang>/index.html
    Запуск: node build.js */
+// The public build includes existing 360° assessments even during a sales pause.
+process.env.F360_SITE ??= '1';
+process.env.F360_VISIBLE ??= '1';
+process.env.F360_STATS ??= '1';
 const vm = require('vm');
 let qrLib = null;   // src/qr.js для QR-кода на странице /group/ (загружается при сборке один раз)
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
@@ -2369,6 +2373,9 @@ for (const L of locales) {
   ]);
   pages.push({lang:L.lang,sub:testPaths.iq,date});
 }
+if(process.env.F360_SITE==='1') require('./src/feedback360/build').build({
+  OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
+});
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.

@@ -55,7 +55,11 @@ async function run(browser,lang){
   await page.goto(service);
   await $('#shop.ready').waitFor();
   assert.equal(await $('#org .feature').isVisible(),true);
-  assert.equal(await $('.product:visible').count(),5);
+  const extra=process.env.F360_SITE!=='0'&&process.env.F360_VISIBLE!=='0'?1:0;
+  assert.equal(await $('#feedback360-team:visible').count(),extra);
+  assert.equal(await $('#feedback360-team').count(),extra);
+  assert.equal(await $('#feedback360').count(),extra);
+  assert.equal(await $('.product:visible').count(),5+extra);
   assert.equal(await $('#shop [data-sheet]').count(),5);
   await fit('tasks');
   for(const category of ['training','career','codes','team']){
@@ -98,7 +102,7 @@ async function run(browser,lang){
   await fit('catalog');
   assert.equal(await $('.product:visible').count(),8);
   await click('.next');
-  assert.equal(await $('.product:visible').count(),15);
+  assert.equal(await $('.product:visible').count(),15+extra);
   await $('.product:visible').evaluateAll(cards=>cards.forEach(card=>card.open=true));
   await fit('expanded-company');
   await $('.product:visible').evaluateAll(cards=>cards.forEach(card=>card.open=false));
@@ -119,10 +123,16 @@ async function run(browser,lang){
   await click('#home a[href="#personal-catalog"]');
   await $('#svc-search').waitFor();
   await click('.next');
-  assert.equal(await $('.product:visible').count(),12);
+  assert.equal(await $('.product:visible').count(),12+extra);
   await $('.product:visible').evaluateAll(cards=>cards.forEach(card=>card.open=true));
   await fit('expanded-personal');
   await $('.product:visible').evaluateAll(cards=>cards.forEach(card=>card.open=false));
+  if(extra){
+    await $('#svc-search').fill('360');
+    assert(await $('#feedback360').isVisible());
+    await click('#feedback360 > summary');
+    assert((await $('#feedback360 .more-info a').getAttribute('href')).endsWith('/360-feedback/'));
+  }
   for(const key of ['eq','portrait','thinking','report-big-five-duo','report-attachment','report-career','report-disc-standard']){
     await page.goto(service+'#'+key);
     await $('#'+key+'[open]').waitFor();

@@ -40,6 +40,12 @@ function build(out,locales,endpoint,keys,accountHeader){
       most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
       blocks:JSON.parse(keys.replaceAll("'",'"')).map((k,i)=>[...k].map(c=>L.blocks[i][c]))};
   }
+  if(process.env.F360_SITE==='1'&&process.env.F360_VISIBLE==='1'){
+    for(const [lang,pack] of Object.entries(data)){
+      const t=require('../feedback360/content')(lang);
+      pack.t={...pack.t,F360:t.title,F360_review:t.feedback,...Object.fromEntries(Object.entries(t.roles).map(([role,label])=>['F360_'+role,label]))};
+    }
+  }
   for(const [lang,pack] of Object.entries(data)){
     if(Object.keys(pack.t).join()!==Object.keys(data.pt.t).join()||Object.values(pack.t).some(x=>!x?.trim()))throw Error('Cabinet locale mismatch '+lang);
     const thinking=require('./thinking-'+lang+'.json');

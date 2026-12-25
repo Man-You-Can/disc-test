@@ -1,0 +1,424 @@
+{
+ "personal": {
+  "form": "manager",
+  "version": "F360-v1",
+  "rows": [
+   {
+    "id": "communication",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.333333333333333,
+    "groups": {
+     "peers": 4.25,
+     "reports": 4.333333333333333
+    },
+    "external": 4.291666666666666,
+    "delta": -0.04166666666666696,
+    "kind": "strength",
+    "full": true
+   },
+   {
+    "id": "teamwork",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3,
+    "groups": {
+     "peers": 4,
+     "reports": 4.083333333333333
+    },
+    "external": 4.041666666666666,
+    "delta": 1.041666666666666,
+    "kind": "more",
+    "full": true
+   },
+   {
+    "id": "ownership",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4,
+    "groups": {
+     "peers": 3.8333333333333335,
+     "reports": 4
+    },
+    "external": 3.916666666666667,
+    "delta": -0.08333333333333304,
+    "kind": "close",
+    "full": true
+   },
+   {
+    "id": "initiative",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3.3333333333333335,
+    "groups": {
+     "peers": 3.5833333333333335,
+     "reports": 3.6666666666666665
+    },
+    "external": 3.625,
+    "delta": 0.2916666666666665,
+    "kind": "close",
+    "full": true
+   },
+   {
+    "id": "adaptability",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3,
+    "groups": {
+     "peers": 2.9166666666666665,
+     "reports": 2.6666666666666665
+    },
+    "external": 2.7916666666666665,
+    "delta": -0.20833333333333348,
+    "kind": "practice",
+    "full": true
+   },
+   {
+    "id": "composure",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.333333333333333,
+    "groups": {
+     "peers": 3.6666666666666665,
+     "reports": 3.0833333333333335
+    },
+    "external": 3.375,
+    "delta": -0.958333333333333,
+    "kind": "less",
+    "full": true
+   },
+   {
+    "id": "problem",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.333333333333333,
+    "groups": {
+     "peers": 4.083333333333333,
+     "reports": 4.416666666666667
+    },
+    "external": 4.25,
+    "delta": -0.08333333333333304,
+    "kind": "strength",
+    "full": true
+   },
+   {
+    "id": "decision",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4,
+    "groups": {
+     "peers": 3,
+     "reports": 3.1666666666666665
+    },
+    "external": 3.083333333333333,
+    "delta": -0.916666666666667,
+    "kind": "less",
+    "full": true
+   },
+   {
+    "id": "leadership",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4,
+    "groups": {
+     "peers": 4.083333333333333,
+     "reports": 4
+    },
+    "external": 4.041666666666666,
+    "delta": 0.041666666666666075,
+    "kind": "strength",
+    "full": true
+   },
+   {
+    "id": "delegate",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.666666666666667,
+    "groups": {
+     "peers": 4,
+     "reports": 2.6666666666666665
+    },
+    "external": 3.333333333333333,
+    "delta": -1.333333333333334,
+    "kind": "context",
+    "full": true
+   },
+   {
+    "id": "development",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3.3333333333333335,
+    "groups": {
+     "peers": 3.25,
+     "reports": 3.75
+    },
+    "external": 3.5,
+    "delta": 0.16666666666666652,
+    "kind": "close",
+    "full": true
+   },
+   {
+    "id": "conflict",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3.6666666666666665,
+    "groups": {
+     "peers": 3.9166666666666665,
+     "reports": 3.8333333333333335
+    },
+    "external": 3.875,
+    "delta": 0.20833333333333348,
+    "kind": "close",
+    "full": true
+   }
+  ],
+  "coverage": 12,
+  "eligible": true
+ },
+ "team": {
+  "version": "F360-v1",
+  "rows": [
+   {
+    "id": "communication",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.266666666666667,
+    "groups": {
+     "peers": 4.25,
+     "reports": 4.333333333333334
+    },
+    "external": 4.291666666666667,
+    "delta": 0.025000000000000355,
+    "kind": "strength",
+    "full": true
+   },
+   {
+    "id": "teamwork",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3,
+    "groups": {
+     "peers": 3.999999999999999,
+     "reports": 4.083333333333334
+    },
+    "external": 4.041666666666666,
+    "delta": 1.041666666666666,
+    "kind": "more",
+    "full": true
+   },
+   {
+    "id": "ownership",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4,
+    "groups": {
+     "peers": 3.8333333333333335,
+     "reports": 4
+    },
+    "external": 3.916666666666667,
+    "delta": -0.08333333333333304,
+    "kind": "close",
+    "full": true
+   },
+   {
+    "id": "initiative",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3.333333333333333,
+    "groups": {
+     "peers": 3.5833333333333335,
+     "reports": 3.6666666666666665
+    },
+    "external": 3.625,
+    "delta": 0.29166666666666696,
+    "kind": "close",
+    "full": true
+   },
+   {
+    "id": "adaptability",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3,
+    "groups": {
+     "peers": 2.916666666666667,
+     "reports": 2.666666666666667
+    },
+    "external": 2.791666666666667,
+    "delta": -0.20833333333333304,
+    "kind": "practice",
+    "full": true
+   },
+   {
+    "id": "composure",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.266666666666667,
+    "groups": {
+     "peers": 3.666666666666667,
+     "reports": 3.083333333333333
+    },
+    "external": 3.375,
+    "delta": -0.8916666666666666,
+    "kind": "less",
+    "full": true
+   },
+   {
+    "id": "problem",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.333333333333334,
+    "groups": {
+     "peers": 4.083333333333334,
+     "reports": 4.416666666666666
+    },
+    "external": 4.25,
+    "delta": -0.08333333333333393,
+    "kind": "strength",
+    "full": true
+   },
+   {
+    "id": "decision",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4,
+    "groups": {
+     "peers": 3,
+     "reports": 3.166666666666667
+    },
+    "external": 3.0833333333333335,
+    "delta": -0.9166666666666665,
+    "kind": "less",
+    "full": true
+   },
+   {
+    "id": "leadership",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4,
+    "groups": {
+     "peers": 4.083333333333334,
+     "reports": 4
+    },
+    "external": 4.041666666666667,
+    "delta": 0.04166666666666696,
+    "kind": "strength",
+    "full": true
+   },
+   {
+    "id": "delegate",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 4.6,
+    "groups": {
+     "peers": 3.999999999999999,
+     "reports": 2.666666666666667
+    },
+    "external": 3.333333333333333,
+    "delta": -1.2666666666666666,
+    "kind": "context",
+    "full": true
+   },
+   {
+    "id": "development",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3.333333333333333,
+    "groups": {
+     "peers": 3.25,
+     "reports": 3.75
+    },
+    "external": 3.5,
+    "delta": 0.16666666666666696,
+    "kind": "close",
+    "full": true
+   },
+   {
+    "id": "conflict",
+    "items": [
+     1,
+     2,
+     3
+    ],
+    "self": 3.6666666666666665,
+    "groups": {
+     "peers": 3.9166666666666665,
+     "reports": 3.833333333333333
+    },
+    "external": 3.875,
+    "delta": 0.20833333333333348,
+    "kind": "close",
+    "full": true
+   }
+  ],
+  "form": "team"
+ }
+}

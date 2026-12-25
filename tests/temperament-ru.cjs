@@ -73,7 +73,7 @@ async function normal(browser,w){
   await p.locator('.nav-catalog>summary').click();
   await p.locator('.sitenav [href$="tests/"]').click();
   await shot(p,'03-catalog');
-  await p.locator('[data-goal=tests-temperament]').click();
+  await p.locator('a.btn[data-goal=tests-temperament]').click();
   await p.waitForURL(temp);await shot(p,'04-intro');
   await shot(p,'04-directory','.tp-types');
   await p.locator('#tp-actions .btn').click();

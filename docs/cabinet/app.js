@@ -238,7 +238,7 @@ function banners(){
     (token&&!session.invites.length?section('',E(T.missing)):'');
 }
 const paid=['DISC','DISC_PLUS','BF','BF_PLUS','CAREER','THINKING','ATTACHMENT'];
-const named=[...paid.slice(0,-1),'TEMPERAMENT'];
+const named=[...paid.filter(sku=>sku!=='ATTACHMENT'),'TEMPERAMENT'];
 const kits={workKit:['DISC','BF'],careerKit:['BF','CAREER'],leadKit:['DISC_PLUS','BF_PLUS','THINKING'],fullKit:['DISC','BF','CAREER','THINKING']};
 const type=sku=>sku.split('_')[0];
 const caption=sku=>'<span class="product '+type(sku)+'">'+E(tr(sku))+'</span>';
@@ -251,10 +251,14 @@ function stockView(b){
     Object.entries(b.products).map(([sku,x])=>`<div>${caption(sku)}${cell('available',x.available)}${cell('reserved',x.reserved)}${cell('used',x.used)}${cell('expires',fmt(x.expires))}</div>`).join('')+
     `</div>${small(T.stockHint)}<div class="extras"><div>${caption('TEMPERAMENT')}${small(T.free+' · '+T.noPdf)}</div><div>${caption('ATTACHMENT')}${small(T.poolInactive)}</div></div>`);
 }
+function enter360(next,organization=org.id){
+  sessionStorage.setItem('f360.cabinet',JSON.stringify({...next,org:organization,until:Date.now()+600000}));
+  location.assign((lang==='en'?'':'/'+lang)+'/360-feedback/start/#cabinet');
+}
 function picker(products){
   return `<p><b>${T.chooseKit}</b></p><div class="kits">${Object.entries(kits).map(([k,arr])=>
     `<button type="button" data-a="kit" data-v="${k}">${T[k]}<small>${E(arr.map(p=>tr(p).split(' · ')[0]+(p.endsWith('_PLUS')?' '+T.premium:'')).join(' / '))}</small></button>`).join('')}</div>
-    <p><b>${T.catalog}</b></p>${['DISC','BF','CAREER','THINKING','TEMPERAMENT'].map(k=>{
+    <p><b>${T.catalog}</b></p>${['DISC','BF','CAREER','THINKING','TEMPERAMENT',...(T.F360?['F360']:[])].map(k=>{
       const plus=products.includes(k+'_PLUS');
       return '<div class="method">'+check('product',k==='BF'?tr(k).split(' · ')[0]:k==='DISC'?'shortDISC':tr(k),products.includes(k)||plus,'value="'+k+'"')+
         (['BF','DISC'].includes(k)?select(k+'Edition',[[k,T.standard],[k+'_PLUS',T.premium]],plus?k+'_PLUS':k,''):small(k==='TEMPERAMENT'?T.free:k==='THINKING'?T.pilotTag:''))+'</div>';
@@ -329,10 +333,10 @@ async function groups(results=false){
   const {items}=await api('groups',filters);tmp.groups=items;
   return section('groups',list(items,g=>item('<b>'+E(g.title)+'</b>'+small(namesOf(g.products)+(g.language?' · '+CABINET.languages[g.language]:''))+small(fmt(g.created)+' · '+T.participants+' · '+(g.draft?.length||g.total)),
     g.draft?badge('draft'):results?small(T.shared+' · '+g.shared)+(g.report?badge(g.report):''):small(g.purpose),
-    g.draft?btn('assign','edit',g.id):btn('group','tasks',g.id)+(results&&g.shared>=3&&(!g.report||['ready','revoked'].includes(g.report))?btn('team','request',g.id,'primary'):''))));
+    (g.products.includes('F360')?btn('project360','F360'):'')+(g.draft?(g.products.includes('F360')?'':btn('assign','edit',g.id)):btn('group','tasks',g.id)+(results&&g.shared>=3&&(!g.report||['ready','revoked'].includes(g.report))?btn('team','request',g.id,'primary'):'')))));
 }
 async function evaluations(results){
-  let html=title(results?'results':'tasks',results?'':btn('assign','assign','','primary'))+
+  let html=title(results?'results':'tasks',(T.F360?btn('project360','F360'):'')+(results?'':btn('assign','assign','','primary')))+
     bar(results?['tasks','team','archive']:['groups','tasks']);
   if(filters.tab==='archive'){
     const {items}=await api('archive',filters);
@@ -351,7 +355,7 @@ async function evaluations(results){
     filtered(['search',['sku',...named],['state','waiting','assigned','started','completed','cancelled','expired'],'from','to'])+
     section('',list(items,t=>item('<b>'+E(t.name||t.email)+'</b>'+caption(t.sku)+small(t.title+' · '+CABINET.languages[t.lang]+' · '+fmt(t.finished||t.created)),
       badge(t.state)+(!t.finished?small(T.deadline+' · '+fmt(t.due)):''),
-      t.state==='completed'?(t.accessible?btn('summary','summary',t.id):small(T.private)):
+      t.sku==='F360'?btn('project360','F360'):t.state==='completed'?(t.accessible?btn('summary','summary',t.id):small(T.private)):
         ['waiting','assigned','started'].includes(t.state)?btn('remind','remind',t.id)+btn('cancel','cancel',t.id,'danger'):'')));
 }
 async function assign(group,previous){
@@ -402,13 +406,14 @@ async function payments(){
       }catch(e){error(e);}
     },8000);
   }
+  if(T.F360&&rates?.F360&&!paid.includes('F360'))paid.push('F360');
   tmp.requests=requests;
   const intro=title('payments',btn('refresh'))+metrics(b);
   if(!owner())return intro+section('',btn('topup','topup','','primary'))+stockView(b);
   return intro+(requests.length?section('topup',list(requests,r=>item(E(r.name)+small(r.details?.title||fmt(r.created)),r.details?lines(r.details.missing):'',(r.details?btn('fill','fill',r.id,'primary'):'')+btn('ack','ack',r.id)),false)):'')+
     section('buy',`<p>${T.package}</p><details class="rates"><summary>${T.allPrices} · ${currency}</summary>
       <table><thead><tr><th>${T.sku}</th><th>3–49</th><th>50–99</th><th>100+</th></tr></thead><tbody>
-      ${paid.map(k=>'<tr><td>'+tr(k)+'</td>'+rates[k].filter((_,i)=>i!==1).map(p=>'<td>'+money(p,currency).replace('US$ ','').replace(' ₽','')+'</td>').join('')+'</tr>').join('')}</tbody></table>${small(T.tierHint.replace('{bf}',money(rates.BF[1],currency)))}</details>
+      ${paid.filter(k=>k!=='F360').map(k=>'<tr><td>'+tr(k)+'</td>'+rates[k].filter((_,i)=>i!==1).map(p=>'<td>'+money(p,currency).replace('US$ ','').replace(' ₽','')+'</td>').join('')+'</tr>').join('')}</tbody></table>${T.F360&&rates?.F360?small(T.F360+' · '+['1–9','10–49','50–1000'].map((n,i)=>n+' × '+money(rates.F360[i],currency)).join(' / ')):''}${small(T.tierHint.replace('{bf}',money(rates.BF[1],currency)))}</details>
       ${form('quote','<div class="basket">'+paid.map(k=>input(skuField(k),'number',k==='DISC'?10:0,'min="0" max="1000" step="1" inputmode="numeric"',tr(k))).join('')+'</div>'+small(T.poolHint)+small(T.free+' · '+T.TEMPERAMENT),'quote')}
       <div id="price"></div><p>${T.fx}</p>`)+stockView(b)+bar(['orders','lots','moves'])+
     section('history',list(items,r=>filters.tab==='moves'?item(caption(r.sku)+E(tr(r.reason))+small(fmt(r.at)+' · '+r.lot.slice(0,8)),
@@ -536,6 +541,18 @@ async function advance(b){
 async function mine(){
   const {items,pools}=await api('mine',{...filters,org:null});
   tmp.mine=items;tmp.pools=pools;
+  let feedback='';
+  if(T.F360&&org?.status==='active'){
+    try{
+      const data=await api('feedbackTasks');
+      const block=(label,rows)=>rows.length?section(label,small(org.legal)+rows.map(x=>
+        item(E(x.name)+small(fmt(x.due||x.created)),E(x.role?T['F360_'+x.role]:T.F360),btn('open360',x.closed?'results':'open',x.id))).join('')):'';
+      feedback=block('F360',data.items)+block('F360_review',data.tasks);
+    }catch(err){
+      if(err.name==='AbortError'||err.api==='session')throw err;
+      feedback=section('F360',small(T.unavailable)+btn('refresh'));
+    }
+  }
   if(items.some(r=>['building','queued'].includes(r.pdf)))poll=setInterval(async()=>{
     if(modal.open||document.activeElement?.matches('input,textarea,select')||tmp.edited)return;
     try{
@@ -543,7 +560,7 @@ async function mine(){
       if(latest.items.some((x,i)=>items[i]?.pdf!==x.pdf)&&!tmp.edited)await navigate('mine',filters);
     }catch(e){error(e);}
   },7000);
-  return title('mine',btn('refresh'))+`<p>${T.privacy}</p>${small(T.limits)}`+
+  return title('mine',btn('refresh'))+feedback+`<p>${T.privacy}</p>${small(T.limits)}`+
     filtered([['state','assigned','started','completed','cancelled','expired']])+
     pools.map(o=>section('ATTACHMENT',small(o.legal)+'<p>'+T.poolOffer+'</p>'+btn('volunteer','volunteer',o.id))).join('')+
     list(items,r=>r.profile?result(r):section('',`<div class="title"><h2>${E(tr(r.sku))}</h2>${badge(r.state)}</div>
@@ -591,6 +608,18 @@ async function boot(want='',choose){
     if(want==='consult')return navigate('consult');
     return auth(want==='register'||token?'register':'login');
   }
+  // Return only to our local 360 start page. The fragment grants no access.
+  if(!token&&session.orgs.length){
+    try{
+      const k='f360.returnAfterLogin',dest=JSON.parse(sessionStorage.getItem(k)||'null');
+      if(dest){
+        sessionStorage.removeItem(k);
+        if(dest.until>Date.now()&&/^[\w-]{43}$/.test(dest.token)){
+          location.replace((lang==='en'?'':'/'+lang)+'/360-feedback/start/#business-'+dest.token);return;
+        }
+      }
+    }catch{}
+  }
   org=session.orgs.find(o=>o.id===(choose||org?.id||session.current))||session.orgs[0];
   const start=hr()?'home':owner()?'details':org||session.invites.length||token||session.hasArchive?'mine':'create';
   await navigate(want==='mine'||want==='consult'||(want==='payments'&&hr())?want:start);
@@ -613,7 +642,16 @@ async function click(a,v,el){
       await api('pin',{email:addr.value,purpose:v});return toast(dict.confirmation.linkHint);
     }
     case 'accept':{
-      const joined=await api('accept',{invite:v});token='';return boot('',joined.id);
+      const joined=await api('accept',{invite:v});token='';
+      if(T.F360){
+        try{
+          const data=await api('feedbackTasks',{org:joined.id});
+          const open=data.items.filter(x=>!x.closed);
+          if(open.length===1)return enter360({task:open[0].id},joined.id);
+          if(open.length>1)return boot('mine',joined.id);
+        }catch(e){if(e.name==='AbortError')throw e;}
+      }
+      return boot('',joined.id);
     }
     case 'edit':return popup('edit',company(tmp.company));
     case 'page':return navigate(screen,{...filters,page:(filters.page||0)+Number(v)});
@@ -670,6 +708,8 @@ async function click(a,v,el){
       if(!draft.offer)return toast(T.shortageUpdated);
       return refill(draft.offer.cart,draft.offer.extra);
     }
+    case 'project360':return enter360({projects:true});
+    case 'open360':return enter360({task:v});
     case 'assign':return assign(v);
     case 'pick':tmp.pickPage+=Number(v);return pick();
     case 'confirmAssign':{
@@ -754,7 +794,16 @@ async function submitForm(f){
     await api(op,b);main.innerHTML=section('sent',btn('refresh','back'));return;
   }
   if(op==='preview'){
-    const rows=importRows(b.csv||b.email),good=rows.filter(x=>!x.error);
+    const rows=importRows(b.csv||b.email);
+    let good=rows.filter(x=>!x.error);
+    if(T.F360&&good.length&&good.length<=200){
+      const nonce=f.dataset.preview=crypto.randomUUID();
+      $('#preview').replaceChildren();
+      const {existing}=await api('previewMembers',{emails:good.map(x=>x.email)});
+      if(!f.isConnected||nonce!==f.dataset.preview)return;
+      for(const row of good)if(existing.includes(row.email))row.error='again';
+      good=good.filter(x=>!x.error);
+    }
     tmp.import={people:good.map(x=>({...x,role:tmp.inviteHR?'hr':'member'})),notify:b.notify,key:crypto.randomUUID()};
     $('#preview').innerHTML=`<div class="scroll">${rows.map(x=>item(E(x.i+' · '+x.email),E(x.name),x.error?badge(x.error):'✓')).join('')}</div>`+
       (good.length&&good.length<=200&&!rows.some(x=>x.error==='invalid')?btn('confirmInvite',T.invite+' · '+good.length,'','primary'):T.invalid);
@@ -767,6 +816,7 @@ async function submitForm(f){
     if(!products.length)fail('oneTest');
     if([...tmp.selected].some(id=>blocked(tmp.choices.get(id))))fail('warnPlan');
     const spec={products,language:b.language,request:!owner(),title:b.group,purpose:b.purpose,due:b.due,people:[...tmp.selected],group:tmp.group,notify:b.notify};
+    if(products.includes('F360'))return enter360({plan:spec});
     const r=await api('plan',spec);
     tmp.plan={...spec,signature:r.signature,key:crypto.randomUUID()};
     tmp.offer=r.offer;
@@ -801,7 +851,7 @@ document.addEventListener('input',e=>{
   const f=e.target.form?.dataset.op;
   if(f==='share')tmp.edited=true;
   if(f==='quote'){tmp.quote=null;$('#price').innerHTML='';}
-  if(f==='preview')$('#preview').innerHTML='';
+  if(f==='preview'){delete e.target.form.dataset.preview;$('#preview').innerHTML='';}
   if(['consult','company','edit','support'].includes(f))delete e.target.form.dataset.key;
 });
 document.addEventListener('change',e=>{
