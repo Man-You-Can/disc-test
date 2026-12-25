@@ -72,7 +72,7 @@ function build(out,locales,endpoint,keys,accountHeader){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ${new URL(endpoint).origin}; base-uri 'none'; form-action 'none'; img-src 'self' data:; frame-src blob:">
-<title>${sub?t.mine:t.title} · DISC</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>${sub?t.mine:t.title} · DISC</title><link rel="icon" href="/favicon.svg?v=selfmio" type="image/svg+xml">
 <link rel="stylesheet" href="/cabinet/fonts.css"><link rel="stylesheet" href="/cabinet/style.css?v=${version}">
 <script defer src="/cabinet/data.js?v=${version}"></script><script defer src="/cabinet/locale-${L.lang}.js?v=${version}"></script><script defer src="/cabinet/app.js?v=${version}"></script></head>
 <body>${accountHeader.render(L,code=>account(code)+sub,'company',t.locale)}

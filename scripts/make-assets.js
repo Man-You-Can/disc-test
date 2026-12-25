@@ -12,18 +12,16 @@ const FONT_FOR = cjk => `'Helvetica Neue', Helvetica, Arial, ${cjk}, 'Hiragino S
 const CJK = { 'zh-hant': "'PingFang TC', 'Heiti TC', 'PingFang SC'" }, CJK_DEFAULT = "'PingFang SC'";
 const run = (svg, out, w, h) => { const tmp = path.join(OUTD, '.tmp.svg'); fs.writeFileSync(tmp, svg); execSync(`rsvg-convert -w ${w} -h ${h} "${tmp}" -o "${out}"`); fs.unlinkSync(tmp); };
 
-// favicon.svg — четыре точки на прозрачном фоне
+// Четыре точки остаются на обложках и аватаре бота.
 const dots = (cx, cy, r, gap) => `<circle cx="${cx - gap}" cy="${cy - gap}" r="${r}" fill="${C.d}"/><circle cx="${cx + gap}" cy="${cy - gap}" r="${r}" fill="${C.i}"/><circle cx="${cx - gap}" cy="${cy + gap}" r="${r}" fill="${C.s}"/><circle cx="${cx + gap}" cy="${cy + gap}" r="${r}" fill="${C.c}"/>`;
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${dots(16, 16, 6, 7)}</svg>\n`;
+// Для вкладки, поиска и ярлыков используем тот же знак, что в шапке сайта.
+const favicon = fs.readFileSync(path.join(OUTD, 'selfmio.svg'), 'utf8');
 fs.writeFileSync(path.join(OUTD, 'favicon.svg'), favicon);
-// иконки приложения — тёмный квадрат с точками (скругление добавляют сами ОС)
-const appIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="${C.ink}"/>${dots(256, 256, 72, 92)}</svg>`;
+// На квадратном ярлыке оставляем поля на случай обрезки углов системой.
+const appIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="${C.ink}"/><g transform="translate(64 64) scale(8)">${favicon.trim()}</g></svg>`;
 run(appIcon, path.join(OUTD, 'apple-touch-icon.png'), 180, 180);
 run(appIcon, path.join(OUTD, 'icon-192.png'), 192, 192);
 run(appIcon, path.join(OUTD, 'icon-512.png'), 512, 512);
-// Картинка профиля бота в Telegram: квадрат без прозрачных углов (Telegram сам обрезает его по кругу), точки чуть мельче, чтобы до края круга оставался запас
-const botAvatar = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="${C.ink}"/>${dots(512, 512, 131, 168)}</svg>`;
-run(botAvatar, path.join(ROOT, 'backend', 'telegram-bot', 'avatar.png'), 1024, 1024);
 // favicon-120.png — Яндекс рекомендует PNG 120×120 для показа в поиске
 run(favicon, path.join(OUTD, 'favicon-120.png'), 120, 120);
 // favicon.ico — классический ICO с BMP-картинками 16, 32 и 48 px: PNG внутри ICO робот Яндекса не читал («Файл favicon не найден»)
@@ -51,6 +49,15 @@ const icoHead = Buffer.alloc(6 + 16 * bmps.length); icoHead.writeUInt16LE(1, 2);
 let icoOff = icoHead.length;
 bmps.forEach(({ s, img }, k) => { const e = 6 + 16 * k; icoHead[e] = s; icoHead[e + 1] = s; icoHead.writeUInt16LE(1, e + 4); icoHead.writeUInt16LE(32, e + 6); icoHead.writeUInt32LE(img.length, e + 8); icoHead.writeUInt32LE(icoOff, e + 12); icoOff += img.length; });
 fs.writeFileSync(path.join(OUTD, 'favicon.ico'), Buffer.concat([icoHead, ...bmps.map(b => b.img)]));
+
+if (process.argv.includes('--icons-only')) {
+  console.log('Site icons written to src/assets/');
+  process.exit(0);
+}
+
+// Картинка профиля бота в Telegram: квадрат без прозрачных углов (Telegram сам обрезает его по кругу), точки чуть мельче, чтобы до края круга оставался запас
+const botAvatar = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="${C.ink}"/>${dots(512, 512, 131, 168)}</svg>`;
+run(botAvatar, path.join(ROOT, 'backend', 'telegram-bot', 'avatar.png'), 1024, 1024);
 
 // og-картинки 1200×630. Telegram (и мелкие превью WhatsApp) обрезают картинку по центру до квадрата 630×630,
 // поэтому всё главное — в центральной колонке шириной SAFE; бренд и домен по углам целиком вне квадрата.
