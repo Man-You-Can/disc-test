@@ -56,6 +56,7 @@ function build(out,locales,endpoint,keys,accountHeader){
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
   fs.writeFileSync(path.join(dir,'app.js'),source('app.js')+'\n'+accountHeader.script+'\n');
   fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+accountHeader.css);
+  if(process.env.LOYALTY_SITE==='1'&&process.env.LOYALTY_CABINET!=='0')require('../loyalty/bridge')({dir,data});
   const hash=require('node:crypto').createHash('sha256');
   const models=';\nconst markets=('+require('./markets').toString()+')();\nconst careerModel='+require('../career-test/model').toString()+';';
   for(const file of ['app.js','style.css'])hash.update(fs.readFileSync(path.join(dir,file)));

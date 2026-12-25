@@ -78,6 +78,10 @@ if(verifiedTabs)verifiedTabs.onmessage=async()=>{
   }catch{/* The code remains available if this tab has no valid proof. */}
 };
 let initial=location.hash.slice(1);
+ const loyaltyEntry='disc.loyalty.entry';
+ if(/^loyalty(-customer|-employee)?$/.test(initial))try{
+   sessionStorage.setItem(loyaltyEntry,JSON.stringify({kind:initial.split('-')[1],until:Date.now()+1800000}));
+ }catch{}
 let token=initial.startsWith('invite=')?initial.slice(7):'';
 history.replaceState(null,'',location.pathname);
 let session,org,screen,filters={},epoch=0,controller=new AbortController(),tmp={},test,objectUrl,toastTimer,poll;
@@ -134,7 +138,7 @@ async function api(op,b={}){
   const args={org:org?.id,lang,key:crypto.randomUUID(),...b};
   const r=await fetch(CABINET.endpoint+op,{method:'POST',signal:controller.signal,credentials:'include',cache:'no-store',redirect:'error',
     headers:{'Content-Type':'application/json','X-DISC-Account':'1'},body:JSON.stringify(args)});
-  const data=r.headers.get('content-type')?.includes('application/pdf')?await r.blob():await r.json();
+  const data=r.headers.get('content-type')?.match(/application\/pdf|text\/csv/)?await r.blob():await r.json();
   if(epoch!==turn)throw new DOMException('','AbortError');
   if(!r.ok||data.error)fail(data.error||'unavailable');
   return data;
@@ -180,7 +184,7 @@ function renderLanguage(){
 function header(){
   renderLanguage();
   if(!session){head.replaceChildren();return;}
-  const pages=hr()?['home','people','tasks','results','payments',...(owner()?['details']:[]),'mine']:owner()?['details','mine']:['mine'];
+  const pages=hr()?['home','people','tasks','results','loyalty','payments',...(owner()?['details']:[]),'mine']:owner()?['details','mine']:['mine'];
   head.innerHTML=`<div class="wrap header">
     <div class="switch">${session.orgs.length?select('org',session.orgs.map(x=>[x.id,x.brand||x.legal]),org?.id,'company'):''}${org?badge(org.role):''}</div>
     <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details></div>
@@ -560,7 +564,7 @@ async function mine(){
       if(latest.items.some((x,i)=>items[i]?.pdf!==x.pdf)&&!tmp.edited)await navigate('mine',filters);
     }catch(e){error(e);}
   },7000);
-  return title('mine',btn('refresh'))+feedback+`<p>${T.privacy}</p>${small(T.limits)}`+
+  return title('mine',btn('refresh'))+'<div id="lo-mine"></div>'+feedback+`<p>${T.privacy}</p>${small(T.limits)}`+
     filtered([['state','assigned','started','completed','cancelled','expired']])+
     pools.map(o=>section('ATTACHMENT',small(o.legal)+'<p>'+T.poolOffer+'</p>'+btn('volunteer','volunteer',o.id))).join('')+
     list(items,r=>r.profile?result(r):section('',`<div class="title"><h2>${E(tr(r.sku))}</h2>${badge(r.state)}</div>
@@ -586,7 +590,7 @@ async function details(){
     (o.status==='active'?section('hr',go('people')+btn('inviteHR')):'')+
     section('history',list(items,r=>item(E(tr(r.action==='pilot'?'pilotOn':r.action==='mail'?'mailFailed':r.action)),E(tr(r.actor)),small(fmt(r.at)))));
 }
-const screens={home,people,tasks:()=>evaluations(false),results:()=>evaluations(true),payments,details,mine,
+const screens={loyalty:()=>'<div id="loyalty"></div>',home,people,tasks:()=>evaluations(false),results:()=>evaluations(true),payments,details,mine,
   create:()=>title('create')+section('',company()),
   support:()=>title('support')+section('',terms()+form('support',select('kind',[['copy',T.copyData],'correct','identity','dispute'],'','support')+
     textArea('message','comment','maxlength="600"'),'send'))};
@@ -601,6 +605,18 @@ async function navigate(k,f={}){
   main.innerHTML=banners()+html+
     `<footer>${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
   main.removeAttribute('aria-busy');main.focus();window.scrollTo(0,0);
+ if(true&&hr()&&['home','payments','results'].includes(k))
+   main.querySelector('footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));
+ if(org?.status==='active'&&(k==='mine'||k==='loyalty'&&hr())){
+   const target=main.querySelector(k==='mine'?'#lo-mine':'#loyalty');
+   try{
+    if(!window.DiscLoyalty)await new Promise((ok,no)=>{
+     const script=document.createElement('script');script.onload=ok;script.onerror=no;
+     script.src='/loyalty-ui/company.js?v='+CABINET.version;document.head.append(script);
+    });
+    if(turn===epoch)await window.DiscLoyalty({target,api,lang,t:dict.loyalty,org,user:session.user,languages,money,error,filters,signal:controller.signal,mine:k==='mine'});
+   }catch(e){if(k!=='mine'||e.api==='session')throw e;}
+ }
 }
 async function boot(want='',choose){
   try{session=await api('session');}catch(e){
@@ -621,7 +637,12 @@ async function boot(want='',choose){
     }catch{}
   }
   org=session.orgs.find(o=>o.id===(choose||org?.id||session.current))||session.orgs[0];
-  const start=hr()?'home':owner()?'details':org||session.invites.length||token||session.hasArchive?'mine':'create';
+  if(hr()&&!token&&!['mine','consult','payments'].includes(want)){
+   let entry;
+   try{entry=JSON.parse(sessionStorage.getItem(loyaltyEntry));sessionStorage.removeItem(loyaltyEntry);}catch{}
+   if(entry?.until>Date.now())return navigate('loyalty',{kind:entry.kind});
+ }
+ const start=hr()?'home':owner()?'details':org||session.invites.length||token||session.hasArchive?'mine':'create';
   await navigate(want==='mine'||want==='consult'||(want==='payments'&&hr())?want:start);
 }
 async function refresh(){return boot(screen==='mine'||screen==='payments'?screen:'');}
@@ -952,3 +973,5 @@ function initAccountLanguage(picker,onChange){
     else links[(i+(e.key==='ArrowDown'?1:n-1))%n].focus();
   });
 }
+
+// loyalty 5ebe3ce92cb140a64868367896f58cc01552719e6414ee22b044d5d6e2aec07c

@@ -5,6 +5,8 @@
 process.env.F360_SITE ??= '1';
 process.env.F360_VISIBLE ??= '1';
 process.env.F360_STATS ??= '1';
+process.env.LOYALTY_SITE ??= '1';
+process.env.LOYALTY_VISIBLE ??= '1';
 const vm = require('vm');
 let qrLib = null;   // src/qr.js для QR-кода на странице /group/ (загружается при сборке один раз)
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
@@ -2381,6 +2383,9 @@ if(process.env.F360_SITE==='1') require('./src/feedback360/build').build({
 // Common optional email step for every individual online test.
 require('./src/result-email/build').publish({OUT,locales,testPaths,pathOf,endpoint:cfg.sendEndpoint,
   token:cfg.sendToken,enabled:!!(pdOn && resultEmail && emailStep && cfg.sendEndpoint),newsletter,pdConsentText,escFull});
+if(process.env.LOYALTY_SITE==='1') require('./src/loyalty/build').build({
+  OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
+});
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nClean-param: ref\nClean-param: etext /ru/\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const altFor = (sub, own = locales) => own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}"/>`)).join('') + (own.includes(def) ? `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}"/>` : '');
 // Sitemap по языкам: sitemap.xml — индекс, sitemap-<язык>.xml — страницы и PDF одного языка.
