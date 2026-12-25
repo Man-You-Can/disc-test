@@ -48,7 +48,7 @@ section>:last-child{margin-bottom:0}
 .metrics .available:after{border-color:#ffffff20}.metrics .reserved:after{border-color:#d6961f26}
 .chart{margin:20px auto;aspect-ratio:1;width:158px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;color:var(--muted);border-radius:50%;background:radial-gradient(closest-side,white 81%,transparent 82%),conic-gradient(var(--green) var(--pct),#e7ebef 0)}
 .chart strong{font-size:22px;color:var(--ink)}
-.auth{margin:5vh auto;align-items:center;gap:8%;max-width:940px}.auth p{font-size:18px}.auth p+p{font-size:15px}
+.auth{margin:5vh auto;align-items:center;gap:8%}.auth p{font-size:18px}.auth p+p{font-size:15px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500;min-width:0;margin-bottom:14px}
 input,select,textarea{width:100%;min-width:0;font-size:16px;font-weight:400}
 textarea{resize:vertical;min-height:90px}
@@ -211,6 +211,12 @@ dialog button[data-a=editPlan]{margin-right:12px}
 }
 .account-site:lang(ar){font-size:17px;line-height:1.65}
 #app.account-site .topbar{margin-bottom:0}
+/* Here the menu, page and footer sit in separate containers. */
+@media screen and (min-width:725px){
+  .account-site>.topbar,.account-site~main,.account-site~footer.shell,.account-site~#company-controls>.wrap{
+    width:var(--site-width);max-width:none;padding-inline:0;margin-inline:auto
+  }
+}
 .account-site a:hover{text-decoration:none}
 .account-site :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sitenav :is(a,summary){font-weight:400;color:inherit}
@@ -232,7 +238,17 @@ dialog button[data-a=editPlan]{margin-right:12px}
 @media(min-width:741px){.languages{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--language-rows),auto);column-gap:4px}.languages a{min-height:40px}}
 @media(max-width:724px){#app #language{position:static}}
 
-/* Keep the narrow content column and the original progress bar during a test. */
+/* Size the page, including its header and footer, while the site menu is visible.
+   The questionnaire and result screens retain their own widths. */
+@media screen and (min-width:725px){
+  :root{--site-width:calc(100% - 32px)}
+  #app.wrap:not(.account-site,.bf-result-mode,.tp-result-mode):has(>.topbar>.sitenav:not([hidden])){
+    max-width:var(--site-width);padding-inline:0
+  }
+}
+@media screen and (min-width:925px){
+  :root{--site-width:min(1150px,100% - 48px)}
+}
 .langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short,.nav-mobile-accounts{display:none}
 .sitenav{display:contents;font-size:14px;line-height:1.35}
 .nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
@@ -284,8 +300,7 @@ dialog button[data-a=editPlan]{margin-right:12px}
 @media screen{
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
     display:grid;position:relative;grid-template-areas:"brand pages tools accounts";grid-template-columns:auto 1fr auto auto;
-    width:min(1150px,100vw - 48px);margin-inline:calc(50% - min(575px,50vw - 24px));padding:16px 0;
-    margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
+    padding:16px 0;margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
   }
   .topbar:has(.sitenav:not([hidden])) .brand{grid-area:brand;white-space:nowrap}
   .topbar .tools{grid-area:tools}
@@ -312,7 +327,7 @@ dialog button[data-a=editPlan]{margin-right:12px}
   .nav-pages{justify-content:center}
 }
 @media screen and (max-width:924px){
-  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:13px 0}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:6px;padding:13px 0}
   .sitenav{font-size:13px}
   .nav-accounts{gap:6px}
   .nav-accounts a{gap:5px;padding-inline:8px}

@@ -386,6 +386,7 @@ html[lang|=zh] [lang]:not([lang|=zh]):not([lang|=ja]),html[lang=ja] [lang]:not([
 .homeget ul{grid-area:l;margin:0;padding-inline-start:20px}
 .homeget li{margin-bottom:8px}
 .homeget .hgcard{grid-area:c}
+@media screen and (min-width:725px){.homeget li{text-wrap:pretty}}
 @media (max-width:700px){.homeget{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "c" "l";grid-template-rows:none;gap:14px;margin-top:26px}.homeget .hgcard .graph{display:none}}
 .hgcard{padding:18px}
 .hglabel{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;margin-bottom:8px}
@@ -683,6 +684,7 @@ html[dir=rtl] .ask.to-l .arr{transform:none}
 /* admin */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+@media screen and (min-width:725px){.content .lo-prices{min-width:0}}
 th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;background:var(--paper)}
 tr:last-child td{border-bottom:0}

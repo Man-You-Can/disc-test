@@ -1,5 +1,5 @@
 body:has(#career){background:#f4f6f6}
-#app:has(#career){max-width:1032px}
+.wrap:has(#career){max-width:1032px}
 /* The career questionnaire keeps a light background in both system themes. */
 #app:has(#career) .topbar{color-scheme:light;--paper:#f4f6f6;--surface:#fff;--ink:#1b2027;--muted:#5b6470;--line:#d9dde3;--line-strong:#b4bbc5;--soft:#e9ebef;color:var(--ink)}
 #app:has(#career) .crumbs{margin-bottom:20px}

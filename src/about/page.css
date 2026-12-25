@@ -196,6 +196,11 @@
   #disc-founder-__LANG__ .df-legal{gap:12px 17px}
   #disc-founder-__LANG__ .df-legal span{order:1;width:100%}
 }
+@media screen and (min-width:725px){
+  #disc-founder-__LANG__ .df-shell{width:var(--site-width);max-width:none}
+  #disc-founder-__LANG__ .df-mark{right:-3%}
+  #disc-founder-__LANG__ .df-story-visual{width:100%;margin-inline:0}
+}
 @media(pointer:coarse){
   #disc-founder-__LANG__ .df-inline,#disc-founder-__LANG__ .df-links a,#disc-founder-__LANG__ .df-legal a,#disc-founder-__LANG__ .df-top button,#disc-founder-__LANG__ .df-topmail{min-height:44px;display:inline-flex;align-items:center}
   #disc-founder-__LANG__ .df-links,#disc-founder-__LANG__ .df-legal{row-gap:2px}

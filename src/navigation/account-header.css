@@ -17,6 +17,12 @@
 }
 .account-site:lang(ar){font-size:17px;line-height:1.65}
 #app.account-site .topbar{margin-bottom:0}
+/* Here the menu, page and footer sit in separate containers. */
+@media screen and (min-width:725px){
+  .account-site>.topbar,.account-site~main,.account-site~footer.shell,.account-site~#company-controls>.wrap{
+    width:var(--site-width);max-width:none;padding-inline:0;margin-inline:auto
+  }
+}
 .account-site a:hover{text-decoration:none}
 .account-site :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sitenav :is(a,summary){font-weight:400;color:inherit}

@@ -1,5 +1,5 @@
 body:has(#at){background:light-dark(#f2f5f4,#12181c)}
-#app:has(#at){max-width:1000px}
+.wrap:has(#at){max-width:1000px}
 #at{color-scheme:light dark;--at-paper:light-dark(#fff,#1c252a);--at-green:light-dark(#11685e,#9be1cb);--at-fg:light-dark(#172f35,#eef5f5);--at-red:light-dark(#a84323,#ffb08d);--at-bg:light-dark(#e7f4ee,#203d37);--at-text:light-dark(#4e6469,#b6c8ce);--at-line:light-dark(#d7e3df,#3a494d);--at-inv:light-dark(#fff,#10342b);font:400 16px/1.53 'Golos Text',Arial,sans-serif;color:var(--at-fg);overflow-wrap:anywhere;container:attachment / inline-size}
 #at *{box-sizing:border-box}
 #at [hidden]{display:none!important}

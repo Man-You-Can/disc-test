@@ -176,7 +176,17 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .langmenu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
 .langmenu a:hover,.langmenu a:focus-visible{background:var(--soft)}
 .langmenu a[aria-selected=true]{font-weight:600;background:var(--line)}
-/* Keep the narrow content column and the original progress bar during a test. */
+/* Size the page, including its header and footer, while the site menu is visible.
+   The questionnaire and result screens retain their own widths. */
+@media screen and (min-width:725px){
+  :root{--site-width:calc(100% - 32px)}
+  #app.wrap:not(.account-site,.bf-result-mode,.tp-result-mode):has(>.topbar>.sitenav:not([hidden])){
+    max-width:var(--site-width);padding-inline:0
+  }
+}
+@media screen and (min-width:925px){
+  :root{--site-width:min(1150px,100% - 48px)}
+}
 .langcode,.nav-compact,.nav-narrow,.nav-medium,.nav-short,.nav-mobile-accounts{display:none}
 .sitenav{display:contents;font-size:14px;line-height:1.35}
 .nav-pages,.nav-accounts,.nav-wide,.nav-section>summary,.nav-pages a,.nav-accounts a,.nav-caption,.nav-dismiss,.navmenu summary{display:flex;align-items:center}
@@ -228,8 +238,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 @media screen{
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
     display:grid;position:relative;grid-template-areas:"brand pages tools accounts";grid-template-columns:auto 1fr auto auto;
-    width:min(1150px,100vw - 48px);margin-inline:calc(50% - min(575px,50vw - 24px));padding:16px 0;
-    margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
+    padding:16px 0;margin-bottom:24px;border-bottom:1px solid var(--line);gap:20px
   }
   .topbar:has(.sitenav:not([hidden])) .brand{grid-area:brand;white-space:nowrap}
   .topbar .tools{grid-area:tools}
@@ -256,7 +265,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
   .nav-pages{justify-content:center}
 }
 @media screen and (max-width:924px){
-  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:6px;padding:13px 0}
+  .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:6px;padding:13px 0}
   .sitenav{font-size:13px}
   .nav-accounts{gap:6px}
   .nav-accounts a{gap:5px;padding-inline:8px}
@@ -597,6 +606,7 @@ html[lang|=zh] [lang]:not([lang|=zh]):not([lang|=ja]),html[lang=ja] [lang]:not([
 .homeget ul{grid-area:l;margin:0;padding-inline-start:20px}
 .homeget li{margin-bottom:8px}
 .homeget .hgcard{grid-area:c}
+@media screen and (min-width:725px){.homeget li{text-wrap:pretty}}
 @media (max-width:700px){.homeget{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "c" "l";grid-template-rows:none;gap:14px;margin-top:26px}.homeget .hgcard .graph{display:none}}
 .hgcard{padding:18px}
 .hglabel{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;margin-bottom:8px}
@@ -894,6 +904,7 @@ html[dir=rtl] .ask.to-l .arr{transform:none}
 /* admin */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+@media screen and (min-width:725px){.content .lo-prices{min-width:0}}
 th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;background:var(--paper)}
 tr:last-child td{border-bottom:0}
@@ -1195,6 +1206,11 @@ body.has-consent{padding-bottom:160px}
   #disc-founder-es .df-footer{padding:26px 0 30px}
   #disc-founder-es .df-legal{gap:12px 17px}
   #disc-founder-es .df-legal span{order:1;width:100%}
+}
+@media screen and (min-width:725px){
+  #disc-founder-es .df-shell{width:var(--site-width);max-width:none}
+  #disc-founder-es .df-mark{right:-3%}
+  #disc-founder-es .df-story-visual{width:100%;margin-inline:0}
 }
 @media(pointer:coarse){
   #disc-founder-es .df-inline,#disc-founder-es .df-links a,#disc-founder-es .df-legal a,#disc-founder-es .df-top button,#disc-founder-es .df-topmail{min-height:44px;display:inline-flex;align-items:center}

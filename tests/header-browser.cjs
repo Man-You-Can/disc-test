@@ -47,6 +47,17 @@ async function run(browser,lang){
         }
       }
       const mobile=innerWidth<=724;
+      if(!mobile){
+        const header=nav.getBoundingClientRect();
+        const target=Math.min(1150,document.documentElement.clientWidth-(innerWidth>=925?48:32));
+        if(Math.abs(header.width-target)>1)issues.push(['header width',header.width,target]);
+        for(const el of document.querySelectorAll('main,footer.foot,footer.shell,.f-main footer')){
+          const box=el.getBoundingClientRect(),css=getComputedStyle(el);
+          const left=box.left+parseFloat(css.paddingLeft),right=box.right-parseFloat(css.paddingRight);
+          if(Math.abs(left-header.left)>1||Math.abs(right-header.right)>1)issues.push([el.tagName,'edges',left,right,header.left,header.right]);
+        }
+        if(document.documentElement.scrollWidth>document.documentElement.clientWidth)issues.push('horizontal overflow');
+      }
       const accounts=items.filter(a=>a.closest('.nav-accounts'));
       if(accounts.length!==(mobile?0:2))issues.push('account buttons');
       if(!mobile&&accounts.length===2&&Math.abs(accounts[0].offsetTop-accounts[1].offsetTop)>1)issues.push('accounts');
@@ -162,6 +173,10 @@ async function run(browser,lang){
   await page.goto(home+'career-test/');
   await measure(390,'career');
   await screenshot('career-390',200);
+  for(const sub of ['career-test/','attachment/','services/','portrait/','business/account/','360-feedback/','business/loyalty/customers/','offer/']){
+    if(sub!=='career-test/')await page.goto(home+sub);
+    for(const width of [725,1024,1440])await measure(width,sub);
+  }
   await page.goto(home);
   await measure(390,'home');
   await click('.nav-library>summary');
