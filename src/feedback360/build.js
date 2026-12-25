@@ -16,7 +16,10 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
    .join('\n').replaceAll('__FONTS__','/fonts/');
  fs.writeFileSync(path.join(dest,'ui.css'),faces+'\n'+(accountHeader?.css||'')+read('style.css')+read('report.css'));
  fs.writeFileSync(path.join(dest,'ui.js'),(accountHeader?.script||'')+'\n'+read('report.js')+'\n'+read('client.js'));
+ const search=require('./search');
+ fs.mkdirSync(path.join(OUT,'og/feedback360'),{recursive:true});
  for(const L of locales){
+   fs.copyFileSync(path.join(__dirname,'cards',L.lang+'.png'),path.join(OUT,'og/feedback360',L.lang+'.png'));
    const t=content(L.lang),u=t.ui,root='/'+pathOf(L.lang),prefix=root+'360-feedback/';
    const personal=prefix+'start/',biz=personal+'#business';
    const businessPrice=(money,n)=>new Intl.NumberFormat(t.locale,{style:'currency',currency:money}).format(n);
@@ -26,13 +29,14 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
    const price=new Intl.NumberFormat(t.locale,{style:'currency',currency:cur}).format(spec.tariff[cur]/100);
    const area=path.join(OUT,pathOf(L.lang));
    const alternatives=sub=>locales.flatMap(x=>hls(x.lang).map(h=>`<link rel="alternate" hreflang="${h}" href="${urlOf(x.lang)+sub}">`)).join('')+`<link rel="alternate" hreflang="x-default" href="${urlOf('en')+sub}">`;
-   for(const kind of ['','start','respond','example']){
+   for(const kind of [...search.publicKinds,'start','respond']){
      const sub='360-feedback/'+(kind?kind+'/':''),folder=path.join(area,sub);
      const closed=['start','respond'].includes(kind),index=!closed&&publicSite;
+     const guide=closed?null:search.page({t,kind,root,urlOf,price,tiers});
      const heading=kind==='example'?t.example:kind==='respond'?t.feedback:kind?t.self:t.heading;
      const href=l=>'/'+pathOf(l)+sub;
      const header=accountHeader?accountHeader.render(L,href,'personal'):`<header class="f-nav"><a href="${root}">DISC</a> ${Object.keys(names).map(l=>`<a href="${href(l)}">${l}</a>`).join(' ')}</header>`;
-     const hero=`<div class="actions" id="audience"><button aria-controls="for-self" aria-pressed="true" class="primary">${t.personal}</button><button aria-controls="for-company" aria-pressed="false">${t.business}</button></div><div class="f-hero"><div><div class="eyebrow">DISC　/　${t.title}</div><h1>${t.heading}</h1>
+     const hero=`<div class="actions" id="audience"><button aria-controls="for-self" aria-pressed="true" class="primary">${t.personal}</button><button aria-controls="for-company" aria-pressed="false">${t.business}</button></div><div class="f-hero"><div><div class="eyebrow">DISC　/　${t.title}</div><h1>${guide?.title||t.heading}</h1><p>${guide?.lead||t.duration}</p>
      <div id="for-self"><p>${t.duration}</p><div class="actions"><a class="btn" href="${personal}">${t.freeStart} →</a><a href="${prefix}example/">${t.example}</a></div></div>
      <div id="for-company" hidden><p>${t.business} · ${u.people} → ${u.tasks} → ${u.team}</p><div class="actions"><a class="btn" href="${biz}">${u.tasks} →</a><a href="${prefix}example/#team">${t.example}</a></div></div></div>
      <div class="tile"><div class="eyebrow">${t.overview} · ${t.example}</div><h2>${t.delegate}</h2>
@@ -51,7 +55,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
        fs.copyFileSync(source,path.join(folder,file+'.pdf'));
        return `<a class="btn" href="${prefix}example/${file}.pdf" download>${u.download} · ${team?t.business:t.personal}</a>`;
      };
-     const example=kind==='example'?`<h1>${t.example}</h1><div class="actions"><a class="btn" href="#personal">${t.personal}</a><a href="#team">${t.business}</a></div>`+
+     const example=kind==='example'?`${guide.intro}<div class="actions"><a class="btn" href="#personal">${t.personal}</a><a href="#team">${t.business}</a></div>`+
        [false,true].map(team=>`<div id="${team?'team':'personal'}">${sampleButton(team)}${report(t,sample(team),{name:team?'Studio 24':'Alex Chen',from:'2026-07-01',to:'2026-09-30',closed:'2026-10-07'})}</div>`).join(''):'';
      const mail=kind==='start'?Object.fromEntries(locales.map(l=>{
        const {lang,dir,locale,roles,feedback,title,mail:labels,identifiable,voluntary,mute,decline,ui}=content(l.lang);
@@ -63,16 +67,16 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
      fs.mkdirSync(folder,{recursive:true});
      fs.writeFileSync(path.join(folder,'index.html'),`<!doctype html><html lang="${t.locale}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
      <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' ${new URL(payEndpoint).origin}; base-uri 'none'; form-action 'none'">
-     <title>${t.title} · ${heading} | DISC</title><meta name="description" content="${t.heading} ${t.duration}">
+     ${index?guide.meta:`<title>${t.title} · ${heading} | DISC</title><meta name="description" content="${t.heading} ${t.duration}">`}
      ${index?`<link rel="canonical" href="${urlOf(t.lang)+sub}">${alternatives(sub)}`:'<meta name="robots" content="noindex,nofollow">'}
      <link rel="stylesheet" href="/360-feedback/ui.css"></head>
      <body><script id="config" type="application/json">${JSON.stringify(conf).replaceAll('<','\\u003c')}</script>
      <script src="/360-feedback/ui.js" defer></script>${header}<main class="f-main">
-     <div id="alert" role="alert"></div><div id="view">${!kind?hero:example||u.loading}</div>
+     <div id="alert" role="alert"></div>${guide?.trail||''}<div id="view">${!kind?hero:example||guide?.article||u.loading}</div>${guide?.related||''}
      <details class="tile" id="terms"><summary>${t.terms} · pilot-1</summary><p>${t.accessNote}</p><p>${t.revokeNote}</p><p>${t.storage}</p><p>${t.sales}</p></details>
-     <footer><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}contact/">${u.support}</a></footer>
+     ${guide?.opt||''}<footer><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}contact/">${u.support}</a></footer>
      </main></body></html>`);
-     if(index)pages.push({lang:t.lang,sub,date:'2026-12-24'});
+     if(index)pages.push({lang:t.lang,sub,date:'2026-12-25'});
    }
    // Only the confirmed DISC thank-you screen can show this suggestion.
    // Keep the ordinary checkout byte-for-byte unchanged when the experiment is off.

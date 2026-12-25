@@ -580,7 +580,8 @@ const navHtmlFor = (L, rootRel, cur) => {
     hasTests(L) && ['heart', attachment.data(L.lang).names[0], attachment.nav(L,testLabel), ' at-menu'],
     L.content.temperament && ['wave', L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu'],
     hasTests(L) && ['iq', L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu'],
-    hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu']
+    hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu'],
+    process.env.F360_SITE==='1' && process.env.F360_VISIBLE==='1' && require('./src/feedback360/search').menu(L.lang)
   ].filter(Boolean);
   const extra = [hasServices(L) && ['nav.services','services/'], feedbackEmail && ['nav.contact','contact/']].filter(Boolean);
   return navigation({ L, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });

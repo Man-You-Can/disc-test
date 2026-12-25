@@ -15,6 +15,7 @@ const iconPaths = {
   heart:'<path d="M12 20 4.2 12.4C-1 6.7 6.4.8 11 5.4l1 1.1 1-1.1c4.6-4.6 12 1.3 6.8 7Z"/>',
   wave:'<path d="M2 12h4l3-9 5 18 3-9h5"/>',
   iq:'<path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/>',
+  circle:'<circle cx="12" cy="12" r="3"/><path d="M3 11a9 9 0 0 1 16-4l1 2m.5-5L20 9l-5-1M21 13a9 9 0 0 1-16 4l-1-2m-.5 5L4 15l5 1"/>',
   eq:'<path d="M20 14a8 8 0 0 1-8 6c-1.6 0-3.3-.3-4.5-1.2L3 20.4 4.3 16A9 9 0 1 1 20 14Z"/><path d="M9 10h.2m5.6 0h.2m-6.3 3.5a4.4 4.4 0 0 0 6.6 0"/>',
 };
 function icon(name){
@@ -34,7 +35,7 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
     (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
   function shortcut(id,title,href,hint,current){
     return '<a href="'+href+'" class="nav-item"'+(current?' aria-current="page"':'')+'>'+
-      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+text(hint)+'</small></span>'+
+      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+(id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
       icon(id==='grid'?'arrow':'right')+'</a>';
   }
   const choices=groups.map(([id,title,[[key,sub]]])=>shortcut(id,title,base+sub,id,key===cur||(!sub&&cur==='nav.home')));

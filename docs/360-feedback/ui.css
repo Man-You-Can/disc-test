@@ -130,6 +130,8 @@
 .nav-list a:nth-child(5){--tone:var(--i)}
 .nav-list a:nth-child(6){--tone:var(--c)}
 .nav-list a:nth-child(7){--tone:#38afa8}
+.nav-list a:nth-child(8):not(:last-child){--tone:#5a68d1}
+.nav-list a:nth-child(9){grid-column:1/-1;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
 .navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
 .navmenu .cur::before{background:var(--ink)}
 .navdrop{margin:4px 0 8px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
@@ -265,6 +267,22 @@ body{margin:0;color:#182b45;background:#f4f6fa;font:16px/1.53 "Golos Text","IBM 
 .f-main .compact{margin:auto;max-width:720px}.f-main .controls{display:flex;flex-wrap:wrap;gap:6px}
 @media(max-width:740px){.f-main{padding:16px}.f-hero,.pair{grid-template-columns:minmax(0,1fr);gap:0}.f-hero{padding:16px 0}.f-main h1{font-size:32px}.actions{gap:9px}.f-main .tile{border-radius:16px}.f-main footer{gap:6px 14px}.f-main footer a{display:flex;align-items:center;min-height:46px;min-width:46px}.f-main summary{min-height:46px;padding-block:10px}.account-site.wrap .topbar #language summary.langbtn{min-height:46px}}
 @media print{.account-site,.f-main footer,.f-main #alert,#view>h1,#view>.actions,.f-main button,body[data-print=team] #personal,body[data-print=personal] #team{display:none!important}.f-main{width:auto;max-width:none;padding:0}}
+.crumb360,.more360{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:15px}
+.crumb360{margin-block:0 12px;color:#516477}
+.crumb360 a,.more360 a,.opt360{display:inline-flex;align-items:center;min-height:44px}
+.more360{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:4px 24px}
+.more360 a{justify-content:space-between;border-block-end:1px solid #e1e9f4;padding:8px 0}
+.more360 a::after{content:"→";padding-inline-start:8px}
+[dir=rtl] .more360 a::after{content:"←"}
+.article360{max-width:820px;margin:auto}
+.article360 h2{margin-block-start:26px}
+.article360 .tile h2{margin-block-start:0}
+.lead360{font-size:clamp(17px,2vw,21px);line-height:1.55;max-width:70ch}
+.pair360{border-top:1px solid #e3eaf1;margin-top:12px}
+.f-main .opt360{font-size:14px;color:#485971;cursor:pointer;gap:10px}
+.f-main .opt360 input{min-height:20px;width:20px;flex-shrink:0;accent-color:#245ac0}
+.f-main .opt360[hidden]{display:none}
+@media print{.crumb360,.more360,.opt360{display:none!important}}
 .report360{color:#172944;line-height:1.45;overflow-wrap:anywhere;font-size:16px}.report360 .sheet{background:white;padding:clamp(16px,5vw,52px);margin:18px auto;border:1px solid #dce5ef;border-radius:20px;max-width:850px}.report360 header{border-bottom:1px solid #dce5ef;padding-bottom:12px;display:flex;align-items:center;gap:12px;color:#245ac0}.report360 header b{font-size:23px;letter-spacing:-.04em}.report360 header span{margin-inline-start:auto}.report360 h1,.report360 h2,.report360 h3{line-height:1.18;margin:18px 0 12px}.report360 h2{font-size:1.85em}.report360 h3{font-size:1.25em}.report360 .cover{background:linear-gradient(125deg,#183b79,#196c9c 75%,#17847c);padding:36px 24px;color:white;border-radius:16px}.report360 .cover h1{font-size:2.4em;color:white}.report360 article{margin:18px 0;padding:16px 20px;border-radius:14px;background:#f2f6fc;border-inline-start:4px solid #2467c5;break-inside:avoid}.report360 article:nth-of-type(even){border-color:#12816e;background:#edf8f6}.report360 article p,.report360 article ul{margin:.5em 0}.report360 article h3{margin-top:5px}.report360 ul,.report360 ol{padding-inline-start:1.3em}.report360 .caption,.report360 .note{font-size:.87em}.report360 .note{color:#516278}.report360 .axis{display:grid;grid-template-columns:37% 1fr 13%;gap:16px;align-items:center;font-size:.88em;padding:8px 0}.report360 .axis>:last-child{text-align:end}.report360 .line{height:5px;background:#dee6f3;position:relative}.report360 .ticks,.report360 .metrics{display:flex;justify-content:space-between}.report360 .metrics{gap:4px 14px;justify-content:flex-start;flex-wrap:wrap;font-size:.91em}.report360 .metrics b{color:#235fad}.report360 i{width:12px;height:12px;display:inline-block}.report360 .me{background:#245ac0;border-radius:50%}.report360 .them{background:#107363;transform:rotate(45deg)}.report360 .line i{position:absolute;margin-inline-start:-6px;top:-9px}.report360 .line .them{top:2px}.report360 table{width:100%;border-collapse:collapse;font-size:.86em;margin-top:22px;table-layout:fixed}.report360 th,.report360 td{border-bottom:1px solid #dce5ef;padding:6px 3px;text-align:end}.report360 th:first-child{text-align:start;width:40%}.report360 thead{color:#245ac0}
 @page{size:A4;margin:0}
 @media print{body{margin:0;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.report360{font-size:10.6pt;line-height:1.38}.report360 .sheet{max-width:none;border:0;margin:0;padding:14mm 16mm;break-before:page}.report360 .sheet:first-child{break-before:auto}.report360 header{font-size:10pt}.report360 .cover{padding:18mm 10mm}.report360 article{padding:12px 18px;margin:12px 0}.report360 .axis{padding:7px 0}.report360 h2{margin:17px 0}.report360 .line{background:repeating-linear-gradient(to right,#cdddf4,#cdddf4 24.7%,white 24.7%,white 25%)}}

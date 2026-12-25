@@ -5,41 +5,73 @@ const {t,spec,root,kind,lang,names,endpoint}=cfg,u=t.ui,base=root+'360-feedback/
 const fragment=location.hash.slice(1);
 if(fragment)history.replaceState(null,'',location.pathname);
 if(typeof initAccountHeader==='function'){initAccountHeader();initAccountLanguage($('#language'))}
-if(kind==='example'){
- if(['team','personal'].includes(fragment))$('#'+fragment).scrollIntoView();
- document.querySelectorAll('[data-print]').forEach(x=>x.onclick=()=>{document.body.dataset.print=x.dataset.print;print()});return;
-}
-function analyticsAllowed(){
+const publicPage=!kind||['example','questions','method','companies'].includes(kind);
+function permitted(){
  if(!cfg.stats||kind==='respond'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return false;
- try{return JSON.parse(localStorage.getItem('disc.consent'))==='analytics'}catch{return false}
-}
-function measure(action){
- if(!analyticsAllowed())return;
  try{
-   const scope=sessionStorage.getItem('f360.visit')||crypto.randomUUID();
-   sessionStorage.setItem('f360.visit',scope);
-   fetch(endpoint+'/feedback360/v1/measure',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store',
-     headers:{'Content-Type':'application/json'},body:JSON.stringify({scope,action,lang})}).catch(()=>{});
- }catch{}
+  const consent=JSON.parse(localStorage.getItem('disc.consent'));
+  return consent!=='essential'&&(localStorage.getItem('f360.allow')??(consent==='analytics'?'yes':'no'))==='yes';
+ }catch{return false}
+}
+function originGroup(){
+ if(fragment==='after-disc')return 'after-disc';
+ const ref=document.referrer?new URL(document.referrer):null;
+ if(ref?.origin===location.origin)return ref.pathname.match(/\/(tests|services|business|portrait|extended-report)\/$/)?.[1]||'internal';
+ const host=(ref?.hostname||'').replace(/^www\./,'');
+ const tags=new URLSearchParams(location.search);
+ if(['cpc','paid','ppc','display'].includes(tags.get('utm_medium')))return 'ads';
+ if(host==='chatgpt.com'||host==='chat.openai.com'||tags.get('utm_source')==='chatgpt.com')return 'chatgpt';
+ if(['perplexity.ai','claude.ai','gemini.google.com','copilot.microsoft.com','chat.deepseek.com','grok.com','alice.yandex.ru'].includes(host))return 'ai';
+ if(/^google\.(?:[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(host))return 'google';
+ if(/^yandex\.(ru|by|kz|uz|com|com.tr)$/.test(host)||host==='ya.ru')return 'yandex';
+ if(['bing.com','baidu.com','duckduckgo.com','search.yahoo.com','search.brave.com','ecosia.org'].includes(host))return 'search';
+ return ref?'referral':'direct';
 }
 function source(){
- if(!analyticsAllowed())return;
+ if(!permitted())return null;
  try{
-   if(!kind){
-     const u=document.referrer&&new URL(document.referrer);
-     const entry=fragment==='after-disc'?'after-disc':u?.origin===location.origin&&u.pathname.match(/\/(tests|services|business|portrait|extended-report)\/$/)?.[1]||'direct';
-     sessionStorage.setItem('f360.entry',entry);
-   }
-   if(kind==='start'&&document.referrer){
-     const u=new URL(document.referrer),direct=u.origin===location.origin&&u.pathname.match(/\/(tests|services|business|portrait|extended-report)\/$/)?.[1];
-     if(direct)sessionStorage.setItem('f360.entry',direct);
-   }
-   return sessionStorage.getItem('f360.entry')||'direct';
- }catch{return 'direct'}
+  const now=Date.now();
+  if(!sessionStorage.getItem('f360.entry')||now-Number(sessionStorage.getItem('f360.touch'))>1800000){
+   sessionStorage.setItem('f360.entry',originGroup());
+   sessionStorage.setItem('f360.visit',crypto.randomUUID());
+  }
+  sessionStorage.setItem('f360.touch',String(now));
+  return sessionStorage.getItem('f360.entry');
+ }catch{return null}
 }
-if(!kind){
- source();
- measure('landing');
+function measure(action){
+ const entry=source();if(!entry)return;
+ try{
+   const scope=sessionStorage.getItem('f360.visit');
+   const data={scope,action,lang};
+   if(entry!=='direct')data.origin=entry;
+   fetch(endpoint+'/feedback360/v1/measure',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store',
+     headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+ }catch{}
+}
+if(publicPage){
+ const view=kind||'landing';
+ const opt=$('#allow360');
+ try{
+  if(opt&&cfg.stats&&navigator.doNotTrack!=='1'&&navigator.globalPrivacyControl!==true&&JSON.parse(localStorage.getItem('disc.consent'))!=='essential'){
+   opt.parentElement.hidden=false;opt.checked=permitted();
+   opt.onchange=()=>{
+    localStorage.setItem('f360.allow',opt.checked?'yes':'no');
+    if(opt.checked)measure(view);
+    else for(const suffix of ['touch','entry','visit'])sessionStorage.removeItem('f360.'+suffix);
+   };
+  }
+ }catch{}
+ measure(view);
+ document.addEventListener('click',ev=>{
+   const a=ev.target.closest('a');if(!a)return;
+   if(a.hasAttribute('download'))measure(a.pathname.endsWith('/team.pdf')?'sample_team':'sample_personal');
+   else if(a.pathname===base+'start/'&&['','#business'].includes(a.hash))measure(a.hash?'company_click':'start_click');
+ });
+ if(kind==='example'){
+   if(['team','personal'].includes(fragment))$('#'+fragment).scrollIntoView();
+   document.querySelectorAll('[data-print]').forEach(x=>x.onclick=()=>{document.body.dataset.print=x.dataset.print;print()});
+ }
  const switches=document.querySelectorAll('#audience button');
  switches.forEach(btn=>btn.onclick=()=>switches.forEach(x=>{
    x.classList.toggle('primary',x===btn);x.setAttribute('aria-pressed',String(x===btn));

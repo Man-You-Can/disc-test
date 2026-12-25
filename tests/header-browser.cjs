@@ -64,10 +64,15 @@ async function run(browser,lang){
     await measure(w,'home');
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
-    assert.equal(await page.locator('.nav-list a:visible').count(),8);
+    assert.equal(await page.locator('.nav-list a:visible').count(),9);
+    assert.equal(await page.locator('.nav-list a:nth-child(8)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
+    assert.equal(await page.locator('.nav-list a:last-child').evaluate(a=>a.pathname),prefix+'/tests/');
     await screenshot('catalog-'+w);
     await click('.nav-library>summary');
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
+    await click('.f360-menu summary');
+    assert(await page.locator('.f360-menu .navdrop').isVisible());
+    assert.equal(await page.locator('.f360-menu a').count(),5);
     await click('.eq-menu summary');
     await fit('.nav-library .nav-panel',w);
     assert(await page.locator('.eq-menu .navdrop').isVisible());
