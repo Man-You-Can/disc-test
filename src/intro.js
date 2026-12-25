@@ -89,13 +89,13 @@ function cvPromoHTML(o){
 function testsHTML(c){
   var L=c.L, esc=c.esc, links=c.links||{}, B=L.content && L.content.bigfive && L.content.bigfive.home, arr=L.dir==='rtl'?'←':'→';
   if(!B || !links.bigfive) return '';
-  function card(home,goal,href,last){
+  function card(home,goal,href){
     if(!home) return '';
-    return '<a class="otest"'+(last?'':' style="margin-bottom:14px"')+' href="'+esc(href||home.href)+'" data-goal="home-'+goal+'">'+
+    return '<a class="otest" href="'+esc(href||home.href)+'" data-goal="home-'+goal+'">'+
       '<strong>'+esc(home.name)+'</strong><span>'+esc(home.text)+'</span>'+(home.facts?'<span style="text-wrap:balance">'+esc(home.facts)+'</span>':'')+
       '<span class="more">'+esc(home.button)+' '+arr+'</span></a>';
   }
-  return '<section class="share othertests" id="otherTests"><h2>'+esc(B.title)+'</h2>'+
+  return '<section class="share othertests" id="otherTests"><h2>'+esc(B.title)+'</h2><div class="otest-grid">'+
     card(L.content.iqHome,'iq')+
     card(L.content.eqHome,'eq')+
     card(L.content.typesHome,'types')+
@@ -103,7 +103,7 @@ function testsHTML(c){
     card(L.content.attachmentHome,'attachment')+
     card(L.content.careerTest && L.content.careerTest.home,'career')+
     card(L.content.temperament && L.content.temperament.home,'temperament')+
-    card(B,'bigfive',links.bigfive,true)+'</section>';
+    card(B,'bigfive',links.bigfive)+'</div></section>';
 }
 function subHTML(c){
   var s=c.sub, t=c.t, esc=c.esc;

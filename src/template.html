@@ -790,6 +790,13 @@ body.has-consent{padding-bottom:160px}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
 <style>
+/* «Другие тесты» на главной. Описание заполняет свободное место над ссылкой. */
+.otest-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.otest-grid .otest{max-width:none;grid-template-rows:auto 1fr;overflow-wrap:anywhere}
+@media (min-width:725px){
+  .otest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .otest-grid .otest:last-child:nth-child(odd){grid-column:1/-1}
+}
 __REPORT_EXCERPT_CSS__
 __SITUATIONS_CSS__
 </style>
