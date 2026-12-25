@@ -2446,6 +2446,8 @@ fs.writeFileSync(path.join(OUT, 'verification-7d9f7.txt'), '7d9f7bea373751cae657
 // Postmaster Mail проверяет права на домен по публичному файлу в корне сайта.
 const mailruVerification = 'a9ca57ed7e31efc5';
 fs.writeFileSync(path.join(OUT, `mailru-verification${mailruVerification}.html`), `mailru-verification: ${mailruVerification}`);
+// Почтовые сервисы получают SVG Tiny PS по постоянному адресу из default._bimi.
+fs.copyFileSync(path.join(ASSETS, 'bimi.svg'), path.join(OUT, 'bimi.svg'));
 // IndexNow (Bing, Яндекс, Seznam, Naver): файл-ключ в корне сайта подтверждает, что уведомления шлёт владелец; отправка — scripts/indexnow.js
 const indexNowKey = String(cfg.indexNowKey || '').replace(/[^A-Za-z0-9-]/g, '');
 if (indexNowKey) fs.writeFileSync(path.join(OUT, indexNowKey + '.txt'), indexNowKey + '\n');

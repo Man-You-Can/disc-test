@@ -139,6 +139,10 @@ disc-test/index.html  исходная одноязычная версия (ис
 
 ## Журнал работ
 
+### 25 декабря 2026 года. Мозаика Selfmio для BIMI
+
+Файл `src/assets/bimi.svg` в формате SVG Tiny PS публикуется по постоянному адресу `https://disc-test.org/bimi.svg`. При замене логотипа обновить этот файл и проверить [по схеме BIMI Group](https://bimigroup.org/using-the-rnc-schema-to-validate-bimi-svg-images/). Для показа без сертификата используется отдельная TXT-запись `default._bimi` на домене отправителя. Доступность файла и DNS-запись проверяются отдельно.
+
 ### 25 декабря 2026 — Блог Selfmio на YouTube
 
 В верхней строке полного подвала размещён значок [канала Selfmio](https://www.youtube.com/@Selfmio). Ссылка открывается в новой вкладке, для экранных дикторов задано название «Selfmio — YouTube». Шаблоны всех 13 языков используют `src/navigation/youtube.js` и [цветной значок YouTube](https://www.youtube.com/howyoutubeworks/resources/brand-resources/) из `src/assets/youtube.svg`. Короткий подвал результатов остался прежним.
