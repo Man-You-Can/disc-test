@@ -2442,6 +2442,9 @@ fs.writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(
 if (cfg.customDomain) fs.writeFileSync(path.join(OUT, 'CNAME'), cfg.customDomain + '\n');
 // Подтверждение домена для платёжной системы.
 fs.writeFileSync(path.join(OUT, 'verification-7d9f7.txt'), '7d9f7bea373751cae6575e3e22d83f');
+// Postmaster Mail проверяет права на домен по публичному файлу в корне сайта.
+const mailruVerification = 'a9ca57ed7e31efc5';
+fs.writeFileSync(path.join(OUT, `mailru-verification${mailruVerification}.html`), `mailru-verification: ${mailruVerification}`);
 // IndexNow (Bing, Яндекс, Seznam, Naver): файл-ключ в корне сайта подтверждает, что уведомления шлёт владелец; отправка — scripts/indexnow.js
 const indexNowKey = String(cfg.indexNowKey || '').replace(/[^A-Za-z0-9-]/g, '');
 if (indexNowKey) fs.writeFileSync(path.join(OUT, indexNowKey + '.txt'), indexNowKey + '\n');
