@@ -547,10 +547,11 @@ const attachment = require('./src/attachment/site');
 const iqGuide = require('./src/iq-pilot/guide');
 const eqGuide = require('./src/eq');
 const types = require('./src/types');
+const anxiety=require('./src/anxiety');
 const ennea=require('./src/enneagram');
 const soc=require('./src/socionics');
 const pathsFor=L=>L.lang==='ru'?{...testPaths,socionics:soc.prefix}:testPaths;
-const testPaths = {enneagram:ennea.prefix,types:types.prefix,eq:eqGuide.prefix,iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+const testPaths = {anxiety:anxiety.prefix,enneagram:ennea.prefix,types:types.prefix,eq:eqGuide.prefix,iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
 function attachmentDocument(L) {
   const {ui,names} = attachment.data(L.lang);
   const name = names[1], h = name+' · '+ui.book;
@@ -589,6 +590,7 @@ const navHtmlFor = (L, rootRel, cur) => {
     L.content.temperament && ['wave', L.content.temperament.nav, temperament.menu(L,testLabel), ' tp-menu'],
     hasTests(L) && ['iq', L.content.tests.iq.name, iqGuide.nav(L,testLabel), ' iq-menu'],
     hasTests(L) && types.nav(L,testLabel),
+    hasTests(L) && anxiety.nav(L,testLabel),
     hasTests(L) && ennea.nav(L,testLabel),
     hasTests(L) && L.lang==='ru' && soc.nav(testLabel),
     hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu'],
@@ -738,7 +740,7 @@ const homeLocale = L => Object.assign({}, L, {
   content: Object.assign({ home: L.content.home }, hasCvPromo(L) ? { cvPromo: L.content.cvPromo } : {},
     // «Другие тесты» на главной, без утверждений теста
     {testNav:L.content.testNav},
-    L.content.eqHome ? {eqHome:L.content.eqHome,typesHome:L.content.typesHome,socHome:L.content.socHome} : {},
+    L.content.eqHome ? {anxietyHome:L.content.anxietyHome,enneaHome:L.content.enneaHome,eqHome:L.content.eqHome,typesHome:L.content.typesHome,socHome:L.content.socHome} : {},
     L.content.iqHome ? {iqHome:L.content.iqHome} : {},
     L.content.attachmentHome ? {attachmentHome:L.content.attachmentHome} : {},
     L.content.careerTest ? {careerTest:{home:L.content.careerTest.home}} : {},
@@ -803,6 +805,8 @@ for (const L of locales) {
     const {ui, names} = attachment.data(L.lang);
     const iq = L.content.tests.iq;
     if(L.lang==='ru')L.content.socHome={...soc.card, facts:soc.card.facts.slice(0,2).join(' · '),href:href(L)+soc.prefix};
+    const ax=anxiety.card(L);
+    L.content.anxietyHome={...ax,facts:ax.facts[0],href:href(L)+anxiety.prefix};
     const enCard=ennea.card(L);
     L.content.enneaHome={...enCard,facts:enCard.facts[0],href:href(L)+ennea.prefix};
     const typeCard = types.card(L);
@@ -1045,7 +1049,7 @@ function writeContentPage(L, sub, opts) {
   const hreflang = own.length < 2 ? '' : own.flatMap(x => hls(x.lang).map(h => `<link rel="alternate" hreflang="${h}" href="${urlOf(x.lang) + sub}">`)).concat(own.includes(def) ? [`<link rel="alternate" hreflang="x-default" href="${siteUrl}/${sub}">`] : []).join('\n');
   const bf = sub.startsWith('big-five/') || sub.startsWith('temperament/');
   const orgId = siteUrl + '/#organization';
-  const orgRef = (bf || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq)) && opts.article ? { '@id': orgId } : null;
+  const orgRef = (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq)) && opts.article ? { '@id': orgId } : null;
   const ld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': opts.ldType || (opts.article ? 'Article' : 'WebPage'), headline: opts.article ? opts.title : undefined, name: opts.title, description: opts.description, url: urlOf(L.lang) + sub, inLanguage: hl(L.lang),
       ...(opts.application || {}),
@@ -1061,7 +1065,7 @@ function writeContentPage(L, sub, opts) {
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
-  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace('<meta property="og:image:alt" content="__TITLE__">', m => opts.ogAlt ? '<meta property="og:image:alt" content="'+esc(opts.ogAlt)+'">' : m)
@@ -1069,7 +1073,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__ROBOTS__', opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
     .replace(/__CANONICAL__/g, urlOf(L.lang) + sub).replace(/__OG_LOCALE__/g, OG_LOCALE[L.lang] || L.lang)
     .replace(/__OG_ALTERNATES__/g, () => own.filter(x => x !== L).map(x => `<meta property="og:locale:alternate" content="${OG_LOCALE[x.lang] || x.lang}">`).join('\n'))
-    .replace(/__OG_IMAGE__/g, opts.ogImage || `${siteUrl}/og/${L.lang}.png`).replace(/__HREFLANG__/g, hreflang).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L))
+    .replace(/__OG_IMAGE__/g, opts.ogImage || `${siteUrl}/og/${L.lang}.png`).replace(/__HREFLANG__/g, hreflang).replace(/__HEAD_EXTRA__/g, () => opts.localAnswers ? '<meta name="referrer" content="no-referrer"><script src="/delivery-'+L.lang+'.js"></script>' : headExtraFor(L))
     .replace(/__ROOT_REL__/g, rootRel).replace('__JSON_LD__', () => ld)
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace('__STYLE__', () => styleBlock.replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body))
     .replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
@@ -1087,7 +1091,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
     .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
       (sub === 'extended-report/' ? mailClickJs + '\n' : '') +
-      (opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
+      (opts.localAnswers ? commonJs.replace(/  \(function\(\)\{\s+var A = window\.DISC_ANALYTICS[\s\S]*?\n  \}\)\(\);/, '') : opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
        opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare || opts.noXbar ? 'true' : 'false');
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'), finishMarks(html));
@@ -1198,7 +1202,7 @@ for (const L of locales) {
   // Keep the free tests separate from paid reports and group services.
   const freeTests = (explain = false) => {
     if (!C.temperament || !hasTests(L)) return '';
-    const items = testCatalog(C,L).items.concat(ennea.card(L),types.card(L),L.lang==='ru'?[soc.card]:[]).map(it =>
+    const items = testCatalog(C,L).items.concat(anxiety.card(L),ennea.card(L),types.card(L),L.lang==='ru'?[soc.card]:[]).map(it =>
       `<li><a href="../${pathsFor(L)[it.test]}">${escFull(it.name)}</a>${explain ? `<p>${escFull(it.text)}</p>` : ''}</li>`).join('');
     return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
       `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
@@ -2065,6 +2069,7 @@ for (const L of locales) {
         for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))
           writeContentPage(L, testPaths.career+slug+'/', article);
       }
+      for(const [sub,page] of anxiety.pages(L,escFull,payEndpoint,urlOf(L.lang)))writeContentPage(L,sub,page);
       for(const [sub,page] of ennea.pages(L,escFull,payEndpoint,urlOf(L.lang)))writeContentPage(L,sub,page);
       writeContentPage(L,types.prefix,types.page(L,escFull,langPair(L)[0],payEndpoint));
       if(L.lang==='ru')for(const [sub,page] of soc.pages(L,escFull,payEndpoint))writeContentPage(L,sub,page);
@@ -2076,11 +2081,11 @@ for (const L of locales) {
       for(const [sub,page] of attachment.pages(L,escFull,{endpoint:payEndpoint,site:cfg.siteUrl,minutes:offerMinutes,
         regular:langPair(L)[0],price:langPair(L)[1],lang:L.lang,currency:C.services.currency},atForm,path.join(OUT,pathOf(L.lang),testPaths.attachment)))
         writeContentPage(L,sub,page);
-      const T = ennea.catalog(L,soc.catalog(L,types.catalog(L,eqGuide.catalog(L,testCatalog(C,L))))), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
+      const T = anxiety.catalog(L,ennea.catalog(L,soc.catalog(L,types.catalog(L,eqGuide.catalog(L,testCatalog(C,L)))))), BF = C.bigfive, bfArt = sl => BF && (BF.articles || []).find(x => x.slug === sl);
       // IQ has no printable questionnaire. Include it in the interactive directory only.
       T.items.push({test:'iq', ...T.iq, more:T.iqGuide.labels.what});
       for(const item of T.items)if(!Object.hasOwn(pathsFor(L),item.test))throw Error('Missing test route and result email configuration: '+item.test);
-      const TEST_LINKS = { enneagram:{href:'../enneagram/',more:'../enneagram/method/',worksheet:false}, socionics:{href:'../socionics/',more:'../socionics/method/',worksheet:false}, types:{href:'../'+types.prefix,more:'../'+types.prefix+'#method',worksheet:false}, eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
+      const TEST_LINKS = { anxiety:{href:'../anxiety/',more:'../anxiety/gad-7/',worksheet:false}, enneagram:{href:'../enneagram/',more:'../enneagram/method/',worksheet:false}, socionics:{href:'../socionics/',more:'../socionics/method/',worksheet:false}, types:{href:'../'+types.prefix,more:'../'+types.prefix+'#method',worksheet:false}, eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
       const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
         const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
         return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
@@ -2398,6 +2403,7 @@ for (const lang of thinkingIntl.languages) {
 for (const L of locales) {
   if(hasTests(L))require('./src/eq/product').docs(path.join(OUT,pathOf(L.lang)),L.lang,eqGuide.read(L),escFull);
   if(hasTests(L)&&L.lang==='ru')soc.docs(path.join(OUT,pathOf(L.lang)));
+  if(hasTests(L))anxiety.docs(path.join(OUT,pathOf(L.lang)),L.lang,escFull);
   if(hasTests(L))ennea.docs(path.join(OUT,pathOf(L.lang)),L.lang,escFull);
   if(hasTests(L))types.docs(path.join(OUT,pathOf(L.lang)),L.lang,langPair(L)[0],escFull);
   if(hasServices(L))require('./src/services/build').finish(path.join(OUT,pathOf(L.lang)),L,escFull,langPair(L)[0]);

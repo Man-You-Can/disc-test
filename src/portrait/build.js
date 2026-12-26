@@ -38,7 +38,8 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    bf:[...namesOf(bf.traits,[...'OCEAN']),...namesOf(bf.aspects,['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'])],
    tp:[bf.traits.E.name,copy.stable],career:namesOf(career.groups,[...'RIASEC']),at:[a.ui.anx,a.ui.avo]};
  const titles={disc:'DISC',bf:ui['nav.bigfive'],tp:c.temperament.nav,career:career.nav,at:a.names[0]};
- const T={...copy,lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
+ const ax=require('../anxiety').read(lang);
+ const T={...copy,anxietyTitle:ax.book[0],anxietyOpen:ax.ui[14],lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
    reasons:{disc:copy.whyDisc,bf:copy.whyBigFive,tp:copy.whyTemperament,career:copy.whyCareer,at:copy.whyAttachment},
    sampleUrl:lang==='ru'?'example.pdf':root+'ru/portrait/example.pdf',
    take:bf.nav[0].label,continueTest:c.temperament.cta,email:ui['mail.email'],delete:ui['admin.delete'],offer:ui['nav.offer']};

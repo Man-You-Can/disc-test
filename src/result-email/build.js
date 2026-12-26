@@ -53,6 +53,7 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    const js='result-email-'+lang+'-'+hash+'.js';
    fs.writeFileSync(path.join(OUT,js),shared);
    for(const [key,sub] of Object.entries(pathsFor(L))){
+     if(key==='anxiety')continue; // No health results in the email catalog.
      const file=path.join(dir,sub,'index.html'),old=fs.readFileSync(file,'utf8');
      const descriptor=d.tests[key];
      if(!descriptor?.name || (key!=='disc' && (!descriptor.labels?.length || !descriptor.max)) ||

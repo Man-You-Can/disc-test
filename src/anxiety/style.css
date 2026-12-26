@@ -1,0 +1,24 @@
+.ax{--accent:#22675d;--warm:#f6f3eb;--soft-green:#edf5f2;overflow-wrap:anywhere;line-height:1.55}
+.ax [hidden]{display:none!important}.ax :where(h1,h2,h3):focus{outline:none}.ax :where(button,select,textarea,summary):focus-visible{outline:3px solid #3475b5;outline-offset:3px}
+.ax .ax-hero,.ax .ax-actions,.ax .ax-tabs,.ax .ty-pricing{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ax .ax-hero{flex-wrap:nowrap;justify-content:space-between;margin:16px 0}.ax .ax-hero h1{margin:.25em 0;line-height:1.13;text-wrap:balance}.ax .ax-art{width:24%;max-width:210px;flex-shrink:0}
+.ax .ax-actions,.ax .ax-tabs{margin:20px 0}.ax .ax-tabs{gap:7px}.ax .ax-tabs button{min-width:42px;padding:8px 12px}
+.ax .ax-grid,.ax .ax-options{display:grid;gap:10px;margin:20px 0}.ax .ax-grid,.ax .ax-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.ax :is(button,input,select,summary,textarea){font:inherit;color:inherit;max-width:100%}.ax :is(button,summary,select){cursor:pointer}
+.ax :where(button,.btn,summary,.ax-grid a){display:inline-flex;align-items:center;text-align:start;text-decoration:none;min-height:46px;border:1px solid var(--line-strong);padding:11px 16px;border-radius:12px;line-height:1.36;white-space:normal;background:transparent;font-weight:600;justify-content:center}
+.ax .ax-grid a,.ax .ax-options button{justify-content:space-between;gap:10px;color:var(--ink)}.ax .ax-grid span{color:var(--accent)}
+.ax button.btn,.ax a.btn,.ax summary,.ax button[aria-pressed=true]{color:white;background:var(--accent);border-color:transparent}.ax button:disabled{opacity:.6;cursor:default}
+.ax :is(button,.ax-grid a):hover{background:var(--soft-green);border-color:var(--accent);color:#144f47}.ax button.btn:hover,.ax a.btn:hover,.ax summary:hover{color:white;background:#154c44}
+.ax .ax-box,.ax .ax-case,.ax .ax-tip{margin:22px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line-strong);border-radius:18px}
+.ax :is(.ax-box,.ax-tip,.ax-case)>:first-child{margin-top:0}.ax .ax-case p,.ax .ax-tip p{margin:6px 0}.ax .ax-tip{border:0;background:var(--soft-green);color:#194740}
+.ax .ax-sources,.ax .ax-small,.ax .ty-small,.ax .ty-note{color:var(--muted);font-size:.92em}.ax .ax-sources{margin:28px 0;border-top:1px solid var(--line-strong);padding:16px 0}
+.ax :is(progress,meter){display:block;width:100%;height:12px;margin:15px 0;accent-color:var(--accent)}.ax .ax-level{font-size:1.25em;color:var(--accent)}
+.ax .ax-scale{margin:22px 0}.ax .ax-scale div{display:flex;padding:10px 0;gap:12px;border-bottom:1px solid var(--line-strong)}.ax .ax-scale bdi{flex:0 0 74px;font-weight:700;color:var(--accent)}
+.ax section{scroll-margin:96px}.ax .ax-field,.ax form label{display:block;font-weight:600;margin:18px 0}
+.ax :is(input[type=email],select,textarea){display:block;width:100%;background:#fff;font-size:16px;color:#192f3e;border:1px solid #95afa9;padding:12px;border-radius:10px;margin-top:8px;font-weight:400}.ax select{white-space:normal;text-overflow:ellipsis}
+.ax textarea{resize:vertical;min-height:94px}.ax fieldset{margin:12px 0;min-width:0;border:1px solid var(--line-strong);border-radius:12px}
+.ax .ax-check,.ax form label:has(input[type=checkbox]){display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0;cursor:pointer}
+.ax :is([type=checkbox],[type=radio]){width:21px;height:21px;accent-color:var(--accent);flex:none;margin:2px 0}
+.ax .ty-pricing{margin:12px 0}.ax .ty-pricing bdi{font-size:1.45em;font-weight:700}.ax [role=alert]{color:#8e3023}.ax .ty-resume{display:block;margin:12px 0}.ax .ax-text{white-space:pre-wrap}
+@media(max-width:520px){.ax .ax-art{width:22%}.ax .ax-hero{position:relative;margin:10px 0}.ax .ax-hero .eyebrow{padding-inline-end:52px;min-height:38px;display:flex;align-items:center}.ax .ax-hero .ax-art{position:absolute;inset-inline-end:0;top:0;width:52px}.ax p.lead{font-size:1.05rem}.ax .ax-hero h1{font-size:clamp(24px,6.6vw,32px)}.ax .ax-box{margin-inline:-6px}.ax .ax-options button{padding:12px}.ax .ax-hero{gap:4px}}
+@media print{body:has(.ax) :is(.topbar,.crumbs,.foot,.updated,.consent,#ax-info,#ty-order,#ty-buy,.ax-tabs,.ax-actions,.ax-check,button){display:none!important}.ax .ax-box{border:0;padding:0}.ax textarea{height:auto;field-sizing:content}.ax .ax-tip{break-inside:avoid}}

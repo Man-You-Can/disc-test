@@ -16,7 +16,7 @@ function mountPortrait(endpoint,blocks,T){
  const durations={disc:10,bf:15,tp:6,career:5,at:5};
  const tests=['disc','bf','career','at'];
  const reasons=T.reasons;
- const products={disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
+ const products={anxiety:T.anxietyTitle,disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
  const errors={limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
    switchAccount:T.wrongAccount,consent:T.badName,changed:T.changed,owned:T.owned,open:T.open,pending:T.pending,file:T.file,
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
@@ -125,7 +125,7 @@ function mountPortrait(endpoint,blocks,T){
    }).join('');
    const archive=saved.map(x=>`<details class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+x.id,T.remove,'link danger')}</details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
-     ${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
+     ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link')+' · ':''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
    const reports=`<section class="panel" id="reports"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
      <small>${T.retention}</small>${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</section>`;
    root.innerHTML=`<div class="hero"><div class="stack"><div class="small source">${source}</div><h1>${T.title}</h1>
@@ -275,6 +275,13 @@ function mountPortrait(endpoint,blocks,T){
      if(action==='save')importPanel();
      if(action==='purchase')purchase();
      if(action==='refresh'){await refresh();msg(T.refreshed)}
+     if(action==='workbook'){
+       const order=account.orders.find(o=>o.num===id&&o.source==='anxiety'&&o.until);
+       if(!order||!/^[a-z]{2}(-hant)?$/.test(order.lang))return;
+       sessionStorage.setItem('selfmio.workbook.open',JSON.stringify({sessionId,num:id}));
+       location.assign('/'+(order.lang==='en'?'':order.lang+'/')+'anxiety/#workbook');
+       return;
+     }
      if(action==='file'){
        const blob=await api('file',{num:id});
        const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=id+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
