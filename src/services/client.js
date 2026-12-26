@@ -23,6 +23,8 @@ module.exports=function services(c,quote,money,checkout,markets){
   const setPressed=(name,value)=>all('[data-'+name+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute('data-'+name)===value));
   const track=name=>{if(typeof window.discTrack==='function')window.discTrack('services-'+name)};
   function filter(){
+    // Keep an explicit country quote separate from catalog prices in the page currency.
+    get('#selection').hidden=mode==='calc'&&!!market.value&&market.value!==c.currency;
     const catalog=mode==='catalog';
     const keys=personal?b2c:b2b;
     const words=clean(catalog?search.value:'').split(' ');
@@ -103,23 +105,23 @@ module.exports=function services(c,quote,money,checkout,markets){
   }
   function calculate(){
     const skus=kits[activeKit],currency=market.value,rates=tariffs[currency];
-    const n=field.valueAsNumber, valid=quote(skus,n,rates), min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
+    const n=field.valueAsNumber, min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
+    const valid=rates&&quote(skus,n,rates);
     const format=v=>money(loc,currency,v);
     field.min=min;
     field.max=max;
-    field.setAttribute('aria-invalid',!valid);
+    field.setAttribute('aria-invalid',!!rates&&!valid);
     get('#range-msg').textContent=t.participants+' · '+min+'–'+max;
-    get('#tier-note').textContent=t.tierHint.replace('{bf}',format(rates.bfTen));
+    get('#tier-note').textContent=rates?t.tierHint.replace('{bf}',format(rates.bfTen)):'';
     setPressed('bundle',activeKit);
     setPressed('n',String(n));
     all('[data-delta]').forEach(b=>b.disabled=!!valid&&(b.dataset.delta==='1'?n===max:n===min));
-    all('[data-sum]').forEach(b=>b.textContent=format(quote(kits[b.dataset.sum],10,rates).amount));
     const out=get('.bill-output'), saving=get('.saving'), peek=get('.peek');
     saving.hidden=true;
     get('.bill .primary').hidden=!valid;
     get('.bill>small').hidden=!valid;
     if(!valid){
-      peek.textContent=out.textContent=t.invalid+' '+get('#range-msg').textContent;
+      peek.textContent=out.textContent=rates?t.invalid+' '+get('#range-msg').textContent:c.checkout.labels.market;
       return;
     }
     const {amount,lines,count,unit}=valid;
@@ -147,7 +149,8 @@ module.exports=function services(c,quote,money,checkout,markets){
       if(d.buy&&openCheckout){
         event.preventDefault();
         const fromCalc=d.buy==='calc';
-        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,market.value);
+        const currency=fromCalc?market.value:tariffs[c.currency]?c.currency:'';
+        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,currency);
         track('buy');
         return;
       }
@@ -186,7 +189,7 @@ module.exports=function services(c,quote,money,checkout,markets){
   search.addEventListener('input',()=>{limit=pageSize;filter()});
   if(calc){
     field.addEventListener('input',calculate);
-    market.addEventListener('change',calculate);
+    market.addEventListener('change',()=>{calculate();filter()});
     calculate();
   }
   window.addEventListener('hashchange',()=>route());

@@ -12,6 +12,9 @@ for (const lang of cfg.languages) {
   const copy=require('../src/locales/services/catalog.json')[lang];
   const t=require('../src/locales/cabinet/'+lang+'.json');
   const content=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const catalog=content.split('<div class="items">')[1].split('<div class="empty"')[0].replace(/<[^>]*>/g,' ');
+  const foreign={RUB:/\$|USD|€|EUR/,USD:/₽|RUB|€|EUR/,EUR:/₽|RUB|\$|USD/};
+  assert.doesNotMatch(catalog,foreign[c.services.currency],lang+' catalog must use '+c.services.currency);
   assert.ok(content.includes('<h1>'+escape(copy.title)+'</h1>'),lang);
   assert.doesNotMatch(content,/\{[a-zA-Z_]\w*\}|undefined|\[object Object\]|__\w+__|<!--svc-/);
   assert.equal((content.match(/data-buy="/g)||[]).length,7);
@@ -39,7 +42,11 @@ for (const lang of cfg.languages) {
   assert.ok(content.includes('href="../business/account/"')&&content.includes('href="../business/account/#consult"'));
   for(const k of ['portrait','thinking','eq','report-attachment']) {
     const body=content.split('id="'+k+'"')[1].split('</section>')[0];
-    assert.match(body,/<bdi class="price">[^<]*\p{N}/u);
+    if(k==='portrait'&&c.services.currency!=='RUB'){
+      const profile=require('../src/locales/portrait/'+lang+'.json');
+      assert(body.includes('<bdi class="price">'+escape(profile.calc)+'</bdi>')&&body.includes(escape(profile.pages)),lang);
+      assert.doesNotMatch(body,/₽|RUB/);
+    }else assert.match(body,/<bdi class="price">[^<]*\p{N}/u);
     assert.ok(body.includes('href="../'),lang+' '+k);
   }
   const reports = [
@@ -73,6 +80,13 @@ if(fs.existsSync(serverFile)){
   const db=require.resolve(path.join(path.dirname(serverFile),'../db.js'));
   require.cache[db]={exports:{},loaded:true};
   reference=require(serverFile);
+  for(const [country,cur,prices] of [['RU','RUB',[99000,79000,59800]],['DE','USD',[1499,990,698]]]){
+    for(const [i,n] of [3,10,50].entries()){
+      const actual=reference.price([{sku:'F360',qty:n}],country);
+      assert.equal(actual.currency,cur);
+      assert.equal(actual.unit,prices[i]);
+    }
+  }
 }
 let verified=0;
 for(const [id,skus] of Object.entries(kits)){

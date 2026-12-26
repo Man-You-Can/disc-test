@@ -22,15 +22,18 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     const skus=product(),n=f.n.valueAsNumber;
     const min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
     f.n.min=min;f.n.max=max;
-    const p=quote(skus,n,tariffs[currency()]);
-    f.n.setAttribute('aria-invalid',!p);
+    // The company account has no EUR tariff. Wait for a country before displaying a price.
+    const rates=tariffs[currency()];
+    const p=rates&&quote(skus,n,rates);
+    f.n.setAttribute('aria-invalid',!!rates&&!p);
     command('minus').disabled=n<=min;
     command('plus').disabled=n>=max;
     get('[data-parts]').textContent=skus.length>1?skus.map(k=>labels[k]).join(' + '):'';
     get('#co-range').textContent=p?labels.qty+' · '+p.count:labels.participants+' · '+min+'–'+max;
     const amount=revised?.amount??p?.amount;
+    get('.co-total').hidden=!rates&&!paying();
     get('[data-amount]').textContent=p?fmt(amount):'—';
-    get('[data-per]').textContent=p?c.per+' · '+fmt(amount/n):'';
+    get('[data-per]').textContent=!rates?t.market:p?c.per+' · '+fmt(amount/n):'';
     if(company())get('[data-country]').textContent=names.of(company().country);
     const action={login:t.login,signup:t.code,forgot:t.code,reset:t.reset,register:t.createPay,company:t.pay,owner:t.pay,retry:t.retry}[stage];
     submit.hidden=!action||busy;
@@ -165,7 +168,8 @@ module.exports=function checkout(dialog,c,quote,money,markets){
   }
   async function sendCode(){
     const reset=['forgot','reset'].includes(stage);
-    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:initial};
+    // The email continuation accepts only the two supported company markets.
+    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:initial||'USD'};
     await api('pin',{purpose:reset?'reset':'register',email:f.email.value,checkout});
     confirmed=false;
     f.pin.value='';
@@ -288,7 +292,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
       f.orderItem.value=order.item;
       if(!f.orderItem.value)fail('link');
       f.n.value=order.n;
-      initial=order.cur;
+      initial=!tariffs[c.currency]&&order.cur==='USD'?'':order.cur;
       f.country.value=initial==='RUB'?'RU':'';
       f.email.value=result.email;
       confirmed=true;

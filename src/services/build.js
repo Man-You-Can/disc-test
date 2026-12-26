@@ -12,7 +12,7 @@ function card(p,e) {
   return `<section class="service"><details class="product" id="${id}" data-categories="${tags}">
     <summary>${mark(image,color)}
       <span class="about"><b>${e(name)}</b>${info?`<span>${e(info)}</span>`:''}</span>
-      <span class="money"><bdi class="price"${p.kit?' data-sum="'+p.kit+'"':''}>${e(price)}</bdi>${unit?`<small>${e(unit)}</small>`:''}</span>
+      <span class="money"><bdi class="price">${e(price)}</bdi>${unit?`<small>${e(unit)}</small>`:''}</span>
       <span class="fold">${icon('plus')}</span>
     </summary>
     <div class="more-info">${body}</div>
@@ -21,7 +21,7 @@ function card(p,e) {
 function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,payEndpoint}) {
   const {lang,content:c,ui,dateLocale:loc}=L, x=texts[lang], s=c.services, w=c.workshop;
   const t=require('../locales/cabinet/'+lang+'.json');
-  const account='../business/account/', currency=lang==='ru'?'RUB':'USD';
+  const account='../business/account/', currency=s.currency, rates=tariffs[currency];
   for(const key of Object.keys(texts.en))if(!x[key])throw Error('Services '+lang+' '+key);
   const a=(href,text,style='')=>`<a class="${style}" href="${href}">${e(text)} ${icon('arrow')}</a>`;
   const groups={
@@ -55,9 +55,9 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   if(cabinet){
     for(const id of packNames){
       const skus=kits[id];
-      add({id,tags:id==='careerKit'?'team career':'team',name:t[id],info:methods(skus),kit:id,
+      add({id,tags:id==='careerKit'?'team career':'team',name:t[id],info:methods(skus),
         image:{workKit:'people',leadKit:'stairs',careerKit:'sign',fullKit:'grid'}[id],
-        price:money(loc,currency,quote(skus,10,tariffs[currency]).amount),unit:people,
+        price:rates?money(loc,currency,quote(skus,10,rates).amount):x.cost,unit:rates?people:'',
         body:`<p>${e(x[id])}</p><div class="act">${buy(id)}${estimate(id)}</div>`});
     }
     add({id:'single',tags:'team',name:x.single,info:[t.shortDISC,t.BF.split(' · ')[0],t.CAREER,t.THINKING].join(' · '),
@@ -98,7 +98,7 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
     <div class="heading"><h2>${e(x.estimate)}</h2>${a('#catalog',x.catalog,'under')}</div>
     <div class="estimate"><div class="configure">
       <div class="person-count"><label for="svc-market">${e(t.country)}</label>
-        <select id="svc-market">${['RUB','USD'].map(cur=>`<option value="${cur}"${currency===cur?' selected':''}>${e(cur==='RUB'?new Intl.DisplayNames([loc],{type:'region'}).of('RU'):t.other)} · ${cur}</option>`).join('')}</select></div>
+        <select id="svc-market">${rates?'':'<option value="" selected disabled>—</option>'}${Object.keys(tariffs).map(cur=>`<option value="${cur}"${currency===cur?' selected':''}>${e(cur==='RUB'?new Intl.DisplayNames([loc],{type:'region'}).of('RU'):t.other)}</option>`).join('')}</select></div>
       <div class="person-count"><label for="quantity">${e(t.participants)}</label>
         <div class="step" dir="ltr"><button type="button" data-delta="-1" aria-label="${e(t.participants)} −">−</button>
         <input id="quantity" type="number" step="1" value="10" inputmode="numeric" aria-describedby="range-msg">
@@ -133,7 +133,7 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   const content=`<div id="shop"><span id="extras"></span>${heading}${calculator}${filters}${panel}${pdf}${help}
     <div class="personal-info">${terms}${cv}</div>${freeTests}${checkout?.html||''}</div>`;
   const labels=Object.fromEntries([...packNames,...new Set(Object.values(kits).flat()),'participants','total','offer','qty','tierHint','invalid','size'].map(k=>[k,t[k]]));
-  const options={b2b,b2c,kits,tariffs,loc,labels,per:x.per,checkout:checkout?.settings};
+  const options={b2b,b2c,kits,tariffs,loc,currency,labels,per:x.per,checkout:checkout?.settings};
   const extras=checkout?','+fn(require('./checkout'))+','+fn(require('../cabinet/markets')):'';
   return {content,css:read('../services.css')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
     pageJs:`${fn(client)}(${JSON.stringify(options).replaceAll('<','\\u003c')},${fn(quote)},${fn(money)}${extras});`};
@@ -145,7 +145,9 @@ function finish(dir,L,e,regular){
   const types=require('../types').price(L.lang,regular,L.content.services.currency);
   const file=path.join(dir,'services/index.html');
   let html=fs.readFileSync(file,'utf8');
-  const portrait=money(L.dateLocale,'RUB',require('../portrait/model')().price);
+  // The Russian PDF is sold only in RUB. Its account page calculates the credit and amount due.
+  const portrait=L.content.services.currency==='RUB'?money(L.dateLocale,'RUB',require('../portrait/model')().price)
+    :require('../locales/portrait/'+L.lang+'.json').calc;
   const eq=require('../eq/product').product(L.lang).price;
   const iq=L.lang==='ru'?'990 ₽':require('../iq-pilot/international').pack(L.lang).price;
   let cards='';

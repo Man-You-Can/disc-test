@@ -68,6 +68,7 @@ if(publicPage){
    if(a.hasAttribute('download'))measure(a.pathname.endsWith('/team.pdf')?'sample_team':'sample_personal');
    else if(a.pathname===base+'start/'&&['','#business'].includes(a.hash))measure(a.hash?'company_click':'start_click');
  });
+ if(kind==='companies'&&fragment==='prices')$('#prices')?.scrollIntoView();
  if(kind==='example'){
    if(['team','personal'].includes(fragment))$('#'+fragment).scrollIntoView();
    document.querySelectorAll('[data-print]').forEach(x=>x.onclick=()=>{document.body.dataset.print=x.dataset.print;print()});

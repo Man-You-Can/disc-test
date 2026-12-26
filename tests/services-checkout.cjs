@@ -2,7 +2,7 @@
 // No outbound requests: intercept the public site, the account API and payment navigation.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const cfg=require('../site.config.json'), {quote,tariffs,kits}=require('../src/services/pricing');
+const cfg=require('../site.config.json'), {quote,tariffs,kits,money}=require('../src/services/pricing');
 const root=path.resolve(__dirname,'../docs');
 const engine=process.argv.includes('--webkit')?'webkit':'chromium';
 const languages=process.env.SERVICES_LANGS?.split(',')||cfg.languages;
@@ -105,6 +105,21 @@ async function run(browser,lang,backend=mock()){
   };
   try{
     await page.goto(service+'#calc-careerKit');
+    const market=page.locator('#svc-market');
+    const defaultMarket=await market.inputValue();
+    await market.selectOption(defaultMarket==='RUB'?'USD':'RUB');
+    await page.locator('#calc a[href="#catalog"]').click();
+    await page.locator('#workKit > summary').click();
+    await open('#workKit [data-buy]');
+    if(defaultMarket){
+      const L=require('../src/locales/'+lang+'.json');
+      const expected=money(L.dateLocale,defaultMarket,quote(kits.workKit,10,tariffs[defaultMarket]).amount);
+      assert.equal(await $('[data-amount]').textContent(),expected);
+    }else assert(!await $('.co-total').isVisible());
+    await page.keyboard.press('Escape');
+    await page.locator('#workKit a[href="#calc-workKit"]').click();
+    await page.locator('[data-bundle=careerKit]').click();
+    await market.selectOption(defaultMarket||'USD');
     await page.fill('#quantity','25');
     await open();
     assert.equal(await $('[name=orderItem]').inputValue(),'careerKit');

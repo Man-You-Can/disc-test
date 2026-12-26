@@ -29,6 +29,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    privacy:[copy.authPolicy,copy.historyPolicy,copy.deliveryPolicy],
    consent:[copy.consentPolicy,copy.authPolicy,copy.historyPolicy,copy.deliveryPolicy],
    offer:[copy.pages,copy.pitchPdf,copy.snapshot,copy.orderPolicy,'2 990 ₽. '+copy.creditRule,copy.delivery,copy.deliveryPolicy],
+   services:[copy.pages,copy.pitchPdf,copy.snapshot,copy.orderPolicy,copy.delivery,copy.deliveryPolicy],
    refund:[copy.refundPolicy]
  };
  if(!docs.services)docs.services=docs.offer;

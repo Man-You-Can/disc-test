@@ -1442,7 +1442,7 @@ html:has(#checkout[open]){overflow:hidden}
     <div class="heading"><h2>Combien coûtent les tests ?</h2><a class="under" href="#catalog">Tout le catalogue <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
     <div class="estimate"><div class="configure">
       <div class="person-count"><label for="svc-market">Pays d’immatriculation</label>
-        <select id="svc-market"><option value="RUB">Russie · RUB</option><option value="USD" selected>Autre pays · USD</option></select></div>
+        <select id="svc-market"><option value="" selected disabled>—</option><option value="RUB">Russie</option><option value="USD">Autre pays</option></select></div>
       <div class="person-count"><label for="quantity">Participants</label>
         <div class="step" dir="ltr"><button type="button" data-delta="-1" aria-label="Participants −">−</button>
         <input id="quantity" type="number" step="1" value="10" inputmode="numeric" aria-describedby="range-msg">
@@ -1468,31 +1468,31 @@ html:has(#checkout[open]){overflow:hidden}
   </div><section id="selection" tabindex="-1">
     <div class="result-title"><h2 id="team" data-heading="team">Tests dans le compte entreprise</h2><h2 id="codes" data-heading="codes">Distribuer des codes</h2><h2 id="training" data-heading="training">Animer un atelier</h2><h2 id="career" data-heading="career">Parler de carrière</h2><h2 id="person" data-heading="person">Rapports individuels</h2><h2 id="pairs" data-heading="pairs">Rapports en duo</h2><h2 id="gift" data-heading="gift">Bons cadeaux</h2></div>
     <p class="subtitle" data-note="team">Choisissez les participants et fixez une échéance. Chaque personne reçoit son rapport. Le rapport DISC d’équipe est gratuit et nécessite l’accord d’au moins trois personnes du même groupe.</p>
-    <div class="items"><section class="service"><details class="product" id="feedback360" data-categories="person"><summary><span class="mark blue">360°</span><span class="about"><b>Évaluation à 360° · Pour moi</b><span>Prévoyez 5 à 8 minutes pour vous et 7 jours pour les réponses. La comparaison courte est gratuite.</span></span><span class="money"><bdi class="price">14,99 €</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>Le rapport complet exige deux rôles et trois observations au moins par item collectif retenu, pour 6 compétences sur 8 ou 9 sur 12.</p><div class="act"><a href="/fr/360-feedback/" class="primary">Pour moi →</a></div></div></details></section><section class="service"><details class="product" id="feedback360-team" data-categories="team"><summary><span class="mark blue">360°</span><span class="about"><b>Évaluation à 360° · Pour les entreprises</b><span>Rapport personnel · Rapport d’équipe</span></span><span class="money"><bdi class="price">990,00 RUB / 14,99 $US</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>Le rapport complet exige deux rôles et trois observations au moins par item collectif retenu, pour 6 compétences sur 8 ou 9 sur 12.</p><p><bdi>1–9</bdi> · <bdi>990,00 RUB</bdi> / <bdi>14,99 $US</bdi></p><p><bdi>10–49</bdi> · <bdi>790,00 RUB</bdi> / <bdi>9,90 $US</bdi></p><p><bdi>50–1 000</bdi> · <bdi>598,00 RUB</bdi> / <bdi>6,98 $US</bdi></p><p>Nombre de tests · <bdi>3–1 000</bdi></p><div class="act"><a href="/fr/360-feedback/start/#business" class="primary">Pour les entreprises →</a></div></div></details></section><section class="service"><details class="product" id="workKit" data-categories="team">
+    <div class="items"><section class="service"><details class="product" id="feedback360" data-categories="person"><summary><span class="mark blue">360°</span><span class="about"><b>Évaluation à 360° · Pour moi</b><span>Prévoyez 5 à 8 minutes pour vous et 7 jours pour les réponses. La comparaison courte est gratuite.</span></span><span class="money"><bdi class="price">14,99 €</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>Le rapport complet exige deux rôles et trois observations au moins par item collectif retenu, pour 6 compétences sur 8 ou 9 sur 12.</p><div class="act"><a href="/fr/360-feedback/" class="primary">Pour moi →</a></div></div></details></section><section class="service"><details class="product" id="feedback360-team" data-categories="team"><summary><span class="mark blue">360°</span><span class="about"><b>Évaluation à 360° · Pour les entreprises</b><span>Rapport personnel · Rapport d’équipe</span></span><span class="money"><bdi class="price">Tarifs dégressifs</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>Le rapport complet exige deux rôles et trois observations au moins par item collectif retenu, pour 6 compétences sur 8 ou 9 sur 12.</p><p><a href="/fr/360-feedback/companies/#prices">Sélectionnez le pays d’immatriculation. →</a></p><p>Nombre de tests · <bdi>3–1 000</bdi></p><div class="act"><a href="/fr/360-feedback/start/#business" class="primary">Pour les entreprises →</a></div></div></details></section><section class="service"><details class="product" id="workKit" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-1a6 6 0 0 0-12 0v1M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4a3.5 3.5 0 0 1 0 6.7M17 14a5 5 0 0 1 4 5v1"/></svg></span>
       <span class="about"><b>Profil au travail</b><span>DISC · standard + Big Five · standard</span></span>
-      <span class="money"><bdi class="price" data-sum="workKit">64,80 USD</bdi><small>10 personnes</small></span>
+      <span class="money"><bdi class="price">Calculer le prix</bdi></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
     <div class="more-info"><p>Comparez la façon dont vos collègues communiquent, réagissent au changement et organisent leur travail.</p><div class="act"><a href="../business/account/" class="primary" data-buy="workKit" aria-haspopup="dialog">Acheter <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-workKit">Calculer le prix <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="careerKit" data-categories="team career">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 6v3m0 6v3M4 4h14l3 3-3 3H4ZM20 13H6l-3 3 3 3h14Z"/></svg></span>
       <span class="about"><b>Évolution de carrière</b><span>Big Five · standard + Profil professionnel</span></span>
-      <span class="money"><bdi class="price" data-sum="careerKit">64,80 USD</bdi><small>10 personnes</small></span>
+      <span class="money"><bdi class="price">Calculer le prix</bdi></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
     <div class="more-info"><p>Voyez quelles tâches intéressent la personne et comment elles s’accordent avec ses habitudes de travail.</p><div class="act"><a href="../business/account/" class="primary" data-buy="careerKit" aria-haspopup="dialog">Acheter <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-careerKit">Calculer le prix <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="leadKit" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h6v-5h6v-5h6M3 12l9-9M6 3h6v6"/></svg></span>
       <span class="about"><b>Développement du leadership</b><span>DISC · premium + Big Five · premium + Raisonnement · 30 jours de pratique</span></span>
-      <span class="money"><bdi class="price" data-sum="leadKit">174,70 USD</bdi><small>10 personnes</small></span>
+      <span class="money"><bdi class="price">Calculer le prix</bdi></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
     <div class="more-info"><p>Explorez le style de management et les réactions sous pression. Seule la personne concernée voit son résultat au test de raisonnement.</p><div class="act"><a href="/fr/360-feedback/start/#bundle">+ Évaluation à 360°</a><a href="../business/account/" class="primary" data-buy="leadKit" aria-haspopup="dialog">Acheter <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-leadKit">Calculer le prix <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
   </details></section><section class="service"><details class="product" id="fullKit" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg></span>
       <span class="about"><b>Évaluation complète</b><span>DISC · standard + Big Five · standard + Profil professionnel + Raisonnement · 30 jours de pratique</span></span>
-      <span class="money"><bdi class="price" data-sum="fullKit">144,60 USD</bdi><small>10 personnes</small></span>
+      <span class="money"><bdi class="price">Calculer le prix</bdi></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
     <div class="more-info"><p>Comparez les styles de communication, les traits de personnalité et les intérêts professionnels. L’analyse du raisonnement reste privée.</p><div class="act"><a href="../business/account/" class="primary" data-buy="fullKit" aria-haspopup="dialog">Acheter <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="under" href="#calc-fullKit">Calculer le prix <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
@@ -1632,10 +1632,10 @@ html:has(#checkout[open]){overflow:hidden}
   </details></section><section class="service"><details class="product" id="portrait" data-categories="person">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-1a7 7 0 0 1 14 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8Z"/></svg></span>
       <span class="about"><b>Mon profil</b></span>
-      <span class="money"><bdi class="price">2 990 ₽</bdi></span>
+      <span class="money"><bdi class="price">Se connecter pour calculer le solde</bdi></span>
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
-    <div class="more-info"><p>PDF personnel en russe · 10 pages</p><p>Négocier un prix, choisir ses tâches et faire une pause en cas de désaccord. Exemples et programme sur quatre semaines.</p><p>Le PDF utilise les derniers résultats enregistrés. Refaire les tests ne le modifiera pas.</p><p>Inclut DISC, Big Five, orientation et attachement. Le tempérament découle de deux traits du Big Five. Rapports individuels non inclus. Cadeaux, lots, couples et entreprises exclus de la déduction, plafonnée au prix.</p><p>2 990 ₽. Les rapports personnels payés en roubles avec cette adresse et non remboursés sont déduits. Achat unique par adresse.</p><p>Le PDF en russe vous sera envoyé par e-mail sous 24 heures.</p><p>E-mail, nom et scores servent à la création. Téléchargement pendant 30 jours. Données de création effacées 30 jours après envoi ou après 7 jours sans paiement. Délais habituels pour la facturation.</p><p><a href="../portrait/">Accéder à mon compte →</a></p></div>
+    <div class="more-info"><p>PDF personnel en russe · 10 pages</p><p>Négocier un prix, choisir ses tâches et faire une pause en cas de désaccord. Exemples et programme sur quatre semaines.</p><p>Le PDF utilise les derniers résultats enregistrés. Refaire les tests ne le modifiera pas.</p><p>Inclut DISC, Big Five, orientation et attachement. Le tempérament découle de deux traits du Big Five. Rapports individuels non inclus. Cadeaux, lots, couples et entreprises exclus de la déduction, plafonnée au prix.</p><p>Le PDF en russe vous sera envoyé par e-mail sous 24 heures.</p><p>E-mail, nom et scores servent à la création. Téléchargement pendant 30 jours. Données de création effacées 30 jours après envoi ou après 7 jours sans paiement. Délais habituels pour la facturation.</p><p><a href="../portrait/">Accéder à mon compte →</a></p></div>
   </details></section><section class="service"><details class="product" id="thinking" data-categories="person">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg></span>
       <span class="about"><b>Test de raisonnement · Votre corrigé et 30 jours d’entraînement</b></span>
@@ -2160,6 +2160,8 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   const setPressed=(name,value)=>all('[data-'+name+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute('data-'+name)===value));
   const track=name=>{if(typeof window.discTrack==='function')window.discTrack('services-'+name)};
   function filter(){
+    // Keep an explicit country quote separate from catalog prices in the page currency.
+    get('#selection').hidden=mode==='calc'&&!!market.value&&market.value!==c.currency;
     const catalog=mode==='catalog';
     const keys=personal?b2c:b2b;
     const words=clean(catalog?search.value:'').split(' ');
@@ -2240,23 +2242,23 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   function calculate(){
     const skus=kits[activeKit],currency=market.value,rates=tariffs[currency];
-    const n=field.valueAsNumber, valid=quote(skus,n,rates), min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
+    const n=field.valueAsNumber, min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
+    const valid=rates&&quote(skus,n,rates);
     const format=v=>money(loc,currency,v);
     field.min=min;
     field.max=max;
-    field.setAttribute('aria-invalid',!valid);
+    field.setAttribute('aria-invalid',!!rates&&!valid);
     get('#range-msg').textContent=t.participants+' · '+min+'–'+max;
-    get('#tier-note').textContent=t.tierHint.replace('{bf}',format(rates.bfTen));
+    get('#tier-note').textContent=rates?t.tierHint.replace('{bf}',format(rates.bfTen)):'';
     setPressed('bundle',activeKit);
     setPressed('n',String(n));
     all('[data-delta]').forEach(b=>b.disabled=!!valid&&(b.dataset.delta==='1'?n===max:n===min));
-    all('[data-sum]').forEach(b=>b.textContent=format(quote(kits[b.dataset.sum],10,rates).amount));
     const out=get('.bill-output'), saving=get('.saving'), peek=get('.peek');
     saving.hidden=true;
     get('.bill .primary').hidden=!valid;
     get('.bill>small').hidden=!valid;
     if(!valid){
-      peek.textContent=out.textContent=t.invalid+' '+get('#range-msg').textContent;
+      peek.textContent=out.textContent=rates?t.invalid+' '+get('#range-msg').textContent:c.checkout.labels.market;
       return;
     }
     const {amount,lines,count,unit}=valid;
@@ -2284,7 +2286,8 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
       if(d.buy&&openCheckout){
         event.preventDefault();
         const fromCalc=d.buy==='calc';
-        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,market.value);
+        const currency=fromCalc?market.value:tariffs[c.currency]?c.currency:'';
+        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,currency);
         track('buy');
         return;
       }
@@ -2323,12 +2326,12 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   search.addEventListener('input',()=>{limit=pageSize;filter()});
   if(calc){
     field.addEventListener('input',calculate);
-    market.addEventListener('change',calculate);
+    market.addEventListener('change',()=>{calculate();filter()});
     calculate();
   }
   window.addEventListener('hashchange',()=>route());
   route(false);
-})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"fr-FR","labels":{"workKit":"Profil au travail","careerKit":"Évolution de carrière","leadKit":"Développement du leadership","fullKit":"Évaluation complète","DISC":"DISC · standard","BF":"Big Five · standard","CAREER":"Profil professionnel","DISC_PLUS":"DISC · premium","BF_PLUS":"Big Five · premium","THINKING":"Raisonnement · 30 jours de pratique","participants":"Participants","total":"Total","offer":"Achetez plus et payez moins","qty":"Nombre de tests","tierHint":"Les prix dépendent du volume total. Le Big Five standard passe aussi à {bf} dès 10 exemplaires de cette édition.","invalid":"Vérifiez les données.","size":"Sélectionnez 1 à 200 personnes par groupe."},"per":"Par personne","checkout":{"lang":"fr","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"Envoyer le code","login":"Se connecter","pay":"Passer au paiement","reset":"Réinitialiser le mot de passe","retry":"Réessayer","loading":"Chargement…","registration":"Numéro d’immatriculation ou identifiant fiscal","price":"Le prix a changé. Recalculez et confirmez.","invalidPin":"Code incorrect ou expiré.","credentials":"E-mail ou mot de passe incorrect.","invalidRegistration":"Vérifiez le numéro de l’entreprise.","invalidInn":"Vérifiez le numéro fiscal russe (INN) à 10 ou 12 chiffres.","cnpj":"CNPJ invalide. Vérifiez les chiffres.","duplicate":"Entreprise déjà inscrite. Demandez une invitation aux RH ou contactez l’assistance.","invalid":"Vérifiez les données.","conflict":"Les données ont changé. Actualisez la page.","pending":"En cours d’examen","blocked":"Accès suspendu","unavailable":"Service indisponible. Réessayez.","session":"Session expirée. Reconnectez-vous.","forbidden":"Action non autorisée.","missing":"Élément indisponible ou accès terminé.","pilot":"Contactez un conseiller pour activer l’accès.","rate":"Trop de tentatives. Réessayez plus tard.","range":"Saisissez un entier entre 3 et 1 000.","countryFixed":"Le pays, le numéro d’immatriculation et la raison sociale ne pourront plus être modifiés après l’inscription.","market":"Sélectionnez le pays d’immatriculation.","verified":"Adresse e-mail confirmée","link":"Ce lien est invalide ou a expiré. Demandez un nouvel e-mail ou saisissez le code du dernier message.","linkHint":"Cliquez sur le bouton dans l’e-mail ou saisissez le code ci-dessous.","createPay":"Créer le compte et passer au paiement","newPassword":"Nouveau mot de passe (10 caractères minimum)","received":"Si vous avez déjà un compte, un code a été envoyé à {email}. Il est valable 10 minutes.","signupCode":"Si cette adresse n’est pas encore enregistrée, un code a été envoyé à {email}. Il est valable 10 minutes.","password":"Mot de passe (10 caractères minimum)"}}},(function quote(skus,n,rates) {
+})({"b2b":["team","codes","training","career"],"b2c":["person","pairs","gift"],"kits":{"workKit":["DISC","BF"],"careerKit":["BF","CAREER"],"leadKit":["DISC_PLUS","BF_PLUS","THINKING"],"fullKit":["DISC","BF","CAREER","THINKING"]},"tariffs":{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}},"loc":"fr-FR","currency":"EUR","labels":{"workKit":"Profil au travail","careerKit":"Évolution de carrière","leadKit":"Développement du leadership","fullKit":"Évaluation complète","DISC":"DISC · standard","BF":"Big Five · standard","CAREER":"Profil professionnel","DISC_PLUS":"DISC · premium","BF_PLUS":"Big Five · premium","THINKING":"Raisonnement · 30 jours de pratique","participants":"Participants","total":"Total","offer":"Achetez plus et payez moins","qty":"Nombre de tests","tierHint":"Les prix dépendent du volume total. Le Big Five standard passe aussi à {bf} dès 10 exemplaires de cette édition.","invalid":"Vérifiez les données.","size":"Sélectionnez 1 à 200 personnes par groupe."},"per":"Par personne","checkout":{"lang":"fr","endpoint":"https://api.disc-test.org/pay/business/v1/","labels":{"code":"Envoyer le code","login":"Se connecter","pay":"Passer au paiement","reset":"Réinitialiser le mot de passe","retry":"Réessayer","loading":"Chargement…","registration":"Numéro d’immatriculation ou identifiant fiscal","price":"Le prix a changé. Recalculez et confirmez.","invalidPin":"Code incorrect ou expiré.","credentials":"E-mail ou mot de passe incorrect.","invalidRegistration":"Vérifiez le numéro de l’entreprise.","invalidInn":"Vérifiez le numéro fiscal russe (INN) à 10 ou 12 chiffres.","cnpj":"CNPJ invalide. Vérifiez les chiffres.","duplicate":"Entreprise déjà inscrite. Demandez une invitation aux RH ou contactez l’assistance.","invalid":"Vérifiez les données.","conflict":"Les données ont changé. Actualisez la page.","pending":"En cours d’examen","blocked":"Accès suspendu","unavailable":"Service indisponible. Réessayez.","session":"Session expirée. Reconnectez-vous.","forbidden":"Action non autorisée.","missing":"Élément indisponible ou accès terminé.","pilot":"Contactez un conseiller pour activer l’accès.","rate":"Trop de tentatives. Réessayez plus tard.","range":"Saisissez un entier entre 3 et 1 000.","countryFixed":"Le pays, le numéro d’immatriculation et la raison sociale ne pourront plus être modifiés après l’inscription.","market":"Sélectionnez le pays d’immatriculation.","verified":"Adresse e-mail confirmée","link":"Ce lien est invalide ou a expiré. Demandez un nouvel e-mail ou saisissez le code du dernier message.","linkHint":"Cliquez sur le bouton dans l’e-mail ou saisissez le code ci-dessous.","createPay":"Créer le compte et passer au paiement","newPassword":"Nouveau mot de passe (10 caractères minimum)","received":"Si vous avez déjà un compte, un code a été envoyé à {email}. Il est valable 10 minutes.","signupCode":"Si cette adresse n’est pas encore enregistrée, un code a été envoyé à {email}. Il est valable 10 minutes.","password":"Mot de passe (10 caractères minimum)"}}},(function quote(skus,n,rates) {
   const count=skus.length*n;
   if(!Number.isInteger(n)||count<3||count>1000)return null;
   const tier=count>=100?2:count>=50?1:0;
@@ -2365,15 +2368,18 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     const skus=product(),n=f.n.valueAsNumber;
     const min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
     f.n.min=min;f.n.max=max;
-    const p=quote(skus,n,tariffs[currency()]);
-    f.n.setAttribute('aria-invalid',!p);
+    // The company account has no EUR tariff. Wait for a country before displaying a price.
+    const rates=tariffs[currency()];
+    const p=rates&&quote(skus,n,rates);
+    f.n.setAttribute('aria-invalid',!!rates&&!p);
     command('minus').disabled=n<=min;
     command('plus').disabled=n>=max;
     get('[data-parts]').textContent=skus.length>1?skus.map(k=>labels[k]).join(' + '):'';
     get('#co-range').textContent=p?labels.qty+' · '+p.count:labels.participants+' · '+min+'–'+max;
     const amount=revised?.amount??p?.amount;
+    get('.co-total').hidden=!rates&&!paying();
     get('[data-amount]').textContent=p?fmt(amount):'—';
-    get('[data-per]').textContent=p?c.per+' · '+fmt(amount/n):'';
+    get('[data-per]').textContent=!rates?t.market:p?c.per+' · '+fmt(amount/n):'';
     if(company())get('[data-country]').textContent=names.of(company().country);
     const action={login:t.login,signup:t.code,forgot:t.code,reset:t.reset,register:t.createPay,company:t.pay,owner:t.pay,retry:t.retry}[stage];
     submit.hidden=!action||busy;
@@ -2508,7 +2514,8 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   }
   async function sendCode(){
     const reset=['forgot','reset'].includes(stage);
-    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:initial};
+    // The email continuation accepts only the two supported company markets.
+    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:initial||'USD'};
     await api('pin',{purpose:reset?'reset':'register',email:f.email.value,checkout});
     confirmed=false;
     f.pin.value='';
@@ -2631,7 +2638,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
       f.orderItem.value=order.item;
       if(!f.orderItem.value)fail('link');
       f.n.value=order.n;
-      initial=order.cur;
+      initial=!tariffs[c.currency]&&order.cur==='USD'?'':order.cur;
       f.country.value=initial==='RUB'?'RU':'';
       f.email.value=result.email;
       confirmed=true;

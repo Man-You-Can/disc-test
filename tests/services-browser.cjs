@@ -72,12 +72,19 @@ async function run(browser,lang){
   await click('#careerKit summary');
   await click('#careerKit a[href="#calc-careerKit"]');
   await $('[data-bundle=careerKit][aria-pressed=true]').waitFor();
-  assert.equal(await $('#svc-market').inputValue(),lang==='ru'?'RUB':'USD');
+  const currency=L.content.services.currency;
+  assert.equal(await $('#svc-market').inputValue(),tariffs[currency]?currency:'');
+  if(!tariffs[currency]){
+    assert(!await $('.big bdi').count());
+    assert(!await $('.bill .primary').isVisible());
+  }
+  const catalogPrices=await $('.product .price').allTextContents();
   await fit('estimate');
   for(const [id,skus] of Object.entries(kits)){
     await click('[data-bundle='+id+']');
     for(const cur of ['USD','RUB']){
       await $('#svc-market').selectOption(cur);
+      assert.equal(await $('#selection').isVisible(),currency===cur);
       for(const n of [10,25,50,100]){
         await $('#quantity').fill(String(n));
         const expect=money(L.dateLocale,cur,quote(skus,n,tariffs[cur]).amount);
@@ -99,6 +106,7 @@ async function run(browser,lang){
   await $('#quantity').fill('24');await click('.saving');assert.equal(await $('#quantity').inputValue(),'25');
   await click('#calc a[href="#catalog"]');
   await $('#svc-search').waitFor();
+  assert.deepEqual(await $('.product .price').allTextContents(),catalogPrices);
   await fit('catalog');
   assert.equal(await $('.product:visible').count(),8);
   await click('.next');
@@ -123,7 +131,8 @@ async function run(browser,lang){
   await click('#home a[href="#personal-catalog"]');
   await $('#svc-search').waitFor();
   await click('.next');
-  assert.equal(await $('.product:visible').count(),12+extra);
+  assert.equal(await $('.product:visible').count(),13+extra);
+  assert(await $('#types').isVisible());
   await $('.product:visible').evaluateAll(cards=>cards.forEach(card=>card.open=true));
   await fit('expanded-personal');
   await $('.product:visible').evaluateAll(cards=>cards.forEach(card=>card.open=false));
