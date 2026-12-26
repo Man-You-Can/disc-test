@@ -97,6 +97,7 @@ function testsHTML(c){
     card(L.content.iqHome,'iq')+
     card(L.content.eqHome,'eq')+
     card(L.content.typesHome,'types')+
+    card(L.content.enneaHome,'enneagram')+
     card(L.content.socHome,'socionics')+
     card(L.content.attachmentHome,'attachment')+
     card(L.content.careerTest && L.content.careerTest.home,'career')+

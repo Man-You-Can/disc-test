@@ -18,6 +18,7 @@ const iconPaths = {
   customers:'<path d="M20.5 10.5c0 4.1-3.8 7.5-8.5 7.5a10 10 0 0 1-3.4-.6L3 20l1.5-5A7 7 0 0 1 3.5 10.5C3.5 6.4 7.3 3 12 3s8.5 3.4 8.5 7.5Z"/><path d="m9 10.5 2 2 4-4"/>',
   employees:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5V20M15.5 4.8a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3.5 4.8V20"/>',
   circle:'<circle cx="12" cy="12" r="3"/><path d="M3 11a9 9 0 0 1 16-4l1 2m.5-5L20 9l-5-1M21 13a9 9 0 0 1-16 4l-1-2m-.5 5L4 15l5 1"/>',
+  enneagram:'<circle cx="12" cy="12" r="10"/><path d="M12 2l8.7 15H3.3zM18.4 4.3L8.6 21.4 2.2 10.3h19.6l-6.4 11.1L5.6 4.3z"/>',
   socionics:'<circle cx="7" cy="8" r="4"/><circle cx="17" cy="16" r="4"/><path d="M14 4h6v6M4 14v6h6"/>',
   types:'<circle cx="6.5" cy="6.5" r="4"/><path d="M14 3h7v7h-7zM3 21l4-8 4 8zm14.5-8 4.5 4.5-4.5 4.5-4.5-4.5z"/>',
   eq:'<path d="M20 14a8 8 0 0 1-8 6c-1.6 0-3.3-.3-4.5-1.2L3 20.4 4.3 16A9 9 0 1 1 20 14Z"/><path d="M9 10h.2m5.6 0h.2m-6.3 3.5a4.4 4.4 0 0 0 6.6 0"/>',
@@ -46,7 +47,7 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
     (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
   function shortcut(id,title,href,hint,current){
     return '<a href="'+href+'" class="nav-item"'+(current?' aria-current="page"':'')+'>'+
-      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+(id==='socionics'?'32 вопроса':id==='types'?esc(require('../types').read(L.lang).ui[3]):id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
+      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+(id==='enneagram'?esc(require('../enneagram').read(L.lang).u[8]):id==='socionics'?'32 вопроса':id==='types'?esc(require('../types').read(L.lang).ui[3]):id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
       icon(id==='grid'?'arrow':'right')+'</a>';
   }
   const choices=groups.map(([id,title,[[key,sub]]])=>shortcut(id,title,base+sub,id,key===cur||(!sub&&cur==='nav.home')));
@@ -71,7 +72,7 @@ module.exports.accountLinks=accountLinks;
 // Share the menu's SVGs and comparison labels with both renders of the home page.
 module.exports.homeTests=function homeTests(lang,base){
   const {compare,format}=labels[lang];
-  const icons={iq:icon('iq'),eq:icon('eq'),types:icon('types'),attachment:icon('heart'),
+  const icons={enneagram:icon('enneagram'),iq:icon('iq'),eq:icon('eq'),types:icon('types'),attachment:icon('heart'),
     career:icon('job'),temperament:icon('wave'),bigfive:icon('big'),grid:icon('grid'),arrow:icon('arrow')};
   if(lang==='ru')icons.socionics=icon('socionics');
   return {compare,format,href:base+'tests/',icons};

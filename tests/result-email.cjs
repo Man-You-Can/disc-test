@@ -3,12 +3,15 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const docs=path.resolve(process.env.DOCS||'docs'),base='https://disc-test.org/';
-const paths={socionics:'socionics/',types:'personality-types/',disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
+const paths={enneagram:'enneagram/',socionics:'socionics/',types:'personality-types/',disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
 const langList=process.argv.slice(2);
 const languages=langList.length?langList:require('../site.config.json').languages;
 function complete(test){
  const click=(s,r=document)=>{const n=r.querySelector(s);if(!n)throw Error('Missing '+s);n.click()};
- if(test==='socionics'){
+ if(test==='enneagram'){
+   click('#ty-start');
+   for(let i=0;i<15;i++){document.querySelectorAll('#ty-form fieldset').forEach(el=>click('input',el));click('#ty-form [type=submit]')}
+ }else if(test==='socionics'){
    click('#sc-start');
    for(let i=0;i<8;i++){document.querySelectorAll('#sc-stage fieldset').forEach(el=>click('input',el));click('#sc-stage [type=submit]')}
  }else if(test==='types'){
@@ -50,7 +53,7 @@ function complete(test){
 }
 async function run(b,lang,test,mode){
  const errors=[],posts=[],activity=[],prefix=lang==='en'?'':lang+'/';
- const counted=['types','socionics','iq','eq'].includes(test);
+ const counted=['enneagram','types','socionics','iq','eq'].includes(test);
  const c=await b.newContext({locale:'en',serviceWorkers:'block',viewport:{width:mode==='skip'?1366:390,height:844},isMobile:mode!=='skip'});
  const p=await c.newPage();
  p.setDefaultTimeout(2500);p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
@@ -126,7 +129,7 @@ async function run(b,lang,test,mode){
        assert.equal(activity.length,2);
        await p.reload({waitUntil:'domcontentloaded'});
      }
-     if(test==='types')await p.evaluate(()=>document.querySelector('#ty-restart').click());
+     if(test==='types'||test==='enneagram')await p.evaluate(()=>document.querySelector('#ty-restart').click());
      if(test==='iq')await p.evaluate(()=>{for(const go of ['reset','restart'])document.querySelector('[data-go='+go+']').click()});
      await p.evaluate(complete,test);
      await p.click('#esSkip');

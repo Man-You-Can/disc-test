@@ -7,7 +7,13 @@ function resultSummary(test, scores) {
   let title=test.name, text=test.note, extra='';
   const top=scores.indexOf(Math.max(...scores));
   const band=n=>n<=(test.attachment?37:35)?'L':n>=(test.attachment?63:65)?'H':'M';
-  if(test.kind==='socionics'){
+  if(test.kind==='enneagram'){
+    const ids=scores.map((n,i)=>i).filter(i=>scores[i]>=scores[top]-2).sort((a,b)=>scores[b]-scores[a]);
+    const clear=scores[top]>=13&&ids.length<=2;
+    title=clear?ids.map(i=>test.labels[i]).join(' / '):test.flat;
+    text=clear?ids.map(i=>test.motives[i]).join(' · '):test.observe;
+    extra=test.note;
+  }else if(test.kind==='socionics'){
     const sides=scores.map(n=>n<14?0:n>18?1:null);
     const ids=sides.reduce((ids,v)=>ids.flatMap(i=>v===null?[i*2,i*2+1]:[i*2+v]),[0]);
     title=ids.length<=2?ids.map(i=>test.names[i]).join(' / '):'Смешанный профиль';
