@@ -14,7 +14,6 @@ function mountPortrait(endpoint,blocks,T){
  auth.type='button';auth.id='auth';
  const paths={disc:'../',bf:'../big-five/',tp:'../temperament/',career:'../career-test/',at:'../attachment/'};
  const durations={disc:10,bf:15,tp:6,career:5,at:5};
- const tests=['disc','bf','career','at'];
  const reasons=T.reasons;
  const products={anxiety:T.anxietyTitle,disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
  const errors={limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
@@ -85,65 +84,155 @@ function mountPortrait(endpoint,blocks,T){
  }
  function forget(){
    sessionId='';clearLegacy();account=null;
+   topic='career';lastCount=0;
+   try{sessionStorage.removeItem(topicKey)}catch{}
    try{sessionStorage.removeItem(pendingAt)}catch{}
  }
  const fresh=()=>local.filter(x=>!account?.rows.some(y=>y.kind===x.kind&&y.at===x.at));
  const button=(act,txt,cls='')=>`<button type="button" class="${cls}" data-do="${act}">${txt}</button>`;
- const cta=(k,p,label)=>`<a class="btn" href="${paths[k]+(k==='bf'&&p.tp&&!p.bf&&local.some(x=>x.kind==='tp')?'#temperament':'')}">${label||T.take}</a>`;
+ const trail=portraitTrail(T,esc),icon=trail.icon;
+ const topics={
+   career:[T.topicCareer,T.careerQuestion,'job',T.careerBenefit],
+   at:[T.topicPair,T.pairQuestion,'heart',T.pairBenefit],
+   disc:[T.topicTalk,T.talkQuestion,'disc',T.talkBenefit]
+ };
+ const topicKey='disc.portrait.topic';
+ let topic=get(topicKey,true),lastCount=null;
+ if(typeof topic!=='string'||!Object.hasOwn(topics,topic))topic='career';
+ const canResume=p=>p.tp&&!p.bf&&local.some(x=>x.kind==='tp');
+ const testPath=(k,p)=>paths[k]+(k==='bf'&&canResume(p)?'#temperament':'');
+ const cta=(k,p,label)=>`<a class="btn" href="${testPath(k,p)}">${label||T.free} ${T.arrow}</a>`;
  const check=text=>`<label class="check"><input type="checkbox" required name="consent"><span>${text}</span></label>`;
  const consent=text=>check(text+' <a target="_blank" rel="noopener" href="../consent/#portrait">'+T.consentTitle+'</a>');
+ const scaleWidth=(k,v)=>k==='disc'?(v+24)*100/48:k==='career'?v*5:k==='at'?v/5:v;
  function details(x){
    const k=x.kind,unit={disc:T.diff,bf:T.percentiles,career:T.scales,tp:T.percentiles,at:T.means}[k];
-   return `<div class="table"><small>${unit}</small>`+M.names[k].map((n,i)=>`<div class="row"><span>${n}</span><b>${k==='at'?M.mean(x.v[i]):x.v[i]}</b></div>`).join('')+'</div>';
+   return `<div class="table"><small>${unit}</small>`+M.names[k].map((name,i)=>{
+     const v=x.v[i],w=scaleWidth(k,v),origin=k==='disc'?50:0;
+     return `<div class="scale ${k}"><div class="row"><span>${name}</span><bdi>${k==='at'?M.mean(v):v}</bdi></div>
+     <div class="rail" aria-hidden="true"><i style="inset-inline-start:${Math.min(w,origin)}%;width:${Math.abs(w-origin)}%"></i></div></div>`;
+   }).join('')+'</div>';
+ }
+ function chart(x){
+   const a=x.v,k=x.kind;
+   const start='<svg class="mini-chart" viewBox="0 0 84 44" aria-hidden="true">';
+   if(k==='bf'){
+     const shape=v=>v.map((r,i)=>[42+r*.21*Math.sin(2*Math.PI*i/5),23-r*.21*Math.cos(2*Math.PI*i/5)].join(',')).join(' ');
+     return start+[100,65,35].map(v=>`<polygon points="${shape(Array(5).fill(v))}" stroke="#cfc6ed" fill="none"/>`).join('')+`<polygon points="${shape(a.slice(0,5))}" fill="#b397ec" stroke="#764eca" stroke-width="1.8" fill-opacity=".55"/></svg>`;
+   }
+   if(k==='tp')return start+`<path d="M5 22H79M42 3V41" stroke="#c2a977" stroke-dasharray="3 3"/><path d="M42 22H${6+a[0]*.72}V${41-a[1]*.38}" fill="none" stroke="#e49a25" stroke-width="2"/><circle cx="${6+a[0]*.72}" cy="${41-a[1]*.38}" r="5" fill="#e49a25"/></svg>`;
+   const dx=72/a.length,colors=['#db6350','#edaa33','#4ea87d','#4878b8'];
+   return start+a.map((v,i)=>{
+     const h=Math.max(2,scaleWidth(k,v)*.38);
+     return `<rect x="${6+i*dx+dx*.17}" y="${41-h}" width="${dx*.66}" height="${h}" rx="3" fill="${k==='disc'?colors[i]:'currentColor'}"/>`;
+   }).join('')+'</svg>';
+ }
+ // Only send people to a checkout based on this browser's answers when the
+ // saved test and the complete local result match. The account has totals only.
+ const matchesLocal=(x,data)=>x.kind!=='at'&&data.some(r=>r.kind===x.kind&&r.at===x.at&&r.v.every((v,i)=>v===x.v[i]));
+ function reportLink(x){
+   const k=x.kind;
+   if(k==='tp')return '';
+   const source={disc:'disc',bf:'bigfive',at:'attachment',career:'career'}[k];
+   if(account?.orders.some(o=>o.source===source))return `<a class="report-link" href="#reports">${icon('file',15)}${T.reports}</a>`;
+   const target={disc:'../extended-report/?edition=standard#buy',bf:'../big-five/?edition=standard#last',career:'../career-test/#result'};
+   const text=icon('file',15)+'<span>'+T.report+' · <bdi>'+esc(T.reportPrice)+'</bdi></span>';
+   if(matchesLocal(x,local))return `<a class="report-link" data-checkout="${k}" href="${target[k]}">${text}</a>`;
+   return button('info:'+k,text,'link report-link');
+ }
+ function reportInfo(k){
+   const info={disc:'../services/#report-disc-standard',bf:'../services/#report-big-five-standard',at:'../attachment/report/',career:'../career-test/report/'};
+   if(!Object.hasOwn(info,k))return;
+   inside.innerHTML=`<h2 id="modalHeading">${M.titles[k]} · ${T.report}</h2><div class="stack"><p>${T.matchNeeded}</p>
+   <a class="btn" href="${info[k]}">${T.report} · <bdi>${esc(T.reportPrice)}</bdi> ${T.arrow}</a>
+   <a href="${paths[k]}">${T.again} ${T.arrow}</a></div>`;
+   dialog.showModal();
+ }
+ function otherTests(){
+   const list=document.createElement('div');
+   list.className='other-tests';
+   for(const a of document.querySelectorAll('.nav-list .nav-item')){
+     if(!a.querySelector('.nav-i-iq,.nav-i-eq,.nav-i-types,.nav-i-socionics,.nav-i-anxiety,.nav-i-enneagram'))continue;
+     const link=a.cloneNode(true);
+     link.removeAttribute('aria-current');
+     list.append(link);
+   }
+   return list.childElementCount?`<section class="panel more"><div class="row"><h2>${T.moreTests}</h2><a href="../tests/">${T.allTests} ${T.arrow}</a></div><small>${T.outside}</small>${list.outerHTML}</section>`:'';
  }
  function render(){
    local=read();
-   const saved=account?.rows||[],p=M.combine(account?saved:local),todo=M.keys.filter(k=>!p[k]);
-   const count=5-todo.length;
-   const next=tests.find(k=>!p[k]),available=fresh();
-   const canImport=available.length>0;
-   const resume=next==='bf'&&p.tp&&local.some(x=>x.kind==='tp');
+   const saved=account?.rows||[],rows=account?saved:local;
+   const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
+   const available=fresh(),canImport=available.length>0;
+   const awaiting=k=>account&&!p[k]&&available.some(x=>x.kind===k);
    const primaryLogin=!canImport&&!account&&!sessionId;
    auth.className=primaryLogin?'':'link';
    auth.textContent=primaryLogin?T.mailLogin:account||sessionId?T.logout:T.login;
    const unlocked=M.routes.filter((_,i)=>M.hint(p,i)).length;
-   const source=account?address(account.email):T.device;
+   const source=account?address(account.email):canImport?T.device:T.intro;
    const complete=count===5;
-   const headline=resume?T.continueTest:next?T.next+' · '+M.titles[next]:'';
-   const actions=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):'';
-   const nextCard=(!complete&&(!account||!canImport||!available.some(x=>x.kind===next)))?`<section class="panel"><h2>${headline}</h2><p>${reasons[next]}</p>
-   <div class="controls">${cta(next,p,resume?T.resume:T.take)}<small>${T.minutes.replace('{n}',resume?9:durations[next])}</small></div></section>`:'';
-   const methods=M.keys.map(k=>{
-     const x=p[k],data=x?`<details><summary>${M.summary(x)}</summary>${details(x)}</details>`:'';
-     return `<article class="line"><div class="row"><h3>${M.titles[k]}</h3><span class="pill ${x?'ok':''}">${x?x.derived?T.derived:date(x.at):T.ahead}</span></div>
-       ${data||'<p class="small">'+reasons[k]+'</p>'}<a href="${paths[k]}">${x?T.take:T.free} ${T.arrow}</a></article>`;
+   const resume=suggested==='bf'&&canResume(p);
+   const saveAction=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):'';
+   const availableLink=k=>awaiting(k)?'#import':testPath(k,p);
+   const stepLink=k=>p[k]?'#step-'+k:availableLink(k);
+   const minutes=k=>T.minutes.replace('{n}',k==='bf'&&canResume(p)?9:durations[k]);
+   const pills=Object.entries(topics).map(([k,[label,,glyph]])=>
+     `<button data-do="topic:${k}" aria-pressed="${topic===k}" type="button">${icon(glyph,17)}${label}</button>`).join('');
+   const heading=suggested?T.next+' · '+M.titles[suggested]:M.routes[route].slice(1).map(k=>M.titles[k]).join(' + ');
+   const pitch=suggested?(awaiting(suggested)?T.found:resume?T.continueTest:suggested===topic?topics[topic][3]:T.combineTests.replace('{test}',M.titles[topic])):M.hint(p,route);
+   const action=suggested?(awaiting(suggested)?`<a class="btn" href="#import">${T.importLocal} ${T.arrow}</a>`:
+     cta(suggested,p,resume?T.resume:T.free)+`<small class="duration">${icon('clock',16)}${minutes(suggested)}</small>`):
+     `<a class="btn" href="#step-${topic}">${M.titles[topic]} ${T.arrow}</a>${reportLink(p[topic])}`;
+   const continueRoute=!suggested&&next?
+     `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
+   const methods=path.map((k,i)=>{
+     const x=p[k],meta=x&&(x.derived?T.derived:date(x.at));
+     return `<li class="step ${x?'done':k===next?'current':''} ${k}">
+     <span class="node" aria-hidden="true">${x?icon('check',16):i+1}</span><div class="step-body">
+     ${x?`<details id="step-${k}"><summary><span><strong>${M.titles[k]}</strong><small>${M.summary(x)}</small><small>${meta}</small></span>${chart(x)}${icon('right',17)}</summary>
+       ${details(x)}<a class="again" href="${paths[k]}">${T.again} ${T.arrow}</a></details>${reportLink(x)}`:
+       `<a class="step-main" href="${availableLink(k)}"><span><strong>${M.titles[k]}</strong><small>${awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k]}</small></span><small class="duration">${awaiting(k)?T.importLocal:icon('clock',15)+minutes(k)}</small>${T.arrow}</a>`}
+     </div></li>`;
    }).join('');
    const routes=M.routes.map(([title,...ks],i)=>{
      const hint=M.hint(p,i),missing=ks.filter(k=>!p[k]);
      return `<article class="line"><h3>${title}</h3><small>${ks.map(k=>M.titles[k]).join(' + ')}</small>
-       ${hint?'<p>'+hint+'</p>':'<a href="'+paths[missing[0]]+'">'+(missing.length>1?T.start:T.unlock)+' · '+M.titles[missing[0]]+' '+T.arrow+'</a>'}</article>`;
+       ${hint?'<p>'+hint+'</p>':'<a href="'+availableLink(missing[0])+'">'+(missing.length>1?T.start:T.unlock)+' · '+M.titles[missing[0]]+' '+T.arrow+'</a>'}</article>`;
    }).join('');
-   const archive=saved.map(x=>`<details class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+x.id,T.remove,'link danger')}</details>`).join('');
-   const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
-     ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link')+' · ':''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const reports=`<section class="panel" id="reports"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
+   const archive=saved.map(x=>`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+esc(x.id),T.remove,'link danger')}</details>`).join('');
+   const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
+     ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
+   const reports=`<section class="panel" id="reports" tabindex="-1"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
      <small>${T.retention}</small>${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</section>`;
-   root.innerHTML=`<div class="hero"><div class="stack"><div class="small source">${source}</div><h1>${T.title}</h1>
-   <p>${complete?T.ready:account?T.savedIntro:T.intro}</p>
-   <div class="controls">${actions}${account?'<a href="#reports">'+T.reports+' ↓</a>':''}</div>
-   ${canImport?'<small>'+T.found+'</small>':''}</div>
-   <div class="ring" style="--p:${count*20}%"><b>${countOf(count)} <small>${T.myTests}</small></b></div></div>
-   <div class="columns"><div class="column">${nextCard}${complete?premium(true):''}
-   <section class="panel"><div class="row"><h2>${T.insights}</h2><span class="pill ok">${T.unlocked} ${countOf(unlocked)}</span></div>${routes}<small>${T.caution}</small></section>
-   ${!complete?premium(false):''}</div><div class="column">
-   <section class="panel"><h2>${T.myTests}</h2>${methods}<small>${T.overlap}</small></section>
-   ${reports}${account?'<section class="panel"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}
-   </div></div>`;
-   root.querySelector(primaryLogin?'.hero .controls':'.hero .source').append(auth);
+   const leftLabel=T.lang==='ru'?(left===1?'Остался 1 тест':'Осталось '+left+' теста'):T.remaining.replace('{n}',left);
+   root.innerHTML=`<div class="page-title row"><h1>${T.journey}</h1>
+   <div class="shortcuts">${account?'<a href="#history">'+icon('history',18)+T.history+'</a>':''}<a href="#reports">${icon('folder',18)}${T.reports}${orders?' ('+account.orders.length+')':''}</a><span id="auth-slot"></span></div></div>
+   <div id="import" class="row account-info" tabindex="-1"><div class="source">${source}${canImport?'<span>'+T.found+'</span>':''}</div>${saveAction}</div>
+   <div class="route-layout">
+   <section class="trip panel"><div class="trip-head"><div class="gauge" style="--pct:${20*count}%"><strong dir="ltr">${count*20}%</strong></div>
+   <div><h2>${complete?T.summit:leftLabel}</h2><a class="ring" href="#methods">${T.filled.replace('{n}',count)}${icon('info',16)}</a></div>
+   ${count?`<button type="button" class="replay" data-do="replay" title="${esc(T.replay)}" aria-label="${esc(T.replay)}">${icon('replay',20)}</button>`:''}</div>${trail.draw(path,count,stepLink)}</section>
+   <section class="panel choose-topic"><h2>${T.interests}</h2><div class="pills" role="group" aria-label="${esc(T.interests)}">${pills}</div>
+   <div class="topic-info" aria-live="polite"><div class="eyebrow">${icon(suggested?'spark':'check',17)}${heading}</div><h3>${topics[topic][1]}</h3>
+   <p>${pitch}</p><div class="controls">${action}</div>${continueRoute}</div></section>
+   ${premium(complete)}
+   <section class="timeline panel" id="methods" tabindex="-1"><div class="row"><h2>${T.myTests}</h2><a href="../tests/">${T.allTests} ${T.arrow}</a></div>
+   <ol>${methods}</ol><small>${T.overlap}</small></section></div>
+   <section class="panel"><div class="row"><h2>${T.insights}</h2><span class="pill ok">${T.unlocked} ${countOf(unlocked)}</span></div>
+   <div class="insights">${routes}</div><small>${T.caution}</small></section>
+   <div class="library${account?' signed-in':''}">${reports}${account?'<section class="panel" id="history" tabindex="-1"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}</div>
+   ${otherTests()}`;
+   root.querySelector('#auth-slot').append(auth);
+   // Only animate new progress. Replay from base camp is a separate action.
+   const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
+   const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
+   trail.climb(lastCount??Math.max(0,count-arrival),count);
+   lastCount=count;
  }
+
  function premium(complete){
    const price=account?.due??M.price;
-   return `<section class="panel premium"><span class="pill">${T.pages}</span><h2>${T.full}</h2>
+   return `<section class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
    ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
@@ -267,10 +356,41 @@ function mountPortrait(endpoint,blocks,T){
    if(!account&&!sessionId)return login();
    await api('logout');forget();notifyTabs();render();msg(T.signedOut);
  });
+ // Another tab can replace the last test after this page was rendered.
+ function verifyCheckout(event){
+   const link=event.target.closest('a[data-checkout]');
+   if(!link)return;
+   const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
+   if(x&&matchesLocal(x,read()))return;
+   event.preventDefault();
+   run(()=>reportInfo(k));
+ }
+ document.addEventListener('click',verifyCheckout);
+ document.addEventListener('auxclick',verifyCheckout);
  document.addEventListener('click',event=>{
+   const target=event.target.closest('#profile a[href^="#step-"]');
+   if(target){
+     const result=document.getElementById(target.hash.slice(1));
+     if(result){
+       event.preventDefault();result.open=true;
+       result.querySelector('summary').focus({preventScroll:true});
+       result.scrollIntoView({block:'nearest'});
+     }
+     return;
+   }
    const ctrl=event.target.closest('[data-do]');if(!ctrl)return;
    const [action,id]=ctrl.dataset.do.split(':');
    run(async()=>{
+     if(action==='topic'&&Object.hasOwn(topics,id)){
+       const expanded=Array.from(root.querySelectorAll('details[id][open]'),el=>el.id);
+       topic=id;
+       try{sessionStorage.setItem(topicKey,JSON.stringify(topic))}catch{}
+       render();
+       for(const key of expanded){const d=document.getElementById(key);if(d)d.open=true}
+       root.querySelector('.pills [aria-pressed=true]').focus({preventScroll:true});
+     }
+     if(action==='replay')trail.climb(0,lastCount);
+     if(action==='info')reportInfo(id);
      if(action==='login')login();
      if(action==='save')importPanel();
      if(action==='purchase')purchase();

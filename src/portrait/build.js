@@ -16,7 +16,7 @@ const russianDocs={
   refund:['Для полного портрета личности применяются общие правила возврата персональных отчётов. При расчёте возврата учитывается фактически внесённая доплата.']
 };
 const literal=x=>JSON.stringify(x).replace(/</g,'\\u003c');
-module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,arrow,accountHeader,fonts}){
+module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,arrow,accountHeader,fonts,reportPrice,typography}){
  const {lang,ui,content:c}=L,base=path.join(out,pathOf(lang)),folder=path.join(base,'portrait');
  const copy=require('../locales/portrait/'+lang+'.json');
  const a=require('../attachment/lang/'+lang+'.json'),bf=c.bigfive,career=c.careerTest;
@@ -40,7 +40,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    tp:[bf.traits.E.name,copy.stable],career:namesOf(career.groups,[...'RIASEC']),at:[a.ui.anx,a.ui.avo]};
  const titles={disc:'DISC',bf:ui['nav.bigfive'],tp:c.temperament.nav,career:career.nav,at:a.names[0]};
  const ax=require('../anxiety').read(lang);
- const T={...copy,anxietyTitle:ax.book[0],anxietyOpen:ax.ui[14],lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
+ const T={...copy,reportPrice,allTests:ui['nav.tests'],anxietyTitle:ax.book[0],anxietyOpen:ax.ui[14],lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
    reasons:{disc:copy.whyDisc,bf:copy.whyBigFive,tp:copy.whyTemperament,career:copy.whyCareer,at:copy.whyAttachment},
    sampleUrl:lang==='ru'?'example.pdf':root+'ru/portrait/example.pdf',
    take:bf.nav[0].label,continueTest:c.temperament.cta,email:ui['mail.email'],delete:ui['admin.delete'],offer:ui['nav.offer']};
@@ -49,7 +49,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  }
  fs.mkdirSync(folder,{recursive:true});
  if(model(T).price!==299000)throw Error('Refresh portrait terms');
- const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,read('client.js'),
+ const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,read('trail.js'),read('route.js').split('if(typeof module')[0],read('client.js'),
    'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
  const resource=(ext,data)=>{
@@ -59,7 +59,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  };
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
-   OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',read('page.css')+accountHeader.css)};
+   OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+accountHeader.css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
    if(key==='YOUTUBE')return youtubeLink;

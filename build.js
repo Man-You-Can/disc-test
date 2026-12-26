@@ -2389,7 +2389,10 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
 
 const accountHeader = require('./src/navigation/account-header')(locales,{nav:L=>navHtmlFor(L,'/',null),fonts:FONTS});
 if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS,accountHeader);
-for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS,{L,pathOf,hl,escFull,arrow,accountHeader,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L)});
+for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS,{
+  L,pathOf,hl,escFull,arrow,accountHeader,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L),
+  typography:FONTS[L.lang]||FONTS.default,reportPrice:L.content.services.price.replace('{price}',servicePrice(L))
+});
 // The free IQ result stays local. Only the optional order submits responses.
 if (!ONLY || ONLY.includes('ru')) {
   const pilot = path.join(OUT, pathOf('ru'), 'iq-pilot');
