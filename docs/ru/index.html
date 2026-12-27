@@ -17,40 +17,35 @@
 <script>window.DISC_XBAR={"button":"Купить персональный расширенный отчёт за ⁣790⁣ ₽","offer":"Купить персональный расширенный отчёт за ⁢490⁢ ₽","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Скрыть"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"RUB","lang":"ru","loc":"ru-RU","packs":[590,490,390]};</script>
 <script src="/delivery-ru.js"></script>
-<script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script><style>.disc-watch{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 0;border:0;background:transparent;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;font-size:15px;line-height:1.35;text-align:start}
-.disc-watch svg{flex:none;color:var(--c)}
-.disc-watch small{color:var(--muted);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
-.disc-watch:hover span{text-decoration:underline;text-underline-offset:3px}
-.disc-watch+.passes:not([hidden]){margin-top:5px}
-.disc-film{box-sizing:border-box;width:min(900px,calc(100vw - 32px),max(540px,calc((100dvh - 164px)*16/9)));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #0003}
-.disc-film::backdrop{background:rgba(12,18,28,.64)}
-.disc-film-head,.disc-film-actions{display:flex;gap:12px;align-items:center;padding:12px 18px;justify-content:space-between}
-.disc-film-head{padding-inline-end:10px}
-.disc-film-head h2{margin:0;font:600 19px/1.3 var(--font-body)}
-.disc-film-close{width:42px;height:42px;display:grid;place-items:center;cursor:pointer;background:transparent;border:0;border-radius:10px;color:inherit;flex:none}
-.disc-film-close:hover{background:var(--soft)}
-.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative}
-.disc-film-stage :is(iframe,video){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+<script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script><style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
 .disc-film-stage p{margin:0;padding:16px}
-.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--soft);color:var(--ink);line-height:1.55}
-.disc-film-actions{flex-wrap:wrap;padding-block:14px}
-.disc-film-actions .btn{margin-inline-start:auto}
-.disc-film-actions .link{min-height:40px;font-size:14px}
-@media(max-width:560px){
-  .disc-film{width:calc(100vw - 24px);border-radius:14px}
-  .disc-film-head h2{font-size:16px}
-  .disc-film-head{padding:9px 5px 9px 14px;gap:4px}
-  .disc-film-actions{gap:4px;padding:10px 12px}
-  .disc-film-actions .btn{padding:12px;font-size:14px}
-  .disc-film-actions .link{font-size:13px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
 }
-@media(max-width:365px){.disc-film-actions .btn{width:100%}.disc-film-actions{justify-content:center}}
-@media(max-height:500px) and (orientation:landscape){
-  .disc-film{width:min(calc(100vw - 24px),max(390px,calc((100dvh - 116px)*16/9)))}
-  .disc-film-head,.disc-film-actions{padding:3px 10px}
-  .disc-film-head h2{font-size:15px}
-  .disc-film-actions .btn{padding:8px 14px}
+@media(max-width:600px){
+  .disc-intro{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
 }
+@media print{.disc-intro{display:block}}
 </style>
 <meta property="og:site_name" content="Тест DISC">
 <meta property="og:locale:alternate" content="en_US">
@@ -1912,38 +1907,57 @@ function openTest(){
 }
 // Included only on DISC landing pages with a video in the current locale.
 function bindDiscVideo(cfg) {
-  if (typeof HTMLDialogElement === 'undefined' || !window.AbortController) return;
-  const start = view.querySelector('#start');
-  const opener = document.createElement('button');
-  opener.type = 'button';
-  opener.className = 'disc-watch';
-  opener.setAttribute('aria-haspopup','dialog');
-  opener.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.6v8.8l7-4.4z" fill="currentColor"/></svg>'+
-    '<span>'+esc(cfg.watch)+'</span><small>· '+esc(cfg.duration)+'</small>';
-  start.closest('.startrow').after(opener);
-  opener.addEventListener('click', open);
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  hero.append(copy, film);
+
+  function poster() {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = open;
+  }
+  poster();
 
   function open() {
-    const dlg = document.createElement('dialog');
-    dlg.className = 'disc-film';
-    dlg.setAttribute('aria-labelledby', 'disc-film-title');
-    const resume = view.querySelector('#resume');
-    dlg.innerHTML = '<div class="disc-film-head"><h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
-      '<button class="disc-film-close" type="button" aria-label="'+esc(cfg.close)+'" autofocus><svg width="21" height="21" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>'+
-      '<div class="disc-film-stage"><p role="status">'+esc(cfg.loading)+'</p></div>'+
-      '<div class="disc-film-actions"><button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>'+
-      '<button type="button" class="btn">'+esc(resume ? cfg.resume : t('intro.start'))+'</button></div>';
-    const stage = dlg.querySelector('.disc-film-stage');
-    const alternative = dlg.querySelector('.link');
+    stage.classList.remove('is-offline');
+    stage.innerHTML = '<p role="status">'+esc(cfg.loading)+'</p>';
     const route = new AbortController();
     const opened = performance.now();
     let mode = 'route', timer, player, media, started = false, requested;
-    const active = name => mode === name && dlg.open && opener.isConnected;
+    const active = name => mode === name && film.isConnected;
     function track(event, extra) {
       if (window.discTrack) window.discTrack('disc-video-'+event, Object.assign({lang:L.lang, player:mode},extra));
     }
     function dispose() {
       clearTimeout(timer);
+      clearTimeout(backup);
       route.abort();
       if (player) { try { player.destroy(); } catch (_) {} player = null; }
       if (media) {
@@ -1955,12 +1969,13 @@ function bindDiscVideo(cfg) {
       if (mode === 'closed') return;
       mode = 'closed';
       dispose();
-      if (dlg.open) dlg.close();
-      dlg.remove();
-      window.removeEventListener('hashchange', close);
+      observer.disconnect();
       window.removeEventListener('pagehide', close);
-      opener.focus({preventScroll:true});
+      if (film.isConnected) poster();
     }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
     function playing() {
       clearTimeout(timer);
       if (started) return;
@@ -1971,10 +1986,10 @@ function bindDiscVideo(cfg) {
     function offline(reason) {
       if (!active('direct')) return;
       track('error',{reason});
-      mode = 'offline';
-      dispose();
+      close();
       stage.classList.add('is-offline');
-      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p>';
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = open;
     }
     function direct(reason) {
       if (!active('route') && !active('youtube')) return;
@@ -1991,7 +2006,7 @@ function bindDiscVideo(cfg) {
       video.playsInline = true;
       video.preload = 'metadata';
       video.crossOrigin = 'anonymous';
-      video.poster = cfg.media+cfg.poster;
+      video.poster = cfg.poster;
       video.setAttribute('aria-label',cfg.title);
       const captions = document.createElement('track');
       captions.kind = 'subtitles';
@@ -2020,6 +2035,9 @@ function bindDiscVideo(cfg) {
         if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
       },15000);
       video.src = cfg.media+cfg.movie;
+      // Only a deliberate click on this poster or on the manual alternative starts MP4.
+      // If the browser requires a fresh gesture, the native controls remain available.
+      if (reason === 'region' || reason === 'manual') video.play().catch(()=>{});
     }
     function youtube() {
       if (!active('route')) return;
@@ -2056,21 +2074,10 @@ function bindDiscVideo(cfg) {
       }).catch(()=>{ if (active('youtube')) direct('api'); });
     }
 
-    dlg.querySelector('.disc-film-close').onclick = close;
-    dlg.addEventListener('close', close);
-    dlg.addEventListener('click', e=>{
-      if (e.target !== dlg) return;
-      const rect = dlg.getBoundingClientRect();
-      if (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) close();
-    });
     alternative.onclick = () => direct('manual');
-    dlg.querySelector('.btn').onclick = () => { close(); (resume || start).click(); };
-    document.body.appendChild(dlg);
-    dlg.showModal();
-    window.addEventListener('hashchange', close);
     window.addEventListener('pagehide', close);
     track('open');
-    // Use the two DISC API endpoints directly so closing a video never affects checkout routing.
+    // The video choice is independent of checkout routing.
     function hint(host) {
       return fetch('https://'+host+'.disc-test.org/video-route',{
         credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
@@ -2290,10 +2297,10 @@ function renderIntro(){
   function start(){ newTest(); renderTest(); window.scrollTo(0,0); }
   $('#start').addEventListener('click', start);
   $('#start2').addEventListener('click', start);
-  bindDiscVideo({"youtube":"ApCZEm6yk9w","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/disc/ru/2.2/","movie":"disc.mp4","captions":"disc.ru.vtt","poster":"cover.jpg","duration":"1:12","watch":"Смотреть видео о тесте","title":"Как пройти DISC и что покажет отчёт","subtitleLanguage":"Русский","alternative":"Смотреть без YouTube","loading":"Загружаем видео…","unavailable":"Видео сейчас недоступно","summary":"В каждом из 24 блоков выберите две фразы. Слева отметьте то, что больше всего похоже на вас в работе, справа — то, что меньше всего. В бесплатном отчёте вы увидите свой профиль, сильные стороны и зоны роста.","close":"Закрыть видео","resume":"Продолжить тест"});
   if($('#resume')) $('#resume').addEventListener('click', function(){ S = prog; var first = S.m.findIndex(function(x,i){ return x<0 || S.l[i]<0; }); S.i = first<0 ? 23 : first; renderTest(); window.scrollTo(0,0); });
   if($('#showLast')) $('#showLast').addEventListener('click', function(){ renderReport(last, {own:true}); window.scrollTo(0,0); });
   bfHomeCard();
+  bindDiscVideo({"youtube":"ApCZEm6yk9w","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/disc/ru/2.2/","movie":"disc.mp4","captions":"disc.ru.vtt","poster":"disc-ru-2.2.webp","duration":"1:12","watch":"Смотреть видеоинструкцию","title":"Как пройти тест и что покажет отчёт","subtitleLanguage":"Русский","alternative":"Смотреть без YouTube","loading":"Загружаем видео…","unavailable":"Видео сейчас недоступно","summary":"В каждом из 24 блоков выберите две фразы. Слева отметьте то, что больше всего похоже на вас в работе, справа — то, что меньше всего. В бесплатном отчёте вы увидите свой профиль, сильные стороны и зоны роста.","retry":"Загрузить ещё раз"});
   // Источник заказа и цель отправки формы на главной остаются прежними.
   if(lastCard && lastCard.offer){
     var PP = PB.pay, base = ROOT_REL+LANG_PATH[L.lang], who = lsGet('disc.who')||{};

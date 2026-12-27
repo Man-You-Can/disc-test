@@ -1,37 +1,56 @@
 // Included only on DISC landing pages with a video in the current locale.
 function bindDiscVideo(cfg) {
-  if (typeof HTMLDialogElement === 'undefined' || !window.AbortController) return;
-  const start = view.querySelector('#start');
-  const opener = document.createElement('button');
-  opener.type = 'button';
-  opener.className = 'disc-watch';
-  opener.setAttribute('aria-haspopup','dialog');
-  opener.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.6v8.8l7-4.4z" fill="currentColor"/></svg>'+
-    '<span>'+esc(cfg.watch)+'</span><small>· '+esc(cfg.duration)+'</small>';
-  start.closest('.startrow').after(opener);
-  opener.addEventListener('click', open);
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  hero.append(copy, film);
+
+  function poster() {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = open;
+  }
+  poster();
 
   function open() {
-    const dlg = document.createElement('dialog');
-    dlg.className = 'disc-film';
-    dlg.setAttribute('aria-labelledby', 'disc-film-title');
-    const resume = view.querySelector('#resume');
-    dlg.innerHTML = '<div class="disc-film-head"><h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
-      '<button class="disc-film-close" type="button" aria-label="'+esc(cfg.close)+'" autofocus><svg width="21" height="21" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>'+
-      '<div class="disc-film-stage"><p role="status">'+esc(cfg.loading)+'</p></div>'+
-      '<div class="disc-film-actions"><button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>'+
-      '<button type="button" class="btn">'+esc(resume ? cfg.resume : t('intro.start'))+'</button></div>';
-    const stage = dlg.querySelector('.disc-film-stage');
-    const alternative = dlg.querySelector('.link');
+    stage.classList.remove('is-offline');
+    stage.innerHTML = '<p role="status">'+esc(cfg.loading)+'</p>';
     const route = new AbortController();
     const opened = performance.now();
     let mode = 'route', timer, player, media, started = false, requested;
-    const active = name => mode === name && dlg.open && opener.isConnected;
+    const active = name => mode === name && film.isConnected;
     function track(event, extra) {
       if (window.discTrack) window.discTrack('disc-video-'+event, Object.assign({lang:L.lang, player:mode},extra));
     }
     function dispose() {
       clearTimeout(timer);
+      clearTimeout(backup);
       route.abort();
       if (player) { try { player.destroy(); } catch (_) {} player = null; }
       if (media) {
@@ -43,12 +62,13 @@ function bindDiscVideo(cfg) {
       if (mode === 'closed') return;
       mode = 'closed';
       dispose();
-      if (dlg.open) dlg.close();
-      dlg.remove();
-      window.removeEventListener('hashchange', close);
+      observer.disconnect();
       window.removeEventListener('pagehide', close);
-      opener.focus({preventScroll:true});
+      if (film.isConnected) poster();
     }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
     function playing() {
       clearTimeout(timer);
       if (started) return;
@@ -59,10 +79,10 @@ function bindDiscVideo(cfg) {
     function offline(reason) {
       if (!active('direct')) return;
       track('error',{reason});
-      mode = 'offline';
-      dispose();
+      close();
       stage.classList.add('is-offline');
-      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p>';
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = open;
     }
     function direct(reason) {
       if (!active('route') && !active('youtube')) return;
@@ -79,7 +99,7 @@ function bindDiscVideo(cfg) {
       video.playsInline = true;
       video.preload = 'metadata';
       video.crossOrigin = 'anonymous';
-      video.poster = cfg.media+cfg.poster;
+      video.poster = cfg.poster;
       video.setAttribute('aria-label',cfg.title);
       const captions = document.createElement('track');
       captions.kind = 'subtitles';
@@ -108,6 +128,9 @@ function bindDiscVideo(cfg) {
         if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
       },15000);
       video.src = cfg.media+cfg.movie;
+      // Only a deliberate click on this poster or on the manual alternative starts MP4.
+      // If the browser requires a fresh gesture, the native controls remain available.
+      if (reason === 'region' || reason === 'manual') video.play().catch(()=>{});
     }
     function youtube() {
       if (!active('route')) return;
@@ -144,21 +167,10 @@ function bindDiscVideo(cfg) {
       }).catch(()=>{ if (active('youtube')) direct('api'); });
     }
 
-    dlg.querySelector('.disc-film-close').onclick = close;
-    dlg.addEventListener('close', close);
-    dlg.addEventListener('click', e=>{
-      if (e.target !== dlg) return;
-      const rect = dlg.getBoundingClientRect();
-      if (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) close();
-    });
     alternative.onclick = () => direct('manual');
-    dlg.querySelector('.btn').onclick = () => { close(); (resume || start).click(); };
-    document.body.appendChild(dlg);
-    dlg.showModal();
-    window.addEventListener('hashchange', close);
     window.addEventListener('pagehide', close);
     track('open');
-    // Use the two DISC API endpoints directly so closing a video never affects checkout routing.
+    // The video choice is independent of checkout routing.
     function hint(host) {
       return fetch('https://'+host+'.disc-test.org/video-route',{
         credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'

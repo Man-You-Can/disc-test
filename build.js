@@ -876,6 +876,7 @@ for (const L of locales) {
     .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, consentVersion(L))
     .replace('__LOCALE_JSON__', () => JSON.stringify(homeLocale(L)).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ''));
   fs.mkdirSync(path.join(OUT, pathOf(L.lang)), { recursive: true });
+  if (film) fs.copyFileSync(path.join(SRC,'test-video',film.poster), path.join(OUT,pathOf(L.lang),film.poster));
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), 'index.html'), finishMarks(html));
 }
 // ---------- Контентные страницы: четыре стиля, каталог и 16 профилей ----------
