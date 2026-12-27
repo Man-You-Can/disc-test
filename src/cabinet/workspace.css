@@ -195,8 +195,6 @@
 .sm-work a.sm-link:hover{text-decoration:underline}
 .sm-work .sm-entry{display:flex;align-items:center;gap:16px;justify-content:flex-end;flex-wrap:wrap}
 .sm-work .sm-entry b{margin-inline-end:auto}
-.sm-work .sm-market{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-.sm-work .sm-market select{appearance:auto;width:auto;max-width:100%;padding:5px 8px;border:1px solid var(--rule);font-size:13px;color:var(--ink)}
 .sm-work .sm-tiny{display:block}
 .sm-work .sm-cta.sm-stretch{width:100%}
 .sm-work .sm-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -233,7 +231,6 @@
  .sm-work .sm-example .sm-figure{grid-template-columns:30% minmax(0,1fr);gap:10px}
  .sm-work .sm-example .sm-legend>div{font-size:12px;gap:6px}
  .sm-work .sm-example .sm-ring .sm-tiny{font-size:10px}
- .sm-work .sm-market select{min-height:40px}
  .sm-work .sm-home .sm-button{padding-inline:7px}
 }
 @media (max-width:680px){

@@ -6,7 +6,21 @@ const docs=path.resolve(__dirname,'../docs'),host=new URL(config.siteUrl).origin
 const now='2026-03-04T10:00:00Z';
 const pathFor=lang=>(lang==='en'?'':'/'+lang)+'/business/account/';
 const locales=process.env.SMOKE?['ru','ar','de']:config.languages;
+const reference=require('../src/cabinet/eur-reference.json');
+const clean=text=>text.replace(/[\u00a0\u202f]/g,' ');
+function catalogPrice(lang,amount){
+  const {dateLocale,content}=require('../src/locales/'+lang+'.json');
+  const cur=content.services.currency;
+  const n=cur==='EUR'?Math.round(amount/reference.usdPerEuro):amount;
+  const digits=cur==='RUB'?0:2;
+  const number=(n/100).toLocaleString(dateLocale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  return clean((cur==='EUR'?'≈ ':'')+content.business.buy.money.replace('{n}',number));
+}
 function compare(){
+  const {parse}=require('../src/cabinet/eur-reference');
+  assert.deepEqual(parse("<Cube time='2025-01-03'><Cube currency='USD' rate='1.0234'/></Cube>"),{date:'2025-01-03',usdPerEuro:1.0234});
+  assert.throws(()=>parse("<Cube time='2025-01-03'><Cube currency='USD' rate='0'/></Cube>"));
+
   if(process.env.CABINET_CATALOG){
     const catalog=require(path.resolve(process.env.CABINET_CATALOG));
     for(const country of ['RU','BR'])for(const kind of [0,1,2])for(let n=1;n<=(kind===2?500:1000);n++)for(const stock of [0,2,47,51,100]){
@@ -93,6 +107,13 @@ async function run(engine,width){
     await ready(s);
     await page.evaluate(()=>document.fonts.ready);
   };
+  const publicPrice=async (lang,amount)=>{
+    assert.equal(await count('.sm-order-box select,[name=ws-region]'),0);
+    const value=clean(await page.textContent('.sm-price-row .sm-price'));
+    assert.equal(value,catalogPrice(lang,amount),lang+' total');
+    const foreign=lang==='ru'?/USD|US\$|€/:['de','fr'].includes(lang)?/USD|US\$|₽/:/₽|€/;
+    assert.doesNotMatch(await page.innerText('.sm-order-box'),foreign,lang+' other currency');
+  };
   const check=async label=>{
     if(label==='owner'||label==='guest'){
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
@@ -103,7 +124,7 @@ async function run(engine,width){
       const broken=[document.documentElement,...document.querySelectorAll('.sm-work,.sm-box,.sm-work button,.sm-work h1,.sm-work h2,.sm-work b,.sm-work .sm-total,.sm-work .sm-example,.sm-work .sm-amounts,.sm-work .sm-figure,.sm-work .sm-score')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2);
       return broken.map(e=>[e.className,e.scrollWidth,e.clientWidth,e.textContent.slice(0,32)]);
     });
-    if(process.env.SHOTS&&['ru','ar'].includes(locale))await page.screenshot({fullPage:true,path:path.join(process.env.SHOTS,locale+'-'+width+'-'+label+'.png')});
+    if(process.env.SHOTS&&['ru','ar','de','fr'].includes(locale))await page.screenshot({fullPage:true,path:path.join(process.env.SHOTS,locale+'-'+width+'-'+label+'.png')});
     assert.deepEqual(bad,[],[engine,width,locale,label,JSON.stringify(bad)].join(' '));
     assert(!/undefined|\[object Object\]|NaN/.test(await page.innerText('main')),locale+' '+label);
     assert.deepEqual(errors,[]);
@@ -112,6 +133,8 @@ async function run(engine,width){
     for(locale of locales){
       await go('guest','.sm-order-box');
       await check('guest');
+      const ru=locale==='ru';
+      await publicPrice(locale,ru?590000:3490);
       assert.equal(await count('.sm-intent'),3);
       assert.equal(await page.getAttribute('html','dir'),locale==='ar'?'rtl':'ltr');
       for(const url of await page.locator('.sm-foot a').evaluateAll(as=>as.map(a=>a.href))){
@@ -120,12 +143,22 @@ async function run(engine,width){
       }
       await act('ws-tab',1);assert.equal(await count('.sm-score'),4);
       await act('ws-kind',1);assert.equal(await count('.sm-score'),5);
+      await publicPrice(locale,ru?490000:2990);
       await act('ws-kind',2);assert.equal(await count('.sm-score'),6);
       await act('ws-count',25);await check('career');
-      await act('ws-rates');await ready('dialog table');await act('close');
+      const packagePrice=ru?2450000:14950;
+      await publicPrice(locale,packagePrice);
+      await act('ws-rates');await ready('dialog table');
+      const table=await page.locator('dialog tbody tr:first-child td').allTextContents();
+      assert.deepEqual(table.slice(1).map(clean),(ru?[59000,49000,39000]:[349,299,249]).map(n=>catalogPrice(locale,n)));
+      assert.doesNotMatch(await page.innerText('dialog'),/\bRUB\b|\{date\}|undefined/);
+      await act('close');
       await act('ws-buy');await ready('form[data-op=register]');
+      assert(clean(await page.textContent('.sm-saved')).includes(catalogPrice(locale,packagePrice)));
+      assert(!('region' in await page.evaluate(()=>JSON.parse(sessionStorage.getItem('selfmio.company.choice')))));
       await act('ws-welcome');await ready('.sm-intent');
       await go('owner','.sm-draft');await check('owner');
+      assert((await page.innerText('.sm-draft')).includes('₽'),locale+' registered company must keep its actual billing currency');
       assert.equal(await page.getAttribute('[role=progressbar]','aria-valuenow'),'80');
       assert.equal(await page.getAttribute('[data-a=open]','data-v'),'P');
       await act('ws-refill');await ready('#price [data-a=order]');
@@ -144,9 +177,15 @@ async function run(engine,width){
     await page.fill(field,'1');assert((await page.innerText('.sm-total')).includes('2 ×'));
     await page.fill(field,'49');assert.equal(await count('.sm-total [data-a=ws-count]'),1);
     await act('ws-step',1);assert.equal(await page.inputValue(field),'50');
-    await page.selectOption('[name=ws-region]','other');assert((await page.innerText('.sm-total')).includes('US$'));
-    await click('#language summary');await click('#language a[data-lang=ar]');
-    await ready('html[dir=rtl] .sm-total');assert.equal(await page.inputValue(field),'50');
+    await act('ws-kind',2);
+    for(const lang of ['fr','de','en','ru','ar']){
+      await click('#language summary');await click('#language a[data-lang='+lang+']');
+      await ready('html[data-locale="'+lang+'"] .sm-total');
+      assert.equal(await page.inputValue(field),'50');
+      assert.equal(await page.getAttribute('[data-a=ws-kind][data-v="2"]','aria-pressed'),'true');
+      await publicPrice(lang,lang==='ru'?3900000:24900);
+    }
+    await act('ws-kind',0);
     await act('ws-count',10);
     await act('ws-buy');await act('auth','login');
     await page.fill('[name=email]','qa@example.invalid');await page.fill('[name=password]','test-pass-12345');

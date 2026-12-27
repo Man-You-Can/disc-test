@@ -29,10 +29,27 @@ const link=(a,text,v,symbol)=>button(a,text,v,'sm-link',symbol);
 const primary='sm-button sm-cta';
 const box=body=>'<div class="sm-work"><div class="sm-content">'+body+'</div></div>';
 const key='selfmio.company.choice';
-const defaults=()=>({kind:0,count:10,tab:0,region:lang==='ru'?'RU':'other'});
+const defaults=()=>({kind:0,count:10,tab:0});
 let choice=defaults(),pending=false,bound=null;
 const max=()=>choice.kind===2?500:1000;
-const currency=()=>markets.currency(org?.country||choice.region);
+// The catalog determines the public display. Company quotes and orders keep their
+// original currency and minor units, including when a guest sees an estimate in euros.
+const currency=()=>org?markets.currency(org.country):dict.display.reference?'USD':dict.display.currency;
+const inEuros=()=>!org&&!!dict.display.reference;
+function displayMoney(amount,cur){
+  if(org)return money(amount,cur);
+  const {price,reference,locale}=dict.display;
+  const value=reference?Math.round(amount/reference.usdPerEuro):amount;
+  const digits=cur==='RUB'?0:2;
+  const formatted=(value/100).toLocaleString(locale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  return (reference?'≈ ':'')+price.replace('{price}',formatted);
+}
+function quoteInfo(){
+  if(org)return T.fx;
+  const {reference,locale}=dict.display;
+  const date=reference?new Date(reference.date).toLocaleDateString(locale,{timeZone:'UTC'}):'';
+  return dict.workspace.quoteInfo.replace('{date}',date);
+}
 const calc=(count=choice.count)=>preview(choice.kind,count,currency(),tmp.workspaceStock);
 function save(){
   pending=true;
@@ -45,8 +62,8 @@ function reset(){
 function restore(){
   try{
     const c=JSON.parse(sessionStorage.getItem(key));
-    if(c?.until>Date.now()&&[0,1,2].includes(c.kind)&&['RU','other'].includes(c.region)&&preview(c.kind,c.count,'USD')){
-      choice={kind:c.kind,count:c.count,tab:0,region:c.region};pending=true;
+    if(c?.until>Date.now()&&[0,1,2].includes(c.kind)&&preview(c.kind,c.count,currency())){
+      choice={kind:c.kind,count:c.count,tab:0};pending=true;
     }
   }catch{}
 }
@@ -60,7 +77,7 @@ function saved(){
   if(!q||(bound&&bound!==org?.id))return '';
   return `<div class="sm-saved sm-distribute"><div><b>${E(namesOf(q.products))}</b>${label(T.participants+' · '+choice.count)}
     ${q.used?label(dict.workspace.fromStock+' · '+q.used):''}
-    ${q.qty?label(T.total+' · '+money(q.amount,q.currency)):''}</div>
+    ${q.qty?label(T.total+' · '+displayMoney(q.amount,q.currency)):''}${inEuros()?label(quoteInfo()):''}</div>
     ${org&&hr()?button('ws-buy',q.qty?T.quote:dict.workspace.enough,'',primary):''}${link('ws-dismiss',T.close)}</div>`;
 }
 function example(){
@@ -79,7 +96,7 @@ function example(){
     ${disc&&!tab?note('people',w.consent):note('lock',kind===1&&!tab?w.sharing:w.personal)}`;
 }
 function costRows(q){
-  return q.cart.map(x=>`<div class="sm-distribute"><span>${E(tr(x.sku))}</span><bdi>${x.qty} × ${money(x.unit,q.currency)}</bdi></div>`).join('')+
+  return q.cart.map(x=>`<div class="sm-distribute"><span>${E(tr(x.sku))}</span><bdi>${inEuros()?x.qty+' · '+displayMoney(x.qty*x.unit,q.currency):x.qty+' × '+displayMoney(x.unit,q.currency)}</bdi></div>`).join('')+
     (q.extra?label(T.added+' · '+q.extra+' × '+tr(q.cart[0].sku)):'');
 }
 function totals(){
@@ -89,13 +106,13 @@ function totals(){
     .filter(x=>x.quote.amount<q.amount).sort((a,b)=>a.quote.amount-b.quote.amount)[0];
   return (q.used?label(w.fromStock+' · '+q.used):'')+
     (q.cart.length>1||q.extra||q.used?costRows(q):'')+
-    (better?link('ws-count',T.offer+' · '+T.participants+' '+better.n+' · '+money(better.quote.amount,q.currency),better.n):'')+
-    `<div class="sm-distribute sm-price-row"><div><b>${E(T.total)}</b>${q.cart.length===1&&!q.extra&&!q.used?label(q.qty+' × '+money(q.cart[0].unit,q.currency)):''}</div>
-    <bdi class="sm-price">${money(q.amount,q.currency)}</bdi></div>`+
-    button('ws-buy',session?q.qty?T.buy:w.enough:w.checkout,'',primary+' sm-stretch')+note('time',w.valid);
+    (better?link('ws-count',T.offer+' · '+T.participants+' '+better.n+' · '+displayMoney(better.quote.amount,q.currency),better.n):'')+
+    `<div class="sm-distribute sm-price-row"><div><b>${E(T.total)}</b>${q.cart.length===1&&!q.extra&&!q.used?label(inEuros()?T.qty+' · '+q.qty:q.qty+' × '+displayMoney(q.cart[0].unit,q.currency)):''}</div>
+    <bdi class="sm-price">${displayMoney(q.amount,q.currency)}</bdi></div>`+
+    button('ws-buy',session?q.qty?T.buy:w.enough:w.checkout,'',primary+' sm-stretch')+note('time',w.valid)+(inEuros()?label(quoteInfo()):'');
 }
 function orderBox(){
-  const w=dict.workspace,{kind,count,region}=choice;
+  const w=dict.workspace,{kind,count}=choice;
   const title=[T.DISC,T.BF,'Big Five + '+T.CAREER][kind];
   const step=(v,s)=>button('ws-step','',v,'',s,'aria-label="'+E(T.participants+(v>0?' +1':' −1'))+'"'+
     ((v<0?count<=1:count>=max())?' disabled':''));
@@ -105,7 +122,6 @@ function orderBox(){
     <div class="sm-distribute"><b>${E(T.participants)}</b><div class="sm-count">${step(-1,'minus')}
       <input type="number" aria-label="${E(T.participants)}" inputmode="numeric" name="ws-count" min="1" max="${max()}" value="${Number.isFinite(count)?count:''}">${step(1,'plus')}</div></div>
     <div class="sm-presets">${[5,10,25,50,100].map(n=>button('ws-count',n,n,'','',press(n===count))).join('')}</div>
-    ${session?'':`<label class="sm-market">${E(T.country)}<select name="ws-region">${[['RU',countryName('RU')+' · RUB'],['other',T.other+' · USD']].map(([k,t])=>`<option value="${k}" ${region===k?'selected':''}>${E(t)}</option>`).join('')}</select></label>`}
     ${line}<div class="sm-total" aria-live="polite">${totals()}</div></div>`;
 }
 function configurator(){
@@ -130,10 +146,10 @@ function guest(){
   main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 function tariffs(){
-  const cur=currency(),unit=(k,n)=>money(preview(k,n,cur).cart[0].unit,cur);
+  const cur=currency(),unit=(k,n)=>displayMoney(preview(k,n,cur).cart[0].unit,cur);
   popup('allPrices',`<p>${E(T.package)}</p><div class="rates"><table><thead><tr><th>${E(T.sku)}</th><th>3–49</th><th>50–99</th><th>100+</th></tr></thead>
     <tbody>${['DISC','BF','CAREER'].map(sku=>`<tr><td>${E(tr(sku))}</td>${[3,50,100].map(n=>'<td>'+unit(0,n)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
-    <p>${E(T.tierHint.replace('{bf}',unit(1,10)))}</p>${label(T.fx)}`);
+    <p>${E(T.tierHint.replace('{bf}',unit(1,10)))}</p>${label(quoteInfo())}`);
 }
 // Extra panels are optional. A failed auxiliary read must not hide the overview.
 async function optional(op,args){
@@ -264,10 +280,6 @@ async function action(a,v){
     }
   }
 }
-function update(field){
-  if(field.name==='ws-count')setCount(field.valueAsNumber);
-  if(field.name==='ws-region'){choice.region=field.value;$('.sm-total').innerHTML=totals();}
-}
 function bind(){
   if(!pending)return;
   if(token||session.invites.length||org&&!owner()||bound&&bound!==org?.id)return reset();
@@ -279,5 +291,5 @@ function reminder(){
   const html=saved();
   return html?box(html):'';
 }
-return {guest,action,overview,update,reset,bind,reminder,returning};
+return {guest,action,overview,setCount,reset,bind,reminder,returning};
 })();

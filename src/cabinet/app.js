@@ -870,7 +870,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{
-  if(e.target.name==='ws-count')workspace.update(e.target);
+  if(e.target.name==='ws-count')workspace.setCount(e.target.valueAsNumber);
   const f=e.target.form?.dataset.op;
   if(f==='share')tmp.edited=true;
   if(f==='quote'){tmp.quote=null;$('#price').innerHTML='';}
@@ -879,7 +879,6 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const x=e.target;
-  if(x.name==='ws-region')workspace.update(x);
   if(x.name==='org'){const selected=x.value;clear();run(null,async()=>{await api('select',{org:selected});await boot('',selected);});}
   if(x.name==='product')drawPick();
   if(x.name==='person'){tmp.selected[x.checked?'add':'delete'](x.value);$('#amount').textContent=tmp.selected.size;}
