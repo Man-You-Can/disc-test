@@ -126,6 +126,13 @@ const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
 if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const introJs = fs.readFileSync(path.join(SRC, 'intro.js'), 'utf8');
 const introHTML = require(path.join(SRC, 'intro.js')), cvPromoHTML = introHTML.cvPromoHTML, sampleCardHTML = introHTML.sampleCardHTML;
+const helpCenter = require('./src/help/build');
+const contextHelp = (L, sub) => {
+  if(!/^(?:$|(?:big-five(?:\/[\w-]+)?|business|gift|pair|kit|services|extended-report|career-test|attachment|iq-pilot|personality-types|socionics|anxiety|enneagram|emotional-intelligence)\/$)/.test(sub))return '';
+  const h=helpCenter.copy(L.lang);
+  const labels={payment:h.topics.payment[0],activate:h.answers.activate[0],missing:h.answers.missing[0]};
+  return '\n;('+require('./src/help/context').toString()+')("/'+pathOf(L.lang)+'help/",'+JSON.stringify(labels)+');\n';
+};
 const commonJs = fs.readFileSync(path.join(SRC, 'common.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
 // Форма обратной связи: письма уходят на feedbackEmail через Apps Script; пустой адрес — страницы /contact/ и ссылки на неё нет
 const contactJs = fs.readFileSync(path.join(SRC, 'contact.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
@@ -597,7 +604,7 @@ const navHtmlFor = (L, rootRel, cur) => {
     process.env.F360_SITE==='1' && process.env.F360_VISIBLE==='1' && require('./src/feedback360/search').menu(L.lang),
     ...(process.env.LOYALTY_SITE==='1' && process.env.LOYALTY_VISIBLE==='1' ? require('./src/navigation/loyalty')(L.lang) : [])
   ].filter(Boolean);
-  const extra = [hasServices(L) && ['nav.services','services/'], feedbackEmail && ['nav.contact','contact/']].filter(Boolean);
+  const extra = [hasServices(L) && ['nav.services','services/'], feedbackEmail && ['nav.help','help/']].filter(Boolean);
   return navigation({ L, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
@@ -608,9 +615,9 @@ const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav clas
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
 const PAIRS = ['DD', 'DI', 'DS', 'DC', 'II', 'IS', 'IC', 'SS', 'SC', 'CC'], pairSlug = k => (k[0] + '-' + k[1]).toLowerCase();
 const ltr = str => `<span dir="ltr">${str}</span>`; // латиница внутри арабского текста: без изоляции «D · I» читается как «I · D»
-const FOOT_ITEMS = [['nav.about', 'about/']].concat(feedbackEmail ? [['nav.contact', 'contact/']] : []).concat([['nav.privacy', 'privacy/']]);
-// Короткий подвал экрана результата (с 2026-10-21, решение заказчика): только оферта, конфиденциальность и обратная связь + строка ©
-const footShort = (L, base) => (hasOffer(L) ? [['nav.offer', 'offer/']] : []).concat([['nav.privacy', 'privacy/']], feedbackEmail ? [['nav.contact', 'contact/']] : []).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
+const FOOT_ITEMS = [['nav.about', 'about/']].concat(feedbackEmail ? [['nav.help', 'help/'], ['nav.contact', 'contact/']] : []).concat([['nav.privacy', 'privacy/']]);
+// Короткий подвал экрана результата (с 2026-10-21, решение заказчика): оферта, конфиденциальность, помощь и обратная связь + строка ©
+const footShort = (L, base) => (hasOffer(L) ? [['nav.offer', 'offer/']] : []).concat([['nav.privacy', 'privacy/']], feedbackEmail ? [['nav.help', 'help/'], ['nav.contact', 'contact/']] : []).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
 const footLinks = (L, base) => FOOT_ITEMS.slice(0, 1).concat(hasServices(L) ? [['nav.services', 'services/']] : [], hasBusiness(L) ? [['nav.business', 'business/']] : [], hasGift(L) ? [['nav.gift', 'gift/']] : [], hasPair(L) ? [['nav.pair', 'pair/']] : [], L.content.group && L.ui['nav.group'] ? [['nav.group', 'group/']] : [], hasOffer(L) ? [['nav.offer', 'offer/']] : [], FOOT_ITEMS.slice(1)).map(([k, sub]) => `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join(' · ');
 const PROFILE_KEYS = ['D', 'DI', 'DC', 'DS', 'I', 'ID', 'IS', 'IC', 'S', 'SI', 'SC', 'SD', 'C', 'CD', 'CS', 'CI'];
 // Источники к странице «Что такое DISC». Библиографические описания одинаковы во всех языках
@@ -685,6 +692,7 @@ if (missing.length) console.warn('WARNING: locales not found, skipped: ' + missi
 const ONLY = process.env.LANGS ? process.env.LANGS.split(',') : null; // локальная проверка одной локали: LANGS=ru node build.js
 const locales = cfg.languages.filter(code => !missing.includes(code) && (!ONLY || ONLY.includes(code))).map(code => {
   const L = JSON.parse(fs.readFileSync(path.join(SRC, 'locales', code + '.json'), 'utf8'));
+  L.ui['nav.help'] = helpCenter.copy(code).nav;
   temperament.prepare(L);
   if (L.lang !== code) throw new Error(code + '.json: lang mismatch');
   // форма запроса бланка по почте: её абзац в согласии лежит отдельным ключом consentDoc.paperForm —
@@ -841,7 +849,7 @@ for (const L of locales) {
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
     .replace('__JSON_LD__', () => jsonLd(L))
     .replace('__INTRO_JS__', () => introJs.replace(/\nif \(typeof module[^\n]*\n?$/, '\n'))
-    .replace('__COMMON_JS__', () => commonJs).replace('__GRAPH_JS__', () => graphJs)
+    .replace('__COMMON_JS__', () => commonJs + contextHelp(L,'')).replace('__GRAPH_JS__', () => graphJs)
     .replace('__NAV__', () => navHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__FOOT_SHORT__', () => footShortHtml).replace('__MATERIALS__', () => materialsHtml(L, rootRel + pathOf(L.lang), null))
     .replace('__INTRO_HTML__', () => introBuilt)
     .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L))
@@ -1069,7 +1077,7 @@ function writeContentPage(L, sub, opts) {
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
   const socials = socialLinks(L.lang);
-  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/' || sub === 'help/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace('<meta property="og:image:alt" content="__TITLE__">', m => opts.ogAlt ? '<meta property="og:image:alt" content="'+esc(opts.ogAlt)+'">' : m)
@@ -1098,7 +1106,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
       (sub === 'extended-report/' ? mailClickJs + '\n' : '') +
       (opts.localAnswers ? commonJs.replace(/  \(function\(\)\{\s+var A = window\.DISC_ANALYTICS[\s\S]*?\n  \}\)\(\);/, '') : opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
-       opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => opts.pageJs || '').replace('__NO_XBAR__', opts.bare || opts.noXbar ? 'true' : 'false');
+       opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => (opts.pageJs || '') + contextHelp(L,sub)).replace('__NO_XBAR__', opts.bare || opts.noXbar ? 'true' : 'false');
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'), finishMarks(html));
   (writtenSubs[L.lang] = writtenSubs[L.lang] || []).push(sub);
@@ -1824,7 +1832,7 @@ for (const L of locales) {
           `<p class="gf-text"></p><div class="gf-acts"><a class="btn" href="../#test">${escFull(GT.recipient.start)}</a><span class="gf-result" hidden><a href="../">${escFull(GT.recipient.result)}</a> — ${escFull(GT.recipient.resultNote)}</span></div></section>` +
         `<div class="eyebrow">${escFull(GT.eyebrow)}</div><h1>${escFull(GT.h1)}</h1><p class="lead">${escFull(GT.lead)}</p>` +
         `<ul class="xfacts">${GT.facts.map(x => `<li>${escFull(gv(x))}</li>`).join('')}</ul>` +
-        `<p class="small sendstatus giftstatus" id="giftStatus" aria-live="polite" hidden></p>` +
+        `<p class="small sendstatus giftstatus" id="giftStatus" aria-live="polite" hidden></p><a class="small help-status" href="../help/#lostgift">${escFull(GT.faq[4].q)}</a>` +
         `<p class="gift-ctas"><a class="btn" href="#order" data-goal="gift-cta">${escFull(GT.cta)}</a><a class="gift-link" href="#sample">${escFull(GT.sampleLink)}</a></p>` +
         `<h2>${escFull(GT.whoTitle)}</h2><div class="gift-who">${GT.who.map(x => `<div><b>${escFull(x[0])}</b><span>${escFull(x[1])}</span></div>`).join('')}</div>` +
         `<h2 id="sample">${escFull(GT.sampleTitle)}</h2><p>${escFull(GT.sampleText)}</p>` +
@@ -1865,7 +1873,7 @@ for (const L of locales) {
           ` · <a href="../offer/">${escFull(C.offer.h1)} ${arrow(L)}</a> · <a href="../refund/">${escFull(C.refund.h1)} ${arrow(L)}</a></p>`;
       const GTjs = { order: GO, recipient: GT.recipient, sampleName: GT.sampleName, sampleFrom: GT.sampleFrom };
       writeContentPage(L, 'gift/', { navKey: 'nav.services', langs: locales.filter(hasGift), title: gv(GT.title), description: gv(GT.description), crumbs: [{ name: t('nav.services'), href: '../services/', sub: 'services/' }, { name: GT.h1 }],
-        css: giftCss, content, files: ['src/gift.js', 'src/gift.css'].concat(pdfs.map(k => `src/assets/gift/${L.lang}-${k}.pdf`)),
+        css: giftCss+'\n#giftStatus[hidden]+.help-status{display:none}', content, files: ['src/gift.js', 'src/gift.css'].concat(pdfs.map(k => `src/assets/gift/${L.lang}-${k}.pdf`)),
         pageJs: giftJs + `\ninitGift({T: ${JSON.stringify(GTjs).replace(/</g, '\\u003c')}, C: ${JSON.stringify(CT).replace(/</g, '\\u003c')}, G: ${JSON.stringify(GIFT)}, base: ${langPair(L)[0]}, cur: ${jsStr(giftCur(L))}, endpoint: ${jsStr(payEndpoint)}, ` +
           `L: L, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet, email: ${jsStr(feedbackEmail)}, qr: ${jsStr(gqr)}, sampleCode: ${jsStr(SAMPLE.replace(/(.{4})(?=.)/g, '$1-'))}, sampleUrl: ${jsStr(sampleUrl)}, until: ${jsStr(until)}, home: ${jsStr(home)}, site: ${jsStr(gsite)}});` });
     }
@@ -1906,7 +1914,7 @@ for (const L of locales) {
             `<p class="xnote">${escFull(PO.when)}</p>${payMethodsHtml(L)}</div></form>` +
           `<div class="pr-sharecard"><h3>${escFull(PT.compare.shareTitle)}</h3><p class="small">${escFull(PT.compare.shareText)}</p><div id="pcShare"></div></div></section>` +
         // описание отчёта (без хэша и под приглашением)
-        `<p class="pr-status" id="pairStatus" aria-live="polite" hidden></p>` +
+        `<p class="pr-status" id="pairStatus" aria-live="polite" hidden></p><a class="small help-status" href="../help/#pair">${escFull(helpCenter.copy(L.lang).topics.pair[0])}</a>` +
         `<div id="pairLanding"><div class="eyebrow">${escFull(PT.eyebrow)}</div><h1>${escFull(PT.h1)}</h1><p class="lead">${escFull(PT.lead)}</p>` +
           `<ul class="xfacts">${PT.facts.map(x => `<li>${escFull(pv(x))}</li>`).join('')}</ul>` +
           `<p><a class="btn" href="#invite" data-goal="pair-cta">${escFull(PT.cta)}</a></p>` +
@@ -1924,7 +1932,7 @@ for (const L of locales) {
       const pairsJs = Object.fromEntries(Object.entries(C.compatibility.pairs).map(([k, v]) => [k, { summary: v.summary }]));
       const profJs = Object.fromEntries(Object.entries(L.profiles).map(([k, v]) => [k, { name: v.name }]));
       writeContentPage(L, 'pair/', { navKey: 'nav.services', langs: locales.filter(hasPair), title: pv(PT.title), description: pv(PT.description), crumbs: [{ name: t('nav.services'), href: '../services/', sub: 'services/' }, { name: PT.h1 }],
-        css: pairCss, content, files: ['src/pair.js', 'src/pair.css'].concat(sheets.map(i => `src/assets/pair/${L.lang}-${i}.webp`)),
+        css: pairCss+'\n#pairStatus[hidden]+.help-status{display:none}', content, files: ['src/pair.js', 'src/pair.css'].concat(sheets.map(i => `src/assets/pair/${L.lang}-${i}.webp`)),
         pageJs: pairJs + `\ninitPair({T: ${JSON.stringify(PTjs).replace(/</g, '\\u003c')}, pairs: ${JSON.stringify(pairsJs).replace(/</g, '\\u003c')}, profiles: ${JSON.stringify(profJs).replace(/</g, '\\u003c')}, ` +
           `BK: ${BLOCK_KEYS}, price: ${PP.price}, cur: ${jsStr(PP.cur)}, money: ${jsStr(L.content.services.price)}, loc: ${jsStr(L.dateLocale)}, endpoint: ${jsStr(payEndpoint)}, lang: ${jsStr(L.lang)}, home: '../', email: ${jsStr(feedbackEmail)}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
     }
@@ -2211,7 +2219,7 @@ for (const L of locales) {
         writeContentPage(L, 'extended-report/thanks/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: 'DISC · ' + th.h1, description: th.lead, crumbs: crumbs2(th.h1),
           css: bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '',
           content: payMark('ok') + `<div class="eyebrow" id="orderedReport">DISC</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
-            `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p>` +
+            `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p><p><a href="../../help/#missing">${escFull(helpCenter.copy(L.lang).answers.missing[0])}</a></p>` +
             afterDisc +
             fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
             `<p class="seealso"><a href="../../">${escFull(th.back)} ${arrow(L)}</a>${hasGift(L) ? ` · <a href="../../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a>` : ''} · <a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a></p>`,
@@ -2220,7 +2228,7 @@ for (const L of locales) {
         writeContentPage(L, 'extended-report/failed/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: 'DISC · ' + fl.h1, description: fl.lead, crumbs: crumbs2(fl.h1),
           content: payMark('fail') + `<div class="eyebrow" id="orderedReport">DISC</div><h1>${escFull(fl.h1)}</h1><p class="lead">${escFull(fl.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p>` +
-            `<h2>${escFull(fl.tryTitle)}</h2>` + listHtml('ul', fl.try) + `<p class="payretry"><a class="btn" href="../#buy">${escFull(fl.button)}</a></p>` +
+            `<h2>${escFull(fl.tryTitle)}</h2>` + listHtml('ul', fl.try) + `<p><a href="../../help/#charged">${escFull(helpCenter.copy(L.lang).answers.charged[0])}</a></p><p class="payretry"><a class="btn" href="../#buy">${escFull(fl.button)}</a></p>` +
             fill2(`<p class="small muted">${escFull(fl.charged)}</p>`) +
             `<p class="seealso"><a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a> · <a href="../../contact/">${escFull(t('nav.contact'))} ${arrow(L)}</a></p>`,
           pageJs: payJs + `\ninitPayFail({labels: ${orderLabels}, T: ${pick(fl, ['order'])}, lsGet: lsGet, lsSet: lsSet, $: $});` });
@@ -2302,12 +2310,14 @@ for (const L of locales) {
   }
   // /contact/ — форма обратной связи (только при заданном feedbackEmail); разметка из src/contact.js, там же логика страницы
   if (feedbackEmail) {
+    const help = helpCenter.build(L,{esc:escFull,email:feedbackEmail,months:GIFT.months});
+    writeContentPage(L,'help/',help.page);
     const ct = C.contact, maxLabel = '10 ' + (L.ui['contact.mb'] || 'MB');
     // обратная связь: служебная страница без своего текста — в индекс не нужна и в sitemap не идёт, ссылки с неё учитываются (аудит 3, п. 12)
-    writeContentPage(L, 'contact/', { navKey: 'nav.contact', ldType: 'ContactPage', noindex: true, title: ct.title, description: ct.description, crumbs: [{ name: t('nav.contact') }],
-      content: contactHTML({ t, esc: escFull, email: feedbackEmail, maxLabel, h1: ct.h1, lead: ct.lead, pdLabel: pdOn && cfg.sendEndpoint ? pdLabelHtml(L, '../') : '' }),
+    writeContentPage(L, 'contact/', { navKey: 'nav.contact', ldType: 'ContactPage', noindex: true, title: ct.title, description: ct.description, crumbs: [{ name: t('nav.contact') }],disableClickmap:true,noXbar:true,
+      content: contactHTML({ t, esc: escFull, email: feedbackEmail, maxLabel, h1: ct.h1, lead: helpCenter.copy(L.lang).lead, pdLabel: pdOn && cfg.sendEndpoint ? pdLabelHtml(L, '../') : '' }),
       uiKeys: /^(contact\.|intro\.(nameRequired|emailRequired)$|pd\.required$)/, files: ['src/contact.js'],
-      pageJs: contactJs + `initContact({L:L, t:t, esc:esc, $:$, endpoint:${jsStr(cfg.sendEndpoint)}, token:${jsStr(cfg.sendToken)}, email:${jsStr(feedbackEmail)}, maxBytes:${MAX_CONTACT_BYTES}, pdVersion:${jsStr(pdOn && cfg.sendEndpoint ? consentVersion(L) : '')}});` });
+      pageJs: help.stats + '\n' + contactJs + `initContact({subjects:${help.subjects},L:L, t:t, esc:esc, $:$, endpoint:${jsStr(cfg.sendEndpoint)}, token:${jsStr(cfg.sendToken)}, email:${jsStr(feedbackEmail)}, maxBytes:${MAX_CONTACT_BYTES}, pdVersion:${jsStr(pdOn && cfg.sendEndpoint ? consentVersion(L) : '')}});` });
   }
 }
 
@@ -2420,7 +2430,8 @@ for (const L of locales) {
   if(hasServices(L))require('./src/services/build').finish(path.join(OUT,pathOf(L.lang)),L,escFull,langPair(L)[0]);
   const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
   const source = fs.readFileSync(file,'utf8');
-  const html = iqGuide.welcome(source,L,escFull,{siteUrl,urlOf,hls,locales,def,og:OG_LOCALE});
+  const html = iqGuide.welcome(source,L,escFull,{siteUrl,urlOf,hls,locales,def,og:OG_LOCALE})
+    .replace('</body>',()=>'<script>'+contextHelp(L,'iq-pilot/')+'</script></body>');
   fs.writeFileSync(file,html);
   const date = contentDate(L.lang+':'+testPaths.iq, html, [
     'src/locales/'+L.lang+'.json','src/iq-pilot/ru.html','src/iq-pilot/guide.js','src/iq-pilot/international.js'

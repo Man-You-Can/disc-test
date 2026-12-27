@@ -40,7 +40,8 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    tp:[bf.traits.E.name,copy.stable],career:namesOf(career.groups,[...'RIASEC']),at:[a.ui.anx,a.ui.avo]};
  const titles={disc:'DISC',bf:ui['nav.bigfive'],tp:c.temperament.nav,career:career.nav,at:a.names[0]};
  const ax=require('../anxiety').read(lang);
- const T={...copy,reportPrice,allTests:ui['nav.tests'],anxietyTitle:ax.book[0],anxietyOpen:ax.ui[14],lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
+ const help=require('../locales/help/'+lang+'.json');
+ const T={...copy,helpLogin:help.answers.code[0],helpOrder:help.topics.payment[0],reportPrice,allTests:ui['nav.tests'],anxietyTitle:ax.book[0],anxietyOpen:ax.ui[14],lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
    reasons:{disc:copy.whyDisc,bf:copy.whyBigFive,tp:copy.whyTemperament,career:copy.whyCareer,at:copy.whyAttachment},
    sampleUrl:lang==='ru'?'example.pdf':root+'ru/portrait/example.pdf',
    take:bf.nav[0].label,continueTest:c.temperament.cta,email:ui['mail.email'],delete:ui['admin.delete'],offer:ui['nav.offer']};
@@ -66,7 +67,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
-   OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+accountHeader.css)};
+   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+accountHeader.css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
    if(key==='SOCIALS')return socialLinks(lang).html;

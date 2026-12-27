@@ -39,6 +39,11 @@ function initContact(c){
   var topic='', topicCode='';
   try{ var ord=JSON.parse(sessionStorage.getItem('disc.order')||'null'); if(ord){ sessionStorage.removeItem('disc.order'); if(ord.topic==='extended'){ topic='extended'; topicCode=String(ord.code||'').slice(0,900); }
     if(ord.name) $('#cName').value=String(ord.name).slice(0,80); if(ord.subject) $('#cSubj').value=String(ord.subject).slice(0,120); if(ord.email) $('#cEmail').value=String(ord.email).slice(0,120); if(ord.message) $('#cMsg').value=String(ord.message).slice(0,5000); } }catch(e){}
+  // A fixed slug travels across language switches. Never reflect arbitrary URL text.
+  var helpId=location.hash.match(/^#help-([a-z]+)$/)?.[1];
+  if(!topic && !$('#cSubj').value && c.subjects && Object.hasOwn(c.subjects,helpId)){
+    $('#cSubj').value=c.subjects[helpId];
+  }else helpId='';
   var input=$('#cFiles'), list=$('#cList'), total=$('#cTotal'), drop=$('#cDrop'), status=$('#cStatus'), sendBtn=$('#cSend');
   var files=[]; // выбранные объекты File
   var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -140,6 +145,7 @@ function initContact(c){
       if(pdBox){ data.consent=true; data.consentV=c.pdVersion||''; }
       return postJSON(endpoint, data);
     }).then(function(){
+      if(helpId){helpEvent('sent',helpId);helpId='';}
       setStatus('ok', esc(t('contact.sent',{email:em}))); if(window.discOkToast) window.discOkToast(t('contact.sent',{email:em}));
       $('#cSubj').value=''; $('#cMsg').value=''; files=[]; topic=''; render();
       if(window.discTrack) window.discTrack('contact'); // цель Метрики: сообщение отправлено

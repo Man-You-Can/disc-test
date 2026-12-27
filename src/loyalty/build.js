@@ -65,7 +65,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
       <details><summary>${t.insufficient}</summary><p>${t.protect} ${t.small}</p></details>
       <details><summary>${t.withdraw}</summary><p>${t.withdrawHint} ${t.storage}</p></details>
       </section>
-      <div class="lo-row"><a href="${prefix}business/">DISC · ${u.company}</a>${kind?'<a href="'+home+other+'s/">'+t[other].title+'</a>':''}</div></main>`;
+      <div class="lo-row"><a href="${prefix}business/">DISC · ${u.company}</a><a href="${prefix}help/#loyalty">${L.ui['nav.help']}</a><a href="${prefix}contact/">${L.ui['nav.contact']}</a>${kind?'<a href="'+home+other+'s/">'+t[other].title+'</a>':''}</div></main>`;
     write(pathOf(l)+sub+'index.html',`${html}>${head}<title>${title} · DISC</title><meta name="description" content="${esc(description)}">
       <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}">
       <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>

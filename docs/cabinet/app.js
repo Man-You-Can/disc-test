@@ -566,13 +566,17 @@ function reminder(){
 return {guest,action,overview,update,reset,bind,reminder,returning};
 })();
 
+function helpLinks(topic){
+  const prefix=lang==='en'?'/':'/'+lang+'/';
+  return `<a target="_blank" rel="noopener noreferrer" href="${prefix}help/#${topic}">${E(dict.help)}</a> · <a target="_blank" rel="noopener noreferrer" href="${prefix}contact/">${E(dict.contact)}</a>`;
+}
 function auth(mode='login',addr='',confirmed=false){
   main.removeAttribute('aria-busy');main.className='';
   screen=mode;
   header();
   const pin=mode!=='login'&&!confirmed;
   main.innerHTML=(!token&&!testsPath()?btn('ws-welcome','back','','quiet')+workspace.reminder():'')+`<div class="auth"><div><div class="mark"><i></i><i></i><i></i><i></i></div><h1>${T.title}</h1>
-    <p>${T.intro}</p><p>${T.introHint}</p>${go('consult')}</div>
+    <p>${T.intro}</p><p>${T.introHint}</p>${go('consult')}<p>${helpLinks(token||mode==='register'?'invited':'password')}</p></div>
     ${section(mode,form(mode,(mode==='register'?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
       (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
         `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
@@ -988,7 +992,7 @@ async function navigate(k,f={}){
   const html=await screens[k]();
   if(turn!==epoch)return;
   main.innerHTML=banners()+(['create','details'].includes(k)?workspace.reminder():'')+html+
-    `<footer>${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
+    `<footer>${helpLinks(k==='payments'?'payment':'company')}${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
   main.removeAttribute('aria-busy');main.focus({preventScroll:true});window.scrollTo(0,0);
  if(true&&hr()&&['home','payments','results'].includes(k))
    main.querySelector('footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));

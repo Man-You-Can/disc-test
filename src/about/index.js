@@ -20,12 +20,13 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   const files = ['src/about/page.css', 'src/about/page.js', 'src/about/index.js'];
   const localize = text => text.replaceAll('__LANG__', hl(L.lang)).replaceAll('__DIR__', L.dir)
     .replaceAll('__ABOUT_PATH__', pathOf(L.lang)).replaceAll('__MENU_WIDTH__', ru ? '740' : '950');
+  const support = `<a href="../help/">${escFull(L.ui['nav.help'])}</a><a href="../contact/">${escFull(L.ui['nav.contact'])}</a>`;
   const page = { bare: true, noDate: true, ldType: 'AboutPage', files,
     css: localize(css).replace('__SOCIAL_CONTAINER__', socials.container), pageJs: localize(js) };
   if (ru) {
     files.push('src/about-ru.html');
     const c = L.content.careerTest;
-    const content = read('../about-ru.html').replace('{{socialLinks}}',socials.html).replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
+    const content = read('../about-ru.html').replace('{{support}}',support).replace('{{socialLinks}}',socials.html).replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
       .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
       .replace('{{attachmentMethod}}',attachmentMethod).replace('{{attachmentPrivacy}}',attachmentPrivacy)
       .replace('{{careerMethod}}',escFull(c.aboutMethod));
@@ -45,6 +46,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   ).join('');
   const content = localize(template).replaceAll('__ROOT_REL__', pathOf(L.lang) ? '../../' : '../')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (key === 'support') return support;
       if (key === 'accountLinks') return accountLinks;
       if (key === 'socialLinks') return socials.html;
       if (key === 'attachmentMethod') return attachmentMethod;

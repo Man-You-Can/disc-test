@@ -129,7 +129,7 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   const pdf=`<section id="pdf" tabindex="-1"><h2>${e(x.pdf)}</h2><p class="subtitle">${e(c.paper.mail.lead)}</p>
     <div class="pdf-grid">${papers.map(({name,test,href})=>`<a href="${href}#paper-request" data-sheet="${test}" data-goal="services-pdf-${test}"><span><small>PDF · ${e(t.free)}</small><b>${e(name)}</b></span><span>${e(c.paper.mail.button)} ${icon('arrow')}</span></a>`).join('')}</div>
   </section>`;
-  const help=`<div id="help"><b>${e(x.help)}</b><div>${cabinet?a(account+'#consult',t.consult,'outlined'):''}${a('../contact/',ui['nav.contact'],'under')}</div></div>`;
+  const help=`<div id="help"><b>${e(x.help)}</b><div>${cabinet?a(account+'#consult',t.consult,'outlined'):''}${a('../help/',ui['nav.help'],'under')}${a('../contact/',ui['nav.contact'],'under')}</div></div>`;
   const content=`<div id="shop"><span id="extras"></span>${heading}${calculator}${filters}${panel}${pdf}${help}
     <div class="personal-info">${terms}${cv}</div>${freeTests}${checkout?.html||''}</div>`;
   const labels=Object.fromEntries([...packNames,...new Set(Object.values(kits).flat()),'participants','total','offer','qty','tierHint','invalid','size'].map(k=>[k,t[k]]));

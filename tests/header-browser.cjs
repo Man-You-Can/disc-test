@@ -188,8 +188,9 @@ async function run(browser,lang){
   await page.goto(home+'career-test/');
   await measure(390,'career');
   await screenshot('career-390',200);
-  for(const sub of ['career-test/','attachment/','services/','portrait/','business/account/','360-feedback/','business/loyalty/customers/','offer/']){
-    if(sub!=='career-test/')await page.goto(home+sub);
+  for(const sub of ['help/','contact/','career-test/','attachment/','services/','portrait/','business/account/','360-feedback/','business/loyalty/customers/','offer/']){
+    await page.goto(home+sub);
+    assert.equal(await page.locator('.topbar .sitenav a[href$="/help/"]').count(),2,lang+' '+sub);
     for(const width of [725,1024,1440])await measure(width,sub);
   }
   await page.goto(home);

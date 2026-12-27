@@ -258,7 +258,7 @@ function mountPortrait(endpoint,blocks,T){
 
  function premium(complete){
    const price=account?.due??M.price;
-   return `<section class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
+   return `<section id="full" class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
    ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
@@ -303,17 +303,20 @@ function mountPortrait(endpoint,blocks,T){
    }
    await finishLogin(out);
  }
+ function helpLink(id,title){
+   return `<a href="../help/#${id}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`;
+ }
  function login(save=false){
    modal(T.mailLogin,`<p>${T.send}</p>
     <label>${T.email}<input type="email" name="email" dir="ltr" maxlength="64" autocomplete="email" required></label>
-    ${consent(T.consentLogin)}`,T.getLink,async f=>{
+    ${consent(T.consentLogin)}${helpLink('code',T.helpLogin)}`,T.getLink,async f=>{
       const email=f.get('email').trim(),r=await api('request',{email,consent:true});
       if(!dialog.open)return;
       // The previous API omits digits while the site and API roll out separately.
       const digits=r.digits===4?4:8;
       modal(T.inbox,`<p>${address(email)}</p><p>${T.codeHint}</p>
         <label>${T.code}<input dir="ltr" name="code" inputmode="numeric" pattern="[0-9]{${digits}}" maxlength="${digits}" autocomplete="one-time-code" required></label>
-        ${button('login',T.resend,'link')}`,T.login,async g=>{
+        ${button('login',T.resend,'link')}${helpLink('code',T.helpLogin)}`,T.login,async g=>{
         await finishLogin(await api('verify',{id:r.id,code:g.get('code')}),save);
       });
    });
@@ -337,7 +340,7 @@ function mountPortrait(endpoint,blocks,T){
    modal(T.full,`<p>${T.pages}. ${T.snapshot}</p>
     <small>${T.delivery} ${address(email)}</small>
     <label>${T.name}<input name="name" dir="auto" maxlength="60" required autocomplete="given-name"></label>
-    <div>${T.price} ${money(M.price)} · ${T.credited} ${money(credit)}<br><b>${T.due} ${money(due)}</b></div>
+    ${helpLink('payment',T.helpOrder)}<div>${T.price} ${money(M.price)} · ${T.credited} ${money(credit)}<br><b>${T.due} ${money(due)}</b></div>
     ${consent(T.consentBuy)}
     ${check(T.accept+' <a href="../offer/#portrait" target="_blank" rel="noopener">'+T.offer+'</a>')}`,due?T.pay+' '+money(due):T.noCharge,async f=>{
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
@@ -452,6 +455,10 @@ function mountPortrait(endpoint,blocks,T){
        return await openEmail(ticket);
      }
      await refresh();
+     if(!order&&['#reports','#import','#full'].includes(location.hash)){
+       const target=document.getElementById(location.hash.slice(1));
+       target?.scrollIntoView({block:'start'});
+     }
    }catch(e){render();throw e}
    if(order){
      if(failed)msg(T.failed,true);
