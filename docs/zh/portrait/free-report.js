@@ -1,0 +1,199 @@
+'use strict';
+// The same short readings as on the test and in the result email. The account
+// stores only scale totals, so never reconstruct answers or result codes.
+function freeReading(M,T,row,copy){
+ const x=M.clean(row);
+ if(!x)throw Error('Missing result');
+ const {kind:k,v}=x;
+ const rank=M.rank(v),[i,j]=rank;
+ const unit={disc:T.diff,bf:T.percentiles,tp:T.percentiles,career:T.scales,at:T.means}[k];
+ const values=v.map((n,a)=>({
+   label:M.names[k][a],value:k==='at'?M.mean(n):String(n),
+   ratio:k==='at'?(n-100)/400:k==='career'?n/20:k==='disc'?(n+24)/48:n/100
+ }));
+ let title='',intro='',note='',sections=[];
+ if(k==='disc'){
+   // Keep ambiguous or flat scores neutral, as in the account.
+   if(v[i]<=2||v[i]===v[j]){
+     title=T.mixed;
+     intro=v[i]<=2?copy.flat:v.map((n,a)=>n===v[i]?M.names.disc[a]:'').filter(Boolean).join(' · ');
+     sections=v.map((n,a)=>[M.names.disc[a],copy.styles['DISC'[a]].traits.join(' · ')]);
+   }else{
+     const primary='DISC'[i],secondary=v[j]>=Math.max(3,Math.round(v[i]*.4))?'DISC'[j]:'';
+     const key=primary+secondary,profile=copy.profiles[key],style=copy.styles[primary];
+     title=key+' · '+profile.name;
+     intro=profile.summary;
+     sections=[[copy.strengths,...style.strengths],[copy.growth,...style.growth]];
+   }
+ }else if(k==='bf'){
+   const scores=v.slice(0,5);
+   const main=scores.reduce((a,n,b)=>Math.abs(n-50)>Math.abs(scores[a]-50)?b:a,0);
+   title=M.names.bf[main]+' · '+M.level(scores[main]);
+   intro=copy.bf.readings[main][scores[main]<=35?'L':scores[main]>=65?'H':'M'];
+   note=copy.bf.note;
+ }else if(k==='career'){
+   title=M.summary(x);
+   intro=copy.career.note;
+   // Never arbitrarily break a tie at the third position.
+   const cutoff=Math.max(10,v[rank[3]]);
+   sections=rank.filter(a=>v[a]>cutoff).map(a=>[M.names.career[a],copy.career.readings[a]]);
+ }else{
+   // Attachment means are stored in hundredths. The endpoints 2.50 and 3.50
+   // belong to the middle band, unlike the BFAS percentile cutoffs.
+   const band=k==='at'?n=>n<250?'L':n>350?'H':'M':n=>n<=35?'L':n>=65?'H':'M';
+   const key=v.map(band).join('');
+   [title,intro]=copy[k].profiles[key];
+   note=copy[k].note;
+   sections=k==='tp'?[copy.temperament[key]]:[[copy.today,copy.attachment[key].example,copy.attachment[key].practice]];
+ }
+ return {kind:k,title,intro,note,sections,values,unit,name:M.titles[k],derived:row.derived?T.derived:''};
+}
+
+// One A4 page. Use the same local fonts and script shaping as the account.
+// The PDF carries a selectable Unicode text layer alongside the 216 dpi image.
+async function portraitPdf(report,T,date){
+ const canvas=document.createElement('canvas'),W=595,H=842,pad=40,width=W-pad*2;
+ canvas.width=W*3;canvas.height=H*3;
+ const ctx=canvas.getContext('2d',{alpha:false}),rtl=document.documentElement.dir==='rtl';
+ const font=getComputedStyle(document.body).fontFamily;
+ const ink='#18264b',blue='#2456cd',muted='#4d6084',line='#dce6f6',pale='#f1f6ff';
+ const colors=['#d75449','#bd7b12','#16856d','#416bd3'];
+ const text=[],r=report;
+ // Prefer the page fonts, but allow local fallbacks if font downloads are blocked.
+ const sample=r.name+r.title+r.intro+r.values.map(row=>row.label).join('');
+ await Promise.allSettled([400,500,600].map(w=>document.fonts.load(w+' 12px '+font,sample)));
+ ctx.scale(3,3);
+ ctx.direction=rtl?'rtl':'ltr';
+ function box(x,y,w,h,color){
+   ctx.fillStyle=color;ctx.fillRect(rtl?W-x-w:x,y,w,h);
+ }
+ function page(scale,draw){
+   let y=0;
+   function write(str,x,baseline,size,weight,color,end=false,limit=width){
+     ctx.direction=rtl&&!/^(disc-test\.org|[0-9+−-])/.test(str)?'rtl':'ltr';
+     ctx.font=weight+' '+size+'px '+font;
+     const w=Math.min(limit,ctx.measureText(str).width);
+     if(!draw)return;
+     const left=(rtl?W-x:x)-(rtl!==end?w:0);
+     ctx.fillStyle=color;ctx.textAlign='left';ctx.fillText(str,left,baseline,limit);
+     text.push({str,x:left,y:baseline,w,size});
+   }
+   function para(str,size=12,weight=400,color=ink,indent=0){
+     if(!str)return;
+     ctx.direction=rtl?'rtl':'ltr';
+     size*=scale;
+     ctx.font=weight+' '+size+'px '+font;
+     const max=width-indent;
+     const add=s=>{write(s.trim(),pad+indent,y+size,size,weight,color,false,max);y+=size*1.48};
+     let current='';
+     // Retain word spacing and allow line breaks between CJK characters.
+     for(const token of str.trim().split(/(\s+|[\u3000-\u9fff\uf900-\ufaff])/u)){
+       if(!token)continue;
+       if(current&&ctx.measureText(current+token).width>max&&!/^[、。，！？：）」』]/.test(token)){
+         add(current);current='';
+       }
+       if(current||token.trim())current+=token;
+     }
+     if(current.trim())add(current);
+   }
+   if(draw){
+     box(0,0,W,H,'white');box(0,0,W,6,blue);
+     [10,16,12,20].forEach((h,i)=>box(pad+i*6,48-h,4,h,colors[i]));
+     write('disc-test.org',pad+32,47,13,600,ink);
+     // Arabic date formatters insert bidi controls around separators.
+     write(date.replace(/[\u061c\u200e\u200f]/g,''),W-pad,47,11,400,muted,true);
+     box(pad,64,width,1,line);
+   }
+   y=85;
+   para(r.name,26,600);
+   if(r.derived)para(r.derived,10,400,muted);
+   y+=8*scale;
+   para(r.title,16,600,blue);y+=6*scale;
+   para(r.intro);y+=20*scale;
+   para(r.unit,10.5,600,muted);y+=6*scale;
+   const isDisc=r.kind==='disc',isBF=r.kind==='bf';
+   const rowH=(isBF?25:35)*scale;
+   r.values.forEach(({label,value,ratio},i)=>{
+     if(isBF&&i===5)y+=9*scale;
+     if(draw){
+       const color=isDisc?colors[i]:isBF&&i>=5?'#7594d8':blue;
+       const start=pad+width*.52,len=width*.35,zero=isDisc?0.5:0;
+       const mid=y+rowH/2;
+       box(pad,y,width,rowH,i%2?'#f8faff':pale);
+       write(label,pad+10,mid+4*scale,11*scale,500,ink,false,start-pad-18);
+       box(start,mid-3,len,6,line);
+       box(start+Math.min(zero,ratio)*len,mid-3,Math.abs(ratio-zero)*len,6,color);
+       if(isDisc)box(start+len*.5-.5,mid-5,1,10,muted);
+       write(value,W-pad-10,mid+4*scale,11.5*scale,600,ink,true,48);
+     }
+     y+=rowH;
+   });
+   for(const [heading,...lines] of r.sections){
+     y+=17*scale;para(heading,13,600,blue);
+     for(const content of lines){
+       y+=4*scale;
+       if(isDisc&&lines.length>1){
+         if(draw)box(pad,y+7*scale,4,4,blue);
+         para(content,11.5,400,ink,12);
+       }else para(content,11.5);
+     }
+   }
+   if(r.note){y+=15*scale;para(r.note,10.5,400,muted)}
+   if(draw){
+     box(pad,H-56,width,1,line);
+     write('disc-test.org/'+(T.lang==='en'?'':T.lang+'/')+'portrait/',pad,H-32,10,500,blue);
+     write('1 / 1',W-pad,H-32,10,400,muted,true);
+   }
+   return y;
+ }
+ let scale=1;
+ while(page(scale,false)>H-75&&scale>.72)scale-=.025;
+ if(page(scale,true)>H-65)throw Error('Report overflow');
+ const photo=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
+ if(photo?.type!=='image/jpeg')throw Error('PDF image failed');
+ const pdf=singlePage(photo,canvas.width,canvas.height,W,H,text,T.lang);
+ canvas.width=canvas.height=0;
+ return pdf;
+}
+
+// Binary streams use byte offsets, independent of the language in the document.
+function singlePage(photo,px,py,w,h,text,lang){
+ const utf16=str=>'FEFF'+str.split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+ const chunks=[],offsets=[0],encoder=new TextEncoder();
+ let size=0;
+ const append=data=>{
+   const part=typeof data==='string'?encoder.encode(data):data;
+   chunks.push(part);size+=part.size??part.byteLength;
+ };
+ const object=(body,stream)=>{
+   offsets.push(size);append((offsets.length-1)+' 0 obj\n');
+   if(stream){
+     append('<< '+body+' /Length '+(stream.size??stream.byteLength)+' >>\nstream\n');
+     append(stream);append('\nendstream');
+   }else append(body);
+   append('\nendobj\n');
+ };
+ const instructions=['q '+w+' 0 0 '+h+' 0 0 cm /PageImage Do Q','BT 3 Tr'];
+ for(const run of text){
+   const {str,x,y,size:pt}=run;
+   // ActualText preserves the original reading order, including Arabic and CJK.
+   instructions.push('/Span << /ActualText <'+utf16(str)+'> >> BDC',
+     '/F '+pt.toFixed(2)+' Tf '+(run.w/(pt*.556)).toFixed(3)+' 0 0 1 '+x.toFixed(2)+' '+(h-y).toFixed(2)+' Tm (0) Tj EMC');
+ }
+ instructions.push('ET');
+ append('%PDF-1.7\n');
+ object('<< /Type /Catalog /Pages 2 0 R /Lang ('+lang+') >>');
+ object('<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+ object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /PageImage 4 0 R >> /Font << /F 6 0 R >> >> /Contents 5 0 R >>');
+ object('/Type /XObject /Subtype /Image /Width '+px+' /Height '+py+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',photo);
+ object('',encoder.encode(instructions.join('\n')));
+ object('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+ const start=size;
+ append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(const offset of offsets.slice(1))append(String(offset).padStart(10,'0')+' 00000 n \n');
+ append('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+
+const copy={"profiles":{"D":{"name":"成就者","summary":"你直奔目标、行动迅速：主动出击，不经冗长讨论就做决定，也不畏惧阻力。掌控局面、看到可衡量的成果对你很重要。"},"I":{"name":"鼓舞者","summary":"你很容易和人聊起来，能把想法讲得生动，让大家也愿意一起做。你看重别人的认可，喜欢热烈的交流。繁琐的手续和重复的工作很快就会让你感到厌倦。"},"S":{"name":"守护者","summary":"你说到做到，做事有始有终，也愿意支持别人、化解矛盾，让身边的人感到踏实。你看重彼此间的信任，希望提前知道接下来的安排，有时间适应变化。"},"C":{"name":"分析家","summary":"你做事有依据，习惯先核实情况、分析事实，再按标准制定计划。你不喜欢仓促做决定。比起速度和表面效果，你更在意做得对不对、质量好不好。"},"DI":{"name":"开拓者","summary":"干劲与魅力：你能迅速带领大家奔向目标，并善于让人追随。你以魄力和热情说服他人，边走边做决定，但对细节的耐心和审慎往往不足。"},"DC":{"name":"战略家","summary":"你靠高标准做出好成绩，对自己和别人要求都高。你考虑问题有条理，做决定前会先确认依据是否充分。你擅长处理复杂任务，有时却会给人冷淡或过于挑剔的印象。"},"DS":{"name":"实干家","summary":"坚持与可靠：你执着地朝目标前进，却不张扬，而且善始善终。你同时看重自主与稳定，这是难得的组合。"},"ID":{"name":"激励者","summary":"你有冲劲，愿意带头行动，也善于用热情感染别人，让大家认同你的想法和目标。有时你可能会高估自己的能力，忽略细节。"},"IS":{"name":"引路人","summary":"温暖与投入：你让人愿意亲近，善于支持和凝聚他人。关系和氛围对你很重要，而冲突和苛刻的要求会让你感到吃力。"},"IC":{"name":"演说家","summary":"你善于跟人打交道，也重视事实。经过深思熟虑的观点，你能讲得既准确又有说服力。有时你会犹豫，是顺着当下的思路说下去，还是谨慎些，想清楚再开口。"},"SI":{"name":"外交家","summary":"你待人平和友善，能让大家彼此信任。遇到摩擦时，你善于从中调解，给团队提供支持。不过，要开口拒绝别人，或是在大家反对时坚持自己的决定，对你来说并不容易。"},"SC":{"name":"匠人","summary":"可靠与细致：你有条不紊地工作，遵守规则，不慌不忙地把事情做完。你看重稳定和明确的期望，而突变和施压会让你难以承受。"},"SD":{"name":"执行者","summary":"你有耐心，认准目标就会沉下心来把事情做完，很少在不必要的讨论上耗费精力。跟你长期共事的人知道你靠得住，不过有时你也会显得固执。"},"CD":{"name":"把关人","summary":"你坚持高标准，要求自己和别人都把事情做准确。你能很快发现错误，也敢于指出来。你擅长处理专业性强的复杂任务，但有时会显得过于严厉，让人不太敢接近。"},"CS":{"name":"专家","summary":"你做事一向仔细，会逐一核对细节，优先采用经过验证的方法。你的专业能力让人放心，但情况不明朗或变化太快时，你可能会感到吃力。"},"CI":{"name":"顾问","summary":"你能深入分析复杂的问题，也能用通俗的话给别人讲明白。你下结论很慎重，跟人交流却很自然。有时你会犹豫，是再核实一遍，还是先把发现告诉大家。"}},"styles":{"D":{"strengths":["你决策迅速，并勇于为决定负责","你在危机中不慌乱，在他人犹豫时果断行动","你设定远大目标并全力达成","你说话直截了当，毫不含糊"],"growth":["对节奏较慢或较谨慎的人缺乏耐心","倾向于强行推动决定，不愿听取其他方案","言辞生硬，容易让人感到压力"],"traits":["直率","果断","结果导向","独立自主","要求高"]},"I":{"strengths":["你很容易与人建立联系并赢得好感","你能鼓舞和激励团队","你点子多，也能从别人眼中的难题里发现机会","你在困境中依然保持乐观"],"growth":["一时兴起许下的承诺，事后难以兑现","对细节和期限关注不足","倾向于说得多、听得少"],"traits":["善于交际","乐观","热情奔放","有说服力","随性"]},"S":{"strengths":["你经得起时间考验，值得长期信赖","你善于倾听和支持他人","你工作耐心、有条不紊","你能凝聚团队、化解冲突"],"growth":["抗拒变化，即使是有益的变化","很难开口拒绝别人，也不容易坚持自己的立场","为了维持和气而隐藏不同意见"],"traits":["有耐心","可靠","沉稳","关心他人","始终如一"]},"C":{"strengths":["工作质量高，注重细节","判断客观、有逻辑","善于预判风险和制定计划","自律并信守约定"],"growth":["为了追求完美反复修改，容易耽误交付","对自己和他人过于苛刻","沉溺于分析而迟迟不行动"],"traits":["精确","善于分析","谨慎","有条理","内敛"]}},"flat":"你的风格较为均衡：没有哪一种风格特别突出。这通常意味着行为方式灵活，但有时也说明作答时不太确定。主导风格按最高分确定。","strengths":"优势","growth":"成长空间","bf":{"kind":"traits","name":"大五人格","labels":["开放性","尽责性","外向性","宜人性","神经质"],"min":1,"max":99,"percentile":true,"note":"每种特质都有一个 1 到 99 之间的数字：100 个人中有多少人得分比你低。50 正好是中间。分数高或低没有好坏之分：每一端都有自己的优势和风险。","readings":[{"L":"你做事很务实，偏爱简单明了、经得起检验又能派上用场的方法。看得出实际用途时，你也会对抽象的讨论和新的尝试感兴趣。遇到需要凭常识判断、稳妥处理的事，大家很愿意交给你。","M":"你乐于接受有意义的新事物，但不会一味求新。你可能会沉浸在一个想法或一本书里，也能根据实际情况，踏踏实实地按成熟的办法做事。","H":"你对新事物充满兴趣：新想法、新书、新地方、与众不同的观点。你善于发现事物之间的联系，喜欢弄清楚事情的来龙去脉，也懂得欣赏美。一成不变和“向来如此”很快会让你厌倦，在工作中你需要探索的空间。"},{"L":"你做事灵活，常跟着当下的感觉走，愿意随时调整计划，不喜欢太多条条框框。你善于随机应变，但要按时完成任务、坚持做例行工作、兼顾细节，可能得多花些心思。设置提醒、给自己定几条简单的规则会有帮助。","M":"重要的事你会认真对待，其他事则可以灵活处理。你习惯做计划，也会根据实际需要调整安排。","H":"你信守承诺，习惯提前计划，做事有始有终。你很自然地就能把事情安排得井井有条，大家也信得过你。不过，你有时很难放松下来，也不放心把事交给别人做。遇到别人马虎大意，你可能会很恼火。"},{"L":"你懂得节省精力：更喜欢小圈子、深入的交谈和独处的时间。你不追求成为焦点，也不急着发言，但开口之前会先想清楚。","M":"热闹的场合和独处的时光你都能享受。你可以主导谈话，也可以安静倾听，看场合和对象而定。","H":"和人交流、参加活动会让你充满活力。你很容易结识新朋友，喜欢聊天，也常常主动带头。一个人安静地待久了，你容易觉得闷。聊天时，记得也给平时话不多的人留些发言的机会。"},{"L":"你直率而独立：有话直说，不怕争论，把事情放在别人的情绪之前。这在谈判和需要果断决策时很有用，但在人际关系中可能显得生硬。","M":"你在意别人，但也能坚持自己的主张。你乐于助人，但不会委屈自己。","H":"你看重人际关系，能体谅别人的感受，也乐于帮忙。你会尽量把话说得委婉，寻找彼此都能接受的办法。和你共事很轻松，不过有时你会在该坚持立场的时候让步。"},{"L":"你情绪稳定，能从容应对压力，很少焦虑，遇到挫折也能很快缓过来。不过，你有时会低估实际风险，或是忽略别人的担忧。","M":"你对压力的反应和大多数人一样：会担心、会生气，但通常很快就能恢复平静。","H":"你对压力很敏感，容易担心、怀疑自己，遇到不顺心的事可能要很久才能缓过来。这份敏感能帮你及早发现风险，但也很耗精力。留意哪些事能帮你恢复状态，别把焦虑都憋在心里。"}]},"career":{"kind":"interest","name":"职业兴趣测试","labels":["动手实践","研究探索","创意表达","帮助他人","创业经营","组织管理"],"max":20,"note":"六个兴趣方向各包含五项活动，每项计 0 到 4 分。各方向分别计算总分，得分越高，说明你对这类活动越感兴趣。测试不评估能力。","readings":["你喜欢看到亲手劳动的实物成果。寻找能动手组装、试用和改进物品的任务。","你被那些尚无定论的问题吸引。喜欢比较事实、验证解释的工作会很适合你。","你热衷于探索独特的表达方式。留意那些允许提出多种方案并最终打磨出最佳成果的任务。","你希望看到他人因你的参与而有所突破或掌握新技能。请留意与即时反馈的互动。","你热衷于说服他人并做决策。请留意需要频繁与伙伴沟通并推广自己想法的工作。","喜欢将零散信息整合为清晰体系？寻找那些依赖精准度、周密安排和细致关注的任务。"]},"tp":{"kind":"pair","name":"气质类型测试","labels":["外向性","情绪稳定性"],"min":1,"max":99,"percentile":true,"note":"数字表示 100 个人中有多少人得分比你低。","profiles":{"HH":["多血质","你容易带动谈话气氛，计划改变时通常也能很快适应。"],"HL":["胆汁质","你常主动带头，遇到阻碍时反应可能比较强烈。"],"LH":["黏液质","你通常先听后说，即使日常安排被打乱也比较沉稳。"],"LL":["抑郁质","你可能喜欢小圈子，紧张的谈话结束后还会反复回想。"],"MH":["多血质 / 黏液质","计划改变时，你通常能保持冷静。跟不同的人相处时，你有时会主动开启话题，有时更愿意先听一听。"],"ML":["胆汁质 / 抑郁质","气氛一紧张，你很快就能察觉。有时你想找人聊一聊，有时更想自己静一静。"],"HM":["多血质 / 胆汁质","你很容易和别人聊起来。遇到意外时，反应有多强往往取决于这件事对你有多重要。"],"LM":["黏液质 / 抑郁质","你习惯先听别人说。有些变化你很快就能接受，有些则需要多花点时间来适应。"],"MM":["没有主导类型","你的两项分数都在中间范围。想想自己在哪些场合喜欢主动带头，什么时候更愿意先看看情况。"]}},"at":{"kind":"pair","attachment":true,"name":"依恋类型测试","labels":["关系焦虑","回避亲密"],"max":100,"note":"这张地图描述了你关于某些关系的回答。在其他时间这些回答可能会不同。据此无法判断伴侣的感受或情侣的兼容性。","profiles":{"LL":["更接近安全型","在这些关系中，即使每个人都有自己的计划，你通常也能保持亲密感。从回答来看，你很容易寻求支持，也很容易接受它。"],"LM":["焦虑较低，回避程度中等","你很少把交流中的停顿视为对关系的威胁。至于你有多容易分享个人感受，这可以从单独的回答中看出。"],"LH":["更接近回避型","你很少怀疑关系的牢固程度。然而，想到必须展示你需要多少支持，可能会让你感到尴尬。"],"ML":["焦虑程度中等，容易亲近他人","你对回答来说，谈论个人问题和接受支持都相当容易。但你对伴侣对你的态度表达得不够明确。"],"MM":["两项得分均处于中等范围","两种倾向在回答中都没有明显占主导地位。平均值可能来自许多“部分同意”的回答，也可能来自对不同事件的截然不同的反应。"],"MH":["焦虑程度中等，回避较高","回答中明显有将情绪压抑在内心的倾向。在这种情况下的你，对伴侣疏远有多担心，可以在具体情境中进一步确认。"],"HL":["更接近焦虑型","你通常很容易亲近并接受支持。当熟悉的交流模式改变时，你可能会很快产生怀疑，伴侣是否还像以前那样重视你。"],"HM":["焦虑较高，回避程度中等","回答中常流露出对伴侣重要性的担忧。表达自身感受的意愿处于中等水平。"],"HH":["更接近恐惧回避型","回答中明显体现出两种倾向。你可能会因伴侣可能疏远而极度担忧，同时却难以表达亲密对你意味着什么。"]}},"today":"今天尝试什么","temperament":{"HH":["果断","AS","答应接手新项目前，先说清楚要完成手头的哪件事。"],"HL":["果断","AS","结束讨论前，问问大家有没有不同的看法。"],"LH":["果断","AS","会前把提议发给大家，方便开会时一起讨论。"],"LL":["果断","AS","提前要一份议程，准备好自己想说的一点。"],"MH":["果断","AS","下次开会后，记下自己何时发言、原本想说什么，以及听过别人意见后想法有何变化。"],"ML":["果断","AS","下次开会后，记下自己何时发言、原本想说什么，以及听过别人意见后想法有何变化。"],"HM":["果断","AS","结束讨论前，问问大家有没有不同的看法。"],"LM":["果断","AS","会前把提议发给大家，方便开会时一起讨论。"],"MM":["果断","AS","下次开会后，记下自己何时发言、原本想说什么，以及听过别人意见后想法有何变化。"]},"attachment":{"LL":{"example":"争吵之后，你仍然可能生气，但同时也会觉得你们依然在一起。也许这就是为什么你更容易让谈话停下来。","practice":"回想一下，上次你们是如何和解的。请告诉伴侣一个具体的行为，你希望下次能重复一次。"},"LM":{"example":"你或许喜欢伴侣在你经历困难的一天后陪在身边，尽管你暂时不想讲述发生的事。在这种时刻，你最喜欢什么——交谈、安静的陪伴，还是独自一人的时间？","practice":"在下一个艰难的夜晚，试着说出哪种支持现在最适合你。"},"LH":{"example":"当亲密的人问你好不好时，第一个回答可能是“一切都好”。观察一下，之后你是否真的想独自面对情绪。","practice":"如果需要参与，请选择一个小请求，不需要一次性讲述所有事情。"},"ML":{"example":"当熟悉的温暖消息变成简短的“好的”时，你可能会想，我们之间一切都好吗。这里可能需要你准备好谈论这件事。","practice":"试着从你注意到的变化开始，然后问一个开放性问题。这样伴侣就有机会讲述正在发生的事。"},"MM":{"example":"比较一下，你在谈论“二人世界”和“争吵后的沉默”时是如何回答的。在平静时刻和在激烈分歧时，你谈论私事的难易程度一样吗？","practice":"回想一次你感到容易敞开心扉的谈话。是什么帮助了你——时间、地点还是伴侣的话语？试着重现其中一个条件。"},"MH":{"example":"在深入交谈后，你可能想退到一旁。听听看，你是只想休息一下，还是也想了解伴侣是如何理解你所说的话。","practice":"如果你需要暂停，试着说明你什么时候能自己回到谈话中来。选择一个真正适合你的时间。"},"HL":{"example":"吵架后，等待往往比谈话本身更难熬。在不知道何时能和解时，这段空白期可能会让人觉得关系岌岌可危。","practice":"如果很难等待，试着约定下次联系的时间吧。这只是一个小小的请求，即使你们两人都还没准备好讨论争吵本身，也可以给出回应。"},"HM":{"example":"在聚会上，你可能会感到缺乏伴侣的关注。在这种时刻，很容易陷入猜测，而忽略了更直接的问题——此刻你真正想要的是什么？","practice":"试着在心里想出一个具体的需求。如果你感到舒适，可以提出一个能满足该需求的小步骤。"},"HH":{"example":"在坦诚交谈后，有时既想听到温暖的回应，又想独处。这两种需求都值得被重视。它们会在不同的时刻出现。","practice":"当你感到安全时，试着说出你想保持联系的愿望，以及此刻对你重要的界限。细节可以留到以后再说。"}}};
+export function makePdf(M,T,x,date){return portraitPdf(freeReading(M,T,x,copy),T,date)}

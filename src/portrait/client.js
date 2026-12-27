@@ -159,6 +159,30 @@ function mountPortrait(endpoint,blocks,T){
    }
    return list.childElementCount?`<section class="panel more"><div class="row"><h2>${T.moreTests}</h2><a href="../tests/">${T.allTests} ${T.arrow}</a></div><small>${T.outside}</small>${list.outerHTML}</section>`:'';
  }
+ function saveFile(blob,name){
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(blob);link.download=name;
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }
+ function freeButton(x,action){
+   const label=T.freeDownload+' · '+M.titles[x.kind]+' · '+date(x.at);
+   return `<button type="button" class="link free-download" data-do="${esc(action)}" aria-label="${esc(label)}">${icon('download',17)}<span>${esc(T.freeDownload)}</span></button>`;
+ }
+ async function downloadFree(x,ctrl){
+   if(!x)throw Error(T.freeError);
+   const label=ctrl.querySelector('span');
+   ctrl.disabled=true;label.textContent=T.freeWait;
+   try{
+     const {makePdf}=await import('./'+T.freeModule);
+     const blob=await makePdf(M,T,x,date(x.at));
+     const names={disc:'DISC',bf:'Big-Five',tp:'Temperament',career:'Career',at:'Attachment'};
+     const finished=new Date(x.at);
+     const stamp=new Date(x.at-finished.getTimezoneOffset()*60000).toISOString().slice(0,19).replace(/[T:]/g,'-');
+     if(ctrl.isConnected)saveFile(blob,'Selfmio-'+names[x.kind]+'-'+T.lang+'-'+stamp+'.pdf');
+   }catch{throw Error(T.freeError)}
+   finally{ctrl.disabled=false;label.textContent=T.freeDownload}
+ }
  function render(){
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
@@ -193,14 +217,24 @@ function mountPortrait(endpoint,blocks,T){
        `<a class="step-main" href="${availableLink(k)}"><span><strong>${M.titles[k]}</strong><small>${awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k]}</small></span><small class="duration">${awaiting(k)?T.importLocal:icon('clock',15)+minutes(k)}</small>${T.arrow}</a>`}
      </div></li>`;
    }).join('');
-   const archive=saved.map(x=>`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+esc(x.id),T.remove,'link danger')}</details>`).join('');
+   const archive=saved.map(x=>`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const reports=`<section class="panel" id="reports" tabindex="-1"><h2>${T.reports}</h2>${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
-     <small>${T.retention}</small>${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</section>`;
+   const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
+     <div><strong>${M.titles[x.kind]}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small></div>
+     ${freeButton(x,'free:'+x.kind)}</div>`).join('');
+   const freeGroup=`<div class="report-group"><h3>${T.freeReports}</h3>
+     ${freeRows||'<p>'+(account&&canImport?T.found:T.freeEmpty)+'</p>'}${account&&canImport?'<a href="#import">'+T.importLocal+' '+T.arrow+'</a>':''}</div>`;
+   const paidGroup=`<div class="report-group"><h3>${T.purchases}</h3>
+     ${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
+     ${orders?'<small>'+T.retention+'</small>':''}
+     ${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</div>`;
+   const reportCount=count+(account?.orders.length||0);
+   const reports=`<section class="panel" id="reports" tabindex="-1"><h2>${T.reports}</h2>
+     ${orders?paidGroup+freeGroup:freeGroup+paidGroup}</section>`;
    const leftLabel=T.lang==='ru'?(left===1?'Остался 1 тест':'Осталось '+left+' теста'):T.remaining.replace('{n}',left);
    root.innerHTML=`<div class="page-title row"><h1>${T.journey}</h1>
-   <div class="shortcuts">${account?'<a href="#history">'+icon('history',18)+T.history+'</a>':''}<a href="#reports">${icon('folder',18)}${T.reports}${orders?' ('+account.orders.length+')':''}</a><span id="auth-slot"></span></div></div>
+   <div class="shortcuts">${account?'<a href="#history">'+icon('history',18)+T.history+'</a>':''}<a href="#reports">${icon('folder',18)}${T.reports}${reportCount?' ('+reportCount+')':''}</a><span id="auth-slot"></span></div></div>
    <div id="import" class="row account-info" tabindex="-1"><div class="source">${source}${canImport?'<span>'+T.found+'</span>':''}</div>${saveAction}</div>
    <div class="route-layout">
    <section class="trip panel"><div class="trip-head"><div class="gauge" style="--pct:${20*count}%"><strong dir="ltr">${count*20}%</strong></div>
@@ -393,10 +427,12 @@ function mountPortrait(endpoint,blocks,T){
        location.assign('/'+(order.lang==='en'?'':order.lang+'/')+'anxiety/#workbook');
        return;
      }
-     if(action==='file'){
-       const blob=await api('file',{num:id});
-       const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=id+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+     if(action==='free'){
+       const latest=M.combine(account?account.rows:local);
+       if(Object.hasOwn(latest,id))await downloadFree(latest[id],ctrl);
      }
+     if(action==='archive')await downloadFree(account?.rows.find(x=>x.id===id),ctrl);
+     if(action==='file')saveFile(await api('file',{num:id}),id+'.pdf');
      if(action==='remove'||action==='erase'){
        const all=action==='erase';
        modal(all?T.eraseQ:T.removeQ,`<p>${all?T.eraseInfo:T.removeInfo} ${T.stays}</p>`,T.delete,async()=>{

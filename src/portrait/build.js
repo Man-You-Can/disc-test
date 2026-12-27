@@ -49,14 +49,21 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  }
  fs.mkdirSync(folder,{recursive:true});
  if(model(T).price!==299000)throw Error('Refresh portrait terms');
- const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],read('client.js'),
-   'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
- new (require('node:vm').Script)(js);
- const resource=(ext,data)=>{
-   const file='portrait.'+ext;
+ const resource=(ext,data,name='portrait')=>{
+   const file=name+'.'+ext;
    fs.writeFileSync(path.join(folder,file),data);
    return file+'?v='+crypto.createHash('sha256').update(data).digest('hex').slice(0,12);
  };
+ // Load only public copy and the renderer on demand. No result goes in the URL.
+ const freeModule=[read('free.js').split('if(typeof module')[0],read('free-pdf.js'),
+   'const copy='+literal(require('./free-copy')(L))+';',
+   'export function makePdf(M,T,x,date){return portraitPdf(freeReading(M,T,x,copy),T,date)}'].join('\n');
+ T.freeModule=resource('js',freeModule,'free-report');
+ T.freeDownload=ui['pages.pdf.download'];
+ T.freeWait=ui['share.pdfWait'];
+ const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],read('client.js'),
+   'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
+ new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
    OFFER:T.offer,HELP:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+accountHeader.css)};
