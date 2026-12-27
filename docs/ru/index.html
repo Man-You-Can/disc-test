@@ -2031,7 +2031,7 @@ function bindDiscVideo(cfg) {
         const frame = document.createElement('div');
         stage.replaceChildren(frame);
         player = new YT.Player(frame,{
-          host:'https://www.youtube-nocookie.com',
+          host:'https://www.youtube.com',
           videoId:cfg.youtube,
           playerVars:{autoplay:0,playsinline:1,rel:0,hl:L.lang,cc_lang_pref:L.lang,origin:location.origin},
           events:{
