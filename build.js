@@ -118,10 +118,10 @@ const noticeUi = L => ({ 'consent.text': cfg.yandexMetrikaId && analyticsMode(L)
 const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
 const basePath = new URL(siteUrl + '/').pathname; // например "/disc-test/" или "/"
 const navigation = require('./src/navigation/build');
-const youtubeLink = require('./src/navigation/youtube');
+const socialLinks = require('./src/navigation/social-links');
 const navCss = fs.readFileSync(path.join(SRC, 'navigation/style.css'), 'utf8');
 const selfmio = require('./src/selfmio');
-const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__SELFMIO__', selfmio).replace('__NAV_CSS__', () => navCss).replace('__YOUTUBE__', youtubeLink);
+const tpl = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8').replace('__SELFMIO__', selfmio).replace('__NAV_CSS__', () => navCss);
 const BLOCK_KEYS = (tpl.match(/var BLOCK_KEYS = (\[[^\]]+\]);/) || [])[1];
 if (!BLOCK_KEYS) throw new Error('BLOCK_KEYS not found in template');
 const introJs = fs.readFileSync(path.join(SRC, 'intro.js'), 'utf8');
@@ -529,7 +529,7 @@ const SAMPLE_NET = require(path.join(SRC, 'samples.js'));
 const sampleScore = net => { const most = {}, least = {}; const pos = Object.values(net).filter(v => v > 0).reduce((a, b) => a + b, 0), base = (24 - pos) / 4;
   for (const k of Object.keys(net)) { most[k] = Math.max(0, net[k]) + base; least[k] = Math.max(0, -net[k]) + base; } return { most, least, net }; };
 const pct = net => Math.round((net + 24) / 48 * 100);
-const pageTpl = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8').replace('__YOUTUBE__', youtubeLink);
+const pageTpl = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8');
 const styleBlock = (tpl.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
 // Общие ссылки меню и подвала. В меню бланк идёт после четырёх стилей, в подвале — перед вопросами.
 const DISC_BASICS = [['nav.disc', 'disc/'], ['nav.styles', 'styles/']];
@@ -830,6 +830,7 @@ for (const L of locales) {
     locales.map(x => `<li role="none"><a role="option" href="${href(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}" aria-selected="${x.lang === L.lang}" tabindex="-1">${flag(x.lang)}<span>${esc(x.name)}</span></a></li>`).join('') +
     `</ul></div>`;
   const links = locales.map(x => `<a href="${href(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}"${x.lang === L.lang ? ' aria-current="page"' : ''}>${flag(x.lang)}<span>${esc(x.name)}</span></a>`).join('');
+  const socials = socialLinks(L.lang);
   const html = tpl
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(L.title)).replace(/__DESC__/g, esc(L.description))
@@ -847,6 +848,8 @@ for (const L of locales) {
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body)
     .replace(/__BRAND__/g, esc(L.brand)).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
     .replace('__LANG_SWITCHER__', () => switcher).replace('__LANG_LINKS__', () => links).replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
+    .replace('__SOCIALS__', () => socials.html)
+    .replace('__SOCIAL_CONTAINER__', socials.container).replace('__SOCIAL_ANCHOR__', socials.anchor)
     .replace(/__FOOTER__/g, esc(L.ui.footer)).replace(/__ADMIN_LINK__/g, esc(L.ui.adminLink)).replace('__LEGAL__', () => payMethodsHtml(L) + rightsHtml(L))
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
@@ -1065,6 +1068,7 @@ function writeContentPage(L, sub, opts) {
   // opts.bare — самостоятельная страница (лендинг): без шапки сайта (название и выбор языка), пунктов меню, хлебных крошек и подвала; opts.css — стили только этой страницы
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
+  const socials = socialLinks(L.lang);
   const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
@@ -1083,6 +1087,8 @@ function writeContentPage(L, sub, opts) {
     .replace('__CONTENT__', () => opts.content.replace(/\*\*([^*<>]+?)\*\*/g, '<b>$1</b>') + updatedHtml)
     .replaceAll('__SELFMIO__', selfmio)
     .replace('__CTA_FLOAT__', () => opts.content.includes('class="cta cta-top') || opts.content.includes('id="embedTest"') ? `<a class="btn ctafloat no-print" id="ctaFloat" href="${homeHref}" data-goal="cta-float">${esc(t('cta.button'))}</a>` : '')
+    .replace('__SOCIALS__', () => socials.html)
+    .replace('__SOCIAL_CONTAINER__', socials.container).replace('__SOCIAL_ANCHOR__', socials.anchor)
     .replace(/__FOOTER__/g, esc(opts.footer || L.ui.footer))
     .replace(/^ *__FOOT_NOTE__\r?\n/m, () => opts.privacy ? `    <div class="privacy">${esc(opts.privacy)}</div>\n` : '')
     .replace('__LEGAL__', () => (opts.freeTest ? '' : payMethodsHtml(L)) + (sub === 'contact/' ? legalHtml(L) : '') + rightsHtml(L)).replace('__LANG_LINKS__', () => links)

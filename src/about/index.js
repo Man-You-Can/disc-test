@@ -1,6 +1,6 @@
 // Статический HTML на языке страницы. Русская версия содержит отдельную биографию и ссылки.
 const fs = require('fs');
-const youtubeLink = require('../navigation/youtube');
+const socialLinks = require('../navigation/social-links');
 const path = require('path');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8').trim();
 const template = read('international.html');
@@ -16,15 +16,16 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
     <h3>${escFull(at.names[1])}</h3><p>${escFull(at.ui.lead)}</p><span class="df-time">${escFull(at.ui.facts)}</span>
     <a class="df-inline" href="../attachment/">${escFull(at.ui.start)} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a></div>`;
   const ru = L.lang === 'ru';
+  const socials = socialLinks(L.lang);
   const files = ['src/about/page.css', 'src/about/page.js', 'src/about/index.js'];
   const localize = text => text.replaceAll('__LANG__', hl(L.lang)).replaceAll('__DIR__', L.dir)
     .replaceAll('__ABOUT_PATH__', pathOf(L.lang)).replaceAll('__MENU_WIDTH__', ru ? '740' : '950');
   const page = { bare: true, noDate: true, ldType: 'AboutPage', files,
-    css: localize(css), pageJs: localize(js) };
+    css: localize(css).replace('__SOCIAL_CONTAINER__', socials.container), pageJs: localize(js) };
   if (ru) {
     files.push('src/about-ru.html');
     const c = L.content.careerTest;
-    const content = read('../about-ru.html').replace('{{youtubeLink}}',youtubeLink).replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
+    const content = read('../about-ru.html').replace('{{socialLinks}}',socials.html).replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
       .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
       .replace('{{attachmentMethod}}',attachmentMethod).replace('{{attachmentPrivacy}}',attachmentPrivacy)
       .replace('{{careerMethod}}',escFull(c.aboutMethod));
@@ -45,7 +46,7 @@ module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackE
   const content = localize(template).replaceAll('__ROOT_REL__', pathOf(L.lang) ? '../../' : '../')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (key === 'accountLinks') return accountLinks;
-      if (key === 'youtubeLink') return youtubeLink;
+      if (key === 'socialLinks') return socials.html;
       if (key === 'attachmentMethod') return attachmentMethod;
       if (key === 'attachmentPrivacy') return attachmentPrivacy;
       if (key === 'attachmentCard') return attachmentCard;

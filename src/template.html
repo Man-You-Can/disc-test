@@ -503,8 +503,8 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-vis
 .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
 .foot .row2 .footlinks{grid-column:1/-1}
-.foot .youtube-link{margin-block:-11px;margin-inline-end:-8px}
-.foot .youtube-link:hover{background:var(--soft)}
+.foot __SOCIAL_CONTAINER__{margin-block:-11px;margin-inline-end:-8px}
+.foot __SOCIAL_ANCHOR__:hover{background:var(--soft)}
 .foot .privacy,.foot .legal,.foot .rights{margin-top:6px}
 /* короткий подвал на экране результата (класс short ставит renderReport): только оферта, конфиденциальность, обратная связь и строка © */
 .foot .footshort{display:none}
@@ -834,7 +834,7 @@ __FLAG_SPRITE__
   <div class="progmeta" id="progmeta" hidden></div>
   <main id="view">__INTRO_HTML__</main>
   <footer class="foot">
-    <div class="row2"><span>__FOOTER__</span>__YOUTUBE__<span class="footlinks">__FOOT_LINKS__ · <button class="link" id="adminLink" type="button">__ADMIN_LINK__</button></span></div>
+    <div class="row2"><span>__FOOTER__</span>__SOCIALS__<span class="footlinks">__FOOT_LINKS__ · <button class="link" id="adminLink" type="button">__ADMIN_LINK__</button></span></div>
     __MATERIALS__
     <div class="footshort footlinks">__FOOT_SHORT__</div>
     __LEGAL__
