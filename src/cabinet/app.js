@@ -80,6 +80,7 @@ if(verifiedTabs)verifiedTabs.onmessage=async()=>{
 let initial=location.hash.slice(1);
 let token=initial.startsWith('invite=')?initial.slice(7):'';
 history.replaceState(null,'',location.pathname);
+const visit=trackCabinet('company',lang);
 let session,org,screen,filters={},epoch=0,controller=new AbortController(),tmp={},test,objectUrl,toastTimer,poll;
 const E=v=>String(v??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
 const tr=k=>T[k]||k;
@@ -603,7 +604,7 @@ async function navigate(k,f={}){
   main.removeAttribute('aria-busy');main.focus();window.scrollTo(0,0);
 }
 async function boot(want='',choose){
-  try{session=await api('session');}catch(e){
+  try{session=await api('session');visit('signed');}catch(e){
     if(e.api!=='session')throw e;
     if(want==='consult')return navigate('consult');
     return auth(want==='register'||token?'register':'login');
@@ -780,6 +781,7 @@ async function submitForm(f){
       if(e.api!=='link')throw e;
       auth(op,b.email);return toast(dict.confirmation.link,true);
     }
+    visit(op==='register'?'register':'login');
     tabs?.postMessage('clear');return boot(location.pathname.includes('/tests/')?'mine':'');
   }
   if(op==='filter')return navigate(screen,{tab:filters.tab,group:filters.group,...b});

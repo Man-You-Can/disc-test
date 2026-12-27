@@ -222,6 +222,65 @@ function initAccountLanguage(picker,onChange){
     else links[(i+(e.key==='ArrowDown'?1:n-1))%n].focus();
   });
 }
+const trackCabinet = (function accountVisits(config, kind, lang) {
+  const noop = () => {};
+  if (!config || location.hostname !== config.host || navigator.webdriver || window.top !== window.self) return noop;
+  const key = 'disc.accountVisit.' + kind;
+  let visit, visible = false, signed = false, login = '';
+  const dayOf = ms => Math.floor((ms + 10800000) / 86400000);
+  const gap = (day, last) => Number.isInteger(last) && last <= day ? Math.min(367, day - last) : -1;
+  function send(step) {
+    try {
+      if (!visit) return;
+      const {id, lang, gap, localGap, entry} = visit;
+      fetch(config.url, {method:'POST', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', keepalive:true,
+        body:JSON.stringify({action:'accountVisit', token:config.token, kind, id, lang, gap, localGap, entry, step})}).catch(noop);
+    } catch {}
+  }
+  function open() {
+    try {
+      const now = Date.now(), day = dayOf(now);
+      let stored, available = true;
+      try {
+        if (localStorage.getItem('disc.nostat') === '1') return;
+        stored = JSON.parse(localStorage.getItem(key));
+      } catch { available = false; }
+      const previous = stored?.at;
+      const days = stored?.days || {};
+      if (previous <= now && now - previous < 1800000 && dayOf(previous) === day && stored.visit?.id) {
+        visit = stored.visit;
+      } else {
+        visit = {id:crypto.randomUUID(), lang, gap:gap(day, dayOf(previous)), localGap:gap(day, days[lang]),
+          entry:kind === 'company' && location.pathname.endsWith('/tests/') ? 'tests' : 'main'};
+        days[lang] = day;
+      }
+      try {
+        if (available) localStorage.setItem(key, JSON.stringify({at:now, visit, days}));
+      } catch { available = false; }
+      if (!available) visit.gap = visit.localGap = -2;
+      send('open');
+      if (login || signed) send(login || 'signed');
+    } catch {}
+  }
+  function show() {
+    if (visible || document.visibilityState !== 'visible') return;
+    visible = true;
+    document.removeEventListener('visibilitychange', show);
+    try {
+      if (navigator.locks) return void navigator.locks.request(key, open).catch(open);
+    } catch {}
+    open();
+  }
+  document.addEventListener('visibilitychange', show);
+  show();
+  return step => {
+    if (step === 'signed') {
+      if (signed || login) return;
+      signed = true;
+    } else login = step;
+    send(step);
+  };
+}).bind(null,{"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org"});
 'use strict';
 function portraitTrail(T,esc){
 const routeIcon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
@@ -457,6 +516,7 @@ function mountPortrait(endpoint,blocks,T){
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
  if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
    try{localStorage.setItem(syncKey,String(Date.now()))}catch{}
@@ -679,6 +739,7 @@ function mountPortrait(endpoint,blocks,T){
    inside.querySelector('input,button')?.focus();
  }
  async function finishLogin(out,save=false){
+   visit('login');
    sessionId=out.sessionId;clearLegacy();dialog.close();
    try{await refresh()}catch(e){
      if(e.code==='login')throw Error(T.cookie);
@@ -757,6 +818,7 @@ function mountPortrait(endpoint,blocks,T){
    clearLegacy();
    sessionId=result.sessionId||'';
    account=result.guest?null:result;
+   if(account)visit('signed');
    render();
  }
  function poll(i){

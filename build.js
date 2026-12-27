@@ -2388,9 +2388,11 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
   .replace(/__CONTACT__/g, escFull(feedbackEmail)));
 
 const accountHeader = require('./src/navigation/account-header')(locales,{nav:L=>navHtmlFor(L,'/',null),fonts:FONTS});
-if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS,accountHeader);
+const visitConfig = visitStats && {url:cfg.sendEndpoint, token:cfg.sendToken || '', host:new URL(cfg.siteUrl).hostname};
+const accountCounter = 'const trackCabinet = (' + require('./src/account-visits') + ').bind(null,' + JSON.stringify(visitConfig) + ');';
+if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS,accountHeader,accountCounter);
 for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS,{
-  L,pathOf,hl,escFull,arrow,accountHeader,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L),
+  L,pathOf,hl,escFull,arrow,accountHeader,accountCounter,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L),
   typography:FONTS[L.lang]||FONTS.default,reportPrice:L.content.services.price.replace('{price}',servicePrice(L))
 });
 // The free IQ result stays local. Only the optional order submits responses.

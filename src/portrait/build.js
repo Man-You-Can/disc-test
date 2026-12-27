@@ -16,7 +16,7 @@ const russianDocs={
   refund:['Для полного портрета личности применяются общие правила возврата персональных отчётов. При расчёте возврата учитывается фактически внесённая доплата.']
 };
 const literal=x=>JSON.stringify(x).replace(/</g,'\\u003c');
-module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,arrow,accountHeader,fonts,reportPrice,typography}){
+module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,arrow,accountHeader,accountCounter,fonts,reportPrice,typography}){
  const {lang,ui,content:c}=L,base=path.join(out,pathOf(lang)),folder=path.join(base,'portrait');
  const copy=require('../locales/portrait/'+lang+'.json');
  const a=require('../attachment/lang/'+lang+'.json'),bf=c.bigfive,career=c.careerTest;
@@ -49,7 +49,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  }
  fs.mkdirSync(folder,{recursive:true});
  if(model(T).price!==299000)throw Error('Refresh portrait terms');
- const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,read('trail.js'),read('route.js').split('if(typeof module')[0],read('client.js'),
+ const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],read('client.js'),
    'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
  const resource=(ext,data)=>{

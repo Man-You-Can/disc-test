@@ -26,7 +26,7 @@ function questions(L,lang){
     cr:{items:prompts,scale:cr.options,names:names(cr.groups),prompt:cr.prompt},
     at:{items:at.questions,scale:at.ui.labels,profiles:at.profiles,intro:at.ui.intro,names:{anx:at.ui.anx,avo:at.ui.avo}}};
 }
-function build(out,locales,endpoint,keys,accountHeader){
+function build(out,locales,endpoint,keys,accountHeader,accountCounter){
   if(!enabled)return;
   accountHeader??=require('../navigation/account-header')(locales);
   const dir=path.join(out,'cabinet');
@@ -54,7 +54,7 @@ function build(out,locales,endpoint,keys,accountHeader){
     fs.writeFileSync(path.join(dir,'thinking-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+'].questions.thinking='+JSON.stringify(thinking)+';');
   }
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
-  fs.writeFileSync(path.join(dir,'app.js'),source('app.js')+'\n'+accountHeader.script+'\n');
+  fs.writeFileSync(path.join(dir,'app.js'),accountCounter+'\n'+source('app.js')+'\n'+accountHeader.script+'\n');
   fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+accountHeader.css);
   if(process.env.LOYALTY_SITE==='1'&&process.env.LOYALTY_CABINET!=='0')require('../loyalty/bridge')({dir,data});
   const hash=require('node:crypto').createHash('sha256');

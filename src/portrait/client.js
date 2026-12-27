@@ -28,6 +28,7 @@ function mountPortrait(endpoint,blocks,T){
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
  if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
    try{localStorage.setItem(syncKey,String(Date.now()))}catch{}
@@ -250,6 +251,7 @@ function mountPortrait(endpoint,blocks,T){
    inside.querySelector('input,button')?.focus();
  }
  async function finishLogin(out,save=false){
+   visit('login');
    sessionId=out.sessionId;clearLegacy();dialog.close();
    try{await refresh()}catch(e){
      if(e.code==='login')throw Error(T.cookie);
@@ -328,6 +330,7 @@ function mountPortrait(endpoint,blocks,T){
    clearLegacy();
    sessionId=result.sessionId||'';
    account=result.guest?null:result;
+   if(account)visit('signed');
    render();
  }
  function poll(i){
