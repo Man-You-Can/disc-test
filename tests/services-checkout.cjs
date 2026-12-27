@@ -24,9 +24,9 @@ function mock(){
         orgs=[{id:'one',country:b.country,legal:b.legal,status:'active',role:'owner'}];return {id:'one'};
       case 'logout':user=null;return {};
       case 'price':{
-        const currency=require('../src/locales/'+b.lang+'.json').content.services.currency;
+        const {currency}=tariffs[b.lang];
         const n=b.cart[0].qty;
-        const p=quote(b.cart.map(x=>x.sku),n,tariffs[currency]);
+        const p=quote(b.cart.map(x=>x.sku),n,tariffs[b.lang]);
         const cart=p.lines.map(({sku,unit})=>({sku,qty:n,unit:unit+(changePrice?100:0)}));
         return {currency,qty:p.count,unit:cart.length===1?cart[0].unit:null,amount:cart.reduce((s,x)=>s+x.qty*x.unit,0),cart};
       }
@@ -110,7 +110,7 @@ async function run(browser,lang,backend=mock()){
     await page.locator('#calc a[href="#catalog"]').click();
     await page.locator('#workKit > summary').click();
     await open('#workKit [data-buy]');
-    const expected=money(L.dateLocale,currency,quote(kits.workKit,10,tariffs[currency]).amount);
+    const expected=money(L.dateLocale,currency,quote(kits.workKit,10,tariffs[lang]).amount);
     assert.equal(await $('[data-amount]').textContent(),expected);
     await page.keyboard.press('Escape');
     await page.locator('#workKit a[href="#calc-workKit"]').click();
@@ -145,7 +145,7 @@ async function run(browser,lang,backend=mock()){
     assert.equal(stepCount('company'),1);assert.equal(stepCount('order'),1);
     const order=calls.find(x=>x.op==='order').b;
     assert.equal(order.currency,currency);
-    assert.equal(order.amount,quote(kits.careerKit,25,tariffs[order.currency]).amount);
+    assert.equal(order.amount,quote(kits.careerKit,25,tariffs[lang]).amount);
     assert.deepEqual(order.cart.map(({qty,sku})=>[qty,sku]),[[25,'BF'],[25,'CAREER']]);
     await backend.paid?.(order);
     if(backend.paid){

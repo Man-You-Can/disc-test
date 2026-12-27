@@ -1,7 +1,8 @@
 'use strict';
 // node tests/cabinet-workspace.cjs after build.js. All traffic stays inside Playwright.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const pw=require('playwright'),config=require('../site.config.json'),estimate=require('../src/cabinet/estimate').bind(null,require('../src/services/pricing').tariffs);
+const {tariffs}=require('../src/services/pricing');
+const pw=require('playwright'),config=require('../site.config.json'),estimate=require('../src/cabinet/estimate').bind(null,tariffs);
 const docs=path.resolve(__dirname,'../docs'),host=new URL(config.siteUrl).origin;
 const now='2026-03-04T10:00:00Z';
 const pathFor=lang=>(lang==='en'?'':'/'+lang)+'/business/account/';
@@ -17,32 +18,33 @@ function catalogPrice(lang,amount){
 function compare(){
   if(process.env.CABINET_CATALOG){
     const catalog=require(path.resolve(process.env.CABINET_CATALOG));
-    for(const lang of ['ru','de','fr','en'])for(const kind of [0,1,2])for(let n=1;n<=(kind===2?500:1000);n++)for(const stock of [0,2,47,51,100]){
+    for(const lang of config.languages)for(const kind of [0,1,2])for(let n=1;n<=(kind===2?500:1000);n++)for(const stock of [0,2,47,51,100]){
       const skus=[['DISC'],['BF'],['BF','CAREER']][kind];
       const available=sku=>sku==='CAREER'?Math.floor(stock/2):stock;
       const bill=catalog.shortage(skus.map(sku=>({sku,qty:n-available(sku)})).filter(x=>x.qty>0),lang);
-      const local=estimate(kind,n,require('../src/locales/'+lang+'.json').content.services.currency,Object.fromEntries(skus.map(sku=>[sku,{available:available(sku)}])));
+      const local=estimate(kind,n,lang,Object.fromEntries(skus.map(sku=>[sku,{available:available(sku)}])));
       if(bill)assert.equal(local.currency,bill.currency);
       assert.deepEqual(local.cart,bill?.cart||[]);
       assert.equal(local.amount,bill?.amount||0);
       assert.equal(local.extra,bill?.extra||0);
     }
-    console.log('50000 server comparisons passed');
+    console.log('162500 server comparisons passed');
   }
-  for(const currency of ['RUB','USD','EUR'])for(const kind of [0,1,2]){
-    assert.equal(estimate(kind,0,currency),null);
-    assert.equal(estimate(kind,kind===2?501:1001,currency),null);
-    assert.equal(estimate(kind,1.3,currency),null);
+  for(const lang of config.languages)for(const kind of [0,1,2]){
+    const {standard,bfTen}=tariffs[lang];
+    assert.equal(estimate(kind,0,lang),null);
+    assert.equal(estimate(kind,kind===2?501:1001,lang),null);
+    assert.equal(estimate(kind,1.3,lang),null);
     for(const n of [1,2,3,5,9,10,24,25,49,50,99,100,500]){
-      const q=estimate(kind,n,currency);
+      const q=estimate(kind,n,lang);
       const qty=Math.max(3,kind===2?n*2:n);
-      const base=(currency==='RUB'?[59000,49000,39000]:[349,299,249])[qty>=100?2:qty>=50?1:0];
+      const base=standard[qty>=100?2:qty>=50?1:0];
       assert.equal(q.qty,qty);
-      assert.equal(q.amount,qty*base-(kind&&n>=10&&qty<50?n*(currency==='RUB'?10000:50):0));
+      assert.equal(q.amount,qty*base-(kind&&n>=10?n*Math.max(0,base-bfTen):0));
     }
   }
-  assert.equal(estimate(2,7,'USD',{BF:{available:7},CAREER:{available:7}}).amount,0);
-  assert.equal(estimate(0,10,'RUB',{DISC:{available:2}}).amount,472000);
+  assert.equal(estimate(2,7,'en',{BF:{available:7},CAREER:{available:7}}).amount,0);
+  assert.equal(estimate(0,10,'ru',{DISC:{available:2}}).amount,472000);
 }
 async function run(engine,width){
   const browser=await pw[engine].launch({headless:true});
@@ -59,7 +61,7 @@ async function run(engine,width){
   function reply(op,b){
     const fresh=mode==='fresh';
     const currency=require('../src/locales/'+b.lang+'.json').content.services.currency;
-    const units=currency==='RUB'?[59000,59000,49000,39000]:[349,349,299,249];
+    const [a,b50,b100]=tariffs[b.lang].standard,units=[a,a,b50,b100];
     switch(op){
       case 'session':return mode==='guest'?{error:'session'}:{orgs:mode==='new'?[]:[org()],invites:[],user:{name:'Алексей',email:'qa@example.invalid'}};
       case 'login':mode='owner';return {};
@@ -71,10 +73,10 @@ async function run(engine,width){
       case 'details':return {company:org(),items:[]};
       case 'people':case 'mine':case 'loyaltyMine':case 'feedbackTasks':return {items:[],tasks:[],pools:[]};
       case 'archive':return {items:[{id:'P',title:'Поддержка',state:'ready',revision:2,created:now,language:locale}]};
-      case 'reprice':return {offer:stock===10?null:{count:8,...estimate(0,8,currency)}};
+      case 'reprice':return {offer:stock===10?null:{count:8,...estimate(0,8,b.lang)}};
       case 'payments':return {balance:balance(),currency,rates:Object.fromEntries(prices.map(k=>[k,units])),
         requests:[],items:fresh?[]:[{order_no:'demo',status:'paid',account_cart:[{sku:history,qty:12,unit:59000}],amount:708000,currency:'RUB',created_at:now}]};
-      case 'price':return estimate(b.cart.length>1?2:b.cart[0].sku==='BF'?1:0,b.cart[0].qty,currency);
+      case 'price':return estimate(b.cart.length>1?2:b.cart[0].sku==='BF'?1:0,b.cart[0].qty,b.lang);
       case 'order':assert.equal(b.currency,currency);assert.equal(b.amount,b.cart.reduce((n,x)=>n+x.unit*x.qty,0));return {payment_url:'https://example.invalid/test',pay_until:now};
       case 'confirm':return {purpose:'register',email:'qa@example.invalid'};
       default:errors.push('Unexpected request '+op);return {error:'invalid'};
@@ -130,8 +132,8 @@ async function run(engine,width){
     for(locale of locales){
       await go('guest','.sm-order-box');
       await check('guest');
-      const ru=locale==='ru';
-      await publicPrice(locale,ru?590000:3490);
+      const {standard,bfTen}=tariffs[locale];
+      await publicPrice(locale,10*standard[0]);
       assert.equal(await count('.sm-intent'),3);
       assert.equal(await page.getAttribute('html','dir'),locale==='ar'?'rtl':'ltr');
       for(const url of await page.locator('.sm-foot a').evaluateAll(as=>as.map(a=>a.href))){
@@ -140,14 +142,14 @@ async function run(engine,width){
       }
       await act('ws-tab',1);assert.equal(await count('.sm-score'),4);
       await act('ws-kind',1);assert.equal(await count('.sm-score'),5);
-      await publicPrice(locale,ru?490000:2990);
+      await publicPrice(locale,10*bfTen);
       await act('ws-kind',2);assert.equal(await count('.sm-score'),6);
       await act('ws-count',25);await check('career');
-      const packagePrice=ru?2450000:14950;
+      const packagePrice=50*standard[1];
       await publicPrice(locale,packagePrice);
       await act('ws-rates');await ready('dialog table');
       const table=await page.locator('dialog tbody tr:first-child td').allTextContents();
-      assert.deepEqual(table.slice(1).map(clean),(ru?[59000,49000,39000]:[349,299,249]).map(n=>catalogPrice(locale,n)));
+      assert.deepEqual(table.slice(1).map(clean),standard.map(n=>catalogPrice(locale,n)));
       assert.doesNotMatch(await page.innerText('dialog'),/\bRUB\b|\{date\}|undefined/);
       await act('close');
       await act('ws-buy');await ready('form[data-op=register]');
@@ -155,13 +157,13 @@ async function run(engine,width){
       assert(!('region' in await page.evaluate(()=>JSON.parse(sessionStorage.getItem('selfmio.company.choice')))));
       await act('ws-welcome');await ready('.sm-intent');
       await go('owner','.sm-draft');await check('owner');
-      assert(clean(await page.innerText('.sm-draft')).includes(catalogPrice(locale,ru?472000:2792)),locale+' signed-in price');
+      assert(clean(await page.innerText('.sm-draft')).includes(catalogPrice(locale,8*standard[0])),locale+' signed-in price');
       assert.equal(await page.getAttribute('[role=progressbar]','aria-valuenow'),'80');
       assert.equal(await page.getAttribute('[data-a=open]','data-v'),'P');
       await act('ws-refill');await ready('#price [data-a=order]');
       assert.equal(await page.inputValue('[name=qty]'),'8');
       assert.equal(calls.filter(x=>x.op==='reprice').length,2);
-      assert.equal(clean(await page.textContent('#price .bill h2')),catalogPrice(locale,ru?472000:2792));
+      assert.equal(clean(await page.textContent('#price .bill h2')),catalogPrice(locale,8*standard[0]));
       assert(!calls.some(x=>x.op==='order'));
       await check('payments');
     }
@@ -176,12 +178,12 @@ async function run(engine,width){
     await page.fill(field,'49');assert.equal(await count('.sm-total [data-a=ws-count]'),1);
     await act('ws-step',1);assert.equal(await page.inputValue(field),'50');
     await act('ws-kind',2);
-    for(const lang of ['fr','de','en','ru','ar']){
+    for(const lang of ['fr','de','en','es','id','zh','zh-hant','ru','ar']){
       await click('#language summary');await click('#language a[data-lang='+lang+']');
       await ready('html[data-locale="'+lang+'"] .sm-total');
       assert.equal(await page.inputValue(field),'50');
       assert.equal(await page.getAttribute('[data-a=ws-kind][data-v="2"]','aria-pressed'),'true');
-      await publicPrice(lang,lang==='ru'?3900000:24900);
+      await publicPrice(lang,100*tariffs[lang].standard[2]);
     }
     await act('ws-kind',0);
     await act('ws-count',10);

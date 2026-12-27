@@ -124,8 +124,8 @@ async function switchLanguage(next){
   }
   if(cart&&$('[data-op=quote]')){
     for(const sku of paid)$('[name='+skuField(sku)+']').value=cart.find(x=>x.sku===sku)?.qty||0;
-    if(quote&&quote.currency!==dict.display.currency)await showQuote();
-    else if(quote){tmp.quote=quote;$('#price').innerHTML=quoteBox(quote);}
+    // Languages sharing a currency can have different price tiers.
+    if(quote)await showQuote();
   }
 }
 const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),modal=$('dialog'),notice=$('#notice');
@@ -297,10 +297,10 @@ const art=i=>'<svg class="sm-illustration" viewBox="0 0 100 74" aria-hidden="tru
 function bars(values,labels){
  return '<div class="sm-barplot">'+values.map((n,i)=>'<div class="sm-score'+(values.length===5?' sm-trait':'')+'"><span class="sm-dim">'+E(labels[i])+'</span><div class="sm-track"><div style="width:'+n+'%;background:'+inks[i]+'"></div></div><b>'+n+'%</b></div>').join('')+'</div>';
 }
-const preview=(function estimate(tariffs,kind,people,currency,stock={}){
+const preview=(function estimate(tariffs,kind,people,lang,stock={}){
   const products=[['DISC'],['BF'],['BF','CAREER']][kind];
   if(!products||!Number.isInteger(people)||people<1||people*products.length>1000)return null;
-  const rates=tariffs[currency];
+  const rates=tariffs[lang];
   const items=products.map(sku=>({sku,qty:Math.max(0,people-(stock[sku]?.available||0))})).filter(x=>x.qty);
   const missing=items.reduce((sum,x)=>sum+x.qty,0);
   const extra=missing?Math.max(0,3-missing):0;
@@ -308,8 +308,8 @@ const preview=(function estimate(tariffs,kind,people,currency,stock={}){
   const qty=missing+extra;
   const base=rates.standard[qty>=100?2:qty>=50?1:0];
   const cart=items.map(x=>({...x,unit:x.sku==='BF'&&x.qty>=10?Math.min(base,rates.bfTen):base}));
-  return {cart,qty,extra,amount:cart.reduce((sum,x)=>sum+x.unit*x.qty,0),currency,products,used:people*products.length-missing};
-}).bind(null,{"RUB":{"standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"USD":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299},"EUR":{"standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299}});
+  return {cart,qty,extra,amount:cart.reduce((sum,x)=>sum+x.unit*x.qty,0),currency:rates.currency,products,used:people*products.length-missing};
+}).bind(null,{"en":{"currency":"USD","standard":[749,599,499],"plus":[1399,1149,949],"iq":[949,799,649],"bfTen":699},"es":{"currency":"USD","standard":[599,499,399],"plus":[1099,899,749],"iq":[749,599,499],"bfTen":499},"zh":{"currency":"USD","standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299},"zh-hant":{"currency":"USD","standard":[749,599,499],"plus":[1399,1149,949],"iq":[949,799,649],"bfTen":699},"ru":{"currency":"RUB","standard":[59000,49000,39000],"plus":[99000,89000,79000],"iq":[79000,69000,59000],"bfTen":49000},"ar":{"currency":"USD","standard":[749,599,499],"plus":[1399,1149,949],"iq":[949,799,649],"bfTen":699},"pt":{"currency":"USD","standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299},"fr":{"currency":"EUR","standard":[749,599,499],"plus":[1399,1149,949],"iq":[949,799,649],"bfTen":699},"de":{"currency":"EUR","standard":[749,599,499],"plus":[1399,1149,949],"iq":[949,799,649],"bfTen":699},"ja":{"currency":"USD","standard":[749,599,499],"plus":[1399,1149,949],"iq":[949,799,649],"bfTen":699},"id":{"currency":"USD","standard":[299,249,199],"plus":[549,449,349],"iq":[349,299,249],"bfTen":249},"tr":{"currency":"USD","standard":[349,299,249],"plus":[649,549,449],"iq":[449,399,349],"bfTen":299},"pl":{"currency":"USD","standard":[599,499,399],"plus":[1099,899,749],"iq":[749,599,499],"bfTen":499}});
 const label=(v)=>'<small class="sm-tiny">'+E(v)+'</small>';
 const line='<div class="sm-rule"></div>';
 const note=(type,t)=>'<div class="sm-note">'+icon(type,15)+'<span>'+E(t)+'</span></div>';
@@ -323,8 +323,7 @@ const key='selfmio.company.choice';
 const defaults=()=>({kind:0,count:10,tab:0});
 let choice=defaults(),pending=false,bound=null;
 const max=()=>choice.kind===2?500:1000;
-const currency=()=>dict.display.currency;
-const calc=(count=choice.count)=>preview(choice.kind,count,currency(),tmp.workspaceStock);
+const calc=(count=choice.count)=>preview(choice.kind,count,lang,tmp.workspaceStock);
 function save(){
   pending=true;
   try{sessionStorage.setItem(key,JSON.stringify({...choice,until:Date.now()+1800000}));}catch{}
@@ -336,7 +335,7 @@ function reset(){
 function restore(){
   try{
     const c=JSON.parse(sessionStorage.getItem(key));
-    if(c?.until>Date.now()&&[0,1,2].includes(c.kind)&&preview(c.kind,c.count,currency())){
+    if(c?.until>Date.now()&&[0,1,2].includes(c.kind)&&preview(c.kind,c.count,lang)){
       choice={kind:c.kind,count:c.count,tab:0};pending=true;
     }
   }catch{}
@@ -420,7 +419,7 @@ function guest(){
   main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 function tariffs(){
-  const cur=currency(),unit=(k,n)=>money(preview(k,n,cur).cart[0].unit,cur);
+  const unit=(k,n)=>money(preview(k,n,lang).cart[0].unit);
   popup('allPrices',`<p>${E(T.package)}</p><div class="rates"><table><thead><tr><th>${E(T.sku)}</th><th>3–49</th><th>50–99</th><th>100+</th></tr></thead>
     <tbody>${['DISC','BF','CAREER'].map(sku=>`<tr><td>${E(tr(sku))}</td>${[3,50,100].map(n=>'<td>'+unit(0,n)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
     <p>${E(T.tierHint.replace('{bf}',unit(1,10)))}</p>`);

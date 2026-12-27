@@ -4,7 +4,7 @@ module.exports=function services(c,quote,money,checkout,markets){
   const root=document.getElementById('shop');
   const get=sel=>root.querySelector(sel), all=sel=>Array.from(root.querySelectorAll(sel));
   const rows=all('.product'), sheets=all('[data-sheet]'), search=get('#svc-search');
-  const {labels:t,b2b,b2c,kits,tariffs,loc}=c;
+  const {labels:t,b2b,b2c,kits,rates,loc}=c;
   const tags=p=>p.dataset.categories.split(' ');
   const includes=(p,keys)=>tags(p).some(k=>keys.includes(k));
   const target=(node,focus=false)=>{
@@ -102,7 +102,7 @@ module.exports=function services(c,quote,money,checkout,markets){
     else location.hash=hash;
   }
   function calculate(){
-    const skus=kits[activeKit],currency=c.currency,rates=tariffs[currency];
+    const skus=kits[activeKit],currency=c.currency;
     const n=field.valueAsNumber, min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
     const valid=rates&&quote(skus,n,rates);
     const format=v=>money(loc,currency,v);

@@ -80,6 +80,8 @@ if(fs.existsSync(serverFile)){
   const db=require.resolve(path.join(path.dirname(serverFile),'../db.js'));
   require.cache[db]={exports:{},loaded:true};
   reference=require(serverFile);
+  assert.deepEqual(require(path.join(path.dirname(serverFile),'tariffs.json')),tariffs,'Regenerate the API tariff snapshot');
+
   for(const [lang,cur,prices] of [['ru','RUB',[99000,79000,59800]],['de','EUR',[1499,990,698]],['en','USD',[1499,990,698]]]){
     for(const [i,n] of [3,10,50].entries()){
       const actual=reference.price([{sku:'F360',qty:n}],lang);
@@ -88,12 +90,35 @@ if(fs.existsSync(serverFile)){
     }
   }
 }
+// Independent purchase paths must agree even for languages sharing one currency.
+for(const lang of cfg.languages){
+  const rates=tariffs[lang],cur=require('../src/locales/'+lang+'.json').content.services.currency;
+  const suffix={RUB:'Rub',USD:'Usd',EUR:'Eur'}[cur];
+  assert.equal(rates.currency,cur);
+  const packs=cfg.businessPacks.map(p=>Math.round((p.lang[lang]??p['price'+suffix])*100));
+  const ten=Math.round((cfg.bfPackLangPrices[lang]??cfg['bfPackPrice'+suffix])*100);
+  assert.equal(quote(['BF'],10,rates).amount,ten);
+  for(const qty of [3,9,10,49,50,99,100,1000]){
+    const standard=packs[qty>=100?2:qty>=50?1:0];
+    for(const sku of ['DISC','BF','CAREER','ATTACHMENT','DISC_PLUS','BF_PLUS','THINKING']){
+      const q=quote([sku],qty,rates);
+      if(!sku.endsWith('_PLUS')&&sku!=='THINKING')
+        assert.equal(q.unit,sku==='BF'&&qty>=10?Math.min(standard,ten/10):standard,lang+' '+sku);
+      if(reference){
+        const bill=reference.price([{sku,qty}],lang);
+        assert.equal(bill.amount,q.amount);
+        assert.equal(bill.currency,cur);
+      }
+    }
+  }
+}
 let verified=0;
 for(const [id,skus] of Object.entries(kits)){
   assert.ok(app.includes(id+":["+skus.map(x=>"'"+x+"'").join(',')+"]"),id+' must match the company account');
-  for(const [cur,lang] of [['RUB','ru'],['USD','en'],['EUR','de'],['EUR','fr']]){
+  for(const lang of cfg.languages){
+    const cur=require('../src/locales/'+lang+'.json').content.services.currency;
     for(let n=0;n<=501;n++){
-      const q=quote(skus,n,tariffs[cur]);
+      const q=quote(skus,n,tariffs[lang]);
       if(n*skus.length<3||n*skus.length>1000){assert.equal(q,null);continue}
       assert.equal(q.amount,n*q.unit);
       if(reference){
@@ -106,7 +131,7 @@ for(const [id,skus] of Object.entries(kits)){
     }
   }
 }
-assert.equal(quote(kits.workKit,10,tariffs.RUB).amount,1080000);
-assert.equal(quote(kits.workKit,10,tariffs.USD).amount,6480);
-assert.equal(quote(kits.fullKit,25,tariffs.RUB).amount,4400000);
+assert.equal(quote(kits.workKit,10,tariffs.ru).amount,1080000);
+assert.equal(quote(kits.workKit,10,tariffs.pt).amount,6480);
+assert.equal(quote(kits.fullKit,25,tariffs.ru).amount,4400000);
 console.log('Services:',cfg.languages.length,'languages, 11 personal/pair reports and 5 paper forms per language.',verified,'server quote comparisons.');

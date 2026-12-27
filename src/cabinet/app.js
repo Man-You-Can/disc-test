@@ -54,8 +54,8 @@ async function switchLanguage(next){
   }
   if(cart&&$('[data-op=quote]')){
     for(const sku of paid)$('[name='+skuField(sku)+']').value=cart.find(x=>x.sku===sku)?.qty||0;
-    if(quote&&quote.currency!==dict.display.currency)await showQuote();
-    else if(quote){tmp.quote=quote;$('#price').innerHTML=quoteBox(quote);}
+    // Languages sharing a currency can have different price tiers.
+    if(quote)await showQuote();
   }
 }
 const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),modal=$('dialog'),notice=$('#notice');

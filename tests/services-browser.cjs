@@ -81,7 +81,7 @@ async function run(browser,lang){
     await click('[data-bundle='+id+']');
     for(const n of [10,25,50,100]){
       await $('#quantity').fill(String(n));
-      const expect=money(L.dateLocale,currency,quote(skus,n,tariffs[currency]).amount);
+      const expect=money(L.dateLocale,currency,quote(skus,n,tariffs[lang]).amount);
       // Currency spacing and direction marks can vary across engines.
       const norm=s=>s.replace(/[^\p{N}]+/gu,'');
       assert.equal(norm(await $('.bill-output .big').textContent()),norm(expect),lang+' '+id+' '+n+' '+currency);

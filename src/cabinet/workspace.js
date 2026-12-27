@@ -32,8 +32,7 @@ const key='selfmio.company.choice';
 const defaults=()=>({kind:0,count:10,tab:0});
 let choice=defaults(),pending=false,bound=null;
 const max=()=>choice.kind===2?500:1000;
-const currency=()=>dict.display.currency;
-const calc=(count=choice.count)=>preview(choice.kind,count,currency(),tmp.workspaceStock);
+const calc=(count=choice.count)=>preview(choice.kind,count,lang,tmp.workspaceStock);
 function save(){
   pending=true;
   try{sessionStorage.setItem(key,JSON.stringify({...choice,until:Date.now()+1800000}));}catch{}
@@ -45,7 +44,7 @@ function reset(){
 function restore(){
   try{
     const c=JSON.parse(sessionStorage.getItem(key));
-    if(c?.until>Date.now()&&[0,1,2].includes(c.kind)&&preview(c.kind,c.count,currency())){
+    if(c?.until>Date.now()&&[0,1,2].includes(c.kind)&&preview(c.kind,c.count,lang)){
       choice={kind:c.kind,count:c.count,tab:0};pending=true;
     }
   }catch{}
@@ -129,7 +128,7 @@ function guest(){
   main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 function tariffs(){
-  const cur=currency(),unit=(k,n)=>money(preview(k,n,cur).cart[0].unit,cur);
+  const unit=(k,n)=>money(preview(k,n,lang).cart[0].unit);
   popup('allPrices',`<p>${E(T.package)}</p><div class="rates"><table><thead><tr><th>${E(T.sku)}</th><th>3–49</th><th>50–99</th><th>100+</th></tr></thead>
     <tbody>${['DISC','BF','CAREER'].map(sku=>`<tr><td>${E(tr(sku))}</td>${[3,50,100].map(n=>'<td>'+unit(0,n)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
     <p>${E(T.tierHint.replace('{bf}',unit(1,10)))}</p>`);

@@ -21,7 +21,7 @@ function card(p,e) {
 function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,payEndpoint}) {
   const {lang,content:c,ui,dateLocale:loc}=L, x=texts[lang], s=c.services, w=c.workshop;
   const t=require('../locales/cabinet/'+lang+'.json');
-  const account='../business/account/', currency=s.currency, rates=tariffs[currency];
+  const account='../business/account/', currency=s.currency, rates=tariffs[lang];
   for(const key of Object.keys(texts.en))if(!x[key])throw Error('Services '+lang+' '+key);
   const a=(href,text,style='')=>`<a class="${style}" href="${href}">${e(text)} ${icon('arrow')}</a>`;
   const groups={
@@ -131,7 +131,7 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   const content=`<div id="shop"><span id="extras"></span>${heading}${calculator}${filters}${panel}${pdf}${help}
     <div class="personal-info">${terms}${cv}</div>${freeTests}${checkout?.html||''}</div>`;
   const labels=Object.fromEntries([...packNames,...new Set(Object.values(kits).flat()),'participants','total','offer','qty','tierHint','invalid','size'].map(k=>[k,t[k]]));
-  const options={b2b,b2c,kits,tariffs,loc,currency,labels,per:x.per,checkout:checkout?.settings};
+  const options={b2b,b2c,kits,rates,loc,currency,labels,per:x.per,checkout:checkout?.settings};
   const extras=checkout?','+fn(require('./checkout'))+','+fn(require('../cabinet/markets')):'';
   return {content,css:read('../services.css')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
     pageJs:`${fn(client)}(${JSON.stringify(options).replaceAll('<','\\u003c')},${fn(quote)},${fn(money)}${extras});`};

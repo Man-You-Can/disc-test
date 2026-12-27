@@ -4,7 +4,7 @@
 module.exports=function checkout(dialog,c,quote,money,markets){
   if(!dialog?.showModal)return;
   const {lang,endpoint,labels:t}=c.checkout;
-  const {loc,kits,tariffs,labels}=c;
+  const {loc,kits,rates,labels}=c;
   const get=selector=>dialog.querySelector(selector);
   const form=get('form'),f=form.elements,submit=get('[type=submit]');
   const command=a=>get('[data-co="'+a+'"]');
@@ -21,7 +21,6 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     const skus=product(),n=f.n.valueAsNumber;
     const min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
     f.n.min=min;f.n.max=max;
-    const rates=tariffs[currency()];
     const p=rates&&quote(skus,n,rates);
     f.n.setAttribute('aria-invalid',!!rates&&!p);
     command('minus').disabled=n<=min;
