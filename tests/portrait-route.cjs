@@ -43,6 +43,8 @@ for(const lang of config.languages){
  const dir=path.join(__dirname,'../docs',lang===config.defaultLang?'':lang);
  const read=file=>fs.readFileSync(path.join(dir,file),'utf8');
  const js=read('portrait/portrait.js');
+ assert.doesNotMatch(js,/class="insights"|T\.(?:insights|unlocked|newHint)\b/,lang);
+ assert.doesNotMatch(read('portrait/portrait.css'),/\.insights\b/,lang);
  const t=require('../src/locales/portrait/'+lang+'.json');
  for(const k of ['journey','interests','topicCareer','topicPair','topicTalk','filled','replay','goal','summit','matchNeeded']){
    assert(t[k]&&js.includes(JSON.stringify(t[k])),lang+' '+k);

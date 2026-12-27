@@ -6,7 +6,6 @@ function mountPortrait(endpoint,blocks,T){
  const money=n=>'<bdi>'+new Intl.NumberFormat(T.locale,{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+'</bdi>';
  const date=n=>new Date(n).toLocaleDateString(T.locale);
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
- const countOf=n=>T.lang==='ru'?n+' из 5':T.lang==='ar'?n+' من 5':n+' / 5';
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
  initAccountLanguage($('#language'));
@@ -169,7 +168,6 @@ function mountPortrait(endpoint,blocks,T){
    const primaryLogin=!canImport&&!account&&!sessionId;
    auth.className=primaryLogin?'':'link';
    auth.textContent=primaryLogin?T.mailLogin:account||sessionId?T.logout:T.login;
-   const unlocked=M.routes.filter((_,i)=>M.hint(p,i)).length;
    const source=account?address(account.email):canImport?T.device:T.intro;
    const complete=count===5;
    const resume=suggested==='bf'&&canResume(p);
@@ -195,11 +193,6 @@ function mountPortrait(endpoint,blocks,T){
        `<a class="step-main" href="${availableLink(k)}"><span><strong>${M.titles[k]}</strong><small>${awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k]}</small></span><small class="duration">${awaiting(k)?T.importLocal:icon('clock',15)+minutes(k)}</small>${T.arrow}</a>`}
      </div></li>`;
    }).join('');
-   const routes=M.routes.map(([title,...ks],i)=>{
-     const hint=M.hint(p,i),missing=ks.filter(k=>!p[k]);
-     return `<article class="line"><h3>${title}</h3><small>${ks.map(k=>M.titles[k]).join(' + ')}</small>
-       ${hint?'<p>'+hint+'</p>':'<a href="'+availableLink(missing[0])+'">'+(missing.length>1?T.start:T.unlock)+' · '+M.titles[missing[0]]+' '+T.arrow+'</a>'}</article>`;
-   }).join('');
    const archive=saved.map(x=>`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}${button('remove:'+esc(x.id),T.remove,'link danger')}</details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
@@ -219,8 +212,6 @@ function mountPortrait(endpoint,blocks,T){
    ${premium(complete)}
    <section class="timeline panel" id="methods" tabindex="-1"><div class="row"><h2>${T.myTests}</h2><a href="../tests/">${T.allTests} ${T.arrow}</a></div>
    <ol>${methods}</ol><small>${T.overlap}</small></section></div>
-   <section class="panel"><div class="row"><h2>${T.insights}</h2><span class="pill ok">${T.unlocked} ${countOf(unlocked)}</span></div>
-   <div class="insights">${routes}</div><small>${T.caution}</small></section>
    <div class="library${account?' signed-in':''}">${reports}${account?'<section class="panel" id="history" tabindex="-1"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}</div>
    ${otherTests()}`;
    root.querySelector('#auth-slot').append(auth);
@@ -302,12 +293,9 @@ function mountPortrait(endpoint,blocks,T){
    <small>${address(account.email)}</small>`,T.save,async f=>{
      const items=f.getAll('kind').map(i=>options[i]);
      if(!items.length)throw Error(T.select);
-     const before=M.combine(account.rows);
      account=await api('save',{items,consent:true});
-     const after=M.combine(account.rows);
-     const unlocked=M.routes.filter((_,i)=>!M.hint(before,i)&&M.hint(after,i)).map(x=>x[0]);
      if(items.some(x=>x.kind==='at'))try{sessionStorage.removeItem(pendingAt)}catch{}
-     dialog.close();render();msg(unlocked.length?T.newHint+' — '+unlocked.join(' · '):T.saved);
+     dialog.close();render();msg(T.saved);
    });
  }
  function purchase(){

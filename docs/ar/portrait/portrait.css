@@ -21,7 +21,7 @@ button:hover,.btn:hover{filter:brightness(.94);text-decoration:none}
 button.link{background:none;padding:0;min-height:40px}
 button:disabled{opacity:.55;cursor:wait}
 :focus-visible{outline:3px solid #ca8316;outline-offset:3px}
-#profile,.stack,form,.panel,.line,.route-layout,.insights,.library,.other-tests{display:grid;min-width:0;gap:14px;align-content:start}
+#profile,.stack,form,.panel,.line,.route-layout,.library,.other-tests{display:grid;min-width:0;gap:14px;align-content:start}
 #profile,.route-layout,.library{gap:20px}
 #profile svg{flex-shrink:0}
 #profile [id]{scroll-margin-top:16px}
@@ -35,9 +35,8 @@ button:disabled{opacity:.55;cursor:wait}
 .account-info button{font-size:14px;min-height:40px;padding-block:9px}
 .eyebrow,.duration,.ring,.report-link{display:inline-flex;align-items:center;gap:7px;font-size:14px}
 .eyebrow{color:var(--accent);font-weight:500}
-.pill{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:5px 12px;background:var(--mint);color:var(--green);border-radius:15px;width:fit-content}
 .line{gap:6px;border-top:1px solid var(--line);padding-top:14px}
-.line .row,.line h3{gap:6px;font-size:16px}
+.line .row{gap:6px;font-size:16px}
 .line .link{font-size:14px}
 .route-layout{grid-template-columns:minmax(355px,.69fr) minmax(0,1fr)}
 .trip{display:flex;flex-direction:column;justify-content:space-between;gap:0;background:linear-gradient(180deg,#d9ebff,#ecf6ff 59%);padding:0;overflow:hidden;border-color:#d6e5fa;color:#18264b}
@@ -67,7 +66,7 @@ button:disabled{opacity:.55;cursor:wait}
 .pills button:hover{border-color:var(--accent)}
 .topic-info{display:flex;flex-direction:column;align-items:start;gap:8px;flex:1;padding:19px 22px 20px;background:var(--ice);border:1px solid var(--line);border-radius:16px}
 .topic-info h3{font-size:20px;line-height:1.35}
-.topic-info p,.premium p,.insights p,.library p{font-size:15px;color:var(--muted)}
+.topic-info p,.premium p,.library p{font-size:15px;color:var(--muted)}
 .topic-info p{max-width:510px;margin-bottom:8px}
 .topic-info .next-link{font-size:14px;padding-block:4px}
 .topic-info .controls{margin-top:auto;gap:10px 18px}
@@ -112,9 +111,7 @@ main summary{cursor:pointer;font-weight:550;line-height:1.45}
 .rail{height:5px;border-radius:5px;background:var(--line);position:relative;margin-top:4px}
 .rail i{position:absolute;height:100%;border-radius:5px;background:var(--accent)}
 .disc .rail:after{content:'';position:absolute;inset-inline-start:50%;height:9px;top:-2px;border-inline-start:1px solid var(--muted)}
-.insights,.library.signed-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.insights .line{justify-items:start}
-.insights .line a{padding-block:6px}
+.library.signed-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 #history details{display:block}
 #history details summary{margin-bottom:8px}
 .other-tests{grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr))}
@@ -139,7 +136,7 @@ label:not(.check){display:grid;gap:6px;font-weight:550}
 input:not([type=checkbox]){background:var(--paper);color:var(--fg);padding:11px 12px;width:100%;min-height:46px;border:1px solid var(--muted);border-radius:10px;font-size:16px}
 footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:8px 38px}
 .stack,.line,.controls,.panel,form,label,input{min-width:0}
-button,.btn,.pill{overflow-wrap:anywhere;white-space:normal}
+button,.btn{overflow-wrap:anywhere;white-space:normal}
 :lang(ar) :is(h1,h2,h3,.sum){letter-spacing:normal;line-height:1.55}
 @media(min-width:881px) and (max-width:1060px){
  .panel:not(.trip){padding:20px}
@@ -154,7 +151,6 @@ button,.btn,.pill{overflow-wrap:anywhere;white-space:normal}
  .route-layout,.library.signed-in{grid-template-columns:minmax(0,1fr)}
  .timeline{grid-row:3}
  #profile{max-width:630px;margin-inline:auto}
- .insights{grid-template-columns:minmax(0,1fr)}
  .shortcuts{gap:6px}
  .shortcuts>a{padding-inline:10px}
 }
