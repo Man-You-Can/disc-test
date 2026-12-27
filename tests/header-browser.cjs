@@ -110,7 +110,10 @@ async function run(browser,lang){
     if(w===390)await checkScroll();
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
-    assert.equal(await page.locator('.nav-list a:visible').count(),lang==='ru'?13:12);
+    assert.equal(await page.locator('.nav-list a:visible').count(),lang==='ru'?15:14);
+    for(const slug of ['anxiety','enneagram']){
+      assert.equal(await page.locator('.nav-list a:has(.nav-i-'+slug+')').evaluate(a=>a.pathname),prefix+'/'+slug+'/');
+    }
     assert.equal(await page.locator('.nav-list a:has(.nav-i-circle)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
     assert.equal(await page.locator('.nav-list a:last-child').evaluate(a=>a.pathname),prefix+'/tests/');
     const cards=await page.locator('#otherTests').evaluate(section=>{
@@ -124,7 +127,7 @@ async function run(browser,lang){
         compare:comparison.pathname,full:comparison.offsetWidth===section.querySelector('.otest-grid').offsetWidth,
         label:comparison.textContent===menu.get(comparison.href).textContent&&icon(comparison)===icon(menu.get(comparison.href))};
     });
-    assert.deepEqual(cards,{count:lang==='ru'?8:7,columns:w===390?1:2,matches:true,compare:prefix+'/tests/',full:true,label:true},lang+' '+w);
+    assert.deepEqual(cards,{count:lang==='ru'?10:9,columns:w===390?1:2,matches:true,compare:prefix+'/tests/',full:true,label:true},lang+' '+w);
     const t=require('../src/locales/loyalty/'+lang+'.json');
     for(const kind of ['customer','employee']){
       const card=page.locator('.nav-list a:has(.nav-i-'+kind+'s)');

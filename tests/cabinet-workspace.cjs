@@ -94,6 +94,11 @@ async function run(engine,width){
     await page.evaluate(()=>document.fonts.ready);
   };
   const check=async label=>{
+    if(label==='owner'||label==='guest'){
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      assert.equal(await page.evaluate(()=>window.scrollY),0,engine+' '+width+' '+locale+' '+label+' unexpected scroll');
+      if(label==='owner')assert(await page.evaluate(()=>document.querySelector('.company-nav').getBoundingClientRect().top>=document.querySelector('.account-site').getBoundingClientRect().bottom-1));
+    }
     const bad=await page.evaluate(()=>{
       const broken=[document.documentElement,...document.querySelectorAll('.sm-work,.sm-box,.sm-work button,.sm-work h1,.sm-work h2,.sm-work b,.sm-work .sm-total,.sm-work .sm-example,.sm-work .sm-amounts,.sm-work .sm-figure,.sm-work .sm-score')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2);
       return broken.map(e=>[e.className,e.scrollWidth,e.clientWidth,e.textContent.slice(0,32)]);

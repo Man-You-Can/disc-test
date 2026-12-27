@@ -614,7 +614,7 @@ async function navigate(k,f={}){
   if(turn!==epoch)return;
   main.innerHTML=banners()+(['create','details'].includes(k)?workspace.reminder():'')+html+
     `<footer>${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
-  main.removeAttribute('aria-busy');main.focus();window.scrollTo(0,0);
+  main.removeAttribute('aria-busy');main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 async function boot(want='',choose){
   try{session=await api('session');visit('signed');}catch(e){

@@ -54,7 +54,7 @@ module.exports=function bridge({dir,data}){
   }
   if(draft){
     const f=`);
- const done="main.removeAttribute('aria-busy');main.focus();window.scrollTo(0,0);";
+ const done="main.removeAttribute('aria-busy');main.focus({preventScroll:true});window.scrollTo(0,0);";
  hook(done,done+`
  if(${visible}&&hr()&&['home','payments','results'].includes(k))
    main.querySelector('footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));
