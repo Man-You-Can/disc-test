@@ -9,7 +9,7 @@ function entry(L,esc) {
   if(!enabled)return '';
   const [name,lead,create,enter,contact]=copy[L.lang],url=account(L.lang);
   return `<aside id="cabinet" class="card" style="padding:20px;margin-block:24px;border:1px solid var(--line,#ddd);border-radius:18px"><strong>${esc(name)}</strong>
-    <p>${esc(lead)}</p><p><a class="btn" href="${url}#register">${esc(create)}</a> · <a href="${url}">${esc(enter)}</a> · <a href="${url}#consult">${esc(contact)}</a></p></aside>`;
+    <p>${esc(lead)}</p><p><a class="btn" href="${url}#register">${esc(create)}</a> · <a href="${url}#login">${esc(enter)}</a> · <a href="${url}#consult">${esc(contact)}</a></p></aside>`;
 }
 function questions(L,lang){
   if(!L.content.temperament)require('../temperament/build').prepare(L);
@@ -31,10 +31,11 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter){
   accountHeader??=require('../navigation/account-header')(locales);
   const dir=path.join(out,'cabinet');
   fs.mkdirSync(dir,{recursive:true});
-  const data={};
+  const data={},workspace=require('../locales/cabinet/workspace.json');
   for(const lang of Object.keys(languages)){
     const L=require('../locales/'+lang+'.json');
-    data[lang]={questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
+    if(Object.keys(workspace[lang]).join()!==Object.keys(workspace.en).join()||Object.values(workspace[lang]).some(x=>!x.trim()))throw Error('Missing company copy '+lang);
+    data[lang]={workspace:workspace[lang],discNames:[...'DISC'].map(k=>L.keys[k]),questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
       confirmation:require('../locales/cabinet/confirmation.json')[lang],
       profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),
       most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
@@ -54,8 +55,10 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter){
     fs.writeFileSync(path.join(dir,'thinking-'+lang+'.js'),'CABINET.data['+JSON.stringify(lang)+'].questions.thinking='+JSON.stringify(thinking)+';');
   }
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
-  fs.writeFileSync(path.join(dir,'app.js'),accountCounter+'\n'+source('app.js')+'\n'+accountHeader.script+'\n');
-  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+accountHeader.css);
+  const tariffs=JSON.stringify(require('../services/pricing').tariffs);
+  const panels=source('workspace.js').replace('/* estimate */null',()=>`(${require('./estimate')}).bind(null,${tariffs})`);
+  fs.writeFileSync(path.join(dir,'app.js'),accountCounter+'\n'+source('app.js').replace('/* workspace */',()=>panels)+'\n'+accountHeader.script+'\n');
+  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+source('workspace.css')+'\n'+accountHeader.css);
   if(process.env.LOYALTY_SITE==='1'&&process.env.LOYALTY_CABINET!=='0')require('../loyalty/bridge')({dir,data});
   const hash=require('node:crypto').createHash('sha256');
   const models=';\nconst markets=('+require('./markets').toString()+')();\nconst careerModel='+require('../career-test/model').toString()+';';

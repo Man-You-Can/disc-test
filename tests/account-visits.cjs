@@ -69,9 +69,11 @@ async function run(engine) {
   assert.equal(new Set(reports.map(x=>x.id)).size,1);
   await go('/ru/business/account/');
   assert.equal(reports.at(-1).kind,'company');
+  await p.click('[data-a=auth][data-v=login]');
   await p.fill('[data-op=login] [name=email]','mock@example.invalid');
   await p.fill('[data-op=login] [name=password]','dummy_password');
   await p.locator('[data-op=login] button[type=submit]').click();
+  await p.waitForSelector('[data-op=company]');
   await p.waitForLoadState('networkidle');
   await go('/ru/business/account/');
   assert.deepEqual(reports.slice(5).map(x=>x.step),['open','login','open','signed']);

@@ -29,6 +29,7 @@ async function switchLanguage(next){
   root.lang=lang==='pt'?'pt-BR':lang;root.dataset.locale=lang;root.dir=lang==='ar'?'rtl':'ltr';
   document.title=(mode==='mine'?T.mine:T.title)+' · DISC';
   history.replaceState(null,'',base+testsPath());
+  if(!session&&mode==='welcome')return workspace.guest();
   if(!session&&mode!=='consult')return auth(mode,$('[name=email]')?.value,!!$('[data-confirmed]'));
   if(test){
     const inputs=[...main.querySelectorAll('input,select')].map(x=>({name:x.name,value:x.value,checked:x.checked}));
@@ -59,7 +60,7 @@ async function switchLanguage(next){
 const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),modal=$('dialog'),notice=$('#notice');
 let base=account(lang);
 const tabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-business-session'):null;
-if(tabs)tabs.onmessage=()=>{forget();auth('login');};
+if(tabs)tabs.onmessage=()=>{workspace.reset();forget();auth('login');};
 // Only signal that this browser received a confirmation cookie. No address,
 // token or form values travel between tabs.
 const verifiedTabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-company-confirmation'):null;
@@ -186,13 +187,20 @@ function header(){
     <div class="switch">${session.orgs.length?select('org',session.orgs.map(x=>[x.id,x.brand||x.legal]),org?.id,'company'):''}${org?badge(org.role):''}</div>
     <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details></div>
     <nav class="wrap company-nav">${pages.map(k=>go(k,k,k===screen?'current':'')).join('')}</nav>`;
+  const active=head.querySelector('.company-nav .current');
+  if(active){
+    active.setAttribute('aria-current','page');
+    const nav=active.parentNode;
+    if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=active.offsetLeft+(active.clientWidth-nav.clientWidth)/2;
+  }
 }
+/* workspace */
 function auth(mode='login',addr='',confirmed=false){
   main.removeAttribute('aria-busy');main.className='';
   screen=mode;
   header();
   const pin=mode!=='login'&&!confirmed;
-  main.innerHTML=`<div class="auth"><div><div class="mark"><i></i><i></i><i></i><i></i></div><h1>${T.title}</h1>
+  main.innerHTML=(!token&&!testsPath()?btn('ws-welcome','back','','quiet')+workspace.reminder():'')+`<div class="auth"><div><div class="mark"><i></i><i></i><i></i><i></i></div><h1>${T.title}</h1>
     <p>${T.intro}</p><p>${T.introHint}</p>${go('consult')}</div>
     ${section(mode,form(mode,(mode==='register'?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
       (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
@@ -279,7 +287,11 @@ function needBox(plan){
       ${lines(plan.offer.cart,plan.offer.currency)}<h2>${money(plan.offer.amount,plan.offer.currency)}</h2>${small(T.afterPay)}</div>`);
 }
 async function refill(cart,extra=0){
+  if(!owner()||!hr())return;
+  const companyId=org.id;
   if(screen!=='payments')await navigate('payments');
+  if(screen!=='payments'||org?.id!==companyId||!$('[data-op=quote]'))return;
+  if(!cart.every(x=>paid.includes(x.sku)))return toast(T.unavailable,true);
   for(const sku of paid)$('[name='+skuField(sku)+']').value=cart.find(x=>x.sku===sku)?.qty||0;
   await showQuote(extra);
   $('#price').scrollIntoView({block:'center'});
@@ -298,11 +310,12 @@ function metrics(b){
 async function home(){
   const {balance:b,counts:c,people}=await api('overview');
   const total=Object.values(c).reduce((a,v)=>a+v,0),done=c.completed||0;
-  return title(org.brand||org.legal,go('payments',owner()?'buy':'topup')+btn('invite')+btn('assign','assign','','primary'))+metrics(b)+stockView(b)+
+  return await workspace.overview(b,c)+
+    `<details class="sm-ledger"><summary>${E(T.stock)} · ${E(T.tasks)} · ${E(T.people)} (${people})</summary>`+metrics(b)+stockView(b)+
     (!total?section('',`<p>${T.guide}</p>${go('payments',owner()?'buy':'topup','primary')}`):'')+
     `<div class="grid">${section('tasks',`<div class="chart" style="--pct:${100*done/(total||1)}%"><strong>${done} / ${total}</strong>${T.completed}</div>
     ${['assigned','started','completed','cancelled','expired'].map(k=>c[k]?item(T[k],'<b>'+c[k]+'</b>'):'').join('')}`)}
-    ${section('people',`<p class="big">${people}</p>${go('people')}<hr><h2>${T.team}</h2><p>${T.teamHint}</p>${go('results')}`)}</div>`;
+    ${section('people',`<p class="big">${people}</p>${go('people')}<hr><h2>${T.team}</h2><p>${T.teamHint}</p>${go('results')}`)}</div></details>`;
 }
 const filtered=(keys)=>form('filter',keys.map(k=>Array.isArray(k)?select(k[0],[['',T.all],...k.slice(1)],filters[k[0]]):
   input(k,['from','to'].includes(k)?'date':'search',filters[k]||'','')).join(''),'filter','class="filters"');
@@ -599,7 +612,7 @@ async function navigate(k,f={}){
   const turn=epoch;
   const html=await screens[k]();
   if(turn!==epoch)return;
-  main.innerHTML=banners()+html+
+  main.innerHTML=banners()+(['create','details'].includes(k)?workspace.reminder():'')+html+
     `<footer>${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
   main.removeAttribute('aria-busy');main.focus();window.scrollTo(0,0);
 }
@@ -607,6 +620,7 @@ async function boot(want='',choose){
   try{session=await api('session');visit('signed');}catch(e){
     if(e.api!=='session')throw e;
     if(want==='consult')return navigate('consult');
+    if(!want&&!token&&!workspace.returning()&&!location.pathname.endsWith('/tests/'))return workspace.guest();
     return auth(want==='register'||token?'register':'login');
   }
   // Return only to our local 360 start page. The fragment grants no access.
@@ -622,11 +636,13 @@ async function boot(want='',choose){
     }catch{}
   }
   org=session.orgs.find(o=>o.id===(choose||org?.id||session.current))||session.orgs[0];
+  workspace.bind();
   const start=hr()?'home':owner()?'details':org||session.invites.length||token||session.hasArchive?'mine':'create';
   await navigate(want==='mine'||want==='consult'||(want==='payments'&&hr())?want:start);
 }
 async function refresh(){return boot(screen==='mine'||screen==='payments'?screen:'');}
 async function click(a,v,el){
+  if(a.startsWith('ws-'))return workspace.action(a,v);
   const p=tmp.people?.find(x=>x.id===v);
   switch(a){
     case 'go':return navigate(v);
@@ -634,7 +650,7 @@ async function click(a,v,el){
     case 'close':return close();
     case 'refresh':return screen==='consult'||!session||screen==='details'?boot():navigate(screen,filters);
     case 'logout':case 'logoutAll':{
-      forget();tabs?.postMessage('clear');history.replaceState(null,'',base);
+      workspace.reset();forget();tabs?.postMessage('clear');history.replaceState(null,'',base);
       await api(a);auth();return;
     }
     case 'pin':{
@@ -846,10 +862,11 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(el.dataset.a==='ws-step'?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{
+  if(e.target.name==='ws-count')workspace.update(e.target);
   const f=e.target.form?.dataset.op;
   if(f==='share')tmp.edited=true;
   if(f==='quote'){tmp.quote=null;$('#price').innerHTML='';}
@@ -858,6 +875,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const x=e.target;
+  if(x.name==='ws-region')workspace.update(x);
   if(x.name==='org'){const selected=x.value;clear();run(null,async()=>{await api('select',{org:selected});await boot('',selected);});}
   if(x.name==='product')drawPick();
   if(x.name==='person'){tmp.selected[x.checked?'add':'delete'](x.value);$('#amount').textContent=tmp.selected.size;}
@@ -869,7 +887,7 @@ document.addEventListener('change',e=>{
   }
 });
 window.addEventListener('hashchange',()=>{
-  if(/^#(consult|payments|register|invite=[\w-]+|confirm=[\w.-]+)$/.test(location.hash))location.reload();
+  if(/^#(consult|payments|login|register|invite=[\w-]+|confirm=[\w.-]+)$/.test(location.hash))location.reload();
 });
 window.addEventListener('pagehide',forget);
 window.addEventListener('pageshow',e=>{if(e.persisted)run(null,()=>boot());});
