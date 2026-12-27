@@ -839,7 +839,12 @@ for (const L of locales) {
     `</ul></div>`;
   const links = locales.map(x => `<a href="${href(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}"${x.lang === L.lang ? ' aria-current="page"' : ''}>${flag(x.lang)}<span>${esc(x.name)}</span></a>`).join('');
   const socials = socialLinks(L.lang);
+  const filmFile = path.join(SRC,'locales','test-video',L.lang+'.json');
+  const film = fs.existsSync(filmFile) ? JSON.parse(fs.readFileSync(filmFile,'utf8')) : null;
+  const filmAsset = file => film ? fs.readFileSync(path.join(SRC,'test-video',file),'utf8') : '';
   const html = tpl
+    .replace('__DISC_FILM_CODE__', () => filmAsset('player.js'))
+    .replace('__DISC_FILM_BIND__', () => film ? '\n  bindDiscVideo('+JSON.stringify(film).replace(/</g,'\\u003c')+');' : '')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(L.title)).replace(/__DESC__/g, esc(L.description))
     .replace(/__CANONICAL__/g, urlOf(L.lang)).replace(/__OG_LOCALE__/g, OG_LOCALE[L.lang] || L.lang)
@@ -852,7 +857,7 @@ for (const L of locales) {
     .replace('__COMMON_JS__', () => commonJs + contextHelp(L,'')).replace('__GRAPH_JS__', () => graphJs)
     .replace('__NAV__', () => navHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__FOOT_SHORT__', () => footShortHtml).replace('__MATERIALS__', () => materialsHtml(L, rootRel + pathOf(L.lang), null))
     .replace('__INTRO_HTML__', () => introBuilt)
-    .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L))
+    .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L) + (film ? '<style>'+filmAsset('style.css')+'</style>' : ''))
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body)
     .replace(/__BRAND__/g, esc(L.brand)).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
     .replace('__LANG_SWITCHER__', () => switcher).replace('__LANG_LINKS__', () => links).replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
