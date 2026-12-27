@@ -73,25 +73,18 @@ async function run(browser,lang){
   await click('#careerKit a[href="#calc-careerKit"]');
   await $('[data-bundle=careerKit][aria-pressed=true]').waitFor();
   const currency=L.content.services.currency;
-  assert.equal(await $('#svc-market').inputValue(),tariffs[currency]?currency:'');
-  if(!tariffs[currency]){
-    assert(!await $('.big bdi').count());
-    assert(!await $('.bill .primary').isVisible());
-  }
+  assert.equal(await $('#svc-market').count(),0);
+  assert(await $('#selection').isVisible());
   const catalogPrices=await $('.product .price').allTextContents();
   await fit('estimate');
   for(const [id,skus] of Object.entries(kits)){
     await click('[data-bundle='+id+']');
-    for(const cur of ['USD','RUB']){
-      await $('#svc-market').selectOption(cur);
-      assert.equal(await $('#selection').isVisible(),currency===cur);
-      for(const n of [10,25,50,100]){
-        await $('#quantity').fill(String(n));
-        const expect=money(L.dateLocale,cur,quote(skus,n,tariffs[cur]).amount);
-        // Currency spacing and direction marks can vary across engines.
-        const norm=s=>s.replace(/[^\p{N}]+/gu,'');
-        assert.equal(norm(await $('.bill-output .big').textContent()),norm(expect),lang+' '+id+' '+n+' '+cur);
-      }
+    for(const n of [10,25,50,100]){
+      await $('#quantity').fill(String(n));
+      const expect=money(L.dateLocale,currency,quote(skus,n,tariffs[currency]).amount);
+      // Currency spacing and direction marks can vary across engines.
+      const norm=s=>s.replace(/[^\p{N}]+/gu,'');
+      assert.equal(norm(await $('.bill-output .big').textContent()),norm(expect),lang+' '+id+' '+n+' '+currency);
     }
   }
   for(const n of ['0','2.1','251','']){

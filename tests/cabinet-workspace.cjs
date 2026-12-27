@@ -6,35 +6,30 @@ const docs=path.resolve(__dirname,'../docs'),host=new URL(config.siteUrl).origin
 const now='2026-03-04T10:00:00Z';
 const pathFor=lang=>(lang==='en'?'':'/'+lang)+'/business/account/';
 const locales=process.env.SMOKE?['ru','ar','de']:config.languages;
-const reference=require('../src/cabinet/eur-reference.json');
 const clean=text=>text.replace(/[\u00a0\u202f]/g,' ');
 function catalogPrice(lang,amount){
   const {dateLocale,content}=require('../src/locales/'+lang+'.json');
   const cur=content.services.currency;
-  const n=cur==='EUR'?Math.round(amount/reference.usdPerEuro):amount;
   const digits=cur==='RUB'?0:2;
-  const number=(n/100).toLocaleString(dateLocale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
-  return clean((cur==='EUR'?'≈ ':'')+content.business.buy.money.replace('{n}',number));
+  const number=(amount/100).toLocaleString(dateLocale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  return clean(content.business.buy.money.replace('{n}',number));
 }
 function compare(){
-  const {parse}=require('../src/cabinet/eur-reference');
-  assert.deepEqual(parse("<Cube time='2025-01-03'><Cube currency='USD' rate='1.0234'/></Cube>"),{date:'2025-01-03',usdPerEuro:1.0234});
-  assert.throws(()=>parse("<Cube time='2025-01-03'><Cube currency='USD' rate='0'/></Cube>"));
-
   if(process.env.CABINET_CATALOG){
     const catalog=require(path.resolve(process.env.CABINET_CATALOG));
-    for(const country of ['RU','BR'])for(const kind of [0,1,2])for(let n=1;n<=(kind===2?500:1000);n++)for(const stock of [0,2,47,51,100]){
+    for(const lang of ['ru','de','fr','en'])for(const kind of [0,1,2])for(let n=1;n<=(kind===2?500:1000);n++)for(const stock of [0,2,47,51,100]){
       const skus=[['DISC'],['BF'],['BF','CAREER']][kind];
       const available=sku=>sku==='CAREER'?Math.floor(stock/2):stock;
-      const bill=catalog.shortage(skus.map(sku=>({sku,qty:n-available(sku)})).filter(x=>x.qty>0),country);
-      const local=estimate(kind,n,country==='RU'?'RUB':'USD',Object.fromEntries(skus.map(sku=>[sku,{available:available(sku)}])));
+      const bill=catalog.shortage(skus.map(sku=>({sku,qty:n-available(sku)})).filter(x=>x.qty>0),lang);
+      const local=estimate(kind,n,require('../src/locales/'+lang+'.json').content.services.currency,Object.fromEntries(skus.map(sku=>[sku,{available:available(sku)}])));
+      if(bill)assert.equal(local.currency,bill.currency);
       assert.deepEqual(local.cart,bill?.cart||[]);
       assert.equal(local.amount,bill?.amount||0);
       assert.equal(local.extra,bill?.extra||0);
     }
-    console.log('25000 server comparisons passed');
+    console.log('50000 server comparisons passed');
   }
-  for(const currency of ['RUB','USD'])for(const kind of [0,1,2]){
+  for(const currency of ['RUB','USD','EUR'])for(const kind of [0,1,2]){
     assert.equal(estimate(kind,0,currency),null);
     assert.equal(estimate(kind,kind===2?501:1001,currency),null);
     assert.equal(estimate(kind,1.3,currency),null);
@@ -63,6 +58,8 @@ async function run(engine,width){
     products:{DISC:{available:mode==='fresh'?0:stock,reserved:2,used:8}}});
   function reply(op,b){
     const fresh=mode==='fresh';
+    const currency=require('../src/locales/'+b.lang+'.json').content.services.currency;
+    const units=currency==='RUB'?[59000,59000,49000,39000]:[349,349,299,249];
     switch(op){
       case 'session':return mode==='guest'?{error:'session'}:{orgs:mode==='new'?[]:[org()],invites:[],user:{name:'Алексей',email:'qa@example.invalid'}};
       case 'login':mode='owner';return {};
@@ -74,11 +71,11 @@ async function run(engine,width){
       case 'details':return {company:org(),items:[]};
       case 'people':case 'mine':case 'loyaltyMine':case 'feedbackTasks':return {items:[],tasks:[],pools:[]};
       case 'archive':return {items:[{id:'P',title:'Поддержка',state:'ready',revision:2,created:now,language:locale}]};
-      case 'reprice':return {offer:stock===10?null:{count:8,qty:8,amount:472000,cart:[{sku:'DISC',qty:8,unit:59000}],currency:'RUB'}};
-      case 'payments':return {balance:balance(),currency:'RUB',rates:Object.fromEntries(prices.map(k=>[k,[59000,59000,49000,39000]])),
+      case 'reprice':return {offer:stock===10?null:{count:8,...estimate(0,8,currency)}};
+      case 'payments':return {balance:balance(),currency,rates:Object.fromEntries(prices.map(k=>[k,units])),
         requests:[],items:fresh?[]:[{order_no:'demo',status:'paid',account_cart:[{sku:history,qty:12,unit:59000}],amount:708000,currency:'RUB',created_at:now}]};
-      case 'price':return {...estimate(0,b.cart[0].qty,'RUB'),cart:b.cart.map(x=>({...x,unit:59000}))};
-      case 'order':return {payment_url:'https://example.invalid/test',pay_until:now};
+      case 'price':return estimate(b.cart.length>1?2:b.cart[0].sku==='BF'?1:0,b.cart[0].qty,currency);
+      case 'order':assert.equal(b.currency,currency);assert.equal(b.amount,b.cart.reduce((n,x)=>n+x.unit*x.qty,0));return {payment_url:'https://example.invalid/test',pay_until:now};
       case 'confirm':return {purpose:'register',email:'qa@example.invalid'};
       default:errors.push('Unexpected request '+op);return {error:'invalid'};
     }
@@ -158,12 +155,13 @@ async function run(engine,width){
       assert(!('region' in await page.evaluate(()=>JSON.parse(sessionStorage.getItem('selfmio.company.choice')))));
       await act('ws-welcome');await ready('.sm-intent');
       await go('owner','.sm-draft');await check('owner');
-      assert((await page.innerText('.sm-draft')).includes('₽'),locale+' registered company must keep its actual billing currency');
+      assert(clean(await page.innerText('.sm-draft')).includes(catalogPrice(locale,ru?472000:2792)),locale+' signed-in price');
       assert.equal(await page.getAttribute('[role=progressbar]','aria-valuenow'),'80');
       assert.equal(await page.getAttribute('[data-a=open]','data-v'),'P');
       await act('ws-refill');await ready('#price [data-a=order]');
       assert.equal(await page.inputValue('[name=qty]'),'8');
       assert.equal(calls.filter(x=>x.op==='reprice').length,2);
+      assert.equal(clean(await page.textContent('#price .bill h2')),catalogPrice(locale,ru?472000:2792));
       assert(!calls.some(x=>x.op==='order'));
       await check('payments');
     }

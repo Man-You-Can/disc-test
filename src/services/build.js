@@ -97,8 +97,6 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   const calculator=cabinet?`<section id="calc" hidden>
     <div class="heading"><h2>${e(x.estimate)}</h2>${a('#catalog',x.catalog,'under')}</div>
     <div class="estimate"><div class="configure">
-      <div class="person-count"><label for="svc-market">${e(t.country)}</label>
-        <select id="svc-market">${rates?'':'<option value="" selected disabled>—</option>'}${Object.keys(tariffs).map(cur=>`<option value="${cur}"${currency===cur?' selected':''}>${e(cur==='RUB'?new Intl.DisplayNames([loc],{type:'region'}).of('RU'):t.other)}</option>`).join('')}</select></div>
       <div class="person-count"><label for="quantity">${e(t.participants)}</label>
         <div class="step" dir="ltr"><button type="button" data-delta="-1" aria-label="${e(t.participants)} −">−</button>
         <input id="quantity" type="number" step="1" value="10" inputmode="numeric" aria-describedby="range-msg">

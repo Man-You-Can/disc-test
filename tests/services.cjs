@@ -80,9 +80,9 @@ if(fs.existsSync(serverFile)){
   const db=require.resolve(path.join(path.dirname(serverFile),'../db.js'));
   require.cache[db]={exports:{},loaded:true};
   reference=require(serverFile);
-  for(const [country,cur,prices] of [['RU','RUB',[99000,79000,59800]],['DE','USD',[1499,990,698]]]){
+  for(const [lang,cur,prices] of [['ru','RUB',[99000,79000,59800]],['de','EUR',[1499,990,698]],['en','USD',[1499,990,698]]]){
     for(const [i,n] of [3,10,50].entries()){
-      const actual=reference.price([{sku:'F360',qty:n}],country);
+      const actual=reference.price([{sku:'F360',qty:n}],lang);
       assert.equal(actual.currency,cur);
       assert.equal(actual.unit,prices[i]);
     }
@@ -91,13 +91,14 @@ if(fs.existsSync(serverFile)){
 let verified=0;
 for(const [id,skus] of Object.entries(kits)){
   assert.ok(app.includes(id+":["+skus.map(x=>"'"+x+"'").join(',')+"]"),id+' must match the company account');
-  for(const [cur,country] of [['RUB','RU'],['USD','US']]){
+  for(const [cur,lang] of [['RUB','ru'],['USD','en'],['EUR','de'],['EUR','fr']]){
     for(let n=0;n<=501;n++){
       const q=quote(skus,n,tariffs[cur]);
       if(n*skus.length<3||n*skus.length>1000){assert.equal(q,null);continue}
       assert.equal(q.amount,n*q.unit);
       if(reference){
-        const check=reference.price(skus.map(sku=>({sku,qty:n})),country);
+        const check=reference.price(skus.map(sku=>({sku,qty:n})),lang);
+        assert.equal(cur,check.currency);
         assert.equal(q.amount,check.amount);
         assert.deepEqual(q.lines.map(x=>x.unit),check.cart.map(x=>x.unit));
         verified++;

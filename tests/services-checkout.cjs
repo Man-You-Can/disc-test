@@ -24,7 +24,7 @@ function mock(){
         orgs=[{id:'one',country:b.country,legal:b.legal,status:'active',role:'owner'}];return {id:'one'};
       case 'logout':user=null;return {};
       case 'price':{
-        const currency=orgs.find(o=>o.id===b.org).country==='RU'?'RUB':'USD';
+        const currency=require('../src/locales/'+b.lang+'.json').content.services.currency;
         const n=b.cart[0].qty;
         const p=quote(b.cart.map(x=>x.sku),n,tariffs[currency]);
         const cart=p.lines.map(({sku,unit})=>({sku,qty:n,unit:unit+(changePrice?100:0)}));
@@ -105,21 +105,16 @@ async function run(browser,lang,backend=mock()){
   };
   try{
     await page.goto(service+'#calc-careerKit');
-    const market=page.locator('#svc-market');
-    const defaultMarket=await market.inputValue();
-    await market.selectOption(defaultMarket==='RUB'?'USD':'RUB');
+    assert.equal(await page.locator('#svc-market').count(),0);
+    const L=require('../src/locales/'+lang+'.json'),currency=L.content.services.currency;
     await page.locator('#calc a[href="#catalog"]').click();
     await page.locator('#workKit > summary').click();
     await open('#workKit [data-buy]');
-    if(defaultMarket){
-      const L=require('../src/locales/'+lang+'.json');
-      const expected=money(L.dateLocale,defaultMarket,quote(kits.workKit,10,tariffs[defaultMarket]).amount);
-      assert.equal(await $('[data-amount]').textContent(),expected);
-    }else assert(!await $('.co-total').isVisible());
+    const expected=money(L.dateLocale,currency,quote(kits.workKit,10,tariffs[currency]).amount);
+    assert.equal(await $('[data-amount]').textContent(),expected);
     await page.keyboard.press('Escape');
     await page.locator('#workKit a[href="#calc-workKit"]').click();
     await page.locator('[data-bundle=careerKit]').click();
-    await market.selectOption(defaultMarket||'USD');
     await page.fill('#quantity','25');
     await open();
     assert.equal(await $('[name=orderItem]').inputValue(),'careerKit');
@@ -149,7 +144,7 @@ async function run(browser,lang,backend=mock()){
     await submit();await page.waitForURL(payment+'*');
     assert.equal(stepCount('company'),1);assert.equal(stepCount('order'),1);
     const order=calls.find(x=>x.op==='order').b;
-    assert.equal(order.currency,country==='RU'?'RUB':'USD');
+    assert.equal(order.currency,currency);
     assert.equal(order.amount,quote(kits.careerKit,25,tariffs[order.currency]).amount);
     assert.deepEqual(order.cart.map(({qty,sku})=>[qty,sku]),[[25,'BF'],[25,'CAREER']]);
     await backend.paid?.(order);
@@ -190,6 +185,7 @@ async function run(browser,lang,backend=mock()){
     await submit();await page.waitForURL(payment+'*');
     assert.equal(stepCount('order'),3);
     const last=calls.filter(x=>x.op==='order').at(-1).b;
+    assert.equal(last.currency,currency);
     assert.equal(last.cart[0].sku,'BF_PLUS');
     if(backend.reprice)assert.equal(last.org,'GB');
     assert.deepEqual(errors,[]);

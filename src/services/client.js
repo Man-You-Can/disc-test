@@ -18,13 +18,11 @@ module.exports=function services(c,quote,money,checkout,markets){
   const pageSize=8;
   let mode='tasks',personal=false,category=b2b[0],limit=pageSize;
   let activeKit=Object.keys(kits)[0];
-  const calc=get('#calc'),field=get('#quantity'),market=get('#svc-market');
+  const calc=get('#calc'),field=get('#quantity');
   const openCheckout=checkout&&checkout(get('#checkout'),c,quote,money,markets());
   const setPressed=(name,value)=>all('[data-'+name+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute('data-'+name)===value));
   const track=name=>{if(typeof window.discTrack==='function')window.discTrack('services-'+name)};
   function filter(){
-    // Keep an explicit country quote separate from catalog prices in the page currency.
-    get('#selection').hidden=mode==='calc'&&!!market.value&&market.value!==c.currency;
     const catalog=mode==='catalog';
     const keys=personal?b2c:b2b;
     const words=clean(catalog?search.value:'').split(' ');
@@ -104,7 +102,7 @@ module.exports=function services(c,quote,money,checkout,markets){
     else location.hash=hash;
   }
   function calculate(){
-    const skus=kits[activeKit],currency=market.value,rates=tariffs[currency];
+    const skus=kits[activeKit],currency=c.currency,rates=tariffs[currency];
     const n=field.valueAsNumber, min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
     const valid=rates&&quote(skus,n,rates);
     const format=v=>money(loc,currency,v);
@@ -149,8 +147,7 @@ module.exports=function services(c,quote,money,checkout,markets){
       if(d.buy&&openCheckout){
         event.preventDefault();
         const fromCalc=d.buy==='calc';
-        const currency=fromCalc?market.value:tariffs[c.currency]?c.currency:'';
-        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10,currency);
+        openCheckout(fromCalc?activeKit:d.buy,fromCalc?field.valueAsNumber:10);
         track('buy');
         return;
       }
@@ -189,7 +186,7 @@ module.exports=function services(c,quote,money,checkout,markets){
   search.addEventListener('input',()=>{limit=pageSize;filter()});
   if(calc){
     field.addEventListener('input',calculate);
-    market.addEventListener('change',()=>{calculate();filter()});
+
     calculate();
   }
   window.addEventListener('hashchange',()=>route());

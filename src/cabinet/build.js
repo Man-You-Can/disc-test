@@ -31,14 +31,13 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter){
   accountHeader??=require('../navigation/account-header')(locales);
   const dir=path.join(out,'cabinet');
   fs.mkdirSync(dir,{recursive:true});
-  const reference=require('./eur-reference').forBuild();
   const data={},workspace=require('../locales/cabinet/workspace.json');
   for(const lang of Object.keys(languages)){
     const L=require('../locales/'+lang+'.json');
     if(Object.keys(workspace[lang]).join()!==Object.keys(workspace.en).join()||Object.values(workspace[lang]).some(x=>!x.trim()))throw Error('Missing company copy '+lang);
     const {currency,price}=L.content.services;
     if(!['RUB','USD','EUR'].includes(currency)||!price.includes('{price}'))throw Error('Missing report currency '+lang);
-    const display={currency,price,locale:L.dateLocale,...(currency==='EUR'?{reference}:{})};
+    const display={currency,price,locale:L.dateLocale};
     data[lang]={display,help:require('../locales/help/'+lang+'.json').nav,contact:L.ui['nav.contact'],workspace:workspace[lang],discNames:[...'DISC'].map(k=>L.keys[k]),questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
       confirmation:require('../locales/cabinet/confirmation.json')[lang],
       profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),

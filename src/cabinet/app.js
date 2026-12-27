@@ -54,7 +54,8 @@ async function switchLanguage(next){
   }
   if(cart&&$('[data-op=quote]')){
     for(const sku of paid)$('[name='+skuField(sku)+']').value=cart.find(x=>x.sku===sku)?.qty||0;
-    if(quote){tmp.quote=quote;$('#price').innerHTML=quoteBox(quote);}
+    if(quote&&quote.currency!==dict.display.currency)await showQuote();
+    else if(quote){tmp.quote=quote;$('#price').innerHTML=quoteBox(quote);}
   }
 }
 const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),modal=$('dialog'),notice=$('#notice');
@@ -86,7 +87,13 @@ let session,org,screen,filters={},epoch=0,controller=new AbortController(),tmp={
 const E=v=>String(v??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
 const tr=k=>T[k]||k;
 const fmt=(v,zone=org?.zone)=>v?new Intl.DateTimeFormat(root.lang,{timeZone:zone,dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date(v)):'—';
-const money=(v,cur=markets.currency(org?.country))=>cur==='RUB'?(v/100).toLocaleString(root.lang)+' ₽':'US$ '+(v/100).toLocaleString(root.lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+const number=(v,cur)=>{
+  const digits=cur==='RUB'&&v%100===0?0:2;
+  return (v/100).toLocaleString(dict.display.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
+};
+const money=(v,cur=dict.display.currency)=>cur===dict.display.currency
+  ?dict.display.price.replace('{price}',number(v,cur))
+  :new Intl.NumberFormat(dict.display.locale,{style:'currency',currency:cur}).format(v/100);
 const btn=(a,label=a,v='',cls='')=>`<button type="button" class="${cls}" data-a="${a}" data-v="${E(v)}">${E(tr(label))}</button>`;
 const go=(k,label=k,cls='')=>btn('go',label,k,cls);
 const submit=(label,cls='primary')=>`<button class="${cls}" type="submit">${E(tr(label))}</button>`;
@@ -228,7 +235,7 @@ function updateRegistration(f){
   const code=f.elements.country.value,number=f.elements.cnpj;
   number.parentNode.firstChild.textContent=idLabel(code);
   number.inputMode=code==='RU'?'numeric':'text';
-  f.querySelector('[data-currency]').textContent=code?markets.currency(code):'';
+  f.querySelector('[data-currency]').textContent=code?dict.display.currency:'';
 }
 function company(o={}){
   const zone=o.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
@@ -239,7 +246,7 @@ function company(o={}){
     select('country',[['',T.market],...options],o.country).replace('<select ','<select required ');
   const lock=o.country_fixed?' readonly':'';
   return form(o.id?'edit':'company',`<p>${o.country_fixed?'':T.reviewNote+' '}${T.countryFixed}</p>
-    <p>${T.fx} <b data-currency aria-live="polite">${o.country?markets.currency(o.country):''}</b></p>
+    <p>${T.fx} <b data-currency aria-live="polite">${o.country?dict.display.currency:''}</b></p>
     <div class="grid">${country}${input('cnpj','text',o.cnpj,'required autocomplete="off" maxlength="96"'+lock+(o.country==='RU'?' inputmode="numeric"':''),idLabel(o.country))}
     ${input('legal','text',o.legal,'required maxlength="150"'+lock)}${input('brand','text',o.brand,'')}${input('representative','text',o.representative||session.user.name)}
     ${input('position','text',o.position)}${select('language',languages,o.lang||lang)}
@@ -304,6 +311,7 @@ async function showQuote(extra=0){
   const cart=cartValues();
   const r=await api('price',{cart});
   if(JSON.stringify(cartValues())!==JSON.stringify(cart))return;
+  if(r.currency!==dict.display.currency)fail('price');
   tmp.quote={...r,key:crypto.randomUUID()};
   $('#price').innerHTML=(extra?small(T.added+' · '+extra+' × '+tr(r.cart[0].sku)):'')+quoteBox(r);
 }
@@ -431,7 +439,7 @@ async function payments(){
   return intro+(requests.length?section('topup',list(requests,r=>item(E(r.name)+small(r.details?.title||fmt(r.created)),r.details?lines(r.details.missing):'',(r.details?btn('fill','fill',r.id,'primary'):'')+btn('ack','ack',r.id)),false)):'')+
     section('buy',`<p>${T.package}</p><details class="rates"><summary>${T.allPrices} · ${currency}</summary>
       <table><thead><tr><th>${T.sku}</th><th>3–49</th><th>50–99</th><th>100+</th></tr></thead><tbody>
-      ${paid.filter(k=>k!=='F360').map(k=>'<tr><td>'+tr(k)+'</td>'+rates[k].filter((_,i)=>i!==1).map(p=>'<td>'+money(p,currency).replace('US$ ','').replace(' ₽','')+'</td>').join('')+'</tr>').join('')}</tbody></table>${T.F360&&rates?.F360?small(T.F360+' · '+['1–9','10–49','50–1000'].map((n,i)=>n+' × '+money(rates.F360[i],currency)).join(' / ')):''}${small(T.tierHint.replace('{bf}',money(rates.BF[1],currency)))}</details>
+      ${paid.filter(k=>k!=='F360').map(k=>'<tr><td>'+tr(k)+'</td>'+rates[k].filter((_,i)=>i!==1).map(p=>'<td>'+number(p,currency)+'</td>').join('')+'</tr>').join('')}</tbody></table>${T.F360&&rates?.F360?small(T.F360+' · '+['1–9','10–49','50–1000'].map((n,i)=>n+' × '+money(rates.F360[i],currency)).join(' / ')):''}${small(T.tierHint.replace('{bf}',money(rates.BF[1],currency)))}</details>
       ${form('quote','<div class="basket">'+paid.map(k=>input(skuField(k),'number',k==='DISC'?10:0,'min="0" max="1000" step="1" inputmode="numeric"',tr(k))).join('')+'</div>'+small(T.poolHint)+small(T.free+' · '+T.TEMPERAMENT),'quote')}
       <div id="price"></div><p>${T.fx}</p>`)+stockView(b)+bar(['orders','lots','moves'])+
     section('history',list(items,r=>filters.tab==='moves'?item(caption(r.sku)+E(tr(r.reason))+small(fmt(r.at)+' · '+r.lot.slice(0,8)),
@@ -599,7 +607,7 @@ function question(){
 async function details(){
   const {company:o,items}=await api('details',filters);tmp.company=o;
   return title('details',badge(o.status))+
-    section(o.legal,`<p>${E(countryName(o.country))} · ${markets.currency(o.country)}<br>${E(idLabel(o.country))} · ${E(o.cnpj)}<br>${E(o.representative)} · ${E(o.position)}<br>${E(o.zone)} · ${E(CABINET.languages[o.lang])}</p>
+    section(o.legal,`<p>${E(countryName(o.country))} · ${dict.display.currency}<br>${E(idLabel(o.country))} · ${E(o.cnpj)}<br>${E(o.representative)} · ${E(o.position)}<br>${E(o.zone)} · ${E(CABINET.languages[o.lang])}</p>
       ${o.decision?'<p>'+E(o.decision)+'</p>':''}${['active','pending'].includes(o.status)?btn('edit'):''} ${btn('refresh')}`)+
     (o.status==='active'?section('hr',go('people')+btn('inviteHR')):'')+
     section('history',list(items,r=>item(E(tr(r.action==='pilot'?'pilotOn':r.action==='mail'?'mailFailed':r.action)),E(tr(r.actor)),small(fmt(r.at)))));

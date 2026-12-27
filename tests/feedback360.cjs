@@ -29,30 +29,20 @@ for(const lang of languages){
    const company=fs.readFileSync(path.join(root,prefix,'companies/index.html'),'utf8').split('<main')[1];
    const personal=new Intl.NumberFormat(t.locale,{style:'currency',currency:cur}).format(spec.tariff[cur]/100);
    assert(landing.includes(personal)&&html.split('id="feedback360"')[1].split('</details>')[0].includes(personal),lang);
-   const prices={RUB:[990,790,598],USD:[14.99,9.90,6.98]};
+   const prices={RUB:[990,790,598],USD:[14.99,9.90,6.98],EUR:[14.99,9.90,6.98]};
    function checkTiers(text,currency){
      const fmt=new Intl.NumberFormat(L.dateLocale,{style:'currency',currency,minimumFractionDigits:currency==='RUB'?0:2});
      const values=prices[currency].map(n=>fmt.format(n));
      assert.deepEqual([...text.matchAll(/<bdi>([\d– ]+)<\/bdi> · <bdi>([^<]+)<\/bdi>/g)].map(m=>m.slice(1)),
        ['1–9','10–49','50–1 000'].map((n,i)=>[n,values[i]]),lang);
-     assert.doesNotMatch(text,currency==='RUB'?/\$|USD|EUR|€/:/₽|RUB|EUR|€/);
+     assert.doesNotMatch(text,currency==='RUB'?/\$|USD|EUR|€/:currency==='EUR'?/₽|RUB|USD|\$/:/₽|RUB|EUR|€/);
      return values[0];
    }
-   if(cur==='EUR'){
-     for(const text of [card,landing]){
-       assert(text.includes('/'+prefix+'companies/#prices'));
-       assert.doesNotMatch(text,/₽|RUB|USD|\$/);
-     }
-     const options=[...company.matchAll(/<details name="company-country">([\s\S]*?)<\/details>/g)];
-     assert.equal(options.length,2);
-     checkTiers(options[0][1],'RUB');
-     checkTiers(options[1][1],'USD');
-   }else{
-     const first=checkTiers(card,cur);
-     assert.equal(card.match(/<bdi class="price">([^<]+)<\/bdi>/)[1],first,lang);
-     checkTiers(landing,cur);
-     checkTiers(company,cur);
-   }
+   assert(!company.includes('name="company-country"'));
+   const first=checkTiers(card,cur);
+   assert.equal(card.match(/<bdi class="price">([^<]+)<\/bdi>/)[1],first,lang);
+   checkTiers(landing,cur);
+   checkTiers(company,cur);
    assert(html.includes('start/#bundle'));
  }
  for(const stage of ['','example/','start/','respond/']){

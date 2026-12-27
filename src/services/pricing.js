@@ -5,9 +5,10 @@ const kits = {
   workKit:['DISC','BF'], careerKit:['BF','CAREER'],
   leadKit:['DISC_PLUS','BF_PLUS','THINKING'], fullKit:['DISC','BF','CAREER','THINKING']
 };
+const international={standard:[349,299,249],plus:[649,549,449],iq:[449,399,349],bfTen:299};
 const tariffs = {
   RUB:{standard:[59000,49000,39000],plus:[99000,89000,79000],iq:[79000,69000,59000],bfTen:49000},
-  USD:{standard:[349,299,249],plus:[649,549,449],iq:[449,399,349],bfTen:299}
+  USD:international,EUR:international
 };
 function quote(skus,n,rates) {
   const count=skus.length*n;

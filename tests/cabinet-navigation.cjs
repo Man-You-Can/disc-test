@@ -42,7 +42,7 @@ assert(menus>=languages.length);
 for(const lang of languages){
   const read=s=>fs.readFileSync(path.join(root,prefix(lang),s,'index.html'),'utf8');
   const entry=read('business').match(/<aside id="cabinet"[\s\S]*?<\/aside>/)?.[0];
-  assert(entry?.includes('RUB')&&entry.includes('USD'),lang);
+  assert(entry&&!/RUB|USD|EUR/.test(entry),lang);
   const personal=read('portrait');
   // The company app swaps this same navigation in place when the language changes.
   const top=html=>html.match(/<a class="brand" id="brand".*?<\/nav>/s)?.[0];

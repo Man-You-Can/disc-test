@@ -14,15 +14,13 @@ module.exports=function checkout(dialog,c,quote,money,markets){
   const cart=()=>product().map(sku=>({sku,qty:f.n.valueAsNumber}));
   const paying=()=>['register','company','owner'].includes(stage);
   const company=()=>owners.find(o=>o.id===f.org.value);
-  const country=()=>stage==='owner'?company()?.country:paying()?f.country.value:'';
-  const currency=()=>country()?markets.currency(country()):initial;
+  const currency=()=>c.currency;
   const fmt=amount=>money(loc,currency(),amount);
-  let stage,initial,owners,user,controller,busy=false,revised,companyAttempt,confirmed=false;
+  let stage,owners,user,controller,busy=false,revised,companyAttempt,confirmed=false;
   function summary(){
     const skus=product(),n=f.n.valueAsNumber;
     const min=Math.ceil(3/skus.length),max=Math.floor(1000/skus.length);
     f.n.min=min;f.n.max=max;
-    // The company account has no EUR tariff. Wait for a country before displaying a price.
     const rates=tariffs[currency()];
     const p=rates&&quote(skus,n,rates);
     f.n.setAttribute('aria-invalid',!!rates&&!p);
@@ -70,7 +68,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
         const collator=new Intl.Collator(loc);
         const list=markets.countries.map(k=>[k,names.of(k)||k]).sort((a,b)=>collator.compare(a[1],b[1]));
         for(const [k,name] of list)f.country.add(new Option(name,k));
-        if(initial==='RUB')f.country.value='RU';
+        if(currency()==='RUB')f.country.value='RU';
       }
       registration();
     }
@@ -110,7 +108,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     for(const input of form.querySelectorAll('.co-panel input')){
       input.value='';input.checked=false;input.setCustomValidity('');
     }
-    f.country.value=initial==='RUB'?'RU':'';
+    f.country.value=currency()==='RUB'?'RU':'';
     get('[data-mail]').textContent=get('[data-code-note]').textContent=get('[data-country]').textContent='';
     err.textContent='';
   }
@@ -168,8 +166,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
   }
   async function sendCode(){
     const reset=['forgot','reset'].includes(stage);
-    // The email continuation accepts only the two supported company markets.
-    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:initial||'USD'};
+    const checkout={item:f.orderItem.value,n:f.n.valueAsNumber,cur:currency()};
     await api('pin',{purpose:reset?'reset':'register',email:f.email.value,checkout});
     confirmed=false;
     f.pin.value='';
@@ -276,9 +273,9 @@ module.exports=function checkout(dialog,c,quote,money,markets){
     show(a==='edit'?(stage==='reset'?'forgot':'signup'):a);
     if(['login','signup','forgot'].includes(stage))f.email.focus();
   });
-  const open=(item,n,cur,fromMail=false)=>{
+  const open=(item,n,fromMail=false)=>{
     if(dialog.open)return;
-    controller=new AbortController();initial=cur;
+    controller=new AbortController();
     clearIdentity();
     f.orderItem.value=item;f.n.value=n;
     show('loading');
@@ -292,8 +289,6 @@ module.exports=function checkout(dialog,c,quote,money,markets){
       f.orderItem.value=order.item;
       if(!f.orderItem.value)fail('link');
       f.n.value=order.n;
-      initial=!tariffs[c.currency]&&order.cur==='USD'?'':order.cur;
-      f.country.value=initial==='RUB'?'RU':'';
       f.email.value=result.email;
       confirmed=true;
       show(result.purpose);
@@ -312,7 +307,7 @@ module.exports=function checkout(dialog,c,quote,money,markets){
   }
   if(location.hash==='#mail-confirmed'){
     history.replaceState(history.state,'',location.pathname);
-    open('workKit',10,lang==='ru'?'RUB':'USD',true);
+    open('workKit',10,true);
   }
   return open;
 };
