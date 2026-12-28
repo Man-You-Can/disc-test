@@ -2033,6 +2033,7 @@ function bindDiscVideo(cfg) {
       captions.kind = 'subtitles';
       captions.label = cfg.subtitleLanguage;
       captions.srclang = L.lang;
+      captions.default = true;
       captions.src = cfg.media+cfg.captions;
       video.appendChild(captions);
       const timeout = () => {
@@ -2056,6 +2057,8 @@ function bindDiscVideo(cfg) {
         if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
       },15000);
       video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
       // Only a deliberate click on this poster or on the manual alternative starts MP4.
       // If the browser requires a fresh gesture, the native controls remain available.
       if (reason === 'region' || reason === 'manual') video.play().catch(()=>{});
@@ -2072,7 +2075,7 @@ function bindDiscVideo(cfg) {
         player = new YT.Player(frame,{
           host:'https://www.youtube.com',
           videoId:cfg.youtube,
-          playerVars:{autoplay:0,playsinline:1,rel:0,hl:L.lang,cc_lang_pref:L.lang,origin:location.origin},
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:L.lang,cc_lang_pref:L.lang,cc_load_policy:1,origin:location.origin},
           events:{
             onReady(e) {
               if (!active('youtube')) return;
