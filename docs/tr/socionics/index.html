@@ -1070,7 +1070,7 @@ body:has(.sm-trail) #portrait-next{display:none}
 #view:has(.sm-trail) #extOffer,#bfBuy{scroll-margin-top:84px}
 #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
 @media screen and (min-width:960px){
- #profile .sm-trail::part(journey-nav){display:none}
+ #profile .sm-trail::part(journey-nav),#view>.sm-trail::part(journey-nav){display:none}
  #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:inline-flex}
  #app.wrap:has(#view>.sm-trail){max-width:1250px}
  #view:has(>.sm-trail){display:grid;grid-template-columns:minmax(0,1fr) clamp(279px,25vw,318px);gap:0 20px;align-items:start}
