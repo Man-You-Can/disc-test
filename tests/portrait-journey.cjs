@@ -1,0 +1,49 @@
+'use strict';
+// Run after node build.js. The test only uses the generated public bundle and artificial state.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const progress=require('../src/portrait/journey/progress');
+const tests=[null,...require('../src/locales/portrait/peaks-ru.json').map(([source,kind,name,dur])=>({source,kind,name,dur}))];
+const all=tests.slice(1).map((_,i)=>i+1),now=Date.now()-10000;
+function check(current=0,profile={},saved=[],store={},paid=[]){
+ let write=null;
+ const model=progress(tests,current,profile,paid,key=>store[key],arr=>write=arr,saved);
+ assert.deepEqual(model.routeTests().sort((a,b)=>a-b),all);
+ assert.deepEqual(all.map(k=>model.slot(k)).sort((a,b)=>a-b),all);
+ assert.equal(new Set(model.state.done).size,model.state.done.length);
+ if(write)assert(write.every(id=>id!==11&&id!==5&&Number.isInteger(id)));
+ return {...model,write};
+}
+assert.equal(check().state.pos,0);
+for(const id of all){
+ const start=check(id);
+ assert.equal(start.slot(id),start.groups[start.rank(id)].ids[0]);
+ assert.deepEqual(start.walk,{from:0,goals:id===2?[2,3]:[id]});
+ assert.equal(start.state.pos,id===2?3:id);
+}
+const p={disc:{at:now}},more={...p,bf:{at:now+5},tp:{at:now+5}};
+assert.deepEqual(check(7,p,[1]).walk,{from:1,goals:[7]});
+assert.deepEqual(check(2,p,[1,7]).walk,{from:7,goals:[2,3]});
+assert.equal(check(1,more,[1,7,2,3]).walk,null);
+assert.equal(check(1,more,[1,7,2,3]).state.pos,3);
+assert.deepEqual(check(2,{tp:{at:now}},[3]).walk,{from:3,goals:[2]});
+assert.equal(check(5,p,[1]).write,null);
+assert.equal(check(11,p,[1]).write,null);
+assert.deepEqual(check(0,{},[5,11,7,7,-1,50,null,'1']).state.done,[7]);
+assert.equal(check(0,{},[1]).state.done.length,0);
+const completed={...more,career:{at:now+6},at:{at:now+7}};
+const extra={'disc.iq.iq-ru-pilot-0.1':{mode:'result'},'disc.types.v1.ru':{answers:Array(20).fill(0),time:now+8},
+ 'disc.socionics.v1':{step:8,answers:Array(32).fill(2)},'selfmio.enn.1.ru':{done:true,a:Array(45).fill(1)}};
+const end=check(0,completed,[1,7,2,3],extra,['disc']);
+assert.deepEqual(end.state.done.slice().sort((a,b)=>a-b),all.slice(0,10));
+assert.equal(end.upcoming(),0);
+assert(end.paid(1)&&!end.paid(2)&&end.achieved(0)&&end.achieved(1)&&end.achieved(2)&&!end.achieved(3));
+const js=fs.readFileSync('docs/ru/portrait/journey.js','utf8');
+new vm.Script(js);
+assert(!/selfmio\.example|openai\.|fetch\(|demoEmail|setWidgetState|function buy\(/.test(js));
+const files=['','big-five','temperament','career-test','attachment','iq-pilot','emotional-intelligence','personality-types','socionics','enneagram','anxiety'];
+for(const [i,name] of files.entries()){
+ const html=fs.readFileSync('docs/ru/'+name+'/index.html','utf8');
+ assert(html.includes('window.smResult?.(')&&html.includes(name==='iq-pilot'?js:'/ru/portrait/journey.js?v='),name);
+ assert(html.includes('window.smResult?.(')&&new RegExp('smResult\\?\\.\\([^,]+,'+(i+1)+'[,)]').test(html),name);
+}
+console.log('11 result hooks, all starts, cross-peak moves, reopens, optional steps, local state and purchases OK');

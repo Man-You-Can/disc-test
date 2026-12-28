@@ -62,7 +62,14 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  T.freeModule=resource('js',freeModule,'free-report');
  T.freeDownload=ui['pages.pdf.download'];
  T.freeWait=ui['share.pdfWait'];
- const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],read('client.js'),
+ let client=read('client.js');
+ if(lang==='ru'){
+   const point='   // Only animate new progress.';
+   if(!client.includes(point))throw Error('Missing account journey hook');
+   client=read('free.js').split('if(typeof module')[0]+'\nconst journeyCopy='+literal(require('./free-copy')(L))+';\n'+
+    client.replace(point,()=>read('journey/account.js')+'\n'+point);
+ }
+ const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],client,
    'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,

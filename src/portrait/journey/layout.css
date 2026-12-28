@@ -1,0 +1,58 @@
+.sm-trail,.sm-aside{min-width:0;max-width:100%}
+.sm-trail{margin:0 auto 16px;width:100%;text-align:left}
+.sm-aside{display:none}
+#profile .sm-trail{margin:0}
+#profile:has(.sm-trail) .route-layout{grid-template-columns:minmax(0,1fr);align-items:start}
+#profile .sm-main{display:grid;min-width:0;gap:16px}
+#profile .sm-current{gap:12px}
+#profile .sm-current .report-link{color:var(--accent);font-size:15px}
+#profile .sm-current .sm-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px}
+#profile .sm-current .sm-lead{font-size:16px;color:var(--muted)}
+#profile .sm-current h2{font-size:clamp(22px,3vw,30px)}
+#profile .sm-main .timeline{grid-row:auto}
+#profile .sm-current .scale{margin-top:0}
+#profile .sm-current .sm-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#profile .sm-bar .btn{font-size:15px}
+#profile .sm-main .panel{border-radius:16px}
+#profile .sm-main .panel h2{letter-spacing:-.02em}
+#profile:has(.sm-trail) .page-title h1{font-size:23px}
+#profile .sm-current .eyebrow{font-size:14px}
+#view .sm-pick,.bf-res .sm-pick{background:#ffbf51;color:#2c2009;border-radius:11px;cursor:pointer;min-height:44px;font:600 15px/1.35 var(--font-body,Arial,sans-serif);border:none;display:block;padding:11px 20px;margin:12px 0 16px;box-sizing:border-box}
+#view .sm-pick:hover,.bf-res .sm-pick:hover{background:#ffc96b}
+body:has(.sm-trail) #portrait-next{display:none}
+#view:has(.sm-trail) #extOffer,#bfBuy{scroll-margin-top:84px}
+@media screen and (min-width:960px){
+ #app.wrap:has(#view>.sm-trail){max-width:1250px}
+ #view:has(>.sm-trail){display:grid;grid-template-columns:minmax(0,1fr) clamp(279px,25vw,318px);gap:0 20px;align-items:start}
+ #view:has(>.sm-trail)>*{grid-column:1}
+ #view:has(>.sm-trail)>.sm-trail{grid-column:1/-1}
+ #view:has(>.sm-trail)>.sm-aside{display:block;grid-column:2;grid-row:2/span 7}
+ #profile:has(.sm-trail) .route-layout{grid-template-columns:minmax(0,1fr) clamp(292px,26vw,320px)}
+ #profile .sm-aside{display:block}
+}
+@media screen and (max-width:760px){
+ body:has(.sm-trail){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ html:has(.sm-trail){scroll-padding-bottom:72px}
+ #profile:has(.sm-trail){gap:12px}
+ #profile:has(.sm-trail) .page-title{gap:6px}
+ #profile:has(.sm-trail) .page-title h1{font-size:19px}
+ #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
+ main.shell:has(.sm-trail){padding:12px}
+ #view .sm-pick,.bf-res .sm-pick{width:100%}
+ .sm-trail{margin-bottom:13px}
+}
+@media print{.sm-trail,.sm-aside,.sm-pick{display:none!important}}
+#profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
+#profile .sm-main #import.sm-import{margin:0;padding:12px;background:var(--ice);border-radius:12px}
+#profile .sm-main .sm-import .source{font-size:13px}
+#profile .sm-current summary{cursor:pointer;color:var(--accent);font-size:15px}
+#profile .sm-current .sm-links:empty{display:none}
+@media screen and (max-width:760px){
+ body:has(#profile .sm-trail)>aside.shell:has(a[href$="360-feedback/start/#account"]){padding-block:6px!important;font-size:14px}
+ #profile .sm-main .panel{padding:14px}
+ #profile .sm-current{gap:9px}
+}
+
+#view .sm-credit,.bf-res .sm-credit{padding:12px 15px;border-radius:12px;background:light-dark(#e8f1ff,#1f3048);color:light-dark(#183469,#cfdefc);font-size:14px;line-height:1.45;margin:10px 0 16px}
+#view .sm-credit a,.bf-res .sm-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media print{.sm-credit{display:none!important}}
