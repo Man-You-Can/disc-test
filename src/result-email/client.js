@@ -7,7 +7,7 @@ function mountResultEmail(t,css){
   const track=(test,event)=>{if(test==='anxiety')return;try{window.discTrack?.((test==='disc'?'':test+'-')+'estep-'+event)}catch{}};
   const first=text=>(String(text||'').trim().match(/^.*?[.!?。؟！](?=\s|$|[\u3040-\u9fff])/u)||[text])[0];
   const mark=s=>esc(s).replace(/PDF/,'<b>PDF</b>');
-  const contact=resultContact(t.endpoint);
+  const contact=resultContact(t.endpoint,t.version);
   window.resultEmailSaved=contact.remember;
   let active=false;
   window.resultEmailStep=function(test,values,show,intro='',discSend=null){
@@ -65,16 +65,22 @@ function mountResultEmail(t,css){
         binding.sync();
         const to=email.value.trim(),subscribe=!!sub?.checked&&!sub.disabled;
         if(!/^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]{2,}$/.test(to)||to.length>120){error.textContent=t.bad;email.focus();return}
-        if(!pd.checked){error.textContent=t.required;pd.focus();return}
-        if(discSend){reveal('send',()=>discSend(to,subscribe,t.version));return}
+        const ref=binding.reference();
+        if(!ref&&!pd.checked){error.textContent=t.required;pd.focus();return}
+        if(discSend&&!ref){reveal('send',()=>discSend(to,subscribe,t.version));return}
         waiting(true);
         const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),40000);
         try{
+          if(discSend){
+            const finish=await discSend(to,subscribe,t.version,ref);
+            if(!closed)reveal('send',finish);
+            return;
+          }
           const res=await fetch(t.endpoint,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal,
-            body:JSON.stringify({action:'testResult',token:t.token,test,lang:t.lang,requestId:id,to,...(guide?{}:{scores:values}),consent:true,consentV:copy.version,subscribe})});
+            body:JSON.stringify({action:'testResult',token:t.token,test,lang:t.lang,requestId:id,to,...(guide?{}:{scores:values}),...(ref?{consentRef:ref}:{consent:true}),consentV:copy.version,subscribe})});
           const data=await res.json();
-          if(!res.ok||!data.ok||!data.pdf)throw Error('mail');
-          contact.remember(to,subscribe&&data.subscribed===true,{id,test,lang:t.lang});
+          if(!res.ok||!data.ok||!data.pdf)throw Error(data.error||'mail');
+          contact.remember(to,subscribe&&data.subscribed===true,{id,test,lang:t.lang},data.consentRef);
           if(subscribe&&data.subscribed)track(test,'subscribe');
           if(!closed)reveal('send',show);
           const note=document.createElement('div');
@@ -83,9 +89,13 @@ function mountResultEmail(t,css){
           note.style.cssText='position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#1b2735;color:white;max-width:90vw;width:max-content;padding:12px 18px;font:15px/1.4 Arial,sans-serif;overflow-wrap:anywhere;border-radius:10px;z-index:2147483640;pointer-events:none';
           note.textContent=copy.sent.replace('{email}',()=>to);
           document.body.append(note);setTimeout(()=>note.remove(),4500);
-        }catch{
+        }catch(err){
           if(!closed){
-            waiting(false);send.textContent=t.retry;
+            waiting(false);
+            if(ref&&err.message==='consent required'){
+              binding.invalidate();error.textContent=t.required;pd.focus();return;
+            }
+            send.textContent=t.retry;
             error.textContent=t.failed.replace('{email}',()=>to);track(test,'error');
           }
         }finally{clearTimeout(timer)}

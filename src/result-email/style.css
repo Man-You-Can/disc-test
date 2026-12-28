@@ -57,6 +57,9 @@
 #result-email .heading{display:flex}
 #result-email .card{margin:0;text-align:start}
 #result-email .es-consent{border:0;padding:0;font-weight:400;text-align:start;justify-content:flex-start}
+#result-email .pd span{min-width:0;text-wrap:pretty}
+#result-email .pd[hidden]+.sub{margin-top:13px}
+#result-email .hint{margin-bottom:13px}
 #result-email .sub{padding:0;background:none;border:0;color:inherit}
 #result-email .skip,#result-email .primary{white-space:normal;max-width:100%;font-family:inherit;text-align:center}
 #result-email input{font-family:inherit;min-width:0}

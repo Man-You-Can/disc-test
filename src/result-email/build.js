@@ -2,12 +2,13 @@
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').trim();
 const privacy=Object.fromEntries(read('privacy.txt').split(/\r?\n/).map(line=>line.split('|')));
+const scope=Object.fromEntries(read('repeat.txt').split(/\r?\n/).map(line=>line.split('|')));
 const copies=Object.fromEntries(read('copy.txt').split(/\r?\n/).map(line=>{
  const [key,...v]=line.split('|');
  if(v.length!==13 || v.some(s=>!s))throw Error('Missing result text '+key);
  return [key,v];
 }));
-const VERSION='2026-12-25';
+const VERSION='2026-12-29.2';
 const safe=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 function catalog(L){
  const C=L.content,ui=L.ui,lang=L.lang;
@@ -41,17 +42,19 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    const {lang}=L,dir=path.join(OUT,pathOf(lang)),d=catalog(L),f=d.form;
    // The GAD-7 guide has separate terms and never registers as a scored result.
    const guide=d.guide=require('../anxiety/mail').guide(lang,escFull);
-   if(!privacy[lang])throw Error('Missing returning email notice: '+lang);
+   if(!privacy[lang]||!scope[lang]||guide.version!==VERSION)throw Error('Missing consent terms: '+lang);
+   const title=L.ui['share.emailTitle'];
    const notice='<p>'+escFull(privacy[lang])+'</p>';
-   const guideLegal='<section id="anxiety-email"><h2>'+escFull(guide.title)+'</h2><p>'+escFull(guide.terms)+'</p><p>'+guide.version+'</p></section>';
-   const legal='<section id="result-email"><h2>'+escFull(L.ui['share.emailTitle'])+'</h2><p>'+escFull(d.terms)+'</p><p>'+VERSION+'</p></section>';
+   // Both links start at the common scope. The guide never accepts scores.
+   const legal='<section id="result-email"><div id="anxiety-email"><h2>'+escFull(title)+'</h2>'+
+     '<p>'+escFull(scope[lang])+'</p><p>'+escFull(d.terms)+'</p><h3>'+escFull(guide.title)+'</h3>'+
+     '<p>'+escFull(guide.terms)+'</p><p>'+VERSION+'</p></div></section>';
    if(enabled)for(const slug of ['privacy','consent']){
      const file=path.join(dir,slug,'index.html'),old=fs.readFileSync(file,'utf8');
      if(!old.includes('</h1>'))throw Error(file);
-     fs.writeFileSync(file,old.replace('</h1>',()=>'</h1>'+legal+guideLegal+(slug==='privacy'?notice:'')));
+     fs.writeFileSync(file,old.replace('</h1>',()=>'</h1>'+legal+(slug==='privacy'?notice:'')));
    }
-   d.consent=[f.pd,d.terms,VERSION,pdConsentText(L)].join('\n\n');
-   guide.consent=[f.pd,guide.terms,guide.version,pdConsentText(L)].join('\n\n');
+   d.consent=guide.consent=[f.pd,title,scope[lang],d.terms,guide.title,guide.terms,VERSION,pdConsentText(L)].join('\n\n');
    d.unsubscribe=L.ui['email.unsubscribe'];
    all[lang]=d;
    const browser={...f,logo:require('../selfmio'),correct:d.tests.iq.correct,home:'/'+pathOf(lang),endpoint,token,newsletter,guide:guide.copy,tests:{...Object.fromEntries(Object.entries(d.tests).map(([k,t])=>[k,t.name])),anxiety:guide.name}};

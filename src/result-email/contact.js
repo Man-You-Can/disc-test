@@ -1,6 +1,7 @@
 // Shared by all individual tests. A returning visitor may edit or clear the
 // address. A saved address alone never proves a newsletter subscription.
-function resultContact(endpoint){
+function resultContact(endpoint,version){
+  const validRef=s=>typeof s==='string'&&/^[1-9][0-9]{0,17}\.[a-f0-9]{64}$/.test(s);
   const key='selfmio.resultContact.v1', day=()=>Math.floor(Date.now()/86400000);
   const normalize=s=>typeof s==='string'?s.trim().toLowerCase():'';
   const address=s=>typeof s==='string'&&s.trim().length<=120&&/^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]{2,}$/.test(s.trim())?s.trim():'';
@@ -35,11 +36,12 @@ function resultContact(endpoint){
     if(get(key)===null&&!signed())save(v);
   }
   let serial=0;
-  async function remember(to,confirmed,source){
+  async function remember(to,confirmed,source,consentRef){
     const email=address(to);
     if(!email||signed())return;
     const old=previous(),n=++serial;
     const v=normalize(old.email)===normalize(email)?{...old,email,day:day()}:{email,day:day()};
+    if(validRef(consentRef))v.consentRef=consentRef;
     save(v);
     if(!confirmed)return;
     try{
@@ -51,7 +53,7 @@ function resultContact(endpoint){
   }
   function bind(email,pd,sub){
     const account=signed(),saved=account?{}:previous();
-    let edited=false,closed=false,active='',last='';
+    let edited=false,closed=false,active='',granted='',ref='',last='';
     if(saved.email&&!email.value)email.value=saved.email;
     last=normalize(email.value);
     const ctrl=new AbortController();
@@ -62,6 +64,11 @@ function resultContact(endpoint){
         if(sub)sub.checked=false;
       }
       last=value;
+      const covered=!!ref&&value===granted;
+      if(covered)pd.checked=false;
+      pd.closest('label').hidden=covered;
+      pd.required=!covered;
+      pd.disabled=covered||email.disabled;
       if(!sub)return;
       const hidden=!!active&&value===active;
       if(hidden)sub.checked=false;
@@ -75,7 +82,7 @@ function resultContact(endpoint){
       if(e.key!==null&&e.key!=='selfmio.resume'&&e.key!==key)return;
       // Do not leave an account address in another tab after logout.
       if(e.key===key&&e.newValue!=='null'&&e.newValue!==null)return;
-      ctrl.abort();active='';
+      ctrl.abort();active=granted=ref='';
       if(!edited)email.value='';
       pd.checked=false;
       if(sub)sub.checked=false;
@@ -85,10 +92,13 @@ function resultContact(endpoint){
     async function lookup(){
       const data={sessionMode:'cookie'};
       if(!account){
-        if(!saved.email||!sub)return;
-        if(!saved.proof)await migrate(saved);
-        if(!/^[a-f0-9]{64}$/.test(saved.proof)||!Number.isInteger(saved.when)||closed)return;
-        data.proof=saved.proof;data.day=saved.when;
+        if(!saved.email)return;
+        if(validRef(saved.consentRef))data.consentRef=saved.consentRef;
+        if(sub&&!saved.proof)await migrate(saved);
+        if(sub&&/^[a-f0-9]{64}$/.test(saved.proof)&&Number.isInteger(saved.when)){
+          data.proof=saved.proof;data.day=saved.when;
+        }
+        if(closed||(!data.proof&&!data.consentRef))return;
       }
       // Use the canonical API host for the account cookie. No test name,
       // address, answers or current result are sent in this request.
@@ -107,11 +117,20 @@ function resultContact(endpoint){
       if(!target)return;
       if(account&&!edited&&!email.value&&!pd.checked&&!sub?.checked){email.value=target;last=normalize(target)}
       if(info.subscribed===true)active=normalize(target);
+      if(info.consentV===version&&validRef(info.consentRef)&&(account||info.consentRef===saved.consentRef)){
+        ref=info.consentRef;granted=normalize(target);
+      }
       sync();
     }
     const timer=setTimeout(()=>ctrl.abort(),2500);
     lookup().catch(()=>{}).finally(()=>clearTimeout(timer));
-    return {sync,close(){closed=true;ctrl.abort();clearTimeout(timer);window.removeEventListener('storage',changed)}};
+    function invalidate(){
+      ctrl.abort();ref=granted='';pd.checked=false;
+      const v=read(key);
+      if(!account&&v?.consentRef&&v.consentRef===saved.consentRef){delete v.consentRef;save(v)}
+      sync();
+    }
+    return {sync,invalidate,reference:()=>granted===normalize(email.value)?ref:'',close(){closed=true;ctrl.abort();clearTimeout(timer);window.removeEventListener('storage',changed)}};
   }
   return {bind,remember};
 }
