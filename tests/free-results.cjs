@@ -127,6 +127,10 @@ async function run(b,l,k){
   assert(await p.isVisible('#ax-preview'));
   for(const [a,limit] of [[[2,2,2,1,1,1,1,0],true],[[0,0,1,1,0,0,0,2],true],[[0,1,1,1,1,1,1,0],false]]){
    await p.evaluate(a=>{document.querySelector('[data-ax=reset]').click();for(const n of a)document.querySelector('[data-ax=ans'+n+']').click()},a);
+   await p.locator('#result-email').waitFor();
+   assert.equal(await p.isChecked('#esPd'),false);
+   assert.equal(await p.isChecked('#esSub'),false);
+   await p.click('#esSkip');
    assert.equal(await p.isVisible('#ax-preview'),!limit);
    assert.equal(await p.isVisible('#ax-run .ax-tip'),limit);
    assert.equal(await p.locator('#ax-info .ax-before:visible').count(),0);

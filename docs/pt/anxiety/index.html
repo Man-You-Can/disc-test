@@ -1028,7 +1028,7 @@ body.has-consent{padding-bottom:160px}
 @media(max-width:520px){.ax .ax-art{width:22%}.ax .ax-hero{position:relative;margin:10px 0}.ax .ax-hero .eyebrow{padding-inline-end:52px;min-height:38px;display:flex;align-items:center}.ax .ax-hero .ax-art{position:absolute;inset-inline-end:0;top:0;width:52px}.ax p.lead{font-size:1.05rem}.ax .ax-hero h1{font-size:clamp(24px,6.6vw,32px)}.ax .ax-box{margin-inline:-6px}.ax .ax-options button{padding:12px}.ax .ax-hero{gap:4px}}
 @media print{body:has(.ax) :is(.topbar,.crumbs,.foot,.updated,.consent,#ax-info,#ty-order,#ty-buy,.ax-tabs,.ax-actions,.ax-check,button){display:none!important}.ax .ax-box{border:0;padding:0}.ax textarea{height:auto;field-sizing:content}.ax .ax-tip{break-inside:avoid}}
 </style>
-<script>(function testActivity(test, endpoint, token, host) {
+<script defer src="/result-email-pt-571240b77aea9e.js"></script><script>(function testActivity(test, endpoint, token, host) {
   if (location.hostname !== host || navigator.webdriver || /\bClaude\//.test(navigator.userAgent)) return;
   const seen = {};
   window.testActivity = step => {
@@ -1671,10 +1671,15 @@ function mountAnxiety(d){
    const total=answers.slice(0,7).reduce((a,v)=>a+v,0),band=total>=15?3:Math.floor(total/5);
    limited=total>=10||answers[7]>=2;
    window.testActivity?.('finish');
+   // The preview stays here. Only the public guide can be requested by email.
+   const show=()=>showResult(total,band);
+   if(!window.resultEmailStep?.('anxiety',null,show,limited?n[3]:n[1]))show();
+ }
+ function showResult(total,band){
    run.innerHTML='<div class="ax-box"><h2>'+esc(u[1])+' · <bdi>'+total+' / 21</bdi></h2>'+
     '<strong class="ax-level">'+esc(d.levels[band])+'</strong><meter aria-label="GAD-7" min="0" max="21" value="'+total+'"></meter>'+
     para(n[1])+(limited?'<aside class="ax-tip">'+esc(n[3])+'</aside>':'')+para(n[2])+
-    para(d.example)+'<div class="ax-actions">'+button('try',d.exampleLabel,true)+button('reset',u[2])+'</div></div>';
+    para(d.example)+'<div class="ax-actions">'+button('try',d.exampleLabel,true)+button('print',u[15])+button('reset',u[2])+'</div></div>';
    info.querySelectorAll('.ax-before').forEach(p=>p.hidden=true);
    window.smResult?.(run,11,limited,[total],Date.now());
 info.hidden=false;el('ax-preview').hidden=limited;focus(run);

@@ -38,25 +38,28 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
  const all={},script=read('client.js'),summary=read('summary.js').split("if(typeof module")[0],css=read('style.css');
  for(const L of locales){
    const {lang}=L,dir=path.join(OUT,pathOf(lang)),d=catalog(L),f=d.form;
+   // The GAD-7 guide has separate terms and never registers as a scored result.
+   const guide=d.guide=require('../anxiety/mail').guide(lang,escFull);
+   const guideLegal='<section id="anxiety-email"><h2>'+escFull(guide.title)+'</h2><p>'+escFull(guide.terms)+'</p><p>'+guide.version+'</p></section>';
    const legal='<section id="result-email"><h2>'+escFull(L.ui['share.emailTitle'])+'</h2><p>'+escFull(d.terms)+'</p><p>'+VERSION+'</p></section>';
    if(enabled)for(const slug of ['privacy','consent']){
      const file=path.join(dir,slug,'index.html'),old=fs.readFileSync(file,'utf8');
      if(!old.includes('</h1>'))throw Error(file);
-     fs.writeFileSync(file,old.replace('</h1>',()=>'</h1>'+legal));
+     fs.writeFileSync(file,old.replace('</h1>',()=>'</h1>'+legal+guideLegal));
    }
    d.consent=[f.pd,d.terms,VERSION,pdConsentText(L)].join('\n\n');
+   guide.consent=[f.pd,guide.terms,guide.version,pdConsentText(L)].join('\n\n');
    d.unsubscribe=L.ui['email.unsubscribe'];
    all[lang]=d;
-   const browser={...f,logo:require('../selfmio'),correct:d.tests.iq.correct,home:'/'+pathOf(lang),endpoint,token,newsletter,tests:Object.fromEntries(Object.entries(d.tests).map(([k,t])=>[k,t.name]))};
+   const browser={...f,logo:require('../selfmio'),correct:d.tests.iq.correct,home:'/'+pathOf(lang),endpoint,token,newsletter,guide:guide.copy,tests:{...Object.fromEntries(Object.entries(d.tests).map(([k,t])=>[k,t.name])),anxiety:guide.name}};
    const shared='(function(){\n'+script+'\nmountResultEmail('+safe(browser)+','+safe(css)+');\n})();';
    const hash=require('node:crypto').createHash('sha256').update(shared).digest('hex').slice(0,14);
    const js='result-email-'+lang+'-'+hash+'.js';
    fs.writeFileSync(path.join(OUT,js),shared);
    for(const [key,sub] of Object.entries(pathsFor(L))){
-     if(key==='anxiety')continue; // No health results in the email catalog.
      const file=path.join(dir,sub,'index.html'),old=fs.readFileSync(file,'utf8');
-     const descriptor=d.tests[key];
-     if(!descriptor?.name || (key!=='disc' && (!descriptor.labels?.length || !descriptor.max)) ||
+     const descriptor=key==='anxiety'?guide:d.tests[key];
+     if(!descriptor?.name || (key!=='disc' && key!=='anxiety' && (!descriptor.labels?.length || !descriptor.max)) ||
          !old.includes("window.resultEmailStep?.('"+key+"'") || !old.includes('</head>'))throw Error('Missing email completion hook '+key+' / '+lang);
      // IQ deliberately forbids external scripts. Keep its CSP intact.
      const tag=key==='iq'?'<script>'+shared+'</script>':'<script defer src="/'+js+'"></script>';

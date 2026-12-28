@@ -50,7 +50,9 @@ for (const l of site.languages) {
     assert(ld.some(item => item['@type'] === 'BreadcrumbList'));
     if (slug) assert(entry.citation.length >= 2);
     else assert.equal(entry.offers.price, 0);
-    assert(!/window\.DISC_ANALYTICS\s*=|webvisor\s*:\s*true|result-email-|mc\.yandex\.[a-z]+\/metrika\/tag\.js/.test(html), canonical);
+    assert(!/window\.DISC_ANALYTICS\s*=|webvisor\s*:\s*true|mc\.yandex\.[a-z]+\/metrika\/tag\.js/.test(html), canonical);
+    assert.equal(/src="\/result-email-/.test(html),!slug,canonical);
+    if(!slug)assert(html.includes("window.resultEmailStep?.('anxiety',null,show,"));
     total++;
   }
 }

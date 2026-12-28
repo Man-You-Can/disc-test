@@ -3,12 +3,15 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const docs=path.resolve(process.env.DOCS||'docs'),base='https://disc-test.org/';
-const paths={enneagram:'enneagram/',socionics:'socionics/',types:'personality-types/',disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
+const paths={anxiety:'anxiety/',enneagram:'enneagram/',socionics:'socionics/',types:'personality-types/',disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
 const langList=process.argv.slice(2);
 const languages=langList.length?langList:require('../site.config.json').languages;
 function complete(test){
  const click=(s,r=document)=>{const n=r.querySelector(s);if(!n)throw Error('Missing '+s);n.click()};
- if(test==='enneagram'){
+ if(test==='anxiety'){
+   click('#ax-start');
+   for(let j=0;j<8;j++)click('[data-ax="ans1"]');
+ }else if(test==='enneagram'){
    click('#ty-start');
    for(let i=0;i<15;i++){document.querySelectorAll('#ty-form fieldset').forEach(el=>click('input',el));click('#ty-form [type=submit]')}
  }else if(test==='socionics'){
@@ -53,7 +56,7 @@ function complete(test){
 }
 async function run(b,lang,test,mode){
  const errors=[],posts=[],activity=[],prefix=lang==='en'?'':lang+'/';
- const counted=['enneagram','types','socionics','iq','eq'].includes(test);
+ const counted=['anxiety','enneagram','types','socionics','iq','eq'].includes(test);
  const c=await b.newContext({locale:'en',serviceWorkers:'block',viewport:{width:mode==='skip'?1366:390,height:844},isMobile:mode!=='skip'});
  const p=await c.newPage();
  p.setDefaultTimeout(2500);p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
@@ -86,6 +89,16 @@ async function run(b,lang,test,mode){
    assert.equal(await p.isChecked('#esSub'),false);assert.equal(await p.isChecked('#esPd'),false);
    assert.equal(await p.getAttribute('#esSub','required'),null);
    assert.equal(await form.locator('a').count(),2);
+   await p.evaluate(()=>document.fonts.ready);
+   const spacing=await form.evaluate(el=>{
+     const row=id=>el.querySelector(id).closest('label').getBoundingClientRect();
+     return row('#esSub').top-row('#esPd').bottom;
+   });
+   assert(spacing>=9&&spacing<=13,'spacing '+spacing);
+   if(test==='anxiety'){
+     assert.equal(await form.locator('a[href$="#anxiety-email"]').count(),2);
+     assert.equal(await p.locator('#ax-run .ax-level').count(),0);
+   }
    const copy=await form.innerText();
    assert(!/undefined|\[object Object\]|\{[a-z]+\}/.test(copy),copy.slice(0,200));
    if(lang==='ru')assert(copy.includes('Хочу получать советы, новые тесты и спецпредложения'));
@@ -93,6 +106,7 @@ async function run(b,lang,test,mode){
    if(process.env.SHOTS&&['ru','ar'].includes(lang))await p.screenshot({path:process.env.SHOTS+'/'+lang+'-'+test+'-'+mode+'.png'});
    if(mode==='skip'){
      await p.click('#esSkip');assert.equal(posts.length,0);
+     if(test==='anxiety')assert.match(await p.locator('#ax-run h2').first().innerText(),/7 \/ 21/);
      if(counted)await p.reload({waitUntil:'domcontentloaded'});
    }else{
      await p.fill('#esEm','invalid');await p.click('#esForm button');
@@ -108,9 +122,15 @@ async function run(b,lang,test,mode){
      assert.equal(posts.length,mode==='retry'?2:1);
      const a=posts.at(-1);
      assert.equal(a.lang,lang);assert.equal(a.to,'qa@example.invalid');assert.equal(a.consent,true);
-     assert.equal(a.consentV,require('../src/result-email/build').VERSION);assert.equal(!!a.subscribe,mode!=='plain');
+     assert.equal(a.consentV,test==='anxiety'?require('../src/anxiety/mail').version:require('../src/result-email/build').VERSION);assert.equal(!!a.subscribe,mode!=='plain');
      if(test==='disc'){assert(a.code.startsWith('DISC1.'));assert.equal(a.resultForm,a.consentV)}
-     else{
+     else if(test==='anxiety'){
+       assert.equal(a.test,'anxiety');assert.equal(a.action,'testResult');
+       assert.deepEqual(Object.keys(a).sort(),'action consent consentV lang requestId subscribe test to token'.split(' '));
+       if(mode==='retry')assert.deepEqual(posts[0],a);
+       assert.match(await p.locator('#ax-run h2').first().innerText(),/7 \/ 21/);
+       assert(await p.locator('#ax-run [data-ax="print"]').isVisible());
+     }else{
        assert.equal(a.test,test);assert.equal(a.action,'testResult');
        assert.deepEqual(Object.keys(a).sort(),'action consent consentV lang requestId scores subscribe test to token'.split(' '));
        assert(a.scores.every(Number.isSafeInteger));

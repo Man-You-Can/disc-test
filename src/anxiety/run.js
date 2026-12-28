@@ -31,10 +31,15 @@ function mountAnxiety(d){
    const total=answers.slice(0,7).reduce((a,v)=>a+v,0),band=total>=15?3:Math.floor(total/5);
    limited=total>=10||answers[7]>=2;
    window.testActivity?.('finish');
+   // The preview stays here. Only the public guide can be requested by email.
+   const show=()=>showResult(total,band);
+   if(!window.resultEmailStep?.('anxiety',null,show,limited?n[3]:n[1]))show();
+ }
+ function showResult(total,band){
    run.innerHTML='<div class="ax-box"><h2>'+esc(u[1])+' · <bdi>'+total+' / 21</bdi></h2>'+
     '<strong class="ax-level">'+esc(d.levels[band])+'</strong><meter aria-label="GAD-7" min="0" max="21" value="'+total+'"></meter>'+
     para(n[1])+(limited?'<aside class="ax-tip">'+esc(n[3])+'</aside>':'')+para(n[2])+
-    para(d.example)+'<div class="ax-actions">'+button('try',d.exampleLabel,true)+button('reset',u[2])+'</div></div>';
+    para(d.example)+'<div class="ax-actions">'+button('try',d.exampleLabel,true)+button('print',u[15])+button('reset',u[2])+'</div></div>';
    info.querySelectorAll('.ax-before').forEach(p=>p.hidden=true);
    info.hidden=false;el('ax-preview').hidden=limited;focus(run);
  }
