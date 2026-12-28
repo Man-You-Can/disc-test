@@ -25,7 +25,18 @@ function bindDiscVideo(cfg) {
     copy.appendChild(item);
     if (item === last) break;
   }
-  hero.append(copy, film);
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
 
   function poster() {
     stage.classList.remove('is-offline');
