@@ -169,6 +169,7 @@ function guest(){
     anchor('../../loyalty/respond/#demo=customer',l.demo)+anchor('../loyalty/customers/',dict.entry.details)):'';
   return box(`<div class="sm-advantages"><h2>${E(u.benefits)}</h2>
     <div class="sm-benefits">${printed}${team}${customers}</div>
+    ${training.entry()}
     <div class="sm-storage">${icon('lock',20)}<div><h3>${E(u.archive)}</h3><p>${E(u.archiveHint)}</p></div></div>
     </div>
     <div class="sm-heading"><h2>${E(w.title)}</h2><p class="sm-sub">${E(w.lead)}</p></div>
@@ -262,7 +263,7 @@ async function overview(b,counts,ledger){
   const fresh=owner()&&groups&&history&&!list.length&&!history.items.length&&!Object.values(counts).some(Boolean)&&!b.available&&!b.reserved&&!b.used&&!b.frozen;
   const feedback=T.F360?`<a class="sm-link" href="../../360-feedback/start/#business">${E(T.F360)}</a>`:'';
   const heading=`<div class="sm-home"><div><h1>${E(org.brand||org.legal)}</h1>${label(T.home)}</div>
-    <div class="sm-line">${feedback}${button('invite',T.invite,'','sm-button','people')}${button('assign',T.assign,'',primary,'plus')}</div></div>`+materials();
+    <div class="sm-line">${feedback}${button('invite',T.invite,'','sm-button','people')}${button('assign',T.assign,'',primary,'plus')}</div></div>`+materials()+training.entry();
   if(fresh)return box(heading+'<div><h2>'+E(dict.workspace.title)+'</h2>'+label(T.guide)+'</div><div class="sm-choice">'+configurator()+'</div>'+link('go',T.payments,'payments'))+ledger;
   return box(heading+saved()+(unfinished?draft(unfinished,price,b):'')+
     '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>')+ledger+standaloneSample();
@@ -364,5 +365,5 @@ function reminder(){
   const html=saved();
   return html?box(html):'';
 }
-return {guest,welcomeArt,action,overview,setCount,reset,bind,reminder,returning};
+return {guest,welcomeArt,action,overview,setCount,reset,bind,reminder,returning,preview,icon,teamSample};
 })();

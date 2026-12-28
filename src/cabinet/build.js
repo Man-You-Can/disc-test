@@ -33,8 +33,10 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter,materials)
   const dir=path.join(out,'cabinet');
   fs.mkdirSync(dir,{recursive:true});
   const data={},workspace=require('../locales/cabinet/workspace.json'),entryCopy=require('../locales/cabinet/entry.json');
+  const training=require('../locales/cabinet/training.json');
   for(const lang of Object.keys(languages)){
     const L=require('../locales/'+lang+'.json');
+    if(Object.keys(training[lang]).join()!==Object.keys(training.ru).join()||Object.values(training[lang]).some(x=>!x.trim()))throw Error('Missing workshop copy '+lang);
     if(Object.keys(workspace[lang]).join()!==Object.keys(workspace.en).join()||Object.values(workspace[lang]).some(x=>!x.trim()))throw Error('Missing company copy '+lang);
     if(Object.keys(entryCopy[lang]).join()!==Object.keys(entryCopy.en).join()||Object.values(entryCopy[lang]).some(x=>!x.trim()))throw Error('Missing company entry copy '+lang);
     const {currency,price}=L.content.services;
@@ -42,7 +44,7 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter,materials)
     const display={currency,price,locale:L.dateLocale};
     data[lang]={display,help:require('../locales/help/'+lang+'.json').nav,contact:L.ui['nav.contact'],workspace:workspace[lang],discNames:[...'DISC'].map(k=>L.keys[k]),questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
       confirmation:require('../locales/cabinet/confirmation.json')[lang],
-      teamSample:sample.data(lang),materials:materials[lang],
+      teamSample:sample.data(lang),materials:materials?.[lang],training:training[lang],
       companyName:copy[lang][0],entry:entryCopy[lang],
       profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),
       most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
@@ -64,9 +66,9 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter,materials)
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
   const tariffs=JSON.stringify(require('../services/pricing').tariffs);
   const panels=source('workspace.js').replace('/* estimate */null',()=>`(${require('./estimate')}).bind(null,${tariffs})`)
-    .replace('/* team sample */',()=>sample.workspace);
+    .replace('/* team sample */',()=>sample.workspace)+'\n'+source('training.js');
   fs.writeFileSync(path.join(dir,'app.js'),accountCounter+'\n'+source('app.js').replace('/* workspace */',()=>panels)+'\n'+accountHeader.script+'\n');
-  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+source('workspace.css')+'\n'+source('entry.css')+'\n'+source('team-sample.css')+'\n'+accountHeader.css);
+  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+source('workspace.css')+'\n'+source('entry.css')+'\n'+source('team-sample.css')+'\n'+source('training.css')+'\n'+accountHeader.css);
   if(process.env.LOYALTY_SITE==='1'&&process.env.LOYALTY_CABINET!=='0')require('../loyalty/bridge')({dir,data});
   fs.appendFileSync(path.join(dir,'style.css'),'\n'+source('theme.css'));
   const hash=require('node:crypto').createHash('sha256');

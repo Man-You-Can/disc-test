@@ -21,6 +21,7 @@ async function loadLocale(l,logic=false){
 const testsPath=()=>screen==='mine'||(!session&&location.pathname.endsWith('/tests/'))?'tests/':'';
 async function switchLanguage(next){
   const mode=screen;
+  const planDraft=mode==='training'&&tmp.training?training.capture():null;
   await loadLocale(next);
   const checkout=mode==='payments'&&owner()&&$('[data-op=quote]');
   const cart=checkout?cartValues():null,quote=tmp.quote;
@@ -30,10 +31,12 @@ async function switchLanguage(next){
   document.title=(mode==='mine'?T.mine:dict.companyName)+' · DISC';
   history.replaceState(null,'',base+testsPath());
   if(!session&&mode!=='consult'){
+    const planning=!!$('#training');
     const f=main.querySelector('.auth form');
     const name=f?.elements.namedItem('name')?.value;
     auth(mode,f?.elements.email?.value,!!f?.querySelector('[data-confirmed]'));
     if(name)main.querySelector('.auth [name=name]').value=name;
+    if(planning)training.openGuest();
     return;
   }
   if(test){
@@ -51,6 +54,7 @@ async function switchLanguage(next){
     window.scrollTo(0,offset);
     return;
   }
+  if(planDraft)filters=planDraft;
   await navigate(mode,filters);
   if(draft){
     const f=$('[data-op=company]');
@@ -66,11 +70,11 @@ async function switchLanguage(next){
 const $=s=>document.querySelector(s),main=$('main'),head=$('#company-controls'),modal=$('dialog'),notice=$('#notice');
 let base=account(lang);
 const tabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-business-session'):null;
-if(tabs)tabs.onmessage=()=>{workspace.reset();forget();auth('login');};
+if(tabs)tabs.onmessage=()=>{workspace.reset();training.discard();forget();auth('login');};
 // Only signal that this browser received a confirmation cookie. No address,
 // token or form values travel between tabs.
 const verifiedTabs=typeof BroadcastChannel==='function'?new BroadcastChannel('disc-company-confirmation'):null;
-if(verifiedTabs)verifiedTabs.onmessage=async()=>{
+if(verifiedTabs)verifiedTabs.onmessage=async({data})=>{
   const f=main.querySelector('form[data-op=register],form[data-op=reset]');
   if(!f?.elements.pin)return;
   try{
@@ -82,6 +86,7 @@ if(verifiedTabs)verifiedTabs.onmessage=async()=>{
     note.className='verified-email';note.dataset.confirmed='';
     note.textContent='✓ '+dict.confirmation.verified;
     f.querySelector('[data-a=pin]').replaceWith(note);
+    if(data?.reply)training.shareDraft(data.reply);
   }catch{/* The code remains available if this tab has no valid proof. */}
 };
 let initial=location.hash.slice(1);
@@ -141,7 +146,7 @@ function clear(){
   controller.abort();controller=new AbortController();epoch++;
   clearInterval(poll);close();main.innerHTML='';head.innerHTML='';notice.textContent='';tmp={};test=null;
 }
-function forget(){clear();session=null;org=null;token='';filters={};}
+function forget(){clear();training.clear();session=null;org=null;token='';filters={};}
 const fail=k=>{throw Object.assign(new Error(k),{api:k});};
 async function api(op,b={}){
   const turn=epoch;
@@ -195,10 +200,11 @@ function header(){
   renderLanguage();
   if(!session){head.replaceChildren();return;}
   const pages=hr()?['home','people','tasks','results','payments',...(owner()?['details']:[]),'mine']:owner()?['details','mine']:['mine'];
+  if(hr()||owner()||!org&&!session.invites.length)pages.splice(1,0,'training');
   head.innerHTML=`<div class="wrap header">
     <div class="switch">${session.orgs.length?select('org',session.orgs.map(x=>[x.id,x.brand||x.legal]),org?.id,'company'):''}${org?badge(org.role):''}</div>
     <details class="user" name="account-menu"><summary>${E(session.user.name)}</summary><div>${small(session.user.email)}${go('create')}${go('support')}${btn('logout')}${btn('logoutAll')}</div></details></div>
-    <nav class="wrap company-nav">${pages.map(k=>go(k,k,k===screen?'current':'')).join('')}</nav>`;
+    <nav class="wrap company-nav">${pages.map(k=>go(k,k==='training'?dict.training.nav:k,k===screen?'current':'')).join('')}</nav>`;
   const active=head.querySelector('.company-nav .current');
   if(active){
     active.setAttribute('aria-current','page');
@@ -235,7 +241,7 @@ function auth(mode='login',addr='',confirmed=false){
     <h1>${E(dict.companyName)}</h1>
     ${landing&&register?`<p class="sign-time">${E(u.minute)}</p><p class="sign-next">${E(u.setup)}</p>`:
       `<p class="sign-next">${E(mode==='reset'?T.pinHint:token||testsPath()||mode==='login'?T.introHint:T.intro)}</p>`}
-    <div class="sign-order">${workspace.reminder()}</div>
+    <div class="sign-order">${workspace.reminder()}</div>${landing||confirmed?training.reminder():''}
     <div class="sign-links">${landing&&register?btn('ws-invite',dict.workspace.invited,'','quiet'):''}
       ${helpLinks(token?'invited':register?'company':'password')}</div>
     </div>${panel}</div>`+(landing?workspace.guest():'');
@@ -339,7 +345,8 @@ function metrics(b){
     ${b.expires?small(T.expires+' · '+fmt(b.expires)+' · '+org.zone):''}`;
 }
 async function home(){
-  const {balance:b,counts:c,people}=await api('overview');
+  const {balance:b,counts:c,people,trainingReview}=await api('overview');
+  tmp.trainingReview=trainingReview;
   const total=Object.values(c).reduce((a,v)=>a+v,0),done=c.completed||0;
   const ledger=
     `<details class="sm-ledger"><summary>${E(T.stock)} · ${E(T.tasks)} · ${E(T.people)} (${people})</summary>`+metrics(b)+stockView(b)+
@@ -410,7 +417,7 @@ async function assign(group,previous){
   tmp.selected=new Set(g.draft||[]);
   tmp.pickPage=0;tmp.choices=new Map();
   popup('assign',form('plan',`${input('group','text',g.title)}${input('purpose','text',g.purpose)}${input('due','datetime-local',previous?previous.due:g.due?localDate(g.due):'','')}
-    ${select('language',languages,g.language||org.lang)}${picker(g.products||['DISC'])}${small(org.zone+' · '+T.size)}<div id="pick"></div>${check('notify','notify',!!g.notify)}`,'plan'));
+    ${select('language',languages,g.language||org.lang)}${tmp.trainingAssignment?training.picker():picker(g.products||['DISC'])}${small(org.zone+' · '+T.size)}<div id="pick"></div>${check('notify','notify',!!g.notify)}`,'plan'));
   await pick();
 }
 function localDate(date){
@@ -633,7 +640,7 @@ async function details(){
     (o.status==='active'?section('hr',go('people')+btn('inviteHR')):'')+
     section('history',list(items,r=>item(E(tr(r.action==='pilot'?'pilotOn':r.action==='mail'?'mailFailed':r.action)),E(tr(r.actor)),small(fmt(r.at)))));
 }
-const screens={home,people,tasks:()=>evaluations(false),results:()=>evaluations(true),payments,details,mine,
+const screens={home,training:training.render,people,tasks:()=>evaluations(false),results:()=>evaluations(true),payments,details,mine,
   create:()=>title('create')+section('',company()),
   support:()=>title('support')+section('',terms()+form('support',select('kind',[['copy',T.copyData],'correct','identity','dispute'],'','support')+
     textArea('message','comment','maxlength="600"'),'send'))};
@@ -647,12 +654,14 @@ async function navigate(k,f={}){
   if(turn!==epoch)return;
   main.innerHTML=banners()+(['create','details'].includes(k)?workspace.reminder():'')+html+
     `<footer>${helpLinks(k==='payments'?'payment':'company')}${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
+  if(k==='training')training.updateCount();
   main.removeAttribute('aria-busy');main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 async function boot(want='',choose){
   try{session=await api('session');visit('signed');}catch(e){
     if(e.api!=='session')throw e;
     if(want==='consult')return navigate('consult');
+    if(want==='training'){auth('register');return training.openGuest();}
     if(!want&&!token&&!workspace.returning()&&!location.pathname.endsWith('/tests/'))return auth('register');
     return auth(want==='register'||token?'register':'login');
   }
@@ -670,11 +679,14 @@ async function boot(want='',choose){
   }
   org=session.orgs.find(o=>o.id===(choose||org?.id||session.current))||session.orgs[0];
   workspace.bind();
+  if(!token&&want==='resumeTraining')return training.resume();
+  if(!token&&want==='training')return navigate('training');
   const start=hr()?'home':owner()?'details':org||session.invites.length||token||session.hasArchive?'mine':'create';
   await navigate(want==='mine'||want==='consult'||(want==='payments'&&hr())?want:start);
 }
 async function refresh(){return boot(screen==='mine'||screen==='payments'?screen:'');}
 async function click(a,v,el){
+  if(a.startsWith('tr-'))return training.action(a.slice(3),v,el);
   if(a.startsWith('ws-'))return workspace.action(a,v);
   const p=tmp.people?.find(x=>x.id===v);
   switch(a){
@@ -688,7 +700,7 @@ async function click(a,v,el){
     case 'close':return close();
     case 'refresh':return screen==='consult'||!session||screen==='details'?boot():navigate(screen,filters);
     case 'logout':case 'logoutAll':{
-      workspace.reset();forget();tabs?.postMessage('clear');history.replaceState(null,'',base);
+      workspace.reset();training.discard();forget();tabs?.postMessage('clear');history.replaceState(null,'',base);
       await api(a);auth();return;
     }
     case 'pin':{
@@ -718,7 +730,7 @@ async function click(a,v,el){
     case 'confirmInvite':case 'resend':{
       const body=a==='resend'?{people:[p],notify:false}:tmp.import;
       const r=await api(a==='resend'?'resend':'invite',body);
-      await navigate('people');
+      if(screen==='training')await navigate('training',filters);else await navigate('people');
       popup('invite',small(T.links)+(r.links||[]).map(x=>item(E(x.email),`<input aria-label="Link" readonly value="${E(x.link)}">`,btn('copy','copy',x.link))).join(''));
       if(r.mailFailed)toast(T.mailFailed,true);
       return;
@@ -770,7 +782,8 @@ async function click(a,v,el){
     case 'confirmAssign':{
       const r=await api('assign',tmp.plan);
       if(r.deficit&&owner()&&tmp.offer)return refill(tmp.offer.cart,tmp.offer.extra);
-      await navigate('tasks');return toast(r.deficit?T.sentOwner:r.mailFailed?T.mailFailed:T.success,!!r.mailFailed);
+      if(tmp.plan.training)await navigate('training',{id:tmp.plan.training,tab:1});else await navigate('tasks');
+      return toast(r.deficit?T.sentOwner:r.mailFailed?T.mailFailed:T.success,!!r.mailFailed);
     }
     case 'order':{
       const quote=tmp.quote;
@@ -836,7 +849,7 @@ async function submitForm(f){
       auth(op,b.email);return toast(dict.confirmation.link,true);
     }
     visit(op==='register'?'register':'login');
-    tabs?.postMessage('clear');return boot(location.pathname.includes('/tests/')?'mine':'');
+    tabs?.postMessage('clear');return boot(location.pathname.includes('/tests/')?'mine':training.pending()?'resumeTraining':'');
   }
   if(op==='filter')return navigate(screen,{tab:filters.tab,group:filters.group,...b});
   if(op==='company'||op==='edit'){
@@ -867,11 +880,13 @@ async function submitForm(f){
   }
   if(op==='transfer'||op==='department'){await api(op,{...b,member:f.dataset.id});return navigate(screen,filters);}
   if(op==='plan'){
+    if(tmp.trainingAssignment&&tmp.selected.size!==tmp.training.data.count)return toast(dict.training.pick,true);
     if(!tmp.selected.size||tmp.selected.size>200)fail('size');
     const products=[...f.querySelectorAll('[name=product]:checked')].map(x=>b[x.value+'Edition']||x.value);
     if(!products.length)fail('oneTest');
     if([...tmp.selected].some(id=>blocked(tmp.choices.get(id))))fail('warnPlan');
     const spec={products,language:b.language,request:!owner(),title:b.group,purpose:b.purpose,due:b.due,people:[...tmp.selected],group:tmp.group,notify:b.notify};
+    if(tmp.trainingAssignment)Object.assign(spec,{training:tmp.training.id,trainingRevision:tmp.training.revision});
     if(products.includes('F360'))return enter360({plan:spec});
     const r=await api('plan',spec);
     tmp.plan={...spec,signature:r.signature,key:crypto.randomUUID()};
@@ -900,7 +915,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(['ws-step','ws-materials','auth'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(['ws-step','ws-materials','auth','tr-more','tr-less'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{
@@ -924,14 +939,14 @@ document.addEventListener('change',e=>{
   }
 });
 window.addEventListener('hashchange',()=>{
-  if(/^#(consult|payments|login|register|invite=[\w-]+|confirm=[\w.-]+)$/.test(location.hash))location.reload();
+  if(/^#(training|consult|payments|login|register|invite=[\w-]+|confirm=[\w.-]+)$/.test(location.hash))location.reload();
 });
 window.addEventListener('pagehide',forget);
 window.addEventListener('pageshow',e=>{if(e.persisted)run(null,()=>boot());});
 async function openConfirmation(ticket){
   try{
     const result=await api('confirm',{ticket:ticket.replace(/^(register|reset)\./,'')});
-    verifiedTabs?.postMessage('confirmed');
+    verifiedTabs?.postMessage(result.checkout?'confirmed':{reply:training.reply});
     if(result.checkout)return location.replace(base.replace('business/account/','services/#mail-confirmed'));
     auth(result.purpose,result.email,true);
   }catch(e){

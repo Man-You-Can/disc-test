@@ -1733,6 +1733,7 @@ for (const L of locales) {
     // Use the same names, localized prices and destinations as the services catalog.
     const materialPath=href=>new URL(href,urlOf(L.lang)+'services/').pathname;
     cabinetMaterials[L.lang]={
+      discKitMinor:Math.round(kitPrice(L)*100),
       kits:offers.filter(o=>o.facilitator).map(({name,info,lead,price,href})=>({name,info:info||lead,price,href:materialPath(href)})),
       papers:papers.map(({name,href})=>({name,href:materialPath(href)+'#paper-request'})),
       paperHint:C.paper.mail.lead
