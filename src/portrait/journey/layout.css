@@ -54,7 +54,3 @@ body:has(.sm-trail) #portrait-next{display:none}
  #profile .sm-main .panel{padding:14px}
  #profile .sm-current{gap:9px}
 }
-
-#view .sm-credit,.bf-res .sm-credit{padding:12px 15px;border-radius:12px;background:light-dark(#e8f1ff,#1f3048);color:light-dark(#183469,#cfdefc);font-size:14px;line-height:1.45;margin:10px 0 16px}
-#view .sm-credit a,.bf-res .sm-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media print{.sm-credit{display:none!important}}

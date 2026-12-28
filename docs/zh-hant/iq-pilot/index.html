@@ -251,10 +251,6 @@ body:has(.sm-trail) #portrait-next{display:none}
  #profile .sm-main .panel{padding:14px}
  #profile .sm-current{gap:9px}
 }
-
-#view .sm-credit,.bf-res .sm-credit{padding:12px 15px;border-radius:12px;background:light-dark(#e8f1ff,#1f3048);color:light-dark(#183469,#cfdefc);font-size:14px;line-height:1.45;margin:10px 0 16px}
-#view .sm-credit a,.bf-res .sm-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media print{.sm-credit{display:none!important}}
 </style><script>(()=>{
 "use strict";
 const J={"p1":"性格的力量","p2":"新視野","p3":"內心的火焰","p4":"和諧","route":"路線","tests":"我的測驗","reports":"報告","ideas":"發現","awards":"成就","optional":"選填","result":"結果","open":"查看","first":"第一步","joined":"新的連結","three":"三座高峰","how":"取得方式","won":"已取得","nextPrize":"下一項成就","bought":"已購買報告","one":"完成三座主峰上的任一項測驗。","pair":"選擇下列任一組，完成其中的兩項測驗。","all":"完成這座山峰的所有項目。","summit":"完成十個主要項目。「和諧」為選填項目。","complete":"你已登上全部三座主峰。","c1":"在團體中發言時，你的溝通風格如何幫助你？","c2":"同事感到不安時，你會先給建議還是先傾聽？","c3":"面對棘手的對話，你如何平衡邏輯和情緒？","c4":"在幾項任務之間做選擇時，什麼最能激勵你？","start":"在地圖上選擇第一項測驗","prev":"上一座山峰","next":"下一座山峰","jump":"略過","reached":"已登頂","two":"一項測驗，兩個項目","firstStop":"第一站","nextStop":"下一站","save":"儲存到我的帳戶","here":"可換用其他裝置繼續。","savePrivate":"將分數轉到此分頁，然後設定密碼以儲存結果。","resume":"可儲存全部11項結果。使用相同的電子郵件地址登入，即可還原路線和成就。","choose":"選擇測驗","plan":"成長計畫","scales":"各向度得分","pickReport":"選擇報告","from":"起價","socMid":"中間值","or":"或","noType":"無明確類型","max20":"每個向度滿分為20分。","openScore":"查看結果","selectAll":"全選","selectOther":"全選（焦慮測驗除外）","clear":"取消選取","privateConsent":"我同意儲存日期、測驗完成狀態和加密的GAD-7分數。","password":"為此結果設定密碼","length":"至少10個字元。請妥善保存，方便在其他裝置上使用。無法透過電子郵件重設密碼。","repeat":"再次輸入密碼","decrypt":"此結果的密碼","unsupported":"瀏覽器需支援 Web Crypto。","mismatch":"請檢查密碼長度並確認兩次輸入相同。","wrong":"無法開啟結果，請檢查密碼。","history":"每項測驗首次儲存的結果決定路線。重測會更新分數。紀錄保留365天。","privacy":"答案和筆記保留在瀏覽器中。統計僅記錄測驗的開始和完成。你可以另行選擇將日期和加密的GAD-7分數儲存到帳戶。密碼不會上傳。","noNew":"此分頁沒有新結果。請返回測驗頁面儲存結果。","need":"訂購前請儲存個人檔案的五個部分。","saveOk":"結果和路線已儲存。","account":"個人帳戶","lang":"zh-hant","close":"關閉","derived":"來自五大人格","nextTest":"下一項測驗","overlap":"五大人格測驗包含氣質測驗的全部 40 道題，完成後可取得兩項結果。","transferNote":"兩項分數和日期會在目前分頁中傳入帳戶。你可以另行選擇是否儲存至伺服器。","testsTitle":"我的測驗","storage":"請允許網站儲存資料。","credit":"同一信箱以盧布購買且未退款的個人報告可折抵。每個信箱限購一次，無須訂閱。","full":"完整人格輪廓","report":"報告","quick":"9 分鐘","paidPair":"DISC 雙人報告","team":"DISC 團隊應用","duo":"雙人五大人格報告","eqName":"情緒智力","eqCount":"每條色帶顯示四個陳述中，你選擇「經常」或「總是」的次數。","mixed":"沒有明顯的主導類型","iqLabels":["圖形規律","空間推理","數字推理","語文推理"],"iqRight":"答對","iqSkip":"跳過","iqInfo":"這套練習的分數介於 40 到 160 分之間。由於尚未建立年齡常模，分數無法作為智商測量結果。","sep":" / ","home":"/zh-hant/portrait/"};
@@ -1066,13 +1062,6 @@ function installJourney(tests,css,endpoint){
      window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-92),behavior:'instant'});
     };
     title.after(jump);
-    // The full profile credit applies to ruble orders only.
-    if(J.lang==='ru'){
-     const credit=document.createElement('p');
-     credit.className='sm-credit no-print';
-     credit.innerHTML='Оплату личного отчёта в рублях зачтём при покупке <a href="'+J.home+'#full">полного портрета личности</a>. Для зачёта укажите одну и ту же почту.';
-     offer.after(credit);
-    }
    }
   }
  };

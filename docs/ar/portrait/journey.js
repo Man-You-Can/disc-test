@@ -809,13 +809,6 @@ function installJourney(tests,css,endpoint){
      window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-92),behavior:'instant'});
     };
     title.after(jump);
-    // The full profile credit applies to ruble orders only.
-    if(J.lang==='ru'){
-     const credit=document.createElement('p');
-     credit.className='sm-credit no-print';
-     credit.innerHTML='Оплату личного отчёта в рублях зачтём при покупке <a href="'+J.home+'#full">полного портрета личности</a>. Для зачёта укажите одну и ту же почту.';
-     offer.after(credit);
-    }
    }
   }
  };
