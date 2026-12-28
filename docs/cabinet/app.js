@@ -353,32 +353,49 @@ function saved(){
     ${q.qty?label(T.total+' · '+money(q.amount,q.currency)):''}</div>
     ${org&&hr()?button('ws-buy',q.qty?T.quote:dict.workspace.enough,'',primary):''}${link('ws-dismiss',T.close)}</div>`;
 }
-// Inside workspace. Only fictional examples live here, independent of company and order data.
-const teamSample=(()=>{
-  const letters=[...'DISC'];
-  const defaults=[90,84,58,80];
-  const average=ratings=>Math.round(ratings.reduce((a,b)=>a+b)/ratings.length);
-  const assessment=(t,ratings)=>{
-    const score=average(ratings),low=Math.min(...ratings),weak=ratings.indexOf(low);
-    const level=t.levels[score>=90?3:score>=75?2:score>=50?1:0];
-    const detail=low>=75?t.steady:weak===ratings.lastIndexOf(low)?t.factors[weak]:t.tied;
-    return level+' '+detail;
-  };
-  function ring(t,short){
-    const value=average(defaults);
-    return `<div class="${short?'sm-ring':'sm-meter'}" role="meter" aria-label="${E(t.cohesion)}" aria-valuemin="1" aria-valuemax="100" aria-valuenow="${value}" style="--filled:${value}%">
-      <div class="${short?'sm-tiny':'sm-result'}"><strong>${value}</strong><span dir="auto">${E(t.outOf)}</span></div></div>`;
-  }
-  function preview(){
-    const t=dict.teamSample;
-    return `<div class="sm-sample-summary">${ring(t,true)}
-      <div><b>${E(t.cohesion)}</b><p>${E(assessment(t,defaults))}</p></div></div>
-      ${label(t.meta)}
-      ${button('ws-sample',t.open,'','sm-button sm-sample-open','file','aria-haspopup="dialog"')}
-      ${note('people',dict.workspace.consent)}`;
-  }
+const teamSample=(()=>{function assess(t,ratings){
+  const score=Math.round(ratings.reduce((a,b)=>a+b)/ratings.length);
+  const low=Math.min(...ratings),weak=ratings.indexOf(low);
+  const level=t.levels[score>=90?3:score>=75?2:score>=50?1:0];
+  const detail=low>=75?t.steady:weak===ratings.lastIndexOf(low)?t.factors[weak]:t.tied;
+  return {score,summary:level+' '+detail};
+}
+function listen(root){
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('.team-demo button');
+    if(!button)return;
+    const id=button.getAttribute('aria-controls');
+    if(id){
+      const panel=button.closest('.team-demo').querySelector('#'+id);
+      panel.hidden=!panel.hidden;
+      button.setAttribute('aria-expanded',String(!panel.hidden));
+    }else if(button.dataset.talk){
+      const detail=button.closest('.sm-detail');
+      for(const option of detail.querySelectorAll('[data-talk]'))option.setAttribute('aria-pressed',String(option===button));
+      detail.querySelector('blockquote').textContent=button.dataset.quote;
+    }
+  });
+  root.addEventListener('input',event=>{
+    const slider=event.target;
+    if(!slider.matches('.team-demo input[type=range]'))return;
+    slider.previousElementSibling.textContent=slider.value;
+    const team=slider.closest('.sm-team'),meter=team.querySelector('.sm-meter');
+    const ratings=Array.from(team.querySelectorAll('input'),input=>input.valueAsNumber);
+    const {score,summary}=assess(JSON.parse(team.dataset.feedback),ratings);
+    meter.querySelector('strong').textContent=score;
+    meter.setAttribute('aria-valuenow',String(score));
+    meter.style.setProperty('--filled',score+'%');
+    const focus=team.querySelector('.sm-focus');
+    if(focus.textContent!==summary)focus.textContent=summary;
+  });
+}
+function render(t,discNames,E){
+  const letters=[...'DISC'],defaults=[90,84,58,80];
+  const {score,summary}=assess(t,defaults);
+  const {levels,factors,steady,tied}=t;
+  const svg=path=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const chevron=()=>svg('m6 9 6 6 6-6');
   const toggle=(id,text)=>`<button type="button" class="sm-link" aria-expanded="false" aria-controls="td-${id}">${E(text)}${chevron()}</button>`;
-  const chevron=()=>icon('down',15).replace('<svg ','<svg class="sm-chevron" ');
   const letter=k=>`<b class="sm-letter" data-disc="${k}" dir="ltr">${k}</b>`;
   function member(p,i,t){
     const values=p.scores,max=Math.max(...values),key=letters[values.indexOf(max)];
@@ -393,22 +410,23 @@ const teamSample=(()=>{
       </button>
       <div class="sm-detail" id="td-person-${i}" hidden>
         <p>${E(p.style)}</p>
-        <div class="sm-dialog"><b>${E(t.say)}</b><div class="sm-choice" role="group" aria-label="${E(t.say)}">
-          <button type="button" data-talk="brief" aria-pressed="true">${E(t.brief)}</button>
-          <button type="button" data-talk="dispute" aria-pressed="false">${E(t.dispute)}</button>
+        <div class="sm-dialog"><b>${E(t.say)}</b><div class="sm-talk" role="group" aria-label="${E(t.say)}">
+          <button type="button" data-talk="brief" data-quote="${E(p.brief)}" aria-pressed="true">${E(t.brief)}</button>
+          <button type="button" data-talk="dispute" data-quote="${E(p.dispute)}" aria-pressed="false">${E(t.dispute)}</button>
         </div></div>
         <blockquote class="sm-quote" aria-live="polite">${E(p.brief)}</blockquote>
       </div>
     </div>`;
   }
-  function open(){
-    const t=dict.teamSample;
-    popup(t.title,`<div class="team-demo">
+  return `<div class="team-demo" role="region" aria-label="${E(t.title)}">
+    <div class="sm-roster">
       <p class="sm-meta">${E(t.meta)}</p>
-      <div class="sm-team">
+      <div class="sm-team" data-feedback="${E(JSON.stringify({levels,factors,steady,tied}))}">
         <div class="sm-team-head">
-          ${ring(t,false)}
-          <div><h3>${E(t.cohesion)}</h3><p class="sm-focus" aria-live="polite">${E(assessment(t,defaults))}</p></div>
+          <div class="sm-meter" role="meter" aria-label="${E(t.cohesion)}" aria-valuemin="1" aria-valuemax="100" aria-valuenow="${score}" style="--filled:${score}%">
+            <div class="sm-result"><strong>${score}</strong><span dir="auto">${E(t.outOf)}</span></div>
+          </div>
+          <div><h3>${E(t.cohesion)}</h3><p class="sm-focus" aria-live="polite">${E(summary)}</p></div>
           <p class="sm-suggestion">${E(t.suggestion).replace('{CD}','<b><bdi>CD</bdi></b>')}</p>
           ${toggle('criteria',t.breakdown)}
         </div>
@@ -420,56 +438,31 @@ const teamSample=(()=>{
       <figure>
         <figcaption class="sm-caption"><h3>${E(t.profiles)}</h3>${toggle('guide',t.about)}</figcaption>
         <div class="sm-guide" id="td-guide" hidden><div>${E(t.guide)}</div>
-          ${letters.map((k,i)=>`<p>${letter(k)}<span><b>${E(dict.discNames[i])}.</b> ${E(t.scales[i])}</span></p>`).join('')}
+          ${letters.map((k,i)=>`<p>${letter(k)}<span><b>${E(discNames[i])}.</b> ${E(t.scales[i])}</span></p>`).join('')}
         </div>
         <div class="sm-colheads sm-grid" aria-hidden="true"><span>${E(t.person)}</span><div class="sm-values">${letters.map(letter).join('')}</div></div>
         ${t.people.map((p,i)=>member(p,i,t)).join('')}
       </figure>
+    </div>
+    <div class="sm-analysis">
       <div class="sm-friction"><h3>${E(t.conflictTitle)}</h3><p>${E(t.conflict)}</p></div>
       <div class="sm-plan">
         <h3>${E(t.planTitle)}</h3><p><b>${E(t.beforeTitle)}</b> ${E(t.before)}</p>
         <p><b>${E(t.duringTitle)}</b> ${E(t.during)}</p>
         ${toggle('separate',t.separateTitle)}<p id="td-separate" hidden>${E(t.separate)}</p>
       </div>
-      ${note('lock',t.consent)}
-    </div>`);
-    const demo=modal.querySelector('.team-demo');
-    modal.scrollTop=0;
-    for(const trigger of demo.querySelectorAll('[aria-controls]')){
-      const panel=demo.querySelector('#'+trigger.getAttribute('aria-controls'));
-      trigger.addEventListener('click',()=>{
-        panel.hidden=!panel.hidden;
-        trigger.setAttribute('aria-expanded',String(!panel.hidden));
-      });
-    }
-    demo.querySelectorAll('.sm-detail').forEach((detail,i)=>{
-      const options=detail.querySelectorAll('[data-talk]');
-      for(const option of options)option.addEventListener('click',()=>{
-        for(const other of options)other.setAttribute('aria-pressed',String(other===option));
-        detail.querySelector('blockquote').textContent=t.people[i][option.dataset.talk];
-      });
-    });
-    const sliders=[...demo.querySelectorAll('input[type=range]')],meter=demo.querySelector('.sm-meter');
-    for(const slider of sliders)slider.addEventListener('input',()=>{
-      slider.previousElementSibling.textContent=slider.value;
-      const ratings=sliders.map(x=>x.valueAsNumber),score=average(ratings);
-      meter.querySelector('strong').textContent=score;
-      meter.setAttribute('aria-valuenow',String(score));
-      meter.style.setProperty('--filled',score+'%');
-      const focus=demo.querySelector('.sm-focus'),summary=assessment(t,ratings);
-      if(focus.textContent!==summary)focus.textContent=summary;
-    });
-  }
-  return {preview,open};
-})();
-
+      <div class="sm-note">${svg('M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3')}<span>${E(t.consent)}</span></div>
+    </div>
+  </div>`;
+}
+listen(main);return ()=>render(dict.teamSample,dict.discNames,E);})();
 function example(){
   const w=dict.workspace,{kind,tab}=choice,disc=kind===0,career=kind===2&&!tab;
   const tabs=disc?[T.team,T.report]:kind===1?[T.summary,T.report]:[T.CAREER,'Big Five'];
   const names=dict.discNames;
   const heading=`<div class="sm-distribute"><h2>${E(w.example)}</h2><span class="sm-chip">${E(disc?'DISC':career?T.CAREER:'Big Five')}</span></div>
     <div class="sm-report-nav sm-example-tabs">${tabs.map((t,i)=>button('ws-tab',t,i,'','',press(i===tab))).join('')}</div>`;
-  if(disc&&!tab)return heading+teamSample.preview();
+  if(disc&&!tab)return heading+teamSample();
   const insight=disc?w.risk:career?w.project:tab?w.plan:w.question;
   const chart=disc?bars([33,54,83,67],names):career?bars([37,87,61,76,48,44],'RIASEC'.split('').map(k=>dict.questions.cr.names[k])):
       bars([68,82,42,71,35],'OCEAN'.split('').map(k=>dict.questions.bf.names[k]));
@@ -493,18 +486,24 @@ function totals(){
     <bdi class="sm-price">${money(q.amount,q.currency)}</bdi></div>`+
     button('ws-buy',session?q.qty?T.buy:w.enough:w.checkout,'',primary+' sm-stretch')+note('time',w.valid);
 }
+function orderShortcut(){
+  const q=calc();
+  return `<span>${E(T.participants)} · ${q?choice.count:'1–'+max()}</span>`+
+    (q?'<bdi>'+E(money(q.amount,q.currency))+'</bdi>':'')+icon('down');
+}
 function orderBox(){
   const w=dict.workspace,{kind,count}=choice;
   const title=[T.DISC,T.BF,'Big Five + '+T.CAREER][kind];
   const step=(v,s)=>button('ws-step','',v,'',s,'aria-label="'+E(T.participants+(v>0?' +1':' −1'))+'"'+
     ((v<0?count<=1:count>=max())?' disabled':''));
-  return `<div class="sm-box sm-order-box">
+  return `<div class="sm-box sm-order-box" tabindex="-1">
     <div class="sm-col" style="gap:6px"><div class="sm-distribute"><h2>${E(title)}</h2>${link('ws-rates',w.rates)}</div>
       ${label([w.pdf,w.five,w.two][kind])}</div>
     <div class="sm-distribute"><b>${E(T.participants)}</b><div class="sm-count">${step(-1,'minus')}
       <input type="number" aria-label="${E(T.participants)}" inputmode="numeric" name="ws-count" min="1" max="${max()}" value="${Number.isFinite(count)?count:''}">${step(1,'plus')}</div></div>
     <div class="sm-presets">${[5,10,25,50,100].map(n=>button('ws-count',n,n,'','',press(n===count))).join('')}</div>
-    ${line}<div class="sm-total" aria-live="polite">${totals()}</div></div>`;
+    ${line}<div class="sm-total" aria-live="polite">${totals()}</div>
+    ${kind===0?note('people',w.consent):''}</div>`;
 }
 function configurator(){
   const w=dict.workspace;
@@ -513,7 +512,9 @@ function configurator(){
     return `<button type="button" class="sm-intent" data-a="ws-kind" data-v="${i}" ${press(selected)}>
     ${art(i)}<span class="sm-tick">${selected?icon('check',14):''}</span><b>${E(t)}</b><span class="sm-intent-copy">${E([w.agree,w.develop,w.grow][i])}</span></button>`;
   }).join('')}</div>
-  <div class="sm-package"><div class="sm-box sm-example sm-col">${example()}</div>${orderBox()}</div>`;
+  <div class="sm-package${choice.kind===0?' sm-disc':''}" tabindex="-1">
+    ${choice.kind===0?'<button type="button" class="sm-order-shortcut" data-a="ws-price">'+orderShortcut()+'</button>':''}
+    <div class="sm-box sm-example sm-col">${example()}</div>${orderBox()}</div>`;
 }
 function guest(){
   clear();screen='welcome';header();main.className='';main.removeAttribute('aria-busy');
@@ -578,7 +579,7 @@ function project(g,tasks,doc){
     <div class="sm-line">${link('open',T.open,doc.id,'file')}${link('download',T.download,doc.id)}</div></div>`;
   if(g&&!g.products.includes('F360'))html+=button('ws-copy',w.another,g.id,'sm-button sm-stretch','resend');
   else html+=button('go',T.results,'results','sm-button sm-stretch','file');
-  return '<div class="sm-box sm-col sm-project">'+html+link('ws-sample',dict.teamSample.open,'','file')+'</div>';
+  return '<div class="sm-box sm-col sm-project">'+html+'</div>';
 }
 function reserve(b,history){
   const w=dict.workspace;
@@ -599,7 +600,10 @@ function reserve(b,history){
     ${history?.requests?.length?link('go',T.topup+' · '+history.requests.length,'payments'):''}
     ${button('go',owner()?w.more:T.topup,'payments','sm-button sm-stretch','wallet')}</div>`;
 }
-async function overview(b,counts){
+function standaloneSample(){
+  return box(`<div class="sm-box sm-col sm-sample" tabindex="-1"><h2>${E(dict.teamSample.title)}</h2>${teamSample()}</div>`);
+}
+async function overview(b,counts,ledger){
   const [groups,history,archive]=await Promise.all([optional('groups'),owner()?optional('payments'):null,
     counts.completed?optional('archive',{state:'ready'}):null]);
   const list=groups?.items||[],active=list.find(x=>!x.draft&&x.total),unfinished=list.find(x=>x.draft?.length);
@@ -611,9 +615,9 @@ async function overview(b,counts){
   const feedback=T.F360?`<a class="sm-link" href="../../360-feedback/start/#business">${E(T.F360)}</a>`:'';
   const heading=`<div class="sm-home"><div><h1>${E(org.brand||org.legal)}</h1>${label(T.home)}</div>
     <div class="sm-line">${feedback}${button('invite',T.invite,'','sm-button','people')}${button('assign',T.assign,'',primary,'plus')}</div></div>`;
-  if(fresh)return box(heading+'<div><h2>'+E(dict.workspace.title)+'</h2>'+label(T.guide)+'</div><div class="sm-choice">'+configurator()+'</div>'+link('go',T.payments,'payments'));
+  if(fresh)return box(heading+'<div><h2>'+E(dict.workspace.title)+'</h2>'+label(T.guide)+'</div><div class="sm-choice">'+configurator()+'</div>'+link('go',T.payments,'payments'))+ledger;
   return box(heading+saved()+(unfinished?draft(unfinished,price,b):'')+
-    '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>');
+    '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>')+ledger+standaloneSample();
 }
 function setCount(n){
   choice.count=n;
@@ -622,6 +626,12 @@ function setCount(n){
   for(const el of main.querySelectorAll('.sm-presets button'))el.setAttribute('aria-pressed',String(+el.dataset.v===n));
   for(const el of main.querySelectorAll('[data-a=ws-step]'))el.disabled=+el.dataset.v<0?n<=1:n>=max();
   $('.sm-total').innerHTML=totals();
+  const shortcut=$('.sm-order-shortcut');
+  if(shortcut)shortcut.innerHTML=orderShortcut();
+}
+function jumpTo(el){
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'start'});
 }
 async function action(a,v){
   switch(a){
@@ -635,7 +645,20 @@ async function action(a,v){
     case 'ws-tab':
       choice.tab=+v;$('.sm-example').innerHTML=example();
       return $('[data-a=ws-tab][data-v="'+v+'"]').focus({preventScroll:true});
-    case 'ws-sample':return teamSample.open();
+    case 'ws-price':return jumpTo($('.sm-order-box'));
+    case 'ws-sample':{
+      if($('.sm-choice')&&(choice.kind!==0||choice.tab!==0)){
+        choice.kind=0;choice.tab=0;
+        $('.sm-choice').innerHTML=configurator();
+      }
+      if(!main.querySelector('.team-demo'))main.insertAdjacentHTML('beforeend',standaloneSample());
+      const demo=main.querySelector('.team-demo');
+      // Wait for translated headings above the target to finish wrapping.
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      await document.fonts.ready;
+      if(demo.isConnected&&!modal.open)jumpTo(demo.closest('.sm-package,.sm-sample'));
+      return;
+    }
     case 'ws-rates':return tariffs();
     case 'ws-step':return setCount(Math.min(max(),Math.max(1,Math.round(choice.count||0)+Number(v))));
     case 'ws-count':return setCount(+v);
@@ -797,12 +820,13 @@ function metrics(b){
 async function home(){
   const {balance:b,counts:c,people}=await api('overview');
   const total=Object.values(c).reduce((a,v)=>a+v,0),done=c.completed||0;
-  return await workspace.overview(b,c)+
+  const ledger=
     `<details class="sm-ledger"><summary>${E(T.stock)} · ${E(T.tasks)} · ${E(T.people)} (${people})</summary>`+metrics(b)+stockView(b)+
     (!total?section('',`<p>${T.guide}</p>${go('payments',owner()?'buy':'topup','primary')}`):'')+
     `<div class="grid">${section('tasks',`<div class="chart" style="--pct:${100*done/(total||1)}%"><strong>${done} / ${total}</strong>${T.completed}</div>
     ${['assigned','started','completed','cancelled','expired'].map(k=>c[k]?item(T[k],'<b>'+c[k]+'</b>'):'').join('')}`)}
     ${section('people',`<p class="big">${people}</p>${go('people')}<hr><h2>${T.team}</h2><p>${T.teamHint}</p>${go('results')}`)}</div></details>`;
+  return workspace.overview(b,c,ledger);
 }
 const filtered=(keys)=>form('filter',keys.map(k=>Array.isArray(k)?select(k[0],[['',T.all],...k.slice(1)],filters[k[0]]):
   input(k,['from','to'].includes(k)?'date':'search',filters[k]||'','')).join(''),'filter','class="filters"');
@@ -1370,7 +1394,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(['ws-step','ws-sample'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(el.dataset.a==='ws-step'?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{

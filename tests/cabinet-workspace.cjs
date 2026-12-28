@@ -113,19 +113,23 @@ async function run(engine,width){
     const foreign=lang==='ru'?/USD|US\$|€/:['de','fr'].includes(lang)?/USD|US\$|₽/:/₽|€/;
     assert.doesNotMatch(await page.innerText('.sm-order-box'),foreign,lang+' other currency');
   };
-  const sample=async()=>{
+  const sample=async(where)=>{
     const copy=require('../src/locales/cabinet/team-sample/'+locale+'.json');
     const before=calls.length;
-    const demo=page.locator('dialog[open] .team-demo');
+    const demo=page.locator('.team-demo');
     const layout=async()=>{
-      const bad=await page.evaluate(()=>[...document.querySelectorAll('dialog,dialog *,main .sm-sample-summary *')]
+      const bad=await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('.team-demo,.team-demo *')]
         .filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2)
         .map(e=>[e.className,e.clientWidth,e.scrollWidth]));
       assert.deepEqual(bad,[],[engine,width,locale,JSON.stringify(bad)].join(' '));
     };
-    assert.equal(await page.textContent('.sm-sample-summary strong'),'78');
-    await act('ws-sample');await demo.waitFor();
-    assert.equal(await page.textContent('dialog h2'),copy.title);
+    assert.equal(await count('dialog[open],[data-a=ws-sample]'),0);
+    assert.equal(await demo.count(),1);
+    assert.equal(await demo.getAttribute('aria-label'),copy.title);
+    assert.equal(await demo.locator('.sm-result strong').textContent(),'78');
+    assert.equal(await demo.locator('.sm-open:visible').count(),5);
+    assert(await demo.locator('.sm-friction').isVisible());
+    assert(await demo.locator('.sm-plan').isVisible());
     assert.equal(await demo.locator('.sm-suggestion').textContent(),copy.suggestion.replace('{CD}','CD'));
     assert.deepEqual(await demo.locator('.sm-avatar').allTextContents(),['D','C','I','S','S']);
     assert.deepEqual(await demo.locator('.sm-name').allTextContents(),copy.people.map(p=>p.name));
@@ -134,13 +138,14 @@ async function run(engine,width){
     assert.doesNotMatch(await demo.innerText(),/undefined|\[object Object\]|\{CD\}|Саша|@\d|NaN/);
     await layout();
     if(process.env.SHOTS&&['ru','de','ar','ja'].includes(locale))
-      await page.screenshot({path:path.join(process.env.SHOTS,locale+'-'+width+'-sample.png')});
+      await demo.screenshot({path:path.join(process.env.SHOTS,locale+'-'+width+'-'+where+'-sample.png')});
     for (const id of ['criteria','guide','separate']){
       const btn=demo.locator('[aria-controls=td-'+id+']');
       await btn.click();
       assert(await demo.locator('#td-'+id).isVisible());
     }
     const slider=demo.locator('input[type=range]').nth(2);
+    assert.equal(await slider.evaluate(el=>getComputedStyle(el).appearance),'auto');
     await slider.press('End');
     assert.equal(await demo.locator('[role=meter]').getAttribute('aria-valuenow'),'89');
     assert.equal(await demo.locator('.sm-result strong').textContent(),'89');
@@ -156,10 +161,18 @@ async function run(engine,width){
       assert.equal(await row.locator('blockquote').innerText(),p.brief);
     }
     await layout();
-    await act('close');
     assert.equal(await count('dialog[open]'),0);
     assert.equal(calls.length,before,'the sample must not use company data');
-    assert.equal(await page.textContent('.sm-sample-summary strong'),'78');
+  };
+  const atSample=async()=>{
+    await ready('.team-demo .sm-person');
+    await page.waitForFunction(()=>{
+      const top=document.querySelector('.team-demo').closest('.sm-package,.sm-sample').getBoundingClientRect().top;
+      const bar=document.querySelector('.account-site').getBoundingClientRect();
+      const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+      return top>=bar.bottom-1&&top>=0&&(top<110||end&&top<innerHeight/2);
+    },null,{timeout:3500});
+    assert.equal(await count('dialog[open]'),0);
   };
   const check=async label=>{
     if(label==='owner'||label==='guest'){
@@ -182,14 +195,33 @@ async function run(engine,width){
       await check('guest');
       const {standard,bfTen}=tariffs[locale];
       await publicPrice(locale,10*standard[0]);
-      await sample();
+      if(width<700){
+        const jump=page.locator('.sm-order-shortcut');
+        assert(await jump.isVisible());
+        assert(clean(await jump.textContent()).includes(catalogPrice(locale,10*standard[0])));
+        assert(await page.evaluate(()=>document.querySelector('.team-demo').getBoundingClientRect().top<innerHeight));
+        await jump.click();
+        assert(await page.locator('.sm-order-box').evaluate(el=>{
+          const rect=el.getBoundingClientRect();
+          return el===document.activeElement&&rect.top>=document.querySelector('.account-site').getBoundingClientRect().bottom-1&&rect.bottom<=innerHeight+1;
+        }));
+        await act('ws-count',25);
+        assert(clean(await jump.textContent()).includes(catalogPrice(locale,25*standard[0])));
+        await act('ws-count',10);
+      }
+      await sample('guest');
       assert.equal(await count('.sm-intent'),3);
       assert.equal(await page.getAttribute('html','dir'),locale==='ar'?'rtl':'ltr');
       for(const url of await page.locator('.sm-foot a').evaluateAll(as=>as.map(a=>a.href))){
         const file=path.join(docs,new URL(url).pathname,'index.html');
         assert(fs.existsSync(file),url);
       }
-      await act('ws-tab',1);assert.equal(await count('.sm-score'),4);
+      const tabsPosition=()=>page.locator('.sm-example-tabs').evaluate(el=>el.getBoundingClientRect().top+scrollY);
+      const initialTop=await tabsPosition();
+      await act('ws-tab',1);assert.equal(await count('.sm-score'),4);assert.equal(await count('.team-demo'),0);
+      if(width<700)assert(Math.abs(initialTop-await tabsPosition())<2);
+      await act('ws-tab',0);assert.equal(await page.textContent('.sm-result strong'),'78');
+      await click('.sm-open');assert.equal(await count('.sm-detail:visible'),1);
       await act('ws-kind',1);assert.equal(await count('.sm-score'),5);
       await publicPrice(locale,10*bfTen);
       await act('ws-kind',2);assert.equal(await count('.sm-score'),6);
@@ -208,16 +240,17 @@ async function run(engine,width){
       await page.goto(new URL('../#map-example',host+pathFor(locale)).href);
       const map=page.locator('#map-example');
       await map.waitFor();
+      if(await count('#consent button'))await click('#consent button');
       assert.deepEqual(await map.locator('.ws-bar b').allTextContents(),['1','1','2','1']);
-      const open=map.locator('a[href="account/#team-sample"]');
-      assert.equal(await open.evaluate(el=>el.href),host+pathFor(locale)+'#team-sample');
+      assert.equal(await map.locator('#team-sample .team-demo').count(),1);
+      const total=await page.textContent('#bizTotal');
       assert(await map.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
-      await open.click();await ready('dialog .team-demo');
-      assert.equal(await page.textContent('dialog h2'),require('../src/locales/cabinet/team-sample/'+locale+'.json').title);
-      await act('close');
+      await sample('business');
+      assert.equal(await page.textContent('#bizTotal'),total);
+      await click('.ws-choice[data-n="25"]');assert.equal(await page.inputValue('#bizQty'),'25');
       await go('owner','.sm-draft');await check('owner');
-      await act('ws-sample');await ready('dialog .sm-person');await page.keyboard.press('Escape');
-      await page.waitForSelector('dialog[open]',{state:'hidden'});
+      assert.equal(await count('.sm-sample .sm-open:visible'),5);
+      await click('.sm-open');assert.equal(await count('.sm-detail:visible'),1);
       assert(clean(await page.innerText('.sm-draft')).includes(catalogPrice(locale,8*standard[0])),locale+' signed-in price');
       assert.equal(await page.getAttribute('[role=progressbar]','aria-valuenow'),'80');
       assert.equal(await page.getAttribute('[data-a=open]','data-v'),'P');
@@ -268,15 +301,21 @@ async function run(engine,width){
     assert.equal(await count('[data-a=ws-repeat],[data-a=ws-refill]'),0);
     await go('360','[data-a=project360]');assert(!calls.some(x=>x.op==='reprice'));
     await page.goto('about:blank');
-    await go('guest','dialog .team-demo','#team-sample');await act('close');await ready('.sm-sample-summary');
-    await go('guest','dialog .team-demo','#team-sample');await act('close');
-    await go('fresh','.sm-choice');await act('ws-sample');await ready('dialog .sm-person');await act('close');
+    await go('guest','.team-demo','#team-sample');await atSample();
+    await act('ws-kind',1);await act('ws-count',25);
+    await go('guest','.team-demo','#team-sample');await atSample();
+    assert.equal(await page.inputValue(field),'25');
+    await page.goto('about:blank');
+    await go('owner','.sm-sample','#team-sample');await atSample();
+    await go('fresh','.sm-choice');
+    assert.equal(await count('.sm-example .sm-open:visible'),5);
+    assert.equal(await count('.team-demo'),1);
     await act('ws-kind',2);await act('ws-buy');await ready('[data-a=order]');
     for(const k of ['BF','CAREER'])assert.equal(await page.inputValue('[name=qty_'+k+']'),'10');
     for(const [m,s,sub] of [['member','footer',''],['blocked','[data-a=refresh]',''],['new','[data-op=company]',''],['guest','[data-op=login]','tests/'],
       ['guest','[data-op=login]','#login'],['guest','[data-op=register]','#invite=demo'],['guest','[data-op=consult]','#consult'],
       ['guest','[data-confirmed]','#confirm=register.example']]){
-      await go(m,s,sub);assert.equal(await count('.sm-draft,.sm-order-box'),0);
+      await go(m,s,sub);assert.equal(await count('.sm-draft,.sm-order-box,.team-demo'),0);
       assert(!calls.some(x=>['overview','groups','payments','tasks'].includes(x.op)));
     }
     assert.deepEqual(errors,[]);

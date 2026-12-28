@@ -75,6 +75,12 @@
 .ws-exercise p{margin-bottom:10px}
 .ws-map{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:32px;margin:32px 0 20px;align-items:center}
 .ws-map ol{margin:0;padding-inline-start:22px}
+.ws-map #team-sample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:16px}
+.ws-map #team-sample>h2{font-size:clamp(19px,2.4vw,25px)}
+.ws-map .team-demo{
+  --paper:var(--surface);--sub:var(--muted);--rule:var(--line);--wash:var(--soft);
+  --brand:var(--accent);--tip:var(--tint);--ink:light-dark(#18232d,#eceef1)
+}
 .ws-map li{margin:0 0 10px}
 .ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}

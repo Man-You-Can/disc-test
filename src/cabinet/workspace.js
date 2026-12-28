@@ -69,7 +69,7 @@ function example(){
   const names=dict.discNames;
   const heading=`<div class="sm-distribute"><h2>${E(w.example)}</h2><span class="sm-chip">${E(disc?'DISC':career?T.CAREER:'Big Five')}</span></div>
     <div class="sm-report-nav sm-example-tabs">${tabs.map((t,i)=>button('ws-tab',t,i,'','',press(i===tab))).join('')}</div>`;
-  if(disc&&!tab)return heading+teamSample.preview();
+  if(disc&&!tab)return heading+teamSample();
   const insight=disc?w.risk:career?w.project:tab?w.plan:w.question;
   const chart=disc?bars([33,54,83,67],names):career?bars([37,87,61,76,48,44],'RIASEC'.split('').map(k=>dict.questions.cr.names[k])):
       bars([68,82,42,71,35],'OCEAN'.split('').map(k=>dict.questions.bf.names[k]));
@@ -93,18 +93,24 @@ function totals(){
     <bdi class="sm-price">${money(q.amount,q.currency)}</bdi></div>`+
     button('ws-buy',session?q.qty?T.buy:w.enough:w.checkout,'',primary+' sm-stretch')+note('time',w.valid);
 }
+function orderShortcut(){
+  const q=calc();
+  return `<span>${E(T.participants)} · ${q?choice.count:'1–'+max()}</span>`+
+    (q?'<bdi>'+E(money(q.amount,q.currency))+'</bdi>':'')+icon('down');
+}
 function orderBox(){
   const w=dict.workspace,{kind,count}=choice;
   const title=[T.DISC,T.BF,'Big Five + '+T.CAREER][kind];
   const step=(v,s)=>button('ws-step','',v,'',s,'aria-label="'+E(T.participants+(v>0?' +1':' −1'))+'"'+
     ((v<0?count<=1:count>=max())?' disabled':''));
-  return `<div class="sm-box sm-order-box">
+  return `<div class="sm-box sm-order-box" tabindex="-1">
     <div class="sm-col" style="gap:6px"><div class="sm-distribute"><h2>${E(title)}</h2>${link('ws-rates',w.rates)}</div>
       ${label([w.pdf,w.five,w.two][kind])}</div>
     <div class="sm-distribute"><b>${E(T.participants)}</b><div class="sm-count">${step(-1,'minus')}
       <input type="number" aria-label="${E(T.participants)}" inputmode="numeric" name="ws-count" min="1" max="${max()}" value="${Number.isFinite(count)?count:''}">${step(1,'plus')}</div></div>
     <div class="sm-presets">${[5,10,25,50,100].map(n=>button('ws-count',n,n,'','',press(n===count))).join('')}</div>
-    ${line}<div class="sm-total" aria-live="polite">${totals()}</div></div>`;
+    ${line}<div class="sm-total" aria-live="polite">${totals()}</div>
+    ${kind===0?note('people',w.consent):''}</div>`;
 }
 function configurator(){
   const w=dict.workspace;
@@ -113,7 +119,9 @@ function configurator(){
     return `<button type="button" class="sm-intent" data-a="ws-kind" data-v="${i}" ${press(selected)}>
     ${art(i)}<span class="sm-tick">${selected?icon('check',14):''}</span><b>${E(t)}</b><span class="sm-intent-copy">${E([w.agree,w.develop,w.grow][i])}</span></button>`;
   }).join('')}</div>
-  <div class="sm-package"><div class="sm-box sm-example sm-col">${example()}</div>${orderBox()}</div>`;
+  <div class="sm-package${choice.kind===0?' sm-disc':''}" tabindex="-1">
+    ${choice.kind===0?'<button type="button" class="sm-order-shortcut" data-a="ws-price">'+orderShortcut()+'</button>':''}
+    <div class="sm-box sm-example sm-col">${example()}</div>${orderBox()}</div>`;
 }
 function guest(){
   clear();screen='welcome';header();main.className='';main.removeAttribute('aria-busy');
@@ -178,7 +186,7 @@ function project(g,tasks,doc){
     <div class="sm-line">${link('open',T.open,doc.id,'file')}${link('download',T.download,doc.id)}</div></div>`;
   if(g&&!g.products.includes('F360'))html+=button('ws-copy',w.another,g.id,'sm-button sm-stretch','resend');
   else html+=button('go',T.results,'results','sm-button sm-stretch','file');
-  return '<div class="sm-box sm-col sm-project">'+html+link('ws-sample',dict.teamSample.open,'','file')+'</div>';
+  return '<div class="sm-box sm-col sm-project">'+html+'</div>';
 }
 function reserve(b,history){
   const w=dict.workspace;
@@ -199,7 +207,10 @@ function reserve(b,history){
     ${history?.requests?.length?link('go',T.topup+' · '+history.requests.length,'payments'):''}
     ${button('go',owner()?w.more:T.topup,'payments','sm-button sm-stretch','wallet')}</div>`;
 }
-async function overview(b,counts){
+function standaloneSample(){
+  return box(`<div class="sm-box sm-col sm-sample" tabindex="-1"><h2>${E(dict.teamSample.title)}</h2>${teamSample()}</div>`);
+}
+async function overview(b,counts,ledger){
   const [groups,history,archive]=await Promise.all([optional('groups'),owner()?optional('payments'):null,
     counts.completed?optional('archive',{state:'ready'}):null]);
   const list=groups?.items||[],active=list.find(x=>!x.draft&&x.total),unfinished=list.find(x=>x.draft?.length);
@@ -211,9 +222,9 @@ async function overview(b,counts){
   const feedback=T.F360?`<a class="sm-link" href="../../360-feedback/start/#business">${E(T.F360)}</a>`:'';
   const heading=`<div class="sm-home"><div><h1>${E(org.brand||org.legal)}</h1>${label(T.home)}</div>
     <div class="sm-line">${feedback}${button('invite',T.invite,'','sm-button','people')}${button('assign',T.assign,'',primary,'plus')}</div></div>`;
-  if(fresh)return box(heading+'<div><h2>'+E(dict.workspace.title)+'</h2>'+label(T.guide)+'</div><div class="sm-choice">'+configurator()+'</div>'+link('go',T.payments,'payments'));
+  if(fresh)return box(heading+'<div><h2>'+E(dict.workspace.title)+'</h2>'+label(T.guide)+'</div><div class="sm-choice">'+configurator()+'</div>'+link('go',T.payments,'payments'))+ledger;
   return box(heading+saved()+(unfinished?draft(unfinished,price,b):'')+
-    '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>');
+    '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>')+ledger+standaloneSample();
 }
 function setCount(n){
   choice.count=n;
@@ -222,6 +233,12 @@ function setCount(n){
   for(const el of main.querySelectorAll('.sm-presets button'))el.setAttribute('aria-pressed',String(+el.dataset.v===n));
   for(const el of main.querySelectorAll('[data-a=ws-step]'))el.disabled=+el.dataset.v<0?n<=1:n>=max();
   $('.sm-total').innerHTML=totals();
+  const shortcut=$('.sm-order-shortcut');
+  if(shortcut)shortcut.innerHTML=orderShortcut();
+}
+function jumpTo(el){
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'start'});
 }
 async function action(a,v){
   switch(a){
@@ -235,7 +252,20 @@ async function action(a,v){
     case 'ws-tab':
       choice.tab=+v;$('.sm-example').innerHTML=example();
       return $('[data-a=ws-tab][data-v="'+v+'"]').focus({preventScroll:true});
-    case 'ws-sample':return teamSample.open();
+    case 'ws-price':return jumpTo($('.sm-order-box'));
+    case 'ws-sample':{
+      if($('.sm-choice')&&(choice.kind!==0||choice.tab!==0)){
+        choice.kind=0;choice.tab=0;
+        $('.sm-choice').innerHTML=configurator();
+      }
+      if(!main.querySelector('.team-demo'))main.insertAdjacentHTML('beforeend',standaloneSample());
+      const demo=main.querySelector('.team-demo');
+      // Wait for translated headings above the target to finish wrapping.
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      await document.fonts.ready;
+      if(demo.isConnected&&!modal.open)jumpTo(demo.closest('.sm-package,.sm-sample'));
+      return;
+    }
     case 'ws-rates':return tariffs();
     case 'ws-step':return setCount(Math.min(max(),Math.max(1,Math.round(choice.count||0)+Number(v))));
     case 'ws-count':return setCount(+v);

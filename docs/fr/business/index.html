@@ -1086,6 +1086,12 @@ body.has-consent{padding-bottom:160px}
 .ws-exercise p{margin-bottom:10px}
 .ws-map{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:32px;margin:32px 0 20px;align-items:center}
 .ws-map ol{margin:0;padding-inline-start:22px}
+.ws-map #team-sample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:16px}
+.ws-map #team-sample>h2{font-size:clamp(19px,2.4vw,25px)}
+.ws-map .team-demo{
+  --paper:var(--surface);--sub:var(--muted);--rule:var(--line);--wash:var(--soft);
+  --brand:var(--accent);--tip:var(--tint);--ink:light-dark(#18232d,#eceef1)
+}
 .ws-map li{margin:0 0 10px}
 .ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}
@@ -1128,6 +1134,144 @@ body.has-consent{padding-bottom:160px}
   .ws .ws-art svg{max-height:240px}
   .ws .ws-checkout .xbig{font-size:23px}
 }
+
+/* DISC team example, scoped separately from the account and real reports. */
+.team-demo button:focus-visible,.team-demo input:focus-visible{outline:2px solid #275fa5;outline-offset:1px}
+.team-demo .sm-link:hover{background:var(--wash)}
+.team-demo .sm-meter,.team-demo .sm-measure{direction:ltr}
+.team-demo .sm-measure{white-space:nowrap}
+.team-demo .sm-detail{overflow-wrap:anywhere}
+.team-demo {
+  --paper:#fff;
+  --ink:#18232d;
+  --sub:#506174;
+  --rule:#dce4e9;
+  --wash:#f3f6f8;
+  --brand:#0d684f;
+  --tip:#edf7f3;
+  --d:#d45042;
+  --i:#d59217;
+  --s:#21926f;
+  --c:#3879bf;
+  container-type:inline-size;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+  font:400 14px/1.45 'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.team-demo .sm-roster{container-type:inline-size}
+.sm-work .sm-sample,.ws-map #team-sample{container:report / inline-size}
+@container report (min-width:860px){
+  .team-demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+  .team-demo .sm-analysis .sm-friction{margin-top:4px}
+}
+.team-demo *{box-sizing:border-box;min-width:0}
+.team-demo [hidden]{display:none!important}
+.team-demo :is(h2,h3,p,blockquote,figure){padding:0;margin:0;font:inherit;color:inherit;text-transform:none}
+.team-demo h3{font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.35px}
+.team-demo b{font-weight:650}
+.team-demo button{appearance:none;cursor:pointer;min-height:32px;background:transparent;border:0;border-radius:8px;color:inherit;padding:0;font:inherit;text-align:start}
+.team-demo .sm-meta{font-size:12px;color:var(--sub);margin-top:4px}
+.team-demo .sm-team{margin-bottom:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.team-demo .sm-team-head{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:22px;align-items:center}
+.team-demo .sm-meter{grid-row:1/4;display:grid;aspect-ratio:1;width:100%;padding:10px;border-radius:50%;background:conic-gradient(var(--brand) var(--filled),color-mix(in srgb,var(--brand) 13%,var(--paper)) 0)}
+.team-demo .sm-result{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border-radius:50%;background:var(--paper);color:var(--sub);font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap}
+.team-demo .sm-result strong{font-family:inherit;color:var(--brand);font-size:35px;line-height:1;letter-spacing:-1px}
+.team-demo .sm-team-head>div:nth-child(2){align-self:end}
+.team-demo .sm-focus{margin-top:5px}
+.team-demo .sm-suggestion{margin-top:7px}
+.team-demo .sm-suggestion b{white-space:normal}
+.team-demo .sm-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand);font-size:13px;font-weight:600;line-height:1.35;justify-self:start;align-self:start}
+.team-demo .sm-link:hover{text-decoration:underline}
+.team-demo svg{width:15px;height:15px;flex:none}
+.team-demo [aria-expanded=true] svg{transform:rotate(180deg)}
+.team-demo .sm-criteria{margin-top:12px;padding:14px 16px 8px;background:var(--wash);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.team-demo .sm-criteria p{grid-column:1/-1;font-size:12.5px;color:var(--sub)}
+.team-demo .sm-criteria label{margin:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:baseline;gap:0 10px;font-size:13px;font-weight:500;line-height:1.35}
+.team-demo .sm-criteria b{color:var(--brand)}
+.team-demo .sm-criteria input{appearance:auto;padding:0;min-height:28px;accent-color:var(--brand);width:100%;min-width:0;height:26px;margin:0;grid-column:1/-1}
+.team-demo .sm-caption{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:space-between}
+.team-demo .sm-caption .sm-link{font-size:12.5px}
+.team-demo .sm-guide{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--wash);font-size:13px;margin:6px 0 10px}
+.team-demo .sm-guide p{display:grid;grid-template-columns:24px 1fr;gap:10px}
+.team-demo .sm-guide .sm-letter{height:24px;display:grid;place-items:center}
+.team-demo .sm-grid{display:grid;grid-template-columns:minmax(205px,1.05fr) minmax(0,1.42fr) 16px;align-items:center;gap:16px}
+.team-demo .sm-colheads{font-size:12px;color:var(--sub);padding:9px 2px 7px;border-bottom:1px solid var(--rule)}
+.team-demo .sm-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;text-align:center;align-items:center}
+.team-demo .sm-letter{color:color-mix(in srgb,var(--hue) 65%,var(--ink));font-weight:750;font-size:13px}
+.team-demo [data-disc="D"]{--hue:var(--d)}
+.team-demo [data-disc="I"]{--hue:var(--i)}
+.team-demo [data-disc="S"]{--hue:var(--s)}
+.team-demo [data-disc="C"]{--hue:var(--c)}
+.team-demo .sm-person{border-bottom:1px solid var(--rule)}
+.team-demo .sm-open{width:100%;padding:10px 2px}
+.team-demo .sm-open:hover{background:var(--wash)}
+.team-demo .sm-open svg{color:var(--sub)}
+.team-demo .sm-open[aria-expanded=true] :is(.sm-name,svg){color:var(--brand)}
+.team-demo .sm-person-info{display:flex;align-items:center;gap:10px}
+.team-demo :is(.sm-avatar,.sm-guide .sm-letter){background:color-mix(in srgb,var(--hue) 13%,var(--paper));color:color-mix(in srgb,var(--hue) 50%,var(--ink));border-radius:50%}
+.team-demo .sm-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;font-size:16px;line-height:1;font-weight:750}
+.team-demo .sm-name{display:block;line-height:1.3;font-size:14px;font-weight:650;letter-spacing:-.15px}
+.team-demo .sm-role{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:var(--sub)}
+.team-demo .sm-measure{font-size:12.5px;line-height:1.25;color:var(--sub)}
+.team-demo .sm-peak{color:var(--ink);font-weight:750}
+.team-demo .sm-measure .sm-letter{display:none}
+.team-demo .sm-rail{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--sub) 12%,transparent);margin-top:5px}
+.team-demo .sm-rail i{display:block;width:var(--value);height:100%;border-radius:inherit;background:var(--hue)}
+.team-demo .sm-detail{padding:13px 15px 14px;margin:0 0 10px;background:var(--wash);border-radius:12px;font-size:13.5px}
+.team-demo .sm-dialog{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.team-demo .sm-talk{display:flex;gap:3px;padding:3px;border-radius:9px;background:var(--paper);max-width:100%}
+.team-demo .sm-talk button{flex:1;padding:6px 9px;min-height:30px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.25;font-weight:600;white-space:normal}
+.team-demo .sm-talk button[aria-pressed=true]{color:var(--paper);background:var(--brand)}
+.team-demo .sm-quote{margin-top:8px;padding-inline-start:12px;border-inline-start:3px solid var(--brand)}
+.team-demo .sm-friction{margin:18px 0 15px}
+.team-demo .sm-friction p{margin-top:6px}
+.team-demo .sm-plan{padding:15px 17px 9px;border-radius:13px;background:var(--tip)}
+.team-demo .sm-plan h3{color:var(--brand);margin-bottom:5px}
+.team-demo .sm-plan .sm-link{margin-top:4px}
+.team-demo .sm-plan p+p{margin-top:7px}
+.team-demo #td-separate{padding:0 0 6px}
+.team-demo .sm-note{display:flex;gap:8px;align-items:flex-start;margin-top:15px;color:var(--sub);font-size:12px}
+.team-demo .sm-note svg{color:var(--brand);margin-top:1px}
+@container (max-width:600px){
+  .team-demo .sm-team-head{grid-template-columns:94px minmax(0,1fr);column-gap:15px}
+  .team-demo .sm-meter{padding:8px}
+  .team-demo .sm-result strong{font-size:29px}
+  .team-demo .sm-grid{grid-template-columns:minmax(176px,1fr) minmax(0,1.24fr) 15px;gap:10px}
+  .team-demo .sm-values{gap:9px}
+  .team-demo .sm-person-info{gap:7px}
+  .team-demo .sm-avatar{width:30px;height:30px;font-size:14px}
+  .team-demo .sm-name{font-size:13.5px}
+  .team-demo .sm-criteria{grid-template-columns:minmax(0,1fr);gap:6px}
+  .team-demo .sm-criteria p{margin-bottom:6px}
+}
+@container (max-width:474px){
+  .team-demo h3{font-size:15px}
+  .team-demo .sm-team{padding:12px 0 10px}
+  .team-demo .sm-meter{grid-row:1}
+  .team-demo .sm-suggestion{grid-column:1/-1;margin-top:12px;font-size:13px}
+  .team-demo .sm-team-head .sm-link{grid-column:1/-1;margin-top:4px}
+  .team-demo .sm-team-head>div:nth-child(2){align-self:center}
+  .team-demo .sm-focus{font-size:13px}
+  .team-demo .sm-colheads{display:none}
+  .team-demo .sm-grid.sm-open{grid-template-columns:minmax(0,1fr) 18px;gap:9px;padding:11px 1px}
+  .team-demo .sm-open svg{grid-area:1/2}
+  .team-demo .sm-open .sm-values{grid-area:2/1/3/-1;gap:12px}
+  .team-demo .sm-measure .sm-letter{display:inline;font-size:12px;margin-inline-end:4px}
+  .team-demo .sm-measure{font-size:12px}
+  .team-demo .sm-rail{margin-top:3px;height:5px}
+  .team-demo .sm-avatar{width:34px;height:34px;font-size:15px}
+  .team-demo .sm-person-info{gap:10px}
+  .team-demo .sm-name{font-size:14px}
+  .team-demo .sm-plan,.team-demo .sm-detail{padding:12px}
+  .team-demo .sm-talk{width:100%}
+}
+@container (max-width:359px){
+  .team-demo .sm-team-head{grid-template-columns:85px minmax(0,1fr);column-gap:12px}
+  .team-demo .sm-result strong{font-size:26px}
+  .team-demo .sm-talk button{padding-inline:5px}
+}
+@media(pointer:coarse){.team-demo :is(button.sm-link,.sm-talk button,.sm-criteria input){min-height:44px}}
 
 .guide-links{margin-block:36px 16px;padding-block-start:18px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .guide-links strong{display:block;font:700 19px/1.35 var(--font-head);margin-bottom:10px}
@@ -1276,13 +1420,141 @@ body.has-consent{padding-bottom:160px}
         <h2>Carte d&#39;équipe</h2>
         <p>Les cinq membres de cette équipe fictive ont accepté de partager leurs résultats. La carte montre leurs styles dominants.</p>
         <div class="ws-bar"><strong style="--tone:var(--d)">D</strong><span>Dominance</span><i style="--tone:var(--d);--share:50%"></i><b>1</b></div><div class="ws-bar"><strong style="--tone:var(--i)">I</strong><span>Influence</span><i style="--tone:var(--i);--share:50%"></i><b>1</b></div><div class="ws-bar"><strong style="--tone:var(--s)">S</strong><span>Stabilité</span><i style="--tone:var(--s);--share:100%"></i><b>2</b></div><div class="ws-bar"><strong style="--tone:var(--c)">C</strong><span>Conformité</span><i style="--tone:var(--c);--share:50%"></i><b>1</b></div>
-        <p><a class="ws-textlink" href="account/#team-sample">Voir l’exemple de rapport d’équipe →</a></p>
       </div>
       <div>
         <h3>Les décisions de l’équipe</h3>
         <p>Certains veulent corriger le travail tout de suite. D’autres ont besoin de vérifier les détails. L’équipe teste deux règles pendant une semaine.</p>
         <ol><li><b>Donner un exemple précis.</b> « Peux-tu ajouter les unités sur les axes du graphique pour qu’on puisse lire les valeurs ? »</li>
         <li><b>Laisser le temps de répondre.</b> On note la modification dans la tâche. Avant la fin de la journée, la personne responsable confirme le délai ou pose ses questions.</li></ol>
+      </div>
+      <div id="team-sample">
+        <h2>Exemple de rapport DISC d’équipe</h2>
+        <div class="team-demo" role="region" aria-label="Exemple de rapport DISC d’équipe">
+    <div class="sm-roster">
+      <p class="sm-meta">5 participants · Noms et résultats fictifs</p>
+      <div class="sm-team" data-feedback="{&quot;levels&quot;:[&quot;L’équipe a du mal à se coordonner.&quot;,&quot;L’équipe manque parfois de coordination.&quot;,&quot;L’équipe travaille bien ensemble.&quot;,&quot;L’équipe est très bien coordonnée.&quot;],&quot;factors&quot;:[&quot;Au départ, les responsabilités ne sont pas toujours claires.&quot;,&quot;Des informations importantes arrivent parfois trop tard.&quot;,&quot;Certaines décisions sont prises avant que chacun ait pu s’exprimer.&quot;,&quot;Vérifiez les échéances des tâches qui dépendent les unes des autres.&quot;],&quot;steady&quot;:&quot;Les membres se concertent et tiennent leurs engagements.&quot;,&quot;tied&quot;:&quot;Commencez par un plan commun et convenez de la façon de traiter les désaccords.&quot;}">
+        <div class="sm-team-head">
+          <div class="sm-meter" role="meter" aria-label="Cohésion de l’équipe" aria-valuemin="1" aria-valuemax="100" aria-valuenow="78" style="--filled:78%">
+            <div class="sm-result"><strong>78</strong><span dir="auto">sur 100</span></div>
+          </div>
+          <div><h3>Cohésion de l’équipe</h3><p class="sm-focus" aria-live="polite">L’équipe travaille bien ensemble. Certaines décisions sont prises avant que chacun ait pu s’exprimer.</p></div>
+          <p class="sm-suggestion">Une personne au profil <b><bdi>CD</bdi></b> pourrait renforcer l’équipe en repérant les erreurs dans les données et en osant les signaler même si la majorité soutient déjà le projet.</p>
+          <button type="button" class="sm-link" aria-expanded="false" aria-controls="td-criteria">Comment la note est calculée<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div class="sm-criteria" id="td-criteria" hidden>
+          <p>Dans cet exemple, on fait la moyenne de quatre notes attribuées à l’équipe et on arrondit à l’entier le plus proche. 1 signifie « presque jamais » et 100 « presque toujours ».</p>
+          <label><span>Répartir les tâches à l’avance</span><b aria-hidden="true">90</b><input type="range" min="1" max="100" step="1" value="90"></label><label><span>Transmettre les données à temps</span><b aria-hidden="true">84</b><input type="range" min="1" max="100" step="1" value="84"></label><label><span>Discuter des désaccords avant de commencer</span><b aria-hidden="true">58</b><input type="range" min="1" max="100" step="1" value="58"></label><label><span>Tenir les délais</span><b aria-hidden="true">80</b><input type="range" min="1" max="100" step="1" value="80"></label>
+        </div>
+      </div>
+      <figure>
+        <figcaption class="sm-caption"><h3>Profils et rôles</h3><button type="button" class="sm-link" aria-expanded="false" aria-controls="td-guide">Les axes DISC<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></figcaption>
+        <div class="sm-guide" id="td-guide" hidden><div>La lettre à côté du nom indique le score DISC le plus élevé. Le profil CD associe souci du détail (C) et assurance (D).</div>
+          <p><b class="sm-letter" data-disc="D" dir="ltr">D</b><span><b>Dominance.</b> Julien Martin prend volontiers les devants quand il faut trancher.</span></p><p><b class="sm-letter" data-disc="I" dir="ltr">I</b><span><b>Influence.</b> Camille Laurent sait susciter l’intérêt et faire participer les autres.</span></p><p><b class="sm-letter" data-disc="S" dir="ltr">S</b><span><b>Stabilité.</b> Manon Dubois facilite les accords et Hugo Moreau veille au bon déroulement du travail.</span></p><p><b class="sm-letter" data-disc="C" dir="ltr">C</b><span><b>Conformité.</b> Alexandre Bernard repère les écarts dans les chiffres avant le démarrage.</span></p>
+        </div>
+        <div class="sm-colheads sm-grid" aria-hidden="true"><span>Membre et rôle</span><div class="sm-values"><b class="sm-letter" data-disc="D" dir="ltr">D</b><b class="sm-letter" data-disc="I" dir="ltr">I</b><b class="sm-letter" data-disc="S" dir="ltr">S</b><b class="sm-letter" data-disc="C" dir="ltr">C</b></div></div>
+        <div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-0" aria-expanded="false" aria-label="Julien Martin · D · Anime la discussion · D 83%, I 54%, S 33%, C 29%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="D" dir="ltr">D</span>
+        <span><span class="sm-name">Julien Martin</span><span class="sm-role">Anime la discussion</span></span></span>
+        <span class="sm-values"><span class="sm-measure sm-peak" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>83%</span><span class="sm-rail"><i style="--value:83%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>54%</span><span class="sm-rail"><i style="--value:54%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>33%</span><span class="sm-rail"><i style="--value:33%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-0" hidden>
+        <p>Il aime échanger, prendre les devants et avoir le dernier mot. Allez droit au but et précisez ce qu’il peut décider.</p>
+        <div class="sm-dialog"><b>Comment le dire</b><div class="sm-talk" role="group" aria-label="Comment le dire">
+          <button type="button" data-talk="brief" data-quote="« Proposez deux options. Écoutez les réserves, puis choisissez celle que nous pouvons réaliser à temps. »" aria-pressed="true">Confier une tâche</button>
+          <button type="button" data-talk="dispute" data-quote="« Quel élément pourrait vous faire changer d’avis ? Vérifions-le d’abord. »" aria-pressed="false">En cas de désaccord</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">« Proposez deux options. Écoutez les réserves, puis choisissez celle que nous pouvons réaliser à temps. »</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-1" aria-expanded="false" aria-label="Alexandre Bernard · C · Vérifie les données · D 33%, I 29%, S 58%, C 79%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="C" dir="ltr">C</span>
+        <span><span class="sm-name">Alexandre Bernard</span><span class="sm-role">Vérifie les données</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>33%</span><span class="sm-rail"><i style="--value:33%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>58%</span><span class="sm-rail"><i style="--value:58%"></i></span></span><span class="sm-measure sm-peak" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>79%</span><span class="sm-rail"><i style="--value:79%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-1" hidden>
+        <p>Il aime analyser les chiffres et remarque les détails qui échappent aux autres. Transmettez-lui les données en amont et indiquez les priorités.</p>
+        <div class="sm-dialog"><b>Comment le dire</b><div class="sm-talk" role="group" aria-label="Comment le dire">
+          <button type="button" data-talk="brief" data-quote="« Comparez les deux plans. Avant la réunion, relevez les écarts qui pourraient influer sur notre choix. »" aria-pressed="true">Confier une tâche</button>
+          <button type="button" data-talk="dispute" data-quote="« Quel risque vous préoccupe le plus ? Montrez-nous les données et ce que vous changeriez. »" aria-pressed="false">En cas de désaccord</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">« Comparez les deux plans. Avant la réunion, relevez les écarts qui pourraient influer sur notre choix. »</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-2" aria-expanded="false" aria-label="Camille Laurent · I · Mobilise le groupe · D 46%, I 86%, S 56%, C 28%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="I" dir="ltr">I</span>
+        <span><span class="sm-name">Camille Laurent</span><span class="sm-role">Mobilise le groupe</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>46%</span><span class="sm-rail"><i style="--value:46%"></i></span></span><span class="sm-measure sm-peak" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>86%</span><span class="sm-rail"><i style="--value:86%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>56%</span><span class="sm-rail"><i style="--value:56%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>28%</span><span class="sm-rail"><i style="--value:28%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-2" hidden>
+        <p>Son enthousiasme est communicatif. Si elle soutient trop vite une idée, les autres peuvent hésiter à la contester. Demandez-lui de recueillir plusieurs avis.</p>
+        <div class="sm-dialog"><b>Comment le dire</b><div class="sm-talk" role="group" aria-label="Comment le dire">
+          <button type="button" data-talk="brief" data-quote="« Demandez à chacun quelles autres options il envisage et présentez-les brièvement. »" aria-pressed="true">Confier une tâche</button>
+          <button type="button" data-talk="dispute" data-quote="« Qui n’a pas encore parlé ? Aidez-nous à lui donner la parole. »" aria-pressed="false">En cas de désaccord</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">« Demandez à chacun quelles autres options il envisage et présentez-les brièvement. »</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-3" aria-expanded="false" aria-label="Manon Dubois · S · Recueille les réserves · D 29%, I 52%, S 84%, C 59%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="S" dir="ltr">S</span>
+        <span><span class="sm-name">Manon Dubois</span><span class="sm-role">Recueille les réserves</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>52%</span><span class="sm-rail"><i style="--value:52%"></i></span></span><span class="sm-measure sm-peak" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>84%</span><span class="sm-rail"><i style="--value:84%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>59%</span><span class="sm-rail"><i style="--value:59%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-3" hidden>
+        <p>Attentive aux tensions, elle tait parfois ses réserves pour éviter un conflit. Demandez-lui son avis en privé avant la réunion.</p>
+        <div class="sm-dialog"><b>Comment le dire</b><div class="sm-talk" role="group" aria-label="Comment le dire">
+          <button type="button" data-talk="brief" data-quote="« Recensez les questions en suspens. Qu’est-ce qui vous préoccupe personnellement ? »" aria-pressed="true">Confier une tâche</button>
+          <button type="button" data-talk="dispute" data-quote="« Sur quoi les deux parties sont-elles d’accord ? Notons ce qui reste à trancher. »" aria-pressed="false">En cas de désaccord</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">« Recensez les questions en suspens. Qu’est-ce qui vous préoccupe personnellement ? »</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-4" aria-expanded="false" aria-label="Hugo Moreau · S · Coordonne les tâches · D 62%, I 38%, S 73%, C 67%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="S" dir="ltr">S</span>
+        <span><span class="sm-name">Hugo Moreau</span><span class="sm-role">Coordonne les tâches</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>62%</span><span class="sm-rail"><i style="--value:62%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>38%</span><span class="sm-rail"><i style="--value:38%"></i></span></span><span class="sm-measure sm-peak" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>73%</span><span class="sm-rail"><i style="--value:73%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>67%</span><span class="sm-rail"><i style="--value:67%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-4" hidden>
+        <p>Il transforme les décisions en actions et suit les échéances. Distinguez les décisions prises des sujets encore ouverts.</p>
+        <div class="sm-dialog"><b>Comment le dire</b><div class="sm-talk" role="group" aria-label="Comment le dire">
+          <button type="button" data-talk="brief" data-quote="« Une fois le plan choisi, notez les responsables et les délais. Demandez à chacun de confirmer sa tâche. »" aria-pressed="true">Confier une tâche</button>
+          <button type="button" data-talk="dispute" data-quote="« Que pouvons-nous commencer maintenant ? Qu’est-ce qui dépend de cette décision ? »" aria-pressed="false">En cas de désaccord</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">« Une fois le plan choisi, notez les responsables et les délais. Demandez à chacun de confirmer sa tâche. »</blockquote>
+      </div>
+    </div>
+      </figure>
+    </div>
+    <div class="sm-analysis">
+      <div class="sm-friction"><h3>Quand deux personnes décident pour cinq</h3><p>Julien Martin propose un plan que Camille Laurent soutient aussitôt. Alexandre Bernard vérifie encore les chiffres et Manon Dubois hésite à interrompre la discussion. Hugo Moreau prend le silence pour un accord et répartit les tâches. Quand les premières réserves s’expriment, il faut déjà refaire une partie du travail.</p></div>
+      <div class="sm-plan">
+        <h3>Mieux travailler avec cette équipe</h3><p><b>Avant la réunion,</b> Alexandre Bernard vérifie les chiffres et Camille Laurent recueille d’autres propositions.</p>
+        <p><b>En réunion,</b> Manon Dubois donne la parole à chacun. Ensuite, Julien Martin choisit un plan et Hugo Moreau précise qui fait quoi et pour quand.</p>
+        <button type="button" class="sm-link" aria-expanded="false" aria-controls="td-separate">Quand former des sous-groupes ?<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><p id="td-separate" hidden>Si les désaccords continuent de retarder plusieurs tâches, confiez temporairement des missions indépendantes à de petits groupes. Comparez les retards et le volume de travail à refaire.</p>
+      </div>
+      <div class="sm-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><span>Le PDF ne présente que les personnes ayant donné leur accord. Il faut l’accord d’au moins trois personnes du même groupe.</span></div>
+    </div>
+  </div>
       </div>
     </section>
     <div class="ws-links"><a class="btn" href="#buy" data-goal="workshop-after-example">Choisir une formule ↑</a><a href="#request">Poser une question</a></div>
@@ -2068,6 +2340,44 @@ function initWorkshop(c, money, unit, track, amount, plural) {
     unknown:w.unknown,
     priceChanged:w.changed};
 }
+
+;(()=>{function assess(t,ratings){
+  const score=Math.round(ratings.reduce((a,b)=>a+b)/ratings.length);
+  const low=Math.min(...ratings),weak=ratings.indexOf(low);
+  const level=t.levels[score>=90?3:score>=75?2:score>=50?1:0];
+  const detail=low>=75?t.steady:weak===ratings.lastIndexOf(low)?t.factors[weak]:t.tied;
+  return {score,summary:level+' '+detail};
+}
+function listen(root){
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('.team-demo button');
+    if(!button)return;
+    const id=button.getAttribute('aria-controls');
+    if(id){
+      const panel=button.closest('.team-demo').querySelector('#'+id);
+      panel.hidden=!panel.hidden;
+      button.setAttribute('aria-expanded',String(!panel.hidden));
+    }else if(button.dataset.talk){
+      const detail=button.closest('.sm-detail');
+      for(const option of detail.querySelectorAll('[data-talk]'))option.setAttribute('aria-pressed',String(option===button));
+      detail.querySelector('blockquote').textContent=button.dataset.quote;
+    }
+  });
+  root.addEventListener('input',event=>{
+    const slider=event.target;
+    if(!slider.matches('.team-demo input[type=range]'))return;
+    slider.previousElementSibling.textContent=slider.value;
+    const team=slider.closest('.sm-team'),meter=team.querySelector('.sm-meter');
+    const ratings=Array.from(team.querySelectorAll('input'),input=>input.valueAsNumber);
+    const {score,summary}=assess(JSON.parse(team.dataset.feedback),ratings);
+    meter.querySelector('strong').textContent=score;
+    meter.setAttribute('aria-valuenow',String(score));
+    meter.style.setProperty('--filled',score+'%');
+    const focus=team.querySelector('.sm-focus');
+    if(focus.textContent!==summary)focus.textContent=summary;
+  });
+}
+listen(document.getElementById('team-sample'));})();
 initBizBuy({workshop: initWorkshop, copy: {"shortKit":"kit","kit":"Kit de l’animateur","few":"L’atelier est prévu pour quatre personnes au minimum. La quatrième peut utiliser son résultat gratuit.","many":"Formez des groupes de 30 personnes au maximum. Chaque animateur peut réutiliser son kit.","delivery":"Après le paiement, vous recevrez les codes et le kit dans deux e-mails distincts.","codesOnly":"Vous recevrez les codes par e-mail et dans un fichier pour Excel.","invoice":"Merci de m’indiquer les justificatifs de paiement disponibles pour cette commande.","withoutKit":"Sans kit de l’animateur","withoutReport":"Sans rapport d’équipe","paid":"Paiement reçu. Les codes et le kit arriveront dans deux e-mails à {email}.","sent":"Les codes et le kit ont été envoyés à {email}. Vérifiez les deux e-mails et les courriers indésirables.","changed":"Le tarif a changé. Actualisez la page et vérifiez le total.","unknown":"Consultez la boîte mail indiquée. Si votre commande n’est pas arrivée après le paiement, contactez-nous.","refund":"Paiement remboursé.","team":"Le rapport d'équipe"}, kitPrice: 12.99, T: {"title":"Acheter des codes","lead":"Paiement par carte sur le site. Dès le paiement, les codes arrivent à votre adresse e-mail : en liste dans le message et dans un fichier pour Excel.","button":"Acheter des codes","payName":"Codes d'accès au rapport DISC détaillé ({n} codes)","qtyLabel":"Nombre de codes","qtyHint":"À partir de {min} codes. Plus vous en prenez, moins chaque code coûte cher.","units":{"one":"code","many":"codes","other":"codes"},"line":"{n} {units} à {unit} l'unité","addMore":"ajoutez-en {k} et chaque code passera à {unit}","save":"soit {sum} d'économie par rapport à l'achat à l'unité","teamLabel":"Ajouter le rapport d'équipe (gratuit)","teamHint":"Le rapport d'équipe est gratuit. En saisissant son code, chaque participant décide de vous montrer ou non son nom, son profil et ses scores sur les quatre échelles. Quand tous auront passé le test, vous demanderez le rapport sur la page de l'équipe, et il arrivera à votre adresse e-mail sous trois jours.","orgLabel":"Nom de l'organisation ou de l'équipe","orgHint":"Les participants le verront au moment de donner ou non leur accord.","emailLabel":"E-mail pour recevoir les codes","emailHint":"Vous y recevrez les codes, la confirmation du paiement et le rapport d'équipe.","total":"Total","money":"{n} €","submit":"Acheter pour {total}","wait":"Ouverture de la page de paiement…","note":"En cliquant sur « Acheter », vous acceptez nos {offer}. Vous saisissez les données de votre carte sur une page de paiement sécurisée.","invoice":"Besoin d'une facture ou d'autres documents ? Écrivez-nous via le {request}.","invoiceLink":"formulaire en bas de la page","checkEmail":"Vérifiez l'adresse e-mail : c'est à elle que nous enverrons les codes.","checkOrg":"Indiquez le nom de l'organisation : les participants le verront.","checkQty":"Nombre de codes : de {min} à {max}.","priceChanged":"Le prix du code vient de changer. Vérifiez le montant et cliquez de nouveau sur « Acheter ».","error":"Impossible d'ouvrir la page de paiement. Réessayez dans une minute ou écrivez-nous à {email}.","status":{"wait":"Vérification du paiement…","paid":"Paiement reçu. L'e-mail contenant les codes arrivera à {email} d'ici quelques minutes.","sent":"C'est fait : l'e-mail contenant les codes a été envoyé à {email}. S'il n'est pas dans votre boîte de réception, vérifiez le dossier de courrier indésirable (spam).","failed":"Le paiement n'a pas abouti et aucune somme n'a été débitée. Vous pouvez réessayer.","thanks":"Merci pour votre paiement. L'e-mail contenant les codes arrivera à l'adresse que vous avez indiquée."},"errorHtml":"Impossible d&#39;ouvrir la page de paiement. Réessayez dans une minute ou écrivez-nous à \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>."}, L: L, esc: esc, $: $, endpoint: "https://api.disc-test.org/pay", packs: [{"from":3,"price":7.49},{"from":50,"price":5.99},{"from":100,"price":4.99}], retail: 9.99, min: 3, max: 1000, cur: "EUR", email: "info@disc-test.org"});
 ;(function contextualHelp(url,labels){
   const targets={

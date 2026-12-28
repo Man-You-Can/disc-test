@@ -1086,6 +1086,12 @@ body.has-consent{padding-bottom:160px}
 .ws-exercise p{margin-bottom:10px}
 .ws-map{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:32px;margin:32px 0 20px;align-items:center}
 .ws-map ol{margin:0;padding-inline-start:22px}
+.ws-map #team-sample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:16px}
+.ws-map #team-sample>h2{font-size:clamp(19px,2.4vw,25px)}
+.ws-map .team-demo{
+  --paper:var(--surface);--sub:var(--muted);--rule:var(--line);--wash:var(--soft);
+  --brand:var(--accent);--tip:var(--tint);--ink:light-dark(#18232d,#eceef1)
+}
 .ws-map li{margin:0 0 10px}
 .ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}
@@ -1128,6 +1134,144 @@ body.has-consent{padding-bottom:160px}
   .ws .ws-art svg{max-height:240px}
   .ws .ws-checkout .xbig{font-size:23px}
 }
+
+/* DISC team example, scoped separately from the account and real reports. */
+.team-demo button:focus-visible,.team-demo input:focus-visible{outline:2px solid #275fa5;outline-offset:1px}
+.team-demo .sm-link:hover{background:var(--wash)}
+.team-demo .sm-meter,.team-demo .sm-measure{direction:ltr}
+.team-demo .sm-measure{white-space:nowrap}
+.team-demo .sm-detail{overflow-wrap:anywhere}
+.team-demo {
+  --paper:#fff;
+  --ink:#18232d;
+  --sub:#506174;
+  --rule:#dce4e9;
+  --wash:#f3f6f8;
+  --brand:#0d684f;
+  --tip:#edf7f3;
+  --d:#d45042;
+  --i:#d59217;
+  --s:#21926f;
+  --c:#3879bf;
+  container-type:inline-size;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+  font:400 14px/1.45 'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.team-demo .sm-roster{container-type:inline-size}
+.sm-work .sm-sample,.ws-map #team-sample{container:report / inline-size}
+@container report (min-width:860px){
+  .team-demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+  .team-demo .sm-analysis .sm-friction{margin-top:4px}
+}
+.team-demo *{box-sizing:border-box;min-width:0}
+.team-demo [hidden]{display:none!important}
+.team-demo :is(h2,h3,p,blockquote,figure){padding:0;margin:0;font:inherit;color:inherit;text-transform:none}
+.team-demo h3{font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.35px}
+.team-demo b{font-weight:650}
+.team-demo button{appearance:none;cursor:pointer;min-height:32px;background:transparent;border:0;border-radius:8px;color:inherit;padding:0;font:inherit;text-align:start}
+.team-demo .sm-meta{font-size:12px;color:var(--sub);margin-top:4px}
+.team-demo .sm-team{margin-bottom:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.team-demo .sm-team-head{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:22px;align-items:center}
+.team-demo .sm-meter{grid-row:1/4;display:grid;aspect-ratio:1;width:100%;padding:10px;border-radius:50%;background:conic-gradient(var(--brand) var(--filled),color-mix(in srgb,var(--brand) 13%,var(--paper)) 0)}
+.team-demo .sm-result{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border-radius:50%;background:var(--paper);color:var(--sub);font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap}
+.team-demo .sm-result strong{font-family:inherit;color:var(--brand);font-size:35px;line-height:1;letter-spacing:-1px}
+.team-demo .sm-team-head>div:nth-child(2){align-self:end}
+.team-demo .sm-focus{margin-top:5px}
+.team-demo .sm-suggestion{margin-top:7px}
+.team-demo .sm-suggestion b{white-space:normal}
+.team-demo .sm-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand);font-size:13px;font-weight:600;line-height:1.35;justify-self:start;align-self:start}
+.team-demo .sm-link:hover{text-decoration:underline}
+.team-demo svg{width:15px;height:15px;flex:none}
+.team-demo [aria-expanded=true] svg{transform:rotate(180deg)}
+.team-demo .sm-criteria{margin-top:12px;padding:14px 16px 8px;background:var(--wash);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.team-demo .sm-criteria p{grid-column:1/-1;font-size:12.5px;color:var(--sub)}
+.team-demo .sm-criteria label{margin:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:baseline;gap:0 10px;font-size:13px;font-weight:500;line-height:1.35}
+.team-demo .sm-criteria b{color:var(--brand)}
+.team-demo .sm-criteria input{appearance:auto;padding:0;min-height:28px;accent-color:var(--brand);width:100%;min-width:0;height:26px;margin:0;grid-column:1/-1}
+.team-demo .sm-caption{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:space-between}
+.team-demo .sm-caption .sm-link{font-size:12.5px}
+.team-demo .sm-guide{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--wash);font-size:13px;margin:6px 0 10px}
+.team-demo .sm-guide p{display:grid;grid-template-columns:24px 1fr;gap:10px}
+.team-demo .sm-guide .sm-letter{height:24px;display:grid;place-items:center}
+.team-demo .sm-grid{display:grid;grid-template-columns:minmax(205px,1.05fr) minmax(0,1.42fr) 16px;align-items:center;gap:16px}
+.team-demo .sm-colheads{font-size:12px;color:var(--sub);padding:9px 2px 7px;border-bottom:1px solid var(--rule)}
+.team-demo .sm-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;text-align:center;align-items:center}
+.team-demo .sm-letter{color:color-mix(in srgb,var(--hue) 65%,var(--ink));font-weight:750;font-size:13px}
+.team-demo [data-disc="D"]{--hue:var(--d)}
+.team-demo [data-disc="I"]{--hue:var(--i)}
+.team-demo [data-disc="S"]{--hue:var(--s)}
+.team-demo [data-disc="C"]{--hue:var(--c)}
+.team-demo .sm-person{border-bottom:1px solid var(--rule)}
+.team-demo .sm-open{width:100%;padding:10px 2px}
+.team-demo .sm-open:hover{background:var(--wash)}
+.team-demo .sm-open svg{color:var(--sub)}
+.team-demo .sm-open[aria-expanded=true] :is(.sm-name,svg){color:var(--brand)}
+.team-demo .sm-person-info{display:flex;align-items:center;gap:10px}
+.team-demo :is(.sm-avatar,.sm-guide .sm-letter){background:color-mix(in srgb,var(--hue) 13%,var(--paper));color:color-mix(in srgb,var(--hue) 50%,var(--ink));border-radius:50%}
+.team-demo .sm-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;font-size:16px;line-height:1;font-weight:750}
+.team-demo .sm-name{display:block;line-height:1.3;font-size:14px;font-weight:650;letter-spacing:-.15px}
+.team-demo .sm-role{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:var(--sub)}
+.team-demo .sm-measure{font-size:12.5px;line-height:1.25;color:var(--sub)}
+.team-demo .sm-peak{color:var(--ink);font-weight:750}
+.team-demo .sm-measure .sm-letter{display:none}
+.team-demo .sm-rail{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--sub) 12%,transparent);margin-top:5px}
+.team-demo .sm-rail i{display:block;width:var(--value);height:100%;border-radius:inherit;background:var(--hue)}
+.team-demo .sm-detail{padding:13px 15px 14px;margin:0 0 10px;background:var(--wash);border-radius:12px;font-size:13.5px}
+.team-demo .sm-dialog{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.team-demo .sm-talk{display:flex;gap:3px;padding:3px;border-radius:9px;background:var(--paper);max-width:100%}
+.team-demo .sm-talk button{flex:1;padding:6px 9px;min-height:30px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.25;font-weight:600;white-space:normal}
+.team-demo .sm-talk button[aria-pressed=true]{color:var(--paper);background:var(--brand)}
+.team-demo .sm-quote{margin-top:8px;padding-inline-start:12px;border-inline-start:3px solid var(--brand)}
+.team-demo .sm-friction{margin:18px 0 15px}
+.team-demo .sm-friction p{margin-top:6px}
+.team-demo .sm-plan{padding:15px 17px 9px;border-radius:13px;background:var(--tip)}
+.team-demo .sm-plan h3{color:var(--brand);margin-bottom:5px}
+.team-demo .sm-plan .sm-link{margin-top:4px}
+.team-demo .sm-plan p+p{margin-top:7px}
+.team-demo #td-separate{padding:0 0 6px}
+.team-demo .sm-note{display:flex;gap:8px;align-items:flex-start;margin-top:15px;color:var(--sub);font-size:12px}
+.team-demo .sm-note svg{color:var(--brand);margin-top:1px}
+@container (max-width:600px){
+  .team-demo .sm-team-head{grid-template-columns:94px minmax(0,1fr);column-gap:15px}
+  .team-demo .sm-meter{padding:8px}
+  .team-demo .sm-result strong{font-size:29px}
+  .team-demo .sm-grid{grid-template-columns:minmax(176px,1fr) minmax(0,1.24fr) 15px;gap:10px}
+  .team-demo .sm-values{gap:9px}
+  .team-demo .sm-person-info{gap:7px}
+  .team-demo .sm-avatar{width:30px;height:30px;font-size:14px}
+  .team-demo .sm-name{font-size:13.5px}
+  .team-demo .sm-criteria{grid-template-columns:minmax(0,1fr);gap:6px}
+  .team-demo .sm-criteria p{margin-bottom:6px}
+}
+@container (max-width:474px){
+  .team-demo h3{font-size:15px}
+  .team-demo .sm-team{padding:12px 0 10px}
+  .team-demo .sm-meter{grid-row:1}
+  .team-demo .sm-suggestion{grid-column:1/-1;margin-top:12px;font-size:13px}
+  .team-demo .sm-team-head .sm-link{grid-column:1/-1;margin-top:4px}
+  .team-demo .sm-team-head>div:nth-child(2){align-self:center}
+  .team-demo .sm-focus{font-size:13px}
+  .team-demo .sm-colheads{display:none}
+  .team-demo .sm-grid.sm-open{grid-template-columns:minmax(0,1fr) 18px;gap:9px;padding:11px 1px}
+  .team-demo .sm-open svg{grid-area:1/2}
+  .team-demo .sm-open .sm-values{grid-area:2/1/3/-1;gap:12px}
+  .team-demo .sm-measure .sm-letter{display:inline;font-size:12px;margin-inline-end:4px}
+  .team-demo .sm-measure{font-size:12px}
+  .team-demo .sm-rail{margin-top:3px;height:5px}
+  .team-demo .sm-avatar{width:34px;height:34px;font-size:15px}
+  .team-demo .sm-person-info{gap:10px}
+  .team-demo .sm-name{font-size:14px}
+  .team-demo .sm-plan,.team-demo .sm-detail{padding:12px}
+  .team-demo .sm-talk{width:100%}
+}
+@container (max-width:359px){
+  .team-demo .sm-team-head{grid-template-columns:85px minmax(0,1fr);column-gap:12px}
+  .team-demo .sm-result strong{font-size:26px}
+  .team-demo .sm-talk button{padding-inline:5px}
+}
+@media(pointer:coarse){.team-demo :is(button.sm-link,.sm-talk button,.sm-criteria input){min-height:44px}}
 
 .guide-links{margin-block:36px 16px;padding-block-start:18px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .guide-links strong{display:block;font:700 19px/1.35 var(--font-head);margin-bottom:10px}
@@ -1276,13 +1420,141 @@ body.has-consent{padding-bottom:160px}
         <h2>Peta tim</h2>
         <p>Kelima anggota tim rekaan ini setuju membagikan hasil mereka. Grafik menunjukkan gaya dominan mereka.</p>
         <div class="ws-bar"><strong style="--tone:var(--d)">D</strong><span>Dominasi</span><i style="--tone:var(--d);--share:50%"></i><b>1</b></div><div class="ws-bar"><strong style="--tone:var(--i)">I</strong><span>Pengaruh</span><i style="--tone:var(--i);--share:50%"></i><b>1</b></div><div class="ws-bar"><strong style="--tone:var(--s)">S</strong><span>Kestabilan</span><i style="--tone:var(--s);--share:100%"></i><b>2</b></div><div class="ws-bar"><strong style="--tone:var(--c)">C</strong><span>Ketelitian</span><i style="--tone:var(--c);--share:50%"></i><b>1</b></div>
-        <p><a class="ws-textlink" href="account/#team-sample">Buka contoh laporan tim →</a></p>
       </div>
       <div>
         <h3>Kesepakatan tim</h3>
         <p>Sebagian ingin langsung membuat perubahan. Yang lain perlu memeriksa detailnya. Tim memilih dua aturan untuk dicoba selama seminggu.</p>
         <ol><li><b>Beri contoh konkret.</b> “Tolong beri label pada sumbu grafik agar satuan ukurnya terlihat.”</li>
         <li><b>Beri waktu untuk menjawab.</b> Catat perubahan pada tugas. Sebelum jam kerja berakhir, penanggung jawab mengonfirmasi tenggat atau mengajukan pertanyaan.</li></ol>
+      </div>
+      <div id="team-sample">
+        <h2>Contoh laporan tim DISC</h2>
+        <div class="team-demo" role="region" aria-label="Contoh laporan tim DISC">
+    <div class="sm-roster">
+      <p class="sm-meta">5 anggota · Nama dan hasil fiktif</p>
+      <div class="sm-team" data-feedback="{&quot;levels&quot;:[&quot;Tim kesulitan mengoordinasikan pekerjaan.&quot;,&quot;Koordinasi tim belum selalu lancar.&quot;,&quot;Tim bekerja sama dengan baik.&quot;,&quot;Tim bekerja sangat kompak.&quot;],&quot;factors&quot;:[&quot;Saat pekerjaan dimulai, tanggung jawab setiap orang belum tentu jelas.&quot;,&quot;Informasi penting kadang terlambat diterima.&quot;,&quot;Kadang keputusan diambil sebelum semua orang sempat berbicara.&quot;,&quot;Periksa jadwal tugas yang saling bergantung sejak awal.&quot;],&quot;steady&quot;:&quot;Anggota tim saling berkoordinasi dan menepati kesepakatan.&quot;,&quot;tied&quot;:&quot;Buat rencana bersama dan sepakati cara menyelesaikan perbedaan pendapat.&quot;}">
+        <div class="sm-team-head">
+          <div class="sm-meter" role="meter" aria-label="Kekompakan tim" aria-valuemin="1" aria-valuemax="100" aria-valuenow="78" style="--filled:78%">
+            <div class="sm-result"><strong>78</strong><span dir="auto">dari 100</span></div>
+          </div>
+          <div><h3>Kekompakan tim</h3><p class="sm-focus" aria-live="polite">Tim bekerja sama dengan baik. Kadang keputusan diambil sebelum semua orang sempat berbicara.</p></div>
+          <p class="sm-suggestion">Tim ini bisa terbantu oleh rekan berprofil <b><bdi>CD</bdi></b> yang mampu menemukan kesalahan data dan berani menyampaikannya meski mayoritas sudah mendukung rencana tersebut.</p>
+          <button type="button" class="sm-link" aria-expanded="false" aria-controls="td-criteria">Cara menghitung skor<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div class="sm-criteria" id="td-criteria" hidden>
+          <p>Skor contoh ini adalah rata-rata empat penilaian untuk seluruh tim, dibulatkan ke bilangan bulat terdekat. 1 berarti hampir tidak pernah dan 100 hampir selalu.</p>
+          <label><span>Membagi tugas sejak awal</span><b aria-hidden="true">90</b><input type="range" min="1" max="100" step="1" value="90"></label><label><span>Berbagi data tepat waktu</span><b aria-hidden="true">84</b><input type="range" min="1" max="100" step="1" value="84"></label><label><span>Membahas perbedaan pendapat sebelum mulai</span><b aria-hidden="true">58</b><input type="range" min="1" max="100" step="1" value="58"></label><label><span>Menepati tenggat</span><b aria-hidden="true">80</b><input type="range" min="1" max="100" step="1" value="80"></label>
+        </div>
+      </div>
+      <figure>
+        <figcaption class="sm-caption"><h3>Profil dan peran</h3><button type="button" class="sm-link" aria-expanded="false" aria-controls="td-guide">Tentang DISC<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></figcaption>
+        <div class="sm-guide" id="td-guide" hidden><div>Huruf di samping nama menunjukkan skor DISC tertinggi. Profil CD memadukan ketelitian (C) dan ketegasan (D).</div>
+          <p><b class="sm-letter" data-disc="D" dir="ltr">D</b><span><b>Dominasi.</b> Arif Pratama mengambil inisiatif saat tim perlu memutuskan sesuatu.</span></p><p><b class="sm-letter" data-disc="I" dir="ltr">I</b><span><b>Pengaruh.</b> Ayu Lestari membangkitkan minat dan mengajak rekan lain berdiskusi.</span></p><p><b class="sm-letter" data-disc="S" dir="ltr">S</b><span><b>Kestabilan.</b> Rina Wijaya membantu tim mencapai kesepakatan dan Dimas Saputra memantau pelaksanaannya.</span></p><p><b class="sm-letter" data-disc="C" dir="ltr">C</b><span><b>Ketelitian.</b> Budi Santoso menemukan ketidaksesuaian angka sebelum pekerjaan dimulai.</span></p>
+        </div>
+        <div class="sm-colheads sm-grid" aria-hidden="true"><span>Anggota dan peran</span><div class="sm-values"><b class="sm-letter" data-disc="D" dir="ltr">D</b><b class="sm-letter" data-disc="I" dir="ltr">I</b><b class="sm-letter" data-disc="S" dir="ltr">S</b><b class="sm-letter" data-disc="C" dir="ltr">C</b></div></div>
+        <div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-0" aria-expanded="false" aria-label="Arif Pratama · D · Memimpin diskusi · D 83%, I 54%, S 33%, C 29%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="D" dir="ltr">D</span>
+        <span><span class="sm-name">Arif Pratama</span><span class="sm-role">Memimpin diskusi</span></span></span>
+        <span class="sm-values"><span class="sm-measure sm-peak" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>83%</span><span class="sm-rail"><i style="--value:83%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>54%</span><span class="sm-rail"><i style="--value:54%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>33%</span><span class="sm-rail"><i style="--value:33%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-0" hidden>
+        <p>Senang bertukar pikiran, memimpin, dan menentukan keputusan akhir. Sampaikan tujuan secara singkat dan jelaskan batas wewenangnya.</p>
+        <div class="sm-dialog"><b>Contoh percakapan</b><div class="sm-talk" role="group" aria-label="Contoh percakapan">
+          <button type="button" data-talk="brief" data-quote="“Ajukan dua pilihan. Dengarkan keberatan rekan lain dan pilih yang bisa kita selesaikan tepat waktu.”" aria-pressed="true">Memberi tugas</button>
+          <button type="button" data-talk="dispute" data-quote="“Fakta apa yang bisa mengubah pendapat Anda? Mari periksa dulu.”" aria-pressed="false">Saat berselisih</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Ajukan dua pilihan. Dengarkan keberatan rekan lain dan pilih yang bisa kita selesaikan tepat waktu.”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-1" aria-expanded="false" aria-label="Budi Santoso · C · Memeriksa data · D 33%, I 29%, S 58%, C 79%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="C" dir="ltr">C</span>
+        <span><span class="sm-name">Budi Santoso</span><span class="sm-role">Memeriksa data</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>33%</span><span class="sm-rail"><i style="--value:33%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>58%</span><span class="sm-rail"><i style="--value:58%"></i></span></span><span class="sm-measure sm-peak" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>79%</span><span class="sm-rail"><i style="--value:79%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-1" hidden>
+        <p>Senang menelaah angka dan menangkap detail yang terlewat. Kirim data lebih awal dan sepakati apa yang perlu diperiksa dahulu.</p>
+        <div class="sm-dialog"><b>Contoh percakapan</b><div class="sm-talk" role="group" aria-label="Contoh percakapan">
+          <button type="button" data-talk="brief" data-quote="“Bandingkan kedua rencana. Sebelum rapat, tandai selisih angka yang bisa memengaruhi pilihan kita.”" aria-pressed="true">Memberi tugas</button>
+          <button type="button" data-talk="dispute" data-quote="“Risiko apa yang paling mengkhawatirkan? Tunjukkan data dan perubahan yang Anda usulkan.”" aria-pressed="false">Saat berselisih</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Bandingkan kedua rencana. Sebelum rapat, tandai selisih angka yang bisa memengaruhi pilihan kita.”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-2" aria-expanded="false" aria-label="Ayu Lestari · I · Mengajak rekan terlibat · D 46%, I 86%, S 56%, C 28%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="I" dir="ltr">I</span>
+        <span><span class="sm-name">Ayu Lestari</span><span class="sm-role">Mengajak rekan terlibat</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>46%</span><span class="sm-rail"><i style="--value:46%"></i></span></span><span class="sm-measure sm-peak" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>86%</span><span class="sm-rail"><i style="--value:86%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>56%</span><span class="sm-rail"><i style="--value:56%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>28%</span><span class="sm-rail"><i style="--value:28%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-2" hidden>
+        <p>Antusiasmenya menular, tetapi dukungan yang terlalu cepat bisa membuat rekan lain ragu menyanggah. Minta ia mengumpulkan alternatif.</p>
+        <div class="sm-dialog"><b>Contoh percakapan</b><div class="sm-talk" role="group" aria-label="Contoh percakapan">
+          <button type="button" data-talk="brief" data-quote="“Tanyakan pilihan lain kepada rekan tim dan jelaskan setiap usulan secara singkat saat rapat.”" aria-pressed="true">Memberi tugas</button>
+          <button type="button" data-talk="dispute" data-quote="“Siapa yang belum berbicara? Bantu mereka menyampaikan pendapat.”" aria-pressed="false">Saat berselisih</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Tanyakan pilihan lain kepada rekan tim dan jelaskan setiap usulan secara singkat saat rapat.”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-3" aria-expanded="false" aria-label="Rina Wijaya · S · Menampung keberatan · D 29%, I 52%, S 84%, C 59%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="S" dir="ltr">S</span>
+        <span><span class="sm-name">Rina Wijaya</span><span class="sm-role">Menampung keberatan</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>52%</span><span class="sm-rail"><i style="--value:52%"></i></span></span><span class="sm-measure sm-peak" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>84%</span><span class="sm-rail"><i style="--value:84%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>59%</span><span class="sm-rail"><i style="--value:59%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-3" hidden>
+        <p>Peka terhadap ketegangan dan mau mendengarkan. Terkadang ia menahan pendapat agar tidak terjadi konflik. Tanyakan pandangannya sebelum rapat.</p>
+        <div class="sm-dialog"><b>Contoh percakapan</b><div class="sm-talk" role="group" aria-label="Contoh percakapan">
+          <button type="button" data-talk="brief" data-quote="“Kumpulkan pertanyaan yang belum terjawab. Apa yang Anda khawatirkan sendiri?”" aria-pressed="true">Memberi tugas</button>
+          <button type="button" data-talk="dispute" data-quote="“Apa yang sudah disepakati kedua pihak? Mari catat hal yang belum diputuskan.”" aria-pressed="false">Saat berselisih</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Kumpulkan pertanyaan yang belum terjawab. Apa yang Anda khawatirkan sendiri?”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-4" aria-expanded="false" aria-label="Dimas Saputra · S · Mengoordinasikan tugas · D 62%, I 38%, S 73%, C 67%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="S" dir="ltr">S</span>
+        <span><span class="sm-name">Dimas Saputra</span><span class="sm-role">Mengoordinasikan tugas</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>62%</span><span class="sm-rail"><i style="--value:62%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>38%</span><span class="sm-rail"><i style="--value:38%"></i></span></span><span class="sm-measure sm-peak" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>73%</span><span class="sm-rail"><i style="--value:73%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>67%</span><span class="sm-rail"><i style="--value:67%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-4" hidden>
+        <p>Menerjemahkan kesepakatan menjadi tugas dan memantau tenggat. Jelaskan mana yang sudah pasti dan mana yang masih dibahas.</p>
+        <div class="sm-dialog"><b>Contoh percakapan</b><div class="sm-talk" role="group" aria-label="Contoh percakapan">
+          <button type="button" data-talk="brief" data-quote="“Setelah rencana dipilih, catat penanggung jawab dan tenggat. Minta masing-masing mengonfirmasi tugasnya.”" aria-pressed="true">Memberi tugas</button>
+          <button type="button" data-talk="dispute" data-quote="“Apa yang bisa dimulai sekarang dan apa yang harus menunggu keputusan ini?”" aria-pressed="false">Saat berselisih</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Setelah rencana dipilih, catat penanggung jawab dan tenggat. Minta masing-masing mengonfirmasi tugasnya.”</blockquote>
+      </div>
+    </div>
+      </figure>
+    </div>
+    <div class="sm-analysis">
+      <div class="sm-friction"><h3>Saat dua orang memutuskan untuk berlima</h3><p>Arif Pratama mengusulkan rencana dan Ayu Lestari langsung mendukungnya. Budi Santoso masih memeriksa angka, sedangkan Rina Wijaya enggan menyela. Dimas Saputra mengira semua setuju karena diam dan mulai membagi tugas. Saat keberatan pertama muncul, sebagian pekerjaan harus diulang.</p></div>
+      <div class="sm-plan">
+        <h3>Cara memperbaiki kerja sama tim</h3><p><b>Sebelum rapat,</b> Budi Santoso memeriksa data dan Ayu Lestari mengumpulkan usulan lain.</p>
+        <p><b>Saat rapat,</b> Rina Wijaya memberi setiap orang kesempatan berbicara. Lalu Arif Pratama memilih rencana dan Dimas Saputra memastikan pembagian tugas serta tenggatnya.</p>
+        <button type="button" class="sm-link" aria-expanded="false" aria-controls="td-separate">Kapan tim sebaiknya dibagi?<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><p id="td-separate" hidden>Jika perbedaan pendapat terus menunda beberapa tugas, cobalah membagi pekerjaan yang tidak saling bergantung ke kelompok kecil untuk sementara. Bandingkan frekuensi keterlambatan dan pekerjaan yang harus diulang.</p>
+      </div>
+      <div class="sm-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><span>PDF tim hanya mencakup anggota yang setuju. Perlu persetujuan minimal tiga orang dari kelompok yang sama.</span></div>
+    </div>
+  </div>
       </div>
     </section>
     <div class="ws-links"><a class="btn" href="#buy" data-goal="workshop-after-example">Pilih paket ↑</a><a href="#request">Ajukan pertanyaan</a></div>
@@ -2068,6 +2340,44 @@ function initWorkshop(c, money, unit, track, amount, plural) {
     unknown:w.unknown,
     priceChanged:w.changed};
 }
+
+;(()=>{function assess(t,ratings){
+  const score=Math.round(ratings.reduce((a,b)=>a+b)/ratings.length);
+  const low=Math.min(...ratings),weak=ratings.indexOf(low);
+  const level=t.levels[score>=90?3:score>=75?2:score>=50?1:0];
+  const detail=low>=75?t.steady:weak===ratings.lastIndexOf(low)?t.factors[weak]:t.tied;
+  return {score,summary:level+' '+detail};
+}
+function listen(root){
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('.team-demo button');
+    if(!button)return;
+    const id=button.getAttribute('aria-controls');
+    if(id){
+      const panel=button.closest('.team-demo').querySelector('#'+id);
+      panel.hidden=!panel.hidden;
+      button.setAttribute('aria-expanded',String(!panel.hidden));
+    }else if(button.dataset.talk){
+      const detail=button.closest('.sm-detail');
+      for(const option of detail.querySelectorAll('[data-talk]'))option.setAttribute('aria-pressed',String(option===button));
+      detail.querySelector('blockquote').textContent=button.dataset.quote;
+    }
+  });
+  root.addEventListener('input',event=>{
+    const slider=event.target;
+    if(!slider.matches('.team-demo input[type=range]'))return;
+    slider.previousElementSibling.textContent=slider.value;
+    const team=slider.closest('.sm-team'),meter=team.querySelector('.sm-meter');
+    const ratings=Array.from(team.querySelectorAll('input'),input=>input.valueAsNumber);
+    const {score,summary}=assess(JSON.parse(team.dataset.feedback),ratings);
+    meter.querySelector('strong').textContent=score;
+    meter.setAttribute('aria-valuenow',String(score));
+    meter.style.setProperty('--filled',score+'%');
+    const focus=team.querySelector('.sm-focus');
+    if(focus.textContent!==summary)focus.textContent=summary;
+  });
+}
+listen(document.getElementById('team-sample'));})();
 initBizBuy({workshop: initWorkshop, copy: {"shortKit":"paket","kit":"Paket fasilitator","few":"Sesi paling efektif dengan minimal empat orang. Orang keempat dapat menggunakan hasil gratis.","many":"Bagi peserta menjadi grup berisi maksimal 30 orang. Fasilitator yang sama dapat memakai kembali paket ini.","delivery":"Setelah pembayaran, kode dan paket akan dikirim dalam dua email terpisah.","codesOnly":"Kode dikirim lewat email dan dalam berkas yang dapat dibuka di Excel.","invoice":"Mohon informasi tentang dokumen pembayaran yang tersedia untuk pesanan ini.","withoutKit":"Tanpa paket fasilitator","withoutReport":"Tanpa laporan tim","paid":"Pembayaran diterima. Kami akan mengirim kode dan paket ke {email} dalam dua email.","sent":"Kode dan paket sudah dikirim ke {email}. Cari kedua email dan periksa folder spam.","changed":"Harga berubah. Muat ulang halaman dan periksa totalnya.","unknown":"Periksa kotak masuk alamat email yang Anda berikan. Hubungi kami jika pesanan belum diterima setelah pembayaran.","refund":"Pembayaran telah dikembalikan.","team":"Laporan tim"}, kitPrice: 12.99, T: {"title":"Beli kode","lead":"Pembayaran dengan kartu langsung di situs ini. Segera setelah pembayaran, kode dikirim ke email Anda: berupa daftar di dalam email dan sebagai file untuk Excel.","button":"Beli kode","payName":"Kode akses laporan DISC mendalam, {n} kode","qtyLabel":"Jumlah kode","qtyHint":"Mulai {min} kode. Makin banyak kode, makin murah harga setiap kode.","units":{"other":"kode"},"line":"{n} {units} × {unit}","addMore":"tambah {k} kode lagi, dan harga per kode menjadi {unit}","save":"hemat {sum} dibandingkan membeli satu per satu","teamLabel":"Tambahkan laporan tim (gratis)","teamHint":"Laporan tim gratis. Saat memasukkan kode, setiap peserta memutuskan sendiri apakah nama, profil, dan skor empat skalanya boleh Anda lihat. Setelah semua orang selesai mengikuti tes, Anda meminta laporan di halaman tim, dan laporan dikirim ke email Anda dalam tiga hari.","orgLabel":"Nama organisasi atau tim","orgHint":"Peserta akan melihat nama ini pada pertanyaan persetujuan.","emailLabel":"Email untuk menerima kode","emailHint":"Kode, bukti pembayaran, dan laporan tim dikirim ke alamat ini.","total":"Total","money":"US${n}","submit":"Beli seharga {total}","wait":"Membuka halaman pembayaran …","note":"Dengan menekan “Beli”, Anda menerima {offer} kami. Data kartu Anda masukkan di halaman pembayaran yang aman.","invoice":"Perlu invoice atau dokumen lain? Tulis lewat {request}.","invoiceLink":"formulir di bagian bawah halaman","checkEmail":"Periksa alamat email: kode akan dikirim ke alamat itu.","checkOrg":"Isi nama organisasi: peserta akan melihat nama ini.","checkQty":"Jumlah kode: dari {min} sampai {max}.","priceChanged":"Harga kode baru saja berubah. Periksa jumlahnya, lalu tekan “Beli” sekali lagi.","error":"Halaman pembayaran belum bisa dibuka. Coba lagi dalam satu menit atau tulis kepada kami di {email}.","status":{"wait":"Memeriksa pembayaran …","paid":"Pembayaran berhasil. Email berisi kode akan masuk ke {email} dalam beberapa menit.","sent":"Selesai: email berisi kode sudah dikirim ke {email}. Jika belum masuk, periksa folder spam.","failed":"Pembayaran tidak berhasil, dan dana Anda tidak terpotong. Silakan coba lagi.","thanks":"Terima kasih atas pembayaran Anda! Email berisi kode akan masuk ke alamat yang Anda cantumkan."},"errorHtml":"Halaman pembayaran belum bisa dibuka. Coba lagi dalam satu menit atau tulis kepada kami di \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>."}, L: L, esc: esc, $: $, endpoint: "https://api.disc-test.org/pay", packs: [{"from":3,"price":2.99},{"from":50,"price":2.49},{"from":100,"price":1.99}], retail: 3.99, min: 3, max: 1000, cur: "USD", email: "info@disc-test.org"});
 ;(function contextualHelp(url,labels){
   const targets={

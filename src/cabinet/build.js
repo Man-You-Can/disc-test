@@ -4,20 +4,7 @@ const copy=require('../locales/cabinet/public.json');
 const enabled=process.env.CABINET_SITE!=='0';
 const languages=require('./languages.json');
 const account=lang=>(lang==='en'?'':'/'+lang)+'/business/account/';
-function teamSample(lang){
-  const sample=require('../locales/cabinet/team-sample/'+lang+'.json');
-  const check=(item,model)=>{
-    if(typeof model==='string')return typeof item==='string'&&item.trim()&&!/@\d/.test(item);
-    return item&&typeof item==='object'&&Array.isArray(item)===Array.isArray(model)&&
-      Object.keys(item).length===Object.keys(model).length&&Object.keys(model).every(k=>check(item[k],model[k]));
-  };
-  if(!check(sample,require('../locales/cabinet/team-sample/ru.json'))||
-      !sample.suggestion.includes('{CD}')||new Set(sample.people.map(p=>p.name)).size!==5||
-      sample.people.some(p=>!sample.conflict.includes(p.name)||!(sample.before+sample.during).includes(p.name)))
-    throw Error('Incomplete DISC team sample '+lang);
-  const scores=require('./team-scores.json');
-  return {...sample,people:sample.people.map((person,i)=>({...person,scores:scores[i]}))};
-}
+const sample=require('./team-sample');
 const nav=L=>enabled?[['cabinet','business/account/',copy[L.lang][0]]]:[];
 function entry(L,esc) {
   if(!enabled)return '';
@@ -54,7 +41,7 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter){
     const display={currency,price,locale:L.dateLocale};
     data[lang]={display,help:require('../locales/help/'+lang+'.json').nav,contact:L.ui['nav.contact'],workspace:workspace[lang],discNames:[...'DISC'].map(k=>L.keys[k]),questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
       confirmation:require('../locales/cabinet/confirmation.json')[lang],
-      teamSample:teamSample(lang),
+      teamSample:sample.data(lang),
       profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),
       most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
       blocks:JSON.parse(keys.replaceAll("'",'"')).map((k,i)=>[...k].map(c=>L.blocks[i][c]))};
@@ -75,7 +62,7 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter){
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
   const tariffs=JSON.stringify(require('../services/pricing').tariffs);
   const panels=source('workspace.js').replace('/* estimate */null',()=>`(${require('./estimate')}).bind(null,${tariffs})`)
-    .replace('/* team sample */',()=>source('team-sample.js'));
+    .replace('/* team sample */',()=>sample.workspace);
   fs.writeFileSync(path.join(dir,'app.js'),accountCounter+'\n'+source('app.js').replace('/* workspace */',()=>panels)+'\n'+accountHeader.script+'\n');
   fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+source('workspace.css')+'\n'+source('team-sample.css')+'\n'+accountHeader.css);
   if(process.env.LOYALTY_SITE==='1'&&process.env.LOYALTY_CABINET!=='0')require('../loyalty/bridge')({dir,data});

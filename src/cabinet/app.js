@@ -322,12 +322,13 @@ function metrics(b){
 async function home(){
   const {balance:b,counts:c,people}=await api('overview');
   const total=Object.values(c).reduce((a,v)=>a+v,0),done=c.completed||0;
-  return await workspace.overview(b,c)+
+  const ledger=
     `<details class="sm-ledger"><summary>${E(T.stock)} · ${E(T.tasks)} · ${E(T.people)} (${people})</summary>`+metrics(b)+stockView(b)+
     (!total?section('',`<p>${T.guide}</p>${go('payments',owner()?'buy':'topup','primary')}`):'')+
     `<div class="grid">${section('tasks',`<div class="chart" style="--pct:${100*done/(total||1)}%"><strong>${done} / ${total}</strong>${T.completed}</div>
     ${['assigned','started','completed','cancelled','expired'].map(k=>c[k]?item(T[k],'<b>'+c[k]+'</b>'):'').join('')}`)}
     ${section('people',`<p class="big">${people}</p>${go('people')}<hr><h2>${T.team}</h2><p>${T.teamHint}</p>${go('results')}`)}</div></details>`;
+  return workspace.overview(b,c,ledger);
 }
 const filtered=(keys)=>form('filter',keys.map(k=>Array.isArray(k)?select(k[0],[['',T.all],...k.slice(1)],filters[k[0]]):
   input(k,['from','to'].includes(k)?'date':'search',filters[k]||'','')).join(''),'filter','class="filters"');
@@ -874,7 +875,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(['ws-step','ws-sample'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(el.dataset.a==='ws-step'?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{

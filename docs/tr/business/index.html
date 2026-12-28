@@ -1074,6 +1074,12 @@ body.has-consent{padding-bottom:160px}
 .ws-exercise p{margin-bottom:10px}
 .ws-map{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:32px;margin:32px 0 20px;align-items:center}
 .ws-map ol{margin:0;padding-inline-start:22px}
+.ws-map #team-sample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:16px}
+.ws-map #team-sample>h2{font-size:clamp(19px,2.4vw,25px)}
+.ws-map .team-demo{
+  --paper:var(--surface);--sub:var(--muted);--rule:var(--line);--wash:var(--soft);
+  --brand:var(--accent);--tip:var(--tint);--ink:light-dark(#18232d,#eceef1)
+}
 .ws-map li{margin:0 0 10px}
 .ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}
@@ -1116,6 +1122,144 @@ body.has-consent{padding-bottom:160px}
   .ws .ws-art svg{max-height:240px}
   .ws .ws-checkout .xbig{font-size:23px}
 }
+
+/* DISC team example, scoped separately from the account and real reports. */
+.team-demo button:focus-visible,.team-demo input:focus-visible{outline:2px solid #275fa5;outline-offset:1px}
+.team-demo .sm-link:hover{background:var(--wash)}
+.team-demo .sm-meter,.team-demo .sm-measure{direction:ltr}
+.team-demo .sm-measure{white-space:nowrap}
+.team-demo .sm-detail{overflow-wrap:anywhere}
+.team-demo {
+  --paper:#fff;
+  --ink:#18232d;
+  --sub:#506174;
+  --rule:#dce4e9;
+  --wash:#f3f6f8;
+  --brand:#0d684f;
+  --tip:#edf7f3;
+  --d:#d45042;
+  --i:#d59217;
+  --s:#21926f;
+  --c:#3879bf;
+  container-type:inline-size;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+  font:400 14px/1.45 'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.team-demo .sm-roster{container-type:inline-size}
+.sm-work .sm-sample,.ws-map #team-sample{container:report / inline-size}
+@container report (min-width:860px){
+  .team-demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+  .team-demo .sm-analysis .sm-friction{margin-top:4px}
+}
+.team-demo *{box-sizing:border-box;min-width:0}
+.team-demo [hidden]{display:none!important}
+.team-demo :is(h2,h3,p,blockquote,figure){padding:0;margin:0;font:inherit;color:inherit;text-transform:none}
+.team-demo h3{font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.35px}
+.team-demo b{font-weight:650}
+.team-demo button{appearance:none;cursor:pointer;min-height:32px;background:transparent;border:0;border-radius:8px;color:inherit;padding:0;font:inherit;text-align:start}
+.team-demo .sm-meta{font-size:12px;color:var(--sub);margin-top:4px}
+.team-demo .sm-team{margin-bottom:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.team-demo .sm-team-head{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:22px;align-items:center}
+.team-demo .sm-meter{grid-row:1/4;display:grid;aspect-ratio:1;width:100%;padding:10px;border-radius:50%;background:conic-gradient(var(--brand) var(--filled),color-mix(in srgb,var(--brand) 13%,var(--paper)) 0)}
+.team-demo .sm-result{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border-radius:50%;background:var(--paper);color:var(--sub);font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap}
+.team-demo .sm-result strong{font-family:inherit;color:var(--brand);font-size:35px;line-height:1;letter-spacing:-1px}
+.team-demo .sm-team-head>div:nth-child(2){align-self:end}
+.team-demo .sm-focus{margin-top:5px}
+.team-demo .sm-suggestion{margin-top:7px}
+.team-demo .sm-suggestion b{white-space:normal}
+.team-demo .sm-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand);font-size:13px;font-weight:600;line-height:1.35;justify-self:start;align-self:start}
+.team-demo .sm-link:hover{text-decoration:underline}
+.team-demo svg{width:15px;height:15px;flex:none}
+.team-demo [aria-expanded=true] svg{transform:rotate(180deg)}
+.team-demo .sm-criteria{margin-top:12px;padding:14px 16px 8px;background:var(--wash);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.team-demo .sm-criteria p{grid-column:1/-1;font-size:12.5px;color:var(--sub)}
+.team-demo .sm-criteria label{margin:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:baseline;gap:0 10px;font-size:13px;font-weight:500;line-height:1.35}
+.team-demo .sm-criteria b{color:var(--brand)}
+.team-demo .sm-criteria input{appearance:auto;padding:0;min-height:28px;accent-color:var(--brand);width:100%;min-width:0;height:26px;margin:0;grid-column:1/-1}
+.team-demo .sm-caption{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:space-between}
+.team-demo .sm-caption .sm-link{font-size:12.5px}
+.team-demo .sm-guide{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--wash);font-size:13px;margin:6px 0 10px}
+.team-demo .sm-guide p{display:grid;grid-template-columns:24px 1fr;gap:10px}
+.team-demo .sm-guide .sm-letter{height:24px;display:grid;place-items:center}
+.team-demo .sm-grid{display:grid;grid-template-columns:minmax(205px,1.05fr) minmax(0,1.42fr) 16px;align-items:center;gap:16px}
+.team-demo .sm-colheads{font-size:12px;color:var(--sub);padding:9px 2px 7px;border-bottom:1px solid var(--rule)}
+.team-demo .sm-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;text-align:center;align-items:center}
+.team-demo .sm-letter{color:color-mix(in srgb,var(--hue) 65%,var(--ink));font-weight:750;font-size:13px}
+.team-demo [data-disc="D"]{--hue:var(--d)}
+.team-demo [data-disc="I"]{--hue:var(--i)}
+.team-demo [data-disc="S"]{--hue:var(--s)}
+.team-demo [data-disc="C"]{--hue:var(--c)}
+.team-demo .sm-person{border-bottom:1px solid var(--rule)}
+.team-demo .sm-open{width:100%;padding:10px 2px}
+.team-demo .sm-open:hover{background:var(--wash)}
+.team-demo .sm-open svg{color:var(--sub)}
+.team-demo .sm-open[aria-expanded=true] :is(.sm-name,svg){color:var(--brand)}
+.team-demo .sm-person-info{display:flex;align-items:center;gap:10px}
+.team-demo :is(.sm-avatar,.sm-guide .sm-letter){background:color-mix(in srgb,var(--hue) 13%,var(--paper));color:color-mix(in srgb,var(--hue) 50%,var(--ink));border-radius:50%}
+.team-demo .sm-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;font-size:16px;line-height:1;font-weight:750}
+.team-demo .sm-name{display:block;line-height:1.3;font-size:14px;font-weight:650;letter-spacing:-.15px}
+.team-demo .sm-role{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:var(--sub)}
+.team-demo .sm-measure{font-size:12.5px;line-height:1.25;color:var(--sub)}
+.team-demo .sm-peak{color:var(--ink);font-weight:750}
+.team-demo .sm-measure .sm-letter{display:none}
+.team-demo .sm-rail{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--sub) 12%,transparent);margin-top:5px}
+.team-demo .sm-rail i{display:block;width:var(--value);height:100%;border-radius:inherit;background:var(--hue)}
+.team-demo .sm-detail{padding:13px 15px 14px;margin:0 0 10px;background:var(--wash);border-radius:12px;font-size:13.5px}
+.team-demo .sm-dialog{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.team-demo .sm-talk{display:flex;gap:3px;padding:3px;border-radius:9px;background:var(--paper);max-width:100%}
+.team-demo .sm-talk button{flex:1;padding:6px 9px;min-height:30px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.25;font-weight:600;white-space:normal}
+.team-demo .sm-talk button[aria-pressed=true]{color:var(--paper);background:var(--brand)}
+.team-demo .sm-quote{margin-top:8px;padding-inline-start:12px;border-inline-start:3px solid var(--brand)}
+.team-demo .sm-friction{margin:18px 0 15px}
+.team-demo .sm-friction p{margin-top:6px}
+.team-demo .sm-plan{padding:15px 17px 9px;border-radius:13px;background:var(--tip)}
+.team-demo .sm-plan h3{color:var(--brand);margin-bottom:5px}
+.team-demo .sm-plan .sm-link{margin-top:4px}
+.team-demo .sm-plan p+p{margin-top:7px}
+.team-demo #td-separate{padding:0 0 6px}
+.team-demo .sm-note{display:flex;gap:8px;align-items:flex-start;margin-top:15px;color:var(--sub);font-size:12px}
+.team-demo .sm-note svg{color:var(--brand);margin-top:1px}
+@container (max-width:600px){
+  .team-demo .sm-team-head{grid-template-columns:94px minmax(0,1fr);column-gap:15px}
+  .team-demo .sm-meter{padding:8px}
+  .team-demo .sm-result strong{font-size:29px}
+  .team-demo .sm-grid{grid-template-columns:minmax(176px,1fr) minmax(0,1.24fr) 15px;gap:10px}
+  .team-demo .sm-values{gap:9px}
+  .team-demo .sm-person-info{gap:7px}
+  .team-demo .sm-avatar{width:30px;height:30px;font-size:14px}
+  .team-demo .sm-name{font-size:13.5px}
+  .team-demo .sm-criteria{grid-template-columns:minmax(0,1fr);gap:6px}
+  .team-demo .sm-criteria p{margin-bottom:6px}
+}
+@container (max-width:474px){
+  .team-demo h3{font-size:15px}
+  .team-demo .sm-team{padding:12px 0 10px}
+  .team-demo .sm-meter{grid-row:1}
+  .team-demo .sm-suggestion{grid-column:1/-1;margin-top:12px;font-size:13px}
+  .team-demo .sm-team-head .sm-link{grid-column:1/-1;margin-top:4px}
+  .team-demo .sm-team-head>div:nth-child(2){align-self:center}
+  .team-demo .sm-focus{font-size:13px}
+  .team-demo .sm-colheads{display:none}
+  .team-demo .sm-grid.sm-open{grid-template-columns:minmax(0,1fr) 18px;gap:9px;padding:11px 1px}
+  .team-demo .sm-open svg{grid-area:1/2}
+  .team-demo .sm-open .sm-values{grid-area:2/1/3/-1;gap:12px}
+  .team-demo .sm-measure .sm-letter{display:inline;font-size:12px;margin-inline-end:4px}
+  .team-demo .sm-measure{font-size:12px}
+  .team-demo .sm-rail{margin-top:3px;height:5px}
+  .team-demo .sm-avatar{width:34px;height:34px;font-size:15px}
+  .team-demo .sm-person-info{gap:10px}
+  .team-demo .sm-name{font-size:14px}
+  .team-demo .sm-plan,.team-demo .sm-detail{padding:12px}
+  .team-demo .sm-talk{width:100%}
+}
+@container (max-width:359px){
+  .team-demo .sm-team-head{grid-template-columns:85px minmax(0,1fr);column-gap:12px}
+  .team-demo .sm-result strong{font-size:26px}
+  .team-demo .sm-talk button{padding-inline:5px}
+}
+@media(pointer:coarse){.team-demo :is(button.sm-link,.sm-talk button,.sm-criteria input){min-height:44px}}
 
 .guide-links{margin-block:36px 16px;padding-block-start:18px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .guide-links strong{display:block;font:700 19px/1.35 var(--font-head);margin-bottom:10px}
@@ -1264,13 +1408,141 @@ body.has-consent{padding-bottom:160px}
         <h2>Ekip haritası</h2>
         <p>Bu kurgusal ekibin beş üyesi de sonuçlarını paylaşmayı kabul etti. Grafik baskın tarzlarını gösteriyor.</p>
         <div class="ws-bar"><strong style="--tone:var(--d)">D</strong><span>Baskınlık</span><i style="--tone:var(--d);--share:50%"></i><b>1</b></div><div class="ws-bar"><strong style="--tone:var(--i)">I</strong><span>Etkileyicilik</span><i style="--tone:var(--i);--share:50%"></i><b>1</b></div><div class="ws-bar"><strong style="--tone:var(--s)">S</strong><span>İstikrar</span><i style="--tone:var(--s);--share:100%"></i><b>2</b></div><div class="ws-bar"><strong style="--tone:var(--c)">C</strong><span>Titizlik</span><i style="--tone:var(--c);--share:50%"></i><b>1</b></div>
-        <p><a class="ws-textlink" href="account/#team-sample">Örnek ekip raporunu aç →</a></p>
       </div>
       <div>
         <h3>Ekibin kararları</h3>
         <p>Bazıları hemen değişiklik yapmak, bazıları önce ayrıntıları kontrol etmek istedi. Ekip bir hafta denemek için iki kural seçti.</p>
         <ol><li><b>Somut bir örnek verin.</b> “Ölçü birimleri görülsün diye grafiğin eksenlerine etiket ekler misin?”</li>
         <li><b>Yanıt için zaman tanıyın.</b> Değişikliği göreve yazın. Sorumlu kişi gün sonuna kadar teslim tarihini teyit eder veya sorularını iletir.</li></ol>
+      </div>
+      <div id="team-sample">
+        <h2>Örnek DISC ekip raporu</h2>
+        <div class="team-demo" role="region" aria-label="Örnek DISC ekip raporu">
+    <div class="sm-roster">
+      <p class="sm-meta">5 katılımcı · İsimler ve sonuçlar kurgusaldır</p>
+      <div class="sm-team" data-feedback="{&quot;levels&quot;:[&quot;Ekip birlikte hareket etmekte zorlanıyor.&quot;,&quot;Ekip her zaman uyum içinde çalışamıyor.&quot;,&quot;Ekip uyum içinde çalışıyor.&quot;,&quot;Ekip çok uyumlu çalışıyor.&quot;],&quot;factors&quot;:[&quot;Başlangıçta kimin hangi işi üstlendiği belirsiz kalabiliyor.&quot;,&quot;Önemli bilgiler bazen geç ulaşıyor.&quot;,&quot;Bazen herkes fikrini söylemeden karar alınıyor.&quot;,&quot;Birbirine bağlı işlerin teslim tarihlerini önceden karşılaştırın.&quot;],&quot;steady&quot;:&quot;Ekip üyeleri birlikte plan yapıyor ve sözlerini tutuyor.&quot;,&quot;tied&quot;:&quot;Ortak bir plan yapın ve anlaşmazlıkları nasıl ele alacağınızı belirleyin.&quot;}">
+        <div class="sm-team-head">
+          <div class="sm-meter" role="meter" aria-label="Ekip uyumu" aria-valuemin="1" aria-valuemax="100" aria-valuenow="78" style="--filled:78%">
+            <div class="sm-result"><strong>78</strong><span dir="auto">/ 100</span></div>
+          </div>
+          <div><h3>Ekip uyumu</h3><p class="sm-focus" aria-live="polite">Ekip uyum içinde çalışıyor. Bazen herkes fikrini söylemeden karar alınıyor.</p></div>
+          <p class="sm-suggestion">Verilerdeki hataları fark eden ve çoğunluk planı desteklese bile bunları açıkça dile getiren <b><bdi>CD</bdi></b> profilli bir kişi ekibe katkı sağlayabilir.</p>
+          <button type="button" class="sm-link" aria-expanded="false" aria-controls="td-criteria">Puan nasıl hesaplanıyor?<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div class="sm-criteria" id="td-criteria" hidden>
+          <p>Bu örnekte ekibin tamamına verilen dört puanın ortalaması en yakın tam sayıya yuvarlanır. 1 hemen hemen hiçbir zaman, 100 ise hemen hemen her zaman anlamına gelir.</p>
+          <label><span>İşleri önceden paylaşırlar</span><b aria-hidden="true">90</b><input type="range" min="1" max="100" step="1" value="90"></label><label><span>Bilgileri zamanında iletirler</span><b aria-hidden="true">84</b><input type="range" min="1" max="100" step="1" value="84"></label><label><span>İşe başlamadan görüş ayrılıklarını ele alırlar</span><b aria-hidden="true">58</b><input type="range" min="1" max="100" step="1" value="58"></label><label><span>İşleri zamanında bitirirler</span><b aria-hidden="true">80</b><input type="range" min="1" max="100" step="1" value="80"></label>
+        </div>
+      </div>
+      <figure>
+        <figcaption class="sm-caption"><h3>Profiller ve roller</h3><button type="button" class="sm-link" aria-expanded="false" aria-controls="td-guide">DISC boyutları<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></figcaption>
+        <div class="sm-guide" id="td-guide" hidden><div>İsmin yanındaki harf en yüksek DISC puanını gösterir. CD profili ayrıntılara özeni (C) ve kararlılığı (D) birleştirir.</div>
+          <p><b class="sm-letter" data-disc="D" dir="ltr">D</b><span><b>Baskınlık.</b> Emre Yılmaz karar vermek gerektiğinde öne çıkar.</span></p><p><b class="sm-letter" data-disc="I" dir="ltr">I</b><span><b>Etkileyicilik.</b> Elif Demir başkalarının ilgisini çeker ve ekibi konuşmaya dahil eder.</span></p><p><b class="sm-letter" data-disc="S" dir="ltr">S</b><span><b>İstikrar.</b> Zeynep Aydın uzlaşmaya yardımcı olur, Burak Şahin ise işlerin plana göre ilerlemesini takip eder.</span></p><p><b class="sm-letter" data-disc="C" dir="ltr">C</b><span><b>Titizlik.</b> Kerem Kaya işe başlamadan önce rakamlardaki tutarsızlıkları fark eder.</span></p>
+        </div>
+        <div class="sm-colheads sm-grid" aria-hidden="true"><span>Katılımcı ve rolü</span><div class="sm-values"><b class="sm-letter" data-disc="D" dir="ltr">D</b><b class="sm-letter" data-disc="I" dir="ltr">I</b><b class="sm-letter" data-disc="S" dir="ltr">S</b><b class="sm-letter" data-disc="C" dir="ltr">C</b></div></div>
+        <div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-0" aria-expanded="false" aria-label="Emre Yılmaz · D · Görüşmeyi yönetir · D 83%, I 54%, S 33%, C 29%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="D" dir="ltr">D</span>
+        <span><span class="sm-name">Emre Yılmaz</span><span class="sm-role">Görüşmeyi yönetir</span></span></span>
+        <span class="sm-values"><span class="sm-measure sm-peak" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>83%</span><span class="sm-rail"><i style="--value:83%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>54%</span><span class="sm-rail"><i style="--value:54%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>33%</span><span class="sm-rail"><i style="--value:33%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-0" hidden>
+        <p>Konuşmayı, öne çıkmayı ve son sözü söylemeyi sever. Hedefi kısaca anlatın ve hangi kararları kendisinin vereceğini belirtin.</p>
+        <div class="sm-dialog"><b>Nasıl konuşmalı?</b><div class="sm-talk" role="group" aria-label="Nasıl konuşmalı?">
+          <button type="button" data-talk="brief" data-quote="“İki seçenek sun. İtirazları dinle ve zamanında bitirebileceğimiz seçeneği belirle.”" aria-pressed="true">Görev verirken</button>
+          <button type="button" data-talk="dispute" data-quote="“Hangi bilgi fikrini değiştirir? Önce onu kontrol edelim.”" aria-pressed="false">Anlaşmazlıkta</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“İki seçenek sun. İtirazları dinle ve zamanında bitirebileceğimiz seçeneği belirle.”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-1" aria-expanded="false" aria-label="Kerem Kaya · C · Verileri inceler · D 33%, I 29%, S 58%, C 79%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="C" dir="ltr">C</span>
+        <span><span class="sm-name">Kerem Kaya</span><span class="sm-role">Verileri inceler</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>33%</span><span class="sm-rail"><i style="--value:33%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>58%</span><span class="sm-rail"><i style="--value:58%"></i></span></span><span class="sm-measure sm-peak" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>79%</span><span class="sm-rail"><i style="--value:79%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-1" hidden>
+        <p>Rakamlarla çalışmayı sever ve gözden kaçan ayrıntıları fark eder. Verileri önceden gönderip öncelikleri belirleyin.</p>
+        <div class="sm-dialog"><b>Nasıl konuşmalı?</b><div class="sm-talk" role="group" aria-label="Nasıl konuşmalı?">
+          <button type="button" data-talk="brief" data-quote="“İki planı karşılaştır. Kararı etkileyebilecek farkları toplantıdan önce işaretle.”" aria-pressed="true">Görev verirken</button>
+          <button type="button" data-talk="dispute" data-quote="“Sence en büyük risk hangisi? Dayandığın verileri ve değişiklik önerini göster.”" aria-pressed="false">Anlaşmazlıkta</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“İki planı karşılaştır. Kararı etkileyebilecek farkları toplantıdan önce işaretle.”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-2" aria-expanded="false" aria-label="Elif Demir · I · Katılımı teşvik eder · D 46%, I 86%, S 56%, C 28%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="I" dir="ltr">I</span>
+        <span><span class="sm-name">Elif Demir</span><span class="sm-role">Katılımı teşvik eder</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>46%</span><span class="sm-rail"><i style="--value:46%"></i></span></span><span class="sm-measure sm-peak" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>86%</span><span class="sm-rail"><i style="--value:86%"></i></span></span><span class="sm-measure" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>56%</span><span class="sm-rail"><i style="--value:56%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>28%</span><span class="sm-rail"><i style="--value:28%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-2" hidden>
+        <p>Fikirleriyle heyecan yaratır. İlk öneriye hemen destek vermesi itirazları zorlaştırabilir. Başka seçenekleri de toplamasını isteyin.</p>
+        <div class="sm-dialog"><b>Nasıl konuşmalı?</b><div class="sm-talk" role="group" aria-label="Nasıl konuşmalı?">
+          <button type="button" data-talk="brief" data-quote="“Arkadaşlarına başka hangi yolları düşündüklerini sor ve toplantıda kısaca anlat.”" aria-pressed="true">Görev verirken</button>
+          <button type="button" data-talk="dispute" data-quote="“Kimin fikrini henüz duymadık? Ona da söz verelim.”" aria-pressed="false">Anlaşmazlıkta</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Arkadaşlarına başka hangi yolları düşündüklerini sor ve toplantıda kısaca anlat.”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-3" aria-expanded="false" aria-label="Zeynep Aydın · S · Çekinceleri toplar · D 29%, I 52%, S 84%, C 59%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="S" dir="ltr">S</span>
+        <span><span class="sm-name">Zeynep Aydın</span><span class="sm-role">Çekinceleri toplar</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>29%</span><span class="sm-rail"><i style="--value:29%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>52%</span><span class="sm-rail"><i style="--value:52%"></i></span></span><span class="sm-measure sm-peak" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>84%</span><span class="sm-rail"><i style="--value:84%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>59%</span><span class="sm-rail"><i style="--value:59%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-3" hidden>
+        <p>İyi dinler ve gerginliği sezer. Tartışma çıkmasın diye kendi kaygılarını saklayabilir. Toplantıdan önce fikrini sorun.</p>
+        <div class="sm-dialog"><b>Nasıl konuşmalı?</b><div class="sm-talk" role="group" aria-label="Nasıl konuşmalı?">
+          <button type="button" data-talk="brief" data-quote="“Yanıtsız soruları topla. Seni en çok düşündüren konu ne?”" aria-pressed="true">Görev verirken</button>
+          <button type="button" data-talk="dispute" data-quote="“İki taraf hangi konularda anlaşıyor? Kalanları yazalım.”" aria-pressed="false">Anlaşmazlıkta</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Yanıtsız soruları topla. Seni en çok düşündüren konu ne?”</blockquote>
+      </div>
+    </div><div class="sm-person">
+      <button type="button" class="sm-open sm-grid" aria-controls="td-person-4" aria-expanded="false" aria-label="Burak Şahin · S · İşleri koordine eder · D 62%, I 38%, S 73%, C 67%">
+        <span class="sm-person-info"><span class="sm-avatar" data-disc="S" dir="ltr">S</span>
+        <span><span class="sm-name">Burak Şahin</span><span class="sm-role">İşleri koordine eder</span></span></span>
+        <span class="sm-values"><span class="sm-measure" data-disc="D" dir="ltr">
+      <b class="sm-letter" data-disc="D" dir="ltr">D</b><span>62%</span><span class="sm-rail"><i style="--value:62%"></i></span></span><span class="sm-measure" data-disc="I" dir="ltr">
+      <b class="sm-letter" data-disc="I" dir="ltr">I</b><span>38%</span><span class="sm-rail"><i style="--value:38%"></i></span></span><span class="sm-measure sm-peak" data-disc="S" dir="ltr">
+      <b class="sm-letter" data-disc="S" dir="ltr">S</b><span>73%</span><span class="sm-rail"><i style="--value:73%"></i></span></span><span class="sm-measure" data-disc="C" dir="ltr">
+      <b class="sm-letter" data-disc="C" dir="ltr">C</b><span>67%</span><span class="sm-rail"><i style="--value:67%"></i></span></span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sm-detail" id="td-person-4" hidden>
+        <p>Kararları uygulamaya koyar ve teslim tarihlerini takip eder. Hangi konuların kesinleştiğini belirtin.</p>
+        <div class="sm-dialog"><b>Nasıl konuşmalı?</b><div class="sm-talk" role="group" aria-label="Nasıl konuşmalı?">
+          <button type="button" data-talk="brief" data-quote="“Planı seçince görevleri ve tarihleri yaz. Herkes kendi görevini onaylasın.”" aria-pressed="true">Görev verirken</button>
+          <button type="button" data-talk="dispute" data-quote="“Hangi işlere hemen başlayabiliriz, hangileri bu kararı bekliyor?”" aria-pressed="false">Anlaşmazlıkta</button>
+        </div></div>
+        <blockquote class="sm-quote" aria-live="polite">“Planı seçince görevleri ve tarihleri yaz. Herkes kendi görevini onaylasın.”</blockquote>
+      </div>
+    </div>
+      </figure>
+    </div>
+    <div class="sm-analysis">
+      <div class="sm-friction"><h3>İki kişi beş kişi adına nasıl karar alır?</h3><p>Emre Yılmaz bir plan önerir ve Elif Demir hemen destekler. Kerem Kaya hâlâ rakamları kontrol ederken Zeynep Aydın kimsenin sözünü kesmek istemez. Burak Şahin sessizliği onay sayıp işleri dağıtır. İlk itiraz geldiğinde bazı işleri yeniden yapmak gerekir.</p></div>
+      <div class="sm-plan">
+        <h3>Mevcut ekiple daha iyi çalışmak</h3><p><b>Toplantıdan önce</b> Kerem Kaya verileri kontrol eder, Elif Demir başka öneriler toplar.</p>
+        <p><b>Toplantıda</b> Zeynep Aydın herkese söz verir. Ardından Emre Yılmaz planı seçer, Burak Şahin kimin hangi işi ne zaman bitireceğini netleştirir.</p>
+        <button type="button" class="sm-link" aria-expanded="false" aria-controls="td-separate">Ekibi ne zaman ayırmalı?<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><p id="td-separate" hidden>Birkaç görevde daha anlaşmazlıklar gecikmeye yol açarsa bir süre küçük gruplara bağımsız işler verin. Gecikmelerin ve tekrarlanan işlerin azalıp azalmadığına bakın.</p>
+      </div>
+      <div class="sm-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><span>PDF raporunda yalnızca onay verenler yer alır. Aynı gruptan en az üç kişinin onayı gerekir.</span></div>
+    </div>
+  </div>
       </div>
     </section>
     <div class="ws-links"><a class="btn" href="#buy" data-goal="workshop-after-example">Paket seç ↑</a><a href="#request">Soru sor</a></div>
@@ -2056,6 +2328,44 @@ function initWorkshop(c, money, unit, track, amount, plural) {
     unknown:w.unknown,
     priceChanged:w.changed};
 }
+
+;(()=>{function assess(t,ratings){
+  const score=Math.round(ratings.reduce((a,b)=>a+b)/ratings.length);
+  const low=Math.min(...ratings),weak=ratings.indexOf(low);
+  const level=t.levels[score>=90?3:score>=75?2:score>=50?1:0];
+  const detail=low>=75?t.steady:weak===ratings.lastIndexOf(low)?t.factors[weak]:t.tied;
+  return {score,summary:level+' '+detail};
+}
+function listen(root){
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('.team-demo button');
+    if(!button)return;
+    const id=button.getAttribute('aria-controls');
+    if(id){
+      const panel=button.closest('.team-demo').querySelector('#'+id);
+      panel.hidden=!panel.hidden;
+      button.setAttribute('aria-expanded',String(!panel.hidden));
+    }else if(button.dataset.talk){
+      const detail=button.closest('.sm-detail');
+      for(const option of detail.querySelectorAll('[data-talk]'))option.setAttribute('aria-pressed',String(option===button));
+      detail.querySelector('blockquote').textContent=button.dataset.quote;
+    }
+  });
+  root.addEventListener('input',event=>{
+    const slider=event.target;
+    if(!slider.matches('.team-demo input[type=range]'))return;
+    slider.previousElementSibling.textContent=slider.value;
+    const team=slider.closest('.sm-team'),meter=team.querySelector('.sm-meter');
+    const ratings=Array.from(team.querySelectorAll('input'),input=>input.valueAsNumber);
+    const {score,summary}=assess(JSON.parse(team.dataset.feedback),ratings);
+    meter.querySelector('strong').textContent=score;
+    meter.setAttribute('aria-valuenow',String(score));
+    meter.style.setProperty('--filled',score+'%');
+    const focus=team.querySelector('.sm-focus');
+    if(focus.textContent!==summary)focus.textContent=summary;
+  });
+}
+listen(document.getElementById('team-sample'));})();
 initBizBuy({workshop: initWorkshop, copy: {"shortKit":"kit","kit":"Atölye kiti","few":"Atölye en az dört kişiyle daha verimli olur. Dördüncü kişi ücretsiz sonucu kullanabilir.","many":"Katılımcıları en fazla 30 kişilik gruplara ayırın. Aynı eğitmen kiti yeniden kullanabilir.","delivery":"Ödeme sonrası kodlar ve kit iki ayrı e-postayla gelir.","codesOnly":"Kodlar e-postada ve Excel ile açabileceğiniz bir dosyada gelir.","invoice":"Bu sipariş için hangi ödeme belgelerini alabileceğimi öğrenmek istiyorum.","withoutKit":"Atölye kiti olmadan","withoutReport":"Ekip raporu olmadan","paid":"Ödeme alındı. Kodları ve kiti {email} adresine iki ayrı e-postayla göndereceğiz.","sent":"Kodları ve kiti {email} adresine gönderdik. İki e-postayı ve spam klasörünü kontrol edin.","changed":"Fiyatlar değişti. Sayfayı yenileyip toplamı kontrol edin.","unknown":"Girdiğiniz e-posta adresini kontrol edin. Ödeme sonrası siparişiniz ulaşmadıysa bize yazın.","refund":"Ödeme iade edildi.","team":"Ekip raporu"}, kitPrice: 12.99, T: {"title":"Kod satın al","lead":"Ödeme sitede kartla yapılır. Kodlar ödemenin hemen ardından e-postanıza gelir: e-postanın içinde liste olarak ve Excel’de açılabilen bir dosya olarak.","button":"Kod satın al","payName":"Genişletilmiş DISC raporu için erişim kodları, {n} adet","qtyLabel":"Kaç kod","qtyHint":"En az {min} kod. Kod sayısı arttıkça her birinin fiyatı düşer.","units":{"one":"kod","other":"kod"},"line":"{n} {units} × {unit}","addMore":"{k} kod daha eklerseniz her biri {unit} olur","save":"tek tek almaya göre {sum} tasarruf","teamLabel":"Ekip raporu ekle (ücretsiz)","teamHint":"Ekip raporu ücretsizdir. Her katılımcı, kodu girerken adını, profilini ve dört ölçekteki sonuçlarını size gösterip göstermeyeceğine kendisi karar verir. Herkes testi çözdüğünde raporu ekip sayfasından istersiniz; rapor üç gün içinde e-postanıza gelir.","orgLabel":"Kurumun ya da ekibin adı","orgHint":"Katılımcılar bu adı onay sorusunda görür.","emailLabel":"Kodların gönderileceği e-posta adresi","emailHint":"Kodlar, ödeme onayı ve ekip raporu bu adrese gelir.","total":"Toplam","money":"{n} USD","submit":"Satın al: {total}","wait":"Ödeme sayfası açılıyor…","note":"“Satın al” düğmesine bastığınızda {offer} kabul edilmiş olur. Kart bilgilerinizi güvenli bir ödeme sayfasında girersiniz.","invoice":"Fatura ya da başka belgeler gerekiyorsa {request} yazın.","invoiceLink":"sayfanın altındaki formdan","checkEmail":"E-posta adresini kontrol edin: kodlar bu adrese gelecek.","checkOrg":"Kurumun adını yazın: katılımcılar bu adı görecek.","checkQty":"Kod sayısı: {min} ile {max} arasında.","priceChanged":"Kod fiyatı az önce değişti. Tutarı kontrol edip “Satın al” düğmesine yeniden basın.","error":"Ödeme sayfası açılamadı. Bir dakika sonra yeniden deneyin ya da {email} adresine yazın.","status":{"wait":"Ödeme kontrol ediliyor…","paid":"Ödeme alındı. Kodları içeren e-posta birkaç dakika içinde {email} adresine gelecek.","sent":"Tamam: kodları içeren e-posta {email} adresine gönderildi. Göremiyorsanız istenmeyen e-posta (spam) klasörüne bakın.","failed":"Ödeme yapılamadı, kartınızdan para çekilmedi. Yeniden deneyebilirsiniz.","thanks":"Ödemeniz için teşekkür ederiz. Kodları içeren e-posta, satın alırken belirttiğiniz adrese gelecek."},"errorHtml":"Ödeme sayfası açılamadı. Bir dakika sonra yeniden deneyin ya da \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a> adresine yazın."}, L: L, esc: esc, $: $, endpoint: "https://api.disc-test.org/pay", packs: [{"from":3,"price":3.49},{"from":50,"price":2.99},{"from":100,"price":2.49}], retail: 4.99, min: 3, max: 1000, cur: "USD", email: "info@disc-test.org"});
 ;(function contextualHelp(url,labels){
   const targets={

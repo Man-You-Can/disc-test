@@ -2,8 +2,9 @@
 const fs = require('fs');
 const path = require('path');
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
-const css = read('workshop.css');
-const js = read('workshop-client.js');
+const sample = require('./cabinet/team-sample');
+const css = read('workshop.css')+'\n'+read('cabinet/team-sample.css');
+const js = read('workshop-client.js')+sample.workshop;
 const art = read('workshop.svg');
 
 function clientCopy(L) {
@@ -19,10 +20,8 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
   const src = root + 'kit/' + slide.img + '.jpg';
   const times = ['00–05','05–20','20–30','30–45','45–55','55–60'];
   const plan = times.map((time,i)=>[time,w['step'+(i+1)],w.plan[i]]);
-  const counts = {D:0,I:0,S:0,C:0};
-  for(const row of require('./cabinet/team-scores.json'))counts['DISC'[row.indexOf(Math.max(...row))]]++;
-  const sampleLink = process.env.CABINET_SITE==='0' ? '' :
-    `<p><a class="ws-textlink" href="account/#team-sample">${esc(require('./locales/cabinet/team-sample/'+L.lang+'.json').open)} ${arrow}</a></p>`;
+  const report = sample.data(L.lang), counts = {D:0,I:0,S:0,C:0};
+  for(const {scores} of report.people)counts['DISC'[scores.indexOf(Math.max(...scores))]]++;
   const min = packs[0].from;
   const digits = services.currency === 'RUB' ? 0 : 2;
   const money = n => esc(t.money.replace('{n}', () => n.toLocaleString(L.dateLocale,
@@ -116,13 +115,16 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
         <h2>${esc(materials.inside[3].title)}</h2>
         <p>${esc(w.mapIntro)}</p>
         ${Object.entries(counts).map(([k,n])=>`<div class="ws-bar"><strong style="--tone:var(--${k.toLowerCase()})">${k}</strong><span>${esc(L.keys[k])}</span><i style="--tone:var(--${k.toLowerCase()});--share:${n/Math.max(...Object.values(counts))*100}%"></i><b>${n}</b></div>`).join('')}
-        ${sampleLink}
       </div>
       <div>
         <h3>${esc(w.decisions)}</h3>
         <p>${esc(w.dispute)}</p>
         <ol><li><b>${esc(w.one)}</b> ${esc(w.first)}</li>
         <li><b>${esc(w.two)}</b> ${esc(w.second)}</li></ol>
+      </div>
+      <div id="team-sample">
+        <h2>${esc(report.title)}</h2>
+        ${sample.render(report,[...'DISC'].map(k=>L.keys[k]),esc)}
       </div>
     </section>
     <div class="ws-links"><a class="btn" href="#buy" data-goal="workshop-after-example">${esc(w.choose)} ↑</a><a href="#request">${esc(w.question)}</a></div>
