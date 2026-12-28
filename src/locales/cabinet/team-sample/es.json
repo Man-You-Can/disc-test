@@ -1,0 +1,90 @@
+{
+  "title": "Ejemplo de informe de equipo DISC",
+  "open": "Ver ejemplo de informe de equipo",
+  "meta": "5 participantes · Nombres y resultados ficticios",
+  "cohesion": "Cohesión del equipo",
+  "outOf": "de 100",
+  "suggestion": "Al equipo le vendría bien alguien con perfil {CD} que detecte errores en los datos y se atreva a señalarlos aunque la mayoría ya apoye el plan.",
+  "breakdown": "Cómo se calcula",
+  "formula": "En este ejemplo se promedian cuatro valoraciones del equipo y se redondea el resultado al entero más cercano. 1 indica «casi nunca» y 100, «casi siempre».",
+  "criteria": [
+    "Reparten las tareas con antelación",
+    "Comparten los datos a tiempo",
+    "Hablan de las diferencias antes de empezar",
+    "Cumplen los plazos"
+  ],
+  "levels": [
+    "Al equipo le cuesta coordinarse.",
+    "El equipo no siempre se coordina bien.",
+    "El equipo trabaja bien en conjunto.",
+    "El equipo se coordina muy bien."
+  ],
+  "factors": [
+    "Al empezar, no siempre queda claro quién se encarga de cada tarea.",
+    "A veces la información importante llega tarde.",
+    "A veces se toman decisiones antes de que todos hayan podido opinar.",
+    "Conviene revisar los plazos de las tareas que dependen unas de otras."
+  ],
+  "steady": "Se coordinan y cumplen sus compromisos.",
+  "tied": "Empiecen con un plan común y acuerden cómo tratar los desacuerdos.",
+  "profiles": "Perfiles y funciones",
+  "about": "Sobre DISC",
+  "person": "Participante y función",
+  "guide": "La letra junto al nombre indica la puntuación DISC más alta. El perfil CD combina la atención al detalle (C) con la firmeza (D).",
+  "scales": [
+    "Diego García toma la iniciativa a la hora de decidir.",
+    "Lucía Navarro despierta el interés e invita al resto a participar.",
+    "María Torres facilita los acuerdos y Daniel Ruiz ayuda a mantener el ritmo.",
+    "Alejandro López detecta discrepancias en las cifras antes de empezar."
+  ],
+  "say": "Qué decir",
+  "brief": "Asignar una tarea",
+  "dispute": "Si hay desacuerdo",
+  "conflictTitle": "Cuando dos deciden por cinco",
+  "conflict": "Diego García propone un plan y Lucía Navarro lo apoya enseguida. Alejandro López sigue revisando las cifras y María Torres prefiere no interrumpir. Daniel Ruiz interpreta el silencio como un sí y reparte las tareas. Cuando surgen las primeras objeciones, ya hay que rehacer parte del trabajo.",
+  "planTitle": "Cómo mejorar la colaboración",
+  "beforeTitle": "Antes de la reunión,",
+  "before": "Alejandro López revisa las cifras y Lucía Navarro reúne otras propuestas.",
+  "duringTitle": "Durante la reunión,",
+  "during": "María Torres da la palabra a todos. Luego Diego García elige el plan y Daniel Ruiz confirma quién se encarga de cada tarea y para cuándo.",
+  "separateTitle": "¿Cuándo conviene dividir el equipo?",
+  "separate": "Si los desacuerdos siguen retrasando varias tareas, prueben a trabajar en grupos más pequeños con tareas independientes. Comparen los plazos y cuánto trabajo hay que repetir.",
+  "consent": "Solo se incluye en el PDF a quienes dan su consentimiento. Se necesita el consentimiento de al menos tres personas del mismo grupo.",
+  "people": [
+    {
+      "name": "Diego García",
+      "role": "Dirige la reunión",
+      "style": "Le gusta intercambiar ideas, liderar y tener la última palabra. Explica el objetivo en pocas palabras y aclara qué puede decidir.",
+      "brief": "«Trae dos opciones. Escucha las objeciones y elige la que podamos completar a tiempo».",
+      "dispute": "«¿Qué dato te haría cambiar de opinión? Vamos a comprobarlo primero»."
+    },
+    {
+      "name": "Alejandro López",
+      "role": "Revisa los datos",
+      "style": "Disfruta analizando cifras y ve detalles que otros pasan por alto. Envíale los datos con tiempo y acuerden qué revisar primero.",
+      "brief": "«Compara los dos planes y señala antes de la reunión qué cifras podrían cambiar nuestra decisión».",
+      "dispute": "«¿Qué riesgo te preocupa más? Muéstranos los datos y qué cambiarías»."
+    },
+    {
+      "name": "Lucía Navarro",
+      "role": "Anima a participar",
+      "style": "Contagia su entusiasmo, aunque su apoyo inicial puede frenar otras propuestas. Pídele que recoja alternativas.",
+      "brief": "«Pregunta a los demás qué otras opciones ven y presenta cada una en la reunión».",
+      "dispute": "«¿A quién nos falta escuchar? Ayúdanos a darle la palabra»."
+    },
+    {
+      "name": "María Torres",
+      "role": "Recoge las dudas",
+      "style": "Escucha con atención y percibe las tensiones. A veces calla para evitar conflictos. Pregúntale qué piensa antes de reunirse.",
+      "brief": "«Reúne las preguntas pendientes. ¿Qué te preocupa a ti?»",
+      "dispute": "«¿En qué coinciden ambas partes? Anotemos qué queda por decidir»."
+    },
+    {
+      "name": "Daniel Ruiz",
+      "role": "Coordina las tareas",
+      "style": "Convierte acuerdos en tareas y vigila los plazos. Aclárale qué se ha decidido y qué sigue en discusión.",
+      "brief": "«Cuando elijamos el plan, anota responsables y plazos. Pide a cada persona que confirme su tarea».",
+      "dispute": "«¿Qué podemos empezar ya y qué depende de esta decisión?»"
+    }
+  ]
+}

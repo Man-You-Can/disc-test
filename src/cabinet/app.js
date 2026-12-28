@@ -874,7 +874,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(el.dataset.a==='ws-step'?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(['ws-step','ws-sample'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{
@@ -914,6 +914,14 @@ async function openConfirmation(ticket){
     toast(e.api==='link'?dict.confirmation.link:T.unavailable,true);
   }
 }
-run(null,()=>initial.startsWith('confirm=')?openConfirmation(initial.slice(8)):boot(location.pathname.includes('/tests/')?'mine':initial));
+// A sample contains only fictional data and never requests a group's report.
+window.addEventListener('hashchange',()=>{
+  if(location.hash!=='#team-sample'||testsPath())return;
+  history.replaceState(null,'',location.pathname);
+  if(!modal.open)run(null,()=>workspace.action('ws-sample'));
+});
+if(initial==='team-sample'&&!testsPath()){
+  run(null,async()=>{await boot();if(!modal.open)await workspace.action('ws-sample');});
+}else run(null,()=>initial.startsWith('confirm=')?openConfirmation(initial.slice(8)):boot(location.pathname.includes('/tests/')?'mine':initial));
 initial='';
 })();

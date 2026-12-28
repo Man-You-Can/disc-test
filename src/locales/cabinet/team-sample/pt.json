@@ -1,0 +1,90 @@
+{
+  "title": "Exemplo de relatório DISC da equipe",
+  "open": "Ver exemplo de relatório da equipe",
+  "meta": "5 participantes · Nomes e resultados fictícios",
+  "cohesion": "Entrosamento da equipe",
+  "outOf": "de 100",
+  "suggestion": "Uma pessoa com perfil {CD} poderia fortalecer a equipe ao identificar erros nos dados e apontá-los mesmo quando a maioria já aprovou o plano.",
+  "breakdown": "Como a nota é calculada",
+  "formula": "Neste exemplo, a nota é a média de quatro avaliações da equipe, arredondada para o inteiro mais próximo. 1 significa quase nunca e 100, quase sempre.",
+  "criteria": [
+    "Distribuem as tarefas com antecedência",
+    "Compartilham dados a tempo",
+    "Discutem divergências antes de começar",
+    "Cumprem os prazos"
+  ],
+  "levels": [
+    "A equipe tem dificuldade para coordenar o trabalho.",
+    "A equipe nem sempre trabalha em sintonia.",
+    "A equipe trabalha bem em conjunto.",
+    "A equipe está muito bem entrosada."
+  ],
+  "factors": [
+    "Nem sempre fica claro quem vai cuidar de cada tarefa.",
+    "Às vezes, as informações importantes chegam tarde.",
+    "Às vezes, a decisão sai antes que todos tenham a chance de falar.",
+    "Vale conferir os prazos das tarefas que dependem umas das outras."
+  ],
+  "steady": "As pessoas combinam as ações e cumprem o que foi acordado.",
+  "tied": "Comecem com um plano comum e combinem como lidar com divergências.",
+  "profiles": "Perfis e funções",
+  "about": "Sobre o DISC",
+  "person": "Participante e função",
+  "guide": "A letra ao lado do nome indica a maior pontuação DISC. O perfil CD combina atenção aos detalhes (C) e firmeza (D).",
+  "scales": [
+    "Rafael Silva toma a frente quando é preciso decidir.",
+    "Ana Oliveira desperta o interesse dos colegas e incentiva a participação.",
+    "Mariana Souza facilita acordos e Bruno Santos mantém o trabalho no ritmo combinado.",
+    "André Costa identifica divergências nos números antes de começar."
+  ],
+  "say": "Como conversar",
+  "brief": "Delegar uma tarefa",
+  "dispute": "Se houver conflito",
+  "conflictTitle": "Quando dois decidem por cinco",
+  "conflict": "Rafael Silva propõe um plano e Ana Oliveira logo apoia a ideia. André Costa ainda está conferindo os números e Mariana Souza prefere não interromper. Bruno Santos entende o silêncio como aprovação e distribui as tarefas. Quando surgem as primeiras objeções, parte do trabalho já precisa ser refeita.",
+  "planTitle": "Como melhorar a colaboração",
+  "beforeTitle": "Antes da reunião,",
+  "before": "André Costa confere os números e Ana Oliveira reúne outras propostas.",
+  "duringTitle": "Na reunião,",
+  "during": "Mariana Souza dá a palavra a todos. Depois, Rafael Silva escolhe o plano e Bruno Santos confirma os responsáveis e os prazos.",
+  "separateTitle": "Quando vale a pena dividir a equipe?",
+  "separate": "Se os conflitos continuarem atrasando as entregas, experimente distribuir tarefas independentes entre grupos menores por um tempo. Compare a frequência dos atrasos e o volume de retrabalho.",
+  "consent": "O PDF inclui apenas quem autorizou o compartilhamento. É preciso o consentimento de pelo menos três pessoas do mesmo grupo.",
+  "people": [
+    {
+      "name": "Rafael Silva",
+      "role": "Conduz a discussão",
+      "style": "Gosta de conversar, liderar e ter a palavra final. Vá direto ao objetivo e deixe claro o que ele pode decidir.",
+      "brief": "“Traga duas opções. Ouça as objeções e escolha a que conseguirmos entregar no prazo.”",
+      "dispute": "“Que dado faria você mudar de ideia? Vamos conferir isso primeiro.”"
+    },
+    {
+      "name": "André Costa",
+      "role": "Confere os dados",
+      "style": "Gosta de analisar números e percebe detalhes que passam despercebidos. Envie os dados antes e combine o que verificar primeiro.",
+      "brief": "“Compare os dois planos e destaque antes da reunião quais números podem mudar a escolha.”",
+      "dispute": "“Qual é o maior risco? Mostre os dados e o que você mudaria.”"
+    },
+    {
+      "name": "Ana Oliveira",
+      "role": "Envolve os colegas",
+      "style": "Entusiasma os colegas, mas o apoio imediato a uma ideia pode inibir outras sugestões. Peça que reúna alternativas.",
+      "brief": "“Pergunte aos colegas que outras opções eles veem e apresente cada uma na reunião.”",
+      "dispute": "“Quem ainda não ouvimos? Ajude essa pessoa a entrar na conversa.”"
+    },
+    {
+      "name": "Mariana Souza",
+      "role": "Reúne as dúvidas",
+      "style": "Escuta bem e percebe tensões. Pode guardar uma dúvida para evitar conflito. Pergunte o que ela pensa antes da reunião.",
+      "brief": "“Liste as perguntas sem resposta. E o que preocupa você?”",
+      "dispute": "“Em que os dois lados concordam? Vamos anotar o que falta decidir.”"
+    },
+    {
+      "name": "Bruno Santos",
+      "role": "Coordena as tarefas",
+      "style": "Transforma acordos em ações e acompanha os prazos. Avise o que já foi decidido e o que continua em aberto.",
+      "brief": "“Depois da escolha, registre quem faz o quê e até quando. Confirme com cada pessoa.”",
+      "dispute": "“O que podemos iniciar agora e o que depende dessa decisão?”"
+    }
+  ]
+}

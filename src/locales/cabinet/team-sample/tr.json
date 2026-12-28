@@ -1,0 +1,90 @@
+{
+  "title": "Örnek DISC ekip raporu",
+  "open": "Örnek ekip raporunu aç",
+  "meta": "5 katılımcı · İsimler ve sonuçlar kurgusaldır",
+  "cohesion": "Ekip uyumu",
+  "outOf": "/ 100",
+  "suggestion": "Verilerdeki hataları fark eden ve çoğunluk planı desteklese bile bunları açıkça dile getiren {CD} profilli bir kişi ekibe katkı sağlayabilir.",
+  "breakdown": "Puan nasıl hesaplanıyor?",
+  "formula": "Bu örnekte ekibin tamamına verilen dört puanın ortalaması en yakın tam sayıya yuvarlanır. 1 hemen hemen hiçbir zaman, 100 ise hemen hemen her zaman anlamına gelir.",
+  "criteria": [
+    "İşleri önceden paylaşırlar",
+    "Bilgileri zamanında iletirler",
+    "İşe başlamadan görüş ayrılıklarını ele alırlar",
+    "İşleri zamanında bitirirler"
+  ],
+  "levels": [
+    "Ekip birlikte hareket etmekte zorlanıyor.",
+    "Ekip her zaman uyum içinde çalışamıyor.",
+    "Ekip uyum içinde çalışıyor.",
+    "Ekip çok uyumlu çalışıyor."
+  ],
+  "factors": [
+    "Başlangıçta kimin hangi işi üstlendiği belirsiz kalabiliyor.",
+    "Önemli bilgiler bazen geç ulaşıyor.",
+    "Bazen herkes fikrini söylemeden karar alınıyor.",
+    "Birbirine bağlı işlerin teslim tarihlerini önceden karşılaştırın."
+  ],
+  "steady": "Ekip üyeleri birlikte plan yapıyor ve sözlerini tutuyor.",
+  "tied": "Ortak bir plan yapın ve anlaşmazlıkları nasıl ele alacağınızı belirleyin.",
+  "profiles": "Profiller ve roller",
+  "about": "DISC boyutları",
+  "person": "Katılımcı ve rolü",
+  "guide": "İsmin yanındaki harf en yüksek DISC puanını gösterir. CD profili ayrıntılara özeni (C) ve kararlılığı (D) birleştirir.",
+  "scales": [
+    "Emre Yılmaz karar vermek gerektiğinde öne çıkar.",
+    "Elif Demir başkalarının ilgisini çeker ve ekibi konuşmaya dahil eder.",
+    "Zeynep Aydın uzlaşmaya yardımcı olur, Burak Şahin ise işlerin plana göre ilerlemesini takip eder.",
+    "Kerem Kaya işe başlamadan önce rakamlardaki tutarsızlıkları fark eder."
+  ],
+  "say": "Nasıl konuşmalı?",
+  "brief": "Görev verirken",
+  "dispute": "Anlaşmazlıkta",
+  "conflictTitle": "İki kişi beş kişi adına nasıl karar alır?",
+  "conflict": "Emre Yılmaz bir plan önerir ve Elif Demir hemen destekler. Kerem Kaya hâlâ rakamları kontrol ederken Zeynep Aydın kimsenin sözünü kesmek istemez. Burak Şahin sessizliği onay sayıp işleri dağıtır. İlk itiraz geldiğinde bazı işleri yeniden yapmak gerekir.",
+  "planTitle": "Mevcut ekiple daha iyi çalışmak",
+  "beforeTitle": "Toplantıdan önce",
+  "before": "Kerem Kaya verileri kontrol eder, Elif Demir başka öneriler toplar.",
+  "duringTitle": "Toplantıda",
+  "during": "Zeynep Aydın herkese söz verir. Ardından Emre Yılmaz planı seçer, Burak Şahin kimin hangi işi ne zaman bitireceğini netleştirir.",
+  "separateTitle": "Ekibi ne zaman ayırmalı?",
+  "separate": "Birkaç görevde daha anlaşmazlıklar gecikmeye yol açarsa bir süre küçük gruplara bağımsız işler verin. Gecikmelerin ve tekrarlanan işlerin azalıp azalmadığına bakın.",
+  "consent": "PDF raporunda yalnızca onay verenler yer alır. Aynı gruptan en az üç kişinin onayı gerekir.",
+  "people": [
+    {
+      "name": "Emre Yılmaz",
+      "role": "Görüşmeyi yönetir",
+      "style": "Konuşmayı, öne çıkmayı ve son sözü söylemeyi sever. Hedefi kısaca anlatın ve hangi kararları kendisinin vereceğini belirtin.",
+      "brief": "“İki seçenek sun. İtirazları dinle ve zamanında bitirebileceğimiz seçeneği belirle.”",
+      "dispute": "“Hangi bilgi fikrini değiştirir? Önce onu kontrol edelim.”"
+    },
+    {
+      "name": "Kerem Kaya",
+      "role": "Verileri inceler",
+      "style": "Rakamlarla çalışmayı sever ve gözden kaçan ayrıntıları fark eder. Verileri önceden gönderip öncelikleri belirleyin.",
+      "brief": "“İki planı karşılaştır. Kararı etkileyebilecek farkları toplantıdan önce işaretle.”",
+      "dispute": "“Sence en büyük risk hangisi? Dayandığın verileri ve değişiklik önerini göster.”"
+    },
+    {
+      "name": "Elif Demir",
+      "role": "Katılımı teşvik eder",
+      "style": "Fikirleriyle heyecan yaratır. İlk öneriye hemen destek vermesi itirazları zorlaştırabilir. Başka seçenekleri de toplamasını isteyin.",
+      "brief": "“Arkadaşlarına başka hangi yolları düşündüklerini sor ve toplantıda kısaca anlat.”",
+      "dispute": "“Kimin fikrini henüz duymadık? Ona da söz verelim.”"
+    },
+    {
+      "name": "Zeynep Aydın",
+      "role": "Çekinceleri toplar",
+      "style": "İyi dinler ve gerginliği sezer. Tartışma çıkmasın diye kendi kaygılarını saklayabilir. Toplantıdan önce fikrini sorun.",
+      "brief": "“Yanıtsız soruları topla. Seni en çok düşündüren konu ne?”",
+      "dispute": "“İki taraf hangi konularda anlaşıyor? Kalanları yazalım.”"
+    },
+    {
+      "name": "Burak Şahin",
+      "role": "İşleri koordine eder",
+      "style": "Kararları uygulamaya koyar ve teslim tarihlerini takip eder. Hangi konuların kesinleştiğini belirtin.",
+      "brief": "“Planı seçince görevleri ve tarihleri yaz. Herkes kendi görevini onaylasın.”",
+      "dispute": "“Hangi işlere hemen başlayabiliriz, hangileri bu kararı bekliyor?”"
+    }
+  ]
+}

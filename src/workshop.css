@@ -78,7 +78,7 @@
 .ws-map li{margin:0 0 10px}
 .ws-bar{display:grid;grid-template-columns:30px 148px 1fr 16px;gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .ws-bar strong{border-radius:8px;line-height:30px;text-align:center;background:color-mix(in srgb,var(--tone) 22%,transparent)}
-.ws-bar i{height:14px;background:var(--tone);width:calc(var(--n) * 25%);border-radius:5px}
+.ws-bar i{height:14px;background:var(--tone);width:var(--share);border-radius:5px}
 @media(max-width:900px){
   .ws .ws-choice{padding:14px}
   .ws-choice small{font-size:13px}

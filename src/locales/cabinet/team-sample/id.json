@@ -1,0 +1,90 @@
+{
+  "title": "Contoh laporan tim DISC",
+  "open": "Buka contoh laporan tim",
+  "meta": "5 anggota · Nama dan hasil fiktif",
+  "cohesion": "Kekompakan tim",
+  "outOf": "dari 100",
+  "suggestion": "Tim ini bisa terbantu oleh rekan berprofil {CD} yang mampu menemukan kesalahan data dan berani menyampaikannya meski mayoritas sudah mendukung rencana tersebut.",
+  "breakdown": "Cara menghitung skor",
+  "formula": "Skor contoh ini adalah rata-rata empat penilaian untuk seluruh tim, dibulatkan ke bilangan bulat terdekat. 1 berarti hampir tidak pernah dan 100 hampir selalu.",
+  "criteria": [
+    "Membagi tugas sejak awal",
+    "Berbagi data tepat waktu",
+    "Membahas perbedaan pendapat sebelum mulai",
+    "Menepati tenggat"
+  ],
+  "levels": [
+    "Tim kesulitan mengoordinasikan pekerjaan.",
+    "Koordinasi tim belum selalu lancar.",
+    "Tim bekerja sama dengan baik.",
+    "Tim bekerja sangat kompak."
+  ],
+  "factors": [
+    "Saat pekerjaan dimulai, tanggung jawab setiap orang belum tentu jelas.",
+    "Informasi penting kadang terlambat diterima.",
+    "Kadang keputusan diambil sebelum semua orang sempat berbicara.",
+    "Periksa jadwal tugas yang saling bergantung sejak awal."
+  ],
+  "steady": "Anggota tim saling berkoordinasi dan menepati kesepakatan.",
+  "tied": "Buat rencana bersama dan sepakati cara menyelesaikan perbedaan pendapat.",
+  "profiles": "Profil dan peran",
+  "about": "Tentang DISC",
+  "person": "Anggota dan peran",
+  "guide": "Huruf di samping nama menunjukkan skor DISC tertinggi. Profil CD memadukan ketelitian (C) dan ketegasan (D).",
+  "scales": [
+    "Arif Pratama mengambil inisiatif saat tim perlu memutuskan sesuatu.",
+    "Ayu Lestari membangkitkan minat dan mengajak rekan lain berdiskusi.",
+    "Rina Wijaya membantu tim mencapai kesepakatan dan Dimas Saputra memantau pelaksanaannya.",
+    "Budi Santoso menemukan ketidaksesuaian angka sebelum pekerjaan dimulai."
+  ],
+  "say": "Contoh percakapan",
+  "brief": "Memberi tugas",
+  "dispute": "Saat berselisih",
+  "conflictTitle": "Saat dua orang memutuskan untuk berlima",
+  "conflict": "Arif Pratama mengusulkan rencana dan Ayu Lestari langsung mendukungnya. Budi Santoso masih memeriksa angka, sedangkan Rina Wijaya enggan menyela. Dimas Saputra mengira semua setuju karena diam dan mulai membagi tugas. Saat keberatan pertama muncul, sebagian pekerjaan harus diulang.",
+  "planTitle": "Cara memperbaiki kerja sama tim",
+  "beforeTitle": "Sebelum rapat,",
+  "before": "Budi Santoso memeriksa data dan Ayu Lestari mengumpulkan usulan lain.",
+  "duringTitle": "Saat rapat,",
+  "during": "Rina Wijaya memberi setiap orang kesempatan berbicara. Lalu Arif Pratama memilih rencana dan Dimas Saputra memastikan pembagian tugas serta tenggatnya.",
+  "separateTitle": "Kapan tim sebaiknya dibagi?",
+  "separate": "Jika perbedaan pendapat terus menunda beberapa tugas, cobalah membagi pekerjaan yang tidak saling bergantung ke kelompok kecil untuk sementara. Bandingkan frekuensi keterlambatan dan pekerjaan yang harus diulang.",
+  "consent": "PDF tim hanya mencakup anggota yang setuju. Perlu persetujuan minimal tiga orang dari kelompok yang sama.",
+  "people": [
+    {
+      "name": "Arif Pratama",
+      "role": "Memimpin diskusi",
+      "style": "Senang bertukar pikiran, memimpin, dan menentukan keputusan akhir. Sampaikan tujuan secara singkat dan jelaskan batas wewenangnya.",
+      "brief": "“Ajukan dua pilihan. Dengarkan keberatan rekan lain dan pilih yang bisa kita selesaikan tepat waktu.”",
+      "dispute": "“Fakta apa yang bisa mengubah pendapat Anda? Mari periksa dulu.”"
+    },
+    {
+      "name": "Budi Santoso",
+      "role": "Memeriksa data",
+      "style": "Senang menelaah angka dan menangkap detail yang terlewat. Kirim data lebih awal dan sepakati apa yang perlu diperiksa dahulu.",
+      "brief": "“Bandingkan kedua rencana. Sebelum rapat, tandai selisih angka yang bisa memengaruhi pilihan kita.”",
+      "dispute": "“Risiko apa yang paling mengkhawatirkan? Tunjukkan data dan perubahan yang Anda usulkan.”"
+    },
+    {
+      "name": "Ayu Lestari",
+      "role": "Mengajak rekan terlibat",
+      "style": "Antusiasmenya menular, tetapi dukungan yang terlalu cepat bisa membuat rekan lain ragu menyanggah. Minta ia mengumpulkan alternatif.",
+      "brief": "“Tanyakan pilihan lain kepada rekan tim dan jelaskan setiap usulan secara singkat saat rapat.”",
+      "dispute": "“Siapa yang belum berbicara? Bantu mereka menyampaikan pendapat.”"
+    },
+    {
+      "name": "Rina Wijaya",
+      "role": "Menampung keberatan",
+      "style": "Peka terhadap ketegangan dan mau mendengarkan. Terkadang ia menahan pendapat agar tidak terjadi konflik. Tanyakan pandangannya sebelum rapat.",
+      "brief": "“Kumpulkan pertanyaan yang belum terjawab. Apa yang Anda khawatirkan sendiri?”",
+      "dispute": "“Apa yang sudah disepakati kedua pihak? Mari catat hal yang belum diputuskan.”"
+    },
+    {
+      "name": "Dimas Saputra",
+      "role": "Mengoordinasikan tugas",
+      "style": "Menerjemahkan kesepakatan menjadi tugas dan memantau tenggat. Jelaskan mana yang sudah pasti dan mana yang masih dibahas.",
+      "brief": "“Setelah rencana dipilih, catat penanggung jawab dan tenggat. Minta masing-masing mengonfirmasi tugasnya.”",
+      "dispute": "“Apa yang bisa dimulai sekarang dan apa yang harus menunggu keputusan ini?”"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Beispiel für einen DISC-Teambericht",
+  "open": "Beispiel für einen Teambericht öffnen",
+  "meta": "5 Personen · Namen und Ergebnisse sind frei erfunden",
+  "cohesion": "Zusammenspiel im Team",
+  "outOf": "von 100",
+  "suggestion": "Eine Person mit dem Profil {CD} könnte das Team verstärken, wenn sie Fehler in den Daten erkennt und auch dann anspricht, wenn die Mehrheit schon hinter dem Plan steht.",
+  "breakdown": "Wie entsteht der Wert?",
+  "formula": "Das Beispiel zeigt den gerundeten Mittelwert von vier Bewertungen des gesamten Teams. 1 steht für fast nie, 100 für fast immer.",
+  "criteria": [
+    "Aufgaben im Voraus verteilen",
+    "Daten rechtzeitig weitergeben",
+    "Einwände vor Arbeitsbeginn besprechen",
+    "Termine einhalten"
+  ],
+  "levels": [
+    "Dem Team fällt es schwer, sich abzustimmen.",
+    "Die Abstimmung im Team klappt noch nicht immer.",
+    "Das Team arbeitet gut zusammen.",
+    "Das Team ist sehr gut eingespielt."
+  ],
+  "factors": [
+    "Zu Beginn ist oft unklar, wer wofür zuständig ist.",
+    "Wichtige Informationen kommen manchmal zu spät an.",
+    "Manchmal fällt die Entscheidung, bevor alle zu Wort kommen.",
+    "Stimmen Sie die Termine für voneinander abhängige Aufgaben frühzeitig ab."
+  ],
+  "steady": "Die Mitglieder stimmen sich ab und halten Zusagen ein.",
+  "tied": "Erstellen Sie einen gemeinsamen Plan und vereinbaren Sie, wie Sie mit Einwänden umgehen.",
+  "profiles": "Profile und Rollen",
+  "about": "DISC-Skalen",
+  "person": "Name und Rolle",
+  "guide": "Der Buchstabe am Namen zeigt den höchsten DISC-Wert. Das Profil CD verbindet Genauigkeit (C) mit Durchsetzungsvermögen (D).",
+  "scales": [
+    "Lukas Weber übernimmt gern die Führung, wenn eine Entscheidung ansteht.",
+    "Lea Schneider begeistert andere für Ideen und bezieht sie ins Gespräch ein.",
+    "Marie Wagner hilft, sich zu einigen. Felix Hoffmann hält die Umsetzung im Blick.",
+    "Alexander Fischer erkennt Unstimmigkeiten in den Zahlen vor Arbeitsbeginn."
+  ],
+  "say": "Gesprächsbeispiele",
+  "brief": "Aufgabe vergeben",
+  "dispute": "Bei Konflikten",
+  "conflictTitle": "Wenn zwei für fünf entscheiden",
+  "conflict": "Lukas Weber schlägt einen Plan vor. Lea Schneider ist sofort dafür. Alexander Fischer prüft noch die Zahlen und Marie Wagner möchte niemanden unterbrechen. Felix Hoffmann deutet das Schweigen als Zustimmung und verteilt die Aufgaben. Als die ersten Einwände kommen, muss das Team schon nacharbeiten.",
+  "planTitle": "Bessere Zusammenarbeit im bestehenden Team",
+  "beforeTitle": "Vor dem Treffen",
+  "before": "prüft Alexander Fischer die Zahlen und Lea Schneider sammelt Alternativen.",
+  "duringTitle": "Beim Treffen",
+  "during": "lässt Marie Wagner alle zu Wort kommen. Dann wählt Lukas Weber einen Plan aus und Felix Hoffmann klärt, wer was bis wann erledigt.",
+  "separateTitle": "Wann lohnt sich eine Aufteilung?",
+  "separate": "Verzögern Konflikte wiederholt die Arbeit, geben Sie kleineren Gruppen vorübergehend unabhängige Aufgaben. Vergleichen Sie, wie oft Termine eingehalten werden und wie viel Nacharbeit entsteht.",
+  "consent": "Im Team-PDF erscheinen nur Personen, die zugestimmt haben. Mindestens drei Personen derselben Gruppe müssen einwilligen.",
+  "people": [
+    {
+      "name": "Lukas Weber",
+      "role": "Leitet die Diskussion",
+      "style": "Er tauscht sich gern aus, übernimmt die Führung und hat gern das letzte Wort. Nennen Sie kurz das Ziel und seinen Entscheidungsspielraum.",
+      "brief": "„Stellen Sie zwei Optionen vor. Hören Sie sich die Einwände an und wählen Sie die Option, die wir fristgerecht umsetzen können.“",
+      "dispute": "„Welche Erkenntnis würde Ihre Meinung ändern? Prüfen wir das zuerst.“"
+    },
+    {
+      "name": "Alexander Fischer",
+      "role": "Prüft die Daten",
+      "style": "Er arbeitet gern mit Zahlen und bemerkt übersehene Details. Schicken Sie die Daten frühzeitig und klären Sie, was zuerst zu prüfen ist.",
+      "brief": "„Vergleichen Sie vor dem Treffen beide Pläne. Welche Zahlen könnten unsere Wahl beeinflussen?“",
+      "dispute": "„Was ist das größte Risiko? Zeigen Sie die Daten und Ihren Änderungsvorschlag.“"
+    },
+    {
+      "name": "Lea Schneider",
+      "role": "Bezieht alle ein",
+      "style": "Ihre Begeisterung steckt an. Unterstützt sie früh eine Idee, zögern andere mit Einwänden. Lassen Sie sie Alternativen sammeln.",
+      "brief": "„Fragen Sie das Team nach weiteren Möglichkeiten und stellen Sie diese kurz vor.“",
+      "dispute": "„Wen haben wir noch nicht gehört? Holen Sie diese Person ins Gespräch.“"
+    },
+    {
+      "name": "Marie Wagner",
+      "role": "Sammelt Einwände",
+      "style": "Sie spürt Spannungen und hält eigene Bedenken manchmal zurück. Fragen Sie sie vor dem Treffen unter vier Augen.",
+      "brief": "„Sammeln Sie die offenen Fragen. Was beschäftigt Sie selbst?“",
+      "dispute": "„Worin sind sich beide Seiten einig? Halten wir fest, was noch offen ist.“"
+    },
+    {
+      "name": "Felix Hoffmann",
+      "role": "Koordiniert die Arbeit",
+      "style": "Er macht aus Absprachen konkrete Aufgaben und behält Fristen im Blick. Sagen Sie klar, was feststeht und was noch offen ist.",
+      "brief": "„Notieren Sie Zuständigkeiten und Fristen. Lassen Sie alle ihre Aufgaben bestätigen.“",
+      "dispute": "„Was kann schon beginnen und was hängt von dieser Entscheidung ab?“"
+    }
+  ]
+}

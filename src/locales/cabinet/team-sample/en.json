@@ -1,0 +1,90 @@
+{
+  "title": "Sample DISC team report",
+  "open": "View sample team report",
+  "meta": "5 people · Fictional names and results",
+  "cohesion": "Team cohesion",
+  "outOf": "out of 100",
+  "suggestion": "Someone with a {CD} profile could strengthen this team by spotting errors in the data and speaking up even after most people have backed the plan.",
+  "breakdown": "How the score works",
+  "formula": "This example averages four ratings for the whole team and rounds to the nearest whole number. 1 means almost never and 100 means almost always.",
+  "criteria": [
+    "Assign tasks in advance",
+    "Share information on time",
+    "Discuss disagreements before starting",
+    "Meet deadlines"
+  ],
+  "levels": [
+    "The team struggles to coordinate.",
+    "The team sometimes struggles to work together.",
+    "The team works well together.",
+    "The team works very well together."
+  ],
+  "factors": [
+    "People sometimes start work without knowing who owns each task.",
+    "Important information can reach people too late.",
+    "Decisions sometimes come before everyone has had a chance to speak.",
+    "Check deadlines for tasks that depend on each other."
+  ],
+  "steady": "People coordinate their work and follow through on commitments.",
+  "tied": "Start with a shared plan and agree on how to handle disagreements.",
+  "profiles": "Profiles and roles",
+  "about": "About DISC",
+  "person": "Team member and role",
+  "guide": "The letter beside each name marks the highest DISC score. A CD profile combines attention to detail (C) with assertiveness (D).",
+  "scales": [
+    "James Carter takes the lead when the team needs a decision.",
+    "Emma Wilson gets people interested and draws them into the discussion.",
+    "Maya Patel helps people find common ground. Ethan Miller keeps work on track.",
+    "Daniel Brooks checks the figures for discrepancies before work starts."
+  ],
+  "say": "What to say",
+  "brief": "Assign a task",
+  "dispute": "Resolve a disagreement",
+  "conflictTitle": "How two can end up deciding for five",
+  "conflict": "James Carter proposes a plan and Emma Wilson immediately backs it. Daniel Brooks is still checking the numbers. Maya Patel hesitates to interrupt. Ethan Miller takes silence for agreement and assigns tasks. By the time concerns surface, some work needs to be redone.",
+  "planTitle": "How to work better with this team",
+  "beforeTitle": "Before the meeting",
+  "before": "Daniel Brooks checks the numbers and Emma Wilson gathers alternative proposals.",
+  "duringTitle": "At the meeting",
+  "during": "Maya Patel gives everyone a turn. Then James Carter chooses a plan and Ethan Miller confirms who will do what by when.",
+  "separateTitle": "When should you split the team?",
+  "separate": "If disagreements keep delaying work across several tasks, try giving smaller groups independent tasks for a while. Compare how often they meet deadlines and need to redo work.",
+  "consent": "The team PDF includes only people who consent. At least three people in one group must consent.",
+  "people": [
+    {
+      "name": "James Carter",
+      "role": "Leads discussions",
+      "style": "Likes to talk ideas through, take the lead and have the final say. Be brief about the goal and make clear what he can decide.",
+      "brief": "“Bring two options. Hear everyone’s concerns and pick the one we can deliver on time.”",
+      "dispute": "“What evidence might change your mind? Let’s check that first.”"
+    },
+    {
+      "name": "Daniel Brooks",
+      "role": "Checks the data",
+      "style": "Enjoys working with numbers and spots details others miss. Share the data early and agree on what to check first.",
+      "brief": "“Compare both plans. Flag any differences in the figures that could affect our choice before we meet.”",
+      "dispute": "“Which risk concerns you most? Walk us through the evidence and what you’d change.”"
+    },
+    {
+      "name": "Emma Wilson",
+      "role": "Gets people involved",
+      "style": "Builds enthusiasm for new ideas. Her early support for one option can make it harder to disagree. Ask her to gather alternatives first.",
+      "brief": "“Find out what other options people see. Give each a short introduction when we meet.”",
+      "dispute": "“Who haven’t we heard from? Can you bring them into the conversation?”"
+    },
+    {
+      "name": "Maya Patel",
+      "role": "Surfaces concerns",
+      "style": "Listens well and notices tension. She may hold back her own concerns to keep the peace. Ask her privately before the meeting.",
+      "brief": "“Collect the questions we haven’t answered yet. What concerns do you have yourself?”",
+      "dispute": "“Where do both sides agree? Let’s write down what’s still open.”"
+    },
+    {
+      "name": "Ethan Miller",
+      "role": "Coordinates delivery",
+      "style": "Turns agreements into tasks and tracks deadlines. Distinguish firm decisions from points still up for debate.",
+      "brief": "“Once we pick a plan, write down owners and deadlines. Ask everyone to confirm their part.”",
+      "dispute": "“Which tasks can start now and which depend on this decision?”"
+    }
+  ]
+}

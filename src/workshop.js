@@ -19,6 +19,10 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
   const src = root + 'kit/' + slide.img + '.jpg';
   const times = ['00–05','05–20','20–30','30–45','45–55','55–60'];
   const plan = times.map((time,i)=>[time,w['step'+(i+1)],w.plan[i]]);
+  const counts = {D:0,I:0,S:0,C:0};
+  for(const row of require('./cabinet/team-scores.json'))counts['DISC'[row.indexOf(Math.max(...row))]]++;
+  const sampleLink = process.env.CABINET_SITE==='0' ? '' :
+    `<p><a class="ws-textlink" href="account/#team-sample">${esc(require('./locales/cabinet/team-sample/'+L.lang+'.json').open)} ${arrow}</a></p>`;
   const min = packs[0].from;
   const digits = services.currency === 'RUB' ? 0 : 2;
   const money = n => esc(t.money.replace('{n}', () => n.toLocaleString(L.dateLocale,
@@ -111,7 +115,8 @@ function landing({L, esc, arrow, root, packs, kit, months, note, methods}) {
         <div class="ws-label">${esc(w.mapLabel)}</div>
         <h2>${esc(materials.inside[3].title)}</h2>
         <p>${esc(w.mapIntro)}</p>
-        ${Object.entries({D:4,I:2,S:1,C:3}).map(([k,n])=>`<div class="ws-bar"><strong style="--tone:var(--${k.toLowerCase()})">${k}</strong><span>${esc(L.keys[k])}</span><i style="--tone:var(--${k.toLowerCase()});--n:${n}"></i><b>${n}</b></div>`).join('')}
+        ${Object.entries(counts).map(([k,n])=>`<div class="ws-bar"><strong style="--tone:var(--${k.toLowerCase()})">${k}</strong><span>${esc(L.keys[k])}</span><i style="--tone:var(--${k.toLowerCase()});--share:${n/Math.max(...Object.values(counts))*100}%"></i><b>${n}</b></div>`).join('')}
+        ${sampleLink}
       </div>
       <div>
         <h3>${esc(w.decisions)}</h3>

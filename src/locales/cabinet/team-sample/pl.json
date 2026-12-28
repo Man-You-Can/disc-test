@@ -1,0 +1,90 @@
+{
+  "title": "Przykładowy raport DISC dla zespołu",
+  "open": "Otwórz przykładowy raport zespołu",
+  "meta": "5 osób · Fikcyjne dane i wyniki",
+  "cohesion": "Zgranie zespołu",
+  "outOf": "na 100",
+  "suggestion": "Zespół mogłaby wzmocnić osoba o profilu {CD}, która zauważa błędy w danych i mówi o nich otwarcie, nawet gdy większość już poparła plan.",
+  "breakdown": "Jak obliczamy wynik",
+  "formula": "W przykładzie wynik to zaokrąglona średnia czterech ocen pracy całego zespołu. 1 oznacza „prawie nigdy”, a 100 „prawie zawsze”.",
+  "criteria": [
+    "Dzielą zadania z wyprzedzeniem",
+    "Na czas przekazują informacje",
+    "Omawiają różnice zdań przed rozpoczęciem pracy",
+    "Dotrzymują terminów"
+  ],
+  "levels": [
+    "Zespołowi trudno jest koordynować pracę.",
+    "Zespół nie zawsze działa zgodnie.",
+    "Zespół dobrze ze sobą współpracuje.",
+    "Zespół jest bardzo dobrze zgrany."
+  ],
+  "factors": [
+    "Na początku nie zawsze wiadomo, kto za co odpowiada.",
+    "Ważne dane czasem docierają za późno.",
+    "Czasem decyzja zapada, zanim wszyscy zdążą się wypowiedzieć.",
+    "Warto wcześniej uzgodnić terminy zależnych od siebie zadań."
+  ],
+  "steady": "Członkowie zespołu uzgadniają działania i wywiązują się z ustaleń.",
+  "tied": "Zacznijcie od wspólnego planu i ustalcie, jak omawiać sporne kwestie.",
+  "profiles": "Profile i role",
+  "about": "Skale DISC",
+  "person": "Osoba i rola",
+  "guide": "Litera przy nazwisku wskazuje najwyższy wynik DISC. Profil CD łączy dbałość o szczegóły (C) ze stanowczością (D).",
+  "scales": [
+    "Jan Kowalski chętnie przejmuje inicjatywę, gdy trzeba podjąć decyzję.",
+    "Anna Wiśniewska potrafi zainteresować innych pomysłem i włączyć ich do rozmowy.",
+    "Maria Zielińska pomaga dojść do porozumienia, a Piotr Wójcik pilnuje realizacji planu.",
+    "Aleksander Nowak wychwytuje rozbieżności w liczbach przed rozpoczęciem pracy."
+  ],
+  "say": "Jak rozmawiać",
+  "brief": "Zlecanie zadania",
+  "dispute": "W razie sporu",
+  "conflictTitle": "Gdy dwie osoby decydują za pięć",
+  "conflict": "Jan Kowalski przedstawia plan, a Anna Wiśniewska od razu go popiera. Aleksander Nowak wciąż sprawdza liczby, a Maria Zielińska nie chce przerywać. Piotr Wójcik uznaje milczenie za zgodę i rozdziela zadania. Gdy padają pierwsze zastrzeżenia, część pracy trzeba już wykonać od nowa.",
+  "planTitle": "Jak usprawnić współpracę w tym składzie",
+  "beforeTitle": "Przed spotkaniem",
+  "before": "Aleksander Nowak sprawdza dane, a Anna Wiśniewska zbiera inne propozycje.",
+  "duringTitle": "Na spotkaniu",
+  "during": "Maria Zielińska udziela wszystkim głosu. Następnie Jan Kowalski wybiera plan, a Piotr Wójcik ustala, kto co zrobi i w jakim terminie.",
+  "separateTitle": "Kiedy warto podzielić zespół?",
+  "separate": "Jeśli przy kolejnych zadaniach spory nadal powodują opóźnienia, na pewien czas przydzielcie mniejszym grupom niezależne zadania. Porównajcie liczbę opóźnień i poprawek.",
+  "consent": "Raport PDF obejmuje tylko osoby, które wyraziły zgodę. Potrzebna jest zgoda przynajmniej trzech osób z jednej grupy.",
+  "people": [
+    {
+      "name": "Jan Kowalski",
+      "role": "Prowadzi dyskusję",
+      "style": "Lubi rozmowę, chętnie przewodzi i chce mieć ostatnie słowo. Krótko przedstaw cel i wyjaśnij, o czym może sam zdecydować.",
+      "brief": "„Pokaż dwie możliwości. Wysłuchaj zastrzeżeń i wybierz tę, którą zdążymy zrealizować”.",
+      "dispute": "„Jaki fakt mógłby zmienić twoją opinię? Sprawdźmy go najpierw”."
+    },
+    {
+      "name": "Aleksander Nowak",
+      "role": "Sprawdza dane",
+      "style": "Lubi analizować liczby i dostrzega pomijane szczegóły. Prześlij dane wcześniej i ustal, co trzeba sprawdzić w pierwszej kolejności.",
+      "brief": "„Porównaj oba plany. Przed spotkaniem zaznacz różnice, które mogą wpłynąć na wybór”.",
+      "dispute": "„Które ryzyko jest największe? Pokaż dane i zaproponuj zmianę”."
+    },
+    {
+      "name": "Anna Wiśniewska",
+      "role": "Angażuje innych",
+      "style": "Zaraża entuzjazmem, ale gdy szybko poprze pomysł, innym trudniej się sprzeciwić. Poproś ją o zebranie alternatyw.",
+      "brief": "„Zapytaj innych, jakie widzą możliwości. Krótko je przedstaw na spotkaniu”.",
+      "dispute": "„Kto jeszcze nie zabrał głosu? Pomóż tej osobie włączyć się do rozmowy”."
+    },
+    {
+      "name": "Maria Zielińska",
+      "role": "Zbiera zastrzeżenia",
+      "style": "Słucha uważnie i wyczuwa napięcie. Czasem przemilcza własne obawy. Zapytaj o nie przed spotkaniem.",
+      "brief": "„Zbierz pytania bez odpowiedzi. Co ciebie najbardziej niepokoi?”",
+      "dispute": "„W czym obie strony się zgadzają? Zapiszmy, co pozostaje do rozstrzygnięcia”."
+    },
+    {
+      "name": "Piotr Wójcik",
+      "role": "Koordynuje pracę",
+      "style": "Przekłada ustalenia na zadania i pilnuje terminów. Powiedz mu, co już ustalono, a co wciąż podlega dyskusji.",
+      "brief": "„Po wyborze planu zapisz zadania i terminy. Poproś każdego o potwierdzenie”.",
+      "dispute": "„Od czego możemy zacząć już teraz, a co zależy od tej decyzji?”"
+    }
+  ]
+}

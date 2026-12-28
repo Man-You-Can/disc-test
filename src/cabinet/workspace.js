@@ -62,20 +62,20 @@ function saved(){
     ${q.qty?label(T.total+' · '+money(q.amount,q.currency)):''}</div>
     ${org&&hr()?button('ws-buy',q.qty?T.quote:dict.workspace.enough,'',primary):''}${link('ws-dismiss',T.close)}</div>`;
 }
+/* team sample */
 function example(){
   const w=dict.workspace,{kind,tab}=choice,disc=kind===0,career=kind===2&&!tab;
   const tabs=disc?[T.team,T.report]:kind===1?[T.summary,T.report]:[T.CAREER,'Big Five'];
   const names=dict.discNames;
-  const insight=disc?tab?w.risk:w.meeting:career?w.project:tab?w.plan:w.question;
-  const chart=disc&&!tab?
-    `<div class="sm-figure"><div class="sm-ring"><div><span class="sm-price">6</span>${label(dict.workspace.people)}</div></div>
-      <div class="sm-legend">${names.map((name,i)=>`<div><span class="sm-dot" style="background:${inks[i]}"></span><span class="sm-growth">${E(name)}</span><b>${[2,1,2,1][i]}</b></div>`).join('')}</div></div>`:
-    disc?bars([33,54,83,67],names):career?bars([37,87,61,76,48,44],'RIASEC'.split('').map(k=>dict.questions.cr.names[k])):
+  const heading=`<div class="sm-distribute"><h2>${E(w.example)}</h2><span class="sm-chip">${E(disc?'DISC':career?T.CAREER:'Big Five')}</span></div>
+    <div class="sm-report-nav sm-example-tabs">${tabs.map((t,i)=>button('ws-tab',t,i,'','',press(i===tab))).join('')}</div>`;
+  if(disc&&!tab)return heading+teamSample.preview();
+  const insight=disc?w.risk:career?w.project:tab?w.plan:w.question;
+  const chart=disc?bars([33,54,83,67],names):career?bars([37,87,61,76,48,44],'RIASEC'.split('').map(k=>dict.questions.cr.names[k])):
       bars([68,82,42,71,35],'OCEAN'.split('').map(k=>dict.questions.bf.names[k]));
-  return `<div class="sm-distribute"><h2>${E(w.example)}</h2><span class="sm-chip">${E(disc?'DISC':career?T.CAREER:'Big Five')}</span></div>
-    <div class="sm-report-nav sm-example-tabs">${tabs.map((t,i)=>button('ws-tab',t,i,'','',press(i===tab))).join('')}</div>${chart}
+  return `${heading}${chart}
     <div class="sm-highlight"><b>${E(w.tip)}</b><br>${E(insight)}</div>
-    ${disc&&!tab?note('people',w.consent):note('lock',kind===1&&!tab?w.sharing:w.personal)}`;
+    ${note('lock',kind===1&&!tab?w.sharing:w.personal)}`;
 }
 function costRows(q){
   return q.cart.map(x=>`<div class="sm-distribute"><span>${E(tr(x.sku))}</span><bdi>${x.qty+' × '+money(x.unit,q.currency)}</bdi></div>`).join('')+
@@ -178,7 +178,7 @@ function project(g,tasks,doc){
     <div class="sm-line">${link('open',T.open,doc.id,'file')}${link('download',T.download,doc.id)}</div></div>`;
   if(g&&!g.products.includes('F360'))html+=button('ws-copy',w.another,g.id,'sm-button sm-stretch','resend');
   else html+=button('go',T.results,'results','sm-button sm-stretch','file');
-  return '<div class="sm-box sm-col sm-project">'+html+'</div>';
+  return '<div class="sm-box sm-col sm-project">'+html+link('ws-sample',dict.teamSample.open,'','file')+'</div>';
 }
 function reserve(b,history){
   const w=dict.workspace;
@@ -235,6 +235,7 @@ async function action(a,v){
     case 'ws-tab':
       choice.tab=+v;$('.sm-example').innerHTML=example();
       return $('[data-a=ws-tab][data-v="'+v+'"]').focus({preventScroll:true});
+    case 'ws-sample':return teamSample.open();
     case 'ws-rates':return tariffs();
     case 'ws-step':return setCount(Math.min(max(),Math.max(1,Math.round(choice.count||0)+Number(v))));
     case 'ws-count':return setCount(+v);
