@@ -990,7 +990,7 @@ if(window.smAccount){
   methodsPanel.querySelector('.row a').replaceWith(ring);
   if(selected)main.append(featured);
   if(selected&&canImport&&!account)main.append(info);
-  root.querySelector('.page-title').after(methodsPanel);
+  main.prepend(methodsPanel);
   main.append(rec,full);
   // Keep the two desktop stacks independent. The same panels stay in reading order on narrow screens.
   const library=root.querySelector('.library');
