@@ -112,20 +112,18 @@ function page(d){
     .replace("t.key.toLocaleLowerCase('ru')","t.key")
     .replace('name@example.ru','name@example.com')
     .replaceAll('text-align:left','text-align:start')
-    .replace('40 + 5 × '+code('right')+' = '+code('points'),'<bdi dir="ltr">40 + 5 × '+code('right')+' = '+code('points')+'</bdi>')
     .replace(/<meta name="description".*?>/,'<meta name="description" content="'+L.title+' · '+L.meta+'. '+L.start+'">')
     .replace(/<noscript>.*?<\/noscript>/,'<noscript>'+L.js+'</noscript>')
     .replace(/<div class="intro">[\s\S]*?<\/div>/,'<div class="intro"><p>'+L.start+'</p><p>'+L.intro+'</p><p>'+L.norm+'</p></div>')
     .replace(/<div class="caption">В протокол.*?<\/div>/,'<div class="caption">'+L.csv+'</div>')
     .replace(/const review=miss\.length.*?;\n/,()=> 'const review=miss.length?L.errors+(miss.length<=5?" ("+miss.join(", ")+")":""):answered()===24?L.perfect:L.startSkip;\n')
     .replace(/<ul><li>Все 24.*?<\/ul>/,'<ul><li>'+L.explain+'</li><li>'+L.two+'</li><li>'+L.track+'</li></ul>')
-    .replace(/<p class="caption">Балл по .*?<\/p>/,'<p class="caption">'+L.norm+'</p>')
+    .replace(/<p class="caption">Разбор всех .*?<\/p>/,'<p class="caption">'+L.norm+'</p>')
     .replace(/<span>Даю .*?<\/span>/,'<span><a href="../consent/#thinking" target="_blank" rel="noopener noreferrer">'+L.consent+'</a> <a href="../privacy/#thinking" target="_blank" rel="noopener noreferrer">'+L.privacy+'</a></span>')
     .replace(/<span>Принимаю .*?<\/span>/,'<span><a href="../offer/#thinking" target="_blank" rel="noopener noreferrer">'+L.terms+'</a> '+L.once+'</span>')
     .replace(/msg.textContent=\(\{'price'.*?;return;/,"msg.textContent=r.error==='price'?L.reprice:r.error==='bad email'?L.bademail:r.error==='pending'?L.pending:L.retry;return;")
     .replace(/const support=.*/,"const support=L.support+' <a href=\"mailto:info@disc-test.org\">info@disc-test.org</a>';")
     .replace(/const help=\(flagged.*/,'const help=(flagged||skip)?L.help:"";')
-    .replace(/live.textContent=\(showScore\?.*/,'live.textContent=(showScore?L.iq+" "+points+". "+L.foot+" "+L.norm+" ":"")+title+". "+details;')
     .replace(/const \{version,letters,header\}/,'const L='+JSON.stringify(L)+';\n  const {version,letters,header}')
     .replace(/name='Стрелка '.*;/,"name=L.arrow+' '+[L.up,L.right,L.down,L.left][a]+', '+L.dot+' '+({1:L.top+' '+L.right,3:L.bottom+' '+L.right,5:L.bottom+' '+L.left,7:L.top+' '+L.left})[b];")
     .replace(/name='Тёмные четверти, '.*;/,"name=L.solid+' '+Array.from(code,v=>[L.top+' '+L.right,L.bottom+' '+L.right,L.bottom+' '+L.left,L.top+' '+L.left][v]).join(', ');")
@@ -157,8 +155,8 @@ function page(d){
  '4 блока, 24 задания.':L.meta,'Начать заново?':L.again+'?','Начать заново':L.again,'Пауза':L.pause,
  'Ответы и отметки этой попытки будут удалены. Скачанные файлы сохранятся.':L.clear,
  'Вы вернётесь к тому же заданию. Время на паузе не учитывается.':L.frozen,'Отмена':L.cancel,'Продолжить':L.resume,
- 'Блок ':L.part+' ','Ответов':L.done,'Ваш ориентировочный IQ':L.iq,'Методика расчета':L.scale,
- 'Тест проходит этап стандартизации.':L.foot,'Верно решено':L.correct,'Проверьте ответы':L.audit,'Ошибок':L.wrong,'Пропущено':L.skipped,'Отмечено':L.flagged,
+ 'Блок ':L.part+' ','Ответов':L.done,'Условные баллы за задания':L.iq,'Больше всего верных решений':require('../result-copy')(lang).best,
+ 'Шкала от 40 до 160 отражает число верных решений. Тест не измеряет IQ.':L.norm,'Верно решено':L.correct,'Проверьте ответы':L.audit,'Ошибок':L.wrong,'Пропущено':L.skipped,'Отмечено':L.flagged,
  'Пропуск':L.skipped,'Верно':L.good,'Ошибка':L.bad,'Ответ ':L.answer+' ','Задание':L.item,
  'Вы пропустили все задания, поэтому балл не рассчитан. Нажмите на номер, чтобы открыть разбор.':L.blank+' '+L.inspect,
  'Нажмите на номер задания, чтобы открыть разбор.':L.inspect,

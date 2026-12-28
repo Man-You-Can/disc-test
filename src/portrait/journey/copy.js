@@ -17,7 +17,7 @@ function copy(L){
    paidPair:L.ui['nav.pair'],team:L.ui['nav.teams'],duo:L.content.bigfive.duo.h1,
    eqName:eq.meta[2],eqCount:eq.ui.count,mixed:soc.flat,
    iqLabels:iq?[iq.m,iq.s,iq.n,iq.v]:['Матрицы','Пространственное мышление','Числовые ряды','Словесные задачи'],
-   iqRight:iq?.correct||'Верно решено',iqSkip:iq?.skipped||'Пропущено заданий',iqInfo:iq?.norm||'Тест проходит стандартизацию.',
+   iqPoints:L.content.tests.iqGuide.seo.points,iqRight:iq?.correct||'Верно решено',iqSkip:iq?.skipped||'Пропущено заданий',iqInfo:iq?.norm||'Эта шкала не измеряет IQ.',
    sep:l==='ru'?' из ':l==='ar'?' من ':' / '};
  for(const [k,v] of Object.entries(j)){
   if((Array.isArray(v)?v:[v]).some(x=>typeof x!=='string'||!x.trim()||/[<>"]/.test(x)))throw Error('Missing or unsafe journey text '+l+'/'+k);

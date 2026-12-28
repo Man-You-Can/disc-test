@@ -494,11 +494,10 @@ main{max-width:798px;margin:clamp(0px,4vw,48px) auto;padding:0 12px}
 #iq-all-ru .testscore .scoretitle {font-size:clamp(16px,3.8cqw,20px);font-weight:680;line-height:1.28;color:var(--ink)}
 #iq-all-ru .testscore .scorevalue {display:flex;align-items:center;color:var(--accent);gap:16px;margin:6px 0 10px;flex-wrap:wrap}
 #iq-all-ru .testscore .scorevalue b {font-size:clamp(44px,9cqw,58px);line-height:1.1;letter-spacing:-.05em}
-#iq-all-ru .testscore .scorevalue span {font-size:14px;font-weight:550;color:var(--hint);line-height:1.45}
-#iq-all-ru .testscore .scorebar {height:7px;border-radius:4px;background:var(--paper);margin:7px 5px 0;position:relative}
+#iq-all-ru .testscore .scorebar {height:7px;border-radius:4px;background:var(--paper);margin:7px 5px 12px;position:relative}
 #iq-all-ru .testscore .scorebar span {display:block;height:100%;background:var(--accent);border-radius:4px;position:relative}
 #iq-all-ru .testscore .scorebar span::after {content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:12px;height:12px;border:2px solid var(--tone);border-radius:50%;background:var(--accent)}
-#iq-all-ru .testscore .scaleticks {display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--hint);margin:6px 0 12px}
+#iq-all-ru .testscore summary {cursor:pointer;padding:9px 0;font-weight:650}
 #iq-all-ru .testscore .scorenote {font-size:14px;line-height:1.48;color:var(--ink)}
 #iq-all-ru .countline {font-size:14px;color:var(--hint)}
 #iq-all-ru .overview {display:grid;gap:19px;margin:20px auto}
@@ -1200,14 +1199,21 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     // A linear display scale only. CSV and block scores retain their original units.
     const points=40+5*right;
     const showScore=done && skip<24;
-    const score=showScore?`<div class="testscore">
-      <div class="scoretitle">Ваш ориентировочный IQ*</div>
-      <div class="scorevalue"><b>${points}</b><span>Методика расчета<br>40 + 5 × ${right} = ${points}</span></div>
-      <div class="scorebar" aria-hidden="true"><span style="width:${100*right/24}%"></span></div>
-      <div class="scaleticks" aria-hidden="true"><span>40</span><span>100</span><span>160</span></div>
-      <p class="scorenote">* Тест проходит этап стандартизации.</p>
-    </div>`:'';
+    const counts=banks.map((_,b)=>main.filter(t=>t.b===b&&success(t)).length);
+    const most=Math.max(...counts);
+    const leaders=banks.filter((_,b)=>counts[b]===most).map(bank=>bank.title);
+    const best=showScore&&most&&leaders.length<banks.length
+      ? '<p class="scorenote">Больше всего верных решений · <strong>'+leaders.join(' / ')+'</strong> · <bdi dir="ltr">'+most+' / 6</bdi></p>':'';
     const title=done?`Верно решено ${right} из 24`:'Проверьте ответы';
+    const score=showScore?`<div class="testscore">
+      <h2 class="scoretitle">Верно решено</h2>
+      <div class="scorevalue"><b dir="ltr">${right} / 24</b></div>
+      <div class="scorebar" aria-hidden="true"><span style="width:${100*right/24}%"></span></div>
+      ${best}
+      <details class="scorenote"><summary>Условные баллы за задания</summary>
+      <bdi dir="ltr">40 + 5 × ${right} = ${points}</bdi>
+      <p>Шкала от 40 до 160 отражает число верных решений. Тест не измеряет IQ.</p></details>
+    </div>`:`<h2 class="lead">${title}</h2>`;
     const details=(done?`Ошибок ${24-right-skip}`:`Ответов ${24-skip} из 24`)+` · Пропущено ${skip} · Отмечено ${flagged}`;
     const sections=banks.map((bank,b)=>{
       const list=main.filter(t=>t.b===b);
@@ -1230,12 +1236,12 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       action('csv',local?'Скачать CSV':'Протокол CSV','',false,local?'':'aria-expanded="false"')+
       action('jump-2','Разбор решений','spacer cta'):
       action('last','Назад','ghost')+action('finish','Завершить тест','spacer cta');
-    stage.innerHTML=`<div class="overline">${done?'Результат попытки':'Все четыре блока'}</div>${score}<h2 class="lead">${title}</h2>
-      <div class="countline">${details}</div><div class="overview">${sections}</div>
-      <p class="explainrow">${msg}</p>${help?`<div class="weak">${help}</div>`:''}
+    stage.innerHTML=`<div class="overline">${done?'Результат попытки':'Все четыре блока'}</div>${score}
+      <div class="countline">${details}</div>
+      <p class="explainrow">${msg}</p><div class="overview">${sections}</div>${help?`<div class="weak">${help}</div>`:''}
       <div class="navrow ${done?'tallynav':''}">${buttons}</div>`+
       (done&&!local?`<textarea readonly hidden class="datafile" aria-label="Протокол для копирования">${protocol()}</textarea>`:'');
-    live.textContent=(showScore?'Ваш ориентировочный IQ '+points+' по условной шкале от 40 до 160. Тест проходит этап стандартизации. ':'')+title+'. '+details;
+    live.textContent=title+'. '+details+'. '+msg;
   }
   function questionTop(t,review,edit){
     const tag=t.practice?`Тренировка ${t.i+1} из 2`:`${review?'Разбор':edit?'Правка':'Задание'} ${t.no} из 24`;
@@ -1414,7 +1420,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
       <h2>Разбор ответов и 30 дней практики</h2>
       <p>${review} ${answered()!==24&&miss.length?'Для пропусков покажем, с чего начать.':''}</p>
       <ul><li>Все 24 задания с объяснениями и приёмами проверки.</li><li>60 новых задач с решениями, по две в день. Для шести тем выделим больше повторений.</li><li>Календарь с полями для отметок. Заполняйте его в PDF или на бумаге.</li></ul>
-      <p class="caption">Балл по условной шкале от 40 до 160 доступен бесплатно. В PDF вы получите тот же балл, подробный разбор и тренировки. Тест пока не стандартизирован и не измеряет IQ.</p>
+      <p class="caption">Разбор всех заданий доступен бесплатно. В PDF вы получите тот же результат и программу тренировок на 30 дней. Тест не измеряет IQ.</p>
       <div class="buyline">${sample}<button class="cta reveal-order" type="button" aria-expanded="false">Получить за 990 ₽</button></div>
       <form hidden class="buyform"><label class="address">Почта для получения PDF<input name="email" placeholder="name@example.ru" type="email" autocomplete="email" maxlength="64" required></label>
       <label class="checkline"><input type="checkbox" required name="consent"><span>Даю ${pageLink('../consent/#thinking','согласие на обработку данных')} для заказа. На сервер будут переданы адрес почты, ответы на 24 задания, пропуски и отметки. ${pageLink('../privacy/#thinking','Конфиденциальность')}</span></label>

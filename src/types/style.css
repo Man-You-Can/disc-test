@@ -33,7 +33,7 @@
 #types .ty-axis{margin:22px 0}
 #types .ty-axis>div{font-size:.94em;line-height:1.3}
 #types .ty-axis>div span:last-child{text-align:end}
-#types .ty-on{font-weight:750;color:var(--ty)}
+#types .ty-on{font-weight:750;color:light-dark(var(--ty),#89d6be)}
 #types .ty-meter{gap:4px;margin:9px 0}
 #types .ty-meter i{flex:1;background:#d6e0e7;height:9px;border-radius:3px}
 #types .ty-meter .ty-filled{background:var(--ty)}
@@ -52,3 +52,6 @@
 #ty-order .ty-resume{display:block;margin:15px 0}
 @media(max-width:520px){#types .ty-intro h1{font-size:1.8rem}#types .ty-intro{gap:9px}#types .ty-intro>div{min-width:0}#ty-form label{padding:15px}#types .btn{padding-inline:15px}#types .ty-art{width:21%}}
 @media print{#types button,#ty-buy,#ty-order,.ty-country select,.ty-country label,.ty-country small{display:none!important}}
+#types .ty-country summary{display:list-item;background:transparent;color:inherit;padding:10px 0;text-align:start}
+#types .ty-country summary:hover{text-decoration:underline}
+@media print{#types .ty-country summary{display:none}}

@@ -19,7 +19,7 @@ function journeyRecords(T,esc,date){
  function describe({kind:k,v}){
   if(k==='iq'){
    const right=v.slice(0,4).reduce((a,b)=>a+b);
-   return [J.iqRight+' · '+right+J.sep+'24',J.iqSkip+' · '+v[4]+' · '+(40+right*5)+J.sep+'160. '+J.iqInfo,J.iqLabels];
+   return [J.iqRight+' · '+right+J.sep+'24',J.iqSkip+' · '+v[4]+' · '+J.iqPoints+' · '+(40+right*5)+'. '+J.iqInfo,J.iqLabels];
   }
   if(k==='eq')return [J.eqName,J.eqCount,topics];
   if(k==='types'){

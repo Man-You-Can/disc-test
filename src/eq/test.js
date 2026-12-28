@@ -54,7 +54,7 @@ function test(){
  return top+'<form novalidate>'+progress+body+'<div role="alert" id="error"></div>'+nav+'</form>'+(step?'':method()+'<p class="fine">'+u.privacy+'</p>');
 }
 function topicsPanel(all){
- return '<div class="topics"><h3>'+u.chart+'</h3><p class="sub">'+u.count+' '+u.select+'</p>'+all.map(({k,count})=>'<button type="button" aria-controls="details" aria-pressed="'+(k===topic)+'" data-act="t'+k+'"><span>'+topics[k]+'</span><span class="meter" aria-hidden="true">'+[0,1,2,3].map(j=>'<i class="'+(j<count?'on':'')+'"></i>').join('')+'</span><bdi dir="ltr">'+count+' / 4</bdi></button>').join('')+'</div>';
+ return '<div class="topics"><h3>'+u.chart+'</h3><p class="sub">'+DATA.eqFree+' '+u.count+'</p>'+all.map(({k,count})=>'<button type="button" aria-controls="details" aria-pressed="'+(k===topic)+'" data-act="t'+k+'"><span>'+topics[k]+'</span><span class="meter" aria-hidden="true">'+[0,1,2,3].map(j=>'<i class="'+(j<count?'on':'')+'"></i>').join('')+'</span><bdi dir="ltr">'+count+' / 4</bdi></button>').join('')+'</div>';
 }
 const choice=ch=>'<div class="evidence"><h4>'+ch.title+'</h4><p>'+ch.answer+'</p></div>';
 function summary(a){
@@ -64,7 +64,7 @@ function summary(a){
  const proofs=p.own.map(([s,v,i])=>'<div class="proof"><span>'+s+'</span><b>'+freq[v]+'</b>'+(!demo?button('edit'+i,u.change):'')+'</div>').join('')+
  p.choices.map(ch=>'<div class="proof case"><b>'+ch.title+'</b><p>'+ch.body+'</p><p><strong>'+u.choice+'</strong> · '+ch.answer+'</p>'+(!demo?button('edit'+(20+ch.i),u.change):'')+'</div>').join('');
  const insight=(p.repeat?[first]:p.choices).map(ch=>'<h3>'+(p.repeat?u.look:ch.title)+'</h3><p>'+ch.advice[1]+'</p><div class="cap">'+u.try+'</div><blockquote>'+ch.advice[2]+'</blockquote>').join('');
- return hero(demo?m[1]+' · '+u.sample:u.own,name,'<p>'+intro+'</p>')+
+ return hero(demo?m[1]+' · '+u.sample:u.own,name,'<p><b>'+u.cases+'</b> · '+first.title+' / '+second.title+'</p><p>'+intro+'</p>')+
  '<div class="wrap">'+topicsPanel(all)+'<div id="details" tabindex="-1"><div class="cap">'+topics[topic]+'</div><div class="evidences">'+choice(first)+choice(second)+'</div>'+insight+
  '<details><summary>'+u.more+'</summary>'+proofs+'</details>'+button('paper',u.fragment+' '+arrow,'soft')+'</div></div>'+
  '<p class="fine">'+u.how2+'</p><div class="nav">'+button('resume',back+' '+(demo?u.resume:u.change))+button('print',u.print,'soft')+'</div>'+method();

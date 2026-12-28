@@ -68,7 +68,10 @@ async function run(b,lang){
   await p.evaluate(s=>{for(let j=1;j<20;j++){
    document.querySelector('#ty-form input[value="'+s[j]+'"]').click();document.querySelector('#ty-form [type=submit]').click();
   }},input);
-  await p.click('#esSkip');await p.waitForSelector('#ty-market');
+  await p.click('#esSkip');await p.waitForSelector('.ty-country summary');
+  assert(!await p.isVisible('#ty-market'));
+  assert(await p.isVisible('#ty-run .ty-tip'));
+  await p.click('.ty-country summary');await p.waitForSelector('#ty-market');
   assert.equal(await p.textContent('#ty-code'),'');
   assert.equal(await p.textContent('#ty-run h1'),types.read(lang).names[expected.index]);
   await p.selectOption('#ty-market','RU');assert.equal(await p.textContent('#ty-code'),notation(expected.scores,'RU'));

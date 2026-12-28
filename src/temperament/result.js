@@ -4,7 +4,10 @@ function showTemperament(root,flow,L,B,current,remaining,completed,onNext,onRese
   const tabs=Array.from(root.querySelectorAll('.tp-tabs button'));
   const detail=(texts,p,q,band)=>Math.abs(p-q)>=30&&flow.band(p)!==flow.band(q)?texts[p>q?'first':'second']:texts[band];
   set('over',id==='MM'?L.over:id.includes('M')?L.two:L.one);
-  set('heading',line[0]);set('lead',line[1]);
+  set('heading',line[0]);
+  const axis=id.indexOf('M');
+  const why=axis>=0 && id!=='MM' ? ' '+flow.format(L.middle,{axis:L.axes[axis]}) : '';
+  set('lead',line[1]+why);
   set('note',L.note);
   const units=new Intl.PluralRules(document.documentElement.lang).select(remaining);
   const unit=L.questionUnits?.[units==='one'?0:units==='few'?1:2]||'';

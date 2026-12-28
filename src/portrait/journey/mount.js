@@ -42,13 +42,16 @@ function installJourney(tests,css,endpoint){
   const host=document.createElement('div');
   host.className='sm-trail ym-hide-content no-print';
   host.setAttribute('data-nosnippet','');
-  if(afterResult)element.append(host);else element.prepend(host);
+  // Keep the result and first practical step together, including on restored attempts.
+  const before={1:'#extOffer',2:'#bfBuy',3:'#tp-callout',4:'#ct-offer',5:'#at-offer',7:'.fine'};
+  const anchor=!afterResult&&before[current]&&element.querySelector(before[current]);
+  if(anchor)anchor.before(host);else element.append(host);
   let sidebar;
   if(current===1){
    sidebar=document.createElement('aside');
    sidebar.className='sm-aside ym-hide-content no-print';
    sidebar.setAttribute('aria-label',J.testsTitle);
-   host.after(sidebar);
+   element.append(sidebar);
   }
   const transfer=pending(current,v,at,attempt);
   if(current!==5&&current!==11)transfer();

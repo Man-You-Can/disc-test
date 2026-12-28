@@ -31,7 +31,7 @@ const sample=lang=>'profile-example-'+lang+'.pdf';
 function page(L,e,regular,endpoint){
  const lang=L.lang,d=read(lang),{ui:u,labels,extra:x}=d,a=card(L),p=product(lang,regular);
  const art=source('profile.svg'),model=source('model.js').split('if(typeof module')[0];
- const pageJs='(function(){\n'+model+'\n'+source('checkout.js')+'\n'+source('run.js')+'\nrun('+safe({...d,start:a.button,product:p,endpoint,sample:sample(lang)})+');\n})();';
+ const pageJs='(function(){\n'+model+'\n'+source('checkout.js')+'\n'+source('run.js')+'\nrun('+safe({...d,letters:require('../result-copy')(lang).letters,start:a.button,product:p,endpoint,sample:sample(lang)})+');\n})();';
  const link='<a href="'+sample(lang)+'" target="_blank" rel="noopener">'+e(x[18])+' ↗</a>';
  return {title:u[0]+' · '+u[3]+' · DISC Test',description:u[1],navKey:'types',
    crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:u[0],sub:prefix}],

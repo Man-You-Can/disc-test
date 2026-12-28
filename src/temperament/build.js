@@ -47,6 +47,8 @@ function page(L, esc, bigfiveCss) {
   <div id="tp-questions" class="ym-hide-content" hidden></div>
   <div id="tp-disc-ru" hidden><div class="tp-inner">${result}</div></div>`;
   const {catalog:unused, home, texts, paper, ...labels}=t;
+  labels.middle=require('../result-copy')(L.lang).middle;
+  labels.axes=[texts.result11,texts.result12];
   labels.nextTitle=texts.result20;
   labels.nextText=texts.result21;
   const {scale,hint,step,count,next,back,items,traits,aspects}=B;

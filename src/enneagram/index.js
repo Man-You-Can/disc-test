@@ -52,7 +52,8 @@ function pages(L,e,endpoint,url){
   list.push([prefix+sub,{title,description,navKey,article:true,files,css,noXbar:true,crumbs:[test,{name:title,sub:prefix+sub}],
    content:'<article id="enneagram">'+body+txt(m[4])+sources+'<div class="ty-actions">'+start+link('../#compare',u[3])+'</div></article>'}]);
  }
- const pageJs='(function(){\n'+source('model.js').split('if(typeof module')[0]+'\n'+source('checkout.js')+'\n'+source('run.js')+'\nrun('+safe({...d,thoughts:example.thoughts,ui,x,h,product:p,endpoint,samples:samples(l)})+');\n})();';
+ const {motive:choiceHint,rules}=require('../result-copy')(l);
+ const pageJs='(function(){\n'+source('model.js').split('if(typeof module')[0]+'\n'+source('checkout.js')+'\n'+source('run.js')+'\nrun('+safe({...d,choiceHint,rules,thoughts:example.thoughts,ui,x,h,product:p,endpoint,samples:samples(l)})+');\n})();';
  const reports=amounts.map((n,k)=>'<section class="ty-panel">'+head(u[4+k])+txt(u[6+k])+'<p><bdi>'+e(p.once.replace('{price}',base.price(l,n,p.currency)))+'</bdi></p>'+link(samples(l)[k],x[18]+' ↗')+'</section>').join('');
  const compare='<section id="compare">'+head(u[3])+txt(example.intro)+'<div class="en-grid">'+['a','b'].map(id=>'<label>'+id.toUpperCase()+'<select id="ty-'+id+'" class="ym-disable-keys"><option value="">—</option>'+types.map((t,i)=>'<option value="'+i+'">'+e(label(i))+'</option>').join('')+'</select></label>').join('')+'</div><div id="ty-pair" data-nosnippet class="ym-hide-content" aria-live="polite"></div><section id="ty-buy-pair" class="ty-panel ym-hide-content" data-nosnippet hidden></section></section>';
  const topics='<section id="types-list">'+head(u[2])+txt(m[8])+grid('')+'<p>'+link('method/#example',example.topic+' →')+'</p>'+'</section>';

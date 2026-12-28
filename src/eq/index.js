@@ -62,7 +62,7 @@ function client(a,lang){
  const local=x=>JSON.stringify(x).replaceAll('<','\\u003c');
  return `(function(){
  const host=document.getElementById('eq-runner'),root=host.attachShadow({mode:'open'}),intro=document.getElementById('eq-welcome');
- const DATA=${local(a.test)};
+ const DATA=${local({...a.test,eqFree:require('../result-copy')(lang).eqFree})};
  ${source('checkout.js')}
  const offer=checkout(${local(product(lang))},${local(a.report[1])});
  let ready=false;

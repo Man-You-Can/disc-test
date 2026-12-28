@@ -1434,6 +1434,7 @@ function renderReport(r, opts){
     '</div>'+
     (topics && cls.flat ? '' : '<p class="lead">'+esc(topics ? topics.intro[cls.key] : prof.summary)+'</p>')+
     (cls.flat ? '<p class="notice">'+t('report.flat')+'</p>' : '')+
+    (topics ? '<p class="result-tip">'+(cls.flat ? esc(L.balancedTip) : '<strong>'+esc(t('pages.profile.develop'))+'</strong> · '+esc(prof.tip))+'</p>' : '')+
     (topics ? '</div>'+resultProfile(topics,sc,st,cls)+
       '<div class="print-only"><p class="small muted ym-hide-content">'+meta+'</p>' : '')+
     '<div class="card graphcard">'+

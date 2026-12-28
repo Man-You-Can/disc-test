@@ -35,7 +35,7 @@ for(const l of langs){
     assert.equal(crumbs.at(-1).item,url);
     assert.equal(crumbs.at(-2).item,base+prefix+(slug?'temperament/':'tests/'));
     if(slug==='faq/')assert.equal(ld.find(x=>x['@type']==='FAQPage').mainEntity.length,(page.match(/class="tp-answer"/g)||[]).length);
-    if(slug==='pdf/')assert.ok(page.includes('id="pmForm"')&&!page.includes('tp-worksheet')&&!page.includes('.pdf"'),url);
+    if(slug==='pdf/')assert.ok(page.includes('id="pmForm"')&&!page.includes('tp-worksheet')&&!/<a\b[^>]*href="(?!\/loyalty-ui\/)[^"]*\.pdf"/i.test(page),url);
   }
   assert.ok(read(prefix+'index.html').includes('data-goal="home-temperament"'));
   const catalog=read(prefix+'tests/index.html'), locale=require('../src/locales/'+l+'.json').content;
@@ -45,7 +45,7 @@ for(const l of langs){
   assert.equal((about.match(/class="df-product"/g)||[]).length,5,l);
   const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
   const list=[items].flat().find(x=>x['@type']==='ItemList');
-  assert.equal(list.itemListElement.length,7,l);
+  assert.equal(list.itemListElement.length,11,l);
   for(const path of ['iq-pilot/','emotional-intelligence/'])
     assert.ok(list.itemListElement.some(x=>x.url===base+prefix+path),l+path);
   for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/'],['career','career-test/'],['attachment','attachment/']]){
@@ -65,7 +65,7 @@ console.log('SEO OK',urls.size,'URLs, metadata, canonical, hreflang, sitemap, JS
 async function checkProfiles(page,lang,url,fit){
   const copy=require('../src/locales/'+lang+'.json');
   require('../src/temperament/build').prepare(copy);
-  const {profiles}=require('../src/typo')(copy).content.temperament;
+  const {profiles,texts}=require('../src/typo')(copy).content.temperament;
   assert.equal(new Set(Object.values(profiles).map(p=>p[1])).size,9,lang);
   await page.setViewportSize({width:320,height:800});
   for(const [x,EN,AS] of [['L',31,29],['M',36,32],['H',40,36]]){
@@ -81,7 +81,9 @@ async function checkProfiles(page,lang,url,fit){
       await page.goto(url+'?profile='+x+y+'#result');
       await page.locator('#tp-heading').waitFor();
       assert.equal(await page.locator('#tp-heading').textContent(),profile[0]);
-      assert.equal(await page.locator('#tp-lead').textContent(),profile[1]);
+      const middle=x==='M'&&y!=='M'?texts.result11:y==='M'&&x!=='M'?texts.result12:'';
+      const reason=middle?' '+require('../src/result-copy')(lang).middle.replace('{axis}',middle):'';
+      assert.equal(await page.locator('#tp-lead').textContent(),profile[1]+reason);
       for(let j=0;j<3;j++){
         await page.locator('.tp-tabs button').nth(j).click();
         assert.equal(await page.locator('#tp-tiptext').textContent(),profile[j+2][2]);

@@ -75,10 +75,11 @@ function run(data){
      Array.from({length:5},(_,k)=>'<i class="'+((k<5-second?0:1)===(pole%2)?'ty-filled':'')+'"></i>').join('')+'</div><p>'+esc(summary[pole])+'</p></section>';
    }).join('');
    stage.innerHTML='<div class="eyebrow">'+esc(u[7])+'</div><h1 tabindex="-1">'+esc(data.names[r.index])+'</h1>'+
-    lines+'<p class="ty-note">'+esc((r.scores.some(v=>v===2||v===3)?x[1]+' ':'')+x[6])+'</p>'+
-    '<div class="ty-country"><label for="ty-market">'+esc(x[2])+' · '+esc(x[3])+'</label>'+
-    '<div><select id="ty-market" autocomplete="off" class="ym-disable-keys"><option value="">'+esc(x[16])+'</option></select> <output id="ty-code" for="ty-market" aria-live="polite"></output></div><small>'+esc(x[17])+'</small></div>'+
+    (r.scores.some(v=>v===2||v===3)?'<p class="ty-close">'+esc(x[1])+'</p>':'')+
     '<div class="ty-tip"><strong>'+esc(u[12])+'</strong><p>'+esc(tips[r.poles[index]])+'</p></div>'+
+    lines+'<p class="ty-note">'+esc(x[6])+'</p>'+
+    '<details class="ty-country"><summary>'+esc(data.letters)+'</summary><label for="ty-market">'+esc(x[3])+'</label>'+
+    '<div><select id="ty-market" autocomplete="off" class="ym-disable-keys"><option value="">'+esc(x[16])+'</option></select> <output id="ty-code" for="ty-market" aria-live="polite"></output></div><small>'+esc(x[17])+'</small></details>'+
     '<button type="button" class="ty-plain" id="ty-restart">'+esc(u[8])+'</button>';
    countries(r.scores);
    el('restart').onclick=()=>{payment.clear();stage.hidden=true;welcome.hidden=false;resume.hidden=false;startButton.focus()};

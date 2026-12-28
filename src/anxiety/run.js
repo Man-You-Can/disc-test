@@ -34,7 +34,8 @@ function mountAnxiety(d){
    run.innerHTML='<div class="ax-box"><h2>'+esc(u[1])+' · <bdi>'+total+' / 21</bdi></h2>'+
     '<strong class="ax-level">'+esc(d.levels[band])+'</strong><meter aria-label="GAD-7" min="0" max="21" value="'+total+'"></meter>'+
     para(n[1])+(limited?'<aside class="ax-tip">'+esc(n[3])+'</aside>':'')+para(n[2])+
-    '<div class="ax-actions">'+button('try',u[3],true)+button('reset',u[2])+'</div></div>';
+    para(d.example)+'<div class="ax-actions">'+button('try',d.exampleLabel,true)+button('reset',u[2])+'</div></div>';
+   info.querySelectorAll('.ax-before').forEach(p=>p.hidden=true);
    info.hidden=false;el('ax-preview').hidden=limited;focus(run);
  }
  function choose(){
@@ -112,7 +113,7 @@ function mountAnxiety(d){
    if(ev.target.closest('a[href="#try"]')){ev.preventDefault();choose();return}
    const elButton=ev.target.closest('[data-ax]');if(!elButton)return;
    const k=elButton.dataset.ax;
-   if(k==='back'){if(step>0){step--;showTest()}else{run.hidden=true;intro.hidden=info.hidden=el('ax-preview').hidden=false;focus(intro)}}
+   if(k==='back'){if(step>0){step--;showTest()}else{info.querySelectorAll('.ax-before').forEach(p=>p.hidden=false);run.hidden=true;intro.hidden=info.hidden=el('ax-preview').hidden=false;focus(intro)}}
    if(k.startsWith('ans')){answers[step]=+k.slice(3);if(++step===8)result();else showTest()}
    if(k==='try')choose();
    if(k==='reset')start();

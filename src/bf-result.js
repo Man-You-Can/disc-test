@@ -9,10 +9,12 @@ function bfResultView(T, traits, sc, advice, tier, date){
   const color=k=>'var(--bf-'+k+')';
   const score=(k,v)=>'<bdi>'+esc(k)+'&nbsp;<strong>'+v+'</strong></bdi>';
   const badge=keys.map(k=>'<i style="background:'+color(k)+';height:'+sc.tr[k]+'%"></i>').join('');
+  const tip=/^[CN]/.test(advice.key)||advice.key==='social'?advice.load:
+    /^O/.test(advice.key)||advice.key==='explore'?advice.interview:advice.space;
   const header='<header class="bf-profile sit-profile"><div><div class="rhead">'+
     '<span class="badge bf-emblem" aria-hidden="true">'+badge+'</span><div class="rtitle">'+
     '<div class="eyebrow">'+esc(R.eyebrow)+'</div><h1 tabindex="-1" id="bfTitle">'+esc(title)+'</h1></div></div>'+
-    '<p class="lead">'+esc(advice.intro)+'</p></div></header>';
+    '<p class="lead">'+esc(advice.intro)+'</p><p class="result-tip">'+esc(tip.advice)+'</p></div></header>';
 
   function graph(){
     const grid=[0,25,50,75,100].map(v=>'<div class="gridline'+(v===50?' v12':'')+'" style="top:'+(100-v)+'%"><span>'+v+'</span></div>').join('');
@@ -46,7 +48,7 @@ function bfResultView(T, traits, sc, advice, tier, date){
 
   function highlights(){
     const items=traits.map(([k,aspects])=>'<section><h3>'+esc(name(k))+'</h3><ul>'+
-      aspects.map(a=>'<li>'+esc(T.aspects[a][tier(sc.asp[a])])+'</li>').join('')+'</ul></section>').join('');
+      aspects.map(a=>'<li><strong>'+esc(label(a))+'</strong> · '+esc(T.aspects[a][tier(sc.asp[a])])+'</li>').join('')+'</ul></section>').join('');
     return '<div class="card bf-highlights no-print">'+items+'<section><h3>'+esc(R.title)+'</h3><p>'+
       esc(R.lead)+'</p></section></div>';
   }

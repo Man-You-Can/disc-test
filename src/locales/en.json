@@ -1103,7 +1103,7 @@
       "eyebrow": "Tests",
       "h1": "6 free tests for IQ, personality, careers and relationships",
       "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
-      "iq": {"name": "IQ test", "text": "Solve puzzles with shapes, numbers and words. Get an IQ estimate and see how to solve each question for free.", "facts": ["24 questions · No time limit", "Free solutions", "Pilot version"], "button": "Take the IQ test"},
+      "iq": {"name": "IQ test", "text": "Try 24 puzzles with shapes, numbers and words. See how many you got right and review every solution for free.", "facts": ["24 questions · No time limit", "Free solutions", "Pilot version"], "button": "Take the IQ test"},
       "iqGuide": {
         "seo": {
           "test": {
@@ -1111,7 +1111,7 @@
             "h1": "Take a free IQ test online",
             "answer": "Try 24 untimed questions on shapes, numbers and words. See your score for each section and every solution right away. No sign-up or email required."
           },
-          "points": "Test score",
+          "points": "Practice points",
           "table": "Sample scores for a 24-question test",
           "questions": [
             {
@@ -1229,7 +1229,7 @@
           "z": "Finish line"
         },
         "results": {
-          "title": "How your estimated IQ is calculated on this test",
+          "title": "How practice points are calculated",
           "lead": "Start at 40 and add 5 points for each correct answer. Move the slider to explore the scale. This example doesn’t access your answers.",
           "first": "How 17 correct answers give 125",
           "p": "With 17 correct answers out of 24, the formula gives 125. Incorrect and skipped answers add zero. The eight practice questions and time taken don’t count. If you skip every question, no score is displayed.",
@@ -1320,7 +1320,7 @@
           },
           "iq": {
             "question": "Which types of problems do I solve best?",
-            "result": "An estimated IQ and a breakdown of your answers across four sections"
+            "result": "Correct answers out of 24 and a breakdown by section"
           }
         },
         "bigfive": {

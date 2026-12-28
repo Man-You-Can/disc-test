@@ -29,8 +29,7 @@ body:has(.sm-trail) #portrait-next{display:none}
  #app.wrap:has(#view>.sm-trail){max-width:1250px}
  #view:has(>.sm-trail){display:grid;grid-template-columns:minmax(0,1fr) clamp(279px,25vw,318px);gap:0 20px;align-items:start}
  #view:has(>.sm-trail)>*{grid-column:1}
- #view:has(>.sm-trail)>.sm-trail{grid-column:1/-1}
- #view:has(>.sm-trail)>.sm-aside{display:block;grid-column:2;grid-row:2/span 7}
+ #view:has(>.sm-trail)>.sm-aside{display:block;grid-column:2;grid-row:1/span 7}
  #profile:has(.sm-trail) .route-layout{grid-template-columns:minmax(0,1fr) clamp(292px,26vw,320px)}
  #profile .sm-aside{display:block}
 }
@@ -54,3 +53,4 @@ body:has(.sm-trail) #portrait-next{display:none}
  #profile .sm-main .panel{padding:14px}
  #profile .sm-current{gap:9px}
 }
+.sit-profile .result-tip{margin:12px 0 0;padding-inline-start:14px;border-inline-start:3px solid var(--accent,currentColor);line-height:1.55}

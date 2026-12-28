@@ -66,14 +66,15 @@ function showJourney(host,config,tests,css){
  const nav=()=>'<nav part="journey-nav" aria-label="'+J.account+'">'+[['route',J.route,'mountain'],['tests',J.tests,'checklist'],['reports',J.reports,'folder'],['ideas',J.ideas,'spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
  const walk=journeyWalk(root,m,art,btn,awardShelf);
  const bar=current?'<div class="line"><a href="'+J.home+'">'+J.account+'</a><span>'+tests[current].name+' · '+J.result+'</span></div>':'';
- root.innerHTML=bar+nav()+walk.mapMarkup()+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="'+J.close+'"')+'</header><div class="sheet"></div></dialog>';
+ const route=current?'<details class="route-fold"><summary>'+J.route+(next?' · '+J.nextTest+' · '+tests[next].name:'')+'</summary>'+walk.mapMarkup()+'</details>':walk.mapMarkup();
+ root.innerHTML=bar+nav()+route+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="'+J.close+'"')+'</header><div class="sheet"></div></dialog>';
  if(current){
   const action=document.createElement('div');action.className='save-route';
   action.innerHTML=btn('save',J.save+' '+ico('right',15))+
    '<small>'+(current===11?J.savePrivate:
     current===5?J.transferNote:
     J.here)+'</small>';
-  $('.scene').after(action);
+  $('.route-fold').after(action);
  }
  const dialog=$('dialog'),tabs=$('nav');
  if(!current&&location.hash==='#reports')activate('reports');
@@ -97,7 +98,7 @@ function showJourney(host,config,tests,css){
  }
  dialog.addEventListener('close',()=>{
   if(dialog.open)return;
-  $('.scene').before(tabs);
+  ($('.route-fold')||$('.scene')).before(tabs);
   activate(dialog.returnValue==='reports'?'reports':'route');
   dialog.returnValue='';
  });
@@ -111,7 +112,7 @@ function showJourney(host,config,tests,css){
  }
  function openTest(k,fromList){
   if(!tests[k])return;
-  if(k===current){dialog.close();scroll(host.parentElement.querySelector('.sit-profile')||host.nextElementSibling||host);return}
+  if(k===current){dialog.close();scroll(host.parentElement.querySelector('h1,h2')||host.parentElement);return}
   dialog.close();
   if(done(k)&&openSaved?.(k,tests[k].kind,fromList))return;
   if(current&&done(k)&&(k>=5||historyRows?.some(x=>x.kind===tests[k].kind)||asDone(k))){
@@ -149,7 +150,7 @@ function showJourney(host,config,tests,css){
     if(!current){if(dialog.open)dialog.close('reports');scroll(document.getElementById('reports'));activate('reports')}
     else location.assign(J.home+'#reports');
     break;
-   case 'route':dialog.close('route');activate('route');scroll(host);walk.panTo(rank(focus));break;
+   case 'route':if(current)$('.route-fold').open=true;dialog.close('route');activate('route');scroll(host);walk.panTo(rank(focus));break;
   }
  }
  root.addEventListener('click',onClick);

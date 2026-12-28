@@ -42,11 +42,12 @@ function pages(L,e,endpoint,url){
  const header=(title,intro)=>'<div class="ax-hero"><div><div class="eyebrow">'+e(m[3])+'</div><h1>'+e(title)+'</h1></div>'+art()+'</div><p class="lead">'+e(intro)+'</p>';
  const order=id=>'<section class="ax-box" id="ty-'+id+'" data-nosnippet hidden></section>';
  const result='<section id="ax-run" data-nosnippet hidden></section>';
- const app=source('checkout.js')+'\n'+source('run.js')+'\nmountAnxiety('+safe({...d,start:a.button,product:p,endpoint})+');';
+ const {exercise:exampleLabel,example}=require('../result-copy')(l);
+ const app=source('checkout.js')+'\n'+source('run.js')+'\nmountAnxiety('+safe({...d,exampleLabel,example,start:a.button,product:p,endpoint})+');';
  const content='<article class="ax" id="anxiety">'+order('order')+'<div id="ax-intro">'+header(m[1],m[2])+
  '<div class="ax-actions"><button type="button" class="btn" id="ax-start">'+e(a.button)+'</button>'+link('#try',u[3])+'</div><p class="ax-small">'+e(n[0])+'</p></div>'+result+
  '<section id="ax-exercise" data-nosnippet hidden></section>'+order('buy')+
- '<div id="ax-info">'+h(s[0])+para(n[1])+para(s[1])+scale+para(n[2])+para(s[4])+hub('','')+
+ '<div id="ax-info">'+h(s[0])+'<div class="ax-before">'+para(n[1])+'</div>'+para(s[1])+scale+'<div class="ax-before">'+para(n[2])+'</div>'+para(s[4])+hub('','')+
  '<section class="ax-box" id="ax-sample">'+h(d.first[0])+para(d.first[1])+link('#try',u[7])+'</section>'+
  '<section id="ax-preview">'+h(b[0])+para(b[1])+'<ol>'+d.contents.map(v=>'<li>'+e(v)+'</li>').join('')+'</ol>'+para(p.once.replace('{price}',price(l,d.amount,d.currency)))+link('#try',u[3])+' · '+link('../portrait/',b[7])+'</section>'+refs([0,1,2,3])+'</div></article>';
  const list=[[prefix,{...common,title:m[1],description:m[2],navKey:'anxiety',content,privacy:n[0],pageJs:'(function(){'+app+'})();',ldType:'WebApplication',application:{applicationCategory:'EducationalApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:p.currency},image:common.ogImage},crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:m[0],sub:prefix}]}]];

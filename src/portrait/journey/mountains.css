@@ -233,3 +233,5 @@
  #selfmio-peaks .tab{font-size:clamp(10px,3.15vw,11px)}
  #selfmio-peaks .steps-heading h3{font-size:14px}
 }
+#selfmio-peaks .route-fold>summary{cursor:pointer;min-height:44px;padding:11px 12px;color:var(--blue);background:var(--wash);border-radius:var(--r);font-weight:600}
+#selfmio-peaks .route-fold[open]>summary{margin-bottom:6px}
