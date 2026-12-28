@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const config=require('../site.config.json'),model=require('../src/portrait/model');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const code=['src/disc-profile.js','src/portrait/disc.js','src/portrait/free.js'].map(read).join('\n');
-const {localDiscScores,portraitDisc}=vm.runInNewContext(code+'\n;({localDiscScores,portraitDisc})');
+const {localDiscScores,discChartScores,portraitDisc}=vm.runInNewContext(code+'\n;({localDiscScores,discChartScores,portraitDisc})');
 const blocks=read('src/template.html').match(/var BLOCK_KEYS = (\[[^\]]+\]);/)[1].match(/[DISC]{4}/g);
 const at=Date.now()-60000;
 const raw={t:new Date(at).toISOString(),
@@ -18,6 +18,12 @@ assert.deepEqual(Object.values(scores.least),[7,4,8,5]);
 for(const r of [null,{}, {...raw,l:raw.m},{...raw,m:raw.m.slice(1)},{...raw,m:['1',...raw.m.slice(1)]}]){
  assert.equal(localDiscScores(r,blocks),null);
 }
+const remote=discChartScores(scores.v,[4,7,8,5]);
+assert.deepEqual(remote.most,scores.most);
+assert.deepEqual(remote.least,scores.least);
+for(const counts of [undefined,[],[4,7,8],[4,7,8,4],[12,4,4,4],[8,2,7,7],[4.5,6.5,8,5]]){
+ assert.equal(discChartScores(scores.v,counts),null);
+}
 for(const lang of config.languages){
  const folder='docs/'+(lang===config.defaultLang?'':lang+'/')+'portrait/';
  const bundle=read(folder+'portrait.js');
@@ -26,7 +32,9 @@ for(const lang of config.languages){
  const M=model(t);
  const render=(v,local)=>portraitDisc({kind:'disc',v,at},local,M,t,copy,String,()=>'');
  assert(t.disc.buy.includes('{price}')&&t.disc.again&&t.discNetOnly&&t.reportPrice);
- for(const local of [scores,null]){
+ assert(t.discNetOnly.includes(t.discSync));
+ assert.equal(render(scores.v,remote),render(scores.v,scores));
+ for(const local of [scores,remote,null]){
    const html=render(scores.v,local);
    assert(html.includes(copy.profiles.I.name)&&html.includes(t.disc.intro.I));
    assert(copy.styles.I.traits.every(trait=>html.includes(trait)));

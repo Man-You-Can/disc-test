@@ -43,9 +43,13 @@ function mountPortrait(endpoint,blocks,T){
      location.reload();
    }
  });
- function read(disc=localDiscScores(get('disc.last'),blocks)){
+ function read(){
    const data=[],add=(kind,at,v)=>{const x=M.clean({kind,at,v});if(x)data.push(x)};
-   if(disc)add('disc',disc.at,disc.v);
+   const disc=localDiscScores(get('disc.last'),blocks);
+   if(disc){
+     const x=M.clean({kind:'disc',at:disc.at,v:disc.v});
+     if(x)data.push({...x,discMost:[...'DISC'].map(k=>disc.most[k])});
+   }
    const b=get('disc.bfLast'),tp=get('disc.temperament.v1')||get('disc.temperament.v1',true);
    if(b&&(/^[1-5]{100}$/.test(b.a)||bf.validSums(b.s))){
      const s=bf.score(bf.validSums(b.s)?{s:b.s}:{a:b.a});
@@ -69,7 +73,7 @@ function mountPortrait(endpoint,blocks,T){
    if(s)el.scrollIntoView({block:'nearest'});
  }
  async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,journey:records?1:undefined,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){
@@ -87,7 +91,15 @@ function mountPortrait(endpoint,blocks,T){
      localStorage.removeItem('selfmio.resume');
    }catch{}
  }
- const fresh=()=>local.filter(x=>!account?.rows.some(y=>y.kind===x.kind&&y.at===x.at));
+ const savedFor=x=>account?.rows.find(r=>r.kind===x.kind&&r.at===x.at);
+ const sameValues=(a,b)=>a.length===b.length&&a.every((n,i)=>n===b[i]);
+ // Offer an explicit upgrade only for the exact saved attempt on this device.
+ const fresh=()=>local.flatMap(x=>{
+   const prev=savedFor(x);
+   if(!prev)return [x];
+   if(x.kind==='disc'&&!prev.discMost&&sameValues(x.v,prev.v))return [{...x,chartFor:prev.id}];
+   return [];
+ });
  const button=(act,txt,cls='')=>`<button type="button" class="${cls}" data-do="${act}">${txt}</button>`;
  const trail=portraitTrail(T,esc),icon=trail.icon;
  const topics={
@@ -128,7 +140,11 @@ function mountPortrait(endpoint,blocks,T){
  }
  // Only send people to a checkout based on this browser's answers when the
  // saved test and the complete local result match. The account has totals only.
- const matchesLocal=(x,data)=>x.kind!=='at'&&data.some(r=>r.kind===x.kind&&r.at===x.at&&r.v.every((v,i)=>v===x.v[i]));
+ function matchesLocal(x,data){
+   const counts=x.discMost||savedFor(x)?.discMost;
+   return x.kind!=='at'&&data.some(r=>r.kind===x.kind&&r.at===x.at&&sameValues(r.v,x.v)&&
+     (!counts||sameValues(counts,r.discMost)));
+ }
  function reportLink(x,primary=false){
    const k=x.kind,cls=primary?'btn disc-buy':'report-link';
    if(k==='tp')return '';
@@ -184,8 +200,7 @@ function mountPortrait(endpoint,blocks,T){
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
  function render(){
-   const disc=localDiscScores(get('disc.last'),blocks);
-   local=read(disc);
+   local=read();
    const saved=account?.rows||[],rows=account?saved:local;
    const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
    const available=fresh(),canImport=available.length>0;
@@ -196,7 +211,8 @@ function mountPortrait(endpoint,blocks,T){
    const source=account?'':canImport?T.device:T.intro;
    const complete=count===5;
    const resume=suggested==='bf'&&canResume(p);
-   const saveAction=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):'';
+   const saveLabel=available.length===1&&available[0].chartFor?T.discSync:T.importLocal+' ('+available.length+')';
+   const saveAction=canImport?button('save',account?saveLabel:T.saveLogin):'';
    const availableLink=k=>awaiting(k)?'#import':testPath(k,p);
    const stepLink=k=>p[k]?'#step-'+k:availableLink(k);
    const minutes=k=>T.minutes.replace('{n}',k==='bf'&&canResume(p)?9:durations[k]);
@@ -211,7 +227,8 @@ function mountPortrait(endpoint,blocks,T){
      `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
    function stepDetails(x){
      if(x.kind!=='disc')return details(x)+`<a class="again" href="${paths[x.kind]}">${T.again} ${T.arrow}</a>`;
-     const scores=matchesLocal(x,local)?disc:null;
+     const counts=savedFor(x)?.discMost||(matchesLocal(x,local)&&local.find(r=>r.kind==='disc').discMost);
+     const scores=discChartScores(x.v,counts);
      return portraitDisc(x,scores,M,T,journeyCopy,esc,icon)+
        `<div class="disc-actions"><a class="btn disc-retry" href="${paths.disc}#test">${esc(T.disc.again)}</a>${reportLink(x,true)}</div>`;
    }
