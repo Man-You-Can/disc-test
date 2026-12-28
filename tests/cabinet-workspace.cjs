@@ -64,6 +64,8 @@ async function run(engine,width){
     const [a,b50,b100]=tariffs[b.lang].standard,units=[a,a,b50,b100];
     switch(op){
       case 'session':return mode==='guest'?{error:'session'}:{orgs:mode==='new'?[]:[org()],invites:[],user:{name:'Алексей',email:'qa@example.invalid'}};
+      case 'pin':return {};
+      case 'register':mode='new';return {};
       case 'login':mode='owner';return {};
       case 'overview':return {balance:balance(),people:12,counts:fresh?{}:{completed:8,assigned:2}};
       case 'groups':return {items:fresh?[]:[
@@ -129,7 +131,7 @@ async function run(engine,width){
       assert.doesNotMatch(await list.innerText(),/undefined|NaN|\{price\}/);
       assert(await page.locator('dialog').evaluate(el=>[el,...el.querySelectorAll('a,bdi,button')].every(e=>e.scrollWidth<=e.clientWidth+1)));
       await page.keyboard.press('Escape');
-      assert.equal(await count('dialog[open]'),0);
+      await page.locator('dialog[open]').waitFor({state:'hidden'});
     }
     assert.equal(calls.length,before,'no company or order calls from materials');
   };
@@ -150,7 +152,7 @@ async function run(engine,width){
         .map(e=>[e.className,e.clientWidth,e.scrollWidth]));
       assert.deepEqual(bad,[],[engine,width,locale,JSON.stringify(bad)].join(' '));
     };
-    assert.equal(await count('dialog[open],[data-a=ws-sample]'),0);
+    assert.equal(await count('dialog[open]'),0);
     assert.equal(await demo.count(),1);
     assert.equal(await demo.getAttribute('aria-label'),copy.title);
     assert.equal(await demo.locator('.sm-result strong').textContent(),'78');
@@ -208,7 +210,7 @@ async function run(engine,width){
       if(label==='owner')assert(await page.evaluate(()=>document.querySelector('.company-nav').getBoundingClientRect().top>=document.querySelector('.account-site').getBoundingClientRect().bottom-1));
     }
     const bad=await page.evaluate(()=>{
-      const broken=[document.documentElement,...document.querySelectorAll('.sm-work,.sm-box,.sm-work button,.sm-work h1,.sm-work h2,.sm-work b,.sm-work .sm-total,.sm-work .sm-example,.sm-work .sm-amounts,.sm-work .sm-figure,.sm-work .sm-score')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2);
+      const broken=[document.documentElement,...document.querySelectorAll('.sign-panel,.sign-code,.sign-fields,.sign-links,.sign-panel button,.sm-advantages,.sm-benefit,.sm-work,.sm-box,.sm-work button,.sm-work h1,.sm-work h2,.sm-work b,.sm-work .sm-total,.sm-work .sm-example,.sm-work .sm-amounts,.sm-work .sm-figure,.sm-work .sm-score')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2);
       return broken.map(e=>[e.className,e.scrollWidth,e.clientWidth,e.textContent.slice(0,32)]);
     });
     if(process.env.SHOTS&&['ru','ar','de','fr'].includes(locale))await page.screenshot({fullPage:true,path:path.join(process.env.SHOTS,locale+'-'+width+'-'+label+'.png')});
@@ -220,6 +222,25 @@ async function run(engine,width){
     for(locale of locales){
       await go('guest','.sm-order-box');
       await check('guest');
+      const sign=page.locator('.sign-panel');
+      assert(await sign.locator('form[data-op=register]').isVisible());
+      assert(await sign.locator('[data-a=auth][data-v=login]').isVisible());
+      assert(await page.evaluate(()=>document.querySelector('.sign-panel').getBoundingClientRect().bottom<=document.querySelector('.sm-advantages').getBoundingClientRect().top));
+      assert.equal(await count('.sm-benefit'),3);
+      assert.equal(await count('.sm-benefit .sm-materials button'),2);
+      assert.equal(await count('.sm-benefit a[href$="#demo=customer"]'),1);
+      const base=pathFor(locale).replace(/business\/account\/$/,'');
+      for(const url of await page.locator('.sm-benefit a').evaluateAll(as=>as.map(a=>a.href))){
+        const pathName=new URL(url).pathname;
+        assert(pathName.startsWith(base)||pathName==='/loyalty-ui/'+locale+'-customer.pdf',url);
+        assert(fs.existsSync(path.join(docs,pathName,pathName.endsWith('/')?'index.html':'')),url);
+      }
+      await click('.sm-benefit summary');
+      assert((await page.innerText('.sm-benefit details')).includes('60 − 15 = +45'));
+      await click('.sm-benefit summary');
+      await act('ws-sample');await atSample();
+      await act('ws-entry');
+      await theme('dark','.sign-panel');
       await theme('dark','.sm-order-box');
       await materials();
       await theme('light','.sm-order-box');
@@ -229,7 +250,7 @@ async function run(engine,width){
         const jump=page.locator('.sm-order-shortcut');
         assert(await jump.isVisible());
         assert(clean(await jump.textContent()).includes(catalogPrice(locale,10*standard[0])));
-        assert(await page.evaluate(()=>document.querySelector('.team-demo').getBoundingClientRect().top<innerHeight));
+        assert(await page.evaluate(()=>document.querySelector('.sign-switch').getBoundingClientRect().bottom<innerHeight));
         await jump.click();
         assert(await page.locator('.sm-order-box').evaluate(el=>{
           const rect=el.getBoundingClientRect();
@@ -266,7 +287,8 @@ async function run(engine,width){
       await act('ws-buy');await ready('form[data-op=register]');
       assert(clean(await page.textContent('.sm-saved')).includes(catalogPrice(locale,packagePrice)));
       assert(!('region' in await page.evaluate(()=>JSON.parse(sessionStorage.getItem('selfmio.company.choice')))));
-      await act('ws-welcome');await ready('.sm-intent');
+      await act('ws-dismiss');assert.equal(await count('.sm-saved'),0);
+      assert.equal(await page.inputValue('[name=ws-count]'),'25');
       await page.goto(new URL('../#map-example',host+pathFor(locale)).href);
       const map=page.locator('#map-example');
       await map.waitFor();
@@ -298,10 +320,37 @@ async function run(engine,width){
       await theme('light','#company-controls');
     }
     locale='ru';
-    await go('guest','.sm-order-box');
+    await go('guest','.sm-order-box','#register');
+    const signup='form[data-op=register]';
+    await page.fill(signup+' [name=name]','QA');
+    await page.fill(signup+' [name=email]','qa@example.invalid');
+    await page.fill(signup+' [name=password]','password-1234');
+    await act('pin');await ready('#notice:not(:empty)');
+    assert.equal(calls.find(x=>x.op==='pin').b.purpose,'register');
+    await page.fill(signup+' [name=pin]','1234');
+    await page.check(signup+' [name=terms]');
+    await act('ws-buy');
+    assert.equal(await page.inputValue(signup+' [name=pin]'),'1234');
+    assert.equal(await page.inputValue(signup+' [name=name]'),'QA');
+    await act('ws-dismiss');
+    await click(signup+' button[type=submit]');await ready('[data-op=company]');
+    assert.equal(calls.find(x=>x.op==='register').b.terms,true);
+    await go('guest','.sm-order-box','#login');
+    await ready('form[data-op=login]');
+    await act('auth','register');await page.fill('[name=email]','qa@example.invalid');
+    await page.fill('[name=name]','QA');
+    for(const to of ['ar','ru']){
+      await click('#language summary');await click('#language a[data-lang='+to+']');
+      await ready('html[data-locale="'+to+'"] .sign-in');
+      assert.equal(await page.inputValue('[name=name]'),'QA');
+      assert.equal(await page.inputValue('[name=email]'),'qa@example.invalid');
+    }
     await act('ws-invite');await ready('form[data-op=login]');
+    assert.equal(await page.inputValue('[name=email]'),'qa@example.invalid');
     await act('auth','reset');await ready('form[data-op=reset]');
-    await act('ws-welcome');await ready('.sm-order-box');
+    assert.equal(await page.inputValue('[name=email]'),'qa@example.invalid');
+    await act('auth','login');await ready('.sm-order-box');
+    await act('auth','register');
     const field='[name=ws-count]';
     await page.fill(field,'0');assert.equal(await count('[data-a=ws-buy]'),0);
     await page.fill(field,'1');assert((await page.innerText('.sm-total')).includes('2 ×'));
@@ -349,13 +398,13 @@ async function run(engine,width){
     await act('ws-kind',2);await act('ws-buy');await ready('[data-a=order]');
     for(const k of ['BF','CAREER'])assert.equal(await page.inputValue('[name=qty_'+k+']'),'10');
     for(const [m,s,sub] of [['member','footer',''],['blocked','[data-a=refresh]',''],['new','[data-op=company]',''],['guest','[data-op=login]','tests/'],
-      ['guest','[data-op=login]','#login'],['guest','[data-op=register]','#invite=demo'],['guest','[data-op=consult]','#consult'],
+      ['guest','[data-op=register]','#invite=demo'],['guest','[data-op=consult]','#consult'],
       ['guest','[data-confirmed]','#confirm=register.example']]){
       await go(m,s,sub);assert.equal(await count('.sm-draft,.sm-order-box,.team-demo,.sm-materials'),0);
       assert(!calls.some(x=>['overview','groups','payments','tasks'].includes(x.op)));
     }
     assert.deepEqual(errors,[]);
-    console.log(engine,width,locales.length,'locales, configurator, roles, stock, drafts, reports, checkout and entry links OK');
+    console.log(engine,width,locales.length,'locales, entry forms, benefits, configurator, roles, stock, drafts, reports, checkout and entry links OK');
   }catch(e){console.error({locale,mode,engine,width,errors,calls:calls.map(x=>x.op)});throw e;}
   finally{await browser.close();}
 }

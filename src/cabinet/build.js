@@ -32,16 +32,18 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter,materials)
   accountHeader??=require('../navigation/account-header')(locales);
   const dir=path.join(out,'cabinet');
   fs.mkdirSync(dir,{recursive:true});
-  const data={},workspace=require('../locales/cabinet/workspace.json');
+  const data={},workspace=require('../locales/cabinet/workspace.json'),entryCopy=require('../locales/cabinet/entry.json');
   for(const lang of Object.keys(languages)){
     const L=require('../locales/'+lang+'.json');
     if(Object.keys(workspace[lang]).join()!==Object.keys(workspace.en).join()||Object.values(workspace[lang]).some(x=>!x.trim()))throw Error('Missing company copy '+lang);
+    if(Object.keys(entryCopy[lang]).join()!==Object.keys(entryCopy.en).join()||Object.values(entryCopy[lang]).some(x=>!x.trim()))throw Error('Missing company entry copy '+lang);
     const {currency,price}=L.content.services;
     if(!['RUB','USD','EUR'].includes(currency)||!price.includes('{price}'))throw Error('Missing report currency '+lang);
     const display={currency,price,locale:L.dateLocale};
     data[lang]={display,help:require('../locales/help/'+lang+'.json').nav,contact:L.ui['nav.contact'],workspace:workspace[lang],discNames:[...'DISC'].map(k=>L.keys[k]),questions:questions(L,lang),navigation:accountHeader.navigation(lang),t:require('../locales/cabinet/'+lang+'.json'),
       confirmation:require('../locales/cabinet/confirmation.json')[lang],
       teamSample:sample.data(lang),materials:materials[lang],
+      companyName:copy[lang][0],entry:entryCopy[lang],
       profiles:Object.fromEntries(Object.entries(L.profiles).map(([k,p])=>[k,{name:p.name,summary:p.summary}])),
       most:L.ui['test.mostHead'].replace(/<br\s*\/?>/g,' '),least:L.ui['test.leastHead'].replace(/<br\s*\/?>/g,' '),
       blocks:JSON.parse(keys.replaceAll("'",'"')).map((k,i)=>[...k].map(c=>L.blocks[i][c]))};
@@ -64,7 +66,7 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter,materials)
   const panels=source('workspace.js').replace('/* estimate */null',()=>`(${require('./estimate')}).bind(null,${tariffs})`)
     .replace('/* team sample */',()=>sample.workspace);
   fs.writeFileSync(path.join(dir,'app.js'),accountCounter+'\n'+source('app.js').replace('/* workspace */',()=>panels)+'\n'+accountHeader.script+'\n');
-  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+source('workspace.css')+'\n'+source('team-sample.css')+'\n'+accountHeader.css);
+  fs.writeFileSync(path.join(dir,'style.css'),source('style.css')+'\n'+source('workspace.css')+'\n'+source('entry.css')+'\n'+source('team-sample.css')+'\n'+accountHeader.css);
   if(process.env.LOYALTY_SITE==='1'&&process.env.LOYALTY_CABINET!=='0')require('../loyalty/bridge')({dir,data});
   fs.appendFileSync(path.join(dir,'style.css'),'\n'+source('theme.css'));
   const hash=require('node:crypto').createHash('sha256');
@@ -85,7 +87,7 @@ function build(out,locales,endpoint,keys,accountHeader,accountCounter,materials)
 <meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ${new URL(endpoint).origin}; base-uri 'none'; form-action 'none'; img-src 'self' data:; frame-src blob:">
-<title>${sub?t.mine:t.title} · DISC</title><link rel="icon" href="/favicon.svg?v=selfmio" type="image/svg+xml">
+<title>${sub?t.mine:data[L.lang].companyName} · DISC</title><link rel="icon" href="/favicon.svg?v=selfmio" type="image/svg+xml">
 <link rel="stylesheet" href="/cabinet/fonts.css"><link rel="stylesheet" href="/cabinet/style.css?v=${version}">
 <script defer src="/cabinet/data.js?v=${version}"></script><script defer src="/cabinet/locale-${L.lang}.js?v=${version}"></script><script defer src="/cabinet/app.js?v=${version}"></script></head>
 <body>${accountHeader.render(L,code=>account(code)+sub,'company',t.locale)}

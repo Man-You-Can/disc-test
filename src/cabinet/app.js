@@ -27,10 +27,15 @@ async function switchLanguage(next){
   const draft=mode==='create'&&Object.fromEntries(new FormData($('[data-op=company]')));
   lang=next;dict=CABINET.data[next];T=dict.t;base=account(next);
   root.lang=lang==='pt'?'pt-BR':lang;root.dataset.locale=lang;root.dir=lang==='ar'?'rtl':'ltr';
-  document.title=(mode==='mine'?T.mine:T.title)+' · DISC';
+  document.title=(mode==='mine'?T.mine:dict.companyName)+' · DISC';
   history.replaceState(null,'',base+testsPath());
-  if(!session&&mode==='welcome')return workspace.guest();
-  if(!session&&mode!=='consult')return auth(mode,$('[name=email]')?.value,!!$('[data-confirmed]'));
+  if(!session&&mode!=='consult'){
+    const f=main.querySelector('.auth form');
+    const name=f?.elements.namedItem('name')?.value;
+    auth(mode,f?.elements.email?.value,!!f?.querySelector('[data-confirmed]'));
+    if(name)main.querySelector('.auth [name=name]').value=name;
+    return;
+  }
   if(test){
     const inputs=[...main.querySelectorAll('input,select')].map(x=>({name:x.name,value:x.value,checked:x.checked}));
     const offset=scrollY;
@@ -210,16 +215,30 @@ function auth(mode='login',addr='',confirmed=false){
   main.removeAttribute('aria-busy');main.className='';
   screen=mode;
   header();
-  const pin=mode!=='login'&&!confirmed;
-  main.innerHTML=(!token&&!testsPath()?btn('ws-welcome','back','','quiet')+workspace.reminder():'')+`<div class="auth"><div><div class="mark"><i></i><i></i><i></i><i></i></div><h1>${T.title}</h1>
-    <p>${T.intro}</p><p>${T.introHint}</p>${go('consult')}<p>${helpLinks(token||mode==='register'?'invited':'password')}</p></div>
-    ${section(mode,form(mode,(mode==='register'?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
-      (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
-        `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
-      input('password','password','',`required minlength="10" maxlength="200" autocomplete="${mode==='login'?'current':'new'}-password"`)+
-      (pin?btn('pin','code',mode)+input('pin','text','','required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code"'):'')+
-      (mode==='register'?terms()+check('terms','accountTerms',false,'required'):''),mode)+
-      '<div class="actions">'+['login','register','reset'].filter(m=>m!==mode).map(m=>btn('auth',m,m,'quiet')).join('')+'</div>')}</div>`;
+  const pin=mode!=='login'&&!confirmed,register=mode==='register';
+  const landing=!token&&!testsPath()&&!confirmed&&!workspace.returning()&&mode!=='reset';
+  const code=pin?'<div class="sign-code">'+input('pin','text','','required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code"')+btn('pin','code',mode)+'</div>':'';
+  const fields=(register?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
+    (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
+      `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
+    input('password','password','',`required minlength="10" maxlength="200" autocomplete="${mode==='login'?'current':'new'}-password"`)+code;
+  const consent=register?terms()+check('terms','accountTerms',false,'required'):'';
+  const modes=['register','login'].map(k=>`<button type="button" data-a="auth" data-v="${k}" aria-pressed="${mode===k}">${E(tr(k))}</button>`).join('');
+  const panel=`<section class="sign-panel" aria-label="${E(tr(mode))}">
+    ${mode==='reset'?'<h2>'+E(T.reset)+'</h2>':'<div class="sign-switch">'+modes+'</div>'}
+    ${form(mode,'<div class="sign-fields">'+fields+'</div>'+consent,mode)}
+    ${mode==='login'?btn('auth','reset','reset','quiet'):mode==='reset'?btn('auth','login','login','quiet'):''}
+    </section>`;
+  const u=dict.entry;
+  main.innerHTML=`<div class="auth sign-in"><div class="sign-copy">
+    ${landing?workspace.welcomeArt():''}
+    <h1>${E(dict.companyName)}</h1>
+    ${landing&&register?`<p class="sign-time">${E(u.minute)}</p><p class="sign-next">${E(u.setup)}</p>`:
+      `<p class="sign-next">${E(mode==='reset'?T.pinHint:token||testsPath()||mode==='login'?T.introHint:T.intro)}</p>`}
+    <div class="sign-order">${workspace.reminder()}</div>
+    <div class="sign-links">${landing&&register?btn('ws-invite',dict.workspace.invited,'','quiet'):''}
+      ${helpLinks(token?'invited':register?'company':'password')}</div>
+    </div>${panel}</div>`+(landing?workspace.guest():'');
 }
 function consultation(){
   const u=session?.user||{};
@@ -634,7 +653,7 @@ async function boot(want='',choose){
   try{session=await api('session');visit('signed');}catch(e){
     if(e.api!=='session')throw e;
     if(want==='consult')return navigate('consult');
-    if(!want&&!token&&!workspace.returning()&&!location.pathname.endsWith('/tests/'))return workspace.guest();
+    if(!want&&!token&&!workspace.returning()&&!location.pathname.endsWith('/tests/'))return auth('register');
     return auth(want==='register'||token?'register':'login');
   }
   // Return only to our local 360 start page. The fragment grants no access.
@@ -660,7 +679,12 @@ async function click(a,v,el){
   const p=tmp.people?.find(x=>x.id===v);
   switch(a){
     case 'go':return navigate(v);
-    case 'auth':return auth(v,$('input[name=email]')?.value);
+    case 'auth':{
+      if(screen===v)return;
+      auth(v,main.querySelector('.auth [name=email]')?.value);
+      main.querySelector('.sign-switch [aria-pressed=true]')?.focus({preventScroll:true});
+      return;
+    }
     case 'close':return close();
     case 'refresh':return screen==='consult'||!session||screen==='details'?boot():navigate(screen,filters);
     case 'logout':case 'logoutAll':{
@@ -876,7 +900,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(['ws-step','ws-materials'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(['ws-step','ws-materials','auth'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{

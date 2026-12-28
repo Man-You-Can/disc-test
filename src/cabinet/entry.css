@@ -1,0 +1,95 @@
+/* Company sign-up and sign-in use a single form and the same confirmation flow. */
+.auth.sign-in{margin:0 auto 34px;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,76px)}
+.sign-copy{min-width:0}
+.sign-art{display:block;width:151px;height:auto;margin-bottom:20px}
+.sign-copy h1{font-size:clamp(26px,3.35vw,41px);text-wrap:balance;line-height:1.16}
+.auth .sign-time{font-size:17px;font-weight:600;line-height:1.35;color:var(--green);margin:18px 0 0}
+.auth .sign-next{font-size:15px;line-height:1.48;max-width:42ch;margin:9px 0}
+.sign-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--muted);font-size:13px;margin-top:18px}
+.sign-links button{font-size:inherit;min-height:36px;padding:4px 10px;border-color:var(--rule);background:var(--surface);margin-inline-end:4px}
+.sign-links button:hover{border-color:var(--green)}
+.sign-links a{text-decoration:none}
+.sign-links a:hover{text-decoration:underline}
+.sign-order:not(:empty){margin-top:16px}
+.sign-order .sm-saved,.sign-order .sm-content{margin:0;padding-block:0}
+.sign-order .sm-saved{padding:10px 14px}
+.auth section.sign-panel{margin:0;padding:clamp(16px,2.1vw,25px);background:var(--surface);box-shadow:0 6px 24px #172e3b08}
+.sign-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:13px;background:var(--soft);margin-bottom:17px}
+.sign-switch button{min-height:40px;padding:8px 10px;border:0;color:var(--muted);background:transparent}
+.sign-switch button:is([aria-pressed=true],:hover){background:var(--surface);color:var(--ink)}
+.sign-switch button[aria-pressed=true]{box-shadow:0 1px 5px #14213520;color:var(--green)}
+.sign-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px;align-items:end}
+.sign-fields label{margin:0;gap:5px;font-size:13px}
+.sign-fields input{padding:8px 11px}
+.sign-code{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:7px;min-width:0}
+.sign-code button{color:var(--green);padding:10px;font-size:13px;border-color:var(--rule);max-width:14em;background:var(--soft)}
+.sign-code button:hover{border-color:var(--green)}
+.sign-code:has(.verified-email),.sign-fields>.verified-email{display:block;grid-column:1/-1}
+.sign-panel .check,.sign-panel details,.sign-panel details p{font-size:13px;line-height:1.45}
+.sign-panel details{margin-block:14px 10px}
+.sign-panel .check{margin-bottom:15px;font-weight:400}
+.sign-panel .check input{width:18px;height:18px}
+.sign-panel button[type=submit]{width:100%;margin:16px 0 0;min-height:46px;font-size:15px}
+.sign-panel .check+button{margin-top:0}
+.sign-panel .quiet{display:block;margin:6px auto -8px}
+.sm-advantages{display:grid;gap:15px;margin-bottom:12px}
+.sm-advantages>h2,.sm-work .sm-heading h2{font-size:clamp(19px,2.25cqi,24px)}
+.sm-benefits{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.sm-work .sm-benefit{display:flex;flex-direction:column;gap:13px;padding:clamp(16px,2cqi,23px)}
+.sm-work .sm-benefit h3{display:flex;gap:10px;align-items:center;line-height:1.36;font-size:16px}
+.sm-benefit h3 svg,.sm-storage svg{color:var(--action)}
+.sm-work .sm-advantages p{font-size:14px;color:var(--muted);line-height:1.5;text-wrap:pretty}
+.sm-benefit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2px 15px;margin-top:auto}
+.sm-benefit-actions .sm-materials{display:grid;width:100%;grid-template-columns:minmax(0,1fr)}
+.sm-work .sm-benefit .sm-materials .sm-button{justify-content:flex-start;background:var(--wash);border-color:transparent;min-height:41px}
+.sm-benefit .sm-mini{font-size:13px;font-weight:500;display:grid;gap:6px;margin-top:auto}
+.sm-benefit .sm-mini+.sm-benefit-actions,.sm-benefit details+.sm-benefit-actions{margin-top:0}
+.sm-mini bdi{font-size:15px;color:var(--action);font-weight:650}
+.sm-mini .sm-track{background:var(--rule)}
+.sm-splits{display:flex;border-radius:8px;overflow:hidden;height:8px;gap:2px}
+.sm-splits i:first-child{flex:60;background:var(--s)}
+.sm-splits i:nth-child(2){flex:25;background:var(--i)}
+.sm-splits i:last-child{flex:15;background:var(--d)}
+.sm-work .sm-benefit summary{color:var(--action);font-size:13px}
+.sm-work .sm-benefit details p{font-size:13px;margin-block:8px}
+.sm-benefit ul{padding-inline-start:18px;font-size:13px}
+.sm-storage{display:flex;gap:12px;border:1px solid var(--rule);padding:17px 22px;border-radius:16px;align-items:flex-start}
+.sm-work .sm-storage h3{margin:1px 0 6px}
+@container preview (min-width:620px) and (max-width:897px){
+ .sm-benefit:last-child:nth-child(3){grid-column:1/-1}
+}
+@media(min-width:851px) and (max-width:1050px){
+ .auth.sign-in{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:24px}
+}
+@media(max-width:850px){
+ .auth.sign-in{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:24px}
+ .sign-art{display:none}
+ .sign-copy h1{font-size:clamp(22px,5vw,28px)}
+ .auth .sign-time{margin-top:6px;font-size:15px}
+ .auth .sign-next{font-size:14px;max-width:none;margin:4px 0}
+ .sign-links{margin:8px 0 0}
+ .sign-order:not(:empty){margin-top:8px}
+ .sign-order .sm-content{padding-bottom:0}
+ .sign-code button{padding-inline:9px}
+}
+@media(max-width:600px){
+ .auth.sign-in{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:20px}
+ .sign-copy{display:contents}
+ .sign-links{order:1;margin:0;justify-content:center;gap:3px 7px}
+ .auth .sign-time,.auth .sign-next{margin:0}
+ .sign-time+.sign-next{display:none}
+ .sign-fields{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sign-switch{margin-bottom:12px}
+ .sign-switch button{padding-inline:4px}
+ .sign-fields label{gap:3px}
+ .sign-code{grid-template-columns:minmax(90px,1fr) auto}
+ .sign-code button{max-width:100%}
+ .sign-panel details{margin:11px 0 8px}
+ .sign-panel .check{margin-bottom:12px}
+ .sm-storage{padding:15px}
+}
+.sm-benefits:has(details[open]){align-items:start}
+.sm-work .sm-benefit-actions .sm-link{min-height:36px}
+@media(max-width:600px){
+ .auth.sign-in .sign-next{font-size:13px}
+}

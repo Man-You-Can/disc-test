@@ -209,8 +209,6 @@
 .sm-work .sm-line,.sm-work .sm-button,.sm-work .sm-distribute{display:flex;align-items:center;gap:10px}
 .sm-work .sm-link{font-weight:550;text-decoration:none}
 .sm-work a.sm-link:hover{text-decoration:underline}
-.sm-work .sm-entry{display:flex;align-items:center;gap:16px;justify-content:flex-end;flex-wrap:wrap}
-.sm-work .sm-entry b{margin-inline-end:auto}
 .sm-work .sm-tiny{display:block}
 .sm-work .sm-cta.sm-stretch{width:100%}
 .sm-work .sm-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -234,14 +232,9 @@
 .sm-ledger>summary{font-weight:600;cursor:pointer;padding:12px 0}
 .sm-ledger[open]>summary{margin-bottom:10px}
 .sm-work .sm-stretch{text-align:center}
-.sm-work .sm-entry .sm-link{min-height:44px}
-.sm-work .sm-entry .sm-button{min-height:42px}
 .sm-work .sm-heading{max-width:48em}
 .sm-work .sm-choice{display:grid;gap:18px}
-.sm-work .sm-entry .sm-link{padding-inline:3px}
 @container preview (max-width:656px){
- .sm-work .sm-entry{gap:4px 12px;justify-content:space-between}
- .sm-work .sm-entry b{display:none}
  .sm-work .sm-draft-act{max-width:none}
  .sm-work .sm-choice{gap:12px}
  .sm-work .sm-example .sm-figure{grid-template-columns:30% minmax(0,1fr);gap:10px}
@@ -254,7 +247,7 @@
  .sm-work .sm-content{padding-top:0}
 }
 /* The same 360° entry is already in the overview and in the guest links. */
-body:has(.sm-entry,.sm-home) #notice+aside.shell:has(a[href$="/360-feedback/start/#business"]){display:none}
+body:has(.sign-in,.sm-home) #notice+aside.shell:has(a[href$="/360-feedback/start/#business"]){display:none}
 .sm-work .sm-home a.sm-link{padding-inline:6px;min-height:40px}
 .sm-work .sm-project .sm-col{gap:4px}
 .sm-work .sm-reserve .sm-amounts>div:first-child b{color:var(--action)}
@@ -263,7 +256,6 @@ body:has(.sm-entry,.sm-home) #notice+aside.shell:has(a[href$="/360-feedback/star
 .sm-work button.sm-cta{font-weight:600}
 .sm-work:lang(ar) *{letter-spacing:normal}
 .sm-work .sm-saved{margin-bottom:12px}
-.sm-work .sm-entry+.sm-heading{max-width:none}
 .sm-work .sm-order-box .sm-total .sm-link{font-weight:550;text-align:start}
 .sm-work .sm-intent:focus-visible{outline-offset:2px}
 .sm-work .sm-home .sm-link{align-self:center}
@@ -300,7 +292,6 @@ dialog:has(.sm-material-list) .title{top:0;padding-block:14px 6px;margin-bottom:
 dialog:has(.sm-material-list) .title button{white-space:nowrap}
 @container preview (max-width:890px){
  .sm-work .sm-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
- .sm-work .sm-entry .sm-materials{order:1}
  .sm-work .sm-materials .sm-button{min-height:44px;padding:8px;gap:6px}
 }
 @media(max-width:540px){

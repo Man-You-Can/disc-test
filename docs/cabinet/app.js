@@ -88,10 +88,15 @@ async function switchLanguage(next){
   const draft=mode==='create'&&Object.fromEntries(new FormData($('[data-op=company]')));
   lang=next;dict=CABINET.data[next];T=dict.t;base=account(next);
   root.lang=lang==='pt'?'pt-BR':lang;root.dataset.locale=lang;root.dir=lang==='ar'?'rtl':'ltr';
-  document.title=(mode==='mine'?T.mine:T.title)+' · DISC';
+  document.title=(mode==='mine'?T.mine:dict.companyName)+' · DISC';
   history.replaceState(null,'',base+testsPath());
-  if(!session&&mode==='welcome')return workspace.guest();
-  if(!session&&mode!=='consult')return auth(mode,$('[name=email]')?.value,!!$('[data-confirmed]'));
+  if(!session&&mode!=='consult'){
+    const f=main.querySelector('.auth form');
+    const name=f?.elements.namedItem('name')?.value;
+    auth(mode,f?.elements.email?.value,!!f?.querySelector('[data-confirmed]'));
+    if(name)main.querySelector('.auth [name=name]').value=name;
+    return;
+  }
   if(test){
     const inputs=[...main.querySelectorAll('input,select')].map(x=>({name:x.name,value:x.value,checked:x.checked}));
     const offset=scrollY;
@@ -283,6 +288,7 @@ const inks=['#d65346','#e59c1b','#30936a','#3b6fb6','#9572c6'];
 const icons={right:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',check:'m5 12 4 4L19 6',down:'m6 9 6 6 6-6',plus:'M4 12h16M12 4v16',minus:'M4 12h16',menu:'M4 6h16M4 12h16M4 18h16',up:'M5 19 19 5M6 5h13v13',user:'M4 20a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',file:'M14 3H5v18h14V8l-5-5v5h5M9 12h6M9 16h4',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'};
 const icon=(key,s=16)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 Object.assign(icons,{
+ chart:'M3 3v18h18M8 16v-4m5 4V5m5 11V9',
  case:'M4 7h16a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2ZM8 7V4h8v3M2 12q10 3 20 0M12 12v3',
  people:'M2 20a7 6 0 0 1 14 0M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M17 5a3.1 3.1 0 0 1 0 6M18 15q4 .6 4 5',
  time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
@@ -518,7 +524,7 @@ function configurator(){
     <div class="sm-box sm-example sm-col">${example()}</div>${orderBox()}</div>`;
 }
 function materials(){
-  const controls=['kits','papers'].filter(k=>dict.materials?.[k].length).map(k=>
+  const controls=['papers','kits'].filter(k=>dict.materials?.[k].length).map(k=>
     button('ws-materials',dict.workspace[k],k,'sm-button',k==='kits'?'case':'file','aria-haspopup="dialog"'));
   return controls.length?'<div class="sm-materials">'+controls.join('')+'</div>':'';
 }
@@ -530,17 +536,43 @@ function materialList(k){
       ${price?'<bdi>'+E(price)+'</bdi>':''}${icon('up',18)}</a>`).join('');
   popup(w[k],`<div class="sm-material-list"><p>${E(k==='kits'?w.kitHint:m.paperHint)}</p>${rows}</div>`);
 }
+function welcomeArt(){
+  return `<svg class="sign-art" viewBox="0 0 196 88" aria-hidden="true">
+    <g fill="#3b6fb6"><circle cx="31" cy="39" r="13"/><path d="M3 83a28 28 0 0 1 56 0"/></g>
+    <g fill="#e2a025"><circle cx="110" cy="39" r="13"/><path d="M82 83a28 28 0 0 1 56 0"/></g>
+    <g fill="#29936d"><circle cx="70" cy="25" r="17"/><path d="M32 83a38 38 0 0 1 76 0"/></g>
+    <path d="M32 83a38 38 0 0 1 9-24 28 28 0 0 1 18 24Z" fill="#215969"/>
+    <path d="M108 83a38 38 0 0 0-9-24 28 28 0 0 0-17 24Z" fill="#798a42"/>
+    <path d="M141 4h35a16 16 0 0 1 16 16v8a16 16 0 0 1-16 16h-21l-15 12 2-12a16 16 0 0 1-16-16v-8a16 16 0 0 1 15-16Z" fill="#d85348"/>
+    <path d="M144 31v-6m10 6V16m10 15V21m10 10V12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </svg>`;
+}
 function guest(){
-  clear();screen='welcome';header();main.className='';main.removeAttribute('aria-busy');
-  const w=dict.workspace;
-  const anchor=(url,title)=>`<a class="sm-link" href="${E(url)}">${E(title)}</a>`;
-  main.innerHTML=box(`<div class="sm-entry"><b>${E(T.title)}</b>${materials()}${link('ws-invite',w.invited,'','mail')}${button('auth',T.login,'login')}</div>
-    <div class="sm-heading"><h1>${E(w.title)}</h1><p class="sm-sub">${E(w.lead)}</p></div>
+  const w=dict.workspace,u=dict.entry,l=dict.loyalty;
+  const anchor=(url,title)=>`<a class="sm-link" href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(title)}${icon('up',14)}</a>`;
+  const benefit=(symbol,title,body,actions)=>`<article class="sm-box sm-benefit">
+    <h3>${icon(symbol,21)}${E(title)}</h3>${body}<div class="sm-benefit-actions">${actions}</div></article>`;
+  const printed=benefit('file',u.print,'<p>'+E(u.printHint)+'</p>',materials());
+  const team=benefit('people',u.team,`<p>${E(u.teamHint)}</p>
+    <div class="sm-mini"><div class="sm-distribute"><span>${E(u.demo)} · ${E(T.completed)}</span><bdi>24 / 30</bdi></div>
+      <div class="sm-track" aria-hidden="true"><div style="width:80%;background:var(--action)"></div></div></div>`,
+    link('ws-sample',w.example,'','down')+(T.F360?anchor('../../360-feedback/start/#business',T.F360):''));
+  const customers=l?benefit('chart',l.customer.title,`<p>${E(u.customers)}</p>
+    <div class="sm-mini"><div class="sm-distribute"><span>${E(u.demo)} · ${E(u.sampleSize)}</span><bdi>+45</bdi></div>
+      <div class="sm-splits" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <details><summary>${E(l.how)}</summary><p>${E(l.meaning)}</p>
+      <ul>${[[l.supporters,'9–10','60%'],[l.neutral,'7–8','25%'],[l.critics,'0–6','15%']].map(([label,score,n])=>
+        `<li>${E(label)} <bdi>(${score})</bdi> · <bdi>${n}</bdi></li>`).join('')}</ul><bdi dir="ltr">60 − 15 = +45</bdi>
+      <p>${anchor('/loyalty-ui/'+lang+'-customer.pdf',l.ui.download)}</p></details>`,
+    anchor('../../loyalty/respond/#demo=customer',l.demo)+anchor('../loyalty/customers/',dict.entry.details)):'';
+  return box(`<div class="sm-advantages"><h2>${E(u.benefits)}</h2>
+    <div class="sm-benefits">${printed}${team}${customers}</div>
+    <div class="sm-storage">${icon('lock',20)}<div><h3>${E(u.archive)}</h3><p>${E(u.archiveHint)}</p></div></div>
+    </div>
+    <div class="sm-heading"><h2>${E(w.title)}</h2><p class="sm-sub">${E(w.lead)}</p></div>
     <div class="sm-choice">${configurator()}</div><div class="sm-foot">${anchor('../#buy',w.codes)}
-    ${T.F360?anchor('../../360-feedback/start/#business',T.F360):''}
-    ${dict.loyalty?['employee','customer'].map(k=>anchor('../loyalty/'+k+'s/',dict.loyalty[k].title)).join(''):''}
-    ${link('go',T.consult,'consult')}</div>`);
-  main.focus({preventScroll:true});window.scrollTo(0,0);
+    ${l?anchor('../loyalty/employees/',l.employee.title):''}
+    ${link('go',T.consult,'consult')}${button('ws-entry',tr(screen),'',primary)}</div>`);
 }
 function tariffs(){
   const unit=(k,n)=>money(preview(k,n,lang).cart[0].unit);
@@ -633,7 +665,16 @@ async function overview(b,counts,ledger){
   return box(heading+saved()+(unfinished?draft(unfinished,price,b):'')+
     '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>')+ledger+standaloneSample();
 }
+function discardEstimate(){
+  if(!pending||session)return;
+  // A changed estimate is not a request to order the previous selection.
+  pending=false;
+  try{sessionStorage.removeItem(key);}catch{}
+  const order=main.querySelector('.sign-order');
+  if(order)order.replaceChildren();
+}
 function setCount(n){
+  if(n!==choice.count)discardEstimate();
   choice.count=n;
   const field=$('[name=ws-count]');
   if(field.valueAsNumber!==n&&Number.isFinite(n))field.value=n;
@@ -649,10 +690,13 @@ function jumpTo(el){
 }
 async function action(a,v){
   switch(a){
-    case 'ws-welcome':if(!session){pending=false;try{sessionStorage.removeItem(key);}catch{}return guest();}return;
-    case 'ws-invite':auth('login');return $('.auth [name=email]').focus();
+    case 'ws-entry':
+      window.scrollTo(0,0);
+      return main.querySelector('.sign-switch [aria-pressed=true]')?.focus({preventScroll:true});
+    case 'ws-invite':auth('login',$('.auth [name=email]')?.value);return $('.auth [name=email]').focus();
     case 'ws-dismiss':reset();$('.sm-saved')?.remove();return;
     case 'ws-kind':
+      if(choice.kind!==+v)discardEstimate();
       choice.kind=+v;choice.tab=0;
       $('.sm-choice').innerHTML=configurator();setCount(choice.count);
       return $('[data-a=ws-kind][data-v="'+v+'"]').focus({preventScroll:true});
@@ -662,6 +706,7 @@ async function action(a,v){
     case 'ws-price':return jumpTo($('.sm-order-box'));
     case 'ws-sample':{
       if($('.sm-choice')&&(choice.kind!==0||choice.tab!==0)){
+        if(choice.kind!==0)discardEstimate();
         choice.kind=0;choice.tab=0;
         $('.sm-choice').innerHTML=configurator();
       }
@@ -680,7 +725,12 @@ async function action(a,v){
     case 'ws-buy':{
       const q=calc();
       if(!q)return $('[name=ws-count]')?.reportValidity();
-      if(!session){save();auth('register');window.scrollTo(0,0);return;}
+      if(!session){
+        save();
+        // Keep any credentials or code already entered in the form above.
+        $('.sign-order').innerHTML=reminder();
+        return action('ws-entry');
+      }
       if(!owner()||!hr())return;
       if(!q.qty){reset();return assign(null,{products:q.products,draft:[]});}
       await refill(q.cart,q.extra);
@@ -712,7 +762,7 @@ function reminder(){
   const html=saved();
   return html?box(html):'';
 }
-return {guest,action,overview,setCount,reset,bind,reminder,returning};
+return {guest,welcomeArt,action,overview,setCount,reset,bind,reminder,returning};
 })();
 
 function helpLinks(topic){
@@ -723,16 +773,30 @@ function auth(mode='login',addr='',confirmed=false){
   main.removeAttribute('aria-busy');main.className='';
   screen=mode;
   header();
-  const pin=mode!=='login'&&!confirmed;
-  main.innerHTML=(!token&&!testsPath()?btn('ws-welcome','back','','quiet')+workspace.reminder():'')+`<div class="auth"><div><div class="mark"><i></i><i></i><i></i><i></i></div><h1>${T.title}</h1>
-    <p>${T.intro}</p><p>${T.introHint}</p>${go('consult')}<p>${helpLinks(token||mode==='register'?'invited':'password')}</p></div>
-    ${section(mode,form(mode,(mode==='register'?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
-      (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
-        `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
-      input('password','password','',`required minlength="10" maxlength="200" autocomplete="${mode==='login'?'current':'new'}-password"`)+
-      (pin?btn('pin','code',mode)+input('pin','text','','required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code"'):'')+
-      (mode==='register'?terms()+check('terms','accountTerms',false,'required'):''),mode)+
-      '<div class="actions">'+['login','register','reset'].filter(m=>m!==mode).map(m=>btn('auth',m,m,'quiet')).join('')+'</div>')}</div>`;
+  const pin=mode!=='login'&&!confirmed,register=mode==='register';
+  const landing=!token&&!testsPath()&&!confirmed&&!workspace.returning()&&mode!=='reset';
+  const code=pin?'<div class="sign-code">'+input('pin','text','','required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="one-time-code"')+btn('pin','code',mode)+'</div>':'';
+  const fields=(register?input('name','text','','required maxlength="80" autocomplete="name"'):'')+
+    (confirmed?`<div class="verified-email" data-confirmed>✓ ${E(dict.confirmation.verified)}<br><bdi dir="ltr">${E(addr)}</bdi></div>`+
+      `<input type="hidden" name="email" value="${E(addr)}">` :input('email','email',addr,'required autocomplete="email"'))+
+    input('password','password','',`required minlength="10" maxlength="200" autocomplete="${mode==='login'?'current':'new'}-password"`)+code;
+  const consent=register?terms()+check('terms','accountTerms',false,'required'):'';
+  const modes=['register','login'].map(k=>`<button type="button" data-a="auth" data-v="${k}" aria-pressed="${mode===k}">${E(tr(k))}</button>`).join('');
+  const panel=`<section class="sign-panel" aria-label="${E(tr(mode))}">
+    ${mode==='reset'?'<h2>'+E(T.reset)+'</h2>':'<div class="sign-switch">'+modes+'</div>'}
+    ${form(mode,'<div class="sign-fields">'+fields+'</div>'+consent,mode)}
+    ${mode==='login'?btn('auth','reset','reset','quiet'):mode==='reset'?btn('auth','login','login','quiet'):''}
+    </section>`;
+  const u=dict.entry;
+  main.innerHTML=`<div class="auth sign-in"><div class="sign-copy">
+    ${landing?workspace.welcomeArt():''}
+    <h1>${E(dict.companyName)}</h1>
+    ${landing&&register?`<p class="sign-time">${E(u.minute)}</p><p class="sign-next">${E(u.setup)}</p>`:
+      `<p class="sign-next">${E(mode==='reset'?T.pinHint:token||testsPath()||mode==='login'?T.introHint:T.intro)}</p>`}
+    <div class="sign-order">${workspace.reminder()}</div>
+    <div class="sign-links">${landing&&register?btn('ws-invite',dict.workspace.invited,'','quiet'):''}
+      ${helpLinks(token?'invited':register?'company':'password')}</div>
+    </div>${panel}</div>`+(landing?workspace.guest():'');
 }
 function consultation(){
   const u=session?.user||{};
@@ -1163,7 +1227,7 @@ async function boot(want='',choose){
   try{session=await api('session');visit('signed');}catch(e){
     if(e.api!=='session')throw e;
     if(want==='consult')return navigate('consult');
-    if(!want&&!token&&!workspace.returning()&&!location.pathname.endsWith('/tests/'))return workspace.guest();
+    if(!want&&!token&&!workspace.returning()&&!location.pathname.endsWith('/tests/'))return auth('register');
     return auth(want==='register'||token?'register':'login');
   }
   // Return only to our local 360 start page. The fragment grants no access.
@@ -1194,7 +1258,12 @@ async function click(a,v,el){
   const p=tmp.people?.find(x=>x.id===v);
   switch(a){
     case 'go':return navigate(v);
-    case 'auth':return auth(v,$('input[name=email]')?.value);
+    case 'auth':{
+      if(screen===v)return;
+      auth(v,main.querySelector('.auth [name=email]')?.value);
+      main.querySelector('.sign-switch [aria-pressed=true]')?.focus({preventScroll:true});
+      return;
+    }
     case 'close':return close();
     case 'refresh':return screen==='consult'||!session||screen==='details'?boot():navigate(screen,filters);
     case 'logout':case 'logoutAll':{
@@ -1410,7 +1479,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(['ws-step','ws-materials'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(['ws-step','ws-materials','auth'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{
