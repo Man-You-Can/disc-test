@@ -85,6 +85,18 @@ async function run(browser,lang){
     if(mobile)assert(state.padding>=state.height,where+' anchor clearance');
   };
   const home=origin+prefix+'/';
+  const checkCurrentAccount=async kind=>{
+    const links=page.locator('.sitenav :is(.nav-accounts,.nav-mobile-accounts) a:visible');
+    const state=await links.evaluateAll(as=>as.map(a=>{
+      const {backgroundColor,color}=getComputedStyle(a);
+      return {link:a.className,current:a.getAttribute('aria-current'),backgroundColor,color};
+    }));
+    const where=lang+' '+page.url()+' '+page.viewportSize().width;
+    assert.equal(state.length,2,where);
+    assert.deepEqual(state.filter(a=>a.current==='page').map(a=>a.link),[kind+'-link'],where);
+    assert.notEqual(state[0].backgroundColor,state[1].backgroundColor,where);
+    assert.notEqual(state[0].color,state[1].color,where);
+  };
   const checkAccounts=async(panel='.nav-library .nav-panel')=>{
     const links=page.locator(panel+' a:visible');
     const accounts=page.locator('.nav-mobile-accounts a:visible');
@@ -192,6 +204,8 @@ async function run(browser,lang){
     await page.goto(home+sub);
     assert.equal(await page.locator('.topbar .sitenav a[href$="/help/"]').count(),2,lang+' '+sub);
     for(const width of [725,1024,1440])await measure(width,sub);
+    if(sub==='portrait/'||sub==='business/account/')await checkCurrentAccount(sub==='portrait/'?'personal':'company');
+    else assert.equal(await page.locator('.sitenav :is(.personal-link,.company-link)[aria-current]').count(),0,lang+' '+sub);
   }
   await page.goto(home);
   await measure(390,'home');
@@ -211,12 +225,12 @@ async function run(browser,lang){
   await checkScroll();
   await click('.nav-library>summary');
   await checkAccounts();
-  assert.equal(await page.locator('.nav-mobile-accounts .personal-link').getAttribute('aria-current'),'page');
+  await checkCurrentAccount('personal');
   await click('.nav-mobile-accounts .company-link');
   await page.waitForURL(home+'business/account/');
   await click('.nav-library>summary');
   await checkAccounts();
-  assert.equal(await page.locator('.nav-mobile-accounts .company-link').getAttribute('aria-current'),'page');
+  await checkCurrentAccount('company');
   for(const sub of ['business/loyalty/customers/','about/']){
     await page.goto(home+sub);
     await checkScroll();
