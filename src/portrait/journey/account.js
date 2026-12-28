@@ -68,7 +68,14 @@ if(window.smAccount){
   if(selected)main.append(featured);
   if(selected&&canImport&&!account)main.append(info);
   main.append(rec,full,methodsPanel);
-  layout.replaceChildren(main,side);
+  // Keep the two desktop stacks independent. The same panels stay in reading order on narrow screens.
+  const library=root.querySelector('.library');
+  const primary=document.createElement('div'),secondary=document.createElement('div');
+  primary.className=secondary.className='sm-column';
+  primary.append(main,library.querySelector('#reports'));
+  secondary.append(side,...library.children);
+  layout.replaceChildren(primary,secondary);
+  library.remove();
   root.querySelector('.more')?.remove();
   if(/^#result-[a-z]+$/.test(location.hash)){
    const k=location.hash.slice(8);
