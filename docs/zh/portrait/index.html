@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.disc-test.org https://api1.disc-test.org https://api2.disc-test.org; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="/favicon.svg?v=selfmio" type="image/svg+xml">
 
-<link rel="stylesheet" href="portrait.css?v=a825ebfa8557"><script defer src="/zh/portrait/journey.js?v=2bbd227b9be9f1"></script><script defer src="portrait.js?v=79b5195d8506"></script>
+<link rel="stylesheet" href="portrait.css?v=a825ebfa8557"><script defer src="/zh/portrait/journey.js?v=a8cde67efc98d4"></script><script defer src="portrait.js?v=1a1d89f493d4"></script>
 <style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
@@ -31,7 +31,10 @@
 #view .sm-pick:hover,.bf-res .sm-pick:hover{background:#ffc96b}
 body:has(.sm-trail) #portrait-next{display:none}
 #view:has(.sm-trail) #extOffer,#bfBuy{scroll-margin-top:84px}
+#profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
 @media screen and (min-width:960px){
+ #profile .sm-trail::part(journey-nav){display:none}
+ #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:inline-flex}
  #app.wrap:has(#view>.sm-trail){max-width:1250px}
  #view:has(>.sm-trail){display:grid;grid-template-columns:minmax(0,1fr) clamp(279px,25vw,318px);gap:0 20px;align-items:start}
  #view:has(>.sm-trail)>*{grid-column:1}
@@ -46,14 +49,12 @@ body:has(.sm-trail) #portrait-next{display:none}
  #profile:has(.sm-trail){gap:12px}
  #profile:has(.sm-trail) .page-title{gap:6px}
  #profile:has(.sm-trail) .page-title h1{font-size:19px}
- #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
  main.shell:has(.sm-trail){padding:12px}
  main.shell:has(#profile .sm-trail){padding-top:8px}
  #view .sm-pick,.bf-res .sm-pick{width:100%}
  .sm-trail{margin-bottom:13px}
 }
 @media print{.sm-trail,.sm-aside,.sm-pick{display:none!important}}
-#profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
 #profile .sm-main #import.sm-import{margin:0;padding:12px;background:var(--ice);border-radius:12px}
 #profile .sm-main .sm-import .source{font-size:13px}
 #profile .sm-current summary{cursor:pointer;color:var(--accent);font-size:15px}

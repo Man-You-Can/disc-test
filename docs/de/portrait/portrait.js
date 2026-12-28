@@ -901,12 +901,11 @@ function mountPortrait(endpoint,blocks,T){
      ${orders||'<p>'+(account?T.emptyReports:T.orderEmail)+'</p>'}
      ${orders?'<small>'+T.retention+'</small>':''}
      ${button(account?'refresh':'login',account?T.refresh:T.findReports,'link')}</div>`;
-   const reportCount=count+(account?.orders.length||0);
    const reports=`<section class="panel" id="reports" tabindex="-1"><h2>${T.reports}</h2>
      ${orders?paidGroup+freeGroup:freeGroup+paidGroup}</section>`;
    const leftLabel=T.lang==='ru'?(left===1?'Остался 1 тест':'Осталось '+left+' теста'):T.remaining.replace('{n}',left);
    root.innerHTML=`<div class="page-title row"><h1>${T.journey}</h1>
-   <div class="shortcuts"><a href="#reports">${icon('folder',18)}${T.reports}${reportCount?' ('+reportCount+')':''}</a><span id="auth-slot"></span></div></div>
+   <div class="shortcuts"><a href="#reports">${icon('folder',18)}${T.j?.reports||T.reports}</a><span id="auth-slot"></span></div></div>
    ${!account||canImport?`<div id="import" class="row account-info" tabindex="-1"><div class="source">${source}${canImport?'<span>'+T.found+'</span>':''}</div>${saveAction}</div>`:''}
    <div class="route-layout">
    <section class="trip panel"><div class="trip-head"><div class="gauge" style="--pct:${20*count}%"><strong dir="ltr">${count*20}%</strong></div>

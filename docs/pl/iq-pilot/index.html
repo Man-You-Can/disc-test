@@ -219,7 +219,10 @@ mountResultEmail({"lang":"pl","dir":"ltr","brand":"Test DISC","title":"Twój wyn
 #view .sm-pick:hover,.bf-res .sm-pick:hover{background:#ffc96b}
 body:has(.sm-trail) #portrait-next{display:none}
 #view:has(.sm-trail) #extOffer,#bfBuy{scroll-margin-top:84px}
+#profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
 @media screen and (min-width:960px){
+ #profile .sm-trail::part(journey-nav){display:none}
+ #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:inline-flex}
  #app.wrap:has(#view>.sm-trail){max-width:1250px}
  #view:has(>.sm-trail){display:grid;grid-template-columns:minmax(0,1fr) clamp(279px,25vw,318px);gap:0 20px;align-items:start}
  #view:has(>.sm-trail)>*{grid-column:1}
@@ -234,14 +237,12 @@ body:has(.sm-trail) #portrait-next{display:none}
  #profile:has(.sm-trail){gap:12px}
  #profile:has(.sm-trail) .page-title{gap:6px}
  #profile:has(.sm-trail) .page-title h1{font-size:19px}
- #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
  main.shell:has(.sm-trail){padding:12px}
  main.shell:has(#profile .sm-trail){padding-top:8px}
  #view .sm-pick,.bf-res .sm-pick{width:100%}
  .sm-trail{margin-bottom:13px}
 }
 @media print{.sm-trail,.sm-aside,.sm-pick{display:none!important}}
-#profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
 #profile .sm-main #import.sm-import{margin:0;padding:12px;background:var(--ice);border-radius:12px}
 #profile .sm-main .sm-import .source{font-size:13px}
 #profile .sm-current summary{cursor:pointer;color:var(--accent);font-size:15px}
@@ -886,7 +887,7 @@ function showJourney(host,config,tests,css){
   return '<section class="steps'+(highlight?' selected-peak':'')+'" style="--peak-color:'+group.color+'"><div class="steps-heading">'+ico(group.icon,18)+'<h3>'+group.peak+'</h3><small class="'+(achieved(g)?'finished':'')+'">'+progress+'</small></div>'+rows+'</section>';
  }
  const list=g=>'<div class="test-list side">'+groups.map((_,i)=>steps(i,g===i)).join('')+'</div>';
- const nav=()=>'<nav aria-label="'+J.account+'">'+[['route',J.route,'mountain'],['tests',J.tests,'checklist'],['reports',J.reports,'folder'],['ideas',J.ideas,'spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
+ const nav=()=>'<nav part="journey-nav" aria-label="'+J.account+'">'+[['route',J.route,'mountain'],['tests',J.tests,'checklist'],['reports',J.reports,'folder'],['ideas',J.ideas,'spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
  const walk=journeyWalk(root,m,art,btn,awardShelf);
  const bar=current?'<div class="line"><a href="'+J.home+'">'+J.account+'</a><span>'+tests[current].name+' · '+J.result+'</span></div>':'';
  root.innerHTML=bar+nav()+walk.mapMarkup()+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="'+J.close+'"')+'</header><div class="sheet"></div></dialog>';
