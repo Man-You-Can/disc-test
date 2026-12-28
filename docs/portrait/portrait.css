@@ -14,7 +14,7 @@ h1{font-size:clamp(27px,3vw,37px)}
 h3{font-size:17px}
 p{max-width:72ch}
 small,.small,footer,.source{font-size:14px;color:var(--muted)}
-main{padding-block:32px}
+main{padding-block:10px 32px}
 #reports,#import,#full{scroll-margin-block-start:90px}
 button,input,.btn{font:inherit}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:fit-content;max-width:100%;border:0;background:var(--button);color:#fff;font-size:15px;line-height:1.35;min-height:44px;padding:12px 19px;font-weight:500;border-radius:12px;cursor:pointer;gap:9px}
@@ -174,7 +174,7 @@ button,.btn{overflow-wrap:anywhere;white-space:normal}
  .account-info{margin-top:-6px}
  .shortcuts>a,#auth,.account-info button{font-size:13px;gap:5px}
  #auth{padding-inline:8px;min-height:40px}
- main{padding-block:20px}
+ main{padding-bottom:20px}
  h2{font-size:19px}
  .topic-info h3{font-size:17px}
  .trip-head{gap:10px;padding:17px 15px 3px}

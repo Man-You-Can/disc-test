@@ -105,7 +105,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
        .replace(hook,hook+"var next360=document.getElementById('after-disc-360');if(next360)next360.hidden=!(j&&j.ok&&j.reportReady&&j.afterDisc===true&&("+consent+"));")
        .replace('</main>',promo+'</main>'));
    }
-   if(publicSite)for(const [dir,href] of [['tests',prefix],['services',prefix],['business',biz],['extended-report',prefix],['portrait',personal+'#account'],['business/account',biz],['business/account/tests',biz]]){
+   if(publicSite)for(const [dir,href] of [['tests',prefix],['services',prefix],['business',biz],['extended-report',prefix],['business/account',biz],['business/account/tests',biz]]){
      const f=path.join(area,dir,'index.html');
      if(!fs.existsSync(f))continue;
      const text=fs.readFileSync(f,'utf8');

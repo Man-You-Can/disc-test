@@ -1979,6 +1979,7 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
 #profile .sm-trail{margin:0}
+#profile .page-title+.sm-trail{margin-block-start:-8px}
 #profile:has(.sm-trail) .route-layout{grid-template-columns:minmax(0,1fr);align-items:start}
 #profile .sm-main{display:grid;min-width:0;gap:16px}
 #profile .sm-current{gap:12px}
@@ -2015,6 +2016,7 @@ body:has(.sm-trail) #portrait-next{display:none}
  #profile:has(.sm-trail) .page-title h1{font-size:19px}
  #profile:has(.sm-trail) .shortcuts>a[href="#reports"]{display:none}
  main.shell:has(.sm-trail){padding:12px}
+ main.shell:has(#profile .sm-trail){padding-top:8px}
  #view .sm-pick,.bf-res .sm-pick{width:100%}
  .sm-trail{margin-bottom:13px}
 }
@@ -2025,7 +2027,6 @@ body:has(.sm-trail) #portrait-next{display:none}
 #profile .sm-current summary{cursor:pointer;color:var(--accent);font-size:15px}
 #profile .sm-current .sm-links:empty{display:none}
 @media screen and (max-width:760px){
- body:has(#profile .sm-trail)>aside.shell:has(a[href$="360-feedback/start/#account"]){padding-block:6px!important;font-size:14px}
  #profile .sm-main .panel{padding:14px}
  #profile .sm-current{gap:9px}
 }

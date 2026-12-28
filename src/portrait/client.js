@@ -198,7 +198,7 @@ function mountPortrait(endpoint,blocks,T){
    const primaryLogin=!canImport&&!account&&!sessionId;
    auth.className=primaryLogin?'':'link';
    auth.textContent=primaryLogin?T.mailLogin:account||sessionId?T.logout:T.login;
-   const source=account?address(account.email):canImport?T.device:T.intro;
+   const source=account?'':canImport?T.device:T.intro;
    const complete=count===5;
    const resume=suggested==='bf'&&canResume(p);
    const saveAction=canImport?button('save',account?T.importLocal+' ('+available.length+')':T.saveLogin):'';
@@ -240,8 +240,8 @@ function mountPortrait(endpoint,blocks,T){
      ${orders?paidGroup+freeGroup:freeGroup+paidGroup}</section>`;
    const leftLabel=T.lang==='ru'?(left===1?'Остался 1 тест':'Осталось '+left+' теста'):T.remaining.replace('{n}',left);
    root.innerHTML=`<div class="page-title row"><h1>${T.journey}</h1>
-   <div class="shortcuts">${account?'<a href="#history">'+icon('history',18)+T.history+'</a>':''}<a href="#reports">${icon('folder',18)}${T.reports}${reportCount?' ('+reportCount+')':''}</a><span id="auth-slot"></span></div></div>
-   <div id="import" class="row account-info" tabindex="-1"><div class="source">${source}${canImport?'<span>'+T.found+'</span>':''}</div>${saveAction}</div>
+   <div class="shortcuts"><a href="#reports">${icon('folder',18)}${T.reports}${reportCount?' ('+reportCount+')':''}</a><span id="auth-slot"></span></div></div>
+   ${!account||canImport?`<div id="import" class="row account-info" tabindex="-1"><div class="source">${source}${canImport?'<span>'+T.found+'</span>':''}</div>${saveAction}</div>`:''}
    <div class="route-layout">
    <section class="trip panel"><div class="trip-head"><div class="gauge" style="--pct:${20*count}%"><strong dir="ltr">${count*20}%</strong></div>
    <div><h2>${complete?T.summit:leftLabel}</h2><a class="ring" href="#methods">${T.filled.replace('{n}',count)}${icon('info',16)}</a></div>

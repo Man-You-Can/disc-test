@@ -53,11 +53,14 @@ if(window.smAccount){
   // The account remains usable without the map script or when scripts are cached across a release.
   layout.before(map);
   const info=root.querySelector('#import');
-  if(selected&&canImport&&!account){
-   // The featured result and its existing order link stay above import details.
+  if(canImport&&(account||selected)){
    info.classList.add('sm-import');
-   const sourceText=info.querySelector('.source').firstChild;
-   if(sourceText?.nodeType===Node.TEXT_NODE)sourceText.remove();
+   if(account)main.append(info);
+   else{
+    // Keep the guest's featured result above the save prompt.
+    const sourceText=info.querySelector('.source').firstChild;
+    if(sourceText?.nodeType===Node.TEXT_NODE)sourceText.remove();
+   }
   }
   const ring=layout.querySelector('.ring');
   methodsPanel.querySelector('h2').textContent=T.lang==='ru'?'Разделы полного портрета':T.full+' · '+T.myTests;

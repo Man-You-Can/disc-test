@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const pw=require('playwright-core'),langs=require('../site.config.json').languages;
 const root=process.env.F360_DOCS,old=process.env.F360_BASE;
 function compare(){
- const allowed=new Set(['tests','services','business','business/account','business/account/tests','extended-report','portrait'].map(f=>f+'/index.html'));
+ const allowed=new Set(['tests','services','business','business/account','business/account/tests','extended-report'].map(f=>f+'/index.html'));
  if(process.env.F360_OFFER==='1')allowed.add('extended-report/thanks/index.html');
  const changed=new Set();let same=0;
  for(const f of fs.readdirSync(old,{recursive:true}).filter(x=>x.endsWith('.html'))){

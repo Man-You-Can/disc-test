@@ -49,6 +49,9 @@ for(const lang of cfg.languages){
   const page=read('portrait'),copy=require('../src/locales/portrait/'+lang+'.json');
   const js=fs.readFileSync(path.join(base,'portrait/portrait.js'),'utf8');
   assert.match(page,/noindex,nofollow/);
+  assert.doesNotMatch(page,/360-feedback\/start\/#account/,lang);
+  assert.doesNotMatch(js,/href="#history"|account\?address\(account\.email\)/,lang);
+  assert(js.includes('id="history"')&&js.includes('id="auth-slot"'),lang);
   assert.match(page,/name="referrer" content="no-referrer"/);
   assert.doesNotMatch(page,/mc\.yandex|googletagmanager|metrika|__\w+__|undefined/i);
   assert(page.includes('dir="'+(lang==='ar'?'rtl':'ltr')+'"'),lang);
