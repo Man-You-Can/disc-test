@@ -68,6 +68,7 @@ async function check(browser,lang){
       document.getElementById('bfNext').click();
     }
   });
+  await el('#esSkip').click();
   await el('#bfPurchase').waitFor();
   const read = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('disc.bfLast')));
   const online=await read();
@@ -144,10 +145,10 @@ async function check(browser,lang){
         assert.equal(clean(await el(card).textContent()),clean(price));
       }
       assert(!/\{\w+\}/.test(await el('.report-discount').textContent()));
-      assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.explore);
+      assert.equal(await el('.bf-profile > div:first-child p.lead').textContent(),Q.intro.explore);
       await shot('phone');
     }
-    if(idx===4)assert.equal(await el('.bf-profile > div:first-child p').textContent(),Q.intro.balanced);
+    if(idx===4)assert.equal(await el('.bf-profile > div:first-child p.lead').textContent(),Q.intro.balanced);
     if(idx===0 || idx===4)assert.equal(await el('#bfTitle').textContent(),R.view.headlines[idx===0?'explore':'balanced']);
     assert.equal(await el('.bf-topic').count(),3);
     assert(await el('#bfBuy').evaluate(b=>b.getBoundingClientRect().bottom<=document.querySelector('.bf-choices').getBoundingClientRect().top));
