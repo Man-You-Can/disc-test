@@ -142,7 +142,7 @@ async function run(b,lang,test,mode){
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
  try{
    for(const l of languages){
-     const jobs=Object.keys(paths).filter(t=>t!=='socionics'||l==='ru').filter(t=>!process.env.ONLY_TEST||t===process.env.ONLY_TEST).flatMap(t=>(process.env.FULL?['skip','plain',t==='disc'?'sub':'retry']:['sub']).map(m=>[t,m]));
+     const jobs=Object.keys(paths).filter(t=>!process.env.ONLY_TEST||t===process.env.ONLY_TEST).flatMap(t=>(process.env.FULL?['skip','plain',t==='disc'?'sub':'retry']:['sub']).map(m=>[t,m]));
      const worker=async()=>{while(jobs.length)await run(b,l,...jobs.shift())};
      await Promise.all([worker(),worker(),worker()]);console.log(l,process.exitCode?'check failures':'ok');
      if(process.exitCode)break;

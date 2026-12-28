@@ -1,0 +1,281 @@
+{
+  "count": "32 soru",
+  "compareIntro": "İki tipi konuşma sırasına göre seçin. İsim vermeden veya kişisel sonuç paylaşmadan karşılaştırabilirsiniz.",
+  "amounts": [
+    2.99,
+    4.49
+  ],
+  "short": "Sosyonik",
+  "name": "Sosyonik testi",
+  "lead": "Fikirlerinizi nasıl paylaşır, kararlarınızı nasıl verirsiniz? Dört ölçekte eğilimlerinizi keşfedin ve 16 sosyonik tipten ikisini karşılaştırın.",
+  "question": "Hangi sosyonik tip bana daha yakın?",
+  "types": "16 sosyonik tip",
+  "four": "Dört ölçek",
+  "copy": "Test bağlantısını kopyala",
+  "copied": "Bağlantı sonuçlar olmadan kopyalandı",
+  "stop": "Açıklamaya dön",
+  "time": "5–7 dakika",
+  "choices": [
+    "Hiç uymuyor",
+    "Pek uymuyor",
+    "Duruma bağlı",
+    "Oldukça uyuyor",
+    "Tamamen uyuyor"
+  ],
+  "hint": "Bu ifade günlük yaşamınızda size ne kadar uyuyor? 1 ile 5 arasında seçim yapın. Duruma bağlıysa 3’ü seçin.",
+  "note": "Kendinizi gözlemlemeniz için hazırlanmış bir pilot ankettir. Bilimsel geçerliliği henüz kanıtlanmamıştır. İlişkide uyumu öngörmez.",
+  "scoring": "Her ölçekte sekiz ifade vardır. 1–5 arası yanıtlar 0–4 puan getirir. Her ölçekte dört madde ters puanlanır. 0–13 ilk kutba, 19–32 ikinci kutba yakındır.",
+  "middle": "14–18 puan orta aralıktır. Bir ölçek ortadaysa iki olası tip gösterilir. Birkaçı ortadaysa her ölçeği ayrı değerlendirin.",
+  "limits": "Özgün anketimiz Aušra Augustinavičiūtė’nin tipolojisine dayanır. Eşikler henüz doğrulanmamıştır. Planlama esnekliğini ölçüyoruz. Model A’nın tüm işlevlerini değerlendirmiyoruz. Puanlar olasılık belirtmez.",
+  "difference": "Aşağıdaki test farklı sorular ve kurallar kullanır. Tipler doğrudan eşleştirilemez.",
+  "personal": "İletişim tarzım",
+  "pair": "Ortak bir yol bulmak",
+  "personalDetail": "Dört ölçeğiniz, örnek ifadeler ve bir haftalık alıştırmalar içeren altı sayfalık PDF.",
+  "pairDetail": "Seçilen iki tip için dört konuşma ve bir anlaşma formu içeren altı sayfalık PDF.",
+  "privacy": "Yanıtlarınız bu sekmede kalır. Ücretsiz e-posta için yalnızca adresinizi ve dört puanı kullanırız.",
+  "consent": "Siparişimi işlemek ve PDF’yi göndermek için e-posta adresimin ve dört puanımın veya iki tip kodunun kullanılmasına onay veriyorum.",
+  "retention": "Sonuç kodu gönderimden 30 gün sonra veya ödeme yapılmazsa siparişten 7 gün sonra silinir.",
+  "creation": "Program dört puana veya seçilen iki tipe göre yapay zekâ desteğiyle hazırlanmış metinleri birleştirir.",
+  "axes": [
+    {
+      "title": "Fikir alışverişi",
+      "left": "İçe dönüklük",
+      "right": "Dışa dönüklük",
+      "notes": [
+        "Önce yalnız düşünmeyi seversiniz.",
+        "Konuşmak düşüncelerinizi netleştirir.",
+        "Bazen yalnız düşünür, bazen tartışırsınız."
+      ],
+      "ask": "Zor bir konuşmadan önce not mu alırsınız, sesli prova mı yaparsınız?",
+      "prompts": [
+        "Yalnız hazırlanmak için ne kadar zaman gerek?",
+        "Önce kiminle konuşmak istersiniz?"
+      ]
+    },
+    {
+      "title": "Dikkat",
+      "left": "Duyum",
+      "right": "Sezgi",
+      "notes": [
+        "Somut örnek işe başlamanızı kolaylaştırır.",
+        "Bir ayrıntı size yeni olasılıklar düşündürür.",
+        "Hem ayrıntıları hem olası gelişmeleri görürsünüz."
+      ],
+      "ask": "Yeni bir hobide önce dener misiniz, nereye varacağını mı hayal edersiniz?",
+      "prompts": [
+        "Neyi bizzat denemek istersiniz?",
+        "Nasıl bir sonuç hayal ediyorsunuz?"
+      ]
+    },
+    {
+      "title": "Kararlar",
+      "left": "Etik",
+      "right": "Mantık",
+      "notes": [
+        "Kişilerin ihtiyaçlarını gözetirsiniz.",
+        "Ortak bir karşılaştırma ölçütü ararsınız.",
+        "Kurallarla kişisel koşulları dengelersiniz."
+      ],
+      "ask": "Eşit iki teklifte kişisel istekler mi, ortak bir ölçüt mü belirleyici olur?",
+      "prompts": [
+        "Kimin ihtiyacını atladık?",
+        "İki teklife hangi kuralı uygulayalım?"
+      ]
+    },
+    {
+      "title": "Planlama",
+      "left": "Düzen",
+      "right": "Esneklik",
+      "notes": [
+        "Net bir anlaşma ilerlemenizi sağlar.",
+        "Planları koşullara göre değiştirirsiniz.",
+        "Bazı noktaları kesinleştirir, bazılarını açık bırakırsınız."
+      ],
+      "ask": "Boş gününüzü önceden mi planlar, sabah mı karar verirsiniz?",
+      "prompts": [
+        "Bugün neyi netleştirelim?",
+        "Ne, ne zamana kadar bekleyebilir?"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "esi",
+      "code": "ESI",
+      "name": "Etik duyusal içe dönük",
+      "about": "Sözünüzü tutarak ilgi gösterirsiniz.",
+      "example": "Komşunun paketini alamazsanız birini bulursunuz.",
+      "risk": "Sessizce karşılık beklemek kırgınlık yaratabilir.",
+      "phrase": "Perşembe yardım edebilirim. Sen neyi üstlenirsin?"
+    },
+    {
+      "slug": "sei",
+      "code": "SEI",
+      "name": "Duyusal etik içe dönük",
+      "about": "Gerginliği sezer ve ortamı rahatlatırsınız.",
+      "example": "Konuklar yorulunca müziği kısar, çay sunarsınız.",
+      "risk": "Kendi yorgunluğunuz gözden kaçabilir.",
+      "phrase": "Benim de molaya ihtiyacım var. Yarım saat sonra devam edelim mi?"
+    },
+    {
+      "slug": "lsi",
+      "code": "LSI",
+      "name": "Mantıksal duyusal içe dönük",
+      "about": "Karmaşık işleri denetlenebilir adımlara bölersiniz.",
+      "example": "Taşınırken önce açılacak kutuları işaretlersiniz.",
+      "risk": "Ayrıntılı talimatlar başka yolları sınırlayabilir.",
+      "phrase": "Sonunda bunu kontrol edelim. Sen nasıl yaparsın?"
+    },
+    {
+      "slug": "sli",
+      "code": "SLI",
+      "name": "Duyusal mantıksal içe dönük",
+      "about": "Her defasında bir ayrıntıyı değiştirerek işi kolaylaştırırsınız.",
+      "example": "Kapıyı değiştirmeden menteşeleri kontrol edersiniz.",
+      "risk": "Sessizliğiniz ilerlemeyi gizleyebilir.",
+      "phrase": "İki yolu deneyip akşam haber veririm."
+    },
+    {
+      "slug": "eii",
+      "code": "EII",
+      "name": "Etik sezgisel içe dönük",
+      "about": "Seçimlerin ardındaki değerleri görmeye yardım edersiniz.",
+      "example": "İş değiştirecek arkadaşınıza neyle gurur duyduğunu sorarsınız.",
+      "risk": "Kendi planlarınız ertelenebilir.",
+      "phrase": "Şimdi dinleyebilirim, cumartesi devam ederiz."
+    },
+    {
+      "slug": "iei",
+      "code": "IEI",
+      "name": "Sezgisel etik içe dönük",
+      "about": "Hassas konular için doğru anı seçersiniz.",
+      "example": "Tartışmadan sonra yürürken konuya dönersiniz.",
+      "risk": "Uzun ara konu kapandı izlenimi verebilir.",
+      "phrase": "Yarın öğle yemeğinden sonra konuşalım mı?"
+    },
+    {
+      "slug": "lii",
+      "code": "LII",
+      "name": "Mantıksal sezgisel içe dönük",
+      "about": "Kuralları farklı durumlarda sınarsınız.",
+      "example": "Tarifeleri normal ayda ve seyahatte karşılaştırırsınız.",
+      "risk": "İstisnalar asıl soruyu gölgeleyebilir.",
+      "phrase": "İki ölçüt seçelim. Eşitlik olursa gerisine bakalım."
+    },
+    {
+      "slug": "ili",
+      "code": "ILI",
+      "name": "Sezgisel mantıksal içe dönük",
+      "about": "Kararların sonuçlarını önceden düşünürsünüz.",
+      "example": "Kısa aktarmada gecikmenin tüm rotaya etkisini hesaplarsınız.",
+      "risk": "Risk saymak ret gibi duyulabilir.",
+      "phrase": "Ben varım. Yedek uçuş bulalım."
+    },
+    {
+      "slug": "ese",
+      "code": "ESE",
+      "name": "Etik duyusal dışa dönük",
+      "about": "İnsanları buluşturur, ihtiyaçlarını fark edersiniz.",
+      "example": "Rezervasyondan önce kimin çocukla geleceğini sorarsınız.",
+      "risk": "Sıcak daveti reddetmek zor olabilir.",
+      "phrase": "Kısa süreliğine uğrayabilir ya da başka sefer gelebilirsin."
+    },
+    {
+      "slug": "see",
+      "code": "SEE",
+      "name": "Duyusal etik dışa dönük",
+      "about": "Fırsat doğunca hemen görüşürsünüz.",
+      "example": "Fuarda boşalan standı paylaşmayı önerirsiniz.",
+      "risk": "Karşınızdakine zaman gerekebilir.",
+      "phrase": "Beşe kadar tutabilirim. Başka neyi bilmek istersin?"
+    },
+    {
+      "slug": "lse",
+      "code": "LSE",
+      "name": "Mantıksal duyusal dışa dönük",
+      "about": "Ortak hedefi somut görevlere dönüştürürsünüz.",
+      "example": "Tadilat için ölçüleri, maliyeti ve zamanları kontrol edersiniz.",
+      "risk": "Aceleyle bazı istekler unutulabilir.",
+      "phrase": "Hangi görevleri değiştirelim?"
+    },
+    {
+      "slug": "sle",
+      "code": "SLE",
+      "name": "Duyusal mantıksal dışa dönük",
+      "about": "Ana engeli görüp hızla davranırsınız.",
+      "example": "Giriş kapanınca konukları başka kapıya yönlendirirsiniz.",
+      "risk": "Talimatlar sert duyulabilir.",
+      "phrase": "Ben salonu ararken konukları karşılar mısın?"
+    },
+    {
+      "slug": "eie",
+      "code": "EIE",
+      "name": "Etik sezgisel dışa dönük",
+      "about": "Gruba projenin önemini anlatırsınız.",
+      "example": "Komşulardan yenilenmiş avluda bir akşam hayal etmelerini istersiniz.",
+      "risk": "Heves her zaman vakit olduğu anlamına gelmez.",
+      "phrase": "Kim ne zamana kadar ilk adımı atabilir?"
+    },
+    {
+      "slug": "iee",
+      "code": "IEE",
+      "name": "Sezgisel etik dışa dönük",
+      "about": "Ortak ilgileri olan kişileri buluşturursunuz.",
+      "example": "Arkadaşınız fotoğrafa başlayınca görsel arayan bir blog aklınıza gelir.",
+      "risk": "Fırsat diğer kişinin planına uymayabilir.",
+      "phrase": "Sizi tanıştırmadan fikri duymak ister misin?"
+    },
+    {
+      "slug": "lie",
+      "code": "LIE",
+      "name": "Mantıksal sezgisel dışa dönük",
+      "about": "Umut veren fikirleri hızla denersiniz.",
+      "example": "Kursu hazırlamadan önce deneme dersi verirsiniz.",
+      "risk": "Yeni hedef yarım işleri unutturabilir.",
+      "phrase": "Önce neyi bitirelim veya erteleyelim?"
+    },
+    {
+      "slug": "ile",
+      "code": "ILE",
+      "name": "Sezgisel mantıksal dışa dönük",
+      "about": "Konuşurken beklenmedik bağlantılar kurarsınız.",
+      "example": "Aletler üzerine sohbetten mahallede ödünç verme fikri doğar.",
+      "risk": "Yeni seçenekler alınan kararı gölgeleyebilir.",
+      "phrase": "Birini deneyelim, diğerlerini not edelim."
+    }
+  ],
+  "questions": [
+    "Bir fikir henüz şekillenirken onu konuşmayı severim.",
+    "Yeni bir aracı önce kullanarak denerim.",
+    "Arkadaşlarım anlaşamadığında önce kararın en çok kimin için önemli olduğunu öğrenirim.",
+    "Yolculukta sonraki durağı yolda seçmeyi severim.",
+    "Yeni bir projede beni en çok neye dönüşebileceği heyecanlandırır.",
+    "Toplantıdan önce fikrimi yalnızken daha kolay oluştururum.",
+    "Aşamaları önceden belirlenmiş büyük bir işe daha istekli başlarım.",
+    "Masraf tartışmasında herkese uygun bir kuralla başlarım.",
+    "Programımda boşluk açılırsa onu nasıl kullanacağıma o anda karar vermeyi tercih ederim.",
+    "İki teklif arasında önce karşılaştırma ölçütlerini belirlerim.",
+    "Yoğun bir günün ardından en iyi yalnız ve sessiz bir uğraşla dinlenirim.",
+    "Yeni bir şey öğretirken önce somut bir hareket gösteririm.",
+    "Öğüt vermeden önce kişinin durumla ilgili ne hissettiğini anlamaya çalışırım.",
+    "Hafta sonu buluşması için bile zaman ve yeri önceden belirlemeyi yeğlerim.",
+    "Birinin deneyimini dinlerken aynı fikrin başka nerede işe yarayacağını düşünürüm.",
+    "Yeni bir grupta tanışmak için genellikle ilk adımı ben atarım.",
+    "Grup tartışmalarında önce dinleyip sona doğru konuşmak bana daha rahat gelir.",
+    "İlginç bir fırsat çıktığında işlerimin sırasını kolayca değiştiririm.",
+    "İlgisiz görünen olaylarda ortak örüntüler bulmayı severim.",
+    "Görev dağıtırken önce kimlerin birlikte rahat çalışacağını düşünürüm.",
+    "İki anlatım farklıysa nerede ayrıldıklarını kontrol ederim.",
+    "Yabancı bir evde düzenin kullanışlı olup olmadığını çabuk fark ederim.",
+    "Bir seçenek bana uyunca kesinleştirip sonraki işe geçmeyi severim.",
+    "Zor bir işle uğraşırken başkalarıyla konuşmak genelde bana enerji verir.",
+    "İş günü bitmeden neyi tamamlayacağımı bilirsem daha kolay odaklanırım.",
+    "Boş bir akşamı sık sık başkalarıyla sohbet edip haberleşerek geçirmek isterim.",
+    "Bir sonucu değerlendirirken önce başlangıç koşullarına bakarım.",
+    "Yaklaşan bir değişim için kolayca birkaç senaryo hayal ederim.",
+    "Bir tanıdığım tatil yeri önerince orada neler gördüğünü ve yaptığını sorarım.",
+    "Değişiklikleri konuşurken önce insanların ruh halindeki değişimi fark ederim.",
+    "Bir taslağı başkalarına göstermeden önce tek başıma hazırlamayı tercih ederim.",
+    "Yaratıcı bir işe başlarken sonucu açık bırakmayı severim."
+  ]
+}

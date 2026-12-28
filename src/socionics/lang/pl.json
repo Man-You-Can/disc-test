@@ -1,0 +1,281 @@
+{
+  "count": "32 pytania",
+  "compareIntro": "Wybierz dwa typy w kolejności, w jakiej mają zabierać głos. Nie trzeba podawać imion ani udostępniać osobistych wyników.",
+  "amounts": [
+    4.99,
+    6.99
+  ],
+  "short": "Socjonika",
+  "name": "Test socjoniczny",
+  "lead": "Jak dzielisz się pomysłami i podejmujesz decyzje? Sprawdź swoje preferencje na czterech skalach i porównaj dwa spośród 16 typów socjonicznych.",
+  "question": "Który typ socjoniczny jest mi najbliższy?",
+  "types": "16 typów socjonicznych",
+  "four": "Cztery skale",
+  "copy": "Kopiuj link do testu",
+  "copied": "Skopiowano link bez wyników",
+  "stop": "Wróć do opisu",
+  "time": "5–7 minut",
+  "choices": [
+    "Zupełnie do mnie nie pasuje",
+    "Raczej nie pasuje",
+    "To zależy",
+    "Raczej pasuje",
+    "Bardzo do mnie pasuje"
+  ],
+  "hint": "Na ile każde zdanie opisuje Cię na co dzień? Wybierz od 1 do 5. Jeśli to zależy od sytuacji, zaznacz 3.",
+  "note": "Pilotażowy kwestionariusz do autorefleksji. Jego trafność naukowa nie została potwierdzona. Nie przewiduje dopasowania osób.",
+  "scoring": "Na każdej skali jest osiem pytań. Odpowiedzi 1–5 dają 0–4 punkty, w czterech pytaniach na każdej skali w odwrotnej kolejności. Wynik 0–13 wskazuje pierwszy biegun, a 19–32 drugi.",
+  "middle": "Wynik 14–18 leży pośrodku. Jedna taka skala daje dwa możliwe typy. Przy kilku takich skalach przeczytaj każdą z osobna.",
+  "limits": "Nasz kwestionariusz opiera się na typologii Aušry Augustinavičiūtė. Progi wymagają weryfikacji. Badamy elastyczność planowania, pomijając część funkcji modelu A. Wynik nie wyraża prawdopodobieństwa.",
+  "difference": "Poniższy test ma inne pytania i punktację. Typów nie da się przełożyć wprost.",
+  "personal": "Mój styl komunikacji",
+  "pair": "Jak się porozumieć",
+  "personalDetail": "Sześć stron PDF z czterema skalami, przykładowymi zdaniami i ćwiczeniami na tydzień.",
+  "pairDetail": "Sześć stron PDF dla dwóch wybranych typów, cztery rozmowy i karta ustaleń.",
+  "privacy": "Odpowiedzi zostają w tej karcie. Do bezpłatnej wysyłki używamy tylko adresu e-mail i czterech wyników.",
+  "consent": "Zgadzam się na użycie mojego adresu e-mail i czterech wyników lub dwóch kodów typów do realizacji zamówienia i wysłania PDF.",
+  "retention": "Kod usuwamy 30 dni po wysyłce lub 7 dni po złożeniu nieopłaconego zamówienia.",
+  "creation": "Program zestawia teksty przygotowane przy pomocy AI na podstawie czterech wyników lub dwóch wybranych typów.",
+  "axes": [
+    {
+      "title": "Wymiana myśli",
+      "left": "Introwersja",
+      "right": "Ekstrawersja",
+      "notes": [
+        "Wolisz najpierw pomyśleć w samotności.",
+        "Rozmowa pomaga Ci uporządkować myśli.",
+        "Łączysz samodzielny namysł z dyskusją."
+      ],
+      "ask": "Przed trudną rozmową robisz notatki czy ćwiczysz na głos?",
+      "prompts": [
+        "Ile czasu potrzebujesz dla siebie?",
+        "Z kim chcesz najpierw porozmawiać?"
+      ]
+    },
+    {
+      "title": "Uwaga",
+      "left": "Sensoryka",
+      "right": "Intuicja",
+      "notes": [
+        "Konkretny przykład ułatwia Ci start.",
+        "Szczegół podsuwa Ci różne możliwości.",
+        "Dostrzegasz szczegóły i wyobrażasz sobie dalszy ciąg."
+      ],
+      "ask": "Nowe hobby zaczynasz od próby czy od wyobrażenia sobie możliwości?",
+      "prompts": [
+        "Co chcesz sprawdzić osobiście?",
+        "Jaki wynik sobie wyobrażasz?"
+      ]
+    },
+    {
+      "title": "Decyzje",
+      "left": "Etyka",
+      "right": "Logika",
+      "notes": [
+        "Liczą się dla Ciebie potrzeby ludzi.",
+        "Szukasz wspólnego kryterium porównania.",
+        "Godzisz reguły z sytuacją każdej osoby."
+      ],
+      "ask": "Co rozstrzyga przy równych ofertach, życzenia uczestników czy wspólne kryterium?",
+      "prompts": [
+        "Czyje potrzeby pominęliśmy?",
+        "Jaka zasada pasuje do obu ofert?"
+      ]
+    },
+    {
+      "title": "Planowanie",
+      "left": "Struktura",
+      "right": "Elastyczność",
+      "notes": [
+        "Jasne ustalenia pomagają Ci działać.",
+        "Dostosowujesz plany do okoliczności.",
+        "Ustalasz część spraw, a resztę zostawiasz otwartą."
+      ],
+      "ask": "Wolisz zaplanować wolny dzień czy zdecydować rano?",
+      "prompts": [
+        "Co ustalimy dzisiaj?",
+        "Co może poczekać i do kiedy?"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "esi",
+      "code": "ESI",
+      "name": "Introwertyk etyczno-sensoryczny",
+      "about": "Okazujesz troskę, dotrzymując słowa.",
+      "example": "Gdy nie możesz odebrać paczki, szukasz zastępstwa.",
+      "risk": "Ciche oczekiwanie wzajemności może rodzić żal.",
+      "phrase": "Mogę pomóc w czwartek. Co weźmiesz na siebie?"
+    },
+    {
+      "slug": "sei",
+      "code": "SEI",
+      "name": "Introwertyk sensoryczno-etyczny",
+      "about": "Wyczuwasz napięcie i rozluźniasz atmosferę.",
+      "example": "Gdy goście są zmęczeni, ściszasz muzykę i proponujesz herbatę.",
+      "risk": "Twoje zmęczenie może umknąć uwadze.",
+      "phrase": "Też potrzebuję przerwy. Wrócimy do tego za pół godziny?"
+    },
+    {
+      "slug": "lsi",
+      "code": "LSI",
+      "name": "Introwertyk logiczno-sensoryczny",
+      "about": "Dzielisz trudne zadania na sprawdzalne etapy.",
+      "example": "Przy przeprowadzce oznaczasz pudła do otwarcia w pierwszej kolejności.",
+      "risk": "Dokładna instrukcja może ograniczać inne metody.",
+      "phrase": "To trzeba sprawdzić na końcu. Jak chcesz to zrobić?"
+    },
+    {
+      "slug": "sli",
+      "code": "SLI",
+      "name": "Introwertyk sensoryczno-logiczny",
+      "about": "Upraszczasz pracę, zmieniając po jednym szczególe.",
+      "example": "Przed wymianą drzwi sprawdzasz zawiasy.",
+      "risk": "W ciszy trudno dostrzec Twoje postępy.",
+      "phrase": "Sprawdzę dwie opcje i dam znać wieczorem."
+    },
+    {
+      "slug": "eii",
+      "code": "EII",
+      "name": "Introwertyk etyczno-intuicyjny",
+      "about": "Pomagasz dostrzec wartości stojące za wyborem.",
+      "example": "Pytasz znajomego rozważającego zmianę pracy, z czego jest dumny.",
+      "risk": "Własne plany mogą zejść na dalszy plan.",
+      "phrase": "Teraz mogę posłuchać, a w sobotę wrócimy do tematu."
+    },
+    {
+      "slug": "iei",
+      "code": "IEI",
+      "name": "Introwertyk intuicyjno-etyczny",
+      "about": "Wybierasz moment na delikatny temat.",
+      "example": "Po sporze wracasz do sprawy na spacerze.",
+      "risk": "Długa przerwa może wyglądać na koniec rozmowy.",
+      "phrase": "Wróćmy do tego jutro po obiedzie."
+    },
+    {
+      "slug": "lii",
+      "code": "LII",
+      "name": "Introwertyk logiczno-intuicyjny",
+      "about": "Sprawdzasz reguły w różnych sytuacjach.",
+      "example": "Porównujesz taryfy w zwykłym miesiącu i podczas podróży.",
+      "risk": "Wyjątki mogą przysłonić cel.",
+      "phrase": "Wybierzmy dwa kryteria. Resztę sprawdzimy przy remisie."
+    },
+    {
+      "slug": "ili",
+      "code": "ILI",
+      "name": "Introwertyk intuicyjno-logiczny",
+      "about": "Przewidujesz skutki wyborów.",
+      "example": "Krótka przesiadka skłania Cię do sprawdzenia skutków opóźnienia.",
+      "risk": "Lista zagrożeń może zabrzmieć jak odmowa.",
+      "phrase": "Jadę z wami. Znajdźmy zapasowy lot."
+    },
+    {
+      "slug": "ese",
+      "code": "ESE",
+      "name": "Ekstrawertyk etyczno-sensoryczny",
+      "about": "Łączysz ludzi i zauważasz ich potrzeby.",
+      "example": "Przed rezerwacją pytasz, kto przyjdzie z dziećmi.",
+      "risk": "Serdeczne zaproszenie może utrudnić odmowę.",
+      "phrase": "Możesz wpaść na chwilę albo przyjść innym razem."
+    },
+    {
+      "slug": "see",
+      "code": "SEE",
+      "name": "Ekstrawertyk sensoryczno-etyczny",
+      "about": "Negocjujesz, gdy tylko pojawi się okazja.",
+      "example": "Zwalnia się stoisko i proponujesz znajomemu podział miejsca.",
+      "risk": "Druga osoba może potrzebować czasu.",
+      "phrase": "Mogę je zatrzymać do piątej. Co jeszcze chcesz wiedzieć?"
+    },
+    {
+      "slug": "lse",
+      "code": "LSE",
+      "name": "Ekstrawertyk logiczno-sensoryczny",
+      "about": "Zamieniasz wspólny cel w konkretne zadania.",
+      "example": "Przed remontem sprawdzasz wymiary, koszty i terminy.",
+      "risk": "Pośpiech może przesłonić preferencje uczestników.",
+      "phrase": "Którymi zadaniami chcesz się zamienić?"
+    },
+    {
+      "slug": "sle",
+      "code": "SLE",
+      "name": "Ekstrawertyk sensoryczno-logiczny",
+      "about": "Szybko dostrzegasz przeszkodę i działasz.",
+      "example": "Gdy zamykają wejście, kierujesz gości do innego.",
+      "risk": "Wskazówki mogą brzmieć zbyt ostro.",
+      "phrase": "Przywitasz gości, kiedy poszukam sali?"
+    },
+    {
+      "slug": "eie",
+      "code": "EIE",
+      "name": "Ekstrawertyk etyczno-intuicyjny",
+      "about": "Pokazujesz grupie sens projektu.",
+      "example": "Prosisz sąsiadów, by wyobrazili sobie wieczór na odnowionym podwórku.",
+      "risk": "Entuzjazm nie gwarantuje wolnego czasu.",
+      "phrase": "Kto może zrobić pierwszy krok i do kiedy?"
+    },
+    {
+      "slug": "iee",
+      "code": "IEE",
+      "name": "Ekstrawertyk intuicyjno-etyczny",
+      "about": "Łączysz ludzi o wspólnych zainteresowaniach.",
+      "example": "Koleżanka uczy się fotografii i przypominasz sobie blog, który potrzebuje zdjęć.",
+      "risk": "Okazja może nie pasować do cudzych planów.",
+      "phrase": "Chcesz poznać pomysł, zanim was przedstawię?"
+    },
+    {
+      "slug": "lie",
+      "code": "LIE",
+      "name": "Ekstrawertyk logiczno-intuicyjny",
+      "about": "Szybko sprawdzasz obiecujące pomysły.",
+      "example": "Prowadzisz lekcję próbną przed stworzeniem kursu.",
+      "risk": "Nowy cel może odciągać od zaległości.",
+      "phrase": "Co skończymy lub odłożymy przed kolejną próbą?"
+    },
+    {
+      "slug": "ile",
+      "code": "ILE",
+      "name": "Ekstrawertyk intuicyjno-logiczny",
+      "about": "W rozmowie odkrywasz nieoczywiste związki.",
+      "example": "Rozmowa o narzędziach inspiruje sąsiedzką wypożyczalnię.",
+      "risk": "Nowe opcje mogą zacierać ustalenia.",
+      "phrase": "Sprawdźmy jeden pomysł, a pozostałe zapiszmy."
+    }
+  ],
+  "questions": [
+    "Lubię omawiać pomysł, gdy jeszcze nabiera kształtu.",
+    "Nowe narzędzie najpierw wypróbowuję.",
+    "Gdy znajomi się nie zgadzają, najpierw ustalam, dla kogo decyzja jest najważniejsza.",
+    "W podróży lubię wybierać kolejny przystanek po drodze.",
+    "W nowym projekcie fascynuje mnie to, czym może się stać.",
+    "Przed spotkaniem łatwiej mi wyrobić sobie zdanie w samotności.",
+    "Chętniej zaczynam duże zadanie, gdy z góry znam etapy.",
+    "W sporze o wydatki zaczynam od zasady odpowiedniej dla wszystkich.",
+    "Gdy zwalnia mi się czas, wolę na bieżąco zdecydować, jak go wykorzystać.",
+    "Przy dwóch ofertach najpierw ustalam kryteria porównania.",
+    "Po intensywnym dniu najlepiej odpoczywam w ciszy przy własnym zajęciu.",
+    "Ucząc czegoś nowego, najpierw pokazuję konkretną czynność.",
+    "Zanim coś doradzę, staram się zrozumieć, co ta osoba czuje w danej sytuacji.",
+    "Nawet na weekend wolę wcześniej ustalić czas i miejsce spotkania.",
+    "Słuchając o cudzym doświadczeniu, wyobrażam sobie inne zastosowania tego pomysłu.",
+    "W nowej grupie zwykle wychodzę z inicjatywą poznania innych.",
+    "W dyskusji grupowej wolę najpierw słuchać i zabrać głos pod koniec.",
+    "Łatwo zmieniam kolejność zadań, gdy pojawia się ciekawa okazja.",
+    "Lubię dostrzegać prawidłowości w pozornie niezwiązanych zdarzeniach.",
+    "Dzieląc role, najpierw myślę, kto będzie dobrze się czuł we wspólnej pracy.",
+    "Gdy dwie relacje się różnią, sprawdzam, w którym miejscu się rozchodzą.",
+    "W obcym mieszkaniu szybko zauważam, czy układ jest wygodny.",
+    "Gdy opcja mi odpowiada, lubię potwierdzić wybór i przejść dalej.",
+    "Przy trudnym zadaniu rozmowa z innymi zwykle dodaje mi energii.",
+    "Łatwiej mi się skupić, gdy wiem, co chcę skończyć do końca dnia pracy.",
+    "Wolny wieczór często mam ochotę spędzić w towarzystwie i wymienić się nowinami.",
+    "Oceniając wynik, najpierw porównuję go z początkowymi warunkami.",
+    "Przed zmianą łatwo wyobrażam sobie kilka scenariuszy.",
+    "Gdy ktoś poleca mi miejsce na urlop, pytam, co tam widział i robił.",
+    "Omawiając zmiany, najpierw zauważam wahania nastroju rozmówców.",
+    "Wolę najpierw samodzielnie przygotować szkic i potem go pokazać.",
+    "Rozpoczynając pracę twórczą, lubię pozostawić wynik otwarty."
+  ]
+}

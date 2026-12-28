@@ -48,7 +48,7 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
     (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
   function shortcut(id,title,href,hint,current){
     return '<a href="'+href+'" class="nav-item"'+(current?' aria-current="page"':'')+'>'+
-      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+(id==='anxiety'?esc(require('../anxiety').read(L.lang).meta[3]):id==='enneagram'?esc(require('../enneagram').read(L.lang).u[8]):id==='socionics'?'32 вопроса':id==='types'?esc(require('../types').read(L.lang).ui[3]):id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
+      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+(id==='anxiety'?esc(require('../anxiety').read(L.lang).meta[3]):id==='enneagram'?esc(require('../enneagram').read(L.lang).u[8]):id==='socionics'?esc(require('../socionics').count(L.lang)):id==='types'?esc(require('../types').read(L.lang).ui[3]):id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
       icon(id==='grid'?'arrow':'right')+'</a>';
   }
   const choices=groups.map(([id,title,[[key,sub]]])=>shortcut(id,title,base+sub,id,key===cur||(!sub&&cur==='nav.home')));
@@ -75,6 +75,6 @@ module.exports.homeTests=function homeTests(lang,base){
   const {compare,format}=labels[lang];
   const icons={anxiety:icon('anxiety'),enneagram:icon('enneagram'),iq:icon('iq'),eq:icon('eq'),types:icon('types'),attachment:icon('heart'),
     career:icon('job'),temperament:icon('wave'),bigfive:icon('big'),grid:icon('grid'),arrow:icon('arrow')};
-  if(lang==='ru')icons.socionics=icon('socionics');
+  icons.socionics=icon('socionics');
   return {compare,format,href:base+'tests/',icons};
 };

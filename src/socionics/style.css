@@ -19,3 +19,10 @@
  .sc .sc-print .sc-label{font-size:9pt;margin-top:1mm}
  .sc .sc-print a,.sc .sc-print .sc-box p:nth-of-type(2){display:none!important}
 }
+.sc .sc-label span:last-child{text-align:end}
+[dir=rtl] .sc-scale{background:linear-gradient(to left,#9acac2 43%,#ddd 43% 57%,#adabda 57%)}
+[dir=rtl] .sc-scale i{transform:translateX(50%)}
+.sc .sc-check span{min-width:0}
+.sc .sc-selects select{max-width:100%}
+.sc :is(.btn,.sc-text){overflow-wrap:anywhere;min-width:0}
+.sc .sc-heading bdi{white-space:nowrap}

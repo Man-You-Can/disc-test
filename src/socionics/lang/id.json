@@ -1,0 +1,281 @@
+{
+  "count": "32 pertanyaan",
+  "compareIntro": "Pilih dua tipe sesuai urutan berbicara. Anda bisa membandingkannya tanpa memasukkan nama atau membagikan hasil pribadi.",
+  "amounts": [
+    2.49,
+    3.49
+  ],
+  "short": "Sosionika",
+  "name": "Tes sosionika",
+  "lead": "Bagaimana Anda berbagi ide dan mengambil keputusan? Kenali kecenderungan Anda pada empat skala dan bandingkan dua dari 16 tipe sosionika.",
+  "question": "Tipe sosionika mana yang paling mirip saya?",
+  "types": "16 tipe sosionika",
+  "four": "Empat skala",
+  "copy": "Salin tautan tes",
+  "copied": "Tautan disalin tanpa hasil",
+  "stop": "Kembali ke pengantar",
+  "time": "5–7 menit",
+  "choices": [
+    "Sangat tidak sesuai",
+    "Kurang sesuai",
+    "Tergantung situasi",
+    "Cukup sesuai",
+    "Sangat sesuai"
+  ],
+  "hint": "Seberapa sesuai pernyataan ini dengan keseharian Anda? Pilih 1 hingga 5. Jika tergantung situasi, pilih 3.",
+  "note": "Kuesioner uji coba untuk refleksi diri. Validitas ilmiahnya belum terbukti. Hasilnya tidak memprediksi kecocokan.",
+  "scoring": "Setiap skala berisi delapan pernyataan. Jawaban 1–5 bernilai 0–4 poin. Empat pernyataan per skala dinilai terbalik. Skor 0–13 condong ke kutub pertama, 19–32 ke kutub kedua.",
+  "middle": "Skor 14–18 ada di tengah. Satu skala di tengah menghasilkan dua kemungkinan tipe. Jika ada beberapa, baca tiap skala secara terpisah.",
+  "limits": "Kuesioner kami terinspirasi tipologi Aušra Augustinavičiūtė. Batas skor belum divalidasi. Kami mengukur keluwesan merencanakan sesuatu tanpa menilai semua fungsi Model A. Skor bukan probabilitas.",
+  "difference": "Tes berikut memakai pertanyaan dan aturan berbeda. Tipenya tidak bisa langsung disamakan.",
+  "personal": "Gaya komunikasi saya",
+  "pair": "Mencapai kesepakatan",
+  "personalDetail": "PDF enam halaman berisi empat skala Anda, contoh kalimat dan latihan seminggu.",
+  "pairDetail": "PDF enam halaman untuk dua tipe pilihan, dengan empat percakapan dan lembar kesepakatan.",
+  "privacy": "Jawaban tetap di tab ini. Untuk email gratis kami hanya menggunakan alamat email dan empat skor.",
+  "consent": "Saya setuju alamat email dan empat skor atau dua kode tipe saya digunakan untuk memproses pesanan dan mengirim PDF.",
+  "retention": "Kode hasil dihapus 30 hari setelah laporan dikirim atau 7 hari setelah pemesanan jika belum dibayar.",
+  "creation": "Program merangkai teks yang disiapkan dengan bantuan AI berdasarkan empat skor atau dua tipe pilihan.",
+  "axes": [
+    {
+      "title": "Berbagi ide",
+      "left": "Introversi",
+      "right": "Ekstraversi",
+      "notes": [
+        "Anda suka berpikir sendiri dahulu.",
+        "Percakapan memperjelas pikiran Anda.",
+        "Anda bergantian merenung dan berdiskusi."
+      ],
+      "ask": "Sebelum percakapan sulit, Anda mencatat atau berlatih bicara?",
+      "prompts": [
+        "Berapa lama Anda perlu waktu sendiri?",
+        "Dengan siapa Anda ingin berdiskusi dahulu?"
+      ]
+    },
+    {
+      "title": "Perhatian",
+      "left": "Pengindraan",
+      "right": "Intuisi",
+      "notes": [
+        "Contoh konkret membantu Anda memulai.",
+        "Satu detail membuka banyak kemungkinan.",
+        "Anda melihat detail dan membayangkan kelanjutannya."
+      ],
+      "ask": "Saat memulai hobi, Anda langsung mencoba atau membayangkan potensinya?",
+      "prompts": [
+        "Apa yang ingin Anda coba sendiri?",
+        "Hasil apa yang Anda bayangkan?"
+      ]
+    },
+    {
+      "title": "Keputusan",
+      "left": "Etika",
+      "right": "Logika",
+      "notes": [
+        "Anda mempertimbangkan kebutuhan tiap orang.",
+        "Anda mencari kriteria yang konsisten.",
+        "Anda memadukan aturan dan keadaan pribadi."
+      ],
+      "ask": "Jika dua tawaran sama baiknya, apa penentunya, keinginan pribadi atau kriteria bersama?",
+      "prompts": [
+        "Kebutuhan siapa yang terlewat?",
+        "Aturan apa yang berlaku untuk keduanya?"
+      ]
+    },
+    {
+      "title": "Perencanaan",
+      "left": "Struktur",
+      "right": "Fleksibilitas",
+      "notes": [
+        "Kesepakatan jelas membantu Anda melangkah.",
+        "Anda menyesuaikan rencana saat keadaan berubah.",
+        "Anda menetapkan sebagian rencana dan membiarkan sisanya terbuka."
+      ],
+      "ask": "Saat libur, Anda membuat jadwal atau memutuskan pagi itu?",
+      "prompts": [
+        "Apa yang perlu dipastikan hari ini?",
+        "Apa yang bisa ditunda dan sampai kapan?"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "esi",
+      "code": "ESI",
+      "name": "Introver etis sensoris",
+      "about": "Anda menunjukkan perhatian dengan menepati janji.",
+      "example": "Saat tak bisa mengambil paket tetangga, Anda mencarikan pengganti.",
+      "risk": "Mengharap balasan diam-diam bisa mengecewakan.",
+      "phrase": "Saya bisa membantu Kamis. Apa bagianmu?"
+    },
+    {
+      "slug": "sei",
+      "code": "SEI",
+      "name": "Introver sensoris etis",
+      "about": "Anda peka terhadap ketegangan dan menenangkan suasana.",
+      "example": "Saat tamu lelah, Anda mengecilkan musik dan menawarkan teh.",
+      "risk": "Kelelahan Anda bisa luput dari perhatian.",
+      "phrase": "Saya juga perlu istirahat. Lanjut setengah jam lagi?"
+    },
+    {
+      "slug": "lsi",
+      "code": "LSI",
+      "name": "Introver logis sensoris",
+      "about": "Anda membagi tugas rumit menjadi langkah yang bisa diperiksa.",
+      "example": "Saat pindah, Anda menandai kardus yang dibuka dahulu.",
+      "risk": "Petunjuk rinci bisa membatasi cara lain.",
+      "phrase": "Ini yang perlu diperiksa. Bagaimana caramu?"
+    },
+    {
+      "slug": "sli",
+      "code": "SLI",
+      "name": "Introver sensoris logis",
+      "about": "Anda menyederhanakan tugas dengan mengubah satu detail setiap kali.",
+      "example": "Anda memeriksa engsel sebelum mengganti pintu.",
+      "risk": "Orang lain bisa tidak tahu Anda sudah bertindak.",
+      "phrase": "Saya coba dua cara dan kabari nanti malam."
+    },
+    {
+      "slug": "eii",
+      "code": "EII",
+      "name": "Introver etis intuitif",
+      "about": "Anda membantu orang memahami nilai di balik pilihan.",
+      "example": "Anda menanyakan kebanggaan kerja teman yang ingin pindah pekerjaan.",
+      "risk": "Rencana sendiri bisa tertunda.",
+      "phrase": "Saya bisa mendengarkan sekarang dan lanjut Sabtu."
+    },
+    {
+      "slug": "iei",
+      "code": "IEI",
+      "name": "Introver intuitif etis",
+      "about": "Anda memilih saat tepat untuk topik sensitif.",
+      "example": "Setelah bertengkar Anda membahasnya lagi saat berjalan santai.",
+      "risk": "Jeda panjang bisa dianggap akhir pembicaraan.",
+      "phrase": "Kita lanjut besok setelah makan siang?"
+    },
+    {
+      "slug": "lii",
+      "code": "LII",
+      "name": "Introver logis intuitif",
+      "about": "Anda menguji aturan pada berbagai situasi.",
+      "example": "Anda membandingkan tarif bulan biasa dan bulan liburan.",
+      "risk": "Pengecualian bisa mengaburkan tujuan.",
+      "phrase": "Pilih dua kriteria utama. Jika seri, periksa sisanya."
+    },
+    {
+      "slug": "ili",
+      "code": "ILI",
+      "name": "Introver intuitif logis",
+      "about": "Anda menelusuri akibat keputusan.",
+      "example": "Waktu transit singkat membuat Anda memperhitungkan keterlambatan.",
+      "risk": "Daftar risiko bisa terdengar seperti penolakan.",
+      "phrase": "Saya ikut. Mari cari penerbangan cadangan."
+    },
+    {
+      "slug": "ese",
+      "code": "ESE",
+      "name": "Ekstrover etis sensoris",
+      "about": "Anda mempertemukan orang dan melihat kebutuhan mereka.",
+      "example": "Sebelum memesan tempat, Anda menanyakan siapa yang membawa anak.",
+      "risk": "Undangan hangat bisa sulit ditolak.",
+      "phrase": "Mampir sebentar atau lain kali juga boleh."
+    },
+    {
+      "slug": "see",
+      "code": "SEE",
+      "name": "Ekstrover sensoris etis",
+      "about": "Anda berunding saat ada peluang.",
+      "example": "Saat stan kosong, Anda mengajak teman berbagi tempat.",
+      "risk": "Teman mungkin butuh waktu.",
+      "phrase": "Bisa saya tahan sampai jam lima. Apa lagi yang ingin kamu tahu?"
+    },
+    {
+      "slug": "lse",
+      "code": "LSE",
+      "name": "Ekstrover logis sensoris",
+      "about": "Anda mengubah tujuan bersama menjadi tugas.",
+      "example": "Untuk renovasi Anda mengecek ukuran, biaya dan jadwal.",
+      "risk": "Terburu-buru bisa mengabaikan keinginan orang.",
+      "phrase": "Tugas mana yang ingin kamu tukar?"
+    },
+    {
+      "slug": "sle",
+      "code": "SLE",
+      "name": "Ekstrover sensoris logis",
+      "about": "Anda cepat melihat hambatan utama dan bertindak.",
+      "example": "Saat pintu masuk ditutup, Anda mengarahkan tamu ke pintu lain.",
+      "risk": "Instruksi jelas bisa terdengar keras.",
+      "phrase": "Bisa sambut tamu sementara saya mencari ruangan?"
+    },
+    {
+      "slug": "eie",
+      "code": "EIE",
+      "name": "Ekstrover etis intuitif",
+      "about": "Anda menunjukkan arti proyek bagi kelompok.",
+      "example": "Anda mengajak tetangga membayangkan malam di halaman yang direnovasi.",
+      "risk": "Semangat belum tentu disertai waktu luang.",
+      "phrase": "Siapa bisa memulai dan kapan?"
+    },
+    {
+      "slug": "iee",
+      "code": "IEE",
+      "name": "Ekstrover intuitif etis",
+      "about": "Anda menghubungkan orang lewat minat bersama.",
+      "example": "Teman belajar fotografi dan Anda teringat blog yang butuh foto.",
+      "risk": "Peluang itu mungkin kurang sesuai dengan rencananya.",
+      "phrase": "Mau dengar idenya sebelum saya kenalkan?"
+    },
+    {
+      "slug": "lie",
+      "code": "LIE",
+      "name": "Ekstrover logis intuitif",
+      "about": "Anda cepat menguji ide menjanjikan.",
+      "example": "Anda mengadakan kelas percobaan sebelum membuat kursus.",
+      "risk": "Tujuan baru bisa mengalihkan perhatian dari tugas lama.",
+      "phrase": "Apa yang perlu diselesaikan atau ditunda dahulu?"
+    },
+    {
+      "slug": "ile",
+      "code": "ILE",
+      "name": "Ekstrover intuitif logis",
+      "about": "Saat berdiskusi Anda menemukan kaitan tak terduga.",
+      "example": "Obrolan tentang alat memunculkan ide tempat peminjaman bersama.",
+      "risk": "Pilihan baru bisa mengaburkan keputusan.",
+      "phrase": "Mari coba satu cara dan catat yang lain."
+    }
+  ],
+  "questions": [
+    "Saya suka membahas ide saat masih berkembang.",
+    "Saat mengenal alat baru, saya langsung mencobanya.",
+    "Saat teman berbeda pendapat, saya mencari tahu dahulu bagi siapa keputusan itu paling penting.",
+    "Saat bepergian saya suka memilih tujuan berikutnya di perjalanan.",
+    "Yang menarik bagi saya dari proyek baru adalah potensi perkembangannya.",
+    "Sebelum rapat saya lebih mudah merumuskan pendapat sendiri dalam suasana sepi.",
+    "Saya lebih siap memulai tugas besar jika tahapannya sudah jelas.",
+    "Dalam perselisihan soal biaya saya mulai dengan aturan yang cocok untuk semua.",
+    "Jika ada waktu kosong mendadak, saya lebih suka memutuskan saat itu cara mengisinya.",
+    "Saat memilih dua tawaran saya menetapkan kriteria perbandingan terlebih dahulu.",
+    "Setelah hari yang sibuk saya paling mudah pulih dengan kegiatan tenang sendirian.",
+    "Saat mengajarkan hal baru saya mulai dengan memperagakan tindakan konkret.",
+    "Sebelum memberi saran saya mencoba memahami perasaan orang itu terhadap situasinya.",
+    "Bahkan untuk pertemuan akhir pekan saya lebih suka menyepakati waktu dan tempat sebelumnya.",
+    "Mendengar pengalaman orang lain, saya membayangkan di mana lagi idenya bisa diterapkan.",
+    "Dalam kelompok baru saya biasanya berinisiatif berkenalan.",
+    "Dalam diskusi kelompok saya lebih nyaman mendengar dahulu lalu bicara menjelang akhir.",
+    "Saya mudah mengubah urutan pekerjaan ketika ada peluang menarik.",
+    "Saya suka menemukan pola dalam peristiwa yang tampak tidak berkaitan.",
+    "Saat membagi peran saya memikirkan dahulu siapa yang nyaman bekerja bersama.",
+    "Jika dua cerita berbeda, saya memeriksa di mana perbedaannya dimulai.",
+    "Di apartemen yang asing saya cepat melihat seberapa praktis tata ruangnya.",
+    "Saat satu pilihan cocok, saya suka menetapkannya dan beralih ke tugas berikutnya.",
+    "Berbicara dengan orang lain biasanya memberi saya energi saat menghadapi tugas sulit.",
+    "Saya lebih mudah fokus jika tahu apa yang ingin saya selesaikan sebelum pulang kerja.",
+    "Pada malam luang saya sering ingin bertukar kabar bersama orang lain.",
+    "Saat diminta menilai hasil saya memeriksa dahulu kesesuaiannya dengan syarat awal.",
+    "Menjelang perubahan saya mudah membayangkan beberapa skenario.",
+    "Saat teman menyarankan tempat liburan, saya bertanya apa yang dilihat dan dilakukan di sana.",
+    "Saat membahas perubahan saya pertama kali memperhatikan perubahan suasana hati orang lain.",
+    "Saya lebih suka membuat draf sendiri sebelum menunjukkannya kepada orang lain.",
+    "Saat memulai karya kreatif saya suka membiarkan hasil akhirnya terbuka."
+  ]
+}

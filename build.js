@@ -557,8 +557,8 @@ const types = require('./src/types');
 const anxiety=require('./src/anxiety');
 const ennea=require('./src/enneagram');
 const soc=require('./src/socionics');
-const pathsFor=L=>L.lang==='ru'?{...testPaths,socionics:soc.prefix}:testPaths;
-const testPaths = {anxiety:anxiety.prefix,enneagram:ennea.prefix,types:types.prefix,eq:eqGuide.prefix,iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
+const pathsFor=()=>testPaths;
+const testPaths = {socionics:soc.prefix,anxiety:anxiety.prefix,enneagram:ennea.prefix,types:types.prefix,eq:eqGuide.prefix,iq:iqGuide.prefix,attachment:'attachment/',career:'career-test/', disc:'', bigfive:'big-five/', temperament:'temperament/'};
 function attachmentDocument(L) {
   const {ui,names} = attachment.data(L.lang);
   const name = names[1], h = name+' · '+ui.book;
@@ -599,7 +599,7 @@ const navHtmlFor = (L, rootRel, cur) => {
     hasTests(L) && types.nav(L,testLabel),
     hasTests(L) && anxiety.nav(L,testLabel),
     hasTests(L) && ennea.nav(L,testLabel),
-    hasTests(L) && L.lang==='ru' && soc.nav(testLabel),
+    hasTests(L) && soc.nav(L,testLabel),
     hasTests(L) && ['eq', eqGuide.read(L).name, eqGuide.nav(L,testLabel), ' eq-menu'],
     process.env.F360_SITE==='1' && process.env.F360_VISIBLE==='1' && require('./src/feedback360/search').menu(L.lang),
     ...(process.env.LOYALTY_SITE==='1' && process.env.LOYALTY_VISIBLE==='1' ? require('./src/navigation/loyalty')(L.lang) : [])
@@ -609,7 +609,7 @@ const navHtmlFor = (L, rootRel, cur) => {
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
-  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],[testPaths.eq,eqGuide.read(L).name],[types.prefix,types.read(L.lang).ui[0]],[ennea.prefix,ennea.read(L.lang).u[9]],...(L.lang==='ru'?[[soc.prefix,'Соционика']]:[]),['tests/', L.ui['nav.tests']]]);
+  const items = [['', F.disc]].concat(L.content.temperament ? [['temperament/', L.content.temperament.name]] : [], L.content.bigfive && F.bigfive ? [['big-five/', F.bigfive]] : [], L.content.careerTest ? [['career-test/', L.content.careerTest.name]] : [], [['attachment/',attachment.data(L.lang).names[1]],[testPaths.iq,L.content.tests.iq.name],[testPaths.eq,eqGuide.read(L).name],[types.prefix,types.read(L.lang).ui[0]],[ennea.prefix,ennea.read(L.lang).u[9]],[soc.prefix,soc.short(L.lang)],['tests/', L.ui['nav.tests']]]);
   return `<nav class="materials" aria-label="${esc(F.title)}"><span class="mlabel">${esc(F.title)}</span>` + items.map(([sub, name]) => sub === cur ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${base + sub}">${esc(name)}</a>`).join('') + `</nav>`; };
 const materialsHtml = (L, base, cur) => testsFootHtml(L, base, cur) + `<nav class="materials" aria-label="${esc(L.ui['nav.materials'])}"><span class="mlabel">${esc(L.ui['nav.materials'])}</span>` + MATERIALS.map(([k, sub]) => sub === cur ? `<span aria-current="page">${esc(L.ui[k])}</span>` : `<a href="${base + sub}">${esc(L.ui[k])}</a>`).join('') + `</nav>`;
 const relRoot = (L, sub) => { const depth = (pathOf(L.lang) + sub).split('/').length - 1; return depth ? '../'.repeat(depth) : './'; };
@@ -812,7 +812,7 @@ for (const L of locales) {
   if (hasTests(L)) {
     const {ui, names} = attachment.data(L.lang);
     const iq = L.content.tests.iq;
-    if(L.lang==='ru')L.content.socHome={...soc.card, facts:soc.card.facts.slice(0,2).join(' · '),href:href(L)+soc.prefix};
+    L.content.socHome={...soc.card(L), facts:soc.card(L).facts.slice(0,2).join(' · '),href:href(L)+soc.prefix};
     const ax=anxiety.card(L);
     L.content.anxietyHome={...ax,facts:ax.facts[0],href:href(L)+anxiety.prefix};
     const enCard=ennea.card(L);
@@ -1222,7 +1222,7 @@ for (const L of locales) {
   // Keep the free tests separate from paid reports and group services.
   const freeTests = (explain = false) => {
     if (!C.temperament || !hasTests(L)) return '';
-    const items = testCatalog(C,L).items.concat(anxiety.card(L),ennea.card(L),types.card(L),L.lang==='ru'?[soc.card]:[]).map(it =>
+    const items = testCatalog(C,L).items.concat(anxiety.card(L),ennea.card(L),types.card(L),soc.card(L)).map(it =>
       `<li><a href="../${pathsFor(L)[it.test]}">${escFull(it.name)}</a>${explain ? `<p>${escFull(it.text)}</p>` : ''}</li>`).join('');
     return `<section class="free-tests"><h2><a href="../tests/">${escFull(t('nav.tests'))}</a></h2>` +
       `<p>${escFull(C.temperament.facts[2])}</p><ul>${items}</ul></section>`;
@@ -2092,7 +2092,7 @@ for (const L of locales) {
       for(const [sub,page] of anxiety.pages(L,escFull,payEndpoint,urlOf(L.lang)))writeContentPage(L,sub,page);
       for(const [sub,page] of ennea.pages(L,escFull,payEndpoint,urlOf(L.lang)))writeContentPage(L,sub,page);
       writeContentPage(L,types.prefix,types.page(L,escFull,langPair(L)[0],payEndpoint));
-      if(L.lang==='ru')for(const [sub,page] of soc.pages(L,escFull,payEndpoint))writeContentPage(L,sub,page);
+      for(const [sub,page] of soc.pages(L,escFull,payEndpoint,pathOf(L.lang)))writeContentPage(L,sub,page);
       for(const [sub,page] of eqGuide.pages(L,escFull,urlOf(L.lang))) writeContentPage(L,sub,page);
       eqGuide.samples(L,path.join(OUT,pathOf(L.lang),testPaths.eq));
       for(const [sub,page] of iqGuide.pages(L,escFull,siteUrl,urlOf(L.lang))) writeContentPage(L,sub,page);
@@ -2429,7 +2429,7 @@ for (const lang of thinkingIntl.languages) {
 }
 for (const L of locales) {
   if(hasTests(L))require('./src/eq/product').docs(path.join(OUT,pathOf(L.lang)),L.lang,eqGuide.read(L),escFull);
-  if(hasTests(L)&&L.lang==='ru')soc.docs(path.join(OUT,pathOf(L.lang)));
+  if(hasTests(L))soc.docs(path.join(OUT,pathOf(L.lang)),L.lang,escFull);
   if(hasTests(L))anxiety.docs(path.join(OUT,pathOf(L.lang)),L.lang,escFull);
   if(hasTests(L))ennea.docs(path.join(OUT,pathOf(L.lang)),L.lang,escFull);
   if(hasTests(L))types.docs(path.join(OUT,pathOf(L.lang)),L.lang,langPair(L)[0],escFull);
@@ -2465,7 +2465,7 @@ if (profileStats) {
     fs.writeFileSync(file, html.replace('</head>', () => tag + '</head>'));
   }
 }
-// The eleven-test catalogue, including socionics, is currently Russian.
+// The personal journey has its own localization schedule.
 for (const L of locales) if (L.lang==='ru') require('./src/portrait/journey/build')(path.join(OUT,pathOf(L.lang)),pathsFor(L),payEndpoint);
 if(process.env.LOYALTY_SITE==='1') require('./src/loyalty/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader

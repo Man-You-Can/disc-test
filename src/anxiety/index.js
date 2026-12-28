@@ -14,8 +14,9 @@ function card(L){
 }
 function catalog(L,t){
  const a=card(L),items=[...t.items,a],d=read(L.lang);
- const title=t.title.replace(/10|9/,String(items.length+(t.iq?1:0))).replace('10つの','10の');
- const lead=t.lead.replace('التسعة','العشرة').replace('All nine','All ten').replace('dziewięciu','dziesięciu').replace('Dokuz','On').replace('Kesembilan','Kesepuluh');
+ const total=items.length+(t.iq?1:0);
+ const title=t.title.replace(/10|9|8/,String(total)).replace('11つの','11の').replace('11 اختبارات مجانية','11 اختبارًا مجانيًا');
+ const lead=t.lead.replace('الاختبارات التسعة','الاختبارات الأحد عشر').replace('All nine','All eleven').replace('dziewięciu','jedenastu').replace('Dokuz','On bir').replace('Kesembilan','Kesebelas');
  return {...t,items,title,h1:title,lead,description:lead+' '+a.name+'.',guide:{...t.guide,questions:{...t.guide.questions,anxiety:{question:d.q[0],result:a.text}}}};
 }
 const topics=d=>[['gad-7/',d.scale],['overthinking/',d.thought],['sleep/',d.sleep]];

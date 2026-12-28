@@ -1,0 +1,281 @@
+{
+  "count": "32 questions",
+  "compareIntro": "Choisissez deux types dans l’ordre de prise de parole. Vous pouvez les comparer sans donner de noms ni partager de résultats personnels.",
+  "amounts": [
+    6.99,
+    8.99
+  ],
+  "short": "Socionique",
+  "name": "Test de socionique",
+  "lead": "Comment partagez-vous vos idées et prenez-vous vos décisions ? Explorez quatre dimensions et comparez deux des 16 types socioniques.",
+  "question": "Quel type socionique me correspond le mieux ?",
+  "types": "Les 16 types socioniques",
+  "four": "Quatre dimensions",
+  "copy": "Copier le lien du test",
+  "copied": "Lien copié sans les résultats",
+  "stop": "Retour à la présentation",
+  "time": "5 à 7 minutes",
+  "choices": [
+    "Pas du tout moi",
+    "Peu comme moi",
+    "Ça dépend",
+    "Plutôt comme moi",
+    "Tout à fait moi"
+  ],
+  "hint": "Dans quelle mesure chaque phrase vous décrit-elle au quotidien ? Choisissez de 1 à 5. Si cela dépend, choisissez 3.",
+  "note": "Questionnaire pilote de connaissance de soi. Sa validité scientifique reste à établir. Il ne prédit pas la compatibilité.",
+  "scoring": "Chaque dimension comprend huit questions. Les réponses de 1 à 5 valent de 0 à 4 points. Le barème est inversé pour quatre questions par dimension. De 0 à 13, le premier pôle domine et de 19 à 32, le second.",
+  "middle": "De 14 à 18 points, les préférences sont équilibrées. Une dimension dans cette zone donne deux types possibles. Si plusieurs y figurent, lisez chaque dimension séparément.",
+  "limits": "Notre questionnaire s’inspire de la typologie d’Aušra Augustinavičiūtė. Les seuils restent à valider. Nous évaluons la souplesse de planification sans couvrir toutes les fonctions du modèle A. Les scores ne sont pas des probabilités.",
+  "difference": "Le test suivant utilise d’autres questions et règles. Ses types n’ont pas d’équivalent direct ici.",
+  "personal": "Mon style de communication",
+  "pair": "Trouver un terrain d’entente",
+  "personalDetail": "Six pages en PDF avec vos quatre dimensions, des phrases à essayer et une semaine de pratique.",
+  "pairDetail": "Six pages en PDF pour deux types au choix, avec quatre dialogues et une fiche d’accord.",
+  "privacy": "Vos réponses restent dans cet onglet. L’envoi gratuit utilise uniquement votre adresse et quatre scores.",
+  "consent": "J’accepte que mon adresse électronique et quatre scores ou deux codes de type servent à traiter ma commande et à envoyer le PDF.",
+  "retention": "Le code est supprimé 30 jours après l’envoi ou 7 jours après une commande impayée.",
+  "creation": "Le programme assemble des textes rédigés avec l’aide de l’IA selon les quatre scores ou les deux types choisis.",
+  "axes": [
+    {
+      "title": "Échange d’idées",
+      "left": "Introversion",
+      "right": "Extraversion",
+      "notes": [
+        "Vous préférez réfléchir seul avant de parler.",
+        "La discussion clarifie vos idées.",
+        "Vous alternez réflexion et discussion."
+      ],
+      "ask": "Avant une conversation difficile, prenez-vous des notes ou répétez-vous à voix haute ?",
+      "prompts": [
+        "Combien de temps vous faut-il pour réfléchir seul ?",
+        "Avec qui aimeriez-vous en parler ?"
+      ]
+    },
+    {
+      "title": "Attention",
+      "left": "Sensation",
+      "right": "Intuition",
+      "notes": [
+        "Un exemple concret vous aide à démarrer.",
+        "Un détail vous suggère plusieurs possibilités.",
+        "Vous observez les détails et imaginez la suite."
+      ],
+      "ask": "Pour un nouveau loisir, commencez-vous par un essai ou par imaginer où il vous mènera ?",
+      "prompts": [
+        "Que voulez-vous tester sur place ?",
+        "Quel résultat imaginez-vous ?"
+      ]
+    },
+    {
+      "title": "Décisions",
+      "left": "Éthique",
+      "right": "Logique",
+      "notes": [
+        "Vous pesez les besoins de chacun.",
+        "Vous cherchez un critère commun de comparaison.",
+        "Vous conciliez règles et situations individuelles."
+      ],
+      "ask": "À offres égales, les souhaits de chacun ou un critère commun font-ils la différence ?",
+      "prompts": [
+        "Qui avons-nous oublié de consulter ?",
+        "Quelle règle appliquer aux deux offres ?"
+      ]
+    },
+    {
+      "title": "Organisation",
+      "left": "Structure",
+      "right": "Souplesse",
+      "notes": [
+        "Un accord clair vous aide à avancer.",
+        "Vous adaptez vos plans aux circonstances.",
+        "Vous fixez certains points et laissez le reste ouvert."
+      ],
+      "ask": "Pour une journée libre, préférez-vous un programme ou décider le matin même ?",
+      "prompts": [
+        "Que fixer aujourd’hui ?",
+        "Que peut-on reporter et jusqu’à quand ?"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "esi",
+      "code": "ESI",
+      "name": "Introverti éthique sensoriel",
+      "about": "Vous exprimez votre attention en tenant parole.",
+      "example": "Si vous ne pouvez récupérer un colis, vous trouvez un relais.",
+      "risk": "Attendre un retour en silence peut nourrir la rancœur.",
+      "phrase": "Je peux aider jeudi. Que peux-tu prendre en charge ?"
+    },
+    {
+      "slug": "sei",
+      "code": "SEI",
+      "name": "Introverti sensoriel éthique",
+      "about": "Vous percevez les tensions et détendez l’atmosphère.",
+      "example": "Quand les invités fatiguent, vous baissez la musique et offrez du thé.",
+      "risk": "Votre fatigue peut passer inaperçue.",
+      "phrase": "J’ai aussi besoin de souffler. On reprend dans une demi-heure ?"
+    },
+    {
+      "slug": "lsi",
+      "code": "LSI",
+      "name": "Introverti logique sensoriel",
+      "about": "Vous découpez les tâches en étapes vérifiables.",
+      "example": "Lors d’un déménagement vous marquez les cartons à ouvrir en premier.",
+      "risk": "Des directives précises peuvent limiter les autres méthodes.",
+      "phrase": "Voici ce qu’il faut vérifier. Comment ferais-tu ?"
+    },
+    {
+      "slug": "sli",
+      "code": "SLI",
+      "name": "Introverti sensoriel logique",
+      "about": "Vous simplifiez en changeant un détail à la fois.",
+      "example": "Vous vérifiez les gonds avant de remplacer la porte.",
+      "risk": "Votre silence peut masquer vos progrès.",
+      "phrase": "Je teste deux options et je te tiens au courant ce soir."
+    },
+    {
+      "slug": "eii",
+      "code": "EII",
+      "name": "Introverti éthique intuitif",
+      "about": "Vous aidez à cerner les valeurs derrière un choix.",
+      "example": "Vous demandez à un ami qui envisage de changer de poste ce qui le rend fier.",
+      "risk": "Vos projets peuvent attendre trop longtemps.",
+      "phrase": "Je peux t’écouter maintenant et reprendre samedi."
+    },
+    {
+      "slug": "iei",
+      "code": "IEI",
+      "name": "Introverti intuitif éthique",
+      "about": "Vous sentez le bon moment pour un sujet délicat.",
+      "example": "Après une dispute vous reprenez le sujet en promenade.",
+      "risk": "Une longue pause peut sembler clore le sujet.",
+      "phrase": "On en reparle demain après le déjeuner ?"
+    },
+    {
+      "slug": "lii",
+      "code": "LII",
+      "name": "Introverti logique intuitif",
+      "about": "Vous vérifiez si une règle tient dans plusieurs cas.",
+      "example": "Vous comparez les forfaits en temps normal et en voyage.",
+      "risk": "Les exceptions peuvent masquer la question initiale.",
+      "phrase": "Choisissons deux critères et vérifions le reste en cas d’égalité."
+    },
+    {
+      "slug": "ili",
+      "code": "ILI",
+      "name": "Introverti intuitif logique",
+      "about": "Vous anticipez les conséquences d’un choix.",
+      "example": "Une correspondance courte vous fait envisager un retard.",
+      "risk": "Énumérer les risques peut passer pour un refus.",
+      "phrase": "Je suis partant. Cherchons un vol de secours."
+    },
+    {
+      "slug": "ese",
+      "code": "ESE",
+      "name": "Extraverti éthique sensoriel",
+      "about": "Vous rassemblez les gens et repérez leurs besoins.",
+      "example": "Avant de réserver vous demandez qui vient avec des enfants.",
+      "risk": "Une invitation chaleureuse peut rendre le refus difficile.",
+      "phrase": "Tu peux passer un instant ou venir une autre fois."
+    },
+    {
+      "slug": "see",
+      "code": "SEE",
+      "name": "Extraverti sensoriel éthique",
+      "about": "Vous négociez dès qu’une occasion se présente.",
+      "example": "Un stand se libère et vous proposez de le partager.",
+      "risk": "L’autre a peut-être besoin de temps.",
+      "phrase": "Je peux réserver jusqu’à cinq heures. Que veux-tu savoir ?"
+    },
+    {
+      "slug": "lse",
+      "code": "LSE",
+      "name": "Extraverti logique sensoriel",
+      "about": "Vous traduisez un objectif commun en tâches.",
+      "example": "Pour des travaux vous vérifiez mesures, coûts et disponibilités.",
+      "risk": "La hâte peut cacher les souhaits individuels.",
+      "phrase": "Quelles tâches veux-tu échanger ?"
+    },
+    {
+      "slug": "sle",
+      "code": "SLE",
+      "name": "Extraverti sensoriel logique",
+      "about": "Vous repérez l’obstacle principal et agissez vite.",
+      "example": "Si une entrée ferme, vous en trouvez une autre et guidez les invités.",
+      "risk": "Vos consignes peuvent sembler sèches.",
+      "phrase": "Tu peux accueillir le groupe pendant que je cherche la salle ?"
+    },
+    {
+      "slug": "eie",
+      "code": "EIE",
+      "name": "Extraverti éthique intuitif",
+      "about": "Vous montrez au groupe le sens d’un projet.",
+      "example": "Vous invitez les voisins à imaginer une soirée dans la cour rénovée.",
+      "risk": "L’enthousiasme ne garantit pas la disponibilité.",
+      "phrase": "Qui peut faire un premier pas et pour quand ?"
+    },
+    {
+      "slug": "iee",
+      "code": "IEE",
+      "name": "Extraverti intuitif éthique",
+      "about": "Vous rapprochez les gens par leurs centres d’intérêt.",
+      "example": "Une amie débute en photo et vous pensez à un blog qui cherche des images.",
+      "risk": "L’occasion peut mal tomber.",
+      "phrase": "Tu veux en savoir plus avant que je vous présente ?"
+    },
+    {
+      "slug": "lie",
+      "code": "LIE",
+      "name": "Extraverti logique intuitif",
+      "about": "Vous testez vite les idées prometteuses.",
+      "example": "Vous animez une séance pilote avant de créer le cours.",
+      "risk": "Le prochain objectif peut détourner des tâches en cours.",
+      "phrase": "Que terminer ou reporter avant le prochain essai ?"
+    },
+    {
+      "slug": "ile",
+      "code": "ILE",
+      "name": "Extraverti intuitif logique",
+      "about": "Vous découvrez des liens inattendus en discutant.",
+      "example": "Une discussion sur les outils inspire un service de prêt entre voisins.",
+      "risk": "Les options peuvent masquer ce qui est décidé.",
+      "phrase": "Testons une idée et notons les autres pour plus tard."
+    }
+  ],
+  "questions": [
+    "J’aime discuter d’une idée pendant qu’elle prend forme.",
+    "Quand je découvre un outil, je commence par l’essayer.",
+    "Si mes amis divergent, je cherche d’abord pour qui la décision compte le plus.",
+    "En voyage j’aime choisir la prochaine étape en chemin.",
+    "Dans un nouveau projet, ce qui me passionne est ce qu’il pourrait devenir.",
+    "Avant une réunion je me forge plus facilement une opinion en solitaire.",
+    "Je me lance plus volontiers dans une grande tâche si les étapes sont définies à l’avance.",
+    "Dans un désaccord sur les dépenses je commence par une règle qui conviendrait à tous.",
+    "Si un créneau se libère, je préfère décider sur le moment comment l’utiliser.",
+    "Entre deux offres je définis d’abord les critères de comparaison.",
+    "Après une journée chargée je récupère mieux au calme, en faisant quelque chose de mon côté.",
+    "Pour enseigner quelque chose de nouveau je montre d’abord un geste concret.",
+    "Avant de conseiller quelqu’un, j’essaie de comprendre son ressenti.",
+    "Même le week-end je préfère convenir à l’avance de l’heure et du lieu d’une rencontre.",
+    "En écoutant le récit d’une expérience, j’imagine où appliquer la même idée.",
+    "Dans un groupe nouveau je fais généralement le premier pas.",
+    "En groupe je préfère écouter d’abord et parler vers la fin.",
+    "Je change facilement l’ordre de mes tâches si une occasion intéressante se présente.",
+    "J’aime repérer des régularités entre des événements apparemment sans lien.",
+    "Pour répartir les rôles je pense d’abord aux personnes qui seront à l’aise ensemble.",
+    "Quand deux récits diffèrent, je vérifie où ils commencent à diverger.",
+    "Dans un appartement inconnu je remarque vite si l’agencement est pratique.",
+    "Quand une option me convient, j’aime confirmer mon choix et passer à la suite.",
+    "Face à une tâche difficile, parler avec les autres me donne souvent de l’énergie.",
+    "Je me concentre mieux si je sais ce que je veux terminer avant la fin de la journée.",
+    "J’ai souvent envie de passer une soirée libre à échanger des nouvelles en bonne compagnie.",
+    "Pour évaluer un résultat je vérifie d’abord les conditions de départ.",
+    "À l’approche d’un changement j’imagine facilement plusieurs scénarios.",
+    "Quand on me recommande une destination, je demande ce qu’on y a vu et fait.",
+    "Quand on discute de changements, je remarque d’abord les variations d’humeur des autres.",
+    "Je préfère rédiger un brouillon de mon côté avant de le montrer.",
+    "En commençant un projet créatif, j’aime laisser le résultat ouvert."
+  ]
+}
