@@ -26,3 +26,5 @@
   #editionCompare td{display:grid;grid-template-columns:36% minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
   #editionCompare td::before{content:attr(data-edition);font-weight:600;color:var(--muted);font-size:13px}
 }
+/* Keep the close button clear of the overlay scrollbar in narrow WebKit windows. */
+#extBar{max-width:calc(100% - 40px)}

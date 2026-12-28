@@ -31,7 +31,7 @@ function pages(L,e,endpoint,url){
  const l=L.lang,d=read(l),a=card(L),p=product(l),{meta:m,notes:n,book:b,ui:u,scale:s,thought:t,sleep:z}=d;
  const link=(href,label)=>'<a href="'+href+'">'+e(label)+'</a>',h=v=>'<h2>'+e(v)+'</h2>',para=v=>'<p>'+e(v)+'</p>';
  const files=['index.js','run.js','checkout.js','style.css','lang/'+l+'.json'].map(f=>'src/anxiety/'+f);
- const common={files,css:source('style.css'),localAnswers:true,disableClickmap:true,noXbar:true,freeTest:true,ogImage:url+prefix+'cover.png',ogAlt:m[1]};
+ const common={files,css:source('style.css'),localAnswers:true,disableClickmap:true,freeTest:true,ogImage:url+prefix+'cover.png',ogAlt:m[1]};
  const test={name:m[0],href:'../',sub:prefix};
  const references=['https://pubmed.ncbi.nlm.nih.gov/16717171/','https://www.cochrane.org/evidence/CD015455_how-accurate-are-gad-7-and-gad-2-questionnaires-detecting-anxiety-disorders','https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/','https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/thought-record/','https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/','https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/'];
  const labels=['Spitzer, Kroenke, Williams & Löwe (2006) · GAD-7','Cochrane · CD015455','NHS · Anxiety','NHS · Thought record','NHS · Worry time','NHS · Sleep'];

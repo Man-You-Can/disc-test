@@ -111,6 +111,7 @@ function payForms(c){
       if(f.big && html !== null && f.big.innerHTML !== html){ f.big.innerHTML = html; f.big.classList.toggle('xdual', on && !(sOn && T.sale.plain)); }
       f.deal.hidden = !on; if(on){ f.clock.textContent = payClock(f.until - now); f.clock.classList.toggle('xlong', f.until - now >= 3600000); }
     });
+    /*DISC_EDITION*/ if(g.updateBar) g.updateBar();
     if(ask && !g.asked){ g.asked = true; discOffer(c.endpoint + '/offer', function(){ g.paint(); }); }
     if(any !== g.on){ g.on = any; g.subs.forEach(function(fn){ fn(any); }); }
     if(any && !g.tick) g.tick = setInterval(g.paint, 1000);
@@ -268,7 +269,7 @@ function payCodeInit(c, g, f, o){
         say('ok', esc(X.done.replace('{to}', email)) + (X.team && j.shared === true ? '<br>' + esc(X.team.doneShared) : X.team && j.shared === false ? '<br>' + X.team.doneSkipHtml : ''));
         if(j.shared !== undefined) payTrack(j.shared ? 'team-share' : 'team-skip');
         try{ var p = c.lsGet('disc.pay') || {}; if(!p.done) c.lsSet('disc.pay', {code:true, email:email, t:Date.now(), done:true}); }catch(e){}
-        if(window.discXbar) window.discXbar.sync();   // отчёт получен — закреплённая кнопка отчёта больше не нужна
+        /*DISC_EDITION*/ if(g.hideBar) g.hideBar();
         try{ var gg = c.lsGet && c.lsGet('disc.gift'); if(gg && String(gg.code).replace(/[^A-Za-z0-9]/g, '').toUpperCase() === voucher.replace(/[^A-Za-z0-9]/g, '').toUpperCase()){ c.lsSet('disc.gift', null); payTrack('gift-redeem'); } }catch(e){}
         payTrack('ext-code-done'); })
       .catch(function(err){ var m = err && err.message;
@@ -308,7 +309,7 @@ function initPayBuy(c){
     if(guar) guar.parentNode.removeChild(guar);   // строка гарантии без формы (сборка) — в форме она своя
     box.appendChild(f.form);
   });
-  /*DISC_EDITION*/ if(c.editions) editionForms(g,c.editions,c.esc);
+  /*DISC_EDITION*/ if(c.editions) editionForms(g,c);
 }
 
 /* Заказ для страниц «Спасибо» и «Оплата не прошла»: номер из адреса; mine — заказ создан в этом браузере (тогда известны e-mail и ключ) */
@@ -332,7 +333,7 @@ function initPayThanks(c){
   if(rec && rec.email){ lead.textContent = T.leadEmail.replace('{email}', rec.email); lead.classList.add('ym-hide-content'); }
   if(o.order){ ord.textContent = T.order.replace('{order}', o.order); ord.hidden = false; }
   if(!rec) return;
-  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(window.discXbar) window.discXbar.sync(); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
+  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
   if(!rec.key || !c.endpoint) return;
   var TEXT = {'new': T.statusWait, paid: T.statusPaid, sent: T.statusSent}, tries = 0;
   (function ask(){

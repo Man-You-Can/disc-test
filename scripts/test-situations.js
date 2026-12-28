@@ -69,6 +69,7 @@ async function check(browser,lang) {
     assert(benefits.includes(compact ? T.display.compact[4] : editions.ru.items[4]),benefits);
   }
   async function checkHome(key){
+    assert.equal(await page.locator('#extBar').count(),0);
     const box=page.locator('#lastOffer');
     assert(await box.isVisible());
     assert.equal(await box.locator('.report-excerpt,.edition-form,.xhook').count(),0);
@@ -85,7 +86,7 @@ async function check(browser,lang) {
   }
   async function checkResult(){
     await checkPremium();
-    assert.equal(await page.locator('#extBarGo').isVisible(),false);
+    assert.equal(await page.locator('#extBar').count(),0);
     assert.equal(await page.locator('.report-excerpt,.sit-topic,#pairInviteCard').count(),0);
     assert(await page.locator('#resultProfile .plot').isVisible());
     assert(await page.locator('.qualities').isVisible());
@@ -106,6 +107,7 @@ async function check(browser,lang) {
   }
   const reportUrl = url+'extended-report/';
   await page.goto(reportUrl);
+  assert.equal(await page.locator('#extBar').count(),0);
   assert.equal(await page.locator('.report-excerpt').count(),0);
   await page.goto(url);
   assert.equal(await page.locator('.report-excerpt').count(),0);
@@ -178,7 +180,27 @@ async function check(browser,lang) {
   assert.equal(await page.locator('.xbuy .edition-form input[value=premium]:checked').count(),2);
   assert.equal(await page.locator('.xbuy .xdeal:visible').count(),0);
   assert.equal(await page.locator('.xbuy .price .xnew').last().innerText(),await page.locator('.xbuy .edition-form bdi').last().innerText());
-  if(await page.locator('#extBarGo').isVisible()) assert((await page.locator('#extBarGo').innerText()).includes(editions[lang].premiumName));
+  const bar=page.locator('#extBarGo');
+  const center=el=>el.scrollIntoView({block:'center',behavior:'instant'});
+  const betweenForms=()=>page.locator('.xbuy').evaluateAll(([upper,lower])=>{
+    const middle=(upper.getBoundingClientRect().bottom+lower.getBoundingClientRect().top)/2;
+    scrollBy({top:middle-innerHeight/2,behavior:'instant'});
+  });
+  await page.locator('#buy').evaluate(center);
+  await bar.waitFor({state:'hidden'});
+  await betweenForms();
+  await bar.waitFor({state:'visible'});
+  assert((await bar.innerText()).includes(editions[lang].premiumName));
+  await page.locator('.xbuy').last().evaluate(center);
+  await bar.waitFor({state:'hidden'});
+  await page.locator('.xbuy .edition-form input[value=standard]').last().check();
+  await betweenForms();
+  await bar.waitFor({state:'visible'});
+  assert((await bar.innerText()).includes(editions[lang].standardName));
+  assert(amountText(await bar.innerText()).includes(amountText(await page.locator('#buy .price .xnew').innerText())));
+  await bar.click();
+  await bar.waitFor({state:'hidden'});
+  assert(await page.locator('#buy input[type=email]').evaluate(el=>el===document.activeElement));
   if(process.env.SHOTS) await page.locator('#buy').screenshot({path:path.join(process.env.SHOTS,lang+'-product.png')});
   // Ссылка из письма или PDF может вести на другой результат, чем последний в этом браузере.
   await page.goto(reportUrl+'?src=pdf#r='+code(result('CD',now)));
@@ -187,6 +209,11 @@ async function check(browser,lang) {
   assert((await page.locator('.edition-facts').innerText()).includes(editions[lang].large));
   await page.goto(reportUrl+'?src=pdf&v=2#r='+code(result('CD',now)));
   assert.equal(await page.locator('.edition-form').count(),2);
+  await betweenForms();
+  await page.locator('#extBarX').click();
+  await bar.waitFor({state:'hidden'});
+  await page.reload();
+  assert.equal(await bar.count(),0);
   await page.goto(url+'#paper');
   await page.locator('#paperForm').evaluate(form=>{
     for (const input of form.querySelectorAll('input')){

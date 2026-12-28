@@ -122,7 +122,7 @@ function viewFragments(offer,T,key){
 }
 
 
-function bindEditions(offer,T,group,onPrice){
+function bindEditions(offer,T,group){
   var e=T.editions, f=group.forms[0], price=offer.querySelector('.basic bdi'), old=offer.querySelector('.report-regular');
   var note=offer.querySelector('.report-discount'), action=offer.querySelector('.get span');
   var name=document.createElement('h3');
@@ -146,7 +146,6 @@ function bindEditions(offer,T,group,onPrice){
     var premium=f.edition==='premium';
     if(premium){ amount=e.priceText; f.price=e.price; f.until=0; }
     write(action,T.buy.replace('{amount}',function(){return amount.replace(/ /g,'\u00a0');}));
-    if(onPrice && offer.isConnected) onPrice(e[f.edition+'Name']+' · '+amount);
     return premium?'<span class="xnew">'+esc(amount)+'</span>':html;
   };
   function select(){
@@ -179,34 +178,15 @@ function bindEditions(offer,T,group,onPrice){
 }
 
 function bindHomeEditions(box,T,pf,form){
-  var buy=box.querySelector('.get'), barText='';
   if(new URLSearchParams(location.search).get('edition')==='premium'){
     box.querySelector('input[value=premium]').checked=true;
   }
-  bindEditionCheckout(box,T,pf,form,null,function(text){
-    barText=text;
-    if(window.discXbar) window.discXbar.text(text);
-  });
-  // Не перекрываем карточки и форму второй кнопкой. Напоминание появляется после прокрутки блока.
-  if(window.IntersectionObserver && window.discXbar){
-    var observer=new IntersectionObserver(function(entries){
-      if(!box.isConnected){ observer.disconnect(); return; }
-      var entry=entries[entries.length-1];
-      xbar({show:!entry.isIntersecting && entry.boundingClientRect.bottom<=0,go:function(){
-        if(form.hidden) buy.click();
-        else form.scrollIntoView({block:'center'});
-        var email=form.querySelector('input[type=email]');
-        if(email) email.focus({preventScroll:true});
-      }});
-      window.discXbar.text(barText);
-    });
-    observer.observe(document.getElementById('bfLastOffer') || box);
-  }
+  bindEditionCheckout(box,T,pf,form);
 }
 
-function bindEditionCheckout(box,T,pf,form,onBuy,onPrice){
+function bindEditionCheckout(box,T,pf,form,onBuy){
   var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), code=offer.querySelector('.sit-code');
-  bindEditions(offer,T,pf,onPrice);
+  bindEditions(offer,T,pf);
   form.id = buy.getAttribute('aria-controls');
   form.classList.add('sit-checkout');
   form.hidden = true;

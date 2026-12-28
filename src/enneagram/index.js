@@ -49,7 +49,7 @@ function pages(L,e,endpoint,url){
  const start='<a class="btn" href="../#start">'+e(a.button)+' →</a>';
  const hero=(name,i)=>'<div class="ty-intro"><div><div class="eyebrow">'+e(i==null?a.facts[1]:u[9])+'</div><h1>'+e(name)+'</h1></div>'+wheel(i)+'</div>';
  function guide(sub,title,description,body,navKey){
-  list.push([prefix+sub,{title,description,navKey,article:true,files,css,noXbar:true,crumbs:[test,{name:title,sub:prefix+sub}],
+  list.push([prefix+sub,{title,description,navKey,article:true,files,css,crumbs:[test,{name:title,sub:prefix+sub}],
    content:'<article id="enneagram">'+body+txt(m[4])+sources+'<div class="ty-actions">'+start+link('../#compare',u[3])+'</div></article>'}]);
  }
  const {motive:choiceHint,rules}=require('../result-copy')(l);
@@ -59,7 +59,7 @@ function pages(L,e,endpoint,url){
  const topics='<section id="types-list">'+head(u[2])+txt(m[8])+grid('')+'<p>'+link('method/#example',example.topic+' →')+'</p>'+'</section>';
  const method='<section id="method">'+head(ui[10])+txt(m[3])+txt(m[4])+link('method/',h[0]+' →')+head(m[5])+txt(m[6])+sources+'</section>';
  const order=id=>'<section id="ty-'+id+'" class="ty-panel ym-hide-content" data-nosnippet hidden></section>';
- list.unshift([prefix,{title:u[0],description:u[1],navKey:'enneagram',files,css,pageJs,privateInputs:true,freeTest:true,noXbar:true,noDate:true,disableClickmap:true,privacy:m[0],footer:u[8],
+ list.unshift([prefix,{title:u[0],description:u[1],navKey:'enneagram',files,css,pageJs,privateInputs:true,freeTest:true,noDate:true,disableClickmap:true,privacy:m[0],footer:u[8],
   ldType:'WebApplication',application:{applicationCategory:'EducationalApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:p.currency}},
   ldExtra:[{'@context':'https://schema.org','@type':'ItemList',name:u[2],itemListElement:types.map((t,i)=>({'@type':'ListItem',position:i+1,name:label(i),url:url+prefix+slug(i)}))}],
   crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:u[9],sub:prefix}],

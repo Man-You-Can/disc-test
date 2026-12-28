@@ -172,7 +172,7 @@ function pages(L,esc,base){
    url:base+prefix+paper(L,paid),isAccessibleForFree:true
   }));
   const ogAlt=[a.title,u.items,u.minutes].join(' · ');
-  return [route(k),{title,navKey:keyOf(k),description,ogImage,ogAlt,crumbs,article,freeTest:true,noXbar:true,noDate:root,disableClickmap:true,css,pageJs,
+  return [route(k),{title,navKey:keyOf(k),description,ogImage,ogAlt,crumbs,article,freeTest:true,noDate:root,disableClickmap:true,css,pageJs,
    files:['src/eq/index.js','src/eq/copy/'+L.lang+'.txt','src/eq/data/'+L.lang+'.json','src/eq/guide.css','src/eq/test.js','src/eq/checkout.js','src/eq/product.js','src/eq/order-copy.txt'],
    content:'<article class="eq-guide" data-section="'+(k||'test')+'">'+body+'<p class="eq-small"><a href="'+rel+'../about/" rel="author">DISC Test · '+txt(L.ui['nav.about'])+'</a></p></article>',...extra}];
  });

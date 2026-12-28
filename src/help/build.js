@@ -98,6 +98,6 @@ function build(L,{esc,email,months}){
   const json=o=>JSON.stringify(o).replace(/</g,'\\u003c');
   const js=stats+'\n'+read('client.js')+'\ninitHelp('+json({popular,results:h.results,empty:h.empty,thanks:h.thanks,keywords:h.keywords})+');';
   return {subjects:json(subjects),stats,page:{navKey:'nav.help',noDate:true,title:h.nav+' · Selfmio',description:h.intro,crumbs:[{name:h.nav}],
-    noXbar:true,disableClickmap:true,content:main,css:read('style.css'),pageJs:js,files:['src/help/build.js','src/locales/help/'+L.lang+'.json']}};
+    disableClickmap:true,content:main,css:read('style.css'),pageJs:js,files:['src/help/build.js','src/locales/help/'+L.lang+'.json']}};
 }
 module.exports={build,copy};

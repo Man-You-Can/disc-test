@@ -54,7 +54,7 @@ function pages(L,esc,cfg,form,dir){
  const files=['reading.'+L.lang+'.json','site.js','site.css','model.js','interpret.js','live.js','checkout.js','birds.svg','lang/'+L.lang+'.json'].map(x=>'src/attachment/'+x);
  const result=[[pathName,{navKey:'nav.attachment',noDate:true,ldType:'WebApplication',title:t.title,description:t.lead,
   application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:payment.currency}},
-  crumbs,files,privateInputs:true,disableClickmap:true,noXbar:true,freeTest:true,testCopy:literal(screen),
+  crumbs,files,privateInputs:true,disableClickmap:true,freeTest:true,testCopy:literal(screen),
   footer:t.facts,privacy:t.pilot,content:landing,css:read('site.css'),
   pageJs:`;(${read('live.js')})(${literal(screen)},(${core.toString()})(),${interpret.toString()},${read('checkout.js')},${literal(payment)});`}]];
  const extra=(key,title,desc,body,more={})=>{

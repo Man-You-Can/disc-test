@@ -35,7 +35,7 @@ function page(L,e,regular,endpoint){
  const link='<a href="'+sample(lang)+'" target="_blank" rel="noopener">'+e(x[18])+' ↗</a>';
  return {title:u[0]+' · '+u[3]+' · DISC Test',description:u[1],navKey:'types',
    crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:u[0],sub:prefix}],
-   footer:u[2]+' · '+u[3],privacy:require('./notices.json')[lang][1],privateInputs:true,freeTest:true,noXbar:true,noDate:true,disableClickmap:true,css:source('style.css'),pageJs,
+   footer:u[2]+' · '+u[3],privacy:require('./notices.json')[lang][1],privateInputs:true,freeTest:true,noDate:true,disableClickmap:true,css:source('style.css'),pageJs,
    files:['notices.json','index.js','style.css','profile.svg','model.js','checkout.js','run.js','lang/'+lang+'.json'].map(s=>'src/types/'+s),
    ldType:'WebApplication',application:{applicationCategory:'EducationalApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:p.currency}},
    content:'<article id="types"><section id="ty-order" class="ty-panel ym-hide-content" data-nosnippet hidden></section>'+

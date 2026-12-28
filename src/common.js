@@ -28,7 +28,7 @@ function dataHash(){
 }
 /* Специальная цена, цены и срок из панели (с 2026-10-25, по просьбе заказчика; сервер — private/server/src/prices.js): GET <payEndpoint>/offer →
    {ok, offer, minutes, prices: {RUB: {regular, offer}, USD: {…}, EUR: {…}}, langs: {<язык>: {regular, offer}}}. Один запрос на страницу, без данных о посетителе, и только когда он нужен:
-   на странице есть цена (метки сборки, discPriceApply) или у посетителя идёт его срок после теста (src/pay.js, закреплённая кнопка ниже).
+   на странице есть цена (метки сборки, discPriceApply) или действует специальная цена после теста (src/pay.js).
    discOffer(url, fn): fn(on) — сразу, если ответ уже есть, иначе по ответу. discOffer.on: true / false; null или undefined — ответа ещё нет.
    discOffer.data — ответ сервера (цены и срок); discOfferWatch(fn) — fn() при каждом ответе и смене (discOfferSet(false), когда сервер оплаты
    ответил «offer off» — выключили, пока страница открыта); discOfferRefresh(url) — спросить заново (сервер оплаты не принял цену: её только что сменили).
@@ -67,7 +67,7 @@ function discPriceStr(s){
     .replace(/\u2061[^\u2061]*\u2061/g, function(m){ return n.minutes ? '\u2061' + discDuration(n.minutes) + '\u2061' : m; });
 }
 /* цены на странице: текст между метками — текущие значения; скидки пакетов кодов (<span data-dpct>, «Для организаций») — от текущей обычной цены.
-   Видна на странице цена (скрытые — например, закреплённая кнопка у того, кто тест не проходил, — не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
+   Видна на странице цена (скрытые элементы не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
 function discPriceApply(){
   var P = window.DISC_PRICE; if(!P || !document.body) return;
   var w = document.createTreeWalker(document.body, 4, null), t, found = false;   // 4 — NodeFilter.SHOW_TEXT
@@ -306,57 +306,6 @@ function initCommon(c){
        и убираем, чтобы на телефоне оно не закрывало кнопку отчёта на экране результата. Согласие (режим optin) так не ставится никогда */
     if(!ask) window.discNoticeSeen = function(){ if(el.parentNode) close("noted"); };
     if($("#consentNo")) $("#consentNo").addEventListener("click", function(){ close("essential"); });
-  })();
-
-  /* закреплённая кнопка расширенного отчёта внизу экрана (с 2026-10-22 — на всех страницах сайта, решение заказчика).
-     window.DISC_XBAR задаёт сборка только в языках, где отчёт продаётся (content.product.promo): {button, offer — та же кнопка со специальной
-     ценой (пусто, если её нет), offerUrl — где спросить, включена ли она (discOffer), ms — срок специальной цены, close}. Видна тем, у кого на устройстве сохранён результат теста (disc.last),
-     пока её не закроют крестиком (sessionStorage disc.xbar, до конца сеанса); не видна купившему отчёт (disc.pay.done) и на самостоятельных
-     лендингах (c.noXbar). Страница теста управляет ею сама через window.discXbar.set({show, go, src}): прячет на время вопросов и в панели,
-     на экране результата показывает и для чужого результата и раскрывает форму покупки. По умолчанию кнопка ведёт на страницу отчёта
-     (источник заказа site-bar), а на самой странице отчёта — прокручивает к форме покупки. Цель Метрики — ext-bar. */
-  (function(){
-    var X = window.DISC_XBAR;
-    if(!X || c.noXbar || !c.reportHref) return;
-    function closed(){ try{ return sessionStorage.getItem('disc.xbar') === 'off'; }catch(e){ return false; } }
-    function bought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
-    function last(){ var r = lsGet('disc.last'); return r && r.t && r.m && r.l ? r : null; }
-    var bar = document.createElement('div'); bar.className = 'xbar no-print'; bar.id = 'extBar';
-    bar.innerHTML = '<a class="btn" id="extBarGo" href="'+esc(c.reportHref)+'"></a><button class="xbar-x" type="button" id="extBarX" aria-label="'+esc(X.close)+'" title="'+esc(X.close)+'">×</button>';
-    document.body.appendChild(bar);
-    var go = bar.firstChild, page = null, text = '', timer = 0;
-    /* надпись: пока действует специальная цена (час после первого прохождения на устройстве, как в src/pay.js, и она включена в панели — discOffer) — с ней, потом обычная */
-    function label(){
-      clearTimeout(timer);
-      if(text){ go.textContent = discPriceStr(text); return; }
-      var r = last(), until = 0;
-      var now = discPriceNow(), ms = now && now.minutes ? now.minutes * 60000 : X.ms;   // срок — из панели, когда ответ сервера уже есть
-      if(X.offer && r){ var a = Date.parse(r.t), s = lsGet('disc.offer'), b = s && Date.parse(s.t); if(!isNaN(a)) until = Math.min(a, b && !isNaN(b) ? b : a) + ms; }
-      var left = until - Date.now();
-      if(left > 0 && discOffer.on !== true && discOffer.on !== false){ go.textContent = discPriceStr(X.button); discOffer(X.offerUrl); return; }
-      if(left > 0 && !discOffer.on) left = 0;
-      go.textContent = discPriceStr(left > 0 ? X.offer : X.button);
-      if(left > 0) timer = setTimeout(label, Math.min(left + 500, 2147483000));
-    }
-    function sync(){
-      var on = !closed() && !bought() && (page ? !!page.show : !!last());
-      bar.classList.toggle('show', on); document.body.classList.toggle('has-xbar', on);
-    }
-    go.addEventListener('click', function(ev){
-      if(window.discTrack) window.discTrack('ext-bar');
-      if(page && page.go){ ev.preventDefault(); page.go(); return; }
-      var f = document.querySelector('#buy input[type=email]');
-      if(f){ ev.preventDefault(); f.scrollIntoView({behavior:'smooth', block:'center'}); try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } return; }
-      try{ sessionStorage.setItem('disc.src', (page && page.src) || 'site-bar'); }catch(e){}
-    });
-    bar.lastChild.addEventListener('click', function(){ try{ sessionStorage.setItem('disc.xbar', 'off'); }catch(e){} sync(); });
-    window.discXbar = {
-      set: function(p){ page = p || null; text = ''; label(); sync(); },   // null — как на обычной странице
-      text: function(s){ text = s || ''; label(); },
-      sync: sync
-    };
-    discOfferWatch(label);   // ответ сервера о специальной цене и ценах (discOffer) — надпись заново
-    label(); sync();
   })();
 
   /* «Не считать это устройство» (с 2026-10-26): ссылка …/#nostat запоминает в браузере disc.nostat — отметки о посещении, начале и прохождении теста

@@ -14,7 +14,6 @@
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
-<script>window.DISC_XBAR={"button":"Kişiye özel genişletilmiş raporu satın al — ⁣4,99⁣ USD","offer":"Kişiye özel genişletilmiş raporu satın al — ⁢2,99⁢ USD","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Gizle"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"USD","lang":"tr","loc":"tr-TR","packs":[3.49,2.99,2.49]};</script>
 <script src="/delivery-tr.js"></script>
 <script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script><style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
@@ -402,9 +401,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .service .price{flex:none;color:var(--ink);font-family:var(--font-head);font-weight:500;font-size:28px;line-height:1.1}
 .service .price small{display:block;font-family:var(--font-body);font-weight:400;font-size:13px;color:var(--muted);margin-bottom:4px}
 /* расширенный отчёт: блок на экране результата (.xoffer, .xanchor) и страница отчёта (.xfacts, .xsample, .xbuy) */
-/* закреплённая кнопка расширенного отчёта (src/common.js): с 2026-10-22 (решения заказчика) — на всех страницах сайта у того, кто прошёл тест,
-   пока он не закроет её крестиком, на любой ширине экрана: по центру внизу, не шире 560 px, на телефоне — во всю ширину с полями 12 px;
-   снизу у страницы запас под кнопку (body.has-xbar), чтобы она не закрывала конец страницы; плавающая кнопка «Пройти тест» в это время не нужна */
+/* Общие стили кнопок на странице расширенного отчёта DISC и на странице CV. */
 .xbar{display:none}
 .xbar.show{display:flex;gap:8px;position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
 .xbar .btn{flex:1 1 auto;white-space:normal;text-align:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}   /* длинная надпись на телефоне переносится */
@@ -2399,7 +2396,6 @@ function homeHTML(c, mid){
 
 function renderIntro(){
   setStep(''); hideProgress();
-  xbar({show:false});
   var last = lsGet('disc.last'), prog = lsGet('disc.progress');
   var progDone = prog && prog.m && prog.m.filter(function(x){return x>=0;}).length;
   // После покупки остаётся ссылка на результат. Для первого визита разметка главной не меняется.
@@ -2451,8 +2447,6 @@ function renderIntro(){
     var box = $('#lastOffer');
     box.appendChild(hw);
     bindHomeEditions(box,L.content.situations,pf,hw);
-  }else if(lastCard){
-    xbar({show:true});
   }
   if(nlOn) initHomeSub();
   showPasses();
@@ -2594,7 +2588,6 @@ window.addEventListener('resize', fitRows);
 if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitRows);
 function renderTest(){
   var i = S.i, b = BLOCKS[i];
-  xbar({show:false});   // на время вопросов теста кнопки нет (решение заказчика от 2026-10-22)
   setStep(t('test.step',{n:i+1})); renderProgress(i);
   var checkIco = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>';
   var rows = b.map(function(it, j){
@@ -2701,7 +2694,7 @@ function paperAnswers(most, least){
 function renderPaper(){
   var P = L.content && L.content.paper && L.content.paper.score;
   if(!P){ renderIntro(); return; }
-  setStep(''); hideProgress(); xbar({show:false});
+  setStep(''); hideProgress();
   var cell = function(k, c, label){ return '<td><input type="number" inputmode="numeric" min="0" max="24" step="1" data-k="'+k+'" data-c="'+c+'" aria-label="'+esc(L.keys[k]+': '+label)+'"></td>'; };
   view.innerHTML = '<div class="eyebrow">'+esc(P.eyebrow)+'</div><h1>'+esc(P.title)+'</h1><p class="lead">'+esc(P.lead)+'</p>'+
     '<form class="card paperform" id="paperForm" novalidate><table class="ptab"><thead><tr><th>'+esc(P.style)+'</th><th>'+esc(P.most)+'</th><th>'+esc(P.least)+'</th><th>'+esc(P.net)+'</th></tr></thead><tbody>'+
@@ -2883,6 +2876,7 @@ function payForms(c){
       if(f.big && html !== null && f.big.innerHTML !== html){ f.big.innerHTML = html; f.big.classList.toggle('xdual', on && !(sOn && T.sale.plain)); }
       f.deal.hidden = !on; if(on){ f.clock.textContent = payClock(f.until - now); f.clock.classList.toggle('xlong', f.until - now >= 3600000); }
     });
+    /*DISC_EDITION*/ if(g.updateBar) g.updateBar();
     if(ask && !g.asked){ g.asked = true; discOffer(c.endpoint + '/offer', function(){ g.paint(); }); }
     if(any !== g.on){ g.on = any; g.subs.forEach(function(fn){ fn(any); }); }
     if(any && !g.tick) g.tick = setInterval(g.paint, 1000);
@@ -3040,7 +3034,7 @@ function payCodeInit(c, g, f, o){
         say('ok', esc(X.done.replace('{to}', email)) + (X.team && j.shared === true ? '<br>' + esc(X.team.doneShared) : X.team && j.shared === false ? '<br>' + X.team.doneSkipHtml : ''));
         if(j.shared !== undefined) payTrack(j.shared ? 'team-share' : 'team-skip');
         try{ var p = c.lsGet('disc.pay') || {}; if(!p.done) c.lsSet('disc.pay', {code:true, email:email, t:Date.now(), done:true}); }catch(e){}
-        if(window.discXbar) window.discXbar.sync();   // отчёт получен — закреплённая кнопка отчёта больше не нужна
+        /*DISC_EDITION*/ if(g.hideBar) g.hideBar();
         try{ var gg = c.lsGet && c.lsGet('disc.gift'); if(gg && String(gg.code).replace(/[^A-Za-z0-9]/g, '').toUpperCase() === voucher.replace(/[^A-Za-z0-9]/g, '').toUpperCase()){ c.lsSet('disc.gift', null); payTrack('gift-redeem'); } }catch(e){}
         payTrack('ext-code-done'); })
       .catch(function(err){ var m = err && err.message;
@@ -3080,7 +3074,7 @@ function initPayBuy(c){
     if(guar) guar.parentNode.removeChild(guar);   // строка гарантии без формы (сборка) — в форме она своя
     box.appendChild(f.form);
   });
-  /*DISC_EDITION*/ if(c.editions) editionForms(g,c.editions,c.esc);
+  /*DISC_EDITION*/ if(c.editions) editionForms(g,c);
 }
 
 /* Заказ для страниц «Спасибо» и «Оплата не прошла»: номер из адреса; mine — заказ создан в этом браузере (тогда известны e-mail и ключ) */
@@ -3104,7 +3098,7 @@ function initPayThanks(c){
   if(rec && rec.email){ lead.textContent = T.leadEmail.replace('{email}', rec.email); lead.classList.add('ym-hide-content'); }
   if(o.order){ ord.textContent = T.order.replace('{order}', o.order); ord.hidden = false; }
   if(!rec) return;
-  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(window.discXbar) window.discXbar.sync(); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
+  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
   if(!rec.key || !c.endpoint) return;
   var TEXT = {'new': T.statusWait, paid: T.statusPaid, sent: T.statusSent}, tries = 0;
   (function ask(){
@@ -3357,7 +3351,7 @@ function viewFragments(offer,T,key){
 }
 
 
-function bindEditions(offer,T,group,onPrice){
+function bindEditions(offer,T,group){
   var e=T.editions, f=group.forms[0], price=offer.querySelector('.basic bdi'), old=offer.querySelector('.report-regular');
   var note=offer.querySelector('.report-discount'), action=offer.querySelector('.get span');
   var name=document.createElement('h3');
@@ -3381,7 +3375,6 @@ function bindEditions(offer,T,group,onPrice){
     var premium=f.edition==='premium';
     if(premium){ amount=e.priceText; f.price=e.price; f.until=0; }
     write(action,T.buy.replace('{amount}',function(){return amount.replace(/ /g,'\u00a0');}));
-    if(onPrice && offer.isConnected) onPrice(e[f.edition+'Name']+' · '+amount);
     return premium?'<span class="xnew">'+esc(amount)+'</span>':html;
   };
   function select(){
@@ -3414,34 +3407,15 @@ function bindEditions(offer,T,group,onPrice){
 }
 
 function bindHomeEditions(box,T,pf,form){
-  var buy=box.querySelector('.get'), barText='';
   if(new URLSearchParams(location.search).get('edition')==='premium'){
     box.querySelector('input[value=premium]').checked=true;
   }
-  bindEditionCheckout(box,T,pf,form,null,function(text){
-    barText=text;
-    if(window.discXbar) window.discXbar.text(text);
-  });
-  // Не перекрываем карточки и форму второй кнопкой. Напоминание появляется после прокрутки блока.
-  if(window.IntersectionObserver && window.discXbar){
-    var observer=new IntersectionObserver(function(entries){
-      if(!box.isConnected){ observer.disconnect(); return; }
-      var entry=entries[entries.length-1];
-      xbar({show:!entry.isIntersecting && entry.boundingClientRect.bottom<=0,go:function(){
-        if(form.hidden) buy.click();
-        else form.scrollIntoView({block:'center'});
-        var email=form.querySelector('input[type=email]');
-        if(email) email.focus({preventScroll:true});
-      }});
-      window.discXbar.text(barText);
-    });
-    observer.observe(document.getElementById('bfLastOffer') || box);
-  }
+  bindEditionCheckout(box,T,pf,form);
 }
 
-function bindEditionCheckout(box,T,pf,form,onBuy,onPrice){
+function bindEditionCheckout(box,T,pf,form,onBuy){
   var offer=box.querySelector('.sit-offer'), buy=offer.querySelector('.get'), code=offer.querySelector('.sit-code');
-  bindEditions(offer,T,pf,onPrice);
+  bindEditions(offer,T,pf);
   form.id = buy.getAttribute('aria-controls');
   form.classList.add('sit-checkout');
   form.hidden = true;
@@ -3556,11 +3530,6 @@ function bindSituations(box,T,pf,form){
 
 // отчёт в этом браузере уже куплен (страница «Спасибо» отметила заказ): закреплённую кнопку и кнопку на главной не показываем
 function extBought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
-// закреплённая кнопка отчёта (общая для всех страниц, src/common.js): каждый экран говорит, видна ли она и что делает её нажатие
-function xbar(p){
-  if(window.discXbar) window.discXbar.set(p);
-}
-
 /* Личные зацепки верхнего призыва (content.product.promo.hooks): каждая строка называет то, что расширенный отчёт разбирает по числам
    именно этого участника. Правила те же, что у сборщика отчёта (build-report.py в закрытом хранилище отчётов): самая низкая шкала,
    два слоя ответов (same / diff), вторичный стиль (equal / close / edge / mid), второй по значению стиль чистого профиля выше 60 %,
@@ -3604,7 +3573,6 @@ function extHooks(sc, cls, H){
 }
 function renderReport(r, opts){
   opts = opts||{};
-  xbar({show:false});   // На всех результатах DISC остаётся только встроенный блок выбора отчёта.
   var descOff = descHidden(r, opts);   // A/B-тест карточки описания профиля (см. DESC_AB)
   if(DESC_AB < 1 && descOff !== null && window.discTrack) window.discTrack(descOff ? 'desc2-hide' : 'desc2-show');
   hideProgress(); setStep(opts.own ? t('report.own') : t('report.other'), true);
@@ -4102,7 +4070,7 @@ function sendSubscribe(r, code){
 /* ====== экран 4: панель администратора ====== */
 function getResults(){ var a = lsGet('disc.admin'); return Array.isArray(a)?a:[]; }
 function renderAdmin(){
-  hideProgress(); setStep(t('admin.step'), true); xbar({show:false});
+  hideProgress(); setStep(t('admin.step'), true);
   var items = getResults().map(function(it){ var r = decodeResult(it.code); return r ? {code:it.code, added:it.added, r:r, a:analyze(r)} : null; }).filter(Boolean);
   items.sort(function(a,b){ return (b.r.t||'').localeCompare(a.r.t||''); });
   var rows = items.map(function(it, idx){
@@ -4199,7 +4167,7 @@ function dataHash(){
 }
 /* Специальная цена, цены и срок из панели (с 2026-10-25, по просьбе заказчика; сервер — private/server/src/prices.js): GET <payEndpoint>/offer →
    {ok, offer, minutes, prices: {RUB: {regular, offer}, USD: {…}, EUR: {…}}, langs: {<язык>: {regular, offer}}}. Один запрос на страницу, без данных о посетителе, и только когда он нужен:
-   на странице есть цена (метки сборки, discPriceApply) или у посетителя идёт его срок после теста (src/pay.js, закреплённая кнопка ниже).
+   на странице есть цена (метки сборки, discPriceApply) или действует специальная цена после теста (src/pay.js).
    discOffer(url, fn): fn(on) — сразу, если ответ уже есть, иначе по ответу. discOffer.on: true / false; null или undefined — ответа ещё нет.
    discOffer.data — ответ сервера (цены и срок); discOfferWatch(fn) — fn() при каждом ответе и смене (discOfferSet(false), когда сервер оплаты
    ответил «offer off» — выключили, пока страница открыта); discOfferRefresh(url) — спросить заново (сервер оплаты не принял цену: её только что сменили).
@@ -4238,7 +4206,7 @@ function discPriceStr(s){
     .replace(/\u2061[^\u2061]*\u2061/g, function(m){ return n.minutes ? '\u2061' + discDuration(n.minutes) + '\u2061' : m; });
 }
 /* цены на странице: текст между метками — текущие значения; скидки пакетов кодов (<span data-dpct>, «Для организаций») — от текущей обычной цены.
-   Видна на странице цена (скрытые — например, закреплённая кнопка у того, кто тест не проходил, — не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
+   Видна на странице цена (скрытые элементы не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
 function discPriceApply(){
   var P = window.DISC_PRICE; if(!P || !document.body) return;
   var w = document.createTreeWalker(document.body, 4, null), t, found = false;   // 4 — NodeFilter.SHOW_TEXT
@@ -4479,57 +4447,6 @@ function initCommon(c){
     if($("#consentNo")) $("#consentNo").addEventListener("click", function(){ close("essential"); });
   })();
 
-  /* закреплённая кнопка расширенного отчёта внизу экрана (с 2026-10-22 — на всех страницах сайта, решение заказчика).
-     window.DISC_XBAR задаёт сборка только в языках, где отчёт продаётся (content.product.promo): {button, offer — та же кнопка со специальной
-     ценой (пусто, если её нет), offerUrl — где спросить, включена ли она (discOffer), ms — срок специальной цены, close}. Видна тем, у кого на устройстве сохранён результат теста (disc.last),
-     пока её не закроют крестиком (sessionStorage disc.xbar, до конца сеанса); не видна купившему отчёт (disc.pay.done) и на самостоятельных
-     лендингах (c.noXbar). Страница теста управляет ею сама через window.discXbar.set({show, go, src}): прячет на время вопросов и в панели,
-     на экране результата показывает и для чужого результата и раскрывает форму покупки. По умолчанию кнопка ведёт на страницу отчёта
-     (источник заказа site-bar), а на самой странице отчёта — прокручивает к форме покупки. Цель Метрики — ext-bar. */
-  (function(){
-    var X = window.DISC_XBAR;
-    if(!X || c.noXbar || !c.reportHref) return;
-    function closed(){ try{ return sessionStorage.getItem('disc.xbar') === 'off'; }catch(e){ return false; } }
-    function bought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
-    function last(){ var r = lsGet('disc.last'); return r && r.t && r.m && r.l ? r : null; }
-    var bar = document.createElement('div'); bar.className = 'xbar no-print'; bar.id = 'extBar';
-    bar.innerHTML = '<a class="btn" id="extBarGo" href="'+esc(c.reportHref)+'"></a><button class="xbar-x" type="button" id="extBarX" aria-label="'+esc(X.close)+'" title="'+esc(X.close)+'">×</button>';
-    document.body.appendChild(bar);
-    var go = bar.firstChild, page = null, text = '', timer = 0;
-    /* надпись: пока действует специальная цена (час после первого прохождения на устройстве, как в src/pay.js, и она включена в панели — discOffer) — с ней, потом обычная */
-    function label(){
-      clearTimeout(timer);
-      if(text){ go.textContent = discPriceStr(text); return; }
-      var r = last(), until = 0;
-      var now = discPriceNow(), ms = now && now.minutes ? now.minutes * 60000 : X.ms;   // срок — из панели, когда ответ сервера уже есть
-      if(X.offer && r){ var a = Date.parse(r.t), s = lsGet('disc.offer'), b = s && Date.parse(s.t); if(!isNaN(a)) until = Math.min(a, b && !isNaN(b) ? b : a) + ms; }
-      var left = until - Date.now();
-      if(left > 0 && discOffer.on !== true && discOffer.on !== false){ go.textContent = discPriceStr(X.button); discOffer(X.offerUrl); return; }
-      if(left > 0 && !discOffer.on) left = 0;
-      go.textContent = discPriceStr(left > 0 ? X.offer : X.button);
-      if(left > 0) timer = setTimeout(label, Math.min(left + 500, 2147483000));
-    }
-    function sync(){
-      var on = !closed() && !bought() && (page ? !!page.show : !!last());
-      bar.classList.toggle('show', on); document.body.classList.toggle('has-xbar', on);
-    }
-    go.addEventListener('click', function(ev){
-      if(window.discTrack) window.discTrack('ext-bar');
-      if(page && page.go){ ev.preventDefault(); page.go(); return; }
-      var f = document.querySelector('#buy input[type=email]');
-      if(f){ ev.preventDefault(); f.scrollIntoView({behavior:'smooth', block:'center'}); try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } return; }
-      try{ sessionStorage.setItem('disc.src', (page && page.src) || 'site-bar'); }catch(e){}
-    });
-    bar.lastChild.addEventListener('click', function(){ try{ sessionStorage.setItem('disc.xbar', 'off'); }catch(e){} sync(); });
-    window.discXbar = {
-      set: function(p){ page = p || null; text = ''; label(); sync(); },   // null — как на обычной странице
-      text: function(s){ text = s || ''; label(); },
-      sync: sync
-    };
-    discOfferWatch(label);   // ответ сервера о специальной цене и ценах (discOffer) — надпись заново
-    label(); sync();
-  })();
-
   /* «Не считать это устройство» (с 2026-10-26): ссылка …/#nostat запоминает в браузере disc.nostat — отметки о посещении, начале и прохождении теста
      с него больше не уходят (см. ниже и statPost в template.html); #stat — снять отметку. После этого — на страницу панели с подтверждением. */
   (function(){
@@ -4594,7 +4511,7 @@ function initCommon(c){
   }).observe(document.body,{subtree:true,childList:true});
 })("/tr/help/",{"payment":"Ödeme ve iadeler","activate":"DISC hediye sertifikasını veya kodunu nasıl kullanırım?","missing":"Ödeme yaptım ama rapor gelmedi"});
 
-initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/'});
+initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
 
 /* ====== маршрутизация ====== */
 $('#adminLink').addEventListener('click', function(){ renderAdmin(); window.scrollTo(0,0); });

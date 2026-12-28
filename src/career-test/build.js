@@ -62,7 +62,7 @@ function page(L, esc, payment=null) {
   const {groups: groupData, pairs, faq, home, catalog, checkout, sheet, ...copy} = t;
   copy.v1=require('./legacy.json')[L.lang];
   copy.report={...t.report,lang:L.lang,currency:payment.currency,price:payment.price||payment.regular,regular:payment.regular};
-  return { navKey:'nav.career', ldType:'WebApplication', noDate:true, privateInputs:true, disableClickmap:true, noXbar:true, freeTest:true,
+  return { navKey:'nav.career', ldType:'WebApplication', noDate:true, privateInputs:true, disableClickmap:true, freeTest:true,
     title:t.title, description:t.description, footer:t.footer, privacy:L.content.tests.guide.career.privacy,
     crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:t.nav}],
     application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,

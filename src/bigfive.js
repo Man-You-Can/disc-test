@@ -316,7 +316,6 @@ function initBigFive(o){
       wrap.querySelector('.tools').prepend(step);
       foot.insertAdjacentHTML('afterbegin','<div class="footshort">'+T.ui.footer+'</div>');
     }
-    if(window.discXbar) window.discXbar.set(on ? {show:false} : null);
   }
   function result(r){
     showAbout(false);

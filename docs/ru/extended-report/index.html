@@ -9,7 +9,6 @@
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
-<script>window.DISC_XBAR={"button":"Купить персональный расширенный отчёт за ⁣790⁣ ₽","offer":"Купить персональный расширенный отчёт за ⁢490⁢ ₽","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Скрыть"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"RUB","lang":"ru","loc":"ru-RU","packs":[590,490,390]};</script>
 <script src="/delivery-ru.js"></script>
 <script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script>
@@ -374,9 +373,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .service .price{flex:none;color:var(--ink);font-family:var(--font-head);font-weight:500;font-size:28px;line-height:1.1}
 .service .price small{display:block;font-family:var(--font-body);font-weight:400;font-size:13px;color:var(--muted);margin-bottom:4px}
 /* расширенный отчёт: блок на экране результата (.xoffer, .xanchor) и страница отчёта (.xfacts, .xsample, .xbuy) */
-/* закреплённая кнопка расширенного отчёта (src/common.js): с 2026-10-22 (решения заказчика) — на всех страницах сайта у того, кто прошёл тест,
-   пока он не закроет её крестиком, на любой ширине экрана: по центру внизу, не шире 560 px, на телефоне — во всю ширину с полями 12 px;
-   снизу у страницы запас под кнопку (body.has-xbar), чтобы она не закрывала конец страницы; плавающая кнопка «Пройти тест» в это время не нужна */
+/* Общие стили кнопок на странице расширенного отчёта DISC и на странице CV. */
 .xbar{display:none}
 .xbar.show{display:flex;gap:8px;position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
 .xbar .btn{flex:1 1 auto;white-space:normal;text-align:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}   /* длинная надпись на телефоне переносится */
@@ -1047,6 +1044,8 @@ body.has-consent{padding-bottom:160px}
   #editionCompare td{display:grid;grid-template-columns:36% minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
   #editionCompare td::before{content:attr(data-edition);font-weight:600;color:var(--muted);font-size:13px}
 }
+/* Keep the close button clear of the overlay scrollbar in narrow WebKit windows. */
+#extBar{max-width:calc(100% - 40px)}
 
 .xbuy>p.price{display:none}</style>
 </head>
@@ -1159,7 +1158,7 @@ function dataHash(){
 }
 /* Специальная цена, цены и срок из панели (с 2026-10-25, по просьбе заказчика; сервер — private/server/src/prices.js): GET <payEndpoint>/offer →
    {ok, offer, minutes, prices: {RUB: {regular, offer}, USD: {…}, EUR: {…}}, langs: {<язык>: {regular, offer}}}. Один запрос на страницу, без данных о посетителе, и только когда он нужен:
-   на странице есть цена (метки сборки, discPriceApply) или у посетителя идёт его срок после теста (src/pay.js, закреплённая кнопка ниже).
+   на странице есть цена (метки сборки, discPriceApply) или действует специальная цена после теста (src/pay.js).
    discOffer(url, fn): fn(on) — сразу, если ответ уже есть, иначе по ответу. discOffer.on: true / false; null или undefined — ответа ещё нет.
    discOffer.data — ответ сервера (цены и срок); discOfferWatch(fn) — fn() при каждом ответе и смене (discOfferSet(false), когда сервер оплаты
    ответил «offer off» — выключили, пока страница открыта); discOfferRefresh(url) — спросить заново (сервер оплаты не принял цену: её только что сменили).
@@ -1198,7 +1197,7 @@ function discPriceStr(s){
     .replace(/\u2061[^\u2061]*\u2061/g, function(m){ return n.minutes ? '\u2061' + discDuration(n.minutes) + '\u2061' : m; });
 }
 /* цены на странице: текст между метками — текущие значения; скидки пакетов кодов (<span data-dpct>, «Для организаций») — от текущей обычной цены.
-   Видна на странице цена (скрытые — например, закреплённая кнопка у того, кто тест не проходил, — не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
+   Видна на странице цена (скрытые элементы не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
 function discPriceApply(){
   var P = window.DISC_PRICE; if(!P || !document.body) return;
   var w = document.createTreeWalker(document.body, 4, null), t, found = false;   // 4 — NodeFilter.SHOW_TEXT
@@ -1439,57 +1438,6 @@ function initCommon(c){
     if($("#consentNo")) $("#consentNo").addEventListener("click", function(){ close("essential"); });
   })();
 
-  /* закреплённая кнопка расширенного отчёта внизу экрана (с 2026-10-22 — на всех страницах сайта, решение заказчика).
-     window.DISC_XBAR задаёт сборка только в языках, где отчёт продаётся (content.product.promo): {button, offer — та же кнопка со специальной
-     ценой (пусто, если её нет), offerUrl — где спросить, включена ли она (discOffer), ms — срок специальной цены, close}. Видна тем, у кого на устройстве сохранён результат теста (disc.last),
-     пока её не закроют крестиком (sessionStorage disc.xbar, до конца сеанса); не видна купившему отчёт (disc.pay.done) и на самостоятельных
-     лендингах (c.noXbar). Страница теста управляет ею сама через window.discXbar.set({show, go, src}): прячет на время вопросов и в панели,
-     на экране результата показывает и для чужого результата и раскрывает форму покупки. По умолчанию кнопка ведёт на страницу отчёта
-     (источник заказа site-bar), а на самой странице отчёта — прокручивает к форме покупки. Цель Метрики — ext-bar. */
-  (function(){
-    var X = window.DISC_XBAR;
-    if(!X || c.noXbar || !c.reportHref) return;
-    function closed(){ try{ return sessionStorage.getItem('disc.xbar') === 'off'; }catch(e){ return false; } }
-    function bought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
-    function last(){ var r = lsGet('disc.last'); return r && r.t && r.m && r.l ? r : null; }
-    var bar = document.createElement('div'); bar.className = 'xbar no-print'; bar.id = 'extBar';
-    bar.innerHTML = '<a class="btn" id="extBarGo" href="'+esc(c.reportHref)+'"></a><button class="xbar-x" type="button" id="extBarX" aria-label="'+esc(X.close)+'" title="'+esc(X.close)+'">×</button>';
-    document.body.appendChild(bar);
-    var go = bar.firstChild, page = null, text = '', timer = 0;
-    /* надпись: пока действует специальная цена (час после первого прохождения на устройстве, как в src/pay.js, и она включена в панели — discOffer) — с ней, потом обычная */
-    function label(){
-      clearTimeout(timer);
-      if(text){ go.textContent = discPriceStr(text); return; }
-      var r = last(), until = 0;
-      var now = discPriceNow(), ms = now && now.minutes ? now.minutes * 60000 : X.ms;   // срок — из панели, когда ответ сервера уже есть
-      if(X.offer && r){ var a = Date.parse(r.t), s = lsGet('disc.offer'), b = s && Date.parse(s.t); if(!isNaN(a)) until = Math.min(a, b && !isNaN(b) ? b : a) + ms; }
-      var left = until - Date.now();
-      if(left > 0 && discOffer.on !== true && discOffer.on !== false){ go.textContent = discPriceStr(X.button); discOffer(X.offerUrl); return; }
-      if(left > 0 && !discOffer.on) left = 0;
-      go.textContent = discPriceStr(left > 0 ? X.offer : X.button);
-      if(left > 0) timer = setTimeout(label, Math.min(left + 500, 2147483000));
-    }
-    function sync(){
-      var on = !closed() && !bought() && (page ? !!page.show : !!last());
-      bar.classList.toggle('show', on); document.body.classList.toggle('has-xbar', on);
-    }
-    go.addEventListener('click', function(ev){
-      if(window.discTrack) window.discTrack('ext-bar');
-      if(page && page.go){ ev.preventDefault(); page.go(); return; }
-      var f = document.querySelector('#buy input[type=email]');
-      if(f){ ev.preventDefault(); f.scrollIntoView({behavior:'smooth', block:'center'}); try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } return; }
-      try{ sessionStorage.setItem('disc.src', (page && page.src) || 'site-bar'); }catch(e){}
-    });
-    bar.lastChild.addEventListener('click', function(){ try{ sessionStorage.setItem('disc.xbar', 'off'); }catch(e){} sync(); });
-    window.discXbar = {
-      set: function(p){ page = p || null; text = ''; label(); sync(); },   // null — как на обычной странице
-      text: function(s){ text = s || ''; label(); },
-      sync: sync
-    };
-    discOfferWatch(label);   // ответ сервера о специальной цене и ценах (discOffer) — надпись заново
-    label(); sync();
-  })();
-
   /* «Не считать это устройство» (с 2026-10-26): ссылка …/#nostat запоминает в браузере disc.nostat — отметки о посещении, начале и прохождении теста
      с него больше не уходят (см. ниже и statPost в template.html); #stat — снять отметку. После этого — на страницу панели с подтверждением. */
   (function(){
@@ -1520,7 +1468,7 @@ function initCommon(c){
   })();
 }
 
-initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/', noXbar:false});
+initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
 function resultFromUrl(){
   var m = /[#&]r=DISC1\.([A-Za-z0-9_-]+)/.exec(dataHash());
   if(!m) return null;
@@ -1673,6 +1621,7 @@ function payForms(c){
       if(f.big && html !== null && f.big.innerHTML !== html){ f.big.innerHTML = html; f.big.classList.toggle('xdual', on && !(sOn && T.sale.plain)); }
       f.deal.hidden = !on; if(on){ f.clock.textContent = payClock(f.until - now); f.clock.classList.toggle('xlong', f.until - now >= 3600000); }
     });
+    /*DISC_EDITION*/ if(g.updateBar) g.updateBar();
     if(ask && !g.asked){ g.asked = true; discOffer(c.endpoint + '/offer', function(){ g.paint(); }); }
     if(any !== g.on){ g.on = any; g.subs.forEach(function(fn){ fn(any); }); }
     if(any && !g.tick) g.tick = setInterval(g.paint, 1000);
@@ -1830,7 +1779,7 @@ function payCodeInit(c, g, f, o){
         say('ok', esc(X.done.replace('{to}', email)) + (X.team && j.shared === true ? '<br>' + esc(X.team.doneShared) : X.team && j.shared === false ? '<br>' + X.team.doneSkipHtml : ''));
         if(j.shared !== undefined) payTrack(j.shared ? 'team-share' : 'team-skip');
         try{ var p = c.lsGet('disc.pay') || {}; if(!p.done) c.lsSet('disc.pay', {code:true, email:email, t:Date.now(), done:true}); }catch(e){}
-        if(window.discXbar) window.discXbar.sync();   // отчёт получен — закреплённая кнопка отчёта больше не нужна
+        /*DISC_EDITION*/ if(g.hideBar) g.hideBar();
         try{ var gg = c.lsGet && c.lsGet('disc.gift'); if(gg && String(gg.code).replace(/[^A-Za-z0-9]/g, '').toUpperCase() === voucher.replace(/[^A-Za-z0-9]/g, '').toUpperCase()){ c.lsSet('disc.gift', null); payTrack('gift-redeem'); } }catch(e){}
         payTrack('ext-code-done'); })
       .catch(function(err){ var m = err && err.message;
@@ -1870,7 +1819,7 @@ function initPayBuy(c){
     if(guar) guar.parentNode.removeChild(guar);   // строка гарантии без формы (сборка) — в форме она своя
     box.appendChild(f.form);
   });
-  /*DISC_EDITION*/ if(c.editions) editionForms(g,c.editions,c.esc);
+  /*DISC_EDITION*/ if(c.editions) editionForms(g,c);
 }
 
 /* Заказ для страниц «Спасибо» и «Оплата не прошла»: номер из адреса; mine — заказ создан в этом браузере (тогда известны e-mail и ключ) */
@@ -1894,7 +1843,7 @@ function initPayThanks(c){
   if(rec && rec.email){ lead.textContent = T.leadEmail.replace('{email}', rec.email); lead.classList.add('ym-hide-content'); }
   if(o.order){ ord.textContent = T.order.replace('{order}', o.order); ord.hidden = false; }
   if(!rec) return;
-  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(window.discXbar) window.discXbar.sync(); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
+  if(!rec.done){ rec.done = true; c.lsSet('disc.pay', rec); if(c.currency && c.currency !== 'RUB') payTrack('ext-pay-done', {order_price: rec.price || c.price, currency: c.currency || 'RUB'}); }
   if(!rec.key || !c.endpoint) return;
   var TEXT = {'new': T.statusWait, paid: T.statusPaid, sent: T.statusSent}, tries = 0;
   (function ask(){
@@ -1918,7 +1867,9 @@ function initPayFail(c){
 }
 
 // The two forms on /extended-report/ share the selected edition, just like the email field.
-function editionForms(group, e, esc){
+function editionForms(group, c){
+  var e=c.editions, esc=c.esc;
+  initReportBar(group,c);
   // The original links explicitly advertised all 13 sections at the old price.
   var query=new URLSearchParams(location.search);
   if(document.querySelector('.edition-facts') && query.get('v')!=='2' && /^(mail|pdf|nl|sale2?)$/.test(query.get('src')||'') && resultFromUrl()){
@@ -1956,9 +1907,6 @@ function editionForms(group, e, esc){
       tmp.innerHTML=html;
       var amount=(tmp.querySelector('.xnew')||tmp).textContent, line=box.querySelector('bdi');
       if(line.textContent!==amount) line.textContent=amount;
-      if(!e.sampleName && window.discXbar && f.form.isConnected){
-        window.discXbar.text(f.edition==='premium' ? e.premiumName+' · '+e.priceText : e.standardName+' · '+amount);
-      }
       if(f.edition==='standard') return html;
       f.price=e.price;
       f.until=0;
@@ -1976,7 +1924,68 @@ function editionForms(group, e, esc){
   group.paint();
 }
 
-initPayBuy({editions: {"choose":"Выберите отчёт","compare":"Сравнить разделы","recommended":"Выгодно","standard":"Расширенный","premium":"Премиальный","premiumName":"Премиальный отчёт DISC","small":"8 разделов","large":"13 разделов","includes":"Всё из расширенного отчёта","standardName":"Расширенный отчёт DISC","items":["Сильные стороны и 5 практик для развития","Какие задачи вам подходят и что вас мотивирует","Готовые фразы для каждого стиля DISC","Как справляться со стрессом и разрешать конфликты","Методика эффективной постановки задач и защиты позиции перед руководством","План на 30 дней и две памятки для вас и коллег"],"currency":"RUB","price":1490,"sampleLength":["21 стр.","28 стр."],"compact":["Сильные стороны и 5 практик","Мотивация и выбор работы","Фразы для каждого стиля DISC","Как справляться со стрессом и разрешать конфликты","Вы как руководитель и сотрудник","План на 30 дней и две памятки"],"sections":["Как читать этот отчёт","Ваш профиль в деталях","Как вас видят другие","Сильные стороны и как их использовать","Зоны роста: пять практик","Мотивация и демотиваторы","Работа и карьера","Коммуникация с каждым из четырёх стилей","Конфликт и стресс","Вы как руководитель и как сотрудник","План на 30 дней","Главное на одном листе","Как со мной работать"],"priceText":"1 490 ₽","path":"../extended/ru-i-","sampleCaption":"Листы из отчёта условного участника","sample":"Посмотреть образец","close":"Закрыть","prev":"Назад","next":"Далее"}, T: {"checkout":"Перейти к оплате","noteHtml":"Нажимая «Купить», вы принимаете условия \u003ca href=\"../offer/\">публичной оферты\u003c/a>. Данные карты вы вводите на защищённой странице банка.","errorHtml":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Принимаем к оплате:\u003c/span>\u003cspan class=\"pm pm-mir\">МИР\u003c/span>\u003cspan class=\"pm pm-sbp\">СБП\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","title":"Отчёт соберём по вашему результату от {date}","text":"Отчёт придёт письмом на ваш e-mail сразу после оплаты: файл PDF во вложении. На тот же адрес придёт кассовый чек.","emailLabel":"E-mail для получения отчёта в формате PDF","emailPlaceholder":"Введите свой e-mail","button":"Купить","badEmail":"Проверьте адрес: на него придут отчёт и чек.","wait":"Переходим к оплате…","nameLabel":"Имя для отчёта","nameHint":"Оно будет на обложке и страницах отчёта.","nameRequired":"Укажите имя: оно будет в отчёте.","offer":{"price":490,"regular":790,"ms":86400000,"priceText":"⁢490⁢ ₽","regularText":"⁣790⁣ ₽","regularLabel":"Обычная цена","cta":"Отчёт за ⁢490⁢ ₽","note":"Скидка действует ⁡24 часа⁡ после теста. Разовая оплата без подписки.","left":"Осталось","expired":"Срок специальной цены истёк: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","button":"Купить персональный расширенный отчёт за ⁢490⁢ ₽"},"sale":{"cta":"{occasion}: отчёт за {salePrice} ₽","note":"Скидка действует до конца дня {day}.","expired":"Распродажа закончилась: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","regularLabel":"Обычная цена","regularTpl":"\u0001 ₽","occasions":{"bf":"Чёрная пятница","sale":"Распродажа"},"plain":false},"code":{"link":"У меня есть код","label":"Код доступа","placeholder":"XXXX-XXXX-XXXX","button":"Получить отчёт","back":"Купить без кода","wait":"Проверяем код…","badEmail":"Проверьте адрес: на него придёт отчёт.","empty":"Введите код доступа.","done":"Код принят. Отчёт придёт на {to} в течение нескольких минут. Если письма нет, проверьте папку «Спам».","bad":"Такого кода нет. Проверьте, что он введён без ошибок.","expired":"Срок действия кода истёк. Обратитесь к тем, кто его выдал.","noteHtml":"Отчёт по коду уже оплатил тот, кто выдал или подарил вам код: вам платить не нужно. Без вашего согласия ваш результат и e-mail мы ему не передаём. Нажимая «Получить отчёт», вы принимаете условия \u003ca href=\"../offer/\">публичной оферты\u003c/a>.","usedHtml":"Этот код уже использован. Если вы вводили его сами и отчёт не пришёл, напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","errorHtml":"Не удалось проверить код. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","team":{"kicker":"Код от организации","title":"Этот код выдан для отчёта о команде: {org}","titleNoOrg":"Этот код выдан для отчёта о команде","text":"Если вы согласитесь, руководитель команды получит отчёт о команде, в котором будут:","list":["ваше имя,","ваш профиль DISC,","ваши проценты по четырём шкалам."],"not":"Ваш расширенный отчёт, ответы теста и e-mail мы не передаём.","share":"Получить отчёт и поделиться результатом","skip":"Получить отчёт, не делясь","doneShared":"Ваш результат войдёт в отчёт о команде.","noteHtml":"Отчёт придёт в обоих случаях. Согласие можно отозвать в любой момент, написав на \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>; отчёт, уже отправленный руководителю, отозвать нельзя. Нажимая кнопку, вы принимаете условия \u003ca href=\"../offer/\">публичной оферты\u003c/a>, а нажимая «Получить отчёт и поделиться результатом», соглашаетесь на передачу этих данных организации.","doneSkipHtml":"Ваш результат мы не передаём. Если передумаете, напишите на \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>."}}}, endpoint: "https://api.disc-test.org/pay", L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});
+// Only /extended-report/ loads this script. Keep the bar hidden until both
+// checkout sections have reported their initial visibility.
+function initReportBar(group,c){
+  var last=c.lsGet('disc.last'), first=group.forms[0];
+  if(!last || !last.t || !last.m || !last.l || !first || !window.IntersectionObserver) return;
+  function dismissed(){
+    try{ return sessionStorage.getItem('disc.xbar')==='off'; }catch(e){ return false; }
+  }
+  function bought(){ return !!(c.lsGet('disc.pay') || {}).done; }
+  if(dismissed() || bought()) return;
+  var bar=document.createElement('div');
+  bar.className='xbar no-print';
+  bar.id='extBar';
+  bar.innerHTML='<button type="button" class="btn" id="extBarGo"></button>'+
+    '<button type="button" class="xbar-x" id="extBarX" aria-label="'+c.esc(c.barClose)+'" title="'+c.esc(c.barClose)+'">×</button>';
+  var go=bar.firstChild;
+  document.body.appendChild(bar);
+  group.updateBar=function(){
+    // Read the rendered amount so discounts, legacy links and both editions agree with checkout.
+    var price=first.form.querySelector('.price .xnew') || first.form.querySelector('.price');
+    var name=first.edition==='premium' ? c.editions.premiumName : c.editions.standardName;
+    var label=price ? name+' · '+price.textContent : name;
+    if(go.textContent!==label) go.textContent=label;
+  };
+  group.updateBar();
+  var sections=group.forms.map(function(f){ return f.form.closest('.xbuy'); });
+  var visible=new Set(sections);
+  function sync(){
+    var show=visible.size===0 && !dismissed() && !bought();
+    bar.classList.toggle('show',show);
+    document.body.classList.toggle('has-xbar',show);
+  }
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    sync();
+  });
+  sections.forEach(function(section){ observer.observe(section); });
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('storage',sync);
+  group.hideBar=function(){
+    group.updateBar=null;
+    observer.disconnect();
+    window.removeEventListener('pageshow',sync);
+    window.removeEventListener('storage',sync);
+    document.body.classList.remove('has-xbar');
+    bar.remove();
+  };
+  bar.lastChild.addEventListener('click',function(){
+    try{ sessionStorage.setItem('disc.xbar','off'); }catch(e){}
+    group.hideBar();
+  });
+  go.addEventListener('click',function(){
+    payTrack('ext-bar');
+    first.input.scrollIntoView({behavior:'smooth',block:'center'});
+    first.input.focus({preventScroll:true});
+  });
+}
+
+initPayBuy({barClose: "Скрыть", editions: {"choose":"Выберите отчёт","compare":"Сравнить разделы","recommended":"Выгодно","standard":"Расширенный","premium":"Премиальный","premiumName":"Премиальный отчёт DISC","small":"8 разделов","large":"13 разделов","includes":"Всё из расширенного отчёта","standardName":"Расширенный отчёт DISC","items":["Сильные стороны и 5 практик для развития","Какие задачи вам подходят и что вас мотивирует","Готовые фразы для каждого стиля DISC","Как справляться со стрессом и разрешать конфликты","Методика эффективной постановки задач и защиты позиции перед руководством","План на 30 дней и две памятки для вас и коллег"],"currency":"RUB","price":1490,"sampleLength":["21 стр.","28 стр."],"compact":["Сильные стороны и 5 практик","Мотивация и выбор работы","Фразы для каждого стиля DISC","Как справляться со стрессом и разрешать конфликты","Вы как руководитель и сотрудник","План на 30 дней и две памятки"],"sections":["Как читать этот отчёт","Ваш профиль в деталях","Как вас видят другие","Сильные стороны и как их использовать","Зоны роста: пять практик","Мотивация и демотиваторы","Работа и карьера","Коммуникация с каждым из четырёх стилей","Конфликт и стресс","Вы как руководитель и как сотрудник","План на 30 дней","Главное на одном листе","Как со мной работать"],"priceText":"1 490 ₽","path":"../extended/ru-i-","sampleCaption":"Листы из отчёта условного участника","sample":"Посмотреть образец","close":"Закрыть","prev":"Назад","next":"Далее"}, T: {"checkout":"Перейти к оплате","noteHtml":"Нажимая «Купить», вы принимаете условия \u003ca href=\"../offer/\">публичной оферты\u003c/a>. Данные карты вы вводите на защищённой странице банка.","errorHtml":"Не удалось перейти к оплате. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","methodsHtml":"\u003cdiv class=\"paym\">\u003cspan class=\"pml\">Принимаем к оплате:\u003c/span>\u003cspan class=\"pm pm-mir\">МИР\u003c/span>\u003cspan class=\"pm pm-sbp\">СБП\u003c/span>\u003cspan class=\"pm pm-visa\">VISA\u003c/span>\u003cspan class=\"pm pm-mc\">\u003csvg viewBox=\"0 0 24 15\" aria-hidden=\"true\">\u003ccircle cx=\"7.5\" cy=\"7.5\" r=\"7.5\" fill=\"#EB001B\"/>\u003ccircle cx=\"16.5\" cy=\"7.5\" r=\"7.5\" fill=\"#F79E1B\"/>\u003cpath d=\"M12 1.5A7.5 7.5 0 0 1 12 13.5A7.5 7.5 0 0 1 12 1.5Z\" fill=\"#FF5F00\"/>\u003c/svg>\u003cspan class=\"vh\">Mastercard\u003c/span>\u003c/span>\u003c/div>","title":"Отчёт соберём по вашему результату от {date}","text":"Отчёт придёт письмом на ваш e-mail сразу после оплаты: файл PDF во вложении. На тот же адрес придёт кассовый чек.","emailLabel":"E-mail для получения отчёта в формате PDF","emailPlaceholder":"Введите свой e-mail","button":"Купить","badEmail":"Проверьте адрес: на него придут отчёт и чек.","wait":"Переходим к оплате…","nameLabel":"Имя для отчёта","nameHint":"Оно будет на обложке и страницах отчёта.","nameRequired":"Укажите имя: оно будет в отчёте.","offer":{"price":490,"regular":790,"ms":86400000,"priceText":"⁢490⁢ ₽","regularText":"⁣790⁣ ₽","regularLabel":"Обычная цена","cta":"Отчёт за ⁢490⁢ ₽","note":"Скидка действует ⁡24 часа⁡ после теста. Разовая оплата без подписки.","left":"Осталось","expired":"Срок специальной цены истёк: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","button":"Купить персональный расширенный отчёт за ⁢490⁢ ₽"},"sale":{"cta":"{occasion}: отчёт за {salePrice} ₽","note":"Скидка действует до конца дня {day}.","expired":"Распродажа закончилась: цена отчёта — ⁣790⁣ ₽. Нажмите «Купить» ещё раз.","regularLabel":"Обычная цена","regularTpl":"\u0001 ₽","occasions":{"bf":"Чёрная пятница","sale":"Распродажа"},"plain":false},"code":{"link":"У меня есть код","label":"Код доступа","placeholder":"XXXX-XXXX-XXXX","button":"Получить отчёт","back":"Купить без кода","wait":"Проверяем код…","badEmail":"Проверьте адрес: на него придёт отчёт.","empty":"Введите код доступа.","done":"Код принят. Отчёт придёт на {to} в течение нескольких минут. Если письма нет, проверьте папку «Спам».","bad":"Такого кода нет. Проверьте, что он введён без ошибок.","expired":"Срок действия кода истёк. Обратитесь к тем, кто его выдал.","noteHtml":"Отчёт по коду уже оплатил тот, кто выдал или подарил вам код: вам платить не нужно. Без вашего согласия ваш результат и e-mail мы ему не передаём. Нажимая «Получить отчёт», вы принимаете условия \u003ca href=\"../offer/\">публичной оферты\u003c/a>.","usedHtml":"Этот код уже использован. Если вы вводили его сами и отчёт не пришёл, напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","errorHtml":"Не удалось проверить код. Попробуйте ещё раз через минуту или напишите нам: \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>.","team":{"kicker":"Код от организации","title":"Этот код выдан для отчёта о команде: {org}","titleNoOrg":"Этот код выдан для отчёта о команде","text":"Если вы согласитесь, руководитель команды получит отчёт о команде, в котором будут:","list":["ваше имя,","ваш профиль DISC,","ваши проценты по четырём шкалам."],"not":"Ваш расширенный отчёт, ответы теста и e-mail мы не передаём.","share":"Получить отчёт и поделиться результатом","skip":"Получить отчёт, не делясь","doneShared":"Ваш результат войдёт в отчёт о команде.","noteHtml":"Отчёт придёт в обоих случаях. Согласие можно отозвать в любой момент, написав на \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>; отчёт, уже отправленный руководителю, отозвать нельзя. Нажимая кнопку, вы принимаете условия \u003ca href=\"../offer/\">публичной оферты\u003c/a>, а нажимая «Получить отчёт и поделиться результатом», соглашаетесь на передачу этих данных организации.","doneSkipHtml":"Ваш результат мы не передаём. Если передумаете, напишите на \u003ca href=\"mailto:info@disc-test.org\">info@disc-test.org\u003c/a>."}}}, endpoint: "https://api.disc-test.org/pay", L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});
 ;(function contextualHelp(url,labels){
   const targets={
     'form.xpay, #ct-payment, #checkout form, #giftOrder, #pairOrder, #bizBuy, #ckForm, #ddOrder, #bpForm, #eq-checkout form, [id^="ty-checkout"] form, [id^="sc-"] details form, .practice .buyform':'payment',

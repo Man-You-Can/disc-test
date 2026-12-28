@@ -154,9 +154,7 @@ __NAV_CSS__
 .service .price{flex:none;color:var(--ink);font-family:var(--font-head);font-weight:500;font-size:28px;line-height:1.1}
 .service .price small{display:block;font-family:var(--font-body);font-weight:400;font-size:13px;color:var(--muted);margin-bottom:4px}
 /* расширенный отчёт: блок на экране результата (.xoffer, .xanchor) и страница отчёта (.xfacts, .xsample, .xbuy) */
-/* закреплённая кнопка расширенного отчёта (src/common.js): с 2026-10-22 (решения заказчика) — на всех страницах сайта у того, кто прошёл тест,
-   пока он не закроет её крестиком, на любой ширине экрана: по центру внизу, не шире 560 px, на телефоне — во всю ширину с полями 12 px;
-   снизу у страницы запас под кнопку (body.has-xbar), чтобы она не закрывала конец страницы; плавающая кнопка «Пройти тест» в это время не нужна */
+/* Общие стили кнопок на странице расширенного отчёта DISC и на странице CV. */
 .xbar{display:none}
 .xbar.show{display:flex;gap:8px;position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
 .xbar .btn{flex:1 1 auto;white-space:normal;text-align:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}   /* длинная надпись на телефоне переносится */
@@ -1012,7 +1010,6 @@ function openTest(){
 __DISC_FILM_CODE____INTRO_JS__
 function renderIntro(){
   setStep(''); hideProgress();
-  xbar({show:false});
   var last = lsGet('disc.last'), prog = lsGet('disc.progress');
   var progDone = prog && prog.m && prog.m.filter(function(x){return x>=0;}).length;
   // После покупки остаётся ссылка на результат. Для первого визита разметка главной не меняется.
@@ -1063,8 +1060,6 @@ function renderIntro(){
     var box = $('#lastOffer');
     box.appendChild(hw);
     bindHomeEditions(box,L.content.situations,pf,hw);
-  }else if(lastCard){
-    xbar({show:true});
   }
   if(nlOn) initHomeSub();
   showPasses();
@@ -1164,7 +1159,6 @@ window.addEventListener('resize', fitRows);
 if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitRows);
 function renderTest(){
   var i = S.i, b = BLOCKS[i];
-  xbar({show:false});   // на время вопросов теста кнопки нет (решение заказчика от 2026-10-22)
   setStep(t('test.step',{n:i+1})); renderProgress(i);
   var checkIco = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>';
   var rows = b.map(function(it, j){
@@ -1271,7 +1265,7 @@ function paperAnswers(most, least){
 function renderPaper(){
   var P = L.content && L.content.paper && L.content.paper.score;
   if(!P){ renderIntro(); return; }
-  setStep(''); hideProgress(); xbar({show:false});
+  setStep(''); hideProgress();
   var cell = function(k, c, label){ return '<td><input type="number" inputmode="numeric" min="0" max="24" step="1" data-k="'+k+'" data-c="'+c+'" aria-label="'+esc(L.keys[k]+': '+label)+'"></td>'; };
   view.innerHTML = '<div class="eyebrow">'+esc(P.eyebrow)+'</div><h1>'+esc(P.title)+'</h1><p class="lead">'+esc(P.lead)+'</p>'+
     '<form class="card paperform" id="paperForm" novalidate><table class="ptab"><thead><tr><th>'+esc(P.style)+'</th><th>'+esc(P.most)+'</th><th>'+esc(P.least)+'</th><th>'+esc(P.net)+'</th></tr></thead><tbody>'+
@@ -1314,11 +1308,6 @@ __PAY_JS__
 __SITUATIONS_JS__
 // отчёт в этом браузере уже куплен (страница «Спасибо» отметила заказ): закреплённую кнопку и кнопку на главной не показываем
 function extBought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
-// закреплённая кнопка отчёта (общая для всех страниц, src/common.js): каждый экран говорит, видна ли она и что делает её нажатие
-function xbar(p){
-  if(window.discXbar) window.discXbar.set(p);
-}
-
 /* Личные зацепки верхнего призыва (content.product.promo.hooks): каждая строка называет то, что расширенный отчёт разбирает по числам
    именно этого участника. Правила те же, что у сборщика отчёта (build-report.py в закрытом хранилище отчётов): самая низкая шкала,
    два слоя ответов (same / diff), вторичный стиль (equal / close / edge / mid), второй по значению стиль чистого профиля выше 60 %,
@@ -1362,7 +1351,6 @@ function extHooks(sc, cls, H){
 }
 function renderReport(r, opts){
   opts = opts||{};
-  xbar({show:false});   // На всех результатах DISC остаётся только встроенный блок выбора отчёта.
   var descOff = descHidden(r, opts);   // A/B-тест карточки описания профиля (см. DESC_AB)
   if(DESC_AB < 1 && descOff !== null && window.discTrack) window.discTrack(descOff ? 'desc2-hide' : 'desc2-show');
   hideProgress(); setStep(opts.own ? t('report.own') : t('report.other'), true);
@@ -1859,7 +1847,7 @@ function sendSubscribe(r, code){
 /* ====== экран 4: панель администратора ====== */
 function getResults(){ var a = lsGet('disc.admin'); return Array.isArray(a)?a:[]; }
 function renderAdmin(){
-  hideProgress(); setStep(t('admin.step'), true); xbar({show:false});
+  hideProgress(); setStep(t('admin.step'), true);
   var items = getResults().map(function(it){ var r = decodeResult(it.code); return r ? {code:it.code, added:it.added, r:r, a:analyze(r)} : null; }).filter(Boolean);
   items.sort(function(a,b){ return (b.r.t||'').localeCompare(a.r.t||''); });
   var rows = items.map(function(it, idx){
@@ -1927,7 +1915,7 @@ function langHref(code){ return ROOT_REL + (LANG_PATH[code]||'') + location.hash
 // Root page: a language chosen explicitly earlier opens right away (search bots have no stored choice)
 (function(){ if(!IS_ROOT) return; var st = lsGet('disc.lang'); if(st && st!==L.lang && LANG_PATH[st]!=null && !pageHash()) location.replace(langHref(st)); })();
 __COMMON_JS__
-initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/'});
+initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
 
 /* ====== маршрутизация ====== */
 $('#adminLink').addEventListener('click', function(){ renderAdmin(); window.scrollTo(0,0); });

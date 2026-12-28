@@ -94,8 +94,6 @@ const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileS
 const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
   .concat(cfg.yandexMetrikaId ? [`<script>window.DISC_ANALYTICS=${JSON.stringify({ ym: String(cfg.yandexMetrikaId).replace(/\D/g, ""), mode: analyticsMode(L) })};</script>`] : [])
-  // закреплённая кнопка расширенного отчёта на всех страницах (src/common.js) — только в языках, где отчёт продаётся (content.product.promo)
-  .concat(L.content.product && L.content.product.promo ? [`<script>window.DISC_XBAR=${JSON.stringify(xbarCfg(L)).replace(/</g, "\\u003c")};</script>`] : [])
   // цены и срок из панели (src/common.js, discPriceApply): где спросить, валюта и запись чисел языка; packs — цены пакетов кодов для пересчёта скидок
   .concat(payEndpoint && hasServices(L) ? [`<script>window.DISC_PRICE=${JSON.stringify(Object.assign({ url: payEndpoint + '/offer', cur: L.content.services.currency, lang: L.lang, loc: L.dateLocale },
     hasBusiness(L) ? { packs: packPrices(L) } : {})).replace(/</g, "\\u003c")};</script>`] : [])
@@ -254,9 +252,6 @@ const payOffer = L => { if (!offerPrice(L)) return null; const P = L.content.pro
 const paySale = L => { const P = L.content.product, S = P && P.pay && P.pay.sale; if (!S) return null; const W = withPrice(L, S), MS = (L.content.mailing && L.content.mailing.sale) || {};
   return { cta: W.cta, note: W.note, expired: W.expired, regularLabel: P.pay.offer ? P.pay.offer.regular : '', regularTpl: P.price.replace('{price}', '\u0001'),
     occasions: MS.occasions || {}, plain: !!MS.plain }; };
-// Закреплённая кнопка расширенного отчёта (src/common.js, window.DISC_XBAR): надпись с обычной ценой, со специальной (пусто — её нет в языке), адрес, где спросить,
-// включена ли специальная цена в панели (GET <payEndpoint>/offer, с 2026-10-25), срок специальной цены, «Скрыть»
-const xbarCfg = L => { const PM = withPrice(L, L.content.product.promo), O = payOffer(L); return { button: PM.button, offer: O ? O.button : '', offerUrl: O && payEndpoint ? payEndpoint + '/offer' : '', ms: offerMinutes * 60000, close: PM.close }; };
 // Коды доступа (с 2026-10-22, по просьбе заказчика; сначала русская версия): организации покупают расширенные отчёты пакетом и раздают людям коды.
 // accessCodes в site.config.json включает в формах покупки ссылку «У меня есть код организации» с полем кода (тексты content.product.pay.code):
 // код уходит на <payEndpoint>/code, сервер проверяет его и ставит задание на отчёт (private/server/src/codes.js). Включать после выкладки сервера с кодами.
@@ -1115,7 +1110,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
       (sub === 'extended-report/' ? mailClickJs + '\n' : '') +
       (opts.localAnswers ? commonJs.replace(/  \(function\(\)\{\s+var A = window\.DISC_ANALYTICS[\s\S]*?\n  \}\)\(\);/, '') : opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
-       opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => (opts.pageJs || '') + contextHelp(L,sub)).replace('__NO_XBAR__', opts.bare || opts.noXbar ? 'true' : 'false');
+       opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => (opts.pageJs || '') + contextHelp(L,sub));
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });
   fs.writeFileSync(path.join(OUT, pathOf(L.lang), sub, 'index.html'), finishMarks(html));
   (writtenSubs[L.lang] = writtenSubs[L.lang] || []).push(sub);
@@ -2191,7 +2186,7 @@ for (const L of locales) {
           `<p class="seealso">${hasGift(L) ? `<a href="../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a> · ` : ''}${docLink('services/', sv)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>`,
         files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp`) : [],
         css: excerptCss + '\n' + editionFormsCss + '\n.xbuy>p.price{display:none}',
-        pageJs: resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
+        pageJs: resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({barClose: ${jsStr(pr.promo.close)}, editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
           Object.fromEntries(['title', 'text', 'emailLabel', 'emailPlaceholder', 'button', 'badEmail', 'wait', 'guarantee', 'payPage', 'nameLabel', 'nameHint', 'nameRequired'].map(k => [k, pay[k]])), { offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fillHtml) })).replace(/</g, '\\u003c')}, endpoint: ${jsStr(payEndpoint)}, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});` : `(function(){
   var r = resultFromUrl() || lsGet('disc.last'); if(!r || !r.t || !r.m || !r.l || !r.m.join) return;
   var B = ${JSON.stringify(pr.buy).replace(/</g, '\\u003c')}, d = new Date(r.t), date = isNaN(d) ? '' : d.toLocaleDateString(L.dateLocale, {day:'numeric', month:'long', year:'numeric'});
@@ -2333,7 +2328,7 @@ for (const L of locales) {
     writeContentPage(L,'help/',help.page);
     const ct = C.contact, maxLabel = '10 ' + (L.ui['contact.mb'] || 'MB');
     // обратная связь: служебная страница без своего текста — в индекс не нужна и в sitemap не идёт, ссылки с неё учитываются (аудит 3, п. 12)
-    writeContentPage(L, 'contact/', { navKey: 'nav.contact', ldType: 'ContactPage', noindex: true, title: ct.title, description: ct.description, crumbs: [{ name: t('nav.contact') }],disableClickmap:true,noXbar:true,
+    writeContentPage(L, 'contact/', { navKey: 'nav.contact', ldType: 'ContactPage', noindex: true, title: ct.title, description: ct.description, crumbs: [{ name: t('nav.contact') }],disableClickmap:true,
       content: contactHTML({ t, esc: escFull, email: feedbackEmail, maxLabel, h1: ct.h1, lead: helpCenter.copy(L.lang).lead, pdLabel: pdOn && cfg.sendEndpoint ? pdLabelHtml(L, '../') : '' }),
       uiKeys: /^(contact\.|intro\.(nameRequired|emailRequired)$|pd\.required$)/, files: ['src/contact.js'],
       pageJs: help.stats + '\n' + contactJs + `initContact({subjects:${help.subjects},L:L, t:t, esc:esc, $:$, endpoint:${jsStr(cfg.sendEndpoint)}, token:${jsStr(cfg.sendToken)}, email:${jsStr(feedbackEmail)}, maxBytes:${MAX_CONTACT_BYTES}, pdVersion:${jsStr(pdOn && cfg.sendEndpoint ? consentVersion(L) : '')}});` });

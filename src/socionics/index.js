@@ -35,7 +35,7 @@ function pages(L,esc,endpoint,root){
   if(slug)crumbs.push({name:a.name,href:base,sub:prefix});
   if(slug.startsWith('types/')&&slug!=='types/')crumbs.push({name:d.types,href:base+'types/',sub:prefix+'types/'});
   crumbs.push({name:slug?title:a.name,sub:prefix+slug});
-  all.push([prefix+slug,{title:title+' · DISC Test',description,navKey,crumbs,noDate:true,footer:d.short+' · disc-test.org',noXbar:true,disableClickmap:true,files,css:read('style.css'),content:'<article class="sc">'+content+'</article>',...opts}]);
+  all.push([prefix+slug,{title:title+' · DISC Test',description,navKey,crumbs,noDate:true,footer:d.short+' · disc-test.org',disableClickmap:true,files,css:read('style.css'),content:'<article class="sc">'+content+'</article>',...opts}]);
  }
  const {questions,...copy}=d;
  const data={...copy,lang:l,items:ru?items:items.map(([k,sign],i)=>[k,sign,questions[i]]),endpoint,start:a.button,free:a.facts[2]};

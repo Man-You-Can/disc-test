@@ -9,7 +9,6 @@
 <meta name="google-site-verification" content="q9-P14KEm3Bl0iw-lP3zITeLv0EESmjJcPRee30aAsw">
 <meta name="yandex-verification" content="028b85ace16c85fc">
 <script>window.DISC_ANALYTICS={"ym":"112347000","mode":"always"};</script>
-<script>window.DISC_XBAR={"button":"Ihren persönlichen ausführlichen Bericht für ⁣9,99⁣ € kaufen","offer":"Ihren persönlichen ausführlichen Bericht für ⁢6,99⁢ € kaufen","offerUrl":"https://api.disc-test.org/pay/offer","ms":86400000,"close":"Ausblenden"};</script>
 <script>window.DISC_PRICE={"url":"https://api.disc-test.org/pay/offer","cur":"EUR","lang":"de","loc":"de-DE","packs":[7.49,5.99,4.99]};</script>
 <script src="/delivery-de.js"></script>
 <script>window.DISC_VISIT={"url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","host":"disc-test.org","admin":"https://admin.disc-test.org/"};</script>
@@ -374,9 +373,7 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .service .price{flex:none;color:var(--ink);font-family:var(--font-head);font-weight:500;font-size:28px;line-height:1.1}
 .service .price small{display:block;font-family:var(--font-body);font-weight:400;font-size:13px;color:var(--muted);margin-bottom:4px}
 /* расширенный отчёт: блок на экране результата (.xoffer, .xanchor) и страница отчёта (.xfacts, .xsample, .xbuy) */
-/* закреплённая кнопка расширенного отчёта (src/common.js): с 2026-10-22 (решения заказчика) — на всех страницах сайта у того, кто прошёл тест,
-   пока он не закроет её крестиком, на любой ширине экрана: по центру внизу, не шире 560 px, на телефоне — во всю ширину с полями 12 px;
-   снизу у страницы запас под кнопку (body.has-xbar), чтобы она не закрывала конец страницы; плавающая кнопка «Пройти тест» в это время не нужна */
+/* Общие стили кнопок на странице расширенного отчёта DISC и на странице CV. */
 .xbar{display:none}
 .xbar.show{display:flex;gap:8px;position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
 .xbar .btn{flex:1 1 auto;white-space:normal;text-align:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}   /* длинная надпись на телефоне переносится */
@@ -1107,7 +1104,7 @@ function dataHash(){
 }
 /* Специальная цена, цены и срок из панели (с 2026-10-25, по просьбе заказчика; сервер — private/server/src/prices.js): GET <payEndpoint>/offer →
    {ok, offer, minutes, prices: {RUB: {regular, offer}, USD: {…}, EUR: {…}}, langs: {<язык>: {regular, offer}}}. Один запрос на страницу, без данных о посетителе, и только когда он нужен:
-   на странице есть цена (метки сборки, discPriceApply) или у посетителя идёт его срок после теста (src/pay.js, закреплённая кнопка ниже).
+   на странице есть цена (метки сборки, discPriceApply) или действует специальная цена после теста (src/pay.js).
    discOffer(url, fn): fn(on) — сразу, если ответ уже есть, иначе по ответу. discOffer.on: true / false; null или undefined — ответа ещё нет.
    discOffer.data — ответ сервера (цены и срок); discOfferWatch(fn) — fn() при каждом ответе и смене (discOfferSet(false), когда сервер оплаты
    ответил «offer off» — выключили, пока страница открыта); discOfferRefresh(url) — спросить заново (сервер оплаты не принял цену: её только что сменили).
@@ -1146,7 +1143,7 @@ function discPriceStr(s){
     .replace(/\u2061[^\u2061]*\u2061/g, function(m){ return n.minutes ? '\u2061' + discDuration(n.minutes) + '\u2061' : m; });
 }
 /* цены на странице: текст между метками — текущие значения; скидки пакетов кодов (<span data-dpct>, «Для организаций») — от текущей обычной цены.
-   Видна на странице цена (скрытые — например, закреплённая кнопка у того, кто тест не проходил, — не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
+   Видна на странице цена (скрытые элементы не в счёт), а ответа сервера ещё нет — спрашивает его. Вызывается при загрузке, при каждом изменении страницы и по ответу сервера. */
 function discPriceApply(){
   var P = window.DISC_PRICE; if(!P || !document.body) return;
   var w = document.createTreeWalker(document.body, 4, null), t, found = false;   // 4 — NodeFilter.SHOW_TEXT
@@ -1387,57 +1384,6 @@ function initCommon(c){
     if($("#consentNo")) $("#consentNo").addEventListener("click", function(){ close("essential"); });
   })();
 
-  /* закреплённая кнопка расширенного отчёта внизу экрана (с 2026-10-22 — на всех страницах сайта, решение заказчика).
-     window.DISC_XBAR задаёт сборка только в языках, где отчёт продаётся (content.product.promo): {button, offer — та же кнопка со специальной
-     ценой (пусто, если её нет), offerUrl — где спросить, включена ли она (discOffer), ms — срок специальной цены, close}. Видна тем, у кого на устройстве сохранён результат теста (disc.last),
-     пока её не закроют крестиком (sessionStorage disc.xbar, до конца сеанса); не видна купившему отчёт (disc.pay.done) и на самостоятельных
-     лендингах (c.noXbar). Страница теста управляет ею сама через window.discXbar.set({show, go, src}): прячет на время вопросов и в панели,
-     на экране результата показывает и для чужого результата и раскрывает форму покупки. По умолчанию кнопка ведёт на страницу отчёта
-     (источник заказа site-bar), а на самой странице отчёта — прокручивает к форме покупки. Цель Метрики — ext-bar. */
-  (function(){
-    var X = window.DISC_XBAR;
-    if(!X || c.noXbar || !c.reportHref) return;
-    function closed(){ try{ return sessionStorage.getItem('disc.xbar') === 'off'; }catch(e){ return false; } }
-    function bought(){ var p = lsGet('disc.pay'); return !!(p && p.done); }
-    function last(){ var r = lsGet('disc.last'); return r && r.t && r.m && r.l ? r : null; }
-    var bar = document.createElement('div'); bar.className = 'xbar no-print'; bar.id = 'extBar';
-    bar.innerHTML = '<a class="btn" id="extBarGo" href="'+esc(c.reportHref)+'"></a><button class="xbar-x" type="button" id="extBarX" aria-label="'+esc(X.close)+'" title="'+esc(X.close)+'">×</button>';
-    document.body.appendChild(bar);
-    var go = bar.firstChild, page = null, text = '', timer = 0;
-    /* надпись: пока действует специальная цена (час после первого прохождения на устройстве, как в src/pay.js, и она включена в панели — discOffer) — с ней, потом обычная */
-    function label(){
-      clearTimeout(timer);
-      if(text){ go.textContent = discPriceStr(text); return; }
-      var r = last(), until = 0;
-      var now = discPriceNow(), ms = now && now.minutes ? now.minutes * 60000 : X.ms;   // срок — из панели, когда ответ сервера уже есть
-      if(X.offer && r){ var a = Date.parse(r.t), s = lsGet('disc.offer'), b = s && Date.parse(s.t); if(!isNaN(a)) until = Math.min(a, b && !isNaN(b) ? b : a) + ms; }
-      var left = until - Date.now();
-      if(left > 0 && discOffer.on !== true && discOffer.on !== false){ go.textContent = discPriceStr(X.button); discOffer(X.offerUrl); return; }
-      if(left > 0 && !discOffer.on) left = 0;
-      go.textContent = discPriceStr(left > 0 ? X.offer : X.button);
-      if(left > 0) timer = setTimeout(label, Math.min(left + 500, 2147483000));
-    }
-    function sync(){
-      var on = !closed() && !bought() && (page ? !!page.show : !!last());
-      bar.classList.toggle('show', on); document.body.classList.toggle('has-xbar', on);
-    }
-    go.addEventListener('click', function(ev){
-      if(window.discTrack) window.discTrack('ext-bar');
-      if(page && page.go){ ev.preventDefault(); page.go(); return; }
-      var f = document.querySelector('#buy input[type=email]');
-      if(f){ ev.preventDefault(); f.scrollIntoView({behavior:'smooth', block:'center'}); try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } return; }
-      try{ sessionStorage.setItem('disc.src', (page && page.src) || 'site-bar'); }catch(e){}
-    });
-    bar.lastChild.addEventListener('click', function(){ try{ sessionStorage.setItem('disc.xbar', 'off'); }catch(e){} sync(); });
-    window.discXbar = {
-      set: function(p){ page = p || null; text = ''; label(); sync(); },   // null — как на обычной странице
-      text: function(s){ text = s || ''; label(); },
-      sync: sync
-    };
-    discOfferWatch(label);   // ответ сервера о специальной цене и ценах (discOffer) — надпись заново
-    label(); sync();
-  })();
-
   /* «Не считать это устройство» (с 2026-10-26): ссылка …/#nostat запоминает в браузере disc.nostat — отметки о посещении, начале и прохождении теста
      с него больше не уходят (см. ниже и statPost в template.html); #stat — снять отметку. После этого — на страницу панели с подтверждением. */
   (function(){
@@ -1468,7 +1414,7 @@ function initCommon(c){
   })();
 }
 
-initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/', reportHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'extended-report/', noXbar:false});
+initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
 if(/[?&]ref=/.test(location.search)){ var inv = document.createElement('aside'); inv.className = 'cta invite'; inv.innerHTML = "\u003cdiv>\u003ch2>Ihr Bekannter ist „Pionier“. Welcher Typ sind Sie?\u003c/h2>\u003cp>Machen Sie den kostenlosen DISG-Test: 24 Blöcke, etwa 10 Minuten, ohne Anmeldung. Sie erfahren Ihren Typ und wie Sie am besten zusammenarbeiten und kommunizieren.\u003c/p>\u003c/div>\u003ca class=\"btn\" href=\"../../\">Test starten\u003c/a>";inv.querySelector('a').addEventListener('click', function(){ if(window.discTrack) window.discTrack('invite'); });var m = $('main.content'); m.insertBefore(inv, m.firstChild); var ct = $('.cta-top') || $('#embedTest'); if(ct) ct.remove(); if(window.discTrack) window.discTrack('invite-view'); }
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
