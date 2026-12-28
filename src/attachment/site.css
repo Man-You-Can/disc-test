@@ -61,11 +61,29 @@ body:has(#at){background:light-dark(#f2f5f4,#12181c)}
 #at .at-zone i{position:absolute;transform:translate(-50%,50%);width:16px;height:16px;border-radius:50%;border:3px solid #fff;background:#172f35;box-shadow:0 0 0 1.5px #172f35}
 #at .at-scale+.at-scale{margin-top:24px}
 #at .at-scale strong{color:var(--at-green);font:500 27px Unbounded,sans-serif}
-#at .at-scale:first-child strong,#at .at-insight>div+div h3{color:var(--at-red)}
+#at .at-scale:first-child strong{color:var(--at-red)}
 #at .at-scale:first-child i{background:#de7249}
 #at .at-scale .at-progress{margin:8px 0}
 #at .at-insight{display:grid;grid-template-columns:1fr 1fr;gap:18px 6%;border-top:1px solid var(--at-line);padding-top:22px}
 #at .at-insight p{margin:7px 0}
+#at .at-insight button{text-align:start;padding:7px 10px;line-height:1.4;min-width:0;color:var(--at-green)}
+#at .at-switch{position:relative;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--at-line);border-radius:12px;min-height:46px;padding:8px 12px;font-weight:500;line-height:1.3}
+#at .at-switch span{min-width:0;overflow-wrap:anywhere;white-space:normal}
+#at .at-switch:after{content:'';flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#at .at-switch:focus-within{outline:3px solid light-dark(#2367ab,#9fc9ff);outline-offset:3px}
+#at .at-switch:hover{border-color:var(--at-green)}
+#at .at-reaction{font-weight:600;color:var(--at-green)}
+#at .at-reaction{display:block;margin-block-start:18px}
+#at .at-intro-copy{color:var(--at-text);font-size:.94em}
+#at .at-detail .at-row{align-items:baseline;flex-wrap:nowrap}
+#at-number{flex:none;color:var(--at-text);font-variant-numeric:tabular-nums}
+#at .at-answers{margin-block:5px 16px}
+#at .at-answers summary{min-height:46px}
+#at .at-chooser select{position:absolute;inset:0;opacity:0;height:100%;width:100%;min-width:0}
+#at .at-chooser:dir(rtl) button{transform:scaleX(-1)}
+#at .at-detail{scroll-margin-block-start:82px}
+#at .at-reading{margin-top:5px}
+#at #at-offer label{display:block;margin-block:16px 8px}
 #at .at-chooser{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;margin:15px 0}
 #at select{width:100%;text-overflow:ellipsis;min-width:0}
 #at .at-given>div{display:grid;grid-template-columns:1fr 28%;gap:16px;align-items:center;padding:15px 0;border-top:1px solid var(--at-line)}
@@ -91,13 +109,13 @@ body:has(#at){background:light-dark(#f2f5f4,#12181c)}
 #at .at-radios span{flex-direction:row;align-items:center;justify-content:start;text-align:start;gap:16px;padding:8px 14px}
 #at .at-radios b{font-size:15px}
 #at .at-given>div{gap:7px}
-#at .at-case-title{display:block}
 }
 #at .at-paperfoot{display:none}
 @media print{
+ :root:has(#at .at-summary){background:white!important;color-scheme:only light!important}
  body:has(.at-summary),body:has(.at-summary) #app{background:white!important}
  #at .at-paperfoot{display:block;color:#4b6469;font-size:9pt;border-top:1px solid #c7d7d5;padding-top:8px}
- @page{size:A4;margin:13mm}
+ @page{size:A4;margin:13mm;background:white}
  body:has(.at-summary) *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body:has(#at) #app>:not(main),#at-screen:has(.at-summary)>:not(.at-summary,.at-detail,.at-paperfoot),#at .at-save,#at .at-chooser,#at .at-given,#at .at-scene,#at .at-art,#at .at-detail .at-row{display:none!important}
  #at{color-scheme:light;font-size:11pt}
@@ -105,7 +123,8 @@ body:has(#at){background:light-dark(#f2f5f4,#12181c)}
  #at .at-top{display:block}
  #at .at-data{display:grid;grid-template-columns:40fr 60fr;margin:14px 0;gap:4%}
  #at .at-zone{height:160px}
- #at .at-insight{grid-template-columns:1fr 1fr;padding-top:12px}
+ #at .at-insight{display:grid;grid-template-columns:1fr 1fr;padding-top:12px}
+ #at .at-insight button,#at .at-intro-copy,#at .at-answers,#at .at-reaction{display:none!important}
  #at .at-case-title{display:block}
  #at .at-green{padding:14px}
  #at p,#at .at-lead,#at .at-hint{margin:6px 0;font-size:10pt}

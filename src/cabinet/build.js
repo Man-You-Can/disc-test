@@ -24,7 +24,7 @@ function questions(L,lang){
   const prompts=career.order.map(id=>cr.groups[id[0]].items[id[1]]);
   if([...items,...prompts].some(s=>!s))throw Error('Missing questionnaire text');
   return {bf:{items,scale:bf.scale,names:names(bf.traits)},tp:tp.profiles,
-    cr:{items:prompts,scale:cr.options,names:names(cr.groups),prompt:cr.prompt},
+    cr:{items:prompts,v1:require('../career-test/legacy.json')[L.lang].items,order:career.order,scale:cr.options,names:names(cr.groups),prompt:cr.prompt},
     at:{items:at.questions,scale:at.ui.labels,profiles:at.profiles,intro:at.ui.intro,names:{anx:at.ui.anx,avo:at.ui.avo}}};
 }
 function build(out,locales,endpoint,keys,accountHeader,accountCounter){

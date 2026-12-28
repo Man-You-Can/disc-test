@@ -61,7 +61,7 @@ function mountPortrait(endpoint,blocks,T){
      if(!stamp){stamp=Date.now();try{sessionStorage.setItem('disc.portrait.tp.time',String(stamp))}catch{}}
      add('tp',stamp,[t.E,100-t.N]);
    }
-   const key='disc.career.interests.v1',v=get(key);
+   const key=get('disc.career.interests.v2')?'disc.career.interests.v2':'disc.career.interests.v1',v=get(key);
    if(career.valid(v)&&v.length===30)add('career',Number(get(key+'.completed')),Object.values(career.profile(v).scores));
    const a=M.clean(get(pendingAt,true));
    if(a?.kind==='at')data.push(a);

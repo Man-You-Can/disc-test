@@ -1,13 +1,13 @@
 function attachmentApp(d,model,interpret,checkout,cfg) {
   'use strict';
-  const t=d.ui,qs=d.questions,root=document.getElementById('at'),intro=root.querySelector('#at-intro'),screen=root.querySelector('#at-screen');
+  const t=d.ui,r=d.reading,qs=d.questions,root=document.getElementById('at'),intro=root.querySelector('#at-intro'),screen=root.querySelector('#at-screen');
   const birds=intro.querySelector('.at-art').innerHTML;
   const $=s=>screen.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const action=(id,label,primary=false)=>`<button type="button" class="${primary?'at-primary':'at-btn'}" data-at="${id}">${esc(label)}</button>`;
   const count=(n,max)=>`<bdi dir="ltr">${n} / ${max}</bdi>`;
   const track=k=>window.discTrack?.('attachment-'+k);
   const pay=checkout(cfg);
-  let answers=[],i=0,scene=0,completed=0,chosen=0,result=null,solo=false;
+  let answers=[],i=0,scene=0,completed=0,chosen=0,result=null,solo=false,manualFocus=false;
   const price=n=>new Intl.NumberFormat(cfg.lang,{style:'currency',currency:cfg.currency,minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
   function show(body){
     intro.hidden=true;screen.hidden=false;screen.innerHTML=body;
@@ -40,7 +40,7 @@ function attachmentApp(d,model,interpret,checkout,cfg) {
       show(`<div class="at-card"><h1>${esc(t.result)}</h1><p>${esc(s.status==='uniform'?t.uniform:t.missing)}</p>${action('review',t.change,true)} ${action('reset',t.reset)}</div>`);
       return;
     }
-    result=s;scene=chosen=s.focus[0];
+    result=s;scene=chosen=s.focus[0];manualFocus=false;
     if(!completed){
       completed=Date.now();track('finish');
       if(window.resultEmailStep?.('attachment',[s.anxiety,s.avoidance].map(v=>v.index===62.5?62:Math.round(v.index)),report,d.profiles[s.profile].summary))return;
@@ -59,37 +59,56 @@ function attachmentApp(d,model,interpret,checkout,cfg) {
     return `<div class="at-data">${map}<div>${[a,v].map((x,n)=>`<div class="at-scale"><div class="at-row"><b>${esc(n?t.avo:t.anx)}</b><span dir="ltr"><strong>${Math.round(x.index)}</strong> / 100</span></div><div class="at-progress"><i style="width:${x.index}%"></i></div>
     <div class="at-hint">${esc(t.average)} ${count(x.mean.toLocaleString(cfg.lang,{minimumFractionDigits:2,maximumFractionDigits:2}),5)} · ${esc(t.count)} ${count(x.n,12)}</div></div>`).join('')}</div></div>`;
   }
+  // The two items can be in either order and may be reverse keyed.
+  // Only interpret recoded scores. The disclosure always shows original ratings.
+  function reading(n,row){
+    const {anxiety:a,avoidance:v}=row;
+    if(a===null||v===null)return r.missing;
+    if(a===3&&v===3)return r.middle;
+    const [secure,worried,open,privateFeeling]=r.scenes[n];
+    const join=['zh','zh-hant','ja'].includes(cfg.lang)?'':' ';
+    return (a<3?secure:a>3?worried:r.midAnxiety)+join+(v<3?open:v>3?privateFeeling:r.midAvoidance);
+  }
   function insight(){
-    const a=result.support[0],h=result.hard[0];
-    const sample=(point,title,fallback)=>{
-      if(!point)return `<div><h3>${esc(t.consider)}</h3><p>${esc(fallback)}</p></div>`;
-      const item=qs[point.i],row=result.rows[point.i],proof=d.evidence;
-      const specific=point===a&&point.i===1&&row.raw.every(n=>n>=4)?proof.support:
-        point===h&&point.i===0&&row.raw[1]>=4?proof.difficulty:'';
-      const text=specific||(point.raw<3 ? proof.low+' ' : '')+'«'+item.items[point.j]+'»';
-      const n=specific&&point===h?row.raw[1]:point.raw;
-      return `<div><h3>${esc(title)}</h3><p>${esc(text)}</p><small>${esc(item.title)} · ${count(n,5)} · ${esc(t.labels[n-1])}</small></div>`;
-    };
-    return `<div class="at-insight">${sample(a,t.help,d.reflections[result.focus[2]].reflect)}${sample(h,t.hard,d.reflections[result.focus[1]].reflect)}</div>`;
+    // Prefer a resource and a challenge from different, complete scenes.
+    // If all scores point in one direction, never invent the opposite.
+    const links=[];
+    const pickPoint=list=>list.find(p=>p.i!==result.focus[0]&&!result.rows[p.i].raw.includes(null)&&!links.some(l=>l.i===p.i));
+    for(const list of [result.support,result.hard,result.support,result.hard]){
+      const point=pickPoint(list);
+      if(!point)continue;
+      const {i,axis,value}=point;
+      const text=r.scenes[i][(axis==='anxiety'?0:2)+Number(value>3)];
+      links.push({i,title:value<3?t.help:t.hard,text});
+      if(links.length===2)break;
+    }
+    for(const row of result.rows){
+      if(links.length===2)break;
+      if(row.i!==result.focus[0]&&row.anxiety===3&&row.avoidance===3&&!links.some(l=>l.i===row.i))
+        links.push({i:row.i,title:r.reaction,text:r.middle});
+    }
+    return `<div class="at-insight">${links.map(({i,title,text})=>
+      `<div><h3>${esc(title)}</h3><p>${esc(text)}</p>
+      <button type="button" data-scene="${i}">${esc(qs[i].title)} ↓</button></div>`).join('')}</div>`;
   }
   function reflect(){
-    const v=qs[scene],row=result.rows[scene],copy=d.reflections[scene];
-    const skipped=row.raw.includes(null);
-    const note=skipped?t.paired+' '+copy.reflect:row.raw.every((n,i)=>n===d.evidence.pairs[scene][i])?d.evidence.notes[scene]:copy[row.kind];
-    $('#at-case').innerHTML=`<h3 class="at-case-title">${esc(v.title)}</h3><p class="at-scene">${esc(v.scene)}</p>
-    <div class="at-given">${v.items.map((x,j)=>`<div><span>${esc(x)}</span><b>${row.raw[j]===null?esc(t.labels[5]):count(row.raw[j],5)+' · '+esc(t.labels[row.raw[j]-1])}</b></div>`).join('')}</div>
-    <p>${esc(note)}</p>
-    <div class="at-green"><h3>${esc(t.today)}</h3><p>${esc(skipped?t.oneStep:d.steps[scene])}</p><blockquote>${esc(copy.phrase)}</blockquote></div>`;
+    const v=qs[scene],row=result.rows[scene],skipped=row.raw.includes(null);
+    $('#at-case').innerHTML=`<h3 class="at-case-title">${esc(v.title)}</h3>
+      <strong class="at-reaction">${esc(r.reaction)}</strong><p class="at-reading">${esc(reading(scene,row))}</p>
+      <div class="at-green"><h3>${esc(t.today)}</h3><p>${esc(skipped?t.oneStep:d.steps[scene])}</p>
+        ${skipped?'':`<blockquote>${esc(d.phrases[scene])}</blockquote>`}</div>
+      <details class="at-answers"><summary>${esc(t.answers)}</summary><p class="at-scene">${esc(v.scene)}</p>
+      <div class="at-given">${v.items.map((x,j)=>`<div><span>${esc(x)}</span><b>${row.raw[j]===null?esc(t.labels[5]):count(row.raw[j],5)+' · '+esc(t.labels[row.raw[j]-1])}</b></div>`).join('')}</div></details>`;
     $('#at-number').innerHTML=count(scene+1,12);
     $('#at-select').value=String(scene);
-    if(!skipped){chosen=scene;$('#at-focus').value=String(chosen);}
+    $('#at-caption').textContent=v.title;
+    if(!skipped&&!manualFocus){chosen=scene;$('#at-focus').value=String(chosen);}
   }
   function report(){
     const p=d.profiles[result.profile];
     const offer=`<div id="at-offer" class="at-card">
-    <strong class="at-tag">${esc(t.extended)} · ${esc(t.sheets)}</strong><h2>${esc(t.book)}</h2>
-    <p>${esc(t.compare)}</p><div class="at-insight">${result.focus.slice(0,2).map(n=>`<div><h3>${esc(qs[n].title)}</h3><p>${esc(d.reflections[n][result.rows[n].kind])}</p></div>`).join('')}</div>
-    <p>${esc(t.pitch)}</p><p><a href="example.pdf" target="_blank" rel="noopener">${esc(t.preview)} · PDF</a></p>
+    <strong class="at-tag">${esc(t.extended)} · ${esc(t.sheets)}</strong><h2>${esc(r.offer)}</h2>
+    <p>${esc(r.pitch)}</p><p><a href="example.pdf" target="_blank" rel="noopener">${esc(t.preview)} · ${esc(t.book)} ↗</a></p>
     <label>${esc(t.focus)}<select id="at-focus">${pick()}</select></label>
     <select id="at-mode" aria-label="${esc(t.tag)}"><option value="talk">${esc(t.talk)}</option><option value="self">${esc(t.self)}</option></select>
     <p class="at-hint">${esc(t.orderInfo)}</p>
@@ -98,17 +117,24 @@ function attachmentApp(d,model,interpret,checkout,cfg) {
     <div id="ct-order" hidden><h3>${esc(cfg.orderTitle)}</h3><div class="ct-total">${esc(cfg.total)} <strong></strong></div>${pay.form}</div></div>`;
     show(`<section class="at-card at-summary"><div class="at-top"><div><div class="at-tag">${esc(t.result)}</div><h1>${esc(p.title)}</h1></div><div class="at-art">${birds}</div></div>
       <p class="at-lead">${esc(p.summary)}</p>${chart()}${result.near?'<p>'+esc(t.near)+'</p>':''}${insight()}</section>
-      <section class="at-card at-detail"><div class="at-row"><h2>${esc(t.choice)}</h2><span id="at-number"></span></div>
-      <div class="at-chooser">${action('prev','←')}<select id="at-select" aria-label="${esc(t.select)}">${pick()}</select>${action('next-scene','→')}</div>
+      <section class="at-card at-detail"><div class="at-row"><h2>${esc(r.heading)}</h2><span id="at-number"></span></div>
+      <p class="at-intro-copy">${esc(r.intro)}</p>
+      <div class="at-chooser">${action('prev','←')}<label class="at-switch"><span aria-hidden="true" id="at-caption"></span><select id="at-select" aria-label="${esc(t.select)}">${pick()}</select></label>${action('next-scene','→')}</div>
       <div id="at-case" aria-live="polite"></div><div class="at-save">${action('memo',t.memo,true)}<span class="at-hint">${esc(t.memoInfo)}</span></div></section>
       <div class="at-paperfoot">disc-test.org · ${esc(t.pilot)}</div>
+      ${offer}
       <section class="at-text"><h2>${esc(t.method)}</h2><p>${esc(t.limit)}</p><p>${esc(t.pilot)}</p><p>${esc(t.safe)}</p>
       <details><summary>${esc(t.why)}</summary><p>${esc(t.note)}</p><p>${esc(t.calc)}</p><p>${esc(t.zones)}</p>${['anxiety','avoidance'].map((k,n)=>`<p>${esc(n?t.avo:t.anx)} · ${esc(t.sum)} ${result[k].sum} · ${esc(t.count)} ${result[k].n}</p>`).join('')}</details></section>
-      ${offer}<div class="at-row">${action('review',t.change)}${action('reset',t.reset)}</div>`);
+      <div class="at-row">${action('review',t.change)}${action('reset',t.reset)}</div>`);
     for(const n of ['prev','next-scene'])$('[data-at="'+n+'"]').setAttribute('aria-label',n==='prev'?d.back:d.next);
+    for(const link of screen.querySelectorAll('[data-scene]'))link.onclick=()=>{
+      scene=Number(link.dataset.scene);reflect();
+      $('#at-select').focus({preventScroll:true});
+      $('.at-detail').scrollIntoView({block:'start'});
+    };
     $('#at-select').onchange=e=>{scene=+e.target.value;reflect();};
     for(const opt of $('#at-focus').options)opt.disabled=result.rows[+opt.value].raw.includes(null);
-    $('#at-focus').onchange=e=>{chosen=+e.target.value;};
+    $('#at-focus').onchange=e=>{chosen=+e.target.value;manualFocus=true;};
     $('#at-mode').value=solo?'self':'talk';
     $('#at-mode').onchange=e=>{solo=e.target.value==='self';};
     reflect();

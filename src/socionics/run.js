@@ -43,7 +43,7 @@ function startSocionics(data){
    const title=ids.length===1?d.single:ids.length?d.two:d.flat;
    stage.innerHTML='<div class="sc-print"><div class="eyebrow">'+d.short+' · DISC Test · '+d.free+'</div><h1>'+title+'</h1>'+
     (ids.length!==1?'<p>'+(ids.length?d.close:d.mixed)+'</p>':'')+
-    ids.map(i=>{const p=profiles[i];return '<section class="sc-box sc-tint"><h2>'+p.code+' · '+p.name+'</h2><p>'+p.about+'</p><p>'+p.example+'</p><p><strong>'+d.phrase+'</strong><br><q>'+p.phrase+'</q></p><a href="types/'+p.slug+'/">'+p.code+' →</a></section>'}).join('')+
+    ids.map(i=>{const p=profiles[i];return '<section class="sc-box sc-tint"><h2><bdi>'+p.label+'</bdi><span class="sc-full-name">'+p.name+'</span></h2><p>'+p.about+'</p><p>'+p.example+'</p><p><strong>'+d.phrase+'</strong><br><q>'+p.phrase+'</q></p><a href="types/'+p.slug+'/">'+p.code+' →</a></section>'}).join('')+
     '<h2>'+d.four+'</h2><p>'+d.explanation+(ids.length===1||d.lang==='ru'?' '+d.middle:'')+'</p>'+
     axes.map((a,i)=>'<div class="sc-axis"><div class="sc-heading"><strong>'+a.title+'</strong><bdi dir="ltr">'+scores[i]+' / 32</bdi></div><div class="sc-scale"><i style="inset-inline-start:'+scores[i]*100/32+'%"></i></div><div class="sc-label"><span>'+a.left+'</span><span>'+a.right+'</span></div><p>'+a.notes[sides[i]??2]+'</p></div>').join('')+
     '<p class="sc-fine">'+note+'</p></div><p><a href="method/">'+d.method+'</a> · <a href="types/">'+d.types+'</a></p>'+
@@ -60,7 +60,7 @@ function startSocionics(data){
    const match=x.map((v,i)=>v===y[i]),i=match.includes(false)?match.indexOf(false):3;
    const prompts=d.prompts||axes.map(a=>a.prompts);
    const what=(k,v)=>v?axes[k].right:axes[k].left;
-   $('comparison').innerHTML='<section class="sc-box sc-tint"><h3>'+a.code+d.and+b.code+'</h3>'+
+   $('comparison').innerHTML='<section class="sc-box sc-tint"><h3><bdi>'+a.label+'</bdi>'+d.and+'<bdi>'+b.label+'</bdi></h3>'+
     axes.map((axis,k)=>'<p><strong>'+axis.title+'</strong><br>'+(match[k]?d.both+' · '+what(k,x[k]):a.code+' · '+what(k,x[k])+'<br>'+b.code+' · '+what(k,y[k]))+'</p>').join('')+
     '<h3>'+d.ask+'</h3><p>'+(ids[0]===ids[1]?d.same:axes[i].ask)+'</p>'+
     '<p><b>'+d.a+'</b><br>'+prompts[i][x[i]]+'</p><p><b>'+d.b+'</b><br>'+(ids[0]===ids[1]?d.switchRoles:prompts[i][y[i]])+'</p>'+

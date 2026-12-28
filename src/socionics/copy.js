@@ -16,7 +16,12 @@ function content(l){
   const consent=ru?'Согласен на обработку моей электронной почты и '+(k?'двух выбранных кодов типов':'четырёх итоговых баллов')+' для оформления заказа, подготовки и отправки PDF.':d.consent;
   return [id,{...p,consent,money:base.price(l,p.price,payment.currency)}];
  }));
- const common={...d,products,short:short(l),method:ui[10],compare:u[3],example:eq.demo,preview:x[18],phrase:x[12],risk:x[11],diff:v[14],same:v[10],switchRoles:v[11],ask:eq.dialog,practice:eq.practice,
+ const aliases=require('./aliases.json')[l];
+ const profiles=d.profiles.map(p=>{
+   if(!aliases[p.slug])throw Error('Missing socionics alias '+l+' '+p.slug);
+   return {...p,label:p.code+' ('+aliases[p.slug]+')'};
+ });
+ const common={...d,profiles,products,short:short(l),method:ui[10],compare:u[3],example:eq.demo,preview:x[18],phrase:x[12],risk:x[11],diff:v[14],same:v[10],switchRoles:v[11],ask:eq.dialog,practice:eq.practice,
   reports:eq.reports,answer:eq.your,missing:eq.missing,again:ui[8],result:eq.result,next:eq.next,back:eq.back,print:eq.print+' / PDF',
   resume:h[12],single:eq.own,two:l==='de'?'Zwei mögliche Typen':v[8],flat:v[7],both:'A + B',and:' + ',a:'A',b:'B',other:ui[0],cases:eq.cases,
   payment:{...payment,title:products.socionics.title,consent:products.socionics.consent,retention:d.retention,returns:payment.returns.replaceAll('TY-','SC- / SD-')}};

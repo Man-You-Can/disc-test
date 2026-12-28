@@ -31,9 +31,10 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
   if(b&&(/^[1-5]{100}$/.test(b.a)||b.s&&typeof b.s==='object'))mark(2,Number(b.d));
   const tp=read('disc.temperament.v1')||read('disc.temperament.v1',true);
   if(tp?.done&&/^[0-5]{100}$/.test(tp.a))mark(3,tp.portraitAt||tp.completed||now);
-  const c=read('disc.career.interests.v1');
+  const key=read('disc.career.interests.v2')?'disc.career.interests.v2':'disc.career.interests.v1';
+  const c=read(key);
   if(Array.isArray(c)&&c.length===30&&c.every(n=>Number.isInteger(n)&&n>=0&&n<=4))
-   mark(4,read('disc.career.interests.v1.completed'));
+   mark(4,read(key+'.completed'));
   const at=read('disc.portrait.at',true);
   if(at?.kind==='at')mark(5,at.at);
  }

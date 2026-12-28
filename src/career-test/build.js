@@ -60,13 +60,14 @@ function page(L, esc, payment=null) {
     <div id="ct-alert" role="status"></div>
     </div>`;
   const {groups: groupData, pairs, faq, home, catalog, checkout, sheet, ...copy} = t;
+  copy.v1=require('./legacy.json')[L.lang];
   copy.report={...t.report,lang:L.lang,currency:payment.currency,price:payment.price||payment.regular,regular:payment.regular};
   return { navKey:'nav.career', ldType:'WebApplication', noDate:true, privateInputs:true, disableClickmap:true, noXbar:true, freeTest:true,
     title:t.title, description:t.description, footer:t.footer, privacy:L.content.tests.guide.career.privacy,
     crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:t.nav}],
     application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,
       offers:{'@type':'Offer',price:'0',priceCurrency:payment.currency}},
-    files:['build.js','model.js','client.js','report.js','checkout.js','icons.js','style.css','report.css','guide.js','guide.css','guide.'+L.lang+'.json','landscape.svg',...samples.map(f=>asset(L.lang,f))].map(f=>'src/career-test/'+f),
+    files:['build.js','model.js','legacy.json','client.js','report.js','checkout.js','icons.js','style.css','report.css','guide.js','guide.css','guide.'+L.lang+'.json','landscape.svg',...samples.map(f=>asset(L.lang,f))].map(f=>'src/career-test/'+f),
     testCopy:literal(t), content, css:read('style.css')+'\n'+read('report.css')+'\n'+guide.styles,
     pageJs:`(${read('client.js')})(${literal({...copy,groups:groupData,pairs})},(${model.toString()})(),${icon.toString()},${read('report.js')},${literal(samples)},${read('checkout.js')},${literal(payment)});` };
 }

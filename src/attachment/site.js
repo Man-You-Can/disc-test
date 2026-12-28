@@ -47,12 +47,16 @@ function pages(L,esc,cfg,form,dir){
   <p>${esc(t.private)}</p><p class="at-links">${nav(L,'').filter(([key])=>['att:pdf','att:profiles','att:results','att:report'].includes(key)).map(x=>link(x[1].slice(pathName.length),x[2])).join('')}</p>
   <h2>${esc(t.faq)}</h2>${faq}</div></section>
   <div id="at-screen" class="ym-hide-content ym-disable-keys" hidden></div></div>`;
- const files=['site.js','site.css','model.js','interpret.js','live.js','checkout.js','birds.svg','lang/'+L.lang+'.json'].map(x=>'src/attachment/'+x);
+ const reading=require('./reading.'+L.lang+'.json');
+ const {evidence,reflections,...screen}=d;
+ screen.reading=reading;
+ screen.phrases=reflections.map(r=>r.phrase);
+ const files=['reading.'+L.lang+'.json','site.js','site.css','model.js','interpret.js','live.js','checkout.js','birds.svg','lang/'+L.lang+'.json'].map(x=>'src/attachment/'+x);
  const result=[[pathName,{navKey:'nav.attachment',noDate:true,ldType:'WebApplication',title:t.title,description:t.lead,
   application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:payment.currency}},
-  crumbs,files,privateInputs:true,disableClickmap:true,noXbar:true,freeTest:true,testCopy:literal(d),
+  crumbs,files,privateInputs:true,disableClickmap:true,noXbar:true,freeTest:true,testCopy:literal(screen),
   footer:t.facts,privacy:t.pilot,content:landing,css:read('site.css'),
-  pageJs:`;(${read('live.js')})(${literal(d)},(${core.toString()})(),${interpret.toString()},${read('checkout.js')},${literal(payment)});`}]];
+  pageJs:`;(${read('live.js')})(${literal(screen)},(${core.toString()})(),${interpret.toString()},${read('checkout.js')},${literal(payment)});`}]];
  const extra=(key,title,desc,body,more={})=>{
    result.push([route(key),{navKey:'att:'+key,title:title+' · '+d.names[0],description:desc,noDate:true,files,
      crumbs:[{name:L.ui['nav.tests'],href:'../../tests/',sub:'tests/'},{name,href:'../',sub:pathName},{name:title}],

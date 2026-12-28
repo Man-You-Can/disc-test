@@ -74,7 +74,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    const ranges=[[5,6],[5,4],[4,5],[4,32],[9,20],[1,21]];
    T.records={tests:Object.fromEntries(tests.slice(5).map(({kind,name},i)=>[kind,[name,...ranges[i]]])),
      labels:ty.labels,names:ty.names,types:require('../enneagram/lang/'+lang+'.json').types.map(t=>t[0]),
-     socio:s.profiles.map(p=>p.code+' · '+p.name),axes:s.axes.map(a=>[a.left,a.right]),
+     socio:s.profiles.map(p=>p.label+' · '+p.name),axes:s.axes.map(a=>[a.left,a.right]),
      topics:require('../eq/data/'+lang+'.json').topics,levels:ax.levels,note:ax.notes};
    client=[require('../socionics/model').classifySocionics,require('../types/model').profile,require('../enneagram/model').classify,
      read('journey/records.js'),read('../disc-profile.js'),read('disc.js'),client].join('\n');

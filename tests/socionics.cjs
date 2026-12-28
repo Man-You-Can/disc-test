@@ -131,7 +131,7 @@ async function browser(){
   await buy('socionics');
   assert.equal(orders[0].code,'SC1.'+(width===320?'16161616':width===390?'32163232':'32323232'));
   await p.selectOption('#sc-first','0');await p.selectOption('#sc-second','0');await p.click('#sc-compare');
-  assert((await p.locator('#sc-comparison').textContent()).includes(local.profiles[0].code+local.and+local.profiles[0].code));
+  assert((await p.locator('#sc-comparison').textContent()).includes(local.profiles[0].label+local.and+local.profiles[0].label));
   await p.selectOption('#sc-second','15');assert(!await p.isVisible('#sc-socduo'));
   await p.click('#sc-compare');await shot('compare');await buy('socduo');
   assert.equal(orders[1].code,'SD1.0015');

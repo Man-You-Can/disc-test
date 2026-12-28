@@ -93,7 +93,7 @@ async function run(){
   await menu.locator('a').first().click();await page.waitForURL(test);
   await click('#ct-start');
   await page.locator('.ct-choice').first().click();
-  const stored=()=>page.evaluate(()=>localStorage.getItem('disc.career.interests.v1'));
+  const stored=()=>page.evaluate(()=>localStorage.getItem('disc.career.interests.v2'));
   const prior=await stored();
   assert.equal(prior,'[0]');
   await page.setViewportSize({width:360,height:800});

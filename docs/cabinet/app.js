@@ -1012,7 +1012,8 @@ function exercise(){
     }
     if(test.draft?.source)html+=small(T.prefill);
     for(let n=i;n<end;n++){
-      const text=k==='ATTACHMENT'?mode.items[i/2].items[n-i]:mode.items[n];
+      const oldItem=k==='CAREER'&&test.formVersion==='cr-1'&&mode.order[n][0]==='R';
+      const text=k==='ATTACHMENT'?mode.items[i/2].items[n-i]:oldItem?mode.v1[mode.order[n][1]]:mode.items[n];
       html+=`<fieldset><legend>${n+1}. ${E(text)}</legend><div class="rating">${mode.scale.map((option,j)=>{
         const value=k==='CAREER'?j:(j+1)%6;
         return `<label><input required type="radio" name="q${n}" value="${value}" ${a[n]===String(value)?'checked':''}>${E(option)}</label>`;

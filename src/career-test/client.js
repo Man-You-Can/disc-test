@@ -2,19 +2,30 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
   const {order, valid, profile, pairKey, directions} = model;
   const $ = sel => document.querySelector(sel);
   const home = $('#ct-home'), stage = $('#ct-stage'), status = $('#ct-alert');
-  const storageKey = 'disc.career.interests.v1';
-  const choiceKey = storageKey + '.choice';
-  const timeKey = storageKey + '.completed';
+  // A draft, its questions and its report must always belong to the same edition.
+  const key = 'disc.career.interests.v';
+  let storageKey, choiceKey, timeKey, legacy;
+  function edition(old) {
+    legacy = old;
+    storageKey = key + (old ? 1 : 2);
+    choiceKey = storageKey + '.choice';
+    timeKey = storageKey + '.completed';
+  }
+  edition(false);
   const pay = checkout(payment);
   let completed = 0;
   const track = key => window.discTrack?.('career-' + key);
-  const label = i => t.groups[order[i][0]].items[order[i][1]];
+  const label = i => {
+    const [group, index] = order[i];
+    return (legacy && group === 'R' ? t.v1.items : t.groups[group].items)[index];
+  };
   const button = (id, name, cls='ct-link') => `<button type="button" class="${cls}" id="ct-${id}">${esc(name)}</button>`;
   const tag = k => `<span class="ct-icon" data-dir="${k}">${icon(k)}</span>`;
   const arrow = icon('arrow');
   let saved = null, choice = null, storage, answers = [], editing = false;
   try {
     storage = window.localStorage;
+    if (storage.getItem(storageKey) === null && storage.getItem(key+'1') !== null) edition(true);
     saved = storage.getItem(storageKey);
     choice = storage.getItem(choiceKey);
     const current = JSON.parse(saved);
@@ -29,7 +40,7 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
     const when = next.length === order.length ? (completed || Date.now()) : 0;
     if (storage) {
       try {
-        if (storage.getItem(storageKey) !== saved || storage.getItem(choiceKey) !== choice) {
+        if ((legacy && storage.getItem(key+'2') !== null) || storage.getItem(storageKey) !== saved || storage.getItem(choiceKey) !== choice) {
           screen('<section class="ct-card"><h1>'+esc(t.changed)+'</h1>'+button('reload',t.reload,'ct-primary')+'</section>', '');
           $('#ct-reload').onclick = () => location.reload();
           return false;
@@ -67,7 +78,7 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
   }
   function clear(startAgain) {
     if (answers.length && !window.confirm(t.confirm)) return;
-    if (write([])) startAgain ? start() : intro(true);
+    if (write([])) { edition(false); startAgain ? start() : intro(true); }
   }
   function intro(reset = false) {
     home.hidden = false;
@@ -164,7 +175,7 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
       allowed.every((list,i)=>list.includes(choice[i])) ? Array.from(choice) : null;
     const selected = pair ? [a,b] : chosen;
     const hint = mode === 'single' ? (tie && scores[b] > 10 ? t.tieHint : t.singleText) : t.anyHint;
-    const title = pair ? t.pairs[pairKey(a,b)][0] : mode === 'single' ? g[a].title : t[mode];
+    const title = pair ? ((legacy && !example && t.v1.pairs[pairKey(a,b)]) || t.pairs[pairKey(a,b)])[0] : mode === 'single' ? g[a].title : t[mode];
     const description = pair ? t.insights[pairKey(a,b)] : mode === 'single' ? g[a].detail : t[mode+'Text'];
     const bars = rank.map(k => `<li data-dir="${k}">${tag(k)}<span class="ct-bar-title">${esc(g[k].name)}</span>
       <span class="ct-track"><i style="width:${scores[k]*5}%"></i></span>
@@ -201,7 +212,8 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
     }
 const jobs = $('#ct-jobs');
     function showJobs(current) {
-      const [, ...options] = t.pairs[pairKey(...current)];
+      const pairId = pairKey(...current);
+      const [, ...options] = (legacy && !example && t.v1.pairs[pairId]) || t.pairs[pairId];
       const exercise = options.pop();
       jobs.innerHTML = `<h2 id="ct-jobs-title" tabindex="-1">${esc(t.pairTitle)}</h2>
         <p>${esc(pair ? t.pairHint : t.yourChoice)}</p>
@@ -211,7 +223,7 @@ const jobs = $('#ct-jobs');
       if (!example) $('#ct-print').hidden = false;
       // Existing results from the local prototype have no completion timestamp.
       if (!example && !completed && !write(answers,choice)) return;
-      const purchase = !example && payment ? {pay,completed,code:'CR1.'+answers.join('')+'.'+current.join('')+'.'+completed,
+      const purchase = !example && payment ? {pay,completed,code:(legacy?'CR1.':'CR2.')+answers.join('')+'.'+current.join('')+'.'+completed,
         current:()=>storage && storage.getItem(storageKey)===saved && storage.getItem(choiceKey)===choice &&
           Number(storage.getItem(timeKey))===completed} : null;
       report($('#ct-offer'), t.report, samples, icon, current.map(k=>g[k].name), example, track, purchase);

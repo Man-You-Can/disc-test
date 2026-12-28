@@ -59,7 +59,7 @@ console.log('Career scoring, 15 pairs, 30 questions, Russian navigation, sitemap
 async function browserRun() {
   const browser=await require('playwright').chromium.launch();
   const origin='http://127.0.0.1:49142/', home=origin+'ru/', url=home+'career-test/';
-  const key='disc.career.interests.v1', goals=[], errors=[];
+  const key='disc.career.interests.v2', goals=[], errors=[];
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
     page.setDefaultTimeout(4000);
@@ -91,7 +91,7 @@ async function browserRun() {
       assert.deepEqual(await page.locator('.ct-roles strong').allTextContents(), t.pairs[k].slice(1,4).map(r=>r[0]));
       assert.equal(await page.locator('.ct-task').count(),1);
       assert.equal(await page.locator('.ct-task p').first().textContent(),t.pairs[k][4]);
-      await page.locator('#ct-jobs + #ct-offer:not([hidden]) + .ct-bf').waitFor();
+      await page.locator('#ct-jobs + #ct-offer:not([hidden]) ~ .ct-bf').waitFor();
       assert.equal(await page.locator('#ct-buy').textContent(), t.report.buy.replace('{price}',t.report.price+'\u00a0₽'));
       assert.ok(await page.locator('#ct-order').isHidden());
     };
@@ -207,7 +207,7 @@ async function browserRun() {
       await page.setViewportSize({width,height:800});
       await page.goto(home+'tests/');
       await fit('catalog '+width);
-      await click('[data-goal="tests-career"]');
+      await click('a.btn[data-goal="tests-career"]');
       await fit('home '+width);
       await click('#ct-demo');
       await checkResult('IA');
