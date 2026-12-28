@@ -10,9 +10,19 @@ if(window.smAccount){
  side.setAttribute('aria-label','Тесты по вершинам');
  const main=document.createElement('div');main.className='sm-main';
  const featured=document.createElement('section');featured.className='sm-current panel';
- const selected=Object.values(p).filter(x=>!x.derived).sort((a,b)=>b.at-a.at)[0];
+ const extra={};
+ for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+ const combined={...p,...extra};
+ const selected=Object.values(combined).filter(x=>!x.derived).sort((a,b)=>b.at-a.at)[0];
  function showSaved(x){
-  const k=x.kind,report=freeReading(M,T,x,journeyCopy);
+  const k=x.kind;
+  if(records.extra(k)){
+   const t=T.records.tests[k],path=window.smTestPaths?.[k];
+   featured.innerHTML='<div class="eyebrow">'+esc(t[0])+' · '+date(x.at)+'</div>'+records.show(x)+
+    (path?'<div class="sm-bar"><a href="'+esc(path)+'">Пройти ещё раз '+T.arrow+'</a></div>':'');
+   return;
+  }
+  const report=freeReading(M,T,x,journeyCopy);
   const localMatch=matchesLocal(x,local);
   const detailsPath={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[k];
   const jump=localMatch&&detailsPath?'<a class="btn" data-checkout="'+k+'" href="'+detailsPath+'">Открыть результат '+esc(M.titles[k])+'</a>':'';
@@ -26,19 +36,18 @@ if(window.smAccount){
  }
  if(selected)showSaved(selected);
  const reveal=(id,k)=>{
-  if(!Object.hasOwn(p,k)){
+  if(!Object.hasOwn(combined,k)){
    if(account&&available.some(x=>x.kind===k)){
     root.querySelector('#import').scrollIntoView({block:'start'});
     return true;
    }
    return false;
   }
-  if(matchesLocal(p[k],local)&&['disc','bf','career','tp'].includes(k))return false;
-  showSaved(p[k]);featured.scrollIntoView({block:'start'});return true;
+  if(matchesLocal(combined[k],local)&&['disc','bf','career','tp'].includes(k))return false;
+  showSaved(combined[k]);featured.scrollIntoView({block:'start'});return true;
  };
- // Show locally completed steps too, but never mix their scores into account reports.
- const visible=account?{...M.combine(available),...p}:p;
- window.smAccount(map,{profile:visible,sidebar:side,openSaved:reveal,paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
+ // The signed-in map reflects saved results. Pending imports stay on this device.
+ window.smAccount(map,{profile:combined,historyRows:rows,sidebar:side,openSaved:reveal,paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
  if(map.dataset.ready){
   // The account remains usable without the map script or when scripts are cached across a release.
   layout.before(map);
@@ -57,6 +66,13 @@ if(window.smAccount){
   main.append(rec,full,methodsPanel);
   layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
+  if(/^#result-[a-z]+$/.test(location.hash)){
+   const k=location.hash.slice(8);
+   if(Object.hasOwn(combined,k)){
+    showSaved(combined[k]);requestAnimationFrame(()=>featured.scrollIntoView({block:'start'}));
+   }
+   history.replaceState(null,'',location.pathname);
+  }
   lastCount=count;
   return;
  }

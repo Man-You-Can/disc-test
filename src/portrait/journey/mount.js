@@ -1,4 +1,28 @@
-function installJourney(tests,css){
+function installJourney(tests,css,endpoint){
+ window.smTestPaths=Object.fromEntries(tests.slice(1).map(t=>[t.kind,t.href]));
+ async function savedRoute(){
+  try{
+   if(localStorage.getItem('selfmio.resume')!=='1')return;
+   // The session cookie belongs to the canonical API host, not a payment replica.
+   const reply=await fetch(new URL(endpoint+'/portrait/me',location.href),{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang:'ru',journey:1,progressOnly:true}),signal:AbortSignal.timeout(2400)});
+   const r=await reply.json();
+   if(r.ok&&Array.isArray(r.steps))return r.steps;
+  }catch{}
+ }
+ function pending(k,v,at,attempt){
+  const kind=tests[k].kind,key=k===5?'disc.portrait.at':'selfmio.pending.'+kind;
+  return ()=>{
+   if(!v)return true;
+   try{
+    let old;
+    try{old=JSON.parse(sessionStorage.getItem(key))}catch{}
+    const same=old?.kind===kind&&old.at&&old.attempt===attempt&&JSON.stringify(old.v)===JSON.stringify(v);
+    sessionStorage.setItem(key,JSON.stringify({kind,v,at:at||(same?old.at:Date.now()),attempt}));
+    return true;
+   }catch{return false}
+  };
+ }
  let dispose=null,priceWatch=null;
  function mount(host,options){
   if(dispose){dispose();dispose=null}
@@ -13,7 +37,7 @@ function installJourney(tests,css){
   }
  }
  window.smAccount=mount;
- window.smResult=(element,current,afterResult=false)=>{
+ window.smResult=(element,current,afterResult=false,v,at,attempt)=>{
   if(!element?.isConnected||element.querySelector('.sm-trail'))return;
   const host=document.createElement('div');
   host.className='sm-trail ym-hide-content no-print';
@@ -26,7 +50,12 @@ function installJourney(tests,css){
    sidebar.setAttribute('aria-label','Мои тесты');
    host.after(sidebar);
   }
-  mount(host,{current,sidebar});
+  const transfer=pending(current,v,at,attempt);
+  if(current!==5&&current!==11)transfer();
+  const connect=historyRows=>{if(host.isConnected)mount(host,{current,sidebar,transfer,historyRows})};
+  let signed=false;
+  try{signed=localStorage.getItem('selfmio.resume')==='1'}catch{}
+  if(signed)savedRoute().then(connect);else connect();
   if(!host.isConnected)return;
   // Jump directly to the live edition picker. It remains the only source of prices.
   if(current===1||current===2){
@@ -58,7 +87,7 @@ function installJourney(tests,css){
   }
  };
  if(window.smPending){
-  const [element,k,after]=window.smPending;delete window.smPending;
-  window.smResult(element,k,after);
+  const args=window.smPending;delete window.smPending;
+  window.smResult(...args);
  }
 }

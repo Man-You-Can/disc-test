@@ -5,6 +5,7 @@ function mountPortrait(endpoint,blocks,T){
  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const money=n=>'<bdi>'+new Intl.NumberFormat(T.locale,{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100)+'</bdi>';
  const date=n=>new Date(n).toLocaleDateString(T.locale);
+ const records=T.records?journeyRecords(T,esc,date):null;
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
@@ -56,7 +57,8 @@ function mountPortrait(endpoint,blocks,T){
    if(b&&(/^[1-5]{100}$/.test(b.a)||bf.validSums(b.s))){
      const s=bf.score(bf.validSums(b.s)?{s:b.s}:{a:b.a});
      add('bf',Number(b.d),['O','C','E','A','N'].map(k=>s.tr[k]).concat(['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'].map(k=>s.asp[k])));
-   }else if(tp?.done&&/^[0-5]{100}$/.test(tp.a)&&bf.ORDER.every((item,i)=>!['EN','AS','VO','WI'].includes(item.slice(0,2))||tp.a[i]!=='0')){
+   }
+   if((!data.some(x=>x.kind==='bf')||records&&tp?.portraitAt)&&tp?.done&&/^[0-5]{100}$/.test(tp.a)&&bf.ORDER.every((item,i)=>!['EN','AS','VO','WI'].includes(item.slice(0,2))||tp.a[i]!=='0')){
      const t=bf.score({a:tp.a}).tr;
      let stamp=tp.portraitAt||tp.completed||get('disc.portrait.tp.time',true);
      if(!stamp){stamp=Date.now();try{sessionStorage.setItem('disc.portrait.tp.time',String(stamp))}catch{}}
@@ -66,6 +68,7 @@ function mountPortrait(endpoint,blocks,T){
    if(career.valid(v)&&v.length===30)add('career',Number(get(key+'.completed')),Object.values(career.profile(v).scores));
    const a=M.clean(get(pendingAt,true));
    if(a?.kind==='at')data.push(a);
+   if(records)data.push(...records.local(get));
    return data;
  }
  function msg(s,alert=false){
@@ -73,7 +76,7 @@ function mountPortrait(endpoint,blocks,T){
    if(s)el.scrollIntoView({block:'nearest'});
  }
  async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,journey:records?1:undefined,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){
@@ -86,7 +89,10 @@ function mountPortrait(endpoint,blocks,T){
    sessionId='';clearLegacy();account=null;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
-   try{sessionStorage.removeItem(pendingAt)}catch{}
+   try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');
+     for(const k of ['iq','eq','types','socionics','enneagram','anxiety'])sessionStorage.removeItem('selfmio.pending.'+k);
+     localStorage.removeItem('selfmio.resume');
+   }catch{}
  }
  const fresh=()=>local.filter(x=>!account?.rows.some(y=>y.kind===x.kind&&y.at===x.at));
  const button=(act,txt,cls='')=>`<button type="button" class="${cls}" data-do="${act}">${txt}</button>`;
@@ -217,7 +223,7 @@ function mountPortrait(endpoint,blocks,T){
        `<a class="step-main" href="${availableLink(k)}"><span><strong>${M.titles[k]}</strong><small>${awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k]}</small></span><small class="duration">${awaiting(k)?T.importLocal:icon('clock',15)+minutes(k)}</small>${T.arrow}</a>`}
      </div></li>`;
    }).join('');
-   const archive=saved.map(x=>`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
+   const archive=saved.map(x=>records?.extra(x.kind)?records.archive(x,button):`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
    const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
@@ -324,16 +330,22 @@ function mountPortrait(endpoint,blocks,T){
  function importPanel(){
    if(!account)return login(true);
    const options=fresh();
+   if(!options.length)return msg(T.saved);
+   const fields=records?records.options(options,M):options.map((x,i)=>`<label class="check"><input type="checkbox" name="kind" value="${i}"><span>${M.titles[x.kind]} · ${date(x.at)}<br><small>${M.summary(x)}</small></span></label>`).join('');
    modal(T.saveTitle,`<p>${T.choose}</p>
-   ${options.map((x,i)=>`<label class="check"><input type="checkbox" name="kind" value="${i}"><span>${M.titles[x.kind]} · ${date(x.at)}<br><small>${M.summary(x)}</small></span></label>`).join('')}
+   ${fields}
    ${consent(T.consentSave)}
    <small>${address(account.email)}</small>`,T.save,async f=>{
      const items=f.getAll('kind').map(i=>options[i]);
      if(!items.length)throw Error(T.select);
-     account=await api('save',{items,consent:true});
+     const payload=records?await records.prepare(items,f,account.email):{items};
+     if(!dialog.open)return;
+     account=await api('save',{...payload,consent:true});
+     if(records&&items.some(x=>x.kind==='anxiety'))try{sessionStorage.removeItem(records.key('anxiety'))}catch{}
      if(items.some(x=>x.kind==='at'))try{sessionStorage.removeItem(pendingAt)}catch{}
      dialog.close();render();msg(T.saved);
    });
+   records?.setup(inside);
  }
  function purchase(){
    const {due,email,credit,snapshot}=account;
@@ -356,6 +368,7 @@ function mountPortrait(endpoint,blocks,T){
    sessionId=result.sessionId||'';
    account=result.guest?null:result;
    if(account)visit('signed');
+   try{if(account)localStorage.setItem('selfmio.resume','1');else localStorage.removeItem('selfmio.resume')}catch{}
    render();
  }
  function poll(i){
@@ -379,6 +392,7 @@ function mountPortrait(endpoint,blocks,T){
      if(dialog.open)$('#err').textContent=reason;else msg(reason,true);
    }finally{busy=false;auth.disabled=false;if(submit)submit.disabled=false}
  }
+ dialog.addEventListener('close',()=>{if(!dialog.open&&records)inside.replaceChildren()});
  $('#close').onclick=()=>dialog.close();
  auth.onclick=()=>run(async()=>{
    if(!account&&!sessionId)return login();
@@ -418,6 +432,7 @@ function mountPortrait(endpoint,blocks,T){
        root.querySelector('.pills [aria-pressed=true]').focus({preventScroll:true});
      }
      if(action==='replay')trail.climb(0,lastCount);
+     if(action==='unlock'&&records&&account)records.unlock(account.rows.find(r=>r.id===id),account.email,modal,inside);
      if(action==='info')reportInfo(id);
      if(action==='login')login();
      if(action==='save')importPanel();
@@ -455,6 +470,11 @@ function mountPortrait(endpoint,blocks,T){
        return await openEmail(ticket);
      }
      await refresh();
+     if(records&&!order&&location.hash==='#save'){
+       history.replaceState(null,'',location.pathname);
+       if(fresh().length)importPanel();
+       else msg(account?T.saved:'В этой вкладке нет новых результатов. Вернитесь к тесту и нажмите «Сохранить в кабинете».');
+     }
      if(!order&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});

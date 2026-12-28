@@ -2466,7 +2466,7 @@ if (profileStats) {
   }
 }
 // The eleven-test catalogue, including socionics, is currently Russian.
-for (const L of locales) if (L.lang==='ru') require('./src/portrait/journey/build')(path.join(OUT,pathOf(L.lang)),pathsFor(L));
+for (const L of locales) if (L.lang==='ru') require('./src/portrait/journey/build')(path.join(OUT,pathOf(L.lang)),pathsFor(L),payEndpoint);
 if(process.env.LOYALTY_SITE==='1') require('./src/loyalty/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
 });

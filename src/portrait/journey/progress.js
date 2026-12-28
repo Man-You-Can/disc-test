@@ -1,7 +1,7 @@
 'use strict';
 // The account owns the five portrait scales. This module has no scores, PII,
 // order payloads or network methods. It derives a route from actual completions.
-function progressForJourney(tests,current,profile,paidKinds,read,write,orderData){
+function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows){
  const groups=[
   {peak:'Сила характера',ids:[1,2,3,4,5],icon:'mountain',color:'light-dark(#2755bc,#8abbff)'},
   {peak:'Новые горизонты',ids:[6,7],icon:'mountain',color:'light-dark(#087760,#69d4bc)'},
@@ -15,9 +15,13 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
   if(k>0&&Number.isSafeInteger(stamp)&&stamp>1609459200000&&stamp<now+600000)
    known.set(k,Math.min(known.get(k)??Infinity,stamp));
  }
- if(profile){
+ const synced=Array.isArray(historyRows);
+ if(synced){
+  for(const x of historyRows)mark(tests.findIndex(t=>t?.kind===x.kind),x.at);
+ }
+ if(profile&& !synced){
   for(const [kind,x] of Object.entries(profile))mark(tests.findIndex(t=>t?.kind===kind),x.at);
- }else{
+ }else if(!profile){
   const d=read('disc.last'),b=read('disc.bfLast');
   if(Array.isArray(d?.m)&&d.m.length===24&&Array.isArray(d.l)&&d.l.length===24)mark(1,Date.parse(d.t));
   if(b&&(/^[1-5]{100}$/.test(b.a)||b.s&&typeof b.s==='object'))mark(2,Number(b.d));
@@ -29,6 +33,13 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
   const at=read('disc.portrait.at',true);
   if(at?.kind==='at')mark(5,at.at);
  }
+ // Signed-in cabinet counts only explicitly imported attempts.
+ if(!profile||!synced){
+ for(const [id,t] of tests.entries()){
+  if(id<6)continue;
+  const x=read('selfmio.pending.'+t.kind,true);
+  if(x?.kind===t.kind)mark(id,x.at);
+ }
  const iq=read('disc.iq.iq-ru-pilot-0.1',true);
  const types=read('disc.types.v1.ru',true);
  const soc=read('disc.socionics.v1',true);
@@ -37,22 +48,24 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
  if(types?.answers?.length===20)mark(8,types.time);
  if(soc?.step===8&&soc.answers?.length===32)mark(9,now);
  if(en?.done&&en.a?.length===45)mark(10,now);
- // EQ has no saved result. Remember only that its final screen was shown in this tab.
+ }
+ // Session order is a fallback for older unsaved attempts only.
  const previous=Array.isArray(orderData)?orderData.filter((n,i,a)=>Number.isInteger(n)&&n>=1&&n<=10&&n!==5&&a.indexOf(n)===i):[];
- if(previous.includes(7))mark(7,now);
+ if(!synced&&previous.includes(7))mark(7,now);
  if(current)mark(current,now);
- const ids=[...known.keys()].sort((a,b)=>known.get(a)-known.get(b));
- const path=previous.filter(k=>known.has(k));
+ const ids=[...known.keys()].sort((a,b)=>known.get(a)-known.get(b)||a-b);
+ const path=synced?[]:previous.filter(k=>known.has(k));
  function add(k){
   if(!path.includes(k))path.push(k);
   if(k===2&&!path.includes(3))path.push(3);
  }
- for(const k of ids)if(k!==current)add(k);
+ const already=synced&&historyRows.some(x=>x.kind===tests[current]?.kind);
+ for(const k of ids)if(k!==current||already)add(k);
  const before=path.at(-1)||0,oldCount=path.length;
  if(current)add(current);
  const arrivals=path.slice(oldCount);
- // Do not store attachment or anxiety activity. Their result is shown in place.
- if(current&&current!==11&&current!==5)write(path.filter(k=>k!==5&&k!==11));
+ // Do not copy account progress or sensitive activity into guest storage.
+ if(!synced&&current&&current!==11&&current!==5)write(path.filter(k=>k!==5&&k!==11));
  const state={done:path,arrivals,pos:path.at(-1)||0};
  const focus=current||state.pos||1;
  const done=k=>path.includes(k);

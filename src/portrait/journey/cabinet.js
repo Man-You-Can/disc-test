@@ -2,13 +2,13 @@
 // This is a shared view of the existing tests. The test owns its result,
 // checkout and email form. The account owns authentication and downloads.
 function showJourney(host,config,tests,css){
- const {current=0,profile,paidKinds=[],sidebar,openSaved}=config;
+ const {current=0,profile,paidKinds=[],sidebar,openSaved,historyRows,transfer}=config;
  const tabKey='selfmio.route.ru.v1';
  function read(key,tab=false){
   try{return JSON.parse((tab?sessionStorage:localStorage).getItem(key))}catch{return null}
  }
  const write=ids=>{try{sessionStorage.setItem(tabKey,JSON.stringify(ids))}catch{}};
- const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true));
+ const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true),historyRows);
  const {state,focus,groups,rank,done,paid,achieved,asDone,time,count,orderedTests,upcoming}=m;
  const art=journeyArt(rank,groups),{ico,medalArt}=art;
  function attach(node){
@@ -59,7 +59,7 @@ function showJourney(host,config,tests,css){
   const rows=orderedTests(g).map(k=>{
    const style=paid(k)?'paid':done(k)?'done':k===next?'suggested':'';
    const symbol=paid(k)?'star':done(k)?'check':k===next?'flag':'plus';
-   const meta=k===current?'Результат':paid(k)?'Отчёт':asDone(k)?'Из Big Five':done(k)?(k===7?'Пройден':'Открыть'):time(k);
+   const meta=k===current?'Результат':paid(k)?'Отчёт':asDone(k)?'Из Big Five':done(k)?'Открыть':time(k);
    return btn('test:'+k,'<span class="number '+style+'">'+ico(symbol,14)+'</span><span class="step-label">'+tests[k].name+'</span><span class="meta">'+meta+'</span>'+ico('right',13),
     'step'+(k===focus&&done(k)?' sel':''),k===current?'aria-current="page"':'');
   }).join('');
@@ -70,6 +70,14 @@ function showJourney(host,config,tests,css){
  const walk=journeyWalk(root,m,art,btn,awardShelf);
  const bar=current?'<div class="line"><a href="/ru/portrait/">Личный кабинет</a><span>'+tests[current].name+' · Результат</span></div>':'';
  root.innerHTML=bar+nav()+walk.mapMarkup()+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="Закрыть"')+'</header><div class="sheet"></div></dialog>';
+ if(current){
+  const action=document.createElement('div');action.className='save-route';
+  action.innerHTML=btn('save','Сохранить в кабинете '+ico('right',15))+
+   '<small>'+(current===11?'Перенести балл в эту вкладку. Для сохранения в кабинете вы зададите пароль.':
+    current===5?'Перенести две оценки и дату в эту вкладку. Сохранение подтвердите в кабинете.':
+    'Продолжите маршрут на другом устройстве.')+'</small>';
+  $('.scene').after(action);
+ }
  const dialog=$('dialog'),tabs=$('nav');
  if(!current&&location.hash==='#reports')activate('reports');
  function activate(which){
@@ -107,12 +115,11 @@ function showJourney(host,config,tests,css){
  function openTest(k){
   if(!tests[k])return;
   if(k===current){dialog.close();scroll(host.parentElement.querySelector('.sit-profile')||host.nextElementSibling||host);return}
-  if(done(k)&&k===7){
-   sheet('EQ','<section><p>Тест пройден в этой вкладке. Ваши ответы не сохраняются. Чтобы снова увидеть результат, пройдите тест ещё раз.</p><a href="'+tests[k].href+'">Пройти EQ</a></section>','tests');
-   return;
-  }
   dialog.close();
   if(done(k)&&openSaved?.(k,tests[k].kind))return;
+  if(current&&done(k)&&(k>=5||historyRows?.some(x=>x.kind===tests[k].kind)||asDone(k))){
+   location.assign('/ru/portrait/#result-'+tests[k].kind);return;
+  }
   const hash=done(k)?(asDone(k)?'#saved':tests[k].last||''):k===2&&done(3)?'#temperament':'';
   location.assign(tests[k].href+hash);
  }
@@ -121,6 +128,10 @@ function showJourney(host,config,tests,css){
   if(el.matches('.pin,.peak-name')&&walk.ignoreTap(e))return;
   const [act,value]=el.dataset.a.split(':'),k=Number(value);
   switch(act){
+   case 'save':{
+    if(transfer?.()===false){$('.save-route small').textContent='Браузер ограничил хранение данных. Разрешите его и попробуйте ещё раз.';break}
+    location.assign('/ru/portrait/#save');break;
+   }
    case 'close':dialog.close();break;
    case 'skip':walk.skip();break;
    case 'pan':walk.panTo(k);break;
@@ -134,7 +145,7 @@ function showJourney(host,config,tests,css){
    case 'ideas':sheet('Мои открытия',ideas(),'ideas');break;
    case 'tests':case 'peaktests':{
     const g=act==='peaktests'?k:null;
-    sheet('Мои тесты',list(g)+'<p class="notice">После Big Five раздел «Темперамент» открывается автоматически. Дополнительные тесты отмечаются в этой вкладке. Результат тревожности остаётся на странице теста.</p>','tests',g);
+    sheet('Мои тесты',list(g)+'<p class="notice">После Big Five раздел «Темперамент» открывается автоматически. В кабинете можно сохранить все 11 результатов. Маршрут и достижения восстановятся при входе с той же почтой.</p>','tests',g);
     break;
    }
    case 'reports':

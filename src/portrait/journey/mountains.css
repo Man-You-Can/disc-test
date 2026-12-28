@@ -217,3 +217,6 @@
  #selfmio-peaks .routetag.browse{min-height:40px}
  #selfmio-peaks .routetag.browse .pan-arrow{height:40px}
 }
+#selfmio-peaks .save-route{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:6px 12px 9px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;margin-top:8px}
+.save-route .link{min-height:36px;font-size:14px;display:inline-flex;align-items:center}
+#selfmio-peaks .save-route small{font-size:12px;line-height:1.35;color:var(--sub)}
