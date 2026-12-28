@@ -41,6 +41,7 @@ async function check(browser,lang) {
   page.setDefaultTimeout(4500);
   await page.route('**/*',async route=>{
     const req=route.request(), u = new URL(req.url());
+    if(req.method()==='POST' && req.postData()?.includes('sticky1')) errors.push('retired DISC button experiment');
     if(u.origin===cfg.siteUrl){
       const file=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
       if(file.startsWith(root+path.sep) && fs.existsSync(file)) return route.fulfill({path:file});
@@ -64,7 +65,8 @@ async function check(browser,lang) {
     if(lang!=='ru') return;
     const benefits=(await page.locator('#choice .premium .features').innerText()).replace(/\s+/g,' ');
     assert(benefits.includes('Как справляться со стрессом и разрешать конфликты'),benefits);
-    assert(benefits.includes('Методика эффективной постановки задач и защиты позиции перед руководством'),benefits);
+    const compact=await page.locator('#choice .premium .features .short').first().isVisible();
+    assert(benefits.includes(compact ? T.display.compact[4] : editions.ru.items[4]),benefits);
   }
   async function checkHome(key){
     const box=page.locator('#lastOffer');
@@ -83,6 +85,7 @@ async function check(browser,lang) {
   }
   async function checkResult(){
     await checkPremium();
+    assert.equal(await page.locator('#extBarGo').isVisible(),false);
     assert.equal(await page.locator('.report-excerpt,.sit-topic,#pairInviteCard').count(),0);
     assert(await page.locator('#resultProfile .plot').isVisible());
     assert(await page.locator('.qualities').isVisible());
@@ -118,10 +121,17 @@ async function check(browser,lang) {
   },fresh);
   await page.locator('#esSkip').click();
   await page.locator('#sitGraph').waitFor();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('disc.last')).sticky1),undefined);
   assert.equal(await page.locator('.sit-profile .lead').textContent(),T.intro.S);
   await checkResult();
+  // A returning visitor may still have the retired variant in their own result.
+  await page.evaluate(()=>{
+    const last=JSON.parse(localStorage.getItem('disc.last'));
+    localStorage.setItem('disc.last',JSON.stringify({...last,sticky1:'B'}));
+  });
   await page.reload();
   await page.locator('#sitGraph').waitFor();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   await checkResult();
   await page.locator('#brand').click();
   await checkHome('S');
