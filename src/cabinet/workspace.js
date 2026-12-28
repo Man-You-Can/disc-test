@@ -4,6 +4,7 @@ const inks=['#d65346','#e59c1b','#30936a','#3b6fb6','#9572c6'];
 const icons={right:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',check:'m5 12 4 4L19 6',down:'m6 9 6 6 6-6',plus:'M4 12h16M12 4v16',minus:'M4 12h16',menu:'M4 6h16M4 12h16M4 18h16',up:'M5 19 19 5M6 5h13v13',user:'M4 20a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',file:'M14 3H5v18h14V8l-5-5v5h5M9 12h6M9 16h4',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'};
 const icon=(key,s=16)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 Object.assign(icons,{
+ case:'M4 7h16a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2ZM8 7V4h8v3M2 12q10 3 20 0M12 12v3',
  people:'M2 20a7 6 0 0 1 14 0M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M17 5a3.1 3.1 0 0 1 0 6M18 15q4 .6 4 5',
  time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
  resend:'M4 12a8 8 0 1 1 2.5 5.8M4 12V6m0 6h6',
@@ -123,11 +124,24 @@ function configurator(){
     ${choice.kind===0?'<button type="button" class="sm-order-shortcut" data-a="ws-price">'+orderShortcut()+'</button>':''}
     <div class="sm-box sm-example sm-col">${example()}</div>${orderBox()}</div>`;
 }
+function materials(){
+  const controls=['kits','papers'].filter(k=>dict.materials?.[k].length).map(k=>
+    button('ws-materials',dict.workspace[k],k,'sm-button',k==='kits'?'case':'file','aria-haspopup="dialog"'));
+  return controls.length?'<div class="sm-materials">'+controls.join('')+'</div>':'';
+}
+function materialList(k){
+  const w=dict.workspace,m=dict.materials;
+  const rows=m[k].map(({name,info,price,href})=>
+    `<a href="${E(href)}" target="_blank" rel="noopener noreferrer">
+      <span><b>${E(name)}</b>${info?'<small>'+E(info)+'</small>':''}</span>
+      ${price?'<bdi>'+E(price)+'</bdi>':''}${icon('up',18)}</a>`).join('');
+  popup(w[k],`<div class="sm-material-list"><p>${E(k==='kits'?w.kitHint:m.paperHint)}</p>${rows}</div>`);
+}
 function guest(){
   clear();screen='welcome';header();main.className='';main.removeAttribute('aria-busy');
   const w=dict.workspace;
   const anchor=(url,title)=>`<a class="sm-link" href="${E(url)}">${E(title)}</a>`;
-  main.innerHTML=box(`<div class="sm-entry"><b>${E(T.title)}</b>${link('ws-invite',w.invited,'','mail')}${button('auth',T.login,'login')}</div>
+  main.innerHTML=box(`<div class="sm-entry"><b>${E(T.title)}</b>${materials()}${link('ws-invite',w.invited,'','mail')}${button('auth',T.login,'login')}</div>
     <div class="sm-heading"><h1>${E(w.title)}</h1><p class="sm-sub">${E(w.lead)}</p></div>
     <div class="sm-choice">${configurator()}</div><div class="sm-foot">${anchor('../#buy',w.codes)}
     ${T.F360?anchor('../../360-feedback/start/#business',T.F360):''}
@@ -221,7 +235,7 @@ async function overview(b,counts,ledger){
   const fresh=owner()&&groups&&history&&!list.length&&!history.items.length&&!Object.values(counts).some(Boolean)&&!b.available&&!b.reserved&&!b.used&&!b.frozen;
   const feedback=T.F360?`<a class="sm-link" href="../../360-feedback/start/#business">${E(T.F360)}</a>`:'';
   const heading=`<div class="sm-home"><div><h1>${E(org.brand||org.legal)}</h1>${label(T.home)}</div>
-    <div class="sm-line">${feedback}${button('invite',T.invite,'','sm-button','people')}${button('assign',T.assign,'',primary,'plus')}</div></div>`;
+    <div class="sm-line">${feedback}${button('invite',T.invite,'','sm-button','people')}${button('assign',T.assign,'',primary,'plus')}</div></div>`+materials();
   if(fresh)return box(heading+'<div><h2>'+E(dict.workspace.title)+'</h2>'+label(T.guide)+'</div><div class="sm-choice">'+configurator()+'</div>'+link('go',T.payments,'payments'))+ledger;
   return box(heading+saved()+(unfinished?draft(unfinished,price,b):'')+
     '<div class="sm-owner-panels">'+project(active,tasks?.items,archive?.items?.[0])+reserve(b,history)+'</div>')+ledger+standaloneSample();
@@ -266,6 +280,7 @@ async function action(a,v){
       if(demo.isConnected&&!modal.open)jumpTo(demo.closest('.sm-package,.sm-sample'));
       return;
     }
+    case 'ws-materials':return materialList(v);
     case 'ws-rates':return tariffs();
     case 'ws-step':return setCount(Math.min(max(),Math.max(1,Math.round(choice.count||0)+Number(v))));
     case 'ws-count':return setCount(+v);

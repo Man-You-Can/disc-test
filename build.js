@@ -1198,6 +1198,7 @@ const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.roun
 const paperForm = require('./src/paper-form');
 const aboutPage = require('./src/about');
 const paperFiles = require('./src/paper-files.json');
+const cabinetMaterials = {};
 const pdfInfo = code => paperFiles['disc-test-' + code + '.pdf'];
 for (const L of locales) {
   const t = tFor(L), C = L.content;
@@ -1693,7 +1694,7 @@ for (const L of locales) {
         if(hasWorkshop(L))offers.push({id:'disc-workshop',tags:'training',name:w.headline,info:w.bundle+' · '+w.duration,lead:w.lead,
           price:pairMoney(L,fee(10)+kitPrice(L)),unit:people,href:'../business/#buy',action:w.choose,
           extra:[['../business/#example',w.example],['../business/#workshop-prices',w.costTitle]]});
-        if(hasKitBuy(L))offers.push({id:'disc-kit',tags:'training',name:C.kit.h1,info:C.kit.facts.slice(0,2).join(' · '),
+        if(hasKitBuy(L))offers.push({id:'disc-kit',facilitator:true,tags:'training',name:C.kit.h1,info:C.kit.facts.slice(0,2).join(' · '),
           price:pairMoney(L,kitPrice(L)),lead:C.kit.lead,href:'../kit/',action:S.orgButton,image:'chart'});
         for(const [copy,mod,slug,tags,image] of [
           [packCopy(L),pack,'report-pack','codes','pentagon'],
@@ -1701,10 +1702,10 @@ for (const L of locales) {
           [careerCopy(L),careerKit,'career-kit','career','bag']
         ])if(copy){
           const {cost,each}=mod.rate(L,cfg);
-          offers.push({id:'bf-'+slug,tags,name:copy.h1,info:each?copy.each.replace('{each}',each):copy.meta,
+          offers.push({id:'bf-'+slug,facilitator:slug!=='report-pack',tags,name:copy.h1,info:each?copy.each.replace('{each}',each):copy.meta,
             price:cost,lead:copy.tagline,href:'../big-five/'+slug+'/',action:copy.more,image});
         }
-        for(const p of hrProducts(L))offers.push({id:'guide-'+p.id,tags:p.id==='career'?'career training':'training',
+        for(const p of hrProducts(L))offers.push({id:'guide-'+p.id,facilitator:true,tags:p.id==='career'?'career training':'training',
           name:p.copy.name,price:p.cost,info:p.copy.meta,lead:p.copy.lead,href:'../'+p.page,
           action:C.bigfive.facilitatorKit.more,image:p.id==='career'?'sign':'pulse'});
         if(C.group&&L.ui['nav.group'])offers.push({id:'group',tags:'training',name:C.group.h1,lead:C.group.lead,
@@ -1728,8 +1729,16 @@ for (const L of locales) {
     }
     const papers=testCatalog(C,L).items.filter(it=>['disc','bigfive','temperament','career','attachment'].includes(it.test))
       .map(({name,test})=>({test,name,href:'../'+testPaths[test]+'pdf/'}));
+    const offers=companyOffers();
+    // Use the same names, localized prices and destinations as the services catalog.
+    const materialPath=href=>new URL(href,urlOf(L.lang)+'services/').pathname;
+    cabinetMaterials[L.lang]={
+      kits:offers.filter(o=>o.facilitator).map(({name,info,lead,price,href})=>({name,info:info||lead,price,href:materialPath(href)})),
+      papers:papers.map(({name,href})=>({name,href:materialPath(href)+'#paper-request'})),
+      paperHint:C.paper.mail.lead
+    };
     const shop=require('./src/services/build').render({L,e:escFull,personal,pairs,cabinet:!!cabinet&&hasBusiness(L),
-      offers:companyOffers(),papers,freeTests:freeTests(),cv:cvPart(),payEndpoint,
+      offers,papers,freeTests:freeTests(),cv:cvPart(),payEndpoint,
       terms:sectionsHtml(sv.sections)+(docs&&sv.docs?`<p>${escFull(sv.docs)}</p>`:'')+
         (docs?`<p class="seealso">${hasBusiness(L)?docLink('business/',C.business)+' · ':''}${docLink('offer/',of)} · ${docLink('refund/',rf)}</p>`:'')});
     writeContentPage(L,'services/',{...shop,navKey:'nav.services',langs:locales.filter(hasServices),
@@ -2415,7 +2424,7 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
 const accountHeader = require('./src/navigation/account-header')(locales,{nav:L=>navHtmlFor(L,'/',null),fonts:FONTS});
 const visitConfig = visitStats && {url:cfg.sendEndpoint, token:cfg.sendToken || '', host:new URL(cfg.siteUrl).hostname};
 const accountCounter = 'const trackCabinet = (' + require('./src/account-visits') + ').bind(null,' + JSON.stringify(visitConfig) + ');';
-if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS,accountHeader,accountCounter);
+if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS,accountHeader,accountCounter,cabinetMaterials);
 for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KEYS,{
   L,pathOf,hl,escFull,arrow,accountHeader,accountCounter,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L),
   typography:FONTS[L.lang]||FONTS.default,reportPrice:L.content.services.price.replace('{price}',servicePrice(L))

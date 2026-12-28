@@ -283,3 +283,32 @@ body:has(.sm-entry,.sm-home) #notice+aside.shell:has(a[href$="/360-feedback/star
  .sm-work .sm-home .sm-line{gap:5px 8px}
  .sm-work .sm-home .sm-button{gap:5px}
 }
+
+/* These are standalone materials. Keep the online test selection in place. */
+.sm-work .sm-materials{display:flex;gap:8px;max-width:100%}
+.sm-work .sm-materials .sm-button{font-size:13px;color:var(--action);gap:8px;padding:9px 13px;text-align:start;text-wrap:balance}
+.sm-material-list p{font-size:15px;margin-block:0 16px}
+.sm-material-list a{display:flex;align-items:center;gap:16px;min-height:60px;padding:14px 10px;text-decoration:none;border-top:1px solid var(--rule)}
+.sm-material-list a:hover,.sm-material-list a:focus-visible{background:var(--soft)}
+.sm-material-list a span{flex:1;min-width:0;color:var(--ink);line-height:1.35}
+.sm-material-list small{font-weight:400;margin:4px 0 0}
+.sm-material-list bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sm-material-list svg{flex:none}
+.sm-material-list svg:dir(rtl){transform:scaleX(-1)}
+dialog:has(.sm-material-list){padding-block-start:0}
+dialog:has(.sm-material-list) .title{top:0;padding-block:14px 6px;margin-bottom:8px;flex-wrap:nowrap}
+dialog:has(.sm-material-list) .title button{white-space:nowrap}
+@container preview (max-width:890px){
+ .sm-work .sm-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .sm-work .sm-entry .sm-materials{order:1}
+ .sm-work .sm-materials .sm-button{min-height:44px;padding:8px;gap:6px}
+}
+@media(max-width:540px){
+ .sm-material-list p{font-size:14px;margin-bottom:12px}
+ .sm-material-list a{gap:9px;padding:10px 0;font-size:14px}
+ .sm-material-list small{font-size:13px}
+ .sm-material-list a:has(bdi){display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+ .sm-material-list a:has(bdi) svg{grid-area:1/2/3/3}
+ dialog:has(.sm-material-list) .title h2{font-size:16px}
+ dialog:has(.sm-material-list) .title button{padding-inline:4px}
+}

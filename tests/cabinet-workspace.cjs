@@ -106,6 +106,33 @@ async function run(engine,width){
     await ready(s);
     await page.evaluate(()=>document.fonts.ready);
   };
+  const theme=async (mode,card)=>{
+    await page.emulateMedia({colorScheme:mode});
+    const dark=mode==='dark';
+    await page.waitForFunction(([card,expected])=>
+      getComputedStyle(document.querySelector(card)).backgroundColor===expected,
+      [card,dark?'rgb(28, 32, 38)':'rgb(255, 255, 255)']);
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),
+      dark?'rgb(20, 23, 27)':'rgb(243, 244, 246)');
+  };
+  const materials=async()=>{
+    const before=calls.length;
+    const prefix=pathFor(locale).replace(/business\/account\/$/,'');
+    for(const kind of ['kits','papers']){
+      await act('ws-materials',kind);
+      await ready('dialog[open] .sm-material-list');
+      const list=page.locator('dialog .sm-material-list');
+      const hrefs=await list.locator('a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')));
+      assert.equal(new Set(hrefs).size,5);
+      assert(hrefs.every(s=>s.startsWith(prefix)&&s.endsWith(kind==='kits'?'/':'/pdf/#paper-request')));
+      assert.equal(await list.locator('bdi').count(),kind==='kits'?5:0);
+      assert.doesNotMatch(await list.innerText(),/undefined|NaN|\{price\}/);
+      assert(await page.locator('dialog').evaluate(el=>[el,...el.querySelectorAll('a,bdi,button')].every(e=>e.scrollWidth<=e.clientWidth+1)));
+      await page.keyboard.press('Escape');
+      assert.equal(await count('dialog[open]'),0);
+    }
+    assert.equal(calls.length,before,'no company or order calls from materials');
+  };
   const publicPrice=async (lang,amount)=>{
     assert.equal(await count('.sm-order-box select,[name=ws-region]'),0);
     const value=clean(await page.textContent('.sm-price-row .sm-price'));
@@ -193,6 +220,9 @@ async function run(engine,width){
     for(locale of locales){
       await go('guest','.sm-order-box');
       await check('guest');
+      await theme('dark','.sm-order-box');
+      await materials();
+      await theme('light','.sm-order-box');
       const {standard,bfTen}=tariffs[locale];
       await publicPrice(locale,10*standard[0]);
       if(width<700){
@@ -249,6 +279,8 @@ async function run(engine,width){
       assert.equal(await page.textContent('#bizTotal'),total);
       await click('.ws-choice[data-n="25"]');assert.equal(await page.inputValue('#bizQty'),'25');
       await go('owner','.sm-draft');await check('owner');
+      await theme('dark','#company-controls');
+      await materials();
       assert.equal(await count('.sm-sample .sm-open:visible'),5);
       const loyalty=page.locator('main > [data-a=go][data-v=loyalty]');
       if(await loyalty.count())assert(await loyalty.evaluate(el=>
@@ -263,6 +295,7 @@ async function run(engine,width){
       assert.equal(clean(await page.textContent('#price .bill h2')),catalogPrice(locale,8*standard[0]));
       assert(!calls.some(x=>x.op==='order'));
       await check('payments');
+      await theme('light','#company-controls');
     }
     locale='ru';
     await go('guest','.sm-order-box');
@@ -300,7 +333,7 @@ async function run(engine,width){
     stock=10;large=true;history='LOY_C100';
     await go('owner','.sm-draft');assert.equal(await count('[data-a=ws-repeat],[data-a=ws-refill],[role=progressbar]'),0);
     stock=2;large=false;history='DISC';
-    await go('hr','.sm-draft');assert(!calls.some(x=>['reprice','payments'].includes(x.op)));
+    await go('hr','.sm-draft');await materials();assert(!calls.some(x=>['reprice','payments'].includes(x.op)));
     assert.equal(await count('[data-a=ws-repeat],[data-a=ws-refill]'),0);
     await go('360','[data-a=project360]');assert(!calls.some(x=>x.op==='reprice'));
     await page.goto('about:blank');
@@ -310,7 +343,7 @@ async function run(engine,width){
     assert.equal(await page.inputValue(field),'25');
     await page.goto('about:blank');
     await go('owner','.sm-sample','#team-sample');await atSample();
-    await go('fresh','.sm-choice');
+    await go('fresh','.sm-choice');await materials();
     assert.equal(await count('.sm-example .sm-open:visible'),5);
     assert.equal(await count('.team-demo'),1);
     await act('ws-kind',2);await act('ws-buy');await ready('[data-a=order]');
@@ -318,7 +351,7 @@ async function run(engine,width){
     for(const [m,s,sub] of [['member','footer',''],['blocked','[data-a=refresh]',''],['new','[data-op=company]',''],['guest','[data-op=login]','tests/'],
       ['guest','[data-op=login]','#login'],['guest','[data-op=register]','#invite=demo'],['guest','[data-op=consult]','#consult'],
       ['guest','[data-confirmed]','#confirm=register.example']]){
-      await go(m,s,sub);assert.equal(await count('.sm-draft,.sm-order-box,.team-demo'),0);
+      await go(m,s,sub);assert.equal(await count('.sm-draft,.sm-order-box,.team-demo,.sm-materials'),0);
       assert(!calls.some(x=>['overview','groups','payments','tasks'].includes(x.op)));
     }
     assert.deepEqual(errors,[]);

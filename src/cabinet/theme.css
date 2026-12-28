@@ -1,0 +1,57 @@
+/* The cabinet has its own document, outside the site's page template. */
+@media screen and (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --paper:#14171b;--surface:#1c2026;--ink:#eceef1;--muted:#aab4c0;
+    --rule:#333b45;--border:#525d69;--soft:#242930;--focus:#82aff2;
+    --d:#e2665e;--i:#e8b048;--s:#55b382;--c:#6390d4;
+    --green:#77dabc;--positive:#193d35;--danger:#ff9e95;
+  }
+  p{color:#c7cfd9}
+  input::placeholder,textarea::placeholder{color:var(--muted)}
+  button:hover,.button:hover{background:#303943}
+  .primary{background:var(--green);color:var(--paper)}
+  .primary:hover{background:#99e7cf}
+  .danger{color:var(--danger)}
+  dialog::backdrop{background:#0009}
+  #notice+aside.shell a{color:var(--focus)!important}
+  .profile,.extras>div,.bill{background:var(--soft)}
+  .scale span,.scale i{background:var(--rule)}
+  .chart{background:radial-gradient(closest-side,var(--surface) 81%,transparent 82%),conic-gradient(var(--green) var(--pct),var(--rule) 0)}
+  .row{border-color:var(--rule)}
+  .badge{background:#233855;color:#afceff}
+  .failed,.invalid,.blocked,.expired{background:#482a2b;color:var(--danger)}
+  .waiting,.invited,.queued,.pending,.review,.again,.writing,.building{background:#44351d;color:#ffce80}
+  .cancelled,.disabled,.revoked{background:#303943;color:#c5cfdb}
+  .selected,.active,.completed,.ready,.paid,.verified-email,.saving,
+  .choice:has(:checked),.rating label:has(:checked){background:var(--positive);color:var(--green)}
+  .sm-work{
+    --paper:inherit;--ink:inherit;--muted:inherit;--rule:inherit;
+    --base:var(--surface);--wash:var(--soft);--action:var(--green);--onaction:var(--paper);
+    --blueink:var(--focus);--mint:var(--positive);--ok:#a5e9d2;--sea:#192f2c;--line2:#345c53;
+  }
+  .team-demo{
+    --paper:var(--surface);--ink:inherit;--sub:var(--muted);--rule:inherit;--wash:var(--soft);
+    --brand:var(--green);--tip:var(--positive);--d:inherit;--i:inherit;--s:inherit;--c:inherit;
+  }
+  .team-demo :is(button,input):focus-visible{outline-color:var(--focus)}
+
+  /* Survey panels are also embedded in the account. Keep print styles independent. */
+  :is(#loyalty,#lo-mine){--teal:var(--green);--line:var(--border);color:var(--ink)}
+  :is(#loyalty,#lo-mine) .lo-card{background:var(--surface);border-color:var(--rule)}
+  :is(#loyalty,#lo-mine) :is(small,.lo-status,.lo-eyebrow,.lo-ticks,.lo-prices thead th){color:var(--muted)}
+  :is(#loyalty,#lo-mine) :is(input,textarea,select,button),
+  #loyalty .lo-row button:not(:hover):not(.lo-primary){background:var(--soft);color:var(--ink)}
+  :is(#loyalty,#lo-mine) :is(.lo-primary,button:hover,button[aria-current=true]),
+  #loyalty .lo-row :is(button:hover,button.lo-primary,a.lo-primary),
+  #loyalty [data-lo=tab]:hover{background:var(--teal);color:var(--paper)}
+  #loyalty button[data-lo=Delete]:not(:hover){color:var(--danger)}
+  #loyalty .lo-scale :checked+span{background:var(--positive);color:var(--teal)}
+  #loyalty .lo-big{color:var(--teal)}
+  #loyalty .lo-table :is(th,td){border-color:var(--rule)}
+  #loyalty .lo-table th{background:var(--positive);color:var(--ink)}
+  #loyalty :is(.lo-range,.lo-trend){background:var(--border)}
+  #loyalty .lo-trend{background:linear-gradient(to bottom,var(--soft) 49.5%,var(--muted) 50%,var(--soft) 50.5%)}
+  #loyalty :is(.lo-range,.lo-trend) i{background:var(--teal)}
+  #lo-err:not(:empty),#lo-alert:not(:empty){background:#44351d;color:#ffce80}
+}

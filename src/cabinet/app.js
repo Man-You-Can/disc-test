@@ -128,7 +128,7 @@ function close(){
 modal.addEventListener('cancel',e=>{e.preventDefault();close();});
 function popup(k,body){
   close();
-  modal.innerHTML=`<div class="title"><h2>${E(tr(k))}</h2>${btn('close','close','','quiet')}</div><div id="msg" role="status"></div>${body}`;
+  modal.innerHTML=`<div class="title"><h2 id="dialog-title">${E(tr(k))}</h2>${btn('close','close','','quiet')}</div><div id="msg" role="status"></div>${body}`;
   modal.showModal();
 }
 function clear(){
@@ -876,7 +876,7 @@ async function run(el,fn){
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-a]');
-  if(el)run(el.dataset.a==='ws-step'?null:el,()=>click(el.dataset.a,el.dataset.v,el));
+  if(el)run(['ws-step','ws-materials'].includes(el.dataset.a)?null:el,()=>click(el.dataset.a,el.dataset.v,el));
 });
 document.addEventListener('submit',e=>{e.preventDefault();run(e.submitter,()=>submitForm(e.target));});
 document.addEventListener('input',e=>{

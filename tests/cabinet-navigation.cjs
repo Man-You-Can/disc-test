@@ -47,7 +47,25 @@ for(const lang of languages){
   // The company app swaps this same navigation in place when the language changes.
   const top=html=>html.match(/<a class="brand" id="brand".*?<\/nav>/s)?.[0];
   const pack=fs.readFileSync(path.join(root,'cabinet','locale-'+lang+'.js'),'utf8');
-  const companyNav=JSON.parse(pack.slice(pack.indexOf('=')+1,-1)).navigation;
+  const {navigation:companyNav,materials}=JSON.parse(pack.slice(pack.indexOf('=')+1,-1));
+  const service=read('services');
+  const kits=['kit','big-five/facilitator-kit','big-five/career-kit','career-test/facilitator-kit','temperament/facilitator-kit'];
+  const papers=['pdf','big-five/pdf','career-test/pdf','temperament/pdf','attachment/pdf'];
+  for(const [items,paths,fragment] of [[materials.kits,kits,''],[materials.papers,papers,'#paper-request']]){
+    assert.deepEqual(items.map(row=>row.href).sort(),paths.map(p=>'/'+prefix(lang)+p+'/'+fragment).sort(),lang);
+    for(const row of items){
+      const sub=row.href.slice(prefix(lang).length+1).split('#')[0];
+      const page=read(sub);
+      assert(row.name&&service.includes('href="../'+sub+fragment+'"'),lang+' '+sub);
+      if(fragment){
+        assert(page.includes('id="paper-request"')&&page.includes('id="pmForm"')&&!row.price,lang+' '+sub);
+      }else{
+        assert(page.includes('id="buy"')&&/id="(kitBuy|ckForm)"/.test(page),lang+' '+sub);
+        const card=service.split('<section class="service">').find(part=>part.includes('href="../'+sub+'"'));
+        assert(row.info&&card.includes('<bdi class="price">'+row.price+'</bdi>'),lang+' '+sub+' price');
+      }
+    }
+  }
   assert.equal(companyNav,top(personal),lang+' account menus');
   const normalize=(html,page)=>top(html).replace(/href="([^"]*)"/g,(_,url)=>'href="'+new URL(url,new URL(page,siteUrl)).pathname+'"')
     .replaceAll(' aria-current="page"','').replace(/>\s+</g,'><');
