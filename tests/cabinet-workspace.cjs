@@ -250,6 +250,9 @@ async function run(engine,width){
       await click('.ws-choice[data-n="25"]');assert.equal(await page.inputValue('#bizQty'),'25');
       await go('owner','.sm-draft');await check('owner');
       assert.equal(await count('.sm-sample .sm-open:visible'),5);
+      const loyalty=page.locator('main > [data-a=go][data-v=loyalty]');
+      if(await loyalty.count())assert(await loyalty.evaluate(el=>
+        el.getBoundingClientRect().bottom+12<=document.querySelector('.sm-sample').getBoundingClientRect().top));
       await click('.sm-open');assert.equal(await count('.sm-detail:visible'),1);
       assert(clean(await page.innerText('.sm-draft')).includes(catalogPrice(locale,8*standard[0])),locale+' signed-in price');
       assert.equal(await page.getAttribute('[role=progressbar]','aria-valuenow'),'80');

@@ -1131,7 +1131,7 @@ async function navigate(k,f={}){
     `<footer>${helpLinks(k==='payments'?'payment':'company')}${go('consult','consult','quiet')}${go('support','support','quiet')}${btn('logout','logout','quiet')}</footer>`;
   main.removeAttribute('aria-busy');main.focus({preventScroll:true});window.scrollTo(0,0);
  if(true&&hr()&&['home','payments','results'].includes(k))
-   main.querySelector('footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));
+   main.querySelector('.sm-ledger + .sm-work,footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));
  if(org?.status==='active'&&(k==='mine'||k==='loyalty'&&hr())){
    const target=main.querySelector(k==='mine'?'#lo-mine':'#loyalty');
    try{

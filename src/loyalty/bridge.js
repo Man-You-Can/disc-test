@@ -57,7 +57,7 @@ module.exports=function bridge({dir,data}){
  const done="main.removeAttribute('aria-busy');main.focus({preventScroll:true});window.scrollTo(0,0);";
  hook(done,done+`
  if(${visible}&&hr()&&['home','payments','results'].includes(k))
-   main.querySelector('footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));
+   main.querySelector('.sm-ledger + .sm-work,footer')?.insertAdjacentHTML('beforebegin',go('loyalty'));
  if(org?.status==='active'&&(k==='mine'||k==='loyalty'&&hr())){
    const target=main.querySelector(k==='mine'?'#lo-mine':'#loyalty');
    try{
