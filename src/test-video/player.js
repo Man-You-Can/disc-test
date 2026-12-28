@@ -38,30 +38,35 @@ function bindDiscVideo(cfg) {
     hero.append(copy, film);
   }
 
-  function poster() {
+  function poster(play) {
     stage.classList.remove('is-offline');
     alternative.hidden = true;
     stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
       '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
       '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
       '<span>'+esc(cfg.duration)+'</span></button>';
-    stage.firstElementChild.onclick = open;
+    stage.firstElementChild.onclick = play;
   }
-  poster();
+  setup(false);
 
-  function open() {
-    stage.classList.remove('is-offline');
-    stage.innerHTML = '<p role="status">'+esc(cfg.loading)+'</p>';
+  function setup(immediate) {
     const route = new AbortController();
-    const opened = performance.now();
-    let mode = 'route', timer, player, media, started = false, requested;
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
     const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
     function track(event, extra) {
       if (window.discTrack) window.discTrack('disc-video-'+event, Object.assign({lang:L.lang, player:mode},extra));
     }
     function dispose() {
       clearTimeout(timer);
       clearTimeout(backup);
+      if (visibility) visibility.disconnect();
       route.abort();
       if (player) { try { player.destroy(); } catch (_) {} player = null; }
       if (media) {
@@ -75,7 +80,7 @@ function bindDiscVideo(cfg) {
       dispose();
       observer.disconnect();
       window.removeEventListener('pagehide', close);
-      if (film.isConnected) poster();
+      if (film.isConnected) poster(()=>setup(true));
     }
     // A test, a saved report or a new intro replaces the contents of #view.
     const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
@@ -93,22 +98,20 @@ function bindDiscVideo(cfg) {
       close();
       stage.classList.add('is-offline');
       stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
-      stage.querySelector('button').onclick = open;
+      stage.querySelector('button').onclick = ()=>setup(true);
     }
-    function direct(reason) {
+    function direct() {
       if (!active('route') && !active('youtube')) return;
-      if (mode === 'youtube') {
-        if (reason !== 'manual') track('error',{reason});
-        track('fallback',{reason});
-      }
       mode = 'direct';
+      intent();
       dispose();
+      stage.classList.remove('is-offline');
       alternative.hidden = true;
-      started = false; requested = 0;
+      started = false; requested = performance.now();
       const video = media = document.createElement('video');
       video.controls = true;
       video.playsInline = true;
-      video.preload = 'metadata';
+      video.preload = 'auto';
       video.crossOrigin = 'anonymous';
       video.poster = cfg.poster;
       video.setAttribute('aria-label',cfg.title);
@@ -142,17 +145,44 @@ function bindDiscVideo(cfg) {
       video.src = cfg.media+cfg.movie;
       // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
       captions.track.mode = 'showing';
-      // Only a deliberate click on this poster or on the manual alternative starts MP4.
-      // If the browser requires a fresh gesture, the native controls remain available.
-      if (reason === 'region' || reason === 'manual') video.play().catch(()=>{});
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
     }
     function youtube() {
       if (!active('route')) return;
       mode = 'youtube';
-      alternative.hidden = false;
-      timer = setTimeout(()=>direct('load-timeout'),8000);
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
       loadDiscYouTube().then(YT=>{
         if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
         const frame = document.createElement('div');
         stage.replaceChildren(frame);
         player = new YT.Player(frame,{
@@ -162,28 +192,35 @@ function bindDiscVideo(cfg) {
           events:{
             onReady(e) {
               if (!active('youtube')) return;
+              youtubeReady = true;
               clearTimeout(timer);
               e.target.getIframe().title = cfg.title;
-              track('ready',{loadMs:Math.round(performance.now()-opened)});
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
             },
             onStateChange(e) {
               if (!active('youtube')) return;
-              clearTimeout(timer);
-              if (e.data === YT.PlayerState.BUFFERING) {
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
                 if (!requested) requested = performance.now();
-                timer = setTimeout(()=>direct('buffer-timeout'),12000);
-              } else if (e.data === YT.PlayerState.PLAYING) playing();
-              else if (e.data === YT.PlayerState.ENDED) track('finish');
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
             },
-            onError(e) { if (active('youtube')) direct('youtube-'+e.data); }
+            onError(e) { fallback('youtube-'+e.data); }
           }
         });
-      }).catch(()=>{ if (active('youtube')) direct('api'); });
+      }).catch(()=>fallback('api'));
     }
 
-    alternative.onclick = () => direct('manual');
+    alternative.onclick = () => fallback('manual');
     window.addEventListener('pagehide', close);
-    track('open');
     // The video choice is independent of checkout routing.
     function hint(host) {
       return fetch('https://'+host+'.disc-test.org/video-route',{
@@ -195,18 +232,35 @@ function bindDiscVideo(cfg) {
       });
     }
     function choose(choice) {
-      if (!active('route')) return;
+      if (!active('route') || route.signal.aborted) return;
       clearTimeout(timer);
       clearTimeout(backup);
       route.abort();
-      if (!cfg.youtube || choice==='direct') direct('region');
-      else youtube();
+      if (choice === 'youtube') youtube();
     }
-    const backup = setTimeout(()=>{
-      if (active('route')) hint('api2').then(choose,()=>{});
-    },400);
-    timer = setTimeout(()=>choose('youtube'),2000);
-    hint('api1').then(choose,()=>{});
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
   }
 }
 var discYouTubeReady;
