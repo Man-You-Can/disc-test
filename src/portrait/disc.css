@@ -1,0 +1,59 @@
+/* The available width depends on the timeline and the sidebar, not just the viewport. */
+#step-disc{
+ container:disc / inline-size;
+ scroll-margin-block-start:85px;
+ --ink:var(--fg);--surface:var(--paper);--soft:var(--ice);--line-strong:var(--muted);
+ --font-mono:var(--font-body);
+ --d:#db463c;--i:#d78c0d;--s:#25965c;--c:#376ac6;
+}
+@media(prefers-color-scheme:dark){
+ #step-disc{--d:#ec665c;--i:#eeb142;--s:#56ba89;--c:#76a4ed;--soft:#2c4059;--surface:#182436}
+}
+#step-disc[open]+.report-link{display:none}
+.disc-overview{margin-block:12px 16px}
+.disc-heading{display:flex;align-items:center;gap:14px}
+.disc-code{display:inline-flex;align-items:baseline;justify-content:center;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:52px;padding:8px 10px;font:600 40px/1.05 var(--font-body)}
+.disc-code span+span{font-size:.64em}
+.disc-heading .label{font-weight:600;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.disc-heading h3{margin-top:3px;font:500 clamp(20px,5cqi,34px)/1.15 var(--font-head);letter-spacing:-.036em}
+.disc-overview p{margin-top:9px;font-size:15px;max-width:none}
+#step-disc .profile{padding:16px 18px;column-gap:clamp(16px,4cqi,30px);grid-template-columns:1.26fr 1fr}
+#step-disc .head{gap:4px 10px;flex-wrap:wrap}
+#step-disc button:is(.hint,.switch){padding:0;background:none;color:var(--fg);border-radius:4px;min-height:28px;font-weight:400;text-align:start}
+#step-disc button.hint{color:var(--muted)}
+#step-disc button.hint svg,#step-disc .switch i{flex:none}
+#step-disc button:is(.hint,.switch):hover{color:var(--accent)}
+#step-disc .plot{height:107px;margin-block:16px 31px}
+#step-disc .switches{gap:1px 6px;flex-wrap:wrap}
+#step-disc .switch{display:inline-flex;align-items:center;gap:4px;font-size:11.5px}
+#step-disc .switch i{width:13px}
+#step-disc .score{gap:4px 6px;font-size:14px}
+#step-disc .qualities{gap:10px 15px;margin-top:12px;padding-top:12px}
+#step-disc .qualities span{padding:4px 10px;line-height:1.4}
+.disc-actions{display:flex;gap:12px;margin-block:14px 10px}
+.disc-actions .btn{font-weight:600;padding:11px 16px}
+.disc-actions .disc-retry{border:1px solid var(--line);color:var(--accent);background:var(--paper)}
+.disc-actions .disc-retry:hover{background:var(--ice)}
+.disc-actions .disc-buy{flex:1;color:#302003;background:#ffc254}
+@container disc (max-width:570px){
+ #step-disc .profile{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+ #step-disc .scales{padding:0;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+ #step-disc .qualities{margin-top:0}
+ #step-disc .label{font-size:11px;letter-spacing:.08em}
+ #step-disc .disc-actions{flex-direction:column;gap:8px}
+ #step-disc .disc-actions .btn{width:100%;flex:auto;font-size:14px}
+ #step-disc .disc-overview p{font-size:14px}
+ #step-disc .disc-heading{gap:10px}
+ #step-disc .disc-code{font-size:31px;min-width:40px;padding:7px;border-radius:11px}
+}
+@container disc (max-width:350px){
+ #step-disc .profile{padding:12px}
+ #step-disc .head{gap:1px 6px}
+ #step-disc .score{font-size:13px;grid-template-columns:15px 1fr auto}
+ #step-disc .plot{margin-left:21px}
+ #step-disc .switches{justify-content:flex-start}
+ #step-disc button.switch.l0 span{display:none}
+ #step-disc button.switch.l0 b{display:inline;font-weight:400}
+ #step-disc .qualities>div{gap:5px}
+ #step-disc .qualities span{font-size:12px;padding:4px 8px}
+}

@@ -44,7 +44,8 @@ if(window.smAccount){
    }
    return false;
   }
-  if(matchesLocal(combined[k],local)&&['disc','bf','career','tp'].includes(k))return false;
+  if(k==='disc'){openStep(methodsPanel.querySelector('#step-disc'));return true}
+  if(matchesLocal(combined[k],local)&&['bf','career','tp'].includes(k))return false;
   showSaved(combined[k]);featured.scrollIntoView({block:'start'});return true;
  };
  // The signed-in map reflects saved results. Pending imports stay on this device.
@@ -80,7 +81,9 @@ if(window.smAccount){
   root.querySelector('.more')?.remove();
   if(/^#result-[a-z]+$/.test(location.hash)){
    const k=location.hash.slice(8);
-   if(Object.hasOwn(combined,k)){
+   if(k==='disc'&&combined.disc){
+    requestAnimationFrame(()=>openStep(methodsPanel.querySelector('#step-disc')));
+   }else if(Object.hasOwn(combined,k)){
     showSaved(combined[k]);requestAnimationFrame(()=>featured.scrollIntoView({block:'start'}));
    }
    history.replaceState(null,'',location.pathname);

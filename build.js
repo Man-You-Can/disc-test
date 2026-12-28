@@ -52,8 +52,10 @@ function bfReportChoice(L, sub){
     display:{preview, visible, zoom, fit, excerpt, excerptShort, includes, delivery:display.delivery, compact:ed.items,
       overview:L.lang==='es'?'Su perfil en detalle':overview}};
 }
-const situationsJs = fs.readFileSync(path.join(SRC,'editions.js'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
-const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC,'editions.css'),'utf8');
+const discProfileJs = fs.readFileSync(path.join(SRC,'disc-profile.js'),'utf8');
+const discProfileCss = fs.readFileSync(path.join(SRC,'disc-profile.css'),'utf8');
+const situationsJs = discProfileJs + '\n' + fs.readFileSync(path.join(SRC,'editions.js'),'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'situations.js'), 'utf8');
+const situationsCss = fs.readFileSync(path.join(SRC, 'situations.css'), 'utf8').replace('/* DISC_PROFILE */\n', () => discProfileCss) + '\n' + fs.readFileSync(path.join(SRC,'editions.css'),'utf8');
 const resultPriceJs = fs.readFileSync(path.join(SRC, 'result-price.js'), 'utf8');
 const resultPriceCss = fs.readFileSync(path.join(SRC, 'result-price.css'), 'utf8');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));

@@ -43,16 +43,9 @@ function mountPortrait(endpoint,blocks,T){
      location.reload();
    }
  });
- function read(){
+ function read(disc=localDiscScores(get('disc.last'),blocks)){
    const data=[],add=(kind,at,v)=>{const x=M.clean({kind,at,v});if(x)data.push(x)};
-   const r=get('disc.last');
-   if(r&&Array.isArray(r.m)&&Array.isArray(r.l)&&r.m.length===24&&r.l.length===24){
-     const score={D:0,I:0,S:0,C:0};
-     if(blocks.every((set,i)=>set[r.m[i]]&&set[r.l[i]]&&r.m[i]!==r.l[i])){
-       blocks.forEach((s,i)=>{score[s[r.m[i]]]++;score[s[r.l[i]]]--});
-       add('disc',Date.parse(r.t),Object.values(score));
-     }
-   }
+   if(disc)add('disc',disc.at,disc.v);
    const b=get('disc.bfLast'),tp=get('disc.temperament.v1')||get('disc.temperament.v1',true);
    if(b&&(/^[1-5]{100}$/.test(b.a)||bf.validSums(b.s))){
      const s=bf.score(bf.validSums(b.s)?{s:b.s}:{a:b.a});
@@ -136,15 +129,16 @@ function mountPortrait(endpoint,blocks,T){
  // Only send people to a checkout based on this browser's answers when the
  // saved test and the complete local result match. The account has totals only.
  const matchesLocal=(x,data)=>x.kind!=='at'&&data.some(r=>r.kind===x.kind&&r.at===x.at&&r.v.every((v,i)=>v===x.v[i]));
- function reportLink(x){
-   const k=x.kind;
+ function reportLink(x,primary=false){
+   const k=x.kind,cls=primary?'btn disc-buy':'report-link';
    if(k==='tp')return '';
    const source={disc:'disc',bf:'bigfive',at:'attachment',career:'career'}[k];
-   if(account?.orders.some(o=>o.source===source))return `<a class="report-link" href="#reports">${icon('file',15)}${T.reports}</a>`;
+   if(account?.orders.some(o=>o.source===source))return `<a class="${cls}" href="#reports">${icon('file',15)}${T.reports}</a>`;
    const target={disc:'../extended-report/?edition=standard#buy',bf:'../big-five/?edition=standard#last',career:'../career-test/#result'};
-   const text=icon('file',15)+'<span>'+T.report+' · <bdi>'+esc(T.reportPrice)+'</bdi></span>';
-   if(matchesLocal(x,local))return `<a class="report-link" data-checkout="${k}" href="${target[k]}">${text}</a>`;
-   return button('info:'+k,text,'link report-link');
+   const price='<bdi>'+esc(T.reportPrice)+'</bdi>';
+   const text=primary?'<span>'+esc(T.disc.buy).replace('{price}',price)+'</span>':icon('file',15)+'<span>'+T.report+' · '+price+'</span>';
+   if(matchesLocal(x,local))return `<a class="${cls}" data-checkout="${k}" href="${target[k]}">${text}</a>`;
+   return button('info:'+k,text,primary?cls:'link report-link');
  }
  function reportInfo(k){
    const info={disc:'../services/#report-disc-standard',bf:'../services/#report-big-five-standard',at:'../attachment/report/',career:'../career-test/report/'};
@@ -190,7 +184,8 @@ function mountPortrait(endpoint,blocks,T){
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
  function render(){
-   local=read();
+   const disc=localDiscScores(get('disc.last'),blocks);
+   local=read(disc);
    const saved=account?.rows||[],rows=account?saved:local;
    const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
    const available=fresh(),canImport=available.length>0;
@@ -214,12 +209,18 @@ function mountPortrait(endpoint,blocks,T){
      `<a class="btn" href="#step-${topic}">${M.titles[topic]} ${T.arrow}</a>${reportLink(p[topic])}`;
    const continueRoute=!suggested&&next?
      `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
+   function stepDetails(x){
+     if(x.kind!=='disc')return details(x)+`<a class="again" href="${paths[x.kind]}">${T.again} ${T.arrow}</a>`;
+     const scores=matchesLocal(x,local)?disc:null;
+     return portraitDisc(x,scores,M,T,journeyCopy,esc,icon)+
+       `<div class="disc-actions"><a class="btn disc-retry" href="${paths.disc}#test">${esc(T.disc.again)}</a>${reportLink(x,true)}</div>`;
+   }
    const methods=path.map((k,i)=>{
      const x=p[k],meta=x&&(x.derived?T.derived:date(x.at));
      return `<li class="step ${x?'done':k===next?'current':''} ${k}">
      <span class="node" aria-hidden="true">${x?icon('check',16):i+1}</span><div class="step-body">
      ${x?`<details id="step-${k}"><summary><span><strong>${M.titles[k]}</strong><small>${M.summary(x)}</small><small>${meta}</small></span>${chart(x)}${icon('right',17)}</summary>
-       ${details(x)}<a class="again" href="${paths[k]}">${T.again} ${T.arrow}</a></details>${reportLink(x)}`:
+       ${stepDetails(x)}</details>${reportLink(x)}`:
        `<a class="step-main" href="${availableLink(k)}"><span><strong>${M.titles[k]}</strong><small>${awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k]}</small></span><small class="duration">${awaiting(k)?T.importLocal:icon('clock',15)+minutes(k)}</small>${T.arrow}</a>`}
      </div></li>`;
    }).join('');
@@ -254,6 +255,15 @@ function mountPortrait(endpoint,blocks,T){
    <div class="library${account?' signed-in':''}">${reports}${account?'<section class="panel" id="history" tabindex="-1"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}</div>
    ${otherTests()}`;
    root.querySelector('#auth-slot').append(auth);
+   const profile=root.querySelector('#step-disc #resultProfile');
+   if(profile){
+     bindDiscLines(profile);
+     profile.querySelector('#sitGraph').onclick=()=>{
+       const note=profile.querySelector('.series.l1')?'':'<p>'+esc(T.discNetOnly)+'</p>';
+       inside.innerHTML='<h2 id="modalHeading">'+esc(T.disc.display.how)+'</h2>'+note+'<p>'+T.disc.ui['report.howto']+'</p>';
+       dialog.showModal();
+     };
+   }
    // Only animate new progress. Replay from base camp is a separate action.
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
@@ -406,6 +416,11 @@ function mountPortrait(endpoint,blocks,T){
    event.preventDefault();
    run(()=>reportInfo(k));
  }
+ function openStep(result){
+   result.open=true;
+   result.querySelector('summary').focus({preventScroll:true});
+   result.scrollIntoView({block:result.id==='step-disc'?'start':'nearest'});
+ }
  document.addEventListener('click',verifyCheckout);
  document.addEventListener('auxclick',verifyCheckout);
  document.addEventListener('click',event=>{
@@ -413,9 +428,7 @@ function mountPortrait(endpoint,blocks,T){
    if(target){
      const result=document.getElementById(target.hash.slice(1));
      if(result){
-       event.preventDefault();result.open=true;
-       result.querySelector('summary').focus({preventScroll:true});
-       result.scrollIntoView({block:'nearest'});
+       event.preventDefault();openStep(result);
      }
      return;
    }

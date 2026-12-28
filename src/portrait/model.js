@@ -34,11 +34,16 @@ function portraitModel(T=require('../locales/portrait/ru.json')){
   const level=n=>n<=35?T.below:n>=65?T.above:T.average;
   const decimals=new Intl.NumberFormat(T.locale||'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
   const mean=v=>decimals.format(v/100);
+  function discKey(v){
+    const [i,j]=rank(v);
+    if(v[i]<=2||v[i]===v[j])return '';
+    return 'DISC'[i]+(v[j]>=Math.max(3,Math.round(v[i]*.4))?'DISC'[j]:'');
+  }
   function summary(x){
-    const v=x.v,n=names[x.kind],[i,j]=rank(v);
+    const v=x.v,n=names[x.kind],[i]=rank(v);
     if(x.kind==='disc'){
-      if(v[i]<=2||v[i]===v[j])return T.mixed;
-      return 'DISC'[i]+(v[j]>=Math.max(3,Math.round(v[i]*.4))?'DISC'[j]:'')+' · '+n[i];
+      const key=discKey(v);
+      return key?key+' · '+n[i]:T.mixed;
     }
     if(x.kind==='bf')return n[rank(v.slice(0,5))[0]]+' · '+level(Math.max(...v.slice(0,5)));
     if(x.kind==='career')return Math.min(...v)===v[i]?(T.flat||'Интересы выражены одинаково'):v[i]<=10?(T.weak||'Пока нет ярко выраженного интереса'):n.filter((_,k)=>v[k]===v[i]).join(' · ');
@@ -60,6 +65,6 @@ function portraitModel(T=require('../locales/portrait/ru.json')){
     if(i===3)return (d[0]>2?T.rush:T.usual)+' '+(p.tp.v[1]<=35?T.rethink:T.urgent);
     return summary(p.career)+' — '+(d[1]>2?T.pitch:T.project);
   }
-  return {price,titles,keys,names,clean,combine,summary,level,mean,routes,hint,rank};
+  return {price,titles,keys,names,clean,combine,summary,level,mean,routes,hint,rank,discKey};
 }
 if(typeof module!=='undefined')module.exports=portraitModel;
