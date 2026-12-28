@@ -2466,7 +2466,10 @@ if (profileStats) {
   }
 }
 // The personal journey has its own localization schedule.
-for (const L of locales) if (L.lang==='ru') require('./src/portrait/journey/build')(path.join(OUT,pathOf(L.lang)),pathsFor(L),payEndpoint);
+for (const L of locales) {
+  const guide=anxiety.catalog(L,ennea.catalog(L,soc.catalog(L,types.catalog(L,eqGuide.catalog(L,testCatalog(L.content,L)))))).guide;
+  require('./src/portrait/journey/build')(path.join(OUT,pathOf(L.lang)),pathsFor(L),payEndpoint,L,'/'+pathOf(L.lang),guide.questions);
+}
 if(process.env.LOYALTY_SITE==='1') require('./src/loyalty/build').build({
   OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader:typeof accountHeader==='undefined'?null:accountHeader
 });

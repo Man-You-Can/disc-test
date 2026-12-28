@@ -11,18 +11,18 @@ function pinFor(k){
  const label=tests[k].name;
  const marker=paid(k)?ico('star',14):done(k)?ico('check',15):next?ico('flag',13):'';
  const style=done(k)?'':'pending'+(next?' short-name':'');
- const tag=asDone(k)?'Big Five + Темперамент':label;
+ const tag=asDone(k)?tests[2].name+' + '+tests[3].name:label;
  const content='<span class="'+style+'">'+marker+'</span><b class="tag-name'+(y>218?' edge-low':'')+'">'+tag+'</b>';
- const status=paid(k)?'отчёт куплен':asDone(k)?'из Big Five':done(k)?'результат открыт':next?'следующий тест':time(k);
+ const status=paid(k)?J.bought:asDone(k)?J.derived:done(k)?J.openScore:next?J.nextTest:time(k);
  return btn('test:'+k,content,'pin'+(next?' next-pin':'')+(done(k)?' done':'')+(paid(k)?' paid':'')+(focus===k?' active':''),
   'data-slot="'+s+'" style="left:'+x/12+'%;top:'+y/2.92+'%" aria-label="'+label+', '+status+'" title="'+label+' · '+status+'"');
 }
 function peakNames(){
- return groups.map((g,i)=>btn('peaktests:'+i,g.peak+ico('right',13),'peak-name','style="top:'+((stops[g.ids.at(-1)][1]-63)/2.92)+'%" aria-label="Тесты вершины «'+g.peak+'»"')).join('');
+ return groups.map((g,i)=>btn('peaktests:'+i,g.peak+ico('right',13),'peak-name','style="top:'+((stops[g.ids.at(-1)][1]-63)/2.92)+'%" aria-label="'+J.testsTitle+' · '+g.peak+'"')).join('');
 }
 function mapMarkup(){
  if(!artCache)artCache=landscape();
- return '<div class="scene">'+awardShelf()+'<section aria-label="Карта четырёх вершин"><div class="panorama"><div class="view"><svg aria-hidden="true" class="terrain" viewBox="0 0 1200 292" preserveAspectRatio="none">'+artCache+'</svg>'+
+ return '<div class="scene">'+awardShelf()+'<section aria-label="'+J.route+'"><div class="panorama"><div class="view"><svg aria-hidden="true" class="terrain" viewBox="0 0 1200 292" preserveAspectRatio="none">'+artCache+'</svg>'+
  peakNames()+routeTests().map(pinFor).join('')+
  '</div></div><div class="routetag"><span class="route-caption" id="sp-caption" aria-live="polite"></span><div class="caption-tools"></div></div>'+
  '</section></div>';
@@ -108,13 +108,13 @@ function drawTracks(){
 }
 function arrivalText(){
  const k=state.pos;
- if(!k)return 'Выберите первый тест на карте';
+ if(!k)return J.start;
  const g=rank(k),label=tests[k].name;
  const summit=groups[g].peak;
- if(state.arrivals.length===2)return 'Big Five + Темперамент · '+(achieved(g)?'Вы на вершине «'+summit+'»':'1 тест, 2 раздела');
- if(k===11)return label+' · '+summit+' · Раздел открыт';
- const progress=achieved(g)?'Вы на вершине «'+summit+'»':summit+' · '+stepInGroup(k)+' из '+groups[g].ids.length;
- return label+' · '+progress+(paid(k)?' · Отчёт куплен':'');
+ if(state.arrivals.length===2)return tests[2].name+' + '+tests[3].name+' · '+(achieved(g)?J.reached+' · '+summit:J.two);
+ if(k===11)return label+' · '+summit+' · '+J.won;
+ const progress=achieved(g)?J.reached+' · '+summit:summit+' · '+stepInGroup(k)+J.sep+groups[g].ids.length;
+ return label+' · '+progress+(paid(k)?' · '+J.bought:'');
 }
 let shown=-1,drag=null,ignoreUntil=0;
 const centers=[187,517,799,1070];
@@ -124,13 +124,13 @@ function panTo(g,animate=true){
  shown=g;
  const current=rank(focus)===g;
  const viewing=!!state.pos&&focus!==state.pos&&focus!==state.arrivals[0];
- const preview=tests[focus].name+' · '+(done(focus)?'Результат':time(focus));
- const label=groups[g].peak+' · '+(g===3&&!achieved(g)?'По желанию':count(g)+' из '+groups[g].ids.length);
+ const preview=tests[focus].name+' · '+(done(focus)?J.result:time(focus));
+ const label=groups[g].peak+' · '+(g===3&&!achieved(g)?J.optional:count(g)+J.sep+groups[g].ids.length);
  const mark=!state.pos?'flag':!current?groups[g].icon:viewing?'info':paid(state.pos)?'star':'check';
  caption(mark,current?(viewing?preview:arrivalText()):label);
  $('.routetag').classList.add('browse');
  const arrow=(i,name)=>btn('pan:'+i,ico('right',19),'pan-arrow','aria-label="'+name+(groups[i]?' · '+groups[i].peak:'')+'"'+(groups[i]?'':' disabled'));
- $('.caption-tools').innerHTML=arrow(g-1,'Предыдущая вершина')+arrow(g+1,'Следующая вершина');
+ $('.caption-tools').innerHTML=arrow(g-1,J.prev)+arrow(g+1,J.next);
  cancelAnimationFrame(request);
  const start=performance.now(),to=centers[g];
  const ms=animate&&old>=0&&!matchMedia('(prefers-reduced-motion: reduce)').matches?300:0;
@@ -226,7 +226,7 @@ function startWalk(from,goals){
  animation=actor;
  const origin=startOfWalk(from,goals);
  pose(...origin,1,0);standing(from);camera(origin[0]);
- $('.caption-tools').innerHTML=btn('skip','Завершить');
+ $('.caption-tools').innerHTML=btn('skip',J.jump);
  const finish=()=>{
   animation=null;
   idleMap(false);
@@ -244,7 +244,7 @@ function startWalk(from,goals){
    if(connector)link.setAttribute('d',connector);
    else p.setAttribute('opacity',1);
    const name=groups[rank(b)].peak;
-   caption('flag',(connector?'Переход к вершине «'+name+'»':name+' → '+tests[b].name));
+   caption('flag',(connector?J.next+' · '+name:name+' → '+tests[b].name));
   }
   const u=lim((t-begin)/ms,0,1);
   const smooth=u*u*(3-2*u),frac=reduced?(u<.55?0:1):smooth;
@@ -276,7 +276,7 @@ function connectScene(path=null){
  drawTracks();path.goals.forEach(k=>root.querySelectorAll('.track')[slot(k)-1].setAttribute('opacity',0));
  const origin=startOfWalk(path.from,path.goals);
  pose(...origin,1,0);standing(path.from);camera(origin[0]);
- caption('flag',(path.from?'Следующая точка · ':'Первая точка · ')+tests[path.goals[0]].name);$('.caption-tools').innerHTML=btn('skip','Завершить');
+ caption('flag',(path.from?J.nextStop+' · ':J.firstStop+' · ')+tests[path.goals[0]].name);$('.caption-tools').innerHTML=btn('skip',J.jump);
  watch=new IntersectionObserver(list=>{if(list.some(v=>v.isIntersecting)){watch?.disconnect();begin()}},{threshold:.1});
  watch.observe($('.view'));
 }

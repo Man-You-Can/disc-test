@@ -1,14 +1,16 @@
 (()=>{
 "use strict";
+const J={"p1":"Сила характера","p2":"Новые горизонты","p3":"Внутренний огонь","p4":"Гармония","route":"Маршрут","tests":"Мои тесты","reports":"Отчёты","ideas":"Открытия","awards":"Достижения","optional":"По желанию","result":"Результат","open":"Открыть","first":"Первый шаг","joined":"Новая связь","three":"Три вершины","how":"Как получить","won":"Получено","nextPrize":"Следующая награда","bought":"Отчёт куплен","one":"Пройдите любой тест на одной из трёх основных вершин.","pair":"Пройдите оба теста из любой пары ниже.","all":"Откройте все разделы этой вершины.","summit":"Откройте десять основных разделов. «Гармония» проходится по желанию.","complete":"Все основные вершины пройдены","c1":"Сравните, как вы влияете на людей по DISC, с тем, насколько вам свойственно искать общение по Big Five. Когда вы охотно берёте слово?","c2":"Сопоставьте стиль общения по DISC и ваши решения в эмоциональных ситуациях. Вспомните, когда полезнее спросить, хочет ли человек выговориться или вместе найти решение.","c3":"Вспомните сложный разговор. Что помогло заметить закономерность в задаче, а что подсказало, как отреагирует собеседник?","c4":"Сопоставьте свой способ принимать решения с мотивами из эннеаграммы. Что для вас важнее при выборе новой задачи?","start":"Выберите первый тест на карте","prev":"Предыдущая вершина","next":"Следующая вершина","jump":"Завершить","reached":"Вы на вершине","two":"1 тест, 2 раздела","firstStop":"Первая точка","nextStop":"Следующая точка","save":"Сохранить в кабинете","here":"Продолжите маршрут на другом устройстве.","savePrivate":"Перенести балл в эту вкладку. Для сохранения в кабинете вы зададите пароль.","resume":"В кабинете можно сохранить все 11 результатов. Маршрут и достижения восстановятся при входе с той же почтой.","choose":"Выбрать тест","plan":"План развития","scales":"Показатели по шкалам","pickReport":"Выбрать отчёт","from":"от","socMid":"Среднее значение","or":"или","noType":"Нет однозначного типа","max20":"По каждой шкале можно набрать до 20 баллов.","openScore":"Открыть результат","selectAll":"Выбрать все","selectOther":"Выбрать все, кроме тревожности","clear":"Снять выбор","privateConsent":"Разрешаю хранить дату, отметку о прохождении и зашифрованный балл GAD-7.","password":"Придумайте пароль для результата","length":"От 10 символов. Сохраните пароль отдельно. Без него открыть балл на другом устройстве или восстановить его через почту не получится.","repeat":"Повторите пароль","decrypt":"Пароль для этого результата","unsupported":"Для защиты результата нужен браузер с поддержкой Web Crypto.","mismatch":"Проверьте длину и совпадение паролей.","wrong":"Не удалось открыть результат. Проверьте пароль.","history":"Записи хранятся 365 дней. По ним восстанавливаются маршрут и достижения. Повторное прохождение обновляет результат и сохраняет порядок точек.","privacy":"Ответы и записи остаются в браузере. В статистику передаётся только факт начала и завершения теста. По отдельному выбору в кабинете можно сохранить дату и зашифрованный балл. Пароль остаётся у вас.","noNew":"В этой вкладке нет новых результатов. Вернитесь к тесту и нажмите «Сохранить в кабинете».","need":"Для заказа сохраните пять разделов портрета.","saveOk":"Результаты и маршрут сохранены.","account":"Личный кабинет","lang":"ru","close":"Закрыть","derived":"Из «Большой пятёрки»","nextTest":"Следующий тест","overlap":"40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.","transferNote":"Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.","testsTitle":"Мои тесты","storage":"Хранилище вкладки недоступно. Разрешите хранение данных сайта.","credit":"Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.","full":"Полный портрет личности","report":"Отчёт","quick":"9 мин","paidPair":"DISC на двоих","team":"DISC для команды","duo":"Big Five на двоих","eqName":"Эмоциональный интеллект","eqCount":"Для каждой темы показано, сколько раз из четырёх вы выбрали «Часто» или «Всегда».","mixed":"Смешанный профиль","iqLabels":["Матрицы","Пространственное мышление","Числовые ряды","Словесные задачи"],"iqRight":"Верно решено","iqSkip":"Пропущено заданий","iqInfo":"Тест проходит стандартизацию.","sep":" из ","home":"/ru/portrait/"};
 'use strict';
 // The account owns the five portrait scales. This module has no scores, PII,
 // order payloads or network methods. It derives a route from actual completions.
-function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows){
+function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows,labels){
+ const {lang='ru',p1,p2,p3,p4,quick}=labels||require('../../locales/portrait/journey/ru.json');
  const groups=[
-  {peak:'Сила характера',ids:[1,2,3,4,5],icon:'mountain',color:'light-dark(#2755bc,#8abbff)'},
-  {peak:'Новые горизонты',ids:[6,7],icon:'mountain',color:'light-dark(#087760,#69d4bc)'},
-  {peak:'Внутренний огонь',ids:[8,9,10],icon:'mountain',color:'light-dark(#7747b4,#c1a8ff)'},
-  {peak:'Гармония',ids:[11],icon:'heart',color:'light-dark(#14744e,#77dfb0)'}
+  {peak:p1,ids:[1,2,3,4,5],icon:'mountain',color:'light-dark(#2755bc,#8abbff)'},
+  {peak:p2,ids:[6,7],icon:'mountain',color:'light-dark(#087760,#69d4bc)'},
+  {peak:p3,ids:[8,9,10],icon:'mountain',color:'light-dark(#7747b4,#c1a8ff)'},
+  {peak:p4,ids:[11],icon:'heart',color:'light-dark(#14744e,#77dfb0)'}
  ];
  const rank=k=>groups.findIndex(g=>g.ids.includes(k));
  const known=new Map();
@@ -42,10 +44,10 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
   const x=read('selfmio.pending.'+t.kind,true);
   if(x?.kind===t.kind)mark(id,x.at);
  }
- const iq=read('disc.iq.iq-ru-pilot-0.1',true);
- const types=read('disc.types.v1.ru',true);
- const soc=read('disc.socionics.v1',true);
- const en=read('selfmio.enn.1.ru',true);
+ const iq=read('disc.iq.iq-'+lang+'-pilot-0.1',true);
+ const types=read('disc.types.v1.'+lang,true);
+ const soc=read('disc.socionics.v1'+(lang==='ru'?'':'.'+lang),true);
+ const en=read('selfmio.enn.1.'+lang,true);
  if(iq?.mode==='result')mark(6,now);
  if(types?.answers?.length===20)mark(8,types.time);
  if(soc?.step===8&&soc.answers?.length===32)mark(9,now);
@@ -75,7 +77,7 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
  const achieved=g=>count(g)===groups[g].ids.length;
  const asDone=k=>k===3&&done(2)&&path.indexOf(2)<path.indexOf(3);
  const paid=k=>done(k)&&paidKinds.includes(tests[k]?.source);
- const time=k=>k===2&&done(3)&&!done(2)?'9 мин':tests[k].dur;
+ const time=k=>k===2&&done(3)&&!done(2)?quick:tests[k].dur;
  const orderedTests=g=>path.filter(k=>rank(k)===g).concat(groups[g].ids.filter(k=>!done(k)));
  const routeTests=()=>groups.flatMap((_,i)=>orderedTests(i));
  const stepInGroup=k=>orderedTests(rank(k)).indexOf(k)+1;
@@ -287,18 +289,18 @@ function pinFor(k){
  const label=tests[k].name;
  const marker=paid(k)?ico('star',14):done(k)?ico('check',15):next?ico('flag',13):'';
  const style=done(k)?'':'pending'+(next?' short-name':'');
- const tag=asDone(k)?'Big Five + Темперамент':label;
+ const tag=asDone(k)?tests[2].name+' + '+tests[3].name:label;
  const content='<span class="'+style+'">'+marker+'</span><b class="tag-name'+(y>218?' edge-low':'')+'">'+tag+'</b>';
- const status=paid(k)?'отчёт куплен':asDone(k)?'из Big Five':done(k)?'результат открыт':next?'следующий тест':time(k);
+ const status=paid(k)?J.bought:asDone(k)?J.derived:done(k)?J.openScore:next?J.nextTest:time(k);
  return btn('test:'+k,content,'pin'+(next?' next-pin':'')+(done(k)?' done':'')+(paid(k)?' paid':'')+(focus===k?' active':''),
   'data-slot="'+s+'" style="left:'+x/12+'%;top:'+y/2.92+'%" aria-label="'+label+', '+status+'" title="'+label+' · '+status+'"');
 }
 function peakNames(){
- return groups.map((g,i)=>btn('peaktests:'+i,g.peak+ico('right',13),'peak-name','style="top:'+((stops[g.ids.at(-1)][1]-63)/2.92)+'%" aria-label="Тесты вершины «'+g.peak+'»"')).join('');
+ return groups.map((g,i)=>btn('peaktests:'+i,g.peak+ico('right',13),'peak-name','style="top:'+((stops[g.ids.at(-1)][1]-63)/2.92)+'%" aria-label="'+J.testsTitle+' · '+g.peak+'"')).join('');
 }
 function mapMarkup(){
  if(!artCache)artCache=landscape();
- return '<div class="scene">'+awardShelf()+'<section aria-label="Карта четырёх вершин"><div class="panorama"><div class="view"><svg aria-hidden="true" class="terrain" viewBox="0 0 1200 292" preserveAspectRatio="none">'+artCache+'</svg>'+
+ return '<div class="scene">'+awardShelf()+'<section aria-label="'+J.route+'"><div class="panorama"><div class="view"><svg aria-hidden="true" class="terrain" viewBox="0 0 1200 292" preserveAspectRatio="none">'+artCache+'</svg>'+
  peakNames()+routeTests().map(pinFor).join('')+
  '</div></div><div class="routetag"><span class="route-caption" id="sp-caption" aria-live="polite"></span><div class="caption-tools"></div></div>'+
  '</section></div>';
@@ -384,13 +386,13 @@ function drawTracks(){
 }
 function arrivalText(){
  const k=state.pos;
- if(!k)return 'Выберите первый тест на карте';
+ if(!k)return J.start;
  const g=rank(k),label=tests[k].name;
  const summit=groups[g].peak;
- if(state.arrivals.length===2)return 'Big Five + Темперамент · '+(achieved(g)?'Вы на вершине «'+summit+'»':'1 тест, 2 раздела');
- if(k===11)return label+' · '+summit+' · Раздел открыт';
- const progress=achieved(g)?'Вы на вершине «'+summit+'»':summit+' · '+stepInGroup(k)+' из '+groups[g].ids.length;
- return label+' · '+progress+(paid(k)?' · Отчёт куплен':'');
+ if(state.arrivals.length===2)return tests[2].name+' + '+tests[3].name+' · '+(achieved(g)?J.reached+' · '+summit:J.two);
+ if(k===11)return label+' · '+summit+' · '+J.won;
+ const progress=achieved(g)?J.reached+' · '+summit:summit+' · '+stepInGroup(k)+J.sep+groups[g].ids.length;
+ return label+' · '+progress+(paid(k)?' · '+J.bought:'');
 }
 let shown=-1,drag=null,ignoreUntil=0;
 const centers=[187,517,799,1070];
@@ -400,13 +402,13 @@ function panTo(g,animate=true){
  shown=g;
  const current=rank(focus)===g;
  const viewing=!!state.pos&&focus!==state.pos&&focus!==state.arrivals[0];
- const preview=tests[focus].name+' · '+(done(focus)?'Результат':time(focus));
- const label=groups[g].peak+' · '+(g===3&&!achieved(g)?'По желанию':count(g)+' из '+groups[g].ids.length);
+ const preview=tests[focus].name+' · '+(done(focus)?J.result:time(focus));
+ const label=groups[g].peak+' · '+(g===3&&!achieved(g)?J.optional:count(g)+J.sep+groups[g].ids.length);
  const mark=!state.pos?'flag':!current?groups[g].icon:viewing?'info':paid(state.pos)?'star':'check';
  caption(mark,current?(viewing?preview:arrivalText()):label);
  $('.routetag').classList.add('browse');
  const arrow=(i,name)=>btn('pan:'+i,ico('right',19),'pan-arrow','aria-label="'+name+(groups[i]?' · '+groups[i].peak:'')+'"'+(groups[i]?'':' disabled'));
- $('.caption-tools').innerHTML=arrow(g-1,'Предыдущая вершина')+arrow(g+1,'Следующая вершина');
+ $('.caption-tools').innerHTML=arrow(g-1,J.prev)+arrow(g+1,J.next);
  cancelAnimationFrame(request);
  const start=performance.now(),to=centers[g];
  const ms=animate&&old>=0&&!matchMedia('(prefers-reduced-motion: reduce)').matches?300:0;
@@ -502,7 +504,7 @@ function startWalk(from,goals){
  animation=actor;
  const origin=startOfWalk(from,goals);
  pose(...origin,1,0);standing(from);camera(origin[0]);
- $('.caption-tools').innerHTML=btn('skip','Завершить');
+ $('.caption-tools').innerHTML=btn('skip',J.jump);
  const finish=()=>{
   animation=null;
   idleMap(false);
@@ -520,7 +522,7 @@ function startWalk(from,goals){
    if(connector)link.setAttribute('d',connector);
    else p.setAttribute('opacity',1);
    const name=groups[rank(b)].peak;
-   caption('flag',(connector?'Переход к вершине «'+name+'»':name+' → '+tests[b].name));
+   caption('flag',(connector?J.next+' · '+name:name+' → '+tests[b].name));
   }
   const u=lim((t-begin)/ms,0,1);
   const smooth=u*u*(3-2*u),frac=reduced?(u<.55?0:1):smooth;
@@ -552,7 +554,7 @@ function connectScene(path=null){
  drawTracks();path.goals.forEach(k=>root.querySelectorAll('.track')[slot(k)-1].setAttribute('opacity',0));
  const origin=startOfWalk(path.from,path.goals);
  pose(...origin,1,0);standing(path.from);camera(origin[0]);
- caption('flag',(path.from?'Следующая точка · ':'Первая точка · ')+tests[path.goals[0]].name);$('.caption-tools').innerHTML=btn('skip','Завершить');
+ caption('flag',(path.from?J.nextStop+' · ':J.firstStop+' · ')+tests[path.goals[0]].name);$('.caption-tools').innerHTML=btn('skip',J.jump);
  watch=new IntersectionObserver(list=>{if(list.some(v=>v.isIntersecting)){watch?.disconnect();begin()}},{threshold:.1});
  watch.observe($('.view'));
 }
@@ -568,79 +570,76 @@ return {mapMarkup,connectScene,panTo,halt,
 // checkout and email form. The account owns authentication and downloads.
 function showJourney(host,config,tests,css){
  const {current=0,profile,paidKinds=[],sidebar,openSaved,historyRows,transfer}=config;
- const tabKey='selfmio.route.ru.v1';
+ const tabKey='selfmio.route.v2';
  function read(key,tab=false){
   try{return JSON.parse((tab?sessionStorage:localStorage).getItem(key))}catch{return null}
  }
  const write=ids=>{try{sessionStorage.setItem(tabKey,JSON.stringify(ids))}catch{}};
- const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true),historyRows);
+ const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true)||read('selfmio.route.ru.v1',true),historyRows,J);
  const {state,focus,groups,rank,done,paid,achieved,asDone,time,count,orderedTests,upcoming}=m;
  const art=journeyArt(rank,groups),{ico,medalArt}=art;
  function attach(node){
   const tree=node.attachShadow({mode:'open'});
   const style=document.createElement('style');style.textContent=css;
-  const root=document.createElement('div');root.id='selfmio-peaks';
+  const root=document.createElement('div');root.id='selfmio-peaks';root.dir=J.lang==='ar'?'rtl':'ltr';
   tree.append(style,root);
   return root;
  }
  const root=attach(host),$=s=>root.querySelector(s);
  const btn=(act,text,cls='link',extra='')=>'<button type="button" class="'+cls+'" data-a="'+act+'" '+extra+'>'+text+'</button>';
  const paired=done(1)&&(done(2)||done(7))||done(6)&&done(7)||done(8)&&done(10);
+ const pairs=[[1,2],[1,7],[6,7],[8,10]];
+ const pairName=([a,b])=>tests[a].name+' + '+tests[b].name;
  const awards=[
-  ['Первый шаг',state.done.some(k=>k!==11),'Пройдите любой тест на одной из трёх основных вершин.'],
-  ['Новая связь',paired,'Пройдите DISC и Big Five, DISC и EQ, IQ и EQ или «16 типов личности» и эннеаграмму.'],
-  ...groups.slice(0,3).map((g,i)=>[g.peak,achieved(i),'Откройте все разделы вершины «'+g.peak+'».']),
-  ['Три вершины',[0,1,2].every(achieved),'Откройте десять основных разделов. «Гармония» проходится по желанию.']
+  [J.first,state.done.some(k=>k!==11),J.one],
+  [J.joined,paired,J.pair+' '+pairs.map(pairName).join(' · ')],
+  ...groups.slice(0,3).map((g,i)=>[g.peak,achieved(i),J.all]),
+  [J.three,[0,1,2].every(achieved),J.summit]
  ];
  const won=awards.filter(row=>row[1]),next=upcoming();
- const links=[
-  [1,2,'Поведение и характер','Сравните, как вы влияете на людей по DISC, с тем, насколько вам свойственно искать общение по Big Five. Когда вы охотно берёте слово?'],
-  [1,7,'Помощь или совет?','Сопоставьте стиль общения по DISC и ваши решения в эмоциональных ситуациях. Вспомните, когда полезнее спросить, хочет ли человек выговориться или вместе найти решение.'],
-  [6,7,'Решения и эмоции','Вспомните сложный разговор. Что помогло заметить закономерность в задаче, а что подсказало, как отреагирует собеседник?'],
-  [8,10,'Выбор и мотивы','Сопоставьте свой способ принимать решения с мотивами из эннеаграммы. Что для вас важнее при выборе новой задачи?']
- ];
+ const links=pairs.map(([a,b],i)=>[a,b,pairName([a,b]),J['c'+(i+1)]]);
  const unlocked=links.filter(([a,b])=>done(a)&&done(b));
  const goal=links.find(([a,b])=>[a,b].includes(next)&&[a,b].some(done));
  function awardInfo(i){
   if(i==null){
-   if(!next)return btn('ideas','<strong>Все основные вершины пройдены</strong>'+ico('right',16),'award-cta');
-   const title=goal&&!paired?'Следующая награда · Новая связь':'Дальше · '+groups[rank(next)].peak;
-   const why=goal?'Сравните результаты двух тестов.':tests[next].why;
+   if(!next)return btn('ideas','<strong>'+J.complete+'</strong>'+ico('right',16),'award-cta');
+   const title=goal&&!paired?J.nextPrize+' · '+J.joined:J.nextTest+' · '+groups[rank(next)].peak;
+   const why=goal?goal[3]:tests[next].why;
    return btn('test:'+next,'<span><strong>'+title+'</strong><small>'+tests[next].name+' · '+time(next)+'. '+why+'</small></span>'+ico('right',16),'award-cta');
   }
   const [name,has,hint]=awards[i];
-  return btn(has?'ideas':'tests','<span><strong>'+name+(has?' · Получено':'')+'</strong><small>'+hint+'</small></span>'+ico('right',16),'award-cta');
+  return btn(has?'ideas':'tests','<span><strong>'+name+(has?' · '+J.won:'')+'</strong><small>'+hint+'</small></span>'+ico('right',16),'award-cta');
  }
  function awardShelf(){
-  const heading=btn('ideas','<span class="award-title">Достижения <b>'+won.length+' из 6</b>'+ico('right',14)+'</span>'+
+  const heading=btn('ideas','<span class="award-title">'+J.awards+' <b>'+won.length+J.sep+'6</b>'+ico('right',14)+'</span>'+
    (won.length?'<span class="award-latest">'+ico('check',15)+won.at(-1)[0]+'</span>':''),'award-all');
   const medals=awards.map(([name,has],i)=>btn('medal:'+i,medalArt(i,has),'medal',
-   'aria-controls="award-info" aria-pressed="false" aria-label="'+name+(has?' · Получено':' · Как получить')+'"')).join('');
+   'aria-controls="award-info" aria-pressed="false" aria-label="'+name+(has?' · '+J.won:' · '+J.how)+'"')).join('');
   return '<section class="awards">'+heading+'<div class="medals">'+medals+'</div><div class="award-info" id="award-info" aria-live="polite">'+awardInfo()+'</div></section>';
  }
  function steps(g,highlight=false){
   const group=groups[g];
-  const progress=g===3&&!achieved(g)?'По желанию':count(g)+' из '+group.ids.length;
+  const progress=g===3&&!achieved(g)?J.optional:count(g)+J.sep+group.ids.length;
   const rows=orderedTests(g).map(k=>{
    const style=paid(k)?'paid':done(k)?'done':k===next?'suggested':'';
    const symbol=paid(k)?'star':done(k)?'check':k===next?'flag':'plus';
-   const meta=k===current?'Результат':paid(k)?'Отчёт':asDone(k)?'Из Big Five':done(k)?'Открыть':time(k);
+   const meta=k===current?J.result:paid(k)?J.report:asDone(k)?J.derived:done(k)?J.open:time(k);
    return btn('test:'+k,'<span class="number '+style+'">'+ico(symbol,14)+'</span><span class="step-label">'+tests[k].name+'</span><span class="meta">'+meta+'</span>'+ico('right',13),
     'step'+(k===focus&&done(k)?' sel':''),k===current?'aria-current="page"':'');
   }).join('');
   return '<section class="steps'+(highlight?' selected-peak':'')+'" style="--peak-color:'+group.color+'"><div class="steps-heading">'+ico(group.icon,18)+'<h3>'+group.peak+'</h3><small class="'+(achieved(g)?'finished':'')+'">'+progress+'</small></div>'+rows+'</section>';
  }
  const list=g=>'<div class="test-list side">'+groups.map((_,i)=>steps(i,g===i)).join('')+'</div>';
- const nav=()=>'<nav aria-label="Разделы кабинета">'+[['route','Маршрут','mountain'],['tests','Мои тесты','checklist'],['reports','Отчёты','folder'],['ideas','Открытия','spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
+ const nav=()=>'<nav aria-label="'+J.account+'">'+[['route',J.route,'mountain'],['tests',J.tests,'checklist'],['reports',J.reports,'folder'],['ideas',J.ideas,'spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
  const walk=journeyWalk(root,m,art,btn,awardShelf);
- const bar=current?'<div class="line"><a href="/ru/portrait/">Личный кабинет</a><span>'+tests[current].name+' · Результат</span></div>':'';
- root.innerHTML=bar+nav()+walk.mapMarkup()+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="Закрыть"')+'</header><div class="sheet"></div></dialog>';
+ const bar=current?'<div class="line"><a href="'+J.home+'">'+J.account+'</a><span>'+tests[current].name+' · '+J.result+'</span></div>':'';
+ root.innerHTML=bar+nav()+walk.mapMarkup()+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="'+J.close+'"')+'</header><div class="sheet"></div></dialog>';
  if(current){
   const action=document.createElement('div');action.className='save-route';
-  action.innerHTML=btn('save','Сохранить в кабинете '+ico('right',15))+
-   '<small>'+(current===11?'Перенести балл в эту вкладку. Для сохранения в кабинете вы зададите пароль.':
-    current===5?'Перенести две оценки и дату в эту вкладку. Сохранение подтвердите в кабинете.':
-    'Продолжите маршрут на другом устройстве.')+'</small>';
+  action.innerHTML=btn('save',J.save+' '+ico('right',15))+
+   '<small>'+(current===11?J.savePrivate:
+    current===5?J.transferNote:
+    J.here)+'</small>';
   $('.scene').after(action);
  }
  const dialog=$('dialog'),tabs=$('nav');
@@ -671,8 +670,8 @@ function showJourney(host,config,tests,css){
  });
  function ideas(){
   const text=unlocked.length?unlocked.map(([, ,name,hint])=>'<section><h3>'+name+'</h3><p>'+hint+'</p></section>').join(''):
-    '<section><h3>Как сопоставить результаты</h3><p>'+awards[1][2]+'</p>'+btn('tests','Выбрать тест')+'</section>';
-  return text+'<section><h3>Достижения</h3>'+awards.map(([name,has,hint],i)=>'<div class="badge">'+medalArt(i,has)+'<div><b>'+name+'</b><p>'+(has?'Получено':hint)+'</p></div></div>').join('')+'</section>';
+    '<section><h3>'+J.joined+'</h3><p>'+awards[1][2]+'</p>'+btn('tests',J.choose)+'</section>';
+  return text+'<section><h3>'+J.awards+'</h3>'+awards.map(([name,has,hint],i)=>'<div class="badge">'+medalArt(i,has)+'<div><b>'+name+'</b><p>'+(has?J.won:hint)+'</p></div></div>').join('')+'</section>';
  }
  function scroll(el){
   if(el)window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-86),behavior:'instant'});
@@ -683,7 +682,7 @@ function showJourney(host,config,tests,css){
   dialog.close();
   if(done(k)&&openSaved?.(k,tests[k].kind))return;
   if(current&&done(k)&&(k>=5||historyRows?.some(x=>x.kind===tests[k].kind)||asDone(k))){
-   location.assign('/ru/portrait/#result-'+tests[k].kind);return;
+   location.assign(J.home+'#result-'+tests[k].kind);return;
   }
   const hash=done(k)?(asDone(k)?'#saved':tests[k].last||''):k===2&&done(3)?'#temperament':'';
   location.assign(tests[k].href+hash);
@@ -694,8 +693,8 @@ function showJourney(host,config,tests,css){
   const [act,value]=el.dataset.a.split(':'),k=Number(value);
   switch(act){
    case 'save':{
-    if(transfer?.()===false){$('.save-route small').textContent='Браузер ограничил хранение данных. Разрешите его и попробуйте ещё раз.';break}
-    location.assign('/ru/portrait/#save');break;
+    if(transfer?.()===false){$('.save-route small').textContent=J.storage;break}
+    location.assign(J.home+'#save');break;
    }
    case 'close':dialog.close();break;
    case 'skip':walk.skip();break;
@@ -707,15 +706,15 @@ function showJourney(host,config,tests,css){
     break;
    }
    case 'test':openTest(k);break;
-   case 'ideas':sheet('Мои открытия',ideas(),'ideas');break;
+   case 'ideas':sheet(J.ideas,ideas(),'ideas');break;
    case 'tests':case 'peaktests':{
     const g=act==='peaktests'?k:null;
-    sheet('Мои тесты',list(g)+'<p class="notice">После Big Five раздел «Темперамент» открывается автоматически. В кабинете можно сохранить все 11 результатов. Маршрут и достижения восстановятся при входе с той же почтой.</p>','tests',g);
+    sheet(J.testsTitle,list(g)+'<p class="notice">'+J.overlap+' '+J.resume+'</p>','tests',g);
     break;
    }
    case 'reports':
     if(!current){if(dialog.open)dialog.close('reports');scroll(document.getElementById('reports'));activate('reports')}
-    else location.assign('/ru/portrait/#reports');
+    else location.assign(J.home+'#reports');
     break;
    case 'route':dialog.close('route');activate('route');scroll(host);walk.panTo(rank(focus));break;
   }
@@ -736,7 +735,7 @@ function installJourney(tests,css,endpoint){
    if(localStorage.getItem('selfmio.resume')!=='1')return;
    // The session cookie belongs to the canonical API host, not a payment replica.
    const reply=await fetch(new URL(endpoint+'/portrait/me',location.href),{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang:'ru',journey:1,progressOnly:true}),signal:AbortSignal.timeout(2400)});
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang:J.lang,journey:1,progressOnly:true}),signal:AbortSignal.timeout(2400)});
    const r=await reply.json();
    if(r.ok&&Array.isArray(r.steps))return r.steps;
   }catch{}
@@ -764,7 +763,7 @@ function installJourney(tests,css,endpoint){
   }catch(error){
    host.remove();
    options.sidebar?.remove();
-   console.error('Selfmio: карта временно недоступна',error);
+   console.error('Selfmio map',error);
   }
  }
  window.smAccount=mount;
@@ -778,7 +777,7 @@ function installJourney(tests,css,endpoint){
   if(current===1){
    sidebar=document.createElement('aside');
    sidebar.className='sm-aside ym-hide-content no-print';
-   sidebar.setAttribute('aria-label','Мои тесты');
+   sidebar.setAttribute('aria-label',J.testsTitle);
    host.after(sidebar);
   }
   const transfer=pending(current,v,at,attempt);
@@ -798,7 +797,7 @@ function installJourney(tests,css,endpoint){
     const price=offer.querySelector('.basic .rates bdi');
     const sync=()=>{
      const amount=price?.textContent.trim();
-     jump.textContent='Выбрать отчёт '+tests[current].name+(amount?' от '+amount:'');
+     jump.textContent=J.pickReport+' · '+tests[current].name+(amount?' '+J.from+' '+amount:'');
     };
     sync();
     if(price){
@@ -810,10 +809,13 @@ function installJourney(tests,css,endpoint){
      window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-92),behavior:'instant'});
     };
     title.after(jump);
-    const credit=document.createElement('p');
-    credit.className='sm-credit no-print';
-    credit.innerHTML='Оплату личного отчёта в рублях зачтём при покупке <a href="/ru/portrait/#full">полного портрета личности</a>. Для зачёта укажите одну и ту же почту.';
-    offer.after(credit);
+    // The full profile credit applies to ruble orders only.
+    if(J.lang==='ru'){
+     const credit=document.createElement('p');
+     credit.className='sm-credit no-print';
+     credit.innerHTML='Оплату личного отчёта в рублях зачтём при покупке <a href="'+J.home+'#full">полного портрета личности</a>. Для зачёта укажите одну и ту же почту.';
+     offer.after(credit);
+    }
    }
   }
  };
@@ -823,5 +825,5 @@ function installJourney(tests,css,endpoint){
  }
 }
 
-installJourney([null,{"name":"DISC","dur":"10 мин","kind":"disc","why":"Как вы общаетесь и принимаете решения?","last":"#last","source":"disc","href":"/ru/"},{"name":"Big Five","dur":"15 мин","kind":"bf","why":"Какие черты определяют ваш стиль работы?","last":"#last","source":"bigfive","href":"/ru/big-five/"},{"name":"Темперамент","dur":"6 мин","kind":"tp","why":"Что помогает вам восстанавливать силы?","last":"#result","source":"temperament","href":"/ru/temperament/"},{"name":"Профориентация","dur":"5 мин","kind":"career","why":"Какие задачи вам интересны?","last":"#result","source":"career","href":"/ru/career-test/"},{"name":"Привязанность","dur":"5 мин","kind":"at","why":"Как вы выстраиваете близкие отношения?","source":"attachment","href":"/ru/attachment/"},{"name":"IQ","dur":"24 задания","kind":"iq","why":"Какие задачи на логику даются вам легче?","source":"iq","href":"/ru/iq-pilot/"},{"name":"EQ","dur":"7 мин","kind":"eq","why":"Как вы распознаёте эмоции в разговоре?","source":"eq","href":"/ru/emotional-intelligence/"},{"name":"16 типов личности","dur":"4 мин","kind":"types","why":"Как вы предпочитаете принимать решения?","source":"types","href":"/ru/personality-types/"},{"name":"Соционика","dur":"7 мин","kind":"socionics","why":"Как вы воспринимаете информацию?","source":"socionics","href":"/ru/socionics/"},{"name":"Эннеаграмма","dur":"45 утверждений","kind":"enneagram","why":"Что мотивирует вас действовать?","source":"enneagram","href":"/ru/enneagram/"},{"name":"Тревожность","dur":"7 вопросов","kind":"anxiety","why":"Как вы чувствовали себя в последние две недели?","source":"anxiety","href":"/ru/anxiety/"}],"#selfmio-peaks{\n --bg:light-dark(#f3f5fa,#14171c);--paper:light-dark(#fff,#1d222a);--ink:light-dark(#182548,#edf1f8);\n --sub:light-dark(#51627f,#aeb9ca);--edge:light-dark(#dce3f0,#323b47);--strong:light-dark(#c2cfe7,#45536a);\n --blue:light-dark(#234fc9,#99bcff);--wash:light-dark(#eaf2ff,#222f46);--cta:light-dark(#2453d2,#87adff);--on:light-dark(#fff,#102343);\n --mint:light-dark(#edf9f4,#1e3032);--green:light-dark(#14744e,#77dfb0);--checked:light-dark(#169664,#27c68d);\n --gold:light-dark(#f9be51,#ffc870);--amber:light-dark(#895208,#f3c26c);--cream:light-dark(#fff7df,#372f22);\n --r:13px;\n container:peaks / inline-size;font:14px/1.44 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif;\n text-align:left;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:0\n}\n#selfmio-peaks *{box-sizing:border-box}\n#selfmio-peaks :is(p,h1,h2,h3,h4,ul,li,blockquote){padding:0;margin:0;color:inherit;font:inherit}\n#selfmio-peaks :is(h1,h2,h3,h4){line-height:1.2;letter-spacing:-.4px;font-weight:720}\n#selfmio-peaks h1{font-size:23px}\n#selfmio-peaks h2{font-size:19px}\n#selfmio-peaks h3{font-size:16px}\n#selfmio-peaks h4{font-size:15px}\n#selfmio-peaks [hidden]{display:none!important}\n#selfmio-peaks button{font:inherit;text-align:inherit;padding:0;letter-spacing:inherit;background:transparent;color:inherit;border:0;max-width:100%;min-height:34px}\n#selfmio-peaks .scene{border-radius:var(--r);border:1px solid var(--edge);overflow:hidden;background:var(--paper)}\n#selfmio-peaks .panorama{--skyroom:38px;overflow:hidden;background:#96cbf4;padding-top:var(--skyroom)}\n#selfmio-peaks .view{position:relative;aspect-ratio:1200/292;isolation:isolate}\n#selfmio-peaks .terrain{position:absolute;bottom:0;display:block;width:100%;height:calc(100% + var(--skyroom));overflow:hidden}\n#selfmio-peaks .peak-name{display:block;position:absolute;white-space:nowrap;pointer-events:none;translate:0 calc(-100% - 6px);padding:5px 10px 6px;background:#fff;color:#182e51;box-shadow:0 2px 6px #16355827;border-radius:8px;font-size:13px;font-weight:690;letter-spacing:-.24px;line-height:1.13}\n#selfmio-peaks .peak-name:after{content:'';position:absolute;left:var(--point);top:calc(100% - 1px);translate:-50% 0;border-style:solid;border-color:white transparent transparent;border-width:6px 6px 0}\n@container peaks (max-width:855px){\n #selfmio-peaks .peak-name{font-size:12px;padding:5px 8px;letter-spacing:-.22px}\n #selfmio-peaks .panorama{--skyroom:35px}\n}\n@container peaks (min-width:591px) and (max-width:675px){\n #selfmio-peaks .peak-name{font-size:11px;padding:5px 6px}\n}\n#selfmio-peaks .pin{display:grid;place-items:center;width:40px;height:40px;position:absolute;translate:-50% -50%;border-radius:50%;touch-action:manipulation}\n#selfmio-peaks .pin span{display:grid;place-items:center;font-size:12px;line-height:1;min-width:24px;width:24px;height:24px;font-weight:720;border-radius:24px;background:#1a3763;color:#fff;border:2px solid #fff;box-shadow:0 2px 5px #17285363;transition:background .15s,scale .15s}\n#selfmio-peaks .pin.done span{background:#08775a;color:#fff}\n#selfmio-peaks .pin.paid span{background:#ffd163;color:#3d3014}\n#selfmio-peaks .pin.active span{box-shadow:0 0 0 4px #ffcf5aa1,0 1px 5px #1828454a}\n#selfmio-peaks .pin.standing span{transform:translateY(7px);height:18px;width:27px}\n#selfmio-peaks .pin.standing svg{height:13px}\n#selfmio-peaks .pin:hover span{scale:1.17}\n#selfmio-peaks .routetag{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#142e57;color:#f4f8ff;padding:3px 14px;min-height:37px;font-size:12px}\n#selfmio-peaks .routetag button{color:#ffdc91;min-height:30px;font-size:12px;flex:none}\n#selfmio-peaks .route-caption{display:flex;gap:6px;align-items:center}\n#selfmio-peaks .route-caption svg{flex:none;color:#ffd17a}\n#selfmio-peaks .side .steps{padding:14px 14px 6px;container:peaklist / inline-size}\n#selfmio-peaks .steps-heading{display:flex;align-items:center;gap:6px;margin-bottom:6px}\n#selfmio-peaks .steps-heading>svg{color:var(--peak-color);stroke-width:2;flex:none}\n#selfmio-peaks .steps-heading h3{font-size:15px;line-height:1.28;letter-spacing:-.3px}\n#selfmio-peaks .steps-heading small{margin-left:auto;white-space:nowrap;font-size:12px;line-height:1.3;font-weight:600;color:var(--sub)}\n#selfmio-peaks .steps-heading small.finished{color:var(--green)}\n#selfmio-peaks .step{display:flex;gap:7px;align-items:center;width:100%;min-height:42px;font-size:13px;text-align:left;padding-block:6px}\n#selfmio-peaks .step-label{min-width:0;line-height:1.3;overflow-wrap:normal}\n#selfmio-peaks .step .meta{flex:none;text-align:right;line-height:1.28}\n#selfmio-peaks .step>svg{flex:none;color:var(--sub)}\n#selfmio-peaks .step.sel>svg,#selfmio-peaks .step:hover>svg{color:var(--blue)}\n#selfmio-peaks .step .suggested{background:var(--wash);color:var(--blue)}\n#selfmio-peaks .step+.step,#selfmio-peaks .entry+.entry{border-top:1px solid var(--edge)}\n#selfmio-peaks .step.sel{color:var(--blue);font-weight:640}\n#selfmio-peaks .number{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--sub);font-weight:620;font-size:11px;flex:none}\n#selfmio-peaks .number.done{background:var(--mint);color:var(--green)}\n#selfmio-peaks .number.paid{background:var(--cream);color:var(--amber)}\n#selfmio-peaks .caption-tools{display:flex;align-items:center;gap:10px;flex:none}\n#selfmio-peaks .caption-tools:empty{display:none}\n#selfmio-peaks .awards{display:grid;grid-template-columns:minmax(168px,auto) minmax(270px,35%) minmax(0,1fr);align-items:center;gap:clamp(12px,2.1cqw,26px);padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--edge)}\n#selfmio-peaks .awards .award-all{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;text-align:left}\n#selfmio-peaks .award-title,#selfmio-peaks .award-latest{display:flex;align-items:center;gap:6px;line-height:1.26}\n#selfmio-peaks .award-title{font-size:15px;letter-spacing:-.3px;font-weight:690}\n#selfmio-peaks .award-title svg{color:var(--sub)}\n#selfmio-peaks .award-title b{font-size:12px;letter-spacing:0;font-weight:650;background:var(--cream);color:var(--amber);padding:2px 6px;border-radius:6px;white-space:nowrap}\n#selfmio-peaks .award-latest{color:var(--green);font-size:12px;font-weight:620;gap:4px}\n#selfmio-peaks .award-latest svg{stroke-width:2.7}\n#selfmio-peaks .medals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center}\n#selfmio-peaks .medal{display:grid;place-items:center;min-height:51px;position:relative;isolation:isolate;border-radius:9px}\n#selfmio-peaks .insignia{display:block;width:45px;height:auto;max-width:100%;overflow:visible;flex:none;transition:transform .18s ease-out}\n#selfmio-peaks .insignia.won{filter:drop-shadow(0 2px 2px light-dark(#924d1325,#05091150))}\n#selfmio-peaks .medal[aria-pressed=true]:after{content:'';position:absolute;bottom:-4px;width:18px;height:3px;border-radius:2px;background:var(--blue)}\n#selfmio-peaks .medal:hover .insignia,#selfmio-peaks .medal:focus-visible .insignia{transform:translateY(-3px)}\n#selfmio-peaks .medal.fresh .insignia{animation:spMedal .78s cubic-bezier(.16,.76,.35,1) .14s both}\n@keyframes spMedal{0%{transform:scale(.75) rotate(-12deg)}48%{transform:translateY(-4px) scale(1.13) rotate(5deg)}100%{transform:none}}\n#selfmio-peaks .award-info{border-left:1px solid var(--edge);padding-left:clamp(12px,2cqw,25px)}\n#selfmio-peaks .award-info .award-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;color:var(--blue)}\n#selfmio-peaks .award-cta strong{display:block;font-size:13px;font-weight:670;line-height:1.3}\n#selfmio-peaks .award-cta small{display:block;margin-top:3px;font-size:12px;color:var(--sub);line-height:1.36}\n#selfmio-peaks .award-all:hover .award-title,#selfmio-peaks .award-cta:hover small{color:var(--blue)}\n#selfmio-peaks .award-long{display:inline}\n#selfmio-peaks .award-short{display:none}\n@container peaks (max-width:825px){\n #selfmio-peaks .awards{grid-template-columns:156px minmax(246px,36%) 1fr;padding:9px 11px;gap:10px}\n #selfmio-peaks .award-title{font-size:14px;gap:4px}\n #selfmio-peaks .medal .insignia{width:40px}\n #selfmio-peaks .award-info{padding-left:11px}\n #selfmio-peaks .award-long{display:none}\n #selfmio-peaks .award-short{display:inline}\n}\n@container peaks (max-width:667px){\n #selfmio-peaks .awards{grid-template-columns:minmax(0,1fr);padding:6px 10px 8px;gap:3px}\n #selfmio-peaks .awards .award-all{flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-height:30px;flex-wrap:wrap;gap:3px 6px}\n #selfmio-peaks .award-latest{font-size:12px}\n #selfmio-peaks .medal{min-height:45px}\n #selfmio-peaks .medal .insignia{width:40px}\n #selfmio-peaks .medal[aria-pressed=true]:after{bottom:-2px;height:2px}\n #selfmio-peaks .award-info{border-left:none;padding:3px 0 0}\n #selfmio-peaks .award-cta strong,#selfmio-peaks .award-cta small{font-size:12px}\n #selfmio-peaks .award-cta small{margin-top:1px}\n #selfmio-peaks .medals{margin:0 -4px}\n}\n@container peaks (max-width:355px){\n #selfmio-peaks .awards{padding:5px 7px 7px}\n #selfmio-peaks .award-title{font-size:13px}\n #selfmio-peaks .award-title b,#selfmio-peaks .award-latest{font-size:11px}\n #selfmio-peaks .award-title svg{display:none}\n #selfmio-peaks .medals{margin:0 -6px}\n}\n#selfmio-peaks .pin .pending{font-size:11px;width:max-content;min-width:24px;padding:0 6px}\n#selfmio-peaks .pin .pending:not(.short-name){width:17px;min-width:17px;height:17px;background:#1a3763}\n#selfmio-peaks .pin .pending:not(.short-name):after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}\n#selfmio-peaks .pin.next-pin .pending{background:#234fc9;box-shadow:0 0 0 3px #ffffff50,0 2px 6px #17315180}\n#selfmio-peaks .pin.standing{z-index:2}\n#selfmio-peaks .pin .tag-name{display:none;pointer-events:none}\n#selfmio-peaks .pin.standing .tag-name{display:block;position:absolute;top:calc(50% + 19px);left:50%;translate:-50% 0;font-size:11px;line-height:1.25;color:#fff;background:#132d52f5;font-weight:640;border-radius:6px;max-width:165px;width:max-content;box-shadow:0 2px 5px #132d5240;padding:4px 8px}\n#selfmio-peaks .pin.standing .tag-name.edge-low{top:calc(50% + 15px)}\n#selfmio-peaks .view .pin:hover{z-index:3}\n#selfmio-peaks .hand-off{pointer-events:none}\n#selfmio-peaks .routetag .link:hover{color:#ffefc6}\n#selfmio-peaks .panorama,#selfmio-peaks .pin{touch-action:pan-y;user-select:none;-webkit-user-select:none}\n#selfmio-peaks .routetag{min-height:40px;padding:0 9px;gap:3px;font-size:11.5px;line-height:1.25}\n#selfmio-peaks .routetag .link{min-height:40px;gap:2px}\n#selfmio-peaks .routetag .link svg{display:block}\n#selfmio-peaks .routetag.browse{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;min-height:44px;padding:0;gap:0}\n#selfmio-peaks .routetag.browse .route-caption{justify-content:center;text-align:center;gap:4px}\n#selfmio-peaks .browse .caption-tools{display:contents}\n#selfmio-peaks .routetag.browse .pan-arrow{width:100%;height:44px;display:grid;place-items:center;color:#fff}\n#selfmio-peaks .pan-arrow:disabled{opacity:.34}\n#selfmio-peaks .pan-arrow:first-child{grid-row:1;grid-column:1}\n#selfmio-peaks .pan-arrow:first-child svg{transform:rotate(180deg)}\n#selfmio-peaks .pan-arrow svg{display:block}\n#selfmio-peaks .pan-arrow:not(:disabled):hover{background:#ffffff1a}\n#selfmio-peaks .route-caption .link{min-height:40px;line-height:1.2}\n#selfmio-peaks .peak-name{display:inline-flex;align-items:center;gap:3px;pointer-events:auto;min-height:25px;line-height:1.13}\n#selfmio-peaks .peak-name:before{content:\"\";position:absolute;inset:-9px 0}\n#selfmio-peaks .peak-name:hover{color:#174cbe}\n#selfmio-peaks .test-list .steps.selected-peak{border-color:var(--peak-color)}\n#selfmio-peaks .test-list .steps.selected-peak h3{color:var(--peak-color)}\n:host{display:block;min-width:0;color-scheme:light dark;scroll-margin-top:90px}\n#selfmio-peaks{font-family:var(--font-body,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);font-size:14px}\n#selfmio-peaks button{cursor:pointer}\n#selfmio-peaks button:disabled{cursor:default}\n#selfmio-peaks button svg{flex:none}\n#selfmio-peaks .meta{font-size:12px;margin-left:auto;font-weight:450;color:var(--sub)}\n#selfmio-peaks .line,#selfmio-peaks nav,#selfmio-peaks header{display:flex;justify-content:space-between;align-items:center;gap:8px}\n#selfmio-peaks a,#selfmio-peaks .link{color:var(--blue);font-weight:620;display:inline-flex;align-items:center;gap:5px;text-decoration:none}\n#selfmio-peaks .routetag .link{color:#ffdc91}\n#selfmio-peaks .line{font-size:13px;font-weight:550;margin-bottom:5px;color:var(--sub)}\n#selfmio-peaks .line a{min-height:32px}\n#selfmio-peaks nav{background:var(--paper);padding:0 12px;border-radius:var(--r);border:1px solid var(--edge);margin-bottom:10px;justify-content:space-around}\n#selfmio-peaks .tab{font-size:14px;min-height:46px;color:var(--sub);padding:6px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:580;position:relative}\n#selfmio-peaks .tab[aria-current=page],#selfmio-peaks .tab:hover,#selfmio-peaks .step:hover{color:var(--blue);font-weight:680}\n#selfmio-peaks .tab[aria-current=page]:before{content:'';position:absolute;bottom:0;left:15%;right:15%;height:3px;border-radius:4px;background:var(--blue)}\n#selfmio-peaks .test-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}\n#selfmio-peaks .steps,#selfmio-peaks .sheet>section{border:1px solid var(--edge);background:var(--paper);border-radius:var(--r);padding:14px}\n#selfmio-peaks .step{font-size:14px;min-height:44px}\n#selfmio-peaks .step-label{letter-spacing:-.25px}\n#selfmio-peaks dialog{width:min(440px,100%);background:var(--bg);color:var(--ink);border:0;max-width:100%;border-radius:18px;padding:0;max-height:92dvh;overscroll-behavior:contain}\n#selfmio-peaks dialog::backdrop{background:rgb(8 20 40/.5)}\n#selfmio-peaks header{padding:4px 10px 4px 16px;position:sticky;z-index:2;top:0;background:var(--paper);border-bottom:1px solid var(--edge)}\n#selfmio-peaks .close{display:grid;place-items:center;min-height:44px;width:44px;font-size:26px}\n#selfmio-peaks .sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}\n#selfmio-peaks .sheet p{color:var(--sub);margin-top:5px}\n#selfmio-peaks .sheet .steps{padding:10px 12px 3px}\n#selfmio-peaks .sheet .notice{font-size:13px;padding:0 4px 10px}\n#selfmio-peaks .badge{display:flex;gap:10px;align-items:center;margin-top:12px}\n#selfmio-peaks .badge p{font-size:13px;margin:0}\n#selfmio-peaks .badge svg{flex:none}\n@container peaks (min-width:651px){\n #selfmio-peaks .routetag.browse{display:flex;justify-content:center;font-size:13px;min-height:36px}\n #selfmio-peaks .routetag.browse .pan-arrow{display:none}\n}\n@container peaks (max-width:650px){\n #selfmio-peaks .view{aspect-ratio:auto;height:clamp(163px,48cqw,208px)}\n #selfmio-peaks .panorama{--skyroom:34px}\n #selfmio-peaks .medal .insignia{width:37px}\n #selfmio-peaks .award-title{font-size:14px}\n #selfmio-peaks .routetag{font-size:12px}\n #selfmio-peaks .award-info{padding-top:2px}\n #selfmio-peaks .tab{font-size:12px}\n}\n@media(max-width:760px){\n #selfmio-peaks nav{position:fixed;inset:auto 0 0;z-index:88;border-width:1px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:0;margin:0;padding:0 3px env(safe-area-inset-bottom);box-shadow:0 -4px 16px #13233e0a}\n #selfmio-peaks .tab{display:flex;flex-direction:column;gap:2px;min-height:59px;font-size:12px;line-height:1.2;padding:6px 0 5px}\n #selfmio-peaks .tab[aria-current=page]:before{top:-1px;bottom:auto}\n #selfmio-peaks dialog{height:100dvh;max-height:100dvh;width:100%;margin:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}\n #selfmio-peaks .sheet .steps-heading{margin-bottom:2px}\n #selfmio-peaks .sheet .steps{padding:8px 10px 3px}\n #selfmio-peaks .test-list{gap:8px}\n}\n@media(max-width:362px){\n #selfmio-peaks .tab{font-size:11px}\n #selfmio-peaks .step{font-size:13px;gap:5px}\n #selfmio-peaks .routetag{font-size:11px}\n #selfmio-peaks .line{font-size:12px}\n}\n@media(prefers-reduced-motion:reduce){#selfmio-peaks *{transition:none!important}}\n@media print{:host{display:none!important}}\n#selfmio-peaks dialog[open]{display:flex;flex-direction:column;overflow:hidden}\n#selfmio-peaks dialog header,#selfmio-peaks dialog nav{flex:none}\n#selfmio-peaks dialog .sheet{overflow-y:auto;overscroll-behavior:contain;display:block;position:relative}\n#selfmio-peaks .sheet>section+section{margin-top:10px}\n#selfmio-peaks dialog nav{position:static;margin:0;padding-bottom:0}\n@media(max-width:760px){\n #selfmio-peaks dialog .sheet{flex:1}\n}\n@media(max-height:780px) and (max-width:760px){\n #selfmio-peaks .view{height:153px}\n #selfmio-peaks .panorama{--skyroom:31px}\n #selfmio-peaks .medal .insignia{width:33px}\n #selfmio-peaks .medal{min-height:39px}\n #selfmio-peaks .routetag.browse{min-height:40px}\n #selfmio-peaks .routetag.browse .pan-arrow{height:40px}\n}\n#selfmio-peaks .save-route{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:6px 12px 9px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;margin-top:8px}\n.save-route .link{min-height:36px;font-size:14px;display:inline-flex;align-items:center}\n#selfmio-peaks .save-route small{font-size:12px;line-height:1.35;color:var(--sub)}\n","https://api.disc-test.org/pay");
+installJourney([null,{"source":"disc","kind":"disc","name":"DISC","dur":"10 мин","why":"Как вы общаетесь и принимаете решения?","last":"#last","href":"/ru/"},{"source":"bigfive","kind":"bf","name":"Big Five","dur":"15 мин","why":"Какие черты определяют ваш стиль работы?","last":"#last","href":"/ru/big-five/"},{"source":"temperament","kind":"tp","name":"Темперамент","dur":"6 мин","why":"Что помогает вам восстанавливать силы?","last":"#result","href":"/ru/temperament/"},{"source":"career","kind":"career","name":"Профориентация","dur":"5 мин","why":"Какие задачи вам интересны?","last":"#result","href":"/ru/career-test/"},{"source":"attachment","kind":"at","name":"Привязанность","dur":"5 мин","why":"Как вы выстраиваете близкие отношения?","href":"/ru/attachment/"},{"source":"iq","kind":"iq","name":"IQ","dur":"24 задания","why":"Какие задачи на логику даются вам легче?","href":"/ru/iq-pilot/"},{"source":"eq","kind":"eq","name":"EQ","dur":"7 мин","why":"Как вы распознаёте эмоции в разговоре?","href":"/ru/emotional-intelligence/"},{"source":"types","kind":"types","name":"16 типов личности","dur":"4 мин","why":"Как вы предпочитаете принимать решения?","href":"/ru/personality-types/"},{"source":"socionics","kind":"socionics","name":"Соционика","dur":"7 мин","why":"Как вы воспринимаете информацию?","href":"/ru/socionics/"},{"source":"enneagram","kind":"enneagram","name":"Эннеаграмма","dur":"45 утверждений","why":"Что мотивирует вас действовать?","href":"/ru/enneagram/"},{"source":"anxiety","kind":"anxiety","name":"Тревожность","dur":"7 вопросов","why":"Как вы чувствовали себя в последние две недели?","href":"/ru/anxiety/"}],"#selfmio-peaks{\n --bg:light-dark(#f3f5fa,#14171c);--paper:light-dark(#fff,#1d222a);--ink:light-dark(#182548,#edf1f8);\n --sub:light-dark(#51627f,#aeb9ca);--edge:light-dark(#dce3f0,#323b47);--strong:light-dark(#c2cfe7,#45536a);\n --blue:light-dark(#234fc9,#99bcff);--wash:light-dark(#eaf2ff,#222f46);--cta:light-dark(#2453d2,#87adff);--on:light-dark(#fff,#102343);\n --mint:light-dark(#edf9f4,#1e3032);--green:light-dark(#14744e,#77dfb0);--checked:light-dark(#169664,#27c68d);\n --gold:light-dark(#f9be51,#ffc870);--amber:light-dark(#895208,#f3c26c);--cream:light-dark(#fff7df,#372f22);\n --r:13px;\n container:peaks / inline-size;font:14px/1.44 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif;\n text-align:start;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:0\n}\n#selfmio-peaks *{box-sizing:border-box}\n#selfmio-peaks :is(p,h1,h2,h3,h4,ul,li,blockquote){padding:0;margin:0;color:inherit;font:inherit}\n#selfmio-peaks :is(h1,h2,h3,h4){line-height:1.2;letter-spacing:-.4px;font-weight:720}\n#selfmio-peaks h1{font-size:23px}\n#selfmio-peaks h2{font-size:19px}\n#selfmio-peaks h3{font-size:16px}\n#selfmio-peaks h4{font-size:15px}\n#selfmio-peaks [hidden]{display:none!important}\n#selfmio-peaks button{font:inherit;text-align:inherit;padding:0;letter-spacing:inherit;background:transparent;color:inherit;border:0;max-width:100%;min-height:34px}\n#selfmio-peaks .scene{border-radius:var(--r);border:1px solid var(--edge);overflow:hidden;background:var(--paper)}\n#selfmio-peaks .panorama{--skyroom:38px;overflow:hidden;background:#96cbf4;padding-top:var(--skyroom)}\n#selfmio-peaks .view{position:relative;aspect-ratio:1200/292;isolation:isolate}\n#selfmio-peaks .terrain{position:absolute;bottom:0;display:block;width:100%;height:calc(100% + var(--skyroom));overflow:hidden}\n#selfmio-peaks .peak-name{display:block;position:absolute;white-space:nowrap;pointer-events:none;translate:0 calc(-100% - 6px);padding:5px 10px 6px;background:#fff;color:#182e51;box-shadow:0 2px 6px #16355827;border-radius:8px;font-size:13px;font-weight:690;letter-spacing:-.24px;line-height:1.13}\n#selfmio-peaks .peak-name:after{content:'';position:absolute;left:var(--point);top:calc(100% - 1px);translate:-50% 0;border-style:solid;border-color:white transparent transparent;border-width:6px 6px 0}\n@container peaks (max-width:855px){\n #selfmio-peaks .peak-name{font-size:12px;padding:5px 8px;letter-spacing:-.22px}\n #selfmio-peaks .panorama{--skyroom:35px}\n}\n@container peaks (min-width:591px) and (max-width:675px){\n #selfmio-peaks .peak-name{font-size:11px;padding:5px 6px}\n}\n#selfmio-peaks .pin{display:grid;place-items:center;width:40px;height:40px;position:absolute;translate:-50% -50%;border-radius:50%;touch-action:manipulation}\n#selfmio-peaks .pin span{display:grid;place-items:center;font-size:12px;line-height:1;min-width:24px;width:24px;height:24px;font-weight:720;border-radius:24px;background:#1a3763;color:#fff;border:2px solid #fff;box-shadow:0 2px 5px #17285363;transition:background .15s,scale .15s}\n#selfmio-peaks .pin.done span{background:#08775a;color:#fff}\n#selfmio-peaks .pin.paid span{background:#ffd163;color:#3d3014}\n#selfmio-peaks .pin.active span{box-shadow:0 0 0 4px #ffcf5aa1,0 1px 5px #1828454a}\n#selfmio-peaks .pin.standing span{transform:translateY(7px);height:18px;width:27px}\n#selfmio-peaks .pin.standing svg{height:13px}\n#selfmio-peaks .pin:hover span{scale:1.17}\n#selfmio-peaks .routetag{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#142e57;color:#f4f8ff;padding:3px 14px;min-height:37px;font-size:12px}\n#selfmio-peaks .routetag button{color:#ffdc91;min-height:30px;font-size:12px;flex:none}\n#selfmio-peaks .route-caption{display:flex;gap:6px;align-items:center}\n#selfmio-peaks .route-caption svg{flex:none;color:#ffd17a}\n#selfmio-peaks .side .steps{padding:14px 14px 6px;container:peaklist / inline-size}\n#selfmio-peaks .steps-heading{display:flex;align-items:center;gap:6px;margin-bottom:6px}\n#selfmio-peaks .steps-heading>svg{color:var(--peak-color);stroke-width:2;flex:none}\n#selfmio-peaks .steps-heading h3{font-size:15px;line-height:1.28;letter-spacing:-.3px}\n#selfmio-peaks .steps-heading small{margin-inline-start:auto;white-space:nowrap;font-size:12px;line-height:1.3;font-weight:600;color:var(--sub)}\n#selfmio-peaks .steps-heading small.finished{color:var(--green)}\n#selfmio-peaks .step{display:flex;gap:7px;align-items:center;width:100%;min-height:42px;font-size:13px;text-align:start;padding-block:6px}\n#selfmio-peaks .step-label{min-width:0;line-height:1.3;overflow-wrap:normal}\n#selfmio-peaks .step .meta{flex:none;text-align:end;line-height:1.28}\n#selfmio-peaks .step>svg{flex:none;color:var(--sub)}\n#selfmio-peaks .step.sel>svg,#selfmio-peaks .step:hover>svg{color:var(--blue)}\n#selfmio-peaks .step .suggested{background:var(--wash);color:var(--blue)}\n#selfmio-peaks .step+.step,#selfmio-peaks .entry+.entry{border-top:1px solid var(--edge)}\n#selfmio-peaks .step.sel{color:var(--blue);font-weight:640}\n#selfmio-peaks .number{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--sub);font-weight:620;font-size:11px;flex:none}\n#selfmio-peaks .number.done{background:var(--mint);color:var(--green)}\n#selfmio-peaks .number.paid{background:var(--cream);color:var(--amber)}\n#selfmio-peaks .caption-tools{display:flex;align-items:center;gap:10px;flex:none}\n#selfmio-peaks .caption-tools:empty{display:none}\n#selfmio-peaks .awards{display:grid;grid-template-columns:minmax(168px,auto) minmax(270px,35%) minmax(0,1fr);align-items:center;gap:clamp(12px,2.1cqw,26px);padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--edge)}\n#selfmio-peaks .awards .award-all{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;text-align:start}\n#selfmio-peaks .award-title,#selfmio-peaks .award-latest{display:flex;align-items:center;gap:6px;line-height:1.26}\n#selfmio-peaks .award-title{font-size:15px;letter-spacing:-.3px;font-weight:690}\n#selfmio-peaks .award-title svg{color:var(--sub)}\n#selfmio-peaks .award-title b{font-size:12px;letter-spacing:0;font-weight:650;background:var(--cream);color:var(--amber);padding:2px 6px;border-radius:6px;white-space:nowrap}\n#selfmio-peaks .award-latest{color:var(--green);font-size:12px;font-weight:620;gap:4px}\n#selfmio-peaks .award-latest svg{stroke-width:2.7}\n#selfmio-peaks .medals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center}\n#selfmio-peaks .medal{display:grid;place-items:center;min-height:51px;position:relative;isolation:isolate;border-radius:9px}\n#selfmio-peaks .insignia{display:block;width:45px;height:auto;max-width:100%;overflow:visible;flex:none;transition:transform .18s ease-out}\n#selfmio-peaks .insignia.won{filter:drop-shadow(0 2px 2px light-dark(#924d1325,#05091150))}\n#selfmio-peaks .medal[aria-pressed=true]:after{content:'';position:absolute;bottom:-4px;width:18px;height:3px;border-radius:2px;background:var(--blue)}\n#selfmio-peaks .medal:hover .insignia,#selfmio-peaks .medal:focus-visible .insignia{transform:translateY(-3px)}\n#selfmio-peaks .medal.fresh .insignia{animation:spMedal .78s cubic-bezier(.16,.76,.35,1) .14s both}\n@keyframes spMedal{0%{transform:scale(.75) rotate(-12deg)}48%{transform:translateY(-4px) scale(1.13) rotate(5deg)}100%{transform:none}}\n#selfmio-peaks .award-info{border-inline-start:1px solid var(--edge);padding-inline-start:clamp(12px,2cqw,25px)}\n#selfmio-peaks .award-info .award-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:start;color:var(--blue)}\n#selfmio-peaks .award-cta strong{display:block;font-size:13px;font-weight:670;line-height:1.3}\n#selfmio-peaks .award-cta small{display:block;margin-top:3px;font-size:12px;color:var(--sub);line-height:1.36}\n#selfmio-peaks .award-all:hover .award-title,#selfmio-peaks .award-cta:hover small{color:var(--blue)}\n#selfmio-peaks .award-long{display:inline}\n#selfmio-peaks .award-short{display:none}\n@container peaks (max-width:825px){\n #selfmio-peaks .awards{grid-template-columns:156px minmax(246px,36%) 1fr;padding:9px 11px;gap:10px}\n #selfmio-peaks .award-title{font-size:14px;gap:4px}\n #selfmio-peaks .medal .insignia{width:40px}\n #selfmio-peaks .award-info{padding-inline-start:11px}\n #selfmio-peaks .award-long{display:none}\n #selfmio-peaks .award-short{display:inline}\n}\n@container peaks (max-width:667px){\n #selfmio-peaks .awards{grid-template-columns:minmax(0,1fr);padding:6px 10px 8px;gap:3px}\n #selfmio-peaks .awards .award-all{flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-height:30px;flex-wrap:wrap;gap:3px 6px}\n #selfmio-peaks .award-latest{font-size:12px}\n #selfmio-peaks .medal{min-height:45px}\n #selfmio-peaks .medal .insignia{width:40px}\n #selfmio-peaks .medal[aria-pressed=true]:after{bottom:-2px;height:2px}\n #selfmio-peaks .award-info{border-inline-start:none;padding:3px 0 0}\n #selfmio-peaks .award-cta strong,#selfmio-peaks .award-cta small{font-size:12px}\n #selfmio-peaks .award-cta small{margin-top:1px}\n #selfmio-peaks .medals{margin:0 -4px}\n}\n@container peaks (max-width:355px){\n #selfmio-peaks .awards{padding:5px 7px 7px}\n #selfmio-peaks .award-title{font-size:13px}\n #selfmio-peaks .award-title b,#selfmio-peaks .award-latest{font-size:11px}\n #selfmio-peaks .award-title svg{display:none}\n #selfmio-peaks .medals{margin:0 -6px}\n}\n#selfmio-peaks .pin .pending{font-size:11px;width:max-content;min-width:24px;padding:0 6px}\n#selfmio-peaks .pin .pending:not(.short-name){width:17px;min-width:17px;height:17px;background:#1a3763}\n#selfmio-peaks .pin .pending:not(.short-name):after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}\n#selfmio-peaks .pin.next-pin .pending{background:#234fc9;box-shadow:0 0 0 3px #ffffff50,0 2px 6px #17315180}\n#selfmio-peaks .pin.standing{z-index:2}\n#selfmio-peaks .pin .tag-name{display:none;pointer-events:none}\n#selfmio-peaks .pin.standing .tag-name{display:block;position:absolute;top:calc(50% + 19px);left:50%;translate:-50% 0;font-size:11px;line-height:1.25;color:#fff;background:#132d52f5;font-weight:640;border-radius:6px;max-width:165px;width:max-content;box-shadow:0 2px 5px #132d5240;padding:4px 8px}\n#selfmio-peaks .pin.standing .tag-name.edge-low{top:calc(50% + 15px)}\n#selfmio-peaks .view .pin:hover{z-index:3}\n#selfmio-peaks .hand-off{pointer-events:none}\n#selfmio-peaks .routetag .link:hover{color:#ffefc6}\n#selfmio-peaks .panorama,#selfmio-peaks .pin{touch-action:pan-y;user-select:none;-webkit-user-select:none}\n#selfmio-peaks .routetag{min-height:40px;padding:0 9px;gap:3px;font-size:11.5px;line-height:1.25}\n#selfmio-peaks .routetag .link{min-height:40px;gap:2px}\n#selfmio-peaks .routetag .link svg{display:block}\n#selfmio-peaks .routetag.browse{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;min-height:44px;padding:0;gap:0}\n#selfmio-peaks .routetag.browse .route-caption{justify-content:center;text-align:center;gap:4px}\n#selfmio-peaks .browse .caption-tools{display:contents}\n#selfmio-peaks .routetag.browse .pan-arrow{width:100%;height:44px;display:grid;place-items:center;color:#fff}\n#selfmio-peaks .pan-arrow:disabled{opacity:.34}\n#selfmio-peaks .pan-arrow:first-child{grid-row:1;grid-column:1}\n#selfmio-peaks .pan-arrow:first-child svg{transform:rotate(180deg)}\n#selfmio-peaks .pan-arrow svg{display:block}\n#selfmio-peaks .pan-arrow:not(:disabled):hover{background:#ffffff1a}\n#selfmio-peaks .route-caption .link{min-height:40px;line-height:1.2}\n#selfmio-peaks .peak-name{display:inline-flex;align-items:center;gap:3px;pointer-events:auto;min-height:25px;line-height:1.13}\n#selfmio-peaks .peak-name:before{content:\"\";position:absolute;inset:-9px 0}\n#selfmio-peaks .peak-name:hover{color:#174cbe}\n#selfmio-peaks .test-list .steps.selected-peak{border-color:var(--peak-color)}\n#selfmio-peaks .test-list .steps.selected-peak h3{color:var(--peak-color)}\n:host{display:block;min-width:0;color-scheme:light dark;scroll-margin-top:90px}\n#selfmio-peaks{font-family:var(--font-body,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);font-size:14px}\n#selfmio-peaks button{cursor:pointer}\n#selfmio-peaks button:disabled{cursor:default}\n#selfmio-peaks button svg{flex:none}\n#selfmio-peaks .meta{font-size:12px;margin-inline-start:auto;font-weight:450;color:var(--sub)}\n#selfmio-peaks .line,#selfmio-peaks nav,#selfmio-peaks header{display:flex;justify-content:space-between;align-items:center;gap:8px}\n#selfmio-peaks a,#selfmio-peaks .link{color:var(--blue);font-weight:620;display:inline-flex;align-items:center;gap:5px;text-decoration:none}\n#selfmio-peaks .routetag .link{color:#ffdc91}\n#selfmio-peaks .line{font-size:13px;font-weight:550;margin-bottom:5px;color:var(--sub)}\n#selfmio-peaks .line a{min-height:32px}\n#selfmio-peaks nav{background:var(--paper);padding:0 12px;border-radius:var(--r);border:1px solid var(--edge);margin-bottom:10px;justify-content:space-around}\n#selfmio-peaks .tab{font-size:14px;min-height:46px;color:var(--sub);padding:6px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:580;position:relative}\n#selfmio-peaks .tab[aria-current=page],#selfmio-peaks .tab:hover,#selfmio-peaks .step:hover{color:var(--blue);font-weight:680}\n#selfmio-peaks .tab[aria-current=page]:before{content:'';position:absolute;bottom:0;left:15%;right:15%;height:3px;border-radius:4px;background:var(--blue)}\n#selfmio-peaks .test-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}\n#selfmio-peaks .steps,#selfmio-peaks .sheet>section{border:1px solid var(--edge);background:var(--paper);border-radius:var(--r);padding:14px}\n#selfmio-peaks .step{font-size:14px;min-height:44px}\n#selfmio-peaks .step-label{letter-spacing:-.25px}\n#selfmio-peaks dialog{width:min(440px,100%);background:var(--bg);color:var(--ink);border:0;max-width:100%;border-radius:18px;padding:0;max-height:92dvh;overscroll-behavior:contain}\n#selfmio-peaks dialog::backdrop{background:rgb(8 20 40/.5)}\n#selfmio-peaks header{padding:4px 10px 4px 16px;position:sticky;z-index:2;top:0;background:var(--paper);border-bottom:1px solid var(--edge)}\n#selfmio-peaks .close{display:grid;place-items:center;min-height:44px;width:44px;font-size:26px}\n#selfmio-peaks .sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}\n#selfmio-peaks .sheet p{color:var(--sub);margin-top:5px}\n#selfmio-peaks .sheet .steps{padding:10px 12px 3px}\n#selfmio-peaks .sheet .notice{font-size:13px;padding:0 4px 10px}\n#selfmio-peaks .badge{display:flex;gap:10px;align-items:center;margin-top:12px}\n#selfmio-peaks .badge p{font-size:13px;margin:0}\n#selfmio-peaks .badge svg{flex:none}\n@container peaks (min-width:651px){\n #selfmio-peaks .routetag.browse{display:flex;justify-content:center;font-size:13px;min-height:36px}\n #selfmio-peaks .routetag.browse .pan-arrow{display:none}\n}\n@container peaks (max-width:650px){\n #selfmio-peaks .view{aspect-ratio:auto;height:clamp(163px,48cqw,208px)}\n #selfmio-peaks .panorama{--skyroom:34px}\n #selfmio-peaks .medal .insignia{width:37px}\n #selfmio-peaks .award-title{font-size:14px}\n #selfmio-peaks .routetag{font-size:12px}\n #selfmio-peaks .award-info{padding-top:2px}\n #selfmio-peaks .tab{font-size:12px}\n}\n@media(max-width:760px){\n #selfmio-peaks nav{position:fixed;inset:auto 0 0;z-index:88;border-width:1px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:0;margin:0;padding:0 3px env(safe-area-inset-bottom);box-shadow:0 -4px 16px #13233e0a}\n #selfmio-peaks .tab{display:flex;flex-direction:column;gap:2px;min-height:59px;font-size:12px;line-height:1.2;padding:6px 0 5px}\n #selfmio-peaks .tab[aria-current=page]:before{top:-1px;bottom:auto}\n #selfmio-peaks dialog{height:100dvh;max-height:100dvh;width:100%;margin:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}\n #selfmio-peaks .sheet .steps-heading{margin-bottom:2px}\n #selfmio-peaks .sheet .steps{padding:8px 10px 3px}\n #selfmio-peaks .test-list{gap:8px}\n}\n@media(max-width:362px){\n #selfmio-peaks .tab{font-size:11px}\n #selfmio-peaks .step{font-size:13px;gap:5px}\n #selfmio-peaks .routetag{font-size:11px}\n #selfmio-peaks .line{font-size:12px}\n}\n@media(prefers-reduced-motion:reduce){#selfmio-peaks *{transition:none!important}}\n@media print{:host{display:none!important}}\n#selfmio-peaks dialog[open]{display:flex;flex-direction:column;overflow:hidden}\n#selfmio-peaks dialog header,#selfmio-peaks dialog nav{flex:none}\n#selfmio-peaks dialog .sheet{overflow-y:auto;overscroll-behavior:contain;display:block;position:relative}\n#selfmio-peaks .sheet>section+section{margin-top:10px}\n#selfmio-peaks dialog nav{position:static;margin:0;padding-bottom:0}\n@media(max-width:760px){\n #selfmio-peaks dialog .sheet{flex:1}\n}\n@media(max-height:780px) and (max-width:760px){\n #selfmio-peaks .view{height:153px}\n #selfmio-peaks .panorama{--skyroom:31px}\n #selfmio-peaks .medal .insignia{width:33px}\n #selfmio-peaks .medal{min-height:39px}\n #selfmio-peaks .routetag.browse{min-height:40px}\n #selfmio-peaks .routetag.browse .pan-arrow{height:40px}\n}\n#selfmio-peaks .save-route{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:6px 12px 9px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;margin-top:8px}\n.save-route .link{min-height:36px;font-size:14px;display:inline-flex;align-items:center}\n#selfmio-peaks .save-route small{font-size:12px;line-height:1.35;color:var(--sub)}\n\n/* The trail moves along fixed map coordinates. The captions and controls use the page language. */\n#selfmio-peaks[dir=rtl] .routetag.browse{direction:ltr}\n#selfmio-peaks[dir=rtl] .route-caption{direction:rtl}\n#selfmio-peaks[dir=rtl] :is(.step,.award-title,.award-cta,.peak-name,.save-route .link)>svg:last-child{transform:scaleX(-1)}\n#selfmio-peaks[dir=rtl] :is(.step-label,.peak-name,h2,h3,.award-title){letter-spacing:normal}\n#selfmio-peaks .steps-heading h3,#selfmio-peaks .step-label{overflow-wrap:anywhere;hyphens:auto}\n#selfmio-peaks .step .meta{max-width:45%}\n#selfmio-peaks .step .meta,#selfmio-peaks .award-title b{font-variant-numeric:tabular-nums}\n@media(max-width:370px){\n #selfmio-peaks .tab{font-size:clamp(10px,3.15vw,11px)}\n #selfmio-peaks .steps-heading h3{font-size:14px}\n}\n","https://api.disc-test.org/pay");
 })();

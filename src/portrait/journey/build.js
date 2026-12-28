@@ -20,19 +20,22 @@ function insert(source,token,value,after=false){
  if(source.split(token).length!==2)throw Error('Missing or ambiguous journey hook: '+token);
  return source.replace(token,()=>after?token+value:value+token);
 }
-module.exports=function buildJourney(base,paths,endpoint){
- const tests=[null,...require('../../locales/portrait/peaks-ru.json').map(([key,kind,name,dur,why,last])=>{
-  if(!Object.hasOwn(paths,key))throw Error('Unknown test '+key);
-  return {name,dur,kind,why,last,source:key,href:'/ru/'+paths[key]};
+module.exports=function buildJourney(base,paths,endpoint,L,prefix,questions){
+ const data=require('./copy')(L);
+ const tests=[null,...data.tests.map(t=>{
+  const key=t.source,why=L.lang==='ru'?t.why:questions[key]?.question;
+  if(!Object.hasOwn(paths,key)||[why,t.name,t.dur].some(x=>!x||/[<>"]/.test(x)))throw Error('Journey test '+L.lang+' / '+key+' '+why);
+  return {...t,why,href:prefix+paths[key]};
  })];
- const script=['(()=>{','"use strict";',...['progress','artwork','walk','cabinet','mount'].map(f=>read(f+'.js')),
+ const J={...data.j,home:prefix+'portrait/'};
+ const script=['(()=>{','"use strict";','const J='+JSON.stringify(J)+';',...['progress','artwork','walk','cabinet','mount'].map(f=>read(f+'.js')),
   'installJourney('+JSON.stringify(tests)+','+JSON.stringify(read('mountains.css'))+','+JSON.stringify(endpoint)+');','})();'].join('\n');
  new vm.Script(script);
  if(/<\/script/i.test(script))throw Error('Unexpected markup');
  const hash=crypto.createHash('sha256').update(script).digest('hex').slice(0,14);
  const file='journey.js';
  fs.writeFileSync(path.join(base,'portrait',file),script);
- const tag='<script defer src="/ru/portrait/'+file+'?v='+hash+'"></script>';
+ const tag='<script defer src="'+J.home+file+'?v='+hash+'"></script>';
  const css='<style>'+read('layout.css')+'</style>';
  const account=path.join(base,'portrait','index.html');
  const html=fs.readFileSync(account,'utf8');

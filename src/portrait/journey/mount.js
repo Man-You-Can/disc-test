@@ -5,7 +5,7 @@ function installJourney(tests,css,endpoint){
    if(localStorage.getItem('selfmio.resume')!=='1')return;
    // The session cookie belongs to the canonical API host, not a payment replica.
    const reply=await fetch(new URL(endpoint+'/portrait/me',location.href),{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang:'ru',journey:1,progressOnly:true}),signal:AbortSignal.timeout(2400)});
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang:J.lang,journey:1,progressOnly:true}),signal:AbortSignal.timeout(2400)});
    const r=await reply.json();
    if(r.ok&&Array.isArray(r.steps))return r.steps;
   }catch{}
@@ -33,7 +33,7 @@ function installJourney(tests,css,endpoint){
   }catch(error){
    host.remove();
    options.sidebar?.remove();
-   console.error('Selfmio: карта временно недоступна',error);
+   console.error('Selfmio map',error);
   }
  }
  window.smAccount=mount;
@@ -47,7 +47,7 @@ function installJourney(tests,css,endpoint){
   if(current===1){
    sidebar=document.createElement('aside');
    sidebar.className='sm-aside ym-hide-content no-print';
-   sidebar.setAttribute('aria-label','Мои тесты');
+   sidebar.setAttribute('aria-label',J.testsTitle);
    host.after(sidebar);
   }
   const transfer=pending(current,v,at,attempt);
@@ -67,7 +67,7 @@ function installJourney(tests,css,endpoint){
     const price=offer.querySelector('.basic .rates bdi');
     const sync=()=>{
      const amount=price?.textContent.trim();
-     jump.textContent='Выбрать отчёт '+tests[current].name+(amount?' от '+amount:'');
+     jump.textContent=J.pickReport+' · '+tests[current].name+(amount?' '+J.from+' '+amount:'');
     };
     sync();
     if(price){
@@ -79,10 +79,13 @@ function installJourney(tests,css,endpoint){
      window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-92),behavior:'instant'});
     };
     title.after(jump);
-    const credit=document.createElement('p');
-    credit.className='sm-credit no-print';
-    credit.innerHTML='Оплату личного отчёта в рублях зачтём при покупке <a href="/ru/portrait/#full">полного портрета личности</a>. Для зачёта укажите одну и ту же почту.';
-    offer.after(credit);
+    // The full profile credit applies to ruble orders only.
+    if(J.lang==='ru'){
+     const credit=document.createElement('p');
+     credit.className='sm-credit no-print';
+     credit.innerHTML='Оплату личного отчёта в рублях зачтём при покупке <a href="'+J.home+'#full">полного портрета личности</a>. Для зачёта укажите одну и ту же почту.';
+     offer.after(credit);
+    }
    }
   }
  };

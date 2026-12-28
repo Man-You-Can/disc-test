@@ -58,3 +58,33 @@ for(const [i,name] of files.entries()){
  assert(html.includes('window.smResult?.(')&&new RegExp('smResult\\?\\.\\([^,]+,'+(i+1)+'[,)]').test(html),name);
 }
 console.log('11 result hooks, all starts, cross-peak moves, reopens, optional steps, local state and purchases OK');
+// The same account data must work with every catalog. English is served at the root.
+const config=require('../site.config.json');
+const keys=Object.keys(require('../src/locales/portrait/journey/en.json')).sort();
+for(const lang of config.languages){
+ const prefix=lang===config.defaultLang?'':'/'+lang;
+ const read=f=>fs.readFileSync('docs'+prefix+'/'+f,'utf8');
+ const copy=require('../src/locales/portrait/journey/'+lang+'.json');
+ assert.deepEqual(Object.keys(copy).sort(),keys,lang);
+ const bundle=read('portrait/journey.js'),client=read('portrait/portrait.js');
+ new vm.Script(bundle);
+ const J=JSON.parse(bundle.match(/^const J=(.*);$/m)[1]);
+ assert.equal(J.lang,lang);assert.equal(J.home,prefix+'/portrait/');
+ assert.equal(J.save,copy.save);assert(client.includes(copy.password)&&client.includes('journey:records?1:undefined'));
+ assert(bundle.includes('lang:J.lang,journey:1,progressOnly:true'));
+ const catalog=JSON.parse(bundle.match(/installJourney\((\[null,.*?\]),"#selfmio/)[1]);
+ assert.deepEqual(catalog.slice(1).map(t=>t.kind),tests.slice(1).map(t=>t.kind));
+ const m=progress(catalog,0,{},[],()=>null,()=>assert.fail('write'),[],savedRows,J);
+ assert.deepEqual(m.state.done,path.state.done);
+ assert.deepEqual(m.groups.map(x=>x.peak),[copy.p1,copy.p2,copy.p3,copy.p4]);
+ assert(m.groups.every((_,i)=>m.achieved(i)));
+ const script=prefix+'/portrait/journey.js?v=';
+ assert(read('portrait/index.html').includes(script));
+ for(const [i,name] of files.entries()){
+  const page=read((name?name+'/':'')+'index.html');
+  assert.equal(catalog[i+1].href,prefix+'/'+(name?name+'/':''));
+  assert(page.includes(name==='iq-pilot'?bundle:script),lang+'/'+name);
+  assert(new RegExp('smResult\\?\\.\\([^,]+,'+(i+1)+'[,)]').test(page),lang+'/'+name);
+ }
+}
+console.log('Localized account and 11 result pages for each of',config.languages.length,'languages OK');

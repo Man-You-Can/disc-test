@@ -488,6 +488,183 @@ function portraitRoute(M,rows,topic){
 }
 
 'use strict';
+// The same short readings as on the test and in the result email. The account
+// stores only scale totals, so never reconstruct answers or result codes.
+function freeReading(M,T,row,copy){
+ const x=M.clean(row);
+ if(!x)throw Error('Missing result');
+ const {kind:k,v}=x;
+ const rank=M.rank(v),[i,j]=rank;
+ const unit={disc:T.diff,bf:T.percentiles,tp:T.percentiles,career:T.scales,at:T.means}[k];
+ const values=v.map((n,a)=>({
+   label:M.names[k][a],value:k==='at'?M.mean(n):String(n),
+   ratio:k==='at'?(n-100)/400:k==='career'?n/20:k==='disc'?(n+24)/48:n/100
+ }));
+ let title='',intro='',note='',sections=[];
+ if(k==='disc'){
+   // Keep ambiguous or flat scores neutral, as in the account.
+   if(v[i]<=2||v[i]===v[j]){
+     title=T.mixed;
+     intro=v[i]<=2?copy.flat:v.map((n,a)=>n===v[i]?M.names.disc[a]:'').filter(Boolean).join(' · ');
+     sections=v.map((n,a)=>[M.names.disc[a],copy.styles['DISC'[a]].traits.join(' · ')]);
+   }else{
+     const primary='DISC'[i],secondary=v[j]>=Math.max(3,Math.round(v[i]*.4))?'DISC'[j]:'';
+     const key=primary+secondary,profile=copy.profiles[key],style=copy.styles[primary];
+     title=key+' · '+profile.name;
+     intro=profile.summary;
+     sections=[[copy.strengths,...style.strengths],[copy.growth,...style.growth]];
+   }
+ }else if(k==='bf'){
+   const scores=v.slice(0,5);
+   const main=scores.reduce((a,n,b)=>Math.abs(n-50)>Math.abs(scores[a]-50)?b:a,0);
+   title=M.names.bf[main]+' · '+M.level(scores[main]);
+   intro=copy.bf.readings[main][scores[main]<=35?'L':scores[main]>=65?'H':'M'];
+   note=copy.bf.note;
+ }else if(k==='career'){
+   title=M.summary(x);
+   intro=copy.career.note;
+   // Never arbitrarily break a tie at the third position.
+   const cutoff=Math.max(10,v[rank[3]]);
+   sections=rank.filter(a=>v[a]>cutoff).map(a=>[M.names.career[a],copy.career.readings[a]]);
+ }else{
+   // Attachment means are stored in hundredths. The endpoints 2.50 and 3.50
+   // belong to the middle band, unlike the BFAS percentile cutoffs.
+   const band=k==='at'?n=>n<250?'L':n>350?'H':'M':n=>n<=35?'L':n>=65?'H':'M';
+   const key=v.map(band).join('');
+   [title,intro]=copy[k].profiles[key];
+   note=copy[k].note;
+   sections=k==='tp'?[copy.temperament[key]]:[[copy.today,copy.attachment[key].example,copy.attachment[key].practice]];
+ }
+ return {kind:k,title,intro,note,sections,values,unit,name:M.titles[k],derived:row.derived?T.derived:''};
+}
+
+const journeyCopy={"profiles":{"D":{"name":"達成者","summary":"目標に向かってまっすぐ、素早く進みます。自ら率先して動き、長い議論を経ずに決断し、反発を恐れません。状況を自分でコントロールし、目に見える成果を得ることを大切にしています。"},"I":{"name":"ムードメーカー","summary":"人とのつながりを通じて物事を動かします。すぐに打ち解け、熱意を周りに広げ、言葉と雰囲気で人を引きつけます。承認と生き生きとした交流を大切にする一方、形式的な手続きやルーティンにはすぐに疲れてしまいます。"},"S":{"name":"縁の下の力持ち","summary":"安定をつくり出す存在です。約束を守り、始めたことは最後までやり遂げ、人を支え、対立を和らげます。見通しの立つ環境、信頼関係、そして変化に慣れるための時間を大切にしています。"},"C":{"name":"アナリスト","summary":"事実と基準を拠り所にします。確認し、分析し、計画を立て、性急な決断を好みません。スピードや見栄えよりも、品質と正しさを大切にしています。"},"DI":{"name":"開拓者","summary":"推進力と人を惹きつける力が持ち味です。目標に向かって素早く動き、熱意で周りを巻き込みます。その場で決断できる一方、先を急ぐあまり、細かな点まで慎重に確かめるのが苦手なこともあります。"},"DC":{"name":"戦略家","summary":"品質を通じて成果を出すタイプです。自分にも他人にも厳しく、体系的に考え、根拠のない決断はしません。複雑な課題に強い一方、冷淡で批判的すぎると映ることもあります。"},"DS":{"name":"実務家","summary":"粘り強く、周りから頼りにされるタイプです。黙々と目標に向かって進み、始めたことは最後までやり遂げます。自分の判断で動けることと、安定した環境の両方を大切にするのが特徴です。"},"ID":{"name":"モチベーター","summary":"エネルギーと勢い。アイデアで人を惹きつけ、率先して動くことを恐れません。アイデアや目標を「売り込む」のは得意ですが、自分の力を過信し、細部を軽視してしまう恐れがあります。"},"IS":{"name":"メンター","summary":"温かさと思いやりが持ち味です。周りの人を安心させ、一人ひとりを支えながら、チームをまとめることができます。人間関係や場の雰囲気を大切にする一方、対立や厳しい要求は苦手です。"},"IC":{"name":"プレゼンター","summary":"よく練った考えを、正確に、説得力のある言葉で伝えられます。人との会話を楽しみながらも、事実を大切にします。思いついたことをすぐに話すか、慎重に確かめてから話すかで迷うこともあります。"},"SI":{"name":"調整役","summary":"穏やかで親しみやすく、周りが安心して話せる雰囲気をつくります。人と人との間に立って対立を和らげ、チームを支えます。頼みを断ったり、反対の多い決定を貫いたりするのは苦手です。"},"SC":{"name":"スペシャリスト","summary":"丁寧な仕事ぶりで、周りから頼りにされます。ルールを守り、慌てず着実に仕事を進め、最後までやり遂げます。自分に求められることが明確で、安定した環境を好みます。急な変化や強いプレッシャーには負担を感じやすいほうです。"},"SD":{"name":"実行者","summary":"粘り強さと忍耐。余計な議論に時間を費やさず、静かに、しかし確実に物事を成果へと導きます。長期にわたって頼りになる存在ですが、周りからは頑固に見えることもあります。"},"CD":{"name":"完璧主義者","summary":"高い基準を掲げ、それを貫く意志の強さがあります。自分にも周りにも正確さを求め、間違いにすぐ気づき、ためらわずに指摘します。高度な専門知識を要する課題に強い一方、厳しすぎる、近寄りがたいと思われることもあります。"},"CS":{"name":"エキスパート","summary":"正確さと一貫性。じっくりと考えて仕事に取り組み、細部を確認し、実績のある方法を用います。頼れる専門家ですが、不確実さや急な変化は苦手です。"},"CI":{"name":"コンサルタント","summary":"複雑な問題をじっくり掘り下げ、わかりやすい言葉で人に説明できます。慎重に結論を出す一方で、人と気軽に話せるのも持ち味です。もう一度確かめるか、わかったことを先に伝えるかで迷うこともあります。"}},"styles":{"D":{"strengths":["素早く決断し、その責任を自ら引き受けます","危機的な状況でも動じず、周りが迷っているときに行動できます","高い目標を掲げ、やり遂げます","曖昧さを残さず、率直に話します"],"growth":["自分より慎重な人やペースの遅い人に苛立ちを感じやすい","代替案を聞かずに、自分の決定を押し通しがち","歯に衣着せぬ物言いが、相手には圧力と受け取られることがある"],"traits":["率直","決断力がある","結果志向","自立的","要求水準が高い"]},"I":{"strengths":["誰とでもすぐに打ち解け、好感を持たれます","チームを鼓舞し、やる気を引き出します","アイデアが豊富で、他の人が問題と見るところにチャンスを見出します","困難な状況でも前向きさを失いません"],"growth":["その場の勢いで約束をし、後で守るのが難しくなることがある","細部や期限への注意が不足しがち","聞くよりも話す方が多くなりがち"],"traits":["社交的","楽観的","表現力豊か","説得力がある","思い立ったらすぐ動く"]},"S":{"strengths":["長期にわたって安心して任せられる存在です","人の話に耳を傾け、支えることができます","辛抱強く、着実に仕事を進めます","チームをまとめ、対立を和らげます"],"growth":["たとえ有益な変化であっても抵抗を感じやすい","断ることや自分の立場を主張することが苦手","波風を立てないように、反対意見を飲み込んでしまう"],"traits":["忍耐強い","頼りになる","穏やか","人への気配りがある","一貫している"]},"C":{"strengths":["細部まで注意を払い、質の高い仕事をします","論理的かつ客観的に物事を判断します","リスクを見通し、計画を立てることができます","規律正しく、決めたことを最後まで守ります"],"growth":["完璧を求めるあまり、仕上げに時間がかかって期限に遅れがち","自分にも他人にも批判的になりすぎる","分析に夢中になり、なかなか行動に移せない"],"traits":["正確","分析的","慎重","体系的","感情を表に出さない"]}},"flat":"バランス型のプロフィールです。突出したスタイルはありません。多くの場合は行動の柔軟性を示しますが、回答に迷いがあった可能性もあります。主要スタイルは最も高い値をもとに判定しています。","strengths":"強み","growth":"成長のポイント","bf":{"kind":"traits","name":"ビッグファイブ","labels":["経験への開放性","誠実性","外向性","協調性","神経症傾向"],"min":1,"max":99,"percentile":true,"note":"各特性の得点は1〜99で表します。この数字は、100人のうち何人があなたより低い得点だったかを示し、50がちょうど真ん中です。得点が高い場合にも低い場合にも、それぞれ強みと気をつけたい点があります。","readings":[{"L":"実践を重んじるタイプです。実績があり、わかりやすく、役に立つものを大切にします。抽象的な議論や実験には、直接の効果が見えるときに関心が向きます。そのぶん、常識と安定が求められる場面で頼りにされます。","M":"意味があれば新しいものを受け入れますが、新しさそのものを追い求めはしません。アイデアや本に夢中になることもあれば、慣れたやり方で落ち着いて働くこともあり、状況しだいです。","H":"新しい考え方や本、初めて訪れる場所、意外なものの見方に惹かれます。物事のつながりによく気づき、仕組みを探るのが好きで、美しいものにも心を動かされます。単調な作業には飽きやすく、「昔からこうだから」という説明だけでは納得しにくいでしょう。仕事でも、自分なりに工夫したり試したりできる余地を大切にします。"},{"L":"そのときの気分に合わせて柔軟に動き、予定も気軽に変えられます。細かな決まりに縛られるのは苦手です。臨機応変に対応できる一方で、締め切りを守ったり、決まった作業を続けたり、細かな点まで気を配ったりするのに苦労することがあります。通知を設定したり、簡単なルールを自分で決めたりすると役立ちます。","M":"大切なことにはきちんと取り組み、それ以外ではほどよく肩の力を抜けます。計画は立てますが、状況に合わせて柔軟に変えられます。身の回りも必要に応じて整えます。","H":"約束を守り、計画を立て、始めたことを最後までやり遂げます。物事を整えるのが自然にでき、周りから頼りにされます。その反面、肩の力を抜いて任せるのが難しく、人のいいかげんさに強くいらだつことがあります。"},{"L":"エネルギーを大切に使います。少人数の付き合い、深い会話、一人の時間を好みます。注目の的になろうとせず、急いで発言もしません。そのぶん、話す前によく考えます。","M":"人といるのも一人で過ごすのも、どちらも心地よく感じます。話の中心になることもあれば、聞き役に回ることもあり、場面と相手しだいです。","H":"人と会ったり、いろいろな活動に参加したりすると元気が出ます。初対面でもよく話し、自分から動くほうです。静かな場所で一人で過ごす時間が長引くと、退屈しがちです。自分からはあまり話さない人も発言できるよう、少し間を置くとよいでしょう。"},{"L":"率直で、人に流されません。思ったことを口にし、議論も恐れず、人の気持ちより目の前の仕事を優先します。交渉や厳しい判断の場面では役に立ちますが、人間関係ではきつい印象を与えることがあります。","M":"人に気を配りながらも、必要なときは自分の考えを通せます。喜んで手を貸しますが、自分を犠牲にするほどではありません。","H":"人との関係を大切にします。相手の気持ちに寄り添い、進んで手を貸します。きつい言い方を避け、お互いに納得できるところを探すので、周りの人は一緒に働きやすいと感じるでしょう。一方、自分の考えを通したほうがよい場面でも譲ってしまうことがあります。"},{"L":"気持ちが安定しています。プレッシャーにも落ち着いて対応し、不安になることは少なく、すぐに立ち直ります。その反面、現実のリスクや人の不安を軽く見てしまうことがあります。","M":"ストレスへの反応は多くの人と同じくらいです。心配したり腹を立てたりすることはあっても、たいていはすぐに落ち着きを取り戻します。","H":"ストレスを強く感じやすく、心配したり迷ったりすることが多いほうです。嫌なことがあると、気持ちを切り替えるのに時間がかかることもあります。敏感なぶん、リスクに早く気づけますが、気疲れもしやすいでしょう。どうすれば気持ちが落ち着くかを知っておき、不安を一人で抱え込まないことが大切です。"}]},"career":{"kind":"interest","name":"職業興味診断","labels":["ものづくり","調査・研究","創作","人を支える","企画・事業","整理・管理"],"max":20,"note":"6つの分野ごとに、5つの活動に対する評価をそれぞれ0〜4点で採点し、合計します。合計点が高いほど関心が強いことを示します。能力を測るテストではありません。","readings":["手触りのある成果が見たいですか？自分で組み立て、試行錯誤し、改善できる課題を探してください。","まだ確定的な答えのない質問に興味があります。事実を比較し、説明を検証する仕事も面白そうです。","独自の表現方法を見つけるのが面白いです。複数の案を提示し、最も優れたものを完成させるような課題も検討してください。","誰かのために新しいスキルを習得したり、課題を解決したりした瞬間を喜ばせるのが好きです。相手の反応をリアルタイムで受け止めながら活動するのが心地よいです。","説得と意思決定に興味あり、パートナーとの対話を重視する","バラバラな情報を体系的に整理する。正確さ、順序、細部への注意が成果を左右する課題を探す。"]},"tp":{"kind":"pair","name":"気質診断テスト","labels":["外向性","情緒の安定性"],"min":1,"max":99,"percentile":true,"note":"100人のうち、あなたより得点が低い人の数を示しています。","profiles":{"HH":["多血質","会話を盛り上げるのが得意で、予定が変わってもすぐに適応できる傾向があります。"],"HL":["胆汁質","自分から進んで行動することが多く、思うように進まないときは、強く反応することがあります。"],"LH":["粘液質","まずは相手の話に耳を傾け、予定が変わっても落ち着いて対応できるほうです。"],"LL":["憂うつ質","少人数で過ごすのを好み、緊張した会話を後から何度も思い返すことがあります。"],"MH":["多血質 / 粘液質","予定が変わっても落ち着いて対応できるほうです。相手や場面によって、自分から話しかけることもあれば、聞き役に回ることもあります。"],"ML":["胆汁質 / 憂うつ質","周りの緊張を敏感に感じ取るほうです。話すと気持ちが楽になるときもあれば、一人で考えたいときもあります。"],"HM":["多血質 / 胆汁質","自分から話しかけるのが得意なほうです。思いがけない出来事への反応は、その出来事が自分にとってどれほど重要かによって変わります。"],"LM":["粘液質 / 憂うつ質","まずは相手の話を聞くことが多いようです。予定の変更をすぐに受け入れられるときもあれば、気持ちの切り替えに時間がかかるときもあります。"],"MM":["特定の気質に偏らないタイプ","特定の気質に偏りはありません。どんな場面で自分から動き、どんな場面で様子を見ることが多いか、振り返ってみましょう。"]}},"at":{"kind":"pair","attachment":true,"name":"愛着スタイルテスト","labels":["関係への不安","親密さの回避"],"max":100,"note":"このマップは、あなたの回答が示す「ある関係」を描いています。別の時期には異なる可能性があります。これからはなびてパートナーの感情やカップルの相性を判断することはできません。","profiles":{"LL":["安定型に近い傾向","これらの関係において、あなたはお互いに異なる計画を持っていても、依然として近しい関係を感じることができています。回答から判断すると、あなたはお互いにサポートを求め、受け入れることが比較的容易です。"],"LM":["不安は低め、回避は中程度","あなたは、会話の一時停止を関係への脅威として稀に受け取ります。しかし、個人的なことを共有することがどれだけ容易かについては、個別の回答がよりよく示しています。"],"LH":["回避型に近い傾向","あなたは関係の強さをあまり疑いません。しかし、あなたがどれだけサポートを必要としているかを示す必要があるかもしれないという考えは、少し気恥ずかしいかもしれません。"],"ML":["不安は中程度で、親しくなりやすい","あなたには、個人的なことを話し、サポートを受け入れることが比較的容易です。しかし、パートナーからのあなたのへの関心は、あまり明確ではありません。"],"MM":["どちらの得点も中程度","回答の傾向に、どちらが明確に優位にあるとは言い難いです。多くの「部分的」な回答や、全く異なる出来事に対する反応から、平均値が導き出される可能性があります。"],"MH":["不安は中程度、回避は高め","回答には、内緒に抱える傾向が顕著です。この際、パートナーとの距離が遠ざかることへの恐れはどのくらいでしょうか。具体的な状況で詳しく確認してください。"],"HL":["不安型に近い傾向","あなたは通常、接近し、サポートを受け入れるのが容易です。通常のコミュニケーションが変化すると、すぐに疑心暗鬼になる可能性があります。あなたはパートナーにとって、以前と同じくらい重要ですか。"],"HM":["不安は高め、回避は中程度","回答には、パートナーにとって自分がどれほど重要かという心配が頻繁に見られます。自分の感情を表現する準備は中程度です。"],"HH":["恐れ・回避型に近い傾向","回答にはすぐに二つの傾向が見えます。パートナーが遠ざかるかもしれないことに対して強く心配する一方で、自分にとっての親密さがどれほど重要かを示すのが難しいこともあります。"]}},"today":"今日試してみること","temperament":{"HH":["主張性","AS","新しい仕事を引き受ける前に、まず何を終えるか決めましょう。"],"HL":["主張性","AS","議論を終える前に、反対意見がないか聞いてみましょう。"],"LH":["主張性","AS","会議前に提案を共有し、議題に取り上げてもらいましょう。"],"LL":["主張性","AS","議題を事前に確認し、伝えたいことを一つ用意しましょう。"],"MH":["主張性","AS","次の会議で発言したタイミングと、人の話を聞いて考えが変わった点を書いてみましょう。"],"ML":["主張性","AS","次の会議で発言したタイミングと、人の話を聞いて考えが変わった点を書いてみましょう。"],"HM":["主張性","AS","議論を終える前に、反対意見がないか聞いてみましょう。"],"LM":["主張性","AS","会議前に提案を共有し、議題に取り上げてもらいましょう。"],"MM":["主張性","AS","次の会議で発言したタイミングと、人の話を聞いて考えが変わった点を書いてみましょう。"]},"attachment":{"LL":{"example":"議論の後に依然として怒りを感じつつ、依然として一緒にいると感じることができます。そのため、あなたはお互いに議論に時間をかけることが容易かもしれません。","practice":"過去にあなたを和解させたものは何でしたか。パートナーに、繰り返したいと願う具体的な一つの行動を名付けましょう。"},"LM":{"example":"あなたには、困難な一日の後にパートナーがそばにいることが好きかもしれません。しかし、そのことが起こったことをまだ話したくありません。そのような瞬間、最も心地よいのは、会話、静かな同席、それとも自分ひとりの時間ですか？","practice":"次の困難な夜に、あなたにとって最も適切なサポートを一言で言ってみてください。"},"LH":{"example":"身近な人が「どうですか？」と聞いてきた時、最初の答えは「大丈夫です」になることがあります。その後に、本当に一人で悩みを抱えることを望むのか観察してみてください。","practice":"関わりを望むなら、一度にすべてを話す必要のない、一つだけの小さなお願いを選んでください。"},"ML":{"example":"いつもの温かいメッセージの代わりに、短い「了解」が返ってきた時、あなたの間で何か問題があるのではないかという疑問が湧き上がるかもしれません。そこで、この話題について話す準備があなたに必要になるでしょう。","practice":"気づいた変化から始めて、それから一つのオープンな質問を投げかけてみてください。そうすれば、パートナーは何が起きているか話す機会を得られます。"},"MM":{"example":"二人きりの夜と、喧嘩後の間隔について、どのように回答されましたか。落ち着いている時と、対立が激しい時で、個人的なことを話すのが同じくらい容易ですか。","practice":"オープンに話せる一つの会話思い出してください。何かが役立っていたでしょうか。時間、場所、パートナーの言葉。これらの条件のいずれかを試してみてください。"},"MH":{"example":"率直な会話の後、少し離れてしまうかもしれません。静かに休みたいのか、パートナーがどのように受け止めたかを知る必要があるのか、それらを耳に傾けましょう。","practice":"あなたが休む必要がある場合、あなたが話し合いに戻れる時間を示してみてください。本当にあなたにとって適した時間を選びましょう。"},"HL":{"example":"喧嘩の後は、話をするよりも待つのほうが難しいことがあります。まだ和解する時期がわからないと、その間が関係が危ういサインに見えることもあります。","practice":"待つのが難しい場合は、次の連絡について話し合ってみてください。これは、まだ双方が議論の準備ができていなくても答えることができる、小さなお願いです。"},"HM":{"example":"パーティでパートナーからの関心が不足していると感じることもあります。その瞬間、推測に引き込まれ、今本当に何を望んでいるのかというより単純な質問を見逃してしまうことがあります。","practice":"具体的な一つのニーズを自分の中で名前をつけましょう。もし快適であれば、それを満たすための小さな一歩を提案してみてください。"},"HH":{"example":"本気の会話の後、時には温かい返答を聞きながら、一人の時間にも欲しくなります。両方のニーズはどちらも重要です。異なるタイミングで生じることもあります。","practice":"安心感を感じている時、連絡を維持したいという願望と、今重要である境界線を言葉にしてみましょう。詳細は後回しにします。"}}};
+function classifySocionics(scores) {
+  if(!Array.isArray(scores)||scores.length!==4||!Array.from(scores).every(n=>Number.isInteger(n)&&n>=0&&n<=32))
+    throw new Error('Invalid socionics scores');
+  const sides=scores.map(n=>n<14?0:n>18?1:null);
+  const candidates=sides.reduce((ids,side)=>ids.flatMap(id=>side==null?[2*id,2*id+1]:[2*id+side]),[0]);
+  return {sides,ids:candidates.length<=2?candidates:[]};
+}
+function profile(scores) {
+  if (!Array.isArray(scores) || scores.length !== 4 ||
+      !scores.every(n => Number.isInteger(n) && n >= 0 && n <= 5)) throw Error('Bad profile');
+  const poles = scores.map((n, i) => 2 * i + Number(n >= 3));
+  return {scores, poles, index:poles.reduce((acc,p) => 2*acc+(p%2),0)};
+}
+function classify(scores){
+ const max=Math.max(...scores);
+ const ids=scores.map((n,i)=>i).filter(i=>scores[i]>=max-2).sort((a,b)=>scores[b]-scores[a]);
+ return max<13||ids.length>2?[]:ids;
+}
+'use strict';
+// A pending result lives in its original tab until the visitor chooses to import.
+// Never upload raw responses, dialogue text or journal entries.
+function journeyRecords(T,esc,date){
+ const J=T.j;
+ const {tests,axes,socio,labels,names,types,topics,levels,note}=T.records;
+ const extra=k=>Object.hasOwn(tests,k);
+ const key=k=>'selfmio.pending.'+k;
+ function local(get){
+  return Object.keys(tests).map(k=>{
+   const x=get(key(k),true);
+   if(x?.kind!==k||!Number.isSafeInteger(x.at)||x.at<1609459200000||x.at>Date.now()+600000)return;
+   const v=x.v,[,len,hi]=tests[k];
+   if(!Array.isArray(v)||v.length!==len||!v.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=(k==='iq'&&i===4?23:hi)))return;
+   if(k==='iq'&&v.reduce((a,b)=>a+b)>24)return;
+   return {kind:k,at:x.at,v};
+  }).filter(Boolean);
+ }
+ function describe({kind:k,v}){
+  if(k==='iq'){
+   const right=v.slice(0,4).reduce((a,b)=>a+b);
+   return [J.iqRight+' · '+right+J.sep+'24',J.iqSkip+' · '+v[4]+' · '+(40+right*5)+J.sep+'160. '+J.iqInfo,J.iqLabels];
+  }
+  if(k==='eq')return [J.eqName,J.eqCount,topics];
+  if(k==='types'){
+   const p=profile(v);
+   return [names[p.index],p.poles.map(i=>labels[i]).join(' · '),[0,2,4,6].map(i=>labels[i]+' / '+labels[i+1])];
+  }
+  if(k==='socionics'){
+   const {ids,sides}=classifySocionics(v);
+   return [ids.map(i=>socio[i]).join(' '+J.or+' ')||J.mixed,sides.map((s,i)=>s===null?J.socMid:axes[i][s]).join(' · '),axes.map(a=>a.join(' / '))];
+  }
+  if(k==='enneagram')return [classify(v).map(i=>types[i]).join(' '+J.or+' ')||J.noType,J.max20,types];
+  return ['GAD-7',J.decrypt,[]];
+ }
+ function show(x){
+  const [title,lead,list]=describe(x),k=x.kind,max=tests[k][2];
+  const bars=list.map((name,i)=>{
+   const n=x.v[i],pair=k==='socionics'||k==='types';
+   return '<div class="scale"><div class="row"><span>'+esc(name)+'</span><bdi>'+(pair?(max-n)+' / '+n:n+J.sep+max)+'</bdi></div>'+
+    '<div class="rail" aria-hidden="true"><i style="inset-inline-start:0;width:'+100*n/max+'%"></i></div></div>';
+  }).join('');
+  return '<h3>'+esc(title)+'</h3><p class="sm-lead">'+esc(lead)+'</p>'+
+   (bars?'<div class="table">'+bars+'</div>':x.id?'<button class="link" data-do="unlock:'+esc(x.id)+'">'+J.openScore+'</button>':'');
+ }
+ const title=k=>tests[k][0];
+ function archive(x,button){
+  return '<details class="line" id="entry-'+esc(x.id)+'"><summary>'+esc(title(x.kind))+' · '+date(x.at)+'</summary>'+show(x)+
+   button('remove:'+esc(x.id),T.remove,'link danger')+'</details>';
+ }
+ function options(list,M){
+  const normal=list.map((x,i)=>x.kind==='anxiety'?'':'<label class="check"><input type="checkbox" name="kind" value="'+i+'"><span>'+
+   esc(extra(x.kind)?title(x.kind):M.titles[x.kind])+' · '+date(x.at)+'<br><small>'+esc(extra(x.kind)?describe(x)[0]:M.summary(x))+'</small></span></label>').join('');
+  const ax=list.findIndex(x=>x.kind==='anxiety');
+  const all=list.length-(ax>=0?1:0)>1?'<button type="button" class="link" id="sm-select">'+(ax>=0?J.selectOther:J.selectAll)+'</button>':'';
+  return all+normal+(ax<0?'':'<section class="line"><label class="check"><input type="checkbox" id="sm-private" name="kind" value="'+ax+'"><span>'+esc(title('anxiety'))+' · '+date(list[ax].at)+'<br><small>'+J.privateConsent+'</small></span></label>'+
+   '<div id="sm-lock" hidden><label>'+J.password+'<input name="secret" type="password" maxlength="160" minlength="10" autocomplete="new-password" class="ym-disable-keys" disabled></label>'+
+   '<small>'+J.length+'</small>'+
+   '<label>'+J.repeat+'<input name="repeat" type="password" maxlength="160" autocomplete="new-password" class="ym-disable-keys" disabled></label></div></section>');
+ }
+ function setup(form){
+  const a=form.querySelector('#sm-private'),b=form.querySelector('#sm-select');
+  if(b)b.onclick=()=>{
+   const inputs=[...form.querySelectorAll('[name=kind]:not(#sm-private)')],flag=inputs.some(el=>!el.checked);
+   inputs.forEach(el=>el.checked=flag);
+   b.textContent=flag?J.clear:(a?J.selectOther:J.selectAll);
+  };
+  if(a)a.onchange=()=>{
+   const panel=form.querySelector('#sm-lock');panel.hidden=!a.checked;
+   for(const input of panel.querySelectorAll('input')){
+    input.disabled=!a.checked;input.required=a.checked;if(!a.checked)input.value='';
+   }
+  };
+ }
+ // Version 1. Only a fixed-length envelope is stored. Bind it to the owner and date.
+ const encode=s=>new TextEncoder().encode(s);
+ async function cipher(x,email,password,open){
+  if(!globalThis.crypto?.subtle)throw Error(J.unsupported);
+  const bytes=open?Uint8Array.from(x.v.match(/../g),s=>parseInt(s,16)):crypto.getRandomValues(new Uint8Array(45));
+  const pass=await crypto.subtle.importKey('raw',encode(password.normalize('NFC')),'PBKDF2',false,['deriveKey']);
+  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},pass,{name:'AES-GCM',length:256},false,[open?'decrypt':'encrypt']);
+  const spec={name:'AES-GCM',iv:bytes.slice(16,28),additionalData:encode('ax1:'+email+':'+x.at)};
+  if(open)return new Uint8Array(await crypto.subtle.decrypt(spec,aes,bytes.slice(28)))[0];
+  bytes.set(new Uint8Array(await crypto.subtle.encrypt(spec,aes,new Uint8Array(x.v))),28);
+  return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
+ }
+ async function prepare(items,f,email){
+  const x=items.find(r=>r.kind==='anxiety');
+  if(!x)return {items};
+  const pass=f.get('secret');
+  if(!pass||pass.trim().length<10||pass!==f.get('repeat'))throw Error(J.mismatch);
+  const v=await cipher(x,email,pass,false);
+  return {items:items.map(r=>r===x?{...x,v}:r),privateConsent:true};
+ }
+ function unlock(x,email,modal,inside){
+  if(x?.kind!=='anxiety')return;
+  modal(title('anxiety')+' · '+date(x.at),'<label>'+J.decrypt+'<input type="password" required name="secret" class="ym-disable-keys" autocomplete="off" maxlength="160"></label>',J.open,async f=>{
+   let n;
+   try{n=await cipher(x,email,f.get('secret'),true)}catch{throw Error(J.wrong)}
+   if(n>21)throw Error(T.data);
+   if(!inside.closest('dialog')?.open)return;
+   inside.innerHTML='<h2 id="modalHeading">GAD-7 · '+n+J.sep+'21</h2><strong>'+esc(levels[Math.min(3,Math.floor(n/5))])+'</strong><p>'+esc(note[1])+'</p><p>'+esc(note[2])+'</p>';
+  });
+ }
+ return {extra,local,title,show,archive,options,setup,prepare,unlock,key};
+}
+
+'use strict';
 function mountPortrait(endpoint,blocks,T){
  const $=s=>document.querySelector(s),root=$('#profile'),dialog=$('#modal'),inside=$('#inside');
  const M=portraitModel(T),bf=bfScoring(),career=careerModel();
@@ -578,7 +755,7 @@ function mountPortrait(endpoint,blocks,T){
    sessionId='';clearLegacy();account=null;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
-   try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');
+   try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
      for(const k of ['iq','eq','types','socionics','enneagram','anxiety'])sessionStorage.removeItem('selfmio.pending.'+k);
      localStorage.removeItem('selfmio.resume');
    }catch{}
@@ -744,6 +921,87 @@ function mountPortrait(endpoint,blocks,T){
    <div class="library${account?' signed-in':''}">${reports}${account?'<section class="panel" id="history" tabindex="-1"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}</div>
    ${otherTests()}`;
    root.querySelector('#auth-slot').append(auth);
+// Runs in mountPortrait.render so all existing login, order, matching,
+// credit and free PDF actions keep their original data and event handlers.
+if(window.smAccount){
+ const J=T.j;
+ const layout=root.querySelector('.route-layout');
+ const methodsPanel=layout.querySelector('.timeline');
+ const rec=layout.querySelector('.choose-topic');
+ const full=layout.querySelector('#full');
+ const map=document.createElement('div'),side=document.createElement('aside');
+ map.className='sm-trail';side.className='sm-aside';
+ side.setAttribute('aria-label',T.myTests);
+ const main=document.createElement('div');main.className='sm-main';
+ const featured=document.createElement('section');featured.className='sm-current panel';
+ const extra={};
+ for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+ const combined={...p,...extra};
+ const selected=Object.values(combined).filter(x=>!x.derived).sort((a,b)=>b.at-a.at)[0];
+ function showSaved(x){
+  const k=x.kind;
+  if(records.extra(k)){
+   const t=T.records.tests[k],path=window.smTestPaths?.[k];
+   featured.innerHTML='<div class="eyebrow">'+esc(t[0])+' · '+date(x.at)+'</div>'+records.show(x)+
+    (path?'<div class="sm-bar"><a href="'+esc(path)+'">'+esc(T.again)+' '+T.arrow+'</a></div>':'');
+   return;
+  }
+  const report=freeReading(M,T,x,journeyCopy);
+  const localMatch=matchesLocal(x,local);
+  const detailsPath={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[k];
+  const jump=localMatch&&detailsPath?'<a class="btn" data-checkout="'+k+'" href="'+detailsPath+'">'+esc(J.openScore)+' '+esc(M.titles[k])+'</a>':'';
+  const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
+   k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
+  const title=esc(report.title),lead=esc(report.intro);
+  featured.innerHTML='<div class="eyebrow">'+esc(M.titles[k])+' · '+date(x.at)+'</div><h2>'+title+'</h2>'+
+   '<p class="sm-lead">'+lead+'</p><div class="sm-bar">'+jump+reportLink(x)+'</div>'+
+   '<details><summary>'+esc(J.scales)+'</summary>'+details(x)+'</details>'+
+   '<div class="sm-links">'+related+'</div><div class="sm-bar">'+freeButton(x,'free:'+k)+'</div>';
+ }
+ if(selected)showSaved(selected);
+ const reveal=(id,k)=>{
+  if(!Object.hasOwn(combined,k)){
+   if(account&&available.some(x=>x.kind===k)){
+    root.querySelector('#import').scrollIntoView({block:'start'});
+    return true;
+   }
+   return false;
+  }
+  if(matchesLocal(combined[k],local)&&['disc','bf','career','tp'].includes(k))return false;
+  showSaved(combined[k]);featured.scrollIntoView({block:'start'});return true;
+ };
+ // The signed-in map reflects saved results. Pending imports stay on this device.
+ window.smAccount(map,{profile:combined,historyRows:rows,sidebar:side,openSaved:reveal,paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
+ if(map.dataset.ready){
+  // The account remains usable without the map script or when scripts are cached across a release.
+  layout.before(map);
+  const info=root.querySelector('#import');
+  if(selected&&canImport&&!account){
+   // The featured result and its existing order link stay above import details.
+   info.classList.add('sm-import');
+   const sourceText=info.querySelector('.source').firstChild;
+   if(sourceText?.nodeType===Node.TEXT_NODE)sourceText.remove();
+  }
+  const ring=layout.querySelector('.ring');
+  methodsPanel.querySelector('h2').textContent=T.lang==='ru'?'Разделы полного портрета':T.full+' · '+T.myTests;
+  methodsPanel.querySelector('.row a').replaceWith(ring);
+  if(selected)main.append(featured);
+  if(selected&&canImport&&!account)main.append(info);
+  main.append(rec,full,methodsPanel);
+  layout.replaceChildren(main,side);
+  root.querySelector('.more')?.remove();
+  if(/^#result-[a-z]+$/.test(location.hash)){
+   const k=location.hash.slice(8);
+   if(Object.hasOwn(combined,k)){
+    showSaved(combined[k]);requestAnimationFrame(()=>featured.scrollIntoView({block:'start'}));
+   }
+   history.replaceState(null,'',location.pathname);
+  }
+  lastCount=count;
+  return;
+ }
+}
+
    // Only animate new progress. Replay from base camp is a separate action.
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
@@ -962,7 +1220,7 @@ function mountPortrait(endpoint,blocks,T){
      if(records&&!order&&location.hash==='#save'){
        history.replaceState(null,'',location.pathname);
        if(fresh().length)importPanel();
-       else msg(account?T.saved:'В этой вкладке нет новых результатов. Вернитесь к тесту и нажмите «Сохранить в кабинете».');
+       else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
@@ -976,4 +1234,4 @@ function mountPortrait(endpoint,blocks,T){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"マイプロフィール","login":"ログイン","logout":"ログアウト","loading":"結果を読み込んでいます…","noscript":"ログインと結果の保存には JavaScript を有効にしてください。","go":"マイページへ","intro":"結果を保存して各診断の関連を確認し、購入したレポートを閲覧できます。","savedIntro":"保存した結果と個人レポートです。","ready":"5つの診断結果のつながりを見てみましょう。","device":"この端末","importLocal":"端末の結果を追加","saveLogin":"ログインして結果を保存","mailLogin":"メールでログイン","found":"この端末から追加する結果を選べます。","next":"次の診断","resume":"41問目から再開","minutes":"約{n}分","ahead":"未完了","derived":"ビッグファイブから算出","free":"無料で受ける","myTests":"診断一覧","overlap":"ビッグファイブには気質診断の40問が含まれ、完了すると両方の結果が出ます。","reports":"マイレポート","freeReports":"無料レポート","purchases":"購入済みレポート","freeEmpty":"テストを受けると、最初の無料レポートをダウンロードできます。","freeError":"PDFを作成できませんでした。もう一度お試しください。","emptyReports":"購入した個人レポートがここに表示されます。","orderEmail":"購入時のメールアドレスでログインしてください。","retention":"PDF は送信後30日以内にダウンロードしてください。","refresh":"状況を確認","findReports":"ログインしてレポートを探す","download":"PDF ダウンロード期限","checkMail":"メールをご確認ください。完成したレポートがここに表示されます。","history":"履歴","historyInfo":"直近の保存結果を使用します。保存期間は365日です。","remove":"記録を削除","erase":"プロフィールを削除してログアウト","removeQ":"記録を削除しますか？","eraseQ":"プロフィールを削除しますか？","removeInfo":"履歴からこの記録が消えます。","eraseInfo":"保存した結果がすべて削除され、全端末でログアウトします。","stays":"注文と端末内のデータは残ります。","deleted":"削除しました。","stable":"情緒安定性","mixed":"特定の傾向が強くない混合型","below":"平均より低い","average":"平均的","above":"平均より高い","diff":"選択回数の差 −24 ～ +24","percentiles":"BFAS 推定パーセンタイル","scales":"20点満点","means":"5点満点の平均","negotiation":"私の交渉スタイル","tasks":"興味を引かれる仕事","intimacy":"親密さについての伝え方","pressure":"プレッシャーによる変化","team":"チームでの働き方","social":"I の傾向があり、自己主張よりも熱意が強めです。関係づくりは得意でも金額の提示に迷うなら、最低条件を先に書きましょう。","ask":"提案の前に相手が最も大切にしていることを尋ねましょう。","pause":"衝突を避けるために譲りそうなら、期限の確認に時間をもらいましょう。","terms":"大切な条件を一つ伝え、選択肢を示しましょう。","plan":"同じ分野の作業を二つ比べ、計画があると始めやすいか考えましょう。","trial":"短い作業を試し、詳細な計画がなくても始められた理由を探しましょう。","anxiety":"返事を待つ間に不安になることがあります。","distance":"難しい話では距離が必要かもしれません。","support":"助けを求めたときを思い出してください。","simple":"言いやすい具体的なお願いを一つしてみましょう。","clarify":"お願いを伝え、相手の都合を聞きましょう。","rush":"すぐに解決したいと感じるかもしれません。","usual":"普段どう合意に至るか思い出しましょう。","rethink":"プレッシャーを感じたら10分待ち、返信の案を二つ比べましょう。","urgent":"同僚も同じように急ぐ必要を感じているか確認しましょう。","pitch":"チームに提案した後、作業自体を楽しめたか考えましょう。","project":"興味のある作業を選び、期待される成果を確認しましょう。","send":"リンクとコードを送ります。購入時のメールアドレスをお使いください。","consentLogin":"ログインと注文検索のためのデータ処理に同意します。","getLink":"リンクとコードを送信","inbox":"メールをご確認ください","codeHint":"リンクを開くかコードを入力してください。どちらも10分間有効です。","code":"メールのコード","resend":"アドレス変更・再送","cookie":"Cookie を許可して再ログインしてください。","switchQ":"アカウントを切り替えますか？","switchTo":"切り替える","saveTitle":"結果を保存","choose":"ご自身の結果だけを選んでください。日付と各尺度の得点を保存します。","consentSave":"選択した結果を365日間保存し、プロフィールに使用することに同意します。","save":"選択した結果を保存","select":"結果を一つ以上選んでください。","saved":"保存してプロフィールを更新しました。","consentTitle":"データの取り扱い","signedOut":"ログアウトしました。端末のデータは残ります。","refreshed":"レポートを更新しました。","full":"総合性格プロフィール","pages":"ロシア語の個人用 PDF · 全10ページ","pitchPdf":"価格交渉、仕事選び、議論を休む方法を例文と4週間の計画で紹介します。","sample":"PDF の見本を見る","price":"価格","credited":"購入分の割引","due":"お支払い額","creditRule":"同じアドレスでルーブル払いした返金のない個人レポート分を差し引きます。各アドレス1回限りの買い切りです。","calc":"ログインして金額を確認","checkout":"購入する","noCharge":"追加料金なしで受け取る","needAll":"先に全結果を保存してください。","snapshot":"PDF は直近の保存結果を使用し、再診断しても変わりません。","delivery":"ロシア語の PDF を24時間以内にメールで送信します。","name":"表紙の名前（英字またはキリル文字）","consentBuy":"レポート作成と送信のためのデータ処理に同意します。","accept":"販売条件に同意します。","pay":"支払う","preparing":"追加料金は不要です。作成中です。","readyPdf":"マイレポートからダウンロードできます。","failed":"決済未完了です。もう一度お試しください。","verifying":"決済確認中です。レポートはここに表示され、メールでも届きます。","transfer":"得点をプロフィールに追加","transferNote":"このタブで2項目の得点と日付を移します。サーバーへの保存は任意です。","storage":"サイトのデータ保存を許可してください。","authPolicy":"リンクと4桁のコードは10分間有効で、片方を使うと両方が無効になります。メールは注文検索と割引に使用します。安全な Cookie でアクセスごとに最長400日間ログインが続きます。共用端末ではログアウトしてください。","historyPolicy":"個別の同意により、履歴と提案のために診断の種類、日付、得点を365日保存します。各回答は含みません。記録やプロフィールは削除できます。注文と端末データは残ります。注文データは運営者にお問い合わせください。","orderPolicy":"DISC、ビッグファイブ、適職、愛着を扱い、気質はビッグファイブの2特性から算出します。単独のレポートは含みません。ギフト、セット、ペア、法人は割引対象外で、上限は販売価格です。","deliveryPolicy":"メール、表紙名、得点を使います。ダウンロードは30日間。作成用データは送信後30日、未払いは7日後に削除します。決済情報には通常の保管期間を適用します。","consentPolicy":"ログイン、結果保存、注文ごとにデータ収集、保存、使用、削除に同意します。運営者に連絡して撤回できます。","refundPolicy":"個人レポートの返金規定を実際の支払額に適用します。","limit":"試行回数が多すぎます。しばらくお待ちください。","relogin":"再ログインしてください。","emailError":"メールアドレスを確認してください。","mailError":"送信できません。1分後に再試行してください。","badCode":"コードを確認し、10分経過後は再送してください。","codeLimit":"上限に達しました。メールのリンクを使ってください。","badLink":"無効または使用済みです。再送してください。","wrongAccount":"別のアカウントへのリンクです。","badName":"英字かキリル文字を使い同意を確認してください。","changed":"結果か金額が変わりました。ページを更新してください。","owned":"注文済みです。マイレポートをご確認ください。","open":"別の注文があります。1時間後に再試行してください。","pending":"決済リンクを作成中です。1分お待ちください。","file":"ファイルを開けません。メールをご確認ください。","data":"診断データをご確認ください。","missing":"すべての結果を保存してください。","fullHistory":"履歴は200件です。古い記録を削除してください。","disabled":"現在注文できません。進捗は保存済みです。","bank":"銀行でリンクを作成できません。後でお試しください。","offline":"接続を確認して再試行してください。","whyDisc":"普段、どのように人と接していますか？","whyBigFive":"プレッシャーの中で自分の意見を伝える助けになるものは何ですか？","whyTemperament":"変化にどう反応しますか？","whyCareer":"興味と問題解決の仕方の関係を見てみましょう。","whyAttachment":"どのように助けを求め、自分の境界線を伝えますか？","journey":"私のルート","interests":"今、気になるテーマは？","topicCareer":"キャリア","topicPair":"恋愛・人間関係","topicTalk":"コミュニケーション","careerQuestion":"どんな仕事に夢中になれる？","pairQuestion":"親密さについてどう話す？","talkQuestion":"自分の希望をどう伝える？","remaining":"残りのテストは{n}件","summit":"頂上に到着しました！","filled":"5項目中{n}項目が完了","replay":"登山の様子を再生","goal":"目標","report":"レポート","moreTests":"その他のテスト","outside":"これらの無料テストはプロフィールの進捗には反映されません。","again":"もう一度受ける","careerBenefit":"興味のある分野を調べ、3つの職業の提案と、そのうちの1つを体験できる課題を受け取れます。","pairBenefit":"パートナーとの距離にどう反応するか、どのように支えを求めるかを確認しましょう。","talkBenefit":"普段の伝え方が交渉や意思決定にどう影響するかを確認しましょう。","matchNeeded":"ご注文にはこの端末に保存された回答が必要です。回答がない場合はもう一度テストを受けてください。","combineTests":"「{test}」の結果をビッグファイブと組み合わせると、両者の関係と、実際に試せるヒントがわかります。","helpLogin":"ログインコードが届きません","helpOrder":"お支払いと返金","reportPrice":"9.99米ドル","allTests":"診断一覧","anxietyTitle":"静かな七つの夜","anxietyOpen":"ワークブックを開く","lang":"ja","locale":"ja-JP","arrow":"→","names":{"disc":["主導","感化","安定","慎重"],"bf":["経験への開放性","誠実性","外向性","協調性","神経症傾向","知性","感受性","勤勉性","秩序性","熱意","主張性","思いやり","礼儀正しさ","感情の揺れやすさ","不安の感じやすさ"],"tp":["外向性","情緒安定性"],"career":["ものづくり","調査・研究","創作","人を支える","企画・事業","整理・管理"],"at":["関係への不安","親密さの回避"]},"titles":{"disc":"DISC","bf":"ビッグファイブ","tp":"気質","career":"適職診断","at":"愛着"},"flat":"すべての分野が同点","weak":"明確な関心がまだ見えない","reasons":{"disc":"普段、どのように人と接していますか？","bf":"プレッシャーの中で自分の意見を伝える助けになるものは何ですか？","tp":"変化にどう反応しますか？","career":"興味と問題解決の仕方の関係を見てみましょう。","at":"どのように助けを求め、自分の境界線を伝えますか？"},"sampleUrl":"../../ru/portrait/example.pdf","take":"診断を始める","continueTest":"ビッグファイブ診断を続ける","email":"メール","delete":"削除","offer":"有料サービス規約","freeModule":"free-report.js?v=346f5903ff1c","freeDownload":"PDFをダウンロード","freeWait":"PDFを作成しています…"});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"マイプロフィール","login":"ログイン","logout":"ログアウト","loading":"結果を読み込んでいます…","noscript":"ログインと結果の保存には JavaScript を有効にしてください。","go":"マイページへ","intro":"結果を保存して各診断の関連を確認し、購入したレポートを閲覧できます。","savedIntro":"保存した結果と個人レポートです。","ready":"5つの診断結果のつながりを見てみましょう。","device":"この端末","importLocal":"端末の結果を追加","saveLogin":"ログインして結果を保存","mailLogin":"メールでログイン","found":"この端末から追加する結果を選べます。","next":"次の診断","resume":"41問目から再開","minutes":"約{n}分","ahead":"未完了","derived":"ビッグファイブから算出","free":"無料で受ける","myTests":"診断一覧","overlap":"ビッグファイブには気質診断の40問が含まれ、完了すると両方の結果が出ます。","reports":"マイレポート","freeReports":"無料レポート","purchases":"購入済みレポート","freeEmpty":"テストを受けると、最初の無料レポートをダウンロードできます。","freeError":"PDFを作成できませんでした。もう一度お試しください。","emptyReports":"購入した個人レポートがここに表示されます。","orderEmail":"購入時のメールアドレスでログインしてください。","retention":"PDF は送信後30日以内にダウンロードしてください。","refresh":"状況を確認","findReports":"ログインしてレポートを探す","download":"PDF ダウンロード期限","checkMail":"メールをご確認ください。完成したレポートがここに表示されます。","history":"履歴","historyInfo":"各診断の最初の保存結果でルートが決まります。再診断するとスコアが更新されます。履歴の保存期間は365日間です。","remove":"記録を削除","erase":"プロフィールを削除してログアウト","removeQ":"記録を削除しますか？","eraseQ":"プロフィールを削除しますか？","removeInfo":"履歴からこの記録が消えます。","eraseInfo":"保存した結果がすべて削除され、全端末でログアウトします。","stays":"注文と端末内のデータは残ります。","deleted":"削除しました。","stable":"情緒安定性","mixed":"特定の傾向が強くない混合型","below":"平均より低い","average":"平均的","above":"平均より高い","diff":"選択回数の差 −24 ～ +24","percentiles":"BFAS 推定パーセンタイル","scales":"20点満点","means":"5点満点の平均","negotiation":"私の交渉スタイル","tasks":"興味を引かれる仕事","intimacy":"親密さについての伝え方","pressure":"プレッシャーによる変化","team":"チームでの働き方","social":"I の傾向があり、自己主張よりも熱意が強めです。関係づくりは得意でも金額の提示に迷うなら、最低条件を先に書きましょう。","ask":"提案の前に相手が最も大切にしていることを尋ねましょう。","pause":"衝突を避けるために譲りそうなら、期限の確認に時間をもらいましょう。","terms":"大切な条件を一つ伝え、選択肢を示しましょう。","plan":"同じ分野の作業を二つ比べ、計画があると始めやすいか考えましょう。","trial":"短い作業を試し、詳細な計画がなくても始められた理由を探しましょう。","anxiety":"返事を待つ間に不安になることがあります。","distance":"難しい話では距離が必要かもしれません。","support":"助けを求めたときを思い出してください。","simple":"言いやすい具体的なお願いを一つしてみましょう。","clarify":"お願いを伝え、相手の都合を聞きましょう。","rush":"すぐに解決したいと感じるかもしれません。","usual":"普段どう合意に至るか思い出しましょう。","rethink":"プレッシャーを感じたら10分待ち、返信の案を二つ比べましょう。","urgent":"同僚も同じように急ぐ必要を感じているか確認しましょう。","pitch":"チームに提案した後、作業自体を楽しめたか考えましょう。","project":"興味のある作業を選び、期待される成果を確認しましょう。","send":"リンクとコードを送ります。購入時のメールアドレスをお使いください。","consentLogin":"ログインと注文検索のためのデータ処理に同意します。","getLink":"リンクとコードを送信","inbox":"メールをご確認ください","codeHint":"リンクを開くかコードを入力してください。どちらも10分間有効です。","code":"メールのコード","resend":"アドレス変更・再送","cookie":"Cookie を許可して再ログインしてください。","switchQ":"アカウントを切り替えますか？","switchTo":"切り替える","saveTitle":"結果を保存","choose":"ご自身の結果だけを選んでください。日付と各尺度の得点を保存します。","consentSave":"選択した結果を365日間保存し、プロフィールに使用することに同意します。","save":"選択した結果を保存","select":"結果を一つ以上選んでください。","saved":"結果とルートを保存しました。","consentTitle":"データの取り扱い","signedOut":"ログアウトしました。端末のデータは残ります。","refreshed":"レポートを更新しました。","full":"総合性格プロフィール","pages":"ロシア語の個人用 PDF · 全10ページ","pitchPdf":"価格交渉、仕事選び、議論を休む方法を例文と4週間の計画で紹介します。","sample":"PDF の見本を見る","price":"価格","credited":"購入分の割引","due":"お支払い額","creditRule":"同じアドレスでルーブル払いした返金のない個人レポート分を差し引きます。各アドレス1回限りの買い切りです。","calc":"ログインして金額を確認","checkout":"購入する","noCharge":"追加料金なしで受け取る","needAll":"注文するにはプロフィールの5項目を保存してください。","snapshot":"PDF は直近の保存結果を使用し、再診断しても変わりません。","delivery":"ロシア語の PDF を24時間以内にメールで送信します。","name":"表紙の名前（英字またはキリル文字）","consentBuy":"レポート作成と送信のためのデータ処理に同意します。","accept":"販売条件に同意します。","pay":"支払う","preparing":"追加料金は不要です。作成中です。","readyPdf":"マイレポートからダウンロードできます。","failed":"決済未完了です。もう一度お試しください。","verifying":"決済確認中です。レポートはここに表示され、メールでも届きます。","transfer":"得点をプロフィールに追加","transferNote":"このタブで2項目の得点と日付を移します。サーバーへの保存は任意です。","storage":"サイトのデータ保存を許可してください。","authPolicy":"リンクと4桁のコードは10分間有効で、片方を使うと両方が無効になります。メールは注文検索と割引に使用します。安全な Cookie でアクセスごとに最長400日間ログインが続きます。共用端末ではログアウトしてください。","historyPolicy":"個別の同意により、履歴と提案のために診断の種類、日付、得点を365日保存します。各回答は含みません。記録やプロフィールは削除できます。注文と端末データは残ります。注文データは運営者にお問い合わせください。","orderPolicy":"DISC、ビッグファイブ、適職、愛着を扱い、気質はビッグファイブの2特性から算出します。単独のレポートは含みません。ギフト、セット、ペア、法人は割引対象外で、上限は販売価格です。","deliveryPolicy":"メール、表紙名、得点を使います。ダウンロードは30日間。作成用データは送信後30日、未払いは7日後に削除します。決済情報には通常の保管期間を適用します。","consentPolicy":"ログイン、結果保存、注文ごとにデータ収集、保存、使用、削除に同意します。運営者に連絡して撤回できます。","refundPolicy":"個人レポートの返金規定を実際の支払額に適用します。","limit":"試行回数が多すぎます。しばらくお待ちください。","relogin":"再ログインしてください。","emailError":"メールアドレスを確認してください。","mailError":"送信できません。1分後に再試行してください。","badCode":"コードを確認し、10分経過後は再送してください。","codeLimit":"上限に達しました。メールのリンクを使ってください。","badLink":"無効または使用済みです。再送してください。","wrongAccount":"別のアカウントへのリンクです。","badName":"英字かキリル文字を使い同意を確認してください。","changed":"結果か金額が変わりました。ページを更新してください。","owned":"注文済みです。マイレポートをご確認ください。","open":"別の注文があります。1時間後に再試行してください。","pending":"決済リンクを作成中です。1分お待ちください。","file":"ファイルを開けません。メールをご確認ください。","data":"診断データをご確認ください。","missing":"すべての結果を保存してください。","fullHistory":"履歴は200件です。古い記録を削除してください。","disabled":"現在注文できません。進捗は保存済みです。","bank":"銀行でリンクを作成できません。後でお試しください。","offline":"接続を確認して再試行してください。","whyDisc":"普段、どのように人と接していますか？","whyBigFive":"プレッシャーの中で自分の意見を伝える助けになるものは何ですか？","whyTemperament":"変化にどう反応しますか？","whyCareer":"興味と問題解決の仕方の関係を見てみましょう。","whyAttachment":"どのように助けを求め、自分の境界線を伝えますか？","journey":"マイページ","interests":"今、気になるテーマは？","topicCareer":"キャリア","topicPair":"恋愛・人間関係","topicTalk":"コミュニケーション","careerQuestion":"どんな仕事に夢中になれる？","pairQuestion":"親密さについてどう話す？","talkQuestion":"自分の希望をどう伝える？","remaining":"残りのテストは{n}件","summit":"頂上に到着しました！","filled":"5項目中{n}項目が完了","replay":"登山の様子を再生","goal":"目標","report":"レポート","moreTests":"その他のテスト","outside":"これらの無料テストはプロフィールの進捗には反映されません。","again":"もう一度受ける","careerBenefit":"興味のある分野を調べ、3つの職業の提案と、そのうちの1つを体験できる課題を受け取れます。","pairBenefit":"パートナーとの距離にどう反応するか、どのように支えを求めるかを確認しましょう。","talkBenefit":"普段の伝え方が交渉や意思決定にどう影響するかを確認しましょう。","matchNeeded":"ご注文にはこの端末に保存された回答が必要です。回答がない場合はもう一度テストを受けてください。","combineTests":"「{test}」の結果をビッグファイブと組み合わせると、両者の関係と、実際に試せるヒントがわかります。","helpLogin":"ログインコードが届きません","helpOrder":"お支払いと返金","reportPrice":"9.99米ドル","allTests":"診断一覧","anxietyTitle":"静かな七つの夜","anxietyOpen":"ワークブックを開く","lang":"ja","locale":"ja-JP","arrow":"→","names":{"disc":["主導","感化","安定","慎重"],"bf":["経験への開放性","誠実性","外向性","協調性","神経症傾向","知性","感受性","勤勉性","秩序性","熱意","主張性","思いやり","礼儀正しさ","感情の揺れやすさ","不安の感じやすさ"],"tp":["外向性","情緒安定性"],"career":["ものづくり","調査・研究","創作","人を支える","企画・事業","整理・管理"],"at":["関係への不安","親密さの回避"]},"titles":{"disc":"DISC","bf":"ビッグファイブ","tp":"気質","career":"適職診断","at":"愛着"},"flat":"すべての分野が同点","weak":"明確な関心がまだ見えない","reasons":{"disc":"普段、どのように人と接していますか？","bf":"プレッシャーの中で自分の意見を伝える助けになるものは何ですか？","tp":"変化にどう反応しますか？","career":"興味と問題解決の仕方の関係を見てみましょう。","at":"どのように助けを求め、自分の境界線を伝えますか？"},"sampleUrl":"../../ru/portrait/example.pdf","take":"診断を始める","continueTest":"ビッグファイブ診断を続ける","email":"メール","delete":"削除","offer":"有料サービス規約","freeModule":"free-report.js?v=346f5903ff1c","freeDownload":"PDFをダウンロード","freeWait":"PDFを作成しています…","j":{"p1":"個性の力","p2":"新しい地平","p3":"内なる炎","p4":"調和","route":"ルート","tests":"診断一覧","reports":"レポート","ideas":"発見","awards":"実績","optional":"任意","result":"結果","open":"開く","first":"最初の一歩","joined":"新たなつながり","three":"3つの頂","how":"獲得方法","won":"獲得済み","nextPrize":"次の実績","bought":"購入済み","one":"メインの3つの山から、好きな診断を1つ完了しましょう。","pair":"次の組み合わせのうち、どれか1組の診断を両方完了しましょう。","all":"この山の全項目を完了しましょう。","summit":"メインの10項目を完了しましょう。「調和」は任意です。","complete":"メインの3つの山をすべて登り切りました。","c1":"グループで発言するとき、自分のコミュニケーションの特徴がどう役立ちますか？","c2":"同僚が悩んでいたら、助言しますか、それともまず話を聞きますか？","c3":"難しい話し合いで、論理と感情のバランスをどう取りますか？","c4":"複数の仕事から1つを選ぶとき、何が決め手になりますか？","start":"地図から最初の診断を選びましょう","prev":"前の山","next":"次の山","jump":"スキップ","reached":"登頂しました","two":"1つの診断で2項目","firstStop":"最初の地点","nextStop":"次の地点","save":"アカウントに保存","here":"別の端末からも続けられます。","savePrivate":"スコアをこのタブに移し、保存用のパスワードを設定してください。","resume":"11件すべての結果を保存できます。同じメールアドレスでログインすると、ルートと実績が復元されます。","choose":"診断を選ぶ","plan":"成長プラン","scales":"尺度別スコア","pickReport":"レポートを選ぶ","from":"最低価格","socMid":"中間","or":"または","noType":"明確なタイプなし","max20":"各尺度は20点満点です。","openScore":"結果を見る","selectAll":"すべて選択","selectOther":"不安の検査以外をすべて選択","clear":"選択解除","privateConsent":"日付、完了状況、暗号化したGAD-7のスコアの保存に同意します。","password":"この結果のパスワードを設定","length":"10文字以上。別の端末でも必要なので、大切に保管してください。メールでの再設定はできません。","repeat":"もう一度入力","decrypt":"この結果のパスワード","unsupported":"Web Cryptoに対応したブラウザが必要です。","mismatch":"文字数と2つのパスワードが一致しているかを確認してください。","wrong":"結果を開けませんでした。パスワードを確認してください。","history":"各診断の最初の保存結果でルートが決まります。再診断するとスコアが更新されます。履歴の保存期間は365日間です。","privacy":"回答とメモはブラウザに残ります。統計には開始と完了のみを記録します。ご希望の場合は、日付と暗号化されたGAD-7のスコアをアカウントに保存できます。パスワードは送信されません。","noNew":"このタブに新しい結果はありません。診断に戻って結果を保存してください。","need":"注文するにはプロフィールの5項目を保存してください。","saveOk":"結果とルートを保存しました。","account":"マイページ","lang":"ja","close":"閉じる","derived":"ビッグファイブから算出","nextTest":"次の診断","overlap":"ビッグファイブには気質診断の40問が含まれ、完了すると両方の結果が出ます。","transferNote":"このタブで2項目の得点と日付を移します。サーバーへの保存は任意です。","testsTitle":"診断一覧","storage":"サイトのデータ保存を許可してください。","credit":"同じアドレスでルーブル払いした返金のない個人レポート分を差し引きます。各アドレス1回限りの買い切りです。","full":"総合性格プロフィール","report":"レポート","quick":"約9分","paidPair":"ふたりのDISC","team":"チームでのDISC","duo":"ふたりのビッグファイブ","eqName":"感情知能","eqCount":"各テーマの4項目のうち、「よくある」か「いつも」を選んだ回数を示しています。","mixed":"はっきりしたタイプなし","iqLabels":["図形の規則性","空間把握","数的推理","言語推理"],"iqRight":"正解","iqSkip":"未回答","iqInfo":"練習用の得点を40～160で表示します。年齢別の基準がまだないため、実際のIQを測定した値ではありません。","sep":" / "},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16の性格タイプ",4,5],"socionics":["ソシオニクス",4,32],"enneagram":["エニアグラム",9,20],"anxiety":["不安度チェック",1,21]},"labels":["交流","一人の時間","事実","可能性","論理","価値観","計画性","柔軟性"],"names":["段取り上手","行動派の探検家","協力のまとめ役","場の演出家","戦略の設計者","発想の仕掛け人","チームの案内役","アイデアの橋渡し役","秩序の守り手","実践する実験家","頼れる支え役","細部の観察者","仕組みの設計者","独立した研究者","変化の案内人","意味の探求者"],"types":["改革する人","人を助ける人","達成する人","個性を求める人","調べる人","忠実な人","熱中する人","挑戦する人","平和を好む人"],"socio":["ESI · 倫理感覚内向型","SEI · 感覚倫理内向型","LSI · 論理感覚内向型","SLI · 感覚論理内向型","EII · 倫理直観内向型","IEI · 直観倫理内向型","LII · 論理直観内向型","ILI · 直観論理内向型","ESE · 倫理感覚外向型","SEE · 感覚倫理外向型","LSE · 論理感覚外向型","SLE · 感覚論理外向型","EIE · 倫理直観外向型","IEE · 直観倫理外向型","LIE · 論理直観外向型","ILE · 直観論理外向型"],"axes":[["内向","外向"],["感覚","直観"],["倫理","論理"],["計画性","柔軟性"]],"topics":["自分の感情への気づき","返答前のひと呼吸","推測の確認","相手へのサポート","気持ちを伝えること"],"levels":["不安の症状はごくわずか","軽い不安の症状","中程度の不安の症状","強い不安の症状"],"note":["回答とメモはブラウザに残ります。統計には開始と完了のみを記録します。ご希望の場合は、日付と暗号化されたGAD-7のスコアをアカウントに保存できます。パスワードは送信されません。","点数は2週間の症状の頻度を示します。診断や性格の判定はできません。","不安が続く場合や生活に支障がある場合は医師などにご相談ください。差し迫った危険がある場合は地域の緊急窓口に連絡してください。","専門家に結果を相談しましょう。最近難しくなったことを一つ例にして伝えてみてください。"]}});})();

@@ -38,7 +38,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  const names={disc:[...'DISC'].map(k=>L.keys[k]),
    bf:[...namesOf(bf.traits,[...'OCEAN']),...namesOf(bf.aspects,['IT','OP','IN','OR','EN','AS','CO','PO','VO','WI'])],
    tp:[bf.traits.E.name,copy.stable],career:namesOf(career.groups,[...'RIASEC']),at:[a.ui.anx,a.ui.avo]};
- const titles={disc:'DISC',bf:ui['nav.bigfive'],tp:c.temperament.nav,career:career.nav,at:a.names[0]};
+ const titles={disc:lang==='de'?'DISG':'DISC',bf:ui['nav.bigfive'],tp:c.temperament.nav,career:career.nav,at:a.names[0]};
  const ax=require('../anxiety').read(lang);
  const help=require('../locales/help/'+lang+'.json');
  const T={...copy,helpLogin:help.answers.code[0],helpOrder:help.topics.payment[0],reportPrice,allTests:ui['nav.tests'],anxietyTitle:ax.book[0],anxietyOpen:ax.ui[14],lang,locale:L.dateLocale,arrow:arrow(L),names,titles,flat:career.flat,weak:career.weak,
@@ -63,13 +63,15 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  T.freeDownload=ui['pages.pdf.download'];
  T.freeWait=ui['share.pdfWait'];
  let client=read('client.js');
- if(lang==='ru'){
-   const peaks=require('../locales/portrait/peaks-ru.json'),s=require('../socionics/content'),ty=require('../types/lang/ru.json');
+ {
+   const {j,tests}=require('./journey/copy')(L);
+   const s=require('../socionics/copy').get(lang),ty=require('../types/lang/'+lang+'.json');
+   T.j=j;
    const ranges=[[5,6],[5,4],[4,5],[4,32],[9,20],[1,21]];
-   T.records={tests:Object.fromEntries(peaks.slice(5).map(([,k,name],i)=>[k,[name,...ranges[i]]])),
-     labels:ty.labels,names:ty.names,types:require('../enneagram/lang/ru.json').types.map(t=>t[0]),
+   T.records={tests:Object.fromEntries(tests.slice(5).map(({kind,name},i)=>[kind,[name,...ranges[i]]])),
+     labels:ty.labels,names:ty.names,types:require('../enneagram/lang/'+lang+'.json').types.map(t=>t[0]),
      socio:s.profiles.map(p=>p.code+' · '+p.name),axes:s.axes.map(a=>[a.left,a.right]),
-     topics:require('../eq/data/ru.json').topics,levels:ax.levels,note:ax.notes};
+     topics:require('../eq/data/'+lang+'.json').topics,levels:ax.levels,note:ax.notes};
    client=[require('../socionics/model').classifySocionics,require('../types/model').profile,require('../enneagram/model').classify,
      read('journey/records.js'),client].join('\n');
    const point='   // Only animate new progress.';

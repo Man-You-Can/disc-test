@@ -1,13 +1,14 @@
 // Runs in mountPortrait.render so all existing login, order, matching,
 // credit and free PDF actions keep their original data and event handlers.
 if(window.smAccount){
+ const J=T.j;
  const layout=root.querySelector('.route-layout');
  const methodsPanel=layout.querySelector('.timeline');
  const rec=layout.querySelector('.choose-topic');
  const full=layout.querySelector('#full');
  const map=document.createElement('div'),side=document.createElement('aside');
  map.className='sm-trail';side.className='sm-aside';
- side.setAttribute('aria-label','Тесты по вершинам');
+ side.setAttribute('aria-label',T.myTests);
  const main=document.createElement('div');main.className='sm-main';
  const featured=document.createElement('section');featured.className='sm-current panel';
  const extra={};
@@ -19,19 +20,19 @@ if(window.smAccount){
   if(records.extra(k)){
    const t=T.records.tests[k],path=window.smTestPaths?.[k];
    featured.innerHTML='<div class="eyebrow">'+esc(t[0])+' · '+date(x.at)+'</div>'+records.show(x)+
-    (path?'<div class="sm-bar"><a href="'+esc(path)+'">Пройти ещё раз '+T.arrow+'</a></div>':'');
+    (path?'<div class="sm-bar"><a href="'+esc(path)+'">'+esc(T.again)+' '+T.arrow+'</a></div>':'');
    return;
   }
   const report=freeReading(M,T,x,journeyCopy);
   const localMatch=matchesLocal(x,local);
   const detailsPath={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[k];
-  const jump=localMatch&&detailsPath?'<a class="btn" data-checkout="'+k+'" href="'+detailsPath+'">Открыть результат '+esc(M.titles[k])+'</a>':'';
-  const related=k==='disc'?'<a href="../pair/">DISC на двоих</a><a href="../business/team/">DISC для команды</a>':
-   k==='bf'?'<a href="../big-five/duo/">Big Five на двоих</a><a href="../big-five/development-plan/">План развития</a>':'';
+  const jump=localMatch&&detailsPath?'<a class="btn" data-checkout="'+k+'" href="'+detailsPath+'">'+esc(J.openScore)+' '+esc(M.titles[k])+'</a>':'';
+  const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
+   k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
   const title=esc(report.title),lead=esc(report.intro);
   featured.innerHTML='<div class="eyebrow">'+esc(M.titles[k])+' · '+date(x.at)+'</div><h2>'+title+'</h2>'+
    '<p class="sm-lead">'+lead+'</p><div class="sm-bar">'+jump+reportLink(x)+'</div>'+
-   '<details><summary>Показатели по шкалам</summary>'+details(x)+'</details>'+
+   '<details><summary>'+esc(J.scales)+'</summary>'+details(x)+'</details>'+
    '<div class="sm-links">'+related+'</div><div class="sm-bar">'+freeButton(x,'free:'+k)+'</div>';
  }
  if(selected)showSaved(selected);
@@ -59,7 +60,7 @@ if(window.smAccount){
    if(sourceText?.nodeType===Node.TEXT_NODE)sourceText.remove();
   }
   const ring=layout.querySelector('.ring');
-  methodsPanel.querySelector('h2').textContent='Разделы полного портрета';
+  methodsPanel.querySelector('h2').textContent=T.lang==='ru'?'Разделы полного портрета':T.full+' · '+T.myTests;
   methodsPanel.querySelector('.row a').replaceWith(ring);
   if(selected)main.append(featured);
   if(selected&&canImport&&!account)main.append(info);

@@ -89,7 +89,7 @@ function mountPortrait(endpoint,blocks,T){
    sessionId='';clearLegacy();account=null;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
-   try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');
+   try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
      for(const k of ['iq','eq','types','socionics','enneagram','anxiety'])sessionStorage.removeItem('selfmio.pending.'+k);
      localStorage.removeItem('selfmio.resume');
    }catch{}
@@ -473,7 +473,7 @@ function mountPortrait(endpoint,blocks,T){
      if(records&&!order&&location.hash==='#save'){
        history.replaceState(null,'',location.pathname);
        if(fresh().length)importPanel();
-       else msg(account?T.saved:'В этой вкладке нет новых результатов. Вернитесь к тесту и нажмите «Сохранить в кабинете».');
+       else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));

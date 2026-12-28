@@ -1,12 +1,13 @@
 'use strict';
 // The account owns the five portrait scales. This module has no scores, PII,
 // order payloads or network methods. It derives a route from actual completions.
-function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows){
+function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows,labels){
+ const {lang='ru',p1,p2,p3,p4,quick}=labels||require('../../locales/portrait/journey/ru.json');
  const groups=[
-  {peak:'Сила характера',ids:[1,2,3,4,5],icon:'mountain',color:'light-dark(#2755bc,#8abbff)'},
-  {peak:'Новые горизонты',ids:[6,7],icon:'mountain',color:'light-dark(#087760,#69d4bc)'},
-  {peak:'Внутренний огонь',ids:[8,9,10],icon:'mountain',color:'light-dark(#7747b4,#c1a8ff)'},
-  {peak:'Гармония',ids:[11],icon:'heart',color:'light-dark(#14744e,#77dfb0)'}
+  {peak:p1,ids:[1,2,3,4,5],icon:'mountain',color:'light-dark(#2755bc,#8abbff)'},
+  {peak:p2,ids:[6,7],icon:'mountain',color:'light-dark(#087760,#69d4bc)'},
+  {peak:p3,ids:[8,9,10],icon:'mountain',color:'light-dark(#7747b4,#c1a8ff)'},
+  {peak:p4,ids:[11],icon:'heart',color:'light-dark(#14744e,#77dfb0)'}
  ];
  const rank=k=>groups.findIndex(g=>g.ids.includes(k));
  const known=new Map();
@@ -40,10 +41,10 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
   const x=read('selfmio.pending.'+t.kind,true);
   if(x?.kind===t.kind)mark(id,x.at);
  }
- const iq=read('disc.iq.iq-ru-pilot-0.1',true);
- const types=read('disc.types.v1.ru',true);
- const soc=read('disc.socionics.v1',true);
- const en=read('selfmio.enn.1.ru',true);
+ const iq=read('disc.iq.iq-'+lang+'-pilot-0.1',true);
+ const types=read('disc.types.v1.'+lang,true);
+ const soc=read('disc.socionics.v1'+(lang==='ru'?'':'.'+lang),true);
+ const en=read('selfmio.enn.1.'+lang,true);
  if(iq?.mode==='result')mark(6,now);
  if(types?.answers?.length===20)mark(8,types.time);
  if(soc?.step===8&&soc.answers?.length===32)mark(9,now);
@@ -73,7 +74,7 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
  const achieved=g=>count(g)===groups[g].ids.length;
  const asDone=k=>k===3&&done(2)&&path.indexOf(2)<path.indexOf(3);
  const paid=k=>done(k)&&paidKinds.includes(tests[k]?.source);
- const time=k=>k===2&&done(3)&&!done(2)?'9 мин':tests[k].dur;
+ const time=k=>k===2&&done(3)&&!done(2)?quick:tests[k].dur;
  const orderedTests=g=>path.filter(k=>rank(k)===g).concat(groups[g].ids.filter(k=>!done(k)));
  const routeTests=()=>groups.flatMap((_,i)=>orderedTests(i));
  const stepInGroup=k=>orderedTests(rank(k)).indexOf(k)+1;

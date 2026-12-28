@@ -1,5 +1,5 @@
 .sm-trail,.sm-aside{min-width:0;max-width:100%}
-.sm-trail{margin:0 auto 16px;width:100%;text-align:left}
+.sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
 #profile .sm-trail{margin:0}
 #profile:has(.sm-trail) .route-layout{grid-template-columns:minmax(0,1fr);align-items:start}
