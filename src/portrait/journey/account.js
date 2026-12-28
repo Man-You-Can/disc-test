@@ -36,7 +36,7 @@ if(window.smAccount){
    '<div class="sm-links">'+related+'</div><div class="sm-bar">'+freeButton(x,'free:'+k)+'</div>';
  }
  if(selected)showSaved(selected);
- const reveal=(id,k)=>{
+ const reveal=(id,k,fromList)=>{
   if(!Object.hasOwn(combined,k)){
    if(account&&available.some(x=>x.kind===k)){
     root.querySelector('#import').scrollIntoView({block:'start'});
@@ -44,7 +44,11 @@ if(window.smAccount){
    }
    return false;
   }
-  if(k==='disc'){openStep(methodsPanel.querySelector('#step-disc'));return true}
+  if(k==='disc'){
+   // The full result page reads disc.last. Another tab may have replaced it.
+   if(fromList&&matchesLocal(combined[k],read()))return false;
+   openStep(methodsPanel.querySelector('#step-disc'));return true;
+  }
   if(matchesLocal(combined[k],local)&&['bf','career','tp'].includes(k))return false;
   showSaved(combined[k]);featured.scrollIntoView({block:'start'});return true;
  };

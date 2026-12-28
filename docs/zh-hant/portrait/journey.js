@@ -676,11 +676,11 @@ function showJourney(host,config,tests,css){
  function scroll(el){
   if(el)window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-86),behavior:'instant'});
  }
- function openTest(k){
+ function openTest(k,fromList){
   if(!tests[k])return;
   if(k===current){dialog.close();scroll(host.parentElement.querySelector('.sit-profile')||host.nextElementSibling||host);return}
   dialog.close();
-  if(done(k)&&openSaved?.(k,tests[k].kind))return;
+  if(done(k)&&openSaved?.(k,tests[k].kind,fromList))return;
   if(current&&done(k)&&(k>=5||historyRows?.some(x=>x.kind===tests[k].kind)||asDone(k))){
    location.assign(J.home+'#result-'+tests[k].kind);return;
   }
@@ -705,7 +705,7 @@ function showJourney(host,config,tests,css){
     $('#award-info').innerHTML=awardInfo(active?k:null);
     break;
    }
-   case 'test':openTest(k);break;
+   case 'test':openTest(k,!!el.closest('.test-list'));break;
    case 'ideas':sheet(J.ideas,ideas(),'ideas');break;
    case 'tests':case 'peaktests':{
     const g=act==='peaktests'?k:null;
