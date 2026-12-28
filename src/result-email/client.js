@@ -7,6 +7,8 @@ function mountResultEmail(t,css){
   const track=(test,event)=>{if(test==='anxiety')return;try{window.discTrack?.((test==='disc'?'':test+'-')+'estep-'+event)}catch{}};
   const first=text=>(String(text||'').trim().match(/^.*?[.!?。؟！](?=\s|$|[\u3040-\u9fff])/u)||[text])[0];
   const mark=s=>esc(s).replace(/PDF/,'<b>PDF</b>');
+  const contact=resultContact(t.endpoint);
+  window.resultEmailSaved=contact.remember;
   let active=false;
   window.resultEmailStep=function(test,values,show,intro='',discSend=null){
     if(active)return true;
@@ -23,9 +25,10 @@ function mountResultEmail(t,css){
       dialog.id='result-email';dialog.dir=t.dir;dialog.className='ym-hide-content';
       dialog.setAttribute('aria-labelledby','esTitle');
       dialog.innerHTML='<style>'+css+'</style><div class="frame"><div class="ehead">'+
-        '<div class="brand"><span class="wordmark" dir="ltr">'+t.logo+'</span>'+esc(t.tests[test])+'</div>'+
+        '<div class="brand"><span class="wordmark" dir="ltr">'+t.logo+'</span></div>'+
         '<div class="completed"><span aria-hidden="true">✓</span>'+esc(t.done)+'</div></div>'+
-        '<h1 id="esTitle" tabindex="-1" autofocus class="etitle">'+esc(t.title)+'</h1><p class="hook">'+esc(first(intro))+'</p>'+
+        '<h1 id="esTitle" tabindex="-1" autofocus class="etitle">'+esc(t.title)+'</h1>'+
+        '<p class="hook"><strong class="es-test-name">'+esc(t.tests[test])+'</strong>'+esc(first(intro))+'</p>'+
         '<div class="card"><div class="heading"><div class="preview" aria-hidden="true">'+
         ['#c9453d','#d6961f','#3a9a69','#3b6fb6'].map((c,i)=>'<span style="--fill:'+c+';--w:'+([78,65,25,32][i])+'%"></span>').join('')+
         '</div><p>'+mark(copy.offer)+'</p></div><form id="esForm" novalidate autocomplete="on">'+
@@ -38,9 +41,10 @@ function mountResultEmail(t,css){
         '<button type="button" class="skip" id="esSkip">'+esc(t.skip)+'</button></div></div>';
       const find=s=>dialog.querySelector(s),form=find('form'),email=find('#esEm'),pd=find('#esPd'),sub=find('#esSub'),send=find('.primary'),skip=find('#esSkip'),error=find('.err');
       let busy=false,closed=false;
+      const binding=contact.bind(email,pd,sub);
       function reveal(action,callback){
         if(closed)return;
-        closed=true;active=false;
+        closed=true;active=false;binding.close();
         dialog.close();dialog.remove();
         track(test,action);callback();
       }
@@ -50,6 +54,7 @@ function mountResultEmail(t,css){
       function waiting(on){
         busy=on;
         [email,pd,sub,send].forEach(el=>{if(el)el.disabled=on});
+        binding.sync();
         send.textContent=on?t.wait:t.send;
         skip.textContent=on?t.open:t.skip;
       }
@@ -57,7 +62,8 @@ function mountResultEmail(t,css){
         e.preventDefault();
         if(busy||closed)return;
         error.textContent='';
-        const to=email.value.trim(),subscribe=!!sub?.checked;
+        binding.sync();
+        const to=email.value.trim(),subscribe=!!sub?.checked&&!sub.disabled;
         if(!/^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]{2,}$/.test(to)||to.length>120){error.textContent=t.bad;email.focus();return}
         if(!pd.checked){error.textContent=t.required;pd.focus();return}
         if(discSend){reveal('send',()=>discSend(to,subscribe,t.version));return}
@@ -68,6 +74,7 @@ function mountResultEmail(t,css){
             body:JSON.stringify({action:'testResult',token:t.token,test,lang:t.lang,requestId:id,to,...(guide?{}:{scores:values}),consent:true,consentV:copy.version,subscribe})});
           const data=await res.json();
           if(!res.ok||!data.ok||!data.pdf)throw Error('mail');
+          contact.remember(to,subscribe&&data.subscribed===true,{id,test,lang:t.lang});
           if(subscribe&&data.subscribed)track(test,'subscribe');
           if(!closed)reveal('send',show);
           const note=document.createElement('div');

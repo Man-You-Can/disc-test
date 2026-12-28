@@ -848,6 +848,8 @@ function mountPortrait(endpoint,blocks,T){
    try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
      for(const k of ['iq','eq','types','socionics','enneagram','anxiety'])sessionStorage.removeItem('selfmio.pending.'+k);
      localStorage.removeItem('selfmio.resume');
+     // Do not refill an old guest or DISC address after sign-out or erasure.
+     localStorage.setItem('selfmio.resultContact.v1','null');
    }catch{}
  }
  const savedFor=x=>account?.rows.find(r=>r.kind===x.kind&&r.at===x.at);

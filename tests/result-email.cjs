@@ -90,6 +90,9 @@ async function run(b,lang,test,mode){
    assert.equal(await p.getAttribute('#esSub','required'),null);
    assert.equal(await form.locator('a').count(),2);
    await p.evaluate(()=>document.fonts.ready);
+   assert(await form.locator('.hook .es-test-name').innerText());
+   assert.equal((await form.locator('.ehead .brand').innerText()).trim(),'Selfmio');
+   assert.equal(await p.inputValue('#esEm'),'');
    const spacing=await form.evaluate(el=>{
      const row=id=>el.querySelector(id).closest('label').getBoundingClientRect();
      return row('#esSub').top-row('#esPd').bottom;
@@ -123,6 +126,14 @@ async function run(b,lang,test,mode){
      const a=posts.at(-1);
      assert.equal(a.lang,lang);assert.equal(a.to,'qa@example.invalid');assert.equal(a.consent,true);
      assert.equal(a.consentV,test==='anxiety'?require('../src/anxiety/mail').version:require('../src/result-email/build').VERSION);assert.equal(!!a.subscribe,mode!=='plain');
+     await p.waitForFunction(()=>JSON.parse(localStorage.getItem('selfmio.resultContact.v1'))?.email==='qa@example.invalid');
+     const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('selfmio.resultContact.v1')));
+     if(mode==='plain')assert(!saved.proof);
+     else {
+       const hash=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+       const code=a.code||'SUMMARY1.'+hash([a.requestId,test,lang,a.to].join('/'));
+       assert.equal(saved.proof,hash('selfmio:result-contact:v1:'+code));
+     }
      if(test==='disc'){assert(a.code.startsWith('DISC1.'));assert.equal(a.resultForm,a.consentV)}
      else if(test==='anxiety'){
        assert.equal(a.test,'anxiety');assert.equal(a.action,'testResult');
@@ -158,7 +169,8 @@ async function run(b,lang,test,mode){
  }catch(e){console.error(lang,test,mode,String(e.message).slice(0,205),errors.slice(0,2));process.exitCode=1}
  finally{await c.close()}
 }
-(async()=>{
+module.exports={complete,paths};
+if(require.main===module)(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
  try{
    for(const l of languages){

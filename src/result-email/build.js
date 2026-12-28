@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').trim();
+const privacy=Object.fromEntries(read('privacy.txt').split(/\r?\n/).map(line=>line.split('|')));
 const copies=Object.fromEntries(read('copy.txt').split(/\r?\n/).map(line=>{
  const [key,...v]=line.split('|');
  if(v.length!==13 || v.some(s=>!s))throw Error('Missing result text '+key);
@@ -35,17 +36,19 @@ function catalog(L){
  return {form,terms,tests,style};
 }
 function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,pdConsentText,escFull}){
- const all={},script=read('client.js'),summary=read('summary.js').split("if(typeof module")[0],css=read('style.css');
+ const all={},script=read('contact.js')+'\n'+read('client.js'),summary=read('summary.js').split("if(typeof module")[0],css=read('style.css');
  for(const L of locales){
    const {lang}=L,dir=path.join(OUT,pathOf(lang)),d=catalog(L),f=d.form;
    // The GAD-7 guide has separate terms and never registers as a scored result.
    const guide=d.guide=require('../anxiety/mail').guide(lang,escFull);
+   if(!privacy[lang])throw Error('Missing returning email notice: '+lang);
+   const notice='<p>'+escFull(privacy[lang])+'</p>';
    const guideLegal='<section id="anxiety-email"><h2>'+escFull(guide.title)+'</h2><p>'+escFull(guide.terms)+'</p><p>'+guide.version+'</p></section>';
    const legal='<section id="result-email"><h2>'+escFull(L.ui['share.emailTitle'])+'</h2><p>'+escFull(d.terms)+'</p><p>'+VERSION+'</p></section>';
    if(enabled)for(const slug of ['privacy','consent']){
      const file=path.join(dir,slug,'index.html'),old=fs.readFileSync(file,'utf8');
      if(!old.includes('</h1>'))throw Error(file);
-     fs.writeFileSync(file,old.replace('</h1>',()=>'</h1>'+legal+guideLegal));
+     fs.writeFileSync(file,old.replace('</h1>',()=>'</h1>'+legal+guideLegal+(slug==='privacy'?notice:'')));
    }
    d.consent=[f.pd,d.terms,VERSION,pdConsentText(L)].join('\n\n');
    guide.consent=[f.pd,guide.terms,guide.version,pdConsentText(L)].join('\n\n');

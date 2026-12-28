@@ -1704,7 +1704,7 @@ body.has-consent{padding-bottom:160px}
 .report-price [hidden]{display:none!important}
 
 </style>
-<script defer src="/result-email-es-7deaff6aa715f8.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
+<script defer src="/result-email-es-7f997a2ba9ec19.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
 #profile .sm-trail{margin:0}
@@ -4078,6 +4078,7 @@ function sendResult(r, code){
   if(r.resultForm){data.resultForm=r.resultForm;data.consentV=r.resultForm;}
   postJSON(SEND_ENDPOINT, data).then(function(j){
     r.sent = new Date().toISOString();
+    window.resultEmailSaved?.(data.to,sub && j.subscribed===true,code);
     if(sub && j.subscribed) subscribed(r);
     var last = lsGet('disc.last'); if(last && last.t===r.t){ last.sent = r.sent; lsSet('disc.last', last); }
     showSendStatus(r, code, 'sent'); discOkToast(t('share.sent',{email:r.email}));
@@ -4105,7 +4106,7 @@ function renderSub(r, failed){
 function sendSubscribe(r, code){
   // письмо уже отправлено, участник отметил согласие позже: сервер только дополняет строку результата, второго письма нет
   postJSON(SEND_ENDPOINT, {token:SEND_TOKEN, action:'subscribe', to:r.email, lang:L.lang, code:code, subV:SUB_V}).then(function(j){
-    if(j.subscribed) subscribed(r);
+    if(j.subscribed){ window.resultEmailSaved?.(r.email,true,code); subscribed(r); }
     renderSub(r, !j.subscribed);
   }, function(){ renderSub(r, true); });
 }

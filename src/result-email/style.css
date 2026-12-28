@@ -67,7 +67,7 @@
 #result-email .preview{color:#1b2027}
 #result-email form{margin:0;display:block}
 #result-email .es-consent a{color:var(--link)}
-#result-email .hook:empty{display:none}
+#result-email .es-test-name{display:block;font-weight:600;letter-spacing:-.012em;line-height:1.28;text-wrap:balance;margin-bottom:4px}
 #result-email .preview{background-color:white}
 @media (prefers-color-scheme:dark){
  #result-email{color-scheme:dark;--paper:#14171b;--surface:#1c2026;--ink:#edf0f4;--muted:#b9c3cf;--line:#3a424b;--link:#9fc6ff;--green:#87d8b8}
