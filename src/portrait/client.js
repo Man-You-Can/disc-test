@@ -304,8 +304,10 @@ function mountPortrait(endpoint,blocks,T){
    ${!account?button('login',T.calc):complete?button('purchase',price?T.checkout+' '+money(price):T.noCharge):'<p class="small">'+T.needAll+'</p>'}`}
    </section>`;
  }
- function modal(title,body,ok,action){
-   inside.innerHTML='<h2 id="modalHeading">'+title+'</h2><form>'+body+'<button type="submit">'+ok+'</button></form>';
+ function modal(title,body,ok,action,help=''){
+   const submit='<button type="submit">'+ok+'</button>';
+   const actions=help?'<div class="login-actions">'+submit+help+'</div>':submit;
+   inside.innerHTML='<h2 id="modalHeading">'+title+'</h2><form>'+body+actions+'</form>';
    $('#err').textContent='';
    inside.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.currentTarget;run(()=>action(new FormData(f)))};
    if(!dialog.open)dialog.showModal();
@@ -362,7 +364,7 @@ function mountPortrait(endpoint,blocks,T){
    modal(T.mailLogin,`<div class="login-fields"><p>${T.send}</p>
     <label>${T.email}<input type="email" name="email" dir="ltr" maxlength="64" autocomplete="email" required></label>
     ${check(T.consentLogin.replace(/\[([^\]]+)\]/,(_,text)=>consentLink(text)))}
-    ${helpLink('code',T.helpLogin)}</div>`,T.getLink,async f=>{
+    </div>`,T.getLink,async f=>{
       const email=f.get('email').trim(),r=await api('request',{email,consent:true});
       if(!dialog.open)return;
       // The previous API omits digits while the site and API roll out separately.
@@ -372,7 +374,7 @@ function mountPortrait(endpoint,blocks,T){
         ${button('login',T.resend,'link')}${helpLink('code',T.helpLogin)}`,T.login,async g=>{
         await finishLogin(await api('verify',{id:r.id,code:g.get('code')}),save);
       });
-   });
+   },helpLink('code',T.codeHelp));
    fitLogin();
  }
  function importPanel(){

@@ -20,12 +20,16 @@ async function check(browser,lang){
  const label=page.locator('#modal .check'),link=label.locator('a');
  assert.equal(await link.evaluate(a=>a.href),home+'consent/#portrait');
  assert(await label.locator('input').evaluate(box=>box.required&&!box.checked));
+ const help=page.locator('#modal a[href$="help/#code"]');
+ assert.equal(await help.evaluate(a=>a.href),home+'help/#code');
+ assert.equal(await help.textContent(),require('../src/locales/portrait/'+lang+'.json').codeHelp);
  if(lang==='ru'){
+   assert.equal(await help.textContent(),'Не приходит код?');
    assert.equal(await link.textContent(),'обработку данных');
    assert.equal(await label.textContent(),'Даю согласие на обработку данных для входа в кабинет и поиска моих заказов.');
  }
  // Some keyboards resize the page, others leave the layout viewport unchanged and pan it.
- for(const [width,height,top] of [[430,425,0],[375,320,0],[430,425,88]]){
+ for(const [width,height,top] of [[430,425,0],[375,320,0],[360,340,0],[320,270,0],[1280,780,0],[430,425,88]]){
    await page.setViewportSize({width,height:top?860:height});
    const result=await page.evaluate(async({height,top})=>{
      await document.fonts.ready;
@@ -38,11 +42,15 @@ async function check(browser,lang){
      const modal=document.querySelector('#modal'),button=modal.querySelector('[type=submit]');
      const box=modal.getBoundingClientRect(),b=button.getBoundingClientRect();
      const hit=[b.top+3,b.bottom-3].every(y=>document.elementFromPoint(b.left+b.width/2,y)===button);
-     return {visible:hit&&box.top>=top&&box.bottom<=top+height&&b.bottom<box.bottom&&b.height>=44,
+     const help=modal.querySelector('a[href$="help/#code"]'),h=help.getBoundingClientRect();
+     const beside=h.left>b.right&&h.right<box.right&&b.left>box.left&&h.height>=44&&
+       Math.abs((h.top+h.bottom)-(b.top+b.bottom))<2&&h.bottom<box.bottom&&
+       document.elementFromPoint(h.left+h.width/2,h.top+h.height/2)===help;
+     return {visible:hit&&beside&&box.top>=top&&box.bottom<=top+height&&b.bottom<box.bottom&&b.height>=44,
        fits:[modal,modal.querySelector('.login-fields')].every(el=>el.scrollHeight<=el.clientHeight+1)};
    },{height,top});
    assert(result.visible,lang+' '+width+'x'+height+' top '+top);
-   if(lang==='ru')assert(result.fits,'Unexpected login scroll at '+width+'x'+height);
+   if(lang==='ru'&&width>=375)assert(result.fits,'Unexpected login scroll at '+width+'x'+height);
  }
  await page.close();
 }

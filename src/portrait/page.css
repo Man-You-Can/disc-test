@@ -181,9 +181,19 @@ form:has(.login-fields){grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 .login-fields{display:grid;gap:inherit;overflow-y:auto;overscroll-behavior:contain;margin:-6px;padding:6px}
 .login-fields>p{font-size:clamp(14px,calc(var(--available) * .04),16px);line-height:1.4}
 .login-fields.compact>label:not(.check){grid-template-columns:fit-content(35%) 1fr;align-items:center;gap:12px}
-.login-fields.compact>a{font-size:14px}
 .login-fields .check{line-height:1.4}
 .login-fields .check a{text-decoration:underline;text-underline-offset:2px}
+.login-actions{display:flex;align-items:center;gap:14px;min-width:0}
+[dir=rtl] .login-actions{flex-direction:row-reverse}
+.login-actions button{min-width:0;text-wrap:balance}
+.login-actions a{display:flex;align-items:center;justify-content:center;flex:1 0 90px;min-height:44px;font-size:14px;line-height:1.28;text-align:center;text-wrap:balance}
+@media(max-width:409px){
+ .login-actions button{padding-inline:13px}
+}
+@media(max-width:369px){
+ .login-actions{gap:10px}
+ .login-actions button{padding:8px 10px}
+}
 label:not(.check){display:grid;gap:6px;font-weight:550}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:14px}
 .check input{min-width:19px;width:19px;height:19px;margin:2px 0;accent-color:var(--accent)}
