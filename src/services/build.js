@@ -73,12 +73,13 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   const audience=`<div class="switch" role="group" aria-label="${e(ui['nav.services'])}">
     <button type="button" data-person="company" aria-pressed="true">${e(x.company)}</button>
     <button type="button" data-person="home" aria-pressed="false">${e(x.home)}</button></div>`;
+  const example=lang==='ru'&&cabinet?require('../cabinet/team-example-ru'):null;
   const art=read('team.svg');
   const heading=`<div class="st-head"><a href="#pdf" class="under get-pdf" data-goal="services-free-pdf">${icon('down')} ${e(x.pdf)}</a>${audience}</div>
     <div id="org">
       <section class="feature">
         <div><h1>${e(x.title)}</h1><p>${e(cabinet?x.lead:w.lead)}</p>
-          <div class="act">${cabinet?buy('workKit')+a('#calc',x.cost,'under'):a('../business/',w.choose,'primary')}</div>
+          <div class="act">${cabinet?buy('workKit')+a('#calc',x.cost,'under')+(example?a('#team-sample','Пример отчёта','under'):''):a('../business/',w.choose,'primary')}</div>
         </div><div class="illustration">${art}</div>
       </section>
       <div class="heading" id="tasks-heading"><h2>${e(x.question)}</h2>${a('#catalog',x.catalog,'under')}</div>
@@ -128,12 +129,12 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
     <div class="pdf-grid">${papers.map(({name,test,href})=>`<a href="${href}#paper-request" data-sheet="${test}" data-goal="services-pdf-${test}"><span><small>PDF · ${e(t.free)}</small><b>${e(name)}</b></span><span>${e(c.paper.mail.button)} ${icon('arrow')}</span></a>`).join('')}</div>
   </section>`;
   const help=`<div id="help"><b>${e(x.help)}</b><div>${cabinet?a(account+'#consult',t.consult,'outlined'):''}${a('../help/',ui['nav.help'],'under')}${a('../contact/',ui['nav.contact'],'under')}</div></div>`;
-  const content=`<div id="shop"><span id="extras"></span>${heading}${calculator}${filters}${panel}${pdf}${help}
+  const content=`<div id="shop"><span id="extras"></span>${heading}${calculator}${filters}${panel}${example?example.services(e):''}${pdf}${help}
     <div class="personal-info">${terms}${cv}</div>${freeTests}${checkout?.html||''}</div>`;
   const labels=Object.fromEntries([...packNames,...new Set(Object.values(kits).flat()),'participants','total','offer','qty','tierHint','invalid','size'].map(k=>[k,t[k]]));
   const options={b2b,b2c,kits,rates,loc,currency,labels,per:x.per,checkout:checkout?.settings};
   const extras=checkout?','+fn(require('./checkout'))+','+fn(require('../cabinet/markets')):'';
-  return {content,css:read('../services.css')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
+  return {content,css:read('../services.css')+(example?read('team-example-ru.css'):'')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
     pageJs:`${fn(client)}(${JSON.stringify(options).replaceAll('<','\\u003c')},${fn(quote)},${fn(money)}${extras});`};
 }
 
@@ -141,6 +142,12 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
 // Place their services sections inside the catalog, preserving all localized copy and links.
 function finish(dir,L,e,regular){
   const types=require('../types').price(L.lang,regular,L.content.services.currency);
+  if(L.lang==='ru'){
+    fs.mkdirSync(path.join(dir,'business'),{recursive:true});
+    for(const file of ['demo.pdf','meeting.pdf']){
+      fs.copyFileSync(path.join(__dirname,'../assets/team-ru',file),path.join(dir,'business',file));
+    }
+  }
   const file=path.join(dir,'services/index.html');
   let html=fs.readFileSync(file,'utf8');
   // The Russian PDF is sold only in RUB. Its account page calculates the credit and amount due.

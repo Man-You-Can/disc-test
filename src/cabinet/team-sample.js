@@ -9,11 +9,12 @@ function teamSample(lang){
       Object.keys(item).length===Object.keys(model).length&&Object.keys(model).every(k=>check(item[k],model[k]));
   };
   if(!check(sample,require('../locales/cabinet/team-sample/ru.json'))||
-      !sample.suggestion.includes('{CD}')||new Set(sample.people.map(p=>p.name)).size!==5||
+      (lang!=='ru'&&!sample.suggestion.includes('{CD}'))||new Set(sample.people.map(p=>p.name)).size!==5||
       sample.people.some(p=>!sample.conflict.includes(p.name)||!(sample.before+sample.during).includes(p.name)))
     throw Error('Incomplete DISC team sample '+lang);
-  const scores=require('./team-scores.json');
-  return {...sample,people:sample.people.map((person,i)=>({...person,scores:scores[i]}))};
+  const example=lang==='ru'?require('./team-example-ru'):null;
+  const scores=example?.scores||require('./team-scores.json');
+  return {...sample,extra:example?.more,files:example?.links,people:sample.people.map((person,i)=>({...person,scores:scores[i]}))};
 }
 
 function assess(t,ratings){
@@ -56,7 +57,7 @@ function render(t,discNames,E){
   return `<div class="team-demo" role="region" aria-label="${E(t.title)}">
     <div class="sm-roster">
       <p class="sm-meta">${E(t.meta)}</p>
-      <div class="sm-team" data-feedback="${E(JSON.stringify({levels,factors,steady,tied}))}">
+      ${t.files||''}<div class="sm-team" data-feedback="${E(JSON.stringify({levels,factors,steady,tied}))}">
         <div class="sm-team-head">
           <div class="sm-meter" role="meter" aria-label="${E(t.cohesion)}" aria-valuemin="1" aria-valuemax="100" aria-valuenow="${score}" style="--filled:${score}%">
             <div class="sm-result"><strong>${score}</strong><span dir="auto">${E(t.outOf)}</span></div>
@@ -86,7 +87,7 @@ function render(t,discNames,E){
         <p><b>${E(t.duringTitle)}</b> ${E(t.during)}</p>
         ${toggle('separate',t.separateTitle)}<p id="td-separate" hidden>${E(t.separate)}</p>
       </div>
-      <div class="sm-note">${svg('M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3')}<span>${E(t.consent)}</span></div>
+      ${t.extra||''}<div class="sm-note">${svg('M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3')}<span>${E(t.consent)}</span></div>
     </div>
   </div>`;
 }

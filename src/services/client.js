@@ -53,6 +53,7 @@ module.exports=function services(c,quote,money,checkout,markets){
     root.classList.add('ready');
     root.dataset.mode=mode;
     get('#org').hidden=personal||mode!=='tasks';
+    if(get('#team-sample'))get('#team-sample').hidden=personal||mode!=='tasks'||!['team','codes'].includes(category);
     get('#home').hidden=!personal||mode!=='tasks';
     get('.catalog-head').hidden=mode!=='catalog';
     get('.personal-info').hidden=!personal;
@@ -86,6 +87,7 @@ module.exports=function services(c,quote,money,checkout,markets){
     limit=card?rows.length:pageSize;
     search.value='';
     display();
+    if(key==='team-sample'&&get('#team-sample')){target(get('#team-sample'),true);return}
     if(card){
       card.open=true;
       target(card.querySelector('summary'),true);

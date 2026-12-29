@@ -400,7 +400,7 @@ async function evaluations(results){
         if(latest.items.length!==items.length||latest.items.some((x,i)=>items[i]?.state!==x.state||items[i]?.id!==x.id))await navigate('results',filters);
       }catch(e){error(e);}
     },5000);
-    return html+filtered([['state','queued','building','writing','review','ready','failed','revoked']])+section('archive',list(items,d=>item('<b>'+E(d.title)+'</b> · v'+d.revision+small((CABINET.languages[d.language]?CABINET.languages[d.language]+' · ':'')+fmt(d.created)),badge(d.state),d.state==='ready'?pdfButtons(d.id):'')));
+    return html+filtered([['state','queued','building','writing','review','ready','failed','revoked']])+section('archive',list(items,d=>item('<b>'+E(d.title)+'</b> · v'+d.revision+small((CABINET.languages[d.language]?CABINET.languages[d.language]+' · ':'')+fmt(d.created)),badge(d.state),d.state==='ready'?pdfButtons(d.id)+(d.language==='ru'&&lang==='ru'?'<a href="/ru/business/meeting.pdf" target="_blank" rel="noopener">Лист для встречи · PDF</a>':''):'')));
   }
   if(filters.tab==='team'||(!results&&filters.tab!=='tasks'))return html+(results?'<p>'+T.teamHint+'</p>':'')+filtered(['search'])+await groups(results);
   const {items}=await api('tasks',filters);

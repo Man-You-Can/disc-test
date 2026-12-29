@@ -1,0 +1,21 @@
+#shop #team-sample:not([hidden]){display:grid;grid-template-columns:1.35fr 1fr;gap:4%;align-items:center;margin:32px 0 20px;padding:32px 4%;border:1px solid var(--line);border-radius:var(--edge)}
+#shop #team-sample small{color:var(--accent);font-size:12px;letter-spacing:.015em;font-weight:650}
+#shop #team-sample h2{margin:10px 0 14px;text-wrap:balance}
+#shop #team-sample p{margin:8px 0 16px}
+#shop #team-sample blockquote{margin:14px 0 12px;border-left:3px solid var(--accent);padding:4px 0 4px 16px;font:inherit;font-weight:500}
+#shop .ru-example{padding:22px;border-radius:14px;background:var(--soft-blue)}
+#shop .ru-example p{color:var(--muted);font-size:14px}
+#shop .ru-range{margin:14px 0 20px}
+#shop .ru-range div{font-size:13px;margin:9px 0;display:grid;align-items:center;gap:10px;grid-template-columns:minmax(108px,1.3fr) 1fr 38px}
+#shop .ru-range b{text-align:right;font-size:12px}
+#shop .ru-range i{display:block;background:var(--surface);height:7px;border-radius:5px}
+#shop .ru-range i i{background:#c9453d}
+#shop .ru-files{display:grid;gap:6px}
+#shop .ru-files a{background:var(--surface);color:var(--accent);border-radius:10px;padding:12px 8px;text-align:center;font-weight:600;font-size:14px;text-decoration:none}
+#shop .ru-files a:first-child{background:#2456a6;color:#fff}
+#shop .ru-files a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){
+ #shop #team-sample:not([hidden]){grid-template-columns:1fr;padding:20px 14px;gap:14px}
+ #shop .ru-example{padding:15px 12px}
+ #shop .ru-range div{gap:6px;grid-template-columns:1.7fr 1fr 34px}
+}
