@@ -111,7 +111,7 @@ function mountPortrait(endpoint,blocks,T){
    disc:[T.topicTalk,T.talkQuestion,'disc',T.talkBenefit]
  };
  const topicKey='disc.portrait.topic';
- let topic=get(topicKey,true),lastCount=null;
+ let topic=get(topicKey,true),lastCount=null,updateTopic;
  if(typeof topic!=='string'||!Object.hasOwn(topics,topic))topic='career';
  const canResume=p=>p.tp&&!p.bf&&local.some(x=>x.kind==='tp');
  const testPath=(k,p)=>paths[k]+(k==='bf'&&canResume(p)?'#temperament':'');
@@ -204,10 +204,12 @@ function mountPortrait(endpoint,blocks,T){
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
  function render(){
+   updateTopic=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
-   const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
+   const initial=portraitRoute(M,rows,topic);
+   const {profile:p,next,path,count,left}=initial;
    const available=fresh(),canImport=available.length>0;
    const awaiting=k=>account&&!p[k]&&available.some(x=>x.kind===k);
    const primaryLogin=!canImport&&!account&&!sessionId;
@@ -217,7 +219,6 @@ function mountPortrait(endpoint,blocks,T){
    if(account&&location.hash==='#settings'&&account.preferences){openSettings();return}
    const source=account?'':canImport?T.device:T.intro;
    const complete=count===5;
-   const resume=suggested==='bf'&&canResume(p);
    const saveLabel=available.length===1&&available[0].chartFor?T.discSync:T.importLocal+' ('+available.length+')';
    const saveAction=canImport?button('save',account?saveLabel:T.saveLogin):'';
    const availableLink=k=>awaiting(k)?'#import':testPath(k,p);
@@ -225,13 +226,18 @@ function mountPortrait(endpoint,blocks,T){
    const minutes=k=>T.minutes.replace('{n}',k==='bf'&&canResume(p)?9:durations[k]);
    const pills=Object.entries(topics).map(([k,[label,,glyph]])=>
      `<button data-do="topic:${k}" aria-pressed="${topic===k}" type="button">${icon(glyph,17)}${label}</button>`).join('');
-   const heading=suggested?T.next+' · '+M.titles[suggested]:M.routes[route].slice(1).map(k=>M.titles[k]).join(' + ');
-   const pitch=suggested?(awaiting(suggested)?T.found:resume?T.continueTest:suggested===topic?topics[topic][3]:T.combineTests.replace('{test}',M.titles[topic])):M.hint(p,route);
-   const action=suggested?(awaiting(suggested)?`<a class="btn" href="#import">${T.importLocal} ${T.arrow}</a>`:
-     cta(suggested,p,resume?T.resume:T.free)+`<small class="duration">${icon('clock',16)}${minutes(suggested)}</small>`):
-     `<a class="btn" href="#step-${topic}">${M.titles[topic]} ${T.arrow}</a>${reportLink(p[topic])}`;
-   const continueRoute=!suggested&&next?
-     `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
+   function recommendation({route,suggested,next}){
+     const resume=suggested==='bf'&&canResume(p);
+     const heading=suggested?T.next+' · '+M.titles[suggested]:M.routes[route].slice(1).map(k=>M.titles[k]).join(' + ');
+     const pitch=suggested?(awaiting(suggested)?T.found:resume?T.continueTest:suggested===topic?topics[topic][3]:T.combineTests.replace('{test}',M.titles[topic])):M.hint(p,route);
+     const action=suggested?(awaiting(suggested)?`<a class="btn" href="#import">${T.importLocal} ${T.arrow}</a>`:
+       cta(suggested,p,resume?T.resume:T.free)+`<small class="duration">${icon('clock',16)}${minutes(suggested)}</small>`):
+       `<a class="btn" href="#step-${topic}">${M.titles[topic]} ${T.arrow}</a>${reportLink(p[topic])}`;
+     const continueRoute=!suggested&&next?
+       `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
+     return `<div class="eyebrow">${icon(suggested?'spark':'check',17)}${heading}</div><h3>${topics[topic][1]}</h3>
+       <p>${pitch}</p><div class="controls">${action}</div>${continueRoute}`;
+   }
    function stepDetails(x){
      if(x.kind!=='disc')return details(x)+`<a class="again" href="${paths[x.kind]}">${T.again} ${T.arrow}</a>`;
      const counts=savedFor(x)?.discMost||(matchesLocal(x,local)&&local.find(r=>r.kind==='disc').discMost);
@@ -271,8 +277,7 @@ function mountPortrait(endpoint,blocks,T){
    <div><h2>${complete?T.summit:leftLabel}</h2><a class="ring" href="#methods">${T.filled.replace('{n}',count)}${icon('info',16)}</a></div>
    ${count?`<button type="button" class="replay" data-do="replay" title="${esc(T.replay)}" aria-label="${esc(T.replay)}">${icon('replay',20)}</button>`:''}</div>${trail.draw(path,count,stepLink)}</section>
    <section class="panel choose-topic"><h2>${T.interests}</h2><div class="pills" role="group" aria-label="${esc(T.interests)}">${pills}</div>
-   <div class="topic-info" aria-live="polite"><div class="eyebrow">${icon(suggested?'spark':'check',17)}${heading}</div><h3>${topics[topic][1]}</h3>
-   <p>${pitch}</p><div class="controls">${action}</div>${continueRoute}</div></section>
+   <div class="topic-info" aria-live="polite">${recommendation(initial)}</div></section>
    ${premium(complete)}
    <section class="timeline panel" id="methods" tabindex="-1"><div class="row"><h2>${T.myTests}</h2><a href="../tests/">${T.allTests} ${T.arrow}</a></div>
    <ol>${methods}</ol><small>${T.overlap}</small></section></div>
@@ -289,6 +294,27 @@ function mountPortrait(endpoint,blocks,T){
        dialog.showModal();
      };
    }
+   // Keep the tapped controls mounted. Replacing the whole page can scroll
+   // mobile Safari when it tries to restore focus on the new button.
+   const chooser=root.querySelector('.choose-topic');
+   let syncRoute;
+   updateTopic=()=>{
+     const state=portraitRoute(M,rows,topic);
+     for(const btn of chooser.querySelectorAll('.pills button'))btn.setAttribute('aria-pressed',btn.dataset.do==='topic:'+topic);
+     chooser.querySelector('.topic-info').innerHTML=recommendation(state);
+     if(syncRoute)return syncRoute(state);
+     // Keep the basic timeline in sync if the interactive map did not load.
+     const list=root.querySelector('.timeline ol');
+     state.path.forEach((k,i)=>{
+       if(p[k])return;
+       const step=list.querySelector('.step.'+k);
+       step.classList.toggle('current',k===state.next);
+       step.querySelector('.node').textContent=i+1;
+       list.append(step);
+     });
+     root.querySelector('.trip .map').outerHTML=trail.draw(state.path,count,stepLink);
+     trail.climb(count,count);
+   };
    // Only animate new progress. Replay from base camp is a separate action.
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
@@ -483,13 +509,10 @@ function mountPortrait(endpoint,blocks,T){
    const ctrl=event.target.closest('[data-do]');if(!ctrl)return;
    const [action,id]=ctrl.dataset.do.split(':');
    run(async()=>{
-     if(action==='topic'&&Object.hasOwn(topics,id)){
-       const expanded=Array.from(root.querySelectorAll('details[id][open]'),el=>el.id);
+     if(action==='topic'&&updateTopic&&id!==topic&&Object.hasOwn(topics,id)){
        topic=id;
        try{sessionStorage.setItem(topicKey,JSON.stringify(topic))}catch{}
-       render();
-       for(const key of expanded){const d=document.getElementById(key);if(d)d.open=true}
-       root.querySelector('.pills [aria-pressed=true]').focus({preventScroll:true});
+       updateTopic();
      }
      if(action==='replay')trail.climb(0,lastCount);
      if(action==='unlock'&&records&&account)records.unlock(account.rows.find(r=>r.id===id),account.email,modal,inside);

@@ -4,7 +4,7 @@ if(window.smAccount){
  const J=T.j,layout=root.querySelector('.route-layout');
  const methodsPanel=layout.querySelector('#methods'),rec=layout.querySelector('.choose-topic');
  const full=layout.querySelector('#full'),library=root.querySelector('.library');
- const map=document.createElement('div');
+ let map=document.createElement('div');
  map.className='sm-trail';
  const extra={};
  for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
@@ -33,14 +33,15 @@ if(window.smAccount){
   return;
  }
  const settings=account?.preferences;
- window.smAccount(map,{
+ const mapOptions={
   settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
   onSettings(){
    location.hash='settings';
    if(!account)login();
   },
   preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
-  paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
+  paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]};
+ window.smAccount(map,mapOptions);
  if(map.dataset.ready){
   lastCount=count;
   const title=root.querySelector('.page-title'),info=root.querySelector('#import');
@@ -101,8 +102,12 @@ if(window.smAccount){
     '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
     (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
   }).join('');
-  const pending=path.filter(k=>!p[k]);
-  if(!count)pending.sort((a,b)=>Number(b==='disc')-Number(a==='disc'));
+  function remaining(order){
+   const keys=order.filter(k=>!p[k]);
+   if(!count)keys.sort((a,b)=>Number(b==='disc')-Number(a==='disc'));
+   return keys;
+  }
+  const pending=remaining(path);
   const pendingRows=pending.map(k=>{
    const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
    return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
@@ -115,10 +120,32 @@ if(window.smAccount){
   methodsPanel.innerHTML='<div class="row"><h2>'+esc(headingText)+'</h2><small title="'+esc(T.full)+'">'+progress+'</small></div><div>'+resultRows+
    (done.length&&pendingRows?'<h3 class="sm-remaining">'+esc(T.lang==='ru'?'Осталось пройти':leftLabel)+'</h3>':'')+pendingRows+'</div>'+
    '<small>'+esc(T.overlap)+'</small>';
-  for(const a of rec.querySelectorAll('a[href^="#step-"]')){
-   const x=combined[a.hash.slice(6)];
-   if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+  function linkResults(){
+   for(const a of rec.querySelectorAll('a[href^="#step-"]')){
+    const x=combined[a.hash.slice(6)];
+    if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+   }
   }
+  linkResults();
+  const pendingLinks=new Map(Array.from(methodsPanel.querySelectorAll('.sm-pending'),(a,i)=>[pending[i],a]));
+  syncRoute=state=>{
+   linkResults();
+   const order=remaining(state.path);
+   const list=methodsPanel.querySelector('.sm-pending')?.parentElement;
+   if(list)list.append(...order.map(k=>pendingLinks.get(k)));
+   if(!settings?.focus||state.next===mapOptions.preferred)return;
+   const replacement=document.createElement('div');
+   replacement.className='sm-trail';
+   mapOptions.preferred=state.next;
+   window.smAccount(replacement,mapOptions);
+   if(replacement.dataset.ready){
+    // Let WebKit resolve the reordered rows before swapping the map above them.
+    // Otherwise its scroll anchor can jump by the full height of the map.
+    void map.offsetHeight;
+    map.replaceWith(replacement);
+    map=replacement;
+   }
+  };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
    [1,2,3,4,5].map(i=>'<i'+(i<=count?' class="filled"':'')+'></i>').join('')+'</div></div>');
   if(T.lang==='ru'){

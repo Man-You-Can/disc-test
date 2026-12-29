@@ -1125,7 +1125,7 @@ var discPages = (function(config){
    disc:[T.topicTalk,T.talkQuestion,'disc',T.talkBenefit]
  };
  const topicKey='disc.portrait.topic';
- let topic=get(topicKey,true),lastCount=null;
+ let topic=get(topicKey,true),lastCount=null,updateTopic;
  if(typeof topic!=='string'||!Object.hasOwn(topics,topic))topic='career';
  const canResume=p=>p.tp&&!p.bf&&local.some(x=>x.kind==='tp');
  const testPath=(k,p)=>paths[k]+(k==='bf'&&canResume(p)?'#temperament':'');
@@ -1417,10 +1417,12 @@ function openSettings(){
 }
 
  function render(){
+   updateTopic=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
-   const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
+   const initial=portraitRoute(M,rows,topic);
+   const {profile:p,next,path,count,left}=initial;
    const available=fresh(),canImport=available.length>0;
    const awaiting=k=>account&&!p[k]&&available.some(x=>x.kind===k);
    const primaryLogin=!canImport&&!account&&!sessionId;
@@ -1430,7 +1432,6 @@ function openSettings(){
    if(account&&location.hash==='#settings'&&account.preferences){openSettings();return}
    const source=account?'':canImport?T.device:T.intro;
    const complete=count===5;
-   const resume=suggested==='bf'&&canResume(p);
    const saveLabel=available.length===1&&available[0].chartFor?T.discSync:T.importLocal+' ('+available.length+')';
    const saveAction=canImport?button('save',account?saveLabel:T.saveLogin):'';
    const availableLink=k=>awaiting(k)?'#import':testPath(k,p);
@@ -1438,13 +1439,18 @@ function openSettings(){
    const minutes=k=>T.minutes.replace('{n}',k==='bf'&&canResume(p)?9:durations[k]);
    const pills=Object.entries(topics).map(([k,[label,,glyph]])=>
      `<button data-do="topic:${k}" aria-pressed="${topic===k}" type="button">${icon(glyph,17)}${label}</button>`).join('');
-   const heading=suggested?T.next+' · '+M.titles[suggested]:M.routes[route].slice(1).map(k=>M.titles[k]).join(' + ');
-   const pitch=suggested?(awaiting(suggested)?T.found:resume?T.continueTest:suggested===topic?topics[topic][3]:T.combineTests.replace('{test}',M.titles[topic])):M.hint(p,route);
-   const action=suggested?(awaiting(suggested)?`<a class="btn" href="#import">${T.importLocal} ${T.arrow}</a>`:
-     cta(suggested,p,resume?T.resume:T.free)+`<small class="duration">${icon('clock',16)}${minutes(suggested)}</small>`):
-     `<a class="btn" href="#step-${topic}">${M.titles[topic]} ${T.arrow}</a>${reportLink(p[topic])}`;
-   const continueRoute=!suggested&&next?
-     `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
+   function recommendation({route,suggested,next}){
+     const resume=suggested==='bf'&&canResume(p);
+     const heading=suggested?T.next+' · '+M.titles[suggested]:M.routes[route].slice(1).map(k=>M.titles[k]).join(' + ');
+     const pitch=suggested?(awaiting(suggested)?T.found:resume?T.continueTest:suggested===topic?topics[topic][3]:T.combineTests.replace('{test}',M.titles[topic])):M.hint(p,route);
+     const action=suggested?(awaiting(suggested)?`<a class="btn" href="#import">${T.importLocal} ${T.arrow}</a>`:
+       cta(suggested,p,resume?T.resume:T.free)+`<small class="duration">${icon('clock',16)}${minutes(suggested)}</small>`):
+       `<a class="btn" href="#step-${topic}">${M.titles[topic]} ${T.arrow}</a>${reportLink(p[topic])}`;
+     const continueRoute=!suggested&&next?
+       `<a class="next-link" href="${availableLink(next)}">${awaiting(next)?T.importLocal:T.next} · ${M.titles[next]} ${T.arrow}</a>`:'';
+     return `<div class="eyebrow">${icon(suggested?'spark':'check',17)}${heading}</div><h3>${topics[topic][1]}</h3>
+       <p>${pitch}</p><div class="controls">${action}</div>${continueRoute}`;
+   }
    function stepDetails(x){
      if(x.kind!=='disc')return details(x)+`<a class="again" href="${paths[x.kind]}">${T.again} ${T.arrow}</a>`;
      const counts=savedFor(x)?.discMost||(matchesLocal(x,local)&&local.find(r=>r.kind==='disc').discMost);
@@ -1484,8 +1490,7 @@ function openSettings(){
    <div><h2>${complete?T.summit:leftLabel}</h2><a class="ring" href="#methods">${T.filled.replace('{n}',count)}${icon('info',16)}</a></div>
    ${count?`<button type="button" class="replay" data-do="replay" title="${esc(T.replay)}" aria-label="${esc(T.replay)}">${icon('replay',20)}</button>`:''}</div>${trail.draw(path,count,stepLink)}</section>
    <section class="panel choose-topic"><h2>${T.interests}</h2><div class="pills" role="group" aria-label="${esc(T.interests)}">${pills}</div>
-   <div class="topic-info" aria-live="polite"><div class="eyebrow">${icon(suggested?'spark':'check',17)}${heading}</div><h3>${topics[topic][1]}</h3>
-   <p>${pitch}</p><div class="controls">${action}</div>${continueRoute}</div></section>
+   <div class="topic-info" aria-live="polite">${recommendation(initial)}</div></section>
    ${premium(complete)}
    <section class="timeline panel" id="methods" tabindex="-1"><div class="row"><h2>${T.myTests}</h2><a href="../tests/">${T.allTests} ${T.arrow}</a></div>
    <ol>${methods}</ol><small>${T.overlap}</small></section></div>
@@ -1502,13 +1507,34 @@ function openSettings(){
        dialog.showModal();
      };
    }
+   // Keep the tapped controls mounted. Replacing the whole page can scroll
+   // mobile Safari when it tries to restore focus on the new button.
+   const chooser=root.querySelector('.choose-topic');
+   let syncRoute;
+   updateTopic=()=>{
+     const state=portraitRoute(M,rows,topic);
+     for(const btn of chooser.querySelectorAll('.pills button'))btn.setAttribute('aria-pressed',btn.dataset.do==='topic:'+topic);
+     chooser.querySelector('.topic-info').innerHTML=recommendation(state);
+     if(syncRoute)return syncRoute(state);
+     // Keep the basic timeline in sync if the interactive map did not load.
+     const list=root.querySelector('.timeline ol');
+     state.path.forEach((k,i)=>{
+       if(p[k])return;
+       const step=list.querySelector('.step.'+k);
+       step.classList.toggle('current',k===state.next);
+       step.querySelector('.node').textContent=i+1;
+       list.append(step);
+     });
+     root.querySelector('.trip .map').outerHTML=trail.draw(state.path,count,stepLink);
+     trail.climb(count,count);
+   };
 // Runs in mountPortrait.render. Reuse the account's own data, chart bindings,
 // import consent, orders and downloads. The original timeline is the fallback.
 if(window.smAccount){
  const J=T.j,layout=root.querySelector('.route-layout');
  const methodsPanel=layout.querySelector('#methods'),rec=layout.querySelector('.choose-topic');
  const full=layout.querySelector('#full'),library=root.querySelector('.library');
- const map=document.createElement('div');
+ let map=document.createElement('div');
  map.className='sm-trail';
  const extra={};
  for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
@@ -1537,14 +1563,15 @@ if(window.smAccount){
   return;
  }
  const settings=account?.preferences;
- window.smAccount(map,{
+ const mapOptions={
   settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
   onSettings(){
    location.hash='settings';
    if(!account)login();
   },
   preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
-  paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
+  paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]};
+ window.smAccount(map,mapOptions);
  if(map.dataset.ready){
   lastCount=count;
   const title=root.querySelector('.page-title'),info=root.querySelector('#import');
@@ -1605,8 +1632,12 @@ if(window.smAccount){
     '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
     (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
   }).join('');
-  const pending=path.filter(k=>!p[k]);
-  if(!count)pending.sort((a,b)=>Number(b==='disc')-Number(a==='disc'));
+  function remaining(order){
+   const keys=order.filter(k=>!p[k]);
+   if(!count)keys.sort((a,b)=>Number(b==='disc')-Number(a==='disc'));
+   return keys;
+  }
+  const pending=remaining(path);
   const pendingRows=pending.map(k=>{
    const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
    return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
@@ -1619,10 +1650,32 @@ if(window.smAccount){
   methodsPanel.innerHTML='<div class="row"><h2>'+esc(headingText)+'</h2><small title="'+esc(T.full)+'">'+progress+'</small></div><div>'+resultRows+
    (done.length&&pendingRows?'<h3 class="sm-remaining">'+esc(T.lang==='ru'?'Осталось пройти':leftLabel)+'</h3>':'')+pendingRows+'</div>'+
    '<small>'+esc(T.overlap)+'</small>';
-  for(const a of rec.querySelectorAll('a[href^="#step-"]')){
-   const x=combined[a.hash.slice(6)];
-   if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+  function linkResults(){
+   for(const a of rec.querySelectorAll('a[href^="#step-"]')){
+    const x=combined[a.hash.slice(6)];
+    if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+   }
   }
+  linkResults();
+  const pendingLinks=new Map(Array.from(methodsPanel.querySelectorAll('.sm-pending'),(a,i)=>[pending[i],a]));
+  syncRoute=state=>{
+   linkResults();
+   const order=remaining(state.path);
+   const list=methodsPanel.querySelector('.sm-pending')?.parentElement;
+   if(list)list.append(...order.map(k=>pendingLinks.get(k)));
+   if(!settings?.focus||state.next===mapOptions.preferred)return;
+   const replacement=document.createElement('div');
+   replacement.className='sm-trail';
+   mapOptions.preferred=state.next;
+   window.smAccount(replacement,mapOptions);
+   if(replacement.dataset.ready){
+    // Let WebKit resolve the reordered rows before swapping the map above them.
+    // Otherwise its scroll anchor can jump by the full height of the map.
+    void map.offsetHeight;
+    map.replaceWith(replacement);
+    map=replacement;
+   }
+  };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
    [1,2,3,4,5].map(i=>'<i'+(i<=count?' class="filled"':'')+'></i>').join('')+'</div></div>');
   if(T.lang==='ru'){
@@ -1848,13 +1901,10 @@ if(window.smAccount){
    const ctrl=event.target.closest('[data-do]');if(!ctrl)return;
    const [action,id]=ctrl.dataset.do.split(':');
    run(async()=>{
-     if(action==='topic'&&Object.hasOwn(topics,id)){
-       const expanded=Array.from(root.querySelectorAll('details[id][open]'),el=>el.id);
+     if(action==='topic'&&updateTopic&&id!==topic&&Object.hasOwn(topics,id)){
        topic=id;
        try{sessionStorage.setItem(topicKey,JSON.stringify(topic))}catch{}
-       render();
-       for(const key of expanded){const d=document.getElementById(key);if(d)d.open=true}
-       root.querySelector('.pills [aria-pressed=true]').focus({preventScroll:true});
+       updateTopic();
      }
      if(action==='replay')trail.climb(0,lastCount);
      if(action==='unlock'&&records&&account)records.unlock(account.rows.find(r=>r.id===id),account.email,modal,inside);
