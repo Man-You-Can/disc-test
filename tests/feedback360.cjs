@@ -21,6 +21,13 @@ for(const lang of languages){
  const map=fs.readFileSync(path.join(root,'sitemap-'+lang+'.xml'),'utf8');
  const services=path.join(root,lang==='en'?'':lang,'services/index.html');
  if(fs.existsSync(services)&&map.includes('360-feedback/')){
+   for(const route of ['tests','extended-report','business','business/account','business/account/tests','services']){
+     const file=path.join(root,lang==='en'?'':lang,route,'index.html');
+     if(!fs.existsSync(file))continue;
+     const beforeMain=fs.readFileSync(file,'utf8').split(/<main\b/)[0];
+     assert(!/<aside\b[^>]*>\s*<a\b[^>]*href="[^"]*360-feedback\//i.test(beforeMain),
+       lang+' '+route+' has a standalone 360 link before the page content');
+   }
    const html=fs.readFileSync(services,'utf8');
    const card=html.split('id="feedback360-team"')[1]?.split('</details>')[0];
    assert(card&&card.includes('3–1 000'));

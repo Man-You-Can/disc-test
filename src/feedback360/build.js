@@ -105,19 +105,17 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
        .replace(hook,hook+"var next360=document.getElementById('after-disc-360');if(next360)next360.hidden=!(j&&j.ok&&j.reportReady&&j.afterDisc===true&&("+consent+"));")
        .replace('</main>',promo+'</main>'));
    }
-   if(publicSite)for(const [dir,href] of [['tests',prefix],['services',prefix],['business',biz],['extended-report',prefix],['business/account',biz],['business/account/tests',biz]]){
-     const f=path.join(area,dir,'index.html');
+   // Keep the 360° offers inside the services catalog, without a separate link above page content.
+   if(publicSite){
+     const f=path.join(area,'services','index.html');
      if(!fs.existsSync(f))continue;
      const text=fs.readFileSync(f,'utf8');
-     if(dir==='services'&&text.includes('<div class="items"><section class="service">')){
-       const entry=(id,tag,label,amount,url,copy)=>`<section class="service"><details class="product" id="${id}" data-categories="${tag}"><summary><span class="mark blue">360°</span><span class="about"><b>${t.title} · ${label}</b><span>${copy}</span></span><span class="money"><bdi class="price">${amount}</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>${t.minimum}</p>${tag==='team'?tiers+'<p>'+u.qty+' · <bdi>3–1 000</bdi></p>':''}<div class="act"><a href="${url}" class="primary">${label} →</a></div></div></details></section>`;
-       const cards=entry('feedback360','person',t.personal,price,prefix,t.duration)+entry('feedback360-team','team',t.business,first,biz,u.report+' · '+u.team);
-       const catalog=text.replace('<div class="items"><section class="service">','<div class="items">'+cards+'<section class="service">');
-       fs.writeFileSync(f,catalog.replace(/(id="leadKit"[^>]*>[\s\S]*?<div class="act">)/,match=>match+`<a href="${personal}#bundle">+ ${t.title}</a>`));
-       continue;
-     }
-     const link=`<aside class="shell" style="padding:16px;text-align:center"><a style="color:#245ac0;font-weight:600" href="${href}">${t.title} · ${dir==='services'?price:dir.startsWith('business')?t.business:t.personal} →</a></aside>`;
-     fs.writeFileSync(f,text.replace(/<main\b/,link+'<main'));
+     const start='<div class="items"><section class="service">';
+     if(!text.includes(start))throw Error('Missing services catalog for '+L.lang);
+     const entry=(id,tag,label,amount,url,copy)=>`<section class="service"><details class="product" id="${id}" data-categories="${tag}"><summary><span class="mark blue">360°</span><span class="about"><b>${t.title} · ${label}</b><span>${copy}</span></span><span class="money"><bdi class="price">${amount}</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>${t.minimum}</p>${tag==='team'?tiers+'<p>'+u.qty+' · <bdi>3–1 000</bdi></p>':''}<div class="act"><a href="${url}" class="primary">${label} →</a></div></div></details></section>`;
+     const cards=entry('feedback360','person',t.personal,price,prefix,t.duration)+entry('feedback360-team','team',t.business,first,biz,u.report+' · '+u.team);
+     const catalog=text.replace(start,'<div class="items">'+cards+'<section class="service">');
+     fs.writeFileSync(f,catalog.replace(/(id="leadKit"[^>]*>[\s\S]*?<div class="act">)/,match=>match+`<a href="${personal}#bundle">+ ${t.title}</a>`));
    }
  }
 }
