@@ -47,6 +47,12 @@ async function run(browser,lang){
         }
       }
       const mobile=innerWidth<=724;
+      if(mobile){
+        const icon=nav.querySelector('.nav-i-hamburger').getBoundingClientRect();
+        const button=nav.querySelector('.nav-library>summary').getBoundingClientRect();
+        if(icon.width!==24||icon.height!==24)issues.push(['menu icon',icon.width,icon.height]);
+        if(button.width!==44||button.height!==44)issues.push(['menu button',button.width,button.height]);
+      }
       if(!mobile){
         const header=nav.getBoundingClientRect();
         const target=Math.min(1150,document.documentElement.clientWidth-(innerWidth>=925?48:32));
@@ -239,6 +245,8 @@ async function run(browser,lang){
     await page.goto(home+sub);
     await checkScroll();
   }
+  const aboutIcon=await page.locator('.df-hamb>svg').boundingBox();
+  assert(aboutIcon?.width===24&&aboutIcon.height===24,lang+' about menu icon');
   await click('.df-hamb');
   await checkAccounts('#df-menu');
   await page.keyboard.press('Escape');
