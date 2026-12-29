@@ -886,8 +886,8 @@ var SUB_V = (SUB_AB > 0 && Math.random() < SUB_AB) ? 'b' : 'a';
 function subLabel(){ return SUB_V === 'b' && t('share.subscribeB') !== 'share.subscribeB' ? t('share.subscribeB') : t('share.subscribe'); }
 /* A/B-тест карточки «Сильные стороны» … «Комфортная среда» на экране своего результата (descAB, descABFrom в site.config.json; с 2026-11-14,
    по просьбе заказчика). Группа — по миллисекундам времени прохождения (r.t): у одного результата она одна и та же при каждом открытии,
-   в браузере ничего не хранится и на сервер не уходит. В тест входят только свои результаты, пройденные после descABFrom; чужой результат
-   по ссылке и панель администратора показывают карточку всегда. Первый тест (14–20.11.2026, цели desc-show / desc-hide) остановлен по решению
+   в браузере ничего не хранится и на сервер не уходит. В тест входят только свои результаты, пройденные после descABFrom.
+   Для ссылок действует отдельное правило в renderReport. Первый тест (14–20.11.2026, цели desc-show / desc-hide) остановлен по решению
    заказчика: описание оставалось в PDF на e-mail. С 2026-11-20 — второй тест «короткий результат»: у той же группы и PDF краткого отчёта
    без этих разделов (descShort в src/apps-script.template.js — то же правило). Цели: desc2-show / desc2-hide — при каждом показе своего
    результата из теста. descHidden: null — результат не в тесте, true — карточки нет, false — есть. */
@@ -1538,9 +1538,9 @@ function renderReport(r, opts){
     (topics ? '</div>' : '')+
     // «DISC на двоих»: пришедшему по приглашению — «Сравнить с …» (с 2026-11-14), сразу после «Ключевых черт»
     (opts.own && !opts.fromAdmin ? pairBoxHTML(r, base, 'top') : '')+
-    // У старых и открытых по ссылке результатов сохраняем полное описание под предложением отчётов.
+    // Ссылки открывают краткую версию, даже если на этом устройстве сохранён старый результат.
     (topics ? extOffer() : '')+
-    (descOff ? '' : '<div class="card" id="secCard" style="margin-top:16px"><div class="sections">'+
+    (opts.viaLink || descOff ? '' : '<div class="card" id="secCard" style="margin-top:16px"><div class="sections">'+
       '<div class="sec"><h3>'+t('report.strengths')+'</h3>'+list(st.strengths)+'</div>'+
       '<div class="sec"><h3>'+t('report.growth')+'</h3>'+list(st.growth)+'</div>'+
       '<div class="sec"><h3>'+t('report.motivation')+'</h3>'+list(st.motivation)+'</div>'+
@@ -1656,7 +1656,7 @@ function renderReport(r, opts){
       if(name!==r.name || email!==r.email){ r.name=name; r.email=email; delete r.sent; delete r.subOk; }
       var last = lsGet('disc.last'); if(last && last.t===r.t){ lsSet('disc.last', r); }
       if(window.discTrack) window.discTrack('email');
-      renderReport(r, {own:true, send:true});
+      renderReport(r, {own:true, send:true, viaLink:opts.viaLink});
       var box = $('#sendBox'); if(box) box.scrollIntoView({block:'center'});
     });
     if(opts.send){
@@ -2025,8 +2025,8 @@ function route(){
     // возврата назад или восстановления вкладки она открывается снова): совпала с сохранённым на устройстве — экран своего результата
     // с карточкой «Сохраните результат» и кнопкой «Отправить на e-mail»
     var last = lsGet('disc.last');
-    if(last && last.t && last.t===r.t && String(last.m)===String(r.m) && String(last.l)===String(r.l)){ renderReport(last, {own:true}); return true; }
-    renderReport(r, {own:false}); return true; } }
+    if(last && last.t && last.t===r.t && String(last.m)===String(r.m) && String(last.l)===String(r.l)){ renderReport(last, {own:true, viaLink:true}); return true; }
+    renderReport(r, {own:false, viaLink:true}); return true; } }
   return false;
 }
 window.addEventListener('hashchange', function(){ if(!route() && !S) renderIntro(); });

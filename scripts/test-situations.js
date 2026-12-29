@@ -90,6 +90,7 @@ async function check(browser,lang) {
   async function checkResult(){
     await checkPremium();
     assert.equal(await page.locator('#extBar').count(),0);
+    assert.equal(await page.locator('#secCard').count(),0,lang+' short DISC result');
     assert.equal(await page.locator('.report-excerpt,.sit-topic,#pairInviteCard').count(),0);
     assert(await page.locator('#resultProfile .plot').isVisible());
     assert(await page.locator('.qualities').isVisible());
@@ -325,11 +326,18 @@ async function check(browser,lang) {
   assert.equal(await page.locator('.report-discount').isVisible(),false);
   await page.evaluate(()=>window.scrollTo(0,0));
   await shot('desktop');
-  await load('SC','2026-11-01T04:18:00.555Z',false);
-  assert.equal(await page.locator('#secCard').isVisible(),true);
+  // A shared code must show the short result regardless of age or matching local answers.
+  await load('I',now,false);
+  await page.reload();
   await checkResult();
+  const old='2026-11-01T04:18:00.555Z';
+  await load('SC',old,false);
   assert.equal(await page.locator('.report-discount').isVisible(),false);
-  assert.equal(await page.locator('#extOffer + #secCard').count(),1);
+  await load('DI',old,true);
+  await page.goto(url+'#last');
+  await page.locator('#sitGraph').waitFor();
+  await checkResult();
+  assert.equal(await page.locator('#sendForm').count(),1);
   await page.setViewportSize({width:390,height:844});
   await load('S');
   await page.locator('.report-discount').waitFor();
