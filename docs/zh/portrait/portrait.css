@@ -246,7 +246,8 @@ button,.btn{overflow-wrap:anywhere;white-space:normal}
  .trip{background:linear-gradient(180deg,#c1d9fa,#e3f2ff 59%);border-color:#6b95d0}
 }
 /* One entry per result. The full reading opens separately, never below another result. */
-#profile .route-layout.sm-dashboard{grid-template-columns:minmax(0,1fr) clamp(315px,29vw,350px)}
+/* Use the same tracks for both rows of the two-column account. */
+#profile:has(>.sm-dashboard) > :is(.route-layout,.library.signed-in){grid-template-columns:minmax(0,1fr) clamp(292px,26vw,320px)}
 #profile .route-layout.sm-detail{grid-template-columns:minmax(0,1fr)}
 #profile:has(.sm-dashboard) .page-title h1{font-size:clamp(21px,3vw,27px)}
 #profile .sm-results{gap:9px;padding:20px 24px}
@@ -282,7 +283,7 @@ button,.btn{overflow-wrap:anywhere;white-space:normal}
 .sm-reading p{font-size:15px}
 #profile :is(#methods,#history,#reports,#full,#import){scroll-margin-top:83px}
 @media(max-width:959px){
- #profile .route-layout.sm-dashboard{grid-template-columns:minmax(0,1fr)}
+ #profile:has(>.sm-dashboard) > :is(.route-layout,.library.signed-in){grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
  .sm-result-row{min-height:68px;gap:8px;font-size:13px}
