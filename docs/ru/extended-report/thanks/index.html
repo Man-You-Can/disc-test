@@ -1594,6 +1594,8 @@ function payForms(c){
       if(!f.nameInput) return o.code;
       var n = f.nameInput.value.trim().replace(/\s+/g, ' ');
       if(n.length < 2){ f.st.textContent = T.nameRequired || T.nameLabel; f.st.hidden = false; f.nameInput.focus(); return null; }
+      // Keep the account name out of the device's saved test and contact.
+      if(n===g.accountName) return o.withName(n);
       var last = c.lsGet('disc.last'); if(last && last.t === o.t && !last.name){ last.name = n; c.lsSet('disc.last', last); }
       var who = c.lsGet('disc.who'); if(who && !who.name){ who.name = n; c.lsSet('disc.who', who); }
       return o.withName(n);
@@ -1604,6 +1606,22 @@ function payForms(c){
     else if(o.email && String(o.email).length <= PAY_EMAIL_MAX) input.value = o.email;
     g.forms.push(f); g.paint();
     input.addEventListener('input', function(){ st.hidden = true; g.forms.forEach(function(x){ if(x.input !== input) x.input.value = input.value; }); });
+    function fillAccountName(field){
+      if(!field||field.value)return;
+      let edited=false;
+      field.addEventListener('input',()=>{edited=true});
+      const reset=()=>{edited=true;if(g.accountName&&field.value===g.accountName)field.value=''};
+      window.addEventListener('storage',e=>{if(e.key==='disc.portrait.changed')reset()});
+      window.addEventListener('pagehide',reset,{once:true});
+      fetch('https://api.disc-test.org/pay/portrait/report-name',{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie'}),signal:window.AbortSignal?.timeout?.(6000)})
+        .then(r=>r.json()).then(data=>{
+          if(!edited&&field.isConnected&&!field.value&&data.ok&&data.name&&data.name.length<=field.maxLength){
+            field.value=g.accountName=data.name;
+          }
+        }).catch(()=>{});
+    }
+    if(f.nameInput&&location.origin==='https://disc-test.org')fillAccountName(f.nameInput);
     if(f.nameInput){ var on = g.forms.filter(function(x){ return x.nameInput && x.nameInput.value; })[0]; if(on) f.nameInput.value = on.nameInput.value;
       f.nameInput.addEventListener('input', function(){ st.hidden = true; g.forms.forEach(function(x){ if(x.nameInput && x !== f) x.nameInput.value = f.nameInput.value; }); }); }
     form.addEventListener('input', clearCheckout);

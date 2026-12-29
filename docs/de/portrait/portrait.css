@@ -781,3 +781,211 @@ dialog.dp-reader{padding:0;margin:auto;background:var(--surface);border:1px soli
   .topbar:has(.sitenav:not([hidden])) .brand{font-size:14px}
   .nav-catalog>summary .nav-i-down{display:none}
 }
+
+.user-avatar{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%}
+.shortcuts>a.open-settings{padding:4px 13px 4px 6px}
+.open-settings .user-avatar{width:30px}
+#profile:has(#preferences){gap:16px}
+.pref-header,.profile-back,.id-head,.id-text small,.priorities,.recommendation,.pref-actions,.service-info{display:flex;align-items:center}
+.pref-header{gap:15px;min-height:44px}
+.pref-header>span{font-size:20px;color:var(--muted);opacity:.58}
+.pref-header h1{font-size:clamp(21px,3vw,27px);outline:none}
+.profile-back{gap:6px;min-height:40px;font-size:15px}
+.profile-back svg{transform:rotate(180deg)}
+#preferences{--pad:26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+#preferences>.panel{border-radius:18px;gap:0;min-width:0}
+#preferences h2{font-size:21px;letter-spacing:-.02em}
+#preferences small{line-height:1.45}
+#preferences>.identity{padding:0;overflow:hidden}
+.id-head{padding:19px var(--pad);position:relative;gap:16px;isolation:isolate;background:linear-gradient(108deg,var(--ice) 28%,#c4e3fa);min-height:116px}
+.id-head .snow{pointer-events:none;position:absolute;inset:auto 0 0 auto;width:44%;height:100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 54%)}
+.badge-art{flex-shrink:0;width:84px;border:3px solid var(--paper);border-radius:50%;box-shadow:0 4px 14px #25497718}
+.id-text{width:calc(71% - 88px);min-width:0}
+.id-text small{gap:5px;margin-top:5px;flex-wrap:wrap}
+.id-text h2,.id-text small{overflow-wrap:anywhere}
+.id-text bdi{min-width:0}
+.id-content{padding:21px var(--pad) 24px}
+#preferences fieldset,#preferences legend{padding:0;margin:0;border:0;min-width:0}
+#preferences legend,.names label,#preferences label.language-choice{font-size:15px;font-weight:550}
+#preferences .avatar-list{margin-top:11px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(7px,1vw,16px);justify-items:center;align-items:center}
+#preferences .avatar-choice{width:100%;max-width:54px;aspect-ratio:1;cursor:pointer;position:relative;border-radius:50%;display:block}
+#preferences .avatar-choice input,#preferences .mail-option input{position:absolute;inset:0;opacity:0;min-height:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer}
+#preferences .crop{display:block;border-radius:50%}
+.avatar-choice input:checked + .crop{outline:2.5px solid var(--accent);outline-offset:3px}
+.avatar-choice input:focus-visible ~ .crop,.mail-option input:focus-visible + .knob{outline:3px solid #cc8312;outline-offset:4px}
+.avatar-choice i{display:none;position:absolute;bottom:-4px;right:-4px;border:2px solid var(--paper);width:21px;height:21px;border-radius:50%;background:var(--button);color:white;place-items:center;pointer-events:none}
+.avatar-choice input:checked ~ i{display:grid}
+@media (hover:hover){.avatar-choice:hover .crop{box-shadow:0 0 0 4px var(--ice)}}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px}
+#preferences .names input{font-weight:400;border-color:color-mix(in srgb,var(--line),var(--muted) 28%);font-size:16px;line-height:1.3}
+#preferences .names input:focus,#preferences select:focus{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 15%,transparent);outline-offset:0}
+.privacy-note{display:block}
+.pref-interest{margin-top:20px;border-top:1px solid var(--line);padding-top:21px}
+#preferences .pref-interest h2{font-size:18px}
+.priorities{gap:8px;flex-wrap:wrap;margin:15px 0 11px}
+.pref-focus{border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;min-height:41px;font-size:14px;gap:7px;padding:8px 14px}
+.pref-focus[aria-pressed=true]{color:var(--accent);background:var(--ice);border-color:var(--accent)}
+.recommendation{font-size:14px;gap:7px;color:var(--muted)}
+.recommendation strong{font-weight:550;color:var(--fg)}
+.recommendation svg{color:var(--accent)}
+#preferences>.emails{padding:var(--pad);display:flex;flex-direction:column}
+.mail-list{margin-top:3px}
+#preferences .mail-option{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;cursor:pointer;position:relative;padding:18px 0;border-bottom:1px solid var(--line)}
+.pref-label{display:grid;gap:4px;font-weight:400}
+.pref-label strong{font-size:16px;font-weight:600;line-height:1.4}
+#preferences .mail-option input{height:100%;margin:0}
+.knob{display:block;width:46px;height:27px;border-radius:30px;background:#a4b2c8;padding:3px;box-shadow:inset 0 0 0 1px #17294412}
+.knob:before{display:block;content:'';width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #12204c26}
+@media(prefers-reduced-motion:no-preference){.knob:before{transition:transform .17s}.knob{transition:background .17s}}
+.mail-option input:checked+.knob{background:var(--button)}
+.mail-option input:checked+.knob:before{transform:translateX(19px)}
+.mail-bottom{margin-top:auto}
+#preferences label.language-choice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 6px}
+#preferences select{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--fg);font:inherit;font-weight:400;min-width:139px;min-height:42px}
+#preferences .unsubscribe{font-size:14px;min-height:42px}
+#preferences .unsubscribe:disabled{color:var(--muted);opacity:1;cursor:default;text-decoration:none}
+.service-info{gap:9px;align-items:flex-start;margin-top:8px}
+.service-info svg{margin-top:2px;color:var(--muted)}
+.pref-actions{grid-column:1/-1;justify-content:flex-end;gap:24px}
+.pref-actions small{margin-right:auto;max-width:60%;font-size:13px}
+.pref-actions a{font-size:15px}
+.pref-actions button{min-height:48px;padding-inline:24px;flex-shrink:0}
+@media(prefers-color-scheme:dark){
+ .id-head{background:linear-gradient(100deg,var(--ice) 35%,#3e5b7d)}
+ .id-head .snow{mask-image:linear-gradient(to right,transparent,#000 63%)}
+ .knob{background:#61748d}
+ .mail-option input:checked+.knob{background:#3e78f1}
+}
+@media(max-width:1020px){
+ #preferences{--pad:20px;gap:16px}
+ .pref-focus{padding-inline:10px;font-size:13px}
+ .pref-actions{gap:16px}
+ .pref-actions small{max-width:50%}
+ .id-text{width:calc(80% - 100px)}
+ .id-head .snow{width:32%;height:auto;max-height:85%}
+}
+@media(max-width:880px){
+ #preferences{grid-template-columns:minmax(0,1fr);gap:14px}
+ main.shell:has(#preferences){max-width:700px}
+ #preferences>.panel{border-radius:16px}
+ .pref-actions{flex-wrap:wrap}
+ .pref-actions small{order:3;max-width:100%;width:100%;text-align:center}
+ #preferences .mail-option{padding:15px 0}
+ .id-text{width:calc(74% - 100px)}
+}
+@media(max-width:600px){
+ #profile:has(#preferences){gap:8px}
+ #preferences{--pad:17px}
+ .pref-header{gap:10px;min-height:40px}
+ .profile-back{gap:3px;font-size:14px}
+ #preferences h2{font-size:18px}
+ .id-head{padding-block:14px;min-height:96px;gap:12px}
+ .id-head .snow{width:30%;height:70%;mask-image:linear-gradient(to right,transparent 11%,#000 58%)}
+ .badge-art{width:66px}
+ .id-text{width:calc(82% - 61px)}
+ #preferences small,.recommendation{font-size:13px}
+ #preferences .avatar-list{grid-template-columns:repeat(4,1fr);gap:16px 10px}
+ #preferences .avatar-choice{max-width:52px}
+ .names{gap:10px;margin-top:20px}
+ #preferences .names input{padding:9px}
+ .id-content{padding-block:16px 18px}
+ .pref-interest{padding-top:17px;margin-top:16px}
+ #preferences .pref-interest h2{font-size:16px}
+ .priorities{gap:6px;margin-block:12px}
+ .pref-focus{flex:auto;min-height:42px;padding-inline:8px}
+ .emails .pref-label strong{font-size:15px}
+ #preferences .mail-option{gap:16px}
+ #preferences select{min-width:114px;font-size:16px}
+ .pref-actions{justify-content:space-between;padding:1px 0 10px;gap:14px}
+ .pref-actions button{padding-inline:16px;flex:1}
+ .cancel-pref{padding-inline:8px;min-height:44px;display:flex;align-items:center}
+ .pref-actions small{line-height:1.4}
+ .shortcuts>a.open-settings{padding-inline:5px 10px}
+}
+@media(max-width:475px){
+ .pref-focus svg{display:none}
+}
+@media(min-width:356px) and (max-width:380px){
+ .id-head .snow{width:25%;height:61%}
+ #preferences .id-text h2{font-size:16px}
+}
+@media(min-width:601px) and (max-width:880px){
+ .id-head .snow{width:39%;max-height:113px}
+}
+@media(min-width:1021px) and (max-width:1150px){
+ .id-head .snow{width:38%;max-height:105px}
+}
+@media(max-width:355px){
+ #preferences{--pad:13px}
+ .pref-focus{padding-inline:5px;font-size:12px}
+ .pref-actions{gap:8px}
+ #preferences .pref-interest h2{font-size:15px;letter-spacing:-.03em}
+ #preferences select{padding-inline:7px;max-width:118px;min-width:0}
+ #preferences label.language-choice{font-size:14px;gap:6px}
+ .pref-actions button{font-size:14px;padding-inline:9px}
+ .id-head .snow{display:none}
+ .id-text{width:calc(100% - 78px)}
+ .names{grid-template-columns:1fr}
+ .pref-header h1{font-size:18px}
+ .shortcuts>a.open-settings{padding-inline:4px 7px}
+}
+
+
+@media(max-width:880px) and (min-height:500px){
+ #preferences.has-changes .pref-actions{position:relative;background:var(--bg);z-index:2;padding:10px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:10px}
+ #preferences.has-changes :is(input,select,button){scroll-margin-block:85px}
+}
+@media(min-width:881px){
+ .id-head .snow{mask-image:linear-gradient(to right,transparent 11%,#000 60%)}
+}
+#preferences .retake,#preferences .sessions{padding:22px var(--pad);gap:10px}
+#preferences .retake label{padding:0}
+#preferences select{max-width:60%;text-overflow:ellipsis;min-width:0}
+#preferences .retake select{width:50%}
+#device-list{display:grid;gap:6px;max-height:140px;overflow:auto}
+.device,.session-actions{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+#preferences #auth{padding-inline:0;color:var(--warning)}
+#sign-out{margin-inline-start:auto}
+#preferences .pref-actions{display:grid;grid-template-columns:1fr auto auto}
+#preferences .pref-actions small{max-width:none;line-height:1.55}
+.pref-header{flex-wrap:wrap;gap:4px 12px}
+#preferences .id-text h2{overflow-wrap:anywhere}
+#preferences .knob{direction:ltr}
+html[dir=rtl] .profile-back svg{transform:none}
+html[dir=rtl] #preferences .snow{right:auto;left:0;transform:scaleX(-1)}
+html[dir=rtl] #preferences .id-head{background:var(--ice)}
+html[dir=rtl] #preferences .pref-actions small{margin:0}
+html[dir=rtl] #preferences .knob:before{transform:translateX(19px)}
+html[dir=rtl] #preferences input:checked+.knob:before{transform:none}
+@media(max-width:880px){
+ #preferences .pref-actions{grid-template-columns:auto 1fr}
+ #preferences .pref-actions small{grid-column:1/-1;order:0}
+ #preferences .pref-actions button{width:100%}
+ #preferences .pref-actions.has-changes{position:static}
+}
+@media(max-width:600px){
+ #preferences label.language-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #preferences select,#preferences .retake select{max-width:100%;width:100%;padding-inline:5px}
+ .pref-header h1{font-size:20px}
+ .pref-header .profile-back{font-size:13px}
+ #preferences .sessions,#preferences .retake{padding-block:16px}
+ .session-actions button{font-size:14px}
+}
+#preferences .avatar-choice i{right:0;bottom:-2px}
+#preferences .id-text small{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start}
+#preferences .id-text small svg{margin-top:3px}
+#preferences .id-text bdi{overflow-wrap:anywhere;white-space:normal;word-break:break-word}
+#preferences .device small{display:inline-flex;flex-wrap:wrap;gap:4px}
+#preferences .retake label{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+#preferences .retake select{max-width:100%;width:100%}
+@media(max-width:600px){
+ #preferences .retake label{grid-template-columns:minmax(0,1fr);gap:5px}
+ #preferences .retake select{padding-inline:10px}
+ #preferences .id-head .snow{width:26%}
+ #preferences .id-text{width:calc(80% - 68px)}
+}
+@media(max-width:355px){#preferences .id-text{width:calc(100% - 78px)}}
+@media(max-width:600px){
+ #preferences .emails .language-choice{grid-template-columns:minmax(0,1fr);gap:6px}
+ #preferences .emails .language-choice select{width:100%;max-width:100%;padding-inline:10px}
+}

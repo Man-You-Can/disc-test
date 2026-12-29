@@ -16,7 +16,7 @@ function mountPortrait(endpoint,blocks,T){
  const durations={disc:10,bf:15,tp:6,career:5,at:5};
  const reasons=T.reasons;
  const products={anxiety:T.anxietyTitle,disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
- const errors={limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
+ const errors={settingsName:T.settings.invalid,stale:T.settings.stale,limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
    switchAccount:T.wrongAccount,consent:T.badName,changed:T.changed,owned:T.owned,open:T.open,pending:T.pending,file:T.file,
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
@@ -73,7 +73,7 @@ function mountPortrait(endpoint,blocks,T){
    if(s)el.scrollIntoView({block:'nearest'});
  }
  async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,settings:1,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){
@@ -212,6 +212,8 @@ function mountPortrait(endpoint,blocks,T){
    const primaryLogin=!canImport&&!account&&!sessionId;
    auth.className=primaryLogin?'':'link';
    auth.textContent=primaryLogin?T.mailLogin:account||sessionId?T.logout:T.login;
+   document.title=originalTitle;
+   if(account&&location.hash==='#settings'&&account.preferences){openSettings();return}
    const source=account?'':canImport?T.device:T.intro;
    const complete=count===5;
    const resume=suggested==='bf'&&canResume(p);
@@ -275,7 +277,8 @@ function mountPortrait(endpoint,blocks,T){
    <ol>${methods}</ol><small>${T.overlap}</small></section></div>
    <div class="library${account?' signed-in':''}">${reports}${account?'<section class="panel" id="history" tabindex="-1"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}</div>
    ${otherTests()}`;
-   root.querySelector('#auth-slot').append(auth);
+   if(account)settingsEntry();
+   else root.querySelector('#auth-slot').append(auth);
    const profile=root.querySelector('#step-disc #resultProfile');
    if(profile){
      bindDiscLines(profile);
@@ -401,7 +404,7 @@ function mountPortrait(endpoint,blocks,T){
    const {due,email,credit,snapshot}=account;
    modal(T.full,`<p>${T.pages}. ${T.snapshot}</p>
     <small>${T.delivery} ${address(email)}</small>
-    <label>${T.name}<input name="name" dir="auto" maxlength="60" required autocomplete="given-name"></label>
+    <label>${T.name}<input name="name" value="${esc(fullName(account.preferences))}" dir="auto" maxlength="60" required autocomplete="given-name"></label>
     ${helpLink('payment',T.helpOrder)}<div>${T.price} ${money(M.price)} · ${T.credited} ${money(credit)}<br><b>${T.due} ${money(due)}</b></div>
     ${consent(T.consentBuy)}
     ${check(T.accept+' <a href="../offer/#portrait" target="_blank" rel="noopener">'+T.offer+'</a>')}`,due?T.pay+' '+money(due):T.noCharge,async f=>{
@@ -417,7 +420,7 @@ function mountPortrait(endpoint,blocks,T){
    clearLegacy();
    sessionId=result.sessionId||'';
    account=result.guest?null:result;
-   if(account)visit('signed');
+   if(account){visit('signed');topic=account.preferences?.focus||topic}
    try{if(account)localStorage.setItem('selfmio.resume','1');else localStorage.removeItem('selfmio.resume')}catch{}
    render();
  }
@@ -425,7 +428,7 @@ function mountPortrait(endpoint,blocks,T){
    if(i>10||!sessionId||account?.orders.some(x=>x.source==='portrait'&&x.until))return;
    setTimeout(async()=>{
      if(!sessionId||dialog.open)return;
-     if(!busy)await run(refresh);
+     if(!busy&&!root.querySelector('#preferences'))await run(refresh);
      if(account?.orders.some(x=>x.source==='portrait'&&x.until)){msg(T.readyPdf);return}
      poll(i+1);
    },5000);
@@ -446,7 +449,7 @@ function mountPortrait(endpoint,blocks,T){
  $('#close').onclick=()=>dialog.close();
  auth.onclick=()=>run(async()=>{
    if(!account&&!sessionId)return login();
-   await api('logout');forget();notifyTabs();render();msg(T.signedOut);
+   await api('logout');history.replaceState(null,'',location.pathname);forget();notifyTabs();render();msg(T.signedOut);
  });
  // Another tab can replace the last test after this page was rendered.
  function verifyCheckout(event){
@@ -519,6 +522,17 @@ function mountPortrait(endpoint,blocks,T){
  });
  // Saved summaries have their own history entry. Keep #reports, #import and browser Back usable.
  window.addEventListener('hashchange',()=>{
+   if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
+     if(dialog.open)dialog.close();
+     msg('');render();
+     const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
+     if(destination)destination.scrollIntoView({block:'start'});
+     else{
+       window.scrollTo({top:0,behavior:'instant'});
+       root.querySelector('#preferences-title,.open-settings')?.focus({preventScroll:true});
+     }
+     return;
+   }
    if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
    render();
    const target=location.hash&&document.getElementById(location.hash.slice(1));
@@ -542,6 +556,7 @@ function mountPortrait(endpoint,blocks,T){
        if(fresh().length)importPanel();
        else msg(account?T.saved:T.j.noNew);
      }
+     if(!order&&location.hash==='#settings'&&!account)login();
      if(!order&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});

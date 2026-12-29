@@ -69,6 +69,13 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    const {j,tests}=require('./journey/copy')(L);
    const s=require('../socionics/copy').get(lang),ty=require('../types/lang/'+lang+'.json');
    T.j=j;
+   const settings=require('../locales/portrait/settings.json');
+   const strings=settings[lang];
+   if(!strings||Object.keys(settings.en).some(k=>!strings[k]||/[<>]/.test(strings[k]))||strings.animals.split(',').length!==8)throw Error('Missing settings translation '+lang);
+   T.settings={...strings,tests:Object.fromEntries(tests.map(t=>[t.kind,t.name]))};
+   T.eraseInfo=strings.erase;
+   for(const name of ['privacy','consent'])docs[name]=[...docs[name],strings.policy];
+   client=client.replace(' function render(){',()=>read('avatars.js')+'\n'+read('settings.js')+'\n function render(){');
    const {standard,premium}=require('../report-editions.json')[lang];
    T.reader={standard,premium,close:ui['share.close'],prev:ui['test.prev'],next:ui['test.next']};
    const chartLabels=['graphTitle','graphAria','legendNet','legendMost','legendLeast','statsTitle','traits','howto'];
@@ -93,7 +100,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
-   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css)};
+   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css+'\n'+read('settings.css'))};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
    if(key==='SOCIALS')return socialLinks(lang).html;

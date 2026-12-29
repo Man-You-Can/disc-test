@@ -8,7 +8,7 @@ function showJourney(host,config,tests,css){
   try{return JSON.parse((tab?sessionStorage:localStorage).getItem(key))}catch{return null}
  }
  const write=ids=>{try{sessionStorage.setItem(tabKey,JSON.stringify(ids))}catch{}};
- const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true)||read('selfmio.route.ru.v1',true),historyRows,J);
+ const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true)||read('selfmio.route.ru.v1',true),historyRows,J,config.preferred);
  const {state,focus,groups,rank,done,paid,achieved,asDone,time,count,orderedTests,upcoming}=m;
  const art=journeyArt(rank,groups),{ico,medalArt}=art;
  function attach(node){

@@ -569,7 +569,7 @@ const J={"p1":"Fuerza de carácter","p2":"Nuevos horizontes","p3":"Fuego interio
 'use strict';
 // The account owns the five portrait scales. This module has no scores, PII,
 // order payloads or network methods. It derives a route from actual completions.
-function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows,labels){
+function progressForJourney(tests,current,profile,paidKinds,read,write,orderData,historyRows,labels,preferred){
  const {lang='ru',p1,p2,p3,p4,quick}=labels||require('../../locales/portrait/journey/ru.json');
  const groups=[
   {peak:p1,ids:[1,2,3,4,5],icon:'mountain',color:'light-dark(#2755bc,#8abbff)'},
@@ -647,11 +647,13 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
  const asDone=k=>k===3&&done(2)&&path.indexOf(2)<path.indexOf(3);
  const paid=k=>done(k)&&paidKinds.includes(tests[k]?.source);
  const time=k=>k===2&&done(3)&&!done(2)?quick:tests[k].dur;
- const orderedTests=g=>path.filter(k=>rank(k)===g).concat(groups[g].ids.filter(k=>!done(k)));
+ const preferredId=preferred?tests.findIndex(t=>t?.kind===preferred):-1;
+ const orderedTests=g=>path.filter(k=>rank(k)===g).concat(groups[g].ids.filter(k=>!done(k))
+   .sort((a,b)=>Number(b===preferredId)-Number(a===preferredId)));
  const routeTests=()=>groups.flatMap((_,i)=>orderedTests(i));
  const stepInGroup=k=>orderedTests(rank(k)).indexOf(k)+1;
  const slot=k=>groups[rank(k)].ids[stepInGroup(k)-1];
- const upcoming=()=>[...groups[rank(focus)].ids,...routeTests()].find(k=>k!==11&&!done(k))||0;
+ const upcoming=()=>preferredId>0&&!done(preferredId)?preferredId:[...orderedTests(rank(focus)),...routeTests()].find(k=>k!==11&&!done(k))||0;
  return {tests,groups,rank,state,focus,done,paid,count,achieved,asDone,time,orderedTests,slot,routeTests,stepInGroup,upcoming,
   walk:arrivals.length?{from:before,goals:arrivals}:null};
 }
@@ -1144,7 +1146,7 @@ function showJourney(host,config,tests,css){
   try{return JSON.parse((tab?sessionStorage:localStorage).getItem(key))}catch{return null}
  }
  const write=ids=>{try{sessionStorage.setItem(tabKey,JSON.stringify(ids))}catch{}};
- const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true)||read('selfmio.route.ru.v1',true),historyRows,J);
+ const m=progressForJourney(tests,current,profile,paidKinds,read,write,read(tabKey,true)||read('selfmio.route.ru.v1',true),historyRows,J,config.preferred);
  const {state,focus,groups,rank,done,paid,achieved,asDone,time,count,orderedTests,upcoming}=m;
  const art=journeyArt(rank,groups),{ico,medalArt}=art;
  function attach(node){

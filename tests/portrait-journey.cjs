@@ -68,6 +68,10 @@ for(const lang of config.languages){
  const copy=require('../src/locales/portrait/journey/'+lang+'.json');
  assert.deepEqual(Object.keys(copy).sort(),keys,lang);
  const bundle=read('portrait/journey.js'),client=read('portrait/portrait.js');
+ const settings=require('../src/locales/portrait/settings.json')[lang];
+ assert(client.includes(JSON.stringify(settings.title))&&client.includes('#settings'));
+ assert.equal(new Set(settings.animals.split(',')).size,8);
+ for(const key of ['tips','news','offers','language','reminder','end','save'])assert(client.includes(JSON.stringify(settings[key])),lang+' '+key);
  new vm.Script(bundle);
  const J=JSON.parse(bundle.match(/^const J=(.*);$/m)[1]);
  assert.equal(J.lang,lang);assert.equal(J.home,prefix+'/portrait/');
@@ -75,6 +79,15 @@ for(const lang of config.languages){
  assert(bundle.includes('lang:J.lang,journey:1,progressOnly:true'));
  const catalog=JSON.parse(bundle.match(/installJourney\((\[null,.*?\]),"#selfmio/)[1]);
  assert.deepEqual(catalog.slice(1).map(t=>t.kind),tests.slice(1).map(t=>t.kind));
+ // A saved interest may change the next test, never the history or local storage.
+ for(const preferred of ['career','disc','at']){
+  const rows=[{kind:'iq',at:now}];
+  const next=()=>progress(catalog,0,{},[],()=>null,()=>assert.fail('write'),[],rows,J,preferred);
+  assert.deepEqual(next().state.done,[6]);
+  assert.equal(catalog[next().upcoming()].kind,preferred);
+  rows.push({kind:preferred,at:now+5});
+  assert.notEqual(catalog[next().upcoming()]?.kind,preferred);
+ }
  const m=progress(catalog,0,{},[],()=>null,()=>assert.fail('write'),[],savedRows,J);
  assert.deepEqual(m.state.done,path.state.done);
  assert.deepEqual(m.groups.map(x=>x.peak),[copy.p1,copy.p2,copy.p3,copy.p4]);

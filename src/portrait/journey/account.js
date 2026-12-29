@@ -32,7 +32,7 @@ if(window.smAccount){
   location.replace(localPath(selected));
   return;
  }
- window.smAccount(map,{profile:combined,historyRows:rows,openSaved:reveal,
+ window.smAccount(map,{preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
  if(map.dataset.ready){
   lastCount=count;

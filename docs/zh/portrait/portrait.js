@@ -1030,7 +1030,7 @@ var discPages = (function(config){
  const durations={disc:10,bf:15,tp:6,career:5,at:5};
  const reasons=T.reasons;
  const products={anxiety:T.anxietyTitle,disc:'DISC',bigfive:M.titles.bf,career:M.titles.career,attachment:M.titles.at,portrait:T.full};
- const errors={limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
+ const errors={settingsName:T.settings.invalid,stale:T.settings.stale,limit:T.limit,login:T.relogin,email:T.emailError,mail:T.mailError,code:T.badCode,codeLimit:T.codeLimit,link:T.badLink,
    switchAccount:T.wrongAccount,consent:T.badName,changed:T.changed,owned:T.owned,open:T.open,pending:T.pending,file:T.file,
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
@@ -1087,7 +1087,7 @@ var discPages = (function(config){
    if(s)el.scrollIntoView({block:'nearest'});
  }
  async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,settings:1,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){
@@ -1216,6 +1216,200 @@ var discPages = (function(config){
    }catch{throw Error(T.freeError)}
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
+// Small geometric illustrations designed for a 28–88 px circle.
+ const creatures=(()=>{
+   const ink='#1c2a43',ivory='#fff6df';
+   const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+   const oval=(x,y,rx,ry,c,angle=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" transform="rotate('+angle+' '+x+' '+y+')"/>';
+   const p=(d,c)=>'<path fill="'+c+'" d="'+d+'"/>';
+   const stroke=(d,c,w=2)=>'<path d="'+d+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none"/>';
+   const pair=s=>s+'<g transform="translate(100 0) scale(-1 1)">'+s+'</g>';
+   const eyes=(x,y,r=3.35,color=ink)=>pair(circle(x,y,r,color)+circle(x-0.8,y-1.1,r*.32,'white'));
+   const nose=p('M44 62 Q44 59 50 59 T56 62 Q54 67 50 67 T44 62',ink);
+   const smile=stroke('M50 66v2q-3 6-8 2m8-2q3 6 8 2',ink,2.1);
+   const fox=pair(p('M16 49 Q9 34 12 13 Q13 9 18 12 Q34 18 42 32','#bf4821')+p('M20 42 17 20 34 33','#512d37'))+
+     p('M9 62 Q15 45 26 34 Q37 23 50 24 Q70 23 82 44 L93 62 L82 64 L85 68 Q69 80 50 85 Q31 80 15 68 L18 64Z','#ff8736')+
+     p('M50 85 Q33 81 15 68 L19 65 L9 62 Q25 51 35 56 Q42 59 50 67 Q58 59 65 56 Q75 51 93 62 L82 65 L85 68 Q67 82 50 85',ivory)+
+     pair(stroke('M29 43l5-3',ivory,3))+eyes(33,50,3.8)+p('M43 63 Q44 60 50 60 T57 63 Q53 70 50 70 T43 63',ink)+stroke('M50 68v4m-5 0q5 5 10 0',ink,2);
+   const owl=p('M15 25 L18 13 Q35 22 50 22 Q65 22 82 13 L85 25 L83 53 Q81 88 50 88 Q19 88 17 53Z','#544787')+
+    oval(50,65,21,23,'#b3a5ed')+pair(stroke('M35 72l4 4 4-4m-1 8 3 2 3-2','#615493',2.4))+
+    pair(circle(33,46,22,'#8273c4')+circle(33,46,18,ivory)+circle(33,46,11,'#f5bb3e')+circle(33,46,8,ink)+circle(31,43,3,'white'))+
+    p('M43 57 50 52 57 57 50 67Z','#ed8528');
+   const bear=pair(circle(24,30,14,'#905539')+circle(24,30,8,'#562e24'))+oval(50,55,36,32,'#b36a3f')+
+    oval(50,65,19,16,'#ffdea2')+eyes(35,47,3.8)+smile+p('M42 59Q42 55 50 55T58 59Q56 66 50 66T42 59',ink)+
+    pair(stroke('M31 38l4-1','#703721',2.5));
+   const rabbit=pair(oval(34,35,11,30,'#fff9ed',-13)+oval(34,32,5.5,20,'#ffb0ac',-13))+
+    oval(50,61,34,27,'#fff9ed')+pair(oval(26,65,6,3,'#f4ada7'))+
+    eyes(35,57)+smile+p('M45 62Q45 60 50 60T55 62L50 67Z','#e98982');
+   const cat=pair(p('M15 53Q11 36 17 16Q18 13 22 15L45 31Z','#263a58')+p('M22 39 22 23 35 32Z','#ef9c9b'))+
+    oval(50,55,36,30,'#263a58')+p('M23 70Q39 70 50 49Q57 69 77 70Q68 85 50 85Q33 85 23 70',ivory)+
+    pair(circle(34,50,8,'#93e4bd')+oval(34,50,3.8,7,ink)+circle(32,47,1.8,'white')+
+    stroke('M27 61 8 59M28 66 10 70','#7392bb',2.4))+smile+p('M45 62Q45 60 50 60T55 62L50 67Z','#ef959e');
+   const panda=pair(circle(24,29,15,ink))+oval(50,55,36,32,'#fffdf7')+
+    pair(oval(33,51,10.5,14,ink,34)+circle(35,49,3.5,'white')+circle(35,50,2,ink)+
+    oval(24,64,5,2.6,'#ffa6a1'))+nose+smile;
+   const raccoon=pair(p('M15 46Q8 25 15 14Q24 11 42 30Z','#47566b')+p('M20 36 19 21 32 29Z','#ffba9b'))+
+    p('M7 61Q25 23 50 23Q75 23 93 61Q82 79 50 85Q18 79 7 61','#92a9ba')+
+    p('M7 61Q19 37 32 37Q40 37 50 51Q60 37 68 37Q81 37 93 61Q79 80 50 85Q21 80 7 61',ivory)+
+    pair(p('M10 60Q32 26 48 59Q39 78 19 67Z','#29394f')+circle(33,55,4.2,ink)+circle(32,54,1.8,'white'))+
+    oval(50,68,14,11,ivory)+nose+smile;
+   return {
+     fox:['Лиса','#ffe1b5',fox],owl:['Сова','#e3dafa',owl],bear:['Медведь','#b7ecdc',bear],
+     rabbit:['Заяц','#f9d1da',rabbit],cat:['Кот','#ffe398',cat],raccoon:['Енот','#cce6ff',raccoon],
+     panda:['Панда','#bcebe6',panda],letters:['Инициалы','#e1eaff','']
+   };
+ })();
+ function portraitAvatar(key,data){
+   const [label,bg,art]=creatures[key]||creatures.letters;
+   const initials=[data.first,data.last].map(s=>[...s.trim()][0]||'').join('').toLocaleUpperCase('ru').slice(0,4);
+   const mark=initials?'<text x="50" y="65" text-anchor="middle" fill="#2851ad" style="font:600 41px var(--font-body)">'+esc(initials)+'</text>':
+     '<circle cx="50" cy="36" r="15" fill="#6486ce"/><path d="M22 80a28 26 0 0 1 56 0" fill="#6486ce"/>';
+   return '<svg viewBox="0 0 100 100" class="user-avatar" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="'+bg+'"/>'+(art||mark)+'</svg>';
+ }
+
+   const hills='<svg class="snow" aria-hidden="true" viewBox="0 0 280 128" preserveAspectRatio="xMaxYMax slice">'+
+     '<circle cx="209" cy="50" r="44" fill="#ffeed2" opacity=".6"/><circle cx="209" cy="50" r="33" fill="#ffe2a2"/><circle cx="209" cy="50" r="26" fill="#ffcd69"/>'+
+     '<g fill="#fff" opacity=".89"><path d="M194 53q3-6 10-5q9-15 21-4q2-9 13-9q15 0 16 11q12-1 16 7Z"/><path d="M66 51q2-7 12-6q4-11 13-8q5-11 17-8q6 2 7 11q10-2 14 5q13 0 15 6Z"/></g>'+
+     '<path d="M3 109 78 66 103 80 159 50 193 71 216 55 255 90 280 58V128H0Z" fill="#a2c3e8"/>'+
+     '<path d="M43 120 108 69 121 65 155 26 164 30 180 56 195 62 234 110V128H43Z" fill="#6395d3"/>'+
+     '<path d="M155 26 164 30 180 56 195 62 234 110 190 96 165 66 157 61 147 74Z" fill="#3c65a5"/>'+
+     '<path d="M109 69 121 65 155 26 164 30 180 56 195 62 183 63 169 56 164 60 155 42 150 57 143 53 130 69 131 62Z" fill="#f3fbff"/>'+
+     '<path d="M155 26V9" stroke="#304367" stroke-width="2"/><path d="M156 9Q164 6 169 10T183 11L178 15 182 18Q174 20 168 17T156 17Z" fill="#fa6647"/>'+
+     '<path d="M0 128 67 86 98 88 122 73 160 94 204 91 257 66 280 70V128Z" fill="#3f8f94"/>'+
+     '<path d="M93 128Q196 118 225 91L280 76V128Z" fill="#256875"/>'+
+     Array.from({length:22},(_,i)=>'<path transform="translate('+(98+9*i)+' '+(121-1.6*i)+') scale('+(0.53+(i%5)*.11)+')" d="M0 0 -7 0 -3-9 -6-9 -2-18 -4-18 0-30 4-18 2-18 6-9 3-9 7 0Z" fill="'+(i%3?'#285873':'#234872')+'"/>').join('')+
+     '<path d="M0 128 120 107 164 112 202 108 280 88V128Z" fill="#1e4669"/><path d="M204 128Q232 105 280 99V128Z" fill="#18375b"/>'+
+     '<path d="M90 18q4-2 8 3q2-5 7-5m-34 11q5-1 8 3q2-5 6-5" fill="none" stroke="#4b7399" stroke-linecap="round" stroke-width="1.7"/></svg>';
+// Inside mountPortrait. Keep drafts and names in memory only.
+const S=T.settings;
+const fullName=s=>s?[s.first,s.last].filter(Boolean).join(' '):'';
+const langNames={ru:'Русский',en:'English',de:'Deutsch',es:'Español',fr:'Français',pt:'Português',pl:'Polski',tr:'Türkçe',id:'Bahasa Indonesia',ja:'日本語',zh:'简体中文','zh-hant':'繁體中文',ar:'العربية'};
+const originalTitle=document.title;
+function settingsEntry(){
+ const s=account.preferences;
+ const link=document.createElement('a');
+ link.href='#settings';link.className='open-settings';
+ link.innerHTML=portraitAvatar(s?.avatar||'letters',s||{first:'',last:''})+'<span>'+esc(S.title)+'</span>';
+ root.querySelector('#auth-slot').replaceWith(link);
+}
+function openSettings(){
+ const s=account.preferences;
+ if(!s){msg(T.offline,true);return}
+ viewKind='';
+ document.title=S.title+' · Selfmio';
+ const mail=['tips','news','offers'];
+ const languages=Object.entries(langNames).map(([k,v])=>'<option value="'+k+'" lang="'+k+'"'+(s.language===k?' selected':'')+'>'+v+'</option>').join('');
+ const choices=Object.keys(creatures).map((id,i)=>{
+   const label=esc(S.animals.split(',')[i]);
+   return '<label class="avatar-choice" title="'+label+'"><input type="radio" name="avatar" value="'+id+'" aria-label="'+label+'"'+(id===s.avatar?' checked':'')+'><span class="crop">'+portraitAvatar(id,s)+'</span><i>'+icon('check',12)+'</i></label>';
+ }).join('');
+ const fields=['first','last'].map(key=>'<label>'+esc(S[key])+'<input autocomplete="'+(key==='first'?'given-name':'family-name')+'" type="text" name="'+key+'" value="'+esc(s[key])+'" placeholder="'+esc(S.optional)+'" maxlength="60" dir="auto"></label>').join('');
+ const priorities=Object.entries(topics).map(([id,[name,,pic]])=>'<button type="button" class="pref-focus" data-choice="'+id+'" aria-pressed="'+(s.focus===id)+'">'+icon(pic,17)+esc(name)+'</button>').join('');
+ const toggles=mail.map(k=>'<label class="mail-option"><span class="pref-label"><strong>'+esc(S[k])+'</strong><small>'+esc(S[k+'Hint'])+'</small></span><input type="checkbox" name="'+k+'" role="switch"'+(s[k]?' checked':'')+' aria-label="'+esc(S[k])+'"><span aria-hidden="true" class="knob"></span></label>').join('');
+ const opts=(arr,v)=>arr.map(([k,label])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(label)+'</option>').join('');
+ const tests=Object.entries(S.tests);
+ const pick=s.kind||account.rows.find(x=>Object.hasOwn(S.tests,x.kind))?.kind||'disc';
+ const intervals=[[0,S.none],[3,S.m3],[6,S.m6],[12,S.m12]];
+ root.innerHTML=`<header class="pref-header"><a class="profile-back" href="#home">${icon('right',17)}${esc(T.title)}</a><span aria-hidden="true">/</span><h1 id="preferences-title" tabindex="-1">${esc(S.title)}</h1></header>
+  <form id="preferences" class="ym-hide-content ym-disable-keys" autocomplete="off">
+  <section class="panel identity" aria-label="${esc(S.title)}">
+   <div class="id-head">${hills}<div class="badge-art"></div><div class="id-text"><h2 dir="auto"></h2><small>${icon('lock',14)}${address(account.email)}</small></div></div>
+   <div class="id-content">
+    <fieldset><legend>${esc(S.avatar)}</legend><div class="avatar-list">${choices}</div></fieldset>
+    <div class="names">${fields}</div><small class="privacy-note">${esc(S.identity)}</small>
+    <div class="pref-interest"><h2 id="my-priority">${esc(S.interests)}</h2><div class="priorities" role="group" aria-labelledby="my-priority">${priorities}</div><p class="recommendation" aria-live="polite"></p></div>
+   </div>
+  </section>
+  <section class="panel emails" aria-labelledby="mail-title"><h2 id="mail-title">${esc(S.mail)}</h2>
+   <div class="mail-list">${toggles}</div>
+   <div class="mail-bottom"><label class="language-choice">${esc(S.language)}<select name="language" dir="auto">${languages}</select></label>
+    <button type="button" class="link unsubscribe"></button>
+    <div class="service-info">${icon('info',17)}<small>${esc(S.service)}</small></div>
+   </div>
+  </section>
+  <section class="panel retake"><h2>${esc(S.reminder)}</h2>
+   <label class="language-choice">${esc(S.delay)}<select name="months">${opts(intervals,s.months)}</select></label>
+   <label class="language-choice" id="retake-test">${esc(S.choose)}<select name="kind">${opts(tests,pick)}</select></label>
+   <small id="reminder-date" aria-live="polite"></small>
+  </section>
+  <section class="panel sessions"><h2>${esc(S.sessions)}</h2><div id="device-list" aria-live="polite"></div>
+   <div class="session-actions"><button type="button" class="link" id="end-others" hidden>${esc(S.end)}</button><span id="sign-out"></span></div>
+  </section>
+  <div class="pref-actions"><small><span id="terms">${esc(S.terms)} </span>${consentLink(T.consentTitle)}</small><a class="cancel-pref" href="#home">${esc(S.cancel)}</a><button type="submit">${esc(S.save)}</button></div>
+  </form>`;
+ const form=root.querySelector('#preferences'),inputs=form.elements,find=k=>inputs.namedItem(k);
+ form.querySelector('#sign-out').append(auth);
+ const end=form.querySelector('#end-others'),list=form.querySelector('#device-list');
+ function showDevices(r){
+   if(!form.isConnected)return;
+   list.innerHTML=r.devices.map(d=>'<div class="device"><span>'+esc((d.current?S.current:S.other)+(d.device?' · '+d.device:''))+'</span><small>'+esc(S.since)+' · <bdi>'+esc(new Date(d.since).toLocaleString(T.locale,{dateStyle:'short',timeStyle:'short'}))+'</bdi></small></div>').join('');
+   end.hidden=r.devices.length<2;
+ }
+ api('devices').then(showDevices).catch(e=>{if(form.isConnected)list.textContent=T.offline});
+ end.onclick=()=>run(async()=>{
+   if(!confirm(S.end+'?'))return;
+   const r=await api('signout-others');
+   showDevices(r);msg(S.ended);
+ });
+ let focus=s.focus,undo=null;
+ const readForm=()=>({
+   first:find('first').value.trim().normalize('NFC'),last:find('last').value.trim().normalize('NFC'),
+   avatar:find('avatar').value,focus,language:find('language').value,version:s.version,
+   months:Number(find('months').value),kind:find('months').value==='0'?'':find('kind').value,
+   ...Object.fromEntries(mail.map(k=>[k,find(k).checked]))
+ });
+ function preview(){
+   const values=readForm();
+   form.classList.toggle('has-changes',Object.keys(values).some(key=>s[key]!==values[key]));
+   form.querySelector('.badge-art').innerHTML=portraitAvatar(values.avatar,values);
+   form.querySelector('.id-text h2').textContent=fullName(values)||T.title;
+   form.querySelector('input[value="letters"]+.crop').innerHTML=portraitAvatar('letters',values);
+   const active=mail.some(k=>values[k])||!!values.months;
+   const master=form.querySelector('.unsubscribe');
+   master.disabled=!active&&!undo;
+   master.textContent=active?S.stop:undo?S.undo:S.off;
+   form.querySelector('#terms').hidden=!active;
+   form.querySelector('#retake-test').hidden=!values.months;
+   const due=form.querySelector('#reminder-date');
+   due.hidden=!values.months;
+   if(values.months){
+     const dt=new Date(),day=dt.getDate();
+     dt.setDate(1);dt.setMonth(dt.getMonth()+values.months+1);dt.setDate(0);dt.setDate(Math.min(day,dt.getDate()));
+     due.textContent=date(values.months===s.months&&s.kind===values.kind?s.due:+dt);
+   }
+   for(const el of form.querySelectorAll('.pref-focus'))el.setAttribute('aria-pressed',el.dataset.choice===focus);
+   const recommended=focus&&portraitRoute(M,account.rows,focus).next;
+   const hint=form.querySelector('.recommendation');
+   hint.hidden=!focus;
+   hint.innerHTML=icon('flag',16)+'<span>'+esc(recommended?T.next+' · '+M.titles[recommended]:T.summit)+'</span>';
+ }
+ form.addEventListener('input',e=>{if(e.target.type==='checkbox'||e.target.name==='months')undo=null;preview()});
+ form.addEventListener('change',preview);
+ form.querySelector('.unsubscribe').onclick=()=>{
+   if(undo){for(const k of mail)find(k).checked=undo[k];find('months').value=undo.months;undo=null}
+   else{undo=readForm();for(const k of mail)find(k).checked=false;find('months').value=0}
+   preview();
+ };
+ for(const btn of form.querySelectorAll('.pref-focus'))btn.onclick=()=>{focus=focus===btn.dataset.choice?'':btn.dataset.choice;preview()};
+ form.onsubmit=e=>{
+   e.preventDefault();
+   run(async()=>{
+     const preferences=readForm();
+     const save=form.querySelector('button[type=submit]');
+     save.disabled=true;
+     try{
+       const r=await api('settings',{preferences});
+       if(!account)return;
+       account.preferences=r.preferences;
+       topic=r.preferences.focus||'career';
+       if(form.isConnected){history.replaceState(null,'',location.pathname);render();window.scrollTo(0,0);msg(S.saved);root.querySelector('.open-settings')?.focus({preventScroll:true})}
+       notifyTabs();
+     }finally{save.disabled=false}
+   });
+ };
+ preview();
+}
+
  function render(){
    viewKind='';
    local=read();
@@ -1226,6 +1420,8 @@ var discPages = (function(config){
    const primaryLogin=!canImport&&!account&&!sessionId;
    auth.className=primaryLogin?'':'link';
    auth.textContent=primaryLogin?T.mailLogin:account||sessionId?T.logout:T.login;
+   document.title=originalTitle;
+   if(account&&location.hash==='#settings'&&account.preferences){openSettings();return}
    const source=account?'':canImport?T.device:T.intro;
    const complete=count===5;
    const resume=suggested==='bf'&&canResume(p);
@@ -1289,7 +1485,8 @@ var discPages = (function(config){
    <ol>${methods}</ol><small>${T.overlap}</small></section></div>
    <div class="library${account?' signed-in':''}">${reports}${account?'<section class="panel" id="history" tabindex="-1"><h2>'+T.history+' · '+saved.length+'</h2><small>'+T.historyInfo+'</small>'+archive+button('erase',T.erase,'link danger')+'</section>':''}</div>
    ${otherTests()}`;
-   root.querySelector('#auth-slot').append(auth);
+   if(account)settingsEntry();
+   else root.querySelector('#auth-slot').append(auth);
    const profile=root.querySelector('#step-disc #resultProfile');
    if(profile){
      bindDiscLines(profile);
@@ -1333,7 +1530,7 @@ if(window.smAccount){
   location.replace(localPath(selected));
   return;
  }
- window.smAccount(map,{profile:combined,historyRows:rows,openSaved:reveal,
+ window.smAccount(map,{preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
  if(map.dataset.ready){
   lastCount=count;
@@ -1560,7 +1757,7 @@ if(window.smAccount){
    const {due,email,credit,snapshot}=account;
    modal(T.full,`<p>${T.pages}. ${T.snapshot}</p>
     <small>${T.delivery} ${address(email)}</small>
-    <label>${T.name}<input name="name" dir="auto" maxlength="60" required autocomplete="given-name"></label>
+    <label>${T.name}<input name="name" value="${esc(fullName(account.preferences))}" dir="auto" maxlength="60" required autocomplete="given-name"></label>
     ${helpLink('payment',T.helpOrder)}<div>${T.price} ${money(M.price)} · ${T.credited} ${money(credit)}<br><b>${T.due} ${money(due)}</b></div>
     ${consent(T.consentBuy)}
     ${check(T.accept+' <a href="../offer/#portrait" target="_blank" rel="noopener">'+T.offer+'</a>')}`,due?T.pay+' '+money(due):T.noCharge,async f=>{
@@ -1576,7 +1773,7 @@ if(window.smAccount){
    clearLegacy();
    sessionId=result.sessionId||'';
    account=result.guest?null:result;
-   if(account)visit('signed');
+   if(account){visit('signed');topic=account.preferences?.focus||topic}
    try{if(account)localStorage.setItem('selfmio.resume','1');else localStorage.removeItem('selfmio.resume')}catch{}
    render();
  }
@@ -1584,7 +1781,7 @@ if(window.smAccount){
    if(i>10||!sessionId||account?.orders.some(x=>x.source==='portrait'&&x.until))return;
    setTimeout(async()=>{
      if(!sessionId||dialog.open)return;
-     if(!busy)await run(refresh);
+     if(!busy&&!root.querySelector('#preferences'))await run(refresh);
      if(account?.orders.some(x=>x.source==='portrait'&&x.until)){msg(T.readyPdf);return}
      poll(i+1);
    },5000);
@@ -1605,7 +1802,7 @@ if(window.smAccount){
  $('#close').onclick=()=>dialog.close();
  auth.onclick=()=>run(async()=>{
    if(!account&&!sessionId)return login();
-   await api('logout');forget();notifyTabs();render();msg(T.signedOut);
+   await api('logout');history.replaceState(null,'',location.pathname);forget();notifyTabs();render();msg(T.signedOut);
  });
  // Another tab can replace the last test after this page was rendered.
  function verifyCheckout(event){
@@ -1678,6 +1875,17 @@ if(window.smAccount){
  });
  // Saved summaries have their own history entry. Keep #reports, #import and browser Back usable.
  window.addEventListener('hashchange',()=>{
+   if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
+     if(dialog.open)dialog.close();
+     msg('');render();
+     const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
+     if(destination)destination.scrollIntoView({block:'start'});
+     else{
+       window.scrollTo({top:0,behavior:'instant'});
+       root.querySelector('#preferences-title,.open-settings')?.focus({preventScroll:true});
+     }
+     return;
+   }
    if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
    render();
    const target=location.hash&&document.getElementById(location.hash.slice(1));
@@ -1701,6 +1909,7 @@ if(window.smAccount){
        if(fresh().length)importPanel();
        else msg(account?T.saved:T.j.noNew);
      }
+     if(!order&&location.hash==='#settings'&&!account)login();
      if(!order&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
@@ -1713,4 +1922,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"我的画像","login":"登录","logout":"退出登录","loading":"正在加载本机结果…","noscript":"请启用 JavaScript 以登录和保存结果。","go":"进入个人账户","intro":"保存测试结果，了解各项结果之间的联系，查看已购报告。","savedIntro":"已保存的结果和个人报告。","ready":"看看五项测试结果之间有什么联系。","device":"本机结果","importLocal":"添加本机结果","saveLogin":"登录并保存结果","mailLogin":"通过邮箱登录","found":"你可以自行选择要添加的本机结果。","next":"下一项测试","resume":"从第 41 题继续","minutes":"{n} 分钟","ahead":"待完成","derived":"来自大五人格","free":"免费测试","myTests":"我的测试","overlap":"大五人格测试包含气质测试的全部 40 道题，完成后可获得两项结果。","reports":"我的报告","freeReports":"免费报告","purchases":"已购报告","freeEmpty":"完成一项测试，即可下载第一份免费报告。","freeError":"无法生成 PDF，请重试。","emptyReports":"购买的个人报告将显示在这里。","orderEmail":"请用购买时的邮箱登录。","retention":"请在收到报告后 30 天内下载 PDF。","refresh":"查看进度","findReports":"登录查找报告","download":"PDF 下载截止日期","checkMail":"请查看邮箱。报告生成后会显示在这里。","history":"历史记录","historyInfo":"每项测试首次保存的结果决定路线。重测会更新分数。记录保留365天。","remove":"删除记录","erase":"删除画像并退出","removeQ":"删除这条记录？","eraseQ":"删除画像？","removeInfo":"这条记录将从历史中删除。","eraseInfo":"所有已保存的结果将被删除，所有设备将退出登录。","stays":"订单和本机测试数据会保留。","deleted":"已删除。","stable":"情绪稳定性","mixed":"混合风格，无明显主导类型","below":"低于平均水平","average":"处于平均水平","above":"高于平均水平","diff":"选择次数差值为 −24 到 +24","percentiles":"BFAS 估算百分位","scales":"满分 20 分","means":"平均分，满分 5 分","negotiation":"我如何谈判","tasks":"哪些任务让我感兴趣","intimacy":"我如何谈论亲密关系","pressure":"压力下的变化","team":"我如何参与团队合作","social":"你的 I 型风格较明显，热情高于自我主张。建立联系可能比开价容易。见面前先写下底线。","ask":"提出方案前，问问对方最在意什么。","pause":"如果你想息事宁人，先争取时间确认期限。","terms":"先说出一个重要条件，再提出几种选择。","plan":"对比这个领域的两项任务。有计划时更容易开始吗？","trial":"试试一项小任务。没有详细计划时，什么能帮你开始？","anxiety":"等待回复可能让你焦虑。","distance":"沟通困难时你可能需要一些空间。","support":"回想你如何寻求支持。","simple":"先提出一个容易说出口的具体请求。","clarify":"说出你的请求，问问对方现在是否方便。","rush":"你可能想马上解决问题。","usual":"想想你通常如何达成共识。","rethink":"压力大时，等十分钟再回复，比较两版答案。","urgent":"和同事确认一下，你们对紧急程度的看法是否一致。","pitch":"向团队介绍想法，再想想你是否喜欢工作本身。","project":"选择一项感兴趣的任务，确认预期成果。","send":"我们会发送登录链接和验证码。请使用下单时的邮箱。","consentLogin":"我同意为登录和查找订单而[处理个人数据]。","getLink":"发送链接和验证码","codeHelp":"收不到验证码？","inbox":"请查看邮箱","codeHint":"点击邮件中的链接或输入验证码。两者均在 10 分钟内有效。","code":"邮件验证码","resend":"更换邮箱或重新发送","cookie":"请允许本站使用 Cookie 后重新登录。","switchQ":"切换账户？","switchTo":"切换账户","saveTitle":"保存我的结果","choose":"请只选择自己的测试。我们将保存日期及各项得分。","consentSave":"我同意保存所选结果 365 天并用于生成我的画像。","save":"保存所选结果","select":"请至少选择一项结果。","saved":"结果和路线已保存。","consentTitle":"数据处理说明","signedOut":"已退出，本机测试数据仍保留。","refreshed":"报告已更新。","full":"完整人格画像","pages":"俄语个人 PDF · 10 页","pitchPdf":"了解如何谈价格、选择任务、在争论时提出暂停。含表达示例和四周练习计划。","sample":"查看 PDF 样本","price":"价格","credited":"已抵扣","due":"应付金额","creditRule":"同一邮箱使用卢布购买且未退款的个人报告可抵扣。每个邮箱限购一次，无需订阅。","calc":"登录查看应付金额","checkout":"购买","noCharge":"无需补款即可领取","needAll":"下单前请保存个人档案的五个部分。","snapshot":"PDF 根据最近保存的结果生成。重新测试不会改变已购报告。","delivery":"俄语 PDF 将在 24 小时内发至邮箱。","name":"封面姓名（拉丁或西里尔字母）","consentBuy":"我同意为制作和发送报告而处理个人数据。","accept":"我接受销售条款。","pay":"支付","preparing":"无需补款，正在生成报告。","readyPdf":"报告已生成，请在“我的报告”中下载。","failed":"支付未完成，请重试。","verifying":"正在确认付款。报告会显示在这里并发送至邮箱。","transfer":"将得分添加到我的画像","transferNote":"两项得分和日期会在当前标签页中传入账户。你可以另行选择是否保存到服务器。","storage":"请允许网站存储数据。","authPolicy":"邮件链接和四位验证码有效期为 10 分钟，使用其一后两者均失效。邮箱用于查询订单和抵扣。安全 Cookie 在每次访问账户后最多保留登录状态 400 天。使用共享设备后请退出。","historyPolicy":"经单独同意，测试类型、日期和得分将保存 365 天，用于记录和建议，不含逐题答案。可删除记录或画像，订单和本机数据会保留。如需删除订单数据，请联系运营方。","orderPolicy":"涵盖 DISC、大五人格、职业和依恋，气质取自大五人格的两项特质。不含单项报告。礼品、套装、双人及企业订单不参与抵扣，抵扣上限为售价。","deliveryPolicy":"使用邮箱、封面姓名和得分。下载期 30 天。制作数据在发送后 30 天删除，未付款订单在 7 天后删除。账务数据按一般规则保留。","consentPolicy":"我分别同意为登录、保存结果和下单而收集、存储、使用及删除数据。可联系运营方撤回同意。","refundPolicy":"按个人报告退款规则，以实际支付金额计算退款。","limit":"尝试次数过多，请稍后再试。","relogin":"请重新登录。","emailError":"请检查邮箱地址。","mailError":"发送失败，一分钟后重试。","badCode":"请核对验证码，超过 10 分钟请重新申请。","codeLimit":"次数已用完，请点击邮件链接。","badLink":"链接无效或已使用，请重新申请。","wrongAccount":"链接指向另一个账户。","badName":"请使用拉丁或西里尔字母并勾选同意。","changed":"结果或金额有变，请刷新页面。","owned":"已下单，请查看我的报告。","open":"另有待付款订单，一小时后重试。","pending":"正在生成付款链接，一分钟后重试。","file":"文件不可用，请查看邮件。","data":"请核对测试数据。","missing":"请保存所有结果。","fullHistory":"已有 200 条记录，请删除旧记录。","disabled":"暂时无法下单，进度已保存。","bank":"银行未生成链接，请稍后再试。","offline":"请检查网络连接后重试。","whyDisc":"你通常怎样与人沟通？","whyBigFive":"压力之下，什么能帮你坚持自己的立场？","whyTemperament":"你如何应对变化？","whyCareer":"看看你的兴趣和解决问题的方式有何关联。","whyAttachment":"你如何寻求支持并表达个人界限？","journey":"个人账户","interests":"你现在对什么感兴趣？","topicCareer":"职业","topicPair":"亲密关系","topicTalk":"沟通","careerQuestion":"什么样的工作会吸引我？","pairQuestion":"如何谈论亲密关系？","talkQuestion":"怎样坚持自己的立场？","remaining":"还剩 {n} 项测试","summit":"你已登顶！","filled":"已完成 {n} / 5 个部分","replay":"回顾登山过程","goal":"你的目标","report":"报告","moreTests":"更多测试","outside":"这些免费测试不计入个人画像的完成进度。","discSync":"保存 DISC 图表","discNetOnly":"此次测试只保存了综合风格。如果其他浏览器中仍保留着此次测试的答案，请在该浏览器中打开个人中心并选择“保存 DISC 图表”。","again":"重新测试","careerBenefit":"了解自己的兴趣，获取三种职业建议，并通过实践任务体验其中一种。","pairBenefit":"了解自己如何应对伴侣的疏远，以及如何寻求支持。","talkBenefit":"看看你的沟通风格如何影响协商和决策。","matchNeeded":"订购报告需要本设备上的答题记录。如果没有记录，请重新测试。","combineTests":"将「{test}」的结果与大五人格相结合，了解两者的联系，获得一条可以尝试的实用建议。","helpLogin":"收不到登录验证码","helpOrder":"付款和退款","reportPrice":"4.99 美元","allTests":"全部测试","anxietyTitle":"七个安静的夜晚","anxietyOpen":"打开练习册","lang":"zh","locale":"zh-CN","arrow":"→","names":{"disc":["支配型","影响型","稳健型","谨慎型"],"bf":["开放性","尽责性","外向性","宜人性","神经质","智识","感受力","勤奋","有序","热情","果断","同情心","礼貌","情绪易变","退缩"],"tp":["外向性","情绪稳定性"],"career":["动手实践","研究探索","创意表达","帮助他人","创业经营","组织管理"],"at":["关系焦虑","回避亲密"]},"titles":{"disc":"DISC","bf":"大五人格","tp":"气质","career":"职业测评","at":"依恋"},"flat":"所有方向得分相当","weak":"目前尚无明显的兴趣倾向","reasons":{"disc":"你通常怎样与人沟通？","bf":"压力之下，什么能帮你坚持自己的立场？","tp":"你如何应对变化？","career":"看看你的兴趣和解决问题的方式有何关联。","at":"你如何寻求支持并表达个人界限？"},"sampleUrl":"../../ru/portrait/example.pdf","take":"开始测试","continueTest":"继续大五人格测试","email":"邮箱","delete":"删除","offer":"付费服务协议","freeModule":"free-report.js?v=d41998cb03e5","freeDownload":"下载 PDF","freeWait":"正在生成 PDF…","j":{"p1":"性格的力量","p2":"新视野","p3":"内心的火焰","p4":"和谐","route":"路线","tests":"我的测试","reports":"报告","ideas":"发现","awards":"成就","optional":"可选","result":"结果","open":"查看","first":"第一步","joined":"新的联系","three":"三座高峰","how":"如何获得","won":"已获得","nextPrize":"下一项成就","bought":"已购买报告","one":"完成三座主峰上的任意一项测试。","pair":"选择下列任意一组，完成其中的两项测试。","all":"完成这座山峰的所有项目。","summit":"完成十个主要项目。“和谐”为可选项目。","complete":"你已经登上了全部三座主峰。","c1":"在群体中发言时，你的沟通风格如何帮助你？","c2":"同事感到不安时，你会先给建议还是先倾听？","c3":"面对棘手的谈话，你如何平衡逻辑和情绪？","c4":"在几项任务之间做选择时，什么最能激励你？","start":"在地图上选择第一项测试","prev":"上一座山峰","next":"下一座山峰","jump":"跳过","reached":"已登顶","two":"一项测试，两个项目","firstStop":"第一站","nextStop":"下一站","save":"保存到我的账户","here":"可换用其他设备继续。","savePrivate":"将分数转到此标签页，然后设置密码进行保存。","resume":"可保存全部11项结果。使用同一邮箱登录，即可恢复路线和成就。","choose":"选择测试","plan":"成长计划","scales":"各维度得分","pickReport":"选择报告","from":"起价","socMid":"中间值","or":"或","noType":"无明确类型","max20":"每个维度满分为20分。","openScore":"查看结果","selectAll":"全选","selectOther":"全选（焦虑测试除外）","clear":"取消选择","privateConsent":"我同意保存日期、测试完成状态和加密的GAD-7分数。","password":"为此结果设置密码","length":"至少10个字符。请妥善保存，以便在其他设备上使用。无法通过邮箱重置密码。","repeat":"再次输入密码","decrypt":"此结果的密码","unsupported":"浏览器需支持 Web Crypto。","mismatch":"请检查密码长度并确保两次输入一致。","wrong":"无法打开结果，请检查密码。","history":"每项测试首次保存的结果决定路线。重测会更新分数。记录保留365天。","privacy":"答案和笔记保留在浏览器中。统计仅记录测试的开始和完成。你可以另行选择将日期和加密的GAD-7分数保存到账户中。密码不会上传。","noNew":"此标签页没有新结果。请返回测试页面保存结果。","need":"下单前请保存个人档案的五个部分。","saveOk":"结果和路线已保存。","account":"个人账户","portrait":"我的画像","pdf":"下载 PDF","myRoute":"路线","lang":"zh","close":"关闭","derived":"来自大五人格","nextTest":"下一项测试","overlap":"大五人格测试包含气质测试的全部 40 道题，完成后可获得两项结果。","transferNote":"两项得分和日期会在当前标签页中传入账户。你可以另行选择是否保存到服务器。","testsTitle":"我的测试","storage":"请允许网站存储数据。","credit":"同一邮箱使用卢布购买且未退款的个人报告可抵扣。每个邮箱限购一次，无需订阅。","full":"完整人格画像","report":"报告","quick":"9 分钟","paidPair":"DISC 双人报告","team":"DISC 团队应用","duo":"双人大五人格报告","eqName":"情绪智力","eqCount":"每条色带表示四个陈述中，你选择“经常”或“总是”的次数。","mixed":"没有明显的主导类型","iqLabels":["图形规律","空间推理","数字推理","言语推理"],"iqPoints":"练习积分","iqRight":"答对","iqSkip":"跳过","iqInfo":"练习分数范围为 40 至 160 分。目前尚无年龄常模，分数不能作为智商测量结果。","sep":" / "},"reader":{"standard":"详细版","premium":"高级版","close":"关闭","prev":"上一组","next":"下一组"},"disc":{"intro":{"D":"你很快就能决定从哪儿入手，也愿意带头去做。你希望看到实际成效，必要时能自己调整计划。","I":"你很容易跟陌生人聊起来，也能让大家对一个点子产生兴趣。跟人交流让你有干劲，重复的工作容易让你厌倦。","S":"你说到做到，做事有始有终，也常帮意见不同的人找到共同点。你看重彼此信任，喜欢做事心里有数。","C":"做决定前，你会核实情况、问清要求。你希望事先知道，怎样才算把工作做好了。","DI":"你很快就能定下方向，带动大家一起干。兴头上，你有时会答应一些团队来不及做完的事。","DC":"你习惯把复杂的问题拆开，逐一核实计划的依据。有时别人听到你的提问，会觉得语气比你本意更严厉。","DS":"你喜欢自己决定用什么方法达成目标。只要分清轻重缓急，就能稳稳当当地把事做完。","ID":"你擅长引起大家的兴趣，也常主动提出带项目。有时留给细节的时间就不够了。","IS":"你能看出团队里谁需要帮忙。可要是得告诉对方这份工作需要重做，你可能会有些为难。","IC":"你能把想法讲得让人印象深刻，也会拿出事实来支持观点。有时发言前还想再核实一遍。","SI":"你愿意听双方把话说完，帮大家找到能达成一致的地方。有时自己的不同意见反倒没说出口。","SC":"你喜欢按清楚的步骤做事，边做边检查细节。临时改计划可能会打乱你的节奏。","SD":"你有耐心花很长时间做好一件事。一旦认准了一个方案，别人就很难说服你改变主意。","CD":"你很快就能发现问题，也会直接指出来。说清楚错误会影响什么，同事更容易听进去。","CS":"你会仔细核对细节，喜欢用经过验证的方法。事先知道要做到什么程度，你就更容易上手。","CI":"你能把复杂的问题研究透，再用几句大白话讲清楚。有时想把每个细节都核实好，迟迟没把发现告诉大家。"},"display":{"how":"如何读图","net":"综合"},"keys":{"D":"支配型","I":"影响型","S":"稳健型","C":"谨慎型"},"again":"重新测试","buy":"购买报告 · {price}","ui":{"report.graphTitle":"DISC 风格图","report.graphAria":"DISC 风格图表","report.legendNet":"综合风格","report.legendMost":"外在形象","report.legendLeast":"本真自我","report.statsTitle":"风格强度","report.traits":"关键特质","report.howto":"\u003cb>读图方法\u003c/b>　计算每种风格的综合得分时，用选择“最像”的次数减去选择“最不像”的次数。外在形象是你在工作中希望展现的样子，本真自我是你不刻意调整时的自然表现。高于中线（50%）的风格较为明显。"}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16种人格类型",4,5],"socionics":["社会人格学",4,32],"enneagram":["九型人格",9,20],"anxiety":["焦虑自测",1,21]},"labels":["交流","独处","事实","可能性","逻辑","价值观","计划","灵活应变"],"names":["行动组织者","实践探索者","团队协调者","气氛营造者","策略设计者","创意发起者","团队引路人","灵感联结者","秩序维护者","动手实验者","稳定支持者","细节观察者","系统设计者","独立研究者","变革引导者","意义探索者"],"types":["完美型","助人型","成就型","自我型","观察型","忠诚型","活跃型","领袖型","和平型"],"socio":["ESI (德莱塞) · 伦理感觉内向型","SEI (大仲马) · 感觉伦理内向型","LSI (高尔基) · 逻辑感觉内向型","SLI (加宾) · 感觉逻辑内向型","EII (陀思妥耶夫斯基) · 伦理直觉内向型","IEI (叶赛宁) · 直觉伦理内向型","LII (罗伯斯庇尔) · 逻辑直觉内向型","ILI (巴尔扎克) · 直觉逻辑内向型","ESE (雨果) · 伦理感觉外向型","SEE (拿破仑) · 感觉伦理外向型","LSE (施季里茨) · 逻辑感觉外向型","SLE (朱可夫) · 感觉逻辑外向型","EIE (哈姆雷特) · 伦理直觉外向型","IEE (赫胥黎) · 直觉伦理外向型","LIE (杰克·伦敦) · 逻辑直觉外向型","ILE (堂吉诃德) · 直觉逻辑外向型"],"axes":[["内向","外向"],["感觉","直觉"],["伦理","逻辑"],["有序","灵活"]],"topics":["自我觉察","回应前的停顿","核实猜测","给予支持","表达感受"],"levels":["焦虑症状很少","轻度焦虑症状","中度焦虑症状","重度焦虑症状"],"note":["答案和笔记保留在浏览器中。统计仅记录测试的开始和完成。你可以另行选择将日期和加密的GAD-7分数保存到账户中。密码不会上传。","分数反映两周内出现症状的频率，不能用于确诊，也不能定义你的性格。","如果焦虑持续或影响日常生活，请咨询医生或心理专业人员。如有紧迫危险，请联系当地紧急救助服务。","建议与专业人员讨论结果。举一个最近的例子，说说哪些日常活动变得困难。"]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"我的画像","login":"登录","logout":"退出登录","loading":"正在加载本机结果…","noscript":"请启用 JavaScript 以登录和保存结果。","go":"进入个人账户","intro":"保存测试结果，了解各项结果之间的联系，查看已购报告。","savedIntro":"已保存的结果和个人报告。","ready":"看看五项测试结果之间有什么联系。","device":"本机结果","importLocal":"添加本机结果","saveLogin":"登录并保存结果","mailLogin":"通过邮箱登录","found":"你可以自行选择要添加的本机结果。","next":"下一项测试","resume":"从第 41 题继续","minutes":"{n} 分钟","ahead":"待完成","derived":"来自大五人格","free":"免费测试","myTests":"我的测试","overlap":"大五人格测试包含气质测试的全部 40 道题，完成后可获得两项结果。","reports":"我的报告","freeReports":"免费报告","purchases":"已购报告","freeEmpty":"完成一项测试，即可下载第一份免费报告。","freeError":"无法生成 PDF，请重试。","emptyReports":"购买的个人报告将显示在这里。","orderEmail":"请用购买时的邮箱登录。","retention":"请在收到报告后 30 天内下载 PDF。","refresh":"查看进度","findReports":"登录查找报告","download":"PDF 下载截止日期","checkMail":"请查看邮箱。报告生成后会显示在这里。","history":"历史记录","historyInfo":"每项测试首次保存的结果决定路线。重测会更新分数。记录保留365天。","remove":"删除记录","erase":"删除画像并退出","removeQ":"删除这条记录？","eraseQ":"删除画像？","removeInfo":"这条记录将从历史中删除。","eraseInfo":"将删除设置和已保存的结果，停止个人订阅和提醒，并结束所有会话。","stays":"订单和本机测试数据会保留。","deleted":"已删除。","stable":"情绪稳定性","mixed":"混合风格，无明显主导类型","below":"低于平均水平","average":"处于平均水平","above":"高于平均水平","diff":"选择次数差值为 −24 到 +24","percentiles":"BFAS 估算百分位","scales":"满分 20 分","means":"平均分，满分 5 分","negotiation":"我如何谈判","tasks":"哪些任务让我感兴趣","intimacy":"我如何谈论亲密关系","pressure":"压力下的变化","team":"我如何参与团队合作","social":"你的 I 型风格较明显，热情高于自我主张。建立联系可能比开价容易。见面前先写下底线。","ask":"提出方案前，问问对方最在意什么。","pause":"如果你想息事宁人，先争取时间确认期限。","terms":"先说出一个重要条件，再提出几种选择。","plan":"对比这个领域的两项任务。有计划时更容易开始吗？","trial":"试试一项小任务。没有详细计划时，什么能帮你开始？","anxiety":"等待回复可能让你焦虑。","distance":"沟通困难时你可能需要一些空间。","support":"回想你如何寻求支持。","simple":"先提出一个容易说出口的具体请求。","clarify":"说出你的请求，问问对方现在是否方便。","rush":"你可能想马上解决问题。","usual":"想想你通常如何达成共识。","rethink":"压力大时，等十分钟再回复，比较两版答案。","urgent":"和同事确认一下，你们对紧急程度的看法是否一致。","pitch":"向团队介绍想法，再想想你是否喜欢工作本身。","project":"选择一项感兴趣的任务，确认预期成果。","send":"我们会发送登录链接和验证码。请使用下单时的邮箱。","consentLogin":"我同意为登录和查找订单而[处理个人数据]。","getLink":"发送链接和验证码","codeHelp":"收不到验证码？","inbox":"请查看邮箱","codeHint":"点击邮件中的链接或输入验证码。两者均在 10 分钟内有效。","code":"邮件验证码","resend":"更换邮箱或重新发送","cookie":"请允许本站使用 Cookie 后重新登录。","switchQ":"切换账户？","switchTo":"切换账户","saveTitle":"保存我的结果","choose":"请只选择自己的测试。我们将保存日期及各项得分。","consentSave":"我同意保存所选结果 365 天并用于生成我的画像。","save":"保存所选结果","select":"请至少选择一项结果。","saved":"结果和路线已保存。","consentTitle":"数据处理说明","signedOut":"已退出，本机测试数据仍保留。","refreshed":"报告已更新。","full":"完整人格画像","pages":"俄语个人 PDF · 10 页","pitchPdf":"了解如何谈价格、选择任务、在争论时提出暂停。含表达示例和四周练习计划。","sample":"查看 PDF 样本","price":"价格","credited":"已抵扣","due":"应付金额","creditRule":"同一邮箱使用卢布购买且未退款的个人报告可抵扣。每个邮箱限购一次，无需订阅。","calc":"登录查看应付金额","checkout":"购买","noCharge":"无需补款即可领取","needAll":"下单前请保存个人档案的五个部分。","snapshot":"PDF 根据最近保存的结果生成。重新测试不会改变已购报告。","delivery":"俄语 PDF 将在 24 小时内发至邮箱。","name":"封面姓名（拉丁或西里尔字母）","consentBuy":"我同意为制作和发送报告而处理个人数据。","accept":"我接受销售条款。","pay":"支付","preparing":"无需补款，正在生成报告。","readyPdf":"报告已生成，请在“我的报告”中下载。","failed":"支付未完成，请重试。","verifying":"正在确认付款。报告会显示在这里并发送至邮箱。","transfer":"将得分添加到我的画像","transferNote":"两项得分和日期会在当前标签页中传入账户。你可以另行选择是否保存到服务器。","storage":"请允许网站存储数据。","authPolicy":"邮件链接和四位验证码有效期为 10 分钟，使用其一后两者均失效。邮箱用于查询订单和抵扣。安全 Cookie 在每次访问账户后最多保留登录状态 400 天。使用共享设备后请退出。","historyPolicy":"经单独同意，测试类型、日期和得分将保存 365 天，用于记录和建议，不含逐题答案。可删除记录或画像，订单和本机数据会保留。如需删除订单数据，请联系运营方。","orderPolicy":"涵盖 DISC、大五人格、职业和依恋，气质取自大五人格的两项特质。不含单项报告。礼品、套装、双人及企业订单不参与抵扣，抵扣上限为售价。","deliveryPolicy":"使用邮箱、封面姓名和得分。下载期 30 天。制作数据在发送后 30 天删除，未付款订单在 7 天后删除。账务数据按一般规则保留。","consentPolicy":"我分别同意为登录、保存结果和下单而收集、存储、使用及删除数据。可联系运营方撤回同意。","refundPolicy":"按个人报告退款规则，以实际支付金额计算退款。","limit":"尝试次数过多，请稍后再试。","relogin":"请重新登录。","emailError":"请检查邮箱地址。","mailError":"发送失败，一分钟后重试。","badCode":"请核对验证码，超过 10 分钟请重新申请。","codeLimit":"次数已用完，请点击邮件链接。","badLink":"链接无效或已使用，请重新申请。","wrongAccount":"链接指向另一个账户。","badName":"请使用拉丁或西里尔字母并勾选同意。","changed":"结果或金额有变，请刷新页面。","owned":"已下单，请查看我的报告。","open":"另有待付款订单，一小时后重试。","pending":"正在生成付款链接，一分钟后重试。","file":"文件不可用，请查看邮件。","data":"请核对测试数据。","missing":"请保存所有结果。","fullHistory":"已有 200 条记录，请删除旧记录。","disabled":"暂时无法下单，进度已保存。","bank":"银行未生成链接，请稍后再试。","offline":"请检查网络连接后重试。","whyDisc":"你通常怎样与人沟通？","whyBigFive":"压力之下，什么能帮你坚持自己的立场？","whyTemperament":"你如何应对变化？","whyCareer":"看看你的兴趣和解决问题的方式有何关联。","whyAttachment":"你如何寻求支持并表达个人界限？","journey":"个人账户","interests":"你现在对什么感兴趣？","topicCareer":"职业","topicPair":"亲密关系","topicTalk":"沟通","careerQuestion":"什么样的工作会吸引我？","pairQuestion":"如何谈论亲密关系？","talkQuestion":"怎样坚持自己的立场？","remaining":"还剩 {n} 项测试","summit":"你已登顶！","filled":"已完成 {n} / 5 个部分","replay":"回顾登山过程","goal":"你的目标","report":"报告","moreTests":"更多测试","outside":"这些免费测试不计入个人画像的完成进度。","discSync":"保存 DISC 图表","discNetOnly":"此次测试只保存了综合风格。如果其他浏览器中仍保留着此次测试的答案，请在该浏览器中打开个人中心并选择“保存 DISC 图表”。","again":"重新测试","careerBenefit":"了解自己的兴趣，获取三种职业建议，并通过实践任务体验其中一种。","pairBenefit":"了解自己如何应对伴侣的疏远，以及如何寻求支持。","talkBenefit":"看看你的沟通风格如何影响协商和决策。","matchNeeded":"订购报告需要本设备上的答题记录。如果没有记录，请重新测试。","combineTests":"将「{test}」的结果与大五人格相结合，了解两者的联系，获得一条可以尝试的实用建议。","helpLogin":"收不到登录验证码","helpOrder":"付款和退款","reportPrice":"4.99 美元","allTests":"全部测试","anxietyTitle":"七个安静的夜晚","anxietyOpen":"打开练习册","lang":"zh","locale":"zh-CN","arrow":"→","names":{"disc":["支配型","影响型","稳健型","谨慎型"],"bf":["开放性","尽责性","外向性","宜人性","神经质","智识","感受力","勤奋","有序","热情","果断","同情心","礼貌","情绪易变","退缩"],"tp":["外向性","情绪稳定性"],"career":["动手实践","研究探索","创意表达","帮助他人","创业经营","组织管理"],"at":["关系焦虑","回避亲密"]},"titles":{"disc":"DISC","bf":"大五人格","tp":"气质","career":"职业测评","at":"依恋"},"flat":"所有方向得分相当","weak":"目前尚无明显的兴趣倾向","reasons":{"disc":"你通常怎样与人沟通？","bf":"压力之下，什么能帮你坚持自己的立场？","tp":"你如何应对变化？","career":"看看你的兴趣和解决问题的方式有何关联。","at":"你如何寻求支持并表达个人界限？"},"sampleUrl":"../../ru/portrait/example.pdf","take":"开始测试","continueTest":"继续大五人格测试","email":"邮箱","delete":"删除","offer":"付费服务协议","freeModule":"free-report.js?v=d41998cb03e5","freeDownload":"下载 PDF","freeWait":"正在生成 PDF…","j":{"p1":"性格的力量","p2":"新视野","p3":"内心的火焰","p4":"和谐","route":"路线","tests":"我的测试","reports":"报告","ideas":"发现","awards":"成就","optional":"可选","result":"结果","open":"查看","first":"第一步","joined":"新的联系","three":"三座高峰","how":"如何获得","won":"已获得","nextPrize":"下一项成就","bought":"已购买报告","one":"完成三座主峰上的任意一项测试。","pair":"选择下列任意一组，完成其中的两项测试。","all":"完成这座山峰的所有项目。","summit":"完成十个主要项目。“和谐”为可选项目。","complete":"你已经登上了全部三座主峰。","c1":"在群体中发言时，你的沟通风格如何帮助你？","c2":"同事感到不安时，你会先给建议还是先倾听？","c3":"面对棘手的谈话，你如何平衡逻辑和情绪？","c4":"在几项任务之间做选择时，什么最能激励你？","start":"在地图上选择第一项测试","prev":"上一座山峰","next":"下一座山峰","jump":"跳过","reached":"已登顶","two":"一项测试，两个项目","firstStop":"第一站","nextStop":"下一站","save":"保存到我的账户","here":"可换用其他设备继续。","savePrivate":"将分数转到此标签页，然后设置密码进行保存。","resume":"可保存全部11项结果。使用同一邮箱登录，即可恢复路线和成就。","choose":"选择测试","plan":"成长计划","scales":"各维度得分","pickReport":"选择报告","from":"起价","socMid":"中间值","or":"或","noType":"无明确类型","max20":"每个维度满分为20分。","openScore":"查看结果","selectAll":"全选","selectOther":"全选（焦虑测试除外）","clear":"取消选择","privateConsent":"我同意保存日期、测试完成状态和加密的GAD-7分数。","password":"为此结果设置密码","length":"至少10个字符。请妥善保存，以便在其他设备上使用。无法通过邮箱重置密码。","repeat":"再次输入密码","decrypt":"此结果的密码","unsupported":"浏览器需支持 Web Crypto。","mismatch":"请检查密码长度并确保两次输入一致。","wrong":"无法打开结果，请检查密码。","history":"每项测试首次保存的结果决定路线。重测会更新分数。记录保留365天。","privacy":"答案和笔记保留在浏览器中。统计仅记录测试的开始和完成。你可以另行选择将日期和加密的GAD-7分数保存到账户中。密码不会上传。","noNew":"此标签页没有新结果。请返回测试页面保存结果。","need":"下单前请保存个人档案的五个部分。","saveOk":"结果和路线已保存。","account":"个人账户","portrait":"我的画像","pdf":"下载 PDF","myRoute":"路线","lang":"zh","close":"关闭","derived":"来自大五人格","nextTest":"下一项测试","overlap":"大五人格测试包含气质测试的全部 40 道题，完成后可获得两项结果。","transferNote":"两项得分和日期会在当前标签页中传入账户。你可以另行选择是否保存到服务器。","testsTitle":"我的测试","storage":"请允许网站存储数据。","credit":"同一邮箱使用卢布购买且未退款的个人报告可抵扣。每个邮箱限购一次，无需订阅。","full":"完整人格画像","report":"报告","quick":"9 分钟","paidPair":"DISC 双人报告","team":"DISC 团队应用","duo":"双人大五人格报告","eqName":"情绪智力","eqCount":"每条色带表示四个陈述中，你选择“经常”或“总是”的次数。","mixed":"没有明显的主导类型","iqLabels":["图形规律","空间推理","数字推理","言语推理"],"iqPoints":"练习积分","iqRight":"答对","iqSkip":"跳过","iqInfo":"练习分数范围为 40 至 160 分。目前尚无年龄常模，分数不能作为智商测量结果。","sep":" / "},"settings":{"title":"设置","first":"名","last":"姓","optional":"选填","avatar":"头像","animals":"狐狸,猫头鹰,熊,兔子,猫,浣熊,熊猫,姓名首字母","identity":"姓名选填。购买个人报告时会自动填入，付款前可以修改。","interests":"你现在对什么感兴趣？","mail":"邮件订阅","tips":"根据结果提供建议","tipsHint":"根据你的测试结果推荐实用练习。","news":"新测试和报告","newsHint":"了解 Selfmio 的新测评和分析。","offers":"优惠活动","offersHint":"报告和套装的优惠信息。","language":"邮件语言","stop":"取消所有订阅","undo":"恢复之前的选择","off":"已关闭所有订阅","service":"登录验证码、收据和你申请的报告仍会正常发送。","reminder":"重新测试提醒","delay":"从保存之日起，仅发送一封提醒邮件","choose":"测试","none":"不提醒","m3":"3 个月后","m6":"6 个月后","m12":"12 个月后","again":"这是你设置的测试提醒。方便时可以再测一次。","take":"重新测试","sessions":"设备和登录","current":"当前设备","other":"其他会话","since":"登录时间","end":"退出所有其他设备","ended":"其他会话已结束。","cancel":"取消","save":"保存更改","saved":"设置已保存。","stale":"设置已更改，请刷新页面并重新选择。","invalid":"姓名合计不超过 60 个字符，可使用文字、空格、连字符和撇号。","terms":"保存即表示我同意接收所选邮件以及已开启的提醒。","policy":"我们会保存你选填的姓名、头像和兴趣主题，直到你修改或删除。付款前可修改姓名。我们还会保存邮件语言、订阅选择以及一次性提醒的测试和日期。可在设置中或通过邮件链接取消。选择记录保留三年。可在设置中结束其他会话。","erase":"将删除设置和已保存的结果，停止个人订阅和提醒，并结束所有会话。","tests":{"disc":"DISC","bf":"大五人格","tp":"气质","career":"职业测评","at":"依恋","iq":"IQ","eq":"EQ","types":"16种人格类型","socionics":"社会人格学","enneagram":"九型人格","anxiety":"焦虑自测"}},"reader":{"standard":"详细版","premium":"高级版","close":"关闭","prev":"上一组","next":"下一组"},"disc":{"intro":{"D":"你很快就能决定从哪儿入手，也愿意带头去做。你希望看到实际成效，必要时能自己调整计划。","I":"你很容易跟陌生人聊起来，也能让大家对一个点子产生兴趣。跟人交流让你有干劲，重复的工作容易让你厌倦。","S":"你说到做到，做事有始有终，也常帮意见不同的人找到共同点。你看重彼此信任，喜欢做事心里有数。","C":"做决定前，你会核实情况、问清要求。你希望事先知道，怎样才算把工作做好了。","DI":"你很快就能定下方向，带动大家一起干。兴头上，你有时会答应一些团队来不及做完的事。","DC":"你习惯把复杂的问题拆开，逐一核实计划的依据。有时别人听到你的提问，会觉得语气比你本意更严厉。","DS":"你喜欢自己决定用什么方法达成目标。只要分清轻重缓急，就能稳稳当当地把事做完。","ID":"你擅长引起大家的兴趣，也常主动提出带项目。有时留给细节的时间就不够了。","IS":"你能看出团队里谁需要帮忙。可要是得告诉对方这份工作需要重做，你可能会有些为难。","IC":"你能把想法讲得让人印象深刻，也会拿出事实来支持观点。有时发言前还想再核实一遍。","SI":"你愿意听双方把话说完，帮大家找到能达成一致的地方。有时自己的不同意见反倒没说出口。","SC":"你喜欢按清楚的步骤做事，边做边检查细节。临时改计划可能会打乱你的节奏。","SD":"你有耐心花很长时间做好一件事。一旦认准了一个方案，别人就很难说服你改变主意。","CD":"你很快就能发现问题，也会直接指出来。说清楚错误会影响什么，同事更容易听进去。","CS":"你会仔细核对细节，喜欢用经过验证的方法。事先知道要做到什么程度，你就更容易上手。","CI":"你能把复杂的问题研究透，再用几句大白话讲清楚。有时想把每个细节都核实好，迟迟没把发现告诉大家。"},"display":{"how":"如何读图","net":"综合"},"keys":{"D":"支配型","I":"影响型","S":"稳健型","C":"谨慎型"},"again":"重新测试","buy":"购买报告 · {price}","ui":{"report.graphTitle":"DISC 风格图","report.graphAria":"DISC 风格图表","report.legendNet":"综合风格","report.legendMost":"外在形象","report.legendLeast":"本真自我","report.statsTitle":"风格强度","report.traits":"关键特质","report.howto":"\u003cb>读图方法\u003c/b>　计算每种风格的综合得分时，用选择“最像”的次数减去选择“最不像”的次数。外在形象是你在工作中希望展现的样子，本真自我是你不刻意调整时的自然表现。高于中线（50%）的风格较为明显。"}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16种人格类型",4,5],"socionics":["社会人格学",4,32],"enneagram":["九型人格",9,20],"anxiety":["焦虑自测",1,21]},"labels":["交流","独处","事实","可能性","逻辑","价值观","计划","灵活应变"],"names":["行动组织者","实践探索者","团队协调者","气氛营造者","策略设计者","创意发起者","团队引路人","灵感联结者","秩序维护者","动手实验者","稳定支持者","细节观察者","系统设计者","独立研究者","变革引导者","意义探索者"],"types":["完美型","助人型","成就型","自我型","观察型","忠诚型","活跃型","领袖型","和平型"],"socio":["ESI (德莱塞) · 伦理感觉内向型","SEI (大仲马) · 感觉伦理内向型","LSI (高尔基) · 逻辑感觉内向型","SLI (加宾) · 感觉逻辑内向型","EII (陀思妥耶夫斯基) · 伦理直觉内向型","IEI (叶赛宁) · 直觉伦理内向型","LII (罗伯斯庇尔) · 逻辑直觉内向型","ILI (巴尔扎克) · 直觉逻辑内向型","ESE (雨果) · 伦理感觉外向型","SEE (拿破仑) · 感觉伦理外向型","LSE (施季里茨) · 逻辑感觉外向型","SLE (朱可夫) · 感觉逻辑外向型","EIE (哈姆雷特) · 伦理直觉外向型","IEE (赫胥黎) · 直觉伦理外向型","LIE (杰克·伦敦) · 逻辑直觉外向型","ILE (堂吉诃德) · 直觉逻辑外向型"],"axes":[["内向","外向"],["感觉","直觉"],["伦理","逻辑"],["有序","灵活"]],"topics":["自我觉察","回应前的停顿","核实猜测","给予支持","表达感受"],"levels":["焦虑症状很少","轻度焦虑症状","中度焦虑症状","重度焦虑症状"],"note":["答案和笔记保留在浏览器中。统计仅记录测试的开始和完成。你可以另行选择将日期和加密的GAD-7分数保存到账户中。密码不会上传。","分数反映两周内出现症状的频率，不能用于确诊，也不能定义你的性格。","如果焦虑持续或影响日常生活，请咨询医生或心理专业人员。如有紧迫危险，请联系当地紧急救助服务。","建议与专业人员讨论结果。举一个最近的例子，说说哪些日常活动变得困难。"]}});})();

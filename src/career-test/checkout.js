@@ -28,6 +28,22 @@ function careerCheckout(cfg) {
 
   function bind(area, data, t, price, track) {
     const get=key=>area.querySelector('#ct-'+key);
+    function fillAccountName(field){
+      if(!field||field.value)return;
+      let edited=false,filled='';
+      field.addEventListener('input',()=>{edited=true});
+      const reset=()=>{edited=true;if(filled&&field.value===filled)field.value=''};
+      window.addEventListener('storage',e=>{if(e.key==='disc.portrait.changed')reset()});
+      window.addEventListener('pagehide',reset,{once:true});
+      fetch('https://api.disc-test.org/pay/portrait/report-name',{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie'}),signal:window.AbortSignal?.timeout?.(6000)})
+        .then(r=>r.json()).then(data=>{
+          if(!edited&&field.isConnected&&!field.value&&data.ok&&data.name&&data.name.length<=field.maxLength){
+            field.value=filled=data.name;
+          }
+        }).catch(()=>{});
+    }
+    if(live)fillAccountName(get('name'));
     const order=get('order'), submit=get('submit'), problem=get('problem'), f=get('payment');
     let shown=0, busy=false, corrected=null, leaving=false;
     const paint=()=>{
