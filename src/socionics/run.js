@@ -11,18 +11,24 @@ function startSocionics(data){
  function render(){
    $('intro').hidden=$('more').hidden=$('socionics').hidden=true;
    stage.hidden=false;
-   stage.innerHTML='<div class="sc-heading"><button class="sc-text" id="sc-stop">'+d.stop+'</button></div>'+
-    '<progress aria-label="'+d.answer+'" max="32" value="'+answers.filter(a=>a!=null).length+'"></progress>'+
+   stage.innerHTML='<div class="sc-progress"><progress aria-label="'+d.answer+'" max="'+answers.length+'"></progress>'+
+    '<bdi dir="ltr" aria-hidden="true" id="sc-percent"></bdi></div>'+
     '<p>'+d.hint+'</p><form novalidate>'+
     items.slice(step*4,step*4+4).map((q,i)=>{
       const k=step*4+i;
       return '<fieldset><legend>'+(k+1)+'. '+q[2]+'</legend><div class="sc-choices">'+answersText.map((t,v)=>'<label><input type="radio" name="q'+k+'" aria-label="'+(v+1)+' — '+t+'" value="'+v+'" required '+(answers[k]===v?'checked':'')+'><span>'+(v+1)+'</span></label>').join('')+
        '</div><div class="sc-label"><span>'+d.choices[0]+'</span><span>'+d.choices[4]+'</span></div></fieldset>';
-    }).join('')+'<div role="alert"></div><div class="sc-controls"><button class="btn" type="submit">'+(step===7?d.result:d.next)+'</button>'+(step?'<button class="sc-text" id="sc-back" type="button">'+d.back+'</button>':'')+'</div></form>';
-   const form=stage.querySelector('form');
-   $('stop').onclick=()=>{window.testHeader();document.querySelector('#reports a[href="#sc-personal"]').textContent=d.start+' →';$('intro').hidden=$('more').hidden=$('resume').hidden=false;stage.hidden=true;focus($('intro'))};
+    }).join('')+'<div role="alert"></div><div class="sc-nav">'+
+    (step?'<button class="sc-text" id="sc-back" type="button">'+d.back+'</button>':'')+
+    '<button class="btn" type="submit">'+(step===7?d.result:d.next)+'</button></div></form>';
+   const form=stage.querySelector('form'),bar=stage.querySelector('progress');
+   function updateProgress(){
+     bar.value=answers.filter(a=>a!=null).length;
+     $('percent').textContent=Math.round(bar.position*100)+'%';
+   }
+   updateProgress();
    if(step)$('back').onclick=()=>{step--;save();render()};
-   form.onchange=e=>{answers[+e.target.name.slice(1)]=+e.target.value;stage.querySelector('progress').value=answers.filter(a=>a!=null).length;save()};
+   form.onchange=e=>{answers[+e.target.name.slice(1)]=+e.target.value;updateProgress();save()};
    form.onsubmit=e=>{
      e.preventDefault();
      const missing=Array.from(form.querySelectorAll('fieldset')).find(row=>!row.querySelector('input:checked'));

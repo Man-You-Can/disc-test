@@ -1,0 +1,4 @@
+.sc-progress{display:grid;grid-template-columns:minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:.94em;font-weight:600;font-variant-numeric:tabular-nums}
+.sc-progress bdi{text-align:right;white-space:nowrap}
+.sc-nav{display:flex;align-items:center;gap:14px;margin:20px 0}
+.sc-nav .btn{margin-inline-start:auto}

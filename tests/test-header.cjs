@@ -99,10 +99,15 @@ async function run(browser,lang,test,mobile){
     }else if(test==='eq'){
       await click('#eq-runner header button');await intro();
       await click('#eq-runner header button');
-    }else if(test==='socionics'||test==='career'||test==='temperament'){
-      const stop={socionics:'#sc-stop',career:'#ct-pause',temperament:'.tp-stay'};
+    }else if(test==='socionics'){
+      assert.equal(await p.locator('#sc-stop').count(),0);
+      await p.evaluate(advance,test);
+      assert.notEqual(await p.evaluate(checkStep),first);
+      await click('#sc-back');
+    }else if(test==='career'||test==='temperament'){
+      const stop={career:'#ct-pause',temperament:'.tp-stay'};
       await click(stop[test]);await intro();
-      await click(test==='socionics'?'#sc-resume':starts[test]);
+      await click(starts[test]);
     }
     assert.equal(await p.evaluate(checkStep),first);
     let previous='';

@@ -91,19 +91,44 @@ async function browser(){
     if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/sc-'+lang+'-'+width+'-'+label+'.png'});
   };
   await p.goto(home);await shot('start');await p.click('#sc-start');
+  const progress=async n=>{
+    assert.equal(await p.locator('#sc-stage progress').evaluate(el=>el.value),n);
+    assert.equal(await p.locator('#sc-percent').innerText(),Math.round(100*n/32)+'%');
+  };
+  await progress(0);
+  assert.equal(await p.locator('#sc-stage > p').innerText(),local.hint);
+  assert.equal(await p.locator('#sc-back').count(),0);
   await p.click('#sc-stage [type=submit]');assert(await p.locator('#sc-stage [role=alert]').innerText());
   await p.locator('#sc-stage fieldset').first().locator('label').last().click();
+  await progress(1);
   await p.reload();await p.click('#sc-resume');assert(await p.isChecked('[name=q0][value="4"]'));
+  await progress(1);
   await shot('form');
   for(let i=0;i<8;i++){
+    if(i===0||i===1||i===7){
+      const form=await p.locator('#sc-stage form').boundingBox();
+      const next=await p.locator('#sc-stage [type=submit]').boundingBox();
+      const rtl=lang==='ar';
+      assert(Math.abs(rtl?next.x-form.x:next.x+next.width-form.x-form.width)<1,'next alignment');
+      if(i){
+        const back=await p.locator('#sc-back').boundingBox();
+        assert(Math.abs(rtl?back.x+back.width-form.x-form.width:back.x-form.x)<1,'back alignment');
+        assert(Math.abs(back.y+back.height/2-next.y-next.height/2)<1,'buttons share one row');
+      }
+    }
+    if(i===1){
+      await p.click('#sc-back');await progress(4);
+      await p.click('#sc-stage [type=submit]');await progress(4);
+    }
     await p.evaluate(([i,width,items])=>{
       for(let j=0;j<4;j++){
         const k=i*4+j,[axis,d]=items[k];
         const v=width===320||(width===390&&axis===1)?2:d===1?4:0;
         document.querySelector('#sc-stage [name=q'+k+'][value="'+v+'"]').click();
       }
-      document.querySelector('#sc-stage [type=submit]').click();
     },[i,width,items]);
+    await progress((i+1)*4);
+    await p.locator('#sc-stage [type=submit]').evaluate(el=>el.click());
   }
   await p.click('#esSkip');await p.waitForSelector('.sc-print');
   assert.equal(await p.locator('.sc-print section').count(),width===320?0:width===390?2:1);

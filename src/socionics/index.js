@@ -25,7 +25,7 @@ function descriptor(l='ru'){
 }
 function pages(L,esc,endpoint,root){
  const l=L.lang,ru=l==='ru',d=get(l),{axes,profiles,products,note}=d,base='/'+root+prefix,all=[],a=card(L);
- const files=['index.js','items.json','copy.js','aliases.json','content.js','model.js','checkout.js','run.js','style.css','art.js',...(ru?[]:['lang/'+l+'.json'])].map(f=>'src/socionics/'+f);
+ const files=['index.js','items.json','copy.js','aliases.json','content.js','model.js','checkout.js','run.js','style.css','test.css','art.js',...(ru?[]:['lang/'+l+'.json'])].map(f=>'src/socionics/'+f);
  const link=(href,text)=>'<a href="'+href+'">'+esc(text)+'</a>';
  const typeLabel=p=>'<bdi>'+esc(p.label)+'</bdi><span class="sc-full-name">'+esc(p.name)+'</span>';
  const typesLink=link(base+'types/',ru?'Все 16 социотипов':d.types),method=link(base+'method/',ru?'Как считаются баллы':d.method);
@@ -35,7 +35,7 @@ function pages(L,esc,endpoint,root){
   if(slug)crumbs.push({name:a.name,href:base,sub:prefix});
   if(slug.startsWith('types/')&&slug!=='types/')crumbs.push({name:d.types,href:base+'types/',sub:prefix+'types/'});
   crumbs.push({name:slug?title:a.name,sub:prefix+slug});
-  all.push([prefix+slug,{title:title+' · DISC Test',description,navKey,crumbs,noDate:true,footer:d.short+' · disc-test.org',disableClickmap:true,files,css:read('style.css'),content:'<article class="sc">'+content+'</article>',...opts}]);
+  all.push([prefix+slug,{title:title+' · DISC Test',description,navKey,crumbs,noDate:true,footer:d.short+' · disc-test.org',disableClickmap:true,files,css:read('style.css')+(slug?'':read('test.css')),content:'<article class="sc">'+content+'</article>',...opts}]);
  }
  const {questions,...copy}=d;
  const data={...copy,lang:l,items:ru?items:items.map(([k,sign],i)=>[k,sign,questions[i]]),endpoint,start:a.button,free:a.facts[2]};
