@@ -129,6 +129,12 @@ if(window.smAccount){
   }
   main.append(rec);
   side.append(full);
+  // Stack each column independently so opening a history entry cannot move the reports.
+  if(account){
+   main.append(library.querySelector('#reports'));
+   side.append(library.querySelector('#history'));
+   library.remove();
+  }
   layout.before(map);
   layout.classList.add('sm-dashboard');
   layout.replaceChildren(main,side);
