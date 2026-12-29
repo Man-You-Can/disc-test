@@ -103,7 +103,7 @@ var discPages = (function(config){
         }).join('')+'</div><div class="dp-view" tabindex="0" role="region"></div></div>'+
         '<div class="dp-bottom">'+button('prev',icon('M15 5l-7 7 7 7'),e.prev)+
         '<bdi aria-live="polite"></bdi>'+button('next',icon('M9 5l7 7-7 7'),e.next)+
-        (readOnly?'':button('pick',esc(ui.choose)+' · <bdi></bdi>'))+'</div>';
+        (readOnly?'':button('pick',esc(ui.choose)+'&nbsp;· <bdi></bdi>'))+'</div>';
       var q=function(x){return d.querySelector(x);}, view=q('.dp-view'), tabs=d.querySelectorAll('.dp-tab');
       var priceText=price(ed), pick=q('.dp-pick');
       function update(){pick.querySelector('bdi').textContent=priceText.textContent;pick.disabled=group.busy || !priceText.textContent;}

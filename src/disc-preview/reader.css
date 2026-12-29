@@ -51,6 +51,7 @@ dialog.dp-reader{padding:0;margin:auto;background:var(--surface);border:1px soli
 .dp-bottom{border-top:1px solid var(--line)}
 .dp-bottom>bdi{font:500 14px var(--font-mono);min-width:58px;text-align:center}
 .dp-reader .dp-pick{background:#efba59;color:#1b1812;font-weight:600;padding:11px 22px;border-radius:10px;margin-inline-start:auto}
+.dp-pick>bdi{white-space:nowrap}
 .dp-reader .dp-pick:hover{background:#f8cb74;color:#141414}
 .dp-reader .dp-retry{margin:45px auto;padding:10px 24px;text-decoration:underline}
 .dp-copy{padding:26px 32px 38px;font:400 16px/1.55 var(--font-body);text-align:start}
