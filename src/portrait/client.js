@@ -74,6 +74,7 @@ function mountPortrait(endpoint,blocks,T){
  }
  async function api(op,body={}){
    const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,settings:1,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+   if(op==='settings'&&r.status>=500)throw Error(T.settings.saveFailed);
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
    if(!x.ok){

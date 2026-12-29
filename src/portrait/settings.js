@@ -127,7 +127,7 @@ function openSettings(){
    run(async()=>{
      const preferences=readForm();
      const save=form.querySelector('button[type=submit]');
-     save.disabled=true;
+     msg('');save.disabled=true;
      try{
        const r=await api('settings',{preferences});
        if(!account)return;
