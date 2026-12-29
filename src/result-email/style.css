@@ -75,6 +75,7 @@
 @media (prefers-color-scheme:dark){
  #result-email{color-scheme:dark;--paper:#14171b;--surface:#1c2026;--ink:#edf0f4;--muted:#b9c3cf;--line:#3a424b;--link:#9fc6ff;--green:#87d8b8}
  #result-email .primary{background:#eef1f4;color:#16191c}
+ #result-email .primary:hover{background:#d8e2ec}
  #result-email .err,#result-email .star{color:#ffa799}
  #result-email input::placeholder{color:#a1aab8}
 }

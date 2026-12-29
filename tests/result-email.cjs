@@ -6,6 +6,15 @@ const docs=path.resolve(process.env.DOCS||'docs'),base='https://disc-test.org/';
 const paths={anxiety:'anxiety/',enneagram:'enneagram/',socionics:'socionics/',types:'personality-types/',disc:'',bigfive:'big-five/',temperament:'temperament/',career:'career-test/',attachment:'attachment/',eq:'emotional-intelligence/',iq:'iq-pilot/'};
 const langList=process.argv.slice(2);
 const languages=langList.length?langList:require('../site.config.json').languages;
+function buttonContrast(button){
+ const style=getComputedStyle(button);
+ const luminance=rgb=>{
+   const [r,g,b]=rgb.match(/\d+/g).map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+   return .2126*r+.7152*g+.0722*b;
+ };
+ const text=luminance(style.color),bg=luminance(style.backgroundColor);
+ return (Math.max(text,bg)+.05)/(Math.min(text,bg)+.05);
+}
 function complete(test){
  const click=(s,r=document)=>{const n=r.querySelector(s);if(!n)throw Error('Missing '+s);n.click()};
  if(test==='anxiety'){
@@ -108,6 +117,12 @@ async function run(b,lang,test,mode){
    assert(await form.evaluate(x=>x.scrollWidth<=x.clientWidth+1),'width');
    if(process.env.SHOTS&&['ru','ar'].includes(lang))await p.screenshot({path:process.env.SHOTS+'/'+lang+'-'+test+'-'+mode+'.png'});
    if(mode==='skip'){
+     const primary=form.locator('button.primary');
+     await primary.hover();
+     for(const colorScheme of ['light','dark']){
+       await p.emulateMedia({colorScheme});
+       assert(await primary.evaluate(buttonContrast)>=4.5,'PDF button hover contrast in '+colorScheme+' mode');
+     }
      await p.click('#esSkip');assert.equal(posts.length,0);
      if(test==='anxiety')assert.match(await p.locator('#ax-run h2').first().innerText(),/7 \/ 21/);
      if(counted)await p.reload({waitUntil:'domcontentloaded'});
