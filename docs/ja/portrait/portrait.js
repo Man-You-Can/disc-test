@@ -768,18 +768,25 @@ function mountPortrait(endpoint,blocks,T){
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
 // All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
 var discPages = (function(config){
-  var ui=config.ui, pack, keys=['D','I','S','C'];
-  function load(){
-    if(pack) return pack;
+  var arm=function previewArm(at) {
+  let x = Math.trunc(at / 4294967296) ^ at ^ 0x5da38e21;
+  x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+  return x < 0 ? 'B' : 'A';
+};
+  function assignment(at){return Number.isSafeInteger(at) && at>=config.from?arm(at):null;}
+  var ui=config.ui, packs=Object.create(null), keys=['D','I','S','C'];
+  function load(url){
+    if(packs[url]) return packs[url];
     var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
-    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+    packs[url]=fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
       if(!response.ok) throw Error('Preview unavailable');
       return response.json();
     }).then(function(data){
       if(!data.shared || !data.profiles) throw Error('Incomplete preview');
       return data;
-    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
-    return pack;
+    }).catch(function(err){delete packs[url]; throw err;}).finally(function(){clearTimeout(timer);});
+    return packs[url];
   }
   function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
   function pct(n){return Math.round((n+24)/48*100);}
@@ -809,13 +816,21 @@ var discPages = (function(config){
       return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
     });
   }
+  function assembleBrief(data,sc,cls,titles){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net[cls.p], band=level(pct(net));
+    var lead=net<=2?'<p>'+b.flat+'</p>':band==='vhigh' && p.lead?p.lead:b.scale[cls.p][band];
+    return [lead+p.pair].concat(p.pages).map(function(page,i){
+      return '<h2>'+esc(titles[i])+'</h2>'+page+'<p class="dp-note">'+esc(i===3 && p.more?p.more:b.more[i])+'</p>';
+    });
+  }
   function icon(path){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
   }
   function button(cls,text,label){
     return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
   }
-  function attach(box,sc,cls,e,group,product){
+  function attach(box,sc,cls,e,group,product,at){
+    var variant=assignment(at)||'A', brief=variant==='B';
     var meta=config.meta[cls.key];
     var readOnly=group===null;
     if(!meta || (!readOnly && !group.forms[0])) return;
@@ -832,8 +847,8 @@ var discPages = (function(config){
     var article=product?group.forms[0].form:box;
     function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
     function fetchPages(){
-      return load().then(function(data){
-        if(!pages) pages=assemble(data,sc,cls);
+      return load(brief?config.briefUrl:config.url).then(function(data){
+        if(!pages) pages=brief?assembleBrief(data,sc,cls,titles):assemble(data,sc,cls);
         return pages;
       });
     }
@@ -899,7 +914,7 @@ var discPages = (function(config){
         view.setAttribute('aria-label',titles[index]);
         if(!pages) return;
         var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
-        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        var content=head+(!brief && (index===0 || index===3)?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
         view.classList.toggle('dp-paper',paper);
         view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
         fit();
@@ -960,9 +975,10 @@ var discPages = (function(config){
       if(window.discTrack) window.discTrack('ext-page-sample');
     }
     if(root){
+      root.dataset.previewArm=variant;
       root.classList.add('ym-hide-content');
       root.setAttribute('data-nosnippet','');
-      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(brief?config.hint:ui.hint)+'</p><div class="dp-cards">'+
         titles.map(function(t,i){
           return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
             '<span><small></small>'+esc(t)+'</span>'+
@@ -1000,10 +1016,10 @@ var discPages = (function(config){
     container.id='sample';
     container.className='dp-preview dp-product no-print';
     sample.replaceWith(container);
-    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true,discPages.pending.at);
   }
-  return {attach:attach,report:report};
-})({"ui":{"title":"あなたのレポートの一部","hint":"ページを選ぶと無料で読めます。","meaning":"{k}のスコア{n}%が意味すること","page":"{n}ページ","text":"テキスト","pdf":"PDF表示","note":"最終版のPDFではレイアウトやページ番号が異なる場合があります。","retry":"読み込めませんでした。再試行","choose":"選択する","stress":"プレッシャーへの対処法"},"meta":{"D":{"name":"達成者","titles":["沈黙を同意と受け取る","実践法「先に聞く」"],"loc":[[21,3,6,10],[27,3,6,10,21]],"scenario":"議論が勝ち負けになった"},"I":{"name":"ムードメーカー","titles":["約束が好意の表現になる","実践法「返事は翌朝」"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"人前で批判された"},"S":{"name":"縁の下の力持ち","titles":["黙っていると賛成になる","実践法「その日のうちに」"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"予告なしに変更が発表された"},"C":{"name":"アナリスト","titles":["終わらない確認","実践法「完成の基準」"],"loc":[[20,4,6,10],[27,4,6,10,21]],"scenario":"自分の仕事を批判された"},"DI":{"name":"開拓者","titles":["担当者抜きの期限","実践法「まず担当者に聞く」"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"人前で議論に負けた"},"DC":{"name":"戦略家","titles":["やり方まで指定する","実践法「指示は2つに分ける」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"論拠なしに反論される"},"DS":{"name":"実務家","titles":["頭の中の計画","実践法「計画を口に出す」"],"loc":[[21,4,7,11],[27,4,7,11,21]],"scenario":"別のやり方を求められた"},"ID":{"name":"モチベーター","titles":["人前で膨らむ目標","実践法「2つの数字」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"人前で反論された"},"IS":{"name":"メンター","titles":["どちらの味方にもなる","実践法「二人に同じ答え」"],"loc":[[21,3,7,11],[28,3,7,11,21]],"scenario":"人について厳しい決定を求められた"},"IC":{"name":"プレゼンター","titles":["直前まで手を入れる","実践法「データの締め切り」"],"loc":[[20,3,6,10],[28,3,6,10,21]],"scenario":"人前でスライドを批判された"},"SI":{"name":"調整役","titles":["その場を収める「わかりました」","実践法「保留か決定か」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"皆の前で、どちらの側か聞かれた"},"SC":{"name":"スペシャリスト","titles":["「決まりですから」で断る","実践法「ルールどおりの道」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"来週の月曜から新しい手順"},"SD":{"name":"実行者","titles":["取り消せない「いいえ」","実践法「答えを変える条件」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"1週間で3回目の「至急」"},"CD":{"name":"完璧主義者","titles":["後出しの基準","実践法「事前チェックリスト」"],"loc":[[21,4,6,11],[27,4,6,11,21]],"scenario":"指摘が反映されなかった"},"CS":{"name":"エキスパート","titles":["決まったあとに届く反論","実践法「決定の前に1日」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"正しいと思うのと違うやり方に決まった"},"CI":{"name":"コンサルタント","titles":["答えが間に合わない","実践法「2段階の回答」"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"結論を求められているのに、確認が終わっていない"}},"url":"../../disc-pages-ja-f204dfe0f27d.json"});
+  return {attach:attach,report:report,assignment:assignment};
+})({"ui":{"title":"あなたのレポートの一部","hint":"ページを選ぶと無料で読めます。","meaning":"{k}のスコア{n}%が意味すること","page":"{n}ページ","text":"テキスト","pdf":"PDF表示","note":"最終版のPDFではレイアウトやページ番号が異なる場合があります。","retry":"読み込めませんでした。再試行","choose":"選択する","stress":"プレッシャーへの対処法"},"meta":{"D":{"name":"達成者","titles":["沈黙を同意と受け取る","実践法「先に聞く」"],"loc":[[21,3,6,10],[27,3,6,10,21]],"scenario":"議論が勝ち負けになった"},"I":{"name":"ムードメーカー","titles":["約束が好意の表現になる","実践法「返事は翌朝」"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"人前で批判された"},"S":{"name":"縁の下の力持ち","titles":["黙っていると賛成になる","実践法「その日のうちに」"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"予告なしに変更が発表された"},"C":{"name":"アナリスト","titles":["終わらない確認","実践法「完成の基準」"],"loc":[[20,4,6,10],[27,4,6,10,21]],"scenario":"自分の仕事を批判された"},"DI":{"name":"開拓者","titles":["担当者抜きの期限","実践法「まず担当者に聞く」"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"人前で議論に負けた"},"DC":{"name":"戦略家","titles":["やり方まで指定する","実践法「指示は2つに分ける」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"論拠なしに反論される"},"DS":{"name":"実務家","titles":["頭の中の計画","実践法「計画を口に出す」"],"loc":[[21,4,7,11],[27,4,7,11,21]],"scenario":"別のやり方を求められた"},"ID":{"name":"モチベーター","titles":["人前で膨らむ目標","実践法「2つの数字」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"人前で反論された"},"IS":{"name":"メンター","titles":["どちらの味方にもなる","実践法「二人に同じ答え」"],"loc":[[21,3,7,11],[28,3,7,11,21]],"scenario":"人について厳しい決定を求められた"},"IC":{"name":"プレゼンター","titles":["直前まで手を入れる","実践法「データの締め切り」"],"loc":[[20,3,6,10],[28,3,6,10,21]],"scenario":"人前でスライドを批判された"},"SI":{"name":"調整役","titles":["その場を収める「わかりました」","実践法「保留か決定か」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"皆の前で、どちらの側か聞かれた"},"SC":{"name":"スペシャリスト","titles":["「決まりですから」で断る","実践法「ルールどおりの道」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"来週の月曜から新しい手順"},"SD":{"name":"実行者","titles":["取り消せない「いいえ」","実践法「答えを変える条件」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"1週間で3回目の「至急」"},"CD":{"name":"完璧主義者","titles":["後出しの基準","実践法「事前チェックリスト」"],"loc":[[21,4,6,11],[27,4,6,11,21]],"scenario":"指摘が反映されなかった"},"CS":{"name":"エキスパート","titles":["決まったあとに届く反論","実践法「決定の前に1日」"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"正しいと思うのと違うやり方に決まった"},"CI":{"name":"コンサルタント","titles":["答えが間に合わない","実践法「2段階の回答」"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"結論を求められているのに、確認が終わっていない"}},"url":"../../disc-pages-ja-f204dfe0f27d.json","briefUrl":"../../disc-brief-ja-5a1f19c7cd3a.json","hint":"ページを選ぶと短い抜粋を読めます。","from":1798546800000});
 
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
@@ -1346,7 +1362,7 @@ if(window.smAccount){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
       const scores=discChartScores(x.v,savedFor(x)?.discMost);
       panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
-      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null,false,x.at);
      }
     }else{
      panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+

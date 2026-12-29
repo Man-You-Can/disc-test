@@ -768,18 +768,25 @@ function mountPortrait(endpoint,blocks,T){
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
 // All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
 var discPages = (function(config){
-  var ui=config.ui, pack, keys=['D','I','S','C'];
-  function load(){
-    if(pack) return pack;
+  var arm=function previewArm(at) {
+  let x = Math.trunc(at / 4294967296) ^ at ^ 0x5da38e21;
+  x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+  return x < 0 ? 'B' : 'A';
+};
+  function assignment(at){return Number.isSafeInteger(at) && at>=config.from?arm(at):null;}
+  var ui=config.ui, packs=Object.create(null), keys=['D','I','S','C'];
+  function load(url){
+    if(packs[url]) return packs[url];
     var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
-    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+    packs[url]=fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
       if(!response.ok) throw Error('Preview unavailable');
       return response.json();
     }).then(function(data){
       if(!data.shared || !data.profiles) throw Error('Incomplete preview');
       return data;
-    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
-    return pack;
+    }).catch(function(err){delete packs[url]; throw err;}).finally(function(){clearTimeout(timer);});
+    return packs[url];
   }
   function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
   function pct(n){return Math.round((n+24)/48*100);}
@@ -809,13 +816,21 @@ var discPages = (function(config){
       return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
     });
   }
+  function assembleBrief(data,sc,cls,titles){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net[cls.p], band=level(pct(net));
+    var lead=net<=2?'<p>'+b.flat+'</p>':band==='vhigh' && p.lead?p.lead:b.scale[cls.p][band];
+    return [lead+p.pair].concat(p.pages).map(function(page,i){
+      return '<h2>'+esc(titles[i])+'</h2>'+page+'<p class="dp-note">'+esc(i===3 && p.more?p.more:b.more[i])+'</p>';
+    });
+  }
   function icon(path){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
   }
   function button(cls,text,label){
     return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
   }
-  function attach(box,sc,cls,e,group,product){
+  function attach(box,sc,cls,e,group,product,at){
+    var variant=assignment(at)||'A', brief=variant==='B';
     var meta=config.meta[cls.key];
     var readOnly=group===null;
     if(!meta || (!readOnly && !group.forms[0])) return;
@@ -832,8 +847,8 @@ var discPages = (function(config){
     var article=product?group.forms[0].form:box;
     function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
     function fetchPages(){
-      return load().then(function(data){
-        if(!pages) pages=assemble(data,sc,cls);
+      return load(brief?config.briefUrl:config.url).then(function(data){
+        if(!pages) pages=brief?assembleBrief(data,sc,cls,titles):assemble(data,sc,cls);
         return pages;
       });
     }
@@ -899,7 +914,7 @@ var discPages = (function(config){
         view.setAttribute('aria-label',titles[index]);
         if(!pages) return;
         var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
-        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        var content=head+(!brief && (index===0 || index===3)?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
         view.classList.toggle('dp-paper',paper);
         view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
         fit();
@@ -960,9 +975,10 @@ var discPages = (function(config){
       if(window.discTrack) window.discTrack('ext-page-sample');
     }
     if(root){
+      root.dataset.previewArm=variant;
       root.classList.add('ym-hide-content');
       root.setAttribute('data-nosnippet','');
-      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(brief?config.hint:ui.hint)+'</p><div class="dp-cards">'+
         titles.map(function(t,i){
           return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
             '<span><small></small>'+esc(t)+'</span>'+
@@ -1000,10 +1016,10 @@ var discPages = (function(config){
     container.id='sample';
     container.className='dp-preview dp-product no-print';
     sample.replaceWith(container);
-    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true,discPages.pending.at);
   }
-  return {attach:attach,report:report};
-})({"ui":{"title":"Strony Twojego raportu","hint":"Wybierz stronę i przeczytaj ją bezpłatnie.","meaning":"Co oznacza Twój wynik {n}% w skali {k}","page":"Str. {n}","text":"Tekst","pdf":"Widok PDF","note":"Układ i numeracja stron w gotowym pliku PDF mogą się różnić.","retry":"Nie udało się wczytać stron. Spróbuj ponownie","choose":"Wybierz","stress":"Jak działać pod presją"},"meta":{"D":{"name":"Zdobywca","titles":["Milczenie jako zgoda","Ćwiczenie „pytanie na początek”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Spór zamienia się w rywalizację"},"I":{"name":"Inspirator","titles":["Obietnica jako wyraz sympatii","Ćwiczenie „doba na odpowiedź”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Krytyka przy innych"},"S":{"name":"Ostoja","titles":["Milczenie brane za zgodę","Ćwiczenie „tego samego dnia”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Zmiana ogłoszona bez uprzedzenia"},"C":{"name":"Analityk","titles":["Sprawdzanie bez końca","Ćwiczenie „kryterium gotowości”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Krytyka twojej pracy"},"DI":{"name":"Pionier","titles":["Termin podany za innych","Ćwiczenie „najpierw wykonawca”"],"loc":[[22,4,7,11],[30,4,7,11,22]],"scenario":"Przegrany spór przy innych"},"DC":{"name":"Strateg","titles":["Cel razem ze sposobem","Ćwiczenie „dwie części zadania”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Sprzeciw bez argumentów"},"DS":{"name":"Praktyk","titles":["Plan w głowie","Ćwiczenie „plan na głos”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Polecenie, żeby zrobić to inaczej"},"ID":{"name":"Motywator","titles":["Cel ogłoszony ze sceny","Ćwiczenie „dwie liczby”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Sprzeciw przy ludziach"},"IS":{"name":"Mentor","titles":["Każdemu jego „tak”","Ćwiczenie „wspólna odpowiedź”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Trzeba podjąć twardą decyzję o człowieku"},"IC":{"name":"Prezenter","titles":["Poprawki do ostatniej minuty","Ćwiczenie „zamrożenie danych”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Krytyka twoich slajdów przy wszystkich"},"SI":{"name":"Dyplomata","titles":["„Dobrze” dla świętego spokoju","Ćwiczenie „rozumiem czy ustalone”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Masz przy wszystkich stanąć po jednej stronie"},"SC":{"name":"Specjalista","titles":["Odmowa z powołaniem na procedurę","Ćwiczenie „droga zgodna z zasadami”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Nowa procedura obowiązuje od poniedziałku"},"SD":{"name":"Realizator","titles":["„Nie”, którego nie da się cofnąć","Ćwiczenie „odmowa z furtką”"],"loc":[[21,4,7,11],[29,4,7,12,22]],"scenario":"Trzeci raz w tygodniu ktoś cię pogania"},"CD":{"name":"Perfekcjonista","titles":["Kryteria po fakcie","Ćwiczenie „lista odbioru”"],"loc":[[22,4,7,12],[29,4,7,12,23]],"scenario":"Uwagi, których nie uwzględniono"},"CS":{"name":"Ekspert","titles":["Sprzeciw, który przychodzi po decyzji","Ćwiczenie „dzień przed decyzją”"],"loc":[[22,4,7,11],[28,4,7,11,22]],"scenario":"Decyzja inna, niż uważasz za słuszne"},"CI":{"name":"Doradca","titles":["Spóźniona odpowiedź","Ćwiczenie „odpowiedź w dwóch etapach”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Czekają na wniosek, a sprawdzanie trwa"}},"url":"../../disc-pages-pl-d210074a6134.json"});
+  return {attach:attach,report:report,assignment:assignment};
+})({"ui":{"title":"Strony Twojego raportu","hint":"Wybierz stronę i przeczytaj ją bezpłatnie.","meaning":"Co oznacza Twój wynik {n}% w skali {k}","page":"Str. {n}","text":"Tekst","pdf":"Widok PDF","note":"Układ i numeracja stron w gotowym pliku PDF mogą się różnić.","retry":"Nie udało się wczytać stron. Spróbuj ponownie","choose":"Wybierz","stress":"Jak działać pod presją"},"meta":{"D":{"name":"Zdobywca","titles":["Milczenie jako zgoda","Ćwiczenie „pytanie na początek”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Spór zamienia się w rywalizację"},"I":{"name":"Inspirator","titles":["Obietnica jako wyraz sympatii","Ćwiczenie „doba na odpowiedź”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Krytyka przy innych"},"S":{"name":"Ostoja","titles":["Milczenie brane za zgodę","Ćwiczenie „tego samego dnia”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Zmiana ogłoszona bez uprzedzenia"},"C":{"name":"Analityk","titles":["Sprawdzanie bez końca","Ćwiczenie „kryterium gotowości”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Krytyka twojej pracy"},"DI":{"name":"Pionier","titles":["Termin podany za innych","Ćwiczenie „najpierw wykonawca”"],"loc":[[22,4,7,11],[30,4,7,11,22]],"scenario":"Przegrany spór przy innych"},"DC":{"name":"Strateg","titles":["Cel razem ze sposobem","Ćwiczenie „dwie części zadania”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Sprzeciw bez argumentów"},"DS":{"name":"Praktyk","titles":["Plan w głowie","Ćwiczenie „plan na głos”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Polecenie, żeby zrobić to inaczej"},"ID":{"name":"Motywator","titles":["Cel ogłoszony ze sceny","Ćwiczenie „dwie liczby”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Sprzeciw przy ludziach"},"IS":{"name":"Mentor","titles":["Każdemu jego „tak”","Ćwiczenie „wspólna odpowiedź”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Trzeba podjąć twardą decyzję o człowieku"},"IC":{"name":"Prezenter","titles":["Poprawki do ostatniej minuty","Ćwiczenie „zamrożenie danych”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Krytyka twoich slajdów przy wszystkich"},"SI":{"name":"Dyplomata","titles":["„Dobrze” dla świętego spokoju","Ćwiczenie „rozumiem czy ustalone”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Masz przy wszystkich stanąć po jednej stronie"},"SC":{"name":"Specjalista","titles":["Odmowa z powołaniem na procedurę","Ćwiczenie „droga zgodna z zasadami”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Nowa procedura obowiązuje od poniedziałku"},"SD":{"name":"Realizator","titles":["„Nie”, którego nie da się cofnąć","Ćwiczenie „odmowa z furtką”"],"loc":[[21,4,7,11],[29,4,7,12,22]],"scenario":"Trzeci raz w tygodniu ktoś cię pogania"},"CD":{"name":"Perfekcjonista","titles":["Kryteria po fakcie","Ćwiczenie „lista odbioru”"],"loc":[[22,4,7,12],[29,4,7,12,23]],"scenario":"Uwagi, których nie uwzględniono"},"CS":{"name":"Ekspert","titles":["Sprzeciw, który przychodzi po decyzji","Ćwiczenie „dzień przed decyzją”"],"loc":[[22,4,7,11],[28,4,7,11,22]],"scenario":"Decyzja inna, niż uważasz za słuszne"},"CI":{"name":"Doradca","titles":["Spóźniona odpowiedź","Ćwiczenie „odpowiedź w dwóch etapach”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Czekają na wniosek, a sprawdzanie trwa"}},"url":"../../disc-pages-pl-d210074a6134.json","briefUrl":"../../disc-brief-pl-f4c766427e5a.json","hint":"Wybierz stronę, aby przeczytać krótki fragment.","from":1798546800000});
 
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
@@ -1346,7 +1362,7 @@ if(window.smAccount){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
       const scores=discChartScores(x.v,savedFor(x)?.discMost);
       panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
-      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null,false,x.at);
      }
     }else{
      panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+

@@ -2159,7 +2159,7 @@ for (const L of locales) {
   if(r.m.some(function(m,i){ return !BLOCK_KEYS[i][m] || !BLOCK_KEYS[i][r.l[i]] || m === r.l[i]; })) return;
   ${discResultFor(L)}
   var sc=score(r), cls=classify(sc);
-  discPages.pending={sc:sc,cls:cls};
+  discPages.pending={sc:sc,cls:cls,at:Date.parse(r.t)};
   $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(cls.key));
 })();\n`;
       const sample = !samples ? '' : pr.sampleAlt.map((alt, i) => `<figure><a href="${root}extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp" target="_blank" rel="noopener" data-goal="ext-page-sample">` +

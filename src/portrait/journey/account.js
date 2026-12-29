@@ -62,7 +62,7 @@ if(window.smAccount){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
       const scores=discChartScores(x.v,savedFor(x)?.discMost);
       panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
-      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null,false,x.at);
      }
     }else{
      panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+

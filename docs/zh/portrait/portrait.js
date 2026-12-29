@@ -768,18 +768,25 @@ function mountPortrait(endpoint,blocks,T){
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
 // All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
 var discPages = (function(config){
-  var ui=config.ui, pack, keys=['D','I','S','C'];
-  function load(){
-    if(pack) return pack;
+  var arm=function previewArm(at) {
+  let x = Math.trunc(at / 4294967296) ^ at ^ 0x5da38e21;
+  x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+  return x < 0 ? 'B' : 'A';
+};
+  function assignment(at){return Number.isSafeInteger(at) && at>=config.from?arm(at):null;}
+  var ui=config.ui, packs=Object.create(null), keys=['D','I','S','C'];
+  function load(url){
+    if(packs[url]) return packs[url];
     var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
-    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+    packs[url]=fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
       if(!response.ok) throw Error('Preview unavailable');
       return response.json();
     }).then(function(data){
       if(!data.shared || !data.profiles) throw Error('Incomplete preview');
       return data;
-    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
-    return pack;
+    }).catch(function(err){delete packs[url]; throw err;}).finally(function(){clearTimeout(timer);});
+    return packs[url];
   }
   function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
   function pct(n){return Math.round((n+24)/48*100);}
@@ -809,13 +816,21 @@ var discPages = (function(config){
       return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
     });
   }
+  function assembleBrief(data,sc,cls,titles){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net[cls.p], band=level(pct(net));
+    var lead=net<=2?'<p>'+b.flat+'</p>':band==='vhigh' && p.lead?p.lead:b.scale[cls.p][band];
+    return [lead+p.pair].concat(p.pages).map(function(page,i){
+      return '<h2>'+esc(titles[i])+'</h2>'+page+'<p class="dp-note">'+esc(i===3 && p.more?p.more:b.more[i])+'</p>';
+    });
+  }
   function icon(path){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
   }
   function button(cls,text,label){
     return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
   }
-  function attach(box,sc,cls,e,group,product){
+  function attach(box,sc,cls,e,group,product,at){
+    var variant=assignment(at)||'A', brief=variant==='B';
     var meta=config.meta[cls.key];
     var readOnly=group===null;
     if(!meta || (!readOnly && !group.forms[0])) return;
@@ -832,8 +847,8 @@ var discPages = (function(config){
     var article=product?group.forms[0].form:box;
     function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
     function fetchPages(){
-      return load().then(function(data){
-        if(!pages) pages=assemble(data,sc,cls);
+      return load(brief?config.briefUrl:config.url).then(function(data){
+        if(!pages) pages=brief?assembleBrief(data,sc,cls,titles):assemble(data,sc,cls);
         return pages;
       });
     }
@@ -899,7 +914,7 @@ var discPages = (function(config){
         view.setAttribute('aria-label',titles[index]);
         if(!pages) return;
         var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
-        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        var content=head+(!brief && (index===0 || index===3)?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
         view.classList.toggle('dp-paper',paper);
         view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
         fit();
@@ -960,9 +975,10 @@ var discPages = (function(config){
       if(window.discTrack) window.discTrack('ext-page-sample');
     }
     if(root){
+      root.dataset.previewArm=variant;
       root.classList.add('ym-hide-content');
       root.setAttribute('data-nosnippet','');
-      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(brief?config.hint:ui.hint)+'</p><div class="dp-cards">'+
         titles.map(function(t,i){
           return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
             '<span><small></small>'+esc(t)+'</span>'+
@@ -1000,10 +1016,10 @@ var discPages = (function(config){
     container.id='sample';
     container.className='dp-preview dp-product no-print';
     sample.replaceWith(container);
-    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true,discPages.pending.at);
   }
-  return {attach:attach,report:report};
-})({"ui":{"title":"你的报告节选","hint":"选择一页，免费阅读。","meaning":"你在 {k} 维度的 {n}% 代表什么","page":"第 {n} 页","text":"文字","pdf":"PDF 视图","note":"最终 PDF 的排版和页码可能有所不同。","retry":"页面加载失败，点击重试","choose":"选择","stress":"如何应对压力"},"meta":{"D":{"name":"成就者","titles":["把沉默当同意","练习“先问后定”"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"争论变成了比赛"},"I":{"name":"鼓舞者","titles":["用承诺表达好感","练习“隔天答复”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"当众被批评"},"S":{"name":"守护者","titles":["沉默被当成同意","练习“当天说”"],"loc":[[18,3,6,10],[24,3,6,10,18]],"scenario":"变化事先没打招呼就宣布了"},"C":{"name":"分析家","titles":["查了又查","练习“完成标准”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的工作被批评了"},"DI":{"name":"开拓者","titles":["替别人定的期限","练习“先问执行人”"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"当着别人的面输了一场争论"},"DC":{"name":"战略家","titles":["目标和做法一起给","练习“任务分两半”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"对方反对，却拿不出论据"},"DS":{"name":"实干家","titles":["计划只在你脑子里","练习“计划说出口”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"别人要你换个做法"},"ID":{"name":"激励者","titles":["台上加码的目标","练习“两个数字”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"有人当众反驳你"},"IS":{"name":"引路人","titles":["两头答应","练习“一个答复”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"需要你对一个人做出严厉的决定"},"IC":{"name":"演说家","titles":["改到最后一刻","练习“数据截止日”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的幻灯片被当众批评"},"SI":{"name":"外交家","titles":["为求太平说“好”","练习“收到还是定了”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"当众被要求选边站"},"SC":{"name":"匠人","titles":["拿规定挡回去","练习“合规路径”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"新流程下周一实行"},"SD":{"name":"执行者","titles":["收不回的“不”","练习“改口条件”"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"一周里第三次被催"},"CD":{"name":"把关人","titles":["事后才说的标准","练习“验收清单”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的意见没被采纳"},"CS":{"name":"专家","titles":["事后才到的反对意见","练习“留一天再定”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"决定和你认为对的不一样"},"CI":{"name":"顾问","titles":["迟来的答复","练习“两步答复”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"别人等你给结论，核实还没做完"}},"url":"../../disc-pages-zh-72c75a6a1113.json"});
+  return {attach:attach,report:report,assignment:assignment};
+})({"ui":{"title":"你的报告节选","hint":"选择一页，免费阅读。","meaning":"你在 {k} 维度的 {n}% 代表什么","page":"第 {n} 页","text":"文字","pdf":"PDF 视图","note":"最终 PDF 的排版和页码可能有所不同。","retry":"页面加载失败，点击重试","choose":"选择","stress":"如何应对压力"},"meta":{"D":{"name":"成就者","titles":["把沉默当同意","练习“先问后定”"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"争论变成了比赛"},"I":{"name":"鼓舞者","titles":["用承诺表达好感","练习“隔天答复”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"当众被批评"},"S":{"name":"守护者","titles":["沉默被当成同意","练习“当天说”"],"loc":[[18,3,6,10],[24,3,6,10,18]],"scenario":"变化事先没打招呼就宣布了"},"C":{"name":"分析家","titles":["查了又查","练习“完成标准”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的工作被批评了"},"DI":{"name":"开拓者","titles":["替别人定的期限","练习“先问执行人”"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"当着别人的面输了一场争论"},"DC":{"name":"战略家","titles":["目标和做法一起给","练习“任务分两半”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"对方反对，却拿不出论据"},"DS":{"name":"实干家","titles":["计划只在你脑子里","练习“计划说出口”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"别人要你换个做法"},"ID":{"name":"激励者","titles":["台上加码的目标","练习“两个数字”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"有人当众反驳你"},"IS":{"name":"引路人","titles":["两头答应","练习“一个答复”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"需要你对一个人做出严厉的决定"},"IC":{"name":"演说家","titles":["改到最后一刻","练习“数据截止日”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的幻灯片被当众批评"},"SI":{"name":"外交家","titles":["为求太平说“好”","练习“收到还是定了”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"当众被要求选边站"},"SC":{"name":"匠人","titles":["拿规定挡回去","练习“合规路径”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"新流程下周一实行"},"SD":{"name":"执行者","titles":["收不回的“不”","练习“改口条件”"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"一周里第三次被催"},"CD":{"name":"把关人","titles":["事后才说的标准","练习“验收清单”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的意见没被采纳"},"CS":{"name":"专家","titles":["事后才到的反对意见","练习“留一天再定”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"决定和你认为对的不一样"},"CI":{"name":"顾问","titles":["迟来的答复","练习“两步答复”"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"别人等你给结论，核实还没做完"}},"url":"../../disc-pages-zh-72c75a6a1113.json","briefUrl":"../../disc-brief-zh-84a02da57484.json","hint":"选择一页，阅读简短节选。","from":1798546800000});
 
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
@@ -1346,7 +1362,7 @@ if(window.smAccount){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
       const scores=discChartScores(x.v,savedFor(x)?.discMost);
       panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
-      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null,false,x.at);
      }
     }else{
      panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+

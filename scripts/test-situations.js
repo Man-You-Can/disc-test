@@ -36,13 +36,14 @@ async function check(browser,lang) {
   const pair = langs[lang] || prices[L.content.services.currency];
   const offer = {ok:true,offer:true,prices,langs,minutes:cfg.offerMinutes};
   const page = await browser.newPage({viewport:{width:390,height:844},locale:L.dateLocale,serviceWorkers:'block'});
-  const errors = [], orders = [];
+  const errors = [], orders = [], finishes = [];
   let rejectOffer = false;
   await page.addInitScript(()=>localStorage.setItem('disc.consent',JSON.stringify('essential')));
   page.on('pageerror', e=>errors.push(String(e)));
   page.setDefaultTimeout(4500);
   await page.route('**/*',async route=>{
     const req=route.request(), u = new URL(req.url());
+    if(req.method()==='POST' && req.postData()?.includes('"action":"stat"')) finishes.push(req.postDataJSON());
     if(req.method()==='POST' && req.postData()?.includes('sticky1')) errors.push('retired DISC button experiment');
     if(u.origin===cfg.siteUrl){
       const file=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
@@ -62,7 +63,10 @@ async function check(browser,lang) {
     if(req.method()==='POST' && req.postData()?.includes('report-excerpt')) errors.push('old experiment');
     return route.fulfill({json:{ok:true}});
   });
-  const now=new Date().toISOString();
+  // The original full-page reader assertions below exercise arm A.
+  let instant=Date.now();
+  while(require('../src/disc-preview/arm')(instant)!=='A') instant--;
+  const now=new Date(instant).toISOString();
   async function checkPremium(){
     if(lang!=='ru') return;
     const benefits=(await page.locator('#choice .premium .features').innerText()).replace(/\s+/g,' ');
@@ -129,7 +133,14 @@ async function check(browser,lang) {
   },fresh);
   await page.locator('#esSkip').click();
   await page.locator('#sitGraph').waitFor();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('disc.last')).sticky1),undefined);
+  const completion=await page.evaluate(()=>JSON.parse(localStorage.getItem('disc.last')));
+  assert.equal(completion.sticky1,undefined);
+  const at=Date.parse(completion.t), arm=require('../src/disc-preview/arm')(at);
+  assert.equal(await page.locator('.dp-preview').getAttribute('data-preview-arm'),arm);
+  assert.equal(finishes.length,1);
+  assert.deepEqual(finishes[0].previewV1,{at,arm});
+  assert.equal(finishes[0].lang,lang);
+  assert.equal(finishes[0].profile,'S');
   assert.equal(await page.locator('.sit-profile .lead').textContent(),T.intro.S);
   await checkResult();
   // A returning visitor may still have the retired variant in their own result.
@@ -182,7 +193,9 @@ async function check(browser,lang) {
   const product=page.locator('#sample.dp-preview');
   assert.equal(await product.locator('.dp-cards button').count(),4);
   await product.locator('button').last().click();
-  await page.locator('.dp-view .dp-card').first().waitFor();
+  assert.equal(finishes.length,1);
+  assert.equal(await product.getAttribute('data-preview-arm'),arm);
+  await page.locator(arm==='A'?'.dp-view .dp-card':'.dp-view .dp-note').first().waitFor();
   assert((await page.locator('.dp-top strong').textContent()).includes(fragments.S.name));
   await page.locator('.dp-pick').click();
   assert.equal(await page.locator('.xbuy .edition-form input[value=premium]:checked').count(),2);

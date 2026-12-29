@@ -2,6 +2,14 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const labels = require('./labels');
 const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
 exports.css = read('reader.css');
+const hints={
+  en:'Choose a page to read a short excerpt.',ru:'Выберите страницу, чтобы прочитать короткий фрагмент.',
+  de:'Wählen Sie eine Seite, um einen kurzen Auszug zu lesen.',es:'Elige una página para leer un breve fragmento.',
+  pt:'Escolha uma página para ler um trecho curto.',fr:'Choisissez une page pour en lire un court extrait.',
+  tr:'Kısa bir bölüm okumak için bir sayfa seçin.',pl:'Wybierz stronę, aby przeczytać krótki fragment.',
+  id:'Pilih halaman untuk membaca cuplikan singkat.',ar:'اختر صفحة لقراءة مقتطف قصير.',
+  ja:'ページを選ぶと短い抜粋を読めます。',zh:'选择一页，阅读简短节选。','zh-hant':'選擇一頁，閱讀簡短節選。'
+};
 const script = read('reader.js');
 exports.client = (L, out, base) => {
   const lang = L.lang, ui = labels(lang), data = JSON.parse(read('data/'+lang+'.json'));
@@ -25,6 +33,12 @@ exports.client = (L, out, base) => {
     throw Error('Unexpected markup or private fields in DISC excerpts: '+lang);
   const file = 'disc-pages-'+lang+'-'+crypto.createHash('sha256').update(text).digest('hex').slice(0,12)+'.json';
   fs.writeFileSync(path.join(out,file),text);
-  const config = JSON.stringify({ui,meta,url:base+file}).replace(/</g,'\\u003c');
-  return script.replace('__DISC_PAGES_CONFIG__',()=>config);
+  const brief=JSON.stringify(require('./brief')(data,lang));
+  if(!hints[lang] || /<|%%|undefined|@|https?:|DISC1\./i.test(brief.replace(/<\/?(?:b|p)>/g,'')))
+    throw Error('Invalid brief text: '+lang);
+  const name='disc-brief-'+lang+'-'+crypto.createHash('sha256').update(brief).digest('hex').slice(0,12)+'.json';
+  fs.writeFileSync(path.join(out,name),brief);
+  const from=Date.parse('2026-12-29T12:20:00Z');
+  const config = JSON.stringify({ui,meta,url:base+file,briefUrl:base+name,hint:hints[lang],from}).replace(/</g,'\\u003c');
+  return script.replace('__PREVIEW_ARM__',()=>require('./arm').toString()).replace('__DISC_PAGES_CONFIG__',()=>config);
 };

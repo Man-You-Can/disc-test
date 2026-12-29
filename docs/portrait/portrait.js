@@ -768,18 +768,25 @@ function mountPortrait(endpoint,blocks,T){
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
 // All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
 var discPages = (function(config){
-  var ui=config.ui, pack, keys=['D','I','S','C'];
-  function load(){
-    if(pack) return pack;
+  var arm=function previewArm(at) {
+  let x = Math.trunc(at / 4294967296) ^ at ^ 0x5da38e21;
+  x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+  return x < 0 ? 'B' : 'A';
+};
+  function assignment(at){return Number.isSafeInteger(at) && at>=config.from?arm(at):null;}
+  var ui=config.ui, packs=Object.create(null), keys=['D','I','S','C'];
+  function load(url){
+    if(packs[url]) return packs[url];
     var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
-    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+    packs[url]=fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
       if(!response.ok) throw Error('Preview unavailable');
       return response.json();
     }).then(function(data){
       if(!data.shared || !data.profiles) throw Error('Incomplete preview');
       return data;
-    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
-    return pack;
+    }).catch(function(err){delete packs[url]; throw err;}).finally(function(){clearTimeout(timer);});
+    return packs[url];
   }
   function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
   function pct(n){return Math.round((n+24)/48*100);}
@@ -809,13 +816,21 @@ var discPages = (function(config){
       return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
     });
   }
+  function assembleBrief(data,sc,cls,titles){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net[cls.p], band=level(pct(net));
+    var lead=net<=2?'<p>'+b.flat+'</p>':band==='vhigh' && p.lead?p.lead:b.scale[cls.p][band];
+    return [lead+p.pair].concat(p.pages).map(function(page,i){
+      return '<h2>'+esc(titles[i])+'</h2>'+page+'<p class="dp-note">'+esc(i===3 && p.more?p.more:b.more[i])+'</p>';
+    });
+  }
   function icon(path){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
   }
   function button(cls,text,label){
     return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
   }
-  function attach(box,sc,cls,e,group,product){
+  function attach(box,sc,cls,e,group,product,at){
+    var variant=assignment(at)||'A', brief=variant==='B';
     var meta=config.meta[cls.key];
     var readOnly=group===null;
     if(!meta || (!readOnly && !group.forms[0])) return;
@@ -832,8 +847,8 @@ var discPages = (function(config){
     var article=product?group.forms[0].form:box;
     function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
     function fetchPages(){
-      return load().then(function(data){
-        if(!pages) pages=assemble(data,sc,cls);
+      return load(brief?config.briefUrl:config.url).then(function(data){
+        if(!pages) pages=brief?assembleBrief(data,sc,cls,titles):assemble(data,sc,cls);
         return pages;
       });
     }
@@ -899,7 +914,7 @@ var discPages = (function(config){
         view.setAttribute('aria-label',titles[index]);
         if(!pages) return;
         var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
-        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        var content=head+(!brief && (index===0 || index===3)?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
         view.classList.toggle('dp-paper',paper);
         view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
         fit();
@@ -960,9 +975,10 @@ var discPages = (function(config){
       if(window.discTrack) window.discTrack('ext-page-sample');
     }
     if(root){
+      root.dataset.previewArm=variant;
       root.classList.add('ym-hide-content');
       root.setAttribute('data-nosnippet','');
-      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(brief?config.hint:ui.hint)+'</p><div class="dp-cards">'+
         titles.map(function(t,i){
           return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
             '<span><small></small>'+esc(t)+'</span>'+
@@ -1000,10 +1016,10 @@ var discPages = (function(config){
     container.id='sample';
     container.className='dp-preview dp-product no-print';
     sample.replaceWith(container);
-    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true,discPages.pending.at);
   }
-  return {attach:attach,report:report};
-})({"ui":{"title":"Pages from your report","hint":"Choose a page to read it for free.","meaning":"What your {n}% on {k} means","page":"Page {n}","text":"Text","pdf":"PDF view","note":"Layout and page numbers may differ in the final PDF.","retry":"Couldn’t load the pages. Try again","choose":"Select","stress":"How to respond under pressure"},"meta":{"D":{"name":"Achiever","titles":["Silence taken for agreement","Practice: “ask first”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"An argument turns into a contest"},"I":{"name":"Enthusiast","titles":["Saying yes to be nice","Practice: “give yourself a day to reply”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You were criticized in front of the team"},"S":{"name":"Anchor","titles":["Silence that passes for agreement","Practice: “same day”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"A change is announced without warning"},"C":{"name":"Analyst","titles":["Endless checking","Practice: “define done first”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your work was criticized"},"DI":{"name":"Pioneer","titles":["Dates promised for other people","Practice: “the team’s date”"],"loc":[[22,3,6,11],[28,3,6,11,22]],"scenario":"You lose an argument in front of others"},"DC":{"name":"Strategist","titles":["The how, not just the what","Practice: “two parts”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects without evidence"},"DS":{"name":"Doer","titles":["A plan only you know","Practice: “the plan out loud”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re told to do it differently"},"ID":{"name":"Motivator","titles":["Goals that grow on stage","Practice: “two numbers”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects in front of others"},"IS":{"name":"Mentor","titles":["A yes for each side","Practice: “one answer to both”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re expected to make a tough call about a person"},"IC":{"name":"Presenter","titles":["Polishing until the last minute","Practice: “a data cutoff”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"Your slides are criticized in front of everyone"},"SI":{"name":"Diplomat","titles":["An OK to end the tension","Practice: “noted or agreed”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re asked to pick a side in front of the group"},"SC":{"name":"Specialist","titles":["A by-the-book no","Practice: “a yes within the rules”"],"loc":[[20,3,6,10],[27,3,7,10,21]],"scenario":"A new process starts Monday"},"SD":{"name":"Implementer","titles":["A no you can’t take back","Practice: “what would change the answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re rushed for the third time in a week"},"CD":{"name":"Perfectionist","titles":["Rules revealed after the fact","Practice: “criteria up front”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your comments were ignored"},"CS":{"name":"Expert","titles":["The objection that came after the decision","Practice: “ask for a day”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"The decision went against what you think is right"},"CI":{"name":"Consultant","titles":["The answer that came too late","Practice: “the two-stage answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"A conclusion is expected, and you’re still verifying"}},"url":"../disc-pages-en-b15a1519fc9e.json"});
+  return {attach:attach,report:report,assignment:assignment};
+})({"ui":{"title":"Pages from your report","hint":"Choose a page to read it for free.","meaning":"What your {n}% on {k} means","page":"Page {n}","text":"Text","pdf":"PDF view","note":"Layout and page numbers may differ in the final PDF.","retry":"Couldn’t load the pages. Try again","choose":"Select","stress":"How to respond under pressure"},"meta":{"D":{"name":"Achiever","titles":["Silence taken for agreement","Practice: “ask first”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"An argument turns into a contest"},"I":{"name":"Enthusiast","titles":["Saying yes to be nice","Practice: “give yourself a day to reply”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You were criticized in front of the team"},"S":{"name":"Anchor","titles":["Silence that passes for agreement","Practice: “same day”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"A change is announced without warning"},"C":{"name":"Analyst","titles":["Endless checking","Practice: “define done first”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your work was criticized"},"DI":{"name":"Pioneer","titles":["Dates promised for other people","Practice: “the team’s date”"],"loc":[[22,3,6,11],[28,3,6,11,22]],"scenario":"You lose an argument in front of others"},"DC":{"name":"Strategist","titles":["The how, not just the what","Practice: “two parts”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects without evidence"},"DS":{"name":"Doer","titles":["A plan only you know","Practice: “the plan out loud”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re told to do it differently"},"ID":{"name":"Motivator","titles":["Goals that grow on stage","Practice: “two numbers”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects in front of others"},"IS":{"name":"Mentor","titles":["A yes for each side","Practice: “one answer to both”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re expected to make a tough call about a person"},"IC":{"name":"Presenter","titles":["Polishing until the last minute","Practice: “a data cutoff”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"Your slides are criticized in front of everyone"},"SI":{"name":"Diplomat","titles":["An OK to end the tension","Practice: “noted or agreed”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re asked to pick a side in front of the group"},"SC":{"name":"Specialist","titles":["A by-the-book no","Practice: “a yes within the rules”"],"loc":[[20,3,6,10],[27,3,7,10,21]],"scenario":"A new process starts Monday"},"SD":{"name":"Implementer","titles":["A no you can’t take back","Practice: “what would change the answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re rushed for the third time in a week"},"CD":{"name":"Perfectionist","titles":["Rules revealed after the fact","Practice: “criteria up front”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your comments were ignored"},"CS":{"name":"Expert","titles":["The objection that came after the decision","Practice: “ask for a day”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"The decision went against what you think is right"},"CI":{"name":"Consultant","titles":["The answer that came too late","Practice: “the two-stage answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"A conclusion is expected, and you’re still verifying"}},"url":"../disc-pages-en-b15a1519fc9e.json","briefUrl":"../disc-brief-en-65b8303b3682.json","hint":"Choose a page to read a short excerpt.","from":1798546800000});
 
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
@@ -1346,7 +1362,7 @@ if(window.smAccount){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
       const scores=discChartScores(x.v,savedFor(x)?.discMost);
       panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
-      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null,false,x.at);
      }
     }else{
      panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+
