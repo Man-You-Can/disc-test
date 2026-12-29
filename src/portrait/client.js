@@ -21,13 +21,17 @@ function mountPortrait(endpoint,blocks,T){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false,viewKind='';
+ let sessionId='',account=null,local=[],busy=false,viewKind='',changeReport;
+ let routeScroll=0;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
- if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ if(location.search||loginTicket!==null){
+   const section=order&&!failed?'#reports':/^#(?:reports|result-[a-z]+)$/.test(location.hash)?location.hash:'';
+   history.replaceState(null,'',location.pathname+section);
+ }
  const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
@@ -84,7 +88,7 @@ function mountPortrait(endpoint,blocks,T){
    return x;
  }
  function forget(){
-   sessionId='';clearLegacy();account=null;
+   sessionId='';clearLegacy();account=null;routeScroll=0;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
    try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
@@ -205,6 +209,7 @@ function mountPortrait(endpoint,blocks,T){
  }
  function render(){
    updateTopic=null;
+   changeReport=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
@@ -257,9 +262,16 @@ function mountPortrait(endpoint,blocks,T){
    const archive=saved.map(x=>records?.extra(x.kind)?records.archive(x,button):`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
-     <div><strong>${M.titles[x.kind]}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small></div>
-     ${freeButton(x,'free:'+x.kind)}</div>`).join('');
+   const extra={};
+   for(const x of rows)if(records?.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+   const combined={...p,...extra};
+   const resultName=k=>records?.extra(k)?records.title(k):M.titles[k];
+   const freeRows=Object.values(combined).sort((a,b)=>b.at-a.at).map(x=>{
+     const k=x.kind,meta=`<strong>${esc(resultName(k))}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small>`;
+     return `<div class="free-row">
+       <a class="report-open" href="#result-${k}"><span>${meta}</span><span>${esc(T.j.open)} ${icon('right',16)}</span></a>
+       ${p[k]?freeButton(x,'free:'+k):''}</div>`;
+   }).join('');
    const freeGroup=`<div class="report-group"><h3>${T.freeReports}</h3>
      ${freeRows||'<p>'+(account&&canImport?T.found:T.freeEmpty)+'</p>'}${account&&canImport?'<a href="#import">'+T.importLocal+' '+T.arrow+'</a>':''}</div>`;
    const paidGroup=`<div class="report-group"><h3>${T.purchases}</h3>
@@ -316,6 +328,12 @@ function mountPortrait(endpoint,blocks,T){
      trail.climb(count,count);
    };
    // Only animate new progress. Replay from base camp is a separate action.
+   // Without the journey script the original timeline is the result viewer.
+   for(const link of root.querySelectorAll('.report-open')){
+     const k=link.hash.slice(8);
+     if(p[k])link.href='#step-'+k;
+     else link.closest('.free-row').remove();
+   }
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
    trail.climb(lastCount??Math.max(0,count-arrival),count);
@@ -327,7 +345,7 @@ function mountPortrait(endpoint,blocks,T){
    return `<section id="full" class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
-   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   ${account?.owned?'<a href="#reports">'+T.owned+' '+T.arrow+'</a>':`
    <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
    ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
    <small>${T.creditRule}</small>
@@ -438,7 +456,9 @@ function mountPortrait(endpoint,blocks,T){
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
       if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
       if(!r.covered)throw Error(T.bank);
-      dialog.close();await refresh();msg(T.preparing);poll(0);
+      dialog.close();
+      history.replaceState(null,'','#reports');
+      await refresh();msg(T.preparing);poll(0);
    });
  }
  async function refresh(){
@@ -485,10 +505,7 @@ function mountPortrait(endpoint,blocks,T){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   if(link.matches('.sm-result-row')){
-     render();
-     msg(T.changed,true);
-   }else run(()=>reportInfo(k));
+   run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -549,6 +566,7 @@ function mountPortrait(endpoint,blocks,T){
    if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
      if(dialog.open)dialog.close();
      msg('');render();
+     if(viewKind)return;
      const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
      if(destination)destination.scrollIntoView({block:'start'});
      else{
@@ -557,11 +575,9 @@ function mountPortrait(endpoint,blocks,T){
      }
      return;
    }
-   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
-   render();
-   const target=location.hash&&document.getElementById(location.hash.slice(1));
-   if(target)target.scrollIntoView({block:'start'});
-   else window.scrollTo({top:0,behavior:'instant'});
+   if(changeReport&&(viewKind||location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))){
+     changeReport();
+   }
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{
@@ -581,7 +597,7 @@ function mountPortrait(endpoint,blocks,T){
        else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&location.hash==='#settings'&&!account)login();
-     if(!order&&['#reports','#import','#full'].includes(location.hash)){
+     if(!order&&!viewKind&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
      }

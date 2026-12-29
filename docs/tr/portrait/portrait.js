@@ -1035,13 +1035,17 @@ var discPages = (function(config){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false,viewKind='';
+ let sessionId='',account=null,local=[],busy=false,viewKind='',changeReport;
+ let routeScroll=0;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
- if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ if(location.search||loginTicket!==null){
+   const section=order&&!failed?'#reports':/^#(?:reports|result-[a-z]+)$/.test(location.hash)?location.hash:'';
+   history.replaceState(null,'',location.pathname+section);
+ }
  const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
@@ -1098,7 +1102,7 @@ var discPages = (function(config){
    return x;
  }
  function forget(){
-   sessionId='';clearLegacy();account=null;
+   sessionId='';clearLegacy();account=null;routeScroll=0;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
    try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
@@ -1418,6 +1422,7 @@ function openSettings(){
 
  function render(){
    updateTopic=null;
+   changeReport=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
@@ -1470,9 +1475,16 @@ function openSettings(){
    const archive=saved.map(x=>records?.extra(x.kind)?records.archive(x,button):`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
-     <div><strong>${M.titles[x.kind]}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small></div>
-     ${freeButton(x,'free:'+x.kind)}</div>`).join('');
+   const extra={};
+   for(const x of rows)if(records?.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+   const combined={...p,...extra};
+   const resultName=k=>records?.extra(k)?records.title(k):M.titles[k];
+   const freeRows=Object.values(combined).sort((a,b)=>b.at-a.at).map(x=>{
+     const k=x.kind,meta=`<strong>${esc(resultName(k))}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small>`;
+     return `<div class="free-row">
+       <a class="report-open" href="#result-${k}"><span>${meta}</span><span>${esc(T.j.open)} ${icon('right',16)}</span></a>
+       ${p[k]?freeButton(x,'free:'+k):''}</div>`;
+   }).join('');
    const freeGroup=`<div class="report-group"><h3>${T.freeReports}</h3>
      ${freeRows||'<p>'+(account&&canImport?T.found:T.freeEmpty)+'</p>'}${account&&canImport?'<a href="#import">'+T.importLocal+' '+T.arrow+'</a>':''}</div>`;
    const paidGroup=`<div class="report-group"><h3>${T.purchases}</h3>
@@ -1536,32 +1548,19 @@ if(window.smAccount){
  const full=layout.querySelector('#full'),library=root.querySelector('.library');
  let map=document.createElement('div');
  map.className='sm-trail';
- const extra={};
- for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
- const combined={...p,...extra};
  const ordered=k=>account?.orders.some(o=>o.source===({disc:'disc',bf:'bigfive',career:'career',at:'attachment'})[k]);
- const name=k=>records.extra(k)?records.title(k):M.titles[k];
  const localPath=x=>{
   const target={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[x.kind];
   return target&&!x.derived&&matchesLocal(x,local)?target:'';
  };
- const destination=x=>!ordered(x.kind)&&localPath(x)||'#result-'+x.kind;
  const reveal=(id,k)=>{
   if(Object.hasOwn(combined,k)){
-   const x=combined[k],href=destination(x);
-   location.assign(href.startsWith('#')||matchesLocal(x,read())?href:'#result-'+k);
+   location.hash='result-'+k;
    return true;
   }
-  if(awaiting(k)){root.querySelector('#import')?.scrollIntoView({block:'start'});return true}
+  if(awaiting(k)){location.hash='import';return true}
   return false;
  };
- const requested=location.hash.match(/^#result-([a-z]+)$/)?.[1];
- const selected=Object.hasOwn(combined,requested)?combined[requested]:null;
- if(selected&&localPath(selected)&&!ordered(requested)&&matchesLocal(selected,read())){
-  // A deep link from another test replaces only the intermediate cabinet URL.
-  location.replace(localPath(selected));
-  return;
- }
  const settings=account?.preferences;
  const mapOptions={
   settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
@@ -1571,30 +1570,34 @@ if(window.smAccount){
   },
   preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]};
- window.smAccount(map,mapOptions);
+ let setReports=window.smAccount(map,mapOptions);
  if(map.dataset.ready){
   lastCount=count;
   const title=root.querySelector('.page-title'),info=root.querySelector('#import');
   title.querySelector('h1').textContent=T.title;
   if(account)title.querySelector('.shortcuts').insertAdjacentHTML('afterbegin','<a href="#history">'+icon('history',17)+esc(T.history)+'</a>');
-  if(selected){
+  // Keep the original DISC graph and its bound controls when the timeline becomes a list.
+  const graph=document.createElement('div');
+  if(p.disc){
+   const original=methodsPanel.querySelector('#step-disc');
+   graph.id='step-disc';
+   original.querySelector('summary').remove();
+   graph.append(...original.childNodes);
+  }
+  function reading(x){
    // Older records may have totals only. Never invent answer pairs, a checkout
    // code or a hidden curve. Encrypted records use their dedicated unlock flow.
-   const x=selected,k=x.kind;
-   viewKind=k;
+   const k=x.kind;
    const panel=document.createElement('section');
    panel.className='sm-current panel';
-   panel.innerHTML='<div class="sm-details-head">'+esc(name(k))+' · '+date(x.at)+'</div>';
+   panel.innerHTML='<div class="sm-details-head">'+date(x.at)+(x.derived?' · '+esc(T.derived):'')+'</div>';
    if(records.extra(k)){
     const href=window.smTestPaths?.[k];
     panel.insertAdjacentHTML('beforeend',records.show(x)+(href?'<a href="'+esc(href)+'">'+esc(T.again)+' '+T.arrow+'</a>':''));
    }else{
     const report=freeReading(M,T,x,journeyCopy);
     if(k==='disc'){
-     const original=methodsPanel.querySelector('#step-disc');
-     const graph=document.createElement('div');graph.id='step-disc';
-     original.querySelector('summary').remove();
-     graph.append(...original.childNodes);panel.append(graph);
+     panel.append(graph);
      const key=M.discKey(x.v);
      if(key&&!ordered(k)){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
@@ -1610,26 +1613,20 @@ if(window.smAccount){
     const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
      k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
     panel.insertAdjacentHTML('beforeend','<div class="sm-bar">'+freeButton(x,'free:'+k)+
-     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(J.openScore)+' '+esc(name(k))+'</a>':'')+'</div>'+
+     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(T.resultPage)+' '+T.arrow+'</a>':'')+'</div>'+
      report.sections.map(([head,...lines])=>'<section class="sm-reading"><h3>'+esc(head)+'</h3>'+lines.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>').join('')+
      (report.note?'<small>'+esc(report.note)+'</small>':'')+'<div class="sm-links">'+related+'</div>');
    }
-   const back=document.createElement('a');back.href='#methods';back.textContent=T.title;
-   title.querySelector('h1').replaceChildren(back);
-   layout.replaceChildren(panel,map);
-   layout.classList.add('sm-detail');
-   if(info)layout.after(info);
-   root.querySelector('.more')?.remove();
-   return;
+   return panel;
   }
   const done=path.filter(k=>p[k]).concat(Object.keys(extra));
   const resultRows=done.map(k=>{
-   const x=combined[k],extended=records.extra(k),href=destination(x);
+   const x=combined[k],extended=records.extra(k);
    const meta=x.derived?T.derived:date(x.at);
    const lead=extended?'':freeReading(M,T,x,journeyCopy).title;
    const glyph=extended?icon(k==='anxiety'?'lock':'check',21):chart(x);
-   return '<a class="sm-result-row" href="'+href+'"'+(href.startsWith('#')?'':' data-checkout="'+k+'"')+'>'+
-    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
+   return '<a class="sm-result-row" href="#result-'+k+'">'+
+    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(resultName(k))+'</strong> <small>'+esc(meta)+'</small>'+
     (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
   }).join('');
   function remaining(order){
@@ -1641,7 +1638,7 @@ if(window.smAccount){
   const pendingRows=pending.map(k=>{
    const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
    return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
-    '<span class="sm-label"><strong>'+esc(name(k))+'</strong><span>'+esc(hint)+'</span></span>'+
+    '<span class="sm-label"><strong>'+esc(resultName(k))+'</strong><span>'+esc(hint)+'</span></span>'+
     '<small class="duration">'+(awaiting(k)?esc(T.importLocal):icon('clock',14)+esc(minutes(k)))+'</small>'+icon('right',16)+'</a>';
   }).join('');
   const progress=count+J.sep+'5';
@@ -1652,8 +1649,8 @@ if(window.smAccount){
    '<small>'+esc(T.overlap)+'</small>';
   function linkResults(){
    for(const a of rec.querySelectorAll('a[href^="#step-"]')){
-    const x=combined[a.hash.slice(6)];
-    if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+    const k=a.hash.slice(6);
+    if(combined[k])a.href='#result-'+k;
    }
   }
   linkResults();
@@ -1667,13 +1664,14 @@ if(window.smAccount){
    const replacement=document.createElement('div');
    replacement.className='sm-trail';
    mapOptions.preferred=state.next;
-   window.smAccount(replacement,mapOptions);
+   const updateMap=window.smAccount(replacement,mapOptions);
    if(replacement.dataset.ready){
     // Let WebKit resolve the reordered rows before swapping the map above them.
     // Otherwise its scroll anchor can jump by the full height of the map.
     void map.offsetHeight;
     map.replaceWith(replacement);
     map=replacement;
+    setReports=updateMap;
    }
   };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
@@ -1693,21 +1691,73 @@ if(window.smAccount){
   }
   main.append(rec);
   side.append(full);
-  // Stack each column independently so opening a history entry cannot move the reports.
-  if(account){
-   main.append(library.querySelector('#reports'));
-   side.append(library.querySelector('#history'));
-   library.remove();
-  }
+  // Keep history in the summary column so it cannot move the results list.
+  if(account)side.append(library.querySelector('#history'));
+  const reportList=library.querySelector('#reports');
+  reportList.querySelector('h2').remove();
+  library.remove();
   layout.before(map);
   layout.classList.add('sm-dashboard');
   layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
+
+  // Keep the route mounted so returning also preserves open history entries,
+  // the selected topic, and the map position. Only test kinds go in the URL.
+  const screen=document.createElement('section');
+  screen.className='report-screen';
+  let listScroll=0,origin;
+  changeReport=(initial=false)=>{
+   const hash=location.hash,kind=hash.match(/^#result-([a-z]+)$/)?.[1];
+   const item=kind&&Object.hasOwn(combined,kind)?combined[kind]:null;
+   const active=hash==='#reports'||!!kind;
+   if(!viewKind&&active&&!initial){
+    routeScroll=window.scrollY;
+    origin=document.activeElement;
+    listScroll=0;
+   }
+   if(viewKind==='reports')listScroll=window.scrollY;
+   if(viewKind){
+    document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+    if(dialog.open)dialog.close();
+   }
+   viewKind=active?item?.kind||'reports':'';
+   title.hidden=layout.hidden=active;
+   if(info&&!canImport)info.hidden=active;
+   setReports(active);
+   if(!active){
+    screen.remove();
+    document.title=originalTitle;
+    const target=['#history','#methods','#import','#full'].includes(hash)&&root.querySelector(hash);
+    if(target)target.scrollIntoView({block:'start'});
+    else{
+     if(origin?.isConnected)origin.focus({preventScroll:true});
+     window.scrollTo({top:routeScroll,behavior:'instant'});
+    }
+    return;
+   }
+   const heading=item?resultName(item.kind):T.reports;
+   const back=item?'#reports':'#home';
+   document.title=heading+' · '+T.title+' · Selfmio';
+   screen.innerHTML='<header class="pref-header"><a class="profile-back" href="'+back+'">'+icon('right',17)+
+    esc(item?T.allReports:J.route)+'</a><span aria-hidden="true">/</span><h1 tabindex="-1">'+esc(heading)+'</h1>'+
+    (item?'<a class="report-route" href="#home">'+icon('flag',17)+esc(J.route)+'</a>':'')+'</header>';
+   screen.append(item?reading(item):reportList);
+   if(!screen.isConnected)layout.before(screen);
+   if(!initial)screen.querySelector('h1').focus({preventScroll:true});
+   window.scrollTo({top:item?0:listScroll,behavior:'instant'});
+  };
+  if(location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))changeReport(true);
   return;
  }
 }
 
    // Only animate new progress. Replay from base camp is a separate action.
+   // Without the journey script the original timeline is the result viewer.
+   for(const link of root.querySelectorAll('.report-open')){
+     const k=link.hash.slice(8);
+     if(p[k])link.href='#step-'+k;
+     else link.closest('.free-row').remove();
+   }
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
    trail.climb(lastCount??Math.max(0,count-arrival),count);
@@ -1719,7 +1769,7 @@ if(window.smAccount){
    return `<section id="full" class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
-   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   ${account?.owned?'<a href="#reports">'+T.owned+' '+T.arrow+'</a>':`
    <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
    ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
    <small>${T.creditRule}</small>
@@ -1830,7 +1880,9 @@ if(window.smAccount){
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
       if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
       if(!r.covered)throw Error(T.bank);
-      dialog.close();await refresh();msg(T.preparing);poll(0);
+      dialog.close();
+      history.replaceState(null,'','#reports');
+      await refresh();msg(T.preparing);poll(0);
    });
  }
  async function refresh(){
@@ -1877,10 +1929,7 @@ if(window.smAccount){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   if(link.matches('.sm-result-row')){
-     render();
-     msg(T.changed,true);
-   }else run(()=>reportInfo(k));
+   run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -1941,6 +1990,7 @@ if(window.smAccount){
    if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
      if(dialog.open)dialog.close();
      msg('');render();
+     if(viewKind)return;
      const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
      if(destination)destination.scrollIntoView({block:'start'});
      else{
@@ -1949,11 +1999,9 @@ if(window.smAccount){
      }
      return;
    }
-   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
-   render();
-   const target=location.hash&&document.getElementById(location.hash.slice(1));
-   if(target)target.scrollIntoView({block:'start'});
-   else window.scrollTo({top:0,behavior:'instant'});
+   if(changeReport&&(viewKind||location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))){
+     changeReport();
+   }
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{
@@ -1973,7 +2021,7 @@ if(window.smAccount){
        else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&location.hash==='#settings'&&!account)login();
-     if(!order&&['#reports','#import','#full'].includes(location.hash)){
+     if(!order&&!viewKind&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
      }
@@ -1985,4 +2033,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Hesabım","login":"Giriş yap","logout":"Çıkış yap","loading":"Sonuçlar yükleniyor…","noscript":"Giriş yapmak ve kaydetmek için JavaScript’i etkinleştirin.","go":"Hesabıma git","intro":"Sonuçları kaydedin, aralarındaki bağlantıları görün ve aldığınız raporlara ulaşın.","savedIntro":"Kayıtlı sonuçlarınız ve kişisel raporlarınız.","ready":"Beş testin sonuçları arasındaki bağlantıları keşfedin.","device":"Bu cihazda","importLocal":"Cihazdaki sonuçları ekle","saveLogin":"Giriş yap ve kaydet","mailLogin":"E-posta ile giriş","found":"Cihazdan hangi sonuçları ekleyeceğinizi siz seçersiniz.","next":"Sıradaki test","resume":"41. sorudan devam et","minutes":"{n} dk.","ahead":"Bekliyor","derived":"Büyük Beşli’den","free":"Ücretsiz başla","myTests":"Testlerim","overlap":"Büyük Beşli, 40 mizaç sorusunu içerir. Tamamlayınca iki sonucu da alırsınız.","reports":"Raporlarım","freeReports":"Ücretsiz raporlar","purchases":"Satın alınanlar","freeEmpty":"İlk ücretsiz raporunuzu indirmek için bir test çözün.","freeError":"PDF oluşturulamadı. Lütfen tekrar deneyin.","emptyReports":"Satın aldığınız kişisel raporlar burada görünür.","orderEmail":"Siparişte kullandığınız e-posta ile giriş yapın.","retention":"PDF dosyalarını gönderimden itibaren 30 gün içinde indirin.","refresh":"Durumu kontrol et","findReports":"Giriş yap ve raporları bul","download":"PDF için son indirme tarihi","checkMail":"E-postanıza bakın. Raporlar hazır olunca burada görünür.","history":"Geçmiş","historyInfo":"Her testin ilk kaydedilen sonucu rotayı belirler. Testi tekrarladığınızda puanlar güncellenir. Kayıtlar 365 gün saklanır.","remove":"Kaydı sil","erase":"Profili sil ve çık","removeQ":"Kayıt silinsin mi?","eraseQ":"Profil silinsin mi?","removeInfo":"Bu kayıt geçmişten silinecek.","eraseInfo":"Ayarlarınız ve kayıtlı sonuçlarınız silinecek, kişisel bültenler ve hatırlatmalar iptal edilecek, tüm oturumlar kapatılacaktır.","stays":"Siparişler ve yerel veriler kalacak.","deleted":"Silindi.","stable":"Duygusal denge","mixed":"Belirgin baskınlığı olmayan karma tarz","below":"ortalamanın altında","average":"ortalama","above":"ortalamanın üstünde","diff":"Seçim farkı −24 ile +24 arasında","percentiles":"Yaklaşık BFAS yüzdelikleri","scales":"20 üzerinden puanlar","means":"5 üzerinden ortalamalar","negotiation":"Nasıl pazarlık yaparım?","tasks":"Hangi işler ilgimi çeker?","intimacy":"Yakınlık hakkında nasıl konuşurum?","pressure":"Baskı altında ne değişir?","team":"Ekiple nasıl çalışırım?","social":"I tarzı öne çıkıyor ve coşkunuz girişkenliğinizden güçlü. Bağ kurmak fiyat söylemekten kolay gelebilir. Asgari koşullarınızı önceden yazın.","ask":"Tekliften önce karşı tarafın önceliğini sorun.","pause":"Huzuru korumak için kabul etmek isterseniz süreleri kontrol etmek için zaman isteyin.","terms":"Önemli bir koşulu belirtip seçenekler sunun.","plan":"İki işi karşılaştırın. Plan yapmak başlamayı kolaylaştırıyor mu?","trial":"Kısa bir iş deneyin. Ayrıntılı plan olmadan başlamanıza ne yardım ediyor?","anxiety":"Yanıt beklemek kaygı yaratabilir.","distance":"Zor bir konuşmada mesafeye ihtiyaç duyabilirsiniz.","support":"Nasıl destek istediğinizi hatırlayın.","simple":"Söylemesi kolay, somut bir istekle başlayın.","clarify":"İsteğinizi belirtip karşı taraf için neyin uygun olduğunu sorun.","rush":"Hemen çözmek isteyebilirsiniz.","usual":"Genelde nasıl anlaştığınızı düşünün.","rethink":"Baskı altındayken on dakika bekleyip iki yanıtı karşılaştırın.","urgent":"Bir çalışma arkadaşınızın aynı aciliyeti hissedip hissetmediğini sorun.","pitch":"Ekibe fikir sunun ve işin kendisinden keyif alıp almadığınızı düşünün.","project":"İlginizi çeken bir görev seçin ve beklenen sonucu netleştirin.","send":"Bağlantı ve kod göndereceğiz. Sipariş e-postanızı kullanın.","consentLogin":"Giriş ve sipariş araması için [verilerimin işlenmesine] izin veriyorum.","getLink":"Bağlantı ve kod gönder","codeHelp":"Kod gelmedi mi?","inbox":"E-postanızı kontrol edin","codeHint":"Bağlantıyı açın veya kodu girin. İkisi de 10 dakika geçerlidir.","code":"E-posta kodu","resend":"Adres değiştir veya tekrar gönder","cookie":"Çerezlere izin verip tekrar giriş yapın.","switchQ":"Hesap değiştirilsin mi?","switchTo":"Hesabı değiştir","saveTitle":"Sonuçlarımı kaydet","choose":"Yalnızca kendi testlerinizi seçin. Tarih ve puanlar kaydedilir.","consentSave":"Bu sonuçların 365 gün saklanmasını ve profilimde kullanılmasını kabul ediyorum.","save":"Seçilenleri kaydet","select":"En az bir sonuç seçin.","saved":"Sonuçlar ve rota kaydedildi.","consentTitle":"Veri işleme","signedOut":"Çıkış yaptınız. Yerel veriler korunuyor.","refreshed":"Raporlar güncellendi.","full":"Tam kişilik profili","pages":"Rusça kişisel PDF · 10 sayfa","pitchPdf":"Fiyat görüşmesi, iş seçimi ve tartışmaya ara verme. Örnek cümleler ve dört haftalık plan.","sample":"Örnek PDF","price":"Fiyat","credited":"Mahsup edilen","due":"Ödenecek tutar","creditRule":"Bu e-posta ile ruble olarak ödenen ve iade edilmeyen kişisel raporlar düşülür. Adres başına tek seferlik satın alma.","calc":"Giriş yap ve tutarı gör","checkout":"Sipariş ver","noCharge":"Ek ücret ödemeden al","needAll":"Sipariş için beş profil bölümünü de kaydedin.","snapshot":"PDF son kayıtlı sonuçlara dayanır. Tekrar test yapmak raporu değiştirmez.","delivery":"Rusça PDF 24 saat içinde e-postayla gönderilir.","name":"Kapak adı (Latin veya Kiril harfleri)","consentBuy":"Rapor hazırlama ve gönderimi için verilerimin işlenmesine izin veriyorum.","accept":"Satış koşullarını kabul ediyorum.","pay":"Öde","preparing":"Ek ücret yok. Rapor hazırlanıyor.","readyPdf":"Raporlarım bölümünde hazır.","failed":"Ödeme tamamlanmadı. Tekrar deneyin.","verifying":"Ödeme kontrol ediliyor. Rapor burada ve e-postanızda olacak.","transfer":"Puanları hesabıma ekle","transferNote":"İki puan ve tarih bu sekmede aktarılır. Sunucuya kaydetmek isteğe bağlıdır.","storage":"Site verilerinin saklanmasına izin verin.","authPolicy":"Bağlantı ve dört haneli kod 10 dakika geçerlidir. Biri kullanıldığında ikisi de geçersiz olur. E-posta sipariş ve indirimler içindir. Güvenli çerez her ziyaretten sonra oturumu 400 güne kadar açık tutar. Ortak cihazda çıkış yapın.","historyPolicy":"Ayrı onayla test türü, tarih ve puanlar geçmiş ve öneriler için 365 gün saklanır. Tek tek yanıtlar dahil değildir. Kayıtları veya profili silebilirsiniz. Siparişler ve yerel veriler kalır. Sipariş verileri için bize ulaşın.","orderPolicy":"DISC, Büyük Beşli, meslek ve bağlanmayı kapsar. Mizaç iki Büyük Beşli özelliğinden gelir. Ayrı raporlar dahil değildir. Hediye, paket, çift ve şirket alımları düşülmez. Üst sınır fiyattır.","deliveryPolicy":"E-posta, ad ve puanlar kullanılır. İndirme süresi 30 gündür. Üretim verileri gönderimden 30 gün sonra veya ödeme yoksa 7 gün sonra silinir. Standart fatura süreleri geçerlidir.","consentPolicy":"Giriş, sonuç kaydı ve sipariş için verilerin toplanması, saklanması, kullanılması ve silinmesini ayrı ayrı onaylıyorum. İşletmeciyle görüşerek onayı geri çekebilirim.","refundPolicy":"Kişisel rapor iade kuralları ödenen tutara uygulanır.","limit":"Çok fazla deneme. Bekleyin.","relogin":"Tekrar giriş yapın.","emailError":"E-postanızı kontrol edin.","mailError":"Gönderilemedi. Bir dakika bekleyin.","badCode":"Kodu kontrol edin. 10 dakika sonra yeni e-posta isteyin.","codeLimit":"Haklarınız bitti. Bağlantıyı kullanın.","badLink":"Bağlantı geçersiz veya kullanılmış. Yeniden isteyin.","wrongAccount":"Bağlantı başka bir hesaba ait.","badName":"Latin veya Kiril harfleri kullanın ve onayı kontrol edin.","changed":"Sonuçlar veya fiyat değişti. Sayfayı yenileyin.","owned":"Zaten sipariş edildi. Raporlarım bölümüne bakın.","open":"Açık sipariş var. Bir saat bekleyin.","pending":"Bağlantı hazırlanıyor. Bir dakika bekleyin.","file":"Dosya yok. E-postanızı kontrol edin.","data":"Test verilerini kontrol edin.","missing":"Tüm sonuçları kaydedin.","fullHistory":"200 kayıt var. Eski bir kaydı silin.","disabled":"Sipariş verilemiyor. İlerleme kaydedildi.","bank":"Banka bağlantı oluşturamadı. Daha sonra deneyin.","offline":"Bağlantınızı kontrol edip tekrar deneyin.","whyDisc":"Başkalarıyla nasıl iletişim kurarsınız?","whyBigFive":"Baskı altında fikrinizi savunmanıza ne yardımcı olur?","whyTemperament":"Değişime nasıl tepki verirsiniz?","whyCareer":"İlgi alanlarınızı sorun çözme tarzınızla karşılaştırın.","whyAttachment":"Nasıl destek ister ve sınır koyarsınız?","journey":"Hesabım","interests":"Şu anda neyle ilgileniyorsunuz?","topicCareer":"Kariyer","topicPair":"İlişkiler","topicTalk":"İletişim","careerQuestion":"Hangi işten keyif alırım?","pairQuestion":"Yakınlık hakkında nasıl konuşabilirim?","talkQuestion":"Koşullarımı nasıl savunabilirim?","remaining":"Kalan test sayısı: {n}","summit":"Zirveye ulaştınız!","filled":"Tamamlanan bölüm: {n} / 5","replay":"Tırmanışı tekrar izle","goal":"Hedefiniz","report":"Rapor","moreTests":"Diğer testler","outside":"Bu ücretsiz testler profilinizin tamamlanma oranını etkilemez.","discSync":"DISC grafiğini kaydet","discNetOnly":"Bu test için yalnızca sonuç profili kaydedildi. Yanıtlarınız başka bir tarayıcıda hâlâ duruyorsa hesabınızı o tarayıcıda açıp “DISC grafiğini kaydet” seçeneğine dokunun.","again":"Testi tekrarla","careerBenefit":"İlgi alanlarınızı keşfedin, üç meslek önerisi alın ve birini uygulamalı bir görevle deneyin.","pairBenefit":"İlişkinizde mesafeye nasıl tepki verdiğinizi ve nasıl destek isteyebileceğinizi öğrenin.","talkBenefit":"İletişim tarzınızın müzakereleri ve kararları nasıl etkilediğini görün.","matchNeeded":"Sipariş için yanıtlarınızın bu cihazda olması gerekir. Yanıtlar yoksa testi tekrarlayın.","combineTests":"{test} sonucunuzla Beş Büyük kişilik özelliğini birlikte değerlendirin. Aralarındaki bağlantıyı keşfedin ve uygulayabileceğiniz bir öneri alın.","helpLogin":"Giriş kodu gelmiyor","helpOrder":"Ödeme ve iadeler","reportPrice":"4,99 USD","allTests":"Tüm testler","anxietyTitle":"Yedi sakin akşam","anxietyOpen":"Defteri aç","lang":"tr","locale":"tr-TR","arrow":"→","names":{"disc":["Baskınlık","Etkileyicilik","İstikrar","Titizlik"],"bf":["Deneyime açıklık","Sorumluluk","Dışadönüklük","Uyumluluk","Nevrotiklik","Entelektüellik","Estetik açıklık","Çalışkanlık","Düzenlilik","Coşku","Atılganlık","Şefkat","Nezaket","Duygusal oynaklık","Kaygı eğilimi"],"tp":["Dışadönüklük","Duygusal denge"],"career":["Uygulamalı işler","Araştırma","Yaratıcılık","Başkalarına yardım","Girişimcilik","Organizasyon"],"at":["İlişki kaygısı","Yakınlıktan kaçınma"]},"titles":{"disc":"DISC","bf":"Büyük Beşli","tp":"Mizaç","career":"Meslek seçimi","at":"Bağlanma"},"flat":"Tüm alanların puanı eşit","weak":"Henüz belirgin bir ilgi alanı yok","reasons":{"disc":"Başkalarıyla nasıl iletişim kurarsınız?","bf":"Baskı altında fikrinizi savunmanıza ne yardımcı olur?","tp":"Değişime nasıl tepki verirsiniz?","career":"İlgi alanlarınızı sorun çözme tarzınızla karşılaştırın.","at":"Nasıl destek ister ve sınır koyarsınız?"},"sampleUrl":"../../ru/portrait/example.pdf","take":"Teste başla","continueTest":"Büyük Beşli testine devam et","email":"E-posta","delete":"Sil","offer":"Satış koşulları","freeModule":"free-report.js?v=abc6db162a3c","freeDownload":"PDF’i indir","freeWait":"PDF hazırlanıyor…","j":{"p1":"Karakter gücü","p2":"Yeni ufuklar","p3":"İçindeki ateş","p4":"Uyum","route":"Rota","tests":"Testlerim","reports":"Raporlar","ideas":"Keşifler","awards":"Başarılar","optional":"İsteğe bağlı","result":"Sonuç","open":"Aç","first":"İlk adım","joined":"Yeni bağlantı","three":"Üç zirve","how":"Nasıl kazanılır","won":"Kazanıldı","nextPrize":"Sıradaki ödül","bought":"Rapor satın alındı","one":"Üç ana zirveden birinde herhangi bir testi tamamlayın.","pair":"Aşağıdaki çiftlerden birindeki iki testi de tamamlayın.","all":"Bu zirvenin tüm bölümlerini tamamlayın.","summit":"On ana bölümü tamamlayın. Uyum isteğe bağlıdır.","complete":"Üç ana zirveye de ulaştınız.","c1":"İletişim tarzınız bir grupta söz almanıza ne zaman yardımcı oluyor?","c2":"Bir iş arkadaşınız kaygılıysa tavsiye mi verirsiniz, önce dinler misiniz?","c3":"Zor bir konuşmada mantık ve duygular arasında nasıl denge kurarsınız?","c4":"Bir görevi diğerine tercih etmenizi sağlayan nedir?","start":"Haritada ilk testinizi seçin","prev":"Önceki zirve","next":"Sonraki zirve","jump":"Atla","reached":"Zirveye ulaştınız","two":"1 test, 2 bölüm","firstStop":"İlk durak","nextStop":"Sonraki durak","save":"Hesabıma kaydet","here":"Başka bir cihazda devam edin.","savePrivate":"Puanı bu sekmeye aktarın ve kaydetmek için bir parola oluşturun.","resume":"11 sonucun tümünü kaydedebilirsiniz. Rotanızı ve başarılarınızı görmek için aynı e-posta adresiyle giriş yapın.","choose":"Test seç","plan":"Gelişim planı","scales":"Ölçek puanları","pickReport":"Rapor seç","from":"başlangıç fiyatı","socMid":"Orta nokta","or":"veya","noType":"Belirgin bir tip yok","max20":"Her ölçekte en fazla 20 puan.","openScore":"Sonucu görüntüle","selectAll":"Tümünü seç","selectOther":"Kaygı testi hariç tümünü seç","clear":"Seçimi kaldır","privateConsent":"Tarih, testi tamamlama bilgisi ve şifrelenmiş GAD-7 puanının saklanmasına izin veriyorum.","password":"Bu sonuç için parola oluşturun","length":"En az 10 karakter. Parolayı diğer cihazlarda kullanmak için saklayın. E-postayla sıfırlanamaz.","repeat":"Parolayı tekrarlayın","decrypt":"Bu sonucun parolası","unsupported":"Tarayıcınız Web Crypto desteklemelidir.","mismatch":"Parolaların uzunluğunu ve eşleştiğini kontrol edin.","wrong":"Sonuç açılamadı. Parolayı kontrol edin.","history":"Her testin ilk kaydedilen sonucu rotayı belirler. Testi tekrarladığınızda puanlar güncellenir. Kayıtlar 365 gün saklanır.","privacy":"Yanıtlar ve notlar tarayıcınızda kalır. İstatistiklere yalnızca testin başlaması ve tamamlanması kaydedilir. Tarihi ve şifrelenmiş GAD-7 puanını ayrıca hesabınıza kaydedebilirsiniz. Parolayı yalnızca siz bilirsiniz.","noNew":"Bu sekmede yeni sonuç yok. Kaydetmek için teste geri dönün.","need":"Sipariş için beş profil bölümünü de kaydedin.","saveOk":"Sonuçlar ve rota kaydedildi.","account":"Hesabım","settings":"Ayarlar","portrait":"Hesabım","pdf":"PDF’i indir","myRoute":"Rota","lang":"tr","close":"Kapat","derived":"Büyük Beşli’den","nextTest":"Sıradaki test","overlap":"Büyük Beşli, 40 mizaç sorusunu içerir. Tamamlayınca iki sonucu da alırsınız.","transferNote":"İki puan ve tarih bu sekmede aktarılır. Sunucuya kaydetmek isteğe bağlıdır.","testsTitle":"Testlerim","storage":"Site verilerinin saklanmasına izin verin.","credit":"Bu e-posta ile ruble olarak ödenen ve iade edilmeyen kişisel raporlar düşülür. Adres başına tek seferlik satın alma.","full":"Tam kişilik profili","report":"Rapor","quick":"9 dk.","paidPair":"İki kişilik DISC","team":"Ekipler için DISC","duo":"İki kişilik Big Five","eqName":"Duygusal zekâ","eqCount":"Her çubuk, dört ifadeden kaçına “Sık sık” veya “Her zaman” yanıtını verdiğinizi gösterir.","mixed":"Belirgin bir tip yok","iqLabels":["Şekil örüntüleri","Uzamsal düşünme","Sayısal akıl yürütme","Sözel akıl yürütme"],"iqPoints":"Alıştırma puanı","iqRight":"Doğru","iqSkip":"Boş","iqInfo":"40–160 aralığı yalnızca fikir verir. Henüz yaşa göre normlar yoktur. Bu puan IQ ölçümü değildir.","sep":" / "},"settings":{"title":"Ayarlar","first":"Ad","last":"Soyadı","optional":"İsteğe bağlı","avatar":"Avatar","animals":"Tilki,Baykuş,Ayı,Tavşan,Kedi,Rakun,Panda,Baş harfler","identity":"İki alan da isteğe bağlıdır. Kişisel rapor siparişinde adınızı doldururuz. Ödemeden önce değiştirebilirsiniz.","interests":"Şu anda neyle ilgileniyorsunuz?","mail":"Abonelikler","tips":"Sonuçlarınıza göre öneriler","tipsHint":"Testlerinize dayalı pratik alıştırmalar.","news":"Yeni testler ve raporlar","newsHint":"Selfmio’da yeni yöntemler ve analizler.","offers":"İndirimler ve kampanyalar","offersHint":"Raporlar ve paketler için özel fiyatlar.","language":"E-posta dili","stop":"Tüm abonelikleri iptal et","undo":"Seçimlerimi geri yükle","off":"Tüm abonelikler kapalı","service":"Giriş kodları, makbuzlar ve istediğiniz raporlar yine gönderilir.","reminder":"Testi tekrarlama hatırlatıcısı","delay":"Kaydettikten sonra tek e-posta","choose":"Test","none":"Hatırlatma yok","m3":"3 ay sonra","m6":"6 ay sonra","m12":"12 ay sonra","again":"Testi hatırlatmamızı istemiştiniz. Hazır olduğunuzda tekrar çözebilirsiniz.","take":"Testi tekrarla","sessions":"Cihazlar ve oturumlar","current":"Bu cihaz","other":"Diğer oturum","since":"Giriş","end":"Diğer tüm cihazlardan çıkış yap","ended":"Diğer oturumlar kapatıldı.","cancel":"İptal","save":"Değişiklikleri kaydet","saved":"Ayarlar kaydedildi.","saveFailed":"Ayarlar kaydedilemedi. Bir dakika sonra tekrar deneyin.","stale":"Ayarlar değişti. Sayfayı yenileyip tekrar seçin.","invalid":"Harf, boşluk, kısa çizgi ve kesme işareti kullanın. Ad ve soyadı toplam en fazla 60 karakter olabilir.","terms":"Kaydederek seçtiğim bültenleri ve etkinleştirdiğim hatırlatmayı almayı kabul ediyorum.","policy":"İsteğe bağlı ad, soyadı, avatar ve konu tercihinizi siz değiştirene veya silene kadar saklarız. Ödemeden önce adı değiştirebilirsiniz. Dili, abonelikleri, tek seferlik hatırlatma için testi ve tarihi kaydederiz. Ayarlardan veya e-postadaki bağlantıdan iptal edebilirsiniz. Seçim geçmişini üç yıl saklarız. Diğer oturumları Ayarlardan kapatabilirsiniz.","erase":"Ayarlarınız ve kayıtlı sonuçlarınız silinecek, kişisel bültenler ve hatırlatmalar iptal edilecek, tüm oturumlar kapatılacaktır.","tests":{"disc":"DISC","bf":"Büyük Beşli","tp":"Mizaç","career":"Meslek seçimi","at":"Bağlanma","iq":"IQ","eq":"EQ","types":"16 kişilik tipi","socionics":"Sosyonik","enneagram":"Enneagram","anxiety":"Kaygı testi"}},"reader":{"standard":"Genişletilmiş","premium":"Premium","close":"Kapat","prev":"Geri","next":"İleri"},"disc":{"intro":{"D":"Nereden başlayacağınıza çabuk karar verir, sorumluluk alırsınız. Sonucu görmek ve gerektiğinde planı değiştirebilmek istersiniz.","I":"Kolayca sohbet başlatır, insanları bir fikre ısındırırsınız. Fikir alışverişi size enerji verirken tekdüze işler sizi çabuk yorar.","S":"Sözünüzü tutar, başladığınız işi bitirir ve insanların uzlaşmasına yardımcı olursunuz. Güven duymak ve önünüzü görebilmek sizin için önemlidir.","C":"Karar vermeden önce bilgileri kontrol eder, sizden ne beklendiğini netleştirirsiniz. İşinizin nasıl değerlendirileceğini bilmek istersiniz.","DI":"Yönünüzü çabuk belirler, başkalarını da peşinizden sürüklersiniz. Heyecanla ekibin yetiştirebileceğinden fazlasına söz verebilirsiniz.","DC":"Karmaşık işleri parçalara ayırır, planın dayandığı varsayımları incelersiniz. Sorularınız bazen istediğinizden daha sert duyulabilir.","DS":"Hedefe nasıl ulaşacağınızı kendiniz belirlemek istersiniz. Öncelikler belli olduğunda istikrarlı bir şekilde ilerleyip işi bitirirsiniz.","ID":"İnsanların ilgisini çeker, çoğu zaman projeye öncülük etmeye gönüllü olursunuz. Bazen ayrıntılara yeterince zaman kalmaz.","IS":"Ekipte kimin desteğe ihtiyacı olduğunu fark edersiniz. Birine yaptığı işi yeniden ele alması gerektiğini söylemek size zor gelebilir.","IC":"Fikirlerinizi akılda kalacak şekilde anlatır, verilerle desteklersiniz. Bazen söz almadan önce her şeyi bir kez daha kontrol etmek istersiniz.","SI":"İki tarafı da dinler, ortak bir nokta bulursunuz. Bazen kendi itirazlarınızı dile getirmeyebilirsiniz.","SC":"Belli bir sırayla çalışır, ilerledikçe ayrıntıları kontrol edersiniz. Son dakika değişiklikleri temponuzu bozabilir.","SD":"Bir iş üzerinde uzun süre sabırla çalışabilirsiniz. Planın doğru olduğuna inanıyorsanız fikrinizi değiştirmek kolay olmaz.","CD":"Hataları çabuk fark eder, açıkça dile getirirsiniz. Bir hatanın neyi etkilediğini anlattığınızda ekip arkadaşlarınız sizi daha iyi anlar.","CS":"Ayrıntıları dikkatle inceler, daha önce işe yaramış yöntemlere güvenirsiniz. Beklenen sonuç belli olduğunda işe başlamak kolaylaşır.","CI":"Karmaşık konuları derinlemesine inceler ve sade bir dille anlatırsınız. Bazen son ayrıntıyı da kontrol edene kadar bulgularınızı paylaşmayı ertelersiniz."},"display":{"how":"Grafik nasıl okunur?","net":"Genel"},"keys":{"D":"Baskınlık","I":"Etkileyicilik","S":"İstikrar","C":"Titizlik"},"again":"Testi yeniden çöz","buy":"Raporu satın al · {price}","ui":{"report.graphTitle":"DISC profili","report.graphAria":"DISC profili grafiği","report.legendNet":"Genel profil","report.legendMost":"Uyarlanmış stil","report.legendLeast":"Doğal stil","report.statsTitle":"Stillerin belirginliği","report.traits":"Temel özellikler","report.howto":"\u003cb>Nasıl okunur?\u003c/b> Genel profil, “en çok” ve “en az” işaretleri arasındaki farktır. Uyarlanmış stil, iş yerinde nasıl davranmaya çalıştığınızı gösterir. Doğal stil ise üzerinde düşünmeden nasıl davrandığınızı gösterir. Orta noktanın (%50) üzerindeki değerler belirgin sayılır."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 kişilik tipi",4,5],"socionics":["Sosyonik",4,32],"enneagram":["Enneagram",9,20],"anxiety":["Kaygı testi",1,21]},"labels":["Etkileşim","Yalnızlık","Olgular","Olasılıklar","Mantık","Değerler","Plan","Esneklik"],"names":["İş düzenleyici","Uygulamalı kâşif","Grup destekçisi","Ortam kurucu","Strateji tasarımcısı","Fikir öncüsü","Ekip rehberi","Bağlantı kurucu","Düzen koruyucu","Deneyci","Güvenilir destekçi","Ayrıntı gözlemcisi","Sistem tasarımcısı","Bağımsız araştırmacı","Değişim rehberi","Anlam arayıcısı"],"types":["Mükemmeliyetçi","Yardımsever","Başaran","Bireyci","Araştırmacı","Sadık","Hevesli","Meydan okuyan","Barışçı"],"socio":["ESI (Dreiser) · Etik duyusal içe dönük","SEI (Dumas) · Duyusal etik içe dönük","LSI (Maksim Gorki) · Mantıksal duyusal içe dönük","SLI (Gabin) · Duyusal mantıksal içe dönük","EII (Dostoyevski) · Etik sezgisel içe dönük","IEI (Yesenin) · Sezgisel etik içe dönük","LII (Robespierre) · Mantıksal sezgisel içe dönük","ILI (Balzac) · Sezgisel mantıksal içe dönük","ESE (Hugo) · Etik duyusal dışa dönük","SEE (Napolyon) · Duyusal etik dışa dönük","LSE (Stierlitz) · Mantıksal duyusal dışa dönük","SLE (Jukov) · Duyusal mantıksal dışa dönük","EIE (Hamlet) · Etik sezgisel dışa dönük","IEE (Huxley) · Sezgisel etik dışa dönük","LIE (Jack London) · Mantıksal sezgisel dışa dönük","ILE (Don Kişot) · Sezgisel mantıksal dışa dönük"],"axes":[["İçe dönüklük","Dışa dönüklük"],["Duyum","Sezgi"],["Etik","Mantık"],["Düzen","Esneklik"]],"topics":["Öz farkındalık","Yanıt öncesi duraklama","Varsayımları sınama","Destek sunma","Duygulardan bahsetme"],"levels":["Çok düşük kaygı belirtileri","Hafif kaygı belirtileri","Orta düzey kaygı belirtileri","Şiddetli kaygı belirtileri"],"note":["Yanıtlar ve notlar tarayıcınızda kalır. İstatistiklere yalnızca testin başlaması ve tamamlanması kaydedilir. Tarihi ve şifrelenmiş GAD-7 puanını ayrıca hesabınıza kaydedebilirsiniz. Parolayı yalnızca siz bilirsiniz.","Sonuç iki haftalık belirti sıklığını gösterir. Tanı koymaz ve kişiliğinizi tanımlamaz.","Kaygı sürerse veya günlük hayatı etkilerse bir sağlık uzmanına başvurun. Acil tehlikede yerel acil yardım hattını arayın.","Sonucu bir uzmanla görüşün. Yakın zamandan örnek vererek neyin zorlaştığını anlatın."]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Hesabım","login":"Giriş yap","logout":"Çıkış yap","loading":"Sonuçlar yükleniyor…","noscript":"Giriş yapmak ve kaydetmek için JavaScript’i etkinleştirin.","go":"Hesabıma git","intro":"Sonuçları kaydedin, aralarındaki bağlantıları görün ve aldığınız raporlara ulaşın.","savedIntro":"Kayıtlı sonuçlarınız ve kişisel raporlarınız.","ready":"Beş testin sonuçları arasındaki bağlantıları keşfedin.","device":"Bu cihazda","importLocal":"Cihazdaki sonuçları ekle","saveLogin":"Giriş yap ve kaydet","mailLogin":"E-posta ile giriş","found":"Cihazdan hangi sonuçları ekleyeceğinizi siz seçersiniz.","next":"Sıradaki test","resume":"41. sorudan devam et","minutes":"{n} dk.","ahead":"Bekliyor","derived":"Büyük Beşli’den","free":"Ücretsiz başla","myTests":"Testlerim","overlap":"Büyük Beşli, 40 mizaç sorusunu içerir. Tamamlayınca iki sonucu da alırsınız.","reports":"Raporlarım","allReports":"Tüm raporlar","resultPage":"Test sayfasında görüntüle","freeReports":"Ücretsiz raporlar","purchases":"Satın alınanlar","freeEmpty":"Sonucunuzu burada görmek için bir test tamamlayın.","freeError":"PDF oluşturulamadı. Lütfen tekrar deneyin.","emptyReports":"Satın aldığınız kişisel raporlar burada görünür.","orderEmail":"Siparişte kullandığınız e-posta ile giriş yapın.","retention":"PDF dosyalarını gönderimden itibaren 30 gün içinde indirin.","refresh":"Durumu kontrol et","findReports":"Giriş yap ve raporları bul","download":"PDF için son indirme tarihi","checkMail":"E-postanıza bakın. Raporlar hazır olunca burada görünür.","history":"Geçmiş","historyInfo":"Her testin ilk kaydedilen sonucu rotayı belirler. Testi tekrarladığınızda puanlar güncellenir. Kayıtlar 365 gün saklanır.","remove":"Kaydı sil","erase":"Profili sil ve çık","removeQ":"Kayıt silinsin mi?","eraseQ":"Profil silinsin mi?","removeInfo":"Bu kayıt geçmişten silinecek.","eraseInfo":"Ayarlarınız ve kayıtlı sonuçlarınız silinecek, kişisel bültenler ve hatırlatmalar iptal edilecek, tüm oturumlar kapatılacaktır.","stays":"Siparişler ve yerel veriler kalacak.","deleted":"Silindi.","stable":"Duygusal denge","mixed":"Belirgin baskınlığı olmayan karma tarz","below":"ortalamanın altında","average":"ortalama","above":"ortalamanın üstünde","diff":"Seçim farkı −24 ile +24 arasında","percentiles":"Yaklaşık BFAS yüzdelikleri","scales":"20 üzerinden puanlar","means":"5 üzerinden ortalamalar","negotiation":"Nasıl pazarlık yaparım?","tasks":"Hangi işler ilgimi çeker?","intimacy":"Yakınlık hakkında nasıl konuşurum?","pressure":"Baskı altında ne değişir?","team":"Ekiple nasıl çalışırım?","social":"I tarzı öne çıkıyor ve coşkunuz girişkenliğinizden güçlü. Bağ kurmak fiyat söylemekten kolay gelebilir. Asgari koşullarınızı önceden yazın.","ask":"Tekliften önce karşı tarafın önceliğini sorun.","pause":"Huzuru korumak için kabul etmek isterseniz süreleri kontrol etmek için zaman isteyin.","terms":"Önemli bir koşulu belirtip seçenekler sunun.","plan":"İki işi karşılaştırın. Plan yapmak başlamayı kolaylaştırıyor mu?","trial":"Kısa bir iş deneyin. Ayrıntılı plan olmadan başlamanıza ne yardım ediyor?","anxiety":"Yanıt beklemek kaygı yaratabilir.","distance":"Zor bir konuşmada mesafeye ihtiyaç duyabilirsiniz.","support":"Nasıl destek istediğinizi hatırlayın.","simple":"Söylemesi kolay, somut bir istekle başlayın.","clarify":"İsteğinizi belirtip karşı taraf için neyin uygun olduğunu sorun.","rush":"Hemen çözmek isteyebilirsiniz.","usual":"Genelde nasıl anlaştığınızı düşünün.","rethink":"Baskı altındayken on dakika bekleyip iki yanıtı karşılaştırın.","urgent":"Bir çalışma arkadaşınızın aynı aciliyeti hissedip hissetmediğini sorun.","pitch":"Ekibe fikir sunun ve işin kendisinden keyif alıp almadığınızı düşünün.","project":"İlginizi çeken bir görev seçin ve beklenen sonucu netleştirin.","send":"Bağlantı ve kod göndereceğiz. Sipariş e-postanızı kullanın.","consentLogin":"Giriş ve sipariş araması için [verilerimin işlenmesine] izin veriyorum.","getLink":"Bağlantı ve kod gönder","codeHelp":"Kod gelmedi mi?","inbox":"E-postanızı kontrol edin","codeHint":"Bağlantıyı açın veya kodu girin. İkisi de 10 dakika geçerlidir.","code":"E-posta kodu","resend":"Adres değiştir veya tekrar gönder","cookie":"Çerezlere izin verip tekrar giriş yapın.","switchQ":"Hesap değiştirilsin mi?","switchTo":"Hesabı değiştir","saveTitle":"Sonuçlarımı kaydet","choose":"Yalnızca kendi testlerinizi seçin. Tarih ve puanlar kaydedilir.","consentSave":"Bu sonuçların 365 gün saklanmasını ve profilimde kullanılmasını kabul ediyorum.","save":"Seçilenleri kaydet","select":"En az bir sonuç seçin.","saved":"Sonuçlar ve rota kaydedildi.","consentTitle":"Veri işleme","signedOut":"Çıkış yaptınız. Yerel veriler korunuyor.","refreshed":"Raporlar güncellendi.","full":"Tam kişilik profili","pages":"Rusça kişisel PDF · 10 sayfa","pitchPdf":"Fiyat görüşmesi, iş seçimi ve tartışmaya ara verme. Örnek cümleler ve dört haftalık plan.","sample":"Örnek PDF","price":"Fiyat","credited":"Mahsup edilen","due":"Ödenecek tutar","creditRule":"Bu e-posta ile ruble olarak ödenen ve iade edilmeyen kişisel raporlar düşülür. Adres başına tek seferlik satın alma.","calc":"Giriş yap ve tutarı gör","checkout":"Sipariş ver","noCharge":"Ek ücret ödemeden al","needAll":"Sipariş için beş profil bölümünü de kaydedin.","snapshot":"PDF son kayıtlı sonuçlara dayanır. Tekrar test yapmak raporu değiştirmez.","delivery":"Rusça PDF 24 saat içinde e-postayla gönderilir.","name":"Kapak adı (Latin veya Kiril harfleri)","consentBuy":"Rapor hazırlama ve gönderimi için verilerimin işlenmesine izin veriyorum.","accept":"Satış koşullarını kabul ediyorum.","pay":"Öde","preparing":"Ek ücret yok. Rapor hazırlanıyor.","readyPdf":"Raporlarım bölümünde hazır.","failed":"Ödeme tamamlanmadı. Tekrar deneyin.","verifying":"Ödeme kontrol ediliyor. Rapor burada ve e-postanızda olacak.","transfer":"Puanları hesabıma ekle","transferNote":"İki puan ve tarih bu sekmede aktarılır. Sunucuya kaydetmek isteğe bağlıdır.","storage":"Site verilerinin saklanmasına izin verin.","authPolicy":"Bağlantı ve dört haneli kod 10 dakika geçerlidir. Biri kullanıldığında ikisi de geçersiz olur. E-posta sipariş ve indirimler içindir. Güvenli çerez her ziyaretten sonra oturumu 400 güne kadar açık tutar. Ortak cihazda çıkış yapın.","historyPolicy":"Ayrı onayla test türü, tarih ve puanlar geçmiş ve öneriler için 365 gün saklanır. Tek tek yanıtlar dahil değildir. Kayıtları veya profili silebilirsiniz. Siparişler ve yerel veriler kalır. Sipariş verileri için bize ulaşın.","orderPolicy":"DISC, Büyük Beşli, meslek ve bağlanmayı kapsar. Mizaç iki Büyük Beşli özelliğinden gelir. Ayrı raporlar dahil değildir. Hediye, paket, çift ve şirket alımları düşülmez. Üst sınır fiyattır.","deliveryPolicy":"E-posta, ad ve puanlar kullanılır. İndirme süresi 30 gündür. Üretim verileri gönderimden 30 gün sonra veya ödeme yoksa 7 gün sonra silinir. Standart fatura süreleri geçerlidir.","consentPolicy":"Giriş, sonuç kaydı ve sipariş için verilerin toplanması, saklanması, kullanılması ve silinmesini ayrı ayrı onaylıyorum. İşletmeciyle görüşerek onayı geri çekebilirim.","refundPolicy":"Kişisel rapor iade kuralları ödenen tutara uygulanır.","limit":"Çok fazla deneme. Bekleyin.","relogin":"Tekrar giriş yapın.","emailError":"E-postanızı kontrol edin.","mailError":"Gönderilemedi. Bir dakika bekleyin.","badCode":"Kodu kontrol edin. 10 dakika sonra yeni e-posta isteyin.","codeLimit":"Haklarınız bitti. Bağlantıyı kullanın.","badLink":"Bağlantı geçersiz veya kullanılmış. Yeniden isteyin.","wrongAccount":"Bağlantı başka bir hesaba ait.","badName":"Latin veya Kiril harfleri kullanın ve onayı kontrol edin.","changed":"Sonuçlar veya fiyat değişti. Sayfayı yenileyin.","owned":"Zaten sipariş edildi. Raporlarım bölümüne bakın.","open":"Açık sipariş var. Bir saat bekleyin.","pending":"Bağlantı hazırlanıyor. Bir dakika bekleyin.","file":"Dosya yok. E-postanızı kontrol edin.","data":"Test verilerini kontrol edin.","missing":"Tüm sonuçları kaydedin.","fullHistory":"200 kayıt var. Eski bir kaydı silin.","disabled":"Sipariş verilemiyor. İlerleme kaydedildi.","bank":"Banka bağlantı oluşturamadı. Daha sonra deneyin.","offline":"Bağlantınızı kontrol edip tekrar deneyin.","whyDisc":"Başkalarıyla nasıl iletişim kurarsınız?","whyBigFive":"Baskı altında fikrinizi savunmanıza ne yardımcı olur?","whyTemperament":"Değişime nasıl tepki verirsiniz?","whyCareer":"İlgi alanlarınızı sorun çözme tarzınızla karşılaştırın.","whyAttachment":"Nasıl destek ister ve sınır koyarsınız?","journey":"Hesabım","interests":"Şu anda neyle ilgileniyorsunuz?","topicCareer":"Kariyer","topicPair":"İlişkiler","topicTalk":"İletişim","careerQuestion":"Hangi işten keyif alırım?","pairQuestion":"Yakınlık hakkında nasıl konuşabilirim?","talkQuestion":"Koşullarımı nasıl savunabilirim?","remaining":"Kalan test sayısı: {n}","summit":"Zirveye ulaştınız!","filled":"Tamamlanan bölüm: {n} / 5","replay":"Tırmanışı tekrar izle","goal":"Hedefiniz","report":"Rapor","moreTests":"Diğer testler","outside":"Bu ücretsiz testler profilinizin tamamlanma oranını etkilemez.","discSync":"DISC grafiğini kaydet","discNetOnly":"Bu test için yalnızca sonuç profili kaydedildi. Yanıtlarınız başka bir tarayıcıda hâlâ duruyorsa hesabınızı o tarayıcıda açıp “DISC grafiğini kaydet” seçeneğine dokunun.","again":"Testi tekrarla","careerBenefit":"İlgi alanlarınızı keşfedin, üç meslek önerisi alın ve birini uygulamalı bir görevle deneyin.","pairBenefit":"İlişkinizde mesafeye nasıl tepki verdiğinizi ve nasıl destek isteyebileceğinizi öğrenin.","talkBenefit":"İletişim tarzınızın müzakereleri ve kararları nasıl etkilediğini görün.","matchNeeded":"Sipariş için yanıtlarınızın bu cihazda olması gerekir. Yanıtlar yoksa testi tekrarlayın.","combineTests":"{test} sonucunuzla Beş Büyük kişilik özelliğini birlikte değerlendirin. Aralarındaki bağlantıyı keşfedin ve uygulayabileceğiniz bir öneri alın.","helpLogin":"Giriş kodu gelmiyor","helpOrder":"Ödeme ve iadeler","reportPrice":"4,99 USD","allTests":"Tüm testler","anxietyTitle":"Yedi sakin akşam","anxietyOpen":"Defteri aç","lang":"tr","locale":"tr-TR","arrow":"→","names":{"disc":["Baskınlık","Etkileyicilik","İstikrar","Titizlik"],"bf":["Deneyime açıklık","Sorumluluk","Dışadönüklük","Uyumluluk","Nevrotiklik","Entelektüellik","Estetik açıklık","Çalışkanlık","Düzenlilik","Coşku","Atılganlık","Şefkat","Nezaket","Duygusal oynaklık","Kaygı eğilimi"],"tp":["Dışadönüklük","Duygusal denge"],"career":["Uygulamalı işler","Araştırma","Yaratıcılık","Başkalarına yardım","Girişimcilik","Organizasyon"],"at":["İlişki kaygısı","Yakınlıktan kaçınma"]},"titles":{"disc":"DISC","bf":"Büyük Beşli","tp":"Mizaç","career":"Meslek seçimi","at":"Bağlanma"},"flat":"Tüm alanların puanı eşit","weak":"Henüz belirgin bir ilgi alanı yok","reasons":{"disc":"Başkalarıyla nasıl iletişim kurarsınız?","bf":"Baskı altında fikrinizi savunmanıza ne yardımcı olur?","tp":"Değişime nasıl tepki verirsiniz?","career":"İlgi alanlarınızı sorun çözme tarzınızla karşılaştırın.","at":"Nasıl destek ister ve sınır koyarsınız?"},"sampleUrl":"../../ru/portrait/example.pdf","take":"Teste başla","continueTest":"Büyük Beşli testine devam et","email":"E-posta","delete":"Sil","offer":"Satış koşulları","freeModule":"free-report.js?v=abc6db162a3c","freeDownload":"PDF’i indir","freeWait":"PDF hazırlanıyor…","j":{"p1":"Karakter gücü","p2":"Yeni ufuklar","p3":"İçindeki ateş","p4":"Uyum","route":"Rota","tests":"Testlerim","reports":"Raporlar","ideas":"Keşifler","awards":"Başarılar","optional":"İsteğe bağlı","result":"Sonuç","open":"Aç","first":"İlk adım","joined":"Yeni bağlantı","three":"Üç zirve","how":"Nasıl kazanılır","won":"Kazanıldı","nextPrize":"Sıradaki ödül","bought":"Rapor satın alındı","one":"Üç ana zirveden birinde herhangi bir testi tamamlayın.","pair":"Aşağıdaki çiftlerden birindeki iki testi de tamamlayın.","all":"Bu zirvenin tüm bölümlerini tamamlayın.","summit":"On ana bölümü tamamlayın. Uyum isteğe bağlıdır.","complete":"Üç ana zirveye de ulaştınız.","c1":"İletişim tarzınız bir grupta söz almanıza ne zaman yardımcı oluyor?","c2":"Bir iş arkadaşınız kaygılıysa tavsiye mi verirsiniz, önce dinler misiniz?","c3":"Zor bir konuşmada mantık ve duygular arasında nasıl denge kurarsınız?","c4":"Bir görevi diğerine tercih etmenizi sağlayan nedir?","start":"Haritada ilk testinizi seçin","prev":"Önceki zirve","next":"Sonraki zirve","jump":"Atla","reached":"Zirveye ulaştınız","two":"1 test, 2 bölüm","firstStop":"İlk durak","nextStop":"Sonraki durak","save":"Hesabıma kaydet","here":"Başka bir cihazda devam edin.","savePrivate":"Puanı bu sekmeye aktarın ve kaydetmek için bir parola oluşturun.","resume":"11 sonucun tümünü kaydedebilirsiniz. Rotanızı ve başarılarınızı görmek için aynı e-posta adresiyle giriş yapın.","choose":"Test seç","plan":"Gelişim planı","scales":"Ölçek puanları","pickReport":"Rapor seç","from":"başlangıç fiyatı","socMid":"Orta nokta","or":"veya","noType":"Belirgin bir tip yok","max20":"Her ölçekte en fazla 20 puan.","openScore":"Sonucu görüntüle","selectAll":"Tümünü seç","selectOther":"Kaygı testi hariç tümünü seç","clear":"Seçimi kaldır","privateConsent":"Tarih, testi tamamlama bilgisi ve şifrelenmiş GAD-7 puanının saklanmasına izin veriyorum.","password":"Bu sonuç için parola oluşturun","length":"En az 10 karakter. Parolayı diğer cihazlarda kullanmak için saklayın. E-postayla sıfırlanamaz.","repeat":"Parolayı tekrarlayın","decrypt":"Bu sonucun parolası","unsupported":"Tarayıcınız Web Crypto desteklemelidir.","mismatch":"Parolaların uzunluğunu ve eşleştiğini kontrol edin.","wrong":"Sonuç açılamadı. Parolayı kontrol edin.","history":"Her testin ilk kaydedilen sonucu rotayı belirler. Testi tekrarladığınızda puanlar güncellenir. Kayıtlar 365 gün saklanır.","privacy":"Yanıtlar ve notlar tarayıcınızda kalır. İstatistiklere yalnızca testin başlaması ve tamamlanması kaydedilir. Tarihi ve şifrelenmiş GAD-7 puanını ayrıca hesabınıza kaydedebilirsiniz. Parolayı yalnızca siz bilirsiniz.","noNew":"Bu sekmede yeni sonuç yok. Kaydetmek için teste geri dönün.","need":"Sipariş için beş profil bölümünü de kaydedin.","saveOk":"Sonuçlar ve rota kaydedildi.","account":"Hesabım","settings":"Ayarlar","portrait":"Hesabım","pdf":"PDF’i indir","myRoute":"Rota","lang":"tr","close":"Kapat","derived":"Büyük Beşli’den","nextTest":"Sıradaki test","overlap":"Büyük Beşli, 40 mizaç sorusunu içerir. Tamamlayınca iki sonucu da alırsınız.","transferNote":"İki puan ve tarih bu sekmede aktarılır. Sunucuya kaydetmek isteğe bağlıdır.","testsTitle":"Testlerim","storage":"Site verilerinin saklanmasına izin verin.","credit":"Bu e-posta ile ruble olarak ödenen ve iade edilmeyen kişisel raporlar düşülür. Adres başına tek seferlik satın alma.","full":"Tam kişilik profili","report":"Rapor","quick":"9 dk.","paidPair":"İki kişilik DISC","team":"Ekipler için DISC","duo":"İki kişilik Big Five","eqName":"Duygusal zekâ","eqCount":"Her çubuk, dört ifadeden kaçına “Sık sık” veya “Her zaman” yanıtını verdiğinizi gösterir.","mixed":"Belirgin bir tip yok","iqLabels":["Şekil örüntüleri","Uzamsal düşünme","Sayısal akıl yürütme","Sözel akıl yürütme"],"iqPoints":"Alıştırma puanı","iqRight":"Doğru","iqSkip":"Boş","iqInfo":"40–160 aralığı yalnızca fikir verir. Henüz yaşa göre normlar yoktur. Bu puan IQ ölçümü değildir.","sep":" / "},"settings":{"title":"Ayarlar","first":"Ad","last":"Soyadı","optional":"İsteğe bağlı","avatar":"Avatar","animals":"Tilki,Baykuş,Ayı,Tavşan,Kedi,Rakun,Panda,Baş harfler","identity":"İki alan da isteğe bağlıdır. Kişisel rapor siparişinde adınızı doldururuz. Ödemeden önce değiştirebilirsiniz.","interests":"Şu anda neyle ilgileniyorsunuz?","mail":"Abonelikler","tips":"Sonuçlarınıza göre öneriler","tipsHint":"Testlerinize dayalı pratik alıştırmalar.","news":"Yeni testler ve raporlar","newsHint":"Selfmio’da yeni yöntemler ve analizler.","offers":"İndirimler ve kampanyalar","offersHint":"Raporlar ve paketler için özel fiyatlar.","language":"E-posta dili","stop":"Tüm abonelikleri iptal et","undo":"Seçimlerimi geri yükle","off":"Tüm abonelikler kapalı","service":"Giriş kodları, makbuzlar ve istediğiniz raporlar yine gönderilir.","reminder":"Testi tekrarlama hatırlatıcısı","delay":"Kaydettikten sonra tek e-posta","choose":"Test","none":"Hatırlatma yok","m3":"3 ay sonra","m6":"6 ay sonra","m12":"12 ay sonra","again":"Testi hatırlatmamızı istemiştiniz. Hazır olduğunuzda tekrar çözebilirsiniz.","take":"Testi tekrarla","sessions":"Cihazlar ve oturumlar","current":"Bu cihaz","other":"Diğer oturum","since":"Giriş","end":"Diğer tüm cihazlardan çıkış yap","ended":"Diğer oturumlar kapatıldı.","cancel":"İptal","save":"Değişiklikleri kaydet","saved":"Ayarlar kaydedildi.","saveFailed":"Ayarlar kaydedilemedi. Bir dakika sonra tekrar deneyin.","stale":"Ayarlar değişti. Sayfayı yenileyip tekrar seçin.","invalid":"Harf, boşluk, kısa çizgi ve kesme işareti kullanın. Ad ve soyadı toplam en fazla 60 karakter olabilir.","terms":"Kaydederek seçtiğim bültenleri ve etkinleştirdiğim hatırlatmayı almayı kabul ediyorum.","policy":"İsteğe bağlı ad, soyadı, avatar ve konu tercihinizi siz değiştirene veya silene kadar saklarız. Ödemeden önce adı değiştirebilirsiniz. Dili, abonelikleri, tek seferlik hatırlatma için testi ve tarihi kaydederiz. Ayarlardan veya e-postadaki bağlantıdan iptal edebilirsiniz. Seçim geçmişini üç yıl saklarız. Diğer oturumları Ayarlardan kapatabilirsiniz.","erase":"Ayarlarınız ve kayıtlı sonuçlarınız silinecek, kişisel bültenler ve hatırlatmalar iptal edilecek, tüm oturumlar kapatılacaktır.","tests":{"disc":"DISC","bf":"Büyük Beşli","tp":"Mizaç","career":"Meslek seçimi","at":"Bağlanma","iq":"IQ","eq":"EQ","types":"16 kişilik tipi","socionics":"Sosyonik","enneagram":"Enneagram","anxiety":"Kaygı testi"}},"reader":{"standard":"Genişletilmiş","premium":"Premium","close":"Kapat","prev":"Geri","next":"İleri"},"disc":{"intro":{"D":"Nereden başlayacağınıza çabuk karar verir, sorumluluk alırsınız. Sonucu görmek ve gerektiğinde planı değiştirebilmek istersiniz.","I":"Kolayca sohbet başlatır, insanları bir fikre ısındırırsınız. Fikir alışverişi size enerji verirken tekdüze işler sizi çabuk yorar.","S":"Sözünüzü tutar, başladığınız işi bitirir ve insanların uzlaşmasına yardımcı olursunuz. Güven duymak ve önünüzü görebilmek sizin için önemlidir.","C":"Karar vermeden önce bilgileri kontrol eder, sizden ne beklendiğini netleştirirsiniz. İşinizin nasıl değerlendirileceğini bilmek istersiniz.","DI":"Yönünüzü çabuk belirler, başkalarını da peşinizden sürüklersiniz. Heyecanla ekibin yetiştirebileceğinden fazlasına söz verebilirsiniz.","DC":"Karmaşık işleri parçalara ayırır, planın dayandığı varsayımları incelersiniz. Sorularınız bazen istediğinizden daha sert duyulabilir.","DS":"Hedefe nasıl ulaşacağınızı kendiniz belirlemek istersiniz. Öncelikler belli olduğunda istikrarlı bir şekilde ilerleyip işi bitirirsiniz.","ID":"İnsanların ilgisini çeker, çoğu zaman projeye öncülük etmeye gönüllü olursunuz. Bazen ayrıntılara yeterince zaman kalmaz.","IS":"Ekipte kimin desteğe ihtiyacı olduğunu fark edersiniz. Birine yaptığı işi yeniden ele alması gerektiğini söylemek size zor gelebilir.","IC":"Fikirlerinizi akılda kalacak şekilde anlatır, verilerle desteklersiniz. Bazen söz almadan önce her şeyi bir kez daha kontrol etmek istersiniz.","SI":"İki tarafı da dinler, ortak bir nokta bulursunuz. Bazen kendi itirazlarınızı dile getirmeyebilirsiniz.","SC":"Belli bir sırayla çalışır, ilerledikçe ayrıntıları kontrol edersiniz. Son dakika değişiklikleri temponuzu bozabilir.","SD":"Bir iş üzerinde uzun süre sabırla çalışabilirsiniz. Planın doğru olduğuna inanıyorsanız fikrinizi değiştirmek kolay olmaz.","CD":"Hataları çabuk fark eder, açıkça dile getirirsiniz. Bir hatanın neyi etkilediğini anlattığınızda ekip arkadaşlarınız sizi daha iyi anlar.","CS":"Ayrıntıları dikkatle inceler, daha önce işe yaramış yöntemlere güvenirsiniz. Beklenen sonuç belli olduğunda işe başlamak kolaylaşır.","CI":"Karmaşık konuları derinlemesine inceler ve sade bir dille anlatırsınız. Bazen son ayrıntıyı da kontrol edene kadar bulgularınızı paylaşmayı ertelersiniz."},"display":{"how":"Grafik nasıl okunur?","net":"Genel"},"keys":{"D":"Baskınlık","I":"Etkileyicilik","S":"İstikrar","C":"Titizlik"},"again":"Testi yeniden çöz","buy":"Raporu satın al · {price}","ui":{"report.graphTitle":"DISC profili","report.graphAria":"DISC profili grafiği","report.legendNet":"Genel profil","report.legendMost":"Uyarlanmış stil","report.legendLeast":"Doğal stil","report.statsTitle":"Stillerin belirginliği","report.traits":"Temel özellikler","report.howto":"\u003cb>Nasıl okunur?\u003c/b> Genel profil, “en çok” ve “en az” işaretleri arasındaki farktır. Uyarlanmış stil, iş yerinde nasıl davranmaya çalıştığınızı gösterir. Doğal stil ise üzerinde düşünmeden nasıl davrandığınızı gösterir. Orta noktanın (%50) üzerindeki değerler belirgin sayılır."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 kişilik tipi",4,5],"socionics":["Sosyonik",4,32],"enneagram":["Enneagram",9,20],"anxiety":["Kaygı testi",1,21]},"labels":["Etkileşim","Yalnızlık","Olgular","Olasılıklar","Mantık","Değerler","Plan","Esneklik"],"names":["İş düzenleyici","Uygulamalı kâşif","Grup destekçisi","Ortam kurucu","Strateji tasarımcısı","Fikir öncüsü","Ekip rehberi","Bağlantı kurucu","Düzen koruyucu","Deneyci","Güvenilir destekçi","Ayrıntı gözlemcisi","Sistem tasarımcısı","Bağımsız araştırmacı","Değişim rehberi","Anlam arayıcısı"],"types":["Mükemmeliyetçi","Yardımsever","Başaran","Bireyci","Araştırmacı","Sadık","Hevesli","Meydan okuyan","Barışçı"],"socio":["ESI (Dreiser) · Etik duyusal içe dönük","SEI (Dumas) · Duyusal etik içe dönük","LSI (Maksim Gorki) · Mantıksal duyusal içe dönük","SLI (Gabin) · Duyusal mantıksal içe dönük","EII (Dostoyevski) · Etik sezgisel içe dönük","IEI (Yesenin) · Sezgisel etik içe dönük","LII (Robespierre) · Mantıksal sezgisel içe dönük","ILI (Balzac) · Sezgisel mantıksal içe dönük","ESE (Hugo) · Etik duyusal dışa dönük","SEE (Napolyon) · Duyusal etik dışa dönük","LSE (Stierlitz) · Mantıksal duyusal dışa dönük","SLE (Jukov) · Duyusal mantıksal dışa dönük","EIE (Hamlet) · Etik sezgisel dışa dönük","IEE (Huxley) · Sezgisel etik dışa dönük","LIE (Jack London) · Mantıksal sezgisel dışa dönük","ILE (Don Kişot) · Sezgisel mantıksal dışa dönük"],"axes":[["İçe dönüklük","Dışa dönüklük"],["Duyum","Sezgi"],["Etik","Mantık"],["Düzen","Esneklik"]],"topics":["Öz farkındalık","Yanıt öncesi duraklama","Varsayımları sınama","Destek sunma","Duygulardan bahsetme"],"levels":["Çok düşük kaygı belirtileri","Hafif kaygı belirtileri","Orta düzey kaygı belirtileri","Şiddetli kaygı belirtileri"],"note":["Yanıtlar ve notlar tarayıcınızda kalır. İstatistiklere yalnızca testin başlaması ve tamamlanması kaydedilir. Tarihi ve şifrelenmiş GAD-7 puanını ayrıca hesabınıza kaydedebilirsiniz. Parolayı yalnızca siz bilirsiniz.","Sonuç iki haftalık belirti sıklığını gösterir. Tanı koymaz ve kişiliğinizi tanımlamaz.","Kaygı sürerse veya günlük hayatı etkilerse bir sağlık uzmanına başvurun. Acil tehlikede yerel acil yardım hattını arayın.","Sonucu bir uzmanla görüşün. Yakın zamandan örnek vererek neyin zorlaştığını anlatın."]}});})();

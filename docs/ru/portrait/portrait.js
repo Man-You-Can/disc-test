@@ -1035,13 +1035,17 @@ var discPages = (function(config){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false,viewKind='';
+ let sessionId='',account=null,local=[],busy=false,viewKind='',changeReport;
+ let routeScroll=0;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
- if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ if(location.search||loginTicket!==null){
+   const section=order&&!failed?'#reports':/^#(?:reports|result-[a-z]+)$/.test(location.hash)?location.hash:'';
+   history.replaceState(null,'',location.pathname+section);
+ }
  const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
@@ -1098,7 +1102,7 @@ var discPages = (function(config){
    return x;
  }
  function forget(){
-   sessionId='';clearLegacy();account=null;
+   sessionId='';clearLegacy();account=null;routeScroll=0;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
    try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
@@ -1418,6 +1422,7 @@ function openSettings(){
 
  function render(){
    updateTopic=null;
+   changeReport=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
@@ -1470,9 +1475,16 @@ function openSettings(){
    const archive=saved.map(x=>records?.extra(x.kind)?records.archive(x,button):`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
-     <div><strong>${M.titles[x.kind]}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small></div>
-     ${freeButton(x,'free:'+x.kind)}</div>`).join('');
+   const extra={};
+   for(const x of rows)if(records?.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+   const combined={...p,...extra};
+   const resultName=k=>records?.extra(k)?records.title(k):M.titles[k];
+   const freeRows=Object.values(combined).sort((a,b)=>b.at-a.at).map(x=>{
+     const k=x.kind,meta=`<strong>${esc(resultName(k))}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small>`;
+     return `<div class="free-row">
+       <a class="report-open" href="#result-${k}"><span>${meta}</span><span>${esc(T.j.open)} ${icon('right',16)}</span></a>
+       ${p[k]?freeButton(x,'free:'+k):''}</div>`;
+   }).join('');
    const freeGroup=`<div class="report-group"><h3>${T.freeReports}</h3>
      ${freeRows||'<p>'+(account&&canImport?T.found:T.freeEmpty)+'</p>'}${account&&canImport?'<a href="#import">'+T.importLocal+' '+T.arrow+'</a>':''}</div>`;
    const paidGroup=`<div class="report-group"><h3>${T.purchases}</h3>
@@ -1536,32 +1548,19 @@ if(window.smAccount){
  const full=layout.querySelector('#full'),library=root.querySelector('.library');
  let map=document.createElement('div');
  map.className='sm-trail';
- const extra={};
- for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
- const combined={...p,...extra};
  const ordered=k=>account?.orders.some(o=>o.source===({disc:'disc',bf:'bigfive',career:'career',at:'attachment'})[k]);
- const name=k=>records.extra(k)?records.title(k):M.titles[k];
  const localPath=x=>{
   const target={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[x.kind];
   return target&&!x.derived&&matchesLocal(x,local)?target:'';
  };
- const destination=x=>!ordered(x.kind)&&localPath(x)||'#result-'+x.kind;
  const reveal=(id,k)=>{
   if(Object.hasOwn(combined,k)){
-   const x=combined[k],href=destination(x);
-   location.assign(href.startsWith('#')||matchesLocal(x,read())?href:'#result-'+k);
+   location.hash='result-'+k;
    return true;
   }
-  if(awaiting(k)){root.querySelector('#import')?.scrollIntoView({block:'start'});return true}
+  if(awaiting(k)){location.hash='import';return true}
   return false;
  };
- const requested=location.hash.match(/^#result-([a-z]+)$/)?.[1];
- const selected=Object.hasOwn(combined,requested)?combined[requested]:null;
- if(selected&&localPath(selected)&&!ordered(requested)&&matchesLocal(selected,read())){
-  // A deep link from another test replaces only the intermediate cabinet URL.
-  location.replace(localPath(selected));
-  return;
- }
  const settings=account?.preferences;
  const mapOptions={
   settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
@@ -1571,30 +1570,34 @@ if(window.smAccount){
   },
   preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]};
- window.smAccount(map,mapOptions);
+ let setReports=window.smAccount(map,mapOptions);
  if(map.dataset.ready){
   lastCount=count;
   const title=root.querySelector('.page-title'),info=root.querySelector('#import');
   title.querySelector('h1').textContent=T.title;
   if(account)title.querySelector('.shortcuts').insertAdjacentHTML('afterbegin','<a href="#history">'+icon('history',17)+esc(T.history)+'</a>');
-  if(selected){
+  // Keep the original DISC graph and its bound controls when the timeline becomes a list.
+  const graph=document.createElement('div');
+  if(p.disc){
+   const original=methodsPanel.querySelector('#step-disc');
+   graph.id='step-disc';
+   original.querySelector('summary').remove();
+   graph.append(...original.childNodes);
+  }
+  function reading(x){
    // Older records may have totals only. Never invent answer pairs, a checkout
    // code or a hidden curve. Encrypted records use their dedicated unlock flow.
-   const x=selected,k=x.kind;
-   viewKind=k;
+   const k=x.kind;
    const panel=document.createElement('section');
    panel.className='sm-current panel';
-   panel.innerHTML='<div class="sm-details-head">'+esc(name(k))+' · '+date(x.at)+'</div>';
+   panel.innerHTML='<div class="sm-details-head">'+date(x.at)+(x.derived?' · '+esc(T.derived):'')+'</div>';
    if(records.extra(k)){
     const href=window.smTestPaths?.[k];
     panel.insertAdjacentHTML('beforeend',records.show(x)+(href?'<a href="'+esc(href)+'">'+esc(T.again)+' '+T.arrow+'</a>':''));
    }else{
     const report=freeReading(M,T,x,journeyCopy);
     if(k==='disc'){
-     const original=methodsPanel.querySelector('#step-disc');
-     const graph=document.createElement('div');graph.id='step-disc';
-     original.querySelector('summary').remove();
-     graph.append(...original.childNodes);panel.append(graph);
+     panel.append(graph);
      const key=M.discKey(x.v);
      if(key&&!ordered(k)){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
@@ -1610,26 +1613,20 @@ if(window.smAccount){
     const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
      k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
     panel.insertAdjacentHTML('beforeend','<div class="sm-bar">'+freeButton(x,'free:'+k)+
-     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(J.openScore)+' '+esc(name(k))+'</a>':'')+'</div>'+
+     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(T.resultPage)+' '+T.arrow+'</a>':'')+'</div>'+
      report.sections.map(([head,...lines])=>'<section class="sm-reading"><h3>'+esc(head)+'</h3>'+lines.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>').join('')+
      (report.note?'<small>'+esc(report.note)+'</small>':'')+'<div class="sm-links">'+related+'</div>');
    }
-   const back=document.createElement('a');back.href='#methods';back.textContent=T.title;
-   title.querySelector('h1').replaceChildren(back);
-   layout.replaceChildren(panel,map);
-   layout.classList.add('sm-detail');
-   if(info)layout.after(info);
-   root.querySelector('.more')?.remove();
-   return;
+   return panel;
   }
   const done=path.filter(k=>p[k]).concat(Object.keys(extra));
   const resultRows=done.map(k=>{
-   const x=combined[k],extended=records.extra(k),href=destination(x);
+   const x=combined[k],extended=records.extra(k);
    const meta=x.derived?T.derived:date(x.at);
    const lead=extended?'':freeReading(M,T,x,journeyCopy).title;
    const glyph=extended?icon(k==='anxiety'?'lock':'check',21):chart(x);
-   return '<a class="sm-result-row" href="'+href+'"'+(href.startsWith('#')?'':' data-checkout="'+k+'"')+'>'+
-    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
+   return '<a class="sm-result-row" href="#result-'+k+'">'+
+    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(resultName(k))+'</strong> <small>'+esc(meta)+'</small>'+
     (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
   }).join('');
   function remaining(order){
@@ -1641,7 +1638,7 @@ if(window.smAccount){
   const pendingRows=pending.map(k=>{
    const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
    return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
-    '<span class="sm-label"><strong>'+esc(name(k))+'</strong><span>'+esc(hint)+'</span></span>'+
+    '<span class="sm-label"><strong>'+esc(resultName(k))+'</strong><span>'+esc(hint)+'</span></span>'+
     '<small class="duration">'+(awaiting(k)?esc(T.importLocal):icon('clock',14)+esc(minutes(k)))+'</small>'+icon('right',16)+'</a>';
   }).join('');
   const progress=count+J.sep+'5';
@@ -1652,8 +1649,8 @@ if(window.smAccount){
    '<small>'+esc(T.overlap)+'</small>';
   function linkResults(){
    for(const a of rec.querySelectorAll('a[href^="#step-"]')){
-    const x=combined[a.hash.slice(6)];
-    if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+    const k=a.hash.slice(6);
+    if(combined[k])a.href='#result-'+k;
    }
   }
   linkResults();
@@ -1667,13 +1664,14 @@ if(window.smAccount){
    const replacement=document.createElement('div');
    replacement.className='sm-trail';
    mapOptions.preferred=state.next;
-   window.smAccount(replacement,mapOptions);
+   const updateMap=window.smAccount(replacement,mapOptions);
    if(replacement.dataset.ready){
     // Let WebKit resolve the reordered rows before swapping the map above them.
     // Otherwise its scroll anchor can jump by the full height of the map.
     void map.offsetHeight;
     map.replaceWith(replacement);
     map=replacement;
+    setReports=updateMap;
    }
   };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
@@ -1693,21 +1691,73 @@ if(window.smAccount){
   }
   main.append(rec);
   side.append(full);
-  // Stack each column independently so opening a history entry cannot move the reports.
-  if(account){
-   main.append(library.querySelector('#reports'));
-   side.append(library.querySelector('#history'));
-   library.remove();
-  }
+  // Keep history in the summary column so it cannot move the results list.
+  if(account)side.append(library.querySelector('#history'));
+  const reportList=library.querySelector('#reports');
+  reportList.querySelector('h2').remove();
+  library.remove();
   layout.before(map);
   layout.classList.add('sm-dashboard');
   layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
+
+  // Keep the route mounted so returning also preserves open history entries,
+  // the selected topic, and the map position. Only test kinds go in the URL.
+  const screen=document.createElement('section');
+  screen.className='report-screen';
+  let listScroll=0,origin;
+  changeReport=(initial=false)=>{
+   const hash=location.hash,kind=hash.match(/^#result-([a-z]+)$/)?.[1];
+   const item=kind&&Object.hasOwn(combined,kind)?combined[kind]:null;
+   const active=hash==='#reports'||!!kind;
+   if(!viewKind&&active&&!initial){
+    routeScroll=window.scrollY;
+    origin=document.activeElement;
+    listScroll=0;
+   }
+   if(viewKind==='reports')listScroll=window.scrollY;
+   if(viewKind){
+    document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+    if(dialog.open)dialog.close();
+   }
+   viewKind=active?item?.kind||'reports':'';
+   title.hidden=layout.hidden=active;
+   if(info&&!canImport)info.hidden=active;
+   setReports(active);
+   if(!active){
+    screen.remove();
+    document.title=originalTitle;
+    const target=['#history','#methods','#import','#full'].includes(hash)&&root.querySelector(hash);
+    if(target)target.scrollIntoView({block:'start'});
+    else{
+     if(origin?.isConnected)origin.focus({preventScroll:true});
+     window.scrollTo({top:routeScroll,behavior:'instant'});
+    }
+    return;
+   }
+   const heading=item?resultName(item.kind):T.reports;
+   const back=item?'#reports':'#home';
+   document.title=heading+' · '+T.title+' · Selfmio';
+   screen.innerHTML='<header class="pref-header"><a class="profile-back" href="'+back+'">'+icon('right',17)+
+    esc(item?T.allReports:J.route)+'</a><span aria-hidden="true">/</span><h1 tabindex="-1">'+esc(heading)+'</h1>'+
+    (item?'<a class="report-route" href="#home">'+icon('flag',17)+esc(J.route)+'</a>':'')+'</header>';
+   screen.append(item?reading(item):reportList);
+   if(!screen.isConnected)layout.before(screen);
+   if(!initial)screen.querySelector('h1').focus({preventScroll:true});
+   window.scrollTo({top:item?0:listScroll,behavior:'instant'});
+  };
+  if(location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))changeReport(true);
   return;
  }
 }
 
    // Only animate new progress. Replay from base camp is a separate action.
+   // Without the journey script the original timeline is the result viewer.
+   for(const link of root.querySelectorAll('.report-open')){
+     const k=link.hash.slice(8);
+     if(p[k])link.href='#step-'+k;
+     else link.closest('.free-row').remove();
+   }
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
    trail.climb(lastCount??Math.max(0,count-arrival),count);
@@ -1719,7 +1769,7 @@ if(window.smAccount){
    return `<section id="full" class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
-   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   ${account?.owned?'<a href="#reports">'+T.owned+' '+T.arrow+'</a>':`
    <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
    ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
    <small>${T.creditRule}</small>
@@ -1830,7 +1880,9 @@ if(window.smAccount){
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
       if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
       if(!r.covered)throw Error(T.bank);
-      dialog.close();await refresh();msg(T.preparing);poll(0);
+      dialog.close();
+      history.replaceState(null,'','#reports');
+      await refresh();msg(T.preparing);poll(0);
    });
  }
  async function refresh(){
@@ -1877,10 +1929,7 @@ if(window.smAccount){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   if(link.matches('.sm-result-row')){
-     render();
-     msg(T.changed,true);
-   }else run(()=>reportInfo(k));
+   run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -1941,6 +1990,7 @@ if(window.smAccount){
    if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
      if(dialog.open)dialog.close();
      msg('');render();
+     if(viewKind)return;
      const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
      if(destination)destination.scrollIntoView({block:'start'});
      else{
@@ -1949,11 +1999,9 @@ if(window.smAccount){
      }
      return;
    }
-   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
-   render();
-   const target=location.hash&&document.getElementById(location.hash.slice(1));
-   if(target)target.scrollIntoView({block:'start'});
-   else window.scrollTo({top:0,behavior:'instant'});
+   if(changeReport&&(viewKind||location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))){
+     changeReport();
+   }
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{
@@ -1973,7 +2021,7 @@ if(window.smAccount){
        else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&location.hash==='#settings'&&!account)login();
-     if(!order&&['#reports','#import','#full'].includes(location.hash)){
+     if(!order&&!viewKind&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
      }
@@ -1985,4 +2033,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Личный кабинет","login":"Войти","logout":"Выйти","loading":"Загружаем результаты с этого устройства…","noscript":"Для входа и сохранения результатов включите JavaScript.","go":"Перейти в кабинет","intro":"Сохраните результаты, откройте общие выводы и найдите купленные отчёты.","savedIntro":"Ваши сохранённые результаты и личные отчёты.","ready":"Пять методик в одном профиле. Посмотрите, как связаны ваши результаты.","device":"На этом устройстве","importLocal":"Добавить результаты с устройства","saveLogin":"Войти и сохранить результаты","mailLogin":"Войти по почте","found":"Выберите, какие результаты добавить в кабинет и на карту.","next":"Следующий тест","resume":"Продолжить с 41-го вопроса","minutes":"{n} мин","ahead":"Впереди","derived":"Из «Большой пятёрки»","free":"Пройти бесплатно","myTests":"Мои тесты","overlap":"40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.","reports":"Мои отчёты","freeReports":"Бесплатные отчёты","purchases":"Покупки","freeEmpty":"Пройдите тест, чтобы скачать первый бесплатный отчёт.","freeError":"Не удалось подготовить PDF. Попробуйте ещё раз.","emptyReports":"Здесь появятся оплаченные личные отчёты.","orderEmail":"Войдите с почтой, которую указали при покупке.","retention":"Готовые PDF доступны для скачивания 30 дней. Сохраните нужные файлы.","refresh":"Проверить готовность","findReports":"Войти и найти отчёты","download":"Скачать PDF до","checkMail":"Проверьте письмо с отчётом. Новые файлы появляются после сборки.","history":"История","historyInfo":"Записи хранятся 365 дней. По ним восстанавливаются маршрут и достижения. Повторное прохождение обновляет результат и сохраняет порядок точек.","remove":"Удалить запись","erase":"Удалить профиль и выйти","removeQ":"Удалить запись?","eraseQ":"Удалить профиль?","removeInfo":"Запись исчезнет из истории.","eraseInfo":"Удалятся настройки и сохранённые результаты, отключатся личные рассылки и напоминания, завершатся все сеансы.","stays":"Заказы и данные тестов на устройстве сохранятся.","deleted":"Удалено.","stable":"Эмоциональная устойчивость","mixed":"Смешанный стиль без явного лидера","below":"ниже среднего","average":"в среднем диапазоне","above":"выше среднего","diff":"Разница выборов от −24 до +24","percentiles":"Ориентировочные процентили BFAS","scales":"Баллы из 20","means":"Средние оценки из 5","negotiation":"Как я веду переговоры","tasks":"Какие задачи меня увлекают","intimacy":"Как я говорю о близости","pressure":"Что меняется под нагрузкой","team":"Как я работаю в команде","social":"В DISC заметен стиль I, а энтузиазм выражен сильнее напористости. Вам может быть легче установить контакт, чем назвать цену. Запишите минимально приемлемые условия до встречи.","ask":"Прежде чем предложить свой вариант, спросите, что для собеседника важнее всего.","pause":"Если хочется согласиться ради спокойствия, попросите время сверить сроки.","terms":"Сначала назовите одно важное для вас условие, затем предложите варианты.","plan":"Сравните две задачи из интересующей области по чёткости требований. Как меняется ваше желание начать, когда есть план?","trial":"Выберите короткую пробу в этой области. Отметьте, что помогло начать работу без подробного плана.","anxiety":"Ожидание ответа может вызывать тревогу.","distance":"В непростом разговоре может понадобиться дистанция.","support":"Вспомните, как вы просили о поддержке.","simple":"Начните с одной конкретной просьбы, которую легко произнести.","clarify":"Сформулируйте просьбу и уточните, что сейчас удобно другому человеку.","rush":"Возможно, вам хочется решить вопрос сразу.","usual":"Вспомните, как вы обычно договариваетесь.","rethink":"Под нагрузкой отложите ответ на десять минут и сравните обе версии.","urgent":"На срочной задаче уточните у коллеги, совпадает ли ваше ощущение срочности.","pitch":"Попробуйте представить идею команде и отдельно оцените, понравилась ли сама работа.","project":"Возьмите в проекте одну задачу из близкой вам области. Уточните, какой результат от вас ждут.","send":"Пришлём ссылку для входа и код. Для доступа к покупкам используйте адрес из заказа.","consentLogin":"Даю согласие на [обработку данных] для входа в кабинет и поиска моих заказов.","getLink":"Получить ссылку и код","codeHelp":"Не приходит код?","inbox":"Проверьте почту","codeHint":"Нажмите «Войти в кабинет» в письме или введите код здесь. Ссылка и код действуют 10 минут.","code":"Код из письма","resend":"Другой адрес или новое письмо","cookie":"Разрешите cookie для сайта и войдите ещё раз.","switchQ":"Сменить кабинет?","switchTo":"Перейти в другой кабинет","saveTitle":"Сохранить мои результаты","choose":"Выберите свои результаты. Сохраним дату и итоговые показатели, чтобы вы могли открыть их и продолжить маршрут на другом устройстве.","consentSave":"Разрешаю хранить выбранные результаты 365 дней и использовать их для маршрута. В полный портрет входят только пять основных разделов.","save":"Сохранить выбранные","select":"Выберите хотя бы один результат.","saved":"Результаты и маршрут сохранены.","consentTitle":"Обработка данных","signedOut":"Вы вышли. Результаты тестов в этом браузере остаются на устройстве.","refreshed":"Список отчётов обновлён.","full":"Полный портрет личности","pages":"Персональный PDF на русском · 10 страниц","pitchPdf":"Как обсудить цену, подобрать рабочие задачи и договориться о паузе в споре. С примерами фраз и планом на четыре недели.","sample":"Посмотреть пример PDF","price":"Цена","credited":"Зачтено покупок","due":"К доплате","creditRule":"Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.","calc":"Войти и узнать доплату","checkout":"Оформить за","noCharge":"Получить без доплаты","needAll":"Для заказа сохраните результаты всех методик.","snapshot":"Один PDF по последним сохранённым результатам. Повторное прохождение не изменит купленный отчёт.","delivery":"Отправим на почту в течение 24 часов.","name":"Имя для обложки","consentBuy":"Даю согласие на обработку данных для подготовки и получения отчёта.","accept":"Принимаю условия оферты.","pay":"Оплатить","preparing":"Доплата не требуется. Готовим ваш отчёт.","readyPdf":"Отчёт готов. Скачать его можно в разделе «Мои отчёты».","failed":"Платёж не завершён. Можно повторить оформление.","verifying":"Проверяем оплату. Готовый отчёт появится в кабинете и придёт на почту.","transfer":"Перенести баллы в кабинет","transferNote":"Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.","storage":"Хранилище вкладки недоступно. Разрешите хранение данных сайта.","limit":"Слишком много попыток. Попробуйте позже.","relogin":"Войдите заново, чтобы увидеть сохранённые результаты.","emailError":"Проверьте адрес электронной почты.","mailError":"Не удалось отправить письмо. Повторите через минуту.","badCode":"Проверьте код. Если прошло 10 минут, запросите новое письмо.","codeLimit":"Попытки ввода кода закончились. Войдите по ссылке из письма.","badLink":"Ссылка недействительна или уже использована. Запросите новое письмо.","wrongAccount":"Ссылка ведёт в другой кабинет.","badName":"Укажите имя кириллицей или латиницей и проверьте согласие.","changed":"Результаты или сумма изменились. Обновите страницу перед заказом.","owned":"Портрет уже оформлен. Проверьте раздел отчётов.","open":"Есть незавершённый заказ с другими условиями. Повторите через час.","pending":"Платёжная ссылка готовится. Повторите через минуту.","file":"Файл больше не доступен. Проверьте письмо с отчётом.","data":"Не удалось добавить результат. Проверьте данные теста.","missing":"Сохраните все результаты в кабинете.","fullHistory":"В истории 200 записей. Удалите старую запись.","disabled":"Сейчас оформление недоступно. Ваш прогресс сохранён.","bank":"Банк не создал ссылку. Повторите позже.","offline":"Нет связи с сервером. Проверьте подключение и повторите.","whyDisc":"Узнайте, как вы ведёте себя в разговоре.","whyBigFive":"Что помогает вам отстаивать свои условия и как вы реагируете на давление?","whyTemperament":"Узнайте, как вы реагируете на перемены.","whyCareer":"Сравните свои интересы с привычным способом решать задачи.","whyAttachment":"Посмотрите, как вы говорите о поддержке и личных границах.","journey":"Личный кабинет","interests":"Что вам сейчас интересно?","topicCareer":"Карьера","topicPair":"Отношения","topicTalk":"Общение","careerQuestion":"Какая работа меня увлечёт?","pairQuestion":"Как говорить о близости?","talkQuestion":"Как отстоять свои условия?","remaining":"Осталось тестов: {n}","summit":"Вы на вершине!","filled":"Заполнено {n} из 5 разделов","replay":"Повторить подъём","goal":"Ваша цель","report":"Отчёт","moreTests":"Другие тесты","outside":"Эти тесты бесплатны и не влияют на заполнение портрета.","discAgain":"Пройти тест ещё раз","discSync":"Сохранить график DISC","discNetOnly":"Для этого прохождения сохранена только итоговая линия. Если ответы ещё есть в другом браузере, откройте в нём личный кабинет и нажмите «Сохранить график DISC».","again":"Пройти ещё раз","careerBenefit":"Сравните свои интересы и получите три профессии с заданием, чтобы попробовать себя в новой роли.","pairBenefit":"Узнайте, как вы реагируете на дистанцию в паре и как попросить о поддержке.","talkBenefit":"Узнайте, как ваш стиль общения влияет на переговоры и принятие решений.","matchNeeded":"Для заказа нужны ответы на этом устройстве. Если их нет, пройдите тест заново.","combineTests":"Сравните результат теста «{test}» с «Большой пятёркой». Вы получите общий вывод по двум тестам и совет, который можно попробовать на практике.","helpLogin":"Не приходит код для входа","helpOrder":"Оплата и возвраты","reportPrice":"790 ₽","allTests":"Все тесты","anxietyTitle":"Семь вечеров без спешки","anxietyOpen":"Открыть практикум","lang":"ru","locale":"ru-RU","arrow":"→","names":{"disc":["Доминирование","Влияние","Постоянство","Добросовестность"],"bf":["Открытость опыту","Добросовестность","Экстраверсия","Доброжелательность","Нейротизм","Интеллектуальность","Восприимчивость","Собранность","Упорядоченность","Энтузиазм","Напористость","Сочувствие","Уважительность","Вспыльчивость","Тревожность"],"tp":["Экстраверсия","Эмоциональная устойчивость"],"career":["Практика","Исследования","Творчество","Помощь людям","Предпринимательство","Организация"],"at":["Тревога за отношения","Избегание близости"]},"titles":{"disc":"DISC","bf":"Большая пятёрка","tp":"Темперамент","career":"Профориентация","at":"Привязанность"},"flat":"Все направления набрали поровну","weak":"Пока нет ярко выраженного интереса","reasons":{"disc":"Узнайте, как вы ведёте себя в разговоре.","bf":"Что помогает вам отстаивать свои условия и как вы реагируете на давление?","tp":"Узнайте, как вы реагируете на перемены.","career":"Сравните свои интересы с привычным способом решать задачи.","at":"Посмотрите, как вы говорите о поддержке и личных границах."},"sampleUrl":"example.pdf","take":"Пройти тест","continueTest":"Пройти «Большую пятёрку»","email":"E-mail","delete":"Удалить","offer":"Оферта","freeModule":"free-report.js?v=91aced8fb48c","freeDownload":"Скачать PDF","freeWait":"Готовим PDF…","j":{"p1":"Сила характера","p2":"Новые горизонты","p3":"Внутренний огонь","p4":"Гармония","route":"Маршрут","tests":"Мои тесты","reports":"Отчёты","ideas":"Открытия","awards":"Достижения","optional":"По желанию","result":"Результат","open":"Открыть","first":"Первый шаг","joined":"Новая связь","three":"Три вершины","how":"Как получить","won":"Получено","nextPrize":"Следующая награда","bought":"Отчёт куплен","one":"Пройдите любой тест на одной из трёх основных вершин.","pair":"Пройдите оба теста из любой пары ниже.","all":"Откройте все разделы этой вершины.","summit":"Откройте десять основных разделов. «Гармония» проходится по желанию.","complete":"Все основные вершины пройдены","c1":"Сравните, как вы влияете на людей по DISC, с тем, насколько вам свойственно искать общение по Big Five. Когда вы охотно берёте слово?","c2":"Сопоставьте стиль общения по DISC и ваши решения в эмоциональных ситуациях. Вспомните, когда полезнее спросить, хочет ли человек выговориться или вместе найти решение.","c3":"Вспомните сложный разговор. Что помогло заметить закономерность в задаче, а что подсказало, как отреагирует собеседник?","c4":"Сопоставьте свой способ принимать решения с мотивами из эннеаграммы. Что для вас важнее при выборе новой задачи?","start":"Выберите первый тест на карте","prev":"Предыдущая вершина","next":"Следующая вершина","jump":"Завершить","reached":"Вы на вершине","two":"1 тест, 2 раздела","firstStop":"Первая точка","nextStop":"Следующая точка","save":"Сохранить в кабинете","here":"Продолжите маршрут на другом устройстве.","savePrivate":"Перенести балл в эту вкладку. Для сохранения в кабинете вы зададите пароль.","resume":"В кабинете можно сохранить все 11 результатов. Маршрут и достижения восстановятся при входе с той же почтой.","choose":"Выбрать тест","plan":"План развития","scales":"Показатели по шкалам","pickReport":"Выбрать отчёт","from":"от","socMid":"Среднее значение","or":"или","noType":"Нет однозначного типа","max20":"По каждой шкале можно набрать до 20 баллов.","openScore":"Открыть результат","selectAll":"Выбрать все","selectOther":"Выбрать все, кроме тревожности","clear":"Снять выбор","privateConsent":"Разрешаю хранить дату, отметку о прохождении и зашифрованный балл GAD-7.","password":"Придумайте пароль для результата","length":"От 10 символов. Сохраните пароль отдельно. Без него открыть балл на другом устройстве или восстановить его через почту не получится.","repeat":"Повторите пароль","decrypt":"Пароль для этого результата","unsupported":"Для защиты результата нужен браузер с поддержкой Web Crypto.","mismatch":"Проверьте длину и совпадение паролей.","wrong":"Не удалось открыть результат. Проверьте пароль.","history":"Записи хранятся 365 дней. По ним восстанавливаются маршрут и достижения. Повторное прохождение обновляет результат и сохраняет порядок точек.","privacy":"Ответы и записи остаются в браузере. В статистику передаётся только факт начала и завершения теста. По отдельному выбору в кабинете можно сохранить дату и зашифрованный балл. Пароль остаётся у вас.","noNew":"В этой вкладке нет новых результатов. Вернитесь к тесту и нажмите «Сохранить в кабинете».","need":"Для заказа сохраните пять разделов портрета.","saveOk":"Результаты и маршрут сохранены.","account":"Личный кабинет","settings":"Настройки","portrait":"Личный кабинет","pdf":"Краткий PDF","myRoute":"Мой маршрут","lang":"ru","close":"Закрыть","derived":"Из «Большой пятёрки»","nextTest":"Следующий тест","overlap":"40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.","transferNote":"Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.","testsTitle":"Мои тесты","storage":"Хранилище вкладки недоступно. Разрешите хранение данных сайта.","credit":"Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.","full":"Полный портрет личности","report":"Отчёт","quick":"9 мин","paidPair":"DISC на двоих","team":"DISC для команды","duo":"Big Five на двоих","eqName":"Эмоциональный интеллект","eqCount":"Для каждой темы показано, сколько раз из четырёх вы выбрали «Часто» или «Всегда».","mixed":"Смешанный профиль","iqLabels":["Матрицы","Пространственное мышление","Числовые ряды","Словесные задачи"],"iqPoints":"Условные баллы за задания","iqRight":"Верно решено","iqSkip":"Пропущено заданий","iqInfo":"Эта шкала не измеряет IQ.","sep":" из "},"settings":{"title":"Настройки","first":"Имя","last":"Фамилия","optional":"Необязательно","avatar":"Аватар","animals":"Лиса,Сова,Медведь,Заяц,Кот,Енот,Панда,Инициалы","identity":"Имя и фамилия необязательны. Подставим их при покупке личного отчёта. Перед оплатой их можно изменить.","interests":"Что вам сейчас интересно?","mail":"Подписки","tips":"Советы по результатам","tipsHint":"Практические упражнения по итогам ваших тестов.","news":"Новые тесты и отчёты","newsHint":"Новости о методиках и разборах Selfmio.","offers":"Скидки и акции","offersHint":"Специальные предложения на отчёты и наборы.","language":"Язык рассылок","stop":"Отписаться от всех рассылок","undo":"Вернуть выбранные рассылки","off":"Все рассылки отключены","service":"Коды входа, чеки и запрошенные отчёты будут приходить при любых настройках.","reminder":"Напоминание о повторном тесте","delay":"Когда прислать письмо","choose":"Тест","none":"Не напоминать","m3":"Через 3 месяца","m6":"Через 6 месяцев","m12":"Через 12 месяцев","again":"Вы просили напомнить о тесте. Пройдите его снова, когда вам будет удобно.","take":"Пройти тест ещё раз","sessions":"Устройства и вход","current":"Это устройство","other":"Другой сеанс","since":"Вход","end":"Выйти на всех других устройствах","ended":"Другие сеансы завершены.","cancel":"Отмена","save":"Сохранить изменения","saved":"Настройки сохранены.","saveFailed":"Не удалось сохранить настройки. Повторите попытку через минуту.","stale":"Настройки изменились. Обновите страницу и повторите выбор.","invalid":"Используйте буквы, пробелы, дефисы и апострофы. Имя и фамилия вместе до 60 знаков.","terms":"Сохраняя настройки, я соглашаюсь получать только выбранные рассылки и напоминание, если оно включено.","policy":"В настройках по вашему выбору сохраняются имя, фамилия, аватар и тема для рекомендаций до удаления или изменения. Имя можно изменить перед заказом. Храним язык и выбор рассылок, а для разового напоминания — тест и дату. Отключите их в настройках или по ссылке в письме. История выбора хранится три года. В настройках можно завершить другие сеансы.","erase":"Удалятся настройки и сохранённые результаты, отключатся личные рассылки и напоминания, завершатся все сеансы.","tests":{"disc":"DISC","bf":"Big Five","tp":"Темперамент","career":"Профориентация","at":"Привязанность","iq":"IQ","eq":"EQ","types":"16 типов личности","socionics":"Соционика","enneagram":"Эннеаграмма","anxiety":"Тревожность"}},"reader":{"standard":"Расширенный","premium":"Премиальный","close":"Закрыть","prev":"Назад","next":"Далее"},"disc":{"intro":{"D":"Вы быстро решаете, с чего начать, и берёте дело в свои руки. Вам важно видеть результат и иметь право менять план.","I":"Вы легко знакомитесь и увлекаете людей идеями. Рутина быстро вас утомляет.","S":"Вы держите слово, доводите начатое до конца и помогаете людям договориться. Вам важны доверие и предсказуемость.","C":"Прежде чем принять решение, вы сверяете факты и уточняете требования. Вам важно понимать, по каким критериям оценят работу.","DI":"Вы быстро выбираете направление и увлекаете за собой других. В пылу разговора можете пообещать больше, чем успеет команда.","DC":"Вы разбираете сложную задачу по частям и проверяете, на чём основан план. Ваши вопросы порой звучат жёстче, чем вы хотели.","DS":"Вы предпочитаете сами решать, как идти к цели. Когда приоритеты ясны, вы спокойно доводите дело до конца.","ID":"Вы умеете заинтересовать людей и часто берёте на себя руководство проектом. На детали иногда не хватает времени.","IS":"Вы замечаете, кому в команде нужна поддержка. Бывает трудно сказать человеку, что его работу придётся переделать.","IC":"Вы умеете подать идею так, чтобы её запомнили, и подкрепить её фактами. Иногда хочется ещё раз всё проверить перед выступлением.","SI":"Вы выслушиваете обе стороны и находите то, с чем все согласны. Собственные возражения порой оставляете при себе.","SC":"Вам удобно работать в понятном порядке и проверять детали по ходу дела. Внезапная смена планов может сбить вас с ритма.","SD":"Вы умеете долго и терпеливо работать над одной задачей. Если план кажется вам верным, вас трудно переубедить.","CD":"Вы быстро замечаете неточности и прямо говорите о них. Коллегам бывает легче принять ваши замечания, если вы объясняете, на что влияет ошибка.","CS":"Вы тщательно проверяете детали и доверяете проверенным методам. Вам проще начать, когда заранее понятно, каким должен быть результат.","CI":"Вы умеете разобраться в сложной теме и объяснить её простыми словами. Иногда откладываете разговор, пока не проверите последнюю деталь."},"display":{"how":"Как читать график","net":"Итог"},"keys":{"D":"Доминирование","I":"Влияние","S":"Постоянство","C":"Добросовестность"},"again":"Пройти тест ещё раз","buy":"Купить отчёт за {price}","ui":{"report.graphTitle":"Профиль DISC","report.graphAria":"График профиля DISC","report.legendNet":"Итоговый профиль","report.legendMost":"Внешний образ","report.legendLeast":"Естественное Я","report.statsTitle":"Выраженность стилей","report.traits":"Ключевые черты","report.howto":"\u003cb>Как читать.\u003c/b> Итоговый профиль — разница между ответами «больше всего» и «меньше всего». Внешний образ — то, как вы стараетесь вести себя на работе. Естественное Я — как вы ведёте себя, когда не задумываетесь об этом. Значения выше середины (50%) считаются выраженными."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 типов личности",4,5],"socionics":["Соционика",4,32],"enneagram":["Эннеаграмма",9,20],"anxiety":["Тревожность",1,21]},"labels":["Общение","Уединение","Факты","Возможности","Логика","Ценности","План","Гибкость"],"names":["Организатор процессов","Практик в движении","Координатор заботы","Создатель атмосферы","Архитектор решений","Инициатор идей","Наставник команды","Искатель связей","Хранитель порядка","Мастер эксперимента","Надёжная опора","Наблюдатель деталей","Проектировщик систем","Исследователь","Проводник перемен","Искатель смысла"],"types":["Реформатор","Помощник","Достигатель","Индивидуалист","Исследователь","Скептик","Энтузиаст","Защитник","Миротворец"],"socio":["ЭСИ (Драйзер) · Этико-сенсорный интроверт","СЭИ (Дюма) · Сенсорно-этический интроверт","ЛСИ (Максим Горький) · Логико-сенсорный интроверт","СЛИ (Габен) · Сенсорно-логический интроверт","ЭИИ (Достоевский) · Этико-интуитивный интроверт","ИЭИ (Есенин) · Интуитивно-этический интроверт","ЛИИ (Робеспьер) · Логико-интуитивный интроверт","ИЛИ (Бальзак) · Интуитивно-логический интроверт","ЭСЭ (Гюго) · Этико-сенсорный экстраверт","СЭЭ (Наполеон) · Сенсорно-этический экстраверт","ЛСЭ (Штирлиц) · Логико-сенсорный экстраверт","СЛЭ (Жуков) · Сенсорно-логический экстраверт","ЭИЭ (Гамлет) · Этико-интуитивный экстраверт","ИЭЭ (Гексли) · Интуитивно-этический экстраверт","ЛИЭ (Джек Лондон) · Логико-интуитивный экстраверт","ИЛЭ (Дон Кихот) · Интуитивно-логический экстраверт"],"axes":[["Интроверсия","Экстраверсия"],["Сенсорика","Интуиция"],["Этика","Логика"],["Рациональность","Иррациональность"]],"topics":["Внимание к себе","Пауза перед ответом","Проверка догадок","Поддержка","Разговор о чувствах"],"levels":["Минимальные проявления тревоги","Лёгкие проявления тревоги","Умеренные проявления тревоги","Выраженные проявления тревоги"],"note":["Ответы и записи остаются в браузере. В статистику передаётся только факт начала и завершения теста. По отдельному выбору в кабинете можно сохранить дату и зашифрованный балл. Пароль остаётся у вас.","Оценка отражает частоту симптомов за две недели. Она не устанавливает диагноз и не определяет ваш характер.","Если тревога мешает обычной жизни или не проходит, обратитесь к врачу или клиническому психологу. При непосредственной опасности позвоните в местную экстренную службу.","Обсудите результат со специалистом. Можно взять на встречу пример недавней ситуации и рассказать, что стало труднее делать."]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Личный кабинет","login":"Войти","logout":"Выйти","loading":"Загружаем результаты с этого устройства…","noscript":"Для входа и сохранения результатов включите JavaScript.","go":"Перейти в кабинет","intro":"Сохраните результаты, откройте общие выводы и найдите купленные отчёты.","savedIntro":"Ваши сохранённые результаты и личные отчёты.","ready":"Пять методик в одном профиле. Посмотрите, как связаны ваши результаты.","device":"На этом устройстве","importLocal":"Добавить результаты с устройства","saveLogin":"Войти и сохранить результаты","mailLogin":"Войти по почте","found":"Выберите, какие результаты добавить в кабинет и на карту.","next":"Следующий тест","resume":"Продолжить с 41-го вопроса","minutes":"{n} мин","ahead":"Впереди","derived":"Из «Большой пятёрки»","free":"Пройти бесплатно","myTests":"Мои тесты","overlap":"40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.","reports":"Мои отчёты","allReports":"Все отчёты","resultPage":"Результат на странице теста","freeReports":"Бесплатные отчёты","purchases":"Покупки","freeEmpty":"Пройдите тест, чтобы увидеть здесь свой результат.","freeError":"Не удалось подготовить PDF. Попробуйте ещё раз.","emptyReports":"Здесь появятся оплаченные личные отчёты.","orderEmail":"Войдите с почтой, которую указали при покупке.","retention":"Готовые PDF доступны для скачивания 30 дней. Сохраните нужные файлы.","refresh":"Проверить готовность","findReports":"Войти и найти отчёты","download":"Скачать PDF до","checkMail":"Проверьте письмо с отчётом. Новые файлы появляются после сборки.","history":"История","historyInfo":"Записи хранятся 365 дней. По ним восстанавливаются маршрут и достижения. Повторное прохождение обновляет результат и сохраняет порядок точек.","remove":"Удалить запись","erase":"Удалить профиль и выйти","removeQ":"Удалить запись?","eraseQ":"Удалить профиль?","removeInfo":"Запись исчезнет из истории.","eraseInfo":"Удалятся настройки и сохранённые результаты, отключатся личные рассылки и напоминания, завершатся все сеансы.","stays":"Заказы и данные тестов на устройстве сохранятся.","deleted":"Удалено.","stable":"Эмоциональная устойчивость","mixed":"Смешанный стиль без явного лидера","below":"ниже среднего","average":"в среднем диапазоне","above":"выше среднего","diff":"Разница выборов от −24 до +24","percentiles":"Ориентировочные процентили BFAS","scales":"Баллы из 20","means":"Средние оценки из 5","negotiation":"Как я веду переговоры","tasks":"Какие задачи меня увлекают","intimacy":"Как я говорю о близости","pressure":"Что меняется под нагрузкой","team":"Как я работаю в команде","social":"В DISC заметен стиль I, а энтузиазм выражен сильнее напористости. Вам может быть легче установить контакт, чем назвать цену. Запишите минимально приемлемые условия до встречи.","ask":"Прежде чем предложить свой вариант, спросите, что для собеседника важнее всего.","pause":"Если хочется согласиться ради спокойствия, попросите время сверить сроки.","terms":"Сначала назовите одно важное для вас условие, затем предложите варианты.","plan":"Сравните две задачи из интересующей области по чёткости требований. Как меняется ваше желание начать, когда есть план?","trial":"Выберите короткую пробу в этой области. Отметьте, что помогло начать работу без подробного плана.","anxiety":"Ожидание ответа может вызывать тревогу.","distance":"В непростом разговоре может понадобиться дистанция.","support":"Вспомните, как вы просили о поддержке.","simple":"Начните с одной конкретной просьбы, которую легко произнести.","clarify":"Сформулируйте просьбу и уточните, что сейчас удобно другому человеку.","rush":"Возможно, вам хочется решить вопрос сразу.","usual":"Вспомните, как вы обычно договариваетесь.","rethink":"Под нагрузкой отложите ответ на десять минут и сравните обе версии.","urgent":"На срочной задаче уточните у коллеги, совпадает ли ваше ощущение срочности.","pitch":"Попробуйте представить идею команде и отдельно оцените, понравилась ли сама работа.","project":"Возьмите в проекте одну задачу из близкой вам области. Уточните, какой результат от вас ждут.","send":"Пришлём ссылку для входа и код. Для доступа к покупкам используйте адрес из заказа.","consentLogin":"Даю согласие на [обработку данных] для входа в кабинет и поиска моих заказов.","getLink":"Получить ссылку и код","codeHelp":"Не приходит код?","inbox":"Проверьте почту","codeHint":"Нажмите «Войти в кабинет» в письме или введите код здесь. Ссылка и код действуют 10 минут.","code":"Код из письма","resend":"Другой адрес или новое письмо","cookie":"Разрешите cookie для сайта и войдите ещё раз.","switchQ":"Сменить кабинет?","switchTo":"Перейти в другой кабинет","saveTitle":"Сохранить мои результаты","choose":"Выберите свои результаты. Сохраним дату и итоговые показатели, чтобы вы могли открыть их и продолжить маршрут на другом устройстве.","consentSave":"Разрешаю хранить выбранные результаты 365 дней и использовать их для маршрута. В полный портрет входят только пять основных разделов.","save":"Сохранить выбранные","select":"Выберите хотя бы один результат.","saved":"Результаты и маршрут сохранены.","consentTitle":"Обработка данных","signedOut":"Вы вышли. Результаты тестов в этом браузере остаются на устройстве.","refreshed":"Список отчётов обновлён.","full":"Полный портрет личности","pages":"Персональный PDF на русском · 10 страниц","pitchPdf":"Как обсудить цену, подобрать рабочие задачи и договориться о паузе в споре. С примерами фраз и планом на четыре недели.","sample":"Посмотреть пример PDF","price":"Цена","credited":"Зачтено покупок","due":"К доплате","creditRule":"Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.","calc":"Войти и узнать доплату","checkout":"Оформить за","noCharge":"Получить без доплаты","needAll":"Для заказа сохраните результаты всех методик.","snapshot":"Один PDF по последним сохранённым результатам. Повторное прохождение не изменит купленный отчёт.","delivery":"Отправим на почту в течение 24 часов.","name":"Имя для обложки","consentBuy":"Даю согласие на обработку данных для подготовки и получения отчёта.","accept":"Принимаю условия оферты.","pay":"Оплатить","preparing":"Доплата не требуется. Готовим ваш отчёт.","readyPdf":"Отчёт готов. Скачать его можно в разделе «Мои отчёты».","failed":"Платёж не завершён. Можно повторить оформление.","verifying":"Проверяем оплату. Готовый отчёт появится в кабинете и придёт на почту.","transfer":"Перенести баллы в кабинет","transferNote":"Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.","storage":"Хранилище вкладки недоступно. Разрешите хранение данных сайта.","limit":"Слишком много попыток. Попробуйте позже.","relogin":"Войдите заново, чтобы увидеть сохранённые результаты.","emailError":"Проверьте адрес электронной почты.","mailError":"Не удалось отправить письмо. Повторите через минуту.","badCode":"Проверьте код. Если прошло 10 минут, запросите новое письмо.","codeLimit":"Попытки ввода кода закончились. Войдите по ссылке из письма.","badLink":"Ссылка недействительна или уже использована. Запросите новое письмо.","wrongAccount":"Ссылка ведёт в другой кабинет.","badName":"Укажите имя кириллицей или латиницей и проверьте согласие.","changed":"Результаты или сумма изменились. Обновите страницу перед заказом.","owned":"Портрет уже оформлен. Проверьте раздел отчётов.","open":"Есть незавершённый заказ с другими условиями. Повторите через час.","pending":"Платёжная ссылка готовится. Повторите через минуту.","file":"Файл больше не доступен. Проверьте письмо с отчётом.","data":"Не удалось добавить результат. Проверьте данные теста.","missing":"Сохраните все результаты в кабинете.","fullHistory":"В истории 200 записей. Удалите старую запись.","disabled":"Сейчас оформление недоступно. Ваш прогресс сохранён.","bank":"Банк не создал ссылку. Повторите позже.","offline":"Нет связи с сервером. Проверьте подключение и повторите.","whyDisc":"Узнайте, как вы ведёте себя в разговоре.","whyBigFive":"Что помогает вам отстаивать свои условия и как вы реагируете на давление?","whyTemperament":"Узнайте, как вы реагируете на перемены.","whyCareer":"Сравните свои интересы с привычным способом решать задачи.","whyAttachment":"Посмотрите, как вы говорите о поддержке и личных границах.","journey":"Личный кабинет","interests":"Что вам сейчас интересно?","topicCareer":"Карьера","topicPair":"Отношения","topicTalk":"Общение","careerQuestion":"Какая работа меня увлечёт?","pairQuestion":"Как говорить о близости?","talkQuestion":"Как отстоять свои условия?","remaining":"Осталось тестов: {n}","summit":"Вы на вершине!","filled":"Заполнено {n} из 5 разделов","replay":"Повторить подъём","goal":"Ваша цель","report":"Отчёт","moreTests":"Другие тесты","outside":"Эти тесты бесплатны и не влияют на заполнение портрета.","discAgain":"Пройти тест ещё раз","discSync":"Сохранить график DISC","discNetOnly":"Для этого прохождения сохранена только итоговая линия. Если ответы ещё есть в другом браузере, откройте в нём личный кабинет и нажмите «Сохранить график DISC».","again":"Пройти ещё раз","careerBenefit":"Сравните свои интересы и получите три профессии с заданием, чтобы попробовать себя в новой роли.","pairBenefit":"Узнайте, как вы реагируете на дистанцию в паре и как попросить о поддержке.","talkBenefit":"Узнайте, как ваш стиль общения влияет на переговоры и принятие решений.","matchNeeded":"Для заказа нужны ответы на этом устройстве. Если их нет, пройдите тест заново.","combineTests":"Сравните результат теста «{test}» с «Большой пятёркой». Вы получите общий вывод по двум тестам и совет, который можно попробовать на практике.","helpLogin":"Не приходит код для входа","helpOrder":"Оплата и возвраты","reportPrice":"790 ₽","allTests":"Все тесты","anxietyTitle":"Семь вечеров без спешки","anxietyOpen":"Открыть практикум","lang":"ru","locale":"ru-RU","arrow":"→","names":{"disc":["Доминирование","Влияние","Постоянство","Добросовестность"],"bf":["Открытость опыту","Добросовестность","Экстраверсия","Доброжелательность","Нейротизм","Интеллектуальность","Восприимчивость","Собранность","Упорядоченность","Энтузиазм","Напористость","Сочувствие","Уважительность","Вспыльчивость","Тревожность"],"tp":["Экстраверсия","Эмоциональная устойчивость"],"career":["Практика","Исследования","Творчество","Помощь людям","Предпринимательство","Организация"],"at":["Тревога за отношения","Избегание близости"]},"titles":{"disc":"DISC","bf":"Большая пятёрка","tp":"Темперамент","career":"Профориентация","at":"Привязанность"},"flat":"Все направления набрали поровну","weak":"Пока нет ярко выраженного интереса","reasons":{"disc":"Узнайте, как вы ведёте себя в разговоре.","bf":"Что помогает вам отстаивать свои условия и как вы реагируете на давление?","tp":"Узнайте, как вы реагируете на перемены.","career":"Сравните свои интересы с привычным способом решать задачи.","at":"Посмотрите, как вы говорите о поддержке и личных границах."},"sampleUrl":"example.pdf","take":"Пройти тест","continueTest":"Пройти «Большую пятёрку»","email":"E-mail","delete":"Удалить","offer":"Оферта","freeModule":"free-report.js?v=91aced8fb48c","freeDownload":"Скачать PDF","freeWait":"Готовим PDF…","j":{"p1":"Сила характера","p2":"Новые горизонты","p3":"Внутренний огонь","p4":"Гармония","route":"Маршрут","tests":"Мои тесты","reports":"Отчёты","ideas":"Открытия","awards":"Достижения","optional":"По желанию","result":"Результат","open":"Открыть","first":"Первый шаг","joined":"Новая связь","three":"Три вершины","how":"Как получить","won":"Получено","nextPrize":"Следующая награда","bought":"Отчёт куплен","one":"Пройдите любой тест на одной из трёх основных вершин.","pair":"Пройдите оба теста из любой пары ниже.","all":"Откройте все разделы этой вершины.","summit":"Откройте десять основных разделов. «Гармония» проходится по желанию.","complete":"Все основные вершины пройдены","c1":"Сравните, как вы влияете на людей по DISC, с тем, насколько вам свойственно искать общение по Big Five. Когда вы охотно берёте слово?","c2":"Сопоставьте стиль общения по DISC и ваши решения в эмоциональных ситуациях. Вспомните, когда полезнее спросить, хочет ли человек выговориться или вместе найти решение.","c3":"Вспомните сложный разговор. Что помогло заметить закономерность в задаче, а что подсказало, как отреагирует собеседник?","c4":"Сопоставьте свой способ принимать решения с мотивами из эннеаграммы. Что для вас важнее при выборе новой задачи?","start":"Выберите первый тест на карте","prev":"Предыдущая вершина","next":"Следующая вершина","jump":"Завершить","reached":"Вы на вершине","two":"1 тест, 2 раздела","firstStop":"Первая точка","nextStop":"Следующая точка","save":"Сохранить в кабинете","here":"Продолжите маршрут на другом устройстве.","savePrivate":"Перенести балл в эту вкладку. Для сохранения в кабинете вы зададите пароль.","resume":"В кабинете можно сохранить все 11 результатов. Маршрут и достижения восстановятся при входе с той же почтой.","choose":"Выбрать тест","plan":"План развития","scales":"Показатели по шкалам","pickReport":"Выбрать отчёт","from":"от","socMid":"Среднее значение","or":"или","noType":"Нет однозначного типа","max20":"По каждой шкале можно набрать до 20 баллов.","openScore":"Открыть результат","selectAll":"Выбрать все","selectOther":"Выбрать все, кроме тревожности","clear":"Снять выбор","privateConsent":"Разрешаю хранить дату, отметку о прохождении и зашифрованный балл GAD-7.","password":"Придумайте пароль для результата","length":"От 10 символов. Сохраните пароль отдельно. Без него открыть балл на другом устройстве или восстановить его через почту не получится.","repeat":"Повторите пароль","decrypt":"Пароль для этого результата","unsupported":"Для защиты результата нужен браузер с поддержкой Web Crypto.","mismatch":"Проверьте длину и совпадение паролей.","wrong":"Не удалось открыть результат. Проверьте пароль.","history":"Записи хранятся 365 дней. По ним восстанавливаются маршрут и достижения. Повторное прохождение обновляет результат и сохраняет порядок точек.","privacy":"Ответы и записи остаются в браузере. В статистику передаётся только факт начала и завершения теста. По отдельному выбору в кабинете можно сохранить дату и зашифрованный балл. Пароль остаётся у вас.","noNew":"В этой вкладке нет новых результатов. Вернитесь к тесту и нажмите «Сохранить в кабинете».","need":"Для заказа сохраните пять разделов портрета.","saveOk":"Результаты и маршрут сохранены.","account":"Личный кабинет","settings":"Настройки","portrait":"Личный кабинет","pdf":"Краткий PDF","myRoute":"Мой маршрут","lang":"ru","close":"Закрыть","derived":"Из «Большой пятёрки»","nextTest":"Следующий тест","overlap":"40 вопросов темперамента входят в «Большую пятёрку». Полный тест открывает обе методики.","transferNote":"Две оценки и дата будут переданы в текущую вкладку кабинета. Сохранение на сервере вы выбираете отдельно.","testsTitle":"Мои тесты","storage":"Хранилище вкладки недоступно. Разрешите хранение данных сайта.","credit":"Учитываем оплаченные личные отчёты в рублях на эту почту без возвратов. Один полный портрет на адрес. Разовая покупка.","full":"Полный портрет личности","report":"Отчёт","quick":"9 мин","paidPair":"DISC на двоих","team":"DISC для команды","duo":"Big Five на двоих","eqName":"Эмоциональный интеллект","eqCount":"Для каждой темы показано, сколько раз из четырёх вы выбрали «Часто» или «Всегда».","mixed":"Смешанный профиль","iqLabels":["Матрицы","Пространственное мышление","Числовые ряды","Словесные задачи"],"iqPoints":"Условные баллы за задания","iqRight":"Верно решено","iqSkip":"Пропущено заданий","iqInfo":"Эта шкала не измеряет IQ.","sep":" из "},"settings":{"title":"Настройки","first":"Имя","last":"Фамилия","optional":"Необязательно","avatar":"Аватар","animals":"Лиса,Сова,Медведь,Заяц,Кот,Енот,Панда,Инициалы","identity":"Имя и фамилия необязательны. Подставим их при покупке личного отчёта. Перед оплатой их можно изменить.","interests":"Что вам сейчас интересно?","mail":"Подписки","tips":"Советы по результатам","tipsHint":"Практические упражнения по итогам ваших тестов.","news":"Новые тесты и отчёты","newsHint":"Новости о методиках и разборах Selfmio.","offers":"Скидки и акции","offersHint":"Специальные предложения на отчёты и наборы.","language":"Язык рассылок","stop":"Отписаться от всех рассылок","undo":"Вернуть выбранные рассылки","off":"Все рассылки отключены","service":"Коды входа, чеки и запрошенные отчёты будут приходить при любых настройках.","reminder":"Напоминание о повторном тесте","delay":"Когда прислать письмо","choose":"Тест","none":"Не напоминать","m3":"Через 3 месяца","m6":"Через 6 месяцев","m12":"Через 12 месяцев","again":"Вы просили напомнить о тесте. Пройдите его снова, когда вам будет удобно.","take":"Пройти тест ещё раз","sessions":"Устройства и вход","current":"Это устройство","other":"Другой сеанс","since":"Вход","end":"Выйти на всех других устройствах","ended":"Другие сеансы завершены.","cancel":"Отмена","save":"Сохранить изменения","saved":"Настройки сохранены.","saveFailed":"Не удалось сохранить настройки. Повторите попытку через минуту.","stale":"Настройки изменились. Обновите страницу и повторите выбор.","invalid":"Используйте буквы, пробелы, дефисы и апострофы. Имя и фамилия вместе до 60 знаков.","terms":"Сохраняя настройки, я соглашаюсь получать только выбранные рассылки и напоминание, если оно включено.","policy":"В настройках по вашему выбору сохраняются имя, фамилия, аватар и тема для рекомендаций до удаления или изменения. Имя можно изменить перед заказом. Храним язык и выбор рассылок, а для разового напоминания — тест и дату. Отключите их в настройках или по ссылке в письме. История выбора хранится три года. В настройках можно завершить другие сеансы.","erase":"Удалятся настройки и сохранённые результаты, отключатся личные рассылки и напоминания, завершатся все сеансы.","tests":{"disc":"DISC","bf":"Big Five","tp":"Темперамент","career":"Профориентация","at":"Привязанность","iq":"IQ","eq":"EQ","types":"16 типов личности","socionics":"Соционика","enneagram":"Эннеаграмма","anxiety":"Тревожность"}},"reader":{"standard":"Расширенный","premium":"Премиальный","close":"Закрыть","prev":"Назад","next":"Далее"},"disc":{"intro":{"D":"Вы быстро решаете, с чего начать, и берёте дело в свои руки. Вам важно видеть результат и иметь право менять план.","I":"Вы легко знакомитесь и увлекаете людей идеями. Рутина быстро вас утомляет.","S":"Вы держите слово, доводите начатое до конца и помогаете людям договориться. Вам важны доверие и предсказуемость.","C":"Прежде чем принять решение, вы сверяете факты и уточняете требования. Вам важно понимать, по каким критериям оценят работу.","DI":"Вы быстро выбираете направление и увлекаете за собой других. В пылу разговора можете пообещать больше, чем успеет команда.","DC":"Вы разбираете сложную задачу по частям и проверяете, на чём основан план. Ваши вопросы порой звучат жёстче, чем вы хотели.","DS":"Вы предпочитаете сами решать, как идти к цели. Когда приоритеты ясны, вы спокойно доводите дело до конца.","ID":"Вы умеете заинтересовать людей и часто берёте на себя руководство проектом. На детали иногда не хватает времени.","IS":"Вы замечаете, кому в команде нужна поддержка. Бывает трудно сказать человеку, что его работу придётся переделать.","IC":"Вы умеете подать идею так, чтобы её запомнили, и подкрепить её фактами. Иногда хочется ещё раз всё проверить перед выступлением.","SI":"Вы выслушиваете обе стороны и находите то, с чем все согласны. Собственные возражения порой оставляете при себе.","SC":"Вам удобно работать в понятном порядке и проверять детали по ходу дела. Внезапная смена планов может сбить вас с ритма.","SD":"Вы умеете долго и терпеливо работать над одной задачей. Если план кажется вам верным, вас трудно переубедить.","CD":"Вы быстро замечаете неточности и прямо говорите о них. Коллегам бывает легче принять ваши замечания, если вы объясняете, на что влияет ошибка.","CS":"Вы тщательно проверяете детали и доверяете проверенным методам. Вам проще начать, когда заранее понятно, каким должен быть результат.","CI":"Вы умеете разобраться в сложной теме и объяснить её простыми словами. Иногда откладываете разговор, пока не проверите последнюю деталь."},"display":{"how":"Как читать график","net":"Итог"},"keys":{"D":"Доминирование","I":"Влияние","S":"Постоянство","C":"Добросовестность"},"again":"Пройти тест ещё раз","buy":"Купить отчёт за {price}","ui":{"report.graphTitle":"Профиль DISC","report.graphAria":"График профиля DISC","report.legendNet":"Итоговый профиль","report.legendMost":"Внешний образ","report.legendLeast":"Естественное Я","report.statsTitle":"Выраженность стилей","report.traits":"Ключевые черты","report.howto":"\u003cb>Как читать.\u003c/b> Итоговый профиль — разница между ответами «больше всего» и «меньше всего». Внешний образ — то, как вы стараетесь вести себя на работе. Естественное Я — как вы ведёте себя, когда не задумываетесь об этом. Значения выше середины (50%) считаются выраженными."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 типов личности",4,5],"socionics":["Соционика",4,32],"enneagram":["Эннеаграмма",9,20],"anxiety":["Тревожность",1,21]},"labels":["Общение","Уединение","Факты","Возможности","Логика","Ценности","План","Гибкость"],"names":["Организатор процессов","Практик в движении","Координатор заботы","Создатель атмосферы","Архитектор решений","Инициатор идей","Наставник команды","Искатель связей","Хранитель порядка","Мастер эксперимента","Надёжная опора","Наблюдатель деталей","Проектировщик систем","Исследователь","Проводник перемен","Искатель смысла"],"types":["Реформатор","Помощник","Достигатель","Индивидуалист","Исследователь","Скептик","Энтузиаст","Защитник","Миротворец"],"socio":["ЭСИ (Драйзер) · Этико-сенсорный интроверт","СЭИ (Дюма) · Сенсорно-этический интроверт","ЛСИ (Максим Горький) · Логико-сенсорный интроверт","СЛИ (Габен) · Сенсорно-логический интроверт","ЭИИ (Достоевский) · Этико-интуитивный интроверт","ИЭИ (Есенин) · Интуитивно-этический интроверт","ЛИИ (Робеспьер) · Логико-интуитивный интроверт","ИЛИ (Бальзак) · Интуитивно-логический интроверт","ЭСЭ (Гюго) · Этико-сенсорный экстраверт","СЭЭ (Наполеон) · Сенсорно-этический экстраверт","ЛСЭ (Штирлиц) · Логико-сенсорный экстраверт","СЛЭ (Жуков) · Сенсорно-логический экстраверт","ЭИЭ (Гамлет) · Этико-интуитивный экстраверт","ИЭЭ (Гексли) · Интуитивно-этический экстраверт","ЛИЭ (Джек Лондон) · Логико-интуитивный экстраверт","ИЛЭ (Дон Кихот) · Интуитивно-логический экстраверт"],"axes":[["Интроверсия","Экстраверсия"],["Сенсорика","Интуиция"],["Этика","Логика"],["Рациональность","Иррациональность"]],"topics":["Внимание к себе","Пауза перед ответом","Проверка догадок","Поддержка","Разговор о чувствах"],"levels":["Минимальные проявления тревоги","Лёгкие проявления тревоги","Умеренные проявления тревоги","Выраженные проявления тревоги"],"note":["Ответы и записи остаются в браузере. В статистику передаётся только факт начала и завершения теста. По отдельному выбору в кабинете можно сохранить дату и зашифрованный балл. Пароль остаётся у вас.","Оценка отражает частоту симптомов за две недели. Она не устанавливает диагноз и не определяет ваш характер.","Если тревога мешает обычной жизни или не проходит, обратитесь к врачу или клиническому психологу. При непосредственной опасности позвоните в местную экстренную службу.","Обсудите результат со специалистом. Можно взять на встречу пример недавней ситуации и рассказать, что стало труднее делать."]}});})();

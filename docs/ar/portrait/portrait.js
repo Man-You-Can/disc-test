@@ -1035,13 +1035,17 @@ var discPages = (function(config){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false,viewKind='';
+ let sessionId='',account=null,local=[],busy=false,viewKind='',changeReport;
+ let routeScroll=0;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
- if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ if(location.search||loginTicket!==null){
+   const section=order&&!failed?'#reports':/^#(?:reports|result-[a-z]+)$/.test(location.hash)?location.hash:'';
+   history.replaceState(null,'',location.pathname+section);
+ }
  const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
@@ -1098,7 +1102,7 @@ var discPages = (function(config){
    return x;
  }
  function forget(){
-   sessionId='';clearLegacy();account=null;
+   sessionId='';clearLegacy();account=null;routeScroll=0;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
    try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
@@ -1418,6 +1422,7 @@ function openSettings(){
 
  function render(){
    updateTopic=null;
+   changeReport=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
@@ -1470,9 +1475,16 @@ function openSettings(){
    const archive=saved.map(x=>records?.extra(x.kind)?records.archive(x,button):`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
-     <div><strong>${M.titles[x.kind]}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small></div>
-     ${freeButton(x,'free:'+x.kind)}</div>`).join('');
+   const extra={};
+   for(const x of rows)if(records?.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+   const combined={...p,...extra};
+   const resultName=k=>records?.extra(k)?records.title(k):M.titles[k];
+   const freeRows=Object.values(combined).sort((a,b)=>b.at-a.at).map(x=>{
+     const k=x.kind,meta=`<strong>${esc(resultName(k))}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small>`;
+     return `<div class="free-row">
+       <a class="report-open" href="#result-${k}"><span>${meta}</span><span>${esc(T.j.open)} ${icon('right',16)}</span></a>
+       ${p[k]?freeButton(x,'free:'+k):''}</div>`;
+   }).join('');
    const freeGroup=`<div class="report-group"><h3>${T.freeReports}</h3>
      ${freeRows||'<p>'+(account&&canImport?T.found:T.freeEmpty)+'</p>'}${account&&canImport?'<a href="#import">'+T.importLocal+' '+T.arrow+'</a>':''}</div>`;
    const paidGroup=`<div class="report-group"><h3>${T.purchases}</h3>
@@ -1536,32 +1548,19 @@ if(window.smAccount){
  const full=layout.querySelector('#full'),library=root.querySelector('.library');
  let map=document.createElement('div');
  map.className='sm-trail';
- const extra={};
- for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
- const combined={...p,...extra};
  const ordered=k=>account?.orders.some(o=>o.source===({disc:'disc',bf:'bigfive',career:'career',at:'attachment'})[k]);
- const name=k=>records.extra(k)?records.title(k):M.titles[k];
  const localPath=x=>{
   const target={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[x.kind];
   return target&&!x.derived&&matchesLocal(x,local)?target:'';
  };
- const destination=x=>!ordered(x.kind)&&localPath(x)||'#result-'+x.kind;
  const reveal=(id,k)=>{
   if(Object.hasOwn(combined,k)){
-   const x=combined[k],href=destination(x);
-   location.assign(href.startsWith('#')||matchesLocal(x,read())?href:'#result-'+k);
+   location.hash='result-'+k;
    return true;
   }
-  if(awaiting(k)){root.querySelector('#import')?.scrollIntoView({block:'start'});return true}
+  if(awaiting(k)){location.hash='import';return true}
   return false;
  };
- const requested=location.hash.match(/^#result-([a-z]+)$/)?.[1];
- const selected=Object.hasOwn(combined,requested)?combined[requested]:null;
- if(selected&&localPath(selected)&&!ordered(requested)&&matchesLocal(selected,read())){
-  // A deep link from another test replaces only the intermediate cabinet URL.
-  location.replace(localPath(selected));
-  return;
- }
  const settings=account?.preferences;
  const mapOptions={
   settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
@@ -1571,30 +1570,34 @@ if(window.smAccount){
   },
   preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]};
- window.smAccount(map,mapOptions);
+ let setReports=window.smAccount(map,mapOptions);
  if(map.dataset.ready){
   lastCount=count;
   const title=root.querySelector('.page-title'),info=root.querySelector('#import');
   title.querySelector('h1').textContent=T.title;
   if(account)title.querySelector('.shortcuts').insertAdjacentHTML('afterbegin','<a href="#history">'+icon('history',17)+esc(T.history)+'</a>');
-  if(selected){
+  // Keep the original DISC graph and its bound controls when the timeline becomes a list.
+  const graph=document.createElement('div');
+  if(p.disc){
+   const original=methodsPanel.querySelector('#step-disc');
+   graph.id='step-disc';
+   original.querySelector('summary').remove();
+   graph.append(...original.childNodes);
+  }
+  function reading(x){
    // Older records may have totals only. Never invent answer pairs, a checkout
    // code or a hidden curve. Encrypted records use their dedicated unlock flow.
-   const x=selected,k=x.kind;
-   viewKind=k;
+   const k=x.kind;
    const panel=document.createElement('section');
    panel.className='sm-current panel';
-   panel.innerHTML='<div class="sm-details-head">'+esc(name(k))+' · '+date(x.at)+'</div>';
+   panel.innerHTML='<div class="sm-details-head">'+date(x.at)+(x.derived?' · '+esc(T.derived):'')+'</div>';
    if(records.extra(k)){
     const href=window.smTestPaths?.[k];
     panel.insertAdjacentHTML('beforeend',records.show(x)+(href?'<a href="'+esc(href)+'">'+esc(T.again)+' '+T.arrow+'</a>':''));
    }else{
     const report=freeReading(M,T,x,journeyCopy);
     if(k==='disc'){
-     const original=methodsPanel.querySelector('#step-disc');
-     const graph=document.createElement('div');graph.id='step-disc';
-     original.querySelector('summary').remove();
-     graph.append(...original.childNodes);panel.append(graph);
+     panel.append(graph);
      const key=M.discKey(x.v);
      if(key&&!ordered(k)){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
@@ -1610,26 +1613,20 @@ if(window.smAccount){
     const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
      k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
     panel.insertAdjacentHTML('beforeend','<div class="sm-bar">'+freeButton(x,'free:'+k)+
-     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(J.openScore)+' '+esc(name(k))+'</a>':'')+'</div>'+
+     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(T.resultPage)+' '+T.arrow+'</a>':'')+'</div>'+
      report.sections.map(([head,...lines])=>'<section class="sm-reading"><h3>'+esc(head)+'</h3>'+lines.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>').join('')+
      (report.note?'<small>'+esc(report.note)+'</small>':'')+'<div class="sm-links">'+related+'</div>');
    }
-   const back=document.createElement('a');back.href='#methods';back.textContent=T.title;
-   title.querySelector('h1').replaceChildren(back);
-   layout.replaceChildren(panel,map);
-   layout.classList.add('sm-detail');
-   if(info)layout.after(info);
-   root.querySelector('.more')?.remove();
-   return;
+   return panel;
   }
   const done=path.filter(k=>p[k]).concat(Object.keys(extra));
   const resultRows=done.map(k=>{
-   const x=combined[k],extended=records.extra(k),href=destination(x);
+   const x=combined[k],extended=records.extra(k);
    const meta=x.derived?T.derived:date(x.at);
    const lead=extended?'':freeReading(M,T,x,journeyCopy).title;
    const glyph=extended?icon(k==='anxiety'?'lock':'check',21):chart(x);
-   return '<a class="sm-result-row" href="'+href+'"'+(href.startsWith('#')?'':' data-checkout="'+k+'"')+'>'+
-    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
+   return '<a class="sm-result-row" href="#result-'+k+'">'+
+    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(resultName(k))+'</strong> <small>'+esc(meta)+'</small>'+
     (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
   }).join('');
   function remaining(order){
@@ -1641,7 +1638,7 @@ if(window.smAccount){
   const pendingRows=pending.map(k=>{
    const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
    return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
-    '<span class="sm-label"><strong>'+esc(name(k))+'</strong><span>'+esc(hint)+'</span></span>'+
+    '<span class="sm-label"><strong>'+esc(resultName(k))+'</strong><span>'+esc(hint)+'</span></span>'+
     '<small class="duration">'+(awaiting(k)?esc(T.importLocal):icon('clock',14)+esc(minutes(k)))+'</small>'+icon('right',16)+'</a>';
   }).join('');
   const progress=count+J.sep+'5';
@@ -1652,8 +1649,8 @@ if(window.smAccount){
    '<small>'+esc(T.overlap)+'</small>';
   function linkResults(){
    for(const a of rec.querySelectorAll('a[href^="#step-"]')){
-    const x=combined[a.hash.slice(6)];
-    if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+    const k=a.hash.slice(6);
+    if(combined[k])a.href='#result-'+k;
    }
   }
   linkResults();
@@ -1667,13 +1664,14 @@ if(window.smAccount){
    const replacement=document.createElement('div');
    replacement.className='sm-trail';
    mapOptions.preferred=state.next;
-   window.smAccount(replacement,mapOptions);
+   const updateMap=window.smAccount(replacement,mapOptions);
    if(replacement.dataset.ready){
     // Let WebKit resolve the reordered rows before swapping the map above them.
     // Otherwise its scroll anchor can jump by the full height of the map.
     void map.offsetHeight;
     map.replaceWith(replacement);
     map=replacement;
+    setReports=updateMap;
    }
   };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
@@ -1693,21 +1691,73 @@ if(window.smAccount){
   }
   main.append(rec);
   side.append(full);
-  // Stack each column independently so opening a history entry cannot move the reports.
-  if(account){
-   main.append(library.querySelector('#reports'));
-   side.append(library.querySelector('#history'));
-   library.remove();
-  }
+  // Keep history in the summary column so it cannot move the results list.
+  if(account)side.append(library.querySelector('#history'));
+  const reportList=library.querySelector('#reports');
+  reportList.querySelector('h2').remove();
+  library.remove();
   layout.before(map);
   layout.classList.add('sm-dashboard');
   layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
+
+  // Keep the route mounted so returning also preserves open history entries,
+  // the selected topic, and the map position. Only test kinds go in the URL.
+  const screen=document.createElement('section');
+  screen.className='report-screen';
+  let listScroll=0,origin;
+  changeReport=(initial=false)=>{
+   const hash=location.hash,kind=hash.match(/^#result-([a-z]+)$/)?.[1];
+   const item=kind&&Object.hasOwn(combined,kind)?combined[kind]:null;
+   const active=hash==='#reports'||!!kind;
+   if(!viewKind&&active&&!initial){
+    routeScroll=window.scrollY;
+    origin=document.activeElement;
+    listScroll=0;
+   }
+   if(viewKind==='reports')listScroll=window.scrollY;
+   if(viewKind){
+    document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+    if(dialog.open)dialog.close();
+   }
+   viewKind=active?item?.kind||'reports':'';
+   title.hidden=layout.hidden=active;
+   if(info&&!canImport)info.hidden=active;
+   setReports(active);
+   if(!active){
+    screen.remove();
+    document.title=originalTitle;
+    const target=['#history','#methods','#import','#full'].includes(hash)&&root.querySelector(hash);
+    if(target)target.scrollIntoView({block:'start'});
+    else{
+     if(origin?.isConnected)origin.focus({preventScroll:true});
+     window.scrollTo({top:routeScroll,behavior:'instant'});
+    }
+    return;
+   }
+   const heading=item?resultName(item.kind):T.reports;
+   const back=item?'#reports':'#home';
+   document.title=heading+' · '+T.title+' · Selfmio';
+   screen.innerHTML='<header class="pref-header"><a class="profile-back" href="'+back+'">'+icon('right',17)+
+    esc(item?T.allReports:J.route)+'</a><span aria-hidden="true">/</span><h1 tabindex="-1">'+esc(heading)+'</h1>'+
+    (item?'<a class="report-route" href="#home">'+icon('flag',17)+esc(J.route)+'</a>':'')+'</header>';
+   screen.append(item?reading(item):reportList);
+   if(!screen.isConnected)layout.before(screen);
+   if(!initial)screen.querySelector('h1').focus({preventScroll:true});
+   window.scrollTo({top:item?0:listScroll,behavior:'instant'});
+  };
+  if(location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))changeReport(true);
   return;
  }
 }
 
    // Only animate new progress. Replay from base camp is a separate action.
+   // Without the journey script the original timeline is the result viewer.
+   for(const link of root.querySelectorAll('.report-open')){
+     const k=link.hash.slice(8);
+     if(p[k])link.href='#step-'+k;
+     else link.closest('.free-row').remove();
+   }
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
    trail.climb(lastCount??Math.max(0,count-arrival),count);
@@ -1719,7 +1769,7 @@ if(window.smAccount){
    return `<section id="full" class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
-   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   ${account?.owned?'<a href="#reports">'+T.owned+' '+T.arrow+'</a>':`
    <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
    ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
    <small>${T.creditRule}</small>
@@ -1830,7 +1880,9 @@ if(window.smAccount){
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
       if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
       if(!r.covered)throw Error(T.bank);
-      dialog.close();await refresh();msg(T.preparing);poll(0);
+      dialog.close();
+      history.replaceState(null,'','#reports');
+      await refresh();msg(T.preparing);poll(0);
    });
  }
  async function refresh(){
@@ -1877,10 +1929,7 @@ if(window.smAccount){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   if(link.matches('.sm-result-row')){
-     render();
-     msg(T.changed,true);
-   }else run(()=>reportInfo(k));
+   run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -1941,6 +1990,7 @@ if(window.smAccount){
    if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
      if(dialog.open)dialog.close();
      msg('');render();
+     if(viewKind)return;
      const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
      if(destination)destination.scrollIntoView({block:'start'});
      else{
@@ -1949,11 +1999,9 @@ if(window.smAccount){
      }
      return;
    }
-   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
-   render();
-   const target=location.hash&&document.getElementById(location.hash.slice(1));
-   if(target)target.scrollIntoView({block:'start'});
-   else window.scrollTo({top:0,behavior:'instant'});
+   if(changeReport&&(viewKind||location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))){
+     changeReport();
+   }
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{
@@ -1973,7 +2021,7 @@ if(window.smAccount){
        else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&location.hash==='#settings'&&!account)login();
-     if(!order&&['#reports','#import','#full'].includes(location.hash)){
+     if(!order&&!viewKind&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
      }
@@ -1985,4 +2033,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"حسابي","login":"تسجيل الدخول","logout":"تسجيل الخروج","loading":"جارٍ تحميل النتائج…","noscript":"فعّل JavaScript للدخول وحفظ النتائج.","go":"فتح حسابي","intro":"احفظ نتائجك واكتشف الروابط بينها واعثر على التقارير التي اشتريتها.","savedIntro":"نتائجك المحفوظة وتقاريرك الشخصية.","ready":"تعرّف على الروابط بين نتائج الاختبارات الخمسة.","device":"على هذا الجهاز","importLocal":"إضافة نتائج من الجهاز","saveLogin":"الدخول وحفظ النتائج","mailLogin":"الدخول بالبريد الإلكتروني","found":"اختر النتائج التي تريد إضافتها من هذا الجهاز.","next":"الاختبار التالي","resume":"المتابعة من السؤال 41","minutes":"{n} دقيقة","ahead":"لم يكتمل","derived":"من العوامل الخمسة","free":"ابدأ مجانًا","myTests":"اختباراتي","overlap":"يشمل اختبار العوامل الخمسة أسئلة المزاج الأربعين. أكمله لتحصل على النتيجتين.","reports":"تقاريري","freeReports":"التقارير المجانية","purchases":"المشتريات","freeEmpty":"أكمل اختبارًا لتنزيل أول تقرير مجاني لك.","freeError":"تعذّر إنشاء ملف PDF. حاول مرة أخرى.","emptyReports":"ستظهر تقاريرك الشخصية المدفوعة هنا.","orderEmail":"ادخل بالبريد المستخدم عند الشراء.","retention":"نزّل ملفات PDF خلال 30 يومًا من الإرسال.","refresh":"تحقق من الحالة","findReports":"ادخل للعثور على التقارير","download":"آخر موعد لتنزيل PDF","checkMail":"راجع بريدك. ستظهر التقارير هنا عندما تجهز.","history":"السجل","historyInfo":"تحدد أول نتيجة محفوظة لكل اختبار مسارك. عند الإعادة تتحدّث الدرجات. تُحفظ السجلات لمدة 365 يومًا.","remove":"حذف السجل","erase":"حذف الملف والخروج","removeQ":"هل تحذف هذه النتيجة؟","eraseQ":"هل تحذف الملف؟","removeInfo":"ستُحذف النتيجة من السجل.","eraseInfo":"ستُحذف الإعدادات والنتائج المحفوظة وتتوقف النشرات الشخصية والتذكيرات وتنتهي كل الجلسات.","stays":"ستبقى الطلبات وبيانات الاختبارات على الجهاز.","deleted":"تم الحذف.","stable":"الاستقرار العاطفي","mixed":"أسلوب مختلط بلا نمط سائد","below":"دون المتوسط","average":"ضمن المتوسط","above":"فوق المتوسط","diff":"فرق الاختيارات من −24 إلى +24","percentiles":"الرتب المئينية التقريبية لمقياس BFAS","scales":"الدرجات من 20","means":"المتوسطات من 5","negotiation":"كيف أتفاوض؟","tasks":"المهام التي تهمني","intimacy":"كيف أتحدث عن القرب؟","pressure":"ماذا يتغير تحت الضغط؟","team":"كيف أعمل ضمن فريق؟","social":"يبرز نمط I ويتفوق حماسك على حزمك. قد يكون التواصل أسهل من تحديد السعر. اكتب شروطك الدنيا قبل اللقاء.","ask":"اسأل عمّا يهم الطرف الآخر أكثر قبل تقديم عرضك.","pause":"إن أردت الموافقة لتجنب الخلاف فاطلب وقتًا لمراجعة المواعيد.","terms":"اذكر شرطًا مهمًا ثم اقترح خيارات.","plan":"قارن بين مهمتين في المجال. هل تسهّل الخطة الواضحة البدء؟","trial":"جرّب مهمة قصيرة. ما الذي يساعدك على البدء دون خطة مفصلة؟","anxiety":"قد يثير انتظار الرد قلقك.","distance":"قد تحتاج إلى بعض المسافة في حوار صعب.","support":"تذكر كيف طلبت الدعم.","simple":"ابدأ بطلب محدد يسهل قوله.","clarify":"اذكر طلبك واسأل عمّا يناسب الطرف الآخر الآن.","rush":"قد تفضل حسم الأمور فورًا.","usual":"فكّر في طريقتك المعتادة للتوصل إلى اتفاق.","rethink":"تحت الضغط انتظر عشر دقائق ثم قارن بين صيغتي الرد.","urgent":"تحقق إن كان زميلك يرى الدرجة نفسها من الاستعجال.","pitch":"اعرض فكرة على فريقك ثم قيّم مدى استمتاعك بالعمل نفسه.","project":"اختر مهمة تهمك وحدد النتيجة المتوقعة.","send":"سنرسل رابطًا ورمزًا. استخدم بريد الطلب للوصول إلى مشترياتك.","consentLogin":"أوافق على [معالجة بياناتي] للدخول والبحث عن الطلبات.","getLink":"إرسال الرابط والرمز","codeHelp":"لم يصلك الرمز؟","inbox":"تحقق من بريدك","codeHint":"افتح الرابط أو أدخل الرمز. كلاهما صالح لمدة 10 دقائق.","code":"رمز البريد","resend":"تغيير البريد أو إعادة الإرسال","cookie":"اسمح بملفات تعريف الارتباط ثم ادخل مجددًا.","switchQ":"تبديل الحساب؟","switchTo":"تبديل الحساب","saveTitle":"حفظ نتائجي","choose":"اختر اختباراتك فقط. سنحفظ التاريخ ودرجات المقاييس.","consentSave":"أوافق على حفظ النتائج المختارة لمدة 365 يومًا لإعداد ملفي.","save":"حفظ المحدد","select":"اختر نتيجة واحدة على الأقل.","saved":"تم حفظ النتائج والمسار.","consentTitle":"معالجة البيانات","signedOut":"خرجت من الحساب. بقيت البيانات المحلية.","refreshed":"حُدّثت التقارير.","full":"الملف الشخصي الكامل","pages":"ملف PDF شخصي بالروسية · 10 صفحات","pitchPdf":"مناقشة السعر واختيار المهام وطلب استراحة عند الخلاف. مع أمثلة وخطة لأربعة أسابيع.","sample":"عرض نموذج PDF","price":"السعر","credited":"المبلغ المخصوم","due":"المبلغ المستحق","creditRule":"نخصم قيمة التقارير الشخصية المدفوعة بالروبل لهذا البريد دون استرداد. شراء مرة واحدة لكل عنوان.","calc":"ادخل لمعرفة المبلغ","checkout":"اطلب مقابل","noCharge":"احصل عليه دون تكلفة إضافية","needAll":"احفظ أقسام الملف الخمسة لإتمام الطلب.","snapshot":"يعتمد الملف على آخر النتائج المحفوظة. إعادة الاختبارات لا تغيّر التقرير.","delivery":"سنرسل ملف PDF باللغة الروسية إلى بريدك خلال 24 ساعة.","name":"الاسم على الغلاف بحروف لاتينية أو سيريلية","consentBuy":"أوافق على معالجة البيانات لإعداد التقرير وإرساله.","accept":"أقبل شروط البيع.","pay":"ادفع","preparing":"لا مبلغ إضافي. جارٍ إعداد التقرير.","readyPdf":"التقرير جاهز في قسم تقاريري.","failed":"لم يكتمل الدفع. حاول مجددًا.","verifying":"جارٍ التحقق من الدفع. سيصلك التقرير هنا وبالبريد.","transfer":"إضافة الدرجات إلى حسابي","transferNote":"تنتقل الدرجتان والتاريخ في علامة التبويب هذه. الحفظ على الخادم اختياري.","storage":"اسمح بتخزين بيانات الموقع.","authPolicy":"الرابط والرمز المكوّن من أربعة أرقام صالحان لعشر دقائق. استخدام أحدهما يلغي كليهما. يُستخدم البريد للطلبات والخصم. يحفظ ملف ارتباط آمن الدخول حتى 400 يوم بعد كل زيارة. اخرج على الأجهزة المشتركة.","historyPolicy":"بموافقة منفصلة نحفظ نوع الاختبار والتاريخ والدرجات 365 يومًا للسجل والتوصيات دون الإجابات الفردية. يمكن حذف النتائج أو الملف. تبقى الطلبات والبيانات المحلية. تواصل معنا بشأن بيانات الطلب.","orderPolicy":"يشمل DISC والعوامل الخمسة والمهنة والتعلّق. يُشتق المزاج من سمتين من العوامل الخمسة. التقارير المنفصلة غير مشمولة. لا تُخصم الهدايا والحزم وطلبات الأزواج والشركات. الحد الأعلى للخصم هو السعر.","deliveryPolicy":"نستخدم البريد والاسم والدرجات. التنزيل متاح 30 يومًا. تُحذف بيانات الإعداد بعد 30 يومًا من الإرسال أو بعد 7 أيام دون دفع. تطبق مدد الحفظ المعتادة للفواتير.","consentPolicy":"أوافق بشكل منفصل على جمع البيانات وحفظها واستخدامها وحذفها للدخول وحفظ النتائج والطلب. يمكن سحب الموافقة بالتواصل مع المشغّل.","refundPolicy":"تسري قواعد استرداد التقارير الشخصية على المبلغ المدفوع فعليًا.","limit":"محاولات كثيرة. انتظر قليلًا.","relogin":"ادخل مجددًا.","emailError":"تحقق من عنوان البريد.","mailError":"تعذر الإرسال. انتظر دقيقة.","badCode":"تحقق من الرمز واطلب رسالة جديدة بعد 10 دقائق.","codeLimit":"نفدت المحاولات. استخدم رابط الرسالة.","badLink":"الرابط غير صالح أو مستخدم. اطلب رسالة أخرى.","wrongAccount":"يفتح الرابط حسابًا آخر.","badName":"استخدم حروفًا لاتينية أو سيريلية وتحقق من الموافقة.","changed":"تغير السعر أو النتائج. حدّث الصفحة.","owned":"تم الطلب. راجع تقاريري.","open":"يوجد طلب آخر. انتظر ساعة.","pending":"جارٍ إعداد الرابط. انتظر دقيقة.","file":"الملف غير متاح. راجع البريد.","data":"تحقق من بيانات الاختبار.","missing":"احفظ كل النتائج.","fullHistory":"هناك 200 سجل. احذف سجلًا قديمًا.","disabled":"الطلب غير متاح. حُفظ تقدمك.","bank":"لم ينشئ البنك الرابط. حاول لاحقًا.","offline":"تحقق من الاتصال وحاول مجددًا.","whyDisc":"كيف تتواصل مع الآخرين؟","whyBigFive":"ما الذي يساعدك على التمسك بموقفك تحت الضغط؟","whyTemperament":"كيف تستجيب للتغيير؟","whyCareer":"قارن اهتماماتك بطريقتك في حل المشكلات.","whyAttachment":"كيف تطلب الدعم وتضع حدودك؟","journey":"حسابي","interests":"ما الذي يهمك الآن؟","topicCareer":"المهنة","topicPair":"العلاقات","topicTalk":"التواصل","careerQuestion":"ما العمل الذي سأستمتع به؟","pairQuestion":"كيف أتحدث عن التقارب العاطفي؟","talkQuestion":"كيف أتمسك بشروطي؟","remaining":"الاختبارات المتبقية: {n}","summit":"وصلت إلى القمة!","filled":"الأقسام المكتملة: {n} من 5","replay":"إعادة عرض الصعود","goal":"هدفك","report":"التقرير","moreTests":"اختبارات أخرى","outside":"هذه الاختبارات مجانية ولا تؤثر في نسبة اكتمال ملفك.","discSync":"حفظ مخطط DISC","discNetOnly":"حُفظ الملف الإجمالي فقط لهذا الاختبار. إذا كانت إجاباتك لا تزال محفوظة في متصفح آخر، فافتح حسابك فيه واختر «حفظ مخطط DISC».","again":"إعادة الاختبار","careerBenefit":"تعرّف على اهتماماتك واحصل على ثلاثة اقتراحات مهنية ومهمة عملية لتجربة إحداها.","pairBenefit":"اكتشف كيف تتعامل مع ابتعاد الشريك وكيف تطلب الدعم.","talkBenefit":"تعرّف على تأثير أسلوب تواصلك في التفاوض واتخاذ القرارات.","matchNeeded":"يتطلب طلب التقرير وجود إجاباتك على هذا الجهاز. إذا لم تكن متاحة، فأعد الاختبار.","combineTests":"اجمع نتيجتك في اختبار «{test}» مع نتائج اختبار السمات الخمس الكبرى لتفهم العلاقة بينهما وتحصل على نصيحة عملية.","helpLogin":"لم يصلني رمز الدخول","helpOrder":"الدفع واسترداد المبلغ","reportPrice":"9.99 دولار أمريكي","allTests":"جميع الاختبارات","anxietyTitle":"سبع أمسيات هادئة","anxietyOpen":"فتح الدفتر","lang":"ar","locale":"ar-EG-u-nu-latn","arrow":"←","names":{"disc":["الهيمنة","التأثير","الثبات","الانضباط"],"bf":["الانفتاح على التجربة","يقظة الضمير","الانبساط","المقبولية","العصابية","النشاط الذهني","الخيال والحسّ الجمالي","الاجتهاد","النظام","الحماس","الحزم","التعاطف","التهذيب","سرعة الانفعال","القلق"],"tp":["الانبساط","الاستقرار العاطفي"],"career":["العمل اليدوي","البحث","الإبداع","مساعدة الآخرين","ريادة الأعمال","التنظيم"],"at":["القلق بشأن العلاقات","تجنب القرب"]},"titles":{"disc":"DISC","bf":"العوامل الخمسة الكبرى","tp":"المزاج","career":"التوجيه المهني","at":"التعلّق"},"flat":"جميع المجالات حققت نفس النتيجة","weak":"لا يوجد اهتمام واضح حتى الآن","reasons":{"disc":"كيف تتواصل مع الآخرين؟","bf":"ما الذي يساعدك على التمسك بموقفك تحت الضغط؟","tp":"كيف تستجيب للتغيير؟","career":"قارن اهتماماتك بطريقتك في حل المشكلات.","at":"كيف تطلب الدعم وتضع حدودك؟"},"sampleUrl":"../../ru/portrait/example.pdf","take":"ابدأ الاختبار","continueTest":"متابعة اختبار العوامل الخمسة","email":"البريد الإلكتروني","delete":"حذف","offer":"شروط البيع","freeModule":"free-report.js?v=5e353051e5d1","freeDownload":"تنزيل ملف PDF","freeWait":"جارٍ تجهيز ملف PDF…","j":{"p1":"قوة الشخصية","p2":"آفاق جديدة","p3":"الشغف الداخلي","p4":"الانسجام","route":"المسار","tests":"اختباراتي","reports":"التقارير","ideas":"اكتشافات","awards":"الإنجازات","optional":"اختياري","result":"النتيجة","open":"فتح","first":"الخطوة الأولى","joined":"رابط جديد","three":"ثلاث قمم","how":"كيفية الحصول عليه","won":"تم الإنجاز","nextPrize":"المكافأة التالية","bought":"تم شراء التقرير","one":"أكمل أي اختبار على إحدى القمم الثلاث الرئيسية.","pair":"أكمل الاختبارين في أي زوج من الأزواج التالية.","all":"أكمل جميع أقسام هذه القمة.","summit":"أكمل الأقسام العشرة الرئيسية. قمة الانسجام اختيارية.","complete":"وصلت إلى القمم الرئيسية الثلاث.","c1":"متى يساعدك أسلوبك في التواصل على التحدث أمام مجموعة؟","c2":"عندما يشعر زميلك بالقلق، هل تقدم له نصيحة أم تستمع إليه أولًا؟","c3":"كيف توازن بين المنطق والمشاعر في حوار صعب؟","c4":"ما الذي يدفعك إلى اختيار مهمة دون أخرى؟","start":"اختر أول اختبار على الخريطة","prev":"القمة السابقة","next":"القمة التالية","jump":"تخطي","reached":"وصلت إلى القمة","two":"اختبار واحد وقسمان","firstStop":"المحطة الأولى","nextStop":"المحطة التالية","save":"حفظ في حسابي","here":"تابع من جهاز آخر.","savePrivate":"انقل الدرجة إلى علامة التبويب هذه ثم أنشئ كلمة مرور لحفظها.","resume":"يمكنك حفظ نتائج الاختبارات الـ 11. سجّل الدخول بالبريد الإلكتروني نفسه لاستعادة المسار والإنجازات.","choose":"اختيار اختبار","plan":"خطة التطوير","scales":"الدرجات حسب المقياس","pickReport":"اختيار التقرير","from":"بدءًا من","socMid":"منتصف المقياس","or":"أو","noType":"لا يوجد نمط واضح","max20":"حتى 20 نقطة لكل مقياس.","openScore":"عرض النتيجة","selectAll":"تحديد الكل","selectOther":"تحديد الكل باستثناء اختبار القلق","clear":"إلغاء التحديد","privateConsent":"أوافق على حفظ التاريخ وحالة إكمال الاختبار ودرجة GAD-7 المشفّرة.","password":"أنشئ كلمة مرور لهذه النتيجة","length":"10 أحرف على الأقل. احتفظ بها لاستخدامها على الأجهزة الأخرى. لا يمكن استعادتها عبر البريد الإلكتروني.","repeat":"أعد كتابة كلمة المرور","decrypt":"كلمة مرور هذه النتيجة","unsupported":"يجب أن يدعم المتصفح Web Crypto.","mismatch":"تحقق من طول كلمتَي المرور وتطابقهما.","wrong":"تعذر فتح النتيجة. تحقق من كلمة المرور.","history":"تحدد أول نتيجة محفوظة لكل اختبار مسارك. عند الإعادة تتحدّث الدرجات. تُحفظ السجلات لمدة 365 يومًا.","privacy":"تبقى الإجابات والملاحظات في المتصفح. لا تسجّل الإحصاءات سوى بدء الاختبار وإكماله. يمكنك اختيار حفظ التاريخ ودرجة GAD-7 المشفّرة في حسابك. أنت وحدك تعرف كلمة المرور.","noNew":"لا توجد نتائج جديدة في علامة التبويب هذه. ارجع إلى الاختبار لحفظ النتيجة.","need":"احفظ أقسام الملف الخمسة لإتمام الطلب.","saveOk":"تم حفظ النتائج والمسار.","account":"حسابي","settings":"الإعدادات","portrait":"حسابي","pdf":"تنزيل ملف PDF","myRoute":"المسار","lang":"ar","close":"إغلاق","derived":"من العوامل الخمسة","nextTest":"الاختبار التالي","overlap":"يشمل اختبار العوامل الخمسة أسئلة المزاج الأربعين. أكمله لتحصل على النتيجتين.","transferNote":"تنتقل الدرجتان والتاريخ في علامة التبويب هذه. الحفظ على الخادم اختياري.","testsTitle":"اختباراتي","storage":"اسمح بتخزين بيانات الموقع.","credit":"نخصم قيمة التقارير الشخصية المدفوعة بالروبل لهذا البريد دون استرداد. شراء مرة واحدة لكل عنوان.","full":"الملف الشخصي الكامل","report":"التقرير","quick":"9 دقيقة","paidPair":"DISC لشخصين","team":"DISC للفرق","duo":"العوامل الخمسة الكبرى لشخصين","eqName":"الذكاء العاطفي","eqCount":"يبيّن كل شريط عدد مرات اختيار «غالبًا» أو «دائمًا» من بين أربع عبارات.","mixed":"لا يوجد نمط واضح","iqLabels":["اكتشاف الأنماط","التفكير المكاني","الاستدلال العددي","الاستدلال اللفظي"],"iqPoints":"نقاط التدريب","iqRight":"صحيح","iqSkip":"تم تخطيه","iqInfo":"تتراوح الدرجة التدريبية بين 40 و160. لم تُحدَّد بعد معايير لكل فئة عمرية، ولا تمثّل الدرجة قياسًا لمعدل الذكاء.","sep":" من "},"settings":{"title":"الإعدادات","first":"الاسم الأول","last":"اسم العائلة","optional":"اختياري","avatar":"الصورة الرمزية","animals":"ثعلب,بومة,دب,أرنب,قط,راكون,باندا,الأحرف الأولى","identity":"الحقلان اختياريان. يُملأ الاسم تلقائيًا عند طلب تقرير شخصي ويمكن تعديله قبل الدفع.","interests":"ما الذي يهمك الآن؟","mail":"الاشتراكات","tips":"نصائح حسب نتائجك","tipsHint":"تمارين عملية مبنية على نتائج اختباراتك.","news":"اختبارات وتقارير جديدة","newsHint":"أحدث الاختبارات والتحليلات من Selfmio.","offers":"الخصومات والعروض","offersHint":"أسعار خاصة للتقارير والباقات.","language":"لغة الرسائل","stop":"إلغاء جميع الاشتراكات","undo":"استعادة اختياراتي","off":"كل الاشتراكات متوقفة","service":"ستظل تتلقى رموز الدخول والإيصالات والتقارير التي تطلبها.","reminder":"تذكير بإعادة الاختبار","delay":"رسالة واحدة بعد الحفظ","choose":"الاختبار","none":"بدون تذكير","m3":"بعد 3 أشهر","m6":"بعد 6 أشهر","m12":"بعد 12 شهرًا","again":"طلبت منا تذكيرك بالاختبار. يمكنك إعادته في الوقت المناسب لك.","take":"إعادة الاختبار","sessions":"الأجهزة وتسجيل الدخول","current":"هذا الجهاز","other":"جلسة أخرى","since":"تسجيل الدخول","end":"تسجيل الخروج من جميع الأجهزة الأخرى","ended":"تم إنهاء الجلسات الأخرى.","cancel":"إلغاء","save":"حفظ التغييرات","saved":"تم حفظ الإعدادات.","saveFailed":"تعذّر حفظ الإعدادات. يُرجى إعادة المحاولة بعد دقيقة.","stale":"تغيرت الإعدادات. أعد تحميل الصفحة واختر من جديد.","invalid":"استخدم الحروف والمسافات والشرطات والفواصل العليا. الحد الأقصى للاسم الكامل 60 حرفًا.","terms":"بالحفظ أوافق على تلقي النشرات المحددة والتذكير إذا كان مفعّلًا.","policy":"نحفظ الاسم والصورة والموضوع الاختياري حتى التعديل أو الحذف. يمكنك تعديل الاسم قبل الدفع. نحفظ لغة الرسائل والاشتراكات واسم الاختبار وتاريخ التذكير لمرة واحدة. يمكنك الإلغاء من الإعدادات أو رابط الرسالة. نحتفظ بسجل اختياراتك ثلاث سنوات. يمكنك إنهاء الجلسات الأخرى من الإعدادات.","erase":"ستُحذف الإعدادات والنتائج المحفوظة وتتوقف النشرات الشخصية والتذكيرات وتنتهي كل الجلسات.","tests":{"disc":"DISC","bf":"العوامل الخمسة الكبرى","tp":"المزاج","career":"التوجيه المهني","at":"التعلّق","iq":"IQ","eq":"EQ","types":"16 نمطًا للشخصية","socionics":"السوسيونيك","enneagram":"الإنياغرام","anxiety":"اختبار القلق"}},"reader":{"standard":"الموسّع","premium":"المميّز","close":"إغلاق","prev":"السابق","next":"التالي"},"disc":{"intro":{"D":"تحدّد نقطة البداية بسرعة وتأخذ زمام المبادرة. يهمّك أن ترى نتيجة عملك وأن تملك حرية تغيير الخطة عند الحاجة.","I":"يسهل عليك التعارف وإثارة حماس الآخرين لفكرة ما. تستمد طاقتك من الحوار وتملّ سريعًا من الأعمال المتكررة.","S":"تفي بوعودك وتُتمّ ما تبدأه وتساعد الآخرين على التفاهم. يهمّك أن تسود الثقة وأن تعرف ما ينتظرك.","C":"تراجع الحقائق وتستوضح المطلوب قبل أن تقرّر. تحب أن تعرف على أي أساس سيُقيَّم عملك.","DI":"تختار المسار بسرعة وتكسب تأييد الآخرين. وقد يدفعك الحماس إلى أن تعد بما يتجاوز قدرة الفريق على الإنجاز.","DC":"تقسّم المسألة المعقّدة إلى أجزاء وتفحص الافتراضات التي بُنيت عليها الخطة. قد تبدو أسئلتك أحيانًا أشدّ حدّة ممّا تقصد.","DS":"تفضّل أن تختار بنفسك كيف تصل إلى الهدف. وحين تتّضح الأولويات تواصل العمل بثبات حتى تنتهي منه.","ID":"تعرف كيف تثير اهتمام الآخرين بالمشروع وغالبًا ما تتطوّع لقيادته. أحيانًا لا يتبقّى لك وقت كافٍ للتفاصيل.","IS":"تلاحظ من يحتاج إلى مساعدة في الفريق. وقد يصعب عليك أن تخبر زميلًا بأن عليه إعادة العمل.","IC":"تعرف كيف تعرض فكرة تعلق بالأذهان وتدعمها بالحقائق. أحيانًا تفضّل مراجعة كل شيء مرة أخرى قبل أن تتكلم.","SI":"تستمع إلى الطرفين وتجد ما يتفقان عليه. أحيانًا تحتفظ بتحفّظاتك لنفسك.","SC":"تفضّل العمل وفق خطوات واضحة وتراجع التفاصيل تباعًا. التغييرات المفاجئة قد تربك سير عملك.","SD":"لديك الصبر للعمل على مهمة واحدة لفترة طويلة. وحين تقتنع بالخطة يصعب إقناعك بتغييرها.","CD":"تلاحظ الأخطاء بسرعة وتشير إليها بصراحة. يسهل على زملائك تقبّل ملاحظاتك حين تشرح أثر الخطأ.","CS":"تدقّق في التفاصيل وتثق بالطرق التي أثبتت نجاحها. يسهل عليك البدء حين تعرف كيف ينبغي أن تبدو النتيجة.","CI":"تتعمّق في المسائل المعقّدة وتشرحها بلغة بسيطة. وأحيانًا تؤجّل مشاركة ما توصّلت إليه حتى تراجع آخر التفاصيل."},"display":{"how":"كيف تقرأ الرسم؟","net":"النتيجة"},"keys":{"D":"الهيمنة","I":"التأثير","S":"الثبات","C":"الانضباط"},"again":"إعادة الاختبار","buy":"اشترِ التقرير مقابل {price}","ui":{"report.graphTitle":"ملف DISC السلوكي","report.graphAria":"رسم بياني لملف DISC السلوكي","report.legendNet":"الملف الإجمالي","report.legendMost":"الصورة الخارجية","report.legendLeast":"الذات الطبيعية","report.statsTitle":"درجة بروز الأنماط","report.traits":"السمات الرئيسية","report.howto":"\u003cb>كيف تقرأ النتيجة؟\u003c/b> يبيّن الملف الإجمالي الفرق بين عدد اختياراتك لـ«ينطبق عليّ أكثر» وعدد اختياراتك لـ«ينطبق عليّ أقل». تعبّر الصورة الخارجية عن الطريقة التي تحاول أن تتصرّف بها في العمل، والذات الطبيعية عن سلوكك التلقائي. تُعدّ القيم التي تتجاوز منتصف المقياس (50%) بارزة."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 نمطًا للشخصية",4,5],"socionics":["السوسيونيك",4,32],"enneagram":["الإنياغرام",9,20],"anxiety":["اختبار القلق",1,21]},"labels":["التفاعل","الخلوة","الوقائع","الاحتمالات","المنطق","القيم","التخطيط","المرونة"],"names":["منظّم العمل","المستكشف العملي","منسّق المجموعة","صانع الأجواء","مصمّم الاستراتيجيات","صاحب المبادرات","مرشد الفريق","واصل الأفكار","حافظ النظام","المجرّب","السند الثابت","ملاحظ التفاصيل","مصمّم الأنظمة","الباحث المستقل","دليل التغيير","الباحث عن المعنى"],"types":["المصلح","المساعد","المنجز","المتفرد","الباحث","المخلص","المتحمس","المتحدي","صانع السلام"],"socio":["ESI (درايزر) · الانطوائي الأخلاقي الحسي","SEI (دوما) · الانطوائي الحسي الأخلاقي","LSI (مكسيم غوركي) · الانطوائي المنطقي الحسي","SLI (غابان) · الانطوائي الحسي المنطقي","EII (دوستويفسكي) · الانطوائي الأخلاقي الحدسي","IEI (يسينين) · الانطوائي الحدسي الأخلاقي","LII (روبسبير) · الانطوائي المنطقي الحدسي","ILI (بلزاك) · الانطوائي الحدسي المنطقي","ESE (هوغو) · الانبساطي الأخلاقي الحسي","SEE (نابليون) · الانبساطي الحسي الأخلاقي","LSE (شتيرليتس) · الانبساطي المنطقي الحسي","SLE (جوكوف) · الانبساطي الحسي المنطقي","EIE (هاملت) · الانبساطي الأخلاقي الحدسي","IEE (هكسلي) · الانبساطي الحدسي الأخلاقي","LIE (جاك لندن) · الانبساطي المنطقي الحدسي","ILE (دون كيشوت) · الانبساطي الحدسي المنطقي"],"axes":[["الانطواء","الانبساط"],["الحس","الحدس"],["الأخلاق","المنطق"],["التنظيم","المرونة"]],"topics":["الوعي بالذات","التريث قبل الرد","التحقق من الافتراضات","تقديم الدعم","التحدث عن المشاعر"],"levels":["أعراض قلق ضئيلة","أعراض قلق خفيفة","أعراض قلق متوسطة","أعراض قلق شديدة"],"note":["تبقى الإجابات والملاحظات في المتصفح. لا تسجّل الإحصاءات سوى بدء الاختبار وإكماله. يمكنك اختيار حفظ التاريخ ودرجة GAD-7 المشفّرة في حسابك. أنت وحدك تعرف كلمة المرور.","تعكس الدرجة تكرار الأعراض خلال أسبوعين. لا تحدد تشخيصًا أو شخصية.","إذا استمر القلق أو أثّر في حياتك فاستشر مختصًا صحيًا. في حال وجود خطر فوري اتصل بخدمات الطوارئ المحلية.","ناقش النتيجة مع مختص واذكر مثالًا حديثًا لما أصبح صعبًا عليك."]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"حسابي","login":"تسجيل الدخول","logout":"تسجيل الخروج","loading":"جارٍ تحميل النتائج…","noscript":"فعّل JavaScript للدخول وحفظ النتائج.","go":"فتح حسابي","intro":"احفظ نتائجك واكتشف الروابط بينها واعثر على التقارير التي اشتريتها.","savedIntro":"نتائجك المحفوظة وتقاريرك الشخصية.","ready":"تعرّف على الروابط بين نتائج الاختبارات الخمسة.","device":"على هذا الجهاز","importLocal":"إضافة نتائج من الجهاز","saveLogin":"الدخول وحفظ النتائج","mailLogin":"الدخول بالبريد الإلكتروني","found":"اختر النتائج التي تريد إضافتها من هذا الجهاز.","next":"الاختبار التالي","resume":"المتابعة من السؤال 41","minutes":"{n} دقيقة","ahead":"لم يكتمل","derived":"من العوامل الخمسة","free":"ابدأ مجانًا","myTests":"اختباراتي","overlap":"يشمل اختبار العوامل الخمسة أسئلة المزاج الأربعين. أكمله لتحصل على النتيجتين.","reports":"تقاريري","allReports":"كل التقارير","resultPage":"عرض النتيجة في صفحة الاختبار","freeReports":"التقارير المجانية","purchases":"المشتريات","freeEmpty":"أكمل اختبارًا لعرض نتيجتك هنا.","freeError":"تعذّر إنشاء ملف PDF. حاول مرة أخرى.","emptyReports":"ستظهر تقاريرك الشخصية المدفوعة هنا.","orderEmail":"ادخل بالبريد المستخدم عند الشراء.","retention":"نزّل ملفات PDF خلال 30 يومًا من الإرسال.","refresh":"تحقق من الحالة","findReports":"ادخل للعثور على التقارير","download":"آخر موعد لتنزيل PDF","checkMail":"راجع بريدك. ستظهر التقارير هنا عندما تجهز.","history":"السجل","historyInfo":"تحدد أول نتيجة محفوظة لكل اختبار مسارك. عند الإعادة تتحدّث الدرجات. تُحفظ السجلات لمدة 365 يومًا.","remove":"حذف السجل","erase":"حذف الملف والخروج","removeQ":"هل تحذف هذه النتيجة؟","eraseQ":"هل تحذف الملف؟","removeInfo":"ستُحذف النتيجة من السجل.","eraseInfo":"ستُحذف الإعدادات والنتائج المحفوظة وتتوقف النشرات الشخصية والتذكيرات وتنتهي كل الجلسات.","stays":"ستبقى الطلبات وبيانات الاختبارات على الجهاز.","deleted":"تم الحذف.","stable":"الاستقرار العاطفي","mixed":"أسلوب مختلط بلا نمط سائد","below":"دون المتوسط","average":"ضمن المتوسط","above":"فوق المتوسط","diff":"فرق الاختيارات من −24 إلى +24","percentiles":"الرتب المئينية التقريبية لمقياس BFAS","scales":"الدرجات من 20","means":"المتوسطات من 5","negotiation":"كيف أتفاوض؟","tasks":"المهام التي تهمني","intimacy":"كيف أتحدث عن القرب؟","pressure":"ماذا يتغير تحت الضغط؟","team":"كيف أعمل ضمن فريق؟","social":"يبرز نمط I ويتفوق حماسك على حزمك. قد يكون التواصل أسهل من تحديد السعر. اكتب شروطك الدنيا قبل اللقاء.","ask":"اسأل عمّا يهم الطرف الآخر أكثر قبل تقديم عرضك.","pause":"إن أردت الموافقة لتجنب الخلاف فاطلب وقتًا لمراجعة المواعيد.","terms":"اذكر شرطًا مهمًا ثم اقترح خيارات.","plan":"قارن بين مهمتين في المجال. هل تسهّل الخطة الواضحة البدء؟","trial":"جرّب مهمة قصيرة. ما الذي يساعدك على البدء دون خطة مفصلة؟","anxiety":"قد يثير انتظار الرد قلقك.","distance":"قد تحتاج إلى بعض المسافة في حوار صعب.","support":"تذكر كيف طلبت الدعم.","simple":"ابدأ بطلب محدد يسهل قوله.","clarify":"اذكر طلبك واسأل عمّا يناسب الطرف الآخر الآن.","rush":"قد تفضل حسم الأمور فورًا.","usual":"فكّر في طريقتك المعتادة للتوصل إلى اتفاق.","rethink":"تحت الضغط انتظر عشر دقائق ثم قارن بين صيغتي الرد.","urgent":"تحقق إن كان زميلك يرى الدرجة نفسها من الاستعجال.","pitch":"اعرض فكرة على فريقك ثم قيّم مدى استمتاعك بالعمل نفسه.","project":"اختر مهمة تهمك وحدد النتيجة المتوقعة.","send":"سنرسل رابطًا ورمزًا. استخدم بريد الطلب للوصول إلى مشترياتك.","consentLogin":"أوافق على [معالجة بياناتي] للدخول والبحث عن الطلبات.","getLink":"إرسال الرابط والرمز","codeHelp":"لم يصلك الرمز؟","inbox":"تحقق من بريدك","codeHint":"افتح الرابط أو أدخل الرمز. كلاهما صالح لمدة 10 دقائق.","code":"رمز البريد","resend":"تغيير البريد أو إعادة الإرسال","cookie":"اسمح بملفات تعريف الارتباط ثم ادخل مجددًا.","switchQ":"تبديل الحساب؟","switchTo":"تبديل الحساب","saveTitle":"حفظ نتائجي","choose":"اختر اختباراتك فقط. سنحفظ التاريخ ودرجات المقاييس.","consentSave":"أوافق على حفظ النتائج المختارة لمدة 365 يومًا لإعداد ملفي.","save":"حفظ المحدد","select":"اختر نتيجة واحدة على الأقل.","saved":"تم حفظ النتائج والمسار.","consentTitle":"معالجة البيانات","signedOut":"خرجت من الحساب. بقيت البيانات المحلية.","refreshed":"حُدّثت التقارير.","full":"الملف الشخصي الكامل","pages":"ملف PDF شخصي بالروسية · 10 صفحات","pitchPdf":"مناقشة السعر واختيار المهام وطلب استراحة عند الخلاف. مع أمثلة وخطة لأربعة أسابيع.","sample":"عرض نموذج PDF","price":"السعر","credited":"المبلغ المخصوم","due":"المبلغ المستحق","creditRule":"نخصم قيمة التقارير الشخصية المدفوعة بالروبل لهذا البريد دون استرداد. شراء مرة واحدة لكل عنوان.","calc":"ادخل لمعرفة المبلغ","checkout":"اطلب مقابل","noCharge":"احصل عليه دون تكلفة إضافية","needAll":"احفظ أقسام الملف الخمسة لإتمام الطلب.","snapshot":"يعتمد الملف على آخر النتائج المحفوظة. إعادة الاختبارات لا تغيّر التقرير.","delivery":"سنرسل ملف PDF باللغة الروسية إلى بريدك خلال 24 ساعة.","name":"الاسم على الغلاف بحروف لاتينية أو سيريلية","consentBuy":"أوافق على معالجة البيانات لإعداد التقرير وإرساله.","accept":"أقبل شروط البيع.","pay":"ادفع","preparing":"لا مبلغ إضافي. جارٍ إعداد التقرير.","readyPdf":"التقرير جاهز في قسم تقاريري.","failed":"لم يكتمل الدفع. حاول مجددًا.","verifying":"جارٍ التحقق من الدفع. سيصلك التقرير هنا وبالبريد.","transfer":"إضافة الدرجات إلى حسابي","transferNote":"تنتقل الدرجتان والتاريخ في علامة التبويب هذه. الحفظ على الخادم اختياري.","storage":"اسمح بتخزين بيانات الموقع.","authPolicy":"الرابط والرمز المكوّن من أربعة أرقام صالحان لعشر دقائق. استخدام أحدهما يلغي كليهما. يُستخدم البريد للطلبات والخصم. يحفظ ملف ارتباط آمن الدخول حتى 400 يوم بعد كل زيارة. اخرج على الأجهزة المشتركة.","historyPolicy":"بموافقة منفصلة نحفظ نوع الاختبار والتاريخ والدرجات 365 يومًا للسجل والتوصيات دون الإجابات الفردية. يمكن حذف النتائج أو الملف. تبقى الطلبات والبيانات المحلية. تواصل معنا بشأن بيانات الطلب.","orderPolicy":"يشمل DISC والعوامل الخمسة والمهنة والتعلّق. يُشتق المزاج من سمتين من العوامل الخمسة. التقارير المنفصلة غير مشمولة. لا تُخصم الهدايا والحزم وطلبات الأزواج والشركات. الحد الأعلى للخصم هو السعر.","deliveryPolicy":"نستخدم البريد والاسم والدرجات. التنزيل متاح 30 يومًا. تُحذف بيانات الإعداد بعد 30 يومًا من الإرسال أو بعد 7 أيام دون دفع. تطبق مدد الحفظ المعتادة للفواتير.","consentPolicy":"أوافق بشكل منفصل على جمع البيانات وحفظها واستخدامها وحذفها للدخول وحفظ النتائج والطلب. يمكن سحب الموافقة بالتواصل مع المشغّل.","refundPolicy":"تسري قواعد استرداد التقارير الشخصية على المبلغ المدفوع فعليًا.","limit":"محاولات كثيرة. انتظر قليلًا.","relogin":"ادخل مجددًا.","emailError":"تحقق من عنوان البريد.","mailError":"تعذر الإرسال. انتظر دقيقة.","badCode":"تحقق من الرمز واطلب رسالة جديدة بعد 10 دقائق.","codeLimit":"نفدت المحاولات. استخدم رابط الرسالة.","badLink":"الرابط غير صالح أو مستخدم. اطلب رسالة أخرى.","wrongAccount":"يفتح الرابط حسابًا آخر.","badName":"استخدم حروفًا لاتينية أو سيريلية وتحقق من الموافقة.","changed":"تغير السعر أو النتائج. حدّث الصفحة.","owned":"تم الطلب. راجع تقاريري.","open":"يوجد طلب آخر. انتظر ساعة.","pending":"جارٍ إعداد الرابط. انتظر دقيقة.","file":"الملف غير متاح. راجع البريد.","data":"تحقق من بيانات الاختبار.","missing":"احفظ كل النتائج.","fullHistory":"هناك 200 سجل. احذف سجلًا قديمًا.","disabled":"الطلب غير متاح. حُفظ تقدمك.","bank":"لم ينشئ البنك الرابط. حاول لاحقًا.","offline":"تحقق من الاتصال وحاول مجددًا.","whyDisc":"كيف تتواصل مع الآخرين؟","whyBigFive":"ما الذي يساعدك على التمسك بموقفك تحت الضغط؟","whyTemperament":"كيف تستجيب للتغيير؟","whyCareer":"قارن اهتماماتك بطريقتك في حل المشكلات.","whyAttachment":"كيف تطلب الدعم وتضع حدودك؟","journey":"حسابي","interests":"ما الذي يهمك الآن؟","topicCareer":"المهنة","topicPair":"العلاقات","topicTalk":"التواصل","careerQuestion":"ما العمل الذي سأستمتع به؟","pairQuestion":"كيف أتحدث عن التقارب العاطفي؟","talkQuestion":"كيف أتمسك بشروطي؟","remaining":"الاختبارات المتبقية: {n}","summit":"وصلت إلى القمة!","filled":"الأقسام المكتملة: {n} من 5","replay":"إعادة عرض الصعود","goal":"هدفك","report":"التقرير","moreTests":"اختبارات أخرى","outside":"هذه الاختبارات مجانية ولا تؤثر في نسبة اكتمال ملفك.","discSync":"حفظ مخطط DISC","discNetOnly":"حُفظ الملف الإجمالي فقط لهذا الاختبار. إذا كانت إجاباتك لا تزال محفوظة في متصفح آخر، فافتح حسابك فيه واختر «حفظ مخطط DISC».","again":"إعادة الاختبار","careerBenefit":"تعرّف على اهتماماتك واحصل على ثلاثة اقتراحات مهنية ومهمة عملية لتجربة إحداها.","pairBenefit":"اكتشف كيف تتعامل مع ابتعاد الشريك وكيف تطلب الدعم.","talkBenefit":"تعرّف على تأثير أسلوب تواصلك في التفاوض واتخاذ القرارات.","matchNeeded":"يتطلب طلب التقرير وجود إجاباتك على هذا الجهاز. إذا لم تكن متاحة، فأعد الاختبار.","combineTests":"اجمع نتيجتك في اختبار «{test}» مع نتائج اختبار السمات الخمس الكبرى لتفهم العلاقة بينهما وتحصل على نصيحة عملية.","helpLogin":"لم يصلني رمز الدخول","helpOrder":"الدفع واسترداد المبلغ","reportPrice":"9.99 دولار أمريكي","allTests":"جميع الاختبارات","anxietyTitle":"سبع أمسيات هادئة","anxietyOpen":"فتح الدفتر","lang":"ar","locale":"ar-EG-u-nu-latn","arrow":"←","names":{"disc":["الهيمنة","التأثير","الثبات","الانضباط"],"bf":["الانفتاح على التجربة","يقظة الضمير","الانبساط","المقبولية","العصابية","النشاط الذهني","الخيال والحسّ الجمالي","الاجتهاد","النظام","الحماس","الحزم","التعاطف","التهذيب","سرعة الانفعال","القلق"],"tp":["الانبساط","الاستقرار العاطفي"],"career":["العمل اليدوي","البحث","الإبداع","مساعدة الآخرين","ريادة الأعمال","التنظيم"],"at":["القلق بشأن العلاقات","تجنب القرب"]},"titles":{"disc":"DISC","bf":"العوامل الخمسة الكبرى","tp":"المزاج","career":"التوجيه المهني","at":"التعلّق"},"flat":"جميع المجالات حققت نفس النتيجة","weak":"لا يوجد اهتمام واضح حتى الآن","reasons":{"disc":"كيف تتواصل مع الآخرين؟","bf":"ما الذي يساعدك على التمسك بموقفك تحت الضغط؟","tp":"كيف تستجيب للتغيير؟","career":"قارن اهتماماتك بطريقتك في حل المشكلات.","at":"كيف تطلب الدعم وتضع حدودك؟"},"sampleUrl":"../../ru/portrait/example.pdf","take":"ابدأ الاختبار","continueTest":"متابعة اختبار العوامل الخمسة","email":"البريد الإلكتروني","delete":"حذف","offer":"شروط البيع","freeModule":"free-report.js?v=5e353051e5d1","freeDownload":"تنزيل ملف PDF","freeWait":"جارٍ تجهيز ملف PDF…","j":{"p1":"قوة الشخصية","p2":"آفاق جديدة","p3":"الشغف الداخلي","p4":"الانسجام","route":"المسار","tests":"اختباراتي","reports":"التقارير","ideas":"اكتشافات","awards":"الإنجازات","optional":"اختياري","result":"النتيجة","open":"فتح","first":"الخطوة الأولى","joined":"رابط جديد","three":"ثلاث قمم","how":"كيفية الحصول عليه","won":"تم الإنجاز","nextPrize":"المكافأة التالية","bought":"تم شراء التقرير","one":"أكمل أي اختبار على إحدى القمم الثلاث الرئيسية.","pair":"أكمل الاختبارين في أي زوج من الأزواج التالية.","all":"أكمل جميع أقسام هذه القمة.","summit":"أكمل الأقسام العشرة الرئيسية. قمة الانسجام اختيارية.","complete":"وصلت إلى القمم الرئيسية الثلاث.","c1":"متى يساعدك أسلوبك في التواصل على التحدث أمام مجموعة؟","c2":"عندما يشعر زميلك بالقلق، هل تقدم له نصيحة أم تستمع إليه أولًا؟","c3":"كيف توازن بين المنطق والمشاعر في حوار صعب؟","c4":"ما الذي يدفعك إلى اختيار مهمة دون أخرى؟","start":"اختر أول اختبار على الخريطة","prev":"القمة السابقة","next":"القمة التالية","jump":"تخطي","reached":"وصلت إلى القمة","two":"اختبار واحد وقسمان","firstStop":"المحطة الأولى","nextStop":"المحطة التالية","save":"حفظ في حسابي","here":"تابع من جهاز آخر.","savePrivate":"انقل الدرجة إلى علامة التبويب هذه ثم أنشئ كلمة مرور لحفظها.","resume":"يمكنك حفظ نتائج الاختبارات الـ 11. سجّل الدخول بالبريد الإلكتروني نفسه لاستعادة المسار والإنجازات.","choose":"اختيار اختبار","plan":"خطة التطوير","scales":"الدرجات حسب المقياس","pickReport":"اختيار التقرير","from":"بدءًا من","socMid":"منتصف المقياس","or":"أو","noType":"لا يوجد نمط واضح","max20":"حتى 20 نقطة لكل مقياس.","openScore":"عرض النتيجة","selectAll":"تحديد الكل","selectOther":"تحديد الكل باستثناء اختبار القلق","clear":"إلغاء التحديد","privateConsent":"أوافق على حفظ التاريخ وحالة إكمال الاختبار ودرجة GAD-7 المشفّرة.","password":"أنشئ كلمة مرور لهذه النتيجة","length":"10 أحرف على الأقل. احتفظ بها لاستخدامها على الأجهزة الأخرى. لا يمكن استعادتها عبر البريد الإلكتروني.","repeat":"أعد كتابة كلمة المرور","decrypt":"كلمة مرور هذه النتيجة","unsupported":"يجب أن يدعم المتصفح Web Crypto.","mismatch":"تحقق من طول كلمتَي المرور وتطابقهما.","wrong":"تعذر فتح النتيجة. تحقق من كلمة المرور.","history":"تحدد أول نتيجة محفوظة لكل اختبار مسارك. عند الإعادة تتحدّث الدرجات. تُحفظ السجلات لمدة 365 يومًا.","privacy":"تبقى الإجابات والملاحظات في المتصفح. لا تسجّل الإحصاءات سوى بدء الاختبار وإكماله. يمكنك اختيار حفظ التاريخ ودرجة GAD-7 المشفّرة في حسابك. أنت وحدك تعرف كلمة المرور.","noNew":"لا توجد نتائج جديدة في علامة التبويب هذه. ارجع إلى الاختبار لحفظ النتيجة.","need":"احفظ أقسام الملف الخمسة لإتمام الطلب.","saveOk":"تم حفظ النتائج والمسار.","account":"حسابي","settings":"الإعدادات","portrait":"حسابي","pdf":"تنزيل ملف PDF","myRoute":"المسار","lang":"ar","close":"إغلاق","derived":"من العوامل الخمسة","nextTest":"الاختبار التالي","overlap":"يشمل اختبار العوامل الخمسة أسئلة المزاج الأربعين. أكمله لتحصل على النتيجتين.","transferNote":"تنتقل الدرجتان والتاريخ في علامة التبويب هذه. الحفظ على الخادم اختياري.","testsTitle":"اختباراتي","storage":"اسمح بتخزين بيانات الموقع.","credit":"نخصم قيمة التقارير الشخصية المدفوعة بالروبل لهذا البريد دون استرداد. شراء مرة واحدة لكل عنوان.","full":"الملف الشخصي الكامل","report":"التقرير","quick":"9 دقيقة","paidPair":"DISC لشخصين","team":"DISC للفرق","duo":"العوامل الخمسة الكبرى لشخصين","eqName":"الذكاء العاطفي","eqCount":"يبيّن كل شريط عدد مرات اختيار «غالبًا» أو «دائمًا» من بين أربع عبارات.","mixed":"لا يوجد نمط واضح","iqLabels":["اكتشاف الأنماط","التفكير المكاني","الاستدلال العددي","الاستدلال اللفظي"],"iqPoints":"نقاط التدريب","iqRight":"صحيح","iqSkip":"تم تخطيه","iqInfo":"تتراوح الدرجة التدريبية بين 40 و160. لم تُحدَّد بعد معايير لكل فئة عمرية، ولا تمثّل الدرجة قياسًا لمعدل الذكاء.","sep":" من "},"settings":{"title":"الإعدادات","first":"الاسم الأول","last":"اسم العائلة","optional":"اختياري","avatar":"الصورة الرمزية","animals":"ثعلب,بومة,دب,أرنب,قط,راكون,باندا,الأحرف الأولى","identity":"الحقلان اختياريان. يُملأ الاسم تلقائيًا عند طلب تقرير شخصي ويمكن تعديله قبل الدفع.","interests":"ما الذي يهمك الآن؟","mail":"الاشتراكات","tips":"نصائح حسب نتائجك","tipsHint":"تمارين عملية مبنية على نتائج اختباراتك.","news":"اختبارات وتقارير جديدة","newsHint":"أحدث الاختبارات والتحليلات من Selfmio.","offers":"الخصومات والعروض","offersHint":"أسعار خاصة للتقارير والباقات.","language":"لغة الرسائل","stop":"إلغاء جميع الاشتراكات","undo":"استعادة اختياراتي","off":"كل الاشتراكات متوقفة","service":"ستظل تتلقى رموز الدخول والإيصالات والتقارير التي تطلبها.","reminder":"تذكير بإعادة الاختبار","delay":"رسالة واحدة بعد الحفظ","choose":"الاختبار","none":"بدون تذكير","m3":"بعد 3 أشهر","m6":"بعد 6 أشهر","m12":"بعد 12 شهرًا","again":"طلبت منا تذكيرك بالاختبار. يمكنك إعادته في الوقت المناسب لك.","take":"إعادة الاختبار","sessions":"الأجهزة وتسجيل الدخول","current":"هذا الجهاز","other":"جلسة أخرى","since":"تسجيل الدخول","end":"تسجيل الخروج من جميع الأجهزة الأخرى","ended":"تم إنهاء الجلسات الأخرى.","cancel":"إلغاء","save":"حفظ التغييرات","saved":"تم حفظ الإعدادات.","saveFailed":"تعذّر حفظ الإعدادات. يُرجى إعادة المحاولة بعد دقيقة.","stale":"تغيرت الإعدادات. أعد تحميل الصفحة واختر من جديد.","invalid":"استخدم الحروف والمسافات والشرطات والفواصل العليا. الحد الأقصى للاسم الكامل 60 حرفًا.","terms":"بالحفظ أوافق على تلقي النشرات المحددة والتذكير إذا كان مفعّلًا.","policy":"نحفظ الاسم والصورة والموضوع الاختياري حتى التعديل أو الحذف. يمكنك تعديل الاسم قبل الدفع. نحفظ لغة الرسائل والاشتراكات واسم الاختبار وتاريخ التذكير لمرة واحدة. يمكنك الإلغاء من الإعدادات أو رابط الرسالة. نحتفظ بسجل اختياراتك ثلاث سنوات. يمكنك إنهاء الجلسات الأخرى من الإعدادات.","erase":"ستُحذف الإعدادات والنتائج المحفوظة وتتوقف النشرات الشخصية والتذكيرات وتنتهي كل الجلسات.","tests":{"disc":"DISC","bf":"العوامل الخمسة الكبرى","tp":"المزاج","career":"التوجيه المهني","at":"التعلّق","iq":"IQ","eq":"EQ","types":"16 نمطًا للشخصية","socionics":"السوسيونيك","enneagram":"الإنياغرام","anxiety":"اختبار القلق"}},"reader":{"standard":"الموسّع","premium":"المميّز","close":"إغلاق","prev":"السابق","next":"التالي"},"disc":{"intro":{"D":"تحدّد نقطة البداية بسرعة وتأخذ زمام المبادرة. يهمّك أن ترى نتيجة عملك وأن تملك حرية تغيير الخطة عند الحاجة.","I":"يسهل عليك التعارف وإثارة حماس الآخرين لفكرة ما. تستمد طاقتك من الحوار وتملّ سريعًا من الأعمال المتكررة.","S":"تفي بوعودك وتُتمّ ما تبدأه وتساعد الآخرين على التفاهم. يهمّك أن تسود الثقة وأن تعرف ما ينتظرك.","C":"تراجع الحقائق وتستوضح المطلوب قبل أن تقرّر. تحب أن تعرف على أي أساس سيُقيَّم عملك.","DI":"تختار المسار بسرعة وتكسب تأييد الآخرين. وقد يدفعك الحماس إلى أن تعد بما يتجاوز قدرة الفريق على الإنجاز.","DC":"تقسّم المسألة المعقّدة إلى أجزاء وتفحص الافتراضات التي بُنيت عليها الخطة. قد تبدو أسئلتك أحيانًا أشدّ حدّة ممّا تقصد.","DS":"تفضّل أن تختار بنفسك كيف تصل إلى الهدف. وحين تتّضح الأولويات تواصل العمل بثبات حتى تنتهي منه.","ID":"تعرف كيف تثير اهتمام الآخرين بالمشروع وغالبًا ما تتطوّع لقيادته. أحيانًا لا يتبقّى لك وقت كافٍ للتفاصيل.","IS":"تلاحظ من يحتاج إلى مساعدة في الفريق. وقد يصعب عليك أن تخبر زميلًا بأن عليه إعادة العمل.","IC":"تعرف كيف تعرض فكرة تعلق بالأذهان وتدعمها بالحقائق. أحيانًا تفضّل مراجعة كل شيء مرة أخرى قبل أن تتكلم.","SI":"تستمع إلى الطرفين وتجد ما يتفقان عليه. أحيانًا تحتفظ بتحفّظاتك لنفسك.","SC":"تفضّل العمل وفق خطوات واضحة وتراجع التفاصيل تباعًا. التغييرات المفاجئة قد تربك سير عملك.","SD":"لديك الصبر للعمل على مهمة واحدة لفترة طويلة. وحين تقتنع بالخطة يصعب إقناعك بتغييرها.","CD":"تلاحظ الأخطاء بسرعة وتشير إليها بصراحة. يسهل على زملائك تقبّل ملاحظاتك حين تشرح أثر الخطأ.","CS":"تدقّق في التفاصيل وتثق بالطرق التي أثبتت نجاحها. يسهل عليك البدء حين تعرف كيف ينبغي أن تبدو النتيجة.","CI":"تتعمّق في المسائل المعقّدة وتشرحها بلغة بسيطة. وأحيانًا تؤجّل مشاركة ما توصّلت إليه حتى تراجع آخر التفاصيل."},"display":{"how":"كيف تقرأ الرسم؟","net":"النتيجة"},"keys":{"D":"الهيمنة","I":"التأثير","S":"الثبات","C":"الانضباط"},"again":"إعادة الاختبار","buy":"اشترِ التقرير مقابل {price}","ui":{"report.graphTitle":"ملف DISC السلوكي","report.graphAria":"رسم بياني لملف DISC السلوكي","report.legendNet":"الملف الإجمالي","report.legendMost":"الصورة الخارجية","report.legendLeast":"الذات الطبيعية","report.statsTitle":"درجة بروز الأنماط","report.traits":"السمات الرئيسية","report.howto":"\u003cb>كيف تقرأ النتيجة؟\u003c/b> يبيّن الملف الإجمالي الفرق بين عدد اختياراتك لـ«ينطبق عليّ أكثر» وعدد اختياراتك لـ«ينطبق عليّ أقل». تعبّر الصورة الخارجية عن الطريقة التي تحاول أن تتصرّف بها في العمل، والذات الطبيعية عن سلوكك التلقائي. تُعدّ القيم التي تتجاوز منتصف المقياس (50%) بارزة."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 نمطًا للشخصية",4,5],"socionics":["السوسيونيك",4,32],"enneagram":["الإنياغرام",9,20],"anxiety":["اختبار القلق",1,21]},"labels":["التفاعل","الخلوة","الوقائع","الاحتمالات","المنطق","القيم","التخطيط","المرونة"],"names":["منظّم العمل","المستكشف العملي","منسّق المجموعة","صانع الأجواء","مصمّم الاستراتيجيات","صاحب المبادرات","مرشد الفريق","واصل الأفكار","حافظ النظام","المجرّب","السند الثابت","ملاحظ التفاصيل","مصمّم الأنظمة","الباحث المستقل","دليل التغيير","الباحث عن المعنى"],"types":["المصلح","المساعد","المنجز","المتفرد","الباحث","المخلص","المتحمس","المتحدي","صانع السلام"],"socio":["ESI (درايزر) · الانطوائي الأخلاقي الحسي","SEI (دوما) · الانطوائي الحسي الأخلاقي","LSI (مكسيم غوركي) · الانطوائي المنطقي الحسي","SLI (غابان) · الانطوائي الحسي المنطقي","EII (دوستويفسكي) · الانطوائي الأخلاقي الحدسي","IEI (يسينين) · الانطوائي الحدسي الأخلاقي","LII (روبسبير) · الانطوائي المنطقي الحدسي","ILI (بلزاك) · الانطوائي الحدسي المنطقي","ESE (هوغو) · الانبساطي الأخلاقي الحسي","SEE (نابليون) · الانبساطي الحسي الأخلاقي","LSE (شتيرليتس) · الانبساطي المنطقي الحسي","SLE (جوكوف) · الانبساطي الحسي المنطقي","EIE (هاملت) · الانبساطي الأخلاقي الحدسي","IEE (هكسلي) · الانبساطي الحدسي الأخلاقي","LIE (جاك لندن) · الانبساطي المنطقي الحدسي","ILE (دون كيشوت) · الانبساطي الحدسي المنطقي"],"axes":[["الانطواء","الانبساط"],["الحس","الحدس"],["الأخلاق","المنطق"],["التنظيم","المرونة"]],"topics":["الوعي بالذات","التريث قبل الرد","التحقق من الافتراضات","تقديم الدعم","التحدث عن المشاعر"],"levels":["أعراض قلق ضئيلة","أعراض قلق خفيفة","أعراض قلق متوسطة","أعراض قلق شديدة"],"note":["تبقى الإجابات والملاحظات في المتصفح. لا تسجّل الإحصاءات سوى بدء الاختبار وإكماله. يمكنك اختيار حفظ التاريخ ودرجة GAD-7 المشفّرة في حسابك. أنت وحدك تعرف كلمة المرور.","تعكس الدرجة تكرار الأعراض خلال أسبوعين. لا تحدد تشخيصًا أو شخصية.","إذا استمر القلق أو أثّر في حياتك فاستشر مختصًا صحيًا. في حال وجود خطر فوري اتصل بخدمات الطوارئ المحلية.","ناقش النتيجة مع مختص واذكر مثالًا حديثًا لما أصبح صعبًا عليك."]}});})();

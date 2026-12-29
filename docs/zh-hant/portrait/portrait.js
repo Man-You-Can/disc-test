@@ -1035,13 +1035,17 @@ var discPages = (function(config){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false,viewKind='';
+ let sessionId='',account=null,local=[],busy=false,viewKind='',changeReport;
+ let routeScroll=0;
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
  // Remove the credential from the address bar before any network request.
  let loginTicket=location.hash.startsWith('#login=')?location.hash.slice(7):null;
- if(location.search||loginTicket!==null)history.replaceState(null,'',location.pathname);
+ if(location.search||loginTicket!==null){
+   const section=order&&!failed?'#reports':/^#(?:reports|result-[a-z]+)$/.test(location.hash)?location.hash:'';
+   history.replaceState(null,'',location.pathname+section);
+ }
  const visit=trackCabinet('personal',T.lang);
  const syncKey='disc.portrait.changed';
  function notifyTabs(){
@@ -1098,7 +1102,7 @@ var discPages = (function(config){
    return x;
  }
  function forget(){
-   sessionId='';clearLegacy();account=null;
+   sessionId='';clearLegacy();account=null;routeScroll=0;
    topic='career';lastCount=0;
    try{sessionStorage.removeItem(topicKey)}catch{}
    try{sessionStorage.removeItem(pendingAt);sessionStorage.removeItem('selfmio.route.ru.v1');sessionStorage.removeItem('selfmio.route.v2');
@@ -1418,6 +1422,7 @@ function openSettings(){
 
  function render(){
    updateTopic=null;
+   changeReport=null;
    viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
@@ -1470,9 +1475,16 @@ function openSettings(){
    const archive=saved.map(x=>records?.extra(x.kind)?records.archive(x,button):`<details id="entry-${esc(x.id)}" class="line"><summary>${M.titles[x.kind]} · ${date(x.at)}</summary>${details(x)}<div class="row">${freeButton(x,'archive:'+x.id)}${button('remove:'+esc(x.id),T.remove,'link danger')}</div></details>`).join('');
    const orders=account?.orders.map(o=>`<div class="line"><strong>${products[o.source]||T.report}</strong><small>${date(o.date)} · ${address(o.num)} · ${o.currency==='RUB'?money(o.amount):esc((o.amount/100)+' '+o.currency)}</small>
      ${o.until&&o.source==='anxiety'?button('workbook:'+esc(o.num),T.anxietyOpen,'link'):''}${o.until?button('file:'+esc(o.num),T.download+' '+date(o.until),'link') :'<small>'+T.checkMail+'</small>'}</div>`).join('');
-   const freeRows=Object.values(p).sort((a,b)=>b.at-a.at).map(x=>`<div class="free-row">
-     <div><strong>${M.titles[x.kind]}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small></div>
-     ${freeButton(x,'free:'+x.kind)}</div>`).join('');
+   const extra={};
+   for(const x of rows)if(records?.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
+   const combined={...p,...extra};
+   const resultName=k=>records?.extra(k)?records.title(k):M.titles[k];
+   const freeRows=Object.values(combined).sort((a,b)=>b.at-a.at).map(x=>{
+     const k=x.kind,meta=`<strong>${esc(resultName(k))}</strong><small>${date(x.at)}${x.derived?' · '+T.derived:''}</small>`;
+     return `<div class="free-row">
+       <a class="report-open" href="#result-${k}"><span>${meta}</span><span>${esc(T.j.open)} ${icon('right',16)}</span></a>
+       ${p[k]?freeButton(x,'free:'+k):''}</div>`;
+   }).join('');
    const freeGroup=`<div class="report-group"><h3>${T.freeReports}</h3>
      ${freeRows||'<p>'+(account&&canImport?T.found:T.freeEmpty)+'</p>'}${account&&canImport?'<a href="#import">'+T.importLocal+' '+T.arrow+'</a>':''}</div>`;
    const paidGroup=`<div class="report-group"><h3>${T.purchases}</h3>
@@ -1536,32 +1548,19 @@ if(window.smAccount){
  const full=layout.querySelector('#full'),library=root.querySelector('.library');
  let map=document.createElement('div');
  map.className='sm-trail';
- const extra={};
- for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
- const combined={...p,...extra};
  const ordered=k=>account?.orders.some(o=>o.source===({disc:'disc',bf:'bigfive',career:'career',at:'attachment'})[k]);
- const name=k=>records.extra(k)?records.title(k):M.titles[k];
  const localPath=x=>{
   const target={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[x.kind];
   return target&&!x.derived&&matchesLocal(x,local)?target:'';
  };
- const destination=x=>!ordered(x.kind)&&localPath(x)||'#result-'+x.kind;
  const reveal=(id,k)=>{
   if(Object.hasOwn(combined,k)){
-   const x=combined[k],href=destination(x);
-   location.assign(href.startsWith('#')||matchesLocal(x,read())?href:'#result-'+k);
+   location.hash='result-'+k;
    return true;
   }
-  if(awaiting(k)){root.querySelector('#import')?.scrollIntoView({block:'start'});return true}
+  if(awaiting(k)){location.hash='import';return true}
   return false;
  };
- const requested=location.hash.match(/^#result-([a-z]+)$/)?.[1];
- const selected=Object.hasOwn(combined,requested)?combined[requested]:null;
- if(selected&&localPath(selected)&&!ordered(requested)&&matchesLocal(selected,read())){
-  // A deep link from another test replaces only the intermediate cabinet URL.
-  location.replace(localPath(selected));
-  return;
- }
  const settings=account?.preferences;
  const mapOptions={
   settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
@@ -1571,30 +1570,34 @@ if(window.smAccount){
   },
   preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]};
- window.smAccount(map,mapOptions);
+ let setReports=window.smAccount(map,mapOptions);
  if(map.dataset.ready){
   lastCount=count;
   const title=root.querySelector('.page-title'),info=root.querySelector('#import');
   title.querySelector('h1').textContent=T.title;
   if(account)title.querySelector('.shortcuts').insertAdjacentHTML('afterbegin','<a href="#history">'+icon('history',17)+esc(T.history)+'</a>');
-  if(selected){
+  // Keep the original DISC graph and its bound controls when the timeline becomes a list.
+  const graph=document.createElement('div');
+  if(p.disc){
+   const original=methodsPanel.querySelector('#step-disc');
+   graph.id='step-disc';
+   original.querySelector('summary').remove();
+   graph.append(...original.childNodes);
+  }
+  function reading(x){
    // Older records may have totals only. Never invent answer pairs, a checkout
    // code or a hidden curve. Encrypted records use their dedicated unlock flow.
-   const x=selected,k=x.kind;
-   viewKind=k;
+   const k=x.kind;
    const panel=document.createElement('section');
    panel.className='sm-current panel';
-   panel.innerHTML='<div class="sm-details-head">'+esc(name(k))+' · '+date(x.at)+'</div>';
+   panel.innerHTML='<div class="sm-details-head">'+date(x.at)+(x.derived?' · '+esc(T.derived):'')+'</div>';
    if(records.extra(k)){
     const href=window.smTestPaths?.[k];
     panel.insertAdjacentHTML('beforeend',records.show(x)+(href?'<a href="'+esc(href)+'">'+esc(T.again)+' '+T.arrow+'</a>':''));
    }else{
     const report=freeReading(M,T,x,journeyCopy);
     if(k==='disc'){
-     const original=methodsPanel.querySelector('#step-disc');
-     const graph=document.createElement('div');graph.id='step-disc';
-     original.querySelector('summary').remove();
-     graph.append(...original.childNodes);panel.append(graph);
+     panel.append(graph);
      const key=M.discKey(x.v);
      if(key&&!ordered(k)){
       const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
@@ -1610,26 +1613,20 @@ if(window.smAccount){
     const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
      k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
     panel.insertAdjacentHTML('beforeend','<div class="sm-bar">'+freeButton(x,'free:'+k)+
-     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(J.openScore)+' '+esc(name(k))+'</a>':'')+'</div>'+
+     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(T.resultPage)+' '+T.arrow+'</a>':'')+'</div>'+
      report.sections.map(([head,...lines])=>'<section class="sm-reading"><h3>'+esc(head)+'</h3>'+lines.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>').join('')+
      (report.note?'<small>'+esc(report.note)+'</small>':'')+'<div class="sm-links">'+related+'</div>');
    }
-   const back=document.createElement('a');back.href='#methods';back.textContent=T.title;
-   title.querySelector('h1').replaceChildren(back);
-   layout.replaceChildren(panel,map);
-   layout.classList.add('sm-detail');
-   if(info)layout.after(info);
-   root.querySelector('.more')?.remove();
-   return;
+   return panel;
   }
   const done=path.filter(k=>p[k]).concat(Object.keys(extra));
   const resultRows=done.map(k=>{
-   const x=combined[k],extended=records.extra(k),href=destination(x);
+   const x=combined[k],extended=records.extra(k);
    const meta=x.derived?T.derived:date(x.at);
    const lead=extended?'':freeReading(M,T,x,journeyCopy).title;
    const glyph=extended?icon(k==='anxiety'?'lock':'check',21):chart(x);
-   return '<a class="sm-result-row" href="'+href+'"'+(href.startsWith('#')?'':' data-checkout="'+k+'"')+'>'+
-    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
+   return '<a class="sm-result-row" href="#result-'+k+'">'+
+    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(resultName(k))+'</strong> <small>'+esc(meta)+'</small>'+
     (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
   }).join('');
   function remaining(order){
@@ -1641,7 +1638,7 @@ if(window.smAccount){
   const pendingRows=pending.map(k=>{
    const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
    return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
-    '<span class="sm-label"><strong>'+esc(name(k))+'</strong><span>'+esc(hint)+'</span></span>'+
+    '<span class="sm-label"><strong>'+esc(resultName(k))+'</strong><span>'+esc(hint)+'</span></span>'+
     '<small class="duration">'+(awaiting(k)?esc(T.importLocal):icon('clock',14)+esc(minutes(k)))+'</small>'+icon('right',16)+'</a>';
   }).join('');
   const progress=count+J.sep+'5';
@@ -1652,8 +1649,8 @@ if(window.smAccount){
    '<small>'+esc(T.overlap)+'</small>';
   function linkResults(){
    for(const a of rec.querySelectorAll('a[href^="#step-"]')){
-    const x=combined[a.hash.slice(6)];
-    if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
+    const k=a.hash.slice(6);
+    if(combined[k])a.href='#result-'+k;
    }
   }
   linkResults();
@@ -1667,13 +1664,14 @@ if(window.smAccount){
    const replacement=document.createElement('div');
    replacement.className='sm-trail';
    mapOptions.preferred=state.next;
-   window.smAccount(replacement,mapOptions);
+   const updateMap=window.smAccount(replacement,mapOptions);
    if(replacement.dataset.ready){
     // Let WebKit resolve the reordered rows before swapping the map above them.
     // Otherwise its scroll anchor can jump by the full height of the map.
     void map.offsetHeight;
     map.replaceWith(replacement);
     map=replacement;
+    setReports=updateMap;
    }
   };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
@@ -1693,21 +1691,73 @@ if(window.smAccount){
   }
   main.append(rec);
   side.append(full);
-  // Stack each column independently so opening a history entry cannot move the reports.
-  if(account){
-   main.append(library.querySelector('#reports'));
-   side.append(library.querySelector('#history'));
-   library.remove();
-  }
+  // Keep history in the summary column so it cannot move the results list.
+  if(account)side.append(library.querySelector('#history'));
+  const reportList=library.querySelector('#reports');
+  reportList.querySelector('h2').remove();
+  library.remove();
   layout.before(map);
   layout.classList.add('sm-dashboard');
   layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
+
+  // Keep the route mounted so returning also preserves open history entries,
+  // the selected topic, and the map position. Only test kinds go in the URL.
+  const screen=document.createElement('section');
+  screen.className='report-screen';
+  let listScroll=0,origin;
+  changeReport=(initial=false)=>{
+   const hash=location.hash,kind=hash.match(/^#result-([a-z]+)$/)?.[1];
+   const item=kind&&Object.hasOwn(combined,kind)?combined[kind]:null;
+   const active=hash==='#reports'||!!kind;
+   if(!viewKind&&active&&!initial){
+    routeScroll=window.scrollY;
+    origin=document.activeElement;
+    listScroll=0;
+   }
+   if(viewKind==='reports')listScroll=window.scrollY;
+   if(viewKind){
+    document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+    if(dialog.open)dialog.close();
+   }
+   viewKind=active?item?.kind||'reports':'';
+   title.hidden=layout.hidden=active;
+   if(info&&!canImport)info.hidden=active;
+   setReports(active);
+   if(!active){
+    screen.remove();
+    document.title=originalTitle;
+    const target=['#history','#methods','#import','#full'].includes(hash)&&root.querySelector(hash);
+    if(target)target.scrollIntoView({block:'start'});
+    else{
+     if(origin?.isConnected)origin.focus({preventScroll:true});
+     window.scrollTo({top:routeScroll,behavior:'instant'});
+    }
+    return;
+   }
+   const heading=item?resultName(item.kind):T.reports;
+   const back=item?'#reports':'#home';
+   document.title=heading+' · '+T.title+' · Selfmio';
+   screen.innerHTML='<header class="pref-header"><a class="profile-back" href="'+back+'">'+icon('right',17)+
+    esc(item?T.allReports:J.route)+'</a><span aria-hidden="true">/</span><h1 tabindex="-1">'+esc(heading)+'</h1>'+
+    (item?'<a class="report-route" href="#home">'+icon('flag',17)+esc(J.route)+'</a>':'')+'</header>';
+   screen.append(item?reading(item):reportList);
+   if(!screen.isConnected)layout.before(screen);
+   if(!initial)screen.querySelector('h1').focus({preventScroll:true});
+   window.scrollTo({top:item?0:listScroll,behavior:'instant'});
+  };
+  if(location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))changeReport(true);
   return;
  }
 }
 
    // Only animate new progress. Replay from base camp is a separate action.
+   // Without the journey script the original timeline is the result viewer.
+   for(const link of root.querySelectorAll('.report-open')){
+     const k=link.hash.slice(8);
+     if(p[k])link.href='#step-'+k;
+     else link.closest('.free-row').remove();
+   }
    const lastStep=path[count-1],recent=lastStep&&Date.now()-p[lastStep].at<15*60*1000;
    const arrival=recent?(lastStep==='tp'&&p.tp.derived?2:1):0;
    trail.climb(lastCount??Math.max(0,count-arrival),count);
@@ -1719,7 +1769,7 @@ if(window.smAccount){
    return `<section id="full" class="panel premium"><div class="eyebrow">${icon('flag',17)}${T.goal}</div><h2>${T.full}</h2><small>${T.pages}</small>
    <p>${T.pitchPdf}</p>
    <a href="${T.sampleUrl}" target="_blank" rel="noopener" hreflang="ru">${T.sample} ${T.arrow}</a>
-   ${account?.owned?'<a href="#reports">'+T.owned+' ↓</a>':`
+   ${account?.owned?'<a href="#reports">'+T.owned+' '+T.arrow+'</a>':`
    <div class="line"><div class="row"><span>${T.price}</span><b>${money(M.price)}</b></div>
    ${account?'<div class="row"><span>'+T.credited+'</span><b>'+(account.credit?'− ':'')+money(account.credit)+'</b></div><div class="row"><b>'+T.due+'</b><span class="sum">'+money(price)+'</span></div>':''}</div>
    <small>${T.creditRule}</small>
@@ -1830,7 +1880,9 @@ if(window.smAccount){
       const r=await api('order',{name:f.get('name'),consent:true,due,snapshot});
       if(r.url&&new URL(r.url).protocol==='https:'){location.assign(r.url);return}
       if(!r.covered)throw Error(T.bank);
-      dialog.close();await refresh();msg(T.preparing);poll(0);
+      dialog.close();
+      history.replaceState(null,'','#reports');
+      await refresh();msg(T.preparing);poll(0);
    });
  }
  async function refresh(){
@@ -1877,10 +1929,7 @@ if(window.smAccount){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   if(link.matches('.sm-result-row')){
-     render();
-     msg(T.changed,true);
-   }else run(()=>reportInfo(k));
+   run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -1941,6 +1990,7 @@ if(window.smAccount){
    if(account&&(location.hash==='#settings'||root.querySelector('#preferences'))){
      if(dialog.open)dialog.close();
      msg('');render();
+     if(viewKind)return;
      const destination=['#history','#reports','#methods','#import'].includes(location.hash)&&root.querySelector(location.hash);
      if(destination)destination.scrollIntoView({block:'start'});
      else{
@@ -1949,11 +1999,9 @@ if(window.smAccount){
      }
      return;
    }
-   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
-   render();
-   const target=location.hash&&document.getElementById(location.hash.slice(1));
-   if(target)target.scrollIntoView({block:'start'});
-   else window.scrollTo({top:0,behavior:'instant'});
+   if(changeReport&&(viewKind||location.hash==='#reports'||/^#result-[a-z]+$/.test(location.hash))){
+     changeReport();
+   }
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('pagehide',()=>{
@@ -1973,7 +2021,7 @@ if(window.smAccount){
        else msg(account?T.saved:T.j.noNew);
      }
      if(!order&&location.hash==='#settings'&&!account)login();
-     if(!order&&['#reports','#import','#full'].includes(location.hash)){
+     if(!order&&!viewKind&&['#reports','#import','#full'].includes(location.hash)){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
      }
@@ -1985,4 +2033,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"個人帳戶","login":"登入","logout":"登出","loading":"正在載入本機結果…","noscript":"請啟用 JavaScript 以登入並儲存結果。","go":"前往個人帳戶","intro":"儲存測驗結果，了解各項結果之間的關聯，查看已購買的報告。","savedIntro":"已儲存的結果和個人報告。","ready":"看看五項測驗結果之間有哪些關聯。","device":"這部裝置","importLocal":"加入本機結果","saveLogin":"登入並儲存結果","mailLogin":"用電子郵件登入","found":"你可以自行選擇要加入的本機結果。","next":"下一項測驗","resume":"從第 41 題繼續","minutes":"{n} 分鐘","ahead":"尚未完成","derived":"來自五大人格","free":"免費測驗","myTests":"我的測驗","overlap":"五大人格測驗包含氣質測驗的全部 40 道題，完成後可取得兩項結果。","reports":"我的報告","freeReports":"免費報告","purchases":"已購報告","freeEmpty":"完成一項測驗，即可下載第一份免費報告。","freeError":"無法產生 PDF，請再試一次。","emptyReports":"購買的個人報告會顯示在這裡。","orderEmail":"請使用購買時的電子郵件地址登入。","retention":"請在收到報告後 30 天內下載 PDF。","refresh":"查看進度","findReports":"登入查詢報告","download":"PDF 下載期限","checkMail":"請查看信箱。報告完成後會顯示在這裡。","history":"歷史紀錄","historyInfo":"每項測驗首次儲存的結果決定路線。重測會更新分數。紀錄保留365天。","remove":"刪除紀錄","erase":"刪除人格輪廓並登出","removeQ":"刪除這筆紀錄？","eraseQ":"刪除人格輪廓？","removeInfo":"這筆紀錄將從歷史中刪除。","eraseInfo":"將刪除設定和已儲存的結果，停止個人訂閱和提醒，並結束所有工作階段。","stays":"訂單和本機測驗資料會保留。","deleted":"已刪除。","stable":"情緒穩定性","mixed":"混合風格，沒有明顯主導類型","below":"低於平均","average":"平均範圍","above":"高於平均","diff":"選擇次數差值為 −24 到 +24","percentiles":"BFAS 估計百分等級","scales":"滿分 20 分","means":"平均分數，滿分 5 分","negotiation":"我如何談判","tasks":"哪些任務讓我感興趣","intimacy":"我如何談論親密關係","pressure":"壓力下的變化","team":"我如何參與團隊合作","social":"你的 I 型風格較明顯，熱情高於自我主張。建立關係可能比開價容易。見面前先寫下底線。","ask":"提出方案前，問問對方最在意什麼。","pause":"如果你想息事寧人，先爭取時間確認期限。","terms":"先說出一個重要條件，再提出幾種選擇。","plan":"比較這個領域的兩項任務。有計畫時更容易開始嗎？","trial":"試試一項小任務。沒有詳細計畫時，什麼能幫你開始？","anxiety":"等待回覆可能讓你焦慮。","distance":"溝通困難時你可能需要一些空間。","support":"回想你如何尋求支持。","simple":"先提出一個容易說出口的具體請求。","clarify":"說出你的請求，問問對方現在是否方便。","rush":"你可能想馬上解決問題。","usual":"想想你通常如何達成共識。","rethink":"壓力大時，等十分鐘再回覆，比較兩版答案。","urgent":"和同事確認一下，你們對急迫性的看法是否一致。","pitch":"向團隊介紹想法，再想想你是否喜歡工作本身。","project":"選擇一項感興趣的任務，確認預期成果。","send":"我們會寄出登入連結和驗證碼。請使用下單時的信箱。","consentLogin":"我同意為登入和查詢訂單而[處理個人資料]。","getLink":"寄送連結與驗證碼","codeHelp":"沒收到驗證碼？","inbox":"請查看信箱","codeHint":"點選信中的連結或輸入驗證碼。兩者皆在 10 分鐘內有效。","code":"信中驗證碼","resend":"更換信箱或重新寄送","cookie":"請允許本站使用 Cookie 後重新登入。","switchQ":"切換帳戶？","switchTo":"切換帳戶","saveTitle":"儲存我的結果","choose":"請只選擇自己的測驗。我們會儲存日期及各項分數。","consentSave":"我同意儲存所選結果 365 天並用於建立我的人格輪廓。","save":"儲存所選結果","select":"請至少選擇一項結果。","saved":"結果和路線已儲存。","consentTitle":"資料處理說明","signedOut":"已登出，本機測驗資料仍保留。","refreshed":"報告已更新。","full":"完整人格輪廓","pages":"俄文個人 PDF · 10 頁","pitchPdf":"了解如何談價格、挑選任務、在爭論時提出暫停。含表達範例和四週練習計畫。","sample":"查看 PDF 範例","price":"價格","credited":"已折抵","due":"應付金額","creditRule":"同一信箱以盧布購買且未退款的個人報告可折抵。每個信箱限購一次，無須訂閱。","calc":"登入查看應付金額","checkout":"購買","noCharge":"無須補款即可領取","needAll":"訂購前請儲存個人檔案的五個部分。","snapshot":"PDF 根據最近儲存的結果製作。重新測驗不會改變已購買的報告。","delivery":"俄文 PDF 將在 24 小時內寄至信箱。","name":"封面姓名（拉丁或西里爾字母）","consentBuy":"我同意為製作和寄送報告而處理個人資料。","accept":"我接受銷售條款。","pay":"付款","preparing":"無須補款，正在製作報告。","readyPdf":"報告已完成，請在「我的報告」下載。","failed":"付款未完成，請重試。","verifying":"正在確認付款。報告會顯示在這裡並寄至信箱。","transfer":"將分數加入個人帳戶","transferNote":"兩項分數和日期會在目前分頁中傳入帳戶。你可以另行選擇是否儲存至伺服器。","storage":"請允許網站儲存資料。","authPolicy":"郵件連結和四位數驗證碼有效期限為 10 分鐘，使用其一後兩者均失效。信箱用於查詢訂單和折抵。安全 Cookie 在每次造訪帳戶後最多保留登入狀態 400 天。使用共用裝置後請登出。","historyPolicy":"經單獨同意，測驗類型、日期和分數將儲存 365 天，用於紀錄和建議，不含逐題答案。可刪除紀錄或人格輪廓，訂單和本機資料會保留。如需刪除訂單資料，請聯絡營運方。","orderPolicy":"涵蓋 DISC、五大人格、生涯和依附，氣質取自五大人格的兩項特質。不含單項報告。禮品、套裝、雙人及企業訂單不適用折抵，折抵上限為售價。","deliveryPolicy":"使用信箱、封面姓名和分數。下載期 30 天。製作資料在寄送後 30 天刪除，未付款訂單於 7 天後刪除。帳務資料按一般規則保留。","consentPolicy":"我分別同意為登入、儲存結果和下單而蒐集、儲存、使用及刪除資料。可聯絡營運方撤回同意。","refundPolicy":"依個人報告退款規則，以實付金額計算退款。","limit":"嘗試次數過多，請稍後再試。","relogin":"請重新登入。","emailError":"請檢查電子郵件地址。","mailError":"寄送失敗，一分鐘後重試。","badCode":"請核對驗證碼，超過 10 分鐘請重新申請。","codeLimit":"次數已用完，請點選郵件連結。","badLink":"連結無效或已使用，請重新申請。","wrongAccount":"連結指向另一個帳戶。","badName":"請使用拉丁或西里爾字母並勾選同意。","changed":"結果或金額有變，請重新整理。","owned":"已下單，請查看我的報告。","open":"另有待付款訂單，一小時後重試。","pending":"正在產生付款連結，一分鐘後重試。","file":"檔案無法使用，請查看郵件。","data":"請核對測驗資料。","missing":"請儲存所有結果。","fullHistory":"已有 200 筆紀錄，請刪除舊紀錄。","disabled":"暫時無法下單，進度已儲存。","bank":"銀行未產生連結，請稍後再試。","offline":"請檢查網路連線後重試。","whyDisc":"你通常怎麼與人溝通？","whyBigFive":"壓力之下，什麼能幫你堅持自己的立場？","whyTemperament":"你如何面對變化？","whyCareer":"看看你的興趣和解決問題的方式有何關聯。","whyAttachment":"你如何尋求支持並表達個人界線？","journey":"個人帳戶","interests":"你現在對什麼感興趣？","topicCareer":"職涯","topicPair":"親密關係","topicTalk":"溝通","careerQuestion":"什麼樣的工作會吸引我？","pairQuestion":"如何談論親密關係？","talkQuestion":"怎樣堅持自己的立場？","remaining":"還剩 {n} 項測驗","summit":"你已登頂！","filled":"已完成 {n} / 5 個部分","replay":"回顧登山過程","goal":"你的目標","report":"報告","moreTests":"更多測驗","outside":"這些免費測驗不計入個人檔案的完成進度。","discSync":"儲存 DISC 圖表","discNetOnly":"這次測驗只儲存了綜合風格。如果其他瀏覽器中仍保留這次測驗的答案，請在該瀏覽器中開啟個人帳戶並選擇「儲存 DISC 圖表」。","again":"重新測驗","careerBenefit":"了解自己的興趣，取得三種職涯建議，並透過實作任務體驗其中一種。","pairBenefit":"了解自己如何面對伴侶的疏離，以及如何尋求支持。","talkBenefit":"看看你的溝通風格如何影響協商和決策。","matchNeeded":"訂購報告需要此裝置上的作答紀錄。如果沒有紀錄，請重新測驗。","combineTests":"將「{test}」的結果與大五人格結合，了解兩者的關聯，並取得一項實用建議。","helpLogin":"沒收到登入驗證碼","helpOrder":"付款與退款","reportPrice":"9.99 美元","allTests":"所有測驗","anxietyTitle":"七個安靜的夜晚","anxietyOpen":"開啟練習手冊","lang":"zh-hant","locale":"zh-TW","arrow":"→","names":{"disc":["支配型","影響型","穩健型","謹慎型"],"bf":["經驗開放性","盡責性","外向性","親和性","神經質","智識","感受力","執行力","條理","熱情","果斷","同理心","謙和","情緒波動","焦慮"],"tp":["外向性","情緒穩定性"],"career":["動手實作","研究探索","創意表達","助人服務","創業經營","組織管理"],"at":["對關係的焦慮","迴避親密"]},"titles":{"disc":"DISC","bf":"五大人格","tp":"氣質","career":"生涯探索","at":"依附"},"flat":"所有領域得分相同","weak":"目前尚未有明顯的興趣","reasons":{"disc":"你通常怎麼與人溝通？","bf":"壓力之下，什麼能幫你堅持自己的立場？","tp":"你如何面對變化？","career":"看看你的興趣和解決問題的方式有何關聯。","at":"你如何尋求支持並表達個人界線？"},"sampleUrl":"../../ru/portrait/example.pdf","take":"開始測驗","continueTest":"繼續五大人格測驗","email":"電子郵件","delete":"刪除","offer":"銷售條款","freeModule":"free-report.js?v=ac1ac11f57bc","freeDownload":"下載 PDF","freeWait":"正在產生 PDF…","j":{"p1":"性格的力量","p2":"新視野","p3":"內心的火焰","p4":"和諧","route":"路線","tests":"我的測驗","reports":"報告","ideas":"發現","awards":"成就","optional":"選填","result":"結果","open":"查看","first":"第一步","joined":"新的連結","three":"三座高峰","how":"取得方式","won":"已取得","nextPrize":"下一項成就","bought":"已購買報告","one":"完成三座主峰上的任一項測驗。","pair":"選擇下列任一組，完成其中的兩項測驗。","all":"完成這座山峰的所有項目。","summit":"完成十個主要項目。「和諧」為選填項目。","complete":"你已登上全部三座主峰。","c1":"在團體中發言時，你的溝通風格如何幫助你？","c2":"同事感到不安時，你會先給建議還是先傾聽？","c3":"面對棘手的對話，你如何平衡邏輯和情緒？","c4":"在幾項任務之間做選擇時，什麼最能激勵你？","start":"在地圖上選擇第一項測驗","prev":"上一座山峰","next":"下一座山峰","jump":"略過","reached":"已登頂","two":"一項測驗，兩個項目","firstStop":"第一站","nextStop":"下一站","save":"儲存到我的帳戶","here":"可換用其他裝置繼續。","savePrivate":"將分數轉到此分頁，然後設定密碼以儲存結果。","resume":"可儲存全部11項結果。使用相同的電子郵件地址登入，即可還原路線和成就。","choose":"選擇測驗","plan":"成長計畫","scales":"各向度得分","pickReport":"選擇報告","from":"起價","socMid":"中間值","or":"或","noType":"無明確類型","max20":"每個向度滿分為20分。","openScore":"查看結果","selectAll":"全選","selectOther":"全選（焦慮測驗除外）","clear":"取消選取","privateConsent":"我同意儲存日期、測驗完成狀態和加密的GAD-7分數。","password":"為此結果設定密碼","length":"至少10個字元。請妥善保存，方便在其他裝置上使用。無法透過電子郵件重設密碼。","repeat":"再次輸入密碼","decrypt":"此結果的密碼","unsupported":"瀏覽器需支援 Web Crypto。","mismatch":"請檢查密碼長度並確認兩次輸入相同。","wrong":"無法開啟結果，請檢查密碼。","history":"每項測驗首次儲存的結果決定路線。重測會更新分數。紀錄保留365天。","privacy":"答案和筆記保留在瀏覽器中。統計僅記錄測驗的開始和完成。你可以另行選擇將日期和加密的GAD-7分數儲存到帳戶。密碼不會上傳。","noNew":"此分頁沒有新結果。請返回測驗頁面儲存結果。","need":"訂購前請儲存個人檔案的五個部分。","saveOk":"結果和路線已儲存。","account":"個人帳戶","settings":"設定","portrait":"個人帳戶","pdf":"下載 PDF","myRoute":"路線","lang":"zh-hant","close":"關閉","derived":"來自五大人格","nextTest":"下一項測驗","overlap":"五大人格測驗包含氣質測驗的全部 40 道題，完成後可取得兩項結果。","transferNote":"兩項分數和日期會在目前分頁中傳入帳戶。你可以另行選擇是否儲存至伺服器。","testsTitle":"我的測驗","storage":"請允許網站儲存資料。","credit":"同一信箱以盧布購買且未退款的個人報告可折抵。每個信箱限購一次，無須訂閱。","full":"完整人格輪廓","report":"報告","quick":"9 分鐘","paidPair":"DISC 雙人報告","team":"DISC 團隊應用","duo":"雙人五大人格報告","eqName":"情緒智力","eqCount":"每條色帶顯示四個陳述中，你選擇「經常」或「總是」的次數。","mixed":"沒有明顯的主導類型","iqLabels":["圖形規律","空間推理","數字推理","語文推理"],"iqPoints":"練習積分","iqRight":"答對","iqSkip":"跳過","iqInfo":"這套練習的分數介於 40 到 160 分之間。由於尚未建立年齡常模，分數無法作為智商測量結果。","sep":" / "},"settings":{"title":"設定","first":"名","last":"姓","optional":"選填","avatar":"頭像","animals":"狐狸,貓頭鷹,熊,兔子,貓,浣熊,貓熊,姓名縮寫","identity":"姓名選填。購買個人報告時會自動填入，付款前可以修改。","interests":"你現在對什麼感興趣？","mail":"電子報訂閱","tips":"依結果提供建議","tipsHint":"根據你的測驗結果推薦實用練習。","news":"新測驗和報告","newsHint":"瞭解 Selfmio 的新評量和分析。","offers":"優惠活動","offersHint":"報告和套組的優惠資訊。","language":"郵件語言","stop":"取消所有訂閱","undo":"還原先前選擇","off":"已關閉所有訂閱","service":"登入驗證碼、收據和你申請的報告仍會正常寄送。","reminder":"再次測驗提醒","delay":"從儲存日起，僅寄送一封提醒信","choose":"測驗","none":"不提醒","m3":"3 個月後","m6":"6 個月後","m12":"12 個月後","again":"這是你設定的測驗提醒。方便時可以再測一次。","take":"再次測驗","sessions":"裝置與登入","current":"目前裝置","other":"其他工作階段","since":"登入時間","end":"登出所有其他裝置","ended":"其他工作階段已結束。","cancel":"取消","save":"儲存變更","saved":"設定已儲存。","saveFailed":"無法儲存設定。請稍候一分鐘再試一次。","stale":"設定已變更，請重新載入頁面後再選。","invalid":"姓名合計不超過 60 個字元，可使用文字、空格、連字號和撇號。","terms":"儲存即表示我同意接收選取的電子報及已開啟的提醒。","policy":"我們會保留你選填的姓名、頭像及興趣主題，直到你修改或刪除。付款前可修改姓名。我們也會儲存郵件語言、訂閱選擇及一次性提醒的測驗和日期。你可以在設定中或透過郵件連結取消。選擇紀錄保留三年。你可以在設定中結束其他工作階段。","erase":"將刪除設定和已儲存的結果，停止個人訂閱和提醒，並結束所有工作階段。","tests":{"disc":"DISC","bf":"五大人格","tp":"氣質","career":"生涯探索","at":"依附","iq":"IQ","eq":"EQ","types":"16種人格類型","socionics":"社會人格學","enneagram":"九型人格","anxiety":"焦慮自我檢測"}},"reader":{"standard":"進階版","premium":"尊享版","close":"關閉","prev":"上一題","next":"下一題"},"disc":{"intro":{"D":"你很快就能決定從哪裡著手，也願意帶頭去做。你希望看得到成果，必要時能自行調整計畫。","I":"你跟初次見面的人也聊得來，還能讓大家對一個點子感興趣。和人交流讓你有精神，重複的工作卻容易讓你感到乏味。","S":"你說到做到，做事有始有終，也常幫忙協調不同意見。你重視彼此的信任，喜歡事先知道接下來的安排。","C":"做決定前，你會先查證、問清楚需求。你希望事先知道，大家會用什麼標準來評估成果。","DI":"你很快就能定下方向，帶著大家一起行動。興頭上，有時會答應團隊來不及完成的事。","DC":"你習慣把複雜的問題拆開，逐一確認計畫的依據。有時你只是想問清楚，對方卻覺得語氣有點嚴厲。","DS":"你喜歡自己決定如何達成目標。只要優先順序明確，就能按部就班把事情做完。","ID":"你擅長引起大家的興趣，也常主動接下帶領專案的工作。有時留給細節的時間就不太夠了。","IS":"你很容易察覺團隊裡誰需要幫忙。不過，要請對方把工作重做一次，你可能會覺得難以開口。","IC":"你能把想法說得讓人印象深刻，也會提出事實佐證。有時發言前還想再確認一遍。","SI":"你願意聽雙方把話說完，幫大家找出有共識的地方。有時自己的不同意見反而沒說出口。","SC":"你喜歡照著清楚的步驟做事，過程中也會核對細節。臨時更改計畫可能會打亂你的步調。","SD":"你有耐心花很長的時間做好一件事。一旦認定計畫可行，別人就不容易說服你改變心意。","CD":"你很快就能發現錯誤，也會直接指出來。說明錯誤會影響哪些事，同事比較容易接受你的意見。","CS":"你仔細確認每個細節，偏好用過而且有效的方法。事先知道工作要做到什麼程度，你就比較容易著手。","CI":"你能深入了解複雜的問題，再用淺顯的話說明。有時為了確認每個細節，會晚一點才跟大家分享發現。"},"display":{"how":"如何看圖","net":"綜合"},"keys":{"D":"支配型","I":"影響型","S":"穩健型","C":"謹慎型"},"again":"重新測驗","buy":"購買報告 · {price}","ui":{"report.graphTitle":"DISC 風格圖","report.graphAria":"DISC 風格圖表","report.legendNet":"綜合風格","report.legendMost":"外在形象","report.legendLeast":"真實自我","report.statsTitle":"風格強度","report.traits":"關鍵特質","report.howto":"\u003cb>看圖方式\u003c/b>　計算每種風格的綜合分數時，用選擇「最像」的次數減去選擇「最不像」的次數。外在形象是你在工作中希望展現的樣子，真實自我是你不刻意調整時的自然表現。高於中線（50%）的風格較為明顯。"}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16種人格類型",4,5],"socionics":["社會人格學",4,32],"enneagram":["九型人格",9,20],"anxiety":["焦慮自我檢測",1,21]},"labels":["交流","獨處","事實","可能性","邏輯","價值觀","計畫","靈活應變"],"names":["行動組織者","實踐探索者","團隊協調者","氣氛營造者","策略設計者","創意發起者","團隊引路人","靈感聯結者","秩序維護者","動手實驗者","穩定支持者","細節觀察者","系統設計者","獨立研究者","變革引導者","意義探索者"],"types":["完美型","助人型","成就型","自我型","觀察型","忠誠型","活躍型","領導型","和平型"],"socio":["ESI (德萊塞) · 倫理感覺內向型","SEI (大仲馬) · 感覺倫理內向型","LSI (高爾基) · 邏輯感覺內向型","SLI (嘉賓) · 感覺邏輯內向型","EII (杜斯妥也夫斯基) · 倫理直覺內向型","IEI (葉賽寧) · 直覺倫理內向型","LII (羅伯斯比) · 邏輯直覺內向型","ILI (巴爾札克) · 直覺邏輯內向型","ESE (雨果) · 倫理感覺外向型","SEE (拿破崙) · 感覺倫理外向型","LSE (施季里茨) · 邏輯感覺外向型","SLE (朱可夫) · 感覺邏輯外向型","EIE (哈姆雷特) · 倫理直覺外向型","IEE (赫胥黎) · 直覺倫理外向型","LIE (傑克·倫敦) · 邏輯直覺外向型","ILE (唐吉訶德) · 直覺邏輯外向型"],"axes":[["內向","外向"],["感覺","直覺"],["倫理","邏輯"],["有序","靈活"]],"topics":["自我覺察","回應前的停頓","確認推測","給予支持","表達感受"],"levels":["焦慮症狀極少","輕度焦慮症狀","中度焦慮症狀","重度焦慮症狀"],"note":["答案和筆記保留在瀏覽器中。統計僅記錄測驗的開始和完成。你可以另行選擇將日期和加密的GAD-7分數儲存到帳戶。密碼不會上傳。","分數反映兩週內出現症狀的頻率，無法據此確診，也無法定義你的個性。","如果焦慮持續或影響日常生活，請諮詢醫師或心理師。若有立即危險，請聯絡當地緊急救援服務。","建議和專業人員討論結果。舉個近期例子，說說哪些日常活動變得困難。"]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"個人帳戶","login":"登入","logout":"登出","loading":"正在載入本機結果…","noscript":"請啟用 JavaScript 以登入並儲存結果。","go":"前往個人帳戶","intro":"儲存測驗結果，了解各項結果之間的關聯，查看已購買的報告。","savedIntro":"已儲存的結果和個人報告。","ready":"看看五項測驗結果之間有哪些關聯。","device":"這部裝置","importLocal":"加入本機結果","saveLogin":"登入並儲存結果","mailLogin":"用電子郵件登入","found":"你可以自行選擇要加入的本機結果。","next":"下一項測驗","resume":"從第 41 題繼續","minutes":"{n} 分鐘","ahead":"尚未完成","derived":"來自五大人格","free":"免費測驗","myTests":"我的測驗","overlap":"五大人格測驗包含氣質測驗的全部 40 道題，完成後可取得兩項結果。","reports":"我的報告","allReports":"所有報告","resultPage":"在測驗頁面查看結果","freeReports":"免費報告","purchases":"已購報告","freeEmpty":"完成測驗後，即可在這裡查看結果。","freeError":"無法產生 PDF，請再試一次。","emptyReports":"購買的個人報告會顯示在這裡。","orderEmail":"請使用購買時的電子郵件地址登入。","retention":"請在收到報告後 30 天內下載 PDF。","refresh":"查看進度","findReports":"登入查詢報告","download":"PDF 下載期限","checkMail":"請查看信箱。報告完成後會顯示在這裡。","history":"歷史紀錄","historyInfo":"每項測驗首次儲存的結果決定路線。重測會更新分數。紀錄保留365天。","remove":"刪除紀錄","erase":"刪除人格輪廓並登出","removeQ":"刪除這筆紀錄？","eraseQ":"刪除人格輪廓？","removeInfo":"這筆紀錄將從歷史中刪除。","eraseInfo":"將刪除設定和已儲存的結果，停止個人訂閱和提醒，並結束所有工作階段。","stays":"訂單和本機測驗資料會保留。","deleted":"已刪除。","stable":"情緒穩定性","mixed":"混合風格，沒有明顯主導類型","below":"低於平均","average":"平均範圍","above":"高於平均","diff":"選擇次數差值為 −24 到 +24","percentiles":"BFAS 估計百分等級","scales":"滿分 20 分","means":"平均分數，滿分 5 分","negotiation":"我如何談判","tasks":"哪些任務讓我感興趣","intimacy":"我如何談論親密關係","pressure":"壓力下的變化","team":"我如何參與團隊合作","social":"你的 I 型風格較明顯，熱情高於自我主張。建立關係可能比開價容易。見面前先寫下底線。","ask":"提出方案前，問問對方最在意什麼。","pause":"如果你想息事寧人，先爭取時間確認期限。","terms":"先說出一個重要條件，再提出幾種選擇。","plan":"比較這個領域的兩項任務。有計畫時更容易開始嗎？","trial":"試試一項小任務。沒有詳細計畫時，什麼能幫你開始？","anxiety":"等待回覆可能讓你焦慮。","distance":"溝通困難時你可能需要一些空間。","support":"回想你如何尋求支持。","simple":"先提出一個容易說出口的具體請求。","clarify":"說出你的請求，問問對方現在是否方便。","rush":"你可能想馬上解決問題。","usual":"想想你通常如何達成共識。","rethink":"壓力大時，等十分鐘再回覆，比較兩版答案。","urgent":"和同事確認一下，你們對急迫性的看法是否一致。","pitch":"向團隊介紹想法，再想想你是否喜歡工作本身。","project":"選擇一項感興趣的任務，確認預期成果。","send":"我們會寄出登入連結和驗證碼。請使用下單時的信箱。","consentLogin":"我同意為登入和查詢訂單而[處理個人資料]。","getLink":"寄送連結與驗證碼","codeHelp":"沒收到驗證碼？","inbox":"請查看信箱","codeHint":"點選信中的連結或輸入驗證碼。兩者皆在 10 分鐘內有效。","code":"信中驗證碼","resend":"更換信箱或重新寄送","cookie":"請允許本站使用 Cookie 後重新登入。","switchQ":"切換帳戶？","switchTo":"切換帳戶","saveTitle":"儲存我的結果","choose":"請只選擇自己的測驗。我們會儲存日期及各項分數。","consentSave":"我同意儲存所選結果 365 天並用於建立我的人格輪廓。","save":"儲存所選結果","select":"請至少選擇一項結果。","saved":"結果和路線已儲存。","consentTitle":"資料處理說明","signedOut":"已登出，本機測驗資料仍保留。","refreshed":"報告已更新。","full":"完整人格輪廓","pages":"俄文個人 PDF · 10 頁","pitchPdf":"了解如何談價格、挑選任務、在爭論時提出暫停。含表達範例和四週練習計畫。","sample":"查看 PDF 範例","price":"價格","credited":"已折抵","due":"應付金額","creditRule":"同一信箱以盧布購買且未退款的個人報告可折抵。每個信箱限購一次，無須訂閱。","calc":"登入查看應付金額","checkout":"購買","noCharge":"無須補款即可領取","needAll":"訂購前請儲存個人檔案的五個部分。","snapshot":"PDF 根據最近儲存的結果製作。重新測驗不會改變已購買的報告。","delivery":"俄文 PDF 將在 24 小時內寄至信箱。","name":"封面姓名（拉丁或西里爾字母）","consentBuy":"我同意為製作和寄送報告而處理個人資料。","accept":"我接受銷售條款。","pay":"付款","preparing":"無須補款，正在製作報告。","readyPdf":"報告已完成，請在「我的報告」下載。","failed":"付款未完成，請重試。","verifying":"正在確認付款。報告會顯示在這裡並寄至信箱。","transfer":"將分數加入個人帳戶","transferNote":"兩項分數和日期會在目前分頁中傳入帳戶。你可以另行選擇是否儲存至伺服器。","storage":"請允許網站儲存資料。","authPolicy":"郵件連結和四位數驗證碼有效期限為 10 分鐘，使用其一後兩者均失效。信箱用於查詢訂單和折抵。安全 Cookie 在每次造訪帳戶後最多保留登入狀態 400 天。使用共用裝置後請登出。","historyPolicy":"經單獨同意，測驗類型、日期和分數將儲存 365 天，用於紀錄和建議，不含逐題答案。可刪除紀錄或人格輪廓，訂單和本機資料會保留。如需刪除訂單資料，請聯絡營運方。","orderPolicy":"涵蓋 DISC、五大人格、生涯和依附，氣質取自五大人格的兩項特質。不含單項報告。禮品、套裝、雙人及企業訂單不適用折抵，折抵上限為售價。","deliveryPolicy":"使用信箱、封面姓名和分數。下載期 30 天。製作資料在寄送後 30 天刪除，未付款訂單於 7 天後刪除。帳務資料按一般規則保留。","consentPolicy":"我分別同意為登入、儲存結果和下單而蒐集、儲存、使用及刪除資料。可聯絡營運方撤回同意。","refundPolicy":"依個人報告退款規則，以實付金額計算退款。","limit":"嘗試次數過多，請稍後再試。","relogin":"請重新登入。","emailError":"請檢查電子郵件地址。","mailError":"寄送失敗，一分鐘後重試。","badCode":"請核對驗證碼，超過 10 分鐘請重新申請。","codeLimit":"次數已用完，請點選郵件連結。","badLink":"連結無效或已使用，請重新申請。","wrongAccount":"連結指向另一個帳戶。","badName":"請使用拉丁或西里爾字母並勾選同意。","changed":"結果或金額有變，請重新整理。","owned":"已下單，請查看我的報告。","open":"另有待付款訂單，一小時後重試。","pending":"正在產生付款連結，一分鐘後重試。","file":"檔案無法使用，請查看郵件。","data":"請核對測驗資料。","missing":"請儲存所有結果。","fullHistory":"已有 200 筆紀錄，請刪除舊紀錄。","disabled":"暫時無法下單，進度已儲存。","bank":"銀行未產生連結，請稍後再試。","offline":"請檢查網路連線後重試。","whyDisc":"你通常怎麼與人溝通？","whyBigFive":"壓力之下，什麼能幫你堅持自己的立場？","whyTemperament":"你如何面對變化？","whyCareer":"看看你的興趣和解決問題的方式有何關聯。","whyAttachment":"你如何尋求支持並表達個人界線？","journey":"個人帳戶","interests":"你現在對什麼感興趣？","topicCareer":"職涯","topicPair":"親密關係","topicTalk":"溝通","careerQuestion":"什麼樣的工作會吸引我？","pairQuestion":"如何談論親密關係？","talkQuestion":"怎樣堅持自己的立場？","remaining":"還剩 {n} 項測驗","summit":"你已登頂！","filled":"已完成 {n} / 5 個部分","replay":"回顧登山過程","goal":"你的目標","report":"報告","moreTests":"更多測驗","outside":"這些免費測驗不計入個人檔案的完成進度。","discSync":"儲存 DISC 圖表","discNetOnly":"這次測驗只儲存了綜合風格。如果其他瀏覽器中仍保留這次測驗的答案，請在該瀏覽器中開啟個人帳戶並選擇「儲存 DISC 圖表」。","again":"重新測驗","careerBenefit":"了解自己的興趣，取得三種職涯建議，並透過實作任務體驗其中一種。","pairBenefit":"了解自己如何面對伴侶的疏離，以及如何尋求支持。","talkBenefit":"看看你的溝通風格如何影響協商和決策。","matchNeeded":"訂購報告需要此裝置上的作答紀錄。如果沒有紀錄，請重新測驗。","combineTests":"將「{test}」的結果與大五人格結合，了解兩者的關聯，並取得一項實用建議。","helpLogin":"沒收到登入驗證碼","helpOrder":"付款與退款","reportPrice":"9.99 美元","allTests":"所有測驗","anxietyTitle":"七個安靜的夜晚","anxietyOpen":"開啟練習手冊","lang":"zh-hant","locale":"zh-TW","arrow":"→","names":{"disc":["支配型","影響型","穩健型","謹慎型"],"bf":["經驗開放性","盡責性","外向性","親和性","神經質","智識","感受力","執行力","條理","熱情","果斷","同理心","謙和","情緒波動","焦慮"],"tp":["外向性","情緒穩定性"],"career":["動手實作","研究探索","創意表達","助人服務","創業經營","組織管理"],"at":["對關係的焦慮","迴避親密"]},"titles":{"disc":"DISC","bf":"五大人格","tp":"氣質","career":"生涯探索","at":"依附"},"flat":"所有領域得分相同","weak":"目前尚未有明顯的興趣","reasons":{"disc":"你通常怎麼與人溝通？","bf":"壓力之下，什麼能幫你堅持自己的立場？","tp":"你如何面對變化？","career":"看看你的興趣和解決問題的方式有何關聯。","at":"你如何尋求支持並表達個人界線？"},"sampleUrl":"../../ru/portrait/example.pdf","take":"開始測驗","continueTest":"繼續五大人格測驗","email":"電子郵件","delete":"刪除","offer":"銷售條款","freeModule":"free-report.js?v=ac1ac11f57bc","freeDownload":"下載 PDF","freeWait":"正在產生 PDF…","j":{"p1":"性格的力量","p2":"新視野","p3":"內心的火焰","p4":"和諧","route":"路線","tests":"我的測驗","reports":"報告","ideas":"發現","awards":"成就","optional":"選填","result":"結果","open":"查看","first":"第一步","joined":"新的連結","three":"三座高峰","how":"取得方式","won":"已取得","nextPrize":"下一項成就","bought":"已購買報告","one":"完成三座主峰上的任一項測驗。","pair":"選擇下列任一組，完成其中的兩項測驗。","all":"完成這座山峰的所有項目。","summit":"完成十個主要項目。「和諧」為選填項目。","complete":"你已登上全部三座主峰。","c1":"在團體中發言時，你的溝通風格如何幫助你？","c2":"同事感到不安時，你會先給建議還是先傾聽？","c3":"面對棘手的對話，你如何平衡邏輯和情緒？","c4":"在幾項任務之間做選擇時，什麼最能激勵你？","start":"在地圖上選擇第一項測驗","prev":"上一座山峰","next":"下一座山峰","jump":"略過","reached":"已登頂","two":"一項測驗，兩個項目","firstStop":"第一站","nextStop":"下一站","save":"儲存到我的帳戶","here":"可換用其他裝置繼續。","savePrivate":"將分數轉到此分頁，然後設定密碼以儲存結果。","resume":"可儲存全部11項結果。使用相同的電子郵件地址登入，即可還原路線和成就。","choose":"選擇測驗","plan":"成長計畫","scales":"各向度得分","pickReport":"選擇報告","from":"起價","socMid":"中間值","or":"或","noType":"無明確類型","max20":"每個向度滿分為20分。","openScore":"查看結果","selectAll":"全選","selectOther":"全選（焦慮測驗除外）","clear":"取消選取","privateConsent":"我同意儲存日期、測驗完成狀態和加密的GAD-7分數。","password":"為此結果設定密碼","length":"至少10個字元。請妥善保存，方便在其他裝置上使用。無法透過電子郵件重設密碼。","repeat":"再次輸入密碼","decrypt":"此結果的密碼","unsupported":"瀏覽器需支援 Web Crypto。","mismatch":"請檢查密碼長度並確認兩次輸入相同。","wrong":"無法開啟結果，請檢查密碼。","history":"每項測驗首次儲存的結果決定路線。重測會更新分數。紀錄保留365天。","privacy":"答案和筆記保留在瀏覽器中。統計僅記錄測驗的開始和完成。你可以另行選擇將日期和加密的GAD-7分數儲存到帳戶。密碼不會上傳。","noNew":"此分頁沒有新結果。請返回測驗頁面儲存結果。","need":"訂購前請儲存個人檔案的五個部分。","saveOk":"結果和路線已儲存。","account":"個人帳戶","settings":"設定","portrait":"個人帳戶","pdf":"下載 PDF","myRoute":"路線","lang":"zh-hant","close":"關閉","derived":"來自五大人格","nextTest":"下一項測驗","overlap":"五大人格測驗包含氣質測驗的全部 40 道題，完成後可取得兩項結果。","transferNote":"兩項分數和日期會在目前分頁中傳入帳戶。你可以另行選擇是否儲存至伺服器。","testsTitle":"我的測驗","storage":"請允許網站儲存資料。","credit":"同一信箱以盧布購買且未退款的個人報告可折抵。每個信箱限購一次，無須訂閱。","full":"完整人格輪廓","report":"報告","quick":"9 分鐘","paidPair":"DISC 雙人報告","team":"DISC 團隊應用","duo":"雙人五大人格報告","eqName":"情緒智力","eqCount":"每條色帶顯示四個陳述中，你選擇「經常」或「總是」的次數。","mixed":"沒有明顯的主導類型","iqLabels":["圖形規律","空間推理","數字推理","語文推理"],"iqPoints":"練習積分","iqRight":"答對","iqSkip":"跳過","iqInfo":"這套練習的分數介於 40 到 160 分之間。由於尚未建立年齡常模，分數無法作為智商測量結果。","sep":" / "},"settings":{"title":"設定","first":"名","last":"姓","optional":"選填","avatar":"頭像","animals":"狐狸,貓頭鷹,熊,兔子,貓,浣熊,貓熊,姓名縮寫","identity":"姓名選填。購買個人報告時會自動填入，付款前可以修改。","interests":"你現在對什麼感興趣？","mail":"電子報訂閱","tips":"依結果提供建議","tipsHint":"根據你的測驗結果推薦實用練習。","news":"新測驗和報告","newsHint":"瞭解 Selfmio 的新評量和分析。","offers":"優惠活動","offersHint":"報告和套組的優惠資訊。","language":"郵件語言","stop":"取消所有訂閱","undo":"還原先前選擇","off":"已關閉所有訂閱","service":"登入驗證碼、收據和你申請的報告仍會正常寄送。","reminder":"再次測驗提醒","delay":"從儲存日起，僅寄送一封提醒信","choose":"測驗","none":"不提醒","m3":"3 個月後","m6":"6 個月後","m12":"12 個月後","again":"這是你設定的測驗提醒。方便時可以再測一次。","take":"再次測驗","sessions":"裝置與登入","current":"目前裝置","other":"其他工作階段","since":"登入時間","end":"登出所有其他裝置","ended":"其他工作階段已結束。","cancel":"取消","save":"儲存變更","saved":"設定已儲存。","saveFailed":"無法儲存設定。請稍候一分鐘再試一次。","stale":"設定已變更，請重新載入頁面後再選。","invalid":"姓名合計不超過 60 個字元，可使用文字、空格、連字號和撇號。","terms":"儲存即表示我同意接收選取的電子報及已開啟的提醒。","policy":"我們會保留你選填的姓名、頭像及興趣主題，直到你修改或刪除。付款前可修改姓名。我們也會儲存郵件語言、訂閱選擇及一次性提醒的測驗和日期。你可以在設定中或透過郵件連結取消。選擇紀錄保留三年。你可以在設定中結束其他工作階段。","erase":"將刪除設定和已儲存的結果，停止個人訂閱和提醒，並結束所有工作階段。","tests":{"disc":"DISC","bf":"五大人格","tp":"氣質","career":"生涯探索","at":"依附","iq":"IQ","eq":"EQ","types":"16種人格類型","socionics":"社會人格學","enneagram":"九型人格","anxiety":"焦慮自我檢測"}},"reader":{"standard":"進階版","premium":"尊享版","close":"關閉","prev":"上一題","next":"下一題"},"disc":{"intro":{"D":"你很快就能決定從哪裡著手，也願意帶頭去做。你希望看得到成果，必要時能自行調整計畫。","I":"你跟初次見面的人也聊得來，還能讓大家對一個點子感興趣。和人交流讓你有精神，重複的工作卻容易讓你感到乏味。","S":"你說到做到，做事有始有終，也常幫忙協調不同意見。你重視彼此的信任，喜歡事先知道接下來的安排。","C":"做決定前，你會先查證、問清楚需求。你希望事先知道，大家會用什麼標準來評估成果。","DI":"你很快就能定下方向，帶著大家一起行動。興頭上，有時會答應團隊來不及完成的事。","DC":"你習慣把複雜的問題拆開，逐一確認計畫的依據。有時你只是想問清楚，對方卻覺得語氣有點嚴厲。","DS":"你喜歡自己決定如何達成目標。只要優先順序明確，就能按部就班把事情做完。","ID":"你擅長引起大家的興趣，也常主動接下帶領專案的工作。有時留給細節的時間就不太夠了。","IS":"你很容易察覺團隊裡誰需要幫忙。不過，要請對方把工作重做一次，你可能會覺得難以開口。","IC":"你能把想法說得讓人印象深刻，也會提出事實佐證。有時發言前還想再確認一遍。","SI":"你願意聽雙方把話說完，幫大家找出有共識的地方。有時自己的不同意見反而沒說出口。","SC":"你喜歡照著清楚的步驟做事，過程中也會核對細節。臨時更改計畫可能會打亂你的步調。","SD":"你有耐心花很長的時間做好一件事。一旦認定計畫可行，別人就不容易說服你改變心意。","CD":"你很快就能發現錯誤，也會直接指出來。說明錯誤會影響哪些事，同事比較容易接受你的意見。","CS":"你仔細確認每個細節，偏好用過而且有效的方法。事先知道工作要做到什麼程度，你就比較容易著手。","CI":"你能深入了解複雜的問題，再用淺顯的話說明。有時為了確認每個細節，會晚一點才跟大家分享發現。"},"display":{"how":"如何看圖","net":"綜合"},"keys":{"D":"支配型","I":"影響型","S":"穩健型","C":"謹慎型"},"again":"重新測驗","buy":"購買報告 · {price}","ui":{"report.graphTitle":"DISC 風格圖","report.graphAria":"DISC 風格圖表","report.legendNet":"綜合風格","report.legendMost":"外在形象","report.legendLeast":"真實自我","report.statsTitle":"風格強度","report.traits":"關鍵特質","report.howto":"\u003cb>看圖方式\u003c/b>　計算每種風格的綜合分數時，用選擇「最像」的次數減去選擇「最不像」的次數。外在形象是你在工作中希望展現的樣子，真實自我是你不刻意調整時的自然表現。高於中線（50%）的風格較為明顯。"}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16種人格類型",4,5],"socionics":["社會人格學",4,32],"enneagram":["九型人格",9,20],"anxiety":["焦慮自我檢測",1,21]},"labels":["交流","獨處","事實","可能性","邏輯","價值觀","計畫","靈活應變"],"names":["行動組織者","實踐探索者","團隊協調者","氣氛營造者","策略設計者","創意發起者","團隊引路人","靈感聯結者","秩序維護者","動手實驗者","穩定支持者","細節觀察者","系統設計者","獨立研究者","變革引導者","意義探索者"],"types":["完美型","助人型","成就型","自我型","觀察型","忠誠型","活躍型","領導型","和平型"],"socio":["ESI (德萊塞) · 倫理感覺內向型","SEI (大仲馬) · 感覺倫理內向型","LSI (高爾基) · 邏輯感覺內向型","SLI (嘉賓) · 感覺邏輯內向型","EII (杜斯妥也夫斯基) · 倫理直覺內向型","IEI (葉賽寧) · 直覺倫理內向型","LII (羅伯斯比) · 邏輯直覺內向型","ILI (巴爾札克) · 直覺邏輯內向型","ESE (雨果) · 倫理感覺外向型","SEE (拿破崙) · 感覺倫理外向型","LSE (施季里茨) · 邏輯感覺外向型","SLE (朱可夫) · 感覺邏輯外向型","EIE (哈姆雷特) · 倫理直覺外向型","IEE (赫胥黎) · 直覺倫理外向型","LIE (傑克·倫敦) · 邏輯直覺外向型","ILE (唐吉訶德) · 直覺邏輯外向型"],"axes":[["內向","外向"],["感覺","直覺"],["倫理","邏輯"],["有序","靈活"]],"topics":["自我覺察","回應前的停頓","確認推測","給予支持","表達感受"],"levels":["焦慮症狀極少","輕度焦慮症狀","中度焦慮症狀","重度焦慮症狀"],"note":["答案和筆記保留在瀏覽器中。統計僅記錄測驗的開始和完成。你可以另行選擇將日期和加密的GAD-7分數儲存到帳戶。密碼不會上傳。","分數反映兩週內出現症狀的頻率，無法據此確診，也無法定義你的個性。","如果焦慮持續或影響日常生活，請諮詢醫師或心理師。若有立即危險，請聯絡當地緊急救援服務。","建議和專業人員討論結果。舉個近期例子，說說哪些日常活動變得困難。"]}});})();

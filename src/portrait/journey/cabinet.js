@@ -102,7 +102,12 @@ function showJourney(host,config,tests,css){
   }else $('.route-fold').after(action);
  }
  const dialog=$('dialog'),tabs=$('nav');
- if(!current&&location.hash==='#reports')activate('reports');
+ let reportsActive=false;
+ function setReports(active){
+  reportsActive=active;
+  $('.scene').hidden=active;
+  activate(active?'reports':'route');
+ }
  function activate(which){
   root.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-current',el.dataset.a===which?'page':'false'));
  }
@@ -124,8 +129,7 @@ function showJourney(host,config,tests,css){
  dialog.addEventListener('close',()=>{
   if(dialog.open)return;
   ($('.route-fold')||$('.scene')).before(tabs);
-  activate(dialog.returnValue==='reports'?'reports':'route');
-  dialog.returnValue='';
+  activate(reportsActive?'reports':'route');
  });
  function ideas(){
   const text=unlocked.length?unlocked.map(([, ,name,hint])=>'<section><h3>'+name+'</h3><p>'+hint+'</p></section>').join(''):
@@ -178,10 +182,16 @@ function showJourney(host,config,tests,css){
     break;
    }
    case 'reports':
-    if(!current){if(dialog.open)dialog.close('reports');scroll(document.getElementById('reports'));activate('reports')}
-    else location.assign(J.home+'#reports');
+    if(current){location.assign(J.home+'#reports');break}
+    if(dialog.open)dialog.close();
+    if(location.hash==='#reports')window.scrollTo({top:0,behavior:'instant'});
+    else location.hash='reports';
     break;
-   case 'route':if(current)$('.route-fold').open=true;dialog.close('route');activate('route');scroll(host);walk.panTo(rank(focus));break;
+   case 'route':
+    if(dialog.open)dialog.close();
+    if(reportsActive){location.hash='home';break}
+    if(current)$('.route-fold').open=true;
+    activate('route');scroll(host);walk.panTo(rank(focus));break;
   }
  }
  root.addEventListener('click',onClick);
@@ -199,5 +209,5 @@ function showJourney(host,config,tests,css){
   }
  }
  walk.connectScene(m.walk);
- return walk.halt;
+ return {dispose:walk.halt,setReports};
 }

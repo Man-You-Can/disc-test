@@ -28,8 +28,10 @@ function installJourney(tests,css,endpoint){
   if(dispose){dispose();dispose=null}
   priceWatch?.disconnect();priceWatch=null;
   try{
-   dispose=showJourney(host,options,tests,css);
+   const journey=showJourney(host,options,tests,css);
+   dispose=journey.dispose;
    host.dataset.ready='true';
+   return journey.setReports;
   }catch(error){
    host.remove();
    options.sidebar?.remove();
