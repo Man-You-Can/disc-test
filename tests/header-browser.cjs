@@ -137,7 +137,14 @@ async function run(browser,lang){
       assert.equal(await page.locator('.nav-list a:has(.nav-i-'+slug+')').evaluate(a=>a.pathname),prefix+'/'+slug+'/');
     }
     assert.equal(await page.locator('.nav-list a:has(.nav-i-circle)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
-    assert.equal(await page.locator('.nav-list a:last-child').evaluate(a=>a.pathname),prefix+'/tests/');
+    const comparison=await page.locator('.nav-list a:first-child').evaluate(a=>{
+      const list=a.parentElement, box=a.getBoundingClientRect(), style=getComputedStyle(a);
+      return {path:a.pathname, full:a.offsetWidth===list.clientWidth,
+        first:box.bottom<=a.nextElementSibling.getBoundingClientRect().top,
+        visible:box.top>=list.closest('.nav-panel').querySelector('.nav-caption').getBoundingClientRect().bottom-1,
+        highlighted:style.backgroundColor!==getComputedStyle(a.nextElementSibling).backgroundColor};
+    });
+    assert.deepEqual(comparison,{path:prefix+'/tests/',full:true,first:true,visible:true,highlighted:true},lang+' '+w);
     const cards=await page.locator('#otherTests').evaluate(section=>{
       const menu=new Map(Array.from(document.querySelectorAll('.nav-list a'),a=>[a.href,a]));
       const tests=Array.from(section.querySelectorAll('.otest'));
@@ -195,7 +202,7 @@ async function run(browser,lang){
   }
   await measure(320,'home');
   await click('.nav-catalog>summary');
-  await click('.nav-list a:nth-child(2)');
+  await click('.nav-list a:has(.nav-i-big)');
   await page.waitForURL(home+'big-five/');
   await page.emulateMedia({colorScheme:'light'});
   await measure(320,'big-five');

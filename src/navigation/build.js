@@ -52,7 +52,7 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
       icon(id==='grid'?'arrow':'right')+'</a>';
   }
   const choices=groups.map(([id,title,[[key,sub]]])=>shortcut(id,title,base+sub,id,key===cur||(!sub&&cur==='nav.home')));
-  choices.push(shortcut('grid',copy.compare,base+'tests/','format',cur==='nav.tests'));
+  choices.unshift(shortcut('grid',copy.compare,base+'tests/','format',cur==='nav.tests'));
   const all=esc(L.ui['nav.tests']);
   const panel=(name,summary,heading,content)=>'<details class="nav-section '+name+'"><summary>'+summary+'</summary><div class="nav-panel">'+
     '<div class="nav-caption"><strong>'+heading+'</strong><button type="button" class="nav-dismiss" aria-label="'+esc(L.ui['share.close'])+'">'+icon('close')+'</button></div>'+content+'</div></details>';

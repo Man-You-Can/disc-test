@@ -31,7 +31,7 @@ const root=path.join(__dirname,'../docs');
   if(!k){
    await p.goto(siteUrl+prefix);
    await p.click('.nav-catalog > summary');
-   await p.click('.nav-list a:nth-child(8)');
+   await p.click('.nav-list a:has(.nav-i-circle)');
    await p.waitForURL(url);
   }else{
    await p.click('.nav-library > summary');

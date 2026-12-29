@@ -25,7 +25,7 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   const items=[...body.matchAll(/<a href="([^"]*)" class="nav-item"/g)];
   const tests=['','big-five/','career-test/','attachment/','temperament/','iq-pilot/','personality-types/','anxiety/','enneagram/',
     'socionics/','emotional-intelligence/','360-feedback/','business/loyalty/customers/','business/loyalty/employees/'];
-  assert.deepEqual(items.map(m=>new URL(m[1],at).pathname),[...tests,'tests/'].map(s=>'/'+prefix(lang)+s),file);
+  assert.deepEqual(items.map(m=>new URL(m[1],at).pathname),['tests/',...tests].map(s=>'/'+prefix(lang)+s),file);
   assert.equal((body.match(/class="navmenu\b/g)||[]).length,tests.length,file);
   const t=require('../src/locales/loyalty/'+lang+'.json');
   for(const kind of ['customer','employee']){
