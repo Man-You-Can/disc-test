@@ -142,6 +142,7 @@ async function browserRun(){
       const menu=page.locator('.tp-menu');
       assert.equal(await menu.locator('a').count(),14);
       await page.locator('.nav-library>summary').click();
+      await page.locator('.nav-materials').click();
       await menu.locator('summary').click();
       for(const w of [320,390,641,720,768,920,1280]){
         await page.setViewportSize({width:w,height:812});

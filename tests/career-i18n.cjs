@@ -75,7 +75,8 @@ async function run(){
   assert.equal(await page.locator('.ct-menu a').count(),16);
   for(const width of [320,390,640,641,741,768,1024,1280]){
    await page.setViewportSize({width,height:870});
-   if(!await page.locator('.ct-menu summary').isVisible())await click('.nav-library>summary');
+   if(!await page.locator('.nav-library').evaluate(el=>el.open))await page.locator('.nav-library>summary').click();
+   if(await page.locator('.nav-materials').isVisible())await page.locator('.nav-materials').click();
    await click('.ct-menu summary');await fit('menu'+width);
    const b=await page.locator('.ct-menu .navdrop').boundingBox();
    assert(b.x>=-1 && b.x+b.width<=width+1,lang+' clipped nav '+width);

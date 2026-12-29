@@ -29,7 +29,7 @@ async function run(browser,lang){
     if(!shots)return;
     const clip=height?{x:0,y:0,width:page.viewportSize().width,height}:undefined;
     await page.mouse.move(1,1);
-    await page.screenshot({path:path.join(shots,lang+'-'+name+'.png'),clip});
+    await page.screenshot({path:path.join(shots,lang+'-'+name+'.png'),clip,animations:'disabled'});
   };
   const measure=async(width,sub)=>{
     await page.setViewportSize({width,height:800});
@@ -47,6 +47,8 @@ async function run(browser,lang){
         }
       }
       const mobile=innerWidth<=724;
+      const about=nav.querySelector('.nav-pages>.nav-wide .nav-about');
+      if(!about||!!about.offsetWidth!==(innerWidth>=925))issues.push('company link visibility');
       if(mobile){
         const icon=nav.querySelector('.nav-i-hamburger').getBoundingClientRect();
         const button=nav.querySelector('.nav-library>summary').getBoundingClientRect();
@@ -179,11 +181,24 @@ async function run(browser,lang){
     if(w===390){
       await checkAccounts();
       await screenshot('mobile-menu');
+      const about=page.locator('.nav-library .nav-about');
+      assert.equal(await about.innerText(),labels.about);
+      assert.equal(await about.evaluate(a=>a.href),home+'about/');
+      assert(await about.isVisible());
+      const [materials,hint]=require('../src/locales/navigation/mobile.json')[lang];
+      assert.equal(await page.locator('.nav-materials small').innerText(),hint);
+      assert.equal(await page.locator('.navmenu summary:visible').count(),0);
+      assert.equal(await page.locator('.nav-library .nav-i-close:visible').count(),1);
+      await click('.nav-materials');
+      assert.equal(await page.locator('.nav-title').innerText(),materials);
+      assert.equal(await page.locator('.navmenu summary:visible').count(),14);
+      await screenshot('mobile-topics');
     }else assert(await page.locator('.nav-mobile-accounts').isHidden());
     await click('.f360-menu summary');
     assert(await page.locator('.f360-menu .navdrop').isVisible());
     assert.equal(await page.locator('.f360-menu a').count(),5);
     for(const kind of ['customer','employee']){
+      if(w===390)await click('.nav-return');
       const group=page.locator('.'+kind+'s-menu');
       await group.locator('summary').click();
       await group.locator('.navdrop').waitFor();
@@ -193,12 +208,18 @@ async function run(browser,lang){
       assert(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await screenshot(kind+'-materials-'+w);
     }
+    if(w===390)await click('.nav-return');
     await click('.eq-menu summary');
     await fit('.nav-library .nav-panel',w);
     assert(await page.locator('.eq-menu .navdrop').isVisible());
     await screenshot('library-'+w);
     await page.keyboard.press('Escape');
     assert(await page.locator('.eq-menu .navdrop').isHidden());
+    if(w===390){
+      assert(await page.locator('.eq-menu summary').isVisible());
+      await page.keyboard.press('Escape');
+      assert(await page.locator('.nav-materials').isVisible());
+    }
     await page.keyboard.press('Escape');
     assert(await page.locator('.nav-library .nav-panel').isHidden());
     await click('#langBtn');
@@ -209,6 +230,15 @@ async function run(browser,lang){
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
     await page.evaluate(()=>window.scrollTo(0,0));
   }
+  for(const w of [320,791,925,1366]){
+    await page.setViewportSize({width:w,height:800});
+    if(w<925)await click('.nav-library>summary');
+    assert.equal(await page.locator('.nav-about:visible').count(),1);
+    await click('.nav-about:visible');
+    await page.waitForURL(home+'about/');
+    assert(await page.locator('.df-header').isVisible());
+    await page.goto(home);
+  }
   await measure(320,'home');
   await click('.nav-catalog>summary');
   await click('.nav-list a:has(.nav-i-big)');
@@ -217,6 +247,7 @@ async function run(browser,lang){
   await measure(320,'big-five');
   await click('.nav-library>summary');
   await checkAccounts();
+  await click('.nav-materials');
   await click('.ct-menu summary');
   await click('.ct-menu a:nth-child(3)');
   await page.waitForURL(home+'career-test/what/');
@@ -236,7 +267,9 @@ async function run(browser,lang){
   await page.goto(home);
   await measure(390,'home');
   await click('.nav-library>summary');
+  await click('.nav-materials');
   await click('.tp-menu summary');
+  await click('.nav-return');
   await click('.ct-menu summary');
   assert(await page.locator('.tp-menu .navdrop').isHidden(),lang);
   await page.mouse.click(1,1);
@@ -252,6 +285,16 @@ async function run(browser,lang){
   await click('.nav-library>summary');
   await checkAccounts();
   await checkCurrentAccount('personal');
+  // The fixed account tabs must not intercept taps at the bottom of the list.
+  await click('.nav-materials');
+  const panel=page.locator('.nav-library .nav-panel');
+  const saved=await panel.evaluate(el=>{el.scrollTop=el.scrollHeight;return el.scrollTop});
+  assert(saved>0);
+  await click('.employees-menu summary');
+  assert(await page.locator('.employees-menu .navdrop').isVisible());
+  await click('.nav-return');
+  assert.equal(await panel.evaluate(el=>el.scrollTop),saved,lang+' restore materials scroll');
+  await click('.nav-return');
   await click('.nav-mobile-accounts .company-link');
   await page.waitForURL(home+'business/account/');
   await click('.nav-library>summary');

@@ -1,0 +1,96 @@
+/* The compact drill-down is a progressive enhancement of the same article list. */
+.sitenav .nav-library .nav-touch{display:none}
+.nav-account-mark{display:contents}
+@media screen and (max-width:724px){
+  /* The personal account has a fixed bottom bar at z-index 88. */
+  .account-site.wrap:has(.sitenav .nav-section[open]){z-index:90}
+  .nav-library[data-level] .nav-views{overflow:clip}
+  .nav-library[data-level] :is(button,a,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .nav-library[data-level] :is(button,a,summary):active{background:var(--soft)}
+  html:has(.sitenav:not([hidden]) .nav-library[data-level][open]){overflow:hidden}
+  .wrap:has(.sitenav:not([hidden]) .nav-library[data-level][open])>main{opacity:1}
+  .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open]){
+    background:var(--surface)
+  }
+  .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open])::before{
+    content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--surface)!important
+  }
+  .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open])::after{
+    content:"";position:fixed;inset:var(--nav-height,61px) 0 0;z-index:20;background:#090d1599;touch-action:none
+  }
+  .sitenav .nav-library[data-level][open] .nav-i-hamburger,
+  .sitenav .nav-library[data-level] :is(.nav-dismiss,.nav-compact>strong),
+  .nav-library[data-level=menu] .navmenu,
+  .nav-library[data-level]:not([data-level=menu]) :is(div.nav-compact,.nav-caption>strong:not(.nav-title)),
+  .nav-library[data-level=pages] .navmenu:not([open]){display:none}
+  .sitenav .nav-library[data-level][open] .nav-narrow .nav-i-close{display:block;width:24px;height:24px}
+  .sitenav .nav-library[data-level] .nav-panel{
+    inset-inline:calc(50% - 50vw);inset-block-start:calc(100% + 1px);width:100vw;
+    max-height:calc(100vh - var(--nav-height,61px));max-height:calc(100dvh - var(--nav-height,61px));
+    border:none;border-radius:0 0 22px 22px;box-shadow:0 13px 25px #070d1726;
+    padding:0 10px max(20px,env(safe-area-inset-bottom));text-align:start;
+    scroll-padding-block:65px 25px;overflow-x:hidden;touch-action:pan-y pinch-zoom
+  }
+  .sitenav .nav-library[data-level] .nav-overflow{border-radius:0}
+  .nav-library[data-level] .nav-more::after{
+    content:"";display:block;position:sticky;bottom:min(-20px,0px - env(safe-area-inset-bottom));
+    height:30px;margin:-30px -10px 0;pointer-events:none;background:linear-gradient(transparent,var(--surface))
+  }
+  .nav-library[data-level] .nav-caption{
+    top:0;justify-content:flex-start;gap:4px;padding:6px 6px 3px;padding-inline-start:10px;
+    min-height:58px;font:600 19px/1.35 var(--font-body);overflow-wrap:anywhere
+  }
+  .nav-library[data-level] .nav-caption strong{font:inherit}
+  .nav-library[data-level] .nav-scrolled .nav-caption{box-shadow:0 1px var(--line)}
+  .nav-library[data-level=menu] .nav-caption{font-size:20px}
+  .nav-library[data-level]:not([data-level=menu]) .nav-caption{margin-inline-start:-4px;padding-inline-start:0}
+  .sitenav .nav-library[data-level]:not([data-level=menu]) .nav-title{display:block}
+  .sitenav .nav-library[data-level]:not([data-level=menu]) .nav-return{
+    display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;
+    color:var(--ink);background:none;cursor:pointer;border-radius:12px
+  }
+  .nav-return svg{width:24px;height:24px}
+  [dir=rtl] .nav-return svg{transform:scaleX(-1)}
+  .nav-library[data-level] .nav-mobile-accounts{padding-bottom:10px;margin-bottom:10px}
+  .sitenav .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary,.navdrop a){
+    display:flex;align-items:center;width:100%;text-align:start;gap:13px;
+    min-height:60px;border:0;padding:9px 10px;white-space:normal;overflow-wrap:anywhere;
+    font:500 16px/1.32 var(--font-body);border-radius:13px;cursor:pointer
+  }
+  .sitenav .nav-library[data-level=pages] .navmenu>summary{display:none}
+  .nav-library[data-level] .nav-materials{background:transparent;color:var(--ink)}
+  .nav-library[data-level] .nav-materials small{display:block;font:400 13px/1.38 var(--font-body);color:var(--muted);margin:3px 0 0}
+  .sitenav .nav-library[data-level] .nav-mark.nav-touch,.nav-library[data-level] .nav-account-mark{
+    display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px
+  }
+  .nav-library[data-level] :is(.nav-account-mark,.nav-materials .nav-mark,.nav-compact>a .nav-mark){
+    color:var(--tone);background:color-mix(in srgb,currentColor 13%,transparent)
+  }
+  .nav-library[data-level] .personal-link{--tone:color-mix(in srgb,var(--c) 80%,var(--ink))}
+  .nav-library[data-level] .company-link{--tone:color-mix(in srgb,#a986e9 82%,var(--ink))}
+  .nav-library[data-level] .nav-materials{--tone:var(--s)}
+  .nav-library[data-level] .nav-compact>a{--tone:var(--i)}
+  .nav-library[data-level] .nav-compact>a.nav-about{--tone:color-mix(in srgb,#139dc2 80%,var(--ink))}
+  .nav-library[data-level] .nav-compact>a:has(.nav-i-help){--tone:var(--d)}
+  .nav-library[data-level] .nav-compact :is(.nav-mark,.nav-account-mark) svg{width:21px;height:21px}
+  .nav-library[data-level] .navmenu summary::before,.nav-library[data-level] .navmenu .nav-i-down{display:none}
+  .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary,.navdrop a:not(:first-child))::after{
+    content:"";width:8px;height:8px;margin-inline:auto 6px;flex:none;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)
+  }
+  [dir=rtl] .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary,.navdrop a)::after{transform:rotate(135deg)}
+  .nav-library[data-level] .navdrop{padding:0;margin:0;border:none}
+  .sitenav .nav-library[data-level] .navdrop a{min-height:50px;padding:12px 10px;font-size:15px;font-weight:400}
+  .sitenav .nav-library[data-level] .navdrop a:first-child{
+    margin:4px 0 10px;padding:11px 12px;min-height:54px;font-weight:600;font-size:16px;
+    background:color-mix(in srgb,var(--c) 14%,var(--surface))
+  }
+  .sitenav .nav-library[data-level] .navdrop a:first-child .nav-mark{width:28px;height:28px;background:none}
+  .sitenav .nav-library[data-level] .navdrop .nav-i-arrow{display:block;margin-inline-start:auto;color:color-mix(in srgb,var(--c) 80%,var(--ink))}
+  .nav-library[data-level] .navdrop a:nth-child(n+3){position:relative}
+  .nav-library[data-level] .navdrop a:nth-child(n+3)::before{content:"";position:absolute;inset:0 10px auto;height:1px;background:var(--line)}
+}
+@media screen and (max-width:355px){
+  .sitenav .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary){gap:10px;font-size:15px;padding-inline:7px}
+  .nav-library[data-level] .nav-materials small{font-size:12px}
+  .nav-library[data-level] .nav-caption{font-size:18px}
+}

@@ -42,7 +42,7 @@ function initAccountHeader(){
   });
 }
 
-module.exports=function accountHeader(locales,{nav,fonts}={}){
+module.exports=function accountHeader(locales,{nav,fonts,mobileTag=''}={}){
   const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
   const language=require('./account-language')(locales);
   const template=read('../template.html');
@@ -69,7 +69,7 @@ module.exports=function accountHeader(locales,{nav,fonts}={}){
   // reuses the markup shipped with the next locale, without fetching a page.
   function render(L,href,kind,label){
     return language.sprite+'<div class="wrap account-site" id="app"><header class="topbar" data-account="'+kind+'" data-lang="'+L.lang+'">'+
-      navigation(L.lang)+'<div class="tools">'+language.render(L,href,label)+'</div></header></div>';
+      navigation(L.lang)+'<div class="tools">'+language.render(L,href,label)+'</div>'+mobileTag+'</header></div>';
   }
   return {css,script,navigation,render};
 };

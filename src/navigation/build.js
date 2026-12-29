@@ -1,6 +1,11 @@
 'use strict';
 const labels=require('../locales/navigation/header.json');
 const iconPaths = {
+  back:'<path d="m14.5 5-7 7 7 7"/>',
+  book:'<path d="M12 6C8.5 3.8 5 4 2 4.8V20c3.5-.9 6.6-1 10 1 3.4-2 6.5-1.9 10-1V4.8C19 4 15.5 3.8 12 6Zm0 0v15"/>',
+  services:'<rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><path d="M17.5 3v7M14 6.5h7"/>',
+  about:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/>',
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.6c0 2.1-2.8 2.4-2.8 4.2M12 17h.01"/>',
   user:'<circle cx="12" cy="7.5" r="3.7"/><path d="M4.6 20v-1a6.1 6.1 0 0 1 6.1-5.8h2.6a6.1 6.1 0 0 1 6.1 5.8v1"/>',
   company:'<path d="M2 21H22M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h.2M11.5 7h.2M8 11h.2m3.3 0h.2M8 15h.2m3.3 0h.2M9.8 21v-2"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
@@ -42,7 +47,7 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
     if(!copy?.[key]) throw Error('Missing header label: '+L.lang+' / '+key);
     return esc(copy[key]);
   }
-  const link=([key,sub,label])=>'<a href="'+(sub.startsWith('/')?sub:base+sub)+'"'+(key===cur?' aria-current="page"':'')+'>'+esc(label||L.ui[key])+'</a>';
+  const link=([key,sub,label])=>'<a href="'+(sub.startsWith('/')?sub:base+sub)+'"'+(key==='nav.about'?' class="nav-about"':'')+(key===cur?' aria-current="page"':'')+'>'+esc(label||L.ui[key])+'</a>';
   const down=icon('down');
   const topic=([id,title,items,cls=''])=>'<details class="navmenu'+cls+'"><summary'+
     (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
@@ -78,4 +83,15 @@ module.exports.homeTests=function homeTests(lang,base){
     career:icon('job'),temperament:icon('wave'),bigfive:icon('big'),grid:icon('grid'),arrow:icon('arrow')};
   icons.socionics=icon('socionics');
   return {compare,format,href:base+'tests/',icons};
+};
+
+// Cache one optional enhancement across the public site and both accounts.
+module.exports.mobile = function mobile() {
+  const css = require('node:fs').readFileSync(require.resolve('./mobile.css'),'utf8');
+  const icons = Object.fromEntries(['back','book','services','about','help','close','arrow'].map(k=>[k,icon(k)]));
+  const strings = require('../locales/navigation/mobile.json');
+  for (const lang of Object.keys(labels)) {
+    if (strings[lang]?.length !== 3 || !strings[lang].every(Boolean)) throw Error('Missing mobile menu labels: '+lang);
+  }
+  return '(' + require('./mobile') + ')(' + [css, icons, strings].map(x=>JSON.stringify(x)).join(',') + ');\n';
 };

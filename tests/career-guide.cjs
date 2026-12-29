@@ -53,7 +53,8 @@ async function run(){
   const click=sel=>page.locator(sel).click();
   const menu=page.locator('details.ct-menu'),toggle=menu.locator('summary'),box=menu.locator('.navdrop');
   async function openTopic(){
-    if(!await toggle.isVisible())await click('.nav-library>summary');
+    if(!await page.locator('.nav-library').evaluate(el=>el.open))await page.locator('.nav-library>summary').click();
+    if(await page.locator('.nav-materials').isVisible())await page.locator('.nav-materials').click();
     await toggle.click();
   }
   async function fit(width,id){

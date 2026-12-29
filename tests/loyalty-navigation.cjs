@@ -55,6 +55,7 @@ async function run(browser,lang){
       assert.equal(await p.locator('main h1').textContent(),t[kind].title);
       async function expand(){
         await click('.nav-library>summary');
+        if(width===375)await click('.nav-materials');
         if(width===1280&&p.url()===page)await shot('.nav-library .nav-panel','materials');
         await click(group+'>summary');
         await p.locator(group+' .navdrop').waitFor();

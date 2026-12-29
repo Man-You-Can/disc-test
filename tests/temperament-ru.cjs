@@ -39,7 +39,8 @@ const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),k);
 const nav=p=>p.locator('.sitenav .navmenu').filter({has:p.locator('summary',{hasText:'Темперамент'})});
 async function openTopic(p){
   const toggle=nav(p).locator('summary');
-  if(!await toggle.isVisible())await p.locator('.nav-library>summary').click();
+  if(!await p.locator('.nav-library').evaluate(el=>el.open))await p.locator('.nav-library>summary').click();
+  if(await p.locator('.nav-materials').isVisible())await p.locator('.nav-materials').click();
   await toggle.click();
 }
 async function shot(p,n,sel,full=false){

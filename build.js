@@ -119,6 +119,7 @@ const noticeUi = L => ({ 'consent.text': cfg.yandexMetrikaId && analyticsMode(L)
 const siteUrl = cfg.siteUrl.replace(/\/+$/, '');
 const basePath = new URL(siteUrl + '/').pathname; // например "/disc-test/" или "/"
 const navigation = require('./src/navigation/build');
+const navLabels = require('./src/locales/navigation/header.json');
 const socialLinks = require('./src/navigation/social-links');
 const navCss = fs.readFileSync(path.join(SRC, 'navigation/style.css'), 'utf8');
 const selfmio = require('./src/selfmio');
@@ -607,7 +608,8 @@ const navHtmlFor = (L, rootRel, cur) => {
     process.env.F360_SITE==='1' && process.env.F360_VISIBLE==='1' && require('./src/feedback360/search').menu(L.lang),
     ...(process.env.LOYALTY_SITE==='1' && process.env.LOYALTY_VISIBLE==='1' ? require('./src/navigation/loyalty')(L.lang) : [])
   ].filter(Boolean);
-  const extra = [hasServices(L) && ['nav.services','services/'], feedbackEmail && ['nav.help','help/']].filter(Boolean);
+  const extra = [hasServices(L) && ['nav.services','services/'], ['nav.about','about/',navLabels[L.lang].about],
+    feedbackEmail && ['nav.help','help/']].filter(Boolean);
   return navigation({ L, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
@@ -805,6 +807,10 @@ const jsonLd = L => JSON.stringify([
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
+const mobileSource = navigation.mobile();
+const mobileFile = 'mobile-menu-' + crypto.createHash('sha256').update(mobileSource).digest('hex').slice(0,12) + '.js';
+fs.writeFileSync(path.join(OUT, mobileFile), mobileSource);
+const mobileTag = '<script defer src="' + basePath + mobileFile + '"></script>';
 
 for (const L of locales) {
   if (payEndpoint) {
@@ -865,7 +871,7 @@ for (const L of locales) {
     .replace('__JSON_LD__', () => jsonLd(L))
     .replace('__INTRO_JS__', () => introJs.replace(/\nif \(typeof module[^\n]*\n?$/, '\n'))
     .replace('__COMMON_JS__', () => commonJs + contextHelp(L,'')).replace('__GRAPH_JS__', () => graphJs)
-    .replace('__NAV__', () => navHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__FOOT_SHORT__', () => footShortHtml).replace('__MATERIALS__', () => materialsHtml(L, rootRel + pathOf(L.lang), null))
+    .replace('__NAV__</nav>', () => navHtml + '</nav>' + mobileTag).replace('__FOOT_LINKS__', () => footHtml).replace('__FOOT_SHORT__', () => footShortHtml).replace('__MATERIALS__', () => materialsHtml(L, rootRel + pathOf(L.lang), null))
     .replace('__INTRO_HTML__', () => introBuilt)
     .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L) + (film ? '<style>'+filmAsset('style.css')+'</style>' : ''))
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body)
@@ -1111,7 +1117,7 @@ function writeContentPage(L, sub, opts) {
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace('__STYLE__', () => styleBlock.replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body))
     .replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
     .replace(/__BRAND__/g, esc(opts.siteName || L.brand)).replace(/__HOME_HREF__/g, homeHref).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
-    .replace('__LANG_SWITCHER__', () => switcher).replace('__NAV__', () => navHtml).replace('__CRUMBS__', () => crumbsHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__MATERIALS__', () => filterNav(materialsHtml(L, base, sub)))
+    .replace('__LANG_SWITCHER__', () => switcher).replace('__NAV__</nav>', () => navHtml + '</nav>' + mobileTag).replace('__CRUMBS__', () => crumbsHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__MATERIALS__', () => filterNav(materialsHtml(L, base, sub)))
     // **текст** в локали — жирный (с 2026-11-16: «отчёт о команде бесплатно» на «Для организаций» и «Услугах»); экранирование звёздочки не трогает
     .replace('__CONTENT__', () => opts.content.replace(/\*\*([^*<>]+?)\*\*/g, '<b>$1</b>') + updatedHtml)
     .replaceAll('__SELFMIO__', selfmio)
@@ -2443,7 +2449,7 @@ fs.writeFileSync(path.join(OUT, 'mail-action', 'index.html'), fs.readFileSync(pa
   .replace('__MAIL_LABELS__', () => JSON.stringify(mailLabels).replace(/</g, '\\u003c'))
   .replace(/__CONTACT__/g, escFull(feedbackEmail)));
 
-const accountHeader = require('./src/navigation/account-header')(locales,{nav:L=>navHtmlFor(L,'/',null),fonts:FONTS});
+const accountHeader = require('./src/navigation/account-header')(locales,{nav:L=>navHtmlFor(L,'/',null),fonts:FONTS,mobileTag});
 const visitConfig = visitStats && {url:cfg.sendEndpoint, token:cfg.sendToken || '', host:new URL(cfg.siteUrl).hostname};
 const accountCounter = 'const trackCabinet = (' + require('./src/account-visits') + ').bind(null,' + JSON.stringify(visitConfig) + ');';
 if (cabinet) cabinet.build(OUT,locales,payEndpoint,BLOCK_KEYS,accountHeader,accountCounter,cabinetMaterials);
