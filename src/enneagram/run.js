@@ -8,6 +8,7 @@ function run(data){
  let a=Array(45).fill(null),offset=0,done=false,selected=null;
  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify({a,offset,done,selected}))}catch{}};
  function reveal(active){
+   if(!active||done)window.testHeader();
    stage.hidden=!active;el('welcome').hidden=active;el('after').hidden=active&&!done;
    if(!done){personal.clear();duo.clear()}
  }
@@ -25,8 +26,7 @@ function run(data){
      return '<fieldset><legend>'+ (j+1)+'. '+esc(types[id][scene+2])+'</legend><div class="en-rate">'+
        v.slice(1,6).map((text,value)=>'<label><input required type="radio" name="r'+j+'" value="'+value+'" '+(a[j]===value?'checked':'')+'><span>'+esc(text)+'</span></label>').join('')+'</div></fieldset>';
    }).join('');
-   stage.innerHTML='<div class="ty-step"><span>'+esc(ui[5])+'</span><bdi>'+(offset+1)+'–'+(offset+3)+' / 45</bdi></div>'+
-     '<progress aria-label="'+esc(ui[5])+'" value="'+(offset+3)+'" max="45"></progress><h1 id="ty-q" tabindex="-1">'+esc(scenes[scene])+'</h1><p>'+esc(v[0])+'</p>'+
+   stage.innerHTML='<progress aria-label="'+esc(ui[5])+'" value="'+(offset+3)+'" max="45"></progress><h1 id="ty-q" tabindex="-1">'+esc(scenes[scene])+'</h1><p>'+esc(v[0])+'</p>'+
      '<form id="ty-form">'+questions+'<div class="ty-actions"><button type="button" class="ty-plain" id="ty-back">'+esc(ui[6])+'</button><button type="submit" class="btn">'+esc(offset===42?h[11]:ui[9])+'</button></div></form>';
    const f=el('form'),next=f.querySelector('[type=submit]');
    f.onchange=()=>{
@@ -46,6 +46,7 @@ function run(data){
      if(!window.resultEmailStep?.('enneagram',result.scores.slice(),show,result.ids.map(i=>types[i][0]).join(' / ')||v[7]))show();
    };
    focus();
+   window.testHeader(ui[5]+' \u2066'+(offset+1)+'–'+(offset+3)+' / 45\u2069');
  }
  function display({scores,ids}){
    done=true;reveal(true);

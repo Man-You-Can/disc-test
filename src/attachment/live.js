@@ -9,21 +9,22 @@ function attachmentApp(d,model,interpret,checkout,cfg) {
   const pay=checkout(cfg);
   let answers=[],i=0,scene=0,completed=0,chosen=0,result=null,solo=false,manualFocus=false;
   const price=n=>new Intl.NumberFormat(cfg.lang,{style:'currency',currency:cfg.currency,minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
-  function show(body){
+  function show(body,counter=''){
     intro.hidden=true;screen.hidden=false;screen.innerHTML=body;
     const h=$('h1,h2');
     if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
-    screen.scrollIntoView({block:'start'});
+    window.testHeader(counter);
+    if(!counter)screen.scrollIntoView({block:'start'});
   }
   function ask(){
     const v=qs[i],pos=i*2;
-    show(`<div class="at-card"><div class="at-row"><strong class="at-tag">${esc(t.scene)} ${count(i+1,12)}</strong><span>${count(answers.filter(x=>x!==undefined).length,24)}</span></div>
+    show(`<div class="at-card"><div class="at-row"><strong class="at-tag">${esc(t.scene)}</strong><span>${count(answers.filter(x=>x!==undefined).length,24)}</span></div>
     <div class="at-progress"><i style="width:${100*(i+1)/12}%"></i></div>
     <h1>${esc(v.title)}</h1><p class="at-lead">${esc(v.scene)}</p><p class="at-hint">${esc(t.prompt)}</p>
     ${v.items.map((statement,k)=>`<fieldset><legend>${esc(statement)}</legend><div class="at-radios">${t.labels.map((label,j)=>`<label>
     <input type="radio" name="at${k}" value="${j+1}" ${answers[pos+k]===(j===5?null:j+1)?'checked':''} />
     <span>${j<5?'<b>'+(j+1)+'</b>':''}<small>${esc(label)}</small></span></label>`).join('')}</div></fieldset>`).join('')}
-    <p role="alert" class="at-warning"></p><div class="at-row">${action('back',d.back)}${action('next',i===11?t.finish:d.next,true)}</div></div>`);
+    <p role="alert" class="at-warning"></p><div class="at-row">${action('back',d.back)}${action('next',i===11?t.finish:d.next,true)}</div></div>`,t.scene+' \u2066'+(i+1)+' / 12\u2069');
     screen.onchange=e=>{
       if(!e.target.matches('input[type=radio]'))return;
       let n=+e.target.value;answers[pos+Number(e.target.name.slice(2))]=n===6?null:n;
@@ -150,7 +151,7 @@ function attachmentApp(d,model,interpret,checkout,cfg) {
   function begin(){
     answers=Array(24).fill(undefined);i=0;completed=0;solo=false;result=null;track('start');ask();
   }
-  function home(){screen.hidden=true;screen.replaceChildren();intro.hidden=false;intro.scrollIntoView();intro.querySelector('button').focus({preventScroll:true});}
+  function home(){window.testHeader();screen.hidden=true;screen.replaceChildren();intro.hidden=false;intro.scrollIntoView();intro.querySelector('button').focus({preventScroll:true});}
   screen.addEventListener('click',e=>{
     const cmd=e.target.closest('[data-at]')?.dataset.at;
     if(cmd==='next'){

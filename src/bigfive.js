@@ -115,6 +115,7 @@ function initBigFive(o){
 
   /* ---- стартовый экран: продолжить / прошлый результат ---- */
   function intro(){
+    window.testHeader();
     showAbout(true);
     var s = load(), last = lsGet('disc.bfLast'), html = app.getAttribute('data-intro') ? null : app.innerHTML;
     if(html !== null){ app.setAttribute('data-intro', '1'); app._intro = html; }
@@ -192,7 +193,7 @@ function initBigFive(o){
     s.p = p; lsSet('disc.bf', s);
     var from = p * PER, n = answered(s);
     var h = '<div class="bf-test"><div class="bf-prog" aria-hidden="true"><i style="width:' + Math.round(100 * n / N) + '%"></i></div>' +
-      '<p class="bf-meta"><span>' + esc(fmt(T.step, {n: p + 1, total: PAGES})) + '</span><span id="bfCount">' + esc(fmt(T.count, {n: n, total: N})) + '</span></p>' +
+      '<p class="bf-meta"><span id="bfCount">' + esc(fmt(T.count, {n: n, total: N})) + '</span></p>' +
       (p === 0 ? '<p class="bf-hint">' + esc(T.hint) + '</p>' : '') + '<ol class="bf-items" start="' + (from + 1) + '">';
     for(var i = from; i < from + PER; i++){
       var id = ORDER[i], v = +s.a.charAt(i);
@@ -205,7 +206,7 @@ function initBigFive(o){
       (p > 0 ? '<button type="button" class="btn secondary" id="bfBack">' + esc(T.back) + '</button>' : '<span></span>') +
       '<button type="button" class="btn" id="bfNext">' + esc(p === PAGES - 1 ? T.finish : T.next) + '</button></div></div>';
     app.innerHTML = h;
-    top();
+    window.testHeader(fmt(T.step, {n:p + 1, total:PAGES}));
     app.querySelectorAll('.bf-scale input').forEach(function(inp){
       inp.addEventListener('change', function(){
         var i = +inp.name.slice(2);
@@ -318,6 +319,7 @@ function initBigFive(o){
     }
   }
   function result(r){
+    window.testHeader();
     showAbout(false);
     var sc = score(r), R = T.result, advice = adviceFor(sc), d = '';
     // для карточки на главной DISC (с 2026-11-16): числа черт и код для покупки отчёта — рядом с последним результатом в этом браузере

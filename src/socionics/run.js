@@ -11,7 +11,7 @@ function startSocionics(data){
  function render(){
    $('intro').hidden=$('more').hidden=$('socionics').hidden=true;
    stage.hidden=false;
-   stage.innerHTML='<div class="sc-heading"><strong><bdi dir="ltr">'+(step+1)+' / 8</bdi></strong><button class="sc-text" id="sc-stop">'+d.stop+'</button></div>'+
+   stage.innerHTML='<div class="sc-heading"><button class="sc-text" id="sc-stop">'+d.stop+'</button></div>'+
     '<progress aria-label="'+d.answer+'" max="32" value="'+answers.filter(a=>a!=null).length+'"></progress>'+
     '<p>'+d.hint+'</p><form novalidate>'+
     items.slice(step*4,step*4+4).map((q,i)=>{
@@ -20,7 +20,7 @@ function startSocionics(data){
        '</div><div class="sc-label"><span>'+d.choices[0]+'</span><span>'+d.choices[4]+'</span></div></fieldset>';
     }).join('')+'<div role="alert"></div><div class="sc-controls"><button class="btn" type="submit">'+(step===7?d.result:d.next)+'</button>'+(step?'<button class="sc-text" id="sc-back" type="button">'+d.back+'</button>':'')+'</div></form>';
    const form=stage.querySelector('form');
-   $('stop').onclick=()=>{document.querySelector('#reports a[href="#sc-personal"]').textContent=d.start+' →';$('intro').hidden=$('more').hidden=$('resume').hidden=false;stage.hidden=true;focus($('intro'))};
+   $('stop').onclick=()=>{window.testHeader();document.querySelector('#reports a[href="#sc-personal"]').textContent=d.start+' →';$('intro').hidden=$('more').hidden=$('resume').hidden=false;stage.hidden=true;focus($('intro'))};
    if(step)$('back').onclick=()=>{step--;save();render()};
    form.onchange=e=>{answers[+e.target.name.slice(1)]=+e.target.value;stage.querySelector('progress').value=answers.filter(a=>a!=null).length;save()};
    form.onsubmit=e=>{
@@ -35,9 +35,11 @@ function startSocionics(data){
      if(!window.resultEmailStep?.('socionics',scores,show,d.email))show();
    };
    focus(stage);
+   window.testHeader([step+1,8]);
  }
  function start(){step=0;answers.fill(null);clearPair();save();window.testActivity?.('start');track('start');render()}
  function result(scores,scroll){
+   window.testHeader();
    const {sides,ids}=classifySocionics(scores);
    $('intro').hidden=true;stage.hidden=$('more').hidden=false;
    const title=ids.length===1?d.single:ids.length?d.two:d.flat;

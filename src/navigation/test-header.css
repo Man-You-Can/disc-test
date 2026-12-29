@@ -1,0 +1,13 @@
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}

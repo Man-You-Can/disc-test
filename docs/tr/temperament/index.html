@@ -1361,7 +1361,21 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
 .attachment-card strong::before{content:"";flex:0 0 42px;height:26px;background:radial-gradient(circle at 30px 13px,#f3ab72d9 12px,transparent 12.5px),radial-gradient(circle at 13px 13px,#70c8ac 12px,transparent 12.5px)}
 .attachment-card small{text-wrap:balance;font-size:.9em;color:var(--muted)}
 .content .attachment-card .more{justify-self:start;color:inherit;white-space:normal;font-weight:600;margin:0}
-@media print{.attachment-card{display:none}}</style>
+@media print{.attachment-card{display:none}}
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
+</style>
 <script defer src="/result-email-tr-416859e82b3b4e.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
@@ -1985,6 +1999,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "Adım {n} / {total}";
 function bfScoring(){
   // аспекты по чертам; POS — сколько первых утверждений аспекта прямые (остальные — обратные), как на странице BFAS
   var TRAITS = [['O', ['IT','OP']], ['C', ['IN','OR']], ['E', ['EN','AS']], ['A', ['CO','PO']], ['N', ['VO','WI']]];   // порядок OCEAN
@@ -2084,6 +2128,7 @@ function temperamentFlow(labels, B, esc) {
     }catch(_){return false}
   }
   function stale(host){
+    window.testHeader();
     host.innerHTML='<p role="alert">'+esc(labels.stale)+'</p><button class="btn" type="button">'+esc(labels.retry)+'</button>';
     host.querySelector('button').onclick=()=>location.reload();
   }
@@ -2095,7 +2140,7 @@ function temperamentFlow(labels, B, esc) {
       let html='<div class="bf-test tp-test ym-hide-content"><h2 class="tp-progress" tabindex="-1">'+esc(continuing?labels.heading:labels.name)+'</h2>';
       if(continuing&&page===0)html+='<p class="bf-hint">'+esc(labels.continueIntro)+'</p>';
       if(storageNotice)html+='<p class="small">'+esc(storageNotice)+'</p>';
-      html+='<div class="bf-prog" aria-hidden="true"><i></i></div><div class="bf-meta"><span>'+esc(format(B.step,{n:offset/10+page+1,total:total/10}))+'</span><span id="tp-count"></span></div>';
+      html+='<div class="bf-prog" aria-hidden="true"><i></i></div><div class="bf-meta"><span id="tp-count"></span></div>';
       if(!page)html+='<p>'+esc(B.hint)+'</p>';
       html+='<ol class="bf-items">';
       for(const [j,i] of rows.entries()){
@@ -2142,7 +2187,7 @@ function temperamentFlow(labels, B, esc) {
         onDone(s);
       };
       find('.tp-progress').focus({preventScroll:true});
-      host.scrollIntoView({block:'start'});
+      window.testHeader(format(B.step,{n:offset/10+page+1,total:total/10}));
     }
     show(missing<0?pages-1:Math.floor(missing/10));
   }
@@ -2222,6 +2267,7 @@ function startTemperament(L,B) {
   const getFull=()=>{const r=lsGet('disc.bfLast');return flow.isFull(r)?r:null};
   const goal=g=>window.discTrack?.(g);
   function mode(node,hash){
+    window.testHeader();
     for(const n of [home,quiz,root])n.hidden=n!==node;
     $('#app').classList.toggle('tp-result-mode',node===root);
     history.replaceState(null,'',location.pathname+location.search+hash);

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Пилотная версия теста на мышление. Четыре блока, 24 задания без ограничения времени и разбор решений после завершения.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.disc-test.org; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src https://api.disc-test.org; form-action 'none'; base-uri 'none'">
 <title>Тест на мышление · Пилотная версия · DISC Test</title>
 <style>
 body{margin:0;background:light-dark(#edf0f6,#10131b)}
@@ -1251,7 +1251,7 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     }).join('')}</span>`).join('');
     const pause=action('pause','<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="10" y="2" width="3.5" height="12" rx="1"/></svg><span>Пауза</span>','hold',false,'aria-label="Пауза"');
     return `<header class="headrow"><div class="topic">${banks[t.b].icon}<div><div class="caption">Блок ${t.b+1} из 4 · ${review?'Разбор решений':`Ответов ${answered()} из 24`}</div><h2>${banks[t.b].title}</h2></div></div>${review?'':pause}</header>
-      <div class="flowline">${tag}<div class="rail" aria-hidden="true">${rail}</div></div>`;
+      <div class="flowline"><span class="iq-position">${tag}</span><div class="rail" aria-hidden="true">${rail}</div></div>`;
   }
   function board(t,mod,show){
     if(t.b!==0)return mod.stimulus(t,show?0:-1);
@@ -1460,6 +1460,8 @@ return {stimulus,explain,bindSteps,compare,bindCompare};})()];
     else if(m==='paused'||m==='reset')breakScreen();
     else if(m==='check'||m==='result')overview();
     else question(focus);
+    const solving=m==='solve'||m==='edit';
+    window.testHeader?.(solving?stage.querySelector('.iq-position').textContent:'',focus===undefined);
     showPurchase();
     arm();
   }

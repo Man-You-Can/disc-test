@@ -25,8 +25,7 @@ function run(data){
    const a=pairs[at],chosen=answers[at];
    const options=[reverse(at),1-reverse(at)].map((pole,i)=>
      '<label><input type="radio" name="choice" value="'+pole+'" '+(chosen===pole?'checked':'')+' required><span>'+esc(a[pole])+'</span></label>').join('');
-   stage.innerHTML='<div class="ty-step"><span>'+esc(u[5])+'</span><bdi>'+(at+1)+' / 20</bdi></div>'+
-     '<progress aria-label="'+esc(u[5])+'" value="'+(at+1)+'" max="20"></progress>'+
+   stage.innerHTML='<progress aria-label="'+esc(u[5])+'" value="'+(at+1)+'" max="20"></progress>'+
      '<h1 id="ty-q" tabindex="-1">'+esc(u[4])+'</h1><form id="ty-form"><div role="radiogroup" aria-labelledby="ty-q" class="ty-options">'+options+
      '</div><div class="ty-actions"><button type="button" class="ty-plain" id="ty-back">'+esc(u[6])+'</button><button type="submit" class="btn" '+(chosen==null?'disabled':'')+'>'+esc(at===19?data.end[11]:u[9])+'</button></div></form>';
    const form=el('form');
@@ -43,10 +42,11 @@ function run(data){
    };
    el('back').onclick=()=>{
      if(at){at--;question();return}
-     welcome.hidden=false;stage.hidden=true;resume.hidden=!answers.length;
+     window.testHeader();welcome.hidden=false;stage.hidden=true;resume.hidden=!answers.length;
      resume.focus();
    };
    focus();
+   window.testHeader(u[5]+' \u2066'+(at+1)+' / 20\u2069');
  }
  function countries(scores){
    const select=el('market'),label=el('code');
@@ -66,6 +66,7 @@ function run(data){
    };
  }
  function result(r){
+   window.testHeader();
    showScreen();
    const index=r.scores.map(n=>Math.abs(n-2.5)).indexOf(Math.min(...r.scores.map(n=>Math.abs(n-2.5))));
    const lines=r.poles.map((pole,i)=>{

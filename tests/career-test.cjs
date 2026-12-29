@@ -91,7 +91,9 @@ async function browserRun() {
       assert.deepEqual(await page.locator('.ct-roles strong').allTextContents(), t.pairs[k].slice(1,4).map(r=>r[0]));
       assert.equal(await page.locator('.ct-task').count(),1);
       assert.equal(await page.locator('.ct-task p').first().textContent(),t.pairs[k][4]);
-      await page.locator('#ct-jobs + #ct-offer:not([hidden]) ~ .ct-bf').waitFor();
+      // A personal result inserts the test journey here. The example has no journey.
+      const trail=await page.locator('.ct-sample').count() ? '' : '+ .sm-trail ';
+      await page.locator('#ct-jobs '+trail+'+ #ct-offer:not([hidden]) ~ .ct-bf').waitFor();
       assert.equal(await page.locator('#ct-buy').textContent(), t.report.buy.replace('{price}',t.report.price+'\u00a0₽'));
       assert.ok(await page.locator('#ct-order').isHidden());
     };
@@ -105,7 +107,10 @@ async function browserRun() {
     await click('#ct-back');
     assert.equal(await page.locator('[aria-pressed=true].ct-choice').getAttribute('data-value'),'2');
     await answer(1);
+    const third=t.question.replace('{n}',3);
+    assert.equal(await page.locator('.test-counter').textContent(),third);
     await click('#ct-pause');
+    assert(await page.locator('.foot').isVisible());
     await page.reload();
     await click('#ct-demo');
     assert.equal(await page.locator('.ct-bars [data-dir=I] strong').innerText(),'19 из 20');
@@ -113,6 +118,7 @@ async function browserRun() {
     await click('#ct-try-test');
     const actual=[0,1];
     await page.reload();
+    assert.equal(await page.locator('.test-counter').textContent(),third);
     for(let i=2;i<30;i++) {
       assert.equal(await page.locator('#ct-item').textContent(),names[i]);
       const n=order[i][0]==='I'?4:order[i][0]==='A'?3:1;

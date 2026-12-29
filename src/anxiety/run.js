@@ -17,11 +17,12 @@ function mountAnxiety(d){
  function showTest(){
    checkout.clear();intro.hidden=info.hidden=exercise.hidden=true;run.hidden=false;
    const last=step===7;
-   run.innerHTML='<div class="ax-box"><bdi>GAD-7 · '+(last?'7 / 7':(step+1)+' / 7')+'</bdi>'+
+   run.innerHTML='<div class="ax-box"><bdi>GAD-7</bdi>'+
     '<progress aria-label="GAD-7" max="7" value="'+step+'"></progress>'+
     (last?'':para(d.q[0]))+'<h2>'+esc(last?d.impact[0]:d.q[step+1])+'</h2>'+
     '<div class="ax-options">'+(last?d.impact.slice(1):d.answers).map((text,i)=>button('ans'+i,text,answers[step]===i)).join('')+'</div>'+
     button('back',u[0])+'</div>';focus(run);
+   window.testHeader([step+1,8]);
  }
  function start(){
    el('ax-sample').hidden=false;step=0;answers=[];limited=false;selected=-1;book=null;mem={};persist=false;
@@ -36,6 +37,7 @@ function mountAnxiety(d){
    if(!window.resultEmailStep?.('anxiety',null,show,limited?n[3]:n[1]))show();
  }
  function showResult(total,band){
+   window.testHeader();
    run.innerHTML='<div class="ax-box"><h2>'+esc(u[1])+' · <bdi>'+total+' / 21</bdi></h2>'+
     '<strong class="ax-level">'+esc(d.levels[band])+'</strong><meter aria-label="GAD-7" min="0" max="21" value="'+total+'"></meter>'+
     para(n[1])+(limited?'<aside class="ax-tip">'+esc(n[3])+'</aside>':'')+para(n[2])+
@@ -118,7 +120,7 @@ function mountAnxiety(d){
    if(ev.target.closest('a[href="#try"]')){ev.preventDefault();choose();return}
    const elButton=ev.target.closest('[data-ax]');if(!elButton)return;
    const k=elButton.dataset.ax;
-   if(k==='back'){if(step>0){step--;showTest()}else{info.querySelectorAll('.ax-before').forEach(p=>p.hidden=false);run.hidden=true;intro.hidden=info.hidden=el('ax-preview').hidden=false;focus(intro)}}
+   if(k==='back'){if(step>0){step--;showTest()}else{window.testHeader();info.querySelectorAll('.ax-before').forEach(p=>p.hidden=false);run.hidden=true;intro.hidden=info.hidden=el('ax-preview').hidden=false;focus(intro)}}
    if(k.startsWith('ans')){answers[step]=+k.slice(3);if(++step===8)result();else showTest()}
    if(k==='try')choose();
    if(k==='reset')start();

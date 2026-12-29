@@ -1025,6 +1025,20 @@ body.has-consent{padding-bottom:160px}
 .ax .ty-pricing{margin:12px 0}.ax .ty-pricing bdi{font-size:1.45em;font-weight:700}.ax [role=alert]{color:#8e3023}.ax .ty-resume{display:block;margin:12px 0}.ax .ax-text{white-space:pre-wrap}
 @media(max-width:520px){.ax .ax-art{width:22%}.ax .ax-hero{position:relative;margin:10px 0}.ax .ax-hero .eyebrow{padding-inline-end:52px;min-height:38px;display:flex;align-items:center}.ax .ax-hero .ax-art{position:absolute;inset-inline-end:0;top:0;width:52px}.ax p.lead{font-size:1.05rem}.ax .ax-hero h1{font-size:clamp(24px,6.6vw,32px)}.ax .ax-box{margin-inline:-6px}.ax .ax-options button{padding:12px}.ax .ax-hero{gap:4px}}
 @media print{body:has(.ax) :is(.topbar,.crumbs,.foot,.updated,.consent,#ax-info,#ty-order,#ty-buy,.ax-tabs,.ax-actions,.ax-check,button){display:none!important}.ax .ax-box{border:0;padding:0}.ax textarea{height:auto;field-sizing:content}.ax .ax-tip{break-inside:avoid}}
+
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
 </style>
 <script defer src="/result-email-de-98b10180a03965.js"></script><script>(function testActivity(test, endpoint, token, host) {
   if (location.hostname !== host || navigator.webdriver || /\bClaude\//.test(navigator.userAgent)) return;
@@ -1461,6 +1475,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "Schritt {n} von {total}";
 (function(){// Reuse the site's order protocol. Keep download proof and bank URL in this tab only.
 function anxietyCheckout(data,onPaid){
  const x=data.product,sku='anxiety',suffix='';
@@ -1632,11 +1676,12 @@ function mountAnxiety(d){
  function showTest(){
    checkout.clear();intro.hidden=info.hidden=exercise.hidden=true;run.hidden=false;
    const last=step===7;
-   run.innerHTML='<div class="ax-box"><bdi>GAD-7 · '+(last?'7 / 7':(step+1)+' / 7')+'</bdi>'+
+   run.innerHTML='<div class="ax-box"><bdi>GAD-7</bdi>'+
     '<progress aria-label="GAD-7" max="7" value="'+step+'"></progress>'+
     (last?'':para(d.q[0]))+'<h2>'+esc(last?d.impact[0]:d.q[step+1])+'</h2>'+
     '<div class="ax-options">'+(last?d.impact.slice(1):d.answers).map((text,i)=>button('ans'+i,text,answers[step]===i)).join('')+'</div>'+
     button('back',u[0])+'</div>';focus(run);
+   window.testHeader([step+1,8]);
  }
  function start(){
    el('ax-sample').hidden=false;step=0;answers=[];limited=false;selected=-1;book=null;mem={};persist=false;
@@ -1651,6 +1696,7 @@ function mountAnxiety(d){
    if(!window.resultEmailStep?.('anxiety',null,show,limited?n[3]:n[1]))show();
  }
  function showResult(total,band){
+   window.testHeader();
    run.innerHTML='<div class="ax-box"><h2>'+esc(u[1])+' · <bdi>'+total+' / 21</bdi></h2>'+
     '<strong class="ax-level">'+esc(d.levels[band])+'</strong><meter aria-label="GAD-7" min="0" max="21" value="'+total+'"></meter>'+
     para(n[1])+(limited?'<aside class="ax-tip">'+esc(n[3])+'</aside>':'')+para(n[2])+
@@ -1734,7 +1780,7 @@ info.hidden=false;el('ax-preview').hidden=limited;focus(run);
    if(ev.target.closest('a[href="#try"]')){ev.preventDefault();choose();return}
    const elButton=ev.target.closest('[data-ax]');if(!elButton)return;
    const k=elButton.dataset.ax;
-   if(k==='back'){if(step>0){step--;showTest()}else{info.querySelectorAll('.ax-before').forEach(p=>p.hidden=false);run.hidden=true;intro.hidden=info.hidden=el('ax-preview').hidden=false;focus(intro)}}
+   if(k==='back'){if(step>0){step--;showTest()}else{window.testHeader();info.querySelectorAll('.ax-before').forEach(p=>p.hidden=false);run.hidden=true;intro.hidden=info.hidden=el('ax-preview').hidden=false;focus(intro)}}
    if(k.startsWith('ans')){answers[step]=+k.slice(3);if(++step===8)result();else showTest()}
    if(k==='try')choose();
    if(k==='reset')start();

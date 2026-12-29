@@ -1094,6 +1094,20 @@ body.has-consent{padding-bottom:160px}
  #enneagram .ty-intro svg{display:none}
  #enneagram .ty-intro h1{font-size:clamp(1.55rem,7.3vw,2rem);hyphens:manual;text-wrap:balance}
 }
+
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
 </style>
 <script defer src="/result-email-pt-20265db392ae72.js"></script><script>(function testActivity(test, endpoint, token, host) {
   if (location.hostname !== host || navigator.webdriver || /\bClaude\//.test(navigator.userAgent)) return;
@@ -1592,6 +1606,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "Etapa {n} de {total}";
 (function(){
 'use strict';
 // A block covers one everyday setting. Rotate the type order and keep all 45 ratings.
@@ -1760,6 +1804,7 @@ function run(data){
  let a=Array(45).fill(null),offset=0,done=false,selected=null;
  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify({a,offset,done,selected}))}catch{}};
  function reveal(active){
+   if(!active||done)window.testHeader();
    stage.hidden=!active;el('welcome').hidden=active;el('after').hidden=active&&!done;
    if(!done){personal.clear();duo.clear()}
  }
@@ -1777,8 +1822,7 @@ function run(data){
      return '<fieldset><legend>'+ (j+1)+'. '+esc(types[id][scene+2])+'</legend><div class="en-rate">'+
        v.slice(1,6).map((text,value)=>'<label><input required type="radio" name="r'+j+'" value="'+value+'" '+(a[j]===value?'checked':'')+'><span>'+esc(text)+'</span></label>').join('')+'</div></fieldset>';
    }).join('');
-   stage.innerHTML='<div class="ty-step"><span>'+esc(ui[5])+'</span><bdi>'+(offset+1)+'–'+(offset+3)+' / 45</bdi></div>'+
-     '<progress aria-label="'+esc(ui[5])+'" value="'+(offset+3)+'" max="45"></progress><h1 id="ty-q" tabindex="-1">'+esc(scenes[scene])+'</h1><p>'+esc(v[0])+'</p>'+
+   stage.innerHTML='<progress aria-label="'+esc(ui[5])+'" value="'+(offset+3)+'" max="45"></progress><h1 id="ty-q" tabindex="-1">'+esc(scenes[scene])+'</h1><p>'+esc(v[0])+'</p>'+
      '<form id="ty-form">'+questions+'<div class="ty-actions"><button type="button" class="ty-plain" id="ty-back">'+esc(ui[6])+'</button><button type="submit" class="btn">'+esc(offset===42?h[11]:ui[9])+'</button></div></form>';
    const f=el('form'),next=f.querySelector('[type=submit]');
    f.onchange=()=>{
@@ -1798,6 +1842,7 @@ function run(data){
      if(!window.resultEmailStep?.('enneagram',result.scores.slice(),show,result.ids.map(i=>types[i][0]).join(' / ')||v[7]))show();
    };
    focus();
+   window.testHeader(ui[5]+' \u2066'+(offset+1)+'–'+(offset+3)+' / 45\u2069');
  }
  function display({scores,ids}){
    done=true;reveal(true);

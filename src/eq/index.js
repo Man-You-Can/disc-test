@@ -57,7 +57,7 @@ function client(a,lang){
  const script=source('test.js').replaceAll('document.querySelector','root.querySelector')
    .replace('document.addEventListener','root.addEventListener')
    .replace("root.querySelector('footer').hidden=mode==='test'&&step!==0;", "document.getElementById('eq-examples').hidden=mode==='test';offer(mode,demo,answers);")
-   .replace('window.scrollTo(0,0)',"host.scrollIntoView({block:'start'})");
+   .replace('window.scrollTo(0,0)',"if(mode!=='test')host.scrollIntoView({block:'start'})");
  const markup='<style>'+formCSS+'</style><header><span>EQ</span><button type="button" data-act="demo"></button></header><main tabindex="-1"></main><template>'+portrait+'</template>';
  const local=x=>JSON.stringify(x).replaceAll('<','\\u003c');
  return `(function(){

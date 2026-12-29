@@ -38,8 +38,9 @@ function input(i,v,t){
 }
 function test(){
  const self=step<5,i=self?4*step:20+step-5,hi=self?i+4:i+1;
+ window.testHeader?.('\u2066'+(self?(i+1)+'–':'')+hi+' / 30\u2069');
  const top=step===0?hero(m[3]+' · '+m[4],m[2],'<div class="meta"><span>'+u.minutes+'</span><span>'+u.items+'</span><span>'+u.price+'</span></div>'):'<h1 class="small">'+m[2]+'</h1>';
- const progress='<div class="spread"><b class="tag">'+(self?'1 · '+u.about:'2 · '+u.cases)+'</b><bdi dir="ltr">'+(self?(i+1)+'–':'')+hi+' / 30</bdi></div><div class="bar"><span style="width:'+100*hi/30+'%"></span></div>';
+ const progress='<div class="spread"><b class="tag">'+(self?'1 · '+u.about:'2 · '+u.cases)+'</b></div><div class="bar"><span style="width:'+100*hi/30+'%"></span></div>';
  let body='';
  if(self){
   body='<h2>'+u.frequency+'</h2><p class="sub">'+u.hint+'</p><div class="questions">'+items.slice(i,hi).map(([k,t],j)=>'<fieldset><legend>'+t+'</legend><div class="freq">'+freq.map((opt,v)=>input(i+j,v,opt)).join('')+'</div></fieldset>').join('')+'</div>';
@@ -79,6 +80,7 @@ function paper(a){
  '<div class="nav">'+button('summary',back+' '+u.return)+button('advance',u.other+' '+arrow,'soft')+'</div>';
 }
 function render(local=false){
+ if(mode!=='test')window.testHeader?.();
  const a=demo?sample:answers;
  page.innerHTML=mode==='test'?test():mode==='summary'?summary(a):paper(a);
  const b=document.querySelector('header button');

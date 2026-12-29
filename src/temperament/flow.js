@@ -54,6 +54,7 @@ function temperamentFlow(labels, B, esc) {
     }catch(_){return false}
   }
   function stale(host){
+    window.testHeader();
     host.innerHTML='<p role="alert">'+esc(labels.stale)+'</p><button class="btn" type="button">'+esc(labels.retry)+'</button>';
     host.querySelector('button').onclick=()=>location.reload();
   }
@@ -65,7 +66,7 @@ function temperamentFlow(labels, B, esc) {
       let html='<div class="bf-test tp-test ym-hide-content"><h2 class="tp-progress" tabindex="-1">'+esc(continuing?labels.heading:labels.name)+'</h2>';
       if(continuing&&page===0)html+='<p class="bf-hint">'+esc(labels.continueIntro)+'</p>';
       if(storageNotice)html+='<p class="small">'+esc(storageNotice)+'</p>';
-      html+='<div class="bf-prog" aria-hidden="true"><i></i></div><div class="bf-meta"><span>'+esc(format(B.step,{n:offset/10+page+1,total:total/10}))+'</span><span id="tp-count"></span></div>';
+      html+='<div class="bf-prog" aria-hidden="true"><i></i></div><div class="bf-meta"><span id="tp-count"></span></div>';
       if(!page)html+='<p>'+esc(B.hint)+'</p>';
       html+='<ol class="bf-items">';
       for(const [j,i] of rows.entries()){
@@ -112,7 +113,7 @@ function temperamentFlow(labels, B, esc) {
         onDone(s);
       };
       find('.tp-progress').focus({preventScroll:true});
-      host.scrollIntoView({block:'start'});
+      window.testHeader(format(B.step,{n:offset/10+page+1,total:total/10}));
     }
     show(missing<0?pages-1:Math.floor(missing/10));
   }

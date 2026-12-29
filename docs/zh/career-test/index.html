@@ -1374,7 +1374,21 @@ html:has(#career dialog[open]){overflow:hidden}
 .attachment-card strong::before{content:"";flex:0 0 42px;height:26px;background:radial-gradient(circle at 30px 13px,#f3ab72d9 12px,transparent 12.5px),radial-gradient(circle at 13px 13px,#70c8ac 12px,transparent 12.5px)}
 .attachment-card small{text-wrap:balance;font-size:.9em;color:var(--muted)}
 .content .attachment-card .more{justify-self:start;color:inherit;white-space:normal;font-weight:600;margin:0}
-@media print{.attachment-card{display:none}}</style>
+@media print{.attachment-card{display:none}}
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
+</style>
 <script defer src="/result-email-zh-4e29227dd97b22.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
@@ -1955,6 +1969,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "第 {n} 页，共 {total} 页";
 (function careerTest(t, model, icon, report, samples, checkout, payment) {
   const {order, valid, profile, pairKey, directions} = model;
   const $ = sel => document.querySelector(sel);
@@ -2025,19 +2069,21 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     title.tabIndex = -1;
     title.focus({preventScroll:true});
   }
-  function screen(html, hash, scroll = true) {
+  function screen(html, hash, scroll = true, counter = '') {
     home.hidden = true;
     stage.hidden = false;
     stage.innerHTML = html;
     history.replaceState(null, '', location.pathname + location.search + hash);
     focusTitle(stage);
-    if (scroll) stage.scrollIntoView({block:'start',behavior:'instant'});
+    window.testHeader(counter);
+    if (!counter && scroll) stage.scrollIntoView({block:'start',behavior:'instant'});
   }
   function clear(startAgain) {
     if (answers.length && !window.confirm(t.confirm)) return;
     if (write([])) { edition(false); startAgain ? start() : intro(true); }
   }
   function intro(reset = false) {
+    window.testHeader();
     home.hidden = false;
     stage.hidden = true;
     stage.replaceChildren();
@@ -2074,14 +2120,14 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
        <span class="ct-scale" aria-hidden="true">${[0,1,2,3,4].map(v=>'<i'+(v<=k?' class="ct-fill"':'')+'></i>').join('')}</span>
        <span>${esc(name)}</span><kbd aria-hidden="true">${k+1}</kbd></button>`).join('');
     screen(`<section class="ct-card ct-quiz">
-      <div class="ct-row"><span class="ct-step">${esc(prompt)}</span><button type="button" id="ct-pause" class="ct-link">${esc(editing?t.reviewTitle:t.pause)}</button></div>
+      <div class="ct-row"><span class="ct-step">${esc(t.nav)}</span><button type="button" id="ct-pause" class="ct-link">${esc(editing?t.reviewTitle:t.pause)}</button></div>
       <progress max="${total}" value="${i+1}" aria-label="${esc(prompt)}"></progress>
       <p class="ct-prompt">${esc(t.prompt)}</p>
       <h1 id="ct-item">${esc(label(i))}</h1>
       <div role="group" aria-labelledby="ct-item" id="ct-choices">${values}</div>
       <div class="ct-row ct-controls"><button type="button" id="ct-back" class="ct-link">${icon('back')}${esc(t.back)}</button>
        ${current == null ? '' : button('next', editing ? t.return : t.next, 'ct-small')}</div>
-      <p class="ct-hint">${esc(t.hint)}</p></section>`, '#test', scroll);
+      <p class="ct-hint">${esc(t.hint)}</p></section>`, '#test', scroll, prompt);
     $('#ct-back').onclick = () => editing ? review() : i ? question(i-1) : intro(true);
     $('#ct-pause').onclick = () => editing ? review() : intro(true);
     const advance = () => {

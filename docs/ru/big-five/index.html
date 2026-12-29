@@ -1971,7 +1971,21 @@ html[dir=rtl] .bf-redeem h3{letter-spacing:normal;line-height:1.5}
 .attachment-card strong::before{content:"";flex:0 0 42px;height:26px;background:radial-gradient(circle at 30px 13px,#f3ab72d9 12px,transparent 12.5px),radial-gradient(circle at 13px 13px,#70c8ac 12px,transparent 12.5px)}
 .attachment-card small{text-wrap:balance;font-size:.9em;color:var(--muted)}
 .content .attachment-card .more{justify-self:start;color:inherit;white-space:normal;font-weight:600;margin:0}
-@media print{.attachment-card{display:none}}</style>
+@media print{.attachment-card{display:none}}
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
+</style>
 <script defer src="/result-email-ru-54afcd9da8db95.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
@@ -2524,6 +2538,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "Шаг {n} из {total}";
 /* Покупка расширенного отчёта: блок «Купить» на странице отчёта и страницы «Спасибо» и «Оплата не прошла».
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
      POST <payEndpoint>/order   {code, email, source, lang, price} → {ok: true, order, key, url} или {ok: false, error}
@@ -3553,6 +3597,7 @@ function initBigFive(o){
 
   /* ---- стартовый экран: продолжить / прошлый результат ---- */
   function intro(){
+    window.testHeader();
     showAbout(true);
     var s = load(), last = lsGet('disc.bfLast'), html = app.getAttribute('data-intro') ? null : app.innerHTML;
     if(html !== null){ app.setAttribute('data-intro', '1'); app._intro = html; }
@@ -3630,7 +3675,7 @@ function initBigFive(o){
     s.p = p; lsSet('disc.bf', s);
     var from = p * PER, n = answered(s);
     var h = '<div class="bf-test"><div class="bf-prog" aria-hidden="true"><i style="width:' + Math.round(100 * n / N) + '%"></i></div>' +
-      '<p class="bf-meta"><span>' + esc(fmt(T.step, {n: p + 1, total: PAGES})) + '</span><span id="bfCount">' + esc(fmt(T.count, {n: n, total: N})) + '</span></p>' +
+      '<p class="bf-meta"><span id="bfCount">' + esc(fmt(T.count, {n: n, total: N})) + '</span></p>' +
       (p === 0 ? '<p class="bf-hint">' + esc(T.hint) + '</p>' : '') + '<ol class="bf-items" start="' + (from + 1) + '">';
     for(var i = from; i < from + PER; i++){
       var id = ORDER[i], v = +s.a.charAt(i);
@@ -3643,7 +3688,7 @@ function initBigFive(o){
       (p > 0 ? '<button type="button" class="btn secondary" id="bfBack">' + esc(T.back) + '</button>' : '<span></span>') +
       '<button type="button" class="btn" id="bfNext">' + esc(p === PAGES - 1 ? T.finish : T.next) + '</button></div></div>';
     app.innerHTML = h;
-    top();
+    window.testHeader(fmt(T.step, {n:p + 1, total:PAGES}));
     app.querySelectorAll('.bf-scale input').forEach(function(inp){
       inp.addEventListener('change', function(){
         var i = +inp.name.slice(2);
@@ -3756,6 +3801,7 @@ function initBigFive(o){
     }
   }
   function result(r){
+    window.testHeader();
     showAbout(false);
     var sc = score(r), R = T.result, advice = adviceFor(sc), d = '';
     // для карточки на главной DISC (с 2026-11-16): числа черт и код для покупки отчёта — рядом с последним результатом в этом браузере
@@ -3939,6 +3985,7 @@ function temperamentFlow(labels, B, esc) {
     }catch(_){return false}
   }
   function stale(host){
+    window.testHeader();
     host.innerHTML='<p role="alert">'+esc(labels.stale)+'</p><button class="btn" type="button">'+esc(labels.retry)+'</button>';
     host.querySelector('button').onclick=()=>location.reload();
   }
@@ -3950,7 +3997,7 @@ function temperamentFlow(labels, B, esc) {
       let html='<div class="bf-test tp-test ym-hide-content"><h2 class="tp-progress" tabindex="-1">'+esc(continuing?labels.heading:labels.name)+'</h2>';
       if(continuing&&page===0)html+='<p class="bf-hint">'+esc(labels.continueIntro)+'</p>';
       if(storageNotice)html+='<p class="small">'+esc(storageNotice)+'</p>';
-      html+='<div class="bf-prog" aria-hidden="true"><i></i></div><div class="bf-meta"><span>'+esc(format(B.step,{n:offset/10+page+1,total:total/10}))+'</span><span id="tp-count"></span></div>';
+      html+='<div class="bf-prog" aria-hidden="true"><i></i></div><div class="bf-meta"><span id="tp-count"></span></div>';
       if(!page)html+='<p>'+esc(B.hint)+'</p>';
       html+='<ol class="bf-items">';
       for(const [j,i] of rows.entries()){
@@ -3997,7 +4044,7 @@ function temperamentFlow(labels, B, esc) {
         onDone(s);
       };
       find('.tp-progress').focus({preventScroll:true});
-      host.scrollIntoView({block:'start'});
+      window.testHeader(format(B.step,{n:offset/10+page+1,total:total/10}));
     }
     show(missing<0?pages-1:Math.floor(missing/10));
   }

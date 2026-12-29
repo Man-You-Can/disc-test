@@ -4,6 +4,7 @@ function startTemperament(L,B) {
   const getFull=()=>{const r=lsGet('disc.bfLast');return flow.isFull(r)?r:null};
   const goal=g=>window.discTrack?.(g);
   function mode(node,hash){
+    window.testHeader();
     for(const n of [home,quiz,root])n.hidden=n!==node;
     $('#app').classList.toggle('tp-result-mode',node===root);
     history.replaceState(null,'',location.pathname+location.search+hash);

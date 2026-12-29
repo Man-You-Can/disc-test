@@ -1175,6 +1175,20 @@ body.has-consent{padding-bottom:160px}
 .sample-chart{grid-template-columns:1fr}.sample-trait{grid-template-columns:1fr 1fr;align-items:end;gap:8px 14px}
 .sample-trait strong{grid-column:1/-1}.sample-trait span{font-size:14px}
 }
+
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
 </style>
 <script defer src="/result-email-es-ff549a1236af42.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
@@ -1698,6 +1712,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "Paso {n} de {total}";
 ;(function attachmentApp(d,model,interpret,checkout,cfg) {
   'use strict';
   const t=d.ui,r=d.reading,qs=d.questions,root=document.getElementById('at'),intro=root.querySelector('#at-intro'),screen=root.querySelector('#at-screen');
@@ -1709,21 +1753,22 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
   const pay=checkout(cfg);
   let answers=[],i=0,scene=0,completed=0,chosen=0,result=null,solo=false,manualFocus=false;
   const price=n=>new Intl.NumberFormat(cfg.lang,{style:'currency',currency:cfg.currency,minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
-  function show(body){
+  function show(body,counter=''){
     intro.hidden=true;screen.hidden=false;screen.innerHTML=body;
     const h=$('h1,h2');
     if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
-    screen.scrollIntoView({block:'start'});
+    window.testHeader(counter);
+    if(!counter)screen.scrollIntoView({block:'start'});
   }
   function ask(){
     const v=qs[i],pos=i*2;
-    show(`<div class="at-card"><div class="at-row"><strong class="at-tag">${esc(t.scene)} ${count(i+1,12)}</strong><span>${count(answers.filter(x=>x!==undefined).length,24)}</span></div>
+    show(`<div class="at-card"><div class="at-row"><strong class="at-tag">${esc(t.scene)}</strong><span>${count(answers.filter(x=>x!==undefined).length,24)}</span></div>
     <div class="at-progress"><i style="width:${100*(i+1)/12}%"></i></div>
     <h1>${esc(v.title)}</h1><p class="at-lead">${esc(v.scene)}</p><p class="at-hint">${esc(t.prompt)}</p>
     ${v.items.map((statement,k)=>`<fieldset><legend>${esc(statement)}</legend><div class="at-radios">${t.labels.map((label,j)=>`<label>
     <input type="radio" name="at${k}" value="${j+1}" ${answers[pos+k]===(j===5?null:j+1)?'checked':''} />
     <span>${j<5?'<b>'+(j+1)+'</b>':''}<small>${esc(label)}</small></span></label>`).join('')}</div></fieldset>`).join('')}
-    <p role="alert" class="at-warning"></p><div class="at-row">${action('back',d.back)}${action('next',i===11?t.finish:d.next,true)}</div></div>`);
+    <p role="alert" class="at-warning"></p><div class="at-row">${action('back',d.back)}${action('next',i===11?t.finish:d.next,true)}</div></div>`,t.scene+' \u2066'+(i+1)+' / 12\u2069');
     screen.onchange=e=>{
       if(!e.target.matches('input[type=radio]'))return;
       let n=+e.target.value;answers[pos+Number(e.target.name.slice(2))]=n===6?null:n;
@@ -1863,7 +1908,7 @@ const stamp=completed;
   function begin(){
     answers=Array(24).fill(undefined);i=0;completed=0;solo=false;result=null;track('start');ask();
   }
-  function home(){screen.hidden=true;screen.replaceChildren();intro.hidden=false;intro.scrollIntoView();intro.querySelector('button').focus({preventScroll:true});}
+  function home(){window.testHeader();screen.hidden=true;screen.replaceChildren();intro.hidden=false;intro.scrollIntoView();intro.querySelector('button').focus({preventScroll:true});}
   screen.addEventListener('click',e=>{
     const cmd=e.target.closest('[data-at]')?.dataset.at;
     if(cmd==='next'){

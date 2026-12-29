@@ -54,7 +54,11 @@ async function run(browser,lang){
         for(const el of document.querySelectorAll('main,footer.foot,footer.shell,.f-main footer')){
           const box=el.getBoundingClientRect(),css=getComputedStyle(el);
           const left=box.left+parseFloat(css.paddingLeft),right=box.right-parseFloat(css.paddingRight);
-          if(Math.abs(left-header.left)>1||Math.abs(right-header.right)>1)issues.push([el.tagName,'edges',left,right,header.left,header.right]);
+          // The portrait journey uses its compact panel inset through 760px
+          // (src/portrait/journey/layout.css), even when the header is already wide.
+          const inset=innerWidth<=760 && el.matches('main.shell:has(#profile .sm-trail)') ? 12 : 0;
+          if(inset && (Math.abs(box.left-header.left)>1||Math.abs(box.right-header.right)>1))issues.push(['portrait shell',box.left,box.right]);
+          if(Math.abs(left-header.left-inset)>1||Math.abs(right-header.right+inset)>1)issues.push([el.tagName,'edges',left,right,header.left,header.right]);
         }
         if(document.documentElement.scrollWidth>document.documentElement.clientWidth)issues.push('horizontal overflow');
       }
@@ -122,8 +126,8 @@ async function run(browser,lang){
     if(w===390)await checkScroll();
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
-    assert.equal(await page.locator('.nav-list a:visible').count(),lang==='ru'?15:14);
-    for(const slug of ['anxiety','enneagram']){
+    assert.equal(await page.locator('.nav-list a:visible').count(),15);
+    for(const slug of ['anxiety','enneagram','socionics']){
       assert.equal(await page.locator('.nav-list a:has(.nav-i-'+slug+')').evaluate(a=>a.pathname),prefix+'/'+slug+'/');
     }
     assert.equal(await page.locator('.nav-list a:has(.nav-i-circle)').evaluate(a=>a.pathname),prefix+'/360-feedback/');
@@ -139,7 +143,7 @@ async function run(browser,lang){
         compare:comparison.pathname,full:comparison.offsetWidth===section.querySelector('.otest-grid').offsetWidth,
         label:comparison.textContent===menu.get(comparison.href).textContent&&icon(comparison)===icon(menu.get(comparison.href))};
     });
-    assert.deepEqual(cards,{count:lang==='ru'?10:9,columns:w===390?1:2,matches:true,compare:prefix+'/tests/',full:true,label:true},lang+' '+w);
+    assert.deepEqual(cards,{count:10,columns:w===390?1:2,matches:true,compare:prefix+'/tests/',full:true,label:true},lang+' '+w);
     const t=require('../src/locales/loyalty/'+lang+'.json');
     for(const kind of ['customer','employee']){
       const card=page.locator('.nav-list a:has(.nav-i-'+kind+'s)');
@@ -203,7 +207,7 @@ async function run(browser,lang){
   for(const sub of ['help/','contact/','career-test/','attachment/','services/','portrait/','business/account/','360-feedback/','business/loyalty/customers/','offer/']){
     await page.goto(home+sub);
     assert.equal(await page.locator('.topbar .sitenav a[href$="/help/"]').count(),2,lang+' '+sub);
-    for(const width of [725,1024,1440])await measure(width,sub);
+    for(const width of (sub==='portrait/'?[725,760,761,1024,1440]:[725,1024,1440]))await measure(width,sub);
     if(sub==='portrait/'||sub==='business/account/')await checkCurrentAccount(sub==='portrait/'?'personal':'company');
     else assert.equal(await page.locator('.sitenav :is(.personal-link,.company-link)[aria-current]').count(),0,lang+' '+sub);
   }

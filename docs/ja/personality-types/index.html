@@ -1034,6 +1034,20 @@ body.has-consent{padding-bottom:160px}
 #types .ty-country summary{display:list-item;background:transparent;color:inherit;padding:10px 0;text-align:start}
 #types .ty-country summary:hover{text-decoration:underline}
 @media print{#types .ty-country summary{display:none}}
+
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
 </style>
 <script defer src="/result-email-ja-d889544aa577c1.js"></script><script>(function testActivity(test, endpoint, token, host) {
   if (location.hostname !== host || navigator.webdriver || /\bClaude\//.test(navigator.userAgent)) return;
@@ -1537,6 +1551,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "ページ{n} / {total}";
 (function(){
 'use strict';
 // A choice is a semantic pole, independent of its position on screen.
@@ -1734,8 +1778,7 @@ function run(data){
    const a=pairs[at],chosen=answers[at];
    const options=[reverse(at),1-reverse(at)].map((pole,i)=>
      '<label><input type="radio" name="choice" value="'+pole+'" '+(chosen===pole?'checked':'')+' required><span>'+esc(a[pole])+'</span></label>').join('');
-   stage.innerHTML='<div class="ty-step"><span>'+esc(u[5])+'</span><bdi>'+(at+1)+' / 20</bdi></div>'+
-     '<progress aria-label="'+esc(u[5])+'" value="'+(at+1)+'" max="20"></progress>'+
+   stage.innerHTML='<progress aria-label="'+esc(u[5])+'" value="'+(at+1)+'" max="20"></progress>'+
      '<h1 id="ty-q" tabindex="-1">'+esc(u[4])+'</h1><form id="ty-form"><div role="radiogroup" aria-labelledby="ty-q" class="ty-options">'+options+
      '</div><div class="ty-actions"><button type="button" class="ty-plain" id="ty-back">'+esc(u[6])+'</button><button type="submit" class="btn" '+(chosen==null?'disabled':'')+'>'+esc(at===19?data.end[11]:u[9])+'</button></div></form>';
    const form=el('form');
@@ -1752,10 +1795,11 @@ function run(data){
    };
    el('back').onclick=()=>{
      if(at){at--;question();return}
-     welcome.hidden=false;stage.hidden=true;resume.hidden=!answers.length;
+     window.testHeader();welcome.hidden=false;stage.hidden=true;resume.hidden=!answers.length;
      resume.focus();
    };
    focus();
+   window.testHeader(u[5]+' \u2066'+(at+1)+' / 20\u2069');
  }
  function countries(scores){
    const select=el('market'),label=el('code');
@@ -1775,6 +1819,7 @@ function run(data){
    };
  }
  function result(r){
+   window.testHeader();
    showScreen();
    const index=r.scores.map(n=>Math.abs(n-2.5)).indexOf(Math.min(...r.scores.map(n=>Math.abs(n-2.5))));
    const lines=r.poles.map((pole,i)=>{

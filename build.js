@@ -134,7 +134,11 @@ const contextHelp = (L, sub) => {
   const labels={payment:h.topics.payment[0],activate:h.answers.activate[0],missing:h.answers.missing[0]};
   return '\n;('+require('./src/help/context').toString()+')("/'+pathOf(L.lang)+'help/",'+JSON.stringify(labels)+');\n';
 };
-const commonJs = fs.readFileSync(path.join(SRC, 'common.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
+const languageMenu = fs.readFileSync(path.join(SRC, 'navigation/language-menu.js'), 'utf8').trimEnd();
+const testHeaderJs = 'window.testHeader = ' + require('./src/navigation/test-header') + ';\n';
+const testHeaderCss = fs.readFileSync(path.join(SRC, 'navigation/test-header.css'), 'utf8');
+const commonJs = fs.readFileSync(path.join(SRC, 'common.js'), 'utf8')
+  .replace('  /*__LANGUAGE_MENU__*/', () => languageMenu).replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
 // Форма обратной связи: письма уходят на feedbackEmail через Apps Script; пустой адрес — страницы /contact/ и ссылки на неё нет
 const contactJs = fs.readFileSync(path.join(SRC, 'contact.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
 // Заявка со страницы «Для организаций» (/business/): разметку businessHTML() кладёт сборка, логику initBusiness() — сама страница
@@ -708,6 +712,12 @@ const LANG_ROWS = Math.ceil(locales.length / 2); // меню языков в д�
 const arrow = L => L.dir === 'rtl' ? '←' : '→';   // стрелка «дальше» у ссылок; в арабском указывает влево
 const def = locales.find(L => L.lang === cfg.defaultLang) || locales[0];
 const pathOf = code => code === def.lang ? '' : code + '/';   // язык по умолчанию живёт в корне сайта
+function pageLanguageMenu(L, rootRel, subOf) {
+  return `<div class="langsel" id="langSel">` +
+    `<button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(L.ui.langLabel)}: ${esc(L.name)}">${flag(L.lang)}<span class="langcode" dir="ltr">${L.lang === 'zh-hant' ? '繁中' : L.lang.toUpperCase()}</span><span class="langname">${esc(L.name)}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
+    `<ul class="langmenu" id="langMenu" role="listbox" aria-label="${esc(L.ui.langLabel)}" style="--lrows:${LANG_ROWS}" hidden>` +
+    locales.map(x => `<li role="none"><a role="option" href="${rootRel + pathOf(x.lang) + subOf(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}" aria-selected="${x.lang === L.lang}" tabindex="-1">${flag(x.lang)}<span>${esc(x.name)}</span></a></li>`).join('') + `</ul></div>`;
+}
 const urlOf = code => siteUrl + '/' + pathOf(code);
 const hreflangTags = locales.flatMap(L => hls(L.lang).map(h => `<link rel="alternate" hreflang="${h}" href="${urlOf(L.lang)}">`))
   .concat([`<link rel="alternate" hreflang="x-default" href="${siteUrl}/">`]).join('\n');
@@ -1046,10 +1056,11 @@ function writeContentPage(L, sub, opts) {
   const base = rootRel + pathOf(L.lang), homeHref = base || './';
   // opts.langs — локали, в которых есть эта страница (по умолчанию все): в остальных языках переключатель ведёт на главную, hreflang на них не ставится
   const own = opts.langs || locales, subOf = x => own.includes(x) ? sub : '';
-  const switcher = `<div class="langsel" id="langSel">` +
-    `<button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(L.ui.langLabel)}: ${esc(L.name)}">${flag(L.lang)}<span class="langcode" dir="ltr">${L.lang === 'zh-hant' ? '繁中' : L.lang.toUpperCase()}</span><span class="langname">${esc(L.name)}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
-    `<ul class="langmenu" id="langMenu" role="listbox" aria-label="${esc(L.ui.langLabel)}" style="--lrows:${LANG_ROWS}" hidden>` +
-    locales.map(x => `<li role="none"><a role="option" href="${rootRel + pathOf(x.lang) + subOf(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}" aria-selected="${x.lang === L.lang}" tabindex="-1">${flag(x.lang)}<span>${esc(x.name)}</span></a></li>`).join('') + `</ul></div>`;
+  const switcher = pageLanguageMenu(L, rootRel, subOf);
+  if (Object.values(pathsFor(L)).includes(sub)) {
+    opts = {...opts, css:(opts.css || '') + '\n' + testHeaderCss, pageJs:testHeaderJs +
+      'window.testHeader.step = ' + JSON.stringify(L.content.bigfive.step) + ';\n' + (opts.pageJs || '')};
+  }
   const links = locales.map(x => `<a href="${rootRel + pathOf(x.lang) + subOf(x)}" hreflang="${hl(x.lang)}" lang="${hl(x.lang)}" data-lang="${x.lang}"${x.lang === L.lang ? ' aria-current="page"' : ''}>${flag(x.lang)}<span>${esc(x.name)}</span></a>`).join('');
   // Keep unrelated comparison articles outside the personality test and its checkout.
   const filterNav = html => sub === types.prefix
@@ -2447,7 +2458,16 @@ for (const L of locales) {
   if(hasServices(L))require('./src/services/build').finish(path.join(OUT,pathOf(L.lang)),L,escFull,langPair(L)[0]);
   const file = path.join(OUT, pathOf(L.lang), testPaths.iq, 'index.html');
   const source = fs.readFileSync(file,'utf8');
+  const rootRel = pathOf(L.lang) ? '../../' : '../';
+  const typography = FONTS[L.lang] || FONTS.default;
+  const header = require('./src/iq-pilot/header')({
+    typography, fonts:fontsHead(typography,L).replace(/<link[^>]*>/g,''),
+    tpl, home:rootRel + pathOf(L.lang), sprite:flagSprite(locales.map(x=>x.lang)),
+    switcher:pageLanguageMenu(L, rootRel, () => testPaths.iq), languageMenu, testHeaderCss, testHeaderJs
+  });
   const html = iqGuide.welcome(source,L,escFull,{siteUrl,urlOf,hls,locales,def,og:OG_LOCALE})
+    .replace('</head>', () => header.head + '</head>')
+    .replace('<body>', () => '<body>' + header.body)
     .replace('</body>',()=>'<script>'+contextHelp(L,'iq-pilot/')+'</script></body>');
   fs.writeFileSync(file,html);
   const date = contentDate(L.lang+':'+testPaths.iq, html, [

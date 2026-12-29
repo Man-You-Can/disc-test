@@ -68,19 +68,21 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
     title.tabIndex = -1;
     title.focus({preventScroll:true});
   }
-  function screen(html, hash, scroll = true) {
+  function screen(html, hash, scroll = true, counter = '') {
     home.hidden = true;
     stage.hidden = false;
     stage.innerHTML = html;
     history.replaceState(null, '', location.pathname + location.search + hash);
     focusTitle(stage);
-    if (scroll) stage.scrollIntoView({block:'start',behavior:'instant'});
+    window.testHeader(counter);
+    if (!counter && scroll) stage.scrollIntoView({block:'start',behavior:'instant'});
   }
   function clear(startAgain) {
     if (answers.length && !window.confirm(t.confirm)) return;
     if (write([])) { edition(false); startAgain ? start() : intro(true); }
   }
   function intro(reset = false) {
+    window.testHeader();
     home.hidden = false;
     stage.hidden = true;
     stage.replaceChildren();
@@ -117,14 +119,14 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
        <span class="ct-scale" aria-hidden="true">${[0,1,2,3,4].map(v=>'<i'+(v<=k?' class="ct-fill"':'')+'></i>').join('')}</span>
        <span>${esc(name)}</span><kbd aria-hidden="true">${k+1}</kbd></button>`).join('');
     screen(`<section class="ct-card ct-quiz">
-      <div class="ct-row"><span class="ct-step">${esc(prompt)}</span><button type="button" id="ct-pause" class="ct-link">${esc(editing?t.reviewTitle:t.pause)}</button></div>
+      <div class="ct-row"><span class="ct-step">${esc(t.nav)}</span><button type="button" id="ct-pause" class="ct-link">${esc(editing?t.reviewTitle:t.pause)}</button></div>
       <progress max="${total}" value="${i+1}" aria-label="${esc(prompt)}"></progress>
       <p class="ct-prompt">${esc(t.prompt)}</p>
       <h1 id="ct-item">${esc(label(i))}</h1>
       <div role="group" aria-labelledby="ct-item" id="ct-choices">${values}</div>
       <div class="ct-row ct-controls"><button type="button" id="ct-back" class="ct-link">${icon('back')}${esc(t.back)}</button>
        ${current == null ? '' : button('next', editing ? t.return : t.next, 'ct-small')}</div>
-      <p class="ct-hint">${esc(t.hint)}</p></section>`, '#test', scroll);
+      <p class="ct-hint">${esc(t.hint)}</p></section>`, '#test', scroll, prompt);
     $('#ct-back').onclick = () => editing ? review() : i ? question(i-1) : intro(true);
     $('#ct-pause').onclick = () => editing ? review() : intro(true);
     const advance = () => {

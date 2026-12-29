@@ -1036,6 +1036,20 @@ body.has-consent{padding-bottom:160px}
 .sc .sc-selects select{max-width:100%}
 .sc :is(.btn,.sc-text){overflow-wrap:anywhere;min-width:0}
 .sc .sc-heading bdi{white-space:nowrap}
+
+/* Only the question screens use the compact DISC header. The footer and
+   breadcrumbs retain their original state for the intro, results and reports. */
+#app.taking-test > :is(.crumbs,.foot,.langbar),
+#app.taking-test > .content > .updated,
+#app.taking-test #eq-examples ~ * {display:none!important}
+#app.taking-test > .topbar {max-width:720px;margin-inline:auto}
+.topbar .test-counter {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.topbar:has(.test-counter) .langsel {flex:none}
+.topbar:has(.test-counter) .langmenu {max-height:calc(100dvh - 100px);max-width:calc(100vw - 32px)}
+@media(max-width:480px){
+  .topbar:has(.test-counter){column-gap:8px}
+  .topbar:has(.test-counter) .tools{gap:8px}
+}
 </style>
 <script defer src="/result-email-ru-54afcd9da8db95.js"></script><script>(function testActivity(test, endpoint, token, host) {
   if (location.hostname !== host || navigator.webdriver || /\bClaude\//.test(navigator.userAgent)) return;
@@ -1518,6 +1532,36 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+window.testHeader = function testHeader(label = '', scroll = true) {
+  if (Array.isArray(label)) {
+    const [n,total] = label;
+    label = testHeader.step.replace('{n}', n).replace('{total}', total);
+  }
+  const bar = document.querySelector('header.topbar');
+  const app = bar.closest('#app');
+  const active = !!label;
+  if (app) {
+    app.classList.toggle('taking-test', active);
+    bar.querySelector('.sitenav').hidden = active;
+  } else {
+    // The standalone thinking test has no site header outside the questions.
+    bar.hidden = !active;
+  }
+  let counter = bar.querySelector('.test-counter');
+  if (!active) {
+    counter?.remove();
+    return;
+  }
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'step test-counter';
+    counter.setAttribute('role','status');
+    bar.querySelector('.tools').prepend(counter);
+  }
+  if (counter.textContent !== label) counter.textContent = label;
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+};
+window.testHeader.step = "Шаг {n} из {total}";
 (function(){
 'use strict';
 // Four independent sums, 0..32. Bit order E, N, logic, adaptive planning.
@@ -1675,7 +1719,7 @@ function startSocionics(data){
  function render(){
    $('intro').hidden=$('more').hidden=$('socionics').hidden=true;
    stage.hidden=false;
-   stage.innerHTML='<div class="sc-heading"><strong><bdi dir="ltr">'+(step+1)+' / 8</bdi></strong><button class="sc-text" id="sc-stop">'+d.stop+'</button></div>'+
+   stage.innerHTML='<div class="sc-heading"><button class="sc-text" id="sc-stop">'+d.stop+'</button></div>'+
     '<progress aria-label="'+d.answer+'" max="32" value="'+answers.filter(a=>a!=null).length+'"></progress>'+
     '<p>'+d.hint+'</p><form novalidate>'+
     items.slice(step*4,step*4+4).map((q,i)=>{
@@ -1684,7 +1728,7 @@ function startSocionics(data){
        '</div><div class="sc-label"><span>'+d.choices[0]+'</span><span>'+d.choices[4]+'</span></div></fieldset>';
     }).join('')+'<div role="alert"></div><div class="sc-controls"><button class="btn" type="submit">'+(step===7?d.result:d.next)+'</button>'+(step?'<button class="sc-text" id="sc-back" type="button">'+d.back+'</button>':'')+'</div></form>';
    const form=stage.querySelector('form');
-   $('stop').onclick=()=>{document.querySelector('#reports a[href="#sc-personal"]').textContent=d.start+' →';$('intro').hidden=$('more').hidden=$('resume').hidden=false;stage.hidden=true;focus($('intro'))};
+   $('stop').onclick=()=>{window.testHeader();document.querySelector('#reports a[href="#sc-personal"]').textContent=d.start+' →';$('intro').hidden=$('more').hidden=$('resume').hidden=false;stage.hidden=true;focus($('intro'))};
    if(step)$('back').onclick=()=>{step--;save();render()};
    form.onchange=e=>{answers[+e.target.name.slice(1)]=+e.target.value;stage.querySelector('progress').value=answers.filter(a=>a!=null).length;save()};
    form.onsubmit=e=>{
@@ -1699,9 +1743,11 @@ function startSocionics(data){
      if(!window.resultEmailStep?.('socionics',scores,show,d.email))show();
    };
    focus(stage);
+   window.testHeader([step+1,8]);
  }
  function start(){step=0;answers.fill(null);clearPair();save();window.testActivity?.('start');track('start');render()}
  function result(scores,scroll){
+   window.testHeader();
    const {sides,ids}=classifySocionics(scores);
    $('intro').hidden=true;stage.hidden=$('more').hidden=false;
    const title=ids.length===1?d.single:ids.length?d.two:d.flat;
