@@ -164,7 +164,7 @@ function showJourney(host,config,tests,css){
    case 'ideas':sheet(J.ideas,ideas(),'ideas');break;
    case 'tests':case 'peaktests':{
     const g=act==='peaktests'?k:null;
-    sheet(J.testsTitle,list(g)+'<p class="notice">'+J.overlap+' '+J.resume+'</p>','tests',g);
+    sheet(J.testsTitle,list(g),'tests',g);
     break;
    }
    case 'reports':
