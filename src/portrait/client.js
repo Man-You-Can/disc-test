@@ -116,7 +116,8 @@ function mountPortrait(endpoint,blocks,T){
  const testPath=(k,p)=>paths[k]+(k==='bf'&&canResume(p)?'#temperament':'');
  const cta=(k,p,label)=>`<a class="btn" href="${testPath(k,p)}">${label||T.free} ${T.arrow}</a>`;
  const check=text=>`<label class="check"><input type="checkbox" required name="consent"><span>${text}</span></label>`;
- const consent=text=>check(text+' <a target="_blank" rel="noopener" href="../consent/#portrait">'+T.consentTitle+'</a>');
+ const consentLink=title=>'<a target="_blank" rel="noopener" href="../consent/#portrait">'+title+'</a>';
+ const consent=text=>check(text+' '+consentLink(T.consentTitle));
  const scaleWidth=(k,v)=>k==='disc'?(v+24)*100/48:k==='career'?v*5:k==='at'?v/5:v;
  function details(x){
    const k=x.kind,unit={disc:T.diff,bf:T.percentiles,career:T.scales,tp:T.percentiles,at:T.means}[k];
@@ -341,10 +342,27 @@ function mountPortrait(endpoint,blocks,T){
  function helpLink(id,title){
    return `<a href="../help/#${id}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`;
  }
+ // A mobile keyboard can shrink and pan the visual viewport without resizing the page.
+ const viewport=window.visualViewport;
+ function fitLogin(event){
+   if(!viewport||!dialog.open)return;
+   const fields=inside.querySelector('.login-fields');
+   if(!fields)return;
+   dialog.style.setProperty('--login-height',viewport.height+'px');
+   dialog.style.setProperty('--login-top',viewport.offsetTop+'px');
+   fields.classList.toggle('compact',viewport.height<360);
+   // On short screens scroll the introduction up to keep the focused field and consent together.
+   if(event?.type!=='scroll'&&document.activeElement===fields.querySelector('input')){
+     fields.scrollTop=fields.querySelector('label').offsetTop-fields.firstElementChild.offsetTop;
+   }
+ }
+ viewport?.addEventListener('resize',fitLogin);
+ viewport?.addEventListener('scroll',fitLogin);
  function login(save=false){
-   modal(T.mailLogin,`<p>${T.send}</p>
+   modal(T.mailLogin,`<div class="login-fields"><p>${T.send}</p>
     <label>${T.email}<input type="email" name="email" dir="ltr" maxlength="64" autocomplete="email" required></label>
-    ${consent(T.consentLogin)}${helpLink('code',T.helpLogin)}`,T.getLink,async f=>{
+    ${check(T.consentLogin.replace(/\[([^\]]+)\]/,(_,text)=>consentLink(text)))}
+    ${helpLink('code',T.helpLogin)}</div>`,T.getLink,async f=>{
       const email=f.get('email').trim(),r=await api('request',{email,consent:true});
       if(!dialog.open)return;
       // The previous API omits digits while the site and API roll out separately.
@@ -355,6 +373,7 @@ function mountPortrait(endpoint,blocks,T){
         await finishLogin(await api('verify',{id:r.id,code:g.get('code')}),save);
       });
    });
+   fitLogin();
  }
  function importPanel(){
    if(!account)return login(true);

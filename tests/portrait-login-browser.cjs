@@ -1,0 +1,53 @@
+'use strict';
+// Run after node build.js, with WEBKIT=1 for WebKit. Serve only local files and mock the API.
+const assert=require('node:assert/strict'),path=require('node:path');
+const {siteUrl,languages,defaultLang}=require('../site.config.json');
+const root=path.resolve(__dirname,'../docs');
+async function check(browser,lang){
+ const page=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:430,height:860},colorScheme:'dark'});
+ const home=siteUrl+(lang===defaultLang?'/':'/'+lang+'/');
+ await page.route('**/*',route=>{
+   const url=new URL(route.request().url());
+   const file=path.resolve(root,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+   if(url.origin===siteUrl&&file.startsWith(root+path.sep))return route.fulfill({path:file});
+   return route.fulfill({json:{ok:true,guest:true},headers:{
+     'Access-Control-Allow-Origin':siteUrl,'Access-Control-Allow-Credentials':'true',
+     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'
+   }});
+ });
+ await page.goto(home+'portrait/');
+ await page.click('#auth');
+ const label=page.locator('#modal .check'),link=label.locator('a');
+ assert.equal(await link.evaluate(a=>a.href),home+'consent/#portrait');
+ assert(await label.locator('input').evaluate(box=>box.required&&!box.checked));
+ if(lang==='ru'){
+   assert.equal(await link.textContent(),'обработку данных');
+   assert.equal(await label.textContent(),'Даю согласие на обработку данных для входа в кабинет и поиска моих заказов.');
+ }
+ // Some keyboards resize the page, others leave the layout viewport unchanged and pan it.
+ for(const [width,height,top] of [[430,425,0],[375,320,0],[430,425,88]]){
+   await page.setViewportSize({width,height:top?860:height});
+   const result=await page.evaluate(async({height,top})=>{
+     await document.fonts.ready;
+     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+     if(top){
+       Object.defineProperties(visualViewport,{height:{value:height},offsetTop:{value:top}});
+       visualViewport.dispatchEvent(new Event('resize'));
+       visualViewport.dispatchEvent(new Event('scroll'));
+     }
+     const modal=document.querySelector('#modal'),button=modal.querySelector('[type=submit]');
+     const box=modal.getBoundingClientRect(),b=button.getBoundingClientRect();
+     const hit=[b.top+3,b.bottom-3].every(y=>document.elementFromPoint(b.left+b.width/2,y)===button);
+     return {visible:hit&&box.top>=top&&box.bottom<=top+height&&b.bottom<box.bottom&&b.height>=44,
+       fits:[modal,modal.querySelector('.login-fields')].every(el=>el.scrollHeight<=el.clientHeight+1)};
+   },{height,top});
+   assert(result.visible,lang+' '+width+'x'+height+' top '+top);
+   if(lang==='ru')assert(result.fits,'Unexpected login scroll at '+width+'x'+height);
+ }
+ await page.close();
+}
+(async()=>{
+ const engine=process.env.WEBKIT?'webkit':'chromium',browser=await require('playwright')[engine].launch();
+ try{for(const lang of languages)await check(browser,lang)}finally{await browser.close()}
+ console.log(engine,'email login and consent OK in',languages.length,'languages');
+})().catch(err=>{console.error(err);process.exitCode=1});

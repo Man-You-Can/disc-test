@@ -26,6 +26,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    if(lang==='ru'&&key.endsWith('Policy'))continue;
    if(!copy[key]||/[<>]/.test(copy[key]))throw Error(lang+' portrait: '+key);
  }
+ if(!/^[^\[\]]*\[[^\[\]]+\][^\[\]]*$/.test(copy.consentLogin))throw Error(lang+' portrait: missing [consent link]');
  const docs=lang==='ru'?russianDocs:{
    privacy:[copy.authPolicy,copy.historyPolicy,copy.deliveryPolicy],
    consent:[copy.consentPolicy,copy.authPolicy,copy.historyPolicy,copy.deliveryPolicy],

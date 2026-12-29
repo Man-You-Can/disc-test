@@ -164,6 +164,26 @@ dialog{max-width:min(470px,calc(100vw - 24px));max-height:90dvh;overflow:auto;co
 dialog::backdrop{background:#10224273}
 #close{float:inline-end;width:40px;font-size:30px;margin-block-start:-8px;margin-inline-end:-8px}
 #inside h2{padding-inline-end:34px;margin-bottom:15px}
+/* Keep the submit button outside the scrolling area above a phone keyboard. */
+#modal[open]:has(.login-fields){
+ --available:var(--login-height,100dvh);
+ --inset:clamp(12px,calc(var(--available) * .06 - 10px),24px);
+ --gap:clamp(8px,calc(var(--available) * .04 - 7px),14px);
+ inset-block:var(--login-top,0px) calc(100% - var(--login-top,0px) - var(--available));
+ max-height:calc(var(--available) - 16px);padding-block:var(--inset);
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+}
+#modal:has(.login-fields) #close{position:absolute;top:var(--inset);inset-inline-end:18px}
+#modal:has(.login-fields) #inside{display:contents}
+#modal:has(.login-fields) h2{margin-bottom:var(--gap)}
+#modal:has(.login-fields) #err:empty{margin:0}
+form:has(.login-fields){grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
+.login-fields{display:grid;gap:inherit;overflow-y:auto;overscroll-behavior:contain;margin:-6px;padding:6px}
+.login-fields>p{font-size:clamp(14px,calc(var(--available) * .04),16px);line-height:1.4}
+.login-fields.compact>label:not(.check){grid-template-columns:fit-content(35%) 1fr;align-items:center;gap:12px}
+.login-fields.compact>a{font-size:14px}
+.login-fields .check{line-height:1.4}
+.login-fields .check a{text-decoration:underline;text-underline-offset:2px}
 label:not(.check){display:grid;gap:6px;font-weight:550}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:14px}
 .check input{min-width:19px;width:19px;height:19px;margin:2px 0;accent-color:var(--accent)}
