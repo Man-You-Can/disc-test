@@ -1,6 +1,9 @@
 .user-avatar{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%}
 .shortcuts>a.open-settings{padding:4px 13px 4px 6px}
 .open-settings .user-avatar{width:30px}
+@media screen and (width < 960px){
+ #profile:has(.sm-trail[data-ready]) .shortcuts>a.open-settings{display:none}
+}
 #profile:has(#preferences){gap:16px}
 .pref-header,.profile-back,.id-head,.id-text small,.priorities,.recommendation,.pref-actions,.service-info{display:flex;align-items:center}
 .pref-header{gap:15px;min-height:44px}

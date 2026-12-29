@@ -530,7 +530,7 @@ function mountPortrait(endpoint,blocks,T){
      if(destination)destination.scrollIntoView({block:'start'});
      else{
        window.scrollTo({top:0,behavior:'instant'});
-       root.querySelector('#preferences-title,.open-settings')?.focus({preventScroll:true});
+       focusSettings();
      }
      return;
    }

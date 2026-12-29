@@ -16,6 +16,14 @@ async function check(browser,lang){
    }});
  });
  await page.goto(home+'portrait/');
+ const tabs=page.locator('#selfmio-peaks nav .tab');
+ await tabs.last().waitFor();
+ assert.deepEqual(await tabs.evaluateAll(items=>items.map(item=>item.dataset.a)),['route','tests','reports','settings']);
+ assert.equal(await tabs.last().innerText(),require('../src/locales/portrait/settings.json')[lang].title);
+ await tabs.last().click();
+ await page.locator('#modal[open] .login-fields').waitFor();
+ assert.equal(page.url(),home+'portrait/#settings');
+ await page.click('#close');
  await page.click('#auth');
  const label=page.locator('#modal .check'),link=label.locator('a');
  assert.equal(await link.evaluate(a=>a.href),home+'consent/#portrait');

@@ -16,6 +16,11 @@ const S=T.settings;
 const fullName=s=>s?[s.first,s.last].filter(Boolean).join(' '):'';
 const langNames={ru:'Русский',en:'English',de:'Deutsch',es:'Español',fr:'Français',pt:'Português',pl:'Polski',tr:'Türkçe',id:'Bahasa Indonesia',ja:'日本語',zh:'简体中文','zh-hant':'繁體中文',ar:'العربية'};
 const originalTitle=document.title;
+function focusSettings(){
+ const link=root.querySelector('#preferences-title,.open-settings');
+ const target=link?.getClientRects().length?link:root.querySelector('.sm-trail')?.shadowRoot?.querySelector('nav [data-a="settings"]');
+ target?.focus({preventScroll:true});
+}
 function settingsEntry(){
  const s=account.preferences;
  const link=document.createElement('a');
@@ -133,7 +138,7 @@ function openSettings(){
        if(!account)return;
        account.preferences=r.preferences;
        topic=r.preferences.focus||'career';
-       if(form.isConnected){history.replaceState(null,'',location.pathname);render();window.scrollTo(0,0);msg(S.saved);root.querySelector('.open-settings')?.focus({preventScroll:true})}
+       if(form.isConnected){history.replaceState(null,'',location.pathname);render();window.scrollTo(0,0);msg(S.saved);focusSettings()}
        notifyTabs();
      }finally{save.disabled=false}
    });

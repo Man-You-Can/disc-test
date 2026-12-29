@@ -63,7 +63,12 @@ function showJourney(host,config,tests,css){
   return '<section class="steps'+(highlight?' selected-peak':'')+'" style="--peak-color:'+group.color+'"><div class="steps-heading">'+ico(group.icon,18)+'<h3>'+group.peak+'</h3><small class="'+(achieved(g)?'finished':'')+'">'+progress+'</small></div>'+rows+'</section>';
  }
  const list=g=>'<div class="test-list side">'+groups.map((_,i)=>steps(i,g===i)).join('')+'</div>';
- const nav=()=>'<nav part="journey-nav" aria-label="'+J.account+'">'+[['route',J.route,'mountain'],['tests',J.tests,'checklist'],['reports',J.reports,'folder'],['ideas',J.ideas,'spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
+ function nav(){
+  const tabs=[['route',J.route,ico('mountain',21)],['tests',J.tests,ico('checklist',21)],
+   ['reports',J.reports,ico('folder',21)],['settings',J.settings,config.settingsAvatar||ico('settings',21)]];
+  return '<nav part="journey-nav" aria-label="'+J.account+'">'+tabs.map(([key,title,icon])=>
+   btn(key,icon+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
+ }
  const walk=journeyWalk(root,m,art,btn,awardShelf);
  const disc=current===1;
  // A small illustration of the same route. Its SVG is independent of the animated map.
@@ -161,6 +166,11 @@ function showJourney(host,config,tests,css){
     break;
    }
    case 'test':openTest(k,!!el.closest('.test-list'));break;
+   case 'settings':
+    if(dialog.open)dialog.close();
+    if(config.onSettings)config.onSettings();
+    else location.assign(J.home+'#settings');
+    break;
    case 'ideas':sheet(J.ideas,ideas(),'ideas');break;
    case 'tests':case 'peaktests':{
     const g=act==='peaktests'?k:null;

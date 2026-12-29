@@ -32,7 +32,14 @@ if(window.smAccount){
   location.replace(localPath(selected));
   return;
  }
- window.smAccount(map,{preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
+ const settings=account?.preferences;
+ window.smAccount(map,{
+  settingsAvatar:settings&&(settings.avatar!=='letters'||fullName(settings))?portraitAvatar(settings.avatar,settings):null,
+  onSettings(){
+   location.hash='settings';
+   if(!account)login();
+  },
+  preferred:account?.preferences?.focus?next:null,profile:combined,historyRows:rows,openSaved:reveal,
   paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
  if(map.dataset.ready){
   lastCount=count;
