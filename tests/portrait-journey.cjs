@@ -74,6 +74,10 @@ for(const lang of config.languages){
  for(const key of ['tips','news','offers','language','reminder','end','save'])assert(client.includes(JSON.stringify(settings[key])),lang+' '+key);
  new vm.Script(bundle);
  const J=JSON.parse(bundle.match(/^const J=(.*);$/m)[1]);
+ const accountTitle=require('../src/locales/navigation/header.json')[lang].account;
+ assert.equal(J.portrait,accountTitle);
+ assert.equal(require('../src/locales/portrait/'+lang+'.json').title,accountTitle);
+ assert(read('portrait/index.html').includes('<h1>'+accountTitle+'</h1>'));
  assert.equal(J.lang,lang);assert.equal(J.home,prefix+'/portrait/');
  assert.equal(J.save,copy.save);assert(client.includes(copy.password)&&client.includes('journey:records?1:undefined'));
  assert(bundle.includes('lang:J.lang,journey:1,progressOnly:true'));
