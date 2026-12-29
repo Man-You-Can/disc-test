@@ -5,7 +5,7 @@
 module.exports = function mobileMenu(css, icons, strings) {
   const bar = document.querySelector('.topbar');
   if (!bar) return;
-  const mobile = matchMedia('(max-width:724px)');
+  const compact = matchMedia('(max-width:1099px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const style = document.createElement('style');
   style.textContent = css;
@@ -78,7 +78,7 @@ module.exports = function mobileMenu(css, icons, strings) {
       panel.classList.toggle('nav-more', panel.scrollHeight - panel.clientHeight - panel.scrollTop > 3);
     }
     function layout() {
-      if (!menu.open || !mobile.matches) return;
+      if (!menu.open || !compact.matches) return;
       bar.style.setProperty('--nav-height', Math.ceil(bar.getBoundingClientRect().bottom) + 'px');
       shade();
     }
@@ -100,8 +100,8 @@ module.exports = function mobileMenu(css, icons, strings) {
     function reset() {
       active = null;
       menu.dataset.level = 'menu';
-      toggle.setAttribute('aria-label', mobile.matches && menu.open ? closeName : menuName);
-      if (mobile.matches && menu.open) {
+      toggle.setAttribute('aria-label', compact.matches && menu.open ? closeName : menuName);
+      if (compact.matches && menu.open) {
         const open = topics.find(topic=>topic.open);
         if (open) active = open;
         show(open ? 'pages' : 'menu', 0);
@@ -127,7 +127,7 @@ module.exports = function mobileMenu(css, icons, strings) {
     back.addEventListener('click',previous);
     panel.addEventListener('click',e => {
       const summary = e.target.closest('.navmenu > summary');
-      if (!summary || !mobile.matches) return;
+      if (!summary || !compact.matches) return;
       e.preventDefault();
       scroll = panel.scrollTop;
       active = summary.closest('.navmenu');
@@ -140,7 +140,7 @@ module.exports = function mobileMenu(css, icons, strings) {
     },{passive:true});
     panel.addEventListener('touchcancel', () => {start = null;});
     panel.addEventListener('touchend', e => {
-      if (!mobile.matches || !start) return;
+      if (!compact.matches || !start) return;
       const end = e.changedTouches[0];
       const dx = (end.clientX - start.clientX) * (rtl ? -1 : 1);
       const dy = Math.abs(end.clientY - start.clientY);
@@ -150,7 +150,7 @@ module.exports = function mobileMenu(css, icons, strings) {
     panel.addEventListener('scroll',shade,{passive:true});
     menu.addEventListener('toggle',reset);
     menu.addEventListener('keydown',e => {
-      if (mobile.matches && menu.open && e.key === 'Escape') {
+      if (compact.matches && menu.open && e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
         previous();
@@ -163,14 +163,14 @@ module.exports = function mobileMenu(css, icons, strings) {
   // The company app replaces its navigation on language changes.
   bar.addEventListener('click', e => {
     const trigger = e.target.closest('.nav-library > summary');
-    if (trigger && mobile.matches) prepare(trigger.parentElement);
+    if (trigger && compact.matches) prepare(trigger.parentElement);
   },true);
   function refresh() {
     const menu = bar.querySelector('.nav-library');
     if (!menu) return;
-    if (mobile.matches && menu.open) prepare(menu);
+    if (compact.matches && menu.open) prepare(menu);
     if (menu.dataset.level) menu.dispatchEvent(new Event('nav-resize'));
   }
-  mobile.addEventListener('change',refresh);
+  compact.addEventListener('change',refresh);
   refresh();
 };

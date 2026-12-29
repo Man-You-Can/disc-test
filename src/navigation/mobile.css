@@ -4,34 +4,41 @@
 @media screen and (max-width:724px){
   /* The personal account has a fixed bottom bar at z-index 88. */
   .account-site.wrap:has(.sitenav .nav-section[open]){z-index:90}
-  .nav-library[data-level] .nav-views{overflow:clip}
-  .nav-library[data-level] :is(button,a,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  .nav-library[data-level] :is(button,a,summary):active{background:var(--soft)}
-  html:has(.sitenav:not([hidden]) .nav-library[data-level][open]){overflow:hidden}
-  .wrap:has(.sitenav:not([hidden]) .nav-library[data-level][open])>main{opacity:1}
   .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open]){
     background:var(--surface)
   }
   .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open])::before{
     content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--surface)!important
   }
-  .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open])::after{
-    content:"";position:fixed;inset:var(--nav-height,61px) 0 0;z-index:20;background:#090d1599;touch-action:none
-  }
   .sitenav .nav-library[data-level][open] .nav-i-hamburger,
-  .sitenav .nav-library[data-level] :is(.nav-dismiss,.nav-compact>strong),
-  .nav-library[data-level=menu] .navmenu,
-  .nav-library[data-level]:not([data-level=menu]) :is(div.nav-compact,.nav-caption>strong:not(.nav-title)),
-  .nav-library[data-level=pages] .navmenu:not([open]){display:none}
+  .sitenav .nav-library[data-level] .nav-dismiss{display:none}
   .sitenav .nav-library[data-level][open] .nav-narrow .nav-i-close{display:block;width:24px;height:24px}
   .sitenav .nav-library[data-level] .nav-panel{
     inset-inline:calc(50% - 50vw);inset-block-start:calc(100% + 1px);width:100vw;
     max-height:calc(100vh - var(--nav-height,61px));max-height:calc(100dvh - var(--nav-height,61px));
-    border:none;border-radius:0 0 22px 22px;box-shadow:0 13px 25px #070d1726;
+    border:none;border-radius:0 0 22px 22px;box-shadow:0 13px 25px #070d1726
+  }
+  .sitenav .nav-library[data-level] .nav-overflow{border-radius:0}
+}
+/* Both the hamburger and More share the same three levels of navigation. */
+@media screen and (max-width:1099px){
+  /* A tap on the dimmed page should only dismiss the menu. */
+  html:has(.sitenav:not([hidden]) .nav-library[data-level][open]){overflow:hidden}
+  .wrap:has(.sitenav:not([hidden]) .nav-library[data-level][open])>main{opacity:1}
+  .topbar:has(.sitenav:not([hidden]) .nav-library[data-level][open])::after{
+    content:"";position:fixed;inset:var(--nav-height,61px) 0 0;z-index:20;background:#090d1599;touch-action:none
+  }
+  .nav-library[data-level] .nav-views{overflow:clip}
+  .nav-library[data-level] :is(button,a,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .nav-library[data-level] :is(button,a,summary):active{background:var(--soft)}
+  .sitenav .nav-library[data-level] .nav-compact>strong,
+  .nav-library[data-level=menu] .navmenu,
+  .nav-library[data-level]:not([data-level=menu]) :is(div.nav-compact,.nav-caption>strong:not(.nav-title)),
+  .nav-library[data-level=pages] .navmenu:not([open]){display:none}
+  .sitenav .nav-library[data-level] .nav-panel{
     padding:0 10px max(20px,env(safe-area-inset-bottom));text-align:start;
     scroll-padding-block:65px 25px;overflow-x:hidden;touch-action:pan-y pinch-zoom
   }
-  .sitenav .nav-library[data-level] .nav-overflow{border-radius:0}
   .nav-library[data-level] .nav-more::after{
     content:"";display:block;position:sticky;bottom:min(-20px,0px - env(safe-area-inset-bottom));
     height:30px;margin:-30px -10px 0;pointer-events:none;background:linear-gradient(transparent,var(--surface))
@@ -40,7 +47,8 @@
     top:0;justify-content:flex-start;gap:4px;padding:6px 6px 3px;padding-inline-start:10px;
     min-height:58px;font:600 19px/1.35 var(--font-body);overflow-wrap:anywhere
   }
-  .nav-library[data-level] .nav-caption strong{font:inherit}
+  .nav-library[data-level] .nav-caption strong{font:inherit;min-width:0}
+  .nav-library[data-level] .nav-dismiss{margin-inline-start:auto;flex:none;width:44px;height:44px}
   .nav-library[data-level] .nav-scrolled .nav-caption{box-shadow:0 1px var(--line)}
   .nav-library[data-level=menu] .nav-caption{font-size:20px}
   .nav-library[data-level]:not([data-level=menu]) .nav-caption{margin-inline-start:-4px;padding-inline-start:0}

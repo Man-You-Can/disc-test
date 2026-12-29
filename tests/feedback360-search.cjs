@@ -35,7 +35,7 @@ const root=path.join(__dirname,'../docs');
    await p.waitForURL(url);
   }else{
    await p.click('.nav-library > summary');
-   if(p.viewportSize().width<=724)await p.click('.nav-materials');
+   if(p.viewportSize().width<1100)await p.click('.nav-materials');
    await p.click('.f360-menu > summary');
    await p.click('.f360-menu a[href$="/360-feedback/'+k+'/"]');
    await p.waitForURL(url);
@@ -58,7 +58,7 @@ const root=path.join(__dirname,'../docs');
   if(lang==='ru'&&k==='method'&&process.env.SEARCH_SHOTS){
    await p.screenshot({path:process.env.SEARCH_SHOTS+'/'+engine+'-method.png'});
    await p.click('.nav-library > summary');
-   if(p.viewportSize().width<=724)await p.click('.nav-materials');
+   if(p.viewportSize().width<1100)await p.click('.nav-materials');
    await p.click('.f360-menu > summary');
    await p.screenshot({path:process.env.SEARCH_SHOTS+'/'+engine+'-menu.png'});await p.keyboard.press('Escape');await p.keyboard.press('Escape');
   }

@@ -997,11 +997,6 @@ main:has(>#training)>.auth,main:has(>#training)>.sm-work{display:none}
   .nav-compact strong{display:block;margin:6px 10px;padding-block-start:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
   .nav-pages{justify-content:center}
 }
-/* Keep the company link directly in the header at laptop widths. */
-@media screen and (min-width:925px) and (max-width:1099px){
-  .nav-pages>.nav-wide{display:flex}
-  .nav-pages>.nav-wide a:not(.nav-about),.nav-compact a.nav-about{display:none}
-}
 @media screen and (max-width:924px){
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){gap:6px;padding:13px 0}
   .sitenav{font-size:13px}

@@ -48,7 +48,7 @@ async function run(browser,lang){
       }
       const mobile=innerWidth<=724;
       const about=nav.querySelector('.nav-pages>.nav-wide .nav-about');
-      if(!about||!!about.offsetWidth!==(innerWidth>=925))issues.push('company link visibility');
+      if(!about||!!about.offsetWidth!==(innerWidth>=1100))issues.push('company link visibility');
       if(mobile){
         const icon=nav.querySelector('.nav-i-hamburger').getBoundingClientRect();
         const button=nav.querySelector('.nav-library>summary').getBoundingClientRect();
@@ -121,7 +121,7 @@ async function run(browser,lang){
     })),lang+' tappable account rows');
   };
   await page.goto(home);
-  for (const w of [320,354,355,360,375,386,390,412,446,600,724,725,765,791,850,925,1024,1100,1200,1366]){
+  for (const w of [320,354,355,360,375,386,390,412,446,600,724,725,765,791,850,925,1024,1099,1100,1200,1366]){
     await measure(w,'home');
     if([320,390,791,1366].includes(w))await screenshot('header-'+w,150);
     if([320,724,725,1366].includes(w)){
@@ -129,7 +129,7 @@ async function run(browser,lang){
       await page.evaluate(()=>window.scrollTo(0,0));
     }
   }
-  for(const w of [390,1280]){
+  for(const w of [390,1024,1280]){
     await measure(w,'home');
     if(w===390)await checkScroll();
     await click('.nav-catalog>summary');
@@ -178,9 +178,19 @@ async function run(browser,lang){
     await screenshot('catalog-'+w);
     await click('.nav-library>summary');
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
-    if(w===390){
-      await checkAccounts();
-      await screenshot('mobile-menu');
+    if(w<1100){
+      const mode=w===390?'mobile':'more';
+      if(w===390)await checkAccounts();
+      else {
+        assert(await page.locator('.nav-medium').isVisible());
+        assert(await page.locator('.nav-mobile-accounts').isHidden());
+        assert(await page.locator('.nav-library .nav-dismiss').isVisible());
+        assert.equal(await page.locator('.nav-compact>a:visible').count(),3);
+        assert.equal((await page.locator('.nav-library .nav-panel').boundingBox()).width,382);
+        // A click over the dimmed page goes to the header backdrop, even over links.
+        assert(await page.evaluate(()=>document.elementFromPoint(90,420).matches('.topbar')));
+      }
+      await screenshot(mode+'-menu');
       const about=page.locator('.nav-library .nav-about');
       assert.equal(await about.innerText(),labels.about);
       assert.equal(await about.evaluate(a=>a.href),home+'about/');
@@ -192,13 +202,13 @@ async function run(browser,lang){
       await click('.nav-materials');
       assert.equal(await page.locator('.nav-title').innerText(),materials);
       assert.equal(await page.locator('.navmenu summary:visible').count(),14);
-      await screenshot('mobile-topics');
+      await screenshot(mode+'-topics');
     }else assert(await page.locator('.nav-mobile-accounts').isHidden());
     await click('.f360-menu summary');
     assert(await page.locator('.f360-menu .navdrop').isVisible());
     assert.equal(await page.locator('.f360-menu a').count(),5);
     for(const kind of ['customer','employee']){
-      if(w===390)await click('.nav-return');
+      if(w<1100)await click('.nav-return');
       const group=page.locator('.'+kind+'s-menu');
       await group.locator('summary').click();
       await group.locator('.navdrop').waitFor();
@@ -208,14 +218,14 @@ async function run(browser,lang){
       assert(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await screenshot(kind+'-materials-'+w);
     }
-    if(w===390)await click('.nav-return');
+    if(w<1100)await click('.nav-return');
     await click('.eq-menu summary');
     await fit('.nav-library .nav-panel',w);
     assert(await page.locator('.eq-menu .navdrop').isVisible());
     await screenshot('library-'+w);
     await page.keyboard.press('Escape');
     assert(await page.locator('.eq-menu .navdrop').isHidden());
-    if(w===390){
+    if(w<1100){
       assert(await page.locator('.eq-menu summary').isVisible());
       await page.keyboard.press('Escape');
       assert(await page.locator('.nav-materials').isVisible());
@@ -230,9 +240,18 @@ async function run(browser,lang){
     assert(await page.locator('.nav-catalog .nav-panel').isHidden());
     await page.evaluate(()=>window.scrollTo(0,0));
   }
-  for(const w of [320,791,925,1366]){
+  for(const w of [320,725,791,925,1099,1100,1366]){
     await page.setViewportSize({width:w,height:800});
-    if(w<925)await click('.nav-library>summary');
+    if(w<1100){
+      await click('.nav-library>summary');
+      assert(await page.locator('.nav-materials').isVisible());
+      await fit('.nav-library .nav-panel',w);
+      if(w>724){
+        await click('.nav-library .nav-dismiss');
+        assert(await page.locator('.nav-library .nav-panel').isHidden());
+        await click('.nav-library>summary');
+      }
+    }
     assert.equal(await page.locator('.nav-about:visible').count(),1);
     await click('.nav-about:visible');
     await page.waitForURL(home+'about/');
