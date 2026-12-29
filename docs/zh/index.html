@@ -2638,7 +2638,7 @@ function renderIntro(){
   if($('#resume')) $('#resume').addEventListener('click', function(){ S = prog; var first = S.m.findIndex(function(x,i){ return x<0 || S.l[i]<0; }); S.i = first<0 ? 23 : first; renderTest(); window.scrollTo(0,0); });
   if($('#showLast')) $('#showLast').addEventListener('click', function(){ renderReport(last, {own:true}); window.scrollTo(0,0); });
   bfHomeCard();
-  bindDiscVideo({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/disc/zh/2.2/","movie":"disc.mp4","captions":"disc.zh.vtt","poster":"disc-zh-2.2.webp","duration":"1:12","watch":"观看 DISC 测试指南","title":"怎么做 DISC 测试、看懂报告","subtitleLanguage":"简体中文","alternative":"不通过 YouTube 观看","loading":"正在加载视频…","unavailable":"视频暂时无法播放","summary":"总共二十四组，每组有四句话。在左边选出最像你工作时表现的那句话。在右边选出最不像你的那句。免费报告会告诉你，你属于哪种类型，有哪些优势，还有哪些成长空间。","retry":"重试"});
+  bindDiscVideo({"youtube":"cL4Uc_qU9JA","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/disc/zh/2.2/","movie":"disc.mp4","captions":"disc.zh.vtt","poster":"disc-zh-2.2.webp","duration":"1:12","watch":"观看 DISC 测试指南","title":"怎么做 DISC 测试、看懂报告","subtitleLanguage":"简体中文","alternative":"不通过 YouTube 观看","loading":"正在加载视频…","unavailable":"视频暂时无法播放","summary":"总共二十四组，每组有四句话。在左边选出最像你工作时表现的那句话。在右边选出最不像你的那句。免费报告会告诉你，你属于哪种类型，有哪些优势，还有哪些成长空间。","retry":"重试"});
   // Источник заказа и цель отправки формы на главной остаются прежними.
   var box = $('#lastOffer');
   if(box && prepareHomeCard(box, last.t, lastCard) && lastCard.offer){

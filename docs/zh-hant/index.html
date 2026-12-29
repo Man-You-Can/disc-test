@@ -2638,7 +2638,7 @@ function renderIntro(){
   if($('#resume')) $('#resume').addEventListener('click', function(){ S = prog; var first = S.m.findIndex(function(x,i){ return x<0 || S.l[i]<0; }); S.i = first<0 ? 23 : first; renderTest(); window.scrollTo(0,0); });
   if($('#showLast')) $('#showLast').addEventListener('click', function(){ renderReport(last, {own:true}); window.scrollTo(0,0); });
   bfHomeCard();
-  bindDiscVideo({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/disc/zh-hant/2.2/","movie":"disc.mp4","captions":"disc.zh-hant.vtt","poster":"disc-zh-hant-2.2.webp","duration":"1:12","watch":"觀看 DISC 測驗說明","title":"如何做 DISC 測驗、看懂報告","subtitleLanguage":"繁體中文","alternative":"不透過 YouTube 觀看","loading":"正在載入影片…","unavailable":"暫時無法播放影片","summary":"總共二十四組，每組有四句話。在左邊選出最像你工作時表現的那句話。在右邊選出最不像你的那句。免費報告會告訴你，你屬於哪種類型，有什麼優勢，還有哪些成長空間。","retry":"再試一次"});
+  bindDiscVideo({"youtube":"TjsBdzCLkps","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/disc/zh-hant/2.2/","movie":"disc.mp4","captions":"disc.zh-hant.vtt","poster":"disc-zh-hant-2.2.webp","duration":"1:12","watch":"觀看 DISC 測驗說明","title":"如何做 DISC 測驗、看懂報告","subtitleLanguage":"繁體中文","alternative":"不透過 YouTube 觀看","loading":"正在載入影片…","unavailable":"暫時無法播放影片","summary":"總共二十四組，每組有四句話。在左邊選出最像你工作時表現的那句話。在右邊選出最不像你的那句。免費報告會告訴你，你屬於哪種類型，有什麼優勢，還有哪些成長空間。","retry":"再試一次"});
   // Источник заказа и цель отправки формы на главной остаются прежними.
   var box = $('#lastOffer');
   if(box && prepareHomeCard(box, last.t, lastCard) && lastCard.offer){
