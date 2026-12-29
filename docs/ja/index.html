@@ -229,16 +229,20 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .nav-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .nav-item>.nav-icon,.navmenu .nav-i-down{margin-inline-start:auto;color:var(--muted)}
 .nav-mark{display:grid;place-items:center;flex:none;color:var(--tone,var(--muted));background:var(--soft);background:color-mix(in srgb,currentColor 13%,transparent);width:38px;height:38px;border-radius:11px}
-.nav-list a:has(.nav-i-disc){--tone:var(--d)}
-.nav-list a:has(.nav-i-big){--tone:#a986e9}
-.nav-list a:has(.nav-i-job){--tone:var(--s)}
-.nav-list a:has(.nav-i-heart){--tone:#de7299}
-.nav-list a:has(.nav-i-wave){--tone:var(--i)}
-.nav-list a:has(.nav-i-iq){--tone:var(--c)}
-.nav-list a:has(.nav-i-types){--tone:#38afa8}
-.nav-list a:has(.nav-i-circle){--tone:#5a68d1}
-.nav-list a:has(.nav-i-customers){--tone:#15978c}
-.nav-list a:has(.nav-i-employees){--tone:#a26ac7}
+.nav-mark:has(>.nav-i-disc){--tone:var(--d)}
+.nav-mark:has(>.nav-i-big){--tone:#a986e9}
+.nav-mark:has(>.nav-i-job){--tone:var(--s)}
+.nav-mark:has(>.nav-i-heart){--tone:#de7299}
+.nav-mark:has(>.nav-i-wave){--tone:var(--i)}
+.nav-mark:has(>.nav-i-iq){--tone:var(--c)}
+.nav-mark:has(>.nav-i-types){--tone:#38afa8}
+.nav-mark:has(>.nav-i-anxiety){--tone:color-mix(in srgb,#9160e2 80%,var(--ink))}
+.nav-mark:has(>.nav-i-enneagram){--tone:color-mix(in srgb,#ef7627 80%,var(--ink))}
+.nav-mark:has(>.nav-i-socionics){--tone:color-mix(in srgb,#139dc2 80%,var(--ink))}
+.nav-mark:has(>.nav-i-eq){--tone:color-mix(in srgb,#e74782 80%,var(--ink))}
+.nav-mark:has(>.nav-i-circle){--tone:#5a68d1}
+.nav-mark:has(>.nav-i-customers){--tone:#15978c}
+.nav-mark:has(>.nav-i-employees){--tone:#a26ac7}
 .nav-list a:first-child{
   grid-column:1/-1;color:var(--ink);--tone:color-mix(in srgb,var(--c) 82%,var(--ink));
   background:var(--soft);background:color-mix(in srgb,var(--c) 11%,var(--surface));
@@ -605,7 +609,7 @@ html[lang|=zh] [lang]:not([lang|=zh]):not([lang|=ja]),html[lang=ja] [lang]:not([
 .otest{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:12px;color:var(--ink);text-decoration:none;max-width:560px}
 .otest:hover{border-color:var(--ink)}
 .otest strong{font-size:17px}
-.otest span{color:var(--muted)}
+.otest>span{color:var(--muted)}
 .otest .more{color:var(--ink);font-weight:600}
 /* подсказка пришедшему по QR-коду с бумажного бланка (?ref=pdf): как перенести отметки */
 .frompdf{border:1px solid var(--line-strong);border-inline-start:4px solid var(--c);border-radius:12px;padding:12px 16px;margin:0 0 18px;background:var(--surface)}
@@ -1032,13 +1036,6 @@ body.has-consent{padding-bottom:160px}
 .otest-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .otest-grid .otest{max-width:none;grid-template-rows:auto 1fr;overflow-wrap:anywhere}
 .otest strong,.otest-compare{display:flex;align-items:center;gap:12px}
-.otest .nav-mark{color:var(--tone,var(--muted))}
-.otest[data-goal="home-iq"]{--tone:var(--c)}
-.otest[data-goal="home-types"]{--tone:#38afa8}
-.otest[data-goal="home-attachment"]{--tone:#de7299}
-.otest[data-goal="home-career"]{--tone:var(--s)}
-.otest[data-goal="home-temperament"]{--tone:var(--i)}
-.otest[data-goal="home-bigfive"]{--tone:#a986e9}
 .otest-compare{--tone:var(--c);margin-top:14px;padding:14px 18px;border-radius:12px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;
   background:var(--soft);background:color-mix(in srgb,var(--tone) 8%,var(--surface));border:1px solid var(--line-strong);border-color:color-mix(in srgb,var(--tone) 36%,var(--line))}
 .otest-compare strong{font-size:17px}

@@ -133,6 +133,10 @@ async function run(browser,lang){
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
     assert.equal(await page.locator('.nav-list a:visible').count(),15);
+    const mutedIcons=await page.locator('.nav-list a').evaluateAll(links=>links
+      .filter(a=>getComputedStyle(a.querySelector('.nav-mark svg')).color===getComputedStyle(a.querySelector('small')).color)
+      .map(a=>a.pathname));
+    assert.deepEqual(mutedIcons,[],lang+' '+w+' muted test icons');
     for(const slug of ['anxiety','enneagram','socionics']){
       assert.equal(await page.locator('.nav-list a:has(.nav-i-'+slug+')').evaluate(a=>a.pathname),prefix+'/'+slug+'/');
     }
