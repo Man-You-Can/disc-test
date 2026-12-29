@@ -195,15 +195,14 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
 .nav-list a:has(.nav-i-customers){--tone:#15978c}
 .nav-list a:has(.nav-i-employees){--tone:#a26ac7}
 .nav-list a:first-child{
-  grid-column:1/-1;background:#285eb2;color:#fff;--tone:#fff;
+  grid-column:1/-1;color:var(--ink);--tone:color-mix(in srgb,var(--c) 82%,var(--ink));
+  background:var(--soft);background:color-mix(in srgb,var(--c) 11%,var(--surface));
   padding-block:11px;padding-inline:10px 14px;margin-bottom:5px;border-radius:12px
 }
 .nav-list a:first-child b{font-size:16px;font-weight:600}
-.nav-list a:first-child small{color:inherit}
-.nav-list a:first-child .nav-mark{background:#ffffff30}
-.nav-list a:first-child>.nav-i-arrow{color:inherit;width:23px;height:23px;stroke-width:2}
-.nav-list a:first-child:hover{background:#1e4d98}
-.nav-list a:first-child:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.nav-list a:first-child>.nav-i-arrow{color:var(--tone);width:23px;height:23px;stroke-width:2}
+.nav-list a:first-child:hover{background:color-mix(in srgb,var(--c) 17%,var(--surface))}
+.nav-list a:first-child:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
 @media (forced-colors:active){.nav-list a:first-child{border:2px solid LinkText}}
 .navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
 .navmenu .cur::before{background:var(--ink)}
