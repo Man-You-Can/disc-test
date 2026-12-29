@@ -1711,8 +1711,11 @@ body.has-consent{padding-bottom:160px}
 .dp-leaf{width:72px;height:102px;position:relative;flex:none;display:block;overflow:clip;transform:rotate(-4deg);background:white;box-shadow:0 3px 11px #16213224;border-radius:3px;pointer-events:none}
 .dp-leaf>.dp-copy{width:760px;padding:42px;transform-origin:top left;transform:scale(.09473);position:absolute;top:0;left:0;display:block;color:#20242a;font-size:15px}
 .dp-leaf .dp-running{display:block}
-#lastOffer .dr .sheets,#extOffer .dr .sheets{display:none}
-#lastOffer .dr .samples,#extOffer .dr .samples{color:var(--green);overflow-wrap:anywhere}
+#lastOffer .dr .select,#extOffer .dr .select{padding-bottom:clamp(12px,2vw,18px)}
+@supports(grid-template-rows:subgrid){
+  #lastOffer .dr .offers,#extOffer .dr .offers{grid-template-rows:repeat(5,auto)}
+  #lastOffer .dr .plan,#extOffer .dr .plan{grid-row:span 5}
+}
 #lastOffer .dr .heading,#extOffer .dr .heading,#lastOffer .dr .count,#extOffer .dr .count{padding-inline-end:0}
 html:has(.dp-reader[open]){overflow:hidden}
 dialog.dp-reader{padding:0;margin:auto;background:var(--surface);border:1px solid var(--line);width:min(980px,96vw);height:min(880px,94vh);height:min(880px,94dvh);max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;box-shadow:0 22px 80px #0003}
@@ -3563,12 +3566,6 @@ var discPages = (function(config){
       box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
         node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
       });
-      box.querySelectorAll('.samples').forEach(function(el){
-        var ed=el.dataset.sample==='premium'?1:0, label=fmt(ui.read,{n:ed?4:3});
-        el.querySelector('.look span').textContent=label;
-        el.setAttribute('aria-label',label+' · '+(ed?e.premiumName:e.standardName));
-        el.onclick=function(){render(ed,ed?3:0);};
-      });
     }
   }
   function report(group,e){
@@ -3584,7 +3581,7 @@ var discPages = (function(config){
     attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
   }
   return {attach:attach,report:report};
-})({"ui":{"title":"Pages from your report","hint":"Choose a page to read it for free.","meaning":"What your {n}% on {k} means","page":"Page {n}","read":"Read {n} pages","text":"Text","pdf":"PDF view","note":"Layout and page numbers may differ in the final PDF.","retry":"Couldn’t load the pages. Try again","choose":"Select","stress":"How to respond under pressure"},"meta":{"D":{"name":"Achiever","titles":["Silence taken for agreement","Practice: “ask first”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"An argument turns into a contest"},"I":{"name":"Enthusiast","titles":["Saying yes to be nice","Practice: “give yourself a day to reply”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You were criticized in front of the team"},"S":{"name":"Anchor","titles":["Silence that passes for agreement","Practice: “same day”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"A change is announced without warning"},"C":{"name":"Analyst","titles":["Endless checking","Practice: “define done first”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your work was criticized"},"DI":{"name":"Pioneer","titles":["Dates promised for other people","Practice: “the team’s date”"],"loc":[[22,3,6,11],[28,3,6,11,22]],"scenario":"You lose an argument in front of others"},"DC":{"name":"Strategist","titles":["The how, not just the what","Practice: “two parts”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects without evidence"},"DS":{"name":"Doer","titles":["A plan only you know","Practice: “the plan out loud”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re told to do it differently"},"ID":{"name":"Motivator","titles":["Goals that grow on stage","Practice: “two numbers”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects in front of others"},"IS":{"name":"Mentor","titles":["A yes for each side","Practice: “one answer to both”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re expected to make a tough call about a person"},"IC":{"name":"Presenter","titles":["Polishing until the last minute","Practice: “a data cutoff”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"Your slides are criticized in front of everyone"},"SI":{"name":"Diplomat","titles":["An OK to end the tension","Practice: “noted or agreed”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re asked to pick a side in front of the group"},"SC":{"name":"Specialist","titles":["A by-the-book no","Practice: “a yes within the rules”"],"loc":[[20,3,6,10],[27,3,7,10,21]],"scenario":"A new process starts Monday"},"SD":{"name":"Implementer","titles":["A no you can’t take back","Practice: “what would change the answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re rushed for the third time in a week"},"CD":{"name":"Perfectionist","titles":["Rules revealed after the fact","Practice: “criteria up front”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your comments were ignored"},"CS":{"name":"Expert","titles":["The objection that came after the decision","Practice: “ask for a day”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"The decision went against what you think is right"},"CI":{"name":"Consultant","titles":["The answer that came too late","Practice: “the two-stage answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"A conclusion is expected, and you’re still verifying"}},"url":"./disc-pages-en-b15a1519fc9e.json"});
+})({"ui":{"title":"Pages from your report","hint":"Choose a page to read it for free.","meaning":"What your {n}% on {k} means","page":"Page {n}","text":"Text","pdf":"PDF view","note":"Layout and page numbers may differ in the final PDF.","retry":"Couldn’t load the pages. Try again","choose":"Select","stress":"How to respond under pressure"},"meta":{"D":{"name":"Achiever","titles":["Silence taken for agreement","Practice: “ask first”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"An argument turns into a contest"},"I":{"name":"Enthusiast","titles":["Saying yes to be nice","Practice: “give yourself a day to reply”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You were criticized in front of the team"},"S":{"name":"Anchor","titles":["Silence that passes for agreement","Practice: “same day”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"A change is announced without warning"},"C":{"name":"Analyst","titles":["Endless checking","Practice: “define done first”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your work was criticized"},"DI":{"name":"Pioneer","titles":["Dates promised for other people","Practice: “the team’s date”"],"loc":[[22,3,6,11],[28,3,6,11,22]],"scenario":"You lose an argument in front of others"},"DC":{"name":"Strategist","titles":["The how, not just the what","Practice: “two parts”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects without evidence"},"DS":{"name":"Doer","titles":["A plan only you know","Practice: “the plan out loud”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re told to do it differently"},"ID":{"name":"Motivator","titles":["Goals that grow on stage","Practice: “two numbers”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"Someone objects in front of others"},"IS":{"name":"Mentor","titles":["A yes for each side","Practice: “one answer to both”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"You’re expected to make a tough call about a person"},"IC":{"name":"Presenter","titles":["Polishing until the last minute","Practice: “a data cutoff”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"Your slides are criticized in front of everyone"},"SI":{"name":"Diplomat","titles":["An OK to end the tension","Practice: “noted or agreed”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re asked to pick a side in front of the group"},"SC":{"name":"Specialist","titles":["A by-the-book no","Practice: “a yes within the rules”"],"loc":[[20,3,6,10],[27,3,7,10,21]],"scenario":"A new process starts Monday"},"SD":{"name":"Implementer","titles":["A no you can’t take back","Practice: “what would change the answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"You’re rushed for the third time in a week"},"CD":{"name":"Perfectionist","titles":["Rules revealed after the fact","Practice: “criteria up front”"],"loc":[[20,3,6,10],[26,3,6,10,20]],"scenario":"Your comments were ignored"},"CS":{"name":"Expert","titles":["The objection that came after the decision","Practice: “ask for a day”"],"loc":[[20,3,6,10],[27,3,6,10,21]],"scenario":"The decision went against what you think is right"},"CI":{"name":"Consultant","titles":["The answer that came too late","Practice: “the two-stage answer”"],"loc":[[20,3,6,10],[27,3,6,10,20]],"scenario":"A conclusion is expected, and you’re still verifying"}},"url":"./disc-pages-en-b15a1519fc9e.json"});
 
 // Одинаковое предложение под вопросами DISC и Big Five. Меняется только пояснение
 // к цене, срок и сумму платежа по-прежнему определяет форма заказа (payForms).
@@ -3720,11 +3717,17 @@ function editionOffer(T,PB,home,prefix){
     if(long===short) return esc(long);
     return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
   }
-  function card(key){
-    var basic=key==='standard', start=basic?0:3;
-    var sheets=e.personal?'':[basic?3:4,2,key].map(function(n){
+  function sample(key,basic){
+    // DISC pages open from the personalized preview above the plans.
+    if(e.personal) return '';
+    var sheets=[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
+    return '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button>';
+  }
+  function card(key){
+    var basic=key==='standard', start=basic?0:3;
     return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
       '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
       '<input type="radio" name="'+(prefix?'bfEdition':'discEdition')+'" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?prefix+'best ':'')+prefix+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
@@ -3735,8 +3738,7 @@ function editionOffer(T,PB,home,prefix){
       '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
         return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
       }).join('')+'</span></label>'+
-      '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
-      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
+      sample(key,basic)+'</article>';
   }
   return '<div class="sit-offer dr" id="'+prefix+'choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
     '<div class="sit-buy"><button type="button" class="primary get" aria-controls="'+prefix+'sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
@@ -3851,7 +3853,7 @@ function bindEditions(offer,T,group){
   offer.addEventListener('change',select);
   select();
   offer.querySelectorAll('.samples').forEach(function(button){
-    if(!e.personal) button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
   });
   offer.querySelector('.seeAll').onclick=function(){
     var d=resultDialog(offer,T,'compare',e.compare,

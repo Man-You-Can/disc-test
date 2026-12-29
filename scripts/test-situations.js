@@ -76,6 +76,7 @@ async function check(browser,lang) {
     assert(await box.isVisible());
     assert.equal(await box.locator('.report-excerpt,.edition-form,.xhook').count(),0);
     assert.equal(await box.locator('.plan').count(),2);
+    assert.equal(await box.locator('.plan button,.plan a,.plan .dr-eye').count(),0);
     assert.equal(await box.locator('.home-pitch').textContent(),T.homePitch[key==='flat'?'flat':key[0]]);
     assert.equal(await box.locator('#lastProfile').textContent(),L.profiles[key==='flat'?'D':key].name);
     assert.equal(await box.locator('#sitCheckout').isVisible(),false);
@@ -95,6 +96,7 @@ async function check(browser,lang) {
     assert.equal(await page.locator('#meaningTitle').textContent(),labels.title);
     assert.equal(await page.locator('.dp-cards button').count(),3);
     assert.equal(await page.locator('.plan').count(),2);
+    assert.equal(await page.locator('#choice .plan button,#choice .plan a,#choice .plan .dr-eye').count(),0);
     assert.equal(await page.locator('.standard .best').textContent(),editions[lang].recommended);
     assert.deepEqual(await page.locator('.rec').evaluateAll(a=>a.map(x=>x.href)),['pair/','big-five/','business/'].map(path=>url+path));
     assert(await page.locator('#restart').isVisible());
@@ -147,9 +149,6 @@ async function check(browser,lang) {
   await home.locator('.seeAll').click();
   assert.equal(await page.locator('dialog[open] li').count(),13);
   await page.locator('[data-pick=premium]').click();
-  await home.locator('.standard .samples').click();
-  assert.equal(await page.locator('dialog[open] .dp-tab').count(),3);
-  await page.keyboard.press('Escape');
   assert(await home.locator('.premium input').isChecked());
   const amountText=s=>s.replace(/[\s\u2061-\u2063]/g,'');
   assert(amountText(await home.locator('.get').innerText()).includes(amountText(await home.locator('.premium bdi').innerText())));
@@ -342,19 +341,20 @@ async function check(browser,lang) {
   await choice.locator('.seeAll').click();
   assert.equal(await page.locator('dialog[open] li').count(),13);
   await page.locator('[data-pick=premium]').click();
+  assert(await choice.locator('input[value=premium]').isChecked());
   for(const key of ['standard','premium']){
     const card=choice.locator('.plan.'+key);
     const count=key==='standard'?3:4;
     const positions=fragments.S.loc[count-3];
     assert(clean(await card.locator('.page-estimate').innerText()).includes(clean(e.sampleLength[count-3].replace(/\d+/,positions[0]))));
-    await card.locator('.samples').click();
+    await card.locator('label').click();
+    await page.locator('.dp-cards button').first().click();
     const modal=page.locator('dialog[open]');
     assert.equal(await modal.locator('.dp-tab').count(),count);
     await modal.locator('.dp-view .dp-copy').waitFor();
     assert((await modal.locator('.dp-top strong').textContent()).includes(fragments.S.name));
     for(let i=0;i<count;i++){
-      const index=(i+(count===4?3:0))%count;
-      assert.equal(await modal.locator('.dp-running b').textContent(),labels.page.replace('{n}',positions[index+1]));
+      assert.equal(await modal.locator('.dp-running b').textContent(),labels.page.replace('{n}',positions[i+1]));
       const copy=await modal.locator('.dp-view').textContent();
       assert(copy.length>180 && !/%%|undefined|\{\w+\}/.test(copy));
       await page.keyboard.press(lang==='ar'?'ArrowLeft':'ArrowRight');
@@ -363,7 +363,7 @@ async function check(browser,lang) {
     await modal.locator('.dp-sheet').click({position:{x:50,y:50}});
     assert(await modal.locator('.dp-frame.dp-zoom').isVisible());
     await page.keyboard.press('Escape');
-    assert(await choice.locator('input[value=premium]').isChecked());
+    assert(await card.locator('input').isChecked());
   }
   assert(clean(await get.innerText()).includes(formatted(e.price)));
   await get.click();

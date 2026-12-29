@@ -1711,8 +1711,11 @@ body.has-consent{padding-bottom:160px}
 .dp-leaf{width:72px;height:102px;position:relative;flex:none;display:block;overflow:clip;transform:rotate(-4deg);background:white;box-shadow:0 3px 11px #16213224;border-radius:3px;pointer-events:none}
 .dp-leaf>.dp-copy{width:760px;padding:42px;transform-origin:top left;transform:scale(.09473);position:absolute;top:0;left:0;display:block;color:#20242a;font-size:15px}
 .dp-leaf .dp-running{display:block}
-#lastOffer .dr .sheets,#extOffer .dr .sheets{display:none}
-#lastOffer .dr .samples,#extOffer .dr .samples{color:var(--green);overflow-wrap:anywhere}
+#lastOffer .dr .select,#extOffer .dr .select{padding-bottom:clamp(12px,2vw,18px)}
+@supports(grid-template-rows:subgrid){
+  #lastOffer .dr .offers,#extOffer .dr .offers{grid-template-rows:repeat(5,auto)}
+  #lastOffer .dr .plan,#extOffer .dr .plan{grid-row:span 5}
+}
 #lastOffer .dr .heading,#extOffer .dr .heading,#lastOffer .dr .count,#extOffer .dr .count{padding-inline-end:0}
 html:has(.dp-reader[open]){overflow:hidden}
 dialog.dp-reader{padding:0;margin:auto;background:var(--surface);border:1px solid var(--line);width:min(980px,96vw);height:min(880px,94vh);height:min(880px,94dvh);max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;box-shadow:0 22px 80px #0003}
@@ -3563,12 +3566,6 @@ var discPages = (function(config){
       box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
         node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
       });
-      box.querySelectorAll('.samples').forEach(function(el){
-        var ed=el.dataset.sample==='premium'?1:0, label=fmt(ui.read,{n:ed?4:3});
-        el.querySelector('.look span').textContent=label;
-        el.setAttribute('aria-label',label+' · '+(ed?e.premiumName:e.standardName));
-        el.onclick=function(){render(ed,ed?3:0);};
-      });
     }
   }
   function report(group,e){
@@ -3584,7 +3581,7 @@ var discPages = (function(config){
     attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
   }
   return {attach:attach,report:report};
-})({"ui":{"title":"Seiten aus Ihrem Bericht","hint":"Wählen Sie eine Seite, um sie kostenlos zu lesen.","meaning":"Was Ihre {n} % bei {k} bedeuten","page":"Seite {n}","read":"{n} Seiten lesen","text":"Text","pdf":"PDF-Ansicht","note":"Layout und Seitenzahlen können im fertigen PDF abweichen.","retry":"Laden fehlgeschlagen. Erneut versuchen","choose":"Auswählen","stress":"Unter Druck handeln"},"meta":{"D":{"name":"Macher","titles":["Schweigen als Zustimmung","Übung „erst die Frage“"],"loc":[[23,4,7,11],[31,4,7,11,23]],"scenario":"Aus einem Streit wird ein Wettkampf"},"I":{"name":"Impulsgeber","titles":["Das Versprechen als Zeichen von Sympathie","Übung „ein Tag Bedenkzeit“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Sie wurden vor anderen kritisiert"},"S":{"name":"Anker","titles":["Schweigen, das als Zustimmung gilt","Übung „noch am selben Tag“"],"loc":[[22,4,7,11],[29,4,7,11,22]],"scenario":"Eine Veränderung kommt ohne Vorwarnung"},"C":{"name":"Analytiker","titles":["Prüfen ohne Ende","Übung „das Kriterium für ‚fertig‘“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Ihre Arbeit wurde kritisiert"},"DI":{"name":"Pionier","titles":["Termine im Namen anderer","Übung „erst die Ausführenden“"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Sie haben einen Streit vor anderen verloren"},"DC":{"name":"Stratege","titles":["Mit dem Ziel auch der Weg","Übung „Pflicht und Kür“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Man widerspricht Ihnen ohne Argumente"},"DS":{"name":"Praktiker","titles":["Der Plan im Kopf","Übung „der Plan in drei Sätzen“"],"loc":[[23,4,7,12],[31,4,7,12,23]],"scenario":"Man verlangt von Ihnen, es anders zu machen"},"ID":{"name":"Motivator","titles":["Ein Ziel für den Saal","Übung „zwei Zahlen“"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Man hat Ihnen vor anderen widersprochen"},"IS":{"name":"Mentor","titles":["Jedem sein eigenes Ja","Übung „eine Antwort für beide“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Man erwartet von Ihnen eine harte Entscheidung über einen Menschen"},"IC":{"name":"Kommunikator","titles":["Feilen bis zur letzten Minute","Übung „Datenschluss“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Ihre Folien wurden vor allen kritisiert"},"SI":{"name":"Diplomat","titles":["Ein „Gut“ um des lieben Friedens willen","Übung „verstanden oder abgemacht“"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Man verlangt vor allen, dass Sie Partei ergreifen"},"SC":{"name":"Spezialist","titles":["Absage mit Verweis auf die Regel","Übung „der erlaubte Weg“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Ab Montag gilt ein neuer Ablauf"},"SD":{"name":"Umsetzer","titles":["Ein Nein ohne Rückweg","Übung „was die Antwort ändert“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Zum dritten Mal in einer Woche drängt man Sie"},"CD":{"name":"Perfektionist","titles":["Kriterien im Nachhinein","Übung „die Abnahmeliste“"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Ihre Anmerkungen wurden übergangen"},"CS":{"name":"Experte","titles":["Der Einwand nach der Entscheidung","Übung „der Prüftag“"],"loc":[[23,4,7,12],[32,4,7,12,24]],"scenario":"Entschieden wurde anders, als Sie es für richtig halten"},"CI":{"name":"Berater","titles":["Die Antwort, die zu spät kommt","Übung „Antwort in zwei Stufen“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Man erwartet ein Fazit, aber die Prüfung läuft noch"}},"url":"../disc-pages-de-d042310c5464.json"});
+})({"ui":{"title":"Seiten aus Ihrem Bericht","hint":"Wählen Sie eine Seite, um sie kostenlos zu lesen.","meaning":"Was Ihre {n} % bei {k} bedeuten","page":"Seite {n}","text":"Text","pdf":"PDF-Ansicht","note":"Layout und Seitenzahlen können im fertigen PDF abweichen.","retry":"Laden fehlgeschlagen. Erneut versuchen","choose":"Auswählen","stress":"Unter Druck handeln"},"meta":{"D":{"name":"Macher","titles":["Schweigen als Zustimmung","Übung „erst die Frage“"],"loc":[[23,4,7,11],[31,4,7,11,23]],"scenario":"Aus einem Streit wird ein Wettkampf"},"I":{"name":"Impulsgeber","titles":["Das Versprechen als Zeichen von Sympathie","Übung „ein Tag Bedenkzeit“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Sie wurden vor anderen kritisiert"},"S":{"name":"Anker","titles":["Schweigen, das als Zustimmung gilt","Übung „noch am selben Tag“"],"loc":[[22,4,7,11],[29,4,7,11,22]],"scenario":"Eine Veränderung kommt ohne Vorwarnung"},"C":{"name":"Analytiker","titles":["Prüfen ohne Ende","Übung „das Kriterium für ‚fertig‘“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Ihre Arbeit wurde kritisiert"},"DI":{"name":"Pionier","titles":["Termine im Namen anderer","Übung „erst die Ausführenden“"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Sie haben einen Streit vor anderen verloren"},"DC":{"name":"Stratege","titles":["Mit dem Ziel auch der Weg","Übung „Pflicht und Kür“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Man widerspricht Ihnen ohne Argumente"},"DS":{"name":"Praktiker","titles":["Der Plan im Kopf","Übung „der Plan in drei Sätzen“"],"loc":[[23,4,7,12],[31,4,7,12,23]],"scenario":"Man verlangt von Ihnen, es anders zu machen"},"ID":{"name":"Motivator","titles":["Ein Ziel für den Saal","Übung „zwei Zahlen“"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Man hat Ihnen vor anderen widersprochen"},"IS":{"name":"Mentor","titles":["Jedem sein eigenes Ja","Übung „eine Antwort für beide“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Man erwartet von Ihnen eine harte Entscheidung über einen Menschen"},"IC":{"name":"Kommunikator","titles":["Feilen bis zur letzten Minute","Übung „Datenschluss“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Ihre Folien wurden vor allen kritisiert"},"SI":{"name":"Diplomat","titles":["Ein „Gut“ um des lieben Friedens willen","Übung „verstanden oder abgemacht“"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Man verlangt vor allen, dass Sie Partei ergreifen"},"SC":{"name":"Spezialist","titles":["Absage mit Verweis auf die Regel","Übung „der erlaubte Weg“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Ab Montag gilt ein neuer Ablauf"},"SD":{"name":"Umsetzer","titles":["Ein Nein ohne Rückweg","Übung „was die Antwort ändert“"],"loc":[[22,4,7,11],[30,4,7,11,23]],"scenario":"Zum dritten Mal in einer Woche drängt man Sie"},"CD":{"name":"Perfektionist","titles":["Kriterien im Nachhinein","Übung „die Abnahmeliste“"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Ihre Anmerkungen wurden übergangen"},"CS":{"name":"Experte","titles":["Der Einwand nach der Entscheidung","Übung „der Prüftag“"],"loc":[[23,4,7,12],[32,4,7,12,24]],"scenario":"Entschieden wurde anders, als Sie es für richtig halten"},"CI":{"name":"Berater","titles":["Die Antwort, die zu spät kommt","Übung „Antwort in zwei Stufen“"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Man erwartet ein Fazit, aber die Prüfung läuft noch"}},"url":"../disc-pages-de-d042310c5464.json"});
 
 // Одинаковое предложение под вопросами DISC и Big Five. Меняется только пояснение
 // к цене, срок и сумму платежа по-прежнему определяет форма заказа (payForms).
@@ -3720,11 +3717,17 @@ function editionOffer(T,PB,home,prefix){
     if(long===short) return esc(long);
     return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
   }
-  function card(key){
-    var basic=key==='standard', start=basic?0:3;
-    var sheets=e.personal?'':[basic?3:4,2,key].map(function(n){
+  function sample(key,basic){
+    // DISC pages open from the personalized preview above the plans.
+    if(e.personal) return '';
+    var sheets=[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
+    return '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button>';
+  }
+  function card(key){
+    var basic=key==='standard', start=basic?0:3;
     return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
       '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
       '<input type="radio" name="'+(prefix?'bfEdition':'discEdition')+'" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?prefix+'best ':'')+prefix+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
@@ -3735,8 +3738,7 @@ function editionOffer(T,PB,home,prefix){
       '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
         return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
       }).join('')+'</span></label>'+
-      '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
-      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
+      sample(key,basic)+'</article>';
   }
   return '<div class="sit-offer dr" id="'+prefix+'choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
     '<div class="sit-buy"><button type="button" class="primary get" aria-controls="'+prefix+'sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
@@ -3851,7 +3853,7 @@ function bindEditions(offer,T,group){
   offer.addEventListener('change',select);
   select();
   offer.querySelectorAll('.samples').forEach(function(button){
-    if(!e.personal) button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
   });
   offer.querySelector('.seeAll').onclick=function(){
     var d=resultDialog(offer,T,'compare',e.compare,

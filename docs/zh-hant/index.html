@@ -1682,8 +1682,11 @@ body.has-consent{padding-bottom:160px}
 .dp-leaf{width:72px;height:102px;position:relative;flex:none;display:block;overflow:clip;transform:rotate(-4deg);background:white;box-shadow:0 3px 11px #16213224;border-radius:3px;pointer-events:none}
 .dp-leaf>.dp-copy{width:760px;padding:42px;transform-origin:top left;transform:scale(.09473);position:absolute;top:0;left:0;display:block;color:#20242a;font-size:15px}
 .dp-leaf .dp-running{display:block}
-#lastOffer .dr .sheets,#extOffer .dr .sheets{display:none}
-#lastOffer .dr .samples,#extOffer .dr .samples{color:var(--green);overflow-wrap:anywhere}
+#lastOffer .dr .select,#extOffer .dr .select{padding-bottom:clamp(12px,2vw,18px)}
+@supports(grid-template-rows:subgrid){
+  #lastOffer .dr .offers,#extOffer .dr .offers{grid-template-rows:repeat(5,auto)}
+  #lastOffer .dr .plan,#extOffer .dr .plan{grid-row:span 5}
+}
 #lastOffer .dr .heading,#extOffer .dr .heading,#lastOffer .dr .count,#extOffer .dr .count{padding-inline-end:0}
 html:has(.dp-reader[open]){overflow:hidden}
 dialog.dp-reader{padding:0;margin:auto;background:var(--surface);border:1px solid var(--line);width:min(980px,96vw);height:min(880px,94vh);height:min(880px,94dvh);max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;box-shadow:0 22px 80px #0003}
@@ -3534,12 +3537,6 @@ var discPages = (function(config){
       box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
         node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
       });
-      box.querySelectorAll('.samples').forEach(function(el){
-        var ed=el.dataset.sample==='premium'?1:0, label=fmt(ui.read,{n:ed?4:3});
-        el.querySelector('.look span').textContent=label;
-        el.setAttribute('aria-label',label+' · '+(ed?e.premiumName:e.standardName));
-        el.onclick=function(){render(ed,ed?3:0);};
-      });
     }
   }
   function report(group,e){
@@ -3555,7 +3552,7 @@ var discPages = (function(config){
     attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
   }
   return {attach:attach,report:report};
-})({"ui":{"title":"你的報告節選","hint":"選擇一頁，免費閱讀。","meaning":"你在 {k} 向度的 {n}% 代表什麼","page":"第 {n} 頁","read":"閱讀 {n} 頁","text":"文字","pdf":"PDF 檢視","note":"最終 PDF 的排版和頁碼可能有所不同。","retry":"頁面載入失敗，點擊重試","choose":"選擇","stress":"如何應對壓力"},"meta":{"D":{"name":"成就者","titles":["把沉默當同意","練習「先問後定」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"爭論變成了比賽"},"I":{"name":"鼓舞者","titles":["用承諾表達好感","練習「隔天答覆」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"當眾被批評"},"S":{"name":"守護者","titles":["沉默被當成同意","練習「當天說」"],"loc":[[18,3,6,10],[24,3,6,10,18]],"scenario":"變化沒先說一聲就宣布了"},"C":{"name":"分析家","titles":["查了又查","練習「完成標準」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的工作被批評"},"DI":{"name":"開拓者","titles":["替別人定的期限","練習「先問執行人」"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"當著眾人的面輸掉一場爭論"},"DC":{"name":"策略家","titles":["目標和做法一起給","練習「任務分兩半」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"對方反對，卻拿不出論據"},"DS":{"name":"實幹家","titles":["計畫只在你腦子裡","練習「計畫說出口」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"別人要你換個做法"},"ID":{"name":"激勵者","titles":["台上加碼的目標","練習「兩個數字」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"有人當眾反駁你"},"IS":{"name":"引路人","titles":["兩頭答應","練習「一個答覆」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"需要你對一個人做出嚴厲的決定"},"IC":{"name":"演說家","titles":["改到最後一刻","練習「資料截止日」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的投影片被當眾批評"},"SI":{"name":"外交家","titles":["為求太平說「好」","練習「收到還是定了」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"當眾被要求選邊站"},"SC":{"name":"職人","titles":["拿規定擋回去","練習「合規路徑」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"新流程下週一上路"},"SD":{"name":"執行者","titles":["收不回的「不」","練習「改口條件」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"一週裡第三次被催"},"CD":{"name":"把關者","titles":["事後才說的標準","練習「驗收清單」"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"你的意見沒被採納"},"CS":{"name":"專家","titles":["事後才到的反對意見","練習「留一天再定」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"決定和你認為對的不一樣"},"CI":{"name":"顧問","titles":["遲來的答覆","練習「兩步答覆」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"別人等你給結論，查證還沒做完"}},"url":"../disc-pages-zh-hant-a153376f63b2.json"});
+})({"ui":{"title":"你的報告節選","hint":"選擇一頁，免費閱讀。","meaning":"你在 {k} 向度的 {n}% 代表什麼","page":"第 {n} 頁","text":"文字","pdf":"PDF 檢視","note":"最終 PDF 的排版和頁碼可能有所不同。","retry":"頁面載入失敗，點擊重試","choose":"選擇","stress":"如何應對壓力"},"meta":{"D":{"name":"成就者","titles":["把沉默當同意","練習「先問後定」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"爭論變成了比賽"},"I":{"name":"鼓舞者","titles":["用承諾表達好感","練習「隔天答覆」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"當眾被批評"},"S":{"name":"守護者","titles":["沉默被當成同意","練習「當天說」"],"loc":[[18,3,6,10],[24,3,6,10,18]],"scenario":"變化沒先說一聲就宣布了"},"C":{"name":"分析家","titles":["查了又查","練習「完成標準」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的工作被批評"},"DI":{"name":"開拓者","titles":["替別人定的期限","練習「先問執行人」"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"當著眾人的面輸掉一場爭論"},"DC":{"name":"策略家","titles":["目標和做法一起給","練習「任務分兩半」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"對方反對，卻拿不出論據"},"DS":{"name":"實幹家","titles":["計畫只在你腦子裡","練習「計畫說出口」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"別人要你換個做法"},"ID":{"name":"激勵者","titles":["台上加碼的目標","練習「兩個數字」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"有人當眾反駁你"},"IS":{"name":"引路人","titles":["兩頭答應","練習「一個答覆」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"需要你對一個人做出嚴厲的決定"},"IC":{"name":"演說家","titles":["改到最後一刻","練習「資料截止日」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"你的投影片被當眾批評"},"SI":{"name":"外交家","titles":["為求太平說「好」","練習「收到還是定了」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"當眾被要求選邊站"},"SC":{"name":"職人","titles":["拿規定擋回去","練習「合規路徑」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"新流程下週一上路"},"SD":{"name":"執行者","titles":["收不回的「不」","練習「改口條件」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"一週裡第三次被催"},"CD":{"name":"把關者","titles":["事後才說的標準","練習「驗收清單」"],"loc":[[18,3,6,9],[25,3,6,9,18]],"scenario":"你的意見沒被採納"},"CS":{"name":"專家","titles":["事後才到的反對意見","練習「留一天再定」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"決定和你認為對的不一樣"},"CI":{"name":"顧問","titles":["遲來的答覆","練習「兩步答覆」"],"loc":[[18,3,6,9],[24,3,6,9,18]],"scenario":"別人等你給結論，查證還沒做完"}},"url":"../disc-pages-zh-hant-a153376f63b2.json"});
 
 // Одинаковое предложение под вопросами DISC и Big Five. Меняется только пояснение
 // к цене, срок и сумму платежа по-прежнему определяет форма заказа (payForms).
@@ -3691,11 +3688,17 @@ function editionOffer(T,PB,home,prefix){
     if(long===short) return esc(long);
     return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
   }
-  function card(key){
-    var basic=key==='standard', start=basic?0:3;
-    var sheets=e.personal?'':[basic?3:4,2,key].map(function(n){
+  function sample(key,basic){
+    // DISC pages open from the personalized preview above the plans.
+    if(e.personal) return '';
+    var sheets=[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
+    return '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button>';
+  }
+  function card(key){
+    var basic=key==='standard', start=basic?0:3;
     return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
       '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
       '<input type="radio" name="'+(prefix?'bfEdition':'discEdition')+'" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?prefix+'best ':'')+prefix+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
@@ -3706,8 +3709,7 @@ function editionOffer(T,PB,home,prefix){
       '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
         return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
       }).join('')+'</span></label>'+
-      '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
-      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
+      sample(key,basic)+'</article>';
   }
   return '<div class="sit-offer dr" id="'+prefix+'choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
     '<div class="sit-buy"><button type="button" class="primary get" aria-controls="'+prefix+'sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
@@ -3822,7 +3824,7 @@ function bindEditions(offer,T,group){
   offer.addEventListener('change',select);
   select();
   offer.querySelectorAll('.samples').forEach(function(button){
-    if(!e.personal) button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
   });
   offer.querySelector('.seeAll').onclick=function(){
     var d=resultDialog(offer,T,'compare',e.compare,

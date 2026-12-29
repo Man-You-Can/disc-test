@@ -215,12 +215,6 @@ var discPages = (function(config){
       box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
         node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
       });
-      box.querySelectorAll('.samples').forEach(function(el){
-        var ed=el.dataset.sample==='premium'?1:0, label=fmt(ui.read,{n:ed?4:3});
-        el.querySelector('.look span').textContent=label;
-        el.setAttribute('aria-label',label+' · '+(ed?e.premiumName:e.standardName));
-        el.onclick=function(){render(ed,ed?3:0);};
-      });
     }
   }
   function report(group,e){

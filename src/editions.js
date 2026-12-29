@@ -26,11 +26,17 @@ function editionOffer(T,PB,home,prefix){
     if(long===short) return esc(long);
     return '<span class="long">'+esc(long)+'</span><span class="short">'+esc(short)+'</span>';
   }
-  function card(key){
-    var basic=key==='standard', start=basic?0:3;
-    var sheets=e.personal?'':[basic?3:4,2,key].map(function(n){
+  function sample(key,basic){
+    // DISC pages open from the personalized preview above the plans.
+    if(e.personal) return '';
+    var sheets=[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
+    return '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
+      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button>';
+  }
+  function card(key){
+    var basic=key==='standard', start=basic?0:3;
     return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
       '<label class="select '+(basic?'basic':'more')+'"><span class="heading">'+
       '<input type="radio" name="'+(prefix?'bfEdition':'discEdition')+'" aria-label="'+esc(e[key+'Name'])+'" aria-describedby="'+(basic?prefix+'best ':'')+prefix+key+'-count" value="'+key+'"'+(basic?' checked':'')+'>'+
@@ -41,8 +47,7 @@ function editionOffer(T,PB,home,prefix){
       '<span class="features">'+e.items.slice(start,start+3).map(function(item,i){
         return '<span>'+(basic?situationIcon('check'):'<i aria-hidden="true">+</i>')+text(item,D.compact[i+start])+'</span>';
       }).join('')+'</span></label>'+
-      '<button class="samples" type="button" data-sample="'+key+'" aria-haspopup="dialog" aria-label="'+esc(D.excerpt+' · '+e[key+'Name'])+'">'+
-      '<span class="sheets">'+sheets+'</span><span class="look">'+situationIcon('eye')+'<span>'+(home?esc(D.excerptShort):text(D.excerpt,D.excerptShort))+'</span></span></button></article>';
+      sample(key,basic)+'</article>';
   }
   return '<div class="sit-offer dr" id="'+prefix+'choice"><div class="offers" role="radiogroup" aria-label="'+esc(e.choose)+'">'+card('standard')+card('premium')+'</div>'+
     '<div class="sit-buy"><button type="button" class="primary get" aria-controls="'+prefix+'sitCheckout" aria-expanded="false"><span aria-live="polite"></span>'+situationIcon('right')+'</button></div>'+
@@ -157,7 +162,7 @@ function bindEditions(offer,T,group){
   offer.addEventListener('change',select);
   select();
   offer.querySelectorAll('.samples').forEach(function(button){
-    if(!e.personal) button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
   });
   offer.querySelector('.seeAll').onclick=function(){
     var d=resultDialog(offer,T,'compare',e.compare,
