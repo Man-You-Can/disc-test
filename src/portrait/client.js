@@ -21,7 +21,7 @@ function mountPortrait(endpoint,blocks,T){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false;
+ let sessionId='',account=null,local=[],busy=false,viewKind='';
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
@@ -202,6 +202,7 @@ function mountPortrait(endpoint,blocks,T){
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
  function render(){
+   viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
    const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
@@ -433,7 +434,10 @@ function mountPortrait(endpoint,blocks,T){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   run(()=>reportInfo(k));
+   if(link.matches('.sm-result-row')){
+     render();
+     msg(T.changed,true);
+   }else run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -492,8 +496,19 @@ function mountPortrait(endpoint,blocks,T){
      }
    });
  });
+ // Saved summaries have their own history entry. Keep #reports, #import and browser Back usable.
+ window.addEventListener('hashchange',()=>{
+   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
+   render();
+   const target=location.hash&&document.getElementById(location.hash.slice(1));
+   if(target)target.scrollIntoView({block:'start'});
+   else window.scrollTo({top:0,behavior:'instant'});
+ });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- window.addEventListener('pagehide',()=>{root.replaceChildren();inside.replaceChildren()});
+ window.addEventListener('pagehide',()=>{
+   document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+   root.replaceChildren();inside.replaceChildren();
+ });
  run(async()=>{
    try{
      if(loginTicket!==null){

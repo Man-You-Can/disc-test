@@ -38,6 +38,8 @@ function installJourney(tests,css,endpoint){
  }
  window.smAccount=mount;
  window.smResult=(element,current,afterResult=false,v,at,attempt)=>{
+  const disc=current===1&&typeof afterResult==='object'?afterResult:null;
+  if(disc)afterResult=false;
   if(!element?.isConnected||element.querySelector('.sm-trail'))return;
   const host=document.createElement('div');
   host.className='sm-trail ym-hide-content no-print';
@@ -48,6 +50,13 @@ function installJourney(tests,css,endpoint){
   if(anchor)anchor.before(host);else element.append(host);
   let sidebar;
   if(current===1){
+   const crumb=document.createElement('div'),back=document.createElement('a');
+   crumb.className='sm-crumb no-print ym-hide-content';
+   back.href=J.home;back.textContent=J.portrait;
+   const name=document.createElement('strong');
+   name.textContent=tests[current].name;
+   crumb.append(back,name,document.createTextNode(disc?.stamp?' · '+disc.stamp:''));
+   element.prepend(crumb);
    sidebar=document.createElement('aside');
    sidebar.className='sm-aside ym-hide-content no-print';
    sidebar.setAttribute('aria-label',J.testsTitle);
@@ -55,7 +64,10 @@ function installJourney(tests,css,endpoint){
   }
   const transfer=pending(current,v,at,attempt);
   if(current!==5&&current!==11)transfer();
-  const connect=historyRows=>{if(host.isConnected)mount(host,{current,sidebar,transfer,historyRows})};
+  const connect=historyRows=>{
+   const saved=disc&&historyRows?.some(row=>row.kind==='disc'&&row.at===disc.at);
+   if(host.isConnected)mount(host,{current,sidebar,transfer,historyRows,saved,pdf:disc?.pdf});
+  };
   let signed=false;
   try{signed=localStorage.getItem('selfmio.resume')==='1'}catch{}
   if(signed)savedRoute().then(connect);else connect();
@@ -78,7 +90,7 @@ function installJourney(tests,css,endpoint){
      priceWatch.observe(price,{childList:true,subtree:true,characterData:true});
     }
     jump.onclick=()=>{
-     const target=offer.querySelector('.sit-offer')||offer;
+     const target=offer.querySelector('.dp-preview')||offer.querySelector('.sit-offer')||offer;
      window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-92),behavior:'instant'});
     };
     title.after(jump);

@@ -12,7 +12,7 @@ function copy(L){
   iq:'IQ',eq:'EQ',types:nav('types'),socionics:soc.short,enneagram:nav('enneagram'),anxiety:nav('anxiety')};
  const minutes=n=>t.minutes.replace('{n}',n);
  const iq=l==='ru'?null:require('../../iq-pilot/international').pack(l).L;
- const j={...labels,account,lang:l,close:L.ui['share.close'],derived:t.derived,nextTest:t.next,overlap:t.overlap,transferNote:t.transferNote,
+ const j={...labels,account,portrait:t.title,pdf:l==='ru'?'Краткий PDF':L.ui['pages.pdf.download'],myRoute:l==='ru'?'Мой маршрут':labels.route,lang:l,close:L.ui['share.close'],derived:t.derived,nextTest:t.next,overlap:t.overlap,transferNote:t.transferNote,
    testsTitle:t.myTests,storage:t.storage,credit:t.creditRule,full:t.full,report:t.report,quick:minutes(9),
    paidPair:L.ui['nav.pair'],team:L.ui['nav.teams'],duo:L.content.bigfive.duo.h1,
    eqName:eq.meta[2],eqCount:eq.ui.count,mixed:soc.flat,

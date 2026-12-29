@@ -21,7 +21,8 @@ var discPages = (function(config){
     var order=keys.slice().sort(function(x,y){return net[y]-net[x];});
     var a=order[0], s=order[1], ap=pct(net[a]), sp=pct(net[s]);
     var low=p.cases[order[3]] || Object.values(p.cases)[0];
-    var html='<p class="dp-legend">'+b.tiles_intro+'</p><div class="dp-tiles">'+order.map(function(k){
+    // Older saved results can have net scores only. Do not infer the two counts.
+    var html=!sc.most||!sc.least?'':'<p class="dp-legend">'+b.tiles_intro+'</p><div class="dp-tiles">'+order.map(function(k){
       return '<div><b class="dp-'+k+'">'+k+'</b><span>'+b.tile_most+' <strong>'+sc.most[k]+'</strong></span>'+
         '<span>'+b.tile_least+' <strong>'+sc.least[k]+'</strong></span><small>'+b.tile[k][level(pct(net[k]))]+'</small></div>';
     }).join('')+'</div>';
@@ -48,10 +49,11 @@ var discPages = (function(config){
   }
   function attach(box,sc,cls,e,group,product){
     var meta=config.meta[cls.key];
-    if(!meta || !group.forms[0]) return;
+    var readOnly=group===null;
+    if(!meta || (!readOnly && !group.forms[0])) return;
     var loc=meta.loc, titles=[fmt(ui.meaning,{n:pct(sc.net[cls.p]),k:cls.p})].concat(meta.titles,meta.scenario);
     var root=box.querySelector('.dp-preview'), pages;
-    function current(){return group.forms[0].edition==='premium'?1:0;}
+    function current(){return !readOnly && group.forms[0].edition==='premium'?1:0;}
     function refresh(){
       if(!root) return;
       root.querySelectorAll('.dp-cards button>span+span>small').forEach(function(tag,i){
@@ -91,13 +93,16 @@ var discPages = (function(config){
         }).join('')+'</div><div class="dp-view" tabindex="0" role="region"></div></div>'+
         '<div class="dp-bottom">'+button('prev',icon('M15 5l-7 7 7 7'),e.prev)+
         '<bdi aria-live="polite"></bdi>'+button('next',icon('M9 5l7 7-7 7'),e.next)+
-        button('pick',esc(ui.choose)+' · <bdi></bdi>')+'</div>';
+        (readOnly?'':button('pick',esc(ui.choose)+' · <bdi></bdi>'))+'</div>';
       var q=function(x){return d.querySelector(x);}, view=q('.dp-view'), tabs=d.querySelectorAll('.dp-tab');
       var priceText=price(ed), pick=q('.dp-pick');
       function update(){pick.querySelector('bdi').textContent=priceText.textContent;pick.disabled=group.busy || !priceText.textContent;}
-      var prices=new MutationObserver(update);
-      prices.observe(priceText,{childList:true,subtree:true,characterData:true});
-      update();
+      var prices;
+      if(pick){
+        prices=new MutationObserver(update);
+        prices.observe(priceText,{childList:true,subtree:true,characterData:true});
+        update();
+      }
       function fit(){
         var mode=q('.dp-mode');
         d.style.setProperty('--dp-tabs',mode.offsetTop+'px');
@@ -145,7 +150,7 @@ var discPages = (function(config){
         });
       }
       q('.dp-close').onclick=function(){d.close();};
-      pick.onclick=function(){if(!group.busy){d.close();select(ed);}};
+      if(pick) pick.onclick=function(){if(!group.busy){d.close();select(ed);}};
       q('.dp-prev').onclick=function(){draw(index-1);};
       q('.dp-next').onclick=function(){draw(index+1);};
       q('.dp-text').onclick=function(){paper=false;draw(index);};
@@ -177,7 +182,7 @@ var discPages = (function(config){
         var r=d.getBoundingClientRect();
         if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) d.close();
       };
-      d.onclose=function(){if(sizes) sizes.disconnect();prices.disconnect();d.remove();};
+      d.onclose=function(){if(sizes) sizes.disconnect();if(prices) prices.disconnect();d.remove();};
       document.body.appendChild(d);
       d.showModal();
       view.focus({preventScroll:true});
@@ -190,12 +195,12 @@ var discPages = (function(config){
       root.classList.add('ym-hide-content');
       root.setAttribute('data-nosnippet','');
       root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
-        titles.slice(0,product?4:3).map(function(t,i){
+        titles.map(function(t,i){
           return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
             '<span><small></small>'+esc(t)+'</span>'+
             icon('M5 19 19 5M6 5h13v13')+'</button>';
         }).join('')+'</div>';
-      group.forms[0].refreshPreview=refresh;
+      if(!readOnly) group.forms[0].refreshPreview=refresh;
       refresh();
       root.querySelectorAll('button').forEach(function(el,i){
         el.onclick=function(){render(i===3?1:current(),i);};
@@ -210,7 +215,7 @@ var discPages = (function(config){
       }
       leaves();
     }
-    if(!product){
+    if(!product&&!readOnly){
       e.sampleLength=e.sampleLength.map(function(value,i){return value.replace(/\d+/,loc[i][0]);});
       box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
         node.textContent=node.textContent.replace(/\d+/,loc[i][0]);

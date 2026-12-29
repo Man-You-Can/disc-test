@@ -766,6 +766,245 @@ function mountPortrait(endpoint,blocks,T){
  const date=n=>new Date(n).toLocaleDateString(T.locale);
  const records=T.records?journeyRecords(T,esc,date):null;
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
+// All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
+var discPages = (function(config){
+  var ui=config.ui, pack, keys=['D','I','S','C'];
+  function load(){
+    if(pack) return pack;
+    var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
+    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+      if(!response.ok) throw Error('Preview unavailable');
+      return response.json();
+    }).then(function(data){
+      if(!data.shared || !data.profiles) throw Error('Incomplete preview');
+      return data;
+    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
+    return pack;
+  }
+  function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
+  function pct(n){return Math.round((n+24)/48*100);}
+  function level(n){return n<=20?'vlow':n<=40?'low':n<=60?'mid':n<=80?'high':'vhigh';}
+  function assemble(data,sc,cls){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net;
+    var order=keys.slice().sort(function(x,y){return net[y]-net[x];});
+    var a=order[0], s=order[1], ap=pct(net[a]), sp=pct(net[s]);
+    var low=p.cases[order[3]] || Object.values(p.cases)[0];
+    // Older saved results can have net scores only. Do not infer the two counts.
+    var html=!sc.most||!sc.least?'':'<p class="dp-legend">'+b.tiles_intro+'</p><div class="dp-tiles">'+order.map(function(k){
+      return '<div><b class="dp-'+k+'">'+k+'</b><span>'+b.tile_most+' <strong>'+sc.most[k]+'</strong></span>'+
+        '<span>'+b.tile_least+' <strong>'+sc.least[k]+'</strong></span><small>'+b.tile[k][level(pct(net[k]))]+'</small></div>';
+    }).join('')+'</div>';
+    var note=cls.flat?b.flat:ap<=70?fmt(cls.s?b.moderate_pair:b.moderate,{k:a,s:s}):'';
+    if(note) html+='<p class="dp-note">'+note+'</p>';
+    var gap=net[a]===net[s]?'equal':net[a]-net[s]<=2?'close':net[s]===Math.max(3,Math.round(net[a]*.4))?'edge':'mid';
+    html+=p.intro.replace(/<!--notflat-->([\s\S]*?)<!--\/notflat-->/g,cls.flat?'':'$1')
+      .replace('%%pure_flat_tail%%',cls.flat?b.pure_flat_tail:'')
+      .replace('%%pure_second%%',fmt(b.pure_second[sp>60?'gt60':sp>50?(cls.flat && b.pure_second.flat_gt50?'flat_gt50':'gt50'):'le50'],{k:s,name:b.styles[s].name,pct:sp}))
+      .replace('%%pair_second%%',fmt(b.pair_second[gap],{a:a,b:s,a_pct:ap,b_pct:sp,a_name:b.styles[a].name,b_name:b.styles[s].name}));
+    order.slice(0,2).forEach(function(k){
+      var v=pct(net[k]);
+      html+='<p><b>'+fmt(b.scale_head,{k:k,pct:v,name:b.styles[k].name,en:b.styles[k].en})+'</b> '+b.scale[k][level(v)]+'</p>';
+    });
+    return [html,low[0],p.first+low[1],p.stress].map(function(page){
+      return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
+    });
+  }
+  function icon(path){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  }
+  function button(cls,text,label){
+    return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
+  }
+  function attach(box,sc,cls,e,group,product){
+    var meta=config.meta[cls.key];
+    var readOnly=group===null;
+    if(!meta || (!readOnly && !group.forms[0])) return;
+    var loc=meta.loc, titles=[fmt(ui.meaning,{n:pct(sc.net[cls.p]),k:cls.p})].concat(meta.titles,meta.scenario);
+    var root=box.querySelector('.dp-preview'), pages;
+    function current(){return !readOnly && group.forms[0].edition==='premium'?1:0;}
+    function refresh(){
+      if(!root) return;
+      root.querySelectorAll('.dp-cards button>span+span>small').forEach(function(tag,i){
+        var label=pageNum(i===3?1:current(),i)+(i===3?' · '+e.premium:'');
+        if(tag.textContent!==label) tag.textContent=label;
+      });
+    }
+    var article=product?group.forms[0].form:box;
+    function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
+    function fetchPages(){
+      return load().then(function(data){
+        if(!pages) pages=assemble(data,sc,cls);
+        return pages;
+      });
+    }
+    function price(ed){
+      return article.querySelectorAll(product?'.edition-form bdi':'.plan .rates bdi')[ed];
+    }
+    function select(ed){
+      if(group.busy) return;
+      var radio=article.querySelector((product?'.edition-form':'.plan')+' input[value='+(ed?'premium':'standard')+']');
+      if(!radio.checked) radio.click();
+      var target=product?radio:box.querySelector('.sit-offer').hidden?box.querySelector('.sit-checkout input:not([type=hidden])'):box.querySelector('.get');
+      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
+    }
+    function render(ed,index){
+      var count=ed?4:3, paper=false, zoom=false, d=document.createElement('dialog');
+      var title=meta.name+' · '+(ed?e.premium:e.standard);
+      d.className='dp-reader ym-hide-content no-print';
+      d.setAttribute('data-nosnippet','');
+      d.setAttribute('aria-label',title);
+      d.innerHTML='<div class="dp-top"><div><strong>'+esc(title)+'</strong><span>'+esc(ui.note)+'</span></div>'+
+        '<div class="dp-mode">'+button('text',esc(ui.text))+button('pdf',esc(ui.pdf))+'</div>'+
+        button('close',icon('m6 6 12 12M6 18 18 6'),e.close)+'</div>'+
+        '<div class="dp-mid"><div class="dp-index">'+titles.slice(0,count).map(function(t,i){
+          return button('tab','<small>'+esc(pageNum(ed,i))+'</small><span>'+esc(t)+'</span>',pageNum(ed,i)+' · '+t);
+        }).join('')+'</div><div class="dp-view" tabindex="0" role="region"></div></div>'+
+        '<div class="dp-bottom">'+button('prev',icon('M15 5l-7 7 7 7'),e.prev)+
+        '<bdi aria-live="polite"></bdi>'+button('next',icon('M9 5l7 7-7 7'),e.next)+
+        (readOnly?'':button('pick',esc(ui.choose)+' · <bdi></bdi>'))+'</div>';
+      var q=function(x){return d.querySelector(x);}, view=q('.dp-view'), tabs=d.querySelectorAll('.dp-tab');
+      var priceText=price(ed), pick=q('.dp-pick');
+      function update(){pick.querySelector('bdi').textContent=priceText.textContent;pick.disabled=group.busy || !priceText.textContent;}
+      var prices;
+      if(pick){
+        prices=new MutationObserver(update);
+        prices.observe(priceText,{childList:true,subtree:true,characterData:true});
+        update();
+      }
+      function fit(){
+        var mode=q('.dp-mode');
+        d.style.setProperty('--dp-tabs',mode.offsetTop+'px');
+        d.classList.toggle('dp-tight',mode.offsetWidth+count*38+38>d.clientWidth);
+        var sheet=q('.dp-sheet');
+        if(!sheet || !paper || !d.open) return;
+        var size=16;
+        sheet.style.fontSize=size+'px';
+        while(sheet.scrollHeight>1075 && size>9){size-=.5;sheet.style.fontSize=size+'px';}
+        var h=Math.max(1075,sheet.scrollHeight), scale=zoom?1:Math.min(1,(view.clientWidth-24)/760,(view.clientHeight-24)/h);
+        scale=Math.max(.12,scale);
+        sheet.style.transform='scale('+scale+')';
+        sheet.parentNode.style.width=(760*scale)+'px';
+        sheet.parentNode.style.height=(h*scale)+'px';
+        sheet.parentNode.classList.toggle('dp-zoom',zoom);
+      }
+      var sizes=window.ResizeObserver?new ResizeObserver(fit):null;
+      if(sizes) sizes.observe(view);
+      function draw(i){
+        index=(i+count)%count;
+        zoom=false;
+        q('.dp-text').setAttribute('aria-pressed',String(!paper));
+        q('.dp-pdf').setAttribute('aria-pressed',String(paper));
+        tabs.forEach(function(el,k){el.setAttribute('aria-current',k===index?'page':'false');});
+        q('.dp-bottom bdi').textContent=(index+1)+' / '+count;
+        view.setAttribute('aria-label',titles[index]);
+        if(!pages) return;
+        var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
+        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        view.classList.toggle('dp-paper',paper);
+        view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
+        fit();
+        view.scrollTop=view.scrollLeft=0;
+      }
+      function start(){
+        view.textContent='…';
+        view.setAttribute('aria-busy','true');
+        fetchPages().then(function(){
+          view.removeAttribute('aria-busy');
+          if(d.open) draw(index);
+        }).catch(function(){
+          view.removeAttribute('aria-busy');
+          view.innerHTML=button('retry',esc(ui.retry));
+          q('.dp-retry').onclick=start;
+        });
+      }
+      q('.dp-close').onclick=function(){d.close();};
+      if(pick) pick.onclick=function(){if(!group.busy){d.close();select(ed);}};
+      q('.dp-prev').onclick=function(){draw(index-1);};
+      q('.dp-next').onclick=function(){draw(index+1);};
+      q('.dp-text').onclick=function(){paper=false;draw(index);};
+      q('.dp-pdf').onclick=function(){paper=true;draw(index);};
+      tabs.forEach(function(tab,i){tab.onclick=function(){draw(i);};});
+      var rtl=document.documentElement.dir==='rtl'?-1:1, startTouch, skip=0;
+      view.addEventListener('touchstart',function(ev){startTouch=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
+      view.addEventListener('touchend',function(ev){
+        if(!startTouch || zoom) return;
+        var end=ev.changedTouches[0], dx=end.clientX-startTouch.clientX, dy=end.clientY-startTouch.clientY;
+        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6){
+          skip=Date.now()+400;draw(index+(dx<0?rtl:-rtl));
+        }
+      },{passive:true});
+      view.onclick=function(ev){
+        if(!ev.target.closest('.dp-frame') || Date.now()<skip) return;
+        zoom=!zoom;fit();view.scrollTop=view.scrollLeft=0;
+      };
+      d.onkeydown=function(ev){
+        ev.stopPropagation();
+        if(ev.key==='ArrowRight' || ev.key==='ArrowLeft'){
+          ev.preventDefault();draw(index+(ev.key==='ArrowRight'?rtl:-rtl));
+        }else if(paper && ev.target===view && (ev.key==='Enter'||ev.key===' ')){
+          ev.preventDefault();zoom=!zoom;fit();
+        }
+      };
+      d.onclick=function(ev){
+        if(ev.target!==d) return;
+        var r=d.getBoundingClientRect();
+        if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) d.close();
+      };
+      d.onclose=function(){if(sizes) sizes.disconnect();if(prices) prices.disconnect();d.remove();};
+      document.body.appendChild(d);
+      d.showModal();
+      view.focus({preventScroll:true});
+      draw(index);fit();
+      if(!pages) start();
+      if(document.fonts) document.fonts.ready.then(fit);
+      if(window.discTrack) window.discTrack('ext-page-sample');
+    }
+    if(root){
+      root.classList.add('ym-hide-content');
+      root.setAttribute('data-nosnippet','');
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+        titles.map(function(t,i){
+          return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
+            '<span><small></small>'+esc(t)+'</span>'+
+            icon('M5 19 19 5M6 5h13v13')+'</button>';
+        }).join('')+'</div>';
+      if(!readOnly) group.forms[0].refreshPreview=refresh;
+      refresh();
+      root.querySelectorAll('button').forEach(function(el,i){
+        el.onclick=function(){render(i===3?1:current(),i);};
+      });
+      // Text thumbnails use the same local data as the reader, without loading sample PDFs.
+      function leaves(){
+        fetchPages().then(function(){
+          root.querySelectorAll('.dp-leaf').forEach(function(leaf,i){
+            leaf.innerHTML='<span class="dp-copy"><span class="dp-running">Selfmio · DISC &nbsp; / &nbsp; '+esc(meta.name)+'</span>'+pages[i]+'</span>';
+          });
+        }).catch(function(){ /* keep the captions and allow retry on click */ });
+      }
+      leaves();
+    }
+    if(!product&&!readOnly){
+      e.sampleLength=e.sampleLength.map(function(value,i){return value.replace(/\d+/,loc[i][0]);});
+      box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
+        node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
+      });
+    }
+  }
+  function report(group,e){
+    var sample=document.getElementById('sample'), grid=document.querySelector('.xsample');
+    if(!sample || !grid || !discPages.pending) return;
+    var intro=sample.nextElementSibling;
+    if(intro && intro.tagName==='P') intro.remove();
+    grid.remove();
+    var container=document.createElement('section');
+    container.id='sample';
+    container.className='dp-preview dp-product no-print';
+    sample.replaceWith(container);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+  }
+  return {attach:attach,report:report};
+})({"ui":{"title":"Strony Twojego raportu","hint":"Wybierz stronę i przeczytaj ją bezpłatnie.","meaning":"Co oznacza Twój wynik {n}% w skali {k}","page":"Str. {n}","text":"Tekst","pdf":"Widok PDF","note":"Układ i numeracja stron w gotowym pliku PDF mogą się różnić.","retry":"Nie udało się wczytać stron. Spróbuj ponownie","choose":"Wybierz","stress":"Jak działać pod presją"},"meta":{"D":{"name":"Zdobywca","titles":["Milczenie jako zgoda","Ćwiczenie „pytanie na początek”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Spór zamienia się w rywalizację"},"I":{"name":"Inspirator","titles":["Obietnica jako wyraz sympatii","Ćwiczenie „doba na odpowiedź”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Krytyka przy innych"},"S":{"name":"Ostoja","titles":["Milczenie brane za zgodę","Ćwiczenie „tego samego dnia”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Zmiana ogłoszona bez uprzedzenia"},"C":{"name":"Analityk","titles":["Sprawdzanie bez końca","Ćwiczenie „kryterium gotowości”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Krytyka twojej pracy"},"DI":{"name":"Pionier","titles":["Termin podany za innych","Ćwiczenie „najpierw wykonawca”"],"loc":[[22,4,7,11],[30,4,7,11,22]],"scenario":"Przegrany spór przy innych"},"DC":{"name":"Strateg","titles":["Cel razem ze sposobem","Ćwiczenie „dwie części zadania”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Sprzeciw bez argumentów"},"DS":{"name":"Praktyk","titles":["Plan w głowie","Ćwiczenie „plan na głos”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Polecenie, żeby zrobić to inaczej"},"ID":{"name":"Motywator","titles":["Cel ogłoszony ze sceny","Ćwiczenie „dwie liczby”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Sprzeciw przy ludziach"},"IS":{"name":"Mentor","titles":["Każdemu jego „tak”","Ćwiczenie „wspólna odpowiedź”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Trzeba podjąć twardą decyzję o człowieku"},"IC":{"name":"Prezenter","titles":["Poprawki do ostatniej minuty","Ćwiczenie „zamrożenie danych”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Krytyka twoich slajdów przy wszystkich"},"SI":{"name":"Dyplomata","titles":["„Dobrze” dla świętego spokoju","Ćwiczenie „rozumiem czy ustalone”"],"loc":[[22,4,7,12],[29,4,7,12,22]],"scenario":"Masz przy wszystkich stanąć po jednej stronie"},"SC":{"name":"Specjalista","titles":["Odmowa z powołaniem na procedurę","Ćwiczenie „droga zgodna z zasadami”"],"loc":[[21,4,7,11],[28,4,7,11,22]],"scenario":"Nowa procedura obowiązuje od poniedziałku"},"SD":{"name":"Realizator","titles":["„Nie”, którego nie da się cofnąć","Ćwiczenie „odmowa z furtką”"],"loc":[[21,4,7,11],[29,4,7,12,22]],"scenario":"Trzeci raz w tygodniu ktoś cię pogania"},"CD":{"name":"Perfekcjonista","titles":["Kryteria po fakcie","Ćwiczenie „lista odbioru”"],"loc":[[22,4,7,12],[29,4,7,12,23]],"scenario":"Uwagi, których nie uwzględniono"},"CS":{"name":"Ekspert","titles":["Sprzeciw, który przychodzi po decyzji","Ćwiczenie „dzień przed decyzją”"],"loc":[[22,4,7,11],[28,4,7,11,22]],"scenario":"Decyzja inna, niż uważasz za słuszne"},"CI":{"name":"Doradca","titles":["Spóźniona odpowiedź","Ćwiczenie „odpowiedź w dwóch etapach”"],"loc":[[21,4,7,11],[28,4,7,11,21]],"scenario":"Czekają na wniosek, a sprawdzanie trwa"}},"url":"../../disc-pages-pl-d210074a6134.json"});
+
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
  initAccountLanguage($('#language'));
@@ -780,7 +1019,7 @@ function mountPortrait(endpoint,blocks,T){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false;
+ let sessionId='',account=null,local=[],busy=false,viewKind='';
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
@@ -961,6 +1200,7 @@ function mountPortrait(endpoint,blocks,T){
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
  function render(){
+   viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
    const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
@@ -1042,101 +1282,141 @@ function mountPortrait(endpoint,blocks,T){
        dialog.showModal();
      };
    }
-// Runs in mountPortrait.render so all existing login, order, matching,
-// credit and free PDF actions keep their original data and event handlers.
+// Runs in mountPortrait.render. Reuse the account's own data, chart bindings,
+// import consent, orders and downloads. The original timeline is the fallback.
 if(window.smAccount){
- const J=T.j;
- const layout=root.querySelector('.route-layout');
- const methodsPanel=layout.querySelector('.timeline');
- const rec=layout.querySelector('.choose-topic');
- const full=layout.querySelector('#full');
- const map=document.createElement('div'),side=document.createElement('aside');
- map.className='sm-trail';side.className='sm-aside';
- side.setAttribute('aria-label',T.myTests);
- const main=document.createElement('div');main.className='sm-main';
- const featured=document.createElement('section');featured.className='sm-current panel';
+ const J=T.j,layout=root.querySelector('.route-layout');
+ const methodsPanel=layout.querySelector('#methods'),rec=layout.querySelector('.choose-topic');
+ const full=layout.querySelector('#full'),library=root.querySelector('.library');
+ const map=document.createElement('div');
+ map.className='sm-trail';
  const extra={};
  for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
  const combined={...p,...extra};
- const selected=Object.values(combined).filter(x=>!x.derived).sort((a,b)=>b.at-a.at)[0];
- function showSaved(x){
-  const k=x.kind;
-  if(records.extra(k)){
-   const t=T.records.tests[k],path=window.smTestPaths?.[k];
-   featured.innerHTML='<div class="eyebrow">'+esc(t[0])+' · '+date(x.at)+'</div>'+records.show(x)+
-    (path?'<div class="sm-bar"><a href="'+esc(path)+'">'+esc(T.again)+' '+T.arrow+'</a></div>':'');
+ const ordered=k=>account?.orders.some(o=>o.source===({disc:'disc',bf:'bigfive',career:'career',at:'attachment'})[k]);
+ const name=k=>records.extra(k)?records.title(k):M.titles[k];
+ const localPath=x=>{
+  const target={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[x.kind];
+  return target&&!x.derived&&matchesLocal(x,local)?target:'';
+ };
+ const destination=x=>!ordered(x.kind)&&localPath(x)||'#result-'+x.kind;
+ const reveal=(id,k)=>{
+  if(Object.hasOwn(combined,k)){
+   const x=combined[k],href=destination(x);
+   location.assign(href.startsWith('#')||matchesLocal(x,read())?href:'#result-'+k);
+   return true;
+  }
+  if(awaiting(k)){root.querySelector('#import')?.scrollIntoView({block:'start'});return true}
+  return false;
+ };
+ const requested=location.hash.match(/^#result-([a-z]+)$/)?.[1];
+ const selected=Object.hasOwn(combined,requested)?combined[requested]:null;
+ if(selected&&localPath(selected)&&!ordered(requested)&&matchesLocal(selected,read())){
+  // A deep link from another test replaces only the intermediate cabinet URL.
+  location.replace(localPath(selected));
+  return;
+ }
+ window.smAccount(map,{profile:combined,historyRows:rows,openSaved:reveal,
+  paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
+ if(map.dataset.ready){
+  lastCount=count;
+  const title=root.querySelector('.page-title'),info=root.querySelector('#import');
+  title.querySelector('h1').textContent=T.title;
+  if(account)title.querySelector('.shortcuts').insertAdjacentHTML('afterbegin','<a href="#history">'+icon('history',17)+esc(T.history)+'</a>');
+  if(selected){
+   // Older records may have totals only. Never invent answer pairs, a checkout
+   // code or a hidden curve. Encrypted records use their dedicated unlock flow.
+   const x=selected,k=x.kind;
+   viewKind=k;
+   const panel=document.createElement('section');
+   panel.className='sm-current panel';
+   panel.innerHTML='<div class="sm-details-head">'+esc(name(k))+' · '+date(x.at)+'</div>';
+   if(records.extra(k)){
+    const href=window.smTestPaths?.[k];
+    panel.insertAdjacentHTML('beforeend',records.show(x)+(href?'<a href="'+esc(href)+'">'+esc(T.again)+' '+T.arrow+'</a>':''));
+   }else{
+    const report=freeReading(M,T,x,journeyCopy);
+    if(k==='disc'){
+     const original=methodsPanel.querySelector('#step-disc');
+     const graph=document.createElement('div');graph.id='step-disc';
+     original.querySelector('summary').remove();
+     graph.append(...original.childNodes);panel.append(graph);
+     const key=M.discKey(x.v);
+     if(key&&!ordered(k)){
+      const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
+      const scores=discChartScores(x.v,savedFor(x)?.discMost);
+      panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+     }
+    }else{
+     panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+
+      details(x)+'<div class="sm-bar">'+reportLink(x)+'<a href="'+paths[k]+'">'+esc(T.again)+' '+T.arrow+'</a></div>');
+    }
+    const jump=localPath(x);
+    const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
+     k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
+    panel.insertAdjacentHTML('beforeend','<div class="sm-bar">'+freeButton(x,'free:'+k)+
+     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(J.openScore)+' '+esc(name(k))+'</a>':'')+'</div>'+
+     report.sections.map(([head,...lines])=>'<section class="sm-reading"><h3>'+esc(head)+'</h3>'+lines.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>').join('')+
+     (report.note?'<small>'+esc(report.note)+'</small>':'')+'<div class="sm-links">'+related+'</div>');
+   }
+   const back=document.createElement('a');back.href='#methods';back.textContent=T.title;
+   title.querySelector('h1').replaceChildren(back);
+   layout.replaceChildren(panel,map);
+   layout.classList.add('sm-detail');
+   if(info)layout.after(info);
+   root.querySelector('.more')?.remove();
    return;
   }
-  const report=freeReading(M,T,x,journeyCopy);
-  const localMatch=matchesLocal(x,local);
-  const detailsPath={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[k];
-  const jump=localMatch&&detailsPath?'<a class="btn" data-checkout="'+k+'" href="'+detailsPath+'">'+esc(J.openScore)+' '+esc(M.titles[k])+'</a>':'';
-  const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
-   k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
-  const title=esc(report.title),lead=esc(report.intro);
-  featured.innerHTML='<div class="eyebrow">'+esc(M.titles[k])+' · '+date(x.at)+'</div><h2>'+title+'</h2>'+
-   '<p class="sm-lead">'+lead+'</p><div class="sm-bar">'+jump+reportLink(x)+'</div>'+
-   '<details><summary>'+esc(J.scales)+'</summary>'+details(x)+'</details>'+
-   '<div class="sm-links">'+related+'</div><div class="sm-bar">'+freeButton(x,'free:'+k)+'</div>';
- }
- if(selected)showSaved(selected);
- const reveal=(id,k,fromList)=>{
-  if(!Object.hasOwn(combined,k)){
-   if(account&&available.some(x=>x.kind===k)){
-    root.querySelector('#import').scrollIntoView({block:'start'});
-    return true;
-   }
-   return false;
+  const done=path.filter(k=>p[k]).concat(Object.keys(extra));
+  const resultRows=done.map(k=>{
+   const x=combined[k],extended=records.extra(k),href=destination(x);
+   const meta=x.derived?T.derived:date(x.at);
+   const lead=extended?'':freeReading(M,T,x,journeyCopy).title;
+   const glyph=extended?icon(k==='anxiety'?'lock':'check',21):chart(x);
+   return '<a class="sm-result-row" href="'+href+'"'+(href.startsWith('#')?'':' data-checkout="'+k+'"')+'>'+
+    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
+    (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
+  }).join('');
+  const pending=path.filter(k=>!p[k]);
+  if(!count)pending.sort((a,b)=>Number(b==='disc')-Number(a==='disc'));
+  const pendingRows=pending.map(k=>{
+   const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
+   return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
+    '<span class="sm-label"><strong>'+esc(name(k))+'</strong><span>'+esc(hint)+'</span></span>'+
+    '<small class="duration">'+(awaiting(k)?esc(T.importLocal):icon('clock',14)+esc(minutes(k)))+'</small>'+icon('right',16)+'</a>';
+  }).join('');
+  const progress=count+J.sep+'5';
+  const headingText=T.lang==='ru'&&done.length?'Мои результаты':T.myTests;
+  methodsPanel.className='panel sm-results';
+  methodsPanel.innerHTML='<div class="row"><h2>'+esc(headingText)+'</h2><small title="'+esc(T.full)+'">'+progress+'</small></div><div>'+resultRows+
+   (done.length&&pendingRows?'<h3 class="sm-remaining">'+esc(T.lang==='ru'?'Осталось пройти':leftLabel)+'</h3>':'')+pendingRows+'</div>'+
+   '<small>'+esc(T.overlap)+'</small>';
+  for(const a of rec.querySelectorAll('a[href^="#step-"]')){
+   const x=combined[a.hash.slice(6)];
+   if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
   }
-  if(k==='disc'){
-   // The full result page reads disc.last. Another tab may have replaced it.
-   if(fromList&&matchesLocal(combined[k],read()))return false;
-   openStep(methodsPanel.querySelector('#step-disc'));return true;
+  full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
+   [1,2,3,4,5].map(i=>'<i'+(i<=count?' class="filled"':'')+'></i>').join('')+'</div></div>');
+  if(T.lang==='ru'){
+   full.querySelector('.eyebrow').innerHTML=icon('spark',17)+'Полный портрет';
+   full.querySelector('h2').textContent='Как ваши черты связаны между собой';
+   full.querySelector('p').textContent='Один разбор пяти методик с примерами для работы, общения и близких отношений.';
   }
-  if(matchesLocal(combined[k],local)&&['bf','career','tp'].includes(k))return false;
-  showSaved(combined[k]);featured.scrollIntoView({block:'start'});return true;
- };
- // The signed-in map reflects saved results. Pending imports stay on this device.
- window.smAccount(map,{profile:combined,historyRows:rows,sidebar:side,openSaved:reveal,paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
- if(map.dataset.ready){
-  // The account remains usable without the map script or when scripts are cached across a release.
-  layout.before(map);
-  const info=root.querySelector('#import');
-  if(canImport&&(account||selected)){
+  const main=document.createElement('div'),side=document.createElement('div');
+  main.className='sm-main';side.className='sm-main sm-summary';
+  main.append(methodsPanel);
+  if(canImport){
    info.classList.add('sm-import');
-   if(account)main.append(info);
-   else{
-    // Keep the guest's featured result above the save prompt.
-    const sourceText=info.querySelector('.source').firstChild;
-    if(sourceText?.nodeType===Node.TEXT_NODE)sourceText.remove();
-   }
+   if(account)main.prepend(info);
+   else main.append(info);
   }
-  const ring=layout.querySelector('.ring');
-  methodsPanel.querySelector('h2').textContent=T.lang==='ru'?'Разделы полного портрета':T.full+' · '+T.myTests;
-  methodsPanel.querySelector('.row a').replaceWith(ring);
-  if(selected)main.append(featured);
-  if(selected&&canImport&&!account)main.append(info);
-  main.prepend(methodsPanel);
-  main.append(rec,full);
-  // Keep the two desktop stacks independent. The same panels stay in reading order on narrow screens.
-  const library=root.querySelector('.library');
-  const primary=document.createElement('div'),secondary=document.createElement('div');
-  primary.className=secondary.className='sm-column';
-  primary.append(main,library.querySelector('#reports'));
-  secondary.append(side,...library.children);
-  layout.replaceChildren(primary,secondary);
-  library.remove();
+  main.append(rec);
+  side.append(full);
+  layout.before(map);
+  layout.classList.add('sm-dashboard');
+  layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
-  if(/^#result-[a-z]+$/.test(location.hash)){
-   const k=location.hash.slice(8);
-   if(k==='disc'&&combined.disc){
-    requestAnimationFrame(()=>openStep(methodsPanel.querySelector('#step-disc')));
-   }else if(Object.hasOwn(combined,k)){
-    showSaved(combined[k]);requestAnimationFrame(()=>featured.scrollIntoView({block:'start'}));
-   }
-   history.replaceState(null,'',location.pathname);
-  }
-  lastCount=count;
   return;
  }
 }
@@ -1291,7 +1571,10 @@ if(window.smAccount){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   run(()=>reportInfo(k));
+   if(link.matches('.sm-result-row')){
+     render();
+     msg(T.changed,true);
+   }else run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -1350,8 +1633,19 @@ if(window.smAccount){
      }
    });
  });
+ // Saved summaries have their own history entry. Keep #reports, #import and browser Back usable.
+ window.addEventListener('hashchange',()=>{
+   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
+   render();
+   const target=location.hash&&document.getElementById(location.hash.slice(1));
+   if(target)target.scrollIntoView({block:'start'});
+   else window.scrollTo({top:0,behavior:'instant'});
+ });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- window.addEventListener('pagehide',()=>{root.replaceChildren();inside.replaceChildren()});
+ window.addEventListener('pagehide',()=>{
+   document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+   root.replaceChildren();inside.replaceChildren();
+ });
  run(async()=>{
    try{
      if(loginTicket!==null){
@@ -1376,4 +1670,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Mój profil","login":"Zaloguj się","logout":"Wyloguj się","loading":"Wczytywanie wyników…","noscript":"Włącz JavaScript, aby się zalogować i zapisać wyniki.","go":"Przejdź do konta","intro":"Zapisz wyniki, zobacz ich powiązania i znajdź kupione raporty.","savedIntro":"Twoje zapisane wyniki i raporty osobiste.","ready":"Sprawdź, jak łączą się wyniki pięciu testów.","device":"Na tym urządzeniu","importLocal":"Dodaj wyniki z urządzenia","saveLogin":"Zaloguj się i zapisz wyniki","mailLogin":"Logowanie przez e-mail","found":"Wybierz wyniki do dodania z tego urządzenia.","next":"Kolejny test","resume":"Kontynuuj od pytania 41","minutes":"{n} min","ahead":"Do zrobienia","derived":"Z Wielkiej Piątki","free":"Rozwiąż bezpłatnie","myTests":"Moje testy","overlap":"Wielka Piątka zawiera 40 pytań o temperament. Po ukończeniu otrzymasz oba wyniki.","reports":"Moje raporty","freeReports":"Bezpłatne raporty","purchases":"Zakupy","freeEmpty":"Wypełnij test, aby pobrać pierwszy bezpłatny raport.","freeError":"Nie udało się utworzyć pliku PDF. Spróbuj ponownie.","emptyReports":"Tutaj pojawią się opłacone raporty osobiste.","orderEmail":"Zaloguj się adresem użytym przy zakupie.","retention":"Pobierz pliki PDF w ciągu 30 dni od wysyłki.","refresh":"Sprawdź stan","findReports":"Zaloguj się i znajdź raporty","download":"Pobierz PDF do","checkMail":"Sprawdź pocztę. Gotowe raporty pojawią się tutaj.","history":"Historia","historyInfo":"Pierwszy zapisany wynik każdego testu wyznacza trasę. Powtórzenie testu aktualizuje wynik. Wpisy są przechowywane przez 365 dni.","remove":"Usuń wpis","erase":"Usuń profil i wyloguj się","removeQ":"Usunąć wpis?","eraseQ":"Usunąć profil?","removeInfo":"Wpis zniknie z historii.","eraseInfo":"Usuniemy zapisane wyniki i zakończymy wszystkie sesje.","stays":"Zamówienia i dane lokalne pozostaną.","deleted":"Usunięto.","stable":"Stabilność emocjonalna","mixed":"Styl mieszany bez wyraźnej przewagi","below":"poniżej średniej","average":"w normie","above":"powyżej średniej","diff":"Różnica wyborów od −24 do +24","percentiles":"Szacunkowe centyle BFAS","scales":"Punkty na 20","means":"Średnie na 5","negotiation":"Jak negocjuję","tasks":"Jakie zadania mnie interesują","intimacy":"Jak rozmawiam o bliskości","pressure":"Co się zmienia pod presją","team":"Jak pracuję w zespole","social":"Wyróżnia się styl I, a entuzjazm przewyższa asertywność. Nawiązanie kontaktu może być łatwiejsze niż podanie ceny. Zapisz wcześniej minimalne warunki.","ask":"Przed ofertą zapytaj, co jest najważniejsze dla rozmówcy.","pause":"Jeśli chcesz ustąpić dla spokoju, poproś o czas na sprawdzenie terminów.","terms":"Wymień ważny warunek i zaproponuj opcje.","plan":"Porównaj dwa zadania. Czy plan ułatwia rozpoczęcie?","trial":"Wypróbuj krótkie zadanie. Co pomaga zacząć bez dokładnego planu?","anxiety":"Czekanie na odpowiedź może budzić lęk.","distance":"Trudna rozmowa może wymagać dystansu.","support":"Przypomnij sobie prośbę o wsparcie.","simple":"Zacznij od jednej konkretnej, prostej prośby.","clarify":"Wyraź prośbę i zapytaj, co odpowiada drugiej osobie.","rush":"Możesz chcieć załatwić sprawę od razu.","usual":"Pomyśl, jak zwykle dochodzisz do porozumienia.","rethink":"Pod presją odczekaj dziesięć minut i porównaj obie wersje odpowiedzi.","urgent":"Sprawdź, czy inni widzą tę samą pilność.","pitch":"Przedstaw pomysł zespołowi i oceń, czy sama praca dała ci radość.","project":"Wybierz ciekawe zadanie i ustal oczekiwany wynik.","send":"Wyślemy link i kod. Użyj adresu z zamówienia.","consentLogin":"Zgadzam się na przetwarzanie danych do logowania i wyszukiwania zamówień.","getLink":"Wyślij link i kod","inbox":"Sprawdź pocztę","codeHint":"Kliknij link lub wpisz kod. Oba są ważne 10 minut.","code":"Kod z wiadomości","resend":"Zmień adres lub wyślij ponownie","cookie":"Zezwól na pliki cookie i zaloguj się ponownie.","switchQ":"Zmienić konto?","switchTo":"Zmień konto","saveTitle":"Zapisz moje wyniki","choose":"Wybierz tylko własne testy. Zapiszemy datę i wyniki skal.","consentSave":"Zgadzam się na przechowywanie wyników przez 365 dni i użycie ich do stworzenia profilu.","save":"Zapisz wybrane","select":"Wybierz co najmniej jeden wynik.","saved":"Zapisano wyniki i trasę.","consentTitle":"Przetwarzanie danych","signedOut":"Wylogowano. Dane lokalne pozostały.","refreshed":"Odświeżono raporty.","full":"Pełny profil osobowości","pages":"Osobisty PDF po rosyjsku · 10 stron","pitchPdf":"Negocjowanie ceny, wybór zadań i przerwy w sporze. Przykładowe zdania i plan na cztery tygodnie.","sample":"Zobacz przykładowy PDF","price":"Cena","credited":"Odliczono","due":"Do zapłaty","creditRule":"Odliczamy osobiste raporty opłacone w rublach na ten adres bez zwrotów. Jednorazowy zakup na adres.","calc":"Zaloguj się i sprawdź kwotę","checkout":"Zamów za","noCharge":"Odbierz bez dopłaty","needAll":"Przed zamówieniem zapisz pięć sekcji profilu.","snapshot":"PDF powstaje z ostatnich zapisanych wyników. Powtórzenie testów go nie zmieni.","delivery":"PDF po rosyjsku wyślemy e-mailem w ciągu 24 godzin.","name":"Imię zapisane alfabetem łacińskim lub cyrylicą","consentBuy":"Zgadzam się na przetwarzanie danych do przygotowania i wysyłki raportu.","accept":"Akceptuję warunki sprzedaży.","pay":"Zapłać","preparing":"Bez dopłaty. Przygotowujemy raport.","readyPdf":"Raport gotowy w sekcji Moje raporty.","failed":"Płatność niedokończona. Spróbuj ponownie.","verifying":"Sprawdzamy płatność. Raport pojawi się tutaj i w poczcie.","transfer":"Dodaj wyniki do profilu","transferNote":"Dwie oceny i data zostaną przeniesione w tej karcie. Zapis na serwerze jest opcjonalny.","storage":"Zezwól na zapis danych witryny.","authPolicy":"Link i czterocyfrowy kod są ważne 10 minut. Użycie jednego unieważnia oba. E-mail identyfikuje zamówienia i odliczenia. Bezpieczny plik cookie utrzymuje sesję do 400 dni od każdej wizyty. Wyloguj się na wspólnym urządzeniu.","historyPolicy":"Za oddzielną zgodą zapisujemy rodzaj testu, datę i wyniki na 365 dni do historii i zaleceń, bez pojedynczych odpowiedzi. Możesz usunąć wpis lub profil. Zamówienia i dane lokalne pozostaną. W sprawie danych zamówień skontaktuj się z nami.","orderPolicy":"Obejmuje DISC, Wielką Piątkę, karierę i przywiązanie. Temperament wynika z dwóch cech Wielkiej Piątki. Osobne raporty nie są wliczone. Prezenty, pakiety, pary i firmy wyłączono z odliczenia ograniczonego do ceny.","deliveryPolicy":"Używamy adresu, imienia i wyników. Pobieranie przez 30 dni. Dane do tworzenia usuwamy 30 dni po wysyłce lub po 7 dniach bez wpłaty. Obowiązują zwykłe terminy rozliczeń.","consentPolicy":"Osobno wyrażam zgodę na zbieranie, przechowywanie, użycie i usuwanie danych do logowania, zapisu i zamówień. Zgodę mogę wycofać u operatora.","refundPolicy":"Zasady zwrotów raportów osobistych dotyczą faktycznie wpłaconej kwoty.","limit":"Zbyt wiele prób. Poczekaj.","relogin":"Zaloguj się ponownie.","emailError":"Sprawdź adres e-mail.","mailError":"Błąd wysyłki. Odczekaj minutę.","badCode":"Sprawdź kod. Po 10 minutach poproś o nowy e-mail.","codeLimit":"Brak prób. Użyj linku z poczty.","badLink":"Link nieważny lub użyty. Poproś o nowy.","wrongAccount":"Link prowadzi do innego konta.","badName":"Użyj alfabetu łacińskiego lub cyrylicy i potwierdź zgodę.","changed":"Wyniki lub cena uległy zmianie. Odśwież stronę.","owned":"Już zamówiono. Sprawdź Moje raporty.","open":"Inne zamówienie w toku. Odczekaj godzinę.","pending":"Tworzenie linku. Odczekaj minutę.","file":"Plik niedostępny. Sprawdź pocztę.","data":"Sprawdź dane testu.","missing":"Zapisz wszystkie wyniki.","fullHistory":"Masz 200 wpisów. Usuń stary.","disabled":"Zamówienia niedostępne. Zapisano postęp.","bank":"Bank nie utworzył linku. Spróbuj później.","offline":"Sprawdź połączenie i spróbuj ponownie.","whyDisc":"Jak komunikujesz się z innymi?","whyBigFive":"Co pomaga ci bronić swojego zdania pod presją?","whyTemperament":"Jak reagujesz na zmiany?","whyCareer":"Porównaj swoje zainteresowania ze sposobem rozwiązywania problemów.","whyAttachment":"Jak prosisz o wsparcie i wyznaczasz granice?","journey":"Moje konto","interests":"Co Cię teraz interesuje?","topicCareer":"Kariera","topicPair":"Relacje","topicTalk":"Komunikacja","careerQuestion":"Jaka praca mnie wciągnie?","pairQuestion":"Jak rozmawiać o bliskości?","talkQuestion":"Jak bronić swoich warunków?","remaining":"Pozostałe testy: {n}","summit":"Szczyt zdobyty!","filled":"Ukończone sekcje: {n} z 5","replay":"Odtwórz wejście na szczyt","goal":"Twój cel","report":"Raport","moreTests":"Inne testy","outside":"Te bezpłatne testy nie zmieniają postępu w profilu.","discSync":"Zapisz wykres DISC","discNetOnly":"Z tego podejścia zachował się tylko profil wynikowy. Jeśli odpowiedzi są nadal w innej przeglądarce, otwórz w niej swoje konto i wybierz „Zapisz wykres DISC”.","again":"Powtórz test","careerBenefit":"Poznaj swoje zainteresowania i otrzymaj trzy propozycje zawodów oraz zadanie, które pozwoli wypróbować jeden z nich.","pairBenefit":"Sprawdź, jak reagujesz na dystans w związku i jak prosić o wsparcie.","talkBenefit":"Zobacz, jak Twój styl komunikacji wpływa na negocjacje i decyzje.","matchNeeded":"Do zamówienia potrzebne są odpowiedzi na tym urządzeniu. Jeśli ich nie ma, powtórz test.","combineTests":"Połącz wynik testu „{test}” z Wielką Piątką, aby zobaczyć, jak się ze sobą wiążą, i uzyskać praktyczną wskazówkę.","helpLogin":"Nie otrzymuję kodu logowania","helpOrder":"Płatności i zwroty","reportPrice":"7,99 USD","allTests":"Wszystkie testy","anxietyTitle":"Siedem spokojnych wieczorów","anxietyOpen":"Otwórz zeszyt","lang":"pl","locale":"pl-PL","arrow":"→","names":{"disc":["Dominacja","Wpływ","Stałość","Sumienność"],"bf":["Otwartość na doświadczenie","Sumienność","Ekstrawersja","Ugodowość","Neurotyczność","Intelekt","Wyobraźnia i estetyka","Pracowitość","Systematyczność","Entuzjazm","Asertywność","Współczucie","Uprzejmość","Wybuchowość","Lękliwość"],"tp":["Ekstrawersja","Stabilność emocjonalna"],"career":["Zajęcia praktyczne","Badania","Twórczość","Pomaganie innym","Przedsiębiorczość","Organizacja"],"at":["Lęk w relacjach","Unikanie bliskości"]},"titles":{"disc":"DISC","bf":"Wielka Piątka","tp":"Temperament","career":"Wybór zawodu","at":"Przywiązanie"},"flat":"Wszystkie kierunki otrzymały tyle samo punktów","weak":"Wciąż nie ma wyraźnego zainteresowania","reasons":{"disc":"Jak komunikujesz się z innymi?","bf":"Co pomaga ci bronić swojego zdania pod presją?","tp":"Jak reagujesz na zmiany?","career":"Porównaj swoje zainteresowania ze sposobem rozwiązywania problemów.","at":"Jak prosisz o wsparcie i wyznaczasz granice?"},"sampleUrl":"../../ru/portrait/example.pdf","take":"Zacznij test","continueTest":"Kontynuuj test Wielkiej Piątki","email":"E-mail","delete":"Usuń","offer":"Regulamin sprzedaży","freeModule":"free-report.js?v=3920f84d588a","freeDownload":"Pobierz PDF","freeWait":"Przygotowujemy PDF…","j":{"p1":"Siła charakteru","p2":"Nowe horyzonty","p3":"Wewnętrzny ogień","p4":"Harmonia","route":"Trasa","tests":"Moje testy","reports":"Raporty","ideas":"Odkrycia","awards":"Osiągnięcia","optional":"Opcjonalnie","result":"Wynik","open":"Otwórz","first":"Pierwszy krok","joined":"Nowe połączenie","three":"Trzy szczyty","how":"Jak zdobyć","won":"Zdobyto","nextPrize":"Kolejna nagroda","bought":"Raport kupiony","one":"Ukończ dowolny test na jednym z trzech głównych szczytów.","pair":"Ukończ oba testy z jednej z poniższych par.","all":"Ukończ wszystkie sekcje tego szczytu.","summit":"Ukończ dziesięć głównych sekcji. Harmonia jest opcjonalna.","complete":"Wszystkie trzy główne szczyty zdobyte!","c1":"Kiedy Twój styl komunikacji pomaga Ci zabrać głos w grupie?","c2":"Kiedy ktoś w zespole się martwi, udzielasz rady czy najpierw słuchasz?","c3":"Jak łączysz logikę i emocje podczas trudnej rozmowy?","c4":"Co sprawia, że wybierasz jedno zadanie zamiast innego?","start":"Wybierz pierwszy test na mapie","prev":"Poprzedni szczyt","next":"Następny szczyt","jump":"Pomiń","reached":"Szczyt zdobyty","two":"1 test, 2 sekcje","firstStop":"Pierwszy punkt","nextStop":"Kolejny punkt","save":"Zapisz na koncie","here":"Kontynuuj na innym urządzeniu.","savePrivate":"Przenieś wynik do tej karty i ustaw hasło, aby go zapisać.","resume":"Możesz zapisać wszystkie 11 wyników. Zaloguj się tym samym adresem e-mail, aby odzyskać trasę i osiągnięcia.","choose":"Wybierz test","plan":"Plan rozwoju","scales":"Wyniki na skalach","pickReport":"Wybierz raport","from":"od","socMid":"Środek skali","or":"lub","noType":"Brak wyraźnego typu","max20":"Do 20 punktów na każdej skali.","openScore":"Zobacz wynik","selectAll":"Zaznacz wszystko","selectOther":"Zaznacz wszystko poza testem lęku","clear":"Odznacz","privateConsent":"Zgadzam się na przechowywanie daty, informacji o ukończeniu testu i zaszyfrowanego wyniku GAD-7.","password":"Utwórz hasło do tego wyniku","length":"Co najmniej 10 znaków. Zachowaj hasło do użycia na innych urządzeniach. Nie można go odzyskać e-mailem.","repeat":"Powtórz hasło","decrypt":"Hasło do tego wyniku","unsupported":"Przeglądarka musi obsługiwać Web Crypto.","mismatch":"Sprawdź długość i zgodność haseł.","wrong":"Nie udało się otworzyć wyniku. Sprawdź hasło.","history":"Pierwszy zapisany wynik każdego testu wyznacza trasę. Powtórzenie testu aktualizuje wynik. Wpisy są przechowywane przez 365 dni.","privacy":"Odpowiedzi i notatki pozostają w przeglądarce. Statystyki obejmują tylko rozpoczęcie i ukończenie testu. Możesz osobno zapisać na koncie datę i zaszyfrowany wynik GAD-7. Tylko Ty znasz hasło.","noNew":"Brak nowych wyników w tej karcie. Wróć do testu, aby zapisać wynik.","need":"Przed zamówieniem zapisz pięć sekcji profilu.","saveOk":"Zapisano wyniki i trasę.","account":"Moje konto","lang":"pl","close":"Zamknij","derived":"Z Wielkiej Piątki","nextTest":"Kolejny test","overlap":"Wielka Piątka zawiera 40 pytań o temperament. Po ukończeniu otrzymasz oba wyniki.","transferNote":"Dwie oceny i data zostaną przeniesione w tej karcie. Zapis na serwerze jest opcjonalny.","testsTitle":"Moje testy","storage":"Zezwól na zapis danych witryny.","credit":"Odliczamy osobiste raporty opłacone w rublach na ten adres bez zwrotów. Jednorazowy zakup na adres.","full":"Pełny profil osobowości","report":"Raport","quick":"9 min","paidPair":"DISC w duecie","team":"DISC dla zespołu","duo":"Wielka Piątka we dwoje","eqName":"Inteligencja emocjonalna","eqCount":"Każdy pasek pokazuje, ile razy przy czterech stwierdzeniach pojawiła się odpowiedź „Często” lub „Zawsze”.","mixed":"Brak wyraźnego typu","iqLabels":["Układy figur","Myślenie przestrzenne","Rozumowanie liczbowe","Rozumowanie słowne"],"iqPoints":"Punkty za ćwiczenia","iqRight":"Poprawne","iqSkip":"Pominięte","iqInfo":"Skala od 40 do 160 ma charakter orientacyjny. Nie ma jeszcze norm wiekowych. Wynik nie jest pomiarem IQ.","sep":" / "},"disc":{"intro":{"D":"Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla ciebie widoczne efekty i swoboda zmiany planu.","I":"Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje ci energii, a rutyna szybko męczy.","S":"Dotrzymujesz słowa, kończysz rozpoczęte sprawy i pomagasz innym się porozumieć. Cenisz zaufanie i przewidywalność.","C":"Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana twoja praca.","DI":"Szybko wyznaczasz kierunek i pociągasz za sobą innych. W przypływie entuzjazmu możesz obiecać więcej, niż zespół zdąży zrobić.","DC":"Dzielisz złożony problem na części i sprawdzasz założenia planu. Twoje pytania czasem brzmią ostrzej, niż zamierzasz.","DS":"Lubisz samodzielnie wybierać drogę do celu. Gdy priorytety są jasne, konsekwentnie doprowadzasz sprawy do końca.","ID":"Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje ci czasu na szczegóły.","IS":"Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa ci powiedzieć komuś, że musi poprawić swoją pracę.","IC":"Umiesz przedstawić pomysł tak, że zapada w pamięć, i poprzeć go faktami. Przed wystąpieniem lubisz jeszcze raz wszystko sprawdzić.","SI":"Wysłuchujesz obu stron i znajdujesz wspólny punkt widzenia. Czasami zachowujesz własne zastrzeżenia dla siebie.","SC":"Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może cię wybić z rytmu.","SD":"Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno cię przekonać do zmiany zdania.","CD":"Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.","CS":"Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.","CI":"Zgłębiasz trudne tematy i potrafisz je prosto wyjaśnić. Czasem czekasz z przedstawieniem wniosków, aż sprawdzisz ostatni szczegół."},"display":{"how":"Jak czytać wykres","net":"Wynik"},"keys":{"D":"Dominacja","I":"Wpływ","S":"Stałość","C":"Sumienność"},"again":"Zrób test ponownie","buy":"Kup raport za {price}","ui":{"report.graphTitle":"Profil DISC","report.graphAria":"Wykres profilu DISC","report.legendNet":"Profil wynikowy","report.legendMost":"Styl adaptowany","report.legendLeast":"Styl naturalny","report.statsTitle":"Nasilenie stylów","report.traits":"Kluczowe cechy","report.howto":"\u003cb>Jak czytać wykres.\u003c/b> Profil wynikowy to różnica między odpowiedziami „najbardziej” i „najmniej”. Styl adaptowany pokazuje, jak starasz się zachowywać w pracy. Styl naturalny – jak zachowujesz się, kiedy się nad tym nie zastanawiasz. Wartości powyżej środka skali (50%) uznaje się za wyraźnie zaznaczone."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 typów osobowości",4,5],"socionics":["Socjonika",4,32],"enneagram":["Enneagram",9,20],"anxiety":["Test na lęk",1,21]},"labels":["Towarzystwo","Samotność","Fakty","Możliwości","Logika","Wartości","Plan","Elastyczność"],"names":["Organizator działań","Aktywny odkrywca","Opiekun grupy","Twórca atmosfery","Projektant strategii","Inicjator pomysłów","Mentor zespołu","Łącznik idei","Strażnik porządku","Eksperymentator","Pewne wsparcie","Obserwator detali","Projektant systemów","Niezależny badacz","Przewodnik zmian","Poszukiwacz sensu"],"types":["Perfekcjonista","Pomocnik","Zdobywca","Indywidualista","Obserwator","Lojalista","Entuzjasta","Lider","Mediator"],"socio":["ESI (Dreiser) · Introwertyk etyczno-sensoryczny","SEI (Dumas) · Introwertyk sensoryczno-etyczny","LSI (Maksym Gorki) · Introwertyk logiczno-sensoryczny","SLI (Gabin) · Introwertyk sensoryczno-logiczny","EII (Dostojewski) · Introwertyk etyczno-intuicyjny","IEI (Jesienin) · Introwertyk intuicyjno-etyczny","LII (Robespierre) · Introwertyk logiczno-intuicyjny","ILI (Balzac) · Introwertyk intuicyjno-logiczny","ESE (Hugo) · Ekstrawertyk etyczno-sensoryczny","SEE (Napoleon) · Ekstrawertyk sensoryczno-etyczny","LSE (Stirlitz) · Ekstrawertyk logiczno-sensoryczny","SLE (Żukow) · Ekstrawertyk sensoryczno-logiczny","EIE (Hamlet) · Ekstrawertyk etyczno-intuicyjny","IEE (Huxley) · Ekstrawertyk intuicyjno-etyczny","LIE (Jack London) · Ekstrawertyk logiczno-intuicyjny","ILE (Don Kichot) · Ekstrawertyk intuicyjno-logiczny"],"axes":[["Introwersja","Ekstrawersja"],["Sensoryka","Intuicja"],["Etyka","Logika"],["Struktura","Elastyczność"]],"topics":["Samoświadomość","Pauza przed odpowiedzią","Sprawdzanie przypuszczeń","Udzielanie wsparcia","Rozmowa o uczuciach"],"levels":["Minimalne objawy lęku","Łagodne objawy lęku","Umiarkowane objawy lęku","Silne objawy lęku"],"note":["Odpowiedzi i notatki pozostają w przeglądarce. Statystyki obejmują tylko rozpoczęcie i ukończenie testu. Możesz osobno zapisać na koncie datę i zaszyfrowany wynik GAD-7. Tylko Ty znasz hasło.","Wynik pokazuje częstość objawów w ciągu dwóch tygodni. Nie stanowi diagnozy ani opisu osobowości.","Jeśli lęk trwa lub utrudnia życie, skonsultuj się z lekarzem lub psychologiem. W razie nagłego zagrożenia dzwoń na lokalny numer alarmowy.","Omów wynik ze specjalistą. Podaj niedawny przykład tego, co sprawia Ci trudność."]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Mój profil","login":"Zaloguj się","logout":"Wyloguj się","loading":"Wczytywanie wyników…","noscript":"Włącz JavaScript, aby się zalogować i zapisać wyniki.","go":"Przejdź do konta","intro":"Zapisz wyniki, zobacz ich powiązania i znajdź kupione raporty.","savedIntro":"Twoje zapisane wyniki i raporty osobiste.","ready":"Sprawdź, jak łączą się wyniki pięciu testów.","device":"Na tym urządzeniu","importLocal":"Dodaj wyniki z urządzenia","saveLogin":"Zaloguj się i zapisz wyniki","mailLogin":"Logowanie przez e-mail","found":"Wybierz wyniki do dodania z tego urządzenia.","next":"Kolejny test","resume":"Kontynuuj od pytania 41","minutes":"{n} min","ahead":"Do zrobienia","derived":"Z Wielkiej Piątki","free":"Rozwiąż bezpłatnie","myTests":"Moje testy","overlap":"Wielka Piątka zawiera 40 pytań o temperament. Po ukończeniu otrzymasz oba wyniki.","reports":"Moje raporty","freeReports":"Bezpłatne raporty","purchases":"Zakupy","freeEmpty":"Wypełnij test, aby pobrać pierwszy bezpłatny raport.","freeError":"Nie udało się utworzyć pliku PDF. Spróbuj ponownie.","emptyReports":"Tutaj pojawią się opłacone raporty osobiste.","orderEmail":"Zaloguj się adresem użytym przy zakupie.","retention":"Pobierz pliki PDF w ciągu 30 dni od wysyłki.","refresh":"Sprawdź stan","findReports":"Zaloguj się i znajdź raporty","download":"Pobierz PDF do","checkMail":"Sprawdź pocztę. Gotowe raporty pojawią się tutaj.","history":"Historia","historyInfo":"Pierwszy zapisany wynik każdego testu wyznacza trasę. Powtórzenie testu aktualizuje wynik. Wpisy są przechowywane przez 365 dni.","remove":"Usuń wpis","erase":"Usuń profil i wyloguj się","removeQ":"Usunąć wpis?","eraseQ":"Usunąć profil?","removeInfo":"Wpis zniknie z historii.","eraseInfo":"Usuniemy zapisane wyniki i zakończymy wszystkie sesje.","stays":"Zamówienia i dane lokalne pozostaną.","deleted":"Usunięto.","stable":"Stabilność emocjonalna","mixed":"Styl mieszany bez wyraźnej przewagi","below":"poniżej średniej","average":"w normie","above":"powyżej średniej","diff":"Różnica wyborów od −24 do +24","percentiles":"Szacunkowe centyle BFAS","scales":"Punkty na 20","means":"Średnie na 5","negotiation":"Jak negocjuję","tasks":"Jakie zadania mnie interesują","intimacy":"Jak rozmawiam o bliskości","pressure":"Co się zmienia pod presją","team":"Jak pracuję w zespole","social":"Wyróżnia się styl I, a entuzjazm przewyższa asertywność. Nawiązanie kontaktu może być łatwiejsze niż podanie ceny. Zapisz wcześniej minimalne warunki.","ask":"Przed ofertą zapytaj, co jest najważniejsze dla rozmówcy.","pause":"Jeśli chcesz ustąpić dla spokoju, poproś o czas na sprawdzenie terminów.","terms":"Wymień ważny warunek i zaproponuj opcje.","plan":"Porównaj dwa zadania. Czy plan ułatwia rozpoczęcie?","trial":"Wypróbuj krótkie zadanie. Co pomaga zacząć bez dokładnego planu?","anxiety":"Czekanie na odpowiedź może budzić lęk.","distance":"Trudna rozmowa może wymagać dystansu.","support":"Przypomnij sobie prośbę o wsparcie.","simple":"Zacznij od jednej konkretnej, prostej prośby.","clarify":"Wyraź prośbę i zapytaj, co odpowiada drugiej osobie.","rush":"Możesz chcieć załatwić sprawę od razu.","usual":"Pomyśl, jak zwykle dochodzisz do porozumienia.","rethink":"Pod presją odczekaj dziesięć minut i porównaj obie wersje odpowiedzi.","urgent":"Sprawdź, czy inni widzą tę samą pilność.","pitch":"Przedstaw pomysł zespołowi i oceń, czy sama praca dała ci radość.","project":"Wybierz ciekawe zadanie i ustal oczekiwany wynik.","send":"Wyślemy link i kod. Użyj adresu z zamówienia.","consentLogin":"Zgadzam się na przetwarzanie danych do logowania i wyszukiwania zamówień.","getLink":"Wyślij link i kod","inbox":"Sprawdź pocztę","codeHint":"Kliknij link lub wpisz kod. Oba są ważne 10 minut.","code":"Kod z wiadomości","resend":"Zmień adres lub wyślij ponownie","cookie":"Zezwól na pliki cookie i zaloguj się ponownie.","switchQ":"Zmienić konto?","switchTo":"Zmień konto","saveTitle":"Zapisz moje wyniki","choose":"Wybierz tylko własne testy. Zapiszemy datę i wyniki skal.","consentSave":"Zgadzam się na przechowywanie wyników przez 365 dni i użycie ich do stworzenia profilu.","save":"Zapisz wybrane","select":"Wybierz co najmniej jeden wynik.","saved":"Zapisano wyniki i trasę.","consentTitle":"Przetwarzanie danych","signedOut":"Wylogowano. Dane lokalne pozostały.","refreshed":"Odświeżono raporty.","full":"Pełny profil osobowości","pages":"Osobisty PDF po rosyjsku · 10 stron","pitchPdf":"Negocjowanie ceny, wybór zadań i przerwy w sporze. Przykładowe zdania i plan na cztery tygodnie.","sample":"Zobacz przykładowy PDF","price":"Cena","credited":"Odliczono","due":"Do zapłaty","creditRule":"Odliczamy osobiste raporty opłacone w rublach na ten adres bez zwrotów. Jednorazowy zakup na adres.","calc":"Zaloguj się i sprawdź kwotę","checkout":"Zamów za","noCharge":"Odbierz bez dopłaty","needAll":"Przed zamówieniem zapisz pięć sekcji profilu.","snapshot":"PDF powstaje z ostatnich zapisanych wyników. Powtórzenie testów go nie zmieni.","delivery":"PDF po rosyjsku wyślemy e-mailem w ciągu 24 godzin.","name":"Imię zapisane alfabetem łacińskim lub cyrylicą","consentBuy":"Zgadzam się na przetwarzanie danych do przygotowania i wysyłki raportu.","accept":"Akceptuję warunki sprzedaży.","pay":"Zapłać","preparing":"Bez dopłaty. Przygotowujemy raport.","readyPdf":"Raport gotowy w sekcji Moje raporty.","failed":"Płatność niedokończona. Spróbuj ponownie.","verifying":"Sprawdzamy płatność. Raport pojawi się tutaj i w poczcie.","transfer":"Dodaj wyniki do profilu","transferNote":"Dwie oceny i data zostaną przeniesione w tej karcie. Zapis na serwerze jest opcjonalny.","storage":"Zezwól na zapis danych witryny.","authPolicy":"Link i czterocyfrowy kod są ważne 10 minut. Użycie jednego unieważnia oba. E-mail identyfikuje zamówienia i odliczenia. Bezpieczny plik cookie utrzymuje sesję do 400 dni od każdej wizyty. Wyloguj się na wspólnym urządzeniu.","historyPolicy":"Za oddzielną zgodą zapisujemy rodzaj testu, datę i wyniki na 365 dni do historii i zaleceń, bez pojedynczych odpowiedzi. Możesz usunąć wpis lub profil. Zamówienia i dane lokalne pozostaną. W sprawie danych zamówień skontaktuj się z nami.","orderPolicy":"Obejmuje DISC, Wielką Piątkę, karierę i przywiązanie. Temperament wynika z dwóch cech Wielkiej Piątki. Osobne raporty nie są wliczone. Prezenty, pakiety, pary i firmy wyłączono z odliczenia ograniczonego do ceny.","deliveryPolicy":"Używamy adresu, imienia i wyników. Pobieranie przez 30 dni. Dane do tworzenia usuwamy 30 dni po wysyłce lub po 7 dniach bez wpłaty. Obowiązują zwykłe terminy rozliczeń.","consentPolicy":"Osobno wyrażam zgodę na zbieranie, przechowywanie, użycie i usuwanie danych do logowania, zapisu i zamówień. Zgodę mogę wycofać u operatora.","refundPolicy":"Zasady zwrotów raportów osobistych dotyczą faktycznie wpłaconej kwoty.","limit":"Zbyt wiele prób. Poczekaj.","relogin":"Zaloguj się ponownie.","emailError":"Sprawdź adres e-mail.","mailError":"Błąd wysyłki. Odczekaj minutę.","badCode":"Sprawdź kod. Po 10 minutach poproś o nowy e-mail.","codeLimit":"Brak prób. Użyj linku z poczty.","badLink":"Link nieważny lub użyty. Poproś o nowy.","wrongAccount":"Link prowadzi do innego konta.","badName":"Użyj alfabetu łacińskiego lub cyrylicy i potwierdź zgodę.","changed":"Wyniki lub cena uległy zmianie. Odśwież stronę.","owned":"Już zamówiono. Sprawdź Moje raporty.","open":"Inne zamówienie w toku. Odczekaj godzinę.","pending":"Tworzenie linku. Odczekaj minutę.","file":"Plik niedostępny. Sprawdź pocztę.","data":"Sprawdź dane testu.","missing":"Zapisz wszystkie wyniki.","fullHistory":"Masz 200 wpisów. Usuń stary.","disabled":"Zamówienia niedostępne. Zapisano postęp.","bank":"Bank nie utworzył linku. Spróbuj później.","offline":"Sprawdź połączenie i spróbuj ponownie.","whyDisc":"Jak komunikujesz się z innymi?","whyBigFive":"Co pomaga ci bronić swojego zdania pod presją?","whyTemperament":"Jak reagujesz na zmiany?","whyCareer":"Porównaj swoje zainteresowania ze sposobem rozwiązywania problemów.","whyAttachment":"Jak prosisz o wsparcie i wyznaczasz granice?","journey":"Moje konto","interests":"Co Cię teraz interesuje?","topicCareer":"Kariera","topicPair":"Relacje","topicTalk":"Komunikacja","careerQuestion":"Jaka praca mnie wciągnie?","pairQuestion":"Jak rozmawiać o bliskości?","talkQuestion":"Jak bronić swoich warunków?","remaining":"Pozostałe testy: {n}","summit":"Szczyt zdobyty!","filled":"Ukończone sekcje: {n} z 5","replay":"Odtwórz wejście na szczyt","goal":"Twój cel","report":"Raport","moreTests":"Inne testy","outside":"Te bezpłatne testy nie zmieniają postępu w profilu.","discSync":"Zapisz wykres DISC","discNetOnly":"Z tego podejścia zachował się tylko profil wynikowy. Jeśli odpowiedzi są nadal w innej przeglądarce, otwórz w niej swoje konto i wybierz „Zapisz wykres DISC”.","again":"Powtórz test","careerBenefit":"Poznaj swoje zainteresowania i otrzymaj trzy propozycje zawodów oraz zadanie, które pozwoli wypróbować jeden z nich.","pairBenefit":"Sprawdź, jak reagujesz na dystans w związku i jak prosić o wsparcie.","talkBenefit":"Zobacz, jak Twój styl komunikacji wpływa na negocjacje i decyzje.","matchNeeded":"Do zamówienia potrzebne są odpowiedzi na tym urządzeniu. Jeśli ich nie ma, powtórz test.","combineTests":"Połącz wynik testu „{test}” z Wielką Piątką, aby zobaczyć, jak się ze sobą wiążą, i uzyskać praktyczną wskazówkę.","helpLogin":"Nie otrzymuję kodu logowania","helpOrder":"Płatności i zwroty","reportPrice":"7,99 USD","allTests":"Wszystkie testy","anxietyTitle":"Siedem spokojnych wieczorów","anxietyOpen":"Otwórz zeszyt","lang":"pl","locale":"pl-PL","arrow":"→","names":{"disc":["Dominacja","Wpływ","Stałość","Sumienność"],"bf":["Otwartość na doświadczenie","Sumienność","Ekstrawersja","Ugodowość","Neurotyczność","Intelekt","Wyobraźnia i estetyka","Pracowitość","Systematyczność","Entuzjazm","Asertywność","Współczucie","Uprzejmość","Wybuchowość","Lękliwość"],"tp":["Ekstrawersja","Stabilność emocjonalna"],"career":["Zajęcia praktyczne","Badania","Twórczość","Pomaganie innym","Przedsiębiorczość","Organizacja"],"at":["Lęk w relacjach","Unikanie bliskości"]},"titles":{"disc":"DISC","bf":"Wielka Piątka","tp":"Temperament","career":"Wybór zawodu","at":"Przywiązanie"},"flat":"Wszystkie kierunki otrzymały tyle samo punktów","weak":"Wciąż nie ma wyraźnego zainteresowania","reasons":{"disc":"Jak komunikujesz się z innymi?","bf":"Co pomaga ci bronić swojego zdania pod presją?","tp":"Jak reagujesz na zmiany?","career":"Porównaj swoje zainteresowania ze sposobem rozwiązywania problemów.","at":"Jak prosisz o wsparcie i wyznaczasz granice?"},"sampleUrl":"../../ru/portrait/example.pdf","take":"Zacznij test","continueTest":"Kontynuuj test Wielkiej Piątki","email":"E-mail","delete":"Usuń","offer":"Regulamin sprzedaży","freeModule":"free-report.js?v=3920f84d588a","freeDownload":"Pobierz PDF","freeWait":"Przygotowujemy PDF…","j":{"p1":"Siła charakteru","p2":"Nowe horyzonty","p3":"Wewnętrzny ogień","p4":"Harmonia","route":"Trasa","tests":"Moje testy","reports":"Raporty","ideas":"Odkrycia","awards":"Osiągnięcia","optional":"Opcjonalnie","result":"Wynik","open":"Otwórz","first":"Pierwszy krok","joined":"Nowe połączenie","three":"Trzy szczyty","how":"Jak zdobyć","won":"Zdobyto","nextPrize":"Kolejna nagroda","bought":"Raport kupiony","one":"Ukończ dowolny test na jednym z trzech głównych szczytów.","pair":"Ukończ oba testy z jednej z poniższych par.","all":"Ukończ wszystkie sekcje tego szczytu.","summit":"Ukończ dziesięć głównych sekcji. Harmonia jest opcjonalna.","complete":"Wszystkie trzy główne szczyty zdobyte!","c1":"Kiedy Twój styl komunikacji pomaga Ci zabrać głos w grupie?","c2":"Kiedy ktoś w zespole się martwi, udzielasz rady czy najpierw słuchasz?","c3":"Jak łączysz logikę i emocje podczas trudnej rozmowy?","c4":"Co sprawia, że wybierasz jedno zadanie zamiast innego?","start":"Wybierz pierwszy test na mapie","prev":"Poprzedni szczyt","next":"Następny szczyt","jump":"Pomiń","reached":"Szczyt zdobyty","two":"1 test, 2 sekcje","firstStop":"Pierwszy punkt","nextStop":"Kolejny punkt","save":"Zapisz na koncie","here":"Kontynuuj na innym urządzeniu.","savePrivate":"Przenieś wynik do tej karty i ustaw hasło, aby go zapisać.","resume":"Możesz zapisać wszystkie 11 wyników. Zaloguj się tym samym adresem e-mail, aby odzyskać trasę i osiągnięcia.","choose":"Wybierz test","plan":"Plan rozwoju","scales":"Wyniki na skalach","pickReport":"Wybierz raport","from":"od","socMid":"Środek skali","or":"lub","noType":"Brak wyraźnego typu","max20":"Do 20 punktów na każdej skali.","openScore":"Zobacz wynik","selectAll":"Zaznacz wszystko","selectOther":"Zaznacz wszystko poza testem lęku","clear":"Odznacz","privateConsent":"Zgadzam się na przechowywanie daty, informacji o ukończeniu testu i zaszyfrowanego wyniku GAD-7.","password":"Utwórz hasło do tego wyniku","length":"Co najmniej 10 znaków. Zachowaj hasło do użycia na innych urządzeniach. Nie można go odzyskać e-mailem.","repeat":"Powtórz hasło","decrypt":"Hasło do tego wyniku","unsupported":"Przeglądarka musi obsługiwać Web Crypto.","mismatch":"Sprawdź długość i zgodność haseł.","wrong":"Nie udało się otworzyć wyniku. Sprawdź hasło.","history":"Pierwszy zapisany wynik każdego testu wyznacza trasę. Powtórzenie testu aktualizuje wynik. Wpisy są przechowywane przez 365 dni.","privacy":"Odpowiedzi i notatki pozostają w przeglądarce. Statystyki obejmują tylko rozpoczęcie i ukończenie testu. Możesz osobno zapisać na koncie datę i zaszyfrowany wynik GAD-7. Tylko Ty znasz hasło.","noNew":"Brak nowych wyników w tej karcie. Wróć do testu, aby zapisać wynik.","need":"Przed zamówieniem zapisz pięć sekcji profilu.","saveOk":"Zapisano wyniki i trasę.","account":"Moje konto","portrait":"Mój profil","pdf":"Pobierz PDF","myRoute":"Trasa","lang":"pl","close":"Zamknij","derived":"Z Wielkiej Piątki","nextTest":"Kolejny test","overlap":"Wielka Piątka zawiera 40 pytań o temperament. Po ukończeniu otrzymasz oba wyniki.","transferNote":"Dwie oceny i data zostaną przeniesione w tej karcie. Zapis na serwerze jest opcjonalny.","testsTitle":"Moje testy","storage":"Zezwól na zapis danych witryny.","credit":"Odliczamy osobiste raporty opłacone w rublach na ten adres bez zwrotów. Jednorazowy zakup na adres.","full":"Pełny profil osobowości","report":"Raport","quick":"9 min","paidPair":"DISC w duecie","team":"DISC dla zespołu","duo":"Wielka Piątka we dwoje","eqName":"Inteligencja emocjonalna","eqCount":"Każdy pasek pokazuje, ile razy przy czterech stwierdzeniach pojawiła się odpowiedź „Często” lub „Zawsze”.","mixed":"Brak wyraźnego typu","iqLabels":["Układy figur","Myślenie przestrzenne","Rozumowanie liczbowe","Rozumowanie słowne"],"iqPoints":"Punkty za ćwiczenia","iqRight":"Poprawne","iqSkip":"Pominięte","iqInfo":"Skala od 40 do 160 ma charakter orientacyjny. Nie ma jeszcze norm wiekowych. Wynik nie jest pomiarem IQ.","sep":" / "},"reader":{"standard":"Rozszerzony","premium":"Premium","close":"Zamknij","prev":"Wstecz","next":"Dalej"},"disc":{"intro":{"D":"Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla ciebie widoczne efekty i swoboda zmiany planu.","I":"Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje ci energii, a rutyna szybko męczy.","S":"Dotrzymujesz słowa, kończysz rozpoczęte sprawy i pomagasz innym się porozumieć. Cenisz zaufanie i przewidywalność.","C":"Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana twoja praca.","DI":"Szybko wyznaczasz kierunek i pociągasz za sobą innych. W przypływie entuzjazmu możesz obiecać więcej, niż zespół zdąży zrobić.","DC":"Dzielisz złożony problem na części i sprawdzasz założenia planu. Twoje pytania czasem brzmią ostrzej, niż zamierzasz.","DS":"Lubisz samodzielnie wybierać drogę do celu. Gdy priorytety są jasne, konsekwentnie doprowadzasz sprawy do końca.","ID":"Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje ci czasu na szczegóły.","IS":"Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa ci powiedzieć komuś, że musi poprawić swoją pracę.","IC":"Umiesz przedstawić pomysł tak, że zapada w pamięć, i poprzeć go faktami. Przed wystąpieniem lubisz jeszcze raz wszystko sprawdzić.","SI":"Wysłuchujesz obu stron i znajdujesz wspólny punkt widzenia. Czasami zachowujesz własne zastrzeżenia dla siebie.","SC":"Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może cię wybić z rytmu.","SD":"Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno cię przekonać do zmiany zdania.","CD":"Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.","CS":"Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.","CI":"Zgłębiasz trudne tematy i potrafisz je prosto wyjaśnić. Czasem czekasz z przedstawieniem wniosków, aż sprawdzisz ostatni szczegół."},"display":{"how":"Jak czytać wykres","net":"Wynik"},"keys":{"D":"Dominacja","I":"Wpływ","S":"Stałość","C":"Sumienność"},"again":"Zrób test ponownie","buy":"Kup raport za {price}","ui":{"report.graphTitle":"Profil DISC","report.graphAria":"Wykres profilu DISC","report.legendNet":"Profil wynikowy","report.legendMost":"Styl adaptowany","report.legendLeast":"Styl naturalny","report.statsTitle":"Nasilenie stylów","report.traits":"Kluczowe cechy","report.howto":"\u003cb>Jak czytać wykres.\u003c/b> Profil wynikowy to różnica między odpowiedziami „najbardziej” i „najmniej”. Styl adaptowany pokazuje, jak starasz się zachowywać w pracy. Styl naturalny – jak zachowujesz się, kiedy się nad tym nie zastanawiasz. Wartości powyżej środka skali (50%) uznaje się za wyraźnie zaznaczone."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 typów osobowości",4,5],"socionics":["Socjonika",4,32],"enneagram":["Enneagram",9,20],"anxiety":["Test na lęk",1,21]},"labels":["Towarzystwo","Samotność","Fakty","Możliwości","Logika","Wartości","Plan","Elastyczność"],"names":["Organizator działań","Aktywny odkrywca","Opiekun grupy","Twórca atmosfery","Projektant strategii","Inicjator pomysłów","Mentor zespołu","Łącznik idei","Strażnik porządku","Eksperymentator","Pewne wsparcie","Obserwator detali","Projektant systemów","Niezależny badacz","Przewodnik zmian","Poszukiwacz sensu"],"types":["Perfekcjonista","Pomocnik","Zdobywca","Indywidualista","Obserwator","Lojalista","Entuzjasta","Lider","Mediator"],"socio":["ESI (Dreiser) · Introwertyk etyczno-sensoryczny","SEI (Dumas) · Introwertyk sensoryczno-etyczny","LSI (Maksym Gorki) · Introwertyk logiczno-sensoryczny","SLI (Gabin) · Introwertyk sensoryczno-logiczny","EII (Dostojewski) · Introwertyk etyczno-intuicyjny","IEI (Jesienin) · Introwertyk intuicyjno-etyczny","LII (Robespierre) · Introwertyk logiczno-intuicyjny","ILI (Balzac) · Introwertyk intuicyjno-logiczny","ESE (Hugo) · Ekstrawertyk etyczno-sensoryczny","SEE (Napoleon) · Ekstrawertyk sensoryczno-etyczny","LSE (Stirlitz) · Ekstrawertyk logiczno-sensoryczny","SLE (Żukow) · Ekstrawertyk sensoryczno-logiczny","EIE (Hamlet) · Ekstrawertyk etyczno-intuicyjny","IEE (Huxley) · Ekstrawertyk intuicyjno-etyczny","LIE (Jack London) · Ekstrawertyk logiczno-intuicyjny","ILE (Don Kichot) · Ekstrawertyk intuicyjno-logiczny"],"axes":[["Introwersja","Ekstrawersja"],["Sensoryka","Intuicja"],["Etyka","Logika"],["Struktura","Elastyczność"]],"topics":["Samoświadomość","Pauza przed odpowiedzią","Sprawdzanie przypuszczeń","Udzielanie wsparcia","Rozmowa o uczuciach"],"levels":["Minimalne objawy lęku","Łagodne objawy lęku","Umiarkowane objawy lęku","Silne objawy lęku"],"note":["Odpowiedzi i notatki pozostają w przeglądarce. Statystyki obejmują tylko rozpoczęcie i ukończenie testu. Możesz osobno zapisać na koncie datę i zaszyfrowany wynik GAD-7. Tylko Ty znasz hasło.","Wynik pokazuje częstość objawów w ciągu dwóch tygodni. Nie stanowi diagnozy ani opisu osobowości.","Jeśli lęk trwa lub utrudnia życie, skonsultuj się z lekarzem lub psychologiem. W razie nagłego zagrożenia dzwoń na lokalny numer alarmowy.","Omów wynik ze specjalistą. Podaj niedawny przykład tego, co sprawia Ci trudność."]}});})();

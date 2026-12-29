@@ -36,9 +36,9 @@ function showJourney(host,config,tests,css){
  function awardInfo(i){
   if(i==null){
    if(!next)return btn('ideas','<strong>'+J.complete+'</strong>'+ico('right',16),'award-cta');
-   const title=goal&&!paired?J.nextPrize+' · '+J.joined:J.nextTest+' · '+groups[rank(next)].peak;
+   const title=goal&&!paired?J.nextPrize+' · '+J.joined:J.nextTest+' · '+tests[next].name;
    const why=goal?goal[3]:tests[next].why;
-   return btn('test:'+next,'<span><strong>'+title+'</strong><small>'+tests[next].name+' · '+time(next)+'. '+why+'</small></span>'+ico('right',16),'award-cta');
+   return btn('test:'+next,ico('flag',17)+'<span><strong>'+title+'</strong><small>'+(goal&&!paired?tests[next].name+' · ':'')+time(next)+'. '+why+'</small></span>'+ico('right',16),'award-cta upcoming');
   }
   const [name,has,hint]=awards[i];
   return btn(has?'ideas':'tests','<span><strong>'+name+(has?' · '+J.won:'')+'</strong><small>'+hint+'</small></span>'+ico('right',16),'award-cta');
@@ -65,8 +65,21 @@ function showJourney(host,config,tests,css){
  const list=g=>'<div class="test-list side">'+groups.map((_,i)=>steps(i,g===i)).join('')+'</div>';
  const nav=()=>'<nav part="journey-nav" aria-label="'+J.account+'">'+[['route',J.route,'mountain'],['tests',J.tests,'checklist'],['reports',J.reports,'folder'],['ideas',J.ideas,'spark']].map(([key,title,icon])=>btn(key,ico(icon,21)+title,'tab','aria-current="'+(key==='route'?'page':'false')+'"')).join('')+'</nav>';
  const walk=journeyWalk(root,m,art,btn,awardShelf);
- const bar=current?'<div class="line"><a href="'+J.home+'">'+J.account+'</a><span>'+tests[current].name+' · '+J.result+'</span></div>':'';
- const route=current?'<details class="route-fold"><summary>'+J.route+(next?' · '+J.nextTest+' · '+tests[next].name:'')+'</summary>'+walk.mapMarkup()+'</details>':walk.mapMarkup();
+ const disc=current===1;
+ // A small illustration of the same route. Its SVG is independent of the animated map.
+ function thumbnail(){
+  const slot=m.slot(focus),[x,y]=art.stops[slot];
+  const left=Math.max(0,Math.min(855,x-146));
+  let i=0;
+  const order=m.routeTests();
+  const mini=art.landscape().replace('class="walker"','transform="translate('+x+' '+(y-3)+') scale(1.13)"')
+   .replaceAll('id="sp','id="minisp').replaceAll('url(#sp','url(#minisp')
+   .replace(/class="track" opacity="0"/g,()=>'opacity="'+(done(order[i++])?1:0)+'"');
+  return '<svg class="route-mini" aria-hidden="true" viewBox="'+left+' 0 345 292" preserveAspectRatio="xMidYMid slice">'+mini+'</svg>';
+ }
+ const mini=disc?thumbnail()+'<span><strong>'+J.myRoute+'</strong>'+(next?'<small>'+J.nextTest+' · '+tests[next].name+'</small>':'')+'</span>'+ico('right',16):'';
+ const bar=current&&!disc?'<div class="line"><a href="'+J.home+'">'+J.account+'</a><span>'+tests[current].name+' · '+J.result+'</span></div>':'';
+ const route=current?'<details class="route-fold'+(disc?' disc-fold':'')+'"><summary>'+(disc?mini:J.route+(next?' · '+J.nextTest+' · '+tests[next].name:''))+'</summary>'+walk.mapMarkup()+'</details>':walk.mapMarkup();
  root.innerHTML=bar+nav()+route+'<dialog aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2>'+btn('close','×','close','aria-label="'+J.close+'"')+'</header><div class="sheet"></div></dialog>';
  if(current){
   const action=document.createElement('div');action.className='save-route';
@@ -74,7 +87,14 @@ function showJourney(host,config,tests,css){
    '<small>'+(current===11?J.savePrivate:
     current===5?J.transferNote:
     J.here)+'</small>';
-  $('.route-fold').after(action);
+  if(disc){
+   action.classList.add('result-tools');
+   if(config.pdf){
+    const save=config.saved?'<a href="'+J.home+'">'+ico('check',16)+J.portrait+'</a>':btn('save',ico('folder',16)+J.save);
+    action.innerHTML=save+btn('pdf',ico('file',16)+J.pdf);
+   }
+   $('.route-fold').before(action);
+  }else $('.route-fold').after(action);
  }
  const dialog=$('dialog'),tabs=$('nav');
  if(!current&&location.hash==='#reports')activate('reports');
@@ -126,6 +146,7 @@ function showJourney(host,config,tests,css){
   if(el.matches('.pin,.peak-name')&&walk.ignoreTap(e))return;
   const [act,value]=el.dataset.a.split(':'),k=Number(value);
   switch(act){
+   case 'pdf':config.pdf?.(el);break;
    case 'save':{
     if(transfer?.()===false){$('.save-route small').textContent=J.storage;break}
     location.assign(J.home+'#save');break;
@@ -156,7 +177,16 @@ function showJourney(host,config,tests,css){
  root.addEventListener('click',onClick);
  if(sidebar){
   const aside=attach(sidebar);
-  aside.innerHTML=list();aside.addEventListener('click',onClick);
+  aside.innerHTML=(disc?btn('route',mini,'route-tile','aria-expanded="false"'):'')+list();
+  aside.addEventListener('click',onClick);
+  if(disc){
+   const fold=$('.route-fold'),tile=aside.querySelector('.route-tile');
+   fold.addEventListener('toggle',()=>tile.setAttribute('aria-expanded',String(fold.open)));
+   tile.onclick=e=>{
+    if(!fold.open)return;
+    e.stopPropagation();fold.open=false;
+   };
+  }
  }
  walk.connectScene(m.walk);
  return walk.halt;

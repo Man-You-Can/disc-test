@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const socialLinks = require('../navigation/social-links');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const model=require('./model');
+const discPreview=require('../disc-preview');
 const policy='Войти в кабинет «Мой портрет» можно по ссылке или четырёхзначному коду из письма. Адрес нужен для входа, поиска личных заказов и зачёта покупок. Ссылка и код действуют 10 минут. После входа оба становятся недействительными. Для сохранения входа используется защищённый файл cookie. Сеанс действует до 400 дней с последнего обращения к кабинету и продлевается при использовании. На общем устройстве после работы нажмите «Выйти».';
 const history='По отдельному выбору пользователя в кабинет передаются дата, вид теста и показатели по шкалам. По датам первых сохранённых результатов восстанавливаются маршрут и достижения. Для результата тревожности отдельно сохраняются дата и балл, зашифрованный в браузере паролем пользователя. Пароль не передаётся оператору. В полный портрет входят только пять основных разделов. Ответы на отдельные вопросы в кабинет не отправляются. Результаты доступны 365 дней после сохранения. Отдельную запись или весь профиль можно удалить в кабинете. Удаление не затрагивает заказы и данные браузера. Для удаления данных заказов обратитесь к оператору.';
 const order='Полный портрет личности — персональный PDF на русском языке из 10 разделов по последним сохранённым результатам DISC, «Большой пятёрки», профориентации и привязанности. Темперамент рассчитывается по двум шкалам «Большой пятёрки». Включены совместный разбор, примеры фраз и план практики. Самостоятельные платные отчёты по тестам в стоимость не входят.';
@@ -67,6 +68,8 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    const {j,tests}=require('./journey/copy')(L);
    const s=require('../socionics/copy').get(lang),ty=require('../types/lang/'+lang+'.json');
    T.j=j;
+   const {standard,premium}=require('../report-editions.json')[lang];
+   T.reader={standard,premium,close:ui['share.close'],prev:ui['test.prev'],next:ui['test.next']};
    const chartLabels=['graphTitle','graphAria','legendNet','legendMost','legendLeast','statsTitle','traits','howto'];
    const {intro,display:{how,net}}=c.situations;
    T.disc={intro,display:{how,net},keys:L.keys,again:copy.discAgain||ui['share.restart'],buy:career.report.buy,
@@ -81,14 +84,15 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    const point='   // Only animate new progress.';
    if(!client.includes(point))throw Error('Missing account journey hook');
    client=read('free.js').split('if(typeof module')[0]+'\nconst journeyCopy='+literal(require('./free-copy')(L))+';\n'+
-    client.replace(point,()=>read('journey/account.js')+'\n'+point);
+    client.replace(' initAccountHeader();',()=>discPreview.client(L,out,root)+'\n initAccountHeader();')
+     .replace(point,()=>read('journey/account.js')+'\n'+point);
  }
  const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],client,
    'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
-   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+accountHeader.css)};
+   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
    if(key==='SOCIALS')return socialLinks(lang).html;

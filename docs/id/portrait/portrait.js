@@ -766,6 +766,245 @@ function mountPortrait(endpoint,blocks,T){
  const date=n=>new Date(n).toLocaleDateString(T.locale);
  const records=T.records?journeyRecords(T,esc,date):null;
  const address=value=>'<bdi dir="ltr">'+esc(value)+'</bdi>';
+// All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
+var discPages = (function(config){
+  var ui=config.ui, pack, keys=['D','I','S','C'];
+  function load(){
+    if(pack) return pack;
+    var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
+    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+      if(!response.ok) throw Error('Preview unavailable');
+      return response.json();
+    }).then(function(data){
+      if(!data.shared || !data.profiles) throw Error('Incomplete preview');
+      return data;
+    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
+    return pack;
+  }
+  function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
+  function pct(n){return Math.round((n+24)/48*100);}
+  function level(n){return n<=20?'vlow':n<=40?'low':n<=60?'mid':n<=80?'high':'vhigh';}
+  function assemble(data,sc,cls){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net;
+    var order=keys.slice().sort(function(x,y){return net[y]-net[x];});
+    var a=order[0], s=order[1], ap=pct(net[a]), sp=pct(net[s]);
+    var low=p.cases[order[3]] || Object.values(p.cases)[0];
+    // Older saved results can have net scores only. Do not infer the two counts.
+    var html=!sc.most||!sc.least?'':'<p class="dp-legend">'+b.tiles_intro+'</p><div class="dp-tiles">'+order.map(function(k){
+      return '<div><b class="dp-'+k+'">'+k+'</b><span>'+b.tile_most+' <strong>'+sc.most[k]+'</strong></span>'+
+        '<span>'+b.tile_least+' <strong>'+sc.least[k]+'</strong></span><small>'+b.tile[k][level(pct(net[k]))]+'</small></div>';
+    }).join('')+'</div>';
+    var note=cls.flat?b.flat:ap<=70?fmt(cls.s?b.moderate_pair:b.moderate,{k:a,s:s}):'';
+    if(note) html+='<p class="dp-note">'+note+'</p>';
+    var gap=net[a]===net[s]?'equal':net[a]-net[s]<=2?'close':net[s]===Math.max(3,Math.round(net[a]*.4))?'edge':'mid';
+    html+=p.intro.replace(/<!--notflat-->([\s\S]*?)<!--\/notflat-->/g,cls.flat?'':'$1')
+      .replace('%%pure_flat_tail%%',cls.flat?b.pure_flat_tail:'')
+      .replace('%%pure_second%%',fmt(b.pure_second[sp>60?'gt60':sp>50?(cls.flat && b.pure_second.flat_gt50?'flat_gt50':'gt50'):'le50'],{k:s,name:b.styles[s].name,pct:sp}))
+      .replace('%%pair_second%%',fmt(b.pair_second[gap],{a:a,b:s,a_pct:ap,b_pct:sp,a_name:b.styles[a].name,b_name:b.styles[s].name}));
+    order.slice(0,2).forEach(function(k){
+      var v=pct(net[k]);
+      html+='<p><b>'+fmt(b.scale_head,{k:k,pct:v,name:b.styles[k].name,en:b.styles[k].en})+'</b> '+b.scale[k][level(v)]+'</p>';
+    });
+    return [html,low[0],p.first+low[1],p.stress].map(function(page){
+      return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
+    });
+  }
+  function icon(path){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  }
+  function button(cls,text,label){
+    return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
+  }
+  function attach(box,sc,cls,e,group,product){
+    var meta=config.meta[cls.key];
+    var readOnly=group===null;
+    if(!meta || (!readOnly && !group.forms[0])) return;
+    var loc=meta.loc, titles=[fmt(ui.meaning,{n:pct(sc.net[cls.p]),k:cls.p})].concat(meta.titles,meta.scenario);
+    var root=box.querySelector('.dp-preview'), pages;
+    function current(){return !readOnly && group.forms[0].edition==='premium'?1:0;}
+    function refresh(){
+      if(!root) return;
+      root.querySelectorAll('.dp-cards button>span+span>small').forEach(function(tag,i){
+        var label=pageNum(i===3?1:current(),i)+(i===3?' · '+e.premium:'');
+        if(tag.textContent!==label) tag.textContent=label;
+      });
+    }
+    var article=product?group.forms[0].form:box;
+    function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
+    function fetchPages(){
+      return load().then(function(data){
+        if(!pages) pages=assemble(data,sc,cls);
+        return pages;
+      });
+    }
+    function price(ed){
+      return article.querySelectorAll(product?'.edition-form bdi':'.plan .rates bdi')[ed];
+    }
+    function select(ed){
+      if(group.busy) return;
+      var radio=article.querySelector((product?'.edition-form':'.plan')+' input[value='+(ed?'premium':'standard')+']');
+      if(!radio.checked) radio.click();
+      var target=product?radio:box.querySelector('.sit-offer').hidden?box.querySelector('.sit-checkout input:not([type=hidden])'):box.querySelector('.get');
+      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
+    }
+    function render(ed,index){
+      var count=ed?4:3, paper=false, zoom=false, d=document.createElement('dialog');
+      var title=meta.name+' · '+(ed?e.premium:e.standard);
+      d.className='dp-reader ym-hide-content no-print';
+      d.setAttribute('data-nosnippet','');
+      d.setAttribute('aria-label',title);
+      d.innerHTML='<div class="dp-top"><div><strong>'+esc(title)+'</strong><span>'+esc(ui.note)+'</span></div>'+
+        '<div class="dp-mode">'+button('text',esc(ui.text))+button('pdf',esc(ui.pdf))+'</div>'+
+        button('close',icon('m6 6 12 12M6 18 18 6'),e.close)+'</div>'+
+        '<div class="dp-mid"><div class="dp-index">'+titles.slice(0,count).map(function(t,i){
+          return button('tab','<small>'+esc(pageNum(ed,i))+'</small><span>'+esc(t)+'</span>',pageNum(ed,i)+' · '+t);
+        }).join('')+'</div><div class="dp-view" tabindex="0" role="region"></div></div>'+
+        '<div class="dp-bottom">'+button('prev',icon('M15 5l-7 7 7 7'),e.prev)+
+        '<bdi aria-live="polite"></bdi>'+button('next',icon('M9 5l7 7-7 7'),e.next)+
+        (readOnly?'':button('pick',esc(ui.choose)+' · <bdi></bdi>'))+'</div>';
+      var q=function(x){return d.querySelector(x);}, view=q('.dp-view'), tabs=d.querySelectorAll('.dp-tab');
+      var priceText=price(ed), pick=q('.dp-pick');
+      function update(){pick.querySelector('bdi').textContent=priceText.textContent;pick.disabled=group.busy || !priceText.textContent;}
+      var prices;
+      if(pick){
+        prices=new MutationObserver(update);
+        prices.observe(priceText,{childList:true,subtree:true,characterData:true});
+        update();
+      }
+      function fit(){
+        var mode=q('.dp-mode');
+        d.style.setProperty('--dp-tabs',mode.offsetTop+'px');
+        d.classList.toggle('dp-tight',mode.offsetWidth+count*38+38>d.clientWidth);
+        var sheet=q('.dp-sheet');
+        if(!sheet || !paper || !d.open) return;
+        var size=16;
+        sheet.style.fontSize=size+'px';
+        while(sheet.scrollHeight>1075 && size>9){size-=.5;sheet.style.fontSize=size+'px';}
+        var h=Math.max(1075,sheet.scrollHeight), scale=zoom?1:Math.min(1,(view.clientWidth-24)/760,(view.clientHeight-24)/h);
+        scale=Math.max(.12,scale);
+        sheet.style.transform='scale('+scale+')';
+        sheet.parentNode.style.width=(760*scale)+'px';
+        sheet.parentNode.style.height=(h*scale)+'px';
+        sheet.parentNode.classList.toggle('dp-zoom',zoom);
+      }
+      var sizes=window.ResizeObserver?new ResizeObserver(fit):null;
+      if(sizes) sizes.observe(view);
+      function draw(i){
+        index=(i+count)%count;
+        zoom=false;
+        q('.dp-text').setAttribute('aria-pressed',String(!paper));
+        q('.dp-pdf').setAttribute('aria-pressed',String(paper));
+        tabs.forEach(function(el,k){el.setAttribute('aria-current',k===index?'page':'false');});
+        q('.dp-bottom bdi').textContent=(index+1)+' / '+count;
+        view.setAttribute('aria-label',titles[index]);
+        if(!pages) return;
+        var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
+        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        view.classList.toggle('dp-paper',paper);
+        view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
+        fit();
+        view.scrollTop=view.scrollLeft=0;
+      }
+      function start(){
+        view.textContent='…';
+        view.setAttribute('aria-busy','true');
+        fetchPages().then(function(){
+          view.removeAttribute('aria-busy');
+          if(d.open) draw(index);
+        }).catch(function(){
+          view.removeAttribute('aria-busy');
+          view.innerHTML=button('retry',esc(ui.retry));
+          q('.dp-retry').onclick=start;
+        });
+      }
+      q('.dp-close').onclick=function(){d.close();};
+      if(pick) pick.onclick=function(){if(!group.busy){d.close();select(ed);}};
+      q('.dp-prev').onclick=function(){draw(index-1);};
+      q('.dp-next').onclick=function(){draw(index+1);};
+      q('.dp-text').onclick=function(){paper=false;draw(index);};
+      q('.dp-pdf').onclick=function(){paper=true;draw(index);};
+      tabs.forEach(function(tab,i){tab.onclick=function(){draw(i);};});
+      var rtl=document.documentElement.dir==='rtl'?-1:1, startTouch, skip=0;
+      view.addEventListener('touchstart',function(ev){startTouch=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
+      view.addEventListener('touchend',function(ev){
+        if(!startTouch || zoom) return;
+        var end=ev.changedTouches[0], dx=end.clientX-startTouch.clientX, dy=end.clientY-startTouch.clientY;
+        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6){
+          skip=Date.now()+400;draw(index+(dx<0?rtl:-rtl));
+        }
+      },{passive:true});
+      view.onclick=function(ev){
+        if(!ev.target.closest('.dp-frame') || Date.now()<skip) return;
+        zoom=!zoom;fit();view.scrollTop=view.scrollLeft=0;
+      };
+      d.onkeydown=function(ev){
+        ev.stopPropagation();
+        if(ev.key==='ArrowRight' || ev.key==='ArrowLeft'){
+          ev.preventDefault();draw(index+(ev.key==='ArrowRight'?rtl:-rtl));
+        }else if(paper && ev.target===view && (ev.key==='Enter'||ev.key===' ')){
+          ev.preventDefault();zoom=!zoom;fit();
+        }
+      };
+      d.onclick=function(ev){
+        if(ev.target!==d) return;
+        var r=d.getBoundingClientRect();
+        if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) d.close();
+      };
+      d.onclose=function(){if(sizes) sizes.disconnect();if(prices) prices.disconnect();d.remove();};
+      document.body.appendChild(d);
+      d.showModal();
+      view.focus({preventScroll:true});
+      draw(index);fit();
+      if(!pages) start();
+      if(document.fonts) document.fonts.ready.then(fit);
+      if(window.discTrack) window.discTrack('ext-page-sample');
+    }
+    if(root){
+      root.classList.add('ym-hide-content');
+      root.setAttribute('data-nosnippet','');
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+        titles.map(function(t,i){
+          return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
+            '<span><small></small>'+esc(t)+'</span>'+
+            icon('M5 19 19 5M6 5h13v13')+'</button>';
+        }).join('')+'</div>';
+      if(!readOnly) group.forms[0].refreshPreview=refresh;
+      refresh();
+      root.querySelectorAll('button').forEach(function(el,i){
+        el.onclick=function(){render(i===3?1:current(),i);};
+      });
+      // Text thumbnails use the same local data as the reader, without loading sample PDFs.
+      function leaves(){
+        fetchPages().then(function(){
+          root.querySelectorAll('.dp-leaf').forEach(function(leaf,i){
+            leaf.innerHTML='<span class="dp-copy"><span class="dp-running">Selfmio · DISC &nbsp; / &nbsp; '+esc(meta.name)+'</span>'+pages[i]+'</span>';
+          });
+        }).catch(function(){ /* keep the captions and allow retry on click */ });
+      }
+      leaves();
+    }
+    if(!product&&!readOnly){
+      e.sampleLength=e.sampleLength.map(function(value,i){return value.replace(/\d+/,loc[i][0]);});
+      box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
+        node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
+      });
+    }
+  }
+  function report(group,e){
+    var sample=document.getElementById('sample'), grid=document.querySelector('.xsample');
+    if(!sample || !grid || !discPages.pending) return;
+    var intro=sample.nextElementSibling;
+    if(intro && intro.tagName==='P') intro.remove();
+    grid.remove();
+    var container=document.createElement('section');
+    container.id='sample';
+    container.className='dp-preview dp-product no-print';
+    sample.replaceWith(container);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+  }
+  return {attach:attach,report:report};
+})({"ui":{"title":"Halaman dari laporan Anda","hint":"Pilih halaman untuk dibaca gratis.","meaning":"Arti skor {n}% Anda pada skala {k}","page":"Hal. {n}","text":"Teks","pdf":"Tampilan PDF","note":"Tata letak dan nomor halaman dalam PDF akhir bisa berbeda.","retry":"Halaman gagal dimuat. Coba lagi","choose":"Pilih","stress":"Cara bertindak di bawah tekanan"},"meta":{"D":{"name":"Pencapai","titles":["Diam dianggap setuju","Latihan “bertanya dulu”"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Perdebatan berubah menjadi pertandingan"},"I":{"name":"Inspirator","titles":["Janji sebagai tanda simpati","Latihan “jawab besok”"],"loc":[[22,4,7,11],[29,4,7,11,23]],"scenario":"Anda dikritik di depan orang lain"},"S":{"name":"Penopang","titles":["Diam yang dianggap setuju","Latihan “hari itu juga”"],"loc":[[22,4,7,11],[30,4,7,11,22]],"scenario":"Perubahan diumumkan tanpa pemberitahuan"},"C":{"name":"Analis","titles":["Pemeriksaan tanpa ujung","Latihan “kriteria siap”"],"loc":[[22,4,7,11],[30,4,7,12,23]],"scenario":"Pekerjaan Anda dikritik"},"DI":{"name":"Perintis","titles":["Tenggat atas nama orang lain","Latihan “pelaksana dulu”"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Anda kalah berdebat di depan orang lain"},"DC":{"name":"Ahli Strategi","titles":["Tujuan sekaligus caranya","Latihan “dua bagian tugas”"],"loc":[[23,4,7,12],[31,4,7,12,23]],"scenario":"Anda dibantah tanpa argumen"},"DS":{"name":"Penuntas","titles":["Rencana di kepala","Latihan “rencana terbuka”"],"loc":[[22,4,7,12],[29,4,7,12,23]],"scenario":"Anda diminta mengerjakannya dengan cara lain"},"ID":{"name":"Motivator","titles":["Target yang membesar saat diucapkan","Latihan “dua angka”"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Anda dibantah di depan orang lain"},"IS":{"name":"Mentor","titles":["Dua pihak, dua “ya”","Latihan “satu jawaban untuk keduanya”"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Anda diharapkan mengambil keputusan tegas tentang seseorang"},"IC":{"name":"Komunikator","titles":["Memoles sampai menit terakhir","Latihan “batas data”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Slide Anda dikritik di depan orang lain"},"SI":{"name":"Diplomat","titles":["“Baik” supaya suasana reda","Latihan “dicatat atau diputuskan”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Anda diminta memihak di depan orang banyak"},"SC":{"name":"Spesialis","titles":["Menolak dengan alasan prosedur","Latihan “jalan sesuai prosedur”"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Prosedur baru berlaku mulai Senin"},"SD":{"name":"Pelaksana","titles":["“Tidak” yang tidak bisa ditarik","Latihan “apa yang bisa mengubah jawaban”"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Didesak untuk ketiga kalinya dalam seminggu"},"CD":{"name":"Perfeksionis","titles":["Kriteria yang disebut belakangan","Latihan “daftar periksa”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Catatan Anda diabaikan"},"CS":{"name":"Pakar","titles":["Keberatan yang datang setelah keputusan","Latihan “sehari sebelum keputusan”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Keputusan yang menurut Anda keliru"},"CI":{"name":"Konsultan","titles":["Jawaban yang terlambat","Latihan “jawaban dua tahap”"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Kesimpulan ditunggu, padahal pemeriksaan belum selesai"}},"url":"../../disc-pages-id-ca8e243fcf91.json"});
+
  initAccountHeader();
  document.querySelectorAll('.topbar .personal-link').forEach(a=>a.setAttribute('aria-current','page'));
  initAccountLanguage($('#language'));
@@ -780,7 +1019,7 @@ function mountPortrait(endpoint,blocks,T){
    data:T.data,missing:T.missing,full:T.fullHistory,disabled:T.disabled,bank:T.bank};
  const session='disc.portrait.session',pendingAt='disc.portrait.at';
  const get=(key,temporary=false)=>{try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}};
- let sessionId='',account=null,local=[],busy=false;
+ let sessionId='',account=null,local=[],busy=false,viewKind='';
  let order=new URLSearchParams(location.search).get('order');
  if(!/^MP-\d{6}-[A-Z0-9]{6}$/.test(order))order=null;
  const failed=new URLSearchParams(location.search).has('failed');
@@ -961,6 +1200,7 @@ function mountPortrait(endpoint,blocks,T){
    finally{ctrl.disabled=false;label.textContent=T.freeDownload}
  }
  function render(){
+   viewKind='';
    local=read();
    const saved=account?.rows||[],rows=account?saved:local;
    const {profile:p,route,suggested,next,path,count,left}=portraitRoute(M,rows,topic);
@@ -1042,101 +1282,141 @@ function mountPortrait(endpoint,blocks,T){
        dialog.showModal();
      };
    }
-// Runs in mountPortrait.render so all existing login, order, matching,
-// credit and free PDF actions keep their original data and event handlers.
+// Runs in mountPortrait.render. Reuse the account's own data, chart bindings,
+// import consent, orders and downloads. The original timeline is the fallback.
 if(window.smAccount){
- const J=T.j;
- const layout=root.querySelector('.route-layout');
- const methodsPanel=layout.querySelector('.timeline');
- const rec=layout.querySelector('.choose-topic');
- const full=layout.querySelector('#full');
- const map=document.createElement('div'),side=document.createElement('aside');
- map.className='sm-trail';side.className='sm-aside';
- side.setAttribute('aria-label',T.myTests);
- const main=document.createElement('div');main.className='sm-main';
- const featured=document.createElement('section');featured.className='sm-current panel';
+ const J=T.j,layout=root.querySelector('.route-layout');
+ const methodsPanel=layout.querySelector('#methods'),rec=layout.querySelector('.choose-topic');
+ const full=layout.querySelector('#full'),library=root.querySelector('.library');
+ const map=document.createElement('div');
+ map.className='sm-trail';
  const extra={};
  for(const x of rows)if(records.extra(x.kind)&&(!extra[x.kind]||extra[x.kind].at<x.at))extra[x.kind]=x;
  const combined={...p,...extra};
- const selected=Object.values(combined).filter(x=>!x.derived).sort((a,b)=>b.at-a.at)[0];
- function showSaved(x){
-  const k=x.kind;
-  if(records.extra(k)){
-   const t=T.records.tests[k],path=window.smTestPaths?.[k];
-   featured.innerHTML='<div class="eyebrow">'+esc(t[0])+' · '+date(x.at)+'</div>'+records.show(x)+
-    (path?'<div class="sm-bar"><a href="'+esc(path)+'">'+esc(T.again)+' '+T.arrow+'</a></div>':'');
+ const ordered=k=>account?.orders.some(o=>o.source===({disc:'disc',bf:'bigfive',career:'career',at:'attachment'})[k]);
+ const name=k=>records.extra(k)?records.title(k):M.titles[k];
+ const localPath=x=>{
+  const target={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[x.kind];
+  return target&&!x.derived&&matchesLocal(x,local)?target:'';
+ };
+ const destination=x=>!ordered(x.kind)&&localPath(x)||'#result-'+x.kind;
+ const reveal=(id,k)=>{
+  if(Object.hasOwn(combined,k)){
+   const x=combined[k],href=destination(x);
+   location.assign(href.startsWith('#')||matchesLocal(x,read())?href:'#result-'+k);
+   return true;
+  }
+  if(awaiting(k)){root.querySelector('#import')?.scrollIntoView({block:'start'});return true}
+  return false;
+ };
+ const requested=location.hash.match(/^#result-([a-z]+)$/)?.[1];
+ const selected=Object.hasOwn(combined,requested)?combined[requested]:null;
+ if(selected&&localPath(selected)&&!ordered(requested)&&matchesLocal(selected,read())){
+  // A deep link from another test replaces only the intermediate cabinet URL.
+  location.replace(localPath(selected));
+  return;
+ }
+ window.smAccount(map,{profile:combined,historyRows:rows,openSaved:reveal,
+  paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
+ if(map.dataset.ready){
+  lastCount=count;
+  const title=root.querySelector('.page-title'),info=root.querySelector('#import');
+  title.querySelector('h1').textContent=T.title;
+  if(account)title.querySelector('.shortcuts').insertAdjacentHTML('afterbegin','<a href="#history">'+icon('history',17)+esc(T.history)+'</a>');
+  if(selected){
+   // Older records may have totals only. Never invent answer pairs, a checkout
+   // code or a hidden curve. Encrypted records use their dedicated unlock flow.
+   const x=selected,k=x.kind;
+   viewKind=k;
+   const panel=document.createElement('section');
+   panel.className='sm-current panel';
+   panel.innerHTML='<div class="sm-details-head">'+esc(name(k))+' · '+date(x.at)+'</div>';
+   if(records.extra(k)){
+    const href=window.smTestPaths?.[k];
+    panel.insertAdjacentHTML('beforeend',records.show(x)+(href?'<a href="'+esc(href)+'">'+esc(T.again)+' '+T.arrow+'</a>':''));
+   }else{
+    const report=freeReading(M,T,x,journeyCopy);
+    if(k==='disc'){
+     const original=methodsPanel.querySelector('#step-disc');
+     const graph=document.createElement('div');graph.id='step-disc';
+     original.querySelector('summary').remove();
+     graph.append(...original.childNodes);panel.append(graph);
+     const key=M.discKey(x.v);
+     if(key&&!ordered(k)){
+      const net=Object.fromEntries([...'DISC'].map((letter,i)=>[letter,x.v[i]]));
+      const scores=discChartScores(x.v,savedFor(x)?.discMost);
+      panel.insertAdjacentHTML('beforeend','<section class="dp-preview"></section>');
+      discPages.attach(panel,{net,...scores},{key,p:key[0],s:key[1]},T.reader,null);
+     }
+    }else{
+     panel.insertAdjacentHTML('beforeend','<h2>'+esc(report.title)+'</h2><p class="sm-lead">'+esc(report.intro)+'</p>'+
+      details(x)+'<div class="sm-bar">'+reportLink(x)+'<a href="'+paths[k]+'">'+esc(T.again)+' '+T.arrow+'</a></div>');
+    }
+    const jump=localPath(x);
+    const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
+     k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
+    panel.insertAdjacentHTML('beforeend','<div class="sm-bar">'+freeButton(x,'free:'+k)+
+     (jump?'<a data-checkout="'+k+'" href="'+jump+'">'+esc(J.openScore)+' '+esc(name(k))+'</a>':'')+'</div>'+
+     report.sections.map(([head,...lines])=>'<section class="sm-reading"><h3>'+esc(head)+'</h3>'+lines.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>').join('')+
+     (report.note?'<small>'+esc(report.note)+'</small>':'')+'<div class="sm-links">'+related+'</div>');
+   }
+   const back=document.createElement('a');back.href='#methods';back.textContent=T.title;
+   title.querySelector('h1').replaceChildren(back);
+   layout.replaceChildren(panel,map);
+   layout.classList.add('sm-detail');
+   if(info)layout.after(info);
+   root.querySelector('.more')?.remove();
    return;
   }
-  const report=freeReading(M,T,x,journeyCopy);
-  const localMatch=matchesLocal(x,local);
-  const detailsPath={disc:'../#last',bf:'../big-five/#last',tp:'../temperament/#result',career:'../career-test/#result'}[k];
-  const jump=localMatch&&detailsPath?'<a class="btn" data-checkout="'+k+'" href="'+detailsPath+'">'+esc(J.openScore)+' '+esc(M.titles[k])+'</a>':'';
-  const related=k==='disc'?'<a href="../pair/">'+esc(J.paidPair)+'</a><a href="../business/team/">'+esc(J.team)+'</a>':
-   k==='bf'?'<a href="../big-five/duo/">'+esc(J.duo)+'</a><a href="../big-five/development-plan/">'+esc(J.plan)+'</a>':'';
-  const title=esc(report.title),lead=esc(report.intro);
-  featured.innerHTML='<div class="eyebrow">'+esc(M.titles[k])+' · '+date(x.at)+'</div><h2>'+title+'</h2>'+
-   '<p class="sm-lead">'+lead+'</p><div class="sm-bar">'+jump+reportLink(x)+'</div>'+
-   '<details><summary>'+esc(J.scales)+'</summary>'+details(x)+'</details>'+
-   '<div class="sm-links">'+related+'</div><div class="sm-bar">'+freeButton(x,'free:'+k)+'</div>';
- }
- if(selected)showSaved(selected);
- const reveal=(id,k,fromList)=>{
-  if(!Object.hasOwn(combined,k)){
-   if(account&&available.some(x=>x.kind===k)){
-    root.querySelector('#import').scrollIntoView({block:'start'});
-    return true;
-   }
-   return false;
+  const done=path.filter(k=>p[k]).concat(Object.keys(extra));
+  const resultRows=done.map(k=>{
+   const x=combined[k],extended=records.extra(k),href=destination(x);
+   const meta=x.derived?T.derived:date(x.at);
+   const lead=extended?'':freeReading(M,T,x,journeyCopy).title;
+   const glyph=extended?icon(k==='anxiety'?'lock':'check',21):chart(x);
+   return '<a class="sm-result-row" href="'+href+'"'+(href.startsWith('#')?'':' data-checkout="'+k+'"')+'>'+
+    '<span class="sm-glyph">'+glyph+'</span><span class="sm-label"><strong>'+esc(name(k))+'</strong> <small>'+esc(meta)+'</small>'+
+    (lead?'<span>'+esc(lead)+'</span>':'')+'</span>'+(ordered(k)?icon('file',16):'')+'<b>'+esc(J.open)+'</b>'+icon('right',16)+'</a>';
+  }).join('');
+  const pending=path.filter(k=>!p[k]);
+  if(!count)pending.sort((a,b)=>Number(b==='disc')-Number(a==='disc'));
+  const pendingRows=pending.map(k=>{
+   const hint=awaiting(k)?T.found:k==='bf'&&canResume(p)?T.resume:reasons[k];
+   return '<a class="sm-result-row sm-pending" href="'+availableLink(k)+'"><span class="sm-glyph">'+icon(k==='at'?'heart':k==='career'?'job':k==='disc'?'disc':'flag',20)+'</span>'+
+    '<span class="sm-label"><strong>'+esc(name(k))+'</strong><span>'+esc(hint)+'</span></span>'+
+    '<small class="duration">'+(awaiting(k)?esc(T.importLocal):icon('clock',14)+esc(minutes(k)))+'</small>'+icon('right',16)+'</a>';
+  }).join('');
+  const progress=count+J.sep+'5';
+  const headingText=T.lang==='ru'&&done.length?'Мои результаты':T.myTests;
+  methodsPanel.className='panel sm-results';
+  methodsPanel.innerHTML='<div class="row"><h2>'+esc(headingText)+'</h2><small title="'+esc(T.full)+'">'+progress+'</small></div><div>'+resultRows+
+   (done.length&&pendingRows?'<h3 class="sm-remaining">'+esc(T.lang==='ru'?'Осталось пройти':leftLabel)+'</h3>':'')+pendingRows+'</div>'+
+   '<small>'+esc(T.overlap)+'</small>';
+  for(const a of rec.querySelectorAll('a[href^="#step-"]')){
+   const x=combined[a.hash.slice(6)];
+   if(x){a.href=destination(x);if(!a.getAttribute('href').startsWith('#'))a.dataset.checkout=x.kind}
   }
-  if(k==='disc'){
-   // The full result page reads disc.last. Another tab may have replaced it.
-   if(fromList&&matchesLocal(combined[k],read()))return false;
-   openStep(methodsPanel.querySelector('#step-disc'));return true;
+  full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
+   [1,2,3,4,5].map(i=>'<i'+(i<=count?' class="filled"':'')+'></i>').join('')+'</div></div>');
+  if(T.lang==='ru'){
+   full.querySelector('.eyebrow').innerHTML=icon('spark',17)+'Полный портрет';
+   full.querySelector('h2').textContent='Как ваши черты связаны между собой';
+   full.querySelector('p').textContent='Один разбор пяти методик с примерами для работы, общения и близких отношений.';
   }
-  if(matchesLocal(combined[k],local)&&['bf','career','tp'].includes(k))return false;
-  showSaved(combined[k]);featured.scrollIntoView({block:'start'});return true;
- };
- // The signed-in map reflects saved results. Pending imports stay on this device.
- window.smAccount(map,{profile:combined,historyRows:rows,sidebar:side,openSaved:reveal,paidKinds:account?.orders.filter(o=>o.until).map(o=>o.source)||[]});
- if(map.dataset.ready){
-  // The account remains usable without the map script or when scripts are cached across a release.
-  layout.before(map);
-  const info=root.querySelector('#import');
-  if(canImport&&(account||selected)){
+  const main=document.createElement('div'),side=document.createElement('div');
+  main.className='sm-main';side.className='sm-main sm-summary';
+  main.append(methodsPanel);
+  if(canImport){
    info.classList.add('sm-import');
-   if(account)main.append(info);
-   else{
-    // Keep the guest's featured result above the save prompt.
-    const sourceText=info.querySelector('.source').firstChild;
-    if(sourceText?.nodeType===Node.TEXT_NODE)sourceText.remove();
-   }
+   if(account)main.prepend(info);
+   else main.append(info);
   }
-  const ring=layout.querySelector('.ring');
-  methodsPanel.querySelector('h2').textContent=T.lang==='ru'?'Разделы полного портрета':T.full+' · '+T.myTests;
-  methodsPanel.querySelector('.row a').replaceWith(ring);
-  if(selected)main.append(featured);
-  if(selected&&canImport&&!account)main.append(info);
-  main.prepend(methodsPanel);
-  main.append(rec,full);
-  // Keep the two desktop stacks independent. The same panels stay in reading order on narrow screens.
-  const library=root.querySelector('.library');
-  const primary=document.createElement('div'),secondary=document.createElement('div');
-  primary.className=secondary.className='sm-column';
-  primary.append(main,library.querySelector('#reports'));
-  secondary.append(side,...library.children);
-  layout.replaceChildren(primary,secondary);
-  library.remove();
+  main.append(rec);
+  side.append(full);
+  layout.before(map);
+  layout.classList.add('sm-dashboard');
+  layout.replaceChildren(main,side);
   root.querySelector('.more')?.remove();
-  if(/^#result-[a-z]+$/.test(location.hash)){
-   const k=location.hash.slice(8);
-   if(k==='disc'&&combined.disc){
-    requestAnimationFrame(()=>openStep(methodsPanel.querySelector('#step-disc')));
-   }else if(Object.hasOwn(combined,k)){
-    showSaved(combined[k]);requestAnimationFrame(()=>featured.scrollIntoView({block:'start'}));
-   }
-   history.replaceState(null,'',location.pathname);
-  }
-  lastCount=count;
   return;
  }
 }
@@ -1291,7 +1571,10 @@ if(window.smAccount){
    const k=link.dataset.checkout,x=local.find(row=>row.kind===k);
    if(x&&matchesLocal(x,read()))return;
    event.preventDefault();
-   run(()=>reportInfo(k));
+   if(link.matches('.sm-result-row')){
+     render();
+     msg(T.changed,true);
+   }else run(()=>reportInfo(k));
  }
  function openStep(result){
    result.open=true;
@@ -1350,8 +1633,19 @@ if(window.smAccount){
      }
    });
  });
+ // Saved summaries have their own history entry. Keep #reports, #import and browser Back usable.
+ window.addEventListener('hashchange',()=>{
+   if(!root.querySelector('.sm-trail')||(!viewKind&&!/^#result-[a-z]+$/.test(location.hash)))return;
+   render();
+   const target=location.hash&&document.getElementById(location.hash.slice(1));
+   if(target)target.scrollIntoView({block:'start'});
+   else window.scrollTo({top:0,behavior:'instant'});
+ });
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- window.addEventListener('pagehide',()=>{root.replaceChildren();inside.replaceChildren()});
+ window.addEventListener('pagehide',()=>{
+   document.querySelectorAll('.dp-reader').forEach(el=>{el.close();el.remove()});
+   root.replaceChildren();inside.replaceChildren();
+ });
  run(async()=>{
    try{
      if(loginTicket!==null){
@@ -1376,4 +1670,4 @@ if(window.smAccount){
  });
 }
 
-mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Profil saya","login":"Masuk","logout":"Keluar","loading":"Memuat hasil…","noscript":"Aktifkan JavaScript untuk masuk dan menyimpan hasil.","go":"Buka akun saya","intro":"Simpan hasil, lihat kaitannya, dan temukan laporan yang Anda beli.","savedIntro":"Hasil tersimpan dan laporan pribadi Anda.","ready":"Lihat kaitan antara hasil kelima tes Anda.","device":"Di perangkat ini","importLocal":"Tambahkan hasil dari perangkat","saveLogin":"Masuk dan simpan hasil","mailLogin":"Masuk dengan email","found":"Anda memilih hasil yang ingin ditambahkan dari perangkat ini.","next":"Tes berikutnya","resume":"Lanjut dari soal 41","minutes":"{n} menit","ahead":"Belum selesai","derived":"Dari Big Five","free":"Ikuti gratis","myTests":"Tes saya","overlap":"Big Five mencakup 40 soal temperamen. Selesaikan untuk mendapat kedua hasilnya.","reports":"Laporan saya","freeReports":"Laporan gratis","purchases":"Pembelian","freeEmpty":"Ikuti tes untuk mengunduh laporan gratis pertama Anda.","freeError":"PDF tidak dapat dibuat. Silakan coba lagi.","emptyReports":"Laporan pribadi yang Anda beli akan muncul di sini.","orderEmail":"Masuk dengan email yang digunakan saat membeli.","retention":"Unduh PDF dalam 30 hari sejak dikirim.","refresh":"Periksa status","findReports":"Masuk dan cari laporan","download":"Unduh PDF sebelum","checkMail":"Periksa email. Laporan akan muncul saat siap.","history":"Riwayat","historyInfo":"Hasil pertama yang disimpan untuk tiap tes menentukan rute. Mengulang tes akan memperbarui skor. Riwayat disimpan selama 365 hari.","remove":"Hapus entri","erase":"Hapus profil dan keluar","removeQ":"Hapus entri ini?","eraseQ":"Hapus profil?","removeInfo":"Entri ini akan dihapus.","eraseInfo":"Semua hasil tersimpan akan dihapus dan semua sesi diakhiri.","stays":"Pesanan dan data lokal tetap ada.","deleted":"Dihapus.","stable":"Kestabilan emosi","mixed":"Gaya campuran tanpa tipe dominan","below":"di bawah rata-rata","average":"rata-rata","above":"di atas rata-rata","diff":"Selisih pilihan dari −24 hingga +24","percentiles":"Perkiraan persentil BFAS","scales":"Skor dari 20","means":"Rata-rata dari 5","negotiation":"Cara saya bernegosiasi","tasks":"Tugas yang menarik bagi saya","intimacy":"Cara saya membahas kedekatan","pressure":"Perubahan saat tertekan","team":"Cara saya bekerja dalam tim","social":"Gaya I menonjol dan antusiasme Anda melebihi ketegasan. Menjalin hubungan mungkin lebih mudah daripada menyebut harga. Catat batas minimum sebelum bertemu.","ask":"Tanyakan apa yang paling penting bagi lawan bicara sebelum menawar.","pause":"Jika ingin mengalah demi ketenangan, mintalah waktu untuk memeriksa tenggat.","terms":"Sebut satu syarat penting lalu ajukan pilihan.","plan":"Bandingkan dua tugas di bidang ini. Apakah rencana memudahkan Anda memulai?","trial":"Coba tugas singkat. Apa yang membantu Anda memulai tanpa rencana terperinci?","anxiety":"Menunggu jawaban bisa membuat cemas.","distance":"Anda mungkin butuh jarak saat percakapan sulit.","support":"Ingat saat Anda meminta dukungan.","simple":"Mulailah dengan satu permintaan konkret yang mudah diucapkan.","clarify":"Sampaikan permintaan lalu tanyakan apa yang nyaman bagi orang lain.","rush":"Anda mungkin ingin segera menyelesaikan masalah.","usual":"Ingat cara Anda biasanya mencapai kesepakatan.","rethink":"Saat tertekan, tunggu sepuluh menit dan bandingkan kedua versi jawaban.","urgent":"Tanyakan apakah rekan Anda juga merasakan urgensi yang sama.","pitch":"Sampaikan ide ke tim lalu nilai apakah Anda menikmati pekerjaannya.","project":"Pilih tugas yang menarik dan pastikan hasil yang diharapkan.","send":"Kami kirim tautan dan kode. Gunakan email pesanan.","consentLogin":"Saya menyetujui pemrosesan data untuk masuk dan mencari pesanan.","getLink":"Kirim tautan dan kode","inbox":"Periksa email Anda","codeHint":"Buka tautan atau masukkan kode. Keduanya berlaku 10 menit.","code":"Kode dari email","resend":"Ganti email atau kirim ulang","cookie":"Izinkan cookie lalu masuk lagi.","switchQ":"Ganti akun?","switchTo":"Ganti akun","saveTitle":"Simpan hasil saya","choose":"Pilih hanya tes Anda sendiri. Tanggal dan skor akan disimpan.","consentSave":"Saya setuju hasil ini disimpan 365 hari untuk membuat profil saya.","save":"Simpan pilihan","select":"Pilih setidaknya satu hasil.","saved":"Hasil dan rute disimpan.","consentTitle":"Pemrosesan data","signedOut":"Anda telah keluar. Data lokal tetap ada.","refreshed":"Laporan diperbarui.","full":"Profil kepribadian lengkap","pages":"PDF pribadi berbahasa Rusia · 10 halaman","pitchPdf":"Membahas harga, memilih tugas dan meminta jeda. Termasuk contoh kalimat dan rencana empat minggu.","sample":"Lihat contoh PDF","price":"Harga","credited":"Potongan","due":"Total tagihan","creditRule":"Laporan pribadi yang dibayar dalam rubel dengan email ini tanpa pengembalian dana mengurangi harga. Sekali beli per alamat.","calc":"Masuk dan cek tagihan","checkout":"Pesan seharga","noCharge":"Dapatkan tanpa biaya tambahan","needAll":"Simpan kelima bagian profil untuk memesan.","snapshot":"PDF memakai hasil terakhir yang disimpan. Tes ulang tidak mengubahnya.","delivery":"PDF berbahasa Rusia akan dikirim melalui email dalam 24 jam.","name":"Nama sampul dalam huruf Latin atau Kiril","consentBuy":"Saya menyetujui pemrosesan data untuk membuat dan mengirim laporan.","accept":"Saya menerima ketentuan penjualan.","pay":"Bayar","preparing":"Tanpa biaya tambahan. Laporan sedang dibuat.","readyPdf":"Tersedia di Laporan saya.","failed":"Pembayaran belum selesai. Coba lagi.","verifying":"Memeriksa pembayaran. Laporan tersedia di sini dan melalui email.","transfer":"Tambahkan skor ke profil","transferNote":"Dua skor dan tanggal dipindahkan di tab ini. Anda dapat memilih untuk menyimpannya di server.","storage":"Izinkan penyimpanan data situs.","authPolicy":"Tautan dan kode empat digit berlaku 10 menit. Memakai salah satunya membatalkan keduanya. Email mengenali pesanan dan potongan. Cookie aman menjaga sesi hingga 400 hari setelah setiap kunjungan. Keluar di perangkat bersama.","historyPolicy":"Dengan persetujuan terpisah kami menyimpan jenis tes, tanggal dan skor selama 365 hari untuk riwayat dan saran, tanpa jawaban per soal. Entri atau profil dapat dihapus. Pesanan dan data lokal tetap ada. Hubungi kami terkait data pesanan.","orderPolicy":"Mencakup DISC, Big Five, karier dan kelekatan. Temperamen berasal dari dua sifat Big Five. Laporan terpisah tidak termasuk. Hadiah, paket, pasangan dan perusahaan tidak mendapat potongan. Batas potongan sebesar harga.","deliveryPolicy":"Kami memakai email, nama dan skor. Unduhan selama 30 hari. Data pembuatan dihapus 30 hari setelah dikirim atau setelah 7 hari tanpa pembayaran. Masa simpan tagihan mengikuti aturan umum.","consentPolicy":"Saya menyetujui pengumpulan, penyimpanan, penggunaan dan penghapusan data secara terpisah untuk masuk, hasil dan pesanan. Hubungi pengelola untuk menarik persetujuan.","refundPolicy":"Aturan pengembalian dana laporan pribadi berlaku atas jumlah yang dibayar.","limit":"Terlalu banyak percobaan. Tunggu.","relogin":"Masuk lagi.","emailError":"Periksa alamat email.","mailError":"Pengiriman gagal. Tunggu semenit.","badCode":"Cek kode. Minta email baru setelah 10 menit.","codeLimit":"Kesempatan habis. Gunakan tautan email.","badLink":"Tautan tidak valid atau sudah dipakai. Minta email baru.","wrongAccount":"Tautan ini membuka akun lain.","badName":"Gunakan huruf Latin atau Kiril dan periksa persetujuan.","changed":"Hasil atau harga berubah. Muat ulang.","owned":"Sudah dipesan. Cek Laporan saya.","open":"Ada pesanan lain. Tunggu satu jam.","pending":"Menyiapkan tautan. Tunggu semenit.","file":"Berkas tidak tersedia. Cek email.","data":"Periksa data tes.","missing":"Simpan semua hasil.","fullHistory":"Ada 200 entri. Hapus entri lama.","disabled":"Pemesanan tidak tersedia. Progres tersimpan.","bank":"Bank gagal membuat tautan. Coba nanti.","offline":"Periksa koneksi dan coba lagi.","whyDisc":"Bagaimana Anda berkomunikasi dengan orang lain?","whyBigFive":"Apa yang membantu Anda mempertahankan pendirian saat tertekan?","whyTemperament":"Bagaimana Anda menghadapi perubahan?","whyCareer":"Bandingkan minat Anda dengan cara Anda memecahkan masalah.","whyAttachment":"Bagaimana Anda meminta dukungan dan menetapkan batasan?","journey":"Akun saya","interests":"Apa yang menarik minat Anda saat ini?","topicCareer":"Karier","topicPair":"Hubungan","topicTalk":"Komunikasi","careerQuestion":"Pekerjaan apa yang saya sukai?","pairQuestion":"Bagaimana membicarakan kedekatan?","talkQuestion":"Bagaimana mempertahankan pendirian saya?","remaining":"Sisa tes: {n}","summit":"Anda mencapai puncak!","filled":"{n} dari 5 bagian selesai","replay":"Putar ulang pendakian","goal":"Tujuan Anda","report":"Laporan","moreTests":"Tes lainnya","outside":"Tes gratis ini tidak memengaruhi progres profil Anda.","discSync":"Simpan grafik DISC","discNetOnly":"Hanya profil akhir yang tersimpan untuk tes ini. Jika jawaban Anda masih ada di peramban lain, buka akun Anda di sana dan pilih “Simpan grafik DISC”.","again":"Ulangi tes","careerBenefit":"Kenali minat Anda dan dapatkan tiga saran karier serta tugas praktis untuk mencoba salah satunya.","pairBenefit":"Pelajari cara Anda menyikapi jarak dalam hubungan dan meminta dukungan.","talkBenefit":"Lihat bagaimana gaya komunikasi Anda memengaruhi negosiasi dan keputusan.","matchNeeded":"Pemesanan memerlukan jawaban di perangkat ini. Jika tidak ada, ulangi tes.","combineTests":"Gabungkan hasil {test} dengan Big Five untuk melihat hubungan keduanya dan mendapatkan saran praktis.","helpLogin":"Kode masuk belum diterima","helpOrder":"Pembayaran dan pengembalian dana","reportPrice":"US$3,99","allTests":"Semua tes","anxietyTitle":"Tujuh malam tenang","anxietyOpen":"Buka buku latihan","lang":"id","locale":"id-ID","arrow":"→","names":{"disc":["Dominasi","Pengaruh","Kestabilan","Ketelitian"],"bf":["Keterbukaan terhadap pengalaman","Kehati-hatian","Ekstraversi","Keramahan","Neurotisisme","Intelek","Kepekaan estetis","Ketekunan","Keteraturan","Antusiasme","Ketegasan","Kepedulian","Kesopanan","Gejolak emosi","Kecemasan"],"tp":["Ekstraversi","Kestabilan emosi"],"career":["Kegiatan praktis","Penelitian","Kreativitas","Membantu orang lain","Kewirausahaan","Pengorganisasian"],"at":["Kecemasan Hubungan","Penghindaran Intimitas"]},"titles":{"disc":"DISC","bf":"Big Five","tp":"Temperamen","career":"Pilihan karier","at":"Kelekatan"},"flat":"Semua bidang mendapat nilai yang sama","weak":"Belum ada minat yang jelas","reasons":{"disc":"Bagaimana Anda berkomunikasi dengan orang lain?","bf":"Apa yang membantu Anda mempertahankan pendirian saat tertekan?","tp":"Bagaimana Anda menghadapi perubahan?","career":"Bandingkan minat Anda dengan cara Anda memecahkan masalah.","at":"Bagaimana Anda meminta dukungan dan menetapkan batasan?"},"sampleUrl":"../../ru/portrait/example.pdf","take":"Mulai tes","continueTest":"Lanjutkan tes Big Five","email":"Email","delete":"Hapus","offer":"Syarat dan Ketentuan","freeModule":"free-report.js?v=4237394a1083","freeDownload":"Unduh PDF","freeWait":"Menyiapkan PDF…","j":{"p1":"Kekuatan karakter","p2":"Cakrawala baru","p3":"Semangat diri","p4":"Harmoni","route":"Rute","tests":"Tes saya","reports":"Laporan","ideas":"Wawasan","awards":"Pencapaian","optional":"Opsional","result":"Hasil","open":"Buka","first":"Langkah pertama","joined":"Kaitan baru","three":"Tiga puncak","how":"Cara meraih","won":"Diraih","nextPrize":"Penghargaan berikutnya","bought":"Laporan dibeli","one":"Selesaikan satu tes di salah satu dari tiga puncak utama.","pair":"Selesaikan kedua tes dalam salah satu pasangan di bawah ini.","all":"Selesaikan semua bagian di puncak ini.","summit":"Selesaikan sepuluh bagian utama. Harmoni bersifat opsional.","complete":"Anda telah mencapai ketiga puncak utama.","c1":"Kapan gaya komunikasi membantu Anda berbicara di depan kelompok?","c2":"Saat rekan kerja cemas, apakah Anda memberi saran atau mendengarkan dulu?","c3":"Bagaimana Anda menyeimbangkan logika dan emosi dalam percakapan yang sulit?","c4":"Apa yang mendorong Anda memilih satu tugas daripada tugas lain?","start":"Pilih tes pertama di peta","prev":"Puncak sebelumnya","next":"Puncak berikutnya","jump":"Lewati","reached":"Puncak tercapai","two":"1 tes, 2 bagian","firstStop":"Titik pertama","nextStop":"Titik berikutnya","save":"Simpan di akun saya","here":"Lanjutkan di perangkat lain.","savePrivate":"Pindahkan skor ke tab ini dan buat kata sandi untuk menyimpannya.","resume":"Anda bisa menyimpan semua 11 hasil. Masuk dengan email yang sama untuk memulihkan rute dan pencapaian.","choose":"Pilih tes","plan":"Rencana pengembangan","scales":"Skor per skala","pickReport":"Pilih laporan","from":"mulai","socMid":"Titik tengah","or":"atau","noType":"Tidak ada tipe yang menonjol","max20":"Maksimal 20 poin per skala.","openScore":"Lihat hasil","selectAll":"Pilih semua","selectOther":"Pilih semua kecuali tes kecemasan","clear":"Batalkan pilihan","privateConsent":"Saya setuju untuk menyimpan tanggal, status penyelesaian, dan skor GAD-7 terenkripsi.","password":"Buat kata sandi untuk hasil ini","length":"Minimal 10 karakter. Simpan untuk perangkat lain. Kata sandi tidak dapat diatur ulang melalui email.","repeat":"Ulangi kata sandi","decrypt":"Kata sandi hasil ini","unsupported":"Browser Anda harus mendukung Web Crypto.","mismatch":"Periksa panjang dan kecocokan kata sandi.","wrong":"Hasil tidak bisa dibuka. Periksa kata sandi Anda.","history":"Hasil pertama yang disimpan untuk tiap tes menentukan rute. Mengulang tes akan memperbarui skor. Riwayat disimpan selama 365 hari.","privacy":"Jawaban dan catatan tetap di browser Anda. Statistik hanya mencatat awal dan akhir tes. Anda bisa memilih untuk menyimpan tanggal dan skor GAD-7 terenkripsi di akun. Hanya Anda yang tahu kata sandinya.","noNew":"Tidak ada hasil baru di tab ini. Kembali ke tes untuk menyimpan hasil.","need":"Simpan kelima bagian profil untuk memesan.","saveOk":"Hasil dan rute disimpan.","account":"Akun saya","lang":"id","close":"Tutup","derived":"Dari Big Five","nextTest":"Tes berikutnya","overlap":"Big Five mencakup 40 soal temperamen. Selesaikan untuk mendapat kedua hasilnya.","transferNote":"Dua skor dan tanggal dipindahkan di tab ini. Anda dapat memilih untuk menyimpannya di server.","testsTitle":"Tes saya","storage":"Izinkan penyimpanan data situs.","credit":"Laporan pribadi yang dibayar dalam rubel dengan email ini tanpa pengembalian dana mengurangi harga. Sekali beli per alamat.","full":"Profil kepribadian lengkap","report":"Laporan","quick":"9 menit","paidPair":"DISC Berdua","team":"DISC untuk tim","duo":"Big Five berdua","eqName":"Kecerdasan emosional","eqCount":"Setiap batang menunjukkan berapa kali Anda memilih “Sering” atau “Selalu” dari empat pernyataan.","mixed":"Tidak ada tipe dominan","iqLabels":["Pola gambar","Penalaran spasial","Penalaran numerik","Penalaran verbal"],"iqPoints":"Poin latihan","iqRight":"Benar","iqSkip":"Dilewati","iqInfo":"Skala 40 hingga 160 hanya sebagai acuan. Belum ada norma berdasarkan usia. Skor ini tidak mengukur IQ.","sep":" / "},"disc":{"intro":{"D":"Anda cepat menentukan langkah pertama dan mengambil inisiatif. Anda ingin melihat hasilnya dan leluasa mengubah rencana bila perlu.","I":"Anda mudah berkenalan dan pandai membuat orang tertarik pada suatu ide. Percakapan yang seru memberi Anda energi, sedangkan rutinitas cepat membuat Anda bosan.","S":"Anda menepati janji, menuntaskan pekerjaan, dan membantu orang lain mencapai kesepakatan. Anda menghargai rasa saling percaya dan kepastian.","C":"Sebelum memutuskan, Anda memeriksa fakta dan memperjelas apa yang diminta. Anda ingin tahu bagaimana pekerjaan Anda akan dinilai.","DI":"Anda cepat menentukan arah dan mengajak orang lain ikut bergerak. Saat bersemangat, Anda bisa menjanjikan lebih dari yang sanggup dikerjakan tim.","DC":"Anda mengurai masalah rumit dan menguji asumsi di balik rencana. Pertanyaan Anda terkadang terdengar lebih tajam dari yang Anda maksud.","DS":"Anda lebih suka memilih cara sendiri untuk mencapai tujuan. Kalau prioritasnya jelas, Anda tekun bekerja sampai tuntas.","ID":"Anda pandai menarik minat orang dan sering menawarkan diri untuk memimpin proyek. Kadang waktu untuk mengurus detail jadi terlalu sedikit.","IS":"Anda peka saat ada rekan yang perlu bantuan. Namun, meminta orang itu mengulang pekerjaannya bisa terasa berat.","IC":"Anda tahu cara menyampaikan ide agar mudah diingat dan mendukungnya dengan fakta. Kadang Anda ingin memeriksa semuanya sekali lagi sebelum bicara.","SI":"Anda mendengarkan kedua pihak dan membantu mereka menemukan titik temu. Kadang Anda menyimpan keberatan sendiri.","SC":"Anda suka bekerja dengan urutan yang jelas sambil memeriksa rincian. Perubahan mendadak bisa mengganggu ritme kerja Anda.","SD":"Anda sabar mengerjakan satu tugas dalam waktu lama. Kalau sudah yakin dengan suatu rencana, Anda sulit berubah pikiran.","CD":"Anda cepat melihat kesalahan dan membicarakannya secara terus terang. Rekan kerja lebih mudah menerima masukan jika Anda menjelaskan dampaknya.","CS":"Anda teliti dan mengandalkan cara yang sudah terbukti. Anda lebih mudah memulai kalau tahu seperti apa hasil yang diharapkan.","CI":"Anda mendalami persoalan rumit dan bisa menjelaskannya dengan bahasa sederhana. Kadang Anda menunggu hingga semua detail diperiksa sebelum berbagi temuan."},"display":{"how":"Cara membaca grafik","net":"Hasil"},"keys":{"D":"Dominasi","I":"Pengaruh","S":"Kestabilan","C":"Ketelitian"},"again":"Ulangi tes","buy":"Beli laporan seharga {price}","ui":{"report.graphTitle":"Profil DISC","report.graphAria":"Grafik profil DISC","report.legendNet":"Profil akhir","report.legendMost":"Citra publik","report.legendLeast":"Diri alami","report.statsTitle":"Intensitas gaya","report.traits":"Ciri utama","report.howto":"\u003cb>Cara membaca grafik.\u003c/b> Profil akhir dihitung dari jumlah jawaban “paling sesuai” dikurangi jumlah jawaban “paling tidak sesuai”. Citra publik menggambarkan cara Anda berusaha bersikap di tempat kerja. Diri alami menggambarkan cara Anda bersikap secara spontan. Gaya dengan nilai di atas titik tengah (50%) dianggap menonjol."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 tipe kepribadian",4,5],"socionics":["Sosionika",4,32],"enneagram":["Enneagram",9,20],"anxiety":["Tes kecemasan",1,21]},"labels":["Interaksi","Waktu sendiri","Fakta","Kemungkinan","Logika","Nilai pribadi","Rencana","Keluwesan"],"names":["Pengatur kegiatan","Penjelajah praktis","Penggerak kebersamaan","Pencipta suasana","Perancang strategi","Pencetus ide","Mentor tim","Penghubung gagasan","Penjaga keteraturan","Pencoba cara baru","Pendukung setia","Pengamat detail","Perancang sistem","Peneliti mandiri","Pemandu perubahan","Pencari makna"],"types":["Pembaru","Penolong","Pengejar prestasi","Individualis","Pengamat","Loyalis","Penggemar hal baru","Penantang","Pendamai"],"socio":["ESI (Dreiser) · Introver etis sensoris","SEI (Dumas) · Introver sensoris etis","LSI (Maxim Gorky) · Introver logis sensoris","SLI (Gabin) · Introver sensoris logis","EII (Dostoevsky) · Introver etis intuitif","IEI (Yesenin) · Introver intuitif etis","LII (Robespierre) · Introver logis intuitif","ILI (Balzac) · Introver intuitif logis","ESE (Hugo) · Ekstrover etis sensoris","SEE (Napoleon) · Ekstrover sensoris etis","LSE (Stierlitz) · Ekstrover logis sensoris","SLE (Zhukov) · Ekstrover sensoris logis","EIE (Hamlet) · Ekstrover etis intuitif","IEE (Huxley) · Ekstrover intuitif etis","LIE (Jack London) · Ekstrover logis intuitif","ILE (Don Quixote) · Ekstrover intuitif logis"],"axes":[["Introversi","Ekstraversi"],["Pengindraan","Intuisi"],["Etika","Logika"],["Struktur","Fleksibilitas"]],"topics":["Kesadaran diri","Jeda sebelum menjawab","Memeriksa dugaan","Memberi dukungan","Mengungkapkan perasaan"],"levels":["Gejala kecemasan minimal","Gejala kecemasan ringan","Gejala kecemasan sedang","Gejala kecemasan berat"],"note":["Jawaban dan catatan tetap di browser Anda. Statistik hanya mencatat awal dan akhir tes. Anda bisa memilih untuk menyimpan tanggal dan skor GAD-7 terenkripsi di akun. Hanya Anda yang tahu kata sandinya.","Skor menunjukkan frekuensi gejala selama dua minggu. Skor tidak menetapkan diagnosis atau kepribadian.","Jika kecemasan menetap atau mengganggu keseharian, hubungi tenaga kesehatan. Saat ada bahaya langsung, hubungi layanan darurat setempat.","Bahas hasil dengan tenaga profesional. Berikan contoh kegiatan yang belakangan terasa sulit."]}});})();
+mountPortrait("https://api.disc-test.org/pay",['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'],{"title":"Profil saya","login":"Masuk","logout":"Keluar","loading":"Memuat hasil…","noscript":"Aktifkan JavaScript untuk masuk dan menyimpan hasil.","go":"Buka akun saya","intro":"Simpan hasil, lihat kaitannya, dan temukan laporan yang Anda beli.","savedIntro":"Hasil tersimpan dan laporan pribadi Anda.","ready":"Lihat kaitan antara hasil kelima tes Anda.","device":"Di perangkat ini","importLocal":"Tambahkan hasil dari perangkat","saveLogin":"Masuk dan simpan hasil","mailLogin":"Masuk dengan email","found":"Anda memilih hasil yang ingin ditambahkan dari perangkat ini.","next":"Tes berikutnya","resume":"Lanjut dari soal 41","minutes":"{n} menit","ahead":"Belum selesai","derived":"Dari Big Five","free":"Ikuti gratis","myTests":"Tes saya","overlap":"Big Five mencakup 40 soal temperamen. Selesaikan untuk mendapat kedua hasilnya.","reports":"Laporan saya","freeReports":"Laporan gratis","purchases":"Pembelian","freeEmpty":"Ikuti tes untuk mengunduh laporan gratis pertama Anda.","freeError":"PDF tidak dapat dibuat. Silakan coba lagi.","emptyReports":"Laporan pribadi yang Anda beli akan muncul di sini.","orderEmail":"Masuk dengan email yang digunakan saat membeli.","retention":"Unduh PDF dalam 30 hari sejak dikirim.","refresh":"Periksa status","findReports":"Masuk dan cari laporan","download":"Unduh PDF sebelum","checkMail":"Periksa email. Laporan akan muncul saat siap.","history":"Riwayat","historyInfo":"Hasil pertama yang disimpan untuk tiap tes menentukan rute. Mengulang tes akan memperbarui skor. Riwayat disimpan selama 365 hari.","remove":"Hapus entri","erase":"Hapus profil dan keluar","removeQ":"Hapus entri ini?","eraseQ":"Hapus profil?","removeInfo":"Entri ini akan dihapus.","eraseInfo":"Semua hasil tersimpan akan dihapus dan semua sesi diakhiri.","stays":"Pesanan dan data lokal tetap ada.","deleted":"Dihapus.","stable":"Kestabilan emosi","mixed":"Gaya campuran tanpa tipe dominan","below":"di bawah rata-rata","average":"rata-rata","above":"di atas rata-rata","diff":"Selisih pilihan dari −24 hingga +24","percentiles":"Perkiraan persentil BFAS","scales":"Skor dari 20","means":"Rata-rata dari 5","negotiation":"Cara saya bernegosiasi","tasks":"Tugas yang menarik bagi saya","intimacy":"Cara saya membahas kedekatan","pressure":"Perubahan saat tertekan","team":"Cara saya bekerja dalam tim","social":"Gaya I menonjol dan antusiasme Anda melebihi ketegasan. Menjalin hubungan mungkin lebih mudah daripada menyebut harga. Catat batas minimum sebelum bertemu.","ask":"Tanyakan apa yang paling penting bagi lawan bicara sebelum menawar.","pause":"Jika ingin mengalah demi ketenangan, mintalah waktu untuk memeriksa tenggat.","terms":"Sebut satu syarat penting lalu ajukan pilihan.","plan":"Bandingkan dua tugas di bidang ini. Apakah rencana memudahkan Anda memulai?","trial":"Coba tugas singkat. Apa yang membantu Anda memulai tanpa rencana terperinci?","anxiety":"Menunggu jawaban bisa membuat cemas.","distance":"Anda mungkin butuh jarak saat percakapan sulit.","support":"Ingat saat Anda meminta dukungan.","simple":"Mulailah dengan satu permintaan konkret yang mudah diucapkan.","clarify":"Sampaikan permintaan lalu tanyakan apa yang nyaman bagi orang lain.","rush":"Anda mungkin ingin segera menyelesaikan masalah.","usual":"Ingat cara Anda biasanya mencapai kesepakatan.","rethink":"Saat tertekan, tunggu sepuluh menit dan bandingkan kedua versi jawaban.","urgent":"Tanyakan apakah rekan Anda juga merasakan urgensi yang sama.","pitch":"Sampaikan ide ke tim lalu nilai apakah Anda menikmati pekerjaannya.","project":"Pilih tugas yang menarik dan pastikan hasil yang diharapkan.","send":"Kami kirim tautan dan kode. Gunakan email pesanan.","consentLogin":"Saya menyetujui pemrosesan data untuk masuk dan mencari pesanan.","getLink":"Kirim tautan dan kode","inbox":"Periksa email Anda","codeHint":"Buka tautan atau masukkan kode. Keduanya berlaku 10 menit.","code":"Kode dari email","resend":"Ganti email atau kirim ulang","cookie":"Izinkan cookie lalu masuk lagi.","switchQ":"Ganti akun?","switchTo":"Ganti akun","saveTitle":"Simpan hasil saya","choose":"Pilih hanya tes Anda sendiri. Tanggal dan skor akan disimpan.","consentSave":"Saya setuju hasil ini disimpan 365 hari untuk membuat profil saya.","save":"Simpan pilihan","select":"Pilih setidaknya satu hasil.","saved":"Hasil dan rute disimpan.","consentTitle":"Pemrosesan data","signedOut":"Anda telah keluar. Data lokal tetap ada.","refreshed":"Laporan diperbarui.","full":"Profil kepribadian lengkap","pages":"PDF pribadi berbahasa Rusia · 10 halaman","pitchPdf":"Membahas harga, memilih tugas dan meminta jeda. Termasuk contoh kalimat dan rencana empat minggu.","sample":"Lihat contoh PDF","price":"Harga","credited":"Potongan","due":"Total tagihan","creditRule":"Laporan pribadi yang dibayar dalam rubel dengan email ini tanpa pengembalian dana mengurangi harga. Sekali beli per alamat.","calc":"Masuk dan cek tagihan","checkout":"Pesan seharga","noCharge":"Dapatkan tanpa biaya tambahan","needAll":"Simpan kelima bagian profil untuk memesan.","snapshot":"PDF memakai hasil terakhir yang disimpan. Tes ulang tidak mengubahnya.","delivery":"PDF berbahasa Rusia akan dikirim melalui email dalam 24 jam.","name":"Nama sampul dalam huruf Latin atau Kiril","consentBuy":"Saya menyetujui pemrosesan data untuk membuat dan mengirim laporan.","accept":"Saya menerima ketentuan penjualan.","pay":"Bayar","preparing":"Tanpa biaya tambahan. Laporan sedang dibuat.","readyPdf":"Tersedia di Laporan saya.","failed":"Pembayaran belum selesai. Coba lagi.","verifying":"Memeriksa pembayaran. Laporan tersedia di sini dan melalui email.","transfer":"Tambahkan skor ke profil","transferNote":"Dua skor dan tanggal dipindahkan di tab ini. Anda dapat memilih untuk menyimpannya di server.","storage":"Izinkan penyimpanan data situs.","authPolicy":"Tautan dan kode empat digit berlaku 10 menit. Memakai salah satunya membatalkan keduanya. Email mengenali pesanan dan potongan. Cookie aman menjaga sesi hingga 400 hari setelah setiap kunjungan. Keluar di perangkat bersama.","historyPolicy":"Dengan persetujuan terpisah kami menyimpan jenis tes, tanggal dan skor selama 365 hari untuk riwayat dan saran, tanpa jawaban per soal. Entri atau profil dapat dihapus. Pesanan dan data lokal tetap ada. Hubungi kami terkait data pesanan.","orderPolicy":"Mencakup DISC, Big Five, karier dan kelekatan. Temperamen berasal dari dua sifat Big Five. Laporan terpisah tidak termasuk. Hadiah, paket, pasangan dan perusahaan tidak mendapat potongan. Batas potongan sebesar harga.","deliveryPolicy":"Kami memakai email, nama dan skor. Unduhan selama 30 hari. Data pembuatan dihapus 30 hari setelah dikirim atau setelah 7 hari tanpa pembayaran. Masa simpan tagihan mengikuti aturan umum.","consentPolicy":"Saya menyetujui pengumpulan, penyimpanan, penggunaan dan penghapusan data secara terpisah untuk masuk, hasil dan pesanan. Hubungi pengelola untuk menarik persetujuan.","refundPolicy":"Aturan pengembalian dana laporan pribadi berlaku atas jumlah yang dibayar.","limit":"Terlalu banyak percobaan. Tunggu.","relogin":"Masuk lagi.","emailError":"Periksa alamat email.","mailError":"Pengiriman gagal. Tunggu semenit.","badCode":"Cek kode. Minta email baru setelah 10 menit.","codeLimit":"Kesempatan habis. Gunakan tautan email.","badLink":"Tautan tidak valid atau sudah dipakai. Minta email baru.","wrongAccount":"Tautan ini membuka akun lain.","badName":"Gunakan huruf Latin atau Kiril dan periksa persetujuan.","changed":"Hasil atau harga berubah. Muat ulang.","owned":"Sudah dipesan. Cek Laporan saya.","open":"Ada pesanan lain. Tunggu satu jam.","pending":"Menyiapkan tautan. Tunggu semenit.","file":"Berkas tidak tersedia. Cek email.","data":"Periksa data tes.","missing":"Simpan semua hasil.","fullHistory":"Ada 200 entri. Hapus entri lama.","disabled":"Pemesanan tidak tersedia. Progres tersimpan.","bank":"Bank gagal membuat tautan. Coba nanti.","offline":"Periksa koneksi dan coba lagi.","whyDisc":"Bagaimana Anda berkomunikasi dengan orang lain?","whyBigFive":"Apa yang membantu Anda mempertahankan pendirian saat tertekan?","whyTemperament":"Bagaimana Anda menghadapi perubahan?","whyCareer":"Bandingkan minat Anda dengan cara Anda memecahkan masalah.","whyAttachment":"Bagaimana Anda meminta dukungan dan menetapkan batasan?","journey":"Akun saya","interests":"Apa yang menarik minat Anda saat ini?","topicCareer":"Karier","topicPair":"Hubungan","topicTalk":"Komunikasi","careerQuestion":"Pekerjaan apa yang saya sukai?","pairQuestion":"Bagaimana membicarakan kedekatan?","talkQuestion":"Bagaimana mempertahankan pendirian saya?","remaining":"Sisa tes: {n}","summit":"Anda mencapai puncak!","filled":"{n} dari 5 bagian selesai","replay":"Putar ulang pendakian","goal":"Tujuan Anda","report":"Laporan","moreTests":"Tes lainnya","outside":"Tes gratis ini tidak memengaruhi progres profil Anda.","discSync":"Simpan grafik DISC","discNetOnly":"Hanya profil akhir yang tersimpan untuk tes ini. Jika jawaban Anda masih ada di peramban lain, buka akun Anda di sana dan pilih “Simpan grafik DISC”.","again":"Ulangi tes","careerBenefit":"Kenali minat Anda dan dapatkan tiga saran karier serta tugas praktis untuk mencoba salah satunya.","pairBenefit":"Pelajari cara Anda menyikapi jarak dalam hubungan dan meminta dukungan.","talkBenefit":"Lihat bagaimana gaya komunikasi Anda memengaruhi negosiasi dan keputusan.","matchNeeded":"Pemesanan memerlukan jawaban di perangkat ini. Jika tidak ada, ulangi tes.","combineTests":"Gabungkan hasil {test} dengan Big Five untuk melihat hubungan keduanya dan mendapatkan saran praktis.","helpLogin":"Kode masuk belum diterima","helpOrder":"Pembayaran dan pengembalian dana","reportPrice":"US$3,99","allTests":"Semua tes","anxietyTitle":"Tujuh malam tenang","anxietyOpen":"Buka buku latihan","lang":"id","locale":"id-ID","arrow":"→","names":{"disc":["Dominasi","Pengaruh","Kestabilan","Ketelitian"],"bf":["Keterbukaan terhadap pengalaman","Kehati-hatian","Ekstraversi","Keramahan","Neurotisisme","Intelek","Kepekaan estetis","Ketekunan","Keteraturan","Antusiasme","Ketegasan","Kepedulian","Kesopanan","Gejolak emosi","Kecemasan"],"tp":["Ekstraversi","Kestabilan emosi"],"career":["Kegiatan praktis","Penelitian","Kreativitas","Membantu orang lain","Kewirausahaan","Pengorganisasian"],"at":["Kecemasan Hubungan","Penghindaran Intimitas"]},"titles":{"disc":"DISC","bf":"Big Five","tp":"Temperamen","career":"Pilihan karier","at":"Kelekatan"},"flat":"Semua bidang mendapat nilai yang sama","weak":"Belum ada minat yang jelas","reasons":{"disc":"Bagaimana Anda berkomunikasi dengan orang lain?","bf":"Apa yang membantu Anda mempertahankan pendirian saat tertekan?","tp":"Bagaimana Anda menghadapi perubahan?","career":"Bandingkan minat Anda dengan cara Anda memecahkan masalah.","at":"Bagaimana Anda meminta dukungan dan menetapkan batasan?"},"sampleUrl":"../../ru/portrait/example.pdf","take":"Mulai tes","continueTest":"Lanjutkan tes Big Five","email":"Email","delete":"Hapus","offer":"Syarat dan Ketentuan","freeModule":"free-report.js?v=4237394a1083","freeDownload":"Unduh PDF","freeWait":"Menyiapkan PDF…","j":{"p1":"Kekuatan karakter","p2":"Cakrawala baru","p3":"Semangat diri","p4":"Harmoni","route":"Rute","tests":"Tes saya","reports":"Laporan","ideas":"Wawasan","awards":"Pencapaian","optional":"Opsional","result":"Hasil","open":"Buka","first":"Langkah pertama","joined":"Kaitan baru","three":"Tiga puncak","how":"Cara meraih","won":"Diraih","nextPrize":"Penghargaan berikutnya","bought":"Laporan dibeli","one":"Selesaikan satu tes di salah satu dari tiga puncak utama.","pair":"Selesaikan kedua tes dalam salah satu pasangan di bawah ini.","all":"Selesaikan semua bagian di puncak ini.","summit":"Selesaikan sepuluh bagian utama. Harmoni bersifat opsional.","complete":"Anda telah mencapai ketiga puncak utama.","c1":"Kapan gaya komunikasi membantu Anda berbicara di depan kelompok?","c2":"Saat rekan kerja cemas, apakah Anda memberi saran atau mendengarkan dulu?","c3":"Bagaimana Anda menyeimbangkan logika dan emosi dalam percakapan yang sulit?","c4":"Apa yang mendorong Anda memilih satu tugas daripada tugas lain?","start":"Pilih tes pertama di peta","prev":"Puncak sebelumnya","next":"Puncak berikutnya","jump":"Lewati","reached":"Puncak tercapai","two":"1 tes, 2 bagian","firstStop":"Titik pertama","nextStop":"Titik berikutnya","save":"Simpan di akun saya","here":"Lanjutkan di perangkat lain.","savePrivate":"Pindahkan skor ke tab ini dan buat kata sandi untuk menyimpannya.","resume":"Anda bisa menyimpan semua 11 hasil. Masuk dengan email yang sama untuk memulihkan rute dan pencapaian.","choose":"Pilih tes","plan":"Rencana pengembangan","scales":"Skor per skala","pickReport":"Pilih laporan","from":"mulai","socMid":"Titik tengah","or":"atau","noType":"Tidak ada tipe yang menonjol","max20":"Maksimal 20 poin per skala.","openScore":"Lihat hasil","selectAll":"Pilih semua","selectOther":"Pilih semua kecuali tes kecemasan","clear":"Batalkan pilihan","privateConsent":"Saya setuju untuk menyimpan tanggal, status penyelesaian, dan skor GAD-7 terenkripsi.","password":"Buat kata sandi untuk hasil ini","length":"Minimal 10 karakter. Simpan untuk perangkat lain. Kata sandi tidak dapat diatur ulang melalui email.","repeat":"Ulangi kata sandi","decrypt":"Kata sandi hasil ini","unsupported":"Browser Anda harus mendukung Web Crypto.","mismatch":"Periksa panjang dan kecocokan kata sandi.","wrong":"Hasil tidak bisa dibuka. Periksa kata sandi Anda.","history":"Hasil pertama yang disimpan untuk tiap tes menentukan rute. Mengulang tes akan memperbarui skor. Riwayat disimpan selama 365 hari.","privacy":"Jawaban dan catatan tetap di browser Anda. Statistik hanya mencatat awal dan akhir tes. Anda bisa memilih untuk menyimpan tanggal dan skor GAD-7 terenkripsi di akun. Hanya Anda yang tahu kata sandinya.","noNew":"Tidak ada hasil baru di tab ini. Kembali ke tes untuk menyimpan hasil.","need":"Simpan kelima bagian profil untuk memesan.","saveOk":"Hasil dan rute disimpan.","account":"Akun saya","portrait":"Profil saya","pdf":"Unduh PDF","myRoute":"Rute","lang":"id","close":"Tutup","derived":"Dari Big Five","nextTest":"Tes berikutnya","overlap":"Big Five mencakup 40 soal temperamen. Selesaikan untuk mendapat kedua hasilnya.","transferNote":"Dua skor dan tanggal dipindahkan di tab ini. Anda dapat memilih untuk menyimpannya di server.","testsTitle":"Tes saya","storage":"Izinkan penyimpanan data situs.","credit":"Laporan pribadi yang dibayar dalam rubel dengan email ini tanpa pengembalian dana mengurangi harga. Sekali beli per alamat.","full":"Profil kepribadian lengkap","report":"Laporan","quick":"9 menit","paidPair":"DISC Berdua","team":"DISC untuk tim","duo":"Big Five berdua","eqName":"Kecerdasan emosional","eqCount":"Setiap batang menunjukkan berapa kali Anda memilih “Sering” atau “Selalu” dari empat pernyataan.","mixed":"Tidak ada tipe dominan","iqLabels":["Pola gambar","Penalaran spasial","Penalaran numerik","Penalaran verbal"],"iqPoints":"Poin latihan","iqRight":"Benar","iqSkip":"Dilewati","iqInfo":"Skala 40 hingga 160 hanya sebagai acuan. Belum ada norma berdasarkan usia. Skor ini tidak mengukur IQ.","sep":" / "},"reader":{"standard":"Mendalam","premium":"Premium","close":"Tutup","prev":"Kembali","next":"Lanjut"},"disc":{"intro":{"D":"Anda cepat menentukan langkah pertama dan mengambil inisiatif. Anda ingin melihat hasilnya dan leluasa mengubah rencana bila perlu.","I":"Anda mudah berkenalan dan pandai membuat orang tertarik pada suatu ide. Percakapan yang seru memberi Anda energi, sedangkan rutinitas cepat membuat Anda bosan.","S":"Anda menepati janji, menuntaskan pekerjaan, dan membantu orang lain mencapai kesepakatan. Anda menghargai rasa saling percaya dan kepastian.","C":"Sebelum memutuskan, Anda memeriksa fakta dan memperjelas apa yang diminta. Anda ingin tahu bagaimana pekerjaan Anda akan dinilai.","DI":"Anda cepat menentukan arah dan mengajak orang lain ikut bergerak. Saat bersemangat, Anda bisa menjanjikan lebih dari yang sanggup dikerjakan tim.","DC":"Anda mengurai masalah rumit dan menguji asumsi di balik rencana. Pertanyaan Anda terkadang terdengar lebih tajam dari yang Anda maksud.","DS":"Anda lebih suka memilih cara sendiri untuk mencapai tujuan. Kalau prioritasnya jelas, Anda tekun bekerja sampai tuntas.","ID":"Anda pandai menarik minat orang dan sering menawarkan diri untuk memimpin proyek. Kadang waktu untuk mengurus detail jadi terlalu sedikit.","IS":"Anda peka saat ada rekan yang perlu bantuan. Namun, meminta orang itu mengulang pekerjaannya bisa terasa berat.","IC":"Anda tahu cara menyampaikan ide agar mudah diingat dan mendukungnya dengan fakta. Kadang Anda ingin memeriksa semuanya sekali lagi sebelum bicara.","SI":"Anda mendengarkan kedua pihak dan membantu mereka menemukan titik temu. Kadang Anda menyimpan keberatan sendiri.","SC":"Anda suka bekerja dengan urutan yang jelas sambil memeriksa rincian. Perubahan mendadak bisa mengganggu ritme kerja Anda.","SD":"Anda sabar mengerjakan satu tugas dalam waktu lama. Kalau sudah yakin dengan suatu rencana, Anda sulit berubah pikiran.","CD":"Anda cepat melihat kesalahan dan membicarakannya secara terus terang. Rekan kerja lebih mudah menerima masukan jika Anda menjelaskan dampaknya.","CS":"Anda teliti dan mengandalkan cara yang sudah terbukti. Anda lebih mudah memulai kalau tahu seperti apa hasil yang diharapkan.","CI":"Anda mendalami persoalan rumit dan bisa menjelaskannya dengan bahasa sederhana. Kadang Anda menunggu hingga semua detail diperiksa sebelum berbagi temuan."},"display":{"how":"Cara membaca grafik","net":"Hasil"},"keys":{"D":"Dominasi","I":"Pengaruh","S":"Kestabilan","C":"Ketelitian"},"again":"Ulangi tes","buy":"Beli laporan seharga {price}","ui":{"report.graphTitle":"Profil DISC","report.graphAria":"Grafik profil DISC","report.legendNet":"Profil akhir","report.legendMost":"Citra publik","report.legendLeast":"Diri alami","report.statsTitle":"Intensitas gaya","report.traits":"Ciri utama","report.howto":"\u003cb>Cara membaca grafik.\u003c/b> Profil akhir dihitung dari jumlah jawaban “paling sesuai” dikurangi jumlah jawaban “paling tidak sesuai”. Citra publik menggambarkan cara Anda berusaha bersikap di tempat kerja. Diri alami menggambarkan cara Anda bersikap secara spontan. Gaya dengan nilai di atas titik tengah (50%) dianggap menonjol."}},"records":{"tests":{"iq":["IQ",5,6],"eq":["EQ",5,4],"types":["16 tipe kepribadian",4,5],"socionics":["Sosionika",4,32],"enneagram":["Enneagram",9,20],"anxiety":["Tes kecemasan",1,21]},"labels":["Interaksi","Waktu sendiri","Fakta","Kemungkinan","Logika","Nilai pribadi","Rencana","Keluwesan"],"names":["Pengatur kegiatan","Penjelajah praktis","Penggerak kebersamaan","Pencipta suasana","Perancang strategi","Pencetus ide","Mentor tim","Penghubung gagasan","Penjaga keteraturan","Pencoba cara baru","Pendukung setia","Pengamat detail","Perancang sistem","Peneliti mandiri","Pemandu perubahan","Pencari makna"],"types":["Pembaru","Penolong","Pengejar prestasi","Individualis","Pengamat","Loyalis","Penggemar hal baru","Penantang","Pendamai"],"socio":["ESI (Dreiser) · Introver etis sensoris","SEI (Dumas) · Introver sensoris etis","LSI (Maxim Gorky) · Introver logis sensoris","SLI (Gabin) · Introver sensoris logis","EII (Dostoevsky) · Introver etis intuitif","IEI (Yesenin) · Introver intuitif etis","LII (Robespierre) · Introver logis intuitif","ILI (Balzac) · Introver intuitif logis","ESE (Hugo) · Ekstrover etis sensoris","SEE (Napoleon) · Ekstrover sensoris etis","LSE (Stierlitz) · Ekstrover logis sensoris","SLE (Zhukov) · Ekstrover sensoris logis","EIE (Hamlet) · Ekstrover etis intuitif","IEE (Huxley) · Ekstrover intuitif etis","LIE (Jack London) · Ekstrover logis intuitif","ILE (Don Quixote) · Ekstrover intuitif logis"],"axes":[["Introversi","Ekstraversi"],["Pengindraan","Intuisi"],["Etika","Logika"],["Struktur","Fleksibilitas"]],"topics":["Kesadaran diri","Jeda sebelum menjawab","Memeriksa dugaan","Memberi dukungan","Mengungkapkan perasaan"],"levels":["Gejala kecemasan minimal","Gejala kecemasan ringan","Gejala kecemasan sedang","Gejala kecemasan berat"],"note":["Jawaban dan catatan tetap di browser Anda. Statistik hanya mencatat awal dan akhir tes. Anda bisa memilih untuk menyimpan tanggal dan skor GAD-7 terenkripsi di akun. Hanya Anda yang tahu kata sandinya.","Skor menunjukkan frekuensi gejala selama dua minggu. Skor tidak menetapkan diagnosis atau kepribadian.","Jika kecemasan menetap atau mengganggu keseharian, hubungi tenaga kesehatan. Saat ada bahaya langsung, hubungi layanan darurat setempat.","Bahas hasil dengan tenaga profesional. Berikan contoh kegiatan yang belakangan terasa sulit."]}});})();

@@ -5,8 +5,9 @@
 .dp-preview #meaningTitle,#extOffer .dp-choose{color:var(--ink);font:500 21px/1.28 var(--font-head);letter-spacing:-.03em;text-transform:none;margin:0}
 #extOffer .dp-choose{margin:22px 0 21px}
 .dp-preview>p{margin:5px 0 15px;color:var(--muted);font:inherit}
-.dp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dp-product .dp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dp-cards button:last-child small{font-weight:700}
+.dp-cards button>span+span{text-wrap:balance}
 .dp-preview button,.dp-reader button{padding:0;cursor:pointer;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none}
 .dp-preview button:focus-visible,.dp-reader :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .dp-preview svg,.dp-reader svg{display:block;width:19px;height:19px;flex-shrink:0}

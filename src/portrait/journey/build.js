@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Hooks run only after an owned result has been rendered. No observers of
 // questionnaire answers, no redirects and no interference with the email step.
 const hooks={
- disc:["view.querySelectorAll('.legend input')","if(opts.own&&!opts.fromAdmin)window.smResult?.(view,1);"],
+ disc:["view.querySelectorAll('.legend input')","if(opts.own&&!opts.fromAdmin&&window.smResult){setStep('');window.smResult?.(view,1,{at:Date.parse(r.t),stamp:fmtDate(r.t),pdf:btn=>savePdf(r,cls.key,btn)});}"],
  bigfive:["view.bind(app);","window.smResult?.(app,2);"],
  temperament:["get('heading').focus({preventScroll:true});","window.smResult?.(get('result'),3);"],
  career:["const jobs = $('#ct-jobs');","if(!example)window.smResult?.(stage,4);"],

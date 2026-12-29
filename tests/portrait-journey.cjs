@@ -23,6 +23,7 @@ for(const id of all){
 const p={disc:{at:now}},more={...p,bf:{at:now+5},tp:{at:now+5}};
 assert.deepEqual(check(7,p,[1]).walk,{from:1,goals:[7]});
 assert.deepEqual(check(2,p,[1,7]).walk,{from:7,goals:[2,3]});
+assert.deepEqual(check(1,more).state.done,[1,2,3]);
 assert.equal(check(1,more,[1,7,2,3]).walk,null);
 assert.equal(check(1,more,[1,7,2,3]).state.pos,3);
 assert.deepEqual(check(2,{tp:{at:now}},[3]).walk,{from:3,goals:[2]});

@@ -54,6 +54,7 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
  // Session order is a fallback for older unsaved attempts only.
  const previous=Array.isArray(orderData)?orderData.filter((n,i,a)=>Number.isInteger(n)&&n>=1&&n<=10&&n!==5&&a.indexOf(n)===i):[];
  if(!synced&&previous.includes(7))mark(7,now);
+ const priorAttempt=known.has(current);
  if(current)mark(current,now);
  const ids=[...known.keys()].sort((a,b)=>known.get(a)-known.get(b)||a-b);
  const path=synced?[]:previous.filter(k=>known.has(k));
@@ -61,7 +62,9 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
   if(!path.includes(k))path.push(k);
   if(k===2&&!path.includes(3))path.push(3);
  }
- const already=synced&&historyRows.some(x=>x.kind===tests[current]?.kind);
+ // Keep a reopened earlier result in its original position, including on a new tab.
+ const already=synced?historyRows.some(x=>x.kind===tests[current]?.kind):
+  priorAttempt&&ids.some(k=>known.get(k)>known.get(current));
  for(const k of ids)if(k!==current||already)add(k);
  const before=path.at(-1)||0,oldCount=path.length;
  if(current)add(current);

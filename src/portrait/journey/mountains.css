@@ -235,3 +235,31 @@
 }
 #selfmio-peaks .route-fold>summary{cursor:pointer;min-height:44px;padding:11px 12px;color:var(--blue);background:var(--wash);border-radius:var(--r);font-weight:600}
 #selfmio-peaks .route-fold[open]>summary{margin-bottom:6px}
+#selfmio-peaks .award-cta.upcoming span{flex:1}
+#selfmio-peaks .result-tools{margin:0;padding:0 2px;background:transparent;border:none}
+#selfmio-peaks .result-tools :is(a,.link){min-height:44px;font-size:13px;font-weight:600}
+#selfmio-peaks .route-tile,#selfmio-peaks .disc-fold>summary{display:flex;width:100%;margin-bottom:10px;overflow:hidden;padding:0;padding-inline-end:12px;gap:12px;align-items:center;text-align:start;border:1px solid var(--edge);border-radius:var(--r);background:var(--paper);color:var(--ink)}
+#selfmio-peaks .disc-fold>summary::-webkit-details-marker{display:none}
+#selfmio-peaks :is(.route-tile,.disc-fold>summary) span{flex:1;min-width:0;padding-block:6px}
+#selfmio-peaks :is(.route-tile,.disc-fold>summary) small{display:block;color:var(--sub);margin-top:4px;font-weight:450;font-size:12px}
+#selfmio-peaks :is(.route-tile,.disc-fold>summary):hover{border-color:var(--blue)}
+#selfmio-peaks :is(.route-tile,.disc-fold>summary)>svg:last-child{color:var(--blue)}
+#selfmio-peaks .route-mini{flex:none;width:30%;height:auto;min-height:76px;background:#bde1f5;align-self:stretch}
+#selfmio-peaks .disc-fold[open] summary>svg:last-child,#selfmio-peaks .route-tile[aria-expanded=true]>svg:last-child{transform:rotate(90deg)}
+@media(min-width:960px){
+ #selfmio-peaks .disc-fold:not([open])>summary{display:none}
+ #selfmio-peaks .disc-fold[open]>summary{padding-inline-start:12px}
+ #selfmio-peaks .disc-fold[open] .route-mini{display:none}
+ #selfmio-peaks .test-list .step{min-height:41px;font-size:13px}
+}
+@container peaks (max-width:650px){
+ #selfmio-peaks .awards{grid-template-columns:minmax(76px,26%) minmax(0,1fr);padding:5px 12px 0;gap:4px 8px}
+ #selfmio-peaks .award-info{grid-column:1/-1;border-top:1px solid var(--edge);padding:2px 0}
+ #selfmio-peaks .award-title{display:grid;font-size:12px;gap:2px}
+ #selfmio-peaks .award-title b{padding:0;background:transparent;color:var(--sub);font-size:11px}
+ #selfmio-peaks .award-latest,#selfmio-peaks .award-title svg,#selfmio-peaks .upcoming small{display:none}
+ #selfmio-peaks .medal .insignia{width:min(35px,10cqw)}
+ #selfmio-peaks .upcoming strong{font-size:13px}
+ #selfmio-peaks .view{height:clamp(174px,61cqw,240px)}
+ #selfmio-peaks .disc-fold .route-mini{min-height:62px;width:78px}
+}

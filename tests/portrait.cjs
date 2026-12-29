@@ -50,7 +50,8 @@ for(const lang of cfg.languages){
   const js=fs.readFileSync(path.join(base,'portrait/portrait.js'),'utf8');
   assert.match(page,/noindex,nofollow/);
   assert.doesNotMatch(page,/360-feedback\/start\/#account/,lang);
-  assert.doesNotMatch(js,/href="#history"|account\?address\(account\.email\)/,lang);
+  assert.doesNotMatch(js,/account\?address\(account\.email\)/,lang);
+  assert(js.includes('href="#history"')&&js.includes('sm-result-row')&&!js.includes('main.append(featured)'),lang);
   assert(js.includes('id="history"')&&js.includes('id="auth-slot"'),lang);
   assert.match(page,/name="referrer" content="no-referrer"/);
   assert.doesNotMatch(page,/mc\.yandex|googletagmanager|metrika|__\w+__|undefined/i);
