@@ -2027,6 +2027,8 @@ for (const L of locales) {
       const TRAIT_ART = { O: 'openness', C: 'conscientiousness', E: 'extraversion', A: 'agreeableness', N: 'neuroticism' };
       const BF_TRAITS = [['O', ['IT', 'OP']], ['C', ['IN', 'OR']], ['E', ['EN', 'AS']], ['A', ['CO', 'PO']], ['N', ['VO', 'WI']]];   // порядок OCEAN, как в src/bigfive.js
       const more = Object.fromEntries(Object.entries(TRAIT_ART).filter(([, v]) => artBySlug[v]).map(([k, v]) => [k, v + '/']));
+      const video = require('./src/test-video/big-five')(L.lang);
+      fs.copyFileSync(path.join(SRC,'test-video',video.poster), path.join(OUT,pathOf(L.lang),video.poster));
       const bibliography = B.sections.at(-1);
       const content = `<div class="eyebrow">${escFull(B.eyebrow)}</div><h1>${escFull(B.h1)}</h1>` +
         `<div id="bfApp" class="bf-app"><p class="lead">${escFull(B.lead)}</p><ul class="bf-facts">${[B.facts[0], B.facts[2]].map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
@@ -2034,7 +2036,7 @@ for (const L of locales) {
         (B.paper?.entry ? `<p class="bf-last"><button type="button" class="linkbtn" id="bfPaper" disabled>${escFull(B.paper.entry.introLink)}</button></p>` : '') +
         '</div></div>' +
         `<div id="bfAbout"><p class="bf-note">${escFull(B.facts[3])} · ${escFull(AU.reportNote)}</p><p class="bf-shortcuts"><a href="#bfGuides">${escFull(AU.title)}</a> · ${practice ? `<a href="#practice">${escFull(practice.heading)}</a> · ` : ''}<a href="pdf/">${escFull(B.paperPage.title)}</a></p>` +
-        testGuide.preview(L,'bigfive',escFull) + testGuide.method(L,'bigfive',escFull) +
+        testGuide.preview(L,'bigfive',escFull) + video.html + testGuide.method(L,'bigfive',escFull) +
         sectionsHtml(B.sections.slice(0, -1)) + `<h2>${escFull(bibliography.h)}</h2>` + sources(bibliography.ul) +
         `<h2>${escFull(B.faqTitle)}</h2>` + B.faq.map(it => `<h3 class="bf-fq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + bfArtList() + (practice ? bfPractice.links(practice, escFull) : '') + careerCard(L, '') + facCard(L, '') + packCard(L, '') + duoCard(L, '') + attachment.recommendation(L,escFull,'../') + `</div>`;
       const {how, heading, question, inside, related} = L.content.situations.display;
@@ -2054,9 +2056,9 @@ for (const L of locales) {
           thanks: BR.thanks, fail: BR.fail, endpoint: payEndpoint, L: { lang: L.lang, dateLocale: L.dateLocale },
           price: withPrice(L, L.content.product.price), currency:choice.editions.currency }; })() : null;
       writeContentPage(L, 'big-five/', { navKey: bfNavKey(L, ''), footer: B.facts[0], testCopy: JSON.stringify([B.items, B.scale, B.hint]), langs: locales.filter(x => x.content.bigfive), ldType: 'WebApplication', title: B.title, description: B.description, crumbs: [{ name: B.h1 }],
-        privateInputs:!!packCopy(L) || !!C.temperament, css: bigfiveCss+(C.temperament ? temperament.questionCss : '')+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss+'\n'+situationsCss, content, files: ['src/bigfive.js', 'src/bf-result.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js','src/bf-editions.json','src/editions.js','src/editions.css'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-v2-${i}.webp`)) : []),
+        privateInputs:!!packCopy(L) || !!C.temperament, css: video.css+bigfiveCss+(C.temperament ? temperament.questionCss : '')+(packCopy(L)?'\n'+pack.redeemCss:'')+'\n'+bigfiveSituationsCss+'\n'+resultPriceCss+'\n'+situationsCss, content, files: [...video.files, 'src/bigfive.js', 'src/bf-result.js', 'src/bigfive-mail.js', 'src/bigfive.css', 'src/bigfive-situations.css','src/result-price.js','src/result-price.css'].concat(packCopy(L)?['src/bf-pack-redeem.js','src/bf-pack-redeem.css']:[]).concat(buy ? ['src/pay.js','src/bf-editions.json','src/editions.js','src/editions.css'].concat(bfSheets.map(i => `src/assets/bigfive/${L.lang}-v2-${i}.webp`)) : []),
         ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: B.faq.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }],
-        pageJs: (buy ? editionPayJs + '\n' + resultPriceJs + '\n' : '') + situationsJs + '\n' + bfResultJs + '\n' + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (C.temperament ? temperament.continuation(L) : '') + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({${C.temperament ? 'temperament:resumeTemperament, ' : ''}T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
+        pageJs: video.js + (buy ? editionPayJs + '\n' + resultPriceJs + '\n' : '') + situationsJs + '\n' + bfResultJs + '\n' + (packCopy(L)?pack.redeemJs+'\n':'') + bigfiveJs + (C.temperament ? temperament.continuation(L) : '') + (duoCopy(L)?'\n'+duo.entry(L,cfg):'') + `\ninitBigFive({${C.temperament ? 'temperament:resumeTemperament, ' : ''}T: ${JSON.stringify(BT).replace(/</g, '\\u003c')}, loc: ${jsStr(L.dateLocale)}, home: '../', more: ${JSON.stringify(more)}, moreText: ${jsStr(AU.traitMore || '')}, ` +
           `buy: ${buy ? JSON.stringify(buy).replace(/</g, '\\u003c') : 'null'}, esc: esc, $: $, lsGet: lsGet, lsSet: lsSet});` });
       // страницы статей: заголовок, вводный абзац, разделы, призыв к тесту после второго раздела и в конце, вопросы (FAQPage), источники, «Читайте также»
       for (const x of A) {

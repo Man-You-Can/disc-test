@@ -1006,7 +1006,48 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#bfVideo .disc-film{max-width:none;margin:0 0 24px}#bfVideo .disc-film h2{margin:0 0 12px}#bfVideo [hidden]{display:none}
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -2084,13 +2125,13 @@ body:has(.sm-trail) #portrait-next{display:none}
     <strong class="sample-caption">Beispiel für ein kostenloses Ergebnis</strong>
     <h2 id="sample-heading">Leicht ins Gespräch kommen, aber ungern widersprechen?</h2><p>Schauen Sie sich die Extraversion an. Wer viel Enthusiasmus und weniger Durchsetzungsvermögen zeigt, stellt neue Kollegen vielleicht gern im Team vor, zögert aber, in einer Besprechung zu widersprechen.</p>
     <div class="sample-scores"><div class="sample-trait"><strong>Offenheit für Erfahrungen <bdi>65</bdi></strong><span>Intellekt <bdi>71</bdi><i aria-hidden="true" style="--score:71%"></i></span><span>Ästhetische Offenheit <bdi>53</bdi><i aria-hidden="true" style="--score:53%"></i></span></div><div class="sample-trait"><strong>Gewissenhaftigkeit <bdi>65</bdi></strong><span>Fleiß <bdi>54</bdi><i aria-hidden="true" style="--score:54%"></i></span><span>Ordentlichkeit <bdi>72</bdi><i aria-hidden="true" style="--score:72%"></i></span></div><div class="sample-trait"><strong>Extraversion <bdi>57</bdi></strong><span>Enthusiasmus <bdi>86</bdi><i aria-hidden="true" style="--score:86%"></i></span><span>Durchsetzungsvermögen <bdi>22</bdi><i aria-hidden="true" style="--score:22%"></i></span></div><div class="sample-trait"><strong>Verträglichkeit <bdi>64</bdi></strong><span>Mitgefühl <bdi>56</bdi><i aria-hidden="true" style="--score:56%"></i></span><span>Höflichkeit <bdi>67</bdi><i aria-hidden="true" style="--score:67%"></i></span></div><div class="sample-trait"><strong>Neurotizismus <bdi>38</bdi></strong><span>Reizbarkeit <bdi>37</bdi><i aria-hidden="true" style="--score:37%"></i></span><span>Ängstlichkeit <bdi>40</bdi><i aria-hidden="true" style="--score:40%"></i></span></div></div><small>Die Zahl zeigt, wie viele von 100 Menschen einen niedrigeren Wert haben.</small><p class="sample-read"><a href="results/#practical">Wie erkenne ich meine Stärken und Schwächen?</a></p>
-    </section><p class="sample-context">Der MBTI beschreibt einen Persönlichkeitstyp. Beim DISG geht es um Ihr Verhalten im Umgang mit anderen. Die Big Five zeigen für jedes Merkmal, wo Sie auf der Skala liegen. <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>DISG-Test / Big Five</bdi></a></p><h2>Was sind die Big Five?</h2><p>Die Big Five (auch Fünf-Faktoren-Modell oder OCEAN-Modell) sind das am besten erforschte Persönlichkeitsmodell der modernen Psychologie. Es ist nicht aus einer einzelnen Theorie entstanden, sondern aus Daten: Fachleute haben jahrzehntelang Wörter gesammelt, mit denen Menschen Charakter beschreiben, und untersucht, welche davon zusammengehören. So ergaben sich fünf breite Merkmale.</p><p>Die Merkmale sind keine Typen. Jeder Mensch hat alle fünf, nur unterschiedlich stark: Das Ergebnis zeigt, wo Sie auf jeder Skala im Vergleich mit anderen Menschen stehen.</p><h2>Die fünf Merkmale</h2><ul><li>Offenheit für Erfahrungen – Interesse an neuen Ideen, Eindrücken und Kunst.</li><li>Gewissenhaftigkeit – Organisation, Ordnung und die Fähigkeit, Dinge zu Ende zu bringen.</li><li>Extraversion – die Energie, die ein Mensch aus Kontakten und Aktivität zieht.</li><li>Verträglichkeit – Mitgefühl, Takt und das Streben nach Einigung.</li><li>Neurotizismus – Empfindlichkeit gegenüber Stress und Ärger.</li></ul><h2>Wie dieser Test aufgebaut ist</h2><p>Der Test beruht auf dem Fragebogen BFAS (Big Five Aspect Scales), den Colin DeYoung, Lena Quilty und Jordan Peterson 2007 beschrieben haben. Darin teilt sich jedes Merkmal in zwei Aspekte, insgesamt zehn – so wird das Ergebnis genauer als mit nur fünf Merkmalen.</p><p>Wir haben die 100 auf der IPIP-Website veröffentlichten BFAS-Aussagen ins Deutsche übertragen. Nach dem Umpolen der entsprechenden Antworten berechnen wir für jeden Aspekt den Mittelwert. Die Vergleichswerte aus einer Studie mit rund 2.600 Personen dienen zur Orientierung. Eine eigene deutsche Normstichprobe verwenden wir hier nicht.</p><h2>Was die Big Five vom DISG-Modell unterscheidet</h2><p>Der DISG-Test beschreibt Verhalten im Beruf und im Umgang mit anderen: wie Sie handeln, entscheiden und sich mit Menschen verständigen – und ordnet Sie einem von vier Stilen zu. Die Big Five sind breiter angelegt: Das Modell beschreibt die Persönlichkeit als Ganzes und teilt Menschen nicht in Typen ein, sondern zeigt die Position auf jeder der fünf Skalen. Beide Tests ergänzen sich.</p><h2>Was der Test nicht leistet</h2><ul><li>Er stellt keine Diagnosen: Hoher Neurotizismus bedeutet Empfindsamkeit, keine Krankheit.</li><li>Er bewertet niemanden als gut oder schlecht: Jeder Pol einer Skala hat seine Stärken.</li><li>Er eignet sich nicht als alleinige Grundlage für Personalentscheidungen.</li><li>Er ist nicht genauer als Ihre Antworten: Das Ergebnis beschreibt, wie Sie sich selbst zurzeit sehen.</li></ul><h2>Quellen</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool (ipip.ori.org) – frei verfügbare Sammlung von Aussagen für die Persönlichkeitsforschung.</a></li></ul><h2>Häufige Fragen</h2><h3 class="bf-fq">Wie lange dauert der Test?</h3><p>Etwa 15 Minuten: 100 kurze Aussagen auf 10 Seiten. Sie können jederzeit unterbrechen – die Antworten bleiben im Browser gespeichert, und der Test geht an derselben Stelle weiter.</p><h3 class="bf-fq">Muss ich mich anmelden?</h3><p>Nein. Der Test ist kostenlos, das Ergebnis erscheint direkt nach der letzten Antwort auf dem Bildschirm.</p><h3 class="bf-fq">Wo werden meine Antworten gespeichert?</h3><p>Ihre Antworten bleiben im Browser auf diesem Gerät. Das Ergebnis wird direkt auf der Seite berechnet. Wenn Sie die Website-Daten löschen, verschwinden auch die Antworten. Kaufen Sie den ausführlichen Bericht, erhält der Server für die Erstellung des PDFs nur die Summenwerte der zehn Aspekte sowie Datum und Uhrzeit des Tests, keine einzelnen Antworten.</p><h3 class="bf-fq">Wie genau ist das Ergebnis?</h3><p>Der Fragebogen BFAS ist gut erforscht. Die deutsche Fassung auf dieser Seite ist aber unsere eigene Übersetzung und wurde nicht gesondert wissenschaftlich geprüft, und der Vergleich mit anderen Menschen beruht auf Daten einer englischsprachigen Studie mit rund 2.600 Personen. Betrachten Sie das Ergebnis deshalb als Näherungswert.</p><h3 class="bf-fq">Kann ich den Test wiederholen?</h3><p>Ja, jederzeit. Persönlichkeitsmerkmale sind recht stabil, verändern sich aber mit der Zeit – ein Vergleich nach einem halben Jahr oder einem Jahr ist aufschlussreich.</p><h2 id="bfGuides">Artikel zu den Big Five</h2><ul class="bf-arts"><li><a href="what/"><strong>Was sind die Big Five der Persönlichkeit?</strong></a></li><li><a href="aspects/"><strong>Die zehn Aspekte der Big Five</strong></a></li><li><a href="results/"><strong>So lesen Sie Ihr Big-Five-Ergebnis</strong></a></li><li><a href="openness/"><strong>Offenheit für Erfahrungen: Neugier, Fantasie und neue Ideen</strong></a></li><li><a href="conscientiousness/"><strong>Gewissenhaftigkeit: Wie wir planen und Vorhaben zu Ende bringen</strong></a></li><li><a href="extraversion/"><strong>Extraversion und Introversion: Was unterscheidet sie?</strong></a></li><li><a href="agreeableness/"><strong>Verträglichkeit als Persönlichkeitsmerkmal</strong></a></li><li><a href="neuroticism/"><strong>Neurotizismus und emotionale Stabilität</strong></a></li><li><a href="work/"><strong>Die Big Five im Beruf: Was die Persönlichkeit über die Arbeit verrät</strong></a></li><li><a href="relationships/"><strong>Die Big Five in Beziehungen: Wie ähnlich müssen sich Partner sein?</strong></a></li><li><a href="disc/"><strong>DISG und Big Five: Was ist der Unterschied?</strong></a></li><li><a href="faq/"><strong>Häufige Fragen zu den Big Five</strong></a></li><li><a href="mbti/"><strong>Was unterscheidet die Big Five vom MBTI?</strong></a></li><li><a href="personality-change/"><strong>Wie verändert sich die Persönlichkeit im Erwachsenenalter?</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">Die Big Five in der Praxis</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>Mit den Big Five einen 30-Tage-Plan erstellen</strong></a></li><li><a href="job-choice/"><strong>Zwei Stellenangebote mit den Big Five vergleichen</strong></a></li><li><a href="exercises/"><strong>10 Übungen zur persönlichen Entwicklung mit den Big Five</strong></a></li><li><a href="couples/"><strong>Als Paar über die Big-Five-Ergebnisse sprechen</strong></a></li><li><a href="consultation/"><strong>Big Five im Einzelgespräch auswerten</strong></a></li><li><a href="workshop/"><strong>Big-Five-Workshop in 60 Minuten anleiten</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>Big Five für die Karriereberatung</h2><p>Drei Ablaufpläne für Einzelgespräche, Gesprächskarten, Arbeitsblätter und ein digitales Arbeitsheft zum Stellenvergleich.</p>
+    </section><div id="bfVideo" class="no-print"></div><p class="sample-context">Der MBTI beschreibt einen Persönlichkeitstyp. Beim DISG geht es um Ihr Verhalten im Umgang mit anderen. Die Big Five zeigen für jedes Merkmal, wo Sie auf der Skala liegen. <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>DISG-Test / Big Five</bdi></a></p><h2>Was sind die Big Five?</h2><p>Die Big Five (auch Fünf-Faktoren-Modell oder OCEAN-Modell) sind das am besten erforschte Persönlichkeitsmodell der modernen Psychologie. Es ist nicht aus einer einzelnen Theorie entstanden, sondern aus Daten: Fachleute haben jahrzehntelang Wörter gesammelt, mit denen Menschen Charakter beschreiben, und untersucht, welche davon zusammengehören. So ergaben sich fünf breite Merkmale.</p><p>Die Merkmale sind keine Typen. Jeder Mensch hat alle fünf, nur unterschiedlich stark: Das Ergebnis zeigt, wo Sie auf jeder Skala im Vergleich mit anderen Menschen stehen.</p><h2>Die fünf Merkmale</h2><ul><li>Offenheit für Erfahrungen – Interesse an neuen Ideen, Eindrücken und Kunst.</li><li>Gewissenhaftigkeit – Organisation, Ordnung und die Fähigkeit, Dinge zu Ende zu bringen.</li><li>Extraversion – die Energie, die ein Mensch aus Kontakten und Aktivität zieht.</li><li>Verträglichkeit – Mitgefühl, Takt und das Streben nach Einigung.</li><li>Neurotizismus – Empfindlichkeit gegenüber Stress und Ärger.</li></ul><h2>Wie dieser Test aufgebaut ist</h2><p>Der Test beruht auf dem Fragebogen BFAS (Big Five Aspect Scales), den Colin DeYoung, Lena Quilty und Jordan Peterson 2007 beschrieben haben. Darin teilt sich jedes Merkmal in zwei Aspekte, insgesamt zehn – so wird das Ergebnis genauer als mit nur fünf Merkmalen.</p><p>Wir haben die 100 auf der IPIP-Website veröffentlichten BFAS-Aussagen ins Deutsche übertragen. Nach dem Umpolen der entsprechenden Antworten berechnen wir für jeden Aspekt den Mittelwert. Die Vergleichswerte aus einer Studie mit rund 2.600 Personen dienen zur Orientierung. Eine eigene deutsche Normstichprobe verwenden wir hier nicht.</p><h2>Was die Big Five vom DISG-Modell unterscheidet</h2><p>Der DISG-Test beschreibt Verhalten im Beruf und im Umgang mit anderen: wie Sie handeln, entscheiden und sich mit Menschen verständigen – und ordnet Sie einem von vier Stilen zu. Die Big Five sind breiter angelegt: Das Modell beschreibt die Persönlichkeit als Ganzes und teilt Menschen nicht in Typen ein, sondern zeigt die Position auf jeder der fünf Skalen. Beide Tests ergänzen sich.</p><h2>Was der Test nicht leistet</h2><ul><li>Er stellt keine Diagnosen: Hoher Neurotizismus bedeutet Empfindsamkeit, keine Krankheit.</li><li>Er bewertet niemanden als gut oder schlecht: Jeder Pol einer Skala hat seine Stärken.</li><li>Er eignet sich nicht als alleinige Grundlage für Personalentscheidungen.</li><li>Er ist nicht genauer als Ihre Antworten: Das Ergebnis beschreibt, wie Sie sich selbst zurzeit sehen.</li></ul><h2>Quellen</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool (ipip.ori.org) – frei verfügbare Sammlung von Aussagen für die Persönlichkeitsforschung.</a></li></ul><h2>Häufige Fragen</h2><h3 class="bf-fq">Wie lange dauert der Test?</h3><p>Etwa 15 Minuten: 100 kurze Aussagen auf 10 Seiten. Sie können jederzeit unterbrechen – die Antworten bleiben im Browser gespeichert, und der Test geht an derselben Stelle weiter.</p><h3 class="bf-fq">Muss ich mich anmelden?</h3><p>Nein. Der Test ist kostenlos, das Ergebnis erscheint direkt nach der letzten Antwort auf dem Bildschirm.</p><h3 class="bf-fq">Wo werden meine Antworten gespeichert?</h3><p>Ihre Antworten bleiben im Browser auf diesem Gerät. Das Ergebnis wird direkt auf der Seite berechnet. Wenn Sie die Website-Daten löschen, verschwinden auch die Antworten. Kaufen Sie den ausführlichen Bericht, erhält der Server für die Erstellung des PDFs nur die Summenwerte der zehn Aspekte sowie Datum und Uhrzeit des Tests, keine einzelnen Antworten.</p><h3 class="bf-fq">Wie genau ist das Ergebnis?</h3><p>Der Fragebogen BFAS ist gut erforscht. Die deutsche Fassung auf dieser Seite ist aber unsere eigene Übersetzung und wurde nicht gesondert wissenschaftlich geprüft, und der Vergleich mit anderen Menschen beruht auf Daten einer englischsprachigen Studie mit rund 2.600 Personen. Betrachten Sie das Ergebnis deshalb als Näherungswert.</p><h3 class="bf-fq">Kann ich den Test wiederholen?</h3><p>Ja, jederzeit. Persönlichkeitsmerkmale sind recht stabil, verändern sich aber mit der Zeit – ein Vergleich nach einem halben Jahr oder einem Jahr ist aufschlussreich.</p><h2 id="bfGuides">Artikel zu den Big Five</h2><ul class="bf-arts"><li><a href="what/"><strong>Was sind die Big Five der Persönlichkeit?</strong></a></li><li><a href="aspects/"><strong>Die zehn Aspekte der Big Five</strong></a></li><li><a href="results/"><strong>So lesen Sie Ihr Big-Five-Ergebnis</strong></a></li><li><a href="openness/"><strong>Offenheit für Erfahrungen: Neugier, Fantasie und neue Ideen</strong></a></li><li><a href="conscientiousness/"><strong>Gewissenhaftigkeit: Wie wir planen und Vorhaben zu Ende bringen</strong></a></li><li><a href="extraversion/"><strong>Extraversion und Introversion: Was unterscheidet sie?</strong></a></li><li><a href="agreeableness/"><strong>Verträglichkeit als Persönlichkeitsmerkmal</strong></a></li><li><a href="neuroticism/"><strong>Neurotizismus und emotionale Stabilität</strong></a></li><li><a href="work/"><strong>Die Big Five im Beruf: Was die Persönlichkeit über die Arbeit verrät</strong></a></li><li><a href="relationships/"><strong>Die Big Five in Beziehungen: Wie ähnlich müssen sich Partner sein?</strong></a></li><li><a href="disc/"><strong>DISG und Big Five: Was ist der Unterschied?</strong></a></li><li><a href="faq/"><strong>Häufige Fragen zu den Big Five</strong></a></li><li><a href="mbti/"><strong>Was unterscheidet die Big Five vom MBTI?</strong></a></li><li><a href="personality-change/"><strong>Wie verändert sich die Persönlichkeit im Erwachsenenalter?</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">Die Big Five in der Praxis</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>Mit den Big Five einen 30-Tage-Plan erstellen</strong></a></li><li><a href="job-choice/"><strong>Zwei Stellenangebote mit den Big Five vergleichen</strong></a></li><li><a href="exercises/"><strong>10 Übungen zur persönlichen Entwicklung mit den Big Five</strong></a></li><li><a href="couples/"><strong>Als Paar über die Big-Five-Ergebnisse sprechen</strong></a></li><li><a href="consultation/"><strong>Big Five im Einzelgespräch auswerten</strong></a></li><li><a href="workshop/"><strong>Big-Five-Workshop in 60 Minuten anleiten</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>Big Five für die Karriereberatung</h2><p>Drei Ablaufpläne für Einzelgespräche, Gesprächskarten, Arbeitsblätter und ein digitales Arbeitsheft zum Stellenvergleich.</p>
     <p><a class="more" href="career-kit/">Inhalt und Beispiel ansehen →</a></p></div><p class="price"><bdi>18,99 €</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>Big Five für die Workshop-Moderation</h2><p>Moderieren Sie einen Workshop von 45 oder 90 Minuten mit 10 Situationen aus dem Arbeitsalltag, Leitfragen und Timer.</p><p><a class="more" href="facilitator-kit/">Paket ansehen →</a></p></div><p class="price"><bdi>12,99 €</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>10 persönliche Big-Five-Berichte</h2><p>Bezahlen Sie einmal für eine Gruppe oder mehrere Einzelpersonen. Geben Sie jeder Person einen Code. Nach dem Test erhält sie ihr eigenes PDF per E-Mail.</p><p><a class="more" href="report-pack/">Paket ansehen →</a></p></div><p class="price" style="font-size:clamp(18px,5vw,26px)"><bdi>69,90 €</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>Big Five zu zweit</h2><p>Vergleichen Sie fünf Persönlichkeitsmerkmale. Finden Sie heraus, was Sie zu zweit in der Beziehung, im Freundeskreis oder bei der Arbeit besprechen können.</p><p><a class="more" href="duo/">Kostenlos vergleichen →</a></p></div><p class="price"><small>Gemeinsamer Bericht</small><bdi>8,99 €</bdi></p></section><aside class="attachment-card no-print">
   <a href="../attachment/" data-goal="test-attachment">
     <strong>Bindungstyp-Test</strong>
     <span>Erfahren Sie, wie Sie auf Nähe, Trennung und Unsicherheit in der Beziehung zu Ihrem Partner reagieren. Erhalten Sie Ihren Profil, eine Analyse Ihrer Antworten und Gesprächsformulierungen.</span><small>12 Situationen · 24 Antworten · 5 Minuten</small>
     <span class="more">Kostenlos starten <span aria-hidden="true">→</span></span>
-  </a></aside></div><p class="updated"><time datetime="2026-12-23">Aktualisiert am 23. Dezember 2026</time></p></main>
+  </a></aside></div><p class="updated"><time datetime="2026-12-29">Aktualisiert am 29. Dezember 2026</time></p></main>
   <footer class="foot">
     <div class="row2"><span>100 Aussagen · etwa 15 Minuten</span><span class="social-links" style="display:inline-flex;align-items:center;flex:none"><a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="32" height="23" viewBox="8 34 176 124">
   <path fill="#f00" d="M 180.324219 53.363281 C 178.296875 45.742188 172.335938 39.738281 164.761719 37.703125 C 151.039062 34 96 34 96 34 C 96 34 40.964844 34 27.238281 37.703125 C 19.664062 39.738281 13.703125 45.742188 11.675781 53.363281 C 8 67.175781 8 96 8 96 C 8 96 8 124.820312 11.675781 138.636719 C 13.703125 146.257812 19.664062 152.261719 27.238281 154.296875 C 40.964844 158 96 158 96 158 C 96 158 151.039062 158 164.761719 154.296875 C 172.335938 152.261719 178.296875 146.257812 180.324219 138.636719 C 184 124.820312 184 96 184 96 C 184 96 184 67.175781 180.324219 53.363281 "/>
@@ -2584,6 +2625,312 @@ window.testHeader = function testHeader(label = '', scroll = true) {
   if (scroll) window.scrollTo({top:0,behavior:'instant'});
 };
 window.testHeader.step = "Schritt {n} von {total}";
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindBigFiveGuide(cfg, lang, escape) {
+  const view = document.getElementById('bfVideo');
+  const about = document.getElementById('bfAbout');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'big-five');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/big-five/de/1.1/","movie":"big-five.mp4","captions":"big-five.de.vtt","poster":"../big-five-de-1.1.webp","duration":"1:43","watch":"So funktioniert der Big-Five-Test","title":"So funktioniert der Big-Five-Test","summary":"100 Aussagen · etwa 15 Minuten 5 Merkmale und 10 Aspekte Kostenlos, ohne Anmeldung","subtitleLanguage":"Deutsch","loading":"Video wird geladen…","unavailable":"Video derzeit nicht verfügbar","alternative":"Ohne YouTube ansehen","retry":"Erneut versuchen"},"de",esc);
+})();
 /* Покупка расширенного отчёта: блок «Купить» на странице отчёта и страницы «Спасибо» и «Оплата не прошла».
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
      POST <payEndpoint>/order   {code, email, source, lang, price} → {ok: true, order, key, url} или {ok: false, error}

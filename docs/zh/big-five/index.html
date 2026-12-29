@@ -977,7 +977,48 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#bfVideo .disc-film{max-width:none;margin:0 0 24px}#bfVideo .disc-film h2{margin:0 0 12px}#bfVideo [hidden]{display:none}
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -2055,13 +2096,13 @@ body:has(.sm-trail) #portrait-next{display:none}
     <strong class="sample-caption">免费结果示例</strong>
     <h2 id="sample-heading">跟人很快就能聊起来，却不好意思提反对意见？</h2><p>看看外向性的两个方面。示例中的人热情得分高，果断得分较低。这样的人可能很乐意把新同事介绍给大家，开会时却不太愿意说出不同意见。</p>
     <div class="sample-scores"><div class="sample-trait"><strong>开放性 <bdi>65</bdi></strong><span>智识 <bdi>71</bdi><i aria-hidden="true" style="--score:71%"></i></span><span>感受力 <bdi>53</bdi><i aria-hidden="true" style="--score:53%"></i></span></div><div class="sample-trait"><strong>尽责性 <bdi>65</bdi></strong><span>勤奋 <bdi>54</bdi><i aria-hidden="true" style="--score:54%"></i></span><span>有序 <bdi>72</bdi><i aria-hidden="true" style="--score:72%"></i></span></div><div class="sample-trait"><strong>外向性 <bdi>57</bdi></strong><span>热情 <bdi>86</bdi><i aria-hidden="true" style="--score:86%"></i></span><span>果断 <bdi>22</bdi><i aria-hidden="true" style="--score:22%"></i></span></div><div class="sample-trait"><strong>宜人性 <bdi>64</bdi></strong><span>同情心 <bdi>56</bdi><i aria-hidden="true" style="--score:56%"></i></span><span>礼貌 <bdi>67</bdi><i aria-hidden="true" style="--score:67%"></i></span></div><div class="sample-trait"><strong>神经质 <bdi>38</bdi></strong><span>情绪易变 <bdi>37</bdi><i aria-hidden="true" style="--score:37%"></i></span><span>退缩 <bdi>40</bdi><i aria-hidden="true" style="--score:40%"></i></span></div></div><small>数字表示 100 个人中有多少人得分比你低。</small><p class="sample-read"><a href="results/#practical">怎样从测试结果中看出自己的长处和短处？</a></p>
-    </section><p class="sample-context">MBTI 用类型描述性格，DISC 关注与人相处时的行为风格。大五人格则让你分别了解每种特质的表现。 <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>DISC 性格测试 / Big Five</bdi></a></p><h2>什么是大五人格</h2><p>大五人格（Big Five，又称 OCEAN 模型）是现代心理学中研究最多的人格模型。它不是来自某个人的理论，而是来自数据：研究者几十年来收集人们描述性格时用的词语，观察哪些词常常一起出现，由此归纳出五种宽泛的特质。</p><p>这个模型里的特质不是类型。每个人都具备全部五种特质，只是程度不同：结果显示的是，与其他人相比，你在每个维度上处于什么位置。</p><h2>五种特质</h2><ul><li>开放性：对新想法、新体验和艺术的兴趣。</li><li>尽责性：专注、有条理、做事有始有终。</li><li>外向性：从人和行动中获得能量。</li><li>宜人性：同情心、得体，以及寻求共识的倾向。</li><li>神经质：对压力和不顺心的事的敏感程度。</li></ul><h2>这个测试是怎样设计的</h2><p>本测试基于 BFAS 问卷（Big Five Aspect Scales，大五人格方面量表），由 Colin DeYoung、Lena Quilty 和 Jordan Peterson 于 2007 年提出。问卷把每种特质分为两个方面，共十个，因此结果比只看五种特质更细致。</p><p>本站翻译了 IPIP 网站公布的 100 道 BFAS 题目。对部分题目反向计分后，系统会计算每个侧面的平均分。比较数据来自一项约有 2,600 人参与的研究，仅供参考，未采用专门针对中文使用者的常模。</p><h2>大五人格与 DISC 有什么不同</h2><p>DISC 测试描述的是工作和沟通中的行为：你怎样做事、做决定、与人达成共识，并把你归入四种风格之一。大五人格的范围更广：它描述整体性格，不把人分成类型，而是显示你在五个维度上各自的位置。两个测试可以互相补充。</p><h2>这个测试不做什么</h2><ul><li>不做诊断：神经质得分高代表敏感，而不是疾病。</li><li>不评判一个人的好坏：每个维度的两端都有各自的优势。</li><li>不适合作为招聘决定的唯一依据。</li><li>不会比你的回答更准确：结果描述的是你现在如何看待自己。</li></ul><h2>参考文献</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool（ipip.ori.org）：供人格研究使用的公开题库。</a></li></ul><h2>常见问题</h2><h3 class="bf-fq">测试需要多长时间？</h3><p>约 15 分钟：100 条简短陈述，分为 10 页。中途可以暂停，答案会保存在浏览器中，下次从同一处继续。</p><h3 class="bf-fq">需要注册吗？</h3><p>不需要。测试免费，回答完最后一题后，结果立即显示在屏幕上。</p><h3 class="bf-fq">我的答案保存在哪里？</h3><p>逐题作答保存在这台设备的浏览器中，结果直接在页面上计算。清除网站数据时，答案也会清除。购买扩展报告时，系统会将十个方面各自的原始总分、测试日期和时间发送到服务器，用于制作 PDF。</p><h3 class="bf-fq">结果有多准确？</h3><p>BFAS 问卷经过了充分研究，但中文版是本站自己的翻译，尚未经过单独的科学验证；与他人的比较依据的是一项英语研究（约 2600 人）的数据。因此，结果应视为大致参考。</p><h3 class="bf-fq">可以再测一次吗？</h3><p>可以，随时都行。人格特质相当稳定，但会随时间变化，半年或一年后再对比结果会很有意思。</p><h2 id="bfGuides">大五人格相关文章</h2><ul class="bf-arts"><li><a href="what/"><strong>什么是大五人格模型？</strong></a></li><li><a href="aspects/"><strong>大五人格的十个方面</strong></a></li><li><a href="results/"><strong>如何解读大五人格测试结果</strong></a></li><li><a href="openness/"><strong>开放性：好奇心、想象力与新观念</strong></a></li><li><a href="conscientiousness/"><strong>尽责性：我们如何做计划并把事情做完</strong></a></li><li><a href="extraversion/"><strong>外向性：内向和外向有什么区别？</strong></a></li><li><a href="agreeableness/"><strong>宜人性：理解体谅与合作</strong></a></li><li><a href="neuroticism/"><strong>神经质与情绪稳定性</strong></a></li><li><a href="work/"><strong>工作中的大五人格：性格与职业发展</strong></a></li><li><a href="relationships/"><strong>亲密关系中的大五人格：性格相似才合得来吗？</strong></a></li><li><a href="disc/"><strong>DISC 和大五人格有什么区别？</strong></a></li><li><a href="faq/"><strong>大五人格常见问题</strong></a></li><li><a href="mbti/"><strong>大五人格和 MBTI 有什么区别？</strong></a></li><li><a href="personality-change/"><strong>性格会变吗？怎样看出自己变了？</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">大五人格实用指南</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>如何根据大五人格测试结果制订 30 天个人成长计划</strong></a></li><li><a href="job-choice/"><strong>如何用大五人格比较两个工作机会</strong></a></li><li><a href="exercises/"><strong>用大五人格促进个人成长的 10 个练习</strong></a></li><li><a href="couples/"><strong>如何与伴侣讨论大五人格测试结果</strong></a></li><li><a href="consultation/"><strong>如何在一对一咨询中解读大五人格测试结果</strong></a></li><li><a href="workshop/"><strong>如何带领一场 60 分钟的大五人格团体培训</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>大五人格职业咨询工具包</h2><p>三个一对一咨询方案、对话卡、可打印的工作表和用于比较工作机会的离线电子工作簿。</p>
+    </section><div id="bfVideo" class="no-print"></div><p class="sample-context">MBTI 用类型描述性格，DISC 关注与人相处时的行为风格。大五人格则让你分别了解每种特质的表现。 <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>DISC 性格测试 / Big Five</bdi></a></p><h2>什么是大五人格</h2><p>大五人格（Big Five，又称 OCEAN 模型）是现代心理学中研究最多的人格模型。它不是来自某个人的理论，而是来自数据：研究者几十年来收集人们描述性格时用的词语，观察哪些词常常一起出现，由此归纳出五种宽泛的特质。</p><p>这个模型里的特质不是类型。每个人都具备全部五种特质，只是程度不同：结果显示的是，与其他人相比，你在每个维度上处于什么位置。</p><h2>五种特质</h2><ul><li>开放性：对新想法、新体验和艺术的兴趣。</li><li>尽责性：专注、有条理、做事有始有终。</li><li>外向性：从人和行动中获得能量。</li><li>宜人性：同情心、得体，以及寻求共识的倾向。</li><li>神经质：对压力和不顺心的事的敏感程度。</li></ul><h2>这个测试是怎样设计的</h2><p>本测试基于 BFAS 问卷（Big Five Aspect Scales，大五人格方面量表），由 Colin DeYoung、Lena Quilty 和 Jordan Peterson 于 2007 年提出。问卷把每种特质分为两个方面，共十个，因此结果比只看五种特质更细致。</p><p>本站翻译了 IPIP 网站公布的 100 道 BFAS 题目。对部分题目反向计分后，系统会计算每个侧面的平均分。比较数据来自一项约有 2,600 人参与的研究，仅供参考，未采用专门针对中文使用者的常模。</p><h2>大五人格与 DISC 有什么不同</h2><p>DISC 测试描述的是工作和沟通中的行为：你怎样做事、做决定、与人达成共识，并把你归入四种风格之一。大五人格的范围更广：它描述整体性格，不把人分成类型，而是显示你在五个维度上各自的位置。两个测试可以互相补充。</p><h2>这个测试不做什么</h2><ul><li>不做诊断：神经质得分高代表敏感，而不是疾病。</li><li>不评判一个人的好坏：每个维度的两端都有各自的优势。</li><li>不适合作为招聘决定的唯一依据。</li><li>不会比你的回答更准确：结果描述的是你现在如何看待自己。</li></ul><h2>参考文献</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool（ipip.ori.org）：供人格研究使用的公开题库。</a></li></ul><h2>常见问题</h2><h3 class="bf-fq">测试需要多长时间？</h3><p>约 15 分钟：100 条简短陈述，分为 10 页。中途可以暂停，答案会保存在浏览器中，下次从同一处继续。</p><h3 class="bf-fq">需要注册吗？</h3><p>不需要。测试免费，回答完最后一题后，结果立即显示在屏幕上。</p><h3 class="bf-fq">我的答案保存在哪里？</h3><p>逐题作答保存在这台设备的浏览器中，结果直接在页面上计算。清除网站数据时，答案也会清除。购买扩展报告时，系统会将十个方面各自的原始总分、测试日期和时间发送到服务器，用于制作 PDF。</p><h3 class="bf-fq">结果有多准确？</h3><p>BFAS 问卷经过了充分研究，但中文版是本站自己的翻译，尚未经过单独的科学验证；与他人的比较依据的是一项英语研究（约 2600 人）的数据。因此，结果应视为大致参考。</p><h3 class="bf-fq">可以再测一次吗？</h3><p>可以，随时都行。人格特质相当稳定，但会随时间变化，半年或一年后再对比结果会很有意思。</p><h2 id="bfGuides">大五人格相关文章</h2><ul class="bf-arts"><li><a href="what/"><strong>什么是大五人格模型？</strong></a></li><li><a href="aspects/"><strong>大五人格的十个方面</strong></a></li><li><a href="results/"><strong>如何解读大五人格测试结果</strong></a></li><li><a href="openness/"><strong>开放性：好奇心、想象力与新观念</strong></a></li><li><a href="conscientiousness/"><strong>尽责性：我们如何做计划并把事情做完</strong></a></li><li><a href="extraversion/"><strong>外向性：内向和外向有什么区别？</strong></a></li><li><a href="agreeableness/"><strong>宜人性：理解体谅与合作</strong></a></li><li><a href="neuroticism/"><strong>神经质与情绪稳定性</strong></a></li><li><a href="work/"><strong>工作中的大五人格：性格与职业发展</strong></a></li><li><a href="relationships/"><strong>亲密关系中的大五人格：性格相似才合得来吗？</strong></a></li><li><a href="disc/"><strong>DISC 和大五人格有什么区别？</strong></a></li><li><a href="faq/"><strong>大五人格常见问题</strong></a></li><li><a href="mbti/"><strong>大五人格和 MBTI 有什么区别？</strong></a></li><li><a href="personality-change/"><strong>性格会变吗？怎样看出自己变了？</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">大五人格实用指南</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>如何根据大五人格测试结果制订 30 天个人成长计划</strong></a></li><li><a href="job-choice/"><strong>如何用大五人格比较两个工作机会</strong></a></li><li><a href="exercises/"><strong>用大五人格促进个人成长的 10 个练习</strong></a></li><li><a href="couples/"><strong>如何与伴侣讨论大五人格测试结果</strong></a></li><li><a href="consultation/"><strong>如何在一对一咨询中解读大五人格测试结果</strong></a></li><li><a href="workshop/"><strong>如何带领一场 60 分钟的大五人格团体培训</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>大五人格职业咨询工具包</h2><p>三个一对一咨询方案、对话卡、可打印的工作表和用于比较工作机会的离线电子工作簿。</p>
     <p><a class="more" href="career-kit/">查看内容和示例 →</a></p></div><p class="price"><bdi>9.49 美元</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>大五人格工作坊引导师工具包</h2><p>用10个职场情境、讨论问题和计时器，带领团队完成45分钟或90分钟的工作坊。</p><p><a class="more" href="facilitator-kit/">查看工具包 →</a></p></div><p class="price"><bdi>6.49 美元</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>10 份大五人格个人报告</h2><p>一次付款，可供一个团队或多位客户使用。把兑换码分别发给每个人。完成测试后，每位参与者都会在自己的邮箱收到专属 PDF 报告。</p><p><a class="more" href="report-pack/">查看套餐 →</a></p></div><p class="price" style="font-size:clamp(18px,5vw,26px)"><bdi>29.90 美元</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>双人大五人格报告</h2><p>比较五大人格特质，看看有哪些话题值得和伴侣、朋友或同事聊一聊。</p><p><a class="more" href="duo/">免费比较 →</a></p></div><p class="price"><small>双人 PDF</small><bdi>4.49 美元</bdi></p></section><aside class="attachment-card no-print">
   <a href="../attachment/" data-goal="test-attachment">
     <strong>依恋类型测试</strong>
     <span>了解您对伴侣的亲密、分离和不确定性的反应。获取您的个人档案、答案分析和沟通话术。</span><small>12 个情境 · 24 个回答 · 5 分钟</small>
     <span class="more">免费开始测试 <span aria-hidden="true">→</span></span>
-  </a></aside></div><p class="updated"><time datetime="2026-12-23">更新于 2026年12月23日</time></p></main>
+  </a></aside></div><p class="updated"><time datetime="2026-12-29">更新于 2026年12月29日</time></p></main>
   <footer class="foot">
     <div class="row2"><span>100 条陈述 · 约 15 分钟</span><span class="social-links" style="display:inline-flex;align-items:center;flex:none"><a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="32" height="23" viewBox="8 34 176 124">
   <path fill="#f00" d="M 180.324219 53.363281 C 178.296875 45.742188 172.335938 39.738281 164.761719 37.703125 C 151.039062 34 96 34 96 34 C 96 34 40.964844 34 27.238281 37.703125 C 19.664062 39.738281 13.703125 45.742188 11.675781 53.363281 C 8 67.175781 8 96 8 96 C 8 96 8 124.820312 11.675781 138.636719 C 13.703125 146.257812 19.664062 152.261719 27.238281 154.296875 C 40.964844 158 96 158 96 158 C 96 158 151.039062 158 164.761719 154.296875 C 172.335938 152.261719 178.296875 146.257812 180.324219 138.636719 C 184 124.820312 184 96 184 96 C 184 96 184 67.175781 180.324219 53.363281 "/>
@@ -2555,6 +2596,312 @@ window.testHeader = function testHeader(label = '', scroll = true) {
   if (scroll) window.scrollTo({top:0,behavior:'instant'});
 };
 window.testHeader.step = "第 {n} 页，共 {total} 页";
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindBigFiveGuide(cfg, lang, escape) {
+  const view = document.getElementById('bfVideo');
+  const about = document.getElementById('bfAbout');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'big-five');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/big-five/zh/1.1/","movie":"big-five.mp4","captions":"big-five.zh.vtt","poster":"../big-five-zh-1.1.webp","duration":"1:43","watch":"怎么做大五人格测试","title":"怎么做大五人格测试","summary":"100 条陈述 · 约 15 分钟5 种特质，10 个方面免费，无需注册","subtitleLanguage":"简体中文","loading":"正在加载视频…","unavailable":"视频暂时无法播放","alternative":"不通过 YouTube 观看","retry":"重试"},"zh",esc);
+})();
 /* Покупка расширенного отчёта: блок «Купить» на странице отчёта и страницы «Спасибо» и «Оплата не прошла».
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
      POST <payEndpoint>/order   {code, email, source, lang, price} → {ok: true, order, key, url} или {ok: false, error}

@@ -1006,7 +1006,48 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#bfVideo .disc-film{max-width:none;margin:0 0 24px}#bfVideo .disc-film h2{margin:0 0 12px}#bfVideo [hidden]{display:none}
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -2084,13 +2125,13 @@ body:has(.sm-trail) #portrait-next{display:none}
     <strong class="sample-caption">Contoh hasil gratis</strong>
     <h2 id="sample-heading">Mudah berkenalan, tetapi sulit menyatakan ketidaksetujuan?</h2><p>Perhatikan kedua aspek ekstraversi. Orang yang antusias tetapi kurang tegas mungkin senang memperkenalkan rekan baru kepada tim, namun ragu mengutarakan pendapat yang berbeda saat rapat.</p>
     <div class="sample-scores"><div class="sample-trait"><strong>Keterbukaan terhadap pengalaman <bdi>65</bdi></strong><span>Intelek <bdi>71</bdi><i aria-hidden="true" style="--score:71%"></i></span><span>Kepekaan estetis <bdi>53</bdi><i aria-hidden="true" style="--score:53%"></i></span></div><div class="sample-trait"><strong>Kehati-hatian <bdi>65</bdi></strong><span>Ketekunan <bdi>54</bdi><i aria-hidden="true" style="--score:54%"></i></span><span>Keteraturan <bdi>72</bdi><i aria-hidden="true" style="--score:72%"></i></span></div><div class="sample-trait"><strong>Ekstraversi <bdi>57</bdi></strong><span>Antusiasme <bdi>86</bdi><i aria-hidden="true" style="--score:86%"></i></span><span>Ketegasan <bdi>22</bdi><i aria-hidden="true" style="--score:22%"></i></span></div><div class="sample-trait"><strong>Keramahan <bdi>64</bdi></strong><span>Kepedulian <bdi>56</bdi><i aria-hidden="true" style="--score:56%"></i></span><span>Kesopanan <bdi>67</bdi><i aria-hidden="true" style="--score:67%"></i></span></div><div class="sample-trait"><strong>Neurotisisme <bdi>38</bdi></strong><span>Gejolak emosi <bdi>37</bdi><i aria-hidden="true" style="--score:37%"></i></span><span>Kecemasan <bdi>40</bdi><i aria-hidden="true" style="--score:40%"></i></span></div></div><small>Angka ini menunjukkan berapa orang dari 100 orang yang skornya lebih rendah daripada skor Anda.</small><p class="sample-read"><a href="results/#practical">Bagaimana cara mengenali kelebihan dan kekurangan saya?</a></p>
-    </section><p class="sample-context">MBTI menggambarkan tipe kepribadian. DISC membahas cara Anda berinteraksi dengan orang lain. Big Five menunjukkan posisi Anda pada skala masing-masing sifat. <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>Tes DISC / Big Five</bdi></a></p><h2>Apa itu Big Five</h2><p>Big Five (model OCEAN, dikenal juga sebagai lima besar kepribadian) adalah model kepribadian yang paling banyak diteliti dalam psikologi modern. Model ini tidak lahir dari teori seorang tokoh, tetapi dari data: selama puluhan tahun, para peneliti mengumpulkan kata-kata yang dipakai orang untuk menggambarkan watak, lalu melihat kata mana yang cenderung muncul bersamaan. Dari situlah terbentuk lima sifat yang luas.</p><p>Sifat dalam model ini bukan tipe. Setiap orang memiliki kelima sifat itu, hanya kadarnya berbeda: hasil tes menunjukkan posisi Anda di tiap skala dibandingkan dengan orang lain.</p><h2>Lima sifat</h2><ul><li>Keterbukaan terhadap pengalaman — minat pada gagasan baru, pengalaman baru, dan seni.</li><li>Kehati-hatian — keteraturan, kedisiplinan, dan kemampuan menuntaskan pekerjaan.</li><li>Ekstraversi — energi yang didapat seseorang dari orang lain dan dari kegiatan.</li><li>Keramahan — empati, sikap santun, dan keinginan untuk mencapai kesepakatan.</li><li>Neurotisisme — kepekaan terhadap stres dan masalah.</li></ul><h2>Cara kerja tes ini</h2><p>Tes ini disusun berdasarkan kuesioner BFAS (Big Five Aspect Scales) yang dikembangkan oleh Colin DeYoung, Lena Quilty, dan Jordan Peterson pada 2007. Di dalamnya, setiap sifat dibagi menjadi dua aspek, sehingga totalnya ada sepuluh — hasilnya pun lebih rinci daripada hanya lima sifat.</p><p>Kami menerjemahkan 100 butir BFAS yang dimuat di situs IPIP. Setelah membalik skor butir tertentu, kami menghitung rata-rata tiap aspek. Data dari penelitian terhadap sekitar 2.600 orang memberi gambaran umum sebagai pembanding. Tes ini tidak menggunakan norma khusus penduduk Indonesia.</p><h2>Apa bedanya Big Five dengan DISC</h2><p>Tes DISC menggambarkan perilaku dalam pekerjaan dan komunikasi: cara Anda bertindak, mengambil keputusan, dan mencapai kesepakatan dengan orang lain — lalu menempatkan Anda pada salah satu dari empat gaya. Big Five lebih luas: model ini menggambarkan kepribadian secara keseluruhan dan tidak membagi orang ke dalam tipe, melainkan menunjukkan posisi di tiap skala dari lima skala. Kedua tes ini saling melengkapi.</p><h2>Yang tidak dilakukan tes ini</h2><ul><li>Tidak menegakkan diagnosis: neurotisisme yang tinggi berarti kepekaan, bukan penyakit.</li><li>Tidak menilai seseorang baik atau buruk: tiap ujung skala punya kekuatannya sendiri.</li><li>Tidak cocok dijadikan satu-satunya dasar keputusan rekrutmen.</li><li>Tidak lebih akurat daripada jawaban Anda: hasilnya menggambarkan cara Anda melihat diri sendiri saat ini.</li></ul><h2>Sumber</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool (ipip.ori.org) — bank pernyataan terbuka untuk penelitian kepribadian.</a></li></ul><h2>Tanya jawab</h2><h3 class="bf-fq">Berapa lama waktu yang dibutuhkan untuk tes ini?</h3><p>Sekitar 15 menit: 100 pernyataan singkat di 10 halaman. Anda bisa berhenti sejenak — jawaban tersimpan di browser, dan tes akan berlanjut dari tempat yang sama.</p><h3 class="bf-fq">Apakah perlu mendaftar?</h3><p>Tidak. Tes ini gratis, dan hasilnya muncul di layar segera setelah jawaban terakhir.</p><h3 class="bf-fq">Di mana jawaban saya disimpan?</h3><p>Jawaban untuk tiap pernyataan tersimpan di browser pada perangkat ini. Hasil dihitung langsung di halaman. Jika data situs dihapus, jawaban ikut terhapus. Jika Anda membeli laporan mendalam, program mengirim sepuluh jumlah skor mentah aspek serta tanggal dan waktu tes ke server untuk membuat PDF.</p><h3 class="bf-fq">Seberapa akurat hasilnya?</h3><p>Kuesioner BFAS sudah banyak diteliti, tetapi versi bahasa Indonesia ini adalah terjemahan kami dan belum diuji secara ilmiah tersendiri. Perbandingan dengan orang lain juga memakai data dari penelitian berbahasa Inggris dengan sekitar 2.600 peserta. Karena itu, anggaplah hasilnya sebagai gambaran perkiraan.</p><h3 class="bf-fq">Bolehkah saya mengikuti tes ini lagi?</h3><p>Ya, kapan saja. Sifat kepribadian cukup stabil, tetapi bisa berubah seiring waktu — menarik untuk membandingkan hasilnya setengah tahun atau setahun lagi.</p><h2 id="bfGuides">Artikel tentang Big Five</h2><ul class="bf-arts"><li><a href="what/"><strong>Apa saja lima sifat utama dalam model Big Five?</strong></a></li><li><a href="aspects/"><strong>Sepuluh aspek dalam model Big Five</strong></a></li><li><a href="results/"><strong>Cara membaca hasil tes Big Five</strong></a></li><li><a href="openness/"><strong>Keterbukaan terhadap pengalaman: rasa ingin tahu, imajinasi, dan gagasan baru</strong></a></li><li><a href="conscientiousness/"><strong>Kehati-hatian: cara kita membuat rencana dan menuntaskan pekerjaan</strong></a></li><li><a href="extraversion/"><strong>Ekstraversi: apa bedanya introver dan ekstrover?</strong></a></li><li><a href="agreeableness/"><strong>Keramahan sebagai sifat kepribadian</strong></a></li><li><a href="neuroticism/"><strong>Neurotisisme dan kestabilan emosi</strong></a></li><li><a href="work/"><strong>Big Five di tempat kerja: kaitan kepribadian dengan karier</strong></a></li><li><a href="relationships/"><strong>Big Five dalam hubungan: apakah pasangan harus punya sifat yang mirip?</strong></a></li><li><a href="disc/"><strong>Apa perbedaan DISC dan Big Five?</strong></a></li><li><a href="faq/"><strong>Pertanyaan umum tentang Big Five</strong></a></li><li><a href="mbti/"><strong>Apa bedanya Big Five dan MBTI?</strong></a></li><li><a href="personality-change/"><strong>Bagaimana mengenali perubahan kepribadian?</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">Big Five dalam praktik</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>Rencana pengembangan diri 30 hari dengan Big Five</strong></a></li><li><a href="job-choice/"><strong>Cara membandingkan dua tawaran kerja dengan Big Five</strong></a></li><li><a href="exercises/"><strong>10 latihan pengembangan diri dengan Big Five</strong></a></li><li><a href="couples/"><strong>Cara membahas hasil Big Five bersama pasangan</strong></a></li><li><a href="consultation/"><strong>Sesi konsultasi individual tentang hasil Big Five</strong></a></li><li><a href="workshop/"><strong>Cara memandu lokakarya Big Five dalam 60 menit</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>Paket Big Five untuk konselor karier</h2><p>Tiga panduan sesi, kartu percakapan, lembar kerja siap cetak dan buku kerja luring untuk membandingkan tawaran kerja.</p>
+    </section><div id="bfVideo" class="no-print"></div><p class="sample-context">MBTI menggambarkan tipe kepribadian. DISC membahas cara Anda berinteraksi dengan orang lain. Big Five menunjukkan posisi Anda pada skala masing-masing sifat. <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>Tes DISC / Big Five</bdi></a></p><h2>Apa itu Big Five</h2><p>Big Five (model OCEAN, dikenal juga sebagai lima besar kepribadian) adalah model kepribadian yang paling banyak diteliti dalam psikologi modern. Model ini tidak lahir dari teori seorang tokoh, tetapi dari data: selama puluhan tahun, para peneliti mengumpulkan kata-kata yang dipakai orang untuk menggambarkan watak, lalu melihat kata mana yang cenderung muncul bersamaan. Dari situlah terbentuk lima sifat yang luas.</p><p>Sifat dalam model ini bukan tipe. Setiap orang memiliki kelima sifat itu, hanya kadarnya berbeda: hasil tes menunjukkan posisi Anda di tiap skala dibandingkan dengan orang lain.</p><h2>Lima sifat</h2><ul><li>Keterbukaan terhadap pengalaman — minat pada gagasan baru, pengalaman baru, dan seni.</li><li>Kehati-hatian — keteraturan, kedisiplinan, dan kemampuan menuntaskan pekerjaan.</li><li>Ekstraversi — energi yang didapat seseorang dari orang lain dan dari kegiatan.</li><li>Keramahan — empati, sikap santun, dan keinginan untuk mencapai kesepakatan.</li><li>Neurotisisme — kepekaan terhadap stres dan masalah.</li></ul><h2>Cara kerja tes ini</h2><p>Tes ini disusun berdasarkan kuesioner BFAS (Big Five Aspect Scales) yang dikembangkan oleh Colin DeYoung, Lena Quilty, dan Jordan Peterson pada 2007. Di dalamnya, setiap sifat dibagi menjadi dua aspek, sehingga totalnya ada sepuluh — hasilnya pun lebih rinci daripada hanya lima sifat.</p><p>Kami menerjemahkan 100 butir BFAS yang dimuat di situs IPIP. Setelah membalik skor butir tertentu, kami menghitung rata-rata tiap aspek. Data dari penelitian terhadap sekitar 2.600 orang memberi gambaran umum sebagai pembanding. Tes ini tidak menggunakan norma khusus penduduk Indonesia.</p><h2>Apa bedanya Big Five dengan DISC</h2><p>Tes DISC menggambarkan perilaku dalam pekerjaan dan komunikasi: cara Anda bertindak, mengambil keputusan, dan mencapai kesepakatan dengan orang lain — lalu menempatkan Anda pada salah satu dari empat gaya. Big Five lebih luas: model ini menggambarkan kepribadian secara keseluruhan dan tidak membagi orang ke dalam tipe, melainkan menunjukkan posisi di tiap skala dari lima skala. Kedua tes ini saling melengkapi.</p><h2>Yang tidak dilakukan tes ini</h2><ul><li>Tidak menegakkan diagnosis: neurotisisme yang tinggi berarti kepekaan, bukan penyakit.</li><li>Tidak menilai seseorang baik atau buruk: tiap ujung skala punya kekuatannya sendiri.</li><li>Tidak cocok dijadikan satu-satunya dasar keputusan rekrutmen.</li><li>Tidak lebih akurat daripada jawaban Anda: hasilnya menggambarkan cara Anda melihat diri sendiri saat ini.</li></ul><h2>Sumber</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool (ipip.ori.org) — bank pernyataan terbuka untuk penelitian kepribadian.</a></li></ul><h2>Tanya jawab</h2><h3 class="bf-fq">Berapa lama waktu yang dibutuhkan untuk tes ini?</h3><p>Sekitar 15 menit: 100 pernyataan singkat di 10 halaman. Anda bisa berhenti sejenak — jawaban tersimpan di browser, dan tes akan berlanjut dari tempat yang sama.</p><h3 class="bf-fq">Apakah perlu mendaftar?</h3><p>Tidak. Tes ini gratis, dan hasilnya muncul di layar segera setelah jawaban terakhir.</p><h3 class="bf-fq">Di mana jawaban saya disimpan?</h3><p>Jawaban untuk tiap pernyataan tersimpan di browser pada perangkat ini. Hasil dihitung langsung di halaman. Jika data situs dihapus, jawaban ikut terhapus. Jika Anda membeli laporan mendalam, program mengirim sepuluh jumlah skor mentah aspek serta tanggal dan waktu tes ke server untuk membuat PDF.</p><h3 class="bf-fq">Seberapa akurat hasilnya?</h3><p>Kuesioner BFAS sudah banyak diteliti, tetapi versi bahasa Indonesia ini adalah terjemahan kami dan belum diuji secara ilmiah tersendiri. Perbandingan dengan orang lain juga memakai data dari penelitian berbahasa Inggris dengan sekitar 2.600 peserta. Karena itu, anggaplah hasilnya sebagai gambaran perkiraan.</p><h3 class="bf-fq">Bolehkah saya mengikuti tes ini lagi?</h3><p>Ya, kapan saja. Sifat kepribadian cukup stabil, tetapi bisa berubah seiring waktu — menarik untuk membandingkan hasilnya setengah tahun atau setahun lagi.</p><h2 id="bfGuides">Artikel tentang Big Five</h2><ul class="bf-arts"><li><a href="what/"><strong>Apa saja lima sifat utama dalam model Big Five?</strong></a></li><li><a href="aspects/"><strong>Sepuluh aspek dalam model Big Five</strong></a></li><li><a href="results/"><strong>Cara membaca hasil tes Big Five</strong></a></li><li><a href="openness/"><strong>Keterbukaan terhadap pengalaman: rasa ingin tahu, imajinasi, dan gagasan baru</strong></a></li><li><a href="conscientiousness/"><strong>Kehati-hatian: cara kita membuat rencana dan menuntaskan pekerjaan</strong></a></li><li><a href="extraversion/"><strong>Ekstraversi: apa bedanya introver dan ekstrover?</strong></a></li><li><a href="agreeableness/"><strong>Keramahan sebagai sifat kepribadian</strong></a></li><li><a href="neuroticism/"><strong>Neurotisisme dan kestabilan emosi</strong></a></li><li><a href="work/"><strong>Big Five di tempat kerja: kaitan kepribadian dengan karier</strong></a></li><li><a href="relationships/"><strong>Big Five dalam hubungan: apakah pasangan harus punya sifat yang mirip?</strong></a></li><li><a href="disc/"><strong>Apa perbedaan DISC dan Big Five?</strong></a></li><li><a href="faq/"><strong>Pertanyaan umum tentang Big Five</strong></a></li><li><a href="mbti/"><strong>Apa bedanya Big Five dan MBTI?</strong></a></li><li><a href="personality-change/"><strong>Bagaimana mengenali perubahan kepribadian?</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">Big Five dalam praktik</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>Rencana pengembangan diri 30 hari dengan Big Five</strong></a></li><li><a href="job-choice/"><strong>Cara membandingkan dua tawaran kerja dengan Big Five</strong></a></li><li><a href="exercises/"><strong>10 latihan pengembangan diri dengan Big Five</strong></a></li><li><a href="couples/"><strong>Cara membahas hasil Big Five bersama pasangan</strong></a></li><li><a href="consultation/"><strong>Sesi konsultasi individual tentang hasil Big Five</strong></a></li><li><a href="workshop/"><strong>Cara memandu lokakarya Big Five dalam 60 menit</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>Paket Big Five untuk konselor karier</h2><p>Tiga panduan sesi, kartu percakapan, lembar kerja siap cetak dan buku kerja luring untuk membandingkan tawaran kerja.</p>
     <p><a class="more" href="career-kit/">Lihat isi dan contoh →</a></p></div><p class="price"><bdi>US$7,49</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>Paket fasilitator Big Five</h2><p>Pandu lokakarya selama 45 atau 90 menit dengan 10 situasi kerja, pertanyaan diskusi, dan pengatur waktu.</p><p><a class="more" href="facilitator-kit/">Lihat paket →</a></p></div><p class="price"><bdi>US$4,99</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>10 laporan pribadi Big Five</h2><p>Bayar sekali untuk satu kelompok atau beberapa klien. Berikan satu kode kepada setiap orang. Setelah tes, mereka menerima PDF pribadi melalui email.</p><p><a class="more" href="report-pack/">Lihat paket →</a></p></div><p class="price" style="font-size:clamp(18px,5vw,26px)"><bdi>US$24,90</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>Big Five berdua</h2><p>Bandingkan lima sifat kepribadian dan temukan hal yang bisa Anda bicarakan dengan pasangan, teman, atau rekan kerja.</p><p><a class="more" href="duo/">Bandingkan gratis →</a></p></div><p class="price"><small>PDF bersama</small><bdi>US$3,49</bdi></p></section><aside class="attachment-card no-print">
   <a href="../attachment/" data-goal="test-attachment">
     <strong>Tes gaya kelekatan</strong>
     <span>Pelajari bagaimana Anda merespons kedekatan, terpisah, dan ketidakpastian dalam hubungan dengan pasangan. Dapatkan profil Anda, analisis jawaban, dan kalimat untuk percakapan.</span><small>12 Situasi · 24 Jawaban · 5 Menit</small>
     <span class="more">Mulai tes gratis <span aria-hidden="true">→</span></span>
-  </a></aside></div><p class="updated"><time datetime="2026-12-23">Diperbarui 23 Desember 2026</time></p></main>
+  </a></aside></div><p class="updated"><time datetime="2026-12-29">Diperbarui 29 Desember 2026</time></p></main>
   <footer class="foot">
     <div class="row2"><span>100 pernyataan · sekitar 15 menit</span><span class="social-links" style="display:inline-flex;align-items:center;flex:none"><a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="32" height="23" viewBox="8 34 176 124">
   <path fill="#f00" d="M 180.324219 53.363281 C 178.296875 45.742188 172.335938 39.738281 164.761719 37.703125 C 151.039062 34 96 34 96 34 C 96 34 40.964844 34 27.238281 37.703125 C 19.664062 39.738281 13.703125 45.742188 11.675781 53.363281 C 8 67.175781 8 96 8 96 C 8 96 8 124.820312 11.675781 138.636719 C 13.703125 146.257812 19.664062 152.261719 27.238281 154.296875 C 40.964844 158 96 158 96 158 C 96 158 151.039062 158 164.761719 154.296875 C 172.335938 152.261719 178.296875 146.257812 180.324219 138.636719 C 184 124.820312 184 96 184 96 C 184 96 184 67.175781 180.324219 53.363281 "/>
@@ -2584,6 +2625,312 @@ window.testHeader = function testHeader(label = '', scroll = true) {
   if (scroll) window.scrollTo({top:0,behavior:'instant'});
 };
 window.testHeader.step = "Langkah {n} dari {total}";
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindBigFiveGuide(cfg, lang, escape) {
+  const view = document.getElementById('bfVideo');
+  const about = document.getElementById('bfAbout');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'big-five');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/big-five/id/1.1/","movie":"big-five.mp4","captions":"big-five.id.vtt","poster":"../big-five-id-1.1.webp","duration":"1:43","watch":"Cara mengikuti tes Big Five","title":"Cara mengikuti tes Big Five","summary":"100 pernyataan · sekitar 15 menit 5 sifat dan 10 aspek Gratis, tanpa pendaftaran","subtitleLanguage":"Bahasa Indonesia","loading":"Memuat video…","unavailable":"Video belum bisa diputar","alternative":"Tonton tanpa YouTube","retry":"Coba lagi"},"id",esc);
+})();
 /* Покупка расширенного отчёта: блок «Купить» на странице отчёта и страницы «Спасибо» и «Оплата не прошла».
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
      POST <payEndpoint>/order   {code, email, source, lang, price} → {ok: true, order, key, url} или {ok: false, error}

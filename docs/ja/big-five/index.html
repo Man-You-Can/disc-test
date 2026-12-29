@@ -977,7 +977,48 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#bfVideo .disc-film{max-width:none;margin:0 0 24px}#bfVideo .disc-film h2{margin:0 0 12px}#bfVideo [hidden]{display:none}
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -2055,13 +2096,13 @@ body:has(.sm-trail) #portrait-next{display:none}
     <strong class="sample-caption">無料で見られる結果の例</strong>
     <h2 id="sample-heading">初対面でも話せるのに、反対意見は言いにくい？</h2><p>外向性の2つの側面に注目してください。例では熱意が高く、主張性は低めです。新しい同僚をみんなに紹介するのは好きでも、会議で異論を口にするのはためらうことがあります。</p>
     <div class="sample-scores"><div class="sample-trait"><strong>経験への開放性 <bdi>65</bdi></strong><span>知性 <bdi>71</bdi><i aria-hidden="true" style="--score:71%"></i></span><span>感受性 <bdi>53</bdi><i aria-hidden="true" style="--score:53%"></i></span></div><div class="sample-trait"><strong>誠実性 <bdi>65</bdi></strong><span>勤勉性 <bdi>54</bdi><i aria-hidden="true" style="--score:54%"></i></span><span>秩序性 <bdi>72</bdi><i aria-hidden="true" style="--score:72%"></i></span></div><div class="sample-trait"><strong>外向性 <bdi>57</bdi></strong><span>熱意 <bdi>86</bdi><i aria-hidden="true" style="--score:86%"></i></span><span>主張性 <bdi>22</bdi><i aria-hidden="true" style="--score:22%"></i></span></div><div class="sample-trait"><strong>協調性 <bdi>64</bdi></strong><span>思いやり <bdi>56</bdi><i aria-hidden="true" style="--score:56%"></i></span><span>礼儀正しさ <bdi>67</bdi><i aria-hidden="true" style="--score:67%"></i></span></div><div class="sample-trait"><strong>神経症傾向 <bdi>38</bdi></strong><span>感情の揺れやすさ <bdi>37</bdi><i aria-hidden="true" style="--score:37%"></i></span><span>不安の感じやすさ <bdi>40</bdi><i aria-hidden="true" style="--score:40%"></i></span></div></div><small>100人のうち、あなたより得点が低い人の数を示しています。</small><p class="sample-read"><a href="results/#practical">自分の強みと弱みをどう見つける？</a></p>
-    </section><p class="sample-context">MBTIは性格をタイプで表し、DISCは人との関わり方に注目します。ビッグファイブでは特性ごとに自分の傾向を確認できます。 <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>DISC診断 / Big Five</bdi></a></p><h2>ビッグファイブとは</h2><p>ビッグファイブ（Big Five、OCEANモデル）は、現代の心理学で最もよく研究されている性格のモデルです。誰かの理論から生まれたのではなく、データから生まれました。研究者たちは何十年にもわたり、人が性格を表すときに使う言葉を集め、どの言葉が一緒に使われやすいかを調べました。そこから5つの大きな特性がまとまりました。</p><p>このモデルの特性はタイプではありません。誰もが5つすべてを持っていて、その程度が人によって違います。結果は、それぞれの尺度でほかの人と比べてあなたがどのあたりにいるかを示します。</p><h2>5つの特性</h2><ul><li>経験への開放性：新しい考えや体験、芸術への関心。</li><li>誠実性：計画性、整理、物事を最後までやり遂げる力。</li><li>外向性：人や行動から得るエネルギー。</li><li>協調性：共感、気配り、合意を求める姿勢。</li><li>神経症傾向：ストレスや嫌な出来事への敏感さ。</li></ul><h2>この診断のしくみ</h2><p>この診断は、コリン・デヤング、レナ・クィルティ、ジョーダン・ピーターソンが2007年に発表した質問紙BFAS（Big Five Aspect Scales）にもとづいています。各特性は2つの側面に分かれ、全部で10の側面があります。そのため、5つの特性だけで見るよりも詳しい結果になります。</p><p>IPIPのサイトで公開されているBFASの100項目を当サイトで日本語に訳しました。逆転項目の点数を換算してから、側面ごとに平均を求めます。比較の目安には約2,600人が参加した研究の数値を使っています。日本独自の基準値は使用していません。</p><h2>ビッグファイブとDISCの違い</h2><p>DISC診断は、仕事や人との関わりの中でのふるまいを表します。どう動き、どう決め、どう人と合意するかを見て、4つのスタイルのどれかにあてはめます。ビッグファイブはもっと広く、性格全体を表します。人をタイプに分けず、5つの尺度それぞれの位置を示します。2つの診断は互いを補い合います。</p><h2>この診断でできないこと</h2><ul><li>病気かどうかを判断するものではありません。神経症傾向が高いのは敏感さであり、病気ではありません。</li><li>人の良し悪しを評価するものではありません。尺度のどちらの側にも強みがあります。</li><li>採用を決める唯一の根拠には向きません。</li><li>回答以上に正確にはなりません。結果は、今のあなたが自分をどう見ているかを表します。</li></ul><h2>出典</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool（ipip.ori.org）：性格研究のための公開の項目集。</a></li></ul><h2>よくある質問</h2><h3 class="bf-fq">診断にはどのくらい時間がかかりますか？</h3><p>約15分です。短い文が100あり、10ページに分かれています。途中でやめても回答はブラウザに保存され、同じところから再開できます。</p><h3 class="bf-fq">登録は必要ですか？</h3><p>いいえ。診断は無料で、最後の質問に答えるとすぐに画面に結果が表示されます。</p><h3 class="bf-fq">回答はどこに保存されますか？</h3><p>設問ごとの回答はお使いのブラウザに残り、結果はその場で計算されます。サイトのデータを消去すると回答も消えます。詳細レポートを購入した場合は、PDFの作成に必要な10の側面ごとの素点の合計と受検日時をサーバーに送信します。</p><h3 class="bf-fq">結果はどのくらい正確ですか？</h3><p>BFASはよく研究された質問紙ですが、日本語版は当サイトによる翻訳で、まだ独自の科学的な検証を受けていません。また、ほかの人との比較には英語圏の研究（約2,600人）のデータを使っています。そのため、結果はおおよその目安として受け止めてください。</p><h3 class="bf-fq">もう一度受けられますか？</h3><p>はい、いつでも受けられます。性格特性はかなり安定していますが、時間とともに変わることもあります。半年後や1年後に結果を比べてみるのもおすすめです。</p><h2 id="bfGuides">ビッグファイブの解説記事</h2><ul class="bf-arts"><li><a href="what/"><strong>ビッグファイブとは？ 性格を表す5つの特性</strong></a></li><li><a href="aspects/"><strong>ビッグファイブを構成する10の側面</strong></a></li><li><a href="results/"><strong>ビッグファイブの診断結果の読み方</strong></a></li><li><a href="openness/"><strong>経験への開放性とは？ 好奇心や想像力との関係</strong></a></li><li><a href="conscientiousness/"><strong>誠実性とは？ 計画を立て、最後までやり遂げる力</strong></a></li><li><a href="extraversion/"><strong>外向性とは？ 内向的な人と外向的な人の違い</strong></a></li><li><a href="agreeableness/"><strong>性格特性としての協調性とは</strong></a></li><li><a href="neuroticism/"><strong>神経症傾向と情緒の安定性</strong></a></li><li><a href="work/"><strong>仕事とビッグファイブ：性格特性とキャリアの関係</strong></a></li><li><a href="relationships/"><strong>ビッグファイブと人間関係：性格が似ているほど相性はいい？</strong></a></li><li><a href="disc/"><strong>DISCとビッグファイブの違い</strong></a></li><li><a href="faq/"><strong>ビッグファイブについてよくある質問</strong></a></li><li><a href="mbti/"><strong>ビッグファイブとMBTI、どちらが自分に合う？</strong></a></li><li><a href="personality-change/"><strong>性格の変化に気づくには？</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">ビッグファイブの活用ガイド</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>ビッグファイブで立てる30日間の自己成長プラン</strong></a></li><li><a href="job-choice/"><strong>ビッグファイブを使って2つの求人を比較する方法</strong></a></li><li><a href="exercises/"><strong>ビッグファイブを活用した自己成長のための10の練習</strong></a></li><li><a href="couples/"><strong>パートナーとビッグファイブの結果を話し合う方法</strong></a></li><li><a href="consultation/"><strong>ビッグファイブの結果を個人面談で活用する方法</strong></a></li><li><a href="workshop/"><strong>60分で進めるビッグファイブのグループ研修</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>キャリア相談のためのビッグファイブ活用キット</h2><p>個別相談の進行案3本、対話カード、印刷用ワークシート、求人を比較するオフライン用ワークブックが含まれます。</p>
+    </section><div id="bfVideo" class="no-print"></div><p class="sample-context">MBTIは性格をタイプで表し、DISCは人との関わり方に注目します。ビッグファイブでは特性ごとに自分の傾向を確認できます。 <a href="mbti/"><bdi>Big Five / MBTI</bdi></a> · <a href="disc/"><bdi>DISC診断 / Big Five</bdi></a></p><h2>ビッグファイブとは</h2><p>ビッグファイブ（Big Five、OCEANモデル）は、現代の心理学で最もよく研究されている性格のモデルです。誰かの理論から生まれたのではなく、データから生まれました。研究者たちは何十年にもわたり、人が性格を表すときに使う言葉を集め、どの言葉が一緒に使われやすいかを調べました。そこから5つの大きな特性がまとまりました。</p><p>このモデルの特性はタイプではありません。誰もが5つすべてを持っていて、その程度が人によって違います。結果は、それぞれの尺度でほかの人と比べてあなたがどのあたりにいるかを示します。</p><h2>5つの特性</h2><ul><li>経験への開放性：新しい考えや体験、芸術への関心。</li><li>誠実性：計画性、整理、物事を最後までやり遂げる力。</li><li>外向性：人や行動から得るエネルギー。</li><li>協調性：共感、気配り、合意を求める姿勢。</li><li>神経症傾向：ストレスや嫌な出来事への敏感さ。</li></ul><h2>この診断のしくみ</h2><p>この診断は、コリン・デヤング、レナ・クィルティ、ジョーダン・ピーターソンが2007年に発表した質問紙BFAS（Big Five Aspect Scales）にもとづいています。各特性は2つの側面に分かれ、全部で10の側面があります。そのため、5つの特性だけで見るよりも詳しい結果になります。</p><p>IPIPのサイトで公開されているBFASの100項目を当サイトで日本語に訳しました。逆転項目の点数を換算してから、側面ごとに平均を求めます。比較の目安には約2,600人が参加した研究の数値を使っています。日本独自の基準値は使用していません。</p><h2>ビッグファイブとDISCの違い</h2><p>DISC診断は、仕事や人との関わりの中でのふるまいを表します。どう動き、どう決め、どう人と合意するかを見て、4つのスタイルのどれかにあてはめます。ビッグファイブはもっと広く、性格全体を表します。人をタイプに分けず、5つの尺度それぞれの位置を示します。2つの診断は互いを補い合います。</p><h2>この診断でできないこと</h2><ul><li>病気かどうかを判断するものではありません。神経症傾向が高いのは敏感さであり、病気ではありません。</li><li>人の良し悪しを評価するものではありません。尺度のどちらの側にも強みがあります。</li><li>採用を決める唯一の根拠には向きません。</li><li>回答以上に正確にはなりません。結果は、今のあなたが自分をどう見ているかを表します。</li></ul><h2>出典</h2><ul class="bf-src"><li dir="auto"><a href="https://pubmed.ncbi.nlm.nih.gov/17983306/">DeYoung C. G., Quilty L. C., Peterson J. B. (2007). Between facets and domains: 10 aspects of the Big Five. Journal of Personality and Social Psychology, 93(5), 880–896.</a></li><li dir="auto"><a href="https://doi.org/10.3389/fpsyg.2011.00178">Weisberg Y. J., DeYoung C. G., Hirsh J. B. (2011). Gender differences in personality across the ten aspects of the Big Five. Frontiers in Psychology, 2, 178.</a></li><li dir="auto"><a href="https://ipip.ori.org/BFASKeys.htm">International Personality Item Pool（ipip.ori.org）：性格研究のための公開の項目集。</a></li></ul><h2>よくある質問</h2><h3 class="bf-fq">診断にはどのくらい時間がかかりますか？</h3><p>約15分です。短い文が100あり、10ページに分かれています。途中でやめても回答はブラウザに保存され、同じところから再開できます。</p><h3 class="bf-fq">登録は必要ですか？</h3><p>いいえ。診断は無料で、最後の質問に答えるとすぐに画面に結果が表示されます。</p><h3 class="bf-fq">回答はどこに保存されますか？</h3><p>設問ごとの回答はお使いのブラウザに残り、結果はその場で計算されます。サイトのデータを消去すると回答も消えます。詳細レポートを購入した場合は、PDFの作成に必要な10の側面ごとの素点の合計と受検日時をサーバーに送信します。</p><h3 class="bf-fq">結果はどのくらい正確ですか？</h3><p>BFASはよく研究された質問紙ですが、日本語版は当サイトによる翻訳で、まだ独自の科学的な検証を受けていません。また、ほかの人との比較には英語圏の研究（約2,600人）のデータを使っています。そのため、結果はおおよその目安として受け止めてください。</p><h3 class="bf-fq">もう一度受けられますか？</h3><p>はい、いつでも受けられます。性格特性はかなり安定していますが、時間とともに変わることもあります。半年後や1年後に結果を比べてみるのもおすすめです。</p><h2 id="bfGuides">ビッグファイブの解説記事</h2><ul class="bf-arts"><li><a href="what/"><strong>ビッグファイブとは？ 性格を表す5つの特性</strong></a></li><li><a href="aspects/"><strong>ビッグファイブを構成する10の側面</strong></a></li><li><a href="results/"><strong>ビッグファイブの診断結果の読み方</strong></a></li><li><a href="openness/"><strong>経験への開放性とは？ 好奇心や想像力との関係</strong></a></li><li><a href="conscientiousness/"><strong>誠実性とは？ 計画を立て、最後までやり遂げる力</strong></a></li><li><a href="extraversion/"><strong>外向性とは？ 内向的な人と外向的な人の違い</strong></a></li><li><a href="agreeableness/"><strong>性格特性としての協調性とは</strong></a></li><li><a href="neuroticism/"><strong>神経症傾向と情緒の安定性</strong></a></li><li><a href="work/"><strong>仕事とビッグファイブ：性格特性とキャリアの関係</strong></a></li><li><a href="relationships/"><strong>ビッグファイブと人間関係：性格が似ているほど相性はいい？</strong></a></li><li><a href="disc/"><strong>DISCとビッグファイブの違い</strong></a></li><li><a href="faq/"><strong>ビッグファイブについてよくある質問</strong></a></li><li><a href="mbti/"><strong>ビッグファイブとMBTI、どちらが自分に合う？</strong></a></li><li><a href="personality-change/"><strong>性格の変化に気づくには？</strong></a></li></ul><nav class="bfp-links no-print" aria-labelledby="practice"><h2 id="practice">ビッグファイブの活用ガイド</h2><ul class="bf-arts"><li><a href="development-plan/"><strong>ビッグファイブで立てる30日間の自己成長プラン</strong></a></li><li><a href="job-choice/"><strong>ビッグファイブを使って2つの求人を比較する方法</strong></a></li><li><a href="exercises/"><strong>ビッグファイブを活用した自己成長のための10の練習</strong></a></li><li><a href="couples/"><strong>パートナーとビッグファイブの結果を話し合う方法</strong></a></li><li><a href="consultation/"><strong>ビッグファイブの結果を個人面談で活用する方法</strong></a></li><li><a href="workshop/"><strong>60分で進めるビッグファイブのグループ研修</strong></a></li></ul></nav><section class="service no-print" style="margin-top:24px"><div><h2>キャリア相談のためのビッグファイブ活用キット</h2><p>個別相談の進行案3本、対話カード、印刷用ワークシート、求人を比較するオフライン用ワークブックが含まれます。</p>
     <p><a class="more" href="career-kit/">内容とサンプルを見る →</a></p></div><p class="price"><bdi>18.99米ドル</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>ビッグファイブ・ファシリテーターキット</h2><p>職場の10の事例と問いかけ、タイマーを使って、45分または90分のチーム研修を進められます。</p><p><a class="more" href="facilitator-kit/">キットを見る →</a></p></div><p class="price"><bdi>12.99米ドル</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>ビッグファイブ個人レポート10名分</h2><p>グループや個別相談の参加者の分をまとめて購入し、1人ずつコードを渡します。テスト後、本人のメールアドレスに専用のPDFが届きます。</p><p><a class="more" href="report-pack/">セットの詳細 →</a></p></div><p class="price" style="font-size:clamp(18px,5vw,26px)"><bdi>69.90米ドル</bdi></p></section><section class="service no-print" style="margin-top:24px"><div><h2>ふたりのビッグファイブ</h2><p>性格の5つの特性を比べて、パートナーや友人、同僚と話し合うきっかけを見つけましょう。</p><p><a class="more" href="duo/">無料で比較する →</a></p></div><p class="price"><small>共通のPDF</small><bdi>8.99米ドル</bdi></p></section><aside class="attachment-card no-print">
   <a href="../attachment/" data-goal="test-attachment">
     <strong>愛着スタイルテスト</strong>
     <span>パートナーとの関係における親密さ、離別、不確実性への反応を把握し、あなたのプロファイル、回答の分析、会話のフレーズを取得してください。</span><small>12 つの状況 · 24 つの回答 · 5 分</small>
     <span class="more">無料でテストを始める <span aria-hidden="true">→</span></span>
-  </a></aside></div><p class="updated"><time datetime="2026-12-23">最終更新：2026年12月23日</time></p></main>
+  </a></aside></div><p class="updated"><time datetime="2026-12-29">最終更新：2026年12月29日</time></p></main>
   <footer class="foot">
     <div class="row2"><span>全100問・約15分</span><span class="social-links" style="display:inline-flex;align-items:center;flex:none"><a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="32" height="23" viewBox="8 34 176 124">
   <path fill="#f00" d="M 180.324219 53.363281 C 178.296875 45.742188 172.335938 39.738281 164.761719 37.703125 C 151.039062 34 96 34 96 34 C 96 34 40.964844 34 27.238281 37.703125 C 19.664062 39.738281 13.703125 45.742188 11.675781 53.363281 C 8 67.175781 8 96 8 96 C 8 96 8 124.820312 11.675781 138.636719 C 13.703125 146.257812 19.664062 152.261719 27.238281 154.296875 C 40.964844 158 96 158 96 158 C 96 158 151.039062 158 164.761719 154.296875 C 172.335938 152.261719 178.296875 146.257812 180.324219 138.636719 C 184 124.820312 184 96 184 96 C 184 96 184 67.175781 180.324219 53.363281 "/>
@@ -2555,6 +2596,312 @@ window.testHeader = function testHeader(label = '', scroll = true) {
   if (scroll) window.scrollTo({top:0,behavior:'instant'});
 };
 window.testHeader.step = "ページ{n} / {total}";
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindBigFiveGuide(cfg, lang, escape) {
+  const view = document.getElementById('bfVideo');
+  const about = document.getElementById('bfAbout');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'big-five');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/big-five/ja/1.1/","movie":"big-five.mp4","captions":"big-five.ja.vtt","poster":"../big-five-ja-1.1.webp","duration":"1:43","watch":"ビッグファイブ性格診断の受け方","title":"ビッグファイブ性格診断の受け方","summary":"全100問・約15分5つの特性と10の側面無料・登録不要","subtitleLanguage":"日本語","loading":"動画を読み込んでいます…","unavailable":"現在、動画を再生できません","alternative":"YouTubeを使わずに見る","retry":"もう一度試す"},"ja",esc);
+})();
 /* Покупка расширенного отчёта: блок «Купить» на странице отчёта и страницы «Спасибо» и «Оплата не прошла».
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
      POST <payEndpoint>/order   {code, email, source, lang, price} → {ok: true, order, key, url} или {ok: false, error}

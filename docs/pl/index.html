@@ -2163,7 +2163,7 @@ function openTest(){
   } else newTest();
   renderTest(); window.scrollTo(0,0);
 }
-// Included only on DISC landing pages with a video in the current locale.
+// DISC mounts in its intro. Other tests may provide a dedicated container.
 function bindDiscVideo(cfg) {
   if (!window.AbortController) return;
   const row = view.querySelector('.startrow');
@@ -2172,14 +2172,7 @@ function bindDiscVideo(cfg) {
   const hero = document.createElement('div');
   hero.className = 'disc-intro';
   const copy = document.createElement('div');
-  const film = document.createElement('section');
-  film.className = 'disc-film no-print';
-  film.setAttribute('aria-labelledby','disc-film-title');
-  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
-    '<div class="disc-film-stage"></div>'+
-    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
-  const stage = film.querySelector('.disc-film-stage');
-  const alternative = film.querySelector('.link');
+  const film = makeFilm(cfg, esc);
   // Leave saved report offers above both columns at their full width.
   const heading = view.querySelector(':scope > h1');
   const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
@@ -2203,6 +2196,22 @@ function bindDiscVideo(cfg) {
     hero.append(copy, film);
   }
 
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
   function poster(play) {
     stage.classList.remove('is-offline');
     alternative.hidden = true;
@@ -2226,7 +2235,7 @@ function bindDiscVideo(cfg) {
       track('open');
     }
     function track(event, extra) {
-      if (window.discTrack) window.discTrack('disc-video-'+event, Object.assign({lang:L.lang, player:mode},extra));
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
     }
     function dispose() {
       clearTimeout(timer);
@@ -2283,7 +2292,7 @@ function bindDiscVideo(cfg) {
       const captions = document.createElement('track');
       captions.kind = 'subtitles';
       captions.label = cfg.subtitleLanguage;
-      captions.srclang = L.lang;
+      captions.srclang = lang;
       captions.default = true;
       captions.src = cfg.media+cfg.captions;
       video.appendChild(captions);
@@ -2353,7 +2362,7 @@ function bindDiscVideo(cfg) {
         player = new YT.Player(frame,{
           host:'https://www.youtube.com',
           videoId:cfg.youtube,
-          playerVars:{autoplay:0,playsinline:1,rel:0,hl:L.lang,cc_lang_pref:L.lang,cc_load_policy:1,origin:location.origin},
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
           events:{
             onReady(e) {
               if (!active('youtube')) return;
