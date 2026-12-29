@@ -584,7 +584,7 @@ const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
 const hasBfNav = L => !!(L.content.bigfive && L.content.bigfive.nav && L.ui['nav.bigfive']);
 const bfNavKey = (L, slug) => hasBfNav(L) ? 'bf:' + slug : 'nav.tests';
 const cabinet = process.env.CABINET_SITE !== '0' ? require('./src/cabinet/build') : null;
-const navHtmlFor = (L, rootRel, cur) => {
+const navigationGroups = L => {
   const guide = L.content.bigfive;
   // Общая подпись первого пункта. Старт DISC остаётся на главной выбранного языка.
   const testLabel = guide?.nav?.find(x => x.slug === '')?.label || L.ui['intro.start'];
@@ -593,7 +593,7 @@ const navHtmlFor = (L, rootRel, cur) => {
   const bfMenu = hasBfNav(L) ? guide.nav.concat((guide.articles || [])
     .filter(x => ['mbti', 'personality-change'].includes(x.slug) && !guide.nav.some(n => n.slug === x.slug))
     .map(x => ({ slug: x.slug, label: x.h1 }))).map(x => ['bf:' + x.slug, 'big-five/' + (x.slug ? x.slug + '/' : ''), x.label]) : [];
-  const groups = [
+  return [
     ['disc', L.ui['nav.aboutDisc'], menu],
     bfMenu.length && ['big', L.ui['nav.bigfive'], bfMenu],
     L.content.careerTest && ['job', L.content.careerTest.nav, careerGuide(L).menu(testLabel), ' ct-menu'],
@@ -608,6 +608,9 @@ const navHtmlFor = (L, rootRel, cur) => {
     process.env.F360_SITE==='1' && process.env.F360_VISIBLE==='1' && require('./src/feedback360/search').menu(L.lang),
     ...(process.env.LOYALTY_SITE==='1' && process.env.LOYALTY_VISIBLE==='1' ? require('./src/navigation/loyalty')(L.lang) : [])
   ].filter(Boolean);
+};
+const navHtmlFor = (L, rootRel, cur) => {
+  const groups = navigationGroups(L);
   const extra = [hasServices(L) && ['nav.services','services/'], ['nav.about','about/',navLabels[L.lang].about],
     feedbackEmail && ['nav.help','help/']].filter(Boolean);
   return navigation({ L, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
@@ -1104,7 +1107,7 @@ function writeContentPage(L, sub, opts) {
   const tpl = !opts.bare ? pageTpl : pageTpl.replace(/\s*<header class="topbar">[\s\S]*?<\/header>/, '').replace(/\s*<footer class="foot">[\s\S]*?<\/footer>/, '')
     .replace(/\s*<nav class="crumbs">__CRUMBS__<\/nav>/, '');
   const socials = socialLinks(L.lang);
-  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/' || sub === 'help/') && !opts.article ? '<meta property="og:type" content="website">' : m)
+  const html = tpl.replace('<meta property="og:type" content="article">', m => (bf || sub.startsWith(testPaths.anxiety) || sub.startsWith(testPaths.enneagram) || sub.startsWith(testPaths.eq) || sub.startsWith(testPaths.iq) || opts.ldType === 'WebApplication' || sub === 'tests/' || sub === 'help/' || opts.ldType === 'AboutPage') && !opts.article ? '<meta property="og:type" content="website">' : m)
     .replace('</head>', () => opts.css ? `<style>${opts.css}</style>\n</head>` : '</head>')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace('<meta property="og:image:alt" content="__TITLE__">', m => opts.ogAlt ? '<meta property="og:image:alt" content="'+esc(opts.ogAlt)+'">' : m)
@@ -1255,10 +1258,10 @@ for (const L of locales) {
   writeContentPage(L, 'faq/', { navKey: 'nav.faq', title: f.title, description: f.description, crumbs: [{ name: t('nav.faq') }],
     content: `<div class="eyebrow">DISC</div><h1>${escFull(f.h1)}</h1><p class="lead">${escFull(f.lead)}</p>` + ctaTop(t, '../') + faqItems.map(it => `<h2>${escFull(it.q)}</h2><p>${escFull(it.a).replace('{pdf}', `<a href="../pdf/">${escFull(t('nav.pdf'))}</a>`)}</p>`).join('') + ctaBlock(L, t, '../') + freeTests(true) + seeAlso('../', 'nav.faq'),
     ldExtra: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.replace('{pdf}', t('nav.pdf')) } })) }] });
-  const a = C.about;
-  const aboutMeta = { navKey: 'nav.about', title: a.title, description: a.description, crumbs: [{ name: t('nav.about') }] };
-  const accountLinks = navigation.accountLinks({ L, base: '../', company: cabinet ? cabinet.nav(L) : [], esc: escFull });
-  writeContentPage(L, 'about/', { ...aboutMeta, ...aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail, accountLinks }) });
+  writeContentPage(L, 'about/', aboutPage(L, {
+    groups: navigationGroups(L), testPaths, labels: navLabels[L.lang], languageCount: cfg.languages.length,
+    root: relRoot(L, 'about/'), icon: navigation.icon, esc: escFull, feedbackEmail
+  }));
   // /how-reports-are-made/ — «Как готовятся отчёты»: тексты отчётов написал ИИ по правилам редакции, расчёт и сборку делает программа, правила и
   // проверка — за человеком. Утверждения страницы описывают то, как отчёты готовятся на самом деле (сборщик расширенного отчёта, расчёт на сайте):
   // после смены порядка подготовки отчётов текст страницы править вместе с ним. {results}, {contact}, {privacy} — ссылки, {price} — цена услуги

@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const dir = path.join(__dirname, '..', 'src', 'locales');
 const ref = JSON.parse(fs.readFileSync(path.join(dir, 'ru.json'), 'utf8'));
-// У /about/ отдельный международный макет. Во всех его переводах одинаковый набор полей.
+// В русской версии /about/ расширенная биография и форма связи. Остальные языки сверяем с английским.
 const internationalRef = { ...ref, content: { ...ref.content, about: require('../src/locales/en.json').content.about } };
 const files = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'ru.json');
 // Разделы, которые есть не во всех языках: в эталоне они есть, в остальных локалях могут отсутствовать. Если раздел в локали есть — проверяется как обычно.
@@ -114,7 +114,7 @@ for (const f of files) {
   PLAIN = !!(j.content && j.content.mailing && j.content.mailing.sale && j.content.mailing.sale.plain);
   const code = path.basename(file, '.json');
   walk(code === 'ru' ? ref : internationalRef, j, '', errs);
-  if (code !== 'ru' && !/^[^\[\]]*\[\[[^\[\]]+\]\][^\[\]]*$/.test(j.content?.about?.sharing || ''))
+  if (!/^[^\[\]]*\[\[[^\[\]]+\]\][^\[\]]*$/.test(j.content?.about?.sharing || ''))
     errs.push('.content.about.sharing: expected one [[link to the team test]]');
   if (j.lang !== code) errs.push('.lang must be "' + code + '"');
   if (j.dir !== 'ltr' && j.dir !== 'rtl') errs.push('.dir must be ltr|rtl');

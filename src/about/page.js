@@ -1,42 +1,28 @@
-// Локальная навигация и переключатель оформления на /__ABOUT_PATH__about/.
+// Подгоняем подписи в иллюстрации и число прохождений под шрифт языка.
 (() => {
-  const root = document.getElementById('disc-founder-__LANG__');
-  const theme = root.querySelector('.df-theme');
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  function applyTheme(dark) {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    theme.setAttribute('aria-pressed', String(dark));
+  const root = document.querySelector('.founder');
+  const count = root.querySelector('.df-history b');
+  const labels = Array.from(root.querySelectorAll('.df-story-visual text')).slice(1);
+  function width(text) {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    return range.getBoundingClientRect().width;
   }
-  const followSystem = () => applyTheme(system.matches);
-  followSystem();
-  system.addEventListener('change', followSystem);
-  theme.addEventListener('click', () => {
-    system.removeEventListener('change', followSystem);
-    applyTheme(theme.getAttribute('aria-pressed') !== 'true');
-  });
-
-  const toggle = root.querySelector('.df-hamb');
-  const menu = root.querySelector('#df-menu');
-  const icon = toggle.querySelector('path');
-  const bars = icon.getAttribute('d');
-  function showMenu(open) {
-    menu.toggleAttribute('data-shown', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    icon.setAttribute('d', open ? 'M5 5 19 19M19 5 5 19' : bars);
-    if (open) {
-      menu.scrollTop = 0;
-      menu.querySelector('a').focus({ preventScroll: true });
-    }
+  function fit(el, size) {
+    const scale = (el.clientWidth - 3) / size;
+    if (scale > 0 && scale < 1) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * scale * 0.995 + 'px';
   }
-  toggle.addEventListener('click', () => showMenu(!menu.hasAttribute('data-shown')));
-  document.addEventListener('click', event => {
-    if (menu.hasAttribute('data-shown') && !toggle.contains(event.target)) showMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.hasAttribute('data-shown')) {
-      showMenu(false);
-      toggle.focus();
-    }
-  });
-  matchMedia('(max-width:__MENU_WIDTH__px)').addEventListener('change', () => showMenu(false));
+  function measure() {
+    count.style.fontSize = '';
+    fit(count, width(count.firstChild));
+    labels.forEach((el, i) => {
+      const size = (i === 0 ? 12 : 14) + (L.dir === 'rtl' ? 1 : 0);
+      el.style.fontSize = size + 'px';
+      const length = el.getComputedTextLength();
+      if (length > 127) el.style.fontSize = size * 126 / length + 'px';
+    });
+  }
+  measure();
+  document.fonts.ready.then(measure);
+  window.addEventListener('resize', measure);
 })();

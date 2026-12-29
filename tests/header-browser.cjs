@@ -87,7 +87,7 @@ async function run(browser,lang){
     const state=await page.evaluate(async()=>{
       await document.fonts.ready;
       window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
-      const bar=document.querySelector('.topbar,.df-header').getBoundingClientRect();
+      const bar=document.querySelector('.topbar').getBoundingClientRect();
       return {y:scrollY,top:bar.top,height:bar.height,padding:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)};
     });
     const mobile=page.viewportSize().width<=724;
@@ -255,7 +255,10 @@ async function run(browser,lang){
     assert.equal(await page.locator('.nav-about:visible').count(),1);
     await click('.nav-about:visible');
     await page.waitForURL(home+'about/');
-    assert(await page.locator('.df-header').isVisible());
+    await measure(w,'about');
+    assert(await page.locator('.topbar .sitenav .nav-about[aria-current="page"]').count()===2);
+    assert(await page.locator('footer.foot .footlinks').isVisible());
+    assert.equal(await page.locator('header,footer').count(),2);
     await page.goto(home);
   }
   await measure(320,'home');
@@ -323,13 +326,14 @@ async function run(browser,lang){
     await page.goto(home+sub);
     await checkScroll();
   }
-  const aboutIcon=await page.locator('.df-hamb>svg').boundingBox();
-  assert(aboutIcon?.width===24&&aboutIcon.height===24,lang+' about menu icon');
-  await click('.df-hamb');
-  await checkAccounts('#df-menu');
+  await click('.nav-library>summary');
+  await checkAccounts();
   await page.keyboard.press('Escape');
-  await click('.df-topjump');
-  await page.waitForFunction(()=>window.scrollY===0);
+  await click('#langBtn');
+  assert(await page.locator('#langMenu').isVisible());
+  await page.keyboard.press('Escape');
+  await click('.topbar .brand');
+  await page.waitForURL(home);
   await page.close();
   console.log(lang,'OK');
 }

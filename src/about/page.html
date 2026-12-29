@@ -1,44 +1,11 @@
-<div id="disc-founder-__LANG__" lang="__LANG__" dir="__DIR__" aria-label="{{kicker}}">
-<div id="df-start"></div>
-<header class="df-header">
-  <div class="df-shell df-top">
-    <a class="df-brand" dir="ltr" href="#df-start">
-      __SELFMIO__
-    </a>
-    <nav class="df-nav" id="df-menu" aria-label="{{nav}}">
-      <div class="nav-mobile-accounts">{{accountLinks}}</div>
-      <a href="#df-history">{{story}}</a>
-      <a href="#df-author">{{about}}</a>
-      <a href="#df-tests">{{tests}}</a>
-      <a href="#df-faq">{{faq}}</a>
-    </nav>
-    <div class="df-utilities">
-      <label class="df-choose">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5.4 4.8 5.4 14.2 0 19-5.4-4.8-5.4-14.2 0-19Z"/></svg>
-        <select id="df-locale" aria-label="{{language}}">{{options}}</select>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </label>
-      <a href="#df-letter" class="df-topmail" aria-label="{{contact}}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.3 6 8.7 7 8.7-7"/></svg>
-        <span>{{contact}}</span>
-      </a>
-      <button class="df-theme" type="button" aria-label="{{dark}}" aria-pressed="false">
-        <svg class="df-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
-        <svg class="df-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6M18 18l1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-      </button>
-      <button class="df-hamb" type="button" aria-expanded="false" aria-controls="df-menu" aria-label="{{menu}}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-<article>
+<article id="df-start" class="founder">
   <section class="df-hero df-shell" aria-label="{{kicker}}">
     <div class="df-hero-text">
       <div class="df-opening">
         <div class="df-label">{{kicker}}</div>
-        <h1>{{heading1}}{{gap}}<br><span>{{heading2}}<svg class="df-art df-swoosh" viewBox="0 0 360 17" aria-hidden="true"><path d="M3 13 Q122 -3 274 5 Q317 7 357 13 Q278 7 205 7 Q100 6 4 16 Q0 16 3 13" fill="currentColor"/><path d="M38 15 Q138 4 214 8" stroke="currentColor" stroke-width="1.25" fill="none"/></svg></span></h1>
+        <h1>{{headingBefore}}<span dir="ltr">Selfmio<svg class="df-art df-swoosh" viewBox="0 0 360 17" aria-hidden="true"><path d="M3 13 Q122 -3 274 5 Q317 7 357 13 Q278 7 205 7 Q100 6 4 16 Q0 16 3 13" fill="currentColor"/><path d="M38 15 Q138 4 214 8" stroke="currentColor" stroke-width="1.25" fill="none"/></svg></span>{{headingAfter}}</h1>
         <p class="df-intro">{{lead}}</p>
+        <div class="df-links"><a class="df-inline" href="#df-tests">{{testsTitle}} ↓</a><a class="df-inline" href="#df-teams">{{business}} ↓</a></div>
       </div>
       <div class="df-byline">
         <strong>{{name}}</strong>
@@ -46,8 +13,8 @@
       </div>
     </div>
     <figure class="df-portrait">
-      <img src="__ROOT_REL__img/founder.webp" fetchpriority="high" width="560" height="700" alt="{{alt}}">
-      <span aria-hidden="true" class="df-dots df-mark"><i></i><i></i><i></i><i></i></span>
+      <img src="__ROOT_REL__img/{{photo}}" fetchpriority="high" width="560" height="700" alt="{{alt}}">
+      <img class="df-mark" src="__ROOT_REL__favicon.svg?v=selfmio" width="48" height="48" alt="">
     </figure>
   </section>
   <section class="df-space df-white" id="df-history">
@@ -113,59 +80,34 @@
       </div>
     </div>
   </section>
+  <section id="df-tests" class="df-today df-space">
+    <div class="df-shell">
+      <div class="df-label">{{today}}</div>
+      <h2>{{testsTitle}}</h2>
+      <p>{{individual}}</p>
+      <div class="df-products">{{products}}<a class="df-compare" href="../tests/">{{compare}} {{arrow}}</a></div>
+      <div class="df-account">{{user}}<div><p>{{accountText}}</p><a class="df-inline" href="../portrait/">{{account}} {{arrow}}</a></div></div>
+    </div>
+  </section>
+  <section id="df-teams" class="df-space df-white">
+    <div class="df-shell df-organizations">
+      <div>
+        <div class="df-label">{{business}}</div>
+        <h2>{{teamsTitle}}</h2>
+        <p>{{teamsText}}</p>
+        <a class="df-inline" href="../business/">{{training}} {{arrow}}</a>
+      </div>
+      <div class="df-tools">{{teamTools}}</div>
+    </div>
+  </section>
   <section id="df-author" class="df-bio df-space df-shell" aria-label="{{about}}">
     <div>
       <div class="df-label">{{about}}</div>
       <h2>{{hi}}</h2>
-      <p>{{team}}</p>
+      <p>{{team}}</p>{{authorLinks}}
     </div>
     <div class="df-bioarticle">
-      <p>{{career}}</p>
-    </div>
-  </section>
-  <section id="df-tests" class="df-today df-space">
-    <div class="df-shell">
-      <div class="df-label">{{tests}}</div>
-      <h2>{{testsTitle}}</h2>
-      <div class="df-products">
-        <div class="df-product">
-          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
-            <circle cx="12" cy="22" r="11.5" fill="#ed736c"/><circle cx="30" cy="22" r="11.5" fill="#f3b84a"/><circle cx="48" cy="22" r="11.5" fill="#60c291"/><circle cx="66" cy="22" r="11.5" fill="#77a6ef"/>
-          </svg>
-          <h3>{{disc}}</h3>
-          <p>{{discBody}}</p>
-          <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {{discTime}}</span>
-          <a class="df-inline" href="../">{{discAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <div class="df-product">
-          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
-            <rect x="1" y="12" width="11" height="25" rx="5.5" fill="#8bb4ff"/><rect x="17" y="2" width="11" height="35" rx="5.5" fill="#bba2ef"/><rect x="33" y="18" width="11" height="19" rx="5.5" fill="#ed817c"/><rect x="49" y="7" width="11" height="30" rx="5.5" fill="#f3b84a"/><rect x="65" y="14" width="11" height="23" rx="5.5" fill="#60c291"/>
-          </svg>
-          <h3>{{bigFive}}</h3>
-          <p>{{bigFiveBody}}</p>
-          <span class="df-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {{bigFiveTime}}</span>
-          <a class="df-inline" href="../big-five/">{{bigFiveAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <div class="df-product">
-          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true">
-            <path d="M9 22h60M39 2v40" stroke="currentColor" opacity=".55"/>
-            <circle cx="23" cy="12" r="8" fill="#60c291"/><circle cx="55" cy="12" r="8" fill="#f3b84a"/>
-            <circle cx="23" cy="32" r="8" fill="#8bb4ff"/><circle cx="55" cy="32" r="8" fill="#ed736c"/>
-          </svg>
-          <h3>{{tpName}}</h3>
-          <p>{{tpBody}}<br>{{tpContinue}}</p>
-          <span class="df-time">{{tpTime}}</span>
-          <a class="df-inline" href="../temperament/">{{tpAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <div class="df-product">
-          <svg class="df-art" viewBox="0 0 78 44" aria-hidden="true"><circle cx="26" cy="22" r="20" fill="#d0eee0"/><path d="M37 9L29 25L14 34L22 18Z" fill="#158474"/><circle cx="26" cy="22" r="3" fill="white"/></svg>
-          <h3>{{careerName}}</h3>
-          <p>{{careerBody}}</p>
-          <span class="df-time">{{careerTime}}</span>
-          <a class="df-inline" href="../career-test/">{{careerAction}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        {{attachmentCard}}
-      </div>
+      <p>{{career}}</p>{{awards}}
     </div>
   </section>
   <section id="df-faq" class="df-space df-white">
@@ -177,6 +119,7 @@
           <div class="df-answer">
             <p>{{free}}</p>
             <p>{{paid}}</p>
+            <a class="df-inline" href="../services/">{{services}} {{arrow}}</a>
           </div>
         </details>
         <details>
@@ -185,22 +128,25 @@
             <p>{{personal}}</p>
             {{attachmentPrivacy}}
             <p>{{group}}</p>
+            <a class="df-inline" href="../privacy/">{{privacy}} {{arrow}}</a>
           </div>
         </details>
         <details>
           <summary>{{qReport}}</summary>
           <div class="df-answer">
             <p>{{report}}</p>
+            <a class="df-inline" href="../how-reports-are-made/">{{howMade}} {{arrow}}</a>
           </div>
         </details>
         <details>
           <summary>{{qMethod}}</summary>
           <div class="df-answer">
-            <p>{{discMethod}}</p>
-            <p>{{bigFiveMethod}}</p>
+            <p>{{discMethod}} <a href="../disc/">{{disc}} ↗</a></p>
+            <p>{{bigFiveMethod}} <a href="../big-five/what/">{{bigFive}} ↗</a></p>
             <p><a href="../temperament/what/">{{tpName}}</a> · {{tpMethod}}</p>
             <p><a href="../career-test/what/">{{careerName}}</a> · {{careerMethod}}</p>
             {{attachmentMethod}}
+            <p>{{limits}}</p>
             <p>{{independent}}</p>
           </div>
         </details>
@@ -219,13 +165,7 @@
       <div>
         <h2>{{write}}</h2>
         <p>{{invite}}</p>
-        <details class="df-mail">
-          <summary class="df-cta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.3 6 8.7 7 8.7-7"/></svg>
-            <span class="df-show">{{show}}</span><span class="df-hide">{{hide}}</span>
-          </summary>
-          <p>{{email}}</p>
-        </details>
+        {{contactAction}}
       </div>
       <svg class="df-art df-stamp" viewBox="0 0 255 185" aria-hidden="true">
         <path d="M7 134C30 172 110 164 93 131C79 109 58 166 130 170C171 172 206 146 222 119" fill="none" stroke="currentColor" stroke-opacity=".72" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"/>
@@ -242,14 +182,3 @@
     </div>
   </section>
 </article>
-<footer class="df-shell df-footer">
-  <a class="df-brand" dir="ltr" href="#df-start">__SELFMIO__</a>
-  <div class="df-legal">
-    <span>© {{year}} {{brand}}</span>
-    <a href="../tests/">{{allTests}}</a>
-    {{support}}
-    <a class="df-topjump" href="#df-start">{{back}} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a>
-  </div>
-  {{socialLinks}}
-</footer>
-</div>

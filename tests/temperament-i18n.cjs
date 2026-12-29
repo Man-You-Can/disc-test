@@ -42,10 +42,11 @@ for(const l of langs){
   const tp=locale.temperament||require('../src/temperament/lang/'+l+'.json');
   const scope=locale.consentDoc.paperForm.split(/[.。]/)[0];
   const about=read(prefix+'about/index.html').split('<div class="df-products">')[1].split('</section>')[0];
-  assert.equal((about.match(/class="df-product"/g)||[]).length,5,l);
   const items=JSON.parse(catalog.match(/<script type="application\/ld\+json">([^<]*"@type":"ItemList"[^<]*)<\/script>/)[1]);
   const list=[items].flat().find(x=>x['@type']==='ItemList');
   assert.equal(list.itemListElement.length,11,l);
+  const links=[...about.matchAll(/class="df-product" href="([^"]+)"/g)].map(m=>new URL(m[1],base+prefix+'about/').href);
+  assert.deepEqual(links.sort(),list.itemListElement.map(item=>item.url).sort(),l+' About links');
   for(const path of ['iq-pilot/','emotional-intelligence/'])
     assert.ok(list.itemListElement.some(x=>x.url===base+prefix+path),l+path);
   for(const [key,slug] of [['disc',''],['temperament','temperament/'],['bigfive','big-five/'],['career','career-test/'],['attachment','attachment/']]){

@@ -1,66 +1,65 @@
-// Статический HTML на языке страницы. Русская версия содержит отдельную биографию и ссылки.
-const fs = require('fs');
-const socialLinks = require('../navigation/social-links');
-const path = require('path');
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8').trim();
-const template = read('international.html');
-const css = read('page.css'), js = read('page.js');
-const internationalCss = read('international.css'), internationalJs = read('international.js');
+const template = read('page.html'), css = read('page.css'), pageJs = read('page.js');
 
-module.exports = function aboutPage(L, { locales, pathOf, hl, escFull, feedbackEmail, accountLinks }) {
+module.exports = function aboutPage(L, { groups, testPaths, labels, languageCount, root, icon, esc, feedbackEmail }) {
+  const a = L.content.about, ru = L.lang === 'ru';
   const at = require('../attachment/site').data(L.lang);
-  const attachmentMethod = `<p><a href="../attachment/what/">${escFull(at.names[1])}</a> · ${escFull(L.content.attachment.method)}</p>
-    <p>${escFull(at.ui.pilot)} <a href="../attachment/results/">${escFull(at.ui.method)}</a></p>`;
-  const attachmentPrivacy = `<p><a href="../privacy/#attachment">${escFull(at.names[1])}</a> · ${escFull(at.ui.private)}</p>`;
-  const attachmentCard = `<div class="df-product"><svg class="df-art" viewBox="0 0 78 44" aria-hidden="true"><circle cx="26" cy="22" r="20" fill="#70c8ac"/><circle cx="52" cy="22" r="20" fill="#f3ab72" opacity=".8"/></svg>
-    <h3>${escFull(at.names[1])}</h3><p>${escFull(at.ui.lead)}</p><span class="df-time">${escFull(at.ui.facts)}</span>
-    <a class="df-inline" href="../attachment/">${escFull(at.ui.start)} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a></div>`;
-  const ru = L.lang === 'ru';
-  const socials = socialLinks(L.lang);
-  const files = ['src/about/page.css', 'src/about/page.js', 'src/about/index.js'];
-  const localize = text => text.replaceAll('__LANG__', hl(L.lang)).replaceAll('__DIR__', L.dir)
-    .replaceAll('__ABOUT_PATH__', pathOf(L.lang)).replaceAll('__MENU_WIDTH__', ru ? '740' : '950');
-  const support = `<a href="../help/">${escFull(L.ui['nav.help'])}</a><a href="../contact/">${escFull(L.ui['nav.contact'])}</a>`;
-  const page = { bare: true, noDate: true, ldType: 'AboutPage', files,
-    css: localize(css).replace('__SOCIAL_CONTAINER__', socials.container), pageJs: localize(js) };
-  if (ru) {
-    files.push('src/about-ru.html');
-    const c = L.content.careerTest;
-    const content = read('../about-ru.html').replace('{{support}}',support).replace('{{socialLinks}}',socials.html).replace('{{accountLinks}}',accountLinks).replace('{{attachmentCard}}',attachmentCard).replace('{{careerName}}',escFull(c.nav))
-      .replace('{{careerBody}}',escFull(c.aboutBody)).replace('{{careerAction}}',escFull(c.home.button))
-      .replace('{{attachmentMethod}}',attachmentMethod).replace('{{attachmentPrivacy}}',attachmentPrivacy)
-      .replace('{{careerMethod}}',escFull(c.aboutMethod));
-    return { ...page, content, css:page.css + '@media(min-width:901px){#disc-founder-ru .df-products{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}#disc-founder-ru .df-products .df-product:nth-child(odd){padding-inline-start:0;border:none}}' };
-  }
 
-  files.push('src/about/international.html', 'src/about/international.css', 'src/about/international.js');
-  const tp = L.content.temperament, [disc, bigFive] = L.content.tests.items;
-  const c=L.content.careerTest;
-  const values = { ...L.content.about, careerName:c.name,careerAction:c.start,careerBody:c.aboutBody,careerMethod:c.aboutMethod,careerTime:c.facts.join(' · '), allTests: L.ui['nav.tests'],
-    discAction: disc.button, bigFiveAction: bigFive.button, tpName: tp.nav, tpBody: tp.aboutBody,
-    tpTime: tp.facts[0], tpAction: tp.start, tpMethod: tp.methodText, tpContinue: tp.aboutCarry, brand: L.brand, email: feedbackEmail, year: String(new Date().getFullYear()),
+  // The main menu supplies localized titles, routes, icons, age limits and visible team tools.
+  const tests = new Set(Object.values(testPaths));
+  const products = [], teamTools = [];
+  for (const [id, name, [[, route]]] of groups) {
+    const personal = tests.has(route);
+    const hint = id === 'circle' ? require('../feedback360/search').text[L.lang].hint : labels[id];
+    if (!hint) throw Error(L.lang + ': missing about caption for ' + id);
+    (personal ? products : teamTools).push(
+      `<a class="${personal ? 'df-product' : 'df-tool'}" href="../${route}">${icon(id)}` +
+      `<span><strong>${esc(name)}</strong><small>${esc(hint)}</small></span>${icon('right')}</a>`);
+  }
+  if (products.length !== tests.size) throw Error(L.lang + ': check test menu against the catalog');
+
+  const [before, after] = a.heading.split('{brand}');
+  if (after === undefined || (before && after)) throw Error(L.lang + ': about.heading must start or end with {brand}');
+  const values = {
+    ...a, photo: ru ? 'armen-manukyan-2x.webp' : 'founder.webp',
+    testsTitle: a.testsTitle.replace('{n}', products.length).replace('{languages}', languageCount),
     disc: L.lang === 'de' ? 'DISG' : 'DISC', paperX: L.dir === 'rtl' ? '202' : '76',
-    gap: /^(zh|ja)/.test(L.lang) ? '' : ' ' };
-  const options = locales.map(lang =>
-    `<option value="${lang.lang}" lang="${hl(lang.lang)}" dir="${lang.dir}"${lang === L ? ' selected' : ''}>${escFull(lang.name)}</option>`
-  ).join('');
-  const content = localize(template).replaceAll('__ROOT_REL__', pathOf(L.lang) ? '../../' : '../')
-    .replace(/\{\{(\w+)\}\}/g, (_, key) => {
-      if (key === 'support') return support;
-      if (key === 'accountLinks') return accountLinks;
-      if (key === 'socialLinks') return socials.html;
-      if (key === 'attachmentMethod') return attachmentMethod;
-      if (key === 'attachmentPrivacy') return attachmentPrivacy;
-      if (key === 'attachmentCard') return attachmentCard;
-      if (key === 'options') return options;
-      if (key !== 'gap' && !values[key]?.trim()) throw Error(L.lang + ': about.' + key);
-      const text = escFull(values[key]);
-      if (key === 'sharing') {
-        if (!/^[^\[\]]*\[\[[^\[\]]+\]\][^\[\]]*$/.test(text)) throw Error(L.lang + ': about.group');
-        return text.replace(/\[\[(.+?)\]\]/, '<a href="../group/#gLink" target="_blank" rel="noopener noreferrer">$1</a>');
-      }
-      return text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    });
-  return { ...page, content, css: page.css + '\n' + localize(internationalCss),
-    pageJs: page.pageJs + '\n' + localize(internationalJs) };
+    tpName: L.content.temperament.nav, tpMethod: L.content.temperament.methodText,
+    careerName: L.content.careerTest.name, careerMethod: L.content.careerTest.aboutMethod,
+    business: L.ui['nav.business'], services: L.ui['nav.services'], privacy: L.ui['nav.privacy'],
+    howMade: L.ui['nav.howMade'], compare: labels.compare, account: labels.account
+  };
+  const formatted = text => esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const parts = {
+    headingBefore: before ? esc(before.trimEnd()) + ' <br>' : '',
+    headingAfter: after ? ' <br>' + esc(after.trimStart()) : '',
+    products: products.join(''), teamTools: teamTools.join(''), arrow: icon('arrow'), user: icon('user'),
+    sharing: esc(a.sharing).replace(/\[\[(.+?)\]\]/, '<a href="../group/#gLink">$1</a>'),
+    authorLinks: ru ? `<div class="df-links">
+        <a class="df-inline" href="https://manucan.ru/" target="_blank" rel="noopener noreferrer">${esc(a.site)} ↗</a>
+        <a class="df-inline" href="https://www.linkedin.com/pulse/i-took-disc-test-paper-waited-three-days-results-so-built-manukyan-deo2f/" target="_blank" rel="noopener noreferrer">${esc(a.linkedin)} ↗</a>
+      </div>` : '',
+    awards: ru ? `<p>${formatted(a.awards)}</p>` : '',
+    attachmentMethod: `<p><a href="../attachment/what/">${esc(at.names[1])}</a> · ${esc(L.content.attachment.method)}</p>
+      <p>${esc(at.ui.pilot)} <a href="../attachment/results/">${esc(at.ui.method)}</a></p>`,
+    attachmentPrivacy: `<p><a href="../privacy/#attachment">${esc(at.names[1])}</a> · ${esc(at.ui.private)}</p>`,
+    contactAction: ru ? `<a class="df-cta" href="../contact/">${esc(a.contact)} ${icon('arrow')}</a>` :
+      `<details class="df-mail"><summary class="df-cta"><span class="df-show">${esc(a.show)}</span><span class="df-hide">${esc(a.hide)}</span></summary>
+        <p dir="ltr"><a href="mailto:${esc(feedbackEmail)}">${esc(feedbackEmail)}</a></p></details>`
+  };
+  const content = template.replaceAll('__ROOT_REL__', root).replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (Object.hasOwn(parts, key)) return parts[key];
+    if (!values[key]?.trim()) throw Error(L.lang + ': about.' + key);
+    return formatted(values[key]);
+  });
+  return {
+    navKey: 'nav.about', siteName: 'Selfmio', ldType: 'AboutPage', noDate: true,
+    title: a.title, description: a.description, crumbs: [{ name: labels.about }],
+    footer: values.testsTitle, content, css, pageJs,
+    files: ['src/about/index.js', 'src/about/page.html', 'src/about/page.css', 'src/about/page.js']
+  };
 };
