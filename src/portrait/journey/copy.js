@@ -15,7 +15,7 @@ function copy(L){
  const j={...labels,account,settings:require('../../locales/portrait/settings.json')[l].title,portrait:t.title,pdf:l==='ru'?'Краткий PDF':L.ui['pages.pdf.download'],myRoute:l==='ru'?'Мой маршрут':labels.route,lang:l,close:L.ui['share.close'],derived:t.derived,nextTest:t.next,overlap:t.overlap,transferNote:t.transferNote,
    testsTitle:t.myTests,storage:t.storage,credit:t.creditRule,full:t.full,report:t.report,quick:minutes(9),
    paidPair:L.ui['nav.pair'],team:L.ui['nav.teams'],duo:L.content.bigfive.duo.h1,
-   eqName:eq.meta[2],eqCount:eq.ui.count,mixed:soc.flat,
+   eqName:eq.meta[2],eqCount:eq.ui.count,
    iqLabels:iq?[iq.m,iq.s,iq.n,iq.v]:['Матрицы','Пространственное мышление','Числовые ряды','Словесные задачи'],
    iqPoints:L.content.tests.iqGuide.seo.points,iqRight:iq?.correct||'Верно решено',iqSkip:iq?.skipped||'Пропущено заданий',iqInfo:iq?.norm||'Эта шкала не измеряет IQ.',
    sep:l==='ru'?' из ':l==='ar'?' من ':' / '};

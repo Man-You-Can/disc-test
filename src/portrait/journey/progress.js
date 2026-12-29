@@ -48,7 +48,7 @@ function progressForJourney(tests,current,profile,paidKinds,read,write,orderData
  const en=read('selfmio.enn.1.'+lang,true);
  if(iq?.mode==='result')mark(6,now);
  if(types?.answers?.length===20)mark(8,types.time);
- if(soc?.step===8&&soc.answers?.length===32)mark(9,now);
+ if(soc?.step===8&&!soc.clarifying&&soc.answers?.length===32)mark(9,now);
  if(en?.done&&en.a?.length===45)mark(10,now);
  }
  // Session order is a fallback for older unsaved attempts only.

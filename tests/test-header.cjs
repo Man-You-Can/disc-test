@@ -8,7 +8,7 @@ const starts={disc:'#start',bigfive:'#bfStart',temperament:'#tp-actions .btn',at
   career:'#ct-start',eq:'#eq-start',anxiety:'#ax-start',socionics:'#sc-start',types:'#ty-start',
   enneagram:'#ty-start',iq:'[data-go=begin]'};
 const results={disc:'#view h1',bigfive:'#bfTitle',temperament:'#tp-heading',career:'.ct-result',
-  attachment:'.at-summary',eq:'#eq-runner #details',iq:'.scorevalue',socionics:'.sc-axis',
+  attachment:'.at-summary',eq:'#eq-runner #details',iq:'.scorevalue',socionics:'.sr .axis',
   anxiety:'.ax-level',enneagram:'#ty-restart',types:'#ty-restart'};
 const steps={disc:24,bigfive:10,temperament:4,attachment:12,career:30,eq:15,
   anxiety:8,socionics:8,types:20,enneagram:15,iq:32};
@@ -46,7 +46,9 @@ function advance(test){
       const form=root.querySelector(test==='eq'?'form':test==='socionics'?'#sc-stage form':'#ty-form');
       if(test==='types')click('input',form);
       else form.querySelectorAll('fieldset').forEach((el,i)=>el.querySelectorAll('input')[i%3].click());
-      click('[type=submit]',form);break;
+      click('[type=submit]',form);
+      if(test==='socionics')for(let j=0;j<4&&!document.getElementById('esSkip')&&document.querySelector('[data-pole]');j++)click('[data-pole]');
+      break;
     }
     case 'iq':
       click('[data-option="0"]');

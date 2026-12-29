@@ -37,7 +37,7 @@ function catalog(L){
  return {form,terms,tests,style};
 }
 function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,pdConsentText,escFull}){
- const all={},script=read('contact.js')+'\n'+read('client.js'),summary=read('summary.js').split("if(typeof module")[0],css=read('style.css');
+ const all={},script=read('contact.js')+'\n'+read('client.js'),summary=require('../socionics/model').classifySocionics.toString()+'\n'+read('summary.js').split("if(typeof module")[0],css=read('style.css');
  for(const L of locales){
    const {lang}=L,dir=path.join(OUT,pathOf(lang)),d=catalog(L),f=d.form;
    // The GAD-7 guide has separate terms and never registers as a scored result.

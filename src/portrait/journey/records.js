@@ -11,7 +11,9 @@ function journeyRecords(T,esc,date){
    const x=get(key(k),true);
    if(x?.kind!==k||!Number.isSafeInteger(x.at)||x.at<1609459200000||x.at>Date.now()+600000)return;
    const v=x.v,[,len,hi]=tests[k];
-   if(!Array.isArray(v)||v.length!==len||!v.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=(k==='iq'&&i===4?23:hi)))return;
+   if(k==='socionics'){
+    try{classifySocionics(v)}catch{return}
+   }else if(!Array.isArray(v)||v.length!==len||!v.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=(k==='iq'&&i===4?23:hi)))return;
    if(k==='iq'&&v.reduce((a,b)=>a+b)>24)return;
    return {kind:k,at:x.at,v};
   }).filter(Boolean);
@@ -28,7 +30,7 @@ function journeyRecords(T,esc,date){
   }
   if(k==='socionics'){
    const {ids,sides}=classifySocionics(v);
-   return [ids.map(i=>socio[i]).join(' '+J.or+' ')||J.mixed,sides.map((s,i)=>s===null?J.socMid:axes[i][s]).join(' · '),axes.map(a=>a.join(' / '))];
+   return [socio[ids[0]],sides.map((s,i)=>axes[i][s]).join(' · '),axes.map(a=>a.join(' / '))];
   }
   if(k==='enneagram')return [classify(v).map(i=>types[i]).join(' '+J.or+' ')||J.noType,J.max20,types];
   return ['GAD-7',J.decrypt,[]];

@@ -26,6 +26,7 @@ function complete(test){
  }else if(test==='socionics'){
    click('#sc-start');
    for(let i=0;i<8;i++){document.querySelectorAll('#sc-stage fieldset').forEach(el=>click('input',el));click('#sc-stage [type=submit]')}
+   for(let i=0;i<4;i++)click('[data-pole="1"]');
  }else if(test==='types'){
    click('#ty-start');
    for(let i=0;i<20;i++){click('#ty-form input');click('#ty-form [type=submit]')}
@@ -162,7 +163,7 @@ async function run(b,lang,test,mode){
        assert(a.scores.every(Number.isSafeInteger));
        if(mode==='retry')assert.equal(posts[0].requestId,a.requestId);
        await p.goto(base+prefix+'my-result/#v1.'+test+'.'+a.scores.join('.'));
-       assert.equal(await p.locator('main tr').count(),a.scores.length);
+       assert.equal(await p.locator('main tr').count(),test==='socionics'?4:a.scores.length);
        assert(!/undefined|\[object Object\]|\{[a-z]+\}/.test(await p.locator('main').innerText()));
      }
    }

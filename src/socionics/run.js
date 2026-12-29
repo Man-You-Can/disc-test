@@ -6,8 +6,8 @@ function startSocionics(data){
  const focus=node=>{node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'start'})};
  const encode=list=>list.map(n=>String(n).padStart(2,'0')).join('');
  const clearPair=()=>{$('socduo').hidden=true;$('comparison').replaceChildren()};
- let step=0,answers=Array(32).fill(null);
- function save(){try{sessionStorage.setItem(store,JSON.stringify({step,answers}))}catch{}}
+ let dispose,choices=[],clarifying=false,step=0,answers=Array(32).fill(null);
+ function save(){try{sessionStorage.setItem(store,JSON.stringify({step,answers,choices,clarifying}))}catch{}}
  function render(){
    $('intro').hidden=$('more').hidden=$('socionics').hidden=true;
    stage.hidden=false;
@@ -28,38 +28,56 @@ function startSocionics(data){
    }
    updateProgress();
    if(step)$('back').onclick=()=>{step--;save();render()};
-   form.onchange=e=>{answers[+e.target.name.slice(1)]=+e.target.value;updateProgress();save()};
+   form.onchange=e=>{choices=[];answers[+e.target.name.slice(1)]=+e.target.value;updateProgress();save()};
    form.onsubmit=e=>{
      e.preventDefault();
      const missing=Array.from(form.querySelectorAll('fieldset')).find(row=>!row.querySelector('input:checked'));
      if(missing){form.querySelector('[role=alert]').textContent=d.missing;missing.querySelector('input').focus();missing.scrollIntoView({block:'center'});return}
-     step++;save();
-     if(step<8)return render();
-     const scores=evaluateSocionics(items,answers),show=()=>result(scores,true);
-     window.testActivity?.('finish');
-     track('complete');
-     if(!window.resultEmailStep?.('socionics',scores,show,d.email))show();
+     step++;
+     if(step<8){save();return render()}
+     finish();
    };
    focus(stage);
    window.testHeader([step+1,8]);
  }
- function start(){step=0;answers.fill(null);clearPair();save();window.testActivity?.('start');track('start');render()}
+ function finish(){
+   const sums=evaluateSocionics(items,answers),scores=resolveSocionics(sums,choices);
+   clarifying=!scores;save();
+   const ties=sums.flatMap((v,i)=>v===16?[i]:[]);
+   if(!scores){
+     const n=ties.findIndex(i=>choices[i]==null),i=ties[n],a=axes[i],u=d.view;
+     $('intro').hidden=$('more').hidden=true;stage.hidden=false;
+     window.testHeader([8,8]);
+     const options=u.choices?.[i]||a.notes.slice(0,2);
+     stage.innerHTML='<section class="sc-box sc-clarify"><div class="eyebrow">'+a.title+' · <bdi dir="ltr">'+(n+1)+' / '+ties.length+'</bdi></div>'+
+      '<h2>'+u.more+'</h2><p>'+u.choose+'</p><h3>'+(i===3&&u.weekend||a.ask)+'</h3>'+
+      options.map((t,v)=>'<button data-pole="'+v+'">'+t+'</button>').join('')+
+      '<button class="sc-text" id="sc-back">'+d.back+'</button></section>';
+     stage.querySelectorAll('[data-pole]').forEach((b,v)=>b.onclick=()=>{choices[i]=v;finish()});
+     $('back').onclick=()=>{
+       if(n){choices[ties[n-1]]=null;finish()}
+       else{clarifying=false;step=7;save();render()}
+     };
+     focus(stage);return;
+   }
+   stage.replaceChildren();
+   const show=()=>result(scores,true);
+   window.testActivity?.('finish');
+   track('complete');
+   if(!window.resultEmailStep?.('socionics',scores,show,d.email))show();
+ }
+ function start(){
+   dispose?.();dispose=null;choices=[];clarifying=false;step=0;answers.fill(null);clearPair();save();
+   window.testActivity?.('start');track('start');render();
+ }
  function result(scores,scroll){
    window.testHeader();
-   const {sides,ids}=classifySocionics(scores);
    $('intro').hidden=true;stage.hidden=$('more').hidden=false;
-   const title=ids.length===1?d.single:ids.length?d.two:d.flat;
-   stage.innerHTML='<div class="sc-print"><div class="eyebrow">'+d.short+' · DISC Test · '+d.free+'</div><h1>'+title+'</h1>'+
-    (ids.length!==1?'<p>'+(ids.length?d.close:d.mixed)+'</p>':'')+
-    ids.map(i=>{const p=profiles[i];return '<section class="sc-box sc-tint"><h2><bdi>'+p.label+'</bdi><span class="sc-full-name">'+p.name+'</span></h2><p>'+p.about+'</p><p>'+p.example+'</p><p><strong>'+d.phrase+'</strong><br><q>'+p.phrase+'</q></p><a href="types/'+p.slug+'/">'+p.code+' →</a></section>'}).join('')+
-    '<h2>'+d.four+'</h2><p>'+d.explanation+(ids.length===1||d.lang==='ru'?' '+d.middle:'')+'</p>'+
-    axes.map((a,i)=>'<div class="sc-axis"><div class="sc-heading"><strong>'+a.title+'</strong><bdi dir="ltr">'+scores[i]+' / 32</bdi></div><div class="sc-scale"><i style="inset-inline-start:'+scores[i]*100/32+'%"></i></div><div class="sc-label"><span>'+a.left+'</span><span>'+a.right+'</span></div><p>'+a.notes[sides[i]??2]+'</p></div>').join('')+
-    '<p class="sc-fine">'+note+'</p></div><p><a href="method/">'+d.method+'</a> · <a href="types/">'+d.types+'</a></p>'+
-    '<div class="sc-controls"><a class="btn" href="#compare">'+d.compare+'</a><button class="sc-text" id="sc-print">'+d.print+'</button><button class="sc-text" id="sc-again">'+d.again+'</button></div>';
+   const code=(scores.length===5?'SC2.':'SC1.')+encode(scores);
+   dispose=socionicsResult(stage,d,scores,pay,code);
    $('again').onclick=start;$('print').onclick=()=>window.print();
-   if(ids.length===1)$('first').value=ids[0];
-   clearPair();pay.show('socionics','SC1.'+encode(scores));
-   document.querySelector('#reports a[href="#sc-personal"]').textContent=d.products.socionics.title+' →';
+   $('first').value=classifySocionics(scores).id;
+   clearPair();
    if(scroll)focus(stage);
  }
  $('first').onchange=$('second').onchange=clearPair;
@@ -83,7 +101,12 @@ function startSocionics(data){
    const s=JSON.parse(sessionStorage.getItem(store));
    if(s&&Number.isInteger(s.step)&&s.step>=0&&s.step<=8&&s.answers.length===32&&s.answers.every((v,k)=>(k>=4*s.step&&v===null)||(Number.isInteger(v)&&v>=0&&v<=4))){
      step=s.step;answers=s.answers;
-     if(step===8)result(evaluateSocionics(items,answers),false);
+     if(step===8){
+       choices=axes.map((_,i)=>[0,1].includes(s.choices?.[i])?s.choices[i]:null);
+       const sums=evaluateSocionics(items,answers);
+       const resolved=s.choices?resolveSocionics(sums,choices):sums;
+       if(resolved)result(resolved,false);else finish();
+     }
      else $('resume').hidden=false;
    }
  }catch{}

@@ -1,0 +1,76 @@
+{
+  "nearest": "Najbliższy Ci socjotyp",
+  "why": "Dlaczego ten typ?",
+  "heard": "Jak odbierają Cię inni",
+  "friends": "Ze znajomymi",
+  "work": "W pracy",
+  "couple": "W związku",
+  "intent": "Co masz na myśli",
+  "taken": "Co mogą usłyszeć inni",
+  "trySay": "Spróbuj powiedzieć",
+  "copyPhrase": "Kopiuj zdanie",
+  "copied": "Skopiowano",
+  "basisTitle": "Raport z Twojego testu",
+  "basis": "Uwzględnimy Twój socjotyp {type} i wyniki na wszystkich czterech skalach.",
+  "pages": "6 stron",
+  "pitch": "Jak zrobić przerwę w pisaniu, by cisza nie zabrzmiała jak odmowa?",
+  "situations": "4 sytuacje i Twoje reakcje",
+  "phrases": "Gotowe zdania do rozmowy",
+  "tasks": "7 ćwiczeń na tydzień",
+  "buy": "Kup mój raport za {price}",
+  "once": "Jednorazowa opłata bez subskrypcji",
+  "preview": "Przejrzyj przykładowy raport",
+  "demo": "To przykład. Twój raport oprzemy na Twoich odpowiedziach.",
+  "report": "Raport z testu",
+  "inside": "Zajrzyj do środka",
+  "scales": "Twoje cztery skale",
+  "slight": "Lekka przewaga",
+  "clarified": "Według dodatkowej odpowiedzi",
+  "more": "Dodatkowe pytanie",
+  "choose": "Masz dokładnie 16 punktów. Wybierz, co jest Ci bliższe. Wynik się nie zmieni.",
+  "middle": "Przy 16 punktach zadajemy dodatkowe pytanie. Cztery preferencje wskazują jeden najbliższy typ.",
+  "close": "Zamknij",
+  "email": "Twój socjotyp i cztery skale",
+  "dialogues": [
+    {
+      "axis": 2,
+      "scene": "Znajomi proponują dwa różne noclegi.",
+      "lines": [
+        "Chcę sprawdzić, czy każdy łatwo tam dojedzie.",
+        "Porównajmy koszty razem z dojazdem."
+      ],
+      "heard": [
+        "Nie podoba Ci się nasz wybór.",
+        "Liczy się dla Ciebie tylko cena."
+      ]
+    },
+    {
+      "axis": 0,
+      "scene": "Spotkanie zacznie się godzinę wcześniej.",
+      "lines": [
+        "Daj mi dziesięć minut na notatki.",
+        "Porozmawiamy teraz, a potem zrobimy listę?"
+      ],
+      "heard": [
+        "Nie chcesz w tym uczestniczyć.",
+        "Decyzja już zapadła."
+      ]
+    },
+    {
+      "axis": 3,
+      "scene": "Na piknik zapowiadają deszcz.",
+      "lines": [
+        "Zarezerwujmy stolik w środku.",
+        "Sprawdzimy rano prognozę i zdecydujemy do dziewiątej?"
+      ],
+      "heard": [
+        "Decydujesz za nas oboje.",
+        "Nie chcesz się ze mną spotkać."
+      ]
+    }
+  ],
+  "other": "Co jeszcze możesz zrobić",
+  "compare": "Porównaj swój typ z innym",
+  "withType": "Wybierz drugi typ",
+  "seeScales": "Zobacz skale"
+}

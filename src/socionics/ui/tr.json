@@ -1,0 +1,76 @@
+{
+  "nearest": "Size en yakın sosyotip",
+  "why": "Neden bu tip?",
+  "heard": "Başkaları sizi nasıl anlıyor?",
+  "friends": "Arkadaşlarla",
+  "work": "İş yerinde",
+  "couple": "İlişkide",
+  "intent": "Sizin demek istediğiniz",
+  "taken": "Karşı tarafın anlayabileceği",
+  "trySay": "Şöyle söylemeyi deneyin",
+  "copyPhrase": "Cümleyi kopyala",
+  "copied": "Kopyalandı",
+  "basisTitle": "Test sonucunuzu temel alan rapor",
+  "basis": "Raporunuzda sosyotipinizi {type} ve dört ölçekteki puanlarınızı kullanırız.",
+  "pages": "6 sayfa",
+  "pitch": "Mesajlaşmaya ara verdiğinizde sessizliğinizin ret olarak algılanmasını nasıl önlersiniz?",
+  "situations": "4 durum ve tepkileriniz",
+  "phrases": "Konuşmada kullanacağınız ifadeler",
+  "tasks": "Bir hafta için 7 alıştırma",
+  "buy": "Raporumu satın al · {price}",
+  "once": "Tek ödeme, abonelik yok",
+  "preview": "Örnek rapora göz at",
+  "demo": "Bu bir örnektir. Raporunuz kendi yanıtlarınıza dayanır.",
+  "report": "Test raporunuz",
+  "inside": "İçeriği gör",
+  "scales": "Dört ölçekte puanlarınız",
+  "slight": "Hafif eğilim",
+  "clarified": "Ek yanıtınıza göre",
+  "more": "Ek soru",
+  "choose": "Tam 16 puan aldınız. Size genellikle daha yakın olanı seçin. Puan değişmez.",
+  "middle": "16 puanda ek bir soru sorarız. Dört tercih size en yakın tek tipi belirler.",
+  "close": "Kapat",
+  "email": "Sosyotipiniz ve dört ölçek",
+  "dialogues": [
+    {
+      "axis": 2,
+      "scene": "İki arkadaş farklı konaklama yerleri öneriyor.",
+      "lines": [
+        "Herkesin kolayca ulaşabildiğinden emin olmak istiyorum.",
+        "Yol dahil toplam maliyeti karşılaştıralım."
+      ],
+      "heard": [
+        "Seçimimizi beğenmedin.",
+        "Sadece fiyatı önemsiyorsun."
+      ]
+    },
+    {
+      "axis": 0,
+      "scene": "Toplantı bir saat öne alındı.",
+      "lines": [
+        "Önemli noktaları yazmam için on dakika ver.",
+        "Şimdi konuşup sonra liste yapalım mı?"
+      ],
+      "heard": [
+        "Katılmak istemiyorsun.",
+        "Kararını çoktan verdin."
+      ]
+    },
+    {
+      "axis": 3,
+      "scene": "Piknik günü yağmur bekleniyor.",
+      "lines": [
+        "Şimdiden içeride bir masa ayırtalım.",
+        "Sabah hava durumuna bakıp dokuza kadar karar verelim mi?"
+      ],
+      "heard": [
+        "İkimiz adına karar veriyorsun.",
+        "Benimle görüşmek istemiyorsun."
+      ]
+    }
+  ],
+  "other": "Diğer seçenekler",
+  "compare": "Tipinizi başka bir tiple karşılaştırın",
+  "withType": "Diğer tipi seçin",
+  "seeScales": "Ölçekleri gör"
+}

@@ -2,7 +2,7 @@
 // Same fixed, localized report for the email, print file and private fragment viewer.
 // No free text, HTML or addresses come from the sender.
 function resultSummary(test, scores) {
-  if (!test || !Array.isArray(scores) || !test.labels || scores.length!==test.labels.length ||
+  if (!test || !Array.isArray(scores) || !test.labels || (test.kind!=='socionics'&&scores.length!==test.labels.length) ||
       !scores.every(n=>Number.isSafeInteger(n) && n>=(test.min||0) && n<=test.max)) return null;
   let title=test.name, text=test.note, extra='';
   const top=scores.indexOf(Math.max(...scores));
@@ -14,10 +14,11 @@ function resultSummary(test, scores) {
     text=clear?ids.map(i=>test.motives[i]).join(' · '):test.observe;
     extra=test.note;
   }else if(test.kind==='socionics'){
-    const sides=scores.map(n=>n<14?0:n>18?1:null);
-    const ids=sides.reduce((ids,v)=>ids.flatMap(i=>v===null?[i*2,i*2+1]:[i*2+v]),[0]);
-    title=ids.length<=2?ids.map(i=>test.names[i]).join(' / '):test.flat;
-    text=sides.map((v,i)=>test.axes[i][2+(v??2)]).join(' ');
+    let result;
+    try{result=classifySocionics(scores)}catch{return null}
+    scores=scores.slice(0,4);
+    title=test.names[result.id];
+    text=result.sides.map((v,i)=>test.axes[i][2+v]).join(' ');
     extra=test.explanation+' '+test.note;
     test={...test,labels:test.axes.map(row=>row[0]+(test.rtl?' ← ':' → ')+row[1])};
   }else if(test.kind==='types'){
@@ -49,4 +50,7 @@ function resultSummary(test, scores) {
     (title===test.name?'':'<h2>'+clean(title)+'</h2>')+'<p>'+clean(text)+'</p><table>'+bars+'</table>'+(extra?'<p>'+clean(extra)+'</p>':'');
   return {title,text,extra,html,labels:test.labels};
 }
-if(typeof module!=='undefined')module.exports=resultSummary;
+if(typeof module!=='undefined'){
+  var classifySocionics=require('../socionics/model').classifySocionics;
+  module.exports=resultSummary;
+}

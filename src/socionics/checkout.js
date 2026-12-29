@@ -15,6 +15,7 @@ function socCheckout(data,track){
  let timer,revision=0,busy=false;
  const support=x.support+' info@disc-test.org';
  function status(order){
+  document.getElementById('sc-pay')?.close();
   clearTimeout(timer);
   const current=++revision,cred=load(order),id=order.startsWith('SC-')?'socionics':'socduo',p=products[id];
   area.hidden=false;
@@ -67,17 +68,23 @@ function socCheckout(data,track){
  }
  function show(id,code,retry=false){
    const p=products[id],box=document.getElementById('sc-'+id);
-   if(!p||typeof code!=='string'||!code.startsWith(p.prefix+'1.'))return;
+   if(!p||typeof code!=='string'||(!code.startsWith(p.prefix+'1.')&&!(id==='socionics'&&/^SC2\.\d{10}$/.test(code))))return;
    if(id==='socduo'&&!/^SD1\.(?:0\d|1[0-5]){2}$/.test(code))return;
+   let profile;
+   if(id==='socionics'){
+     if(!/^SC(?:1\.\d{8}|2\.\d{10})$/.test(code))return;
+     try{profile=data.profiles[classifySocionics(code.slice(4).match(/../g).map(Number)).id]}catch{return}
+   }
    const recent=load(code);
    box.hidden=false;
-   const subject=id==='socduo'?code.slice(4).match(/../g).map(k=>data.profiles[+k].code).join(data.and):data.four;
-   box.innerHTML='<div class="eyebrow"><bdi>'+subject+'</bdi> · PDF</div><h2>'+p.title+'</h2><p>'+p.detail+'</p><p><a href="'+p.file+'" target="_blank" rel="noopener">'+data.preview+' ↗</a></p>'+
-    '<p>'+x.once.replace('{price}',p.money)+'</p><details><summary>'+x.pay+' · <bdi>'+p.money+'</bdi></summary><form class="ym-disable-keys"><label>'+x.mail+'<input type="email" name="email" autocomplete="email" dir="ltr" maxlength="64" required></label>'+
+   const subject=id==='socduo'?code.slice(4).match(/../g).map(k=>data.profiles[+k].code).join(data.and):profile.label;
+   const personal=profile&&box.closest('dialog');
+   box.innerHTML=(personal?'<h2>'+p.title+'</h2><p>'+x.deadline+'</p><div class="summary"><bdi>'+subject+'</bdi><strong><bdi>'+p.money+'</bdi></strong></div>':'<div class="eyebrow"><bdi>'+subject+'</bdi> · PDF</div><h2>'+p.title+'</h2><p>'+p.detail+'</p><p><a href="'+p.file+'" target="_blank" rel="noopener">'+data.preview+' ↗</a></p>'+
+    '<p>'+x.once.replace('{price}',p.money)+'</p>')+'<details><summary>'+x.pay+' · <bdi>'+p.money+'</bdi></summary><form class="ym-disable-keys"><label>'+x.mail+'<input type="email" name="email" autocomplete="email" dir="ltr" maxlength="64" required></label>'+
     '<label class="sc-check"><input type="checkbox" name="consent" required><span><a href="../consent/#socionics" target="_blank" rel="noopener">'+p.consent+'</a> · <a href="../privacy/#socionics" target="_blank" rel="noopener">'+x.privacy+'</a></span></label>'+
     '<label class="sc-check"><input type="checkbox" name="terms" required><span><a href="../offer/#socionics" target="_blank" rel="noopener">'+x.terms+'</a></span></label>'+
-    '<p class="sc-fine">'+x.deadline+'</p>'+
-    '<button class="btn" type="submit" disabled>'+x.pay+' · <bdi>'+p.money+'</bdi></button><div role="alert"></div></form></details>';
+    (personal?'':'<p class="sc-fine">'+x.deadline+'</p>')+
+    '<button class="btn" type="submit" disabled>'+x.pay+' · <bdi>'+p.money+'</bdi></button><div role="alert"></div></form></details>'+(personal?'<div class="terms">'+data.view.once+'</div>':'');
    const form=box.querySelector('form'),submit=form.querySelector('button'),msg=form.querySelector('[role=alert]'),details=box.querySelector('details');
    const refresh=()=>{
      if(!form.isConnected||busy)return;
@@ -92,6 +99,8 @@ function socCheckout(data,track){
      button.onclick=()=>{status(recent);area.scrollIntoView()};box.append(button);
    }
    details.open=retry;
+   const dialog=box.closest('dialog');
+   if(retry&&dialog)dialog.showModal();
    details.ontoggle=()=>{if(details.open){track(id+'-checkout');refresh()}};
    form.onsubmit=async e=>{
      e.preventDefault();if(busy||submit.disabled||!form.reportValidity())return;

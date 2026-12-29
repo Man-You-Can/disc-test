@@ -1,7 +1,7 @@
 'use strict';
 // node tests/socionics.cjs [--browser [--all]]. No real API, analytics, bank or email requests.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {classifySocionics:classify,pairSides,evaluateSocionics:evaluate}=require('../src/socionics/model');
+const {classifySocionics:classify,pairSides,resolveSocionics,evaluateSocionics:evaluate}=require('../src/socionics/model');
 const {profiles}=require('../src/socionics/content'),items=require('../src/socionics/items.json');
 const meta=require('../src/socionics').descriptor(),summary=require('../src/result-email/summary');
 const docs=path.resolve('docs'),base='https://disc-test.org';
@@ -11,17 +11,22 @@ for(let axis=0;axis<4;axis++)for(const d of [1,-1])assert.equal(items.filter(([k
 for(let id=0;id<16;id++){
  const sides=pairSides(id);
  const scores=evaluate(items,items.map(([a,d])=>4*Number(sides[a]===(d===1?1:0))));
- assert.deepEqual(classify(scores),{sides,ids:[id]});
+ assert.deepEqual(classify(scores),{sides,id,ids:[id]});
  assert.equal(summary(meta,scores).title,meta.names[id]);
  assert(fs.existsSync('docs/ru/socionics/types/'+profiles[id].slug+'/index.html'));
 }
-for(let n=0;n<256;n++){
- const scores=[0,1,2,3].map(i=>[13,14,18,19][(n>>(2*i))&3]);
- const {ids}=classify(scores),k=scores.filter(v=>v>=14&&v<=18).length;
- assert.equal(ids.length,k>=2?0:k+1);
- assert.equal(summary(meta,scores).title,ids.map(i=>meta.names[i]).join(' / ')||'Смешанный профиль');
+assert.equal(classify([13,19,19,17]).id,7);
+assert.equal(resolveSocionics([16,16,16,16],[1,1,1]),null);
+for(let id=0;id<16;id++)for(let mask=0;mask<16;mask++){
+ const sides=pairSides(id);
+ const sums=sides.map((v,i)=>mask&(1<<i)?16:v?17:15);
+ const scores=resolveSocionics(sums,sides);
+ assert.deepEqual(scores.slice(0,4),sums);
+ assert.equal(classify(scores).id,id);
+ assert.equal(summary(meta,scores).title,meta.names[id]);
+ assert.equal(summary(meta,scores).labels.length,4);
 }
-for(const bad of [[1,2,3],[1,2,3,33],[1,-1,2,3],[16.4,1,2,3]]){assert.throws(()=>classify(bad));assert.equal(summary(meta,bad),null)}
+for(const bad of [[1,2,3,4,0],[16,2,3,4,1],[16,16,16,16,16],[1,2,3],[1,2,3,33],[1,-1,2,3],[16.4,1,2,3]]){assert.throws(()=>classify(bad));assert.equal(summary(meta,bad),null)}
 assert.throws(()=>evaluate(items,Array(32).fill(null)));
 console.log('16 profiles, boundaries, email summaries, sample links OK');
 const cfg=require('../site.config.json'),copy=require('../src/socionics/copy');
@@ -41,8 +46,8 @@ for(const l of cfg.languages){
    if(l!=='ru')assert(!/[а-яА-Я]|undefined|NaN/.test(page.match(/<article class="sc">([\s\S]*?)<\/article>/)[1]),l+slug);
  }
  for(let id=0;id<16;id++)assert.equal(summary(d,pairSides(id).map(v=>32*v)).title,d.names[id]);
- assert.equal(summary(d,[16,16,16,16]).title,d.flat);
- assert.equal(summary(d,[24,25,16,23]).title,d.names[13]+' / '+d.names[15]);
+ assert.equal(summary(d,[16,16,16,16]).title,d.names[0]);
+ assert.equal(summary(d,[24,25,16,23]).title,d.names[13]);
  for(const p of Object.values(rows.products)){
    assert(fs.readFileSync(path.join(docs,url,p.file)).equals(fs.readFileSync('src/socionics/samples/'+p.file)));
    assert(read(url).includes(p.money));
@@ -130,15 +135,34 @@ async function browser(){
     await progress((i+1)*4);
     await p.locator('#sc-stage [type=submit]').evaluate(el=>el.click());
   }
+  for(let n=0;n<(width===320?4:width===390?1:0);n++){
+   assert.equal(await p.locator('#esSkip').count(),0);
+   if(n===1)await p.reload();
+   await p.click('[data-pole="1"]');
+  }
   await p.click('#esSkip');await p.waitForSelector('.sc-print');
-  assert.equal(await p.locator('.sc-print section').count(),width===320?0:width===390?2:1);
-  assert.equal(await p.locator('.sc-print .sc-axis').count(),4);await shot('result');
+  assert.equal(await p.locator('.sc-print h1').count(),1);
+  assert.equal(await p.locator('.sc-print .axis').count(),4);await shot('result');
+  assert.equal(await p.locator('.sc-print h1').innerText(),local.profiles[15].alias);
+  assert((await p.locator('.basis').textContent()).includes(local.profiles[15].alias));
+  await p.click('.explain');await p.click('#sc-see-axes');
+  await p.click('#sc-pair');
+  await p.selectOption('#sc-pair-view select','7');
+  assert((await p.locator('.related').innerText()).includes(local.profiles[7].code));
+  await p.click('#sc-pair-view .secondary');
+  assert.equal(await p.inputValue('#sc-first'),'15');
+  assert.equal(await p.inputValue('#sc-second'),'7');
+  await p.click('[data-scene="2"]');
+  assert.equal(await p.locator('[data-scene="2"]').getAttribute('aria-pressed'),'true');
+  await p.click('.sr .papers');await p.click('#preview .next');
+  assert.equal(await p.locator('#preview .pages bdi').textContent(),'2 / 6');
+  await p.click('#preview .close');
   const free=await p.pdf({format:'A4',printBackground:true});
   if(process.env.SHOTS)fs.writeFileSync(process.env.SHOTS+'/sc-'+lang+'-'+width+'-free.pdf',free);
   assert.equal((free.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1,lang+' print '+width);
   const buy=async id=>{
     const box=p.locator('#sc-'+id),product=products[id];
-    await box.locator('summary').click();
+    if(id==='socionics')await p.click('.product .cta');else await box.locator('summary').click();
     await box.locator('input[type=email]').fill('qa@example.invalid');
     await box.locator('button[type=submit]').click();assert.equal(orders.length,status.length);
     await box.locator('input[name=consent]').check();await box.locator('input[name=terms]').check();
@@ -154,14 +178,14 @@ async function browser(){
     assert(fs.readFileSync(await download.path()).equals(fs.readFileSync('docs'+url+product.file)));
   };
   await buy('socionics');
-  assert.equal(orders[0].code,'SC1.'+(width===320?'16161616':width===390?'32163232':'32323232'));
+  assert.equal(orders[0].code,width===320?'SC2.1616161615':width===390?'SC2.3216323215':'SC1.32323232');
   await p.selectOption('#sc-first','0');await p.selectOption('#sc-second','0');await p.click('#sc-compare');
   assert((await p.locator('#sc-comparison').textContent()).includes(local.profiles[0].label+local.and+local.profiles[0].label));
   await p.selectOption('#sc-second','15');assert(!await p.isVisible('#sc-socduo'));
   await p.click('#sc-compare');await shot('compare');await buy('socduo');
   assert.equal(orders[1].code,'SD1.0015');
-  offer=false;await p.goto(home);await p.click('#sc-socionics summary');assert(await p.isDisabled('#sc-socionics button[type=submit]'));
-  await p.goto(base+root(lang)+'my-result/#v1.socionics.32.32.32.32');
+  offer=false;await p.goto(home);await p.click('.product .cta');assert(await p.isDisabled('#sc-socionics button[type=submit]'));
+  await p.goto(base+root(lang)+'my-result/#v1.socionics.16.16.16.16.15');
   assert((await p.locator('body').innerText()).includes(local.profiles[15].code));
   assert.deepEqual(errors,[]);await p.close();console.log(lang,width,'passed');
  }};

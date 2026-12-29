@@ -1,0 +1,76 @@
+{
+  "nearest": "Ihr nächster Sozionik-Typ",
+  "why": "Warum dieser Typ?",
+  "heard": "Wie Sie auf andere wirken",
+  "friends": "Im Freundeskreis",
+  "work": "Im Beruf",
+  "couple": "Zu zweit",
+  "intent": "Was Sie meinen",
+  "taken": "Was ankommen kann",
+  "trySay": "So könnten Sie es sagen",
+  "copyPhrase": "Satz kopieren",
+  "copied": "Kopiert",
+  "basisTitle": "Bericht zu Ihrem Testergebnis",
+  "basis": "Ihr Bericht berücksichtigt Ihren Typ {type} und Ihre Werte auf allen vier Skalen.",
+  "pages": "6 Seiten",
+  "pitch": "Wie legen Sie im Chat eine Pause ein, ohne dass Ihr Schweigen wie eine Absage wirkt?",
+  "situations": "4 Situationen und Ihre Reaktionen",
+  "phrases": "Sätze für Gespräche",
+  "tasks": "7 Übungen für die Woche",
+  "buy": "Meinen Bericht für {price} kaufen",
+  "once": "Einmalzahlung ohne Abo",
+  "preview": "Beispiel durchblättern",
+  "demo": "Dies ist ein Beispiel. Ihr Bericht beruht auf Ihren Antworten.",
+  "report": "Ihr Testbericht",
+  "inside": "Inhalt ansehen",
+  "scales": "Ihre vier Skalen",
+  "slight": "Leichte Tendenz",
+  "clarified": "Nach Ihrer Zusatzantwort",
+  "more": "Eine Rückfrage",
+  "choose": "Sie haben genau 16 Punkte. Wählen Sie, was eher zutrifft. Die Punktzahl bleibt gleich.",
+  "middle": "Bei 16 Punkten stellen wir eine Zusatzfrage. Die vier Präferenzen ergeben den am besten passenden Typ.",
+  "close": "Schließen",
+  "email": "Ihr Typ und vier Skalen",
+  "dialogues": [
+    {
+      "axis": 2,
+      "scene": "Zwei Freunde schlagen verschiedene Unterkünfte vor.",
+      "lines": [
+        "Ich möchte wissen, ob alle gut hinkommen.",
+        "Vergleichen wir die Gesamtkosten mit Anfahrt."
+      ],
+      "heard": [
+        "Dir gefällt unsere Wahl nicht.",
+        "Dir geht es nur ums Geld."
+      ]
+    },
+    {
+      "axis": 0,
+      "scene": "Die Besprechung beginnt eine Stunde früher.",
+      "lines": [
+        "Gib mir zehn Minuten für die wichtigsten Notizen.",
+        "Können wir erst reden und danach eine Liste machen?"
+      ],
+      "heard": [
+        "Du willst nicht mitmachen.",
+        "Du hast schon entschieden."
+      ]
+    },
+    {
+      "axis": 3,
+      "scene": "Für das Picknick ist Regen angesagt.",
+      "lines": [
+        "Reservieren wir jetzt einen Tisch drinnen.",
+        "Können wir morgen früh den Wetterbericht prüfen und bis neun entscheiden?"
+      ],
+      "heard": [
+        "Du entscheidest für uns beide.",
+        "Du willst mich nicht sehen."
+      ]
+    }
+  ],
+  "other": "Weitere Möglichkeiten",
+  "compare": "Ihren Typ mit einem anderen vergleichen",
+  "withType": "Vergleichstyp wählen",
+  "seeScales": "Skalen ansehen"
+}
