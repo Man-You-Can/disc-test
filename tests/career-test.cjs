@@ -213,6 +213,7 @@ async function browserRun() {
       await page.setViewportSize({width,height:800});
       await page.goto(home+'tests/');
       await fit('catalog '+width);
+      await click('button[data-choose="career"]');
       await click('a.btn[data-goal="tests-career"]');
       await fit('home '+width);
       await click('#ct-demo');

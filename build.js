@@ -577,6 +577,7 @@ function testCatalog(C,L) {
   return { ...tests, items: [...tests.items, {test:'career',name,...catalog},attachment.catalog(L)], choose: [attachment.data(L.lang).ui.catalog,catalog.choose,...tests.choose] };
 }
 const testGuide = require('./src/test-guide');
+const testFinder = require('./src/test-finder/build');
 const temperament = require('./src/temperament/build');
 const hasTests = L => !!(L.content.tests && L.ui['nav.tests']);
 const hasBfNav = L => !!(L.content.bigfive && L.content.bigfive.nav && L.ui['nav.bigfive']);
@@ -1009,6 +1010,10 @@ function writeContentPage(L, sub, opts) {
   if(process.env.LOYALTY_SITE==='1' && ['offer/','privacy/','refund/'].includes(sub))
     opts=require('./src/loyalty/sale').amend(L,sub,opts);
   opts = testGuide.enhance(L, sub, opts);
+  if (L.lang === 'ru') {
+    const back = testFinder.articleLink(sub, esc);
+    if (back) opts = {...opts, content:opts.content + back};
+  }
   // The embedded DISC question and the printable questionnaires also serve as test entry pages.
   if (hasTests(L) && (opts.content.includes('id="embedTest"') ||
       Object.values(testPaths).some(p => p !== testPaths.attachment && sub === p + 'pdf/'))) {
@@ -1083,7 +1088,7 @@ function writeContentPage(L, sub, opts) {
       datePublished: opts.article ? (published < updated ? published : updated) : undefined, dateModified: opts.article ? updated : undefined, author: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/' } : undefined,
       image: opts.article ? (opts.ogImage || `${siteUrl}/og/${L.lang}.png`) : opts.application?.image,
       primaryImageOfPage: !opts.article && opts.ldType !== 'WebApplication' && opts.ogImage ? { '@type': 'ImageObject', url: opts.ogImage, width: 1200, height: 630 } : undefined, publisher: opts.article ? orgRef || { '@type': 'Organization', name: 'DISC Test', url: siteUrl + '/', logo: `${siteUrl}/icon-512.png` } : undefined,
-      isPartOf: { '@type': 'WebSite', name: 'DISC Test', url: siteUrl + '/' } },
+      isPartOf: { '@type': 'WebSite', name: opts.siteName || 'DISC Test', url: siteUrl + '/' } },
     ...(opts.article ? [orgRef ? { ...orgLd(), '@id': orgId } : orgLd()] : []),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: i === 0 ? urlOf(L.lang) : urlOf(L.lang) + (c.sub || sub) })) }
   ].concat(opts.ldExtra || [])).replace(/</g, '\\u003c');
@@ -1105,7 +1110,7 @@ function writeContentPage(L, sub, opts) {
     .replace(/__ROOT_REL__/g, rootRel).replace('__JSON_LD__', () => ld)
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace('__STYLE__', () => styleBlock.replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body))
     .replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
-    .replace(/__BRAND__/g, esc(L.brand)).replace(/__HOME_HREF__/g, homeHref).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
+    .replace(/__BRAND__/g, esc(opts.siteName || L.brand)).replace(/__HOME_HREF__/g, homeHref).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
     .replace('__LANG_SWITCHER__', () => switcher).replace('__NAV__', () => navHtml).replace('__CRUMBS__', () => crumbsHtml).replace('__FOOT_LINKS__', () => footHtml).replace('__MATERIALS__', () => filterNav(materialsHtml(L, base, sub)))
     // **текст** в локали — жирный (с 2026-11-16: «отчёт о команде бесплатно» на «Для организаций» и «Услугах»); экранирование звёздочки не трогает
     .replace('__CONTENT__', () => opts.content.replace(/\*\*([^*<>]+?)\*\*/g, '<b>$1</b>') + updatedHtml)
@@ -2128,26 +2133,31 @@ for (const L of locales) {
       T.items.push({test:'iq', ...T.iq, more:T.iqGuide.labels.what});
       for(const item of T.items)if(!Object.hasOwn(pathsFor(L),item.test))throw Error('Missing test route and result email configuration: '+item.test);
       const TEST_LINKS = { anxiety:{href:'../anxiety/',more:'../anxiety/gad-7/',worksheet:false}, enneagram:{href:'../enneagram/',more:'../enneagram/method/',worksheet:false}, socionics:{href:'../socionics/',more:'../socionics/method/',worksheet:false}, types:{href:'../'+types.prefix,more:'../'+types.prefix+'#method',worksheet:false}, eq:{href:'../'+testPaths.eq,more:'../'+testPaths.eq+'what/',worksheet:false}, iq:{href:'../'+testPaths.iq, more:'../'+testPaths.iq+'what/', worksheet:false}, attachment:{href:'../attachment/',more:'../attachment/what/'}, career: C.careerTest ? {href:'../'+testPaths.career, more:'../career-test/what/'} : null, temperament: C.temperament ? {href:'../'+testPaths.temperament, more:'../temperament/what/'} : null, disc: { href: '../'+testPaths.disc, more: '../disc/' }, bigfive: BF ? { href: '../'+testPaths.bigfive, more: bfArt('what') ? '../big-five/what/' : '' } : null };
-      const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
-        const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
-        return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
-          `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + pdf + `</p></section>`; }).join('');
-      const choose = T.choose.map(x => `<p>${escFull(x)}</p>`).join('') +
-        ['disc', 'mbti'].map(slug => bfArt(slug) ? relatedBigFive(slug) : '').join('');
-      const fm = [['pdf', 'pdf/', C.pdf && C.pdf.h1], ['group', 'group/', C.group && L.ui['nav.group'] && C.group.h1], ['pair', 'pair/', hasPair(L) && C.pair.h1]].filter(([k, , h]) => h && T.formats[k]);
-      const formats = fm.length ? `<h2>${escFull(T.formatsTitle)}</h2><ul class="tformats">` + fm.map(([k, sub2, h]) => `<li><a href="../${sub2}"><strong>${escFull(h)}</strong><small>${escFull(T.formats[k])}</small></a></li>`).join('') + `</ul>` : '';
-      const tcss = `.tcards{display:grid;gap:14px;margin:22px 0 8px}.tcard{border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px}.tcard h2{margin:0 0 8px;font-size:21px}.tcard p{margin:0 0 10px}` +
-        `.tfacts{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}.tfacts li{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px}` +
-        `.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0!important}.tmore{font-weight:600}` +
-        `.tformats{list-style:none;padding:0;margin:0;display:grid;gap:10px}.tformats a{display:block;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;color:var(--ink);text-decoration:none}` +
-        `.tformats a:hover,.tcard:hover{border-color:var(--ink)}.tformats strong{display:block}.tformats small{display:block;color:var(--muted);font-size:14px;margin-top:3px}` +
-        `@media(min-width:720px){.tcards{grid-template-columns:1fr 1fr}.tcard{display:flex;flex-direction:column}.tcard .tact{margin-top:auto!important}}` +
-        // на компьютере плашки и кнопки обеих карточек — на одном уровне (по просьбе заказчика): строки карточек — общие строки сетки (subgrid)
-        `@supports(grid-template-rows:subgrid){@media(min-width:720px){.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.tcard .tact{margin-top:0!important}}}`;
-      writeContentPage(L, 'tests/', { navKey: 'nav.tests', langs: locales.filter(hasTests), title: T.title, description: T.description, crumbs: [{ name: t('nav.tests') }], css: tcss + (C.careerTest ? '.tcard{min-width:0;overflow-wrap:anywhere;background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
-        content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p>${testGuide.chooser(T, TEST_LINKS, escFull, arrow(L))}<div class="tcards">${cards}</div>` +
-          `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
-        ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + pathsFor(L)[it.test] })) }] });
+      const catalogPage = { navKey: 'nav.tests', langs: locales.filter(hasTests), crumbs: [{ name: t('nav.tests') }] };
+      if (L.lang === 'ru') {
+        writeContentPage(L, 'tests/', { ...catalogPage, ...testFinder.catalog(T.items, TEST_LINKS, urlOf(L.lang), esc) });
+      } else {
+        const cards = T.items.filter(it => TEST_LINKS[it.test]).map(it => { const lk = TEST_LINKS[it.test];
+          const pdf = lk.worksheet === false ? '' : `<a class="tmore" href="${lk.href}pdf/" aria-label="${escFull(it.name)} · PDF">PDF</a>`;
+          return `<section class="tcard${it.test === 'temperament' ? ' tcard-temperament' : ''}"><div class="thead"><h2>${escFull(it.name)}</h2><p>${escFull(it.text)}</p></div><ul class="tfacts">${it.facts.map(x => `<li>${escFull(x)}</li>`).join('')}</ul>` +
+            `<p class="tact"><a class="btn" href="${lk.href}" data-goal="tests-${it.test}">${escFull(it.button)}</a>` + (lk.more ? `<a class="tmore" href="${lk.more}">${escFull(it.more)} ${arrow(L)}</a>` : '') + pdf + `</p></section>`; }).join('');
+        const choose = T.choose.map(x => `<p>${escFull(x)}</p>`).join('') +
+          ['disc', 'mbti'].map(slug => bfArt(slug) ? relatedBigFive(slug) : '').join('');
+        const fm = [['pdf', 'pdf/', C.pdf && C.pdf.h1], ['group', 'group/', C.group && L.ui['nav.group'] && C.group.h1], ['pair', 'pair/', hasPair(L) && C.pair.h1]].filter(([k, , h]) => h && T.formats[k]);
+        const formats = fm.length ? `<h2>${escFull(T.formatsTitle)}</h2><ul class="tformats">` + fm.map(([k, sub2, h]) => `<li><a href="../${sub2}"><strong>${escFull(h)}</strong><small>${escFull(T.formats[k])}</small></a></li>`).join('') + `</ul>` : '';
+        const tcss = `.tcards{display:grid;gap:14px;margin:22px 0 8px}.tcard{border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px}.tcard h2{margin:0 0 8px;font-size:21px}.tcard p{margin:0 0 10px}` +
+          `.tfacts{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}.tfacts li{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px}` +
+          `.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0!important}.tmore{font-weight:600}` +
+          `.tformats{list-style:none;padding:0;margin:0;display:grid;gap:10px}.tformats a{display:block;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;color:var(--ink);text-decoration:none}` +
+          `.tformats a:hover,.tcard:hover{border-color:var(--ink)}.tformats strong{display:block}.tformats small{display:block;color:var(--muted);font-size:14px;margin-top:3px}` +
+          `@media(min-width:720px){.tcards{grid-template-columns:1fr 1fr}.tcard{display:flex;flex-direction:column}.tcard .tact{margin-top:auto!important}}` +
+          // на компьютере плашки и кнопки обеих карточек — на одном уровне (по просьбе заказчика): строки карточек — общие строки сетки (subgrid)
+          `@supports(grid-template-rows:subgrid){@media(min-width:720px){.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.tcard .tact{margin-top:0!important}}}`;
+        writeContentPage(L, 'tests/', { ...catalogPage, title: T.title, description: T.description, css: tcss + (C.careerTest ? '.tcard{min-width:0;overflow-wrap:anywhere;background:var(--surface)}' : C.temperament ? '.tcard-temperament{grid-column:1/-1;background:var(--surface)}' : ''),
+          content: `<div class="eyebrow">${escFull(T.eyebrow)}</div><h1>${escFull(T.h1)}</h1><p class="lead">${escFull(T.lead)}</p>${testGuide.chooser(T, TEST_LINKS, escFull, arrow(L))}<div class="tcards">${cards}</div>` +
+            `<h2>${escFull(T.chooseTitle)}</h2>${choose}${formats}`,
+          ldExtra: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: T.items.filter(it => TEST_LINKS[it.test]).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(L.lang) + pathsFor(L)[it.test] })) }] });
+      }
     }
     // /extended-report/ — страница расширенного отчёта: что внутри, листы образца картинками, сравнение с кратким отчётом, цена.
     // Блок покупки по умолчанию ведёт на тест. У кого результат сохранён на этом устройстве (disc.last), тому скрипт страницы меняет его:

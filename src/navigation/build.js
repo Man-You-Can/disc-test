@@ -68,6 +68,7 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
   return '<div class="nav-pages">'+catalog+library+'<div class="nav-wide">'+misc+'</div></div>'+
     '<div class="nav-accounts">'+accounts+'</div>';
 };
+module.exports.icon=icon;
 module.exports.accountLinks=accountLinks;
 
 // Share the menu's SVGs and comparison labels with both renders of the home page.
