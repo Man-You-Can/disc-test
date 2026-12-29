@@ -27,6 +27,8 @@ function code(r) {
 async function check(browser,lang) {
   const L = require('../src/typo')(require('../src/locales/'+lang+'.json'));
   const T = L.content.situations;
+  const labels = require('../src/disc-preview/labels')(lang);
+  const fragments = require('../src/disc-preview/data/'+lang+'.json').profiles;
   const excerpts = require('../src/report-excerpts.json')[lang];
   assert.deepEqual(Object.keys(excerpts.profiles).sort(),Object.keys(L.profiles).sort());
   assert.equal(new Set(Object.values(excerpts.profiles)).size,16);
@@ -90,8 +92,8 @@ async function check(browser,lang) {
     assert.equal(await page.locator('.report-excerpt,.sit-topic,#pairInviteCard').count(),0);
     assert(await page.locator('#resultProfile .plot').isVisible());
     assert(await page.locator('.qualities').isVisible());
-    assert.equal(await page.locator('#meaningTitle').textContent(),T.display.heading);
-    assert.equal(await page.locator('.points li').count(),3);
+    assert.equal(await page.locator('#meaningTitle').textContent(),labels.title);
+    assert.equal(await page.locator('.dp-cards button').count(),3);
     assert.equal(await page.locator('.plan').count(),2);
     assert.equal(await page.locator('.standard .best').textContent(),editions[lang].recommended);
     assert.deepEqual(await page.locator('.rec').evaluateAll(a=>a.map(x=>x.href)),['pair/','big-five/','business/'].map(path=>url+path));
@@ -146,7 +148,7 @@ async function check(browser,lang) {
   assert.equal(await page.locator('dialog[open] li').count(),13);
   await page.locator('[data-pick=premium]').click();
   await home.locator('.standard .samples').click();
-  assert.equal(await page.locator('dialog[open] .thumbnails button').count(),3);
+  assert.equal(await page.locator('dialog[open] .dp-tab').count(),3);
   await page.keyboard.press('Escape');
   assert(await home.locator('.premium input').isChecked());
   const amountText=s=>s.replace(/[\s\u2061-\u2063]/g,'');
@@ -176,6 +178,14 @@ async function check(browser,lang) {
   await checkExcerpt('S','body');
   assert.equal(await page.locator('.report-excerpt + #buy').count(),1);
   assert.equal(await page.locator('.xbuy form').count(),2);
+  const product=page.locator('#sample.dp-preview');
+  assert.equal(await product.locator('.dp-cards button').count(),4);
+  await product.locator('button').last().click();
+  await page.locator('.dp-view .dp-card').first().waitFor();
+  assert((await page.locator('.dp-top strong').textContent()).includes(fragments.S.name));
+  await page.locator('.dp-pick').click();
+  assert.equal(await page.locator('.xbuy .edition-form input[value=premium]:checked').count(),2);
+  await page.locator('.xbuy .edition-form input[value=standard]').last().check();
   await page.locator('.xbuy .edition-form input[value=premium]').first().check();
   assert.equal(await page.locator('.xbuy .edition-form input[value=premium]:checked').count(),2);
   assert.equal(await page.locator('.xbuy .xdeal:visible').count(),0);
@@ -209,6 +219,10 @@ async function check(browser,lang) {
   assert((await page.locator('.edition-facts').innerText()).includes(editions[lang].large));
   await page.goto(reportUrl+'?src=pdf&v=2#r='+code(result('CD',now)));
   assert.equal(await page.locator('.edition-form').count(),2);
+  await page.locator('#sample.dp-preview button').first().click();
+  await page.locator('.dp-view .dp-copy').waitFor();
+  assert((await page.locator('.dp-top strong').textContent()).includes(fragments.CD.name));
+  await page.keyboard.press('Escape');
   await betweenForms();
   await page.locator('#extBarX').click();
   await bar.waitFor({state:'hidden'});
@@ -283,13 +297,13 @@ async function check(browser,lang) {
       function fits(){
         if(document.documentElement.scrollWidth>innerWidth+1) overflow.add('document '+document.documentElement.scrollWidth);
         for(const e of document.querySelectorAll('.sit-profile *,#extOffer *,#resultProfile .qualities *,.recgrid *')){
-          if(e.clientWidth && e.scrollWidth>e.clientWidth+2 && !e.closest('.vh'))
+          if(!e.closest('.dp-leaf') && e.clientWidth && e.scrollWidth>e.clientWidth+2 && !e.closest('.vh'))
             overflow.add(e.tagName+'.'+e.className+':'+e.scrollWidth+'/'+e.clientWidth);
         }
         return !overflow.size;
       }
       return {ok:fits() && q('.sit-buy button').offsetWidth>0,overflow:[...overflow],
-        raw:/\{\w+\}|undefined|__SITUATIONS/.test(q('#extOffer').innerText),risk:q('.points li:nth-child(2)').textContent};
+        raw:/\{\w+\}|undefined|__SITUATIONS/.test(q('#extOffer').innerText),topic:q('.dp-cards button:nth-child(2)>span+span').textContent};
     });
     assert.equal(values.raw,false,lang+' '+key+' placeholder');
     if(!values.ok){
@@ -297,7 +311,7 @@ async function check(browser,lang) {
       console.error(lang,key,width,values.overflow);
       process.exitCode=1;
     }
-    assert.equal(values.risk,T.display.risk[key==='flat'?'flat':key[0]]);
+    assert(values.topic.endsWith(fragments[key==='flat'?'D':key].titles[0]));
     await page.locator('#brand').click();
     await checkHome(key);
     await page.goto(reportUrl);
@@ -331,18 +345,23 @@ async function check(browser,lang) {
   for(const key of ['standard','premium']){
     const card=choice.locator('.plan.'+key);
     const count=key==='standard'?3:4;
-    assert(clean(await card.locator('.page-estimate').innerText()).includes(clean(e.sampleLength[count-3])));
+    const positions=fragments.S.loc[count-3];
+    assert(clean(await card.locator('.page-estimate').innerText()).includes(clean(e.sampleLength[count-3].replace(/\d+/,positions[0]))));
     await card.locator('.samples').click();
     const modal=page.locator('dialog[open]');
-    assert.equal(await modal.locator('.thumbnails button').count(),count);
-    assert((await modal.locator('.previewExtent').innerText()).includes(e.sampleLength[count-3].match(/\d+/)[0]));
-    for(const n of [key,...Array.from({length:count-1},(_,i)=>i+2)]){
-      await page.waitForFunction(()=>document.querySelector('dialog[open] .viewer img')?.naturalWidth>0);
-      assert((await modal.locator('.viewer img').getAttribute('src')).endsWith(n+'.webp'));
-      await page.keyboard.press('ArrowRight');
+    assert.equal(await modal.locator('.dp-tab').count(),count);
+    await modal.locator('.dp-view .dp-copy').waitFor();
+    assert((await modal.locator('.dp-top strong').textContent()).includes(fragments.S.name));
+    for(let i=0;i<count;i++){
+      const index=(i+(count===4?3:0))%count;
+      assert.equal(await modal.locator('.dp-running b').textContent(),labels.page.replace('{n}',positions[index+1]));
+      const copy=await modal.locator('.dp-view').textContent();
+      assert(copy.length>180 && !/%%|undefined|\{\w+\}/.test(copy));
+      await page.keyboard.press(lang==='ar'?'ArrowLeft':'ArrowRight');
     }
-    await modal.locator('.zoomBtn').click();
-    assert(await modal.locator('.viewer.zoom').isVisible());
+    await modal.locator('.dp-pdf').click();
+    await modal.locator('.dp-sheet').click({position:{x:50,y:50}});
+    assert(await modal.locator('.dp-frame.dp-zoom').isVisible());
     await page.keyboard.press('Escape');
     assert(await choice.locator('input[value=premium]').isChecked());
   }

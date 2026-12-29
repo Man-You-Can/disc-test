@@ -1016,6 +1016,132 @@ body.has-consent{padding-bottom:160px}
 }
 @media(max-width:360px){.sit-panel .report-excerpt{margin-inline:12px}}
 
+.dp-preview,.dp-reader{--accent:var(--most,#21845c);font:400 15px/1.45 var(--font-body);color:var(--ink);overflow-wrap:anywhere;letter-spacing:normal}
+.dp-preview *,.dp-reader *{box-sizing:border-box}
+.dp-preview{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:21px 23px 23px}
+.dp-product{margin:26px 0}
+.dp-preview #meaningTitle,#extOffer .dp-choose{color:var(--ink);font:500 21px/1.28 var(--font-head);letter-spacing:-.03em;text-transform:none;margin:0}
+#extOffer .dp-choose{margin:22px 0 21px}
+.dp-preview>p{margin:5px 0 15px;color:var(--muted);font:inherit}
+.dp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dp-product .dp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dp-preview button,.dp-reader button{padding:0;cursor:pointer;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none}
+.dp-preview button:focus-visible,.dp-reader :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.dp-preview svg,.dp-reader svg{display:block;width:19px;height:19px;flex-shrink:0}
+.dp-cards button{position:relative;display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:14px 12px 14px 15px;text-align:start;font-size:14.5px;font-weight:600;line-height:1.35;transition:border-color .15s,background .15s}
+.dp-cards button:hover,.dp-reader .dp-tab:hover{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-color:var(--accent)}
+.dp-cards button>svg{position:absolute;inset-block-start:10px;inset-inline-end:9px;color:var(--accent);width:17px}
+[dir=rtl] .dp-cards button>svg,[dir=rtl] .dp-reader .dp-bottom svg{transform:scaleX(-1)}
+.dp-cards button>span+span{flex:1;min-width:0}
+.dp-cards small,.dp-reader .dp-tab small{display:block;margin-bottom:7px;letter-spacing:.055em;text-transform:uppercase;font:500 11.5px/1.3 var(--font-mono);color:var(--accent)}
+.dp-cards small{padding-inline-end:18px}
+.dp-leaf{width:72px;height:102px;position:relative;flex:none;display:block;overflow:clip;transform:rotate(-4deg);background:white;box-shadow:0 3px 11px #16213224;border-radius:3px;pointer-events:none}
+.dp-leaf>.dp-copy{width:760px;padding:42px;transform-origin:top left;transform:scale(.09473);position:absolute;top:0;left:0;display:block;color:#20242a;font-size:15px}
+.dp-leaf .dp-running{display:block}
+#lastOffer .dr .sheets,#extOffer .dr .sheets{display:none}
+#lastOffer .dr .samples,#extOffer .dr .samples{color:var(--green);overflow-wrap:anywhere}
+#lastOffer .dr .heading,#extOffer .dr .heading,#lastOffer .dr .count,#extOffer .dr .count{padding-inline-end:0}
+html:has(.dp-reader[open]){overflow:hidden}
+dialog.dp-reader{padding:0;margin:auto;background:var(--surface);border:1px solid var(--line);width:min(980px,96vw);height:min(880px,94vh);height:min(880px,94dvh);max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;box-shadow:0 22px 80px #0003}
+.dp-reader[open]{display:flex;flex-direction:column}
+.dp-reader::backdrop{background:#0b1524ad}
+.dp-reader .dp-top,.dp-reader .dp-bottom,.dp-reader .dp-mode,.dp-reader button:not(.dp-tab){display:flex;align-items:center;justify-content:center;gap:8px}
+.dp-reader .dp-top,.dp-reader .dp-bottom{padding:14px 20px;flex:none}
+.dp-reader .dp-top{border-bottom:1px solid var(--line);gap:16px}
+.dp-top>div:first-child{margin-inline-end:auto;min-width:0}
+.dp-top strong{font:500 19px/1.25 var(--font-head);letter-spacing:-.025em}
+.dp-top span{display:block;font-size:12px;margin-top:3px;color:var(--muted)}
+.dp-reader .dp-mode{gap:2px;background:var(--paper);border-radius:9px;padding:3px}
+.dp-mode button{border-radius:7px;padding:7px 12px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--muted)}
+.dp-mode button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 5px #0002;color:var(--ink)}
+.dp-reader .dp-close,.dp-reader .dp-prev,.dp-reader .dp-next{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:50%}
+.dp-reader button:hover{color:var(--accent)}
+.dp-reader .dp-mid{display:flex;flex:1;min-height:0}
+.dp-index{width:252px;flex:none;padding:17px 13px;background:var(--paper);border-inline-end:1px solid var(--line);overflow:auto}
+.dp-index .dp-tab{display:block;margin:0 0 6px;width:100%;padding:14px 13px;text-align:start;font-size:14px;line-height:1.35;font-weight:500;border:1px solid transparent;border-radius:11px}
+.dp-index .dp-tab[aria-current=page]{background:var(--surface);border-color:var(--accent)}
+.dp-view{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain}
+.dp-reader .dp-view:focus-visible{outline-offset:-2px;outline:1px solid var(--line)}
+.dp-bottom{border-top:1px solid var(--line)}
+.dp-bottom>bdi{font:500 14px var(--font-mono);min-width:58px;text-align:center}
+.dp-reader .dp-pick{background:#efba59;color:#1b1812;font-weight:600;padding:11px 22px;border-radius:10px;margin-inline-start:auto}
+.dp-reader .dp-pick:hover{background:#f8cb74;color:#141414}
+.dp-reader .dp-retry{margin:45px auto;padding:10px 24px;text-decoration:underline}
+.dp-copy{padding:26px 32px 38px;font:400 16px/1.55 var(--font-body);text-align:start}
+.dp-copy .dp-running{display:flex;justify-content:space-between;gap:10px;padding-bottom:.7em;margin-bottom:1.5em;border-bottom:1px solid var(--line);color:var(--muted);font:500 .78em/1.3 var(--font-body)}
+.dp-copy .dp-running b{flex:none}
+.dp-copy h2,.dp-copy h3{margin:1em 0 .45em;text-transform:none;color:inherit;font:600 1.15em/1.27 var(--font-body);letter-spacing:-.01em}
+.dp-copy h2{font-size:1.38em;margin-top:0}
+.dp-copy p,.dp-copy li{font:inherit;margin:0 0 .75em;color:inherit;text-align:inherit}
+.dp-copy ul,.dp-copy ol{margin:.5em 0;padding-inline-start:1.4em}
+.dp-copy li::marker{font-weight:600;color:var(--accent)}
+.dp-copy .dp-sub,.dp-copy .dp-legend{color:var(--muted);font-size:.92em;line-height:1.45}
+.dp-copy .dp-note,.dp-copy .dp-card{background:var(--paper);border-radius:.7em;padding:1em 1.15em;margin-top:1em}
+.dp-copy .dp-card h3{margin-top:0}
+.dp-copy .dp-card p:last-child{margin-bottom:0}
+.dp-copy .dp-lab{display:block;font-size:.81em;font-weight:600;color:var(--accent);margin-bottom:.22em}
+.dp-copy .dp-blind{list-style:none;padding:0;counter-reset:blind}
+.dp-copy .dp-blind li{display:flex;gap:.8em;margin:1.2em 0;counter-increment:blind}
+.dp-blind li:before{content:counter(blind);background:var(--accent);color:var(--surface);width:1.85em;height:1.85em;line-height:1.85;flex:none;text-align:center;font-size:.84em;border-radius:50%;font-weight:600}
+.dp-copy .dp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;font-size:.8em;line-height:1.35;margin:1.2em 0}
+.dp-tiles>div{background:var(--paper);padding:.75em;border-radius:.65em}
+.dp-tiles b{display:block;font-size:1.35em;margin-bottom:.3em}
+.dp-tiles span{display:flex;gap:.25em;justify-content:space-between;margin-bottom:.25em}
+.dp-tiles small{display:block;border-top:1px solid var(--line);margin-top:.6em;padding-top:.6em;font-size:1em}
+.dp-D{color:var(--d)}.dp-I{color:var(--i)}.dp-S{color:var(--s)}.dp-C{color:var(--c)}
+.dp-view.dp-paper{background:var(--soft);padding:12px}
+.dp-frame{margin:auto;position:relative;overflow:clip;cursor:zoom-in;box-shadow:0 3px 12px #0002}
+.dp-frame.dp-zoom{cursor:zoom-out}
+.dp-copy.dp-sheet,.dp-leaf .dp-copy{--accent:#227653;--muted:#546070;--line:#d9dde3;--paper:#f3f5f7;--surface:white;--d:#b64038;--i:#996614;--s:#227653;--c:#3367a6;font-family:Arial,sans-serif;line-height:1.4}
+.dp-copy.dp-sheet{position:absolute;left:0;top:0;transform-origin:top left;width:760px;min-height:1075px;padding:49px 54px;background:white;color:#1c2633}
+@media(max-width:820px){
+  .dp-cards{gap:8px}
+  .dp-cards button{padding:12px 10px 12px 12px;font-size:14px;gap:11px}
+  .dp-leaf{width:56px;height:79px}
+  .dp-leaf>.dp-copy{transform:scale(.07368)}
+  .dp-index{width:210px}
+  .dp-view>.dp-copy{padding:20px}
+  .dp-view>.dp-copy .dp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .dp-preview{padding:15px;border-radius:14px}
+  .dp-preview #meaningTitle,#extOffer .dp-choose{font-size:17px}
+  #extOffer .dp-choose{margin:18px 0}
+  .dp-preview>p{font-size:13px;margin:4px 0 11px;line-height:1.35}
+  .dp-cards,.dp-product .dp-cards{grid-template-columns:minmax(0,1fr);gap:7px}
+  .dp-cards button{font-size:14px;padding-block:9px;gap:13px;padding-inline-end:25px;line-height:1.25}
+  .dp-cards small{margin-bottom:4px;font-size:10px;padding:0}
+  .dp-leaf{width:40px;height:57px}
+  .dp-leaf>.dp-copy{transform:scale(.05263)}
+  dialog.dp-reader{max-width:100vw;width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}
+  .dp-reader .dp-top{padding:12px 14px;gap:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;position:relative}
+  .dp-top strong{font-size:16px}
+  .dp-top span{font-size:11.5px;line-height:1.3}
+  .dp-reader .dp-mode{grid-column:1/3;justify-self:start}
+  .dp-mode button{font-size:12px;padding:7px 9px}
+  .dp-reader .dp-close{grid-row:1;grid-column:2}
+  .dp-reader .dp-mid{flex-direction:column}
+  .dp-reader .dp-index{display:flex;align-items:center;gap:4px;padding:0;background:none;border:0;width:auto;position:absolute;inset-inline-end:14px;top:var(--dp-tabs,76px)}
+  .dp-reader.dp-tight .dp-index{display:none}
+  .dp-reader .dp-tab{margin:0;width:34px;height:34px;padding:0;text-align:center;border-radius:8px;color:var(--muted);border-color:var(--line)}
+  .dp-reader .dp-tab[aria-current=page]{background:var(--accent);color:var(--surface)}
+  .dp-reader .dp-tab small,.dp-reader .dp-tab span{display:none}
+  .dp-index{counter-reset:preview}
+  .dp-tab:before{counter-increment:preview;content:counter(preview)}
+  .dp-view>.dp-copy{padding:16px 18px;font-size:15px}
+  .dp-reader .dp-bottom{gap:6px;padding:10px 14px calc(11px + env(safe-area-inset-bottom))}
+  .dp-reader .dp-pick{padding:10px 11px;font-size:13px;gap:4px;line-height:1.25}
+  .dp-bottom>bdi{font-size:12px;min-width:44px}
+}
+@media(max-width:380px),(max-height:480px){
+  .dp-reader .dp-index{display:none}
+  .dp-reader .dp-mode{justify-self:stretch}
+  .dp-reader .dp-mode button{flex:1}
+  .dp-reader .dp-bottom{padding:8px;gap:4px}
+  .dp-reader .dp-pick{font-size:12.5px;padding:10px 7px}
+  .dp-reader .dp-prev,.dp-reader .dp-next{height:34px;width:34px}
+}
+
 .xpay .edition-form{display:grid;gap:8px;min-width:0;margin:0 0 16px;padding:0;border:0;text-align:start}
 .xpay .edition-form legend{padding:0 0 10px;font-size:17px;font-weight:600;color:var(--ink)}
 .xpay .edition-form label{cursor:pointer;display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:5px 10px;margin:0;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:15px;line-height:1.35;color:var(--ink);font-weight:400;align-items:baseline;overflow-wrap:anywhere}
@@ -1485,6 +1611,245 @@ function initCommon(c){
 }
 
 initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$, langMeta:LANG_META, langPath:LANG_PATH, privacyHref:ROOT_REL+(LANG_PATH[L.lang]||'')+'privacy/'});
+// All profiles in one locale file: never send the profile, scores or result URL to fetch a preview.
+var discPages = (function(config){
+  var ui=config.ui, pack, keys=['D','I','S','C'];
+  function load(){
+    if(pack) return pack;
+    var request=new AbortController(), timer=setTimeout(function(){request.abort();},12000);
+    pack=fetch(config.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal}).then(function(response){
+      if(!response.ok) throw Error('Preview unavailable');
+      return response.json();
+    }).then(function(data){
+      if(!data.shared || !data.profiles) throw Error('Incomplete preview');
+      return data;
+    }).catch(function(err){pack=null; throw err;}).finally(function(){clearTimeout(timer);});
+    return pack;
+  }
+  function fmt(str,args){return str.replace(/\{(\w+)\}/g,function(_,k){return args[k];});}
+  function pct(n){return Math.round((n+24)/48*100);}
+  function level(n){return n<=20?'vlow':n<=40?'low':n<=60?'mid':n<=80?'high':'vhigh';}
+  function assemble(data,sc,cls){
+    var p=data.profiles[cls.key], b=data.shared, net=sc.net;
+    var order=keys.slice().sort(function(x,y){return net[y]-net[x];});
+    var a=order[0], s=order[1], ap=pct(net[a]), sp=pct(net[s]);
+    var low=p.cases[order[3]] || Object.values(p.cases)[0];
+    var html='<p class="dp-legend">'+b.tiles_intro+'</p><div class="dp-tiles">'+order.map(function(k){
+      return '<div><b class="dp-'+k+'">'+k+'</b><span>'+b.tile_most+' <strong>'+sc.most[k]+'</strong></span>'+
+        '<span>'+b.tile_least+' <strong>'+sc.least[k]+'</strong></span><small>'+b.tile[k][level(pct(net[k]))]+'</small></div>';
+    }).join('')+'</div>';
+    var note=cls.flat?b.flat:ap<=70?fmt(cls.s?b.moderate_pair:b.moderate,{k:a,s:s}):'';
+    if(note) html+='<p class="dp-note">'+note+'</p>';
+    var gap=net[a]===net[s]?'equal':net[a]-net[s]<=2?'close':net[s]===Math.max(3,Math.round(net[a]*.4))?'edge':'mid';
+    html+=p.intro.replace(/<!--notflat-->([\s\S]*?)<!--\/notflat-->/g,cls.flat?'':'$1')
+      .replace('%%pure_flat_tail%%',cls.flat?b.pure_flat_tail:'')
+      .replace('%%pure_second%%',fmt(b.pure_second[sp>60?'gt60':sp>50?(cls.flat && b.pure_second.flat_gt50?'flat_gt50':'gt50'):'le50'],{k:s,name:b.styles[s].name,pct:sp}))
+      .replace('%%pair_second%%',fmt(b.pair_second[gap],{a:a,b:s,a_pct:ap,b_pct:sp,a_name:b.styles[a].name,b_name:b.styles[s].name}));
+    order.slice(0,2).forEach(function(k){
+      var v=pct(net[k]);
+      html+='<p><b>'+fmt(b.scale_head,{k:k,pct:v,name:b.styles[k].name,en:b.styles[k].en})+'</b> '+b.scale[k][level(v)]+'</p>';
+    });
+    return [html,low[0],p.first+low[1],p.stress].map(function(page){
+      return page.replace(/class="(card|blind|sub|lab)"/g,'class="dp-$1"');
+    });
+  }
+  function icon(path){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  }
+  function button(cls,text,label){
+    return '<button type="button" class="dp-'+cls+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+text+'</button>';
+  }
+  function attach(box,sc,cls,e,group,product){
+    var meta=config.meta[cls.key];
+    if(!meta || !group.forms[0]) return;
+    var loc=meta.loc, titles=[fmt(ui.meaning,{n:pct(sc.net[cls.p]),k:cls.p})].concat(meta.titles,meta.scenario);
+    var root=box.querySelector('.dp-preview'), pages;
+    function current(){return group.forms[0].edition==='premium'?1:0;}
+    function refresh(){
+      if(!root) return;
+      root.querySelectorAll('.dp-cards button>span+span>small').forEach(function(tag,i){
+        var label=pageNum(i===3?1:current(),i)+(i===3?' · '+e.premium:'');
+        if(tag.textContent!==label) tag.textContent=label;
+      });
+    }
+    var article=product?group.forms[0].form:box;
+    function pageNum(ed,i){ return fmt(ui.page,{n:loc[ed][i+1]}); }
+    function fetchPages(){
+      return load().then(function(data){
+        if(!pages) pages=assemble(data,sc,cls);
+        return pages;
+      });
+    }
+    function price(ed){
+      return article.querySelectorAll(product?'.edition-form bdi':'.plan .rates bdi')[ed];
+    }
+    function select(ed){
+      if(group.busy) return;
+      var radio=article.querySelector((product?'.edition-form':'.plan')+' input[value='+(ed?'premium':'standard')+']');
+      if(!radio.checked) radio.click();
+      var target=product?radio:box.querySelector('.sit-offer').hidden?box.querySelector('.sit-checkout input:not([type=hidden])'):box.querySelector('.get');
+      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
+    }
+    function render(ed,index){
+      var count=ed?4:3, paper=false, zoom=false, d=document.createElement('dialog');
+      var title=meta.name+' · '+(ed?e.premium:e.standard);
+      d.className='dp-reader ym-hide-content no-print';
+      d.setAttribute('data-nosnippet','');
+      d.setAttribute('aria-label',title);
+      d.innerHTML='<div class="dp-top"><div><strong>'+esc(title)+'</strong><span>'+esc(ui.note)+'</span></div>'+
+        '<div class="dp-mode">'+button('text',esc(ui.text))+button('pdf',esc(ui.pdf))+'</div>'+
+        button('close',icon('m6 6 12 12M6 18 18 6'),e.close)+'</div>'+
+        '<div class="dp-mid"><div class="dp-index">'+titles.slice(0,count).map(function(t,i){
+          return button('tab','<small>'+esc(pageNum(ed,i))+'</small><span>'+esc(t)+'</span>',pageNum(ed,i)+' · '+t);
+        }).join('')+'</div><div class="dp-view" tabindex="0" role="region"></div></div>'+
+        '<div class="dp-bottom">'+button('prev',icon('M15 5l-7 7 7 7'),e.prev)+
+        '<bdi aria-live="polite"></bdi>'+button('next',icon('M9 5l7 7-7 7'),e.next)+
+        button('pick',esc(ui.choose)+' · <bdi></bdi>')+'</div>';
+      var q=function(x){return d.querySelector(x);}, view=q('.dp-view'), tabs=d.querySelectorAll('.dp-tab');
+      var priceText=price(ed), pick=q('.dp-pick');
+      function update(){pick.querySelector('bdi').textContent=priceText.textContent;pick.disabled=group.busy || !priceText.textContent;}
+      var prices=new MutationObserver(update);
+      prices.observe(priceText,{childList:true,subtree:true,characterData:true});
+      update();
+      function fit(){
+        var mode=q('.dp-mode');
+        d.style.setProperty('--dp-tabs',mode.offsetTop+'px');
+        d.classList.toggle('dp-tight',mode.offsetWidth+count*38+38>d.clientWidth);
+        var sheet=q('.dp-sheet');
+        if(!sheet || !paper || !d.open) return;
+        var size=16;
+        sheet.style.fontSize=size+'px';
+        while(sheet.scrollHeight>1075 && size>9){size-=.5;sheet.style.fontSize=size+'px';}
+        var h=Math.max(1075,sheet.scrollHeight), scale=zoom?1:Math.min(1,(view.clientWidth-24)/760,(view.clientHeight-24)/h);
+        scale=Math.max(.12,scale);
+        sheet.style.transform='scale('+scale+')';
+        sheet.parentNode.style.width=(760*scale)+'px';
+        sheet.parentNode.style.height=(h*scale)+'px';
+        sheet.parentNode.classList.toggle('dp-zoom',zoom);
+      }
+      var sizes=window.ResizeObserver?new ResizeObserver(fit):null;
+      if(sizes) sizes.observe(view);
+      function draw(i){
+        index=(i+count)%count;
+        zoom=false;
+        q('.dp-text').setAttribute('aria-pressed',String(!paper));
+        q('.dp-pdf').setAttribute('aria-pressed',String(paper));
+        tabs.forEach(function(el,k){el.setAttribute('aria-current',k===index?'page':'false');});
+        q('.dp-bottom bdi').textContent=(index+1)+' / '+count;
+        view.setAttribute('aria-label',titles[index]);
+        if(!pages) return;
+        var head='<div class="dp-running"><span>Selfmio &nbsp; / &nbsp; DISC · '+esc(meta.name)+'</span><b>'+esc(pageNum(ed,index))+'</b></div>';
+        var content=head+(index===0 || index===3?'<h2>'+esc(index===3?ui.stress:titles[index])+'</h2>':'')+pages[index];
+        view.classList.toggle('dp-paper',paper);
+        view.innerHTML=paper?'<div class="dp-frame"><div class="dp-sheet dp-copy">'+content+'</div></div>':'<div class="dp-copy">'+content+'</div>';
+        fit();
+        view.scrollTop=view.scrollLeft=0;
+      }
+      function start(){
+        view.textContent='…';
+        view.setAttribute('aria-busy','true');
+        fetchPages().then(function(){
+          view.removeAttribute('aria-busy');
+          if(d.open) draw(index);
+        }).catch(function(){
+          view.removeAttribute('aria-busy');
+          view.innerHTML=button('retry',esc(ui.retry));
+          q('.dp-retry').onclick=start;
+        });
+      }
+      q('.dp-close').onclick=function(){d.close();};
+      pick.onclick=function(){if(!group.busy){d.close();select(ed);}};
+      q('.dp-prev').onclick=function(){draw(index-1);};
+      q('.dp-next').onclick=function(){draw(index+1);};
+      q('.dp-text').onclick=function(){paper=false;draw(index);};
+      q('.dp-pdf').onclick=function(){paper=true;draw(index);};
+      tabs.forEach(function(tab,i){tab.onclick=function(){draw(i);};});
+      var rtl=document.documentElement.dir==='rtl'?-1:1, startTouch, skip=0;
+      view.addEventListener('touchstart',function(ev){startTouch=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
+      view.addEventListener('touchend',function(ev){
+        if(!startTouch || zoom) return;
+        var end=ev.changedTouches[0], dx=end.clientX-startTouch.clientX, dy=end.clientY-startTouch.clientY;
+        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6){
+          skip=Date.now()+400;draw(index+(dx<0?rtl:-rtl));
+        }
+      },{passive:true});
+      view.onclick=function(ev){
+        if(!ev.target.closest('.dp-frame') || Date.now()<skip) return;
+        zoom=!zoom;fit();view.scrollTop=view.scrollLeft=0;
+      };
+      d.onkeydown=function(ev){
+        ev.stopPropagation();
+        if(ev.key==='ArrowRight' || ev.key==='ArrowLeft'){
+          ev.preventDefault();draw(index+(ev.key==='ArrowRight'?rtl:-rtl));
+        }else if(paper && ev.target===view && (ev.key==='Enter'||ev.key===' ')){
+          ev.preventDefault();zoom=!zoom;fit();
+        }
+      };
+      d.onclick=function(ev){
+        if(ev.target!==d) return;
+        var r=d.getBoundingClientRect();
+        if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) d.close();
+      };
+      d.onclose=function(){if(sizes) sizes.disconnect();prices.disconnect();d.remove();};
+      document.body.appendChild(d);
+      d.showModal();
+      view.focus({preventScroll:true});
+      draw(index);fit();
+      if(!pages) start();
+      if(document.fonts) document.fonts.ready.then(fit);
+      if(window.discTrack) window.discTrack('ext-page-sample');
+    }
+    if(root){
+      root.classList.add('ym-hide-content');
+      root.setAttribute('data-nosnippet','');
+      root.innerHTML='<h2 id="meaningTitle">'+esc(ui.title)+'</h2><p>'+esc(ui.hint)+'</p><div class="dp-cards">'+
+        titles.slice(0,product?4:3).map(function(t,i){
+          return '<button type="button" aria-haspopup="dialog"><span class="dp-leaf" aria-hidden="true"></span>'+
+            '<span><small></small>'+esc(t)+'</span>'+
+            icon('M5 19 19 5M6 5h13v13')+'</button>';
+        }).join('')+'</div>';
+      group.forms[0].refreshPreview=refresh;
+      refresh();
+      root.querySelectorAll('button').forEach(function(el,i){
+        el.onclick=function(){render(i===3?1:current(),i);};
+      });
+      // Text thumbnails use the same local data as the reader, without loading sample PDFs.
+      function leaves(){
+        fetchPages().then(function(){
+          root.querySelectorAll('.dp-leaf').forEach(function(leaf,i){
+            leaf.innerHTML='<span class="dp-copy"><span class="dp-running">Selfmio · DISC &nbsp; / &nbsp; '+esc(meta.name)+'</span>'+pages[i]+'</span>';
+          });
+        }).catch(function(){ /* keep the captions and allow retry on click */ });
+      }
+      leaves();
+    }
+    if(!product){
+      e.sampleLength=e.sampleLength.map(function(value,i){return value.replace(/\d+/,loc[i][0]);});
+      box.querySelectorAll('.plan .count .page-estimate').forEach(function(node,i){
+        node.textContent=node.textContent.replace(/\d+/,loc[i][0]);
+      });
+      box.querySelectorAll('.samples').forEach(function(el){
+        var ed=el.dataset.sample==='premium'?1:0, label=fmt(ui.read,{n:ed?4:3});
+        el.querySelector('.look span').textContent=label;
+        el.setAttribute('aria-label',label+' · '+(ed?e.premiumName:e.standardName));
+        el.onclick=function(){render(ed,ed?3:0);};
+      });
+    }
+  }
+  function report(group,e){
+    var sample=document.getElementById('sample'), grid=document.querySelector('.xsample');
+    if(!sample || !grid || !discPages.pending) return;
+    var intro=sample.nextElementSibling;
+    if(intro && intro.tagName==='P') intro.remove();
+    grid.remove();
+    var container=document.createElement('section');
+    container.id='sample';
+    container.className='dp-preview dp-product no-print';
+    sample.replaceWith(container);
+    attach(document,discPages.pending.sc,discPages.pending.cls,e,group,true);
+  }
+  return {attach:attach,report:report};
+})({"ui":{"title":"Halaman dari laporan Anda","hint":"Pilih halaman untuk dibaca gratis.","meaning":"Arti skor {n}% Anda pada skala {k}","page":"Hal. {n}","read":"Baca {n} halaman","text":"Teks","pdf":"Tampilan PDF","note":"Tata letak dan nomor halaman dalam PDF akhir bisa berbeda.","retry":"Halaman gagal dimuat. Coba lagi","choose":"Pilih","stress":"Cara bertindak di bawah tekanan"},"meta":{"D":{"name":"Pencapai","titles":["Diam dianggap setuju","Latihan “bertanya dulu”"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Perdebatan berubah menjadi pertandingan"},"I":{"name":"Inspirator","titles":["Janji sebagai tanda simpati","Latihan “jawab besok”"],"loc":[[22,4,7,11],[29,4,7,11,23]],"scenario":"Anda dikritik di depan orang lain"},"S":{"name":"Penopang","titles":["Diam yang dianggap setuju","Latihan “hari itu juga”"],"loc":[[22,4,7,11],[30,4,7,11,22]],"scenario":"Perubahan diumumkan tanpa pemberitahuan"},"C":{"name":"Analis","titles":["Pemeriksaan tanpa ujung","Latihan “kriteria siap”"],"loc":[[22,4,7,11],[30,4,7,12,23]],"scenario":"Pekerjaan Anda dikritik"},"DI":{"name":"Perintis","titles":["Tenggat atas nama orang lain","Latihan “pelaksana dulu”"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Anda kalah berdebat di depan orang lain"},"DC":{"name":"Ahli Strategi","titles":["Tujuan sekaligus caranya","Latihan “dua bagian tugas”"],"loc":[[23,4,7,12],[31,4,7,12,23]],"scenario":"Anda dibantah tanpa argumen"},"DS":{"name":"Penuntas","titles":["Rencana di kepala","Latihan “rencana terbuka”"],"loc":[[22,4,7,12],[29,4,7,12,23]],"scenario":"Anda diminta mengerjakannya dengan cara lain"},"ID":{"name":"Motivator","titles":["Target yang membesar saat diucapkan","Latihan “dua angka”"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Anda dibantah di depan orang lain"},"IS":{"name":"Mentor","titles":["Dua pihak, dua “ya”","Latihan “satu jawaban untuk keduanya”"],"loc":[[24,4,7,12],[31,4,7,12,24]],"scenario":"Anda diharapkan mengambil keputusan tegas tentang seseorang"},"IC":{"name":"Komunikator","titles":["Memoles sampai menit terakhir","Latihan “batas data”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Slide Anda dikritik di depan orang lain"},"SI":{"name":"Diplomat","titles":["“Baik” supaya suasana reda","Latihan “dicatat atau diputuskan”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Anda diminta memihak di depan orang banyak"},"SC":{"name":"Spesialis","titles":["Menolak dengan alasan prosedur","Latihan “jalan sesuai prosedur”"],"loc":[[23,4,7,11],[30,4,7,11,23]],"scenario":"Prosedur baru berlaku mulai Senin"},"SD":{"name":"Pelaksana","titles":["“Tidak” yang tidak bisa ditarik","Latihan “apa yang bisa mengubah jawaban”"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Didesak untuk ketiga kalinya dalam seminggu"},"CD":{"name":"Perfeksionis","titles":["Kriteria yang disebut belakangan","Latihan “daftar periksa”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Catatan Anda diabaikan"},"CS":{"name":"Pakar","titles":["Keberatan yang datang setelah keputusan","Latihan “sehari sebelum keputusan”"],"loc":[[23,4,7,12],[30,4,7,12,23]],"scenario":"Keputusan yang menurut Anda keliru"},"CI":{"name":"Konsultan","titles":["Jawaban yang terlambat","Latihan “jawaban dua tahap”"],"loc":[[23,4,7,12],[31,4,7,12,24]],"scenario":"Kesimpulan ditunggu, padahal pemeriksaan belum selesai"}},"url":"../../disc-pages-id-ca8e243fcf91.json"});
 function resultFromUrl(){
   var m = /[#&]r=DISC1\.([A-Za-z0-9_-]+)/.exec(dataHash());
   if(!m) return null;
@@ -1522,7 +1887,9 @@ function reportExcerptHTML(key){
   return '<aside class="report-excerpt no-print"><strong>'+esc(REPORT_EXCERPTS.heading)+'</strong><p>'+esc(text)+'</p></aside>';
 }
 
-  $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(classify(score(r)).key));
+  var sc=score(r), cls=classify(sc);
+  discPages.pending={sc:sc,cls:cls};
+  $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(cls.key));
 })();
 /* Покупка расширенного отчёта: блок «Купить» на странице отчёта и страницы «Спасибо» и «Оплата не прошла».
    Сборка вставляет этот файл в три страницы, когда в site.config.json задан payEndpoint — адрес сервера оплаты:
@@ -1931,6 +2298,7 @@ function editionForms(group, c){
     box.addEventListener('change',function(ev){
       group.forms.forEach(function(other){
         other.edition=ev.target.value;
+        if(other.refreshPreview) other.refreshPreview();
         other.form.querySelector('input[value="'+other.edition+'"]').checked=true;
         other.st.hidden=true;
       });
@@ -1938,6 +2306,7 @@ function editionForms(group, c){
     });
   });
   group.paint();
+  if(typeof discPages!=='undefined' && discPages.pending) discPages.report(group,e);
 }
 
 // Only /extended-report/ loads this script. Keep the bar hidden until both

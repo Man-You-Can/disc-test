@@ -1123,6 +1123,7 @@ function renderIntro(){
     var hw = document.createElement('div'); hw.className = 'xinline'; hw.appendChild(hf.form);
     var hm = document.createElement('p'); hm.className = 'xmore'; hm.innerHTML = '<a href="'+lastCard.href+'" id="lastMore">'+esc(PP.more)+' '+arrowR()+'</a>'; hw.appendChild(hm);
     box.appendChild(hw);
+    discPages.attach(box,la.sc,la.cls,L.content.situations.editions,pf);
     bindHomeEditions(box,L.content.situations,pf,hw);
   }
   if(nlOn) initHomeSub();
@@ -1607,7 +1608,10 @@ function renderReport(r, opts){
     // Форма задаёт цену на кнопке и принимает заказ на выбранный отчёт.
     if(PP){
       var inlinePay = buyOpen(xo, topics ? xo.querySelector('.sit-offer') : xb.parentNode, 'result-block', xb, true);
-      if(topics) bindSituations(xo, topics, pf, inlinePay);
+      if(topics){
+        discPages.attach(xo,sc,cls,topics.editions,pf);
+        bindSituations(xo, topics, pf, inlinePay);
+      }
     }
     xo.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(ev){ src('result-block'); if(window.discTrack) window.discTrack('ext-click');
       if(PP && a === xb){ ev.preventDefault(); buyOpen(xo, xb.parentNode, 'result-block', xb); } }); });

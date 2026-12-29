@@ -11,6 +11,7 @@ const vm = require('vm');
 let qrLib = null;   // src/qr.js для QR-кода на странице /group/ (загружается при сборке один раз)
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
 const ROOT = __dirname, SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'docs');
+const discPreview = require('./src/disc-preview');
 const reportExcerpts = require('./src/report-excerpts.json');
 const excerptCss = fs.readFileSync(path.join(SRC, 'report-excerpt.css'), 'utf8');
 const discResultJs = fs.readFileSync(path.join(SRC, 'disc-result.js'), 'utf8');
@@ -767,7 +768,7 @@ const homeLocale = L => Object.assign({}, L, {
     hasPair(L) ? { pair: { result: L.content.pair.result, invite: { consent: L.content.pair.invite.consent, consentNoName: L.content.pair.invite.consentNoName, needConsent: L.content.pair.invite.needConsent }, inviteMsg: L.content.pair.inviteMsg,
       inviteBtn: L.content.pair.inviteBtn, yourName: L.content.pair.yourName, yourNameHint: L.content.pair.yourNameHint, needYourName: L.content.pair.needYourName,   // имя для результата без имени — с 2026-11-15
       copy: L.content.pair.compare.copy, copied: L.content.pair.compare.copied, share: L.content.pair.compare.share } } : {},
-    homePay(L) ? { situations: Object.assign(withPrice(L, L.content.situations), { editions: reportChoices(L), captions: L.content.product.sampleCaption }) } : {},
+    homePay(L) ? { situations: Object.assign(withPrice(L, L.content.situations), { editions: { ...reportChoices(L), personal:true }, captions: L.content.product.sampleCaption }) } : {},
     hasProduct(L) ? { product: Object.assign(withPrice(L, L.content.product.block), hasSamples(L) ? {} : { sample: '' },
       L.content.product.promo ? { promo: withPrice(L, L.content.product.promo) } : {}, homePay(L) ? { pay: homePay(L) } : {}) } : {})
 });
@@ -868,8 +869,8 @@ for (const L of locales) {
     .replace('__PAY_JS__', () => homePay(L) ? editionPayJs : '')
     .replace('__DISC_RESULT_JS__', () => discResultFor(L))
     .replace('__REPORT_EXCERPT_CSS__', () => excerptCss)
-    .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + resultPriceCss : '')
-    .replace('__SITUATIONS_JS__', () => homePay(L) ? resultPriceJs + '\n' + situationsJs : '')
+    .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + discPreview.css + '\n' + resultPriceCss : '')
+    .replace('__SITUATIONS_JS__', () => homePay(L) ? discPreview.client(L,OUT,rootRel) + '\n' + resultPriceJs + '\n' + situationsJs : '')
     .replace(/__SEND_TOKEN__/g, String(cfg.sendToken || '').replace(/['\\]/g, '')).replace(/__NEWSLETTER__/g, newsletter ? '1' : '0').replace(/__STATS__/g, profileStats ? '1' : '0').replace(/__PDF_DL__/g, pdfDownload ? '1' : '0').replace(/__RESULT_EMAIL__/g, resultEmail ? '1' : '0').replace(/__EMAIL_STEP__/g, String(emailStep)).replace(/__SUBSCRIBE_AB__/g, String(subscribeAB)).replace(/__DESC_AB__/g, String(descAB)).replace(/__DESC_AB_FROM__/g, descABFrom).replace(/__HOME_SUB__/g, homeSub ? '1' : '0')
     .replace(/__PD__/g, pdOn && cfg.sendEndpoint ? '1' : '0').replace(/__PD_VERSION__/g, consentVersion(L))
     .replace('__LOCALE_JSON__', () => JSON.stringify(homeLocale(L)).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ''));
@@ -2157,7 +2158,9 @@ for (const L of locales) {
   var KEYS = ${JSON.stringify(KEYS)}, BLOCK_KEYS = ${BLOCK_KEYS};
   if(r.m.some(function(m,i){ return !BLOCK_KEYS[i][m] || !BLOCK_KEYS[i][r.l[i]] || m === r.l[i]; })) return;
   ${discResultFor(L)}
-  $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(classify(score(r)).key));
+  var sc=score(r), cls=classify(sc);
+  discPages.pending={sc:sc,cls:cls};
+  $('.xbuy').insertAdjacentHTML('beforebegin', reportExcerptHTML(cls.key));
 })();\n`;
       const sample = !samples ? '' : pr.sampleAlt.map((alt, i) => `<figure><a href="${root}extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp" target="_blank" rel="noopener" data-goal="ext-page-sample">` +
         `<img src="${root}extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}-s.webp" width="440" height="623" alt="${escFull(alt)}" loading="lazy" decoding="async"></a><figcaption>${escFull(pr.sampleCaption[i])}</figcaption></figure>`).join('');
@@ -2185,8 +2188,8 @@ for (const L of locales) {
           `${offerHeading(pr.faqTitle,full)}` + pr.faq.map(it => `<h3 class="xq">${escFull(it.q)}</h3><p>${escFull(it.a)}</p>`).join('') + `<p class="small muted">${escFull(pr.docs)}</p>`) +
           `<p class="seealso">${hasGift(L) ? `<a href="../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a> · ` : ''}${docLink('services/', sv)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>`,
         files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp`) : [],
-        css: excerptCss + '\n' + editionFormsCss + '\n.xbuy>p.price{display:none}',
-        pageJs: resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({barClose: ${jsStr(pr.promo.close)}, editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
+        css: excerptCss + '\n' + discPreview.css + '\n' + editionFormsCss + '\n.xbuy>p.price{display:none}',
+        pageJs: discPreview.client(L,OUT,root) + resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({barClose: ${jsStr(pr.promo.close)}, editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
           Object.fromEntries(['title', 'text', 'emailLabel', 'emailPlaceholder', 'button', 'badEmail', 'wait', 'guarantee', 'payPage', 'nameLabel', 'nameHint', 'nameRequired'].map(k => [k, pay[k]])), { offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fillHtml) })).replace(/</g, '\\u003c')}, endpoint: ${jsStr(payEndpoint)}, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});` : `(function(){
   var r = resultFromUrl() || lsGet('disc.last'); if(!r || !r.t || !r.m || !r.l || !r.m.join) return;
   var B = ${JSON.stringify(pr.buy).replace(/</g, '\\u003c')}, d = new Date(r.t), date = isNaN(d) ? '' : d.toLocaleDateString(L.dateLocale, {day:'numeric', month:'long', year:'numeric'});

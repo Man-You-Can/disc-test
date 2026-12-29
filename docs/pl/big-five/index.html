@@ -3008,7 +3008,7 @@ function editionOffer(T,PB,home,prefix){
   }
   function card(key){
     var basic=key==='standard', start=basic?0:3;
-    var sheets=[basic?3:4,2,key].map(function(n){
+    var sheets=e.personal?'':[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
     return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
@@ -3130,13 +3130,14 @@ function bindEditions(offer,T,group){
   };
   function select(){
     f.edition=offer.querySelector('input:checked').value;
+    if(f.refreshPreview) f.refreshPreview();
     name.innerHTML=esc(e[f.edition+'Name'])+' · '+editionVolume(e,f.edition);
     group.paint();
   }
   offer.addEventListener('change',select);
   select();
   offer.querySelectorAll('.samples').forEach(function(button){
-    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+    if(!e.personal) button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
   });
   offer.querySelector('.seeAll').onclick=function(){
     var d=resultDialog(offer,T,'compare',e.compare,
@@ -3224,25 +3225,9 @@ function resultProfile(T,sc,st,cls){
   return discProfile(sc,st.traits,{keys:L.keys,display:T.display,t:t,esc:esc,info:situationIcon('info'),secondary:secondary});
 }
 
-function resultSummary(D,sc){
-  var keys=KEYS.slice().sort(function(a,b){return sc.net[b]-sc.net[a];});
-  var scores=keys.map(function(k){return pct(sc.net[k]);});
-  function value(i){return '<strong dir="ltr">'+scores[i]+'%</strong>';}
-  if(scores[0]>scores[1] && scores[1]===scores[2] && scores[2]>scores[3]){
-    var fields={a:esc(L.keys[keys[0]]),b:esc(L.keys[keys[1]]),c:esc(L.keys[keys[2]]),x:value(0),y:value(1)};
-    return esc(D.equal).replace(/\{([abcxy])\}/g,function(_,k){return fields[k];});
-  }
-  return keys.map(function(k,i){return esc(L.keys[k])+'&nbsp;'+value(i);}).join(' · ')+'.';
-}
-
-function situationHTML(T,PB,sc,cls){
-  var D=T.display, benefits=[D.others,D.risk[cls.flat?'flat':cls.p],D.energy];
-  return '<section id="extOffer" class="no-print" aria-labelledby="meaningTitle"><div class="dr">'+
-    '<div class="meaning card"><div class="copy"><h2 id="meaningTitle">'+esc(D.heading)+'</h2>'+
-    '<p>'+resultSummary(D,sc)+' '+esc(D.question)+'</p></div>'+
-    '<div class="points"><h3>'+esc(D.inside)+'</h3><ul>'+benefits.map(function(b){
-      return '<li>'+situationIcon('check')+'<span>'+esc(b)+'</span></li>';
-    }).join('')+'</ul></div></div></div>'+editionOffer(T,PB)+'</section>';
+function situationHTML(T,PB){
+  return '<section id="extOffer" class="no-print" aria-labelledby="meaningTitle"><div class="dp-preview"></div>'+
+    '<h2 class="dp-choose">'+esc(T.editions.choose)+'</h2>'+editionOffer(T,PB)+'</section>';
 }
 
 function resultRecommendations(T,base){

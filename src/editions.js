@@ -28,7 +28,7 @@ function editionOffer(T,PB,home,prefix){
   }
   function card(key){
     var basic=key==='standard', start=basic?0:3;
-    var sheets=[basic?3:4,2,key].map(function(n){
+    var sheets=e.personal?'':[basic?3:4,2,key].map(function(n){
       return '<img src="'+e.path+n+'-s.webp" loading="lazy" alt="">';
     }).join('');
     return '<article class="plan '+key+'">'+(basic?'<span class="best" id="'+prefix+'best">'+esc(e.recommended)+'</span>':'')+
@@ -150,13 +150,14 @@ function bindEditions(offer,T,group){
   };
   function select(){
     f.edition=offer.querySelector('input:checked').value;
+    if(f.refreshPreview) f.refreshPreview();
     name.innerHTML=esc(e[f.edition+'Name'])+' · '+editionVolume(e,f.edition);
     group.paint();
   }
   offer.addEventListener('change',select);
   select();
   offer.querySelectorAll('.samples').forEach(function(button){
-    button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
+    if(!e.personal) button.onclick=function(){viewFragments(offer,T,button.dataset.sample);};
   });
   offer.querySelector('.seeAll').onclick=function(){
     var d=resultDialog(offer,T,'compare',e.compare,

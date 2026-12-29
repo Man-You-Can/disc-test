@@ -47,6 +47,7 @@ function editionForms(group, c){
     box.addEventListener('change',function(ev){
       group.forms.forEach(function(other){
         other.edition=ev.target.value;
+        if(other.refreshPreview) other.refreshPreview();
         other.form.querySelector('input[value="'+other.edition+'"]').checked=true;
         other.st.hidden=true;
       });
@@ -54,6 +55,7 @@ function editionForms(group, c){
     });
   });
   group.paint();
+  if(typeof discPages!=='undefined' && discPages.pending) discPages.report(group,e);
 }
 
 // Only /extended-report/ loads this script. Keep the bar hidden until both
