@@ -133,6 +133,11 @@ async function run(browser,lang){
     await click('.nav-catalog>summary');
     await fit('.nav-catalog .nav-panel',w);
     assert.equal(await page.locator('.nav-list a:visible').count(),15);
+    const labels=require('../src/locales/navigation/header.json')[lang];
+    for(const id of ['grid','types','anxiety','enneagram','socionics']){
+      const hint=await page.locator('.nav-list a:has(.nav-i-'+id+') small').innerText();
+      assert.equal(hint,labels[id==='grid'?'format':id],lang+' '+id+' menu hint');
+    }
     const mutedIcons=await page.locator('.nav-list a').evaluateAll(links=>links
       .filter(a=>getComputedStyle(a.querySelector('.nav-mark svg')).color===getComputedStyle(a.querySelector('small')).color)
       .map(a=>a.pathname));
