@@ -2123,7 +2123,7 @@ function payForms(c){
           var link = document.createElement('a');
           link.href = u.href; link.textContent = T.checkout; link.rel = 'noreferrer';
           st.before(link); g.checkout = link;
-          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0, edition:f.edition}); }catch(e){}
+          try{ c.lsSet(c.payKey || 'disc.pay', {order:String(j.order), key:String(j.key||''), email:email, t:Date.now(), price:price || 0, currency:'RUB', edition:f.edition}); }catch(e){}
           payTrack(G.start);
           // Если браузер запретил автоматический переход, остаётся обычная ссылка на тот же заказ.
           try{ location.assign(link.href); }catch(e){}

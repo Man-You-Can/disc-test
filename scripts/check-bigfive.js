@@ -28,16 +28,22 @@ for (const lang of langs) {
     assert(!sm.includes('<loc>'+url+'</loc>') && thanks.includes('name="robots" content="noindex'),url);
     const card = thanks.match(/<aside id="afterDisc" [^>]*hidden>[\s\S]*?<\/aside>/)?.[0];
     assert(card && thanks.indexOf(card) > thanks.indexOf('id="payStatus"'),url);
-    assert.equal(new URL(card.match(/href="([^"]+)"/)[1],url).href,cfg.siteUrl+'/'+prefix(lang)+'big-five/?src=disc-thanks');
-    assert(thanks.includes('c.onStatus(s)') && !thanks.includes('__ON_PAY_STATUS__'),url);
-    for (const p of ['index.html','failed/index.html']) assert(!read(here+p).includes('id="afterDisc"'),here+p);
-    const config = JSON.parse(thanks.match(/onStatus: afterDiscStatus\((\{[^\n]+\})\)\}\);/)[1]);
-    assert.equal(config.start,L.content.product.pay.thanks.bigFive.start,url);
-    const display = s => text(s.replace(/[\u2061-\u2063]/g,''));
-    const [,special,regular] = testPage.match(/"priceText":"([^"]+)","regularText":"([^"]+)"/);
-    assert(display(config.standard).includes(display(special)),url);
-    assert(display(config.standard).includes(display(regular)),url);
-    assert(display(config.regular).includes(display(regular)),url);
+    if(lang==='ru'){
+      assert(card.includes('href="../../full-portrait/"')&&card.includes('href="../../full-portrait/#sample"'),url);
+      assert(thanks.includes('showPortraitReceipt(s,rec)')&&!thanks.includes('__ON_PAY_STATUS__'),url);
+      for (const p of ['index.html','failed/index.html']) assert(!read(here+p).includes('id="afterDisc"'),here+p);
+    }else{
+      assert.equal(new URL(card.match(/href="([^"]+)"/)[1],url).href,cfg.siteUrl+'/'+prefix(lang)+'big-five/?src=disc-thanks');
+      assert(thanks.includes('c.onStatus(s)') && !thanks.includes('__ON_PAY_STATUS__'),url);
+      for (const p of ['index.html','failed/index.html']) assert(!read(here+p).includes('id="afterDisc"'),here+p);
+      const config = JSON.parse(thanks.match(/onStatus: afterDiscStatus\((\{[^\n]+\})\)\}\);/)[1]);
+      assert.equal(config.start,L.content.product.pay.thanks.bigFive.start,url);
+      const display = s => text(s.replace(/[\u2061-\u2063]/g,''));
+      const [,special,regular] = testPage.match(/"priceText":"([^"]+)","regularText":"([^"]+)"/);
+      assert(display(config.standard).includes(display(special)),url);
+      assert(display(config.standard).includes(display(regular)),url);
+      assert(display(config.regular).includes(display(regular)),url);
+    }
   }
   for (const slug of ['', 'pdf', ...B.articles.map(a => a.slug)]) {
     const sub = 'big-five/' + (slug ? slug+'/' : '');

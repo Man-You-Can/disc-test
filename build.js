@@ -507,6 +507,7 @@ const visitStats = !!(cfg.visitStats && cfg.sendEndpoint);
 // отчёта остаётся заявка через форму обратной связи, страниц «Спасибо» и «Оплата не прошла» нет. Для локальной проверки адрес можно
 // задать переменной PAY_ENDPOINT, не трогая site.config.json: PAY_ENDPOINT=http://localhost:8765/mock-pay LANGS=ru node build.js
 const payEndpoint = String(process.env.PAY_ENDPOINT || cfg.payEndpoint || '').trim().replace(/\/+$/, '');
+const fullPortrait = require('./src/full-portrait/build');
 const allPay = fs.readFileSync(path.join(SRC, 'pay.js'), 'utf8');
 const payTemplate = allPay.replace(/^ *\/\*DISC_EDITION\*\/.*\n/gm, '').replace('g.busy = on;\n    g.forms', 'g.busy = on; g.forms');
 // Код дополнительного предложения нужен только на «Спасибо» с соответствующей локализацией.
@@ -886,7 +887,7 @@ for (const L of locales) {
     .replace(/__EMAIL__/g, String(cfg.contactEmail || '').replace(/['\\]/g, ''))
     .replace(/__SEND_ENDPOINT__/g, String(cfg.sendEndpoint || '').replace(/['\\]/g, '')).replace(/__PAY_ENDPOINT__/g, homePay(L) ? payEndpoint.replace(/['\\]/g, '') : '')
     .replace('__BF_SCORING_JS__', () => hasBfBuy(L) ? require('./src/bigfive').toString() : '')
-    .replace('__PAY_JS__', () => homePay(L) ? editionPayJs : '')
+    .replace('__PAY_JS__', () => homePay(L) ? (L.lang==='ru'?fullPortrait.forDisc(editionPayJs):editionPayJs) : '')
     .replace('__DISC_RESULT_JS__', () => discResultFor(L))
     .replace('__REPORT_EXCERPT_CSS__', () => excerptCss)
     .replace('__SITUATIONS_CSS__', () => homePay(L) ? situationsCss + '\n' + discPreview.css + '\n' + resultPriceCss : '')
@@ -2221,7 +2222,7 @@ for (const L of locales) {
           `<p class="seealso">${hasGift(L) ? `<a href="../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a> · ` : ''}${docLink('services/', sv)} · ${docLink('offer/', of)} · ${docLink('refund/', rf)}</p>`,
         files: samples ? pr.sampleAlt.map((_, i) => `src/assets/extended/${L.lang}-i-${i === 0 ? 'premium' : i + 1}.webp`) : [],
         css: excerptCss + '\n' + discPreview.css + '\n' + editionFormsCss + '\n.xbuy>p.price{display:none}',
-        pageJs: discPreview.client(L,OUT,root) + resultFromUrlJs + excerptJs + (pay ? discPayJs + `\ninitPayBuy({barClose: ${jsStr(pr.promo.close)}, editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
+        pageJs: discPreview.client(L,OUT,root) + resultFromUrlJs + excerptJs + (pay ? (L.lang==='ru'?fullPortrait.forDisc(discPayJs):discPayJs) + `\ninitPayBuy({barClose: ${jsStr(pr.promo.close)}, editions: ${JSON.stringify(choices).replace(/</g,'\\u003c')}, T: ${JSON.stringify(Object.assign({ checkout: pay.remind.button, noteHtml: fillHtml(escFull(pay.note)), errorHtml: fillHtml(escFull(pay.error)), methodsHtml: payMethodsHtml(L) },
           Object.fromEntries(['title', 'text', 'emailLabel', 'emailPlaceholder', 'button', 'badEmail', 'wait', 'guarantee', 'payPage', 'nameLabel', 'nameHint', 'nameRequired'].map(k => [k, pay[k]])), { offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fillHtml) })).replace(/</g, '\\u003c')}, endpoint: ${jsStr(payEndpoint)}, L: L, esc: esc, lsGet: lsGet, lsSet: lsSet});` : `(function(){
   var r = resultFromUrl() || lsGet('disc.last'); if(!r || !r.t || !r.m || !r.l || !r.m.join) return;
   var B = ${JSON.stringify(pr.buy).replace(/</g, '\\u003c')}, d = new Date(r.t), date = isNaN(d) ? '' : d.toLocaleDateString(L.dateLocale, {day:'numeric', month:'long', year:'numeric'});
@@ -2246,13 +2247,14 @@ for (const L of locales) {
         const payMark = kind => `<svg class="paymark ${kind}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="currentColor"/>` +
           (kind === 'ok' ? '<path d="M18 33.5l9.5 9.5L46 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' : '<rect x="13" y="26" width="38" height="12" rx="2" fill="#fff"/>') + '</svg>';
         // Предложение отдельного отчёта после оплаты личного DISC. Включается текстами в локали.
-        const bf = hasBfBuy(L) && th.bigFive && {...th.bigFive,report:bfCatalog[L.lang].after};
+        const portraitThanks = L.lang==='ru';
+        const bf = !portraitThanks && hasBfBuy(L) && th.bigFive && {...th.bigFive,report:bfCatalog[L.lang].after};
         // Используем запись цены из формы Big Five, включая валюту и метки для обновления из панели.
         const bfOffer = bf && payOffer(L);
         const bfCost = str => str.replace(/\{(regular|special)\}/g, (_, key) =>
           (key === 'regular' ? pr.price : bfOffer.priceText).replace(/ /g, '\u00a0'));
         const gap = ['zh', 'zh-hant', 'ja'].includes(L.lang) ? '' : ' ';
-        const afterDisc = bf ? `<aside id="afterDisc" class="no-print" aria-labelledby="afterDiscTitle" hidden>
+        const afterDisc = portraitThanks ? fullPortrait.offer('thanks') : bf ? `<aside id="afterDisc" class="no-print" aria-labelledby="afterDiscTitle" hidden>
           <div class="bf-next-sheets" aria-hidden="true">${[2, "standard"].map(n => `<img src="${relRoot(L, 'extended-report/thanks/')}bigfive/${L.lang}-v2-${n}-s.webp" loading="lazy" width="132" height="187" alt="">`).join('')}</div>
           <div class="bf-next-label"><bdi lang="en">${escFull(bf.label)}</bdi></div>
           <h2 id="afterDiscTitle"></h2><p class="bf-next-intro"></p>
@@ -2261,12 +2263,12 @@ for (const L of locales) {
             <span class="bf-next-time"></span></div>
           <p class="bf-next-details"><span class="bf-next-free">${escFull(bf.free)}${gap}</span>${escFull(bf.report)}${gap}<span class="bf-next-cost">${escFull(bf.separate)}</span></p>
         </aside>` : '';
-        const thanksJs = bf ? payTemplate.replace('/*__ON_PAY_STATUS__*/', '\n        try{ c.onStatus(s); }catch(e){}') +
+        const thanksJs = portraitThanks ? payTemplate.replace('/*__ON_PAY_STATUS__*/','\n        try{ showPortraitReceipt(s,rec); }catch(e){}') + '\n' + fullPortrait.receipt : bf ? payTemplate.replace('/*__ON_PAY_STATUS__*/', '\n        try{ c.onStatus(s); }catch(e){}') +
           fs.readFileSync(path.join(SRC, 'after-disc.js'), 'utf8') : payJs;
         const bfText = bf && { ...bf, regular: bfCost(bf.regular), standard: bfCost(bfOffer ? bf.standard : bf.regular) };
         const bfStatus = bf ? `, onStatus: afterDiscStatus(${pick(bfText, ['title','intro','start','time','resume','saved','lastTitle','lastIntro','open','separate','regular','standard'])})` : '';
         writeContentPage(L, 'extended-report/thanks/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: 'DISC · ' + th.h1, description: th.lead, crumbs: crumbs2(th.h1),
-          css: bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '',
+          css: portraitThanks ? fullPortrait.css : bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '',
           content: payMark('ok') + `<div class="eyebrow" id="orderedReport">DISC</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p><p><a href="../../help/#missing">${escFull(helpCenter.copy(L.lang).answers.missing[0])}</a></p>` +
             afterDisc +
@@ -2460,6 +2462,13 @@ for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KE
   L,pathOf,hl,escFull,arrow,accountHeader,accountCounter,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L),
   typography:FONTS[L.lang]||FONTS.default,reportPrice:L.content.services.price.replace('{price}',servicePrice(L))
 });
+const portraitLocale=locales.find(L=>L.lang==='ru');
+if(portraitLocale){
+  const sub='full-portrait/';
+  const content=fullPortrait.build(path.join(OUT,pathOf('ru'),sub),{endpoint:payEndpoint,blocks:BLOCK_KEYS,
+    canonical:urlOf('ru')+sub,fonts:fontsHead(FONTS.ru||FONTS.default,portraitLocale)});
+  pages.push({lang:'ru',sub,date:contentDate('ru:'+sub,content,['src/full-portrait/landing.html']),langs:[portraitLocale]});
+}
 // The free IQ result stays local. Only the optional order submits responses.
 if (!ONLY || ONLY.includes('ru')) {
   const pilot = path.join(OUT, pathOf('ru'), 'iq-pilot');

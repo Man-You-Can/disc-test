@@ -64,7 +64,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  T.freeModule=resource('js',freeModule,'free-report');
  T.freeDownload=ui['pages.pdf.download'];
  T.freeWait=ui['share.pdfWait'];
- let client=read('client.js');
+ let client=read('client.js').replace(' /*__READ_LOCAL__*/\n',()=>read('local.js'));
  {
    const {j,tests}=require('./journey/copy')(L);
    const s=require('../socionics/copy').get(lang),ty=require('../types/lang/'+lang+'.json');
@@ -89,18 +89,31 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
      topics:require('../eq/data/'+lang+'.json').topics,levels:ax.levels,note:ax.notes};
    client=[require('../socionics/model').classifySocionics,require('../types/model').profile,require('../enneagram/model').classify,
      read('journey/records.js'),read('../disc-profile.js'),read('disc.js'),client].join('\n');
+   let layout=read('journey/account.js');
+   if(lang==='ru'){
+     const promo=require('../full-portrait/build');
+     layout=layout.replace(/  if\(T.lang==='ru'\)\{[\s\S]*?\n  \}/,()=>promo.account);
+     if(!layout.includes('pfAccount'))throw Error('Missing portrait offer');
+     const save="     if(records&&!order&&location.hash==='#save'){";
+     client=client.replace(save,()=>[
+       "     if(!order&&location.hash==='#checkout'){",
+       "       history.replaceState(null,'',account?.owned?'#reports':'#full');",
+       "       if(!account)login();",
+       "       else if(!account.owned&&root.querySelector('#full [data-do=purchase]'))purchase();",
+       "     }",save].join('\n'));
+   }
    const point='   // Only animate new progress.';
    if(!client.includes(point))throw Error('Missing account journey hook');
    client=read('free.js').split('if(typeof module')[0]+'\nconst journeyCopy='+literal(require('./free-copy')(L))+';\n'+
     client.replace(' initAccountHeader();',()=>discPreview.client(L,out,root)+'\n initAccountHeader();')
-     .replace(point,()=>read('journey/account.js')+'\n'+point);
+     .replace(point,()=>layout+'\n'+point);
  }
  const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],client,
    'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
-   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css+'\n'+read('settings.css'))};
+   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css+'\n'+read('settings.css')+(lang==='ru'?require('../full-portrait/build').css:''))};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
    if(key==='SOCIALS')return socialLinks(lang).html;

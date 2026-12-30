@@ -1,0 +1,90 @@
+.gallery-menu{color:var(--blue)}
+.hero{padding-block:20px 36px}
+.hero .btn.line{background:#eef3ff;border-color:#cddcff;color:#1443b8}
+.hero .paper-quote{width:55%;left:0;bottom:1.75%;padding:17px 19px}
+.art .cover-stack{position:absolute;bottom:2.4%;right:5.7%;width:32%;aspect-ratio:1/1.414;transform:rotate(5deg);isolation:isolate;display:block}
+.art .cover-stack img{position:absolute;inset:0;width:100%;height:auto;margin:0;border-radius:4px;box-shadow:0 10px 24px #172a5230,0 1px 5px #0e224525;transition:transform .22s}
+.art .cover-stack img:first-child{transform:translate(10%,-2%) rotate(9deg)}
+.cover-stack span,.leaf-sheet span{position:absolute;display:grid;place-items:center;right:9px;bottom:10px;width:36px;height:36px;background:var(--blue);color:#fff;border-radius:100%;box-shadow:0 1px 6px #12265326}
+.cover-stack span{transform:rotate(-5deg);bottom:6%;right:7%}
+.cover-stack .ic,.leaf .ic{width:20px;height:20px}
+.bookcase{background:#1947c2;color:white;padding:44px 0 29px;overflow:hidden}
+.shelf-top,.shelf-controls,.shelf-sub,.full-pdf{display:flex;align-items:center}
+.shelf-top{gap:20px;justify-content:space-between}
+.shelf-top h2{color:#fff;font-size:clamp(28px,2.4vw,36px)}
+.shelf-top p{font-size:17px;color:#e0eaff;margin-top:9px}
+.shelf-controls{gap:9px;flex-shrink:0}
+.shelf-controls button{display:grid;place-items:center;border:1px solid #ffffff85;color:white;width:44px;height:44px;border-radius:50%}
+.shelf-controls button:not(:disabled){background:white;color:#163da0}
+#shelfCount{font-size:16px;min-width:80px;text-align:right;font-weight:500;margin-right:8px;font-variant-numeric:tabular-nums}
+.shelf{--gap:clamp(14px,1.8vw,27px);--qty:5;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--qty) - 1)*var(--gap))/var(--qty));gap:var(--gap);align-items:start;padding:26px 0 18px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;overflow-x:auto;scrollbar-width:none;scroll-padding:0}
+.shelf::-webkit-scrollbar{display:none}
+.leaf{display:block;color:white;scroll-snap-align:start;width:100%;min-width:0;cursor:zoom-in;text-align:left;touch-action:pan-x pan-y pinch-zoom}
+.leaf:focus-visible{outline-offset:-1px}
+.leaf-sheet{display:block;width:100%;position:relative;transition:transform .24s}
+.leaf img{display:block;width:100%;height:auto;aspect-ratio:1/1.414;border-radius:6px;box-shadow:0 6px 12px #04195742}
+.leaf-sheet span{background:#f3f6ff;color:#1547c4;border:1px solid #dfe6f9;box-shadow:0 2px 6px #102f7e26}
+.leaf-name{display:flex;align-items:baseline;gap:8px;font-size:clamp(14px,1.1vw,17px);font-weight:500;line-height:1.3;margin-top:13px}
+.leaf-name b{color:#b6d2ff;font-size:.86em;font-weight:500;font-variant-numeric:tabular-nums}
+.shelf-sub{border-top:1px solid #ffffff45;padding-top:12px;justify-content:flex-end}
+.full-pdf{gap:8px;font-size:15px;min-height:38px;font-weight:500;width:fit-content}
+.example-thumb{width:39px;height:auto;transform:rotate(-5deg);border-radius:2px;box-shadow:0 2px 7px #03194329;margin:0 5px 0 2px}
+.scene .text-btn{color:var(--scene)}
+@media(hover:hover){
+ .cover-stack:hover img:last-of-type{transform:translate(-3%,-4%) rotate(-7deg)}
+ .cover-stack:hover img:first-child{transform:translate(12%,-5%) rotate(12deg)}
+ .leaf:hover .leaf-sheet{transform:translateY(-7px)}
+ .leaf:hover .leaf-sheet span{background:#1947c2;color:white;border:1px solid #1947c2}
+ .shelf-controls button:not(:disabled):hover,.hero .btn.line:hover{background:#dce7ff}
+ .full-pdf:hover{text-decoration:underline;text-underline-offset:5px}
+}
+@media(min-width:741px) and (max-width:1150px){
+ .hero .paper-quote{width:59%;padding:15px;bottom:0}
+ .hero .cover-stack{width:29%;right:5%}
+ .paper-quote .quote-copy{font-size:18px}
+ .art .chip{display:none}
+ .shelf{--qty:4}
+}
+@media(min-width:741px) and (max-width:960px){
+ .hero{padding-block:32px 48px}
+ .hero .paper-quote{width:62%;padding:12px;bottom:-6%;border-radius:14px}
+ .paper-quote .quote-copy{font-size:16px}
+ .hero .cover-stack{bottom:-2%;width:29%}
+ .paper-quote .more,.paper-quote .mini{font-size:12px;gap:3px}
+ .shelf-top h2{font-size:25px}
+ .shelf-top p{font-size:15px}
+ .bar nav{gap:13px;font-size:13px}
+ .shelf{--qty:3}
+}
+@media(max-width:740px){
+ .hero{padding-block:30px 32px}
+ .hero .paper-quote{width:62%;bottom:0;left:0;padding:13px 12px;border-radius:14px}
+ .art .chip{display:none}
+ .paper-quote .quote-copy{font-size:clamp(15px,4.14vw,17px)}
+ .hero .more{font-size:12px;gap:3px}
+ .art .cover-stack{bottom:1.8%;width:30%;right:4%}
+ .art .cover-stack span{height:30px;width:30px;right:3%;bottom:3%}
+ .bookcase{padding:30px 0 20px}
+ .shelf-top{display:block}
+ .shelf-top h2{font-size:clamp(22px,6.1vw,28px);line-height:1.23}
+ .shelf-top p{font-size:15px;line-height:1.4;margin-top:8px}
+ .shelf-top p::first-letter{text-transform:uppercase}
+ .shelf{--qty:3;--gap:13px;padding:17px 0 16px}
+ .shelf-controls{margin-top:13px}
+ .shelf-controls button{height:40px;width:40px}
+ #shelfCount{font-size:15px;text-align:left;margin-right:auto}
+ .leaf-name{margin-top:10px;gap:6px;font-size:14px}
+ .leaf-sheet span{width:31px;height:31px}
+ .shelf-sub{justify-content:center;padding-top:7px}
+ .full-pdf{min-height:42px}
+ .example-thumb{width:34px}
+}
+@media(max-width:590px){.shelf{--qty:2}}
+@media(max-width:371px){
+ .hero .paper-quote{padding:11px;width:63%}
+ .paper-quote .mini,.hero .more{font-size:11px}
+ .quote-copy{line-height:1.26}
+ .hero .more{line-height:1.3}
+ .leaf-name{font-size:13px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.leaf-sheet,.cover-stack img{transition:none!important}}

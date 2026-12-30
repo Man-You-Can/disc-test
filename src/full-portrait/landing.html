@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' {{apiOrigin}}; form-action 'none'; base-uri 'none'">
+<title>Полный портрет личности по четырём тестам — Selfmio</title>
+<meta name="description" content="Пройдите DISC, Большую пятёрку, профориентацию и тест на привязанность бесплатно. Полистайте пример персонального PDF на 10 страницах и узнайте стоимость.">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="Полный портрет личности — Selfmio">
+<meta property="og:type" content="website"><meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{canonical}}anna.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{fonts}}
+<link rel="stylesheet" href="{{css}}">
+<script defer src="{{js}}"></script>
+</head>
+<body id="top">
+<header class="header"><div class="wrap bar">
+<a href="../" class="brand">{{brand}}</a>
+<nav id="links" aria-label="Разделы страницы"><a class="gallery-menu" href="#sample">Пример отчёта</a><a href="#inside">Что внутри</a><a href="#how">Как получить</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a></nav>
+<div class="account"><a class="cabinet" href="../portrait/">@@person@@ <span>Личный кабинет</span></a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню">@@menu@@@@close@@</button></div>
+</div></header>
+<main>
+<section class="wrap hero" aria-labelledby="mainTitle">
+<div class="hero-copy">
+<div class="overline" id="overline">@@layers@@ <span>Персональный отчёт по 4 тестам</span></div>
+<h1 id="mainTitle">Полный портрет<br><span class="ink">личности<svg aria-hidden="true" viewBox="0 0 380 20" fill="none" preserveAspectRatio="none"><path d="M4 15Q126 -3 300 5Q358 7 377 12C379 14 375 15 371 15Q212 3 13 19L3 19Q-1 18 4 15Z" fill="#ffb936"/></svg></span></h1>
+<p class="intro">Узнайте, как ваш характер влияет на&nbsp;выбор работы, переговоры и&nbsp;близкие отношения. Получите разбор привычных ситуаций, фразы для сложных разговоров и&nbsp;план на&nbsp;четыре недели.</p>
+<div id="progressTop" aria-live="polite" hidden></div>
+<div class="hero-actions"><a class="btn main" data-start href="../#test"><span>Начать бесплатно</span>@@go@@</a><button class="btn line" data-sample="1">@@book@@ Пример отчёта</button></div>
+<div class="facts"><span>@@time@@ <span id="time">Около 35 минут</span></span><i></i><a href="#price" id="topPrice">Полный отчёт за 2 990 ₽</a></div>
+</div>
+<div class="art"><img src="anna.webp" width="1100" height="1100" fetchpriority="high" alt="Анна, героиня примера отчёта">
+<button class="cover-stack" data-sample="4" aria-label="Открыть страницу о переговорах"><img alt=""><img alt=""><span>@@zoom@@</span></button>
+<button class="paper-quote" data-scene="0"><span class="mini">@@star@@ Из портрета Анны <span class="chip">Пример</span></span>
+<span class="quote-copy">Вам может быть легче установить контакт, чем назвать цену.</span>
+<span class="more">Как это объясняют два теста @@go@@</span></button>
+</div></section>
+
+<section class="bookcase" id="sample" aria-labelledby="galleryTitle">
+<div class="wrap">
+<div class="shelf-top">
+<div><h2 id="galleryTitle">Полистайте портрет Анны</h2>
+<p>Выберите любую из 10 страниц и прочитайте её целиком.</p></div>
+<div class="shelf-controls"><span id="shelfCount" aria-live="polite"></span><button aria-controls="shelf" id="backPages" aria-label="Назад по страницам">@@left@@</button><button aria-controls="shelf" id="morePages" aria-label="Вперёд по страницам">@@right@@</button></div>
+</div>
+<div class="shelf" id="shelf" aria-label="Страницы портрета Анны"></div>
+<div class="shelf-sub"><a class="full-pdf" id="getPdf" href="../portrait/example.pdf" download="Selfmio-пример-портрета.pdf">@@download@@ Скачать образец PDF</a></div>
+</div></section>
+<section id="inside" class="tint band">
+<div class="wrap">
+<div class="heading"><h2>Что вы узнаете о&nbsp;себе</h2><button class="text-btn" data-sample="1">Читать с начала @@up@@</button></div>
+<p class="sub">На примере Анны видно, что даёт сочетание разных тестов.</p>
+<div class="tabs" role="tablist" aria-label="Примеры из отчёта">
+<button role="tab" id="topic0" aria-controls="example" aria-selected="true">@@chat@@ Переговоры</button>
+<button role="tab" id="topic1" aria-controls="example" aria-selected="false">@@work@@ Работа</button>
+<button role="tab" id="topic2" aria-controls="example" aria-selected="false">@@heart@@ Отношения</button>
+<button role="tab" id="topic3" aria-controls="example" aria-selected="false">@@plan@@ План на 4 недели</button>
+</div>
+<div id="example" role="tabpanel" aria-labelledby="topic0" tabindex="0"></div>
+<button class="all-mobile text-btn" data-sample="1">Открыть все 10 страниц примера @@up@@</button>
+</div></section>
+<section class="wrap band journey" id="how">
+<div class="journey-intro">
+<h2>Как собрать свой&nbsp;портрет</h2>
+<p class="sub">Пройдите четыре бесплатных теста в&nbsp;удобном порядке. Сохраните результаты в&nbsp;личном кабинете, чтобы продолжить позже.</p>
+<p class="sub">Если вы уже проходили тесты, проверьте, какие результаты сохранились.</p>
+<a class="text-btn" id="checkResults" href="../portrait/#full">@@person@@ <span>Проверить результаты</span> @@go@@</a>
+</div>
+<div class="track"><div id="steps"></div><noscript><a href="../portrait/#full">Открыть тесты в кабинете →</a></noscript><p class="track-note" id="trackNote">Темперамент определим по двум шкалам «Большой пятёрки». Дополнительных вопросов не&nbsp;будет.</p></div>
+</section>
+<section id="price" class="wrap deal">
+<div class="details">
+<div class="white-label">@@file@@ Персональный PDF · 10 страниц</div>
+<h2>Полный портрет личности</h2>
+<ul>
+<li>@@tick@@<span>Общий разбор ваших результатов по&nbsp;четырём тестам</span></li>
+<li>@@tick@@<span>Примеры из работы и&nbsp;отношений, готовые фразы для переговоров и&nbsp;споров</span></li>
+<li>@@tick@@<span>Четыре недели практики с&nbsp;заданиями и&nbsp;вопросами для самопроверки</span></li>
+</ul>
+<button class="light-link" data-sample="1"><span class="fan" aria-hidden="true"><img alt=""><img alt=""><img alt=""></span><span>Полистать пример</span> @@up@@</button>
+</div>
+<div class="checkout"><div class="cost-line"><span id="costLabel">Стоимость отчёта</span><span id="fee">Разовый платёж</span></div>
+<div id="money">2 990 ₽</div>
+<div id="discount"></div>
+<div class="rule"></div>
+<p id="credit"></p>
+<a class="btn main" data-start href="../#test"><span>Начать бесплатно</span>@@go@@</a>
+<p class="small" id="condition">Тесты бесплатны. Оформить отчёт можно в личном кабинете.</p>
+</div>
+</section>
+
+<section class="wrap band faq" id="faq">
+<h2>Частые вопросы</h2>
+<div class="questions">
+<details><summary>Чем портрет отличается от отчёта по одному тесту? @@plus@@</summary><p>В отчёте DISC вы подробно разбираете свой стиль общения. Портрет показывает, как этот стиль сочетается с характером, интересами и привычками в отношениях. Например, почему вам легко начать переговоры, а отстаивать свои условия сложнее. Отдельные платные отчёты по тестам в стоимость портрета не входят. Покупать их для получения портрета не нужно.</p></details>
+<details><summary>Что можно получить бесплатно? @@plus@@</summary><p>Все четыре теста, краткие результаты и личный кабинет бесплатны. Пройти тест можно без регистрации. Чтобы собрать портрет, войдите в кабинет по электронной почте и сохраните нужные результаты. Заказать сам портрет можно после прохождения всех четырёх тестов.</p></details>
+<details><summary>Как учитываются мои прошлые покупки? @@plus@@</summary><p>Войдите с тем адресом, на который покупали личные отчёты. Суммы подходящих покупок в рублях вычтем из 2 990 ₽. Например, после оплаты личного DISC за 490 ₽ за портрет останется доплатить 2 500 ₽. При полном зачёте доплаты не будет.</p><p>Возвраты, сертификаты, парные и корпоративные заказы, наборы в зачёт не входят. Точную сумму увидите в кабинете до оформления.</p></details>
+<details><summary>Когда придёт портрет и как его скачать? @@plus@@</summary><p>PDF на русском языке придёт на почту в течение 24 часов после оплаты или оформления без доплаты. Скачать его в кабинете можно в течение 30 дней после отправки. Сохраните файл себе, чтобы вернуться к нему в любое время.</p></details>
+<details><summary>Если пройти тест заново, портрет изменится? @@plus@@</summary><p>При оформлении берём последние сохранённые результаты. Повторное прохождение не меняет готовый PDF. На один адрес электронной почты можно оформить один полный портрет.</p></details>
+<details><summary>Как готовится портрет и кто увидит результаты? @@plus@@</summary><p>Программа сопоставляет показатели четырёх тестов и подбирает описания для ваших сочетаний. Темперамент рассчитывается по двум шкалам «Большой пятёрки». В отчёте вы найдёте гипотезы о своих привычках и способы проверить их на собственном опыте. Опросники не устанавливают диагноз, совместимость или профессиональную пригодность.</p><p>Вы сами выбираете, какие результаты сохранить в личном кабинете. Для этих четырёх тестов сохраняются дата, методика и баллы по шкалам. История хранится 365 дней после согласия. Личный портрет отправим на подтверждённую почту. Работодателю или партнёру он автоматически не передаётся.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../" class="brand">{{brand}}</a><a href="../portrait/">Личный кабинет</a><a href="../offer/#portrait">Оферта</a><a href="../privacy/#portrait">Конфиденциальность</a><a href="../help/">Помощь</a><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="reader" aria-label="Пример полного портрета Анны">
+<div class="reader-head"><strong>Портрет Анны <small> · Пример</small></strong><div><button id="readText" aria-pressed="false">Текст</button><a href="../portrait/example.pdf" download="Selfmio-пример-портрета.pdf" aria-label="Скачать пример в PDF">@@download@@<span>PDF</span></a><button data-close aria-label="Закрыть пример">@@close@@</button></div></div>
+<div class="reader-body" tabindex="0"><button aria-label="Увеличить страницу" id="scale"><img id="sheet" alt=""></button><div id="accessible" hidden></div></div>
+<div class="reader-foot"><button aria-label="Предыдущая страница" id="prev">@@left@@</button><span id="pageNum" aria-live="polite"></span><button aria-label="Следующая страница" id="next">@@right@@</button></div></dialog>
+
+</body></html>
