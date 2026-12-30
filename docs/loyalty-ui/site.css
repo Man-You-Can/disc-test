@@ -37,7 +37,7 @@
 .account-site a:hover{text-decoration:none}
 .account-site :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sitenav :is(a,summary){font-weight:400;color:inherit}
-.sitenav :is(.nav-accounts,.nav-mobile-accounts) a[aria-current="page"]{
+.sitenav .nav-accounts a[aria-current="page"]{
   background:var(--ink);border-color:var(--ink);color:var(--paper);outline-offset:2px
 }
 .sitenav .nav-item small{margin-bottom:0}

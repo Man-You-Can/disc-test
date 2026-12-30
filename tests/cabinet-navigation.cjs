@@ -22,9 +22,10 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   assert.equal(new URL(links[0][1],at).pathname,'/'+prefix(lang)+'portrait/',file);
   assert.equal(links[1][4],copy[lang][0],file);
   assert.equal(new URL(links[1][1],at).pathname,'/'+prefix(lang)+'business/account/',file);
-  const about=[...body.matchAll(/<a href="([^"]*)" class="nav-about">([^<]+)<\/a>/g)];
+  const about=[...body.matchAll(/<a href="([^"]*)" class="nav-about"( aria-current="page")?>([^<]+)<\/a>/g)];
   assert.equal(about.length,2,file);
-  for(const [,href,text] of about){
+  for(const [,href,current,text] of about){
+    assert.equal(!!current,file===prefix(lang)+'about/index.html',file);
     assert.equal(new URL(href,at).pathname,'/'+prefix(lang)+'about/',file);
     assert.equal(text,require('../src/locales/navigation/header.json')[lang].about,file);
   }

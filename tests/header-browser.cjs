@@ -107,7 +107,18 @@ async function run(browser,lang){
     assert.equal(state.length,2,where);
     assert.deepEqual(state.filter(a=>a.current==='page').map(a=>a.link),[kind+'-link'],where);
     assert.notEqual(state[0].backgroundColor,state[1].backgroundColor,where);
-    assert.notEqual(state[0].color,state[1].color,where);
+    if(page.viewportSize().width>724)assert.notEqual(state[0].color,state[1].color,where);
+  };
+  const currentMenuColors=async()=>{
+    const colors={};
+    for(const colorScheme of ['light','dark']){
+      await page.emulateMedia({colorScheme});
+      colors[colorScheme]=await page.locator('.nav-compact a[aria-current="page"]:visible').evaluate(a=>{
+        const {backgroundColor,color}=getComputedStyle(a);
+        return {backgroundColor,color};
+      });
+    }
+    return colors;
   };
   const checkAccounts=async(panel='.nav-library .nav-panel')=>{
     const links=page.locator(panel+' a:visible');
@@ -307,6 +318,7 @@ async function run(browser,lang){
   await click('.nav-library>summary');
   await checkAccounts();
   await checkCurrentAccount('personal');
+  const personalColors=await currentMenuColors();
   // The fixed account tabs must not intercept taps at the bottom of the list.
   await click('.nav-materials');
   const panel=page.locator('.nav-library .nav-panel');
@@ -322,12 +334,16 @@ async function run(browser,lang){
   await click('.nav-library>summary');
   await checkAccounts();
   await checkCurrentAccount('company');
+  const companyColors=await currentMenuColors();
   for(const sub of ['business/loyalty/customers/','about/']){
     await page.goto(home+sub);
     await checkScroll();
   }
   await click('.nav-library>summary');
   await checkAccounts();
+  const aboutColors=await currentMenuColors();
+  assert.deepEqual(personalColors,aboutColors,lang+' personal menu colors');
+  assert.deepEqual(companyColors,aboutColors,lang+' company menu colors');
   await page.keyboard.press('Escape');
   await click('#langBtn');
   assert(await page.locator('#langMenu').isVisible());
