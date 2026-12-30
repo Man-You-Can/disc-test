@@ -6,6 +6,7 @@ module.exports = function mobileMenu(css, icons, strings) {
   const bar = document.querySelector('.topbar');
   if (!bar) return;
   const compact = matchMedia('(max-width:1099px)');
+  const narrow = matchMedia('(max-width:789px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const style = document.createElement('style');
   style.textContent = css;
@@ -23,6 +24,7 @@ module.exports = function mobileMenu(css, icons, strings) {
     const cap = panel.querySelector('.nav-caption');
     const root = panel.querySelector('div.nav-compact');
     const accounts = root.querySelector('.nav-mobile-accounts');
+    const choices = [...root.querySelectorAll('.nav-choice')];
     const topics = [...panel.querySelectorAll('.navmenu')];
     const marks = nav.querySelectorAll('.nav-list .nav-mark');
     const views = document.createElement('div');
@@ -85,13 +87,13 @@ module.exports = function mobileMenu(css, icons, strings) {
     function show(level, pos, focus, returning) {
       menu.dataset.level = level;
       title.textContent = active ? active.querySelector('summary').textContent : label;
-      back.setAttribute('aria-label', backLabel + ' · ' + (active ? label : menuName));
+      back.setAttribute('aria-label', backLabel + ' · ' + (level === 'pages' ? label : menuName));
       panel.scrollTop = pos;
       layout();
       if (focus) focus.focus({preventScroll:true});
       if (focus && !reduced.matches && panel.animate) {
         const shift = (returning ? -1 : 1) * (rtl ? -1 : 1) * 32;
-        const body = level === 'menu' ? root : groups;
+        const body = level === 'menu' || level === 'offers' ? root : groups;
         body.getAnimations().forEach(animation => animation.cancel());
         body.animate([{transform:'translateX(' + shift + '%)', opacity:.35},
           {transform:'translateX(0)',opacity:1}], {duration:215,easing:'cubic-bezier(.15,.78,.28,1)'});
@@ -99,6 +101,7 @@ module.exports = function mobileMenu(css, icons, strings) {
     }
     function reset() {
       active = null;
+      for (const choice of choices) choice.open = false;
       menu.dataset.level = 'menu';
       toggle.setAttribute('aria-label', compact.matches && menu.open ? closeName : menuName);
       if (compact.matches && menu.open) {
@@ -112,7 +115,8 @@ module.exports = function mobileMenu(css, icons, strings) {
         const topic = active;
         active = null;
         topic.open = false;
-        show('topics',scroll,topic.querySelector('summary'),true);
+        const offer = topic.matches('.nav-choice');
+        show(offer ? 'menu' : 'topics',offer ? rootScroll : scroll,topic.querySelector('summary'),true);
       } else if (menu.dataset.level === 'topics') {
         show('menu',rootScroll,materials,true);
       } else {
@@ -126,6 +130,15 @@ module.exports = function mobileMenu(css, icons, strings) {
     });
     back.addEventListener('click',previous);
     panel.addEventListener('click',e => {
+      const choice = e.target.closest('.nav-choice > summary');
+      if (choice && narrow.matches) {
+        e.preventDefault();
+        rootScroll = panel.scrollTop;
+        active = choice.parentElement;
+        active.open = true;
+        show('offers',0,back);
+        return;
+      }
       const summary = e.target.closest('.navmenu > summary');
       if (!summary || !compact.matches) return;
       e.preventDefault();
@@ -171,6 +184,11 @@ module.exports = function mobileMenu(css, icons, strings) {
     if (compact.matches && menu.open) prepare(menu);
     if (menu.dataset.level) menu.dispatchEvent(new Event('nav-resize'));
   }
+  // A change of layout must not leave a hidden open menu dimming the page.
+  narrow.addEventListener('change', () => {
+    for (const section of bar.querySelectorAll('.nav-audience[open]')) section.open = false;
+    refresh();
+  });
   compact.addEventListener('change',refresh);
   refresh();
 };

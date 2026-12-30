@@ -1,5 +1,6 @@
 'use strict';
 const labels=require('../locales/navigation/header.json');
+const audiences=require('../locales/navigation/audiences.json');
 const iconPaths = {
   back:'<path d="m14.5 5-7 7 7 7"/>',
   book:'<path d="M12 6C8.5 3.8 5 4 2 4.8V20c3.5-.9 6.6-1 10 1 3.4-2 6.5-1.9 10-1V4.8C19 4 15.5 3.8 12 6Zm0 0v15"/>',
@@ -37,11 +38,12 @@ function accountLinks({L,base,company,esc}){
   const personal=labels[L.lang]?.account;
   if(!personal)throw Error('Missing header label: '+L.lang+' / account');
   const link=(kind,sub,mark,title)=>'<a href="'+base+sub+'" class="'+kind+'-link">'+icon(mark)+'<span>'+esc(title)+'</span></a>';
-  return link('personal','portrait/','user',personal)+company.map(([,sub,title])=>link('company',sub,'company',title)).join('');
+  return {personal:link('personal','portrait/','user',personal),
+    business:company.map(([,sub,title])=>link('company',sub,'company',title)).join('')};
 }
 
 // The same ordered groups drive both the shortcuts and the full, crawlable article index.
-module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
+module.exports=function navigation({L,base,cur,page,groups,services,company,extra,esc}){
   const copy=labels[L.lang];
   function text(key){
     if(!copy?.[key]) throw Error('Missing header label: '+L.lang+' / '+key);
@@ -65,13 +67,35 @@ module.exports=function navigation({L,base,cur,groups,company,extra,esc}){
   const catalog=panel('nav-catalog',icon('grid')+label+down,all,'<div class="nav-list">'+choices.join('')+'</div>');
   const resources='<span class="nav-wide">'+text('resources')+'</span>';
   const misc=extra.map(link).join('');
-  const accounts=accountLinks({L,base,company,esc});
+  const {personal,business}=accountLinks({L,base,company,esc});
+  // Both layouts include real, localized links even without the mobile enhancement.
+  const offers=audiences[L.lang];
+  function offer(key){
+    if(!offers?.[key]) throw Error('Missing service menu label: '+L.lang+' / '+key);
+    return esc(offers[key]);
+  }
+  const product=(key,sub)=>'<a href="'+base+sub+'"'+(page===sub&&page!=='services/'?' aria-current="page"':'')+'>'+offer(key)+'</a>';
+  const optional=(id,key,sub)=>groups.some(g=>g[0]===id)?product(key,sub):'';
+  const lists=services?[
+    ['personal','services',product('portrait','full-portrait/')+product('disc','extended-report/')+
+      product('pair','pair/')+product('career','career-test/report/')+product('gift','gift/')+
+      product('pdf','services/#pdf')+product('allPersonal','services/#home')],
+    ['business','job',business+product('team',business?'services/#team':'services/#codes')+
+      optional('circle','feedback','360-feedback/companies/')+
+      optional('employees','employees','business/loyalty/employees/')+
+      optional('customers','customers','business/loyalty/customers/')+
+      product('training','business/')+product('allBusiness','services/')]
+  ]:[];
+  const products=links=>'<div class="nav-products">'+links+'</div>';
+  const desktop=lists.map(([kind,,links])=>panel('nav-audience nav-'+kind,offer(kind)+down,offer(kind),products(links))).join('');
+  const compact=lists.map(([kind,mark,links])=>'<details class="nav-choice nav-'+kind+'"><summary>'+
+    '<span class="nav-mark">'+icon(mark)+'</span>'+offer(kind)+icon('down')+'</summary>'+products(links)+'</details>').join('');
   const library=panel('nav-library',resources+'<span class="nav-medium">'+text('more')+'</span>'+down+
     '<span class="nav-narrow" aria-label="'+text('menu')+'" role="img">'+icon('hamburger')+'</span>',
     resources+'<span class="nav-compact">'+text('menu')+'</span>',
-    '<div class="nav-compact"><div class="nav-mobile-accounts">'+accounts+'</div>'+misc+'<strong>'+text('resources')+'</strong></div>'+groups.map(topic).join(''));
-  return '<div class="nav-pages">'+catalog+library+'<div class="nav-wide">'+misc+'</div></div>'+
-    '<div class="nav-accounts">'+accounts+'</div>';
+    '<div class="nav-compact"><div class="nav-mobile-accounts">'+personal+business+'</div>'+compact+misc+'<strong>'+text('resources')+'</strong></div>'+groups.map(topic).join(''));
+  return '<div class="nav-pages">'+catalog+library+desktop+'<div class="nav-wide">'+misc+'</div></div>'+
+    '<div class="nav-accounts">'+personal+(services?'':business)+'</div>';
 };
 module.exports.icon=icon;
 module.exports.accountLinks=accountLinks;

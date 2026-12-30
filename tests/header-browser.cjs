@@ -71,8 +71,14 @@ async function run(browser,lang){
         if(document.documentElement.scrollWidth>document.documentElement.clientWidth)issues.push('horizontal overflow');
       }
       const accounts=items.filter(a=>a.closest('.nav-accounts'));
-      if(accounts.length!==(mobile?0:2))issues.push('account buttons');
-      if(!mobile&&accounts.length===2&&Math.abs(accounts[0].offsetTop-accounts[1].offsetTop)>1)issues.push('accounts');
+      if(accounts.length!==(mobile?0:1))issues.push('account buttons');
+      if(!mobile){
+        const account=accounts[0]?.getBoundingClientRect();
+        const language=nav.querySelector('.langbtn').getBoundingClientRect();
+        const rtl=getComputedStyle(nav).direction==='rtl';
+        if(!account||(rtl?language.left<account.right:language.right>account.left))issues.push('language before personal account');
+      }
+      if(items.filter(el=>el.closest('.nav-audience')).length!==(innerWidth>=790?2:0))issues.push('audience dropdowns');
       if(nav.offsetHeight>(mobile?65:90))issues.push(['tall',nav.offsetHeight]);
       return issues;
     });
@@ -104,10 +110,14 @@ async function run(browser,lang){
       return {link:a.className,current:a.getAttribute('aria-current'),backgroundColor,color};
     }));
     const where=lang+' '+page.url()+' '+page.viewportSize().width;
+    if(page.viewportSize().width>724){
+      assert.deepEqual(state.map(a=>[a.link,a.current]),[['personal-link',kind==='personal'?'page':null]],where);
+      assert.equal(await page.locator('.nav-audience .company-link[aria-current="page"]').count(),kind==='company'?1:0,where);
+      return;
+    }
     assert.equal(state.length,2,where);
     assert.deepEqual(state.filter(a=>a.current==='page').map(a=>a.link),[kind+'-link'],where);
     assert.notEqual(state[0].backgroundColor,state[1].backgroundColor,where);
-    if(page.viewportSize().width>724)assert.notEqual(state[0].color,state[1].color,where);
   };
   const currentMenuColors=async()=>{
     const colors={};
@@ -139,6 +149,53 @@ async function run(browser,lang){
       await checkScroll();
       await page.evaluate(()=>window.scrollTo(0,0));
     }
+  }
+  for(const w of [320,390,724,725,789,790,924,925,1024,1100,1366]){
+    await page.setViewportSize({width:w,height:800});
+    const compact=w<790;
+    if(compact)await click('.nav-library>summary');
+    for(const kind of ['personal','business']){
+      const menu=(compact?'.nav-choice':'.nav-audience')+'.nav-'+kind;
+      const title=require('../src/locales/navigation/audiences.json')[lang][kind];
+      await click(menu+'>summary');
+      const panel=(compact?'.nav-library':menu)+' .nav-panel';
+      await fit(panel,w);
+      if(compact){
+        assert.equal(await page.locator('.nav-title').innerText(),title);
+        assert(await page.locator(menu+'>summary').isHidden(),lang+' duplicate heading');
+      }
+      const items=page.locator(panel+' .nav-products a:visible');
+      assert.equal(await items.count(),7,lang+' '+w+' '+kind);
+      await page.locator(panel).evaluate(el=>Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished)));
+      const invalid=await items.evaluateAll(links=>links.flatMap(a=>{
+        const r=a.getBoundingClientRect();
+        return r.left>=0&&r.right<=innerWidth+.5&&r.height>=43&&a.scrollWidth<=a.clientWidth+1?[]:
+          [[a.textContent,r.left,r.right,r.height,a.scrollWidth,a.clientWidth]];
+      }));
+      assert.deepEqual(invalid,[],lang+' '+w+' '+kind+' row size');
+      if(w===390||w===1366)await screenshot(kind+'-'+w);
+      if(compact){
+        await click('.nav-return');
+        assert(await page.locator(menu+'>summary').isVisible());
+      }else await click(menu+' .nav-dismiss');
+    }
+    if(compact)await page.keyboard.press('Escape');
+  }
+  // Use real links on the same document, including the return from a personal
+  // catalog to the company view with no fragment.
+  for(const w of [390,1366]){
+    await page.setViewportSize({width:w,height:800});
+    for(const [kind,dest,visible] of [['personal','services/#home','#home'],['business','services/','#org'],
+        ['personal','services/#pdf','#pdf'],['business','services/#team','#team'],['business','business/account/','#language']]){
+      if(w===390)await click('.nav-library>summary');
+      const menu=(w===390?'.nav-choice':'.nav-audience')+'.nav-'+kind;
+      await click(menu+'>summary');
+      await click(menu+' .nav-products a[href$="/'+dest+'"]');
+      await page.waitForURL(home+dest);
+      await page.locator(visible).waitFor();
+      assert.equal(await page.locator('.nav-section[open]').count(),0);
+    }
+    await page.goto(home);
   }
   for(const w of [390,1024,1280]){
     await measure(w,'home');
@@ -196,7 +253,7 @@ async function run(browser,lang){
         assert(await page.locator('.nav-medium').isVisible());
         assert(await page.locator('.nav-mobile-accounts').isHidden());
         assert(await page.locator('.nav-library .nav-dismiss').isVisible());
-        assert.equal(await page.locator('.nav-compact>a:visible').count(),3);
+        assert.equal(await page.locator('.nav-compact>a:visible').count(),2);
         assert.equal((await page.locator('.nav-library .nav-panel').boundingBox()).width,382);
         // A click over the dimmed page goes to the header backdrop, even over links.
         assert(await page.evaluate(()=>document.elementFromPoint(90,420).matches('.topbar')));

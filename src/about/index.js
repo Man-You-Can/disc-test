@@ -58,7 +58,7 @@ module.exports = function aboutPage(L, { groups, testPaths, labels, languageCoun
   });
   return {
     navKey: 'nav.about', siteName: 'Selfmio', ldType: 'AboutPage', noDate: true,
-    title: a.title, description: a.description, crumbs: [{ name: labels.about }],
+    title: a.title, description: a.description, crumbs: [{ name: labels.aboutCrumb || labels.about }],
     footer: values.testsTitle, content, css, pageJs,
     files: ['src/about/index.js', 'src/about/page.html', 'src/about/page.css', 'src/about/page.js']
   };

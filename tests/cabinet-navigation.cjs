@@ -14,8 +14,24 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
   const at=new URL(file,siteUrl),body=menu[1];
   const desktop=body.match(/<div class="nav-accounts">(.*?)<\/div>/s)?.[1];
   const mobile=body.match(/<div class="nav-compact"><div class="nav-mobile-accounts">(.*?)<\/div>/s)?.[1];
-  assert(desktop&&mobile===desktop,file+' mobile and desktop account links');
-  const links=[...desktop.matchAll(/<a href="([^"]*)" class="(personal|company)-link"([^>]*)>.*?<span>([^<]+)<\/span>(.*?)<\/a>/g)];
+  assert(desktop&&mobile?.startsWith(desktop),file+' personal account');
+  assert(!desktop.includes('company-link'),file+' single desktop account');
+  const offers=require('../src/locales/navigation/audiences.json')[lang];
+  for(const [kind,destinations] of [
+    ['personal',['full-portrait/','extended-report/','pair/','career-test/report/','gift/','services/#pdf','services/#home']],
+    ['business',['business/account/','services/#team','360-feedback/companies/','business/loyalty/employees/','business/loyalty/customers/','business/','services/']]
+  ]){
+    const panels=['nav-choice','nav-section nav-audience'].map(cls=>body.split('class="'+cls+' nav-'+kind+'">')[1]?.split('</details>')[0]);
+    const [compact,wide]=panels.map(panel=>{
+      assert(panel?.includes(offers[kind]),file+' '+kind);
+      return panel.split('<div class="nav-products">')[1]?.split('</div>')[0];
+    });
+    assert(compact&&compact===wide,file+' same service links in both layouts');
+    assert.deepEqual([...wide.matchAll(/<a href="([^"]+)"/g)].map(m=>new URL(m[1],at).href),
+      destinations.map(dest=>new URL('/'+prefix(lang)+dest,siteUrl).href),file+' '+kind);
+    if(kind==='business')assert(wide.startsWith(mobile.slice(desktop.length)),file+' company account first');
+  }
+  const links=[...mobile.matchAll(/<a href="([^"]*)" class="(personal|company)-link"([^>]*)>.*?<span>([^<]+)<\/span>(.*?)<\/a>/g)];
   assert.deepEqual(links.map(m=>m[2]),['personal','company'],file);
   assert.equal(links[0][4],require('../src/locales/navigation/header.json')[lang].account,file);
   assert.equal(links[0][3]+links[0][5],'',file);

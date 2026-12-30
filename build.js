@@ -610,11 +610,11 @@ const navigationGroups = L => {
     ...(process.env.LOYALTY_SITE==='1' && process.env.LOYALTY_VISIBLE==='1' ? require('./src/navigation/loyalty')(L.lang) : [])
   ].filter(Boolean);
 };
-const navHtmlFor = (L, rootRel, cur) => {
+const navHtmlFor = (L, rootRel, cur, page) => {
   const groups = navigationGroups(L);
-  const extra = [hasServices(L) && ['nav.services','services/'], ['nav.about','about/',navLabels[L.lang].about],
+  const extra = [['nav.about','about/',navLabels[L.lang].about],
     feedbackEmail && ['nav.help','help/']].filter(Boolean);
-  return navigation({ L, base:rootRel + pathOf(L.lang), cur, groups, company:cabinet ? cabinet.nav(L) : [], extra, esc });
+  return navigation({ L, base:rootRel + pathOf(L.lang), cur, page, groups, services:hasServices(L), company:cabinet ? cabinet.nav(L) : [], extra, esc });
 };
 // раздел «Тесты» в подвале (с 2026-11-15, по просьбе заказчика; где hasTests): строка над «Материалами о DISC» — тест DISC, «Большая пятёрка» (где есть content.bigfive), «Все тесты»
 const testsFootHtml = (L, base, cur) => { if (!hasTests(L) || !L.content.tests.foot) return ''; const F = L.content.tests.foot;
@@ -1081,7 +1081,7 @@ function writeContentPage(L, sub, opts) {
   const filterNav = html => sub === types.prefix
     ? html.replace(/<a\b[^>]*>[^<]*<\/a>/gi, link => /mbti/i.test(link) ? '' : link)
     : html;
-  const navHtml = filterNav(navHtmlFor(L, rootRel, opts.navKey));
+  const navHtml = filterNav(navHtmlFor(L, rootRel, opts.navKey, sub));
   const footHtml = filterNav(footLinks(L, base));
   const pageFiles = [`src/locales/${L.lang}.json`, 'src/page.html', 'build.js'].concat(opts.files || []);
   const updated = contentDate(L.lang + ':' + sub, [opts.title, opts.description, opts.content].concat(opts.testCopy || []).join('\n'), pageFiles), published = lmNew[L.lang + ':' + sub].p;

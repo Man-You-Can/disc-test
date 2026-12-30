@@ -33,7 +33,11 @@
   .nav-library[data-level] :is(button,a,summary):active{background:var(--soft)}
   .sitenav .nav-library[data-level] .nav-compact>strong,
   .nav-library[data-level=menu] .navmenu,
-  .nav-library[data-level]:not([data-level=menu]) :is(div.nav-compact,.nav-caption>strong:not(.nav-title)),
+  .nav-library:is([data-level=topics],[data-level=pages]) div.nav-compact,
+  .nav-library[data-level]:not([data-level=menu]) .nav-caption>strong:not(.nav-title),
+  .nav-library[data-level=offers] .nav-compact>:not(.nav-choice[open]),
+  .sitenav .nav-library[data-level=offers] .nav-compact .nav-choice>summary,
+  .nav-library[data-level=offers] .navmenu,
   .nav-library[data-level=pages] .navmenu:not([open]){display:none}
   .sitenav .nav-library[data-level] .nav-panel{
     padding:0 10px max(20px,env(safe-area-inset-bottom));text-align:start;
@@ -60,12 +64,15 @@
   .nav-return svg{width:24px;height:24px}
   [dir=rtl] .nav-return svg{transform:scaleX(-1)}
   .nav-library[data-level] .nav-mobile-accounts{padding-bottom:10px;margin-bottom:10px}
-  .sitenav .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary,.navdrop a){
+  .sitenav .nav-library[data-level] :is(.nav-compact a,.nav-choice>summary,.nav-materials,.navmenu summary,.navdrop a){
     display:flex;align-items:center;width:100%;text-align:start;gap:13px;
     min-height:60px;border:0;padding:9px 10px;white-space:normal;overflow-wrap:anywhere;
     font:500 16px/1.32 var(--font-body);border-radius:13px;cursor:pointer
   }
   .sitenav .nav-library[data-level=pages] .navmenu>summary{display:none}
+  .nav-library[data-level] .nav-choice .nav-i-down{display:none}
+  .sitenav .nav-library[data-level] .nav-products a{min-height:50px;padding:12px 10px;font-size:15px;font-weight:400}
+  .sitenav .nav-library[data-level] .nav-products :is(.company-link,a:last-child){font-weight:600}
   .nav-library[data-level] .nav-materials{background:transparent;color:var(--ink)}
   .nav-library[data-level] .nav-materials small{display:block;font:400 13px/1.38 var(--font-body);color:var(--muted);margin:3px 0 0}
   .sitenav .nav-library[data-level] .nav-mark.nav-touch,.nav-library[data-level] .nav-account-mark{
@@ -82,10 +89,10 @@
   .nav-library[data-level] .nav-compact>a:has(.nav-i-help){--tone:var(--d)}
   .nav-library[data-level] .nav-compact :is(.nav-mark,.nav-account-mark) svg{width:21px;height:21px}
   .nav-library[data-level] .navmenu summary::before,.nav-library[data-level] .navmenu .nav-i-down{display:none}
-  .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary,.navdrop a:not(:first-child))::after{
+  .nav-library[data-level] :is(.nav-compact a:not(.nav-products a:last-child),.nav-choice>summary,.nav-materials,.navmenu summary,.navdrop a:not(:first-child))::after{
     content:"";width:8px;height:8px;margin-inline:auto 6px;flex:none;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)
   }
-  [dir=rtl] .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary,.navdrop a)::after{transform:rotate(135deg)}
+  [dir=rtl] .nav-library[data-level] :is(.nav-compact a:not(.nav-products a:last-child),.nav-choice>summary,.nav-materials,.navmenu summary,.navdrop a)::after{transform:rotate(135deg)}
   .nav-library[data-level] .navdrop{padding:0;margin:0;border:none}
   .sitenav .nav-library[data-level] .navdrop a{min-height:50px;padding:12px 10px;font-size:15px;font-weight:400}
   .sitenav .nav-library[data-level] .navdrop a:first-child{
@@ -98,7 +105,7 @@
   .nav-library[data-level] .navdrop a:nth-child(n+3)::before{content:"";position:absolute;inset:0 10px auto;height:1px;background:var(--line)}
 }
 @media screen and (max-width:355px){
-  .sitenav .nav-library[data-level] :is(.nav-compact a,.nav-materials,.navmenu summary){gap:10px;font-size:15px;padding-inline:7px}
+  .sitenav .nav-library[data-level] :is(.nav-compact a,.nav-choice>summary,.nav-materials,.navmenu summary){gap:10px;font-size:15px;padding-inline:7px}
   .nav-library[data-level] .nav-materials small{font-size:12px}
   .nav-library[data-level] .nav-caption{font-size:18px}
 }
