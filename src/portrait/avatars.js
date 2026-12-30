@@ -1,50 +1,94 @@
-// Small geometric illustrations designed for a 28–88 px circle.
- const creatures=(()=>{
-   const ink='#1c2a43',ivory='#fff6df';
-   const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
-   const oval=(x,y,rx,ry,c,angle=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" transform="rotate('+angle+' '+x+' '+y+')"/>';
-   const p=(d,c)=>'<path fill="'+c+'" d="'+d+'"/>';
-   const stroke=(d,c,w=2)=>'<path d="'+d+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none"/>';
-   const pair=s=>s+'<g transform="translate(100 0) scale(-1 1)">'+s+'</g>';
-   const eyes=(x,y,r=3.35,color=ink)=>pair(circle(x,y,r,color)+circle(x-0.8,y-1.1,r*.32,'white'));
-   const nose=p('M44 62 Q44 59 50 59 T56 62 Q54 67 50 67 T44 62',ink);
-   const smile=stroke('M50 66v2q-3 6-8 2m8-2q3 6 8 2',ink,2.1);
-   const fox=pair(p('M16 49 Q9 34 12 13 Q13 9 18 12 Q34 18 42 32','#bf4821')+p('M20 42 17 20 34 33','#512d37'))+
-     p('M9 62 Q15 45 26 34 Q37 23 50 24 Q70 23 82 44 L93 62 L82 64 L85 68 Q69 80 50 85 Q31 80 15 68 L18 64Z','#ff8736')+
-     p('M50 85 Q33 81 15 68 L19 65 L9 62 Q25 51 35 56 Q42 59 50 67 Q58 59 65 56 Q75 51 93 62 L82 65 L85 68 Q67 82 50 85',ivory)+
-     pair(stroke('M29 43l5-3',ivory,3))+eyes(33,50,3.8)+p('M43 63 Q44 60 50 60 T57 63 Q53 70 50 70 T43 63',ink)+stroke('M50 68v4m-5 0q5 5 10 0',ink,2);
-   const owl=p('M15 25 L18 13 Q35 22 50 22 Q65 22 82 13 L85 25 L83 53 Q81 88 50 88 Q19 88 17 53Z','#544787')+
-    oval(50,65,21,23,'#b3a5ed')+pair(stroke('M35 72l4 4 4-4m-1 8 3 2 3-2','#615493',2.4))+
-    pair(circle(33,46,22,'#8273c4')+circle(33,46,18,ivory)+circle(33,46,11,'#f5bb3e')+circle(33,46,8,ink)+circle(31,43,3,'white'))+
-    p('M43 57 50 52 57 57 50 67Z','#ed8528');
-   const bear=pair(circle(24,30,14,'#905539')+circle(24,30,8,'#562e24'))+oval(50,55,36,32,'#b36a3f')+
-    oval(50,65,19,16,'#ffdea2')+eyes(35,47,3.8)+smile+p('M42 59Q42 55 50 55T58 59Q56 66 50 66T42 59',ink)+
-    pair(stroke('M31 38l4-1','#703721',2.5));
-   const rabbit=pair(oval(34,35,11,30,'#fff9ed',-13)+oval(34,32,5.5,20,'#ffb0ac',-13))+
-    oval(50,61,34,27,'#fff9ed')+pair(oval(26,65,6,3,'#f4ada7'))+
-    eyes(35,57)+smile+p('M45 62Q45 60 50 60T55 62L50 67Z','#e98982');
-   const cat=pair(p('M15 53Q11 36 17 16Q18 13 22 15L45 31Z','#263a58')+p('M22 39 22 23 35 32Z','#ef9c9b'))+
-    oval(50,55,36,30,'#263a58')+p('M23 70Q39 70 50 49Q57 69 77 70Q68 85 50 85Q33 85 23 70',ivory)+
-    pair(circle(34,50,8,'#93e4bd')+oval(34,50,3.8,7,ink)+circle(32,47,1.8,'white')+
-    stroke('M27 61 8 59M28 66 10 70','#7392bb',2.4))+smile+p('M45 62Q45 60 50 60T55 62L50 67Z','#ef959e');
-   const panda=pair(circle(24,29,15,ink))+oval(50,55,36,32,'#fffdf7')+
-    pair(oval(33,51,10.5,14,ink,34)+circle(35,49,3.5,'white')+circle(35,50,2,ink)+
-    oval(24,64,5,2.6,'#ffa6a1'))+nose+smile;
-   const raccoon=pair(p('M15 46Q8 25 15 14Q24 11 42 30Z','#47566b')+p('M20 36 19 21 32 29Z','#ffba9b'))+
-    p('M7 61Q25 23 50 23Q75 23 93 61Q82 79 50 85Q18 79 7 61','#92a9ba')+
-    p('M7 61Q19 37 32 37Q40 37 50 51Q60 37 68 37Q81 37 93 61Q79 80 50 85Q21 80 7 61',ivory)+
-    pair(p('M10 60Q32 26 48 59Q39 78 19 67Z','#29394f')+circle(33,55,4.2,ink)+circle(32,54,1.8,'white'))+
-    oval(50,68,14,11,ivory)+nose+smile;
-   return {
-     fox:['Лиса','#ffe1b5',fox],owl:['Сова','#e3dafa',owl],bear:['Медведь','#b7ecdc',bear],
-     rabbit:['Заяц','#f9d1da',rabbit],cat:['Кот','#ffe398',cat],raccoon:['Енот','#cce6ff',raccoon],
-     panda:['Панда','#bcebe6',panda],letters:['Инициалы','#e1eaff','']
-   };
- })();
- function portraitAvatar(key,data){
-   const [label,bg,art]=creatures[key]||creatures.letters;
-   const initials=[data.first,data.last].map(s=>[...s.trim()][0]||'').join('').toLocaleUpperCase('ru').slice(0,4);
-   const mark=initials?'<text x="50" y="65" text-anchor="middle" fill="#2851ad" style="font:600 41px var(--font-body)">'+esc(initials)+'</text>':
-     '<circle cx="50" cy="36" r="15" fill="#6486ce"/><path d="M22 80a28 26 0 0 1 56 0" fill="#6486ce"/>';
-   return '<svg viewBox="0 0 100 100" class="user-avatar" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="'+bg+'"/>'+(art||mark)+'</svg>';
- }
+// The API stores the original IDs. Keep them stable when changing the artwork
+// or the display order. Each SVG is also used in the 24 px navigation tab.
+const avatars=(()=>{
+ const names=T.settings.avatarNames;
+ const path=(fill,d)=>'<path fill="'+fill+'" d="'+d+'"/>';
+ const disc=(fill,x,y,r)=>'<circle fill="'+fill+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+ const sky=fill=>path(fill,'M0 0H100V100H0Z');
+ const peaks=sky('#bad6e6')+
+   disc('#fff4ce',26,34,13)+
+   path('#809fb9','M0 48 13 40 35 58 76 41 83 44 100 29V100H0Z')+
+   path('#f7faf6','M0 81 30 47 37 44 55 18 61 24 74 47 81 49 100 74V100H0Z')+
+   path('#6288a6','M0 81 30 47 37 44 55 18 41 50 52 41 46 61 62 47 81 70V100H0Z')+
+   path('#294d70','M55 18 61 24 74 47 81 49 100 74V100H42L58 65 67 61 58 44 67 50 56 33 51 39Z')+
+   path('#3d667e','M0 55 20 64 41 81 62 86 100 83V100H0Z')+
+   path('#193850','M0 72 26 79 42 86 63 77 78 73 100 56V100H0Z');
+ const dunes=sky('#f5d6ac')+
+   disc('#fff7df',63,34,17)+
+   path('#c67750','M0 41Q25 37 56 55L100 61V100H0Z')+
+   path('#e8a365','M0 48C43 70 60 33 100 41V100H0Z')+
+   path('#a54e36','M0 70C34 56 57 59 81 42Q62 59 61 66L100 73V100H0Z')+
+   path('#ffd08a','M0 54C36 53 53 74 100 70V100H0Z')+
+   path('#bd6240','M0 55Q26 57 42 70T100 84V100H0Z')+
+   path('#763b34','M0 94C26 76 62 89 100 58V100H0Z');
+ const pine=(x,y,h)=>{
+   const half=Math.round(h/5);
+   return 'M'+x+' '+y+'l-'+half+' '+h+'h'+(2*half)+'Z';
+ };
+ const forest=sky('#d3e2d6')+
+   path('#99b7aa','M0 16Q17 18 38 38T100 55V100H0Z')+
+   path('#719b8d','M0 68Q30 62 57 43T100 22V100H0Z')+
+   path('#e9efdb','M0 59H100V100H0Z')+
+   path('#467869',pine(11,28,40)+pine(38,42,23)+pine(50,49,15)+pine(81,31,34)+pine(92,22,44))+
+   path('#467869','M0 55 59 64 0 70ZM100 54 62 64 100 69Z')+
+   path('#85b7ab','M0 67 85 72 47 74 100 79V100H0Z')+
+   path('#22544d',pine(25,15,56)+pine(13,40,30)+pine(33,50,21)+pine(75,41,34)+pine(90,27,48))+
+   path('#22544d','M0 65 55 73 0 82ZM100 63 49 80 100 87Z')+
+   path('#123c3c',pine(6,24,52)+pine(85,49,37))+
+   path('#123c3c','M0 70 100 88V100H0ZM100 76 54 100H100Z');
+ const city=sky('#acaac9')+
+   path('#e1c4c0','M0 35H100V100H0Z')+
+   path('#ffe0be','M0 47H100V100H0Z')+
+   path('#777d9e','M0 44H11V61H20V36H34V69H55V53H73V29H84V48H100V100H0Z')+
+   path('#414e74','M4 100V51H23V100M36 100V24L58 14V100M63 100V43L81 48V100')+
+   path('#202e50','M0 62H13V100H0ZM23 100V51L30 55V100M49 100V18L58 14V100M73 100V46L81 48V100M85 100V56H100V100')+
+   path('#ffdfa2','M40 31h5v4h-5ZM40 42h5v4h-5ZM40 62h5v4h-5ZM15 57h5v4h-5ZM66 53h4v4h-4ZM66 62h4v4h-4ZM87 63h5v4h-5Z')+
+   path('#162540','M0 83H18V74H32V69H38V78H53V72H68V84H76V65H91V76H100V100H0Z');
+ const sail=sky('#70b2ba')+
+   path('#abd6d0','M0 48Q40 52 100 37V100H0Z')+
+   path('#267b8a','M0 63H100V100H0Z')+
+   path('#fdf9e9','M53 12Q33 28 22 61L53 56ZM57 29 78 61 57 58Z')+
+   path('#d6e8df','M53 12Q38 36 37 59L22 61Z')+
+   path('#16465b','M16 65Q50 68 84 64L72 75H26Z')+
+   path('#72babc','M0 75 87 76 26 81 0 80Z')+
+   path('#1a5e72','M0 79 70 88 100 81V100H0Z')+
+   path('#fdf9e9','M29 79 64 78 48 81ZM40 85 60 84 51 87Z');
+ const bridge=sky('#f4dcbc')+
+   path('#d7ad8a','M0 44 22 52 36 62 67 53 100 36V100H0Z')+
+   path('#849299','M0 54 27 66 64 62 100 49V100H0Z')+
+   path('#446472','M0 72H100V100H0Z')+
+   '<path stroke="#a14630" stroke-width="3" fill="none" d="M-5 56Q16 49 33 22Q55 74 84 39L102 52M19 41V60M48 46V66M61 52V67M73 49V67"/>'+
+   path('#a14630','M27 86V17H33V86ZM38 86V22H43V86ZM33 25H39V30H33ZM33 40H39V45H33ZM81 75V34H86V75Z')+
+   path('#713738','M33 17 36 20V86H33ZM43 22 45 24V86H43ZM0 55 100 66V70L0 63Z')+
+   path('#a6b0a9','M12 78 59 80 15 82ZM56 74 100 75 71 77Z')+
+   path('#253e51','M0 71 22 77 48 82 66 97 100 79V100H0Z');
+ const lighthouse=sky('#233957')+
+   disc('#f9eacf',31,23,2.4)+disc('#e6edf2',14,41,1.4)+disc('#e6edf2',76,18,1.5)+
+   path('#476282','M0 59 20 55 40 65 70 59 100 49V100H0Z')+
+   path('#f7d186','M60 33 0 28V54L60 39Z')+
+   path('#162940','M0 70H100V100H0ZM51 31 61 22 71 31ZM54 32H68V42H54ZM50 40H72V45H50Z')+
+   path('#fff2ce','M57 32H65V40H57ZM55 45H67L72 78H50Z')+
+   path('#8799aa','M63 45H67L72 78H63Z')+
+   path('#132238','M57 53H60V59H57ZM0 96 24 87 33 77 54 71 76 73 85 66 100 64V100H0Z')+
+   path('#738ea9','M0 76 43 77 0 80ZM10 83H30L21 85Z');
+ return {
+   letters:{label:names.initials,art:''},
+   bear:{label:names.peaks,art:peaks},
+   fox:{label:names.dunes,art:dunes},
+   raccoon:{label:names.forest,art:forest},
+   owl:{label:names.city,art:city},
+   cat:{label:names.sail,art:sail},
+   rabbit:{label:names.bridge,art:bridge},
+   panda:{label:names.lighthouse,art:lighthouse}
+ };
+})();
+function portraitInitials(data){
+ const initials=[data.first,data.last].map(s=>[...s.trim()][0]||'').join('').toLocaleUpperCase(T.lang).slice(0,4);
+ const mark=initials?'<text x="50" y="64" text-anchor="middle" fill="#294674" style="font:600 39px var(--font-body)">'+esc(initials)+'</text>':
+   '<circle cx="50" cy="36" r="15" fill="#506d94"/><path d="M22 80a28 26 0 0 1 56 0" fill="#506d94"/>';
+ return '<circle cx="50" cy="50" r="50" fill="#dfe9f6"/>'+mark;
+}
+function portraitAvatar(key,data){
+ const {art}=Object.hasOwn(avatars,key)?avatars[key]:avatars.letters;
+ return '<svg viewBox="0 0 100 100" class="user-avatar" aria-hidden="true">'+(art||portraitInitials(data))+'</svg>';
+}

@@ -71,7 +71,9 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    T.j=j;
    const settings=require('../locales/portrait/settings.json');
    const strings=settings[lang];
-   if(!strings||Object.keys(settings.en).some(k=>!strings[k]||/[<>]/.test(strings[k]))||strings.animals.split(',').length!==8)throw Error('Missing settings translation '+lang);
+   if(!strings||Object.keys(settings.en).some(k=>!strings[k]||/[<>]/.test(strings[k])))throw Error('Missing settings translation '+lang);
+   const labels=Object.keys(settings.en.avatarNames).map(key=>strings.avatarNames[key]);
+   if(new Set(labels).size!==8||labels.some(v=>typeof v!=='string'||!v.trim()||/[<>]/.test(v)))throw Error('Invalid avatar labels '+lang);
    T.settings={...strings,tests:Object.fromEntries(tests.map(t=>[t.kind,t.name]))};
    T.eraseInfo=strings.erase;
    for(const name of ['privacy','consent'])docs[name]=[...docs[name],strings.policy];

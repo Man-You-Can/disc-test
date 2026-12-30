@@ -70,7 +70,8 @@ for(const lang of config.languages){
  const bundle=read('portrait/journey.js'),client=read('portrait/portrait.js');
  const settings=require('../src/locales/portrait/settings.json')[lang];
  assert(client.includes(JSON.stringify(settings.title))&&client.includes('#settings'));
- assert.equal(new Set(settings.animals.split(',')).size,8);
+ assert.equal(new Set(Object.values(settings.avatarNames)).size,8);
+ assert(client.includes(JSON.stringify(settings.avatarNames)),lang+' avatar labels');
  for(const key of ['tips','news','offers','language','reminder','end','save'])assert(client.includes(JSON.stringify(settings[key])),lang+' '+key);
  new vm.Script(bundle);
  const J=JSON.parse(bundle.match(/^const J=(.*);$/m)[1]);

@@ -35,8 +35,8 @@ function openSettings(){
  document.title=S.title+' · Selfmio';
  const mail=['tips','news','offers'];
  const languages=Object.entries(langNames).map(([k,v])=>'<option value="'+k+'" lang="'+k+'"'+(s.language===k?' selected':'')+'>'+v+'</option>').join('');
- const choices=Object.keys(creatures).map((id,i)=>{
-   const label=esc(S.animals.split(',')[i]);
+ const choices=Object.entries(avatars).map(([id,option])=>{
+   const label=esc(option.label);
    return '<label class="avatar-choice" title="'+label+'"><input type="radio" name="avatar" value="'+id+'" aria-label="'+label+'"'+(id===s.avatar?' checked':'')+'><span class="crop">'+portraitAvatar(id,s)+'</span><i>'+icon('check',12)+'</i></label>';
  }).join('');
  const fields=['first','last'].map(key=>'<label>'+esc(S[key])+'<input autocomplete="'+(key==='first'?'given-name':'family-name')+'" type="text" name="'+key+'" value="'+esc(s[key])+'" placeholder="'+esc(S.optional)+'" maxlength="60" dir="auto"></label>').join('');
