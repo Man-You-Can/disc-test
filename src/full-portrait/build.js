@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
 const icon=require('./icons'),intl=require('./international');
+const socialLinks=require('../navigation/social-links');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const icons=s=>s.replace(/@@(\w+)@@/g,(_,name)=>icon(name));
 const price=require('../portrait/model')().price;
@@ -33,7 +34,7 @@ function build(out,{L,endpoint,blocks,canonical,fonts,typography,alternates,lang
  new vm.Script(script);
  const style=[read('landing.css'),read('gallery.css'),':root{--head:'+typography.head+';font-family:'+typography.body+'}',read('languages.css')].join('\n');
  const data={...labels,hl,dir,alternates,languageLinks,apiOrigin:endpoint?new URL(endpoint,canonical).origin:'',canonical,fonts,
-   css:resource('css',style),js:resource('js',script),
+   css:resource('css',style),js:resource('js',script),socials:socialLinks(lang).html,
    brand:read('brand.svg').trim().replace('width="48" height="48"','aria-hidden="true"')+'Selfmio'};
  const html=icons(read('landing.html')).replace(/\{\{(\w+)\}\}/g,(_,name)=>{
    if(typeof data[name]!=='string')throw Error('Missing '+name+' for '+lang);

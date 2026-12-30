@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Inline both icons so standalone pages work without external image requests.
+// Inline the icons so standalone pages work without external image requests.
 function link(name, url) {
   const id = name.toLowerCase();
   const icon = fs.readFileSync(path.join(__dirname, '../assets', id + '.svg'), 'utf8').trim();
@@ -13,16 +13,14 @@ function link(name, url) {
 
 const youtube = link('YouTube', 'https://www.youtube.com/@Selfmio');
 const instagram = link('Instagram', 'https://www.instagram.com/selfmio/');
-
-// Preserve the single YouTube link and its layout on Russian pages.
-const single = { html: youtube, container: '.youtube-link', anchor: '.youtube-link' };
-const pair = {
-  html: '<span class="social-links" style="display:inline-flex;align-items:center;flex:none">' + youtube + instagram + '</span>',
-  container: '.social-links',
-  anchor: '.social-links a'
-};
+const linkedin = link('LinkedIn', 'https://www.linkedin.com/company/selfmio/');
 
 module.exports = function socialLinks(lang) {
   if (!lang) throw new Error('Missing footer language');
-  return lang === 'ru' ? single : pair;
+  const links = youtube + (lang === 'ru' ? '' : instagram) + linkedin;
+  return {
+    html: '<span class="social-links" style="display:inline-flex;align-items:center;flex:none">' + links + '</span>',
+    container: '.social-links',
+    anchor: '.social-links a'
+  };
 };
