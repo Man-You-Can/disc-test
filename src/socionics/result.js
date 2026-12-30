@@ -74,7 +74,7 @@ function socionicsResult(stage,d,scores,pay,code){
    </dialog>
    <dialog id="sc-pair-view" aria-label="${u.compare}">${close}
     <div class="overline">${u.nearest}</div><h2>${name}</h2>
-    <label>${u.withType}<select class="ym-disable-keys">${d.profiles.map((other,i)=>i===id?'':`<option value="${i}">${other.label}</option>`).join('')}</select></label>
+    <label class="sc-picker">${u.withType}<select class="ym-disable-keys">${d.profiles.map((other,i)=>i===id?'':`<option value="${i}">${other.label}</option>`).join('')}</select></label>
     <div class="related" aria-live="polite"></div>
     <button class="secondary">${d.products.socduo.title} · ${d.products.socduo.money} ${icon('right')}</button>
    </dialog>

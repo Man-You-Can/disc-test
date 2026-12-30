@@ -96,7 +96,7 @@ function startSocionics(data){
  $('start').onclick=start;$('resume').onclick=render;
  const link=document.createElement('button');link.className='sc-text';link.textContent=d.copy;
  link.onclick=async()=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);link.textContent=d.copied}catch{link.textContent=url}};
- $('compare').after(' ',link);
+ $('compare').after(link);
  try{
    const s=JSON.parse(sessionStorage.getItem(store));
    if(s&&Number.isInteger(s.step)&&s.step>=0&&s.step<=8&&s.answers.length===32&&s.answers.every((v,k)=>(k>=4*s.step&&v===null)||(Number.isInteger(v)&&v>=0&&v<=4))){

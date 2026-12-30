@@ -179,6 +179,19 @@ async function browser(){
   };
   await buy('socionics');
   assert.equal(orders[0].code,width===320?'SC2.1616161615':width===390?'SC2.3216323215':'SC1.32323232');
+  const spacing=await p.locator('#compare').evaluate(section=>{
+    const rect=sel=>section.querySelector(sel).getBoundingClientRect();
+    const a=rect('#sc-compare'),b=rect('.sc-text');
+    const arrows=Array.from(section.querySelectorAll('select'),select=>{
+      const arrow=getComputedStyle(select.parentElement,'::after');
+      return parseFloat(getComputedStyle(select).paddingInlineEnd)>=36&&parseFloat(arrow.marginInlineEnd)>=14&&arrow.pointerEvents==='none';
+    });
+    return {arrows,overflow:section.scrollWidth-section.clientWidth,stack:b.top>=a.bottom,
+      gap:b.top>=a.bottom?b.top-a.bottom:Math.max(a.left-b.right,b.left-a.right)};
+  });
+  assert.deepEqual(spacing.arrows,[true,true]);
+  assert(spacing.overflow<=1&&spacing.gap>=(spacing.stack?9:20),lang+' comparison spacing '+width);
+  if(width<=620)assert(spacing.stack);
   await p.selectOption('#sc-first','0');await p.selectOption('#sc-second','0');await p.click('#sc-compare');
   assert((await p.locator('#sc-comparison').textContent()).includes(local.profiles[0].label+local.and+local.profiles[0].label));
   await p.selectOption('#sc-second','15');assert(!await p.isVisible('#sc-socduo'));
