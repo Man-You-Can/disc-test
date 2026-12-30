@@ -2123,6 +2123,8 @@ for (const L of locales) {
       if (C.careerTest) {
         writeContentPage(L, testPaths.career, careerTest.page(L, escFull, {endpoint:payEndpoint, site:cfg.siteUrl, minutes:offerMinutes, regular:langPair(L)[0], price:langPair(L)[1], lang:L.lang, currency:L.content.services.currency, labels:C.careerTest.checkout}));
         careerTest.copySamples(path.join(OUT, pathOf(L.lang), testPaths.career),L.lang);
+        const poster = require('./src/locales/career-test-video/'+L.lang+'.json').poster;
+        fs.copyFileSync(path.join(SRC,'test-video',poster), path.join(OUT,pathOf(L.lang),poster));
         const {pages,size}=paperFiles['career-test-'+L.lang+'.pdf'];
         const form=makePaper('career','../../',t('pages.pdf.meta',{pages,size:fmtSize(size)}));
         for (const [slug, article] of careerGuide(L).guides(escFull, bigfiveCss, form))

@@ -11,6 +11,7 @@ function copySamples(dir,lang) {
 }
 function page(L, esc, payment=null) {
   const t = L.content.careerTest, guide = require('./guide')(L);
+  const video = require('../test-video/career-test')(L.lang);
   const {keys, order, pairKey} = model();
   for (const [i, k] of keys.entries()) {
     if (t.groups[k].items.length !== 5) throw Error('Career questions ' + k);
@@ -44,6 +45,7 @@ function page(L, esc, payment=null) {
         ${read('landscape.svg')}
       </section>
       ${require('../test-guide').preview(L,'career',esc)}
+      ${video.html}
       <section class="ct-section"><h2>${esc(t.directions)}</h2><p class="ct-explain">${esc(t.intro)}</p>
         <ul class="ct-groups">${groups}</ul>
       </section>
@@ -67,8 +69,8 @@ function page(L, esc, payment=null) {
     crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:t.nav}],
     application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,
       offers:{'@type':'Offer',price:'0',priceCurrency:payment.currency}},
-    files:['build.js','model.js','legacy.json','client.js','report.js','checkout.js','icons.js','style.css','report.css','guide.js','guide.css','guide.'+L.lang+'.json','landscape.svg',...samples.map(f=>asset(L.lang,f))].map(f=>'src/career-test/'+f),
-    testCopy:literal(t), content, css:read('style.css')+'\n'+read('report.css')+'\n'+guide.styles,
-    pageJs:`(${read('client.js')})(${literal({...copy,groups:groupData,pairs})},(${model.toString()})(),${icon.toString()},${read('report.js')},${literal(samples)},${read('checkout.js')},${literal(payment)});` };
+    files:['build.js','model.js','legacy.json','client.js','report.js','checkout.js','icons.js','style.css','report.css','guide.js','guide.css','guide.'+L.lang+'.json','landscape.svg',...samples.map(f=>asset(L.lang,f))].map(f=>'src/career-test/'+f).concat(video.files),
+    testCopy:literal(t), content, css:read('style.css')+'\n'+read('report.css')+'\n'+guide.styles+video.css,
+    pageJs:`(${read('client.js')})(${literal({...copy,groups:groupData,pairs})},(${model.toString()})(),${icon.toString()},${read('report.js')},${literal(samples)},${read('checkout.js')},${literal(payment)});`+video.js };
 }
 module.exports = {page,copySamples};
