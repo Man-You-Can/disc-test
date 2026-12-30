@@ -52,8 +52,8 @@ function mountPortrait(endpoint,blocks,T){
    const el=$('#msg');el.textContent=s;el.hidden=!s;el.classList.toggle('alert',alert);
    if(s)el.scrollIntoView({block:'nearest'});
  }
- async function api(op,body={}){
-   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,settings:1,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal:AbortSignal.timeout(30000)});
+ async function api(op,body={},signal=AbortSignal.timeout(30000)){
+   const r=await fetch(endpoint+'/portrait/'+op,{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,settings:1,journey:records?1:undefined,discChart:1,lang:T.lang,sessionMode:'cookie',sessionId}),signal});
    if(op==='settings'&&r.status>=500)throw Error(T.settings.saveFailed);
    if(op==='file'&&r.ok&&r.headers.get('content-type')?.startsWith('application/pdf'))return r.blob();
    const x=await r.json();
@@ -437,9 +437,39 @@ function mountPortrait(endpoint,blocks,T){
       await refresh();msg(T.preparing);poll(0);
    });
  }
- async function refresh(){
+ // This view never assumes a guest session and never reads a cached account.
+ // Keep private, password-protected entries out of the preview.
+ function previewDevice(){
+   const status=root.querySelector('#connecting');
+   if(!status||location.hash&&location.hash!=='#home')return;
+   const panel=document.createElement('section');
+   panel.id='device-preview';
+   panel.className='panel';
+   const rows=read().filter(x=>x.kind!=='anxiety').map(x=>{
+     const extra=records?.extra(x.kind);
+     const name=extra?records.title(x.kind):M.titles[x.kind];
+     const summary=extra?records.show(x):chart(x)+'<p>'+esc(M.summary(x))+'</p>';
+     return '<details class="line"><summary>'+esc(name)+' · '+esc(date(x.at))+'</summary><div>'+summary+'</div></details>';
+   }).join('');
+   panel.innerHTML=(rows?'<h2>'+esc(T.device)+'</h2>'+rows:'')+
+     '<div class="row"><a class="btn" href="../tests/">'+esc(T.allTests)+'</a><small role="status">'+esc(T.loading)+'</small></div>';
+   status.replaceWith(panel);
+ }
+ async function initialSession(){
+   // WebKit can reject with AbortError on timeout. Check our own signal.
+   const deadline=AbortSignal.timeout(2200);
+   try{return await api('me',{},deadline)}
+   catch(error){
+     if(!deadline.aborted||!root.hasChildNodes())throw error;
+     return api('me',{},AbortSignal.timeout(7800));
+   }
+ }
+ async function refresh(initial=false){
    const legacy=!sessionId&&get(session,true);
-   const result=await api('me',legacy?{legacy}:{});
+   // Migrating an old token, following a login link and returning from payment
+   // must remain single requests, as must every operation that changes data.
+   const result=initial&&!legacy&&!sessionId?await initialSession():await api('me',legacy?{legacy}:{});
+   if(initial&&!root.hasChildNodes())return;
    clearLegacy();
    sessionId=result.sessionId||'';
    account=result.guest?null:result;
@@ -464,7 +494,7 @@ function mountPortrait(endpoint,blocks,T){
    $('#err').textContent='';
    try{await fn()}
    catch(e){
-     const reason=e instanceof TypeError||e.name==='TimeoutError'?T.offline:e.message;
+     const reason=e instanceof TypeError||e.name==='TimeoutError'||e.name==='AbortError'?T.offline:e.message;
      if(dialog.open)$('#err').textContent=reason;else msg(reason,true);
    }finally{busy=false;auth.disabled=false;if(submit)submit.disabled=false}
  }
@@ -566,7 +596,9 @@ function mountPortrait(endpoint,blocks,T){
        const ticket=loginTicket;loginTicket=null;
        return await openEmail(ticket);
      }
-     await refresh();
+     const preview=!order&&(!location.hash||location.hash==='#home')?setTimeout(previewDevice,350):null;
+     try{await refresh(!order)}finally{clearTimeout(preview)}
+     if(!root.hasChildNodes())return;
      if(records&&!order&&location.hash==='#save'){
        history.replaceState(null,'',location.pathname);
        if(fresh().length)importPanel();
@@ -577,7 +609,7 @@ function mountPortrait(endpoint,blocks,T){
        const target=document.getElementById(location.hash.slice(1));
        target?.scrollIntoView({block:'start'});
      }
-   }catch(e){render();throw e}
+   }catch(e){if(root.hasChildNodes())render();throw e}
    if(order){
      if(failed)msg(T.failed,true);
      else{msg(account?T.verifying:T.orderEmail);poll(0)}

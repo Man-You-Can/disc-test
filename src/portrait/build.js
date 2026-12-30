@@ -111,7 +111,8 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  const js=['(()=>{',read('model.js'),read('../bigfive.js').split('function initBigFive(')[0],read('../career-test/model.js').split('module.exports')[0],accountHeader.script,accountCounter,read('trail.js'),read('route.js').split('if(typeof module')[0],client,
    'mountPortrait('+JSON.stringify(endpoint)+','+blocks+','+literal(T)+');})();'].join('\n');
  new (require('node:vm').Script)(js);
- const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
+ // The anonymous preflight and the credentialed request can use different connection pools.
+ const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,APIORIGIN:new URL(endpoint,'https://api.disc-test.org').origin,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
    OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css+'\n'+read('settings.css')+require('../full-portrait/build').css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
