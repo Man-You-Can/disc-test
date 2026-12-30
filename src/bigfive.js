@@ -228,7 +228,7 @@ function initBigFive(o){
       if(miss >= 0){ $('bfErr').hidden = false; var li = $('bfI' + (from + miss)); if(li) try{ li.scrollIntoView({behavior: 'smooth', block: 'center'}); }catch(e){} return; }
       if(p < PAGES - 1) return page(s, p + 1);
       var r = {a: s.a, d: Date.now()};
-      lsSet('disc.bfLast', r); lsSet('disc.bf', null); track('bf-finish');
+      lsSet('disc.bfLast', r); lsSet('disc.bf', null); track('bf-finish');window.testPath?.('bigfive');
       if (s.fromCareer === true && answered(s) === N) track('career-bf-finish');
       const tr=score(r).tr, keys=Array.from('OCEAN');
       const k=keys.reduce((a,b)=>Math.abs(tr[a]-50)>=Math.abs(tr[b]-50)?a:b);

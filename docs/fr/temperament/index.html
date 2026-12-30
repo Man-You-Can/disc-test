@@ -1440,7 +1440,69 @@ h3.bf-fq{font-size:17px;margin:18px 0 6px}
   .topbar:has(.test-counter) .tools{gap:8px}
 }
 </style>
-<script defer src="/result-email-fr-730e90db59258d.js"></script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
+<script defer src="/result-email-fr-730e90db59258d.js"></script><script>(function testPath(config, kinds) {
+  if (!config || location.hostname !== config.host || navigator.webdriver ||
+      window.self !== window.top || /\bClaude\//.test(navigator.userAgent)) return;
+  const key = 'selfmio.testPath.v1';
+  const day = () => Math.floor((Date.now() + 10800000) / 86400000);
+  const noop = () => {};
+  const allowed = () => {
+    const consent = (localStorage.getItem('disc.consent') || '').replace(/"/g, '');
+    return localStorage.getItem('disc.nostat') !== '1' && consent !== 'essential' &&
+      (!config.optin || consent === 'analytics');
+  };
+  function read() {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+  }
+  function change(fn) {
+    const run = () => { try { if (allowed()) fn(read()); } catch {} };
+    try {
+      if (navigator.locks) return void navigator.locks.request(key, run).catch(noop);
+      run();
+    } catch {}
+  }
+  const inFlight = new Set();
+  function send(event) {
+    // Rebuild an allowlisted payload even for a retry from local storage.
+    const {id, test, prev, date, same, gaps} = event;
+    if (!kinds.includes(test) || (prev !== '' && !kinds.includes(prev)) ||
+        typeof id !== 'string' || !/^[a-f0-9-]{36}$/.test(id) || inFlight.has(id) ||
+        !Number.isInteger(date) || !Number.isInteger(same) || !Array.isArray(gaps) ||
+        gaps.length >= kinds.length || !gaps.every(Number.isInteger)) return;
+    inFlight.add(id);
+    fetch(config.url, {method:'POST', credentials:'omit', referrerPolicy:'no-referrer',
+      redirect:'error', keepalive:true, body:JSON.stringify({
+        action:'testPath', token:config.token, id, test, prev, date, same, gaps
+      })}).then(r => r.json()).then(r => {
+        if (r.ok) change(state => {
+          if (!state.pending?.some(e => e.id === id)) return;
+          state.pending = state.pending.filter(e => e.id !== id);
+          localStorage.setItem(key, JSON.stringify(state));
+        });
+      }).catch(noop).finally(() => inFlight.delete(id));
+  }
+  const queued = (state, today) => Array.isArray(state.pending) ?
+    state.pending.filter(e => e && e.date >= today-1 && e.date <= today).slice(-10) : [];
+  change(state => queued(state, day()).forEach(send));
+  window.testPath = test => change(state => {
+    if (!kinds.includes(test)) return;
+    const date = day(), last = {}, gaps = [];
+    for (const k of kinds) {
+      const t = state.last?.[k];
+      if (!Number.isInteger(t) || t < date-365 || t > date) continue;
+      last[k] = t;
+      if (k !== test) gaps.push(date-t);
+    }
+    const prev = kinds.includes(state.prev) && Object.hasOwn(last, state.prev) ? state.prev : '';
+    if (!prev) { gaps.length = 0; for (const k of kinds) delete last[k]; }
+    const same = last[test] == null ? 366 : date-last[test];
+    const event = {id:crypto.randomUUID(), date, test, prev, same, gaps:gaps.sort((a,b) => a-b)};
+    last[test] = date;
+    const pending = [...queued(state, date), event];
+    localStorage.setItem(key, JSON.stringify({last, prev:test, pending}));
+    pending.forEach(send);
+  });
+})(...[{"host":"disc-test.org","url":"https://api.disc-test.org/","token":"kR7UiShTyG7Wws7t16NkgKN3","optin":false},["socionics","anxiety","enneagram","types","eq","iq","attachment","career","disc","bigfive","temperament"]]);</script><style>.sm-trail,.sm-aside{min-width:0;max-width:100%}
 .sm-trail{margin:0 auto 16px;width:100%;text-align:start}
 .sm-aside{display:none}
 #profile .sm-trail{margin:0}
@@ -2346,7 +2408,7 @@ function startTemperament(L,B) {
   }
   function questions(s) {
     mode(quiz,'#test');
-    flow.questions(quiz,s,false,record=>{goal('tp-finish');
+    flow.questions(quiz,s,false,record=>{goal('tp-finish');window.testPath?.('temperament');
       const {x,y}=flow.profile(record);
       if(!window.resultEmailStep?.('temperament',[x,y],()=>show(record),L.profiles[flow.band(x)+flow.band(y)][1]))show(record);
     },intro);
@@ -2409,7 +2471,7 @@ function startTemperament(L,B) {
       }
       mode(quiz,'');
       flow.questions(quiz,s,true,record=>{
-        goal('bf-finish');goal('tp-bf-finish');
+        goal('bf-finish');window.testPath?.('bigfive');goal('tp-bf-finish');
         const tr=bfScoring().score(record).tr;
         if(!window.resultEmailStep?.('bigfive',Array.from('OCEAN',k=>tr[k]),()=>summary(record)))summary(record);
       },()=>show(s));

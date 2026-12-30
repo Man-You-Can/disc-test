@@ -16,7 +16,7 @@ function startTemperament(L,B) {
   }
   function questions(s) {
     mode(quiz,'#test');
-    flow.questions(quiz,s,false,record=>{goal('tp-finish');
+    flow.questions(quiz,s,false,record=>{goal('tp-finish');window.testPath?.('temperament');
       const {x,y}=flow.profile(record);
       if(!window.resultEmailStep?.('temperament',[x,y],()=>show(record),L.profiles[flow.band(x)+flow.band(y)][1]))show(record);
     },intro);
@@ -79,7 +79,7 @@ function startTemperament(L,B) {
       }
       mode(quiz,'');
       flow.questions(quiz,s,true,record=>{
-        goal('bf-finish');goal('tp-bf-finish');
+        goal('bf-finish');window.testPath?.('bigfive');goal('tp-bf-finish');
         const tr=bfScoring().score(record).tr;
         if(!window.resultEmailStep?.('bigfive',Array.from('OCEAN',k=>tr[k]),()=>summary(record)))summary(record);
       },()=>show(s));

@@ -132,7 +132,7 @@ function careerTest(t, model, icon, report, samples, checkout, payment) {
     const advance = () => {
       if (editing) result(false);
       else if (i===total-1) {
-        track('finish');
+        track('finish');window.testPath?.('career');
         const {rank,mode,scores}=profile(answers);
         const text=mode==='pair'?t.insights[pairKey(...rank)]:mode==='single'?t.groups[rank[0]].detail:t[mode+'Text'];
         if(!window.resultEmailStep?.('career',Array.from('RIASEC',k=>scores[k]),()=>result(false),text))result(false);

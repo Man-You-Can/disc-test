@@ -2534,6 +2534,24 @@ if (profileStats) {
     fs.writeFileSync(file, html.replace('</head>', () => tag + '</head>'));
   }
 }
+// Count only explicit online finishes, including both ways of continuing to Big Five.
+if (profileStats) {
+  const script = require('./src/test-path');
+  for (const L of locales) {
+    const paths = pathsFor(L);
+    const config = {host:new URL(cfg.siteUrl).hostname, url:cfg.sendEndpoint,
+      token:cfg.sendToken || '', optin:analyticsMode(L)==='optin'};
+    const args = JSON.stringify([config,Object.keys(paths)]).replace(/</g,'\\u003c');
+    const tag = '<script>(' + script + ')(...' + args + ');</script>';
+    for (const [test,sub] of Object.entries(paths)) {
+      const file = path.join(OUT, pathOf(L.lang), sub, 'index.html');
+      const html = fs.readFileSync(file, 'utf8');
+      if (!html.includes('window.testPath?.(') || !html.includes('</head>'))
+        throw Error('Missing completion hook for ' + test + ' in ' + file);
+      fs.writeFileSync(file, html.replace('</head>', () => tag + '</head>'));
+    }
+  }
+}
 // The personal journey has its own localization schedule.
 for (const L of locales) {
   const guide=anxiety.catalog(L,ennea.catalog(L,soc.catalog(L,types.catalog(L,eqGuide.catalog(L,testCatalog(L.content,L)))))).guide;

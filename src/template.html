@@ -1289,6 +1289,7 @@ function finishResult(r, goal){
   if(window.discTrack) window.discTrack(goal);
   friendGoal('friend-finish');
   sendStat(r, again, goal);
+  if(goal==='finish') window.testPath?.('disc');
   function openResult(){renderReport(r,{own:true});window.scrollTo(0,0)}
   if(goal==='finish' && EMAIL_STEP>0 && RESULT_EMAIL && SEND_ENDPOINT && PD){
     if(Math.random()<EMAIL_STEP && window.resultEmailStep?.('disc',[],openResult,analyze(r).profile.summary,function(email,subscribe,version,ref){

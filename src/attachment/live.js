@@ -43,7 +43,7 @@ function attachmentApp(d,model,interpret,checkout,cfg) {
     }
     result=s;scene=chosen=s.focus[0];manualFocus=false;
     if(!completed){
-      completed=Date.now();track('finish');
+      completed=Date.now();track('finish');window.testPath?.('attachment');
       if(window.resultEmailStep?.('attachment',[s.anxiety,s.avoidance].map(v=>v.index===62.5?62:Math.round(v.index)),report,d.profiles[s.profile].summary))return;
     }
     report();

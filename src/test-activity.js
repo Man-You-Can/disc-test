@@ -3,6 +3,7 @@ module.exports = function testActivity(test, endpoint, token, host) {
   if (location.hostname !== host || navigator.webdriver || /\bClaude\//.test(navigator.userAgent)) return;
   const seen = {};
   window.testActivity = step => {
+    if (step === 'finish') window.testPath?.(test);
     try {
       const key = 'disc.activity.' + test + '.' + step;
       const day = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
