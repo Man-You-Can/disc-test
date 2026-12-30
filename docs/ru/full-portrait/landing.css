@@ -126,3 +126,92 @@ body:has(dialog[open]){overflow:hidden}dialog{border:none;max-width:calc(100% - 
  .leaf-name{font-size:13px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.leaf-sheet,.cover-stack img{transition:none!important}}
+
+:root{--head:'Unbounded',sans-serif;font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+footer .languages{border-top:1px solid var(--border);padding-block:20px;justify-content:center;gap:12px 22px}
+.languages a[aria-current]{color:var(--blue);font-weight:600}
+.shelf-sub{flex-wrap:wrap;column-gap:26px}
+.shelf-sub a{text-align:start}
+.full-pdf:not(#getPdf){font-weight:400;color:#deebff}
+:root:not(:lang(ru)){overflow-wrap:break-word}
+:root:not(:lang(ru)) .hero-copy,.track,.step>span,.heading h2,.faq>*,.details,.checkout,.shelf-top>div{min-width:0}
+:root:not(:lang(ru)) h1{font-size:clamp(36px,3.7vw,55px);line-height:1.13}
+:root:not(:lang(ru)) .ink{max-width:100%}
+:root:not(:lang(ru)) .hero-actions{flex-wrap:wrap}
+:root:not(:lang(ru)) .btn{text-align:center;white-space:normal;line-height:1.23;min-width:0;max-width:100%}
+:root:not(:lang(ru)) .intro{font-size:clamp(17px,1.34vw,20px)}
+:root:not(:lang(ru)) .paper-quote .quote-copy{font-size:clamp(16px,1.33vw,20px)}
+:root:not(:lang(ru)) .paper-quote .mini{flex-wrap:wrap;row-gap:2px}
+:root:not(:lang(ru)) .hero .paper-quote{bottom:0}
+:root:not(:lang(ru)) .cost-line{gap:12px}
+:root:not(:lang(ru)) .heading{flex-wrap:wrap}
+:root:not(:lang(ru)) .scene .text-btn{white-space:normal;text-align:start}
+:root:not(:lang(ru)) .step b,:root:not(:lang(ru)) h2,.leaf-name{overflow-wrap:anywhere;hyphens:auto}
+:root:not(:lang(ru)) .shelf-top p{max-width:720px}
+:root:not(:lang(ru)) #money{font-size:clamp(23px,3vw,39px);line-height:1.17}
+:root:not(:lang(ru)) .light-link{white-space:normal;text-align:start}
+:root:not(:lang(ru)) .fan{flex-shrink:0}
+:root:not(:lang(ru)) .scale{grid-template-columns:42% 1fr max-content}
+:root:not(:lang(ru)) .facts{gap:7px 10px}
+:root:not(:lang(ru)) .step>span.done{white-space:normal;max-width:28%}
+:root:not(:lang(ru)) .leaf-name{padding-inline-end:3px}
+:root:lang(de) h1{font-size:min(3.08vw,47px)}
+:root:lang(de) .details h2{font-size:clamp(23px,2.4vw,36px)}
+:root:lang(fr) h1{font-size:min(3.12vw,49px)}
+:is(:lang(zh),:lang(ja)) :is(h1,h2,h3,.brand){font-weight:700;letter-spacing:0}
+:root:is(:lang(zh),:lang(ja)) h1 br{display:none}
+:root:is(:lang(zh),:lang(ja)) .intro{line-height:1.75}
+:root:lang(ar) :is(h1,h2,h3,.quote-copy,.btn,.bar,.step b,.leaf-name,#money){letter-spacing:0;line-height:1.55}
+:root:lang(ar) .hero .paper-quote{text-align:right}
+[dir=rtl] :is(.step,.tabs button,.leaf,.scene,.scale,.light-link,.checkout,.reader-body,summary){text-align:start}
+[dir=rtl] :is(.ic-left,.ic-right,.ic-go,.ic-up){transform:scaleX(-1)}
+[dir=rtl] :is(.brand,#pageNum,#shelfCount){direction:ltr}
+[dir=rtl] .scene{padding-inline:0 6%}
+[dir=rtl] .scale b{text-align:end}
+[dir=rtl] #shelfCount{margin:0 0 0 auto}
+[dir=rtl] .art{direction:ltr}
+[dir=rtl] .paper-quote{direction:rtl}
+@media(min-width:961px) and (max-width:1230px){
+ :root:not(:lang(ru)) .bar{gap:13px}
+ :root:not(:lang(ru)) nav{font-size:13px;gap:16px}
+ :root:not(:lang(ru)) .cabinet{font-size:13px;padding:8px 11px}
+ :root:not(:lang(ru)) .brand{font-size:18px}
+}
+@media(max-width:960px){
+ :root:not(:lang(ru)) .hero .chip{display:none}
+ :root:not(:lang(ru)) .hero .more{font-size:12px;line-height:1.3}
+ :root:not(:lang(ru)) .hero .paper-quote{width:63%;padding:12px 14px}
+}
+@media(max-width:740px){
+ :root:not(:lang(ru)) h1{font-size:min(7.5vw,47px)}
+ :root:lang(de) h1{font-size:min(6.48vw,41px)}
+ :root:lang(fr) h1{font-size:min(6.57vw,42px)}
+ :root:not(:lang(ru)) .intro{font-size:16px}
+ :root:not(:lang(ru)) .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root:not(:lang(ru)) .hero-actions .btn{height:100%;padding-block:10px}
+ :root:not(:lang(ru)) .hero .paper-quote{width:61%;padding:12px}
+ :root:not(:lang(ru)) .hero .mini{font-size:11px;gap:4px}
+ :root:not(:lang(ru)) .hero .quote-copy{font-size:clamp(14px,3.9vw,18px)}
+ :root:not(:lang(ru)) .art{margin-bottom:15px}
+ :root:not(:lang(ru)) .hero .paper-quote{bottom:-14px}
+ :root:not(:lang(ru)) .full-pdf{font-size:14px}
+ :root:not(:lang(ru)) .shelf-sub{flex-direction:column-reverse}
+ :root:not(:lang(ru)) .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root:not(:lang(ru)) .tabs button{white-space:normal;line-height:1.22;overflow-wrap:anywhere}
+ :root:not(:lang(ru)) .step>span.done{font-size:12px}
+ :root:not(:lang(ru)) .step .circle{width:38px;height:38px}
+ :root:not(:lang(ru)) .step{gap:9px}
+ :root:not(:lang(ru)) .step b{font-size:16px}
+ :root:not(:lang(ru)) .cabinet{font-size:13px}
+ :root:lang(de) .details h2{font-size:min(5.9vw,32px)}
+ [dir=rtl] .scene{padding-inline:0}
+}
+@media(max-width:379px){
+ :root:not(:lang(ru)) .hero .more{font-size:11px}
+ :root:not(:lang(ru)) .hero-actions .ic{display:none}
+ :root:not(:lang(ru)) .hero .paper-quote{width:63%}
+ :root:not(:lang(ru)) .hero .paper-quote .quote-copy{font-size:14px}
+ :root:not(:lang(ru)) .facts i{display:none}
+ :root:not(:lang(ru)) .step>.ic{display:none}
+ :root:not(:lang(ru)) .cabinet{font-size:12px}
+}

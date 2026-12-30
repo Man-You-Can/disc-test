@@ -1076,6 +1076,132 @@ body.has-consent{padding-bottom:160px}
   #afterDisc h2{min-height:0;padding:0}
   .bf-next-sheets{display:none}
 }
+.pfPromo,.pfAccount{--pfBlue:#204ed3;--pfInk:#182541}
+.pfPromo,.pfAccount{--pFont:var(--font-body,'Golos Text',sans-serif);--hFont:var(--font-head,'Unbounded',sans-serif);font:400 16px/1.48 var(--pFont);color:var(--pfInk);box-sizing:border-box;text-align:left}
+.pfPromo{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,30%,312px);column-gap:20px;align-items:center;background:linear-gradient(111deg,#fff 23%,#f0f5ff 75%,#e0eaff);border:1px solid #bdcff1;border-radius:20px;position:relative;padding:26px 30px;overflow:hidden}
+.pfCatalog{margin:0 0 16px}
+#shop[data-mode="tasks"] .pfCatalog{margin-top:16px}
+.pfThanks{margin:27px 0 32px;padding:31px 36px 20px;column-gap:38px;grid-template-columns:minmax(0,1fr) clamp(255px,31%,350px)}
+.pfPromo .pfLabel,#profile #full .pfLabel{display:flex;align-items:center;gap:7px;letter-spacing:0;text-transform:none;font:500 14px/1.4 var(--pFont);color:#214abe}
+.pfPromo .ic,#full .ic{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+#shop .pfPromo h2,.pfThanks h2{color:var(--pfInk);font:500 clamp(20px,1.8vw,25px)/1.23 var(--hFont);margin:12px 0 10px;letter-spacing:-.03em;text-wrap:balance}
+.pfThanks h2{font-size:clamp(23px,2.1vw,30px);max-width:640px;margin-top:16px}
+#shop .pfPromo p,.pfThanks p{color:#3e4b60;font:400 16px/1.48 var(--pFont);margin:0;max-width:625px;text-wrap:pretty}
+.pfPromo .pfActions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+#shop .pfPromo a,.pfThanks a,#profile #full .pfPreview,#profile #full .pfMain{text-decoration:none;cursor:pointer;box-sizing:border-box;box-shadow:none;text-transform:none;min-height:0;border:0;margin:0;padding:0;letter-spacing:normal;height:auto}
+#shop .pfPromo .pfMain,.pfThanks .pfMain,#profile #full .pfMain{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:550 15px/1.32 var(--pFont);border-radius:11px;color:#fff;background:var(--pfBlue);padding:13px 18px;min-height:46px;white-space:normal;text-align:center;transition:background .2s}
+#shop .pfPromo .pfMain:hover,.pfThanks .pfMain:hover,#profile #full .pfMain:hover{background:#113aae}
+.pfPromo .pfActions strong{white-space:nowrap;letter-spacing:-.02em;color:var(--pfInk);font:600 21px/1.2 var(--pFont)}
+.pfThanks .pfActions{display:grid;grid-template-columns:1fr;gap:16px;justify-items:start;margin-top:18px}
+.pfThanks .pfPrices{display:grid;gap:0;margin:0;padding:0;width:100%;max-width:462px;font:400 16px/1.35 var(--pFont);color:var(--pfInk)}
+.pfThanks .pfPrices>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:center;margin:0;padding:0 0 10px}
+.pfThanks .pfPrices>div+div{padding:10px 0 0;border-top:1px solid #d3def1}
+.pfThanks .pfPrices dt,.pfThanks .pfPrices dd{margin:0;padding:0;letter-spacing:normal}
+.pfThanks .pfPrices dd{color:#087356;font-size:15px;font-weight:550;white-space:nowrap}
+.pfThanks .pfPrices div+div dt{font-weight:550}
+.pfThanks .pfPrices div+div dd{font-size:21px;font-weight:600;line-height:1.12;color:var(--pfInk)}
+.pfPromo .pfRule{grid-column:1/-1;border-top:1px solid #d5deef;display:flex;align-items:flex-start;gap:9px;color:#435370;font-size:14px;line-height:1.4;padding-top:15px;margin-top:22px}
+.pfRule .ic{color:#197653}
+#shop .pfPromo .pfStack,.pfThanks .pfStack{position:relative;display:grid;justify-items:center;align-content:end;align-self:center;isolation:isolate;width:100%;aspect-ratio:1.22;justify-self:center;max-width:290px;background:none;border:0;overflow:visible}
+.pfThanks .pfStack{max-width:317px}
+.pfStack:before,.pfStack:after{content:'';position:absolute;z-index:-1;background:#ffbc37;left:2%;top:5%;width:35%;aspect-ratio:1;border-radius:50%}
+.pfStack:after{width:40%;left:auto;top:auto;bottom:10%;right:2%;background:#2860d8;border-radius:50% 50% 12px 12px;transform:rotate(8deg)}
+.pfStack img,.pfSmallFan img{display:block;position:absolute;top:3%;left:28%;width:44%;height:auto;border-radius:3px;box-shadow:0 6px 14px #1c3e7524,0 1px 5px #05192d20;transition:transform .23s;z-index:1}
+.pfStack img:first-child,.pfSmallFan img:first-child{transform:translate(-42%,7%) rotate(-12deg)}
+.pfStack img:nth-child(2),.pfSmallFan img:nth-child(2){transform:translate(42%,7%) rotate(12deg)}
+.pfStack img:nth-child(3){transform:rotate(-1.5deg)}
+.pfStack>span{display:flex;align-items:center;justify-content:center;position:absolute;bottom:2%;padding:8px 13px;border:1px solid #d4dff5;background:#fff;border-radius:24px;color:#1744bc;z-index:3;gap:7px;box-shadow:0 3px 8px #18316a1a;font:500 14px/1.25 var(--pFont);white-space:nowrap}
+.pfStack .ic{width:17px;height:17px}
+#profile #full.pfAccount{gap:12px;border:1px solid #bfd0f2;padding:20px;background:#fff}
+#profile #full.pfAccount h2{max-width:310px;font:500 21px/1.24 var(--hFont);margin:0;color:var(--pfInk)}
+#profile #full .pfLabel{font-size:13px}
+#profile #full .pfLabel .ic{width:17px;height:17px}
+#profile #full.pfAccount .pfPreview{background:#eaf1ff;border-radius:12px;min-height:101px;display:grid;grid-template-columns:45% auto;width:100%;align-items:center;text-align:left;gap:9px;padding:9px 10px;color:#1640b3;font:550 15px/1.26 var(--pFont)}
+.pfPreview .ic{width:16px!important;height:16px!important;display:inline;margin-left:1px}
+.pfSmallFan{position:relative;max-width:101px;display:block;width:100%;aspect-ratio:1.31;justify-self:center}
+.pfSmallFan img{border-radius:2px;box-shadow:0 4px 7px #2132692e,0 0 1px #191b3f44}
+.pfSmallFan img:nth-child(3){top:0;width:48%;left:26%}
+#profile #full .pfMain{font-size:14px;width:100%;padding-inline:7px;gap:6px}
+#profile #full.pfAccount .sm-progress small{font-size:13px}
+#profile #full.pfAccount p{margin:0;color:#465879}
+#profile #full.pfAccount .line{padding-top:10px;gap:7px}
+#profile #full.pfAccount .line .sum{font-size:19px}
+#profile #full.pfAccount .pfPreview:hover{background:#e2ecff}
+@media (hover:hover){.pfStack:hover img:nth-child(3),.pfPreview:hover img:nth-child(3){transform:translateY(-5%) rotate(-3deg)}}
+@media(min-width:761px) and (max-width:1060px){
+ .pfPromo,.pfThanks{padding:21px 22px;column-gap:12px}
+ #shop .pfPromo p,.pfThanks p{font-size:15px}
+ .pfPromo .pfActions{gap:9px 14px;margin-top:16px}
+ #shop .pfPromo .pfStack,.pfThanks .pfStack{max-width:240px}
+ #shop[data-mode="catalog"] .pfPromo{grid-template-columns:minmax(0,1fr) 32%}
+ #shop .pfPromo .pfMain{font-size:14px;padding:10px 12px}
+}
+@media(min-width:601px) and (max-width:959px){#profile #full.pfAccount{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;align-items:center}#profile #full.pfAccount .pfLabel,#profile #full.pfAccount h2,#profile #full.pfAccount .sm-progress,#profile #full.pfAccount .pfPreview{grid-column:1}#profile #full.pfAccount p{grid-area:1 / 2 / 3}#profile #full.pfAccount .line{grid-area:3 / 2 / 5;align-self:start}#profile #full.pfAccount .pfMain{grid-column:1}#profile #full.pfAccount>small{grid-area:5/2}}
+@media(max-width:760px){
+ .pfPromo,.pfThanks{padding:20px;column-gap:9px;grid-template-columns:minmax(0,1fr) 34%;border-radius:16px}
+ #shop .pfPromo .pfMain,.pfThanks .pfMain{font-size:14px;padding:12px 14px}
+ .pfStack>span{font-size:13px;padding:8px 10px}
+ #shop .pfPromo p,.pfThanks p{font-size:15px}
+ .pfPromo .pfActions{gap:10px 14px;margin-top:16px}
+ .pfPromo .pfActions strong{font-size:19px}
+ .pfThanks .pfPrices{font-size:14px}
+ .pfThanks .pfPrices dd{font-size:14px}
+ .pfThanks .pfPrices div+div dd{font-size:18px}
+ .pfThanks .pfPrices>div{gap:8px;padding-bottom:8px}
+ .pfThanks .pfPrices>div+div{padding-top:8px}
+ .pfPromo .pfRule{margin-top:14px;padding-top:12px;font-size:13px}
+ #profile #full.pfAccount{padding:18px}
+}
+@media(max-width:610px){
+ .pfPromo,.pfThanks{background:linear-gradient(157deg,#fff 32%,#edf3ff 76%,#e1ebff);margin-block:15px;padding:18px;grid-template-columns:minmax(0,1fr);row-gap:0}
+ .pfCopy{display:contents}
+ .pfPromo .pfLabel{grid-row:1;font-size:13px;gap:5px}
+ .pfPromo .pfLabel .ic{width:17px;height:17px}
+ #shop .pfPromo h2,.pfThanks h2{font-size:21px;line-height:1.23;grid-row:2;margin:9px 0}
+ #shop .pfPromo p,.pfThanks p{font-size:15px;line-height:1.4;grid-row:3}
+ #shop .pfPromo .pfStack,.pfThanks .pfStack{grid-row:4;max-width:185px;aspect-ratio:1.21;margin:13px 0 0}
+ .pfPromo .pfActions{grid-row:5;gap:12px;justify-content:space-between}
+ #shop .pfPromo .pfMain,.pfThanks .pfMain{gap:6px;padding:12px 10px;flex:1}
+ .pfPromo .pfMain .ic{width:18px;height:18px}
+ .pfThanks .pfMain,.pfThanks .pfPrices{width:100%;max-width:none}
+ .pfThanks .pfActions{gap:14px;margin-top:18px}
+ .pfThanks .pfPrices>div:first-child dt{text-wrap:balance}
+ .pfThanks .pfRule{grid-row:6}
+ #profile #full.pfAccount h2{font-size:21px}
+}
+@media(max-width:369px){
+ .pfPromo,.pfThanks{padding:15px}
+ #shop .pfPromo .pfMain,.pfThanks .pfMain{padding-inline:8px;font-size:13px}
+ .pfPromo .pfActions{gap:9px}
+ .pfPromo .pfActions strong{font-size:17px}
+ .pfPromo .pfLabel{font-size:12px}
+ #profile #full.pfAccount .pfLabel{font-size:12px}
+ #profile #full.pfAccount{padding:14px}
+ #profile #full .pfMain{font-size:13px}
+}
+.pfThanks[hidden]{display:none!important}
+#shop .service.pfFeatured{margin:0 0 16px}
+#shop .pfFeatured .pfCatalog{margin-bottom:0}
+#shop .pfFeatured .product summary{display:flex;justify-content:center;gap:8px;font-size:14px;padding:10px;color:var(--pfBlue,#204ed3)}
+#shop .pfFeatured .fold{width:21px;height:21px}
+#shop .pfFeatured .fold svg{width:14px}
+#shop .pfFeatured .product .more-info{padding:10px 24px}
+#profile #full.pfAccount .pfPreview{color:var(--pfBlue)}
+#profile #full.pfAccount .pfMain{margin:0}
+@media(min-width:601px) and (max-width:959px){#profile #full.pfAccount>[data-do]{grid-column:1}}
+.pfPromo,.pfAccount{text-align:start}
+.pfPromo .pfCopy,.pfPromo .pfLabel,#profile #full.pfAccount>*{min-width:0}
+:root:not(:lang(ru)) :is(.pfPromo,#profile #full.pfAccount) h2{hyphens:auto;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices>div{grid-template-columns:minmax(0,1fr) minmax(0,41%)}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd{white-space:normal;align-self:center;text-align:end;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices div+div dd{font-size:15px;line-height:1.32}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd a{color:var(--pfBlue)}
+:root:not(:lang(ru)) .pfStack>span{white-space:normal;text-align:center;line-height:1.15;max-width:100%}
+:root:not(:lang(ru)) #profile #full.pfAccount .pfPreview{white-space:normal}
+:root:not(:lang(ru)) #shop .pfPromo .pfMain{flex:none;max-width:100%}
+[dir=rtl] :is(.pfPromo,.pfAccount) :is(.ic-go,.ic-up){transform:scaleX(-1)}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) h2{letter-spacing:0;line-height:1.6}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) :is(p,.pfLabel,.pfMain){line-height:1.65}
 </style>
 </head>
 <body>
@@ -1095,7 +1221,7 @@ body.has-consent{padding-bottom:160px}
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <span class="bf-next-time"></span></div>
           <p class="bf-next-details"><span class="bf-next-free">الاختبار وملخص النتيجة مجانيان. </span>يشمل التقرير الموسّع للعوامل الخمسة الكبرى ٨ أقسام و٥ تمارين. <span class="bf-next-cost">يمكنك شراؤه بشكل منفصل.</span></p>
-        </aside><h2>ما التالي</h2><ul><li>سيصلك التقرير من العنوان <a href="mailto:info@disc-test.org">info@disc-test.org</a>.</li><li>يصل إيصال الدفع في رسالة منفصلة من شركة bePaid التي تعالج مدفوعات البطاقات لدى Prodamus. وقد يظهر اسم الجهة المستفيدة في كشف حساب البطاقة على أنه simpleway.by بدلًا من اختبار DISC.</li></ul><h2>إذا لم تصل الرسالة</h2><p>يُرجى التحقق من مجلدَي الرسائل غير المرغوب فيها والعروض الترويجية.</p><p>وإن لم تكن الرسالة هناك، فيمكن مراسلتنا على <a href="mailto:info@disc-test.org">info@disc-test.org</a> أو عبر نموذج «<a href="../../contact/">اتصل بنا</a>» مع ذكر رقم الطلب، وسنعيد إرسال التقرير.</p><p class="seealso"><a href="../../">العودة إلى الموقع ←</a> · <a href="../../gift/">قسائم إهداء لتقرير DISC الموسّع ←</a> · <a href="../../refund/">سياسة الاسترداد ←</a></p><section class="card no-print"><h2>حسابي</h2><p>احفظ نتائجك واكتشف الروابط بينها واعثر على التقارير التي اشتريتها.</p><a href="../../portrait/">فتح حسابي ←</a></section></main>
+        </aside><aside id="afterDiscPortrait" class="pfPromo pfThanks no-print" aria-labelledby="afterDiscPortraitTitle" hidden><div class="pfCopy"><div class="pfLabel"><svg class="ic ic-layers" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg> الملف الشخصي الكامل</div><h2 id="afterDiscPortraitTitle">كيف يظهر أسلوبك في DISC في حياتك اليومية؟</h2><p>أضف نتائج ثلاثة اختبارات إلى نتيجة DISC لتفهم أكثر كيف تختار مهامك وتتواصل مع الآخرين.</p><div class="pfActions"><dl class="pfPrices"><div><dt>3 اختبارات إضافية وملخصات النتائج</dt><dd>مجانًا</dd></div><div><dt>تقرير شخصي بالروسية</dt><dd><a href="../../portrait/#full">معرفة المبلغ المستحق</a></dd></div></dl><a class="pfMain" href="../../full-portrait/">استكشف الملف <svg class="ic ic-go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div><a class="pfStack" href="../../full-portrait/#sample" aria-label="تصفّح ملف آنا"><img alt="" loading="lazy" src="../../full-portrait/preview-08.webp"><img alt="" loading="lazy" src="../../full-portrait/preview-10.webp"><img alt="" loading="lazy" src="../../full-portrait/preview-04.webp"><span><svg class="ic ic-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 3 2 4v15c3-2 7-2 10 0 3-2 7-2 10 0V4c-2-1-6-2-10 1v14"/></svg> تصفّح النموذج</span></a><div class="pfRule"><svg class="ic ic-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg><span>يصلك تقريرك الشخصي بصيغة PDF باللغة الروسية. يتم الدفع بالروبل الروسي.</span></div></aside><h2>ما التالي</h2><ul><li>سيصلك التقرير من العنوان <a href="mailto:info@disc-test.org">info@disc-test.org</a>.</li><li>يصل إيصال الدفع في رسالة منفصلة من شركة bePaid التي تعالج مدفوعات البطاقات لدى Prodamus. وقد يظهر اسم الجهة المستفيدة في كشف حساب البطاقة على أنه simpleway.by بدلًا من اختبار DISC.</li></ul><h2>إذا لم تصل الرسالة</h2><p>يُرجى التحقق من مجلدَي الرسائل غير المرغوب فيها والعروض الترويجية.</p><p>وإن لم تكن الرسالة هناك، فيمكن مراسلتنا على <a href="mailto:info@disc-test.org">info@disc-test.org</a> أو عبر نموذج «<a href="../../contact/">اتصل بنا</a>» مع ذكر رقم الطلب، وسنعيد إرسال التقرير.</p><p class="seealso"><a href="../../">العودة إلى الموقع ←</a> · <a href="../../gift/">قسائم إهداء لتقرير DISC الموسّع ←</a> · <a href="../../refund/">سياسة الاسترداد ←</a></p><section class="card no-print"><h2>حسابي</h2><p>احفظ نتائجك واكتشف الروابط بينها واعثر على التقارير التي اشتريتها.</p><a href="../../portrait/">فتح حسابي ←</a></section></main>
   <footer class="foot">
     <div class="row2"><span>24 مجموعة · نحو 10 دقائق · لا توجد إجابات صحيحة أو خاطئة</span><span class="social-links" style="display:inline-flex;align-items:center;flex:none"><a class="youtube-link" href="https://www.youtube.com/@Selfmio" target="_blank" rel="noopener noreferrer" aria-label="Selfmio — YouTube" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:44px;padding:0;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="32" height="23" viewBox="8 34 176 124">
   <path fill="#f00" d="M 180.324219 53.363281 C 178.296875 45.742188 172.335938 39.738281 164.761719 37.703125 C 151.039062 34 96 34 96 34 C 96 34 40.964844 34 27.238281 37.703125 C 19.664062 39.738281 13.703125 45.742188 11.675781 53.363281 C 8 67.175781 8 96 8 96 C 8 96 8 124.820312 11.675781 138.636719 C 13.703125 146.257812 19.664062 152.261719 27.238281 154.296875 C 40.964844 158 96 158 96 158 C 96 158 151.039062 158 164.761719 154.296875 C 172.335938 152.261719 178.296875 146.257812 180.324219 138.636719 C 184 124.820312 184 96 184 96 C 184 96 184 67.175781 180.324219 53.363281 "/>
@@ -1835,6 +1961,7 @@ function initPayThanks(c){
         if(j && j.ok && j.edition) reportOrderLabel(c, j.edition);
         if(TEXT[s]){ st.textContent = TEXT[s]; st.className = 'small sendstatus' + (s === 'new' ? '' : ' ok'); st.hidden = false; } else st.hidden = true;
         if(window.discReportAction) window.discReportAction(st,j,rec.order,rec.key,function(){location.reload();});
+        try{ showPortraitReceipt(s,rec); }catch(e){}
         try{ c.onStatus(s); }catch(e){}
         if(!j.reportReady && (s === 'new' || s === 'paid') && ++tries < 28) setTimeout(ask, 4000); })
       .catch(function(){ if(++tries < 30) setTimeout(ask, 8000); });
@@ -1848,6 +1975,8 @@ function initPayFail(c){
   reportOrderLabel(c, (rec && rec.edition) || new URLSearchParams(location.search).get('edition'));
   if(rec && !rec.fail){ rec.fail = true; c.lsSet('disc.pay', rec); payTrack('ext-pay-fail'); }
 }
+
+function showPortraitReceipt(status){document.getElementById('afterDiscPortrait').hidden=!['paid','sent'].includes(status)}
 /* Только страница «Спасибо» за личный DISC. Состояние оплаты сообщает initPayThanks.
    Данные заказа DISC не нужны. Срок для Big Five считается от самого теста, как в buyMount. */
 function afterDiscStatus(T){

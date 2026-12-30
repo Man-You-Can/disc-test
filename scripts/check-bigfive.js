@@ -28,9 +28,11 @@ for (const lang of langs) {
     assert(!sm.includes('<loc>'+url+'</loc>') && thanks.includes('name="robots" content="noindex'),url);
     const card = thanks.match(/<aside id="afterDisc" [^>]*hidden>[\s\S]*?<\/aside>/)?.[0];
     assert(card && thanks.indexOf(card) > thanks.indexOf('id="payStatus"'),url);
+    const portrait=thanks.match(/<aside id="(?:afterDiscPortrait|afterDisc)" class="pfPromo pfThanks[^>]*hidden>[\s\S]*?<\/aside>/)?.[0];
+    assert(portrait&&portrait.includes('href="../../full-portrait/"')&&portrait.includes('href="../../full-portrait/#sample"'),url);
+    assert(thanks.includes('showPortraitReceipt(s,rec)')&&!thanks.includes('__ON_PAY_STATUS__'),url);
+    if(lang!=='ru')assert(!/₽|RUB|Зачтём/.test(portrait),url);
     if(lang==='ru'){
-      assert(card.includes('href="../../full-portrait/"')&&card.includes('href="../../full-portrait/#sample"'),url);
-      assert(thanks.includes('showPortraitReceipt(s,rec)')&&!thanks.includes('__ON_PAY_STATUS__'),url);
       for (const p of ['index.html','failed/index.html']) assert(!read(here+p).includes('id="afterDisc"'),here+p);
     }else{
       assert.equal(new URL(card.match(/href="([^"]+)"/)[1],url).href,cfg.siteUrl+'/'+prefix(lang)+'big-five/?src=disc-thanks');

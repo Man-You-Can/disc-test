@@ -1680,11 +1680,20 @@ if(window.smAccount){
   };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
    [1,2,3,4,5].map(i=>'<i'+(i<=count?' class="filled"':'')+'></i>').join('')+'</div></div>');
-  if(T.lang==='ru'){
-   full.querySelector('.eyebrow').innerHTML=icon('spark',17)+'Полный портрет';
-   full.querySelector('h2').textContent='Как ваши черты связаны между собой';
-   full.querySelector('p').textContent='Один разбор пяти методик с примерами для работы, общения и близких отношений.';
+  {
+   const todo=pending.filter(k=>k!=='tp'),owned=account?.owned;
+   const time=todo.reduce((n,k)=>n+(k==='bf'&&canResume(p)?9:durations[k]),0);
+   const labels={"savedAll":"Keempat hasil sudah tersimpan","left":"Tersisa sekitar {n} menit","catalog":"Kenali pengaruh gaya komunikasi Anda terhadap pekerjaan, negosiasi, dan hubungan pribadi. Dilengkapi contoh kalimat dan rencana latihan empat minggu.","credit":"Jika Anda pernah membeli laporan perorangan dalam rubel, masuk dengan alamat email yang sama untuk melihat potongan harga yang berlaku."};
+   const hint=owned?T.owned:complete?(account?labels.savedAll:T.saveLogin):
+     todo.some(awaiting)?T.found:count?labels.left.replace('{n}',time):labels.catalog;
+   const parts={progress:full.querySelector('.sm-progress').outerHTML,hint:esc(hint),
+     line:full.querySelector('.line')?.outerHTML||'',
+     action:owned?full.querySelector('a[href="#reports"]').outerHTML:full.querySelector('[data-do]')?.outerHTML||'',
+     note:esc(owned?T.retention:account?T.creditRule:labels.credit)};
+   full.classList.add('pfAccount');
+   full.innerHTML="<div class=\"pfLabel\"><svg class=\"ic ic-layers\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5\"/></svg> 4 tes · PDF 10 halaman dalam bahasa Rusia</div><h2>Profil kepribadian lengkap</h2>{{progress}}<a class=\"pfPreview\" href=\"../full-portrait/#sample\"><span class=\"pfSmallFan\"><img alt=\"\" loading=\"lazy\" src=\"../full-portrait/preview-08.webp\"><img alt=\"\" loading=\"lazy\" src=\"../full-portrait/preview-10.webp\"><img alt=\"\" loading=\"lazy\" src=\"../full-portrait/preview-04.webp\"></span><span>Baca contoh <svg class=\"ic ic-up\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></span></a><p>{{hint}}</p>{{line}}<a class=\"pfMain\" href=\"../full-portrait/\">Lihat isi profil <svg class=\"ic ic-go\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a>{{action}}<small>{{note}}</small>".replace(/\{\{(\w+)\}\}/g,(_,key)=>parts[key]);
   }
+
   const main=document.createElement('div'),side=document.createElement('div');
   main.className='sm-main';side.className='sm-main sm-summary';
   main.append(methodsPanel);
@@ -2019,6 +2028,11 @@ if(window.smAccount){
        return await openEmail(ticket);
      }
      await refresh();
+     if(!order&&location.hash==='#checkout'){
+       history.replaceState(null,'',account?.owned?'#reports':'#full');
+       if(!account)login();
+       else if(!account.owned&&root.querySelector('#full [data-do=purchase]'))purchase();
+     }
      if(records&&!order&&location.hash==='#save'){
        history.replaceState(null,'',location.pathname);
        if(fresh().length)importPanel();

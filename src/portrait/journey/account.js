@@ -134,11 +134,7 @@ if(window.smAccount){
   };
   full.querySelector('h2').insertAdjacentHTML('afterend','<div class="sm-progress"><small>'+esc(T.filled.replace('{n}',count))+'</small><div aria-hidden="true">'+
    [1,2,3,4,5].map(i=>'<i'+(i<=count?' class="filled"':'')+'></i>').join('')+'</div></div>');
-  if(T.lang==='ru'){
-   full.querySelector('.eyebrow').innerHTML=icon('spark',17)+'Полный портрет';
-   full.querySelector('h2').textContent='Как ваши черты связаны между собой';
-   full.querySelector('p').textContent='Один разбор пяти методик с примерами для работы, общения и близких отношений.';
-  }
+  /*__FULL_CARD__*/
   const main=document.createElement('div'),side=document.createElement('div');
   main.className='sm-main';side.className='sm-main sm-summary';
   main.append(methodsPanel);

@@ -1,0 +1,369 @@
+{
+ "name": "Anne · Exemple",
+ "lang": "fr",
+ "pages": [
+  {
+   "title": "Profil de personnalité complet",
+   "tag": "Carte des résultats",
+   "lead": "Un échange animé peut vous aider à percevoir la réaction de l’autre. Un changement soudain peut demander un temps de récupération.",
+   "bars": [],
+   "blocks": [
+    {
+     "title": "Votre point de départ",
+     "text": "I · Influence   /   Ouverture à l'expérience · au-dessus de la moyenne   / Votre intérêt principal concerne le domaine « Créativité »."
+    },
+    {
+     "title": "Résultats et dates",
+     "text": "DISC · 15/12/2026   /   Big Five · 16/12/2026   /   Orientation · 17/12/2026   /   Attachement · 18/12/2026\nLe tempérament découle de deux traits du Big Five. Ils partagent donc une même source."
+    },
+    {
+     "title": "Comment lire ce profil",
+     "text": "Confrontez ces hypothèses à votre expérience. Les questionnaires ne permettent ni diagnostic ni conclusion sur la compatibilité ou l’aptitude professionnelle."
+    }
+   ],
+   "exercise": "Pensez à deux conversations récentes. Dans l’une vous avez atteint votre objectif, dans l’autre pas. Gardez ces exemples à l’esprit.",
+   "prompt": "Quelle situation voudrais-je mieux comprendre ?"
+  },
+  {
+   "title": "Comment vous engagez la conversation",
+   "tag": "DISC et communication",
+   "lead": "I · Influence · Un échange animé peut vous aider à percevoir la réaction de l’autre.",
+   "bars": [
+    [
+     "Dominance",
+     0.5208333333333334,
+     "+1"
+    ],
+    [
+     "Influence",
+     0.7083333333333334,
+     "+10"
+    ],
+    [
+     "Stabilité",
+     0.4166666666666667,
+     "-4"
+    ],
+    [
+     "Conformité",
+     0.3541666666666667,
+     "-7"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Lire les scores",
+     "text": "Pour chaque style, soustrayez les choix « le moins comme moi » des choix « le plus comme moi ». Comparez ces écarts de −24 à +24 au sein de votre profil."
+    },
+    {
+     "title": "L’apport du Big Five",
+     "text": "Un enthousiasme élevé facilite le contact. Vérifiez que la discussion aboutit à une conclusion claire."
+    }
+   ],
+   "exercise": "Un accueil chaleureux peut passer pour un accord. Vérifiez qui fera quoi.",
+   "prompt": "Que demanderai-je à la prochaine réunion ?"
+  },
+  {
+   "title": "Comment vous décidez",
+   "tag": "Traits de personnalité · percentiles",
+   "lead": "Des pistes nouvelles peuvent vous séduire avant de fixer les critères.",
+   "bars": [
+    [
+     "Ouverture à l'expérience",
+     0.77,
+     "77"
+    ],
+    [
+     "Conscienciosité",
+     0.65,
+     "65"
+    ],
+    [
+     "Extraversion",
+     0.58,
+     "58"
+    ],
+    [
+     "Agréabilité",
+     0.68,
+     "68"
+    ],
+    [
+     "Névrosisme",
+     0.72,
+     "72"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "De l’idée à l’action",
+     "text": "La persévérance sert les plans complexes. Définissez quand vous arrêter."
+    },
+    {
+     "title": "Le sens des chiffres",
+     "text": "Percentiles approximatifs de l’échantillon de référence BFAS. Un score de 70 dépasse environ 70 % des valeurs. Ce chiffre ne mesure pas la qualité et ne repose pas sur des normes locales."
+    }
+   ],
+   "exercise": "Notez une objection à votre solution favorite et un moyen de la vérifier.",
+   "prompt": "Quel fait me ferait changer d’avis ?"
+  },
+  {
+   "title": "Prix et limites des concessions",
+   "tag": "Négociation · percentiles",
+   "lead": "Le style I ressort et votre enthousiasme dépasse votre assurance. Nouer le contact peut sembler plus simple qu’annoncer un prix. Notez vos limites à l’avance.",
+   "bars": [
+    [
+     "Enthousiasme",
+     0.85,
+     "85"
+    ],
+    [
+     "Affirmation de soi",
+     0.32,
+     "32"
+    ],
+    [
+     "Respect d'autrui",
+     0.66,
+     "66"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Le client réduit le budget",
+     "text": "Préparez une phrase courte, puis laissez le temps de répondre. Vous pouvez décliner une charge excessive avec courtoisie."
+    },
+    {
+     "title": "Une réponse possible",
+     "text": "« Avec ce budget, je peux livrer la première partie vendredi. Pour tout réaliser, gardons le prix initial. Quelle est votre priorité ? »"
+    },
+    {
+     "title": "Si la réponse est urgente",
+     "text": "Fixez une heure de réponse et préparez deux offres."
+    }
+   ],
+   "exercise": "Notez le prix, le périmètre et le délai. Mettez-vous d’accord sur deux points avant de céder sur le troisième.",
+   "prompt": "Quelle condition vais-je maintenir dans tous les cas ?"
+  },
+  {
+   "title": "Des activités à essayer",
+   "tag": "Intérêts · points sur 20",
+   "lead": "Le domaine « Créativité » arrive en tête. Les compétences s’évaluent séparément.",
+   "bars": [
+    [
+     "Activités manuelles",
+     0.3,
+     "6 / 20"
+    ],
+    [
+     "Recherche",
+     0.6,
+     "12 / 20"
+    ],
+    [
+     "Créativité",
+     0.8,
+     "16 / 20"
+    ],
+    [
+     "Aide aux autres",
+     0.75,
+     "15 / 20"
+    ],
+    [
+     "Entrepreneuriat",
+     0.7,
+     "14 / 20"
+    ],
+    [
+     "Organisation",
+     0.4,
+     "8 / 20"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Un essai en une soirée",
+     "text": "Associez deux activités dans un petit projet. 1. Créer deux esquisses. 2. Montrer à un collègue comment utiliser le résultat."
+    },
+    {
+     "title": "Un cadre favorable",
+     "text": "Notez les étapes et le résultat prévu. Laissez de la place à une surprise."
+    }
+   ],
+   "exercise": "Évaluez l’intérêt pendant la tâche et l’envie de la reprendre demain. Quelle partie vous a donné le plus d’énergie ?",
+   "prompt": "Qu’ai-je eu envie de refaire le lendemain ?"
+  },
+  {
+   "title": "Votre rôle dans l’équipe",
+   "tag": "Intérêts et style de travail",
+   "lead": "Créativité · Présentez une idée à l’équipe puis demandez-vous si le travail lui-même vous a plu.",
+   "bars": [
+    [
+     "Assiduité",
+     0.52,
+     "52"
+    ],
+    [
+     "Sens de l'ordre",
+     0.79,
+     "79"
+    ],
+    [
+     "Compassion",
+     0.72,
+     "72"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Ce que vous pouvez proposer",
+     "text": "Proposez cette tâche à l’équipe. Créer deux esquisses. Notez le responsable et l’échéance après la discussion."
+    },
+    {
+     "title": "Si un collègue prend du retard",
+     "text": "L’empathie peut vous pousser à tout prendre en charge. Fixez ensemble les limites de votre aide."
+    },
+    {
+     "title": "Répartir les responsabilités",
+     "text": "Fixez un point d’étape et précisez ensemble ce que la première version doit contenir pour être validée."
+    }
+   ],
+   "exercise": "Dites ce que vous ferez, quelle aide vous attendez et quand vous ferez le point. Notez les reprises nécessaires.",
+   "prompt": "Qui fera le premier pas ?"
+  },
+  {
+   "title": "Quand les plans changent",
+   "tag": "Tempérament · percentiles",
+   "lead": "Les réactions soudaines ressortent davantage que l’inquiétude durable. Pensez à votre manière de trouver un accord. Sous pression, attendez dix minutes et comparez deux versions de votre réponse.",
+   "bars": [
+    [
+     "Extraversion",
+     0.58,
+     "58"
+    ],
+    [
+     "Stabilité émotionnelle",
+     0.28,
+     "28"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Retrouver ses moyens",
+     "text": "Comparez un bref appel à une réflexion en solitaire. Qu’est-ce qui aide le plus vite ?"
+    },
+    {
+     "title": "Un délai change",
+     "text": "Rédigez un brouillon. Après une pause, gardez les faits, la demande et le délai."
+    },
+    {
+     "title": "Lien entre les échelles",
+     "text": "La stabilité vaut 100 moins le percentile de névrosisme. Les deux décrivent les pôles opposés du même trait."
+    }
+   ],
+   "exercise": "Après une réunion tendue, notez le délai pour retrouver votre concentration. Essayez une autre méthode la prochaine fois.",
+   "prompt": "Comment retrouver plus vite ma concentration ?"
+  },
+  {
+   "title": "Proximité et espace personnel",
+   "tag": "Relations · moyennes",
+   "lead": "Une réponse qui tarde peut vous inquiéter. Convenez du prochain échange.",
+   "bars": [
+    [
+     "Anxiété relationnelle",
+     0.6875,
+     "3,75 / 5"
+    ],
+    [
+     "Évitement de l'intimité",
+     0.2875,
+     "2,15 / 5"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Parler à un proche",
+     "text": "L’empathie peut vous pousser à tout prendre en charge. Fixez ensemble les limites de votre aide. Vérifiez que vous avez compris le sens des propos."
+    },
+    {
+     "title": "Pour commencer",
+     "text": "« Je m’inquiète sans nouvelles. Si tu as beaucoup à faire, peux-tu me dire quand on se parlera ? »"
+    },
+    {
+     "title": "Limites des conclusions",
+     "text": "Les deux échelles vont de 1 à 5. Près de 2,5 et de 3,5 une réponse peut changer la catégorie. Évitez d’attribuer votre résultat à votre partenaire."
+    }
+   ],
+   "exercise": "Au calme, convenez de la durée de la pause et de qui reprendra la discussion. Faites le point dans une semaine.",
+   "prompt": "Comment demander du soutien avec mes mots ?"
+  },
+  {
+   "title": "Exprimer un désaccord sans supposer",
+   "tag": "Conflit · percentiles",
+   "lead": "Un accueil chaleureux peut passer pour un accord. Vérifiez qui fera quoi.",
+   "bars": [
+    [
+     "Affirmation de soi",
+     0.32,
+     "32"
+    ],
+    [
+     "Volatilité émotionnelle",
+     0.79,
+     "79"
+    ],
+    [
+     "Inquiétude",
+     0.59,
+     "59"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Une tension possible",
+     "text": "L’inquiétude et le manque d’assurance peuvent freiner une demande. Partez d’un fait observable."
+    },
+    {
+     "title": "Un accord non tenu",
+     "text": "« On devait en parler ce matin et on n’a pas pu. Demain avant le déjeuner, ça te va ? »"
+    },
+    {
+     "title": "Un second essai",
+     "text": "Préparez une phrase courte, puis laissez le temps de répondre."
+    }
+   ],
+   "exercise": "Notez les mots exacts de l’autre à côté de votre interprétation. Posez une question pour distinguer les deux.",
+   "prompt": "Que sais-je et que me reste-t-il à découvrir ?"
+  },
+  {
+   "title": "Quatre semaines de pratique",
+   "tag": "Plan personnel",
+   "lead": "Choisissez un changement observable. Gardez des exemples et des exceptions.",
+   "bars": [],
+   "blocks": [
+    {
+     "title": "Semaine 1 · Conversation",
+     "text": "Interrogez-vous sur un risque avant de décider. Notez trois situations et les réponses."
+    },
+    {
+     "title": "Semaine 2 · Travail",
+     "text": "Associez deux activités dans un petit projet. 1. Créer deux esquisses. 2. Montrer à un collègue comment utiliser le résultat. Retenez une tâche à refaire."
+    },
+    {
+     "title": "Semaine 3 · Relations",
+     "text": "Choisissez un moyen simple de rester en contact les jours chargés."
+    },
+    {
+     "title": "Semaine 4 · Bilan",
+     "text": "La pause a-t-elle aidé à répondre calmement ? Comparez deux cas."
+    }
+   ],
+   "exercise": "Au jour 30, revenez aux deux conversations de la première page. Que referiez-vous ? Quelle hypothèse a été démentie ?",
+   "prompt": "Quelle habitude garder le mois prochain ?"
+  }
+ ],
+ "title": "Mon profil",
+ "practice": "Mise en pratique",
+ "footer": "Rapport personnel"
+}

@@ -1147,3 +1147,16 @@ html[dir=rtl] #preferences input:checked+.knob:before{transform:none}
 #profile #full.pfAccount .pfPreview{color:var(--pfBlue)}
 #profile #full.pfAccount .pfMain{margin:0}
 @media(min-width:601px) and (max-width:959px){#profile #full.pfAccount>[data-do]{grid-column:1}}
+.pfPromo,.pfAccount{text-align:start}
+.pfPromo .pfCopy,.pfPromo .pfLabel,#profile #full.pfAccount>*{min-width:0}
+:root:not(:lang(ru)) :is(.pfPromo,#profile #full.pfAccount) h2{hyphens:auto;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices>div{grid-template-columns:minmax(0,1fr) minmax(0,41%)}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd{white-space:normal;align-self:center;text-align:end;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices div+div dd{font-size:15px;line-height:1.32}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd a{color:var(--pfBlue)}
+:root:not(:lang(ru)) .pfStack>span{white-space:normal;text-align:center;line-height:1.15;max-width:100%}
+:root:not(:lang(ru)) #profile #full.pfAccount .pfPreview{white-space:normal}
+:root:not(:lang(ru)) #shop .pfPromo .pfMain{flex:none;max-width:100%}
+[dir=rtl] :is(.pfPromo,.pfAccount) :is(.ic-go,.ic-up){transform:scaleX(-1)}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) h2{letter-spacing:0;line-height:1.6}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) :is(p,.pfLabel,.pfMain){line-height:1.65}

@@ -1314,6 +1314,132 @@ html[lang=ru] #shop .feature h1{text-wrap:wrap}
   #shop .tasks small{font-size:12px}
   #shop .st-head{margin-bottom:11px}
 }
+.pfPromo,.pfAccount{--pfBlue:#204ed3;--pfInk:#182541}
+.pfPromo,.pfAccount{--pFont:var(--font-body,'Golos Text',sans-serif);--hFont:var(--font-head,'Unbounded',sans-serif);font:400 16px/1.48 var(--pFont);color:var(--pfInk);box-sizing:border-box;text-align:left}
+.pfPromo{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,30%,312px);column-gap:20px;align-items:center;background:linear-gradient(111deg,#fff 23%,#f0f5ff 75%,#e0eaff);border:1px solid #bdcff1;border-radius:20px;position:relative;padding:26px 30px;overflow:hidden}
+.pfCatalog{margin:0 0 16px}
+#shop[data-mode="tasks"] .pfCatalog{margin-top:16px}
+.pfThanks{margin:27px 0 32px;padding:31px 36px 20px;column-gap:38px;grid-template-columns:minmax(0,1fr) clamp(255px,31%,350px)}
+.pfPromo .pfLabel,#profile #full .pfLabel{display:flex;align-items:center;gap:7px;letter-spacing:0;text-transform:none;font:500 14px/1.4 var(--pFont);color:#214abe}
+.pfPromo .ic,#full .ic{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+#shop .pfPromo h2,.pfThanks h2{color:var(--pfInk);font:500 clamp(20px,1.8vw,25px)/1.23 var(--hFont);margin:12px 0 10px;letter-spacing:-.03em;text-wrap:balance}
+.pfThanks h2{font-size:clamp(23px,2.1vw,30px);max-width:640px;margin-top:16px}
+#shop .pfPromo p,.pfThanks p{color:#3e4b60;font:400 16px/1.48 var(--pFont);margin:0;max-width:625px;text-wrap:pretty}
+.pfPromo .pfActions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+#shop .pfPromo a,.pfThanks a,#profile #full .pfPreview,#profile #full .pfMain{text-decoration:none;cursor:pointer;box-sizing:border-box;box-shadow:none;text-transform:none;min-height:0;border:0;margin:0;padding:0;letter-spacing:normal;height:auto}
+#shop .pfPromo .pfMain,.pfThanks .pfMain,#profile #full .pfMain{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:550 15px/1.32 var(--pFont);border-radius:11px;color:#fff;background:var(--pfBlue);padding:13px 18px;min-height:46px;white-space:normal;text-align:center;transition:background .2s}
+#shop .pfPromo .pfMain:hover,.pfThanks .pfMain:hover,#profile #full .pfMain:hover{background:#113aae}
+.pfPromo .pfActions strong{white-space:nowrap;letter-spacing:-.02em;color:var(--pfInk);font:600 21px/1.2 var(--pFont)}
+.pfThanks .pfActions{display:grid;grid-template-columns:1fr;gap:16px;justify-items:start;margin-top:18px}
+.pfThanks .pfPrices{display:grid;gap:0;margin:0;padding:0;width:100%;max-width:462px;font:400 16px/1.35 var(--pFont);color:var(--pfInk)}
+.pfThanks .pfPrices>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:center;margin:0;padding:0 0 10px}
+.pfThanks .pfPrices>div+div{padding:10px 0 0;border-top:1px solid #d3def1}
+.pfThanks .pfPrices dt,.pfThanks .pfPrices dd{margin:0;padding:0;letter-spacing:normal}
+.pfThanks .pfPrices dd{color:#087356;font-size:15px;font-weight:550;white-space:nowrap}
+.pfThanks .pfPrices div+div dt{font-weight:550}
+.pfThanks .pfPrices div+div dd{font-size:21px;font-weight:600;line-height:1.12;color:var(--pfInk)}
+.pfPromo .pfRule{grid-column:1/-1;border-top:1px solid #d5deef;display:flex;align-items:flex-start;gap:9px;color:#435370;font-size:14px;line-height:1.4;padding-top:15px;margin-top:22px}
+.pfRule .ic{color:#197653}
+#shop .pfPromo .pfStack,.pfThanks .pfStack{position:relative;display:grid;justify-items:center;align-content:end;align-self:center;isolation:isolate;width:100%;aspect-ratio:1.22;justify-self:center;max-width:290px;background:none;border:0;overflow:visible}
+.pfThanks .pfStack{max-width:317px}
+.pfStack:before,.pfStack:after{content:'';position:absolute;z-index:-1;background:#ffbc37;left:2%;top:5%;width:35%;aspect-ratio:1;border-radius:50%}
+.pfStack:after{width:40%;left:auto;top:auto;bottom:10%;right:2%;background:#2860d8;border-radius:50% 50% 12px 12px;transform:rotate(8deg)}
+.pfStack img,.pfSmallFan img{display:block;position:absolute;top:3%;left:28%;width:44%;height:auto;border-radius:3px;box-shadow:0 6px 14px #1c3e7524,0 1px 5px #05192d20;transition:transform .23s;z-index:1}
+.pfStack img:first-child,.pfSmallFan img:first-child{transform:translate(-42%,7%) rotate(-12deg)}
+.pfStack img:nth-child(2),.pfSmallFan img:nth-child(2){transform:translate(42%,7%) rotate(12deg)}
+.pfStack img:nth-child(3){transform:rotate(-1.5deg)}
+.pfStack>span{display:flex;align-items:center;justify-content:center;position:absolute;bottom:2%;padding:8px 13px;border:1px solid #d4dff5;background:#fff;border-radius:24px;color:#1744bc;z-index:3;gap:7px;box-shadow:0 3px 8px #18316a1a;font:500 14px/1.25 var(--pFont);white-space:nowrap}
+.pfStack .ic{width:17px;height:17px}
+#profile #full.pfAccount{gap:12px;border:1px solid #bfd0f2;padding:20px;background:#fff}
+#profile #full.pfAccount h2{max-width:310px;font:500 21px/1.24 var(--hFont);margin:0;color:var(--pfInk)}
+#profile #full .pfLabel{font-size:13px}
+#profile #full .pfLabel .ic{width:17px;height:17px}
+#profile #full.pfAccount .pfPreview{background:#eaf1ff;border-radius:12px;min-height:101px;display:grid;grid-template-columns:45% auto;width:100%;align-items:center;text-align:left;gap:9px;padding:9px 10px;color:#1640b3;font:550 15px/1.26 var(--pFont)}
+.pfPreview .ic{width:16px!important;height:16px!important;display:inline;margin-left:1px}
+.pfSmallFan{position:relative;max-width:101px;display:block;width:100%;aspect-ratio:1.31;justify-self:center}
+.pfSmallFan img{border-radius:2px;box-shadow:0 4px 7px #2132692e,0 0 1px #191b3f44}
+.pfSmallFan img:nth-child(3){top:0;width:48%;left:26%}
+#profile #full .pfMain{font-size:14px;width:100%;padding-inline:7px;gap:6px}
+#profile #full.pfAccount .sm-progress small{font-size:13px}
+#profile #full.pfAccount p{margin:0;color:#465879}
+#profile #full.pfAccount .line{padding-top:10px;gap:7px}
+#profile #full.pfAccount .line .sum{font-size:19px}
+#profile #full.pfAccount .pfPreview:hover{background:#e2ecff}
+@media (hover:hover){.pfStack:hover img:nth-child(3),.pfPreview:hover img:nth-child(3){transform:translateY(-5%) rotate(-3deg)}}
+@media(min-width:761px) and (max-width:1060px){
+ .pfPromo,.pfThanks{padding:21px 22px;column-gap:12px}
+ #shop .pfPromo p,.pfThanks p{font-size:15px}
+ .pfPromo .pfActions{gap:9px 14px;margin-top:16px}
+ #shop .pfPromo .pfStack,.pfThanks .pfStack{max-width:240px}
+ #shop[data-mode="catalog"] .pfPromo{grid-template-columns:minmax(0,1fr) 32%}
+ #shop .pfPromo .pfMain{font-size:14px;padding:10px 12px}
+}
+@media(min-width:601px) and (max-width:959px){#profile #full.pfAccount{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;align-items:center}#profile #full.pfAccount .pfLabel,#profile #full.pfAccount h2,#profile #full.pfAccount .sm-progress,#profile #full.pfAccount .pfPreview{grid-column:1}#profile #full.pfAccount p{grid-area:1 / 2 / 3}#profile #full.pfAccount .line{grid-area:3 / 2 / 5;align-self:start}#profile #full.pfAccount .pfMain{grid-column:1}#profile #full.pfAccount>small{grid-area:5/2}}
+@media(max-width:760px){
+ .pfPromo,.pfThanks{padding:20px;column-gap:9px;grid-template-columns:minmax(0,1fr) 34%;border-radius:16px}
+ #shop .pfPromo .pfMain,.pfThanks .pfMain{font-size:14px;padding:12px 14px}
+ .pfStack>span{font-size:13px;padding:8px 10px}
+ #shop .pfPromo p,.pfThanks p{font-size:15px}
+ .pfPromo .pfActions{gap:10px 14px;margin-top:16px}
+ .pfPromo .pfActions strong{font-size:19px}
+ .pfThanks .pfPrices{font-size:14px}
+ .pfThanks .pfPrices dd{font-size:14px}
+ .pfThanks .pfPrices div+div dd{font-size:18px}
+ .pfThanks .pfPrices>div{gap:8px;padding-bottom:8px}
+ .pfThanks .pfPrices>div+div{padding-top:8px}
+ .pfPromo .pfRule{margin-top:14px;padding-top:12px;font-size:13px}
+ #profile #full.pfAccount{padding:18px}
+}
+@media(max-width:610px){
+ .pfPromo,.pfThanks{background:linear-gradient(157deg,#fff 32%,#edf3ff 76%,#e1ebff);margin-block:15px;padding:18px;grid-template-columns:minmax(0,1fr);row-gap:0}
+ .pfCopy{display:contents}
+ .pfPromo .pfLabel{grid-row:1;font-size:13px;gap:5px}
+ .pfPromo .pfLabel .ic{width:17px;height:17px}
+ #shop .pfPromo h2,.pfThanks h2{font-size:21px;line-height:1.23;grid-row:2;margin:9px 0}
+ #shop .pfPromo p,.pfThanks p{font-size:15px;line-height:1.4;grid-row:3}
+ #shop .pfPromo .pfStack,.pfThanks .pfStack{grid-row:4;max-width:185px;aspect-ratio:1.21;margin:13px 0 0}
+ .pfPromo .pfActions{grid-row:5;gap:12px;justify-content:space-between}
+ #shop .pfPromo .pfMain,.pfThanks .pfMain{gap:6px;padding:12px 10px;flex:1}
+ .pfPromo .pfMain .ic{width:18px;height:18px}
+ .pfThanks .pfMain,.pfThanks .pfPrices{width:100%;max-width:none}
+ .pfThanks .pfActions{gap:14px;margin-top:18px}
+ .pfThanks .pfPrices>div:first-child dt{text-wrap:balance}
+ .pfThanks .pfRule{grid-row:6}
+ #profile #full.pfAccount h2{font-size:21px}
+}
+@media(max-width:369px){
+ .pfPromo,.pfThanks{padding:15px}
+ #shop .pfPromo .pfMain,.pfThanks .pfMain{padding-inline:8px;font-size:13px}
+ .pfPromo .pfActions{gap:9px}
+ .pfPromo .pfActions strong{font-size:17px}
+ .pfPromo .pfLabel{font-size:12px}
+ #profile #full.pfAccount .pfLabel{font-size:12px}
+ #profile #full.pfAccount{padding:14px}
+ #profile #full .pfMain{font-size:13px}
+}
+.pfThanks[hidden]{display:none!important}
+#shop .service.pfFeatured{margin:0 0 16px}
+#shop .pfFeatured .pfCatalog{margin-bottom:0}
+#shop .pfFeatured .product summary{display:flex;justify-content:center;gap:8px;font-size:14px;padding:10px;color:var(--pfBlue,#204ed3)}
+#shop .pfFeatured .fold{width:21px;height:21px}
+#shop .pfFeatured .fold svg{width:14px}
+#shop .pfFeatured .product .more-info{padding:10px 24px}
+#profile #full.pfAccount .pfPreview{color:var(--pfBlue)}
+#profile #full.pfAccount .pfMain{margin:0}
+@media(min-width:601px) and (max-width:959px){#profile #full.pfAccount>[data-do]{grid-column:1}}
+.pfPromo,.pfAccount{text-align:start}
+.pfPromo .pfCopy,.pfPromo .pfLabel,#profile #full.pfAccount>*{min-width:0}
+:root:not(:lang(ru)) :is(.pfPromo,#profile #full.pfAccount) h2{hyphens:auto;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices>div{grid-template-columns:minmax(0,1fr) minmax(0,41%)}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd{white-space:normal;align-self:center;text-align:end;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices div+div dd{font-size:15px;line-height:1.32}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd a{color:var(--pfBlue)}
+:root:not(:lang(ru)) .pfStack>span{white-space:normal;text-align:center;line-height:1.15;max-width:100%}
+:root:not(:lang(ru)) #profile #full.pfAccount .pfPreview{white-space:normal}
+:root:not(:lang(ru)) #shop .pfPromo .pfMain{flex:none;max-width:100%}
+[dir=rtl] :is(.pfPromo,.pfAccount) :is(.ic-go,.ic-up){transform:scaleX(-1)}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) h2{letter-spacing:0;line-height:1.6}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) :is(p,.pfLabel,.pfMain){line-height:1.65}
 html:has(#checkout[open]){overflow:hidden}
 #shop #checkout{
   width:min(896px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:0;
@@ -1485,7 +1611,7 @@ html:has(#checkout[open]){overflow:hidden}
   </div><section id="selection" tabindex="-1">
     <div class="result-title"><h2 id="team" data-heading="team">الاختبارات في حساب الشركة</h2><h2 id="codes" data-heading="codes">توزيع الرموز</h2><h2 id="training" data-heading="training">تنظيم ورشة عمل</h2><h2 id="career" data-heading="career">مناقشة المسار المهني</h2><h2 id="person" data-heading="person">تقارير فردية</h2><h2 id="pairs" data-heading="pairs">تقارير لشخصين</h2><h2 id="gift" data-heading="gift">قسائم الإهداء</h2></div>
     <p class="subtitle" data-note="team">اختر المشاركين وحدّد الموعد النهائي. يتلقى كل مشارك تقريره الشخصي. يتطلب تقرير DISC المجاني للفريق موافقة ثلاثة أشخاص على الأقل من المجموعة نفسها.</p>
-    <div class="items"><section class="service"><details class="product" id="feedback360" data-categories="person"><summary><span class="mark blue">360°</span><span class="about"><b>تقييم 360 درجة · لنفسي</b><span>يستغرق تقييمك حوالي 5 إلى 8 دقائق. للردود 7 أيام. المقارنة الموجزة مجانية.</span></span><span class="money"><bdi class="price">‏14.99 US$</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>يتطلب التقرير الكامل فئتين وثلاثة مراقبين على الأقل لكل بند جماعي محتسب، مع تغطية 6 من 8 أو 9 من 12 مهارة.</p><div class="act"><a href="/ar/360-feedback/" class="primary">لنفسي →</a></div></div></details></section><section class="service"><details class="product" id="feedback360-team" data-categories="team"><summary><span class="mark blue">360°</span><span class="about"><b>تقييم 360 درجة · للشركات</b><span>التقرير الشخصي · تقرير الفريق</span></span><span class="money"><bdi class="price">‏14.99 US$</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>يتطلب التقرير الكامل فئتين وثلاثة مراقبين على الأقل لكل بند جماعي محتسب، مع تغطية 6 من 8 أو 9 من 12 مهارة.</p><p><bdi>1–9</bdi> · <bdi>‏14.99 US$</bdi></p><p><bdi>10–49</bdi> · <bdi>‏9.90 US$</bdi></p><p><bdi>50–1 000</bdi> · <bdi>‏6.98 US$</bdi></p><p>عدد الاختبارات · <bdi>3–1 000</bdi></p><div class="act"><a href="/ar/360-feedback/start/#business" class="primary">للشركات →</a></div></div></details></section><section class="service"><details class="product" id="workKit" data-categories="team">
+    <section class="service pfFeatured"><article class="pfPromo pfCatalog"><div class="pfCopy"><div class="pfLabel"><svg class="ic ic-layers" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg> 4 اختبارات · ملف PDF من 10 صفحات بالروسية</div><h2>الملف الشخصي الكامل</h2><p>اكتشف كيف ينعكس أسلوب تواصلك على عملك ومفاوضاتك وعلاقاتك. يتضمن التقرير أمثلة لعبارات مفيدة وخطة لأربعة أسابيع.</p><div class="pfActions"><a class="pfMain" href="../full-portrait/">استكشف الملف <svg class="ic ic-go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div><a class="pfStack" href="../full-portrait/#sample" aria-label="تصفّح ملف آنا"><img alt="" loading="lazy" src="../full-portrait/preview-08.webp"><img alt="" loading="lazy" src="../full-portrait/preview-10.webp"><img alt="" loading="lazy" src="../full-portrait/preview-04.webp"><span><svg class="ic ic-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 3 2 4v15c3-2 7-2 10 0 3-2 7-2 10 0V4c-2-1-6-2-10 1v14"/></svg> تصفّح النموذج</span></a></article><details class="product" id="portrait" data-categories="person"><summary>شروط الطلب<span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span></summary><div class="more-info"><b>الملف الشخصي الكامل</b> · <bdi class="price">ادخل لمعرفة المبلغ</bdi><p>ملف PDF شخصي بالروسية · 10 صفحات</p><p>مناقشة السعر واختيار المهام وطلب استراحة عند الخلاف. مع أمثلة وخطة لأربعة أسابيع.</p><p>يعتمد الملف على آخر النتائج المحفوظة. إعادة الاختبارات لا تغيّر التقرير.</p><p>يشمل DISC والعوامل الخمسة والمهنة والتعلّق. يُشتق المزاج من سمتين من العوامل الخمسة. التقارير المنفصلة غير مشمولة. لا تُخصم الهدايا والحزم وطلبات الأزواج والشركات. الحد الأعلى للخصم هو السعر.</p><p>سنرسل ملف PDF باللغة الروسية إلى بريدك خلال 24 ساعة.</p><p>نستخدم البريد والاسم والدرجات. التنزيل متاح 30 يومًا. تُحذف بيانات الإعداد بعد 30 يومًا من الإرسال أو بعد 7 أيام دون دفع. تطبق مدد الحفظ المعتادة للفواتير.</p><p><a href="../portrait/">فتح حسابي ←</a></p></div></details></section><div class="items"><section class="service"><details class="product" id="feedback360" data-categories="person"><summary><span class="mark blue">360°</span><span class="about"><b>تقييم 360 درجة · لنفسي</b><span>يستغرق تقييمك حوالي 5 إلى 8 دقائق. للردود 7 أيام. المقارنة الموجزة مجانية.</span></span><span class="money"><bdi class="price">‏14.99 US$</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>يتطلب التقرير الكامل فئتين وثلاثة مراقبين على الأقل لكل بند جماعي محتسب، مع تغطية 6 من 8 أو 9 من 12 مهارة.</p><div class="act"><a href="/ar/360-feedback/" class="primary">لنفسي →</a></div></div></details></section><section class="service"><details class="product" id="feedback360-team" data-categories="team"><summary><span class="mark blue">360°</span><span class="about"><b>تقييم 360 درجة · للشركات</b><span>التقرير الشخصي · تقرير الفريق</span></span><span class="money"><bdi class="price">‏14.99 US$</bdi></span><span class="fold">+</span></summary><div class="more-info"><p>يتطلب التقرير الكامل فئتين وثلاثة مراقبين على الأقل لكل بند جماعي محتسب، مع تغطية 6 من 8 أو 9 من 12 مهارة.</p><p><bdi>1–9</bdi> · <bdi>‏14.99 US$</bdi></p><p><bdi>10–49</bdi> · <bdi>‏9.90 US$</bdi></p><p><bdi>50–1 000</bdi> · <bdi>‏6.98 US$</bdi></p><p>عدد الاختبارات · <bdi>3–1 000</bdi></p><div class="act"><a href="/ar/360-feedback/start/#business" class="primary">للشركات →</a></div></div></details></section><section class="service"><details class="product" id="workKit" data-categories="team">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-1a6 6 0 0 0-12 0v1M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4a3.5 3.5 0 0 1 0 6.7M17 14a5 5 0 0 1 4 5v1"/></svg></span>
       <span class="about"><b>الملف المهني</b><span>DISC · قياسي + العوامل الخمسة · قياسي</span></span>
       <span class="money"><bdi class="price">‏144.80 USD</bdi><small>عدد المشاركين 10</small></span>
@@ -1646,13 +1772,6 @@ html:has(#checkout[open]){overflow:hidden}
       <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
     </summary>
     <div class="more-info"><p>قارنا خمس سمات للشخصية واكتشفا ما يستحق النقاش مع شريك أو صديق أو زميل.</p><p><a class="more" href="../big-five/duo/">التفاصيل والشراء ←</a> · <a class="more" href="../big-five/duo/example.pdf" target="_blank" rel="noopener">عرض نموذج التقرير ↗</a></p></div>
-  </details></section><section class="service"><details class="product" id="portrait" data-categories="person">
-    <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-1a7 7 0 0 1 14 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8Z"/></svg></span>
-      <span class="about"><b>حسابي</b></span>
-      <span class="money"><bdi class="price">ادخل لمعرفة المبلغ</bdi></span>
-      <span class="fold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span>
-    </summary>
-    <div class="more-info"><p>ملف PDF شخصي بالروسية · 10 صفحات</p><p>مناقشة السعر واختيار المهام وطلب استراحة عند الخلاف. مع أمثلة وخطة لأربعة أسابيع.</p><p>يعتمد الملف على آخر النتائج المحفوظة. إعادة الاختبارات لا تغيّر التقرير.</p><p>يشمل DISC والعوامل الخمسة والمهنة والتعلّق. يُشتق المزاج من سمتين من العوامل الخمسة. التقارير المنفصلة غير مشمولة. لا تُخصم الهدايا والحزم وطلبات الأزواج والشركات. الحد الأعلى للخصم هو السعر.</p><p>سنرسل ملف PDF باللغة الروسية إلى بريدك خلال 24 ساعة.</p><p>نستخدم البريد والاسم والدرجات. التنزيل متاح 30 يومًا. تُحذف بيانات الإعداد بعد 30 يومًا من الإرسال أو بعد 7 أيام دون دفع. تطبق مدد الحفظ المعتادة للفواتير.</p><p><a href="../portrait/">فتح حسابي ←</a></p></div>
   </details></section><section class="service"><details class="product" id="thinking" data-categories="person">
     <summary><span class="mark blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg></span>
       <span class="about"><b>اختبار مهارات التفكير · تحليل إجاباتك وخطة تدريب لمدة 30 يومًا</b></span>

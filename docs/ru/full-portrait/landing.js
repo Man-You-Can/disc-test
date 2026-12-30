@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const {endpoint,pages,thumbs,copy}={"endpoint":"https://api.disc-test.org/pay","pages":["page-01.webp","page-02.webp","page-03.webp","page-04.webp","page-05.webp","page-06.webp","page-07.webp","page-08.webp","page-09.webp","page-10.webp"],"thumbs":["preview-01.webp","preview-02.webp","preview-03.webp","preview-04.webp","preview-05.webp","preview-06.webp","preview-07.webp","preview-08.webp","preview-09.webp","preview-10.webp"],"copy":["КАРТА РЕЗУЛЬТАТОВ\n\nПолный портрет личности\nАнна · Пример\n\nВам может быть легче начать с живого обмена идеями и увидеть отклик\nсобеседника. Быстрая смена условий может требовать времени на\nвосстановление.\n\nВаша отправная точка\nI · Влияние. Открытость опыту · выше среднего. Самое заметное направление интересов\n— творчество.\n\nЧто сопоставлено\nDISC · 23.12.2026 Большая пятёрка · 22.12.2026 Профориентация · 21.12.2026 Тип\nпривязанности · 20.12.2026. Темперамент получен из тех же ответов, что и две черты\n«Большой пятёрки». Это один источник данных.\n\nКак читать портрет\nЗдесь собраны предположения о типичных ситуациях. Проверьте их на собственных\nпримерах. Опросники не устанавливают диагноз, совместимость или\nпрофессиональную пригодность.\n\nКакую ситуацию я хочу понять лучше?\n\n Практика\n Вспомните один недавний разговор, где вы получили желаемое, и один, где это\n не удалось. Возвращайтесь к ним по мере чтения.","DISC И ОБЩЕНИЕ\n\nКак вы входите в разговор\nI · Влияние. Вам может быть легче начать с живого обмена идеями и увидеть\nотклик собеседника.\n\nДоминирование +1\n\nВлияние +10\n\nПостоянство -4\n\nДобросовестность -7\n\nЧто показывает шкала\nРазность выборов «больше всего» и «меньше всего» для каждого стиля. Возможный\nдиапазон от −24 до +24. Значения сравниваются внутри вашего профиля.\n\nЧто меняет «Большая пятёрка»\nВысокий энтузиазм может помочь наладить контакт. Проверьте, не теряется ли за\nоживлённым разговором итог встречи.\n\nКакой вопрос я задам в начале следующей встречи?\n\n Практика\n Тёплый отклик легко принять за согласие. Уточните, какое действие человек\n действительно готов взять на себя.","ЧЕРТЫ ЛИЧНОСТИ · ПРОЦЕНТИЛИ\n\nКак вы выбираете решение\nНовые способы и варианты могут увлечь вас ещё до того, как определены\nкритерии выбора.\n\nОткрытость опыту 77\n\nДобросовестность 65\n\nЭкстраверсия 58\n\nДоброжелательность 68\n\nНейротизм 72\n\nОт идеи к действию\nВаша склонность доводить дело до конца помогает при сложном плане. Заранее\nукажите условие остановки.\n\nКак понимать числа\nПоказан ориентировочный процентиль относительно референтной выборки BFAS. 70\nозначает, что показатель выше примерно 70% значений в ней. Это не оценка качества.\nНормы не являются локальными.\n\nКакой факт заставил бы меня передумать?\n\n Практика\n Прежде чем решить, запишите один довод против любимого варианта и способ\n его проверить.","ПЕРЕГОВОРЫ · ПРОЦЕНТИЛИ\n\nЦена и границы уступок\nВ DISC заметен стиль I, а энтузиазм выражен сильнее напористости. Вам\nможет быть легче установить контакт, чем назвать цену. Запишите\nминимально приемлемые условия до встречи.\n\nЭнтузиазм 85\n\nНапористость 32\n\nВежливость 66\n\nКлиент предлагает сократить бюджет\nНачните с подготовленной короткой фразы. Оставьте собеседнику время ответить.\nВежливость не требует соглашаться на невыгодный объём.\n\nВозможный ответ\n«При этом бюджете я могу сделать первую часть к пятнице. Если нужен весь объём,\nдавайте сохраним исходную цену. Что для вас сейчас важнее?»\n\nЕсли просят решить сразу\nНазовите точное время, когда вернётесь с ответом. Подготовьте два варианта условий.\n\nКакое условие я хочу сохранить при любом исходе?\n\n Практика\n Зафиксируйте цену, объём и срок. Разрешите себе уступить в одном пункте\n только после того, как договорились о двух других.","ИНТЕРЕСЫ · БАЛЛЫ ИЗ 20\n\nРабота, которую стоит попробовать\nНа первом месте — творчество. Интерес к занятию ещё не говорит об уровне\nнавыка.\n\nПрактика 6 / 20\n\nИсследования 12 / 20\n\nТворчество 16 / 20\n\nПомощь людям 15 / 20\n\nПредпринимательство 14 / 20\n\nОрганизация 8 / 20\n\nПроба на один вечер\nСоедините два занятия в одной небольшой пробе. Сначала попробуйте создать два\nварианта текста или эскиза, затем научить коллегу пользоваться результатом.\n\nКакая обстановка поможет\nЗапишите ожидаемый результат и этапы. Оставьте в плане место для одной\nнеожиданной находки.\n\nЧто мне захотелось повторить на следующий день?\n\n Практика\n Оцените отдельно интерес во время работы и желание повторить её завтра.\n Какая из двух частей дала больше энергии?","ИНТЕРЕСЫ И РАБОЧИЙ СТИЛЬ\n\nВаша роль в команде\nТворчество. Попробуйте представить идею команде и отдельно оцените,\nпонравилась ли сама работа.\n\nТрудолюбие 52\n\nОрганизованность 79\n\nСострадание 72\n\nЧто взять на себя\nПредложите команде создать два варианта текста или эскиза. После обсуждения\nзафиксируйте ответственного и срок.\n\nЕсли коллега отстаёт\nСочувствие может подтолкнуть вас взять чужую задачу. Сначала договоритесь о\nграницах помощи.\n\nКак распределить ответственность\nПредложите короткую промежуточную проверку. Выберите один признак готовности,\nвидимый обоим.\n\nО чём мы договорились и кто делает первый шаг?\n\n Практика\n Скажите коллеге, что вы готовы сделать сами, в чём нужна его помощь и когда\n вы сверите результат. Отметьте, пришлось ли переделывать работу.","ТЕМПЕРАМЕНТ · ПРОЦЕНТИЛИ\n\nКогда планы меняются\nВ ваших ответах заметнее резкие эмоциональные реакции, чем длительное\nбеспокойство. Ваш привычный способ договариваться под нагрузкой стоит\nпроверить паузой. Отложите ответ на десять минут и сравните обе версии.\n\nЭкстраверсия 58\n\nЭмоциональная устойчивость 28\n\nГде искать ресурс\nСравните короткий созвон и самостоятельный разбор. Что быстрее возвращает\nясность?\n\nЕсли срок сдвинулся\nКогда первая реакция сильная, напишите черновик ответа. После паузы оставьте\nфакты, просьбу и срок.\n\nСвязь шкал\nУстойчивость здесь равна 100 минус процентиль нейротизма. Два показателя\nописывают один и тот же аспект с разных сторон.\n\nВ каких условиях я быстрее возвращаюсь к задаче?\n\n Практика\n После напряжённой встречи отметьте время, когда вы снова смогли\n сосредоточиться. Повторите с другим способом восстановления.","ОТНОШЕНИЯ · СРЕДНИЕ ОЦЕНКИ\n\nБлизость и личное пространство\nКогда ответа долго нет, вам может стать тревожно. Договорённость о\nвремени следующего контакта даст больше ясности.\n\nТревога за отношения 3,75 / 5\n\nИзбегание близости 2,15 / 5\n\nВ разговоре с близким\nСочувствие может подтолкнуть вас взять чужую задачу. Сначала договоритесь о\nграницах помощи. Спросите, правильно ли вы поняли смысл слов собеседника.\n\nС чего можно начать\n«Когда долго нет ответа, я начинаю волноваться. Если ты занят, можешь коротко\nсказать, когда мы поговорим?»\n\nГраницы вывода\nОбе шкалы от 1 до 5 описывают ваши ответы про отношения. Показатели рядом с 2,5 и\n3,5 могут менять условную категорию из-за одного ответа. Не переносите результат на\nпартнёра.\n\nКак я попрошу о поддержке своими словами?\n\n Практика\n Выберите спокойный момент. Обсудите приемлемую длительность паузы и кто\n первым вернётся к теме. Через неделю спросите, помогла ли договорённость.","КОНФЛИКТ · ПРОЦЕНТИЛИ\n\nРазногласия без догадок\nТёплый отклик легко принять за согласие. Уточните, какое действие человек\nдействительно готов взять на себя.\n\nНапористость 32\n\nЭмоциональная изменчивость 79\n\nСклонность к беспокойству 59\n\nВероятное напряжение\nБеспокойство о контакте и сдержанная напористость могут затруднять прямую\nпросьбу. Начните с наблюдаемого факта.\n\nЕсли договорённость нарушена\n«Мы собирались обсудить это утром, а встреча не состоялась. Мне нужно понять, когда\nможно вернуться к вопросу. Подойдёт завтра до обеда?»\n\nВторая попытка\nНачните с подготовленной короткой фразы. Оставьте собеседнику время ответить.\n\nЧто я знаю точно и что мне ещё предстоит выяснить?\n\n Практика\n Запишите дословно, что сказал другой человек. Рядом напишите вашу\n интерпретацию. Задайте один вопрос, который позволит их различить.","ЛИЧНЫЙ ПЛАН\n\nЧетыре недели практики\nВыберите одно изменение и отслеживайте его по наблюдаемому действию.\nСохраняйте примеры и исключения.\n\nНеделя 1 · Разговор\nПеред решением задайте один вопрос о рисках. Запишите три таких случая и ответ\nсобеседника.\n\nНеделя 2 · Работа\nСоедините два занятия в одной небольшой пробе. Сначала попробуйте создать два\nварианта текста или эскиза, затем научить коллегу пользоваться результатом.\nВыберите одну пробу, которую хочется повторить.\n\nНеделя 3 · Отношения\nОбсудите один понятный способ оставаться на связи в загруженные дни.\n\nНеделя 4 · Проверка\nПроверьте, помогла ли пауза отвечать спокойнее. Сравните два похожих случая.\n\nКакую привычку я хочу оставить на следующий месяц?\n\n Практика\n На 30-й день вернитесь к двум разговорам с первой страницы. Что вы теперь\n сделали бы так же? Какой вывод отчёта не подтвердился?"]};
+const {lang,locale,endpoint,pages,thumbs,copy,U,sheetNames,cases}={"lang":"ru","locale":"ru-RU","endpoint":"https://api.disc-test.org/pay","pages":["page-01.webp","page-02.webp","page-03.webp","page-04.webp","page-05.webp","page-06.webp","page-07.webp","page-08.webp","page-09.webp","page-10.webp"],"thumbs":["preview-01.webp","preview-02.webp","preview-03.webp","preview-04.webp","preview-05.webp","preview-06.webp","preview-07.webp","preview-08.webp","preview-09.webp","preview-10.webp"],"copy":["КАРТА РЕЗУЛЬТАТОВ\n\nПолный портрет личности\nАнна · Пример\n\nВам может быть легче начать с живого обмена идеями и увидеть отклик\nсобеседника. Быстрая смена условий может требовать времени на\nвосстановление.\n\nВаша отправная точка\nI · Влияние. Открытость опыту · выше среднего. Самое заметное направление интересов\n— творчество.\n\nЧто сопоставлено\nDISC · 23.12.2026 Большая пятёрка · 22.12.2026 Профориентация · 21.12.2026 Тип\nпривязанности · 20.12.2026. Темперамент получен из тех же ответов, что и две черты\n«Большой пятёрки». Это один источник данных.\n\nКак читать портрет\nЗдесь собраны предположения о типичных ситуациях. Проверьте их на собственных\nпримерах. Опросники не устанавливают диагноз, совместимость или\nпрофессиональную пригодность.\n\nКакую ситуацию я хочу понять лучше?\n\n Практика\n Вспомните один недавний разговор, где вы получили желаемое, и один, где это\n не удалось. Возвращайтесь к ним по мере чтения.","DISC И ОБЩЕНИЕ\n\nКак вы входите в разговор\nI · Влияние. Вам может быть легче начать с живого обмена идеями и увидеть\nотклик собеседника.\n\nДоминирование +1\n\nВлияние +10\n\nПостоянство -4\n\nДобросовестность -7\n\nЧто показывает шкала\nРазность выборов «больше всего» и «меньше всего» для каждого стиля. Возможный\nдиапазон от −24 до +24. Значения сравниваются внутри вашего профиля.\n\nЧто меняет «Большая пятёрка»\nВысокий энтузиазм может помочь наладить контакт. Проверьте, не теряется ли за\nоживлённым разговором итог встречи.\n\nКакой вопрос я задам в начале следующей встречи?\n\n Практика\n Тёплый отклик легко принять за согласие. Уточните, какое действие человек\n действительно готов взять на себя.","ЧЕРТЫ ЛИЧНОСТИ · ПРОЦЕНТИЛИ\n\nКак вы выбираете решение\nНовые способы и варианты могут увлечь вас ещё до того, как определены\nкритерии выбора.\n\nОткрытость опыту 77\n\nДобросовестность 65\n\nЭкстраверсия 58\n\nДоброжелательность 68\n\nНейротизм 72\n\nОт идеи к действию\nВаша склонность доводить дело до конца помогает при сложном плане. Заранее\nукажите условие остановки.\n\nКак понимать числа\nПоказан ориентировочный процентиль относительно референтной выборки BFAS. 70\nозначает, что показатель выше примерно 70% значений в ней. Это не оценка качества.\nНормы не являются локальными.\n\nКакой факт заставил бы меня передумать?\n\n Практика\n Прежде чем решить, запишите один довод против любимого варианта и способ\n его проверить.","ПЕРЕГОВОРЫ · ПРОЦЕНТИЛИ\n\nЦена и границы уступок\nВ DISC заметен стиль I, а энтузиазм выражен сильнее напористости. Вам\nможет быть легче установить контакт, чем назвать цену. Запишите\nминимально приемлемые условия до встречи.\n\nЭнтузиазм 85\n\nНапористость 32\n\nВежливость 66\n\nКлиент предлагает сократить бюджет\nНачните с подготовленной короткой фразы. Оставьте собеседнику время ответить.\nВежливость не требует соглашаться на невыгодный объём.\n\nВозможный ответ\n«При этом бюджете я могу сделать первую часть к пятнице. Если нужен весь объём,\nдавайте сохраним исходную цену. Что для вас сейчас важнее?»\n\nЕсли просят решить сразу\nНазовите точное время, когда вернётесь с ответом. Подготовьте два варианта условий.\n\nКакое условие я хочу сохранить при любом исходе?\n\n Практика\n Зафиксируйте цену, объём и срок. Разрешите себе уступить в одном пункте\n только после того, как договорились о двух других.","ИНТЕРЕСЫ · БАЛЛЫ ИЗ 20\n\nРабота, которую стоит попробовать\nНа первом месте — творчество. Интерес к занятию ещё не говорит об уровне\nнавыка.\n\nПрактика 6 / 20\n\nИсследования 12 / 20\n\nТворчество 16 / 20\n\nПомощь людям 15 / 20\n\nПредпринимательство 14 / 20\n\nОрганизация 8 / 20\n\nПроба на один вечер\nСоедините два занятия в одной небольшой пробе. Сначала попробуйте создать два\nварианта текста или эскиза, затем научить коллегу пользоваться результатом.\n\nКакая обстановка поможет\nЗапишите ожидаемый результат и этапы. Оставьте в плане место для одной\nнеожиданной находки.\n\nЧто мне захотелось повторить на следующий день?\n\n Практика\n Оцените отдельно интерес во время работы и желание повторить её завтра.\n Какая из двух частей дала больше энергии?","ИНТЕРЕСЫ И РАБОЧИЙ СТИЛЬ\n\nВаша роль в команде\nТворчество. Попробуйте представить идею команде и отдельно оцените,\nпонравилась ли сама работа.\n\nТрудолюбие 52\n\nОрганизованность 79\n\nСострадание 72\n\nЧто взять на себя\nПредложите команде создать два варианта текста или эскиза. После обсуждения\nзафиксируйте ответственного и срок.\n\nЕсли коллега отстаёт\nСочувствие может подтолкнуть вас взять чужую задачу. Сначала договоритесь о\nграницах помощи.\n\nКак распределить ответственность\nПредложите короткую промежуточную проверку. Выберите один признак готовности,\nвидимый обоим.\n\nО чём мы договорились и кто делает первый шаг?\n\n Практика\n Скажите коллеге, что вы готовы сделать сами, в чём нужна его помощь и когда\n вы сверите результат. Отметьте, пришлось ли переделывать работу.","ТЕМПЕРАМЕНТ · ПРОЦЕНТИЛИ\n\nКогда планы меняются\nВ ваших ответах заметнее резкие эмоциональные реакции, чем длительное\nбеспокойство. Ваш привычный способ договариваться под нагрузкой стоит\nпроверить паузой. Отложите ответ на десять минут и сравните обе версии.\n\nЭкстраверсия 58\n\nЭмоциональная устойчивость 28\n\nГде искать ресурс\nСравните короткий созвон и самостоятельный разбор. Что быстрее возвращает\nясность?\n\nЕсли срок сдвинулся\nКогда первая реакция сильная, напишите черновик ответа. После паузы оставьте\nфакты, просьбу и срок.\n\nСвязь шкал\nУстойчивость здесь равна 100 минус процентиль нейротизма. Два показателя\nописывают один и тот же аспект с разных сторон.\n\nВ каких условиях я быстрее возвращаюсь к задаче?\n\n Практика\n После напряжённой встречи отметьте время, когда вы снова смогли\n сосредоточиться. Повторите с другим способом восстановления.","ОТНОШЕНИЯ · СРЕДНИЕ ОЦЕНКИ\n\nБлизость и личное пространство\nКогда ответа долго нет, вам может стать тревожно. Договорённость о\nвремени следующего контакта даст больше ясности.\n\nТревога за отношения 3,75 / 5\n\nИзбегание близости 2,15 / 5\n\nВ разговоре с близким\nСочувствие может подтолкнуть вас взять чужую задачу. Сначала договоритесь о\nграницах помощи. Спросите, правильно ли вы поняли смысл слов собеседника.\n\nС чего можно начать\n«Когда долго нет ответа, я начинаю волноваться. Если ты занят, можешь коротко\nсказать, когда мы поговорим?»\n\nГраницы вывода\nОбе шкалы от 1 до 5 описывают ваши ответы про отношения. Показатели рядом с 2,5 и\n3,5 могут менять условную категорию из-за одного ответа. Не переносите результат на\nпартнёра.\n\nКак я попрошу о поддержке своими словами?\n\n Практика\n Выберите спокойный момент. Обсудите приемлемую длительность паузы и кто\n первым вернётся к теме. Через неделю спросите, помогла ли договорённость.","КОНФЛИКТ · ПРОЦЕНТИЛИ\n\nРазногласия без догадок\nТёплый отклик легко принять за согласие. Уточните, какое действие человек\nдействительно готов взять на себя.\n\nНапористость 32\n\nЭмоциональная изменчивость 79\n\nСклонность к беспокойству 59\n\nВероятное напряжение\nБеспокойство о контакте и сдержанная напористость могут затруднять прямую\nпросьбу. Начните с наблюдаемого факта.\n\nЕсли договорённость нарушена\n«Мы собирались обсудить это утром, а встреча не состоялась. Мне нужно понять, когда\nможно вернуться к вопросу. Подойдёт завтра до обеда?»\n\nВторая попытка\nНачните с подготовленной короткой фразы. Оставьте собеседнику время ответить.\n\nЧто я знаю точно и что мне ещё предстоит выяснить?\n\n Практика\n Запишите дословно, что сказал другой человек. Рядом напишите вашу\n интерпретацию. Задайте один вопрос, который позволит их различить.","ЛИЧНЫЙ ПЛАН\n\nЧетыре недели практики\nВыберите одно изменение и отслеживайте его по наблюдаемому действию.\nСохраняйте примеры и исключения.\n\nНеделя 1 · Разговор\nПеред решением задайте один вопрос о рисках. Запишите три таких случая и ответ\nсобеседника.\n\nНеделя 2 · Работа\nСоедините два занятия в одной небольшой пробе. Сначала попробуйте создать два\nварианта текста или эскиза, затем научить коллегу пользоваться результатом.\nВыберите одну пробу, которую хочется повторить.\n\nНеделя 3 · Отношения\nОбсудите один понятный способ оставаться на связи в загруженные дни.\n\nНеделя 4 · Проверка\nПроверьте, помогла ли пауза отвечать спокойнее. Сравните два похожих случая.\n\nКакую привычку я хочу оставить на следующий месяц?\n\n Практика\n На 30-й день вернитесь к двум разговорам с первой страницы. Что вы теперь\n сделали бы так же? Какой вывод отчёта не подтвердился?"],"U":{"minutes":"{n} мин","page":"Страница {n} из отчёта","number":"{n} из 10","pageName":"Портрет Анны, страница {n}","text":"Текст","sheet":"Лист","zoom":"Увеличить страницу","shrink":"Уменьшить страницу","done":"Пройдено","saved":"Сохранено"},"sheetNames":["Карта результатов","Стиль общения","Черты личности","Переговоры","Интересы","Роль в команде","Темперамент","Отношения","Конфликты","План на 4 недели"],"cases":[{"page":4,"tag":"DISC и «Большая пятёрка»","title":"Почему легко начать разговор, а назвать цену трудно?","desc":"Анна быстро находит общий язык с клиентом. По DISC у неё выражен стиль «Влияние». В «Большой пятёрке» видно, что энтузиазм у неё выше напористости. Поэтому перед встречей ей полезно решить, в чём она готова уступить.","label":"Из портрета Анны · Процентили","bars":[["Энтузиазм",85],["Напористость",32],["Вежливость",66]],"advice":"Если клиент просит скидку","reply":"«При этом бюджете я могу сделать первую часть к пятнице. Если нужен весь объём, давайте сохраним исходную цену. Что для вас сейчас важнее?»","color":"#214dba","shade":"#eef3ff","icon":"<svg class=\"ic ic-chat\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 16H8l-5 4v-5c-1-1-1-2-1-4V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M6.5 8h6M6.5 11h3\"/><path d=\"M13 18a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7q2 0 2 2v8l-4-3Z\"/></svg>"},{"page":6,"tag":"Профориентация и «Большая пятёрка»","title":"Какая роль в команде вам подходит?","desc":"Анне нравится придумывать новое и помогать людям. Она хорошо организует работу, но из желания поддержать коллегу может взять на себя и его часть. Ей стоит заранее договориться, где заканчивается помощь.","label":"Из портрета Анны · Процентили","bars":[["Трудолюбие",52],["Организованность",79],["Сострадание",72]],"advice":"Если коллега отстаёт","reply":"Предложите короткую промежуточную проверку. Выберите один признак готовности, видимый обоим.","color":"#8a4e02","shade":"#fff5df","icon":"<svg class=\"ic ic-work\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"14\" rx=\"3\"/><path d=\"M8 7V5q0-2 2-2h4q2 0 2 2v2M3 12q9 4 18 0m-9 1v3\"/></svg>"},{"page":8,"tag":"Привязанность и «Большая пятёрка»","title":"Как попросить о поддержке, если близкий молчит?","desc":"Анна начинает волноваться, когда близкий человек долго не отвечает. Она чутка к другим и порой берёт на себя их заботы. В такие моменты ей полезно отделить собственную просьбу от того, что она пытается решить за двоих.","label":"Из портрета Анны · Баллы из 5","bars":[["Тревога",3.75,5],["Избегание",2.15,5]],"advice":"С чего начать разговор","reply":"«Когда долго нет ответа, я начинаю волноваться. Если ты занят, можешь коротко сказать, когда мы поговорим?»","color":"#006c58","shade":"#e9f7f1","icon":"<svg class=\"ic ic-heart\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 5c-2-2-5-3-8 1C9 2 6 3 4 5s-2 6 1 9l7 7 7-7c3-3 3-7 1-9Z\"/></svg>"},{"page":10,"tag":"Практика по итогам четырёх тестов","title":"Как понять, что у вас получилось?","desc":"Анна хочет спокойнее реагировать на смену планов. Перед ответом она будет брать короткую паузу, а потом сравнит два похожих разговора. Изменилось ли то, что она сказала? Проще ли стало договориться?","label":"План Анны на четыре недели","weeks":["Перед решением задать вопрос о рисках. Записать три ответа.","Попробовать две задачи. Выбрать ту, которую захочется повторить.","Обсудить с близким, как оставаться на связи в загруженные дни.","Проверить, помогла ли пауза отвечать спокойнее."],"color":"#75479a","shade":"#f5effd","icon":"<svg class=\"ic ic-plan\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4\"/></svg>"}]};
 const blocks=['IDCS','CSDI','SCID','DSIC','ICSD','SDCI','CIDS','DCSI','ISDC','CDIS','SICD','DISC','ICDS','CSID','SDCI','DCSI','ISDC','CISD','SCDI','DSIC','IDCS','CSID','SIDC','DCIS'];
 'use strict';
 // Only scale totals. No names, item responses, result links or free text in a profile.
@@ -201,41 +201,47 @@ function localDiscScores(r,blocks){
  }
 
 document.querySelectorAll(".fan img").forEach((img,i)=>{img.src=thumbs[[3,7,0][i]]});
+const rtl=document.documentElement.dir==='rtl',sign=rtl?-1:1;
+const number=(s,n)=>s.replace('{n}',n);
 const el=id=>document.getElementById(id);
 const many=sel=>[...document.querySelectorAll(sel)];
-const sheetNames=['Карта результатов','Стиль общения','Черты личности','Переговоры','Интересы','Роль в команде','Темперамент','Отношения','Конфликты','План на 4 недели'];
 const shelf=el('shelf'),backPages=el('backPages'),morePages=el('morePages');
 many('.cover-stack img').forEach((img,i)=>{img.src=thumbs[i?3:7]});
-shelf.innerHTML=sheetNames.map((t,i)=>'<button data-sample="'+(i+1)+'" class="leaf" aria-label="Открыть страницу '+(i+1)+'. '+t+'"><span class="leaf-sheet"><img alt="" loading="lazy" width="420" height="594" src="'+thumbs[i]+'"><span><svg class="ic ic-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></svg></span></span><span class="leaf-name"><b>'+String(i+1).padStart(2,'0')+'</b>'+t+'</span></button>').join('');
+shelf.innerHTML=sheetNames.map((t,i)=>'<button data-sample="'+(i+1)+'" class="leaf" aria-label="'+number(U.page,i+1)+'. '+t+'"><span class="leaf-sheet"><img alt="" loading="lazy" width="420" height="594" src="'+thumbs[i]+'"><span><svg class="ic ic-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></svg></span></span><span class="leaf-name"><b>'+String(i+1).padStart(2,'0')+'</b>'+t+'</span></button>').join('');
 const leaves=many('.leaf');
-function stride(){return leaves[1].offsetLeft-leaves[0].offsetLeft}
+function stride(){return Math.abs(leaves[1].offsetLeft-leaves[0].offsetLeft)}
 function perView(){return Math.max(1,Math.floor((shelf.clientWidth+4+(stride()-leaves[0].offsetWidth))/stride()))}
-function firstVisible(){return Math.max(0,Math.min(10-perView(),Math.round(shelf.scrollLeft/stride())))}
+function firstVisible(){return Math.max(0,Math.min(10-perView(),Math.round(Math.abs(shelf.scrollLeft)/stride())))}
+let shelfWidth=shelf.clientWidth,anchor=0;
 function pageStats(){
  if(!shelf.clientWidth)return;
  const i=firstVisible();
- el('shelfCount').textContent=(i+1)+'–'+(i+perView())+' из 10';
- backPages.disabled=shelf.scrollLeft<2;
- morePages.disabled=shelf.scrollWidth-shelf.clientWidth-shelf.scrollLeft<2;
+ if(shelf.clientWidth===shelfWidth)anchor=i;
+ el('shelfCount').textContent=number(U.number,(i+1)+'–'+(i+perView()));
+ backPages.disabled=Math.abs(shelf.scrollLeft)<2;
+ morePages.disabled=shelf.scrollWidth-shelf.clientWidth-Math.abs(shelf.scrollLeft)<2;
 }
 function flipShelf(delta){
  const i=firstVisible(),next=Math.max(0,Math.min(10-perView(),i+delta*perView()));
- shelf.scrollTo({left:next===10-perView()?shelf.scrollWidth:next*stride(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ shelf.scrollTo({left:sign*(next===10-perView()?shelf.scrollWidth:next*stride()),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 backPages.onclick=()=>flipShelf(-1);morePages.onclick=()=>flipShelf(1);
-shelf.addEventListener('scroll',pageStats,{passive:true});new ResizeObserver(pageStats).observe(shelf);
+shelf.addEventListener('scroll',pageStats,{passive:true});
+// WebKit keeps an absolute horizontal offset when an RTL grid changes width.
+new ResizeObserver(()=>{
+ if(shelfWidth!==shelf.clientWidth){
+   shelfWidth=shelf.clientWidth;
+   shelf.scrollLeft=sign*stride()*Math.min(anchor,10-perView());
+ }
+ pageStats();
+}).observe(shelf);
 shelf.onkeydown=e=>{
- let i=leaves.indexOf(e.target),next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:9}[e.key];
+ let i=leaves.indexOf(e.target),next={ArrowLeft:i-sign,ArrowRight:i+sign,Home:0,End:9}[e.key];
  if(next===undefined)return;e.preventDefault();leaves[Math.max(0,Math.min(9,next))].focus()
 };
 pageStats();
 
-const cases=[
- {page:4,tag:'DISC и «Большая пятёрка»',title:'Почему легко начать разговор, а назвать цену трудно?',desc:'Анна быстро находит общий язык с клиентом. По DISC у неё выражен стиль «Влияние». В «Большой пятёрке» видно, что энтузиазм у неё выше напористости. Поэтому перед встречей ей полезно решить, в чём она готова уступить.',label:'Из портрета Анны · Процентили',bars:[['Энтузиазм',85],['Напористость',32],['Вежливость',66]],advice:'Если клиент просит скидку',reply:'«При этом бюджете я могу сделать первую часть к пятнице. Если нужен весь объём, давайте сохраним исходную цену. Что для вас сейчас важнее?»',color:'#214dba',shade:'#eef3ff',icon:'<svg class="ic ic-chat" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16H8l-5 4v-5c-1-1-1-2-1-4V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M6.5 8h6M6.5 11h3"/><path d="M13 18a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7q2 0 2 2v8l-4-3Z"/></svg>'},
- {page:6,tag:'Профориентация и «Большая пятёрка»',title:'Какая роль в команде вам подходит?',desc:'Анне нравится придумывать новое и помогать людям. Она хорошо организует работу, но из желания поддержать коллегу может взять на себя и его часть. Ей стоит заранее договориться, где заканчивается помощь.',label:'Из портрета Анны · Процентили',bars:[['Трудолюбие',52],['Организованность',79],['Сострадание',72]],advice:'Если коллега отстаёт',reply:'Предложите короткую промежуточную проверку. Выберите один признак готовности, видимый обоим.',color:'#8a4e02',shade:'#fff5df',icon:'<svg class="ic ic-work" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M3 12q9 4 18 0m-9 1v3"/></svg>'},
- {page:8,tag:'Привязанность и «Большая пятёрка»',title:'Как попросить о поддержке, если близкий молчит?',desc:'Анна начинает волноваться, когда близкий человек долго не отвечает. Она чутка к другим и порой берёт на себя их заботы. В такие моменты ей полезно отделить собственную просьбу от того, что она пытается решить за двоих.',label:'Из портрета Анны · Баллы из 5',bars:[['Тревога',3.75,5],['Избегание',2.15,5]],advice:'С чего начать разговор',reply:'«Когда долго нет ответа, я начинаю волноваться. Если ты занят, можешь коротко сказать, когда мы поговорим?»',color:'#006c58',shade:'#e9f7f1',icon:'<svg class="ic ic-heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5c-2-2-5-3-8 1C9 2 6 3 4 5s-2 6 1 9l7 7 7-7c3-3 3-7 1-9Z"/></svg>'},
- {page:10,tag:'Практика по итогам четырёх тестов',title:'Как понять, что у вас получилось?',desc:'Анна хочет спокойнее реагировать на смену планов. Перед ответом она будет брать короткую паузу, а потом сравнит два похожих разговора. Изменилось ли то, что она сказала? Проще ли стало договориться?',label:'План Анны на четыре недели',weeks:['Перед решением задать вопрос о рисках. Записать три ответа.','Попробовать две задачи. Выбрать ту, которую захочется повторить.','Обсудить с близким, как оставаться на связи в загруженные дни.','Проверить, помогла ли пауза отвечать спокойнее.'],color:'#75479a',shade:'#f5effd',icon:'<svg class="ic ic-plan" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>'}
-];
+
 const reader=el('reader');
 const tabs=many('[role=tab]');
 function scene(i){
@@ -243,30 +249,78 @@ function scene(i){
  tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
  panel.setAttribute('aria-labelledby','topic'+i);
  panel.style.setProperty('--scene',c.color);panel.style.setProperty('--shade',c.shade);
- const graph=c.bars?c.bars.map(([name,v,max=100])=>'<div class="scale"><span>'+name+'</span><i style="--value:'+v/max*100+'%"></i><b>'+v.toLocaleString('ru-RU')+'</b></div>').join('')+'<div class="reply"><b>'+c.advice+'</b><blockquote>'+c.reply+'</blockquote></div>':c.weeks.map((s,k)=>'<div class="week"><b>0'+(k+1)+'</b><span>'+s+'</span></div>').join('');
- panel.innerHTML='<div class="scene"><span class="tag">'+c.tag+'</span><h3>'+c.title+'</h3><p>'+c.desc+'</p><button class="text-btn" data-sample="'+c.page+'"><img alt="" class="example-thumb" src="'+thumbs[c.page-1]+'">Страница '+c.page+' из отчёта <svg class="ic ic-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></svg></button></div><div class="scene-sheet"><div class="scene-label">'+c.label+c.icon+'</div>'+graph+'</div>';
+ const graph=c.bars?c.bars.map(([name,v,max=100])=>'<div class="scale"><span>'+name+'</span><i style="--value:'+v/max*100+'%"></i><b>'+v.toLocaleString(locale)+'</b></div>').join('')+'<div class="reply"><b>'+c.advice+'</b><blockquote>'+c.reply+'</blockquote></div>':c.weeks.map((s,k)=>'<div class="week"><b>0'+(k+1)+'</b><span>'+s+'</span></div>').join('');
+ panel.innerHTML='<div class="scene"><span class="tag">'+c.tag+'</span><h3>'+c.title+'</h3><p>'+c.desc+'</p><button class="text-btn" data-sample="'+c.page+'"><img alt="" class="example-thumb" src="'+thumbs[c.page-1]+'">'+number(U.page,c.page)+' <svg class="ic ic-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></svg></button></div><div class="scene-sheet"><div class="scene-label">'+c.label+c.icon+'</div>'+graph+'</div>';
 }
 tabs.forEach((b,i)=>{b.onclick=()=>scene(i);b.onkeydown=e=>{
- let next={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];if(next===undefined)return;
+ let next={ArrowLeft:(i+4-sign)%4,ArrowRight:(i+sign)%4,Home:0,End:3}[e.key];if(next===undefined)return;
  e.preventDefault();scene(next);tabs[next].focus()
 }});
 let page=1,asText=false;
 function turn(n){
  page=Math.min(10,Math.max(1,n));
- el('sheet').src=pages[page-1];el('sheet').alt='Портрет Анны, страница '+page+'. '+copy[page-1].split('\n')[0];
+ el('sheet').src=pages[page-1];el('sheet').alt=number(U.pageName,page)+'. '+copy[page-1].split('\n')[0];
  el('accessible').textContent=copy[page-1];el('accessible').hidden=!asText;el('scale').hidden=asText;
- el('readText').setAttribute('aria-pressed',String(asText));el('readText').textContent=asText?'Лист':'Текст';
- el('scale').classList.remove('big');el('scale').setAttribute('aria-label','Увеличить страницу');
- el('pageNum').textContent=page+' из 10';el('prev').disabled=page===1;el('next').disabled=page===10;
+ el('readText').setAttribute('aria-pressed',String(asText));el('readText').textContent=asText?U.sheet:U.text;
+ el('scale').classList.remove('big');el('scale').setAttribute('aria-label',U.zoom);
+ el('pageNum').textContent=number(U.number,page);el('prev').disabled=page===1;el('next').disabled=page===10;
  const box=reader.querySelector('.reader-body');box.scrollTo(0,0);
 }
 function showPage(n){asText=false;reader.showModal();turn(n);reader.querySelector('[data-close]').focus({preventScroll:true})}
 el('prev').onclick=()=>turn(page-1);el('next').onclick=()=>turn(page+1);
 el('readText').onclick=()=>{asText=!asText;turn(page)};
-el('scale').onclick=()=>{let on=el('scale').classList.toggle('big');el('scale').setAttribute('aria-label',on?'Уменьшить страницу':'Увеличить страницу');reader.querySelector('.reader-body').scrollTo(0,0)};
-reader.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(page+(e.key==='ArrowRight'?1:-1))}};
+el('scale').onclick=()=>{let on=el('scale').classList.toggle('big');el('scale').setAttribute('aria-label',on?U.shrink:U.zoom);reader.querySelector('.reader-body').scrollTo(0,0)};
+reader.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(page+(e.key==='ArrowRight'?sign:-sign))}};
 let touch;reader.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
-reader.ontouchend=e=>{if(!touch||asText||el('scale').classList.contains('big'))return;const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(x)>62&&Math.abs(x)>2*Math.abs(y))turn(page+(x<0?1:-1));touch=null};
+reader.ontouchend=e=>{if(!touch||asText||el('scale').classList.contains('big'))return;const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(x)>62&&Math.abs(x)>2*Math.abs(y))turn(page+(x<0?sign:-sign));touch=null};
+
+// Use the same validated local results as the account. Only the account can import them.
+const M=portraitModel({}),bf=bfScoring(),career=careerModel(),records=null,pendingAt='disc.portrait.at';
+function get(key,temporary){
+ try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}
+}
+const rub=n=>new Intl.NumberFormat(locale,{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100);
+const accountPath='../portrait/';
+function paint(account,unavailable=false){
+ const saved=M.combine(account?.rows||[]),local=M.combine(read()),done=new Set();
+ const ready=tests.every(t=>saved[t.id]),owned=!!account?.owned;
+ const credit=account?.credit||0,due=account?.due??M.price;
+ const resume=local.tp&&!local.bf&&!saved.bf;
+ const paths={disc:'../#test',bf:'../big-five/'+(resume?'#temperament':''),career:'../career-test/',at:'../attachment/'};
+ let next='',time=0,unsaved=false;
+ el('steps').innerHTML=tests.map((t,i)=>{
+   const k=t.id,finished=saved[k]||local[k],minutes=k==='bf'&&resume?9:t.time;
+   if(finished){done.add(i);if(!saved[k])unsaved=true}
+   else{if(!next)next=paths[k];time+=minutes}
+   const link=saved[k]?accountPath+'#result-'+k:local[k]?accountPath+'#save':paths[k];
+   const status=finished?'<svg class="ic ic-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></svg> '+(saved[k]?U.saved:U.done):number(U.minutes,minutes);
+   return '<a class="step" href="'+link+'"><span class="circle '+t.cls+'">'+t.icon+'</span><span><b>'+t.title+'</b><small>'+t.desc+'</small></span><span class="'+(finished?'done':'')+'">'+status+'</span><svg class="ic ic-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>';
+ }).join('');
+ const n=done.size;
+ showOffer({done,owned,n,credit,due,ready,time,unsaved,next,account,unavailable});
+}
+let request;
+async function refresh(){
+ request?.abort();
+ const controller=request=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),9000);
+ try{
+   const r=await fetch(endpoint+'/portrait/me',{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
+     headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang}),signal:controller.signal});
+   const data=await r.json();
+   if(!r.ok||!data.ok)throw Error();
+   if(request===controller)paint(data.guest?null:data);
+ }catch{if(request===controller)paint(null,true)}
+ finally{clearTimeout(timeout)}
+}
+function startProgress(){
+ paint();
+ if(!endpoint)return;
+ refresh();
+ addEventListener('pageshow',e=>{if(e.persisted){paint();refresh()}});
+ addEventListener('storage',e=>{if(!e.key||e.key==='disc.portrait.changed'||e.key==='selfmio.resume'){paint();refresh()}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
+}
 
 const tests=[
  {id:'disc',title:'DISC',desc:'Как вы ведёте себя в разговоре',time:10,cls:'red',icon:'<svg class="ic ic-chat" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16H8l-5 4v-5c-1-1-1-2-1-4V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M6.5 8h6M6.5 11h3"/><path d="M13 18a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7q2 0 2 2v8l-4-3Z"/></svg>'},
@@ -288,56 +342,12 @@ function introFor(done,owned){
  return line;
 }
 
-function toggle(open){el('menu').setAttribute('aria-expanded',String(open));el('links').classList.toggle('open',open)}
-document.addEventListener('click',e=>{
- const hit=e.target.closest('button,a');
- if(hit===el('menu')){toggle(!el('links').classList.contains('open'));return}
- toggle(false);
- if(!hit)return;
- if(hit.matches('a[href^="#"]')){e.preventDefault();const node=el(hit.getAttribute("href").slice(1));if(node===document.body)window.scrollTo(0,0);else if(node)window.scrollTo({top:Math.max(0,node.getBoundingClientRect().top+window.scrollY-document.querySelector(".header").offsetHeight-6)}) ;return}
- const d=hit.dataset;
- if('sample' in d){showPage(Number(d.sample))}
- else if('scene' in d){scene(Number(d.scene));el('inside').scrollIntoView()}
- else if('close' in d)hit.closest('dialog').close();
-
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('links').classList.contains('open')){toggle(false);el('menu').focus()}});
-reader.addEventListener('click',e=>{
- const box=reader;
- if(e.target!==box)return;
- let r=box.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()
-});
-scene(0);
-
-// Use the same validated local results as the account. Only the account can import them.
-const M=portraitModel({}),bf=bfScoring(),career=careerModel(),records=null,pendingAt='disc.portrait.at';
-function get(key,temporary){
- try{return JSON.parse((temporary?sessionStorage:localStorage).getItem(key))}catch{return null}
-}
-const rub=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100);
-const accountPath='../portrait/';
 const fromReceipt=get('disc.portrait.estimate',true);
 try{sessionStorage.removeItem('disc.portrait.estimate')}catch{}
 let estimate=Number.isSafeInteger(fromReceipt?.amount)&&fromReceipt.amount>0&&fromReceipt.amount<=M.price&&
  Date.now()>=fromReceipt.at&&Date.now()-fromReceipt.at<60000?fromReceipt.amount:0;
-function paint(account,unavailable=false){
+function showOffer({done,owned,n,credit,due,ready,time,unsaved,next,account,unavailable}){
  if(account)estimate=0;
- const saved=M.combine(account?.rows||[]),local=M.combine(read()),done=new Set();
- const ready=tests.every(t=>saved[t.id]),owned=!!account?.owned;
- const credit=account?.credit||0,due=account?.due??M.price;
- const resume=local.tp&&!local.bf&&!saved.bf;
- const paths={disc:'../#test',bf:'../big-five/'+(resume?'#temperament':''),career:'../career-test/',at:'../attachment/'};
- let next='',time=0,unsaved=false;
- el('steps').innerHTML=tests.map((t,i)=>{
-   const k=t.id,finished=saved[k]||local[k],minutes=k==='bf'&&resume?9:t.time;
-   if(finished){done.add(i);if(!saved[k])unsaved=true}
-   else{if(!next)next=paths[k];time+=minutes}
-   const link=saved[k]?accountPath+'#result-'+k:local[k]?accountPath+'#save':paths[k];
-   const status=finished?'<svg class="ic ic-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></svg> '+(saved[k]?'Сохранено':'Пройдено'):minutes+' мин';
-   return '<a class="step" href="'+link+'"><span class="circle '+t.cls+'">'+t.icon+'</span><span><b>'+t.title+'</b><small>'+t.desc+'</small></span><span class="'+(finished?'done':'')+'">'+status+'</span><svg class="ic ic-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>';
- }).join('');
- const n=done.size;
  document.querySelector('.intro').innerHTML=introFor(done,owned);
  el('progressTop').hidden=!n&&!credit&&!owned;
  el('progressTop').innerHTML='<svg class="ic ic-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></svg> '+(owned?'Заказ оформлен':ready?'Все 4 теста сохранены':'Пройдено тестов — '+n+' из 4')+(credit&&!owned?' · Зачтено '+rub(credit):'');
@@ -370,26 +380,27 @@ function paint(account,unavailable=false){
  }
  el('condition').textContent=owned?'Статус заказа доступен в кабинете.':ready?'PDF придёт на почту в течение 24 часов после оформления.':'Сохраните все четыре результата. В течение 24 часов после оформления отправим PDF на почту.';
 }
-let request;
-async function refresh(){
- request?.abort();
- const controller=request=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),9000);
- try{
-   const r=await fetch(endpoint+'/portrait/me',{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
-     headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionMode:'cookie',lang:'ru'}),signal:controller.signal});
-   const data=await r.json();
-   if(!r.ok||!data.ok)throw Error();
-   if(request===controller)paint(data.guest?null:data);
- }catch{if(request===controller)paint(null,true)}
- finally{clearTimeout(timeout)}
-}
-paint();
-if(endpoint){
- refresh();
- addEventListener('pageshow',e=>{if(e.persisted){paint();refresh()}});
- addEventListener('storage',e=>{if(!e.key||e.key==='disc.portrait.changed'||e.key==='selfmio.resume'){paint();refresh()}});
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
-}
 
-})();
+function toggle(open){el('menu').setAttribute('aria-expanded',String(open));el('links').classList.toggle('open',open)}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('button,a');
+ if(hit===el('menu')){toggle(!el('links').classList.contains('open'));return}
+ toggle(false);
+ if(!hit)return;
+ if(hit.matches('a[href^="#"]')){e.preventDefault();const node=el(hit.getAttribute("href").slice(1));if(node===document.body)window.scrollTo(0,0);else if(node)window.scrollTo({top:Math.max(0,node.getBoundingClientRect().top+window.scrollY-document.querySelector(".header").offsetHeight-6)}) ;return}
+ const d=hit.dataset;
+ if('sample' in d){showPage(Number(d.sample))}
+ else if('scene' in d){scene(Number(d.scene));el('inside').scrollIntoView()}
+ else if('close' in d)hit.closest('dialog').close();
+
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('links').classList.contains('open')){toggle(false);el('menu').focus()}});
+reader.addEventListener('click',e=>{
+ const box=reader;
+ if(e.target!==box)return;
+ let r=box.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()
+});
+scene(0);
+
+startProgress();})();

@@ -2247,14 +2247,14 @@ for (const L of locales) {
         const payMark = kind => `<svg class="paymark ${kind}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="currentColor"/>` +
           (kind === 'ok' ? '<path d="M18 33.5l9.5 9.5L46 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' : '<rect x="13" y="26" width="38" height="12" rx="2" fill="#fff"/>') + '</svg>';
         // Предложение отдельного отчёта после оплаты личного DISC. Включается текстами в локали.
-        const portraitThanks = L.lang==='ru';
-        const bf = !portraitThanks && hasBfBuy(L) && th.bigFive && {...th.bigFive,report:bfCatalog[L.lang].after};
+        const portraitCard = fullPortrait.offer('thanks',L.lang);
+        const bf = L.lang!=='ru' && hasBfBuy(L) && th.bigFive && {...th.bigFive,report:bfCatalog[L.lang].after};
         // Используем запись цены из формы Big Five, включая валюту и метки для обновления из панели.
         const bfOffer = bf && payOffer(L);
         const bfCost = str => str.replace(/\{(regular|special)\}/g, (_, key) =>
           (key === 'regular' ? pr.price : bfOffer.priceText).replace(/ /g, '\u00a0'));
         const gap = ['zh', 'zh-hant', 'ja'].includes(L.lang) ? '' : ' ';
-        const afterDisc = portraitThanks ? fullPortrait.offer('thanks') : bf ? `<aside id="afterDisc" class="no-print" aria-labelledby="afterDiscTitle" hidden>
+        const afterDisc = bf ? `<aside id="afterDisc" class="no-print" aria-labelledby="afterDiscTitle" hidden>
           <div class="bf-next-sheets" aria-hidden="true">${[2, "standard"].map(n => `<img src="${relRoot(L, 'extended-report/thanks/')}bigfive/${L.lang}-v2-${n}-s.webp" loading="lazy" width="132" height="187" alt="">`).join('')}</div>
           <div class="bf-next-label"><bdi lang="en">${escFull(bf.label)}</bdi></div>
           <h2 id="afterDiscTitle"></h2><p class="bf-next-intro"></p>
@@ -2263,15 +2263,16 @@ for (const L of locales) {
             <span class="bf-next-time"></span></div>
           <p class="bf-next-details"><span class="bf-next-free">${escFull(bf.free)}${gap}</span>${escFull(bf.report)}${gap}<span class="bf-next-cost">${escFull(bf.separate)}</span></p>
         </aside>` : '';
-        const thanksJs = portraitThanks ? payTemplate.replace('/*__ON_PAY_STATUS__*/','\n        try{ showPortraitReceipt(s,rec); }catch(e){}') + '\n' + fullPortrait.receipt : bf ? payTemplate.replace('/*__ON_PAY_STATUS__*/', '\n        try{ c.onStatus(s); }catch(e){}') +
-          fs.readFileSync(path.join(SRC, 'after-disc.js'), 'utf8') : payJs;
+        const statusHook = '\n        try{ showPortraitReceipt(s,rec); }catch(e){}' + (bf ? '\n        try{ c.onStatus(s); }catch(e){}' : '');
+        const thanksJs = payTemplate.replace('/*__ON_PAY_STATUS__*/',statusHook) + '\n' + fullPortrait.receipt(L.lang) +
+          (bf ? '\n'+fs.readFileSync(path.join(SRC,'after-disc.js'),'utf8') : '');
         const bfText = bf && { ...bf, regular: bfCost(bf.regular), standard: bfCost(bfOffer ? bf.standard : bf.regular) };
         const bfStatus = bf ? `, onStatus: afterDiscStatus(${pick(bfText, ['title','intro','start','time','resume','saved','lastTitle','lastIntro','open','separate','regular','standard'])})` : '';
         writeContentPage(L, 'extended-report/thanks/', { noindex: true, noDate: true, navKey: 'nav.services', langs: own2, title: 'DISC · ' + th.h1, description: th.lead, crumbs: crumbs2(th.h1),
-          css: portraitThanks ? fullPortrait.css : bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '',
+          css: (bf ? fs.readFileSync(path.join(SRC, 'after-disc.css'), 'utf8') : '') + fullPortrait.css,
           content: payMark('ok') + `<div class="eyebrow" id="orderedReport">DISC</div><h1>${escFull(th.h1)}</h1><p class="lead" id="payLead">${escFull(th.lead)}</p>` +
             `<p class="notice payorder ym-hide-content" id="payOrder" hidden></p><p class="small sendstatus" id="payStatus" aria-live="polite" hidden></p><p><a href="../../help/#missing">${escFull(helpCenter.copy(L.lang).answers.missing[0])}</a></p>` +
-            afterDisc +
+            afterDisc + portraitCard +
             fill2(`<h2>${escFull(th.nextTitle)}</h2>` + listHtml('ul', th.next) + `<h2>${escFull(th.helpTitle)}</h2>` + th.help.map(x => `<p>${escFull(x)}</p>`).join('')) +
             `<p class="seealso"><a href="../../">${escFull(th.back)} ${arrow(L)}</a>${hasGift(L) ? ` · <a href="../../gift/">${escFull(C.gift.h1)} ${arrow(L)}</a>` : ''} · <a href="../../refund/">${escFull(rf.h1)} ${arrow(L)}</a></p>`,
           pageJs: thanksJs +
@@ -2462,12 +2463,15 @@ for(const L of locales) require('./src/portrait/build')(OUT,payEndpoint,BLOCK_KE
   L,pathOf,hl,escFull,arrow,accountHeader,accountCounter,fonts:fontsHead(FONTS[L.lang]||FONTS.default,L),
   typography:FONTS[L.lang]||FONTS.default,reportPrice:L.content.services.price.replace('{price}',servicePrice(L))
 });
-const portraitLocale=locales.find(L=>L.lang==='ru');
-if(portraitLocale){
-  const sub='full-portrait/';
-  const content=fullPortrait.build(path.join(OUT,pathOf('ru'),sub),{endpoint:payEndpoint,blocks:BLOCK_KEYS,
-    canonical:urlOf('ru')+sub,fonts:fontsHead(FONTS.ru||FONTS.default,portraitLocale)});
-  pages.push({lang:'ru',sub,date:contentDate('ru:'+sub,content,['src/full-portrait/landing.html']),langs:[portraitLocale]});
+for(const L of locales){
+  const sub='full-portrait/',canonical=urlOf(L.lang)+sub,typography=FONTS[L.lang]||FONTS.default;
+  const alternates=locales.flatMap(x=>hls(x.lang).map(h=>'<link rel="alternate" hreflang="'+h+'" href="'+urlOf(x.lang)+sub+'">'))
+    .concat('<link rel="alternate" hreflang="x-default" href="'+urlOf(def.lang)+sub+'">').join('\n');
+  const languageLinks='<div class="wrap languages" aria-label="'+escFull(L.ui.langLabel)+'">'+locales.map(x=>
+    '<a href="'+urlOf(x.lang)+sub+'" lang="'+hl(x.lang)+'" hreflang="'+hl(x.lang)+'" dir="'+x.dir+'"'+(x.lang===L.lang?' aria-current="page"':'')+'>'+escFull(x.name)+'</a>').join('')+'</div>';
+  const content=fullPortrait.build(path.join(OUT,pathOf(L.lang),sub),{L,endpoint:payEndpoint,blocks:BLOCK_KEYS,canonical,
+    fonts:fontsHead(typography,L),hl:hl(L.lang),typography,alternates,languageLinks,original:urlOf('ru')+'portrait/example.pdf'});
+  pages.push({lang:L.lang,sub,date:contentDate(L.lang+':'+sub,content,['src/locales/full-portrait/'+L.lang+'.json','src/full-portrait/landing.html'])});
 }
 // The free IQ result stays local. Only the optional order submits responses.
 if (!ONLY || ONLY.includes('ru')) {

@@ -1,0 +1,369 @@
+{
+ "name": "Anna · Örnek",
+ "lang": "tr",
+ "pages": [
+  {
+   "title": "Tam kişilik profili",
+   "tag": "Sonuç haritası",
+   "lead": "Canlı bir fikir alışverişi karşınızdakinin tepkisini anlamanızı kolaylaştırabilir. Ani değişimlerden sonra toparlanmanız zaman alabilir.",
+   "bars": [],
+   "blocks": [
+    {
+     "title": "Başlangıç noktanız",
+     "text": "I · Etkileyicilik   /   Deneyime açıklık · ortalamanın üstünde   / En güçlü ilgi alanınız “Yaratıcılık”."
+    },
+    {
+     "title": "Sonuçlar ve tarihler",
+     "text": "DISC · 15.12.2026   /   Büyük Beşli · 16.12.2026   /   Meslek seçimi · 17.12.2026   /   Bağlanma · 18.12.2026\nMizaç, Beş Büyük modelinin iki özelliğinden hesaplanır. Kaynakları aynıdır."
+    },
+    {
+     "title": "Profili okurken",
+     "text": "Bu varsayımları deneyimlerinizle karşılaştırın. Anketler tanı koymaz, uyumu veya mesleki yeterliliği belirlemez."
+    }
+   ],
+   "exercise": "Yakın zamanda yaptığınız iki konuşmayı hatırlayın. Birinde amacınıza ulaştınız, diğerinde ulaşamadınız. Okurken ikisini de düşünün.",
+   "prompt": "Hangi durumu daha iyi anlamak istiyorum?"
+  },
+  {
+   "title": "Konuşmaya nasıl başlarsınız?",
+   "tag": "DISC ve iletişim",
+   "lead": "I · Etkileyicilik · Canlı bir fikir alışverişi karşınızdakinin tepkisini anlamanızı kolaylaştırabilir.",
+   "bars": [
+    [
+     "Baskınlık",
+     0.5208333333333334,
+     "+1"
+    ],
+    [
+     "Etkileyicilik",
+     0.7083333333333334,
+     "+10"
+    ],
+    [
+     "İstikrar",
+     0.4166666666666667,
+     "-4"
+    ],
+    [
+     "Titizlik",
+     0.3541666666666667,
+     "-7"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Ölçeği yorumlama",
+     "text": "Her tarz için “bana en çok benzeyen” seçimlerinden “en az benzeyen” seçimleri çıkarılır. −24 ile +24 arasındaki puanları kendi profiliniz içinde karşılaştırın."
+    },
+    {
+     "title": "Beş Büyük ne ekliyor?",
+     "text": "Yüksek coşku bağ kurmayı kolaylaştırabilir. Görüşmenin net bir sonuca vardığını kontrol edin."
+    }
+   ],
+   "exercise": "Sıcak bir tepkiyi onay sanabilirsiniz. Kimin neyi üstlendiğini netleştirin.",
+   "prompt": "Sonraki toplantıda ne soracağım?"
+  },
+  {
+   "title": "Karar verme biçiminiz",
+   "tag": "Kişilik özellikleri · yüzdelikler",
+   "lead": "Ölçütleri belirlemeden yeni seçeneklere ilgi duyabilirsiniz.",
+   "bars": [
+    [
+     "Deneyime açıklık",
+     0.77,
+     "77"
+    ],
+    [
+     "Sorumluluk",
+     0.65,
+     "65"
+    ],
+    [
+     "Dışadönüklük",
+     0.58,
+     "58"
+    ],
+    [
+     "Uyumluluk",
+     0.68,
+     "68"
+    ],
+    [
+     "Nevrotiklik",
+     0.72,
+     "72"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Fikirden eyleme",
+     "text": "Sebat karmaşık planlarda yardımcıdır. Ne zaman duracağınızı belirleyin."
+    },
+    {
+     "title": "Rakamların anlamı",
+     "text": "BFAS referans örneklemindeki yaklaşık yüzdeliklerdir. 70, değerlerin yaklaşık %70’inden yüksek demektir. Kalite ölçüsü ya da yerel norm değildir."
+    }
+   ],
+   "exercise": "En sevdiğiniz seçeneğe bir itiraz ve bunu sınama yöntemi yazın.",
+   "prompt": "Hangi bilgi fikrimi değiştirir?"
+  },
+  {
+   "title": "Fiyat ve taviz sınırları",
+   "tag": "Müzakere · yüzdelikler",
+   "lead": "I tarzı öne çıkıyor ve coşkunuz girişkenliğinizden güçlü. Bağ kurmak fiyat söylemekten kolay gelebilir. Asgari koşullarınızı önceden yazın.",
+   "bars": [
+    [
+     "Coşku",
+     0.85,
+     "85"
+    ],
+    [
+     "Atılganlık",
+     0.32,
+     "32"
+    ],
+    [
+     "Nezaket",
+     0.66,
+     "66"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Müşteri bütçeyi azaltıyor",
+     "text": "Kısa bir cümle hazırlayıp yanıt için zaman tanıyın. Aşırı iş yükünü nazikçe reddedebilirsiniz."
+    },
+    {
+     "title": "Örnek yanıt",
+     "text": "“Bu bütçeyle ilk kısmı cumaya bitirebilirim. Tamamı için ilk fiyatı koruyalım. Hangisi daha önemli?”"
+    },
+    {
+     "title": "Hemen karar istenirse",
+     "text": "Yanıt vereceğiniz saati belirtin ve iki teklif hazırlayın."
+    }
+   ],
+   "exercise": "Fiyatı, kapsamı ve süreyi yazın. Birinden taviz vermeden diğer ikisinde anlaşın.",
+   "prompt": "Hangi koşulu mutlaka koruyacağım?"
+  },
+  {
+   "title": "Denemeye değer işler",
+   "tag": "İlgiler · 20 üzerinden puan",
+   "lead": "“Yaratıcılık” ilk sırada. Beceri ayrıca değerlendirilir.",
+   "bars": [
+    [
+     "Uygulamalı işler",
+     0.3,
+     "6 / 20"
+    ],
+    [
+     "Araştırma",
+     0.6,
+     "12 / 20"
+    ],
+    [
+     "Yaratıcılık",
+     0.8,
+     "16 / 20"
+    ],
+    [
+     "Başkalarına yardım",
+     0.75,
+     "15 / 20"
+    ],
+    [
+     "Girişimcilik",
+     0.7,
+     "14 / 20"
+    ],
+    [
+     "Organizasyon",
+     0.4,
+     "8 / 20"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Bir akşamlık deneme",
+     "text": "İki etkinliği küçük bir projede birleştirin. 1. İki taslak çizmek. 2. Bir iş arkadaşına sonucu kullanmayı öğretmek."
+    },
+    {
+     "title": "Destekleyici ortam",
+     "text": "Adımları ve sonucu yazın. Sürpriz bir bulguya yer bırakın."
+    }
+   ],
+   "exercise": "Çalışırken ilginizi ve yarın tekrarlama isteğinizi ayrı değerlendirin. Hangi bölüm daha çok enerji verdi?",
+   "prompt": "Ertesi gün neyi tekrarlamak istedim?"
+  },
+  {
+   "title": "Ekipteki rolünüz",
+   "tag": "İlgiler ve çalışma tarzı",
+   "lead": "Yaratıcılık · Ekibe fikir sunun ve işin kendisinden keyif alıp almadığınızı düşünün.",
+   "bars": [
+    [
+     "Çalışkanlık",
+     0.52,
+     "52"
+    ],
+    [
+     "Düzenlilik",
+     0.79,
+     "79"
+    ],
+    [
+     "Şefkat",
+     0.72,
+     "72"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Üstlenebileceğiniz iş",
+     "text": "Ekibe şu görevi önerin. İki taslak çizmek. Görüşme sonunda sorumluyu ve tarihi yazın."
+    },
+    {
+     "title": "Bir ekip arkadaşı gecikirse",
+     "text": "Empatiyle başkasının işini üstlenebilirsiniz. Yardımın sınırını belirleyin."
+    },
+    {
+     "title": "Sorumluluğu paylaşmak",
+     "text": "Birlikte gözden geçirmek için bir zaman belirleyin. İlk taslakta neler olursa işi tamamlanmış sayacağınızı konuşun."
+    }
+   ],
+   "exercise": "Ne yapacağınızı, nerede yardım gerektiğini ve ne zaman kontrol edeceğinizi söyleyin. Tekrarlanan işleri kaydedin.",
+   "prompt": "İlk adımı kim atacak?"
+  },
+  {
+   "title": "Planlar değiştiğinde",
+   "tag": "Mizaç · yüzdelikler",
+   "lead": "Ani duygusal tepkiler uzun süren kaygıdan daha belirgin. Genelde nasıl anlaştığınızı düşünün. Baskı altındayken on dakika bekleyip iki yanıtı karşılaştırın.",
+   "bars": [
+    [
+     "Dışadönüklük",
+     0.58,
+     "58"
+    ],
+    [
+     "Duygusal denge",
+     0.28,
+     "28"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Yeniden odaklanmak",
+     "text": "Kısa bir aramayla yalnız düşünmeyi karşılaştırın. Hangisi daha hızlı netlik sağlıyor?"
+    },
+    {
+     "title": "Teslim tarihi değişirse",
+     "text": "Taslak yazın. Moladan sonra olguları, isteği ve tarihi bırakın."
+    },
+    {
+     "title": "Ölçeklerin ilişkisi",
+     "text": "Duygusal denge, 100’den nevrotiklik yüzdeliğinin çıkarılmasıyla bulunur. Aynı özelliğin karşıt uçlarını anlatırlar."
+    }
+   ],
+   "exercise": "Gergin bir toplantıdan sonra odaklanmanın ne kadar sürdüğünü kaydedin. Sonraki sefer başka bir yol deneyin.",
+   "prompt": "Göreve daha hızlı dönmemi ne sağlıyor?"
+  },
+  {
+   "title": "Yakınlık ve kişisel alan",
+   "tag": "İlişkiler · ortalamalar",
+   "lead": "Geç gelen yanıt sizi kaygılandırabilir. Ne zaman konuşacağınızı kararlaştırın.",
+   "bars": [
+    [
+     "İlişki kaygısı",
+     0.6875,
+     "3,75 / 5"
+    ],
+    [
+     "Yakınlıktan kaçınma",
+     0.2875,
+     "2,15 / 5"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Yakın biriyle konuşurken",
+     "text": "Empatiyle başkasının işini üstlenebilirsiniz. Yardımın sınırını belirleyin. Karşınızdakinin niyetini doğru anlayıp anlamadığınızı sorun."
+    },
+    {
+     "title": "İlk sözler",
+     "text": "“Uzun süre haber alamayınca kaygılanıyorum. Meşgulsen ne zaman konuşacağımızı söyler misin?”"
+    },
+    {
+     "title": "Yorumun sınırları",
+     "text": "İki ölçek de 1 ile 5 arasındadır. 2,5 ve 3,5 yakınında tek yanıt kategoriyi değiştirebilir. Sonucunuzu partnerinize yüklemeyin."
+    }
+   ],
+   "exercise": "Sakin bir anda molanın süresini ve kimin konuşmayı başlatacağını belirleyin. Bir hafta sonra yararını konuşun.",
+   "prompt": "Kendi sözlerimle nasıl destek isteyeceğim?"
+  },
+  {
+   "title": "Varsaymadan anlaşmazlığı konuşmak",
+   "tag": "Çatışma · yüzdelikler",
+   "lead": "Sıcak bir tepkiyi onay sanabilirsiniz. Kimin neyi üstlendiğini netleştirin.",
+   "bars": [
+    [
+     "Atılganlık",
+     0.32,
+     "32"
+    ],
+    [
+     "Duygusal oynaklık",
+     0.79,
+     "79"
+    ],
+    [
+     "Kaygı eğilimi",
+     0.59,
+     "59"
+    ]
+   ],
+   "blocks": [
+    {
+     "title": "Olası gerilim",
+     "text": "Kaygı ve düşük girişkenlik istekte bulunmayı zorlaştırabilir. Gözlenen bir olguyla başlayın."
+    },
+    {
+     "title": "Söz tutulmadığında",
+     "text": "“Sabah konuşacaktık ama görüşemedik. Yarın öğleden önce uygun mu?”"
+    },
+    {
+     "title": "İkinci deneme",
+     "text": "Kısa bir cümle hazırlayıp yanıt için zaman tanıyın."
+    }
+   ],
+   "exercise": "Karşınızdakinin sözlerini aynen yazıp yanına yorumunuzu ekleyin. Farkı ortaya çıkaran bir soru sorun.",
+   "prompt": "Neyi biliyorum, neyi öğrenmem gerekiyor?"
+  },
+  {
+   "title": "Dört haftalık uygulama",
+   "tag": "Kişisel plan",
+   "lead": "Gözlenebilir bir değişiklik seçin. Örnekleri ve istisnaları kaydedin.",
+   "bars": [],
+   "blocks": [
+    {
+     "title": "1. hafta · İletişim",
+     "text": "Karar öncesinde bir risk sorun. Üç örneği ve yanıtları yazın."
+    },
+    {
+     "title": "2. hafta · İş",
+     "text": "İki etkinliği küçük bir projede birleştirin. 1. İki taslak çizmek. 2. Bir iş arkadaşına sonucu kullanmayı öğretmek. Tekrarlamak istediğiniz görevi seçin."
+    },
+    {
+     "title": "3. hafta · İlişkiler",
+     "text": "Yoğun günlerde iletişim için kolay bir yol seçin."
+    },
+    {
+     "title": "4. hafta · İnceleme",
+     "text": "Mola sakin yanıt vermeye yardımcı oldu mu? İki örneği karşılaştırın."
+    }
+   ],
+   "exercise": "30. gün ilk sayfadaki konuşmalara dönün. Neyi tekrarlardınız? Hangi varsayım doğrulanmadı?",
+   "prompt": "Gelecek ay hangi alışkanlığı sürdüreceğim?"
+  }
+ ],
+ "title": "Profilim",
+ "practice": "Uygulama",
+ "footer": "Kişisel rapor"
+}

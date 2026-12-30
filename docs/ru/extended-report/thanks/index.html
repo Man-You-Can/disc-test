@@ -1133,6 +1133,19 @@ body.has-consent{padding-bottom:160px}
 #profile #full.pfAccount .pfPreview{color:var(--pfBlue)}
 #profile #full.pfAccount .pfMain{margin:0}
 @media(min-width:601px) and (max-width:959px){#profile #full.pfAccount>[data-do]{grid-column:1}}
+.pfPromo,.pfAccount{text-align:start}
+.pfPromo .pfCopy,.pfPromo .pfLabel,#profile #full.pfAccount>*{min-width:0}
+:root:not(:lang(ru)) :is(.pfPromo,#profile #full.pfAccount) h2{hyphens:auto;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices>div{grid-template-columns:minmax(0,1fr) minmax(0,41%)}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd{white-space:normal;align-self:center;text-align:end;overflow-wrap:anywhere}
+:root:not(:lang(ru)) .pfThanks .pfPrices div+div dd{font-size:15px;line-height:1.32}
+:root:not(:lang(ru)) .pfThanks .pfPrices dd a{color:var(--pfBlue)}
+:root:not(:lang(ru)) .pfStack>span{white-space:normal;text-align:center;line-height:1.15;max-width:100%}
+:root:not(:lang(ru)) #profile #full.pfAccount .pfPreview{white-space:normal}
+:root:not(:lang(ru)) #shop .pfPromo .pfMain{flex:none;max-width:100%}
+[dir=rtl] :is(.pfPromo,.pfAccount) :is(.ic-go,.ic-up){transform:scaleX(-1)}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) h2{letter-spacing:0;line-height:1.6}
+[dir=rtl] :is(.pfPromo,#profile #full.pfAccount) :is(p,.pfLabel,.pfMain){line-height:1.65}
 </style>
 </head>
 <body>
@@ -1156,7 +1169,7 @@ body.has-consent{padding-bottom:160px}
 </dl>
 <a class="pfMain" href="../../full-portrait/">Что входит в отчёт <svg class="ic ic-go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
-</div><a class="pfStack" href="../../full-portrait/#sample" aria-label="Полистать пример полного портрета"><img alt="" loading="lazy" src="../../full-portrait/preview-08.webp"><img alt="" loading="lazy" src="../../full-portrait/preview-10.webp"><img alt="" loading="lazy" src="../../full-portrait/preview-04.webp"><span><svg class="ic ic-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 3 2 4v15c3-2 7-2 10 0 3-2 7-2 10 0V4c-2-1-6-2-10 1v14"/></svg> Пример отчёта</span></a>
+</div><a class="pfStack" href="../../full-portrait/#sample" aria-label="Полистайте портрет Анны"><img alt="" loading="lazy" src="../../full-portrait/preview-08.webp"><img alt="" loading="lazy" src="../../full-portrait/preview-10.webp"><img alt="" loading="lazy" src="../../full-portrait/preview-04.webp"><span><svg class="ic ic-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 3 2 4v15c3-2 7-2 10 0 3-2 7-2 10 0V4c-2-1-6-2-10 1v14"/></svg> Пример отчёта</span></a>
 <div class="pfRule"><svg class="ic ic-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></svg><span>Полная цена отчёта — 2 990 ₽. Для зачёта войдите с почтой заказа.</span></div>
 </aside><h2>Что дальше</h2><ul><li>Письмо с отчётом придёт с адреса <a href="mailto:info@disc-test.org">info@disc-test.org</a>.</li><li>Кассовый чек придёт отдельным письмом на ваш e-mail.</li></ul><h2>Если письма нет</h2><p>Проверьте папки «Спам» и «Промоакции».</p><p>Если письмо не нашлось, напишите нам на <a href="mailto:info@disc-test.org">info@disc-test.org</a> или через форму «<a href="../../contact/">Обратная связь</a>» и укажите номер заказа. Мы отправим отчёт повторно.</p><p class="seealso"><a href="../../">Вернуться на сайт →</a> · <a href="../../gift/">Подарочные сертификаты на расширенный отчёт DISC →</a> · <a href="../../refund/">Условия возврата →</a></p><section class="card no-print"><h2>Личный кабинет</h2><p>Сохраните результаты, откройте общие выводы и найдите купленные отчёты.</p><a href="../../portrait/">Перейти в кабинет →</a></section></main>
   <footer class="foot">

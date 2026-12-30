@@ -134,7 +134,7 @@ function render({L,e,personal,pairs,cabinet,offers,papers,freeTests,terms,cv,pay
   const labels=Object.fromEntries([...packNames,...new Set(Object.values(kits).flat()),'participants','total','offer','qty','tierHint','invalid','size'].map(k=>[k,t[k]]));
   const options={b2b,b2c,kits,rates,loc,currency,labels,per:x.per,checkout:checkout?.settings};
   const extras=checkout?','+fn(require('./checkout'))+','+fn(require('../cabinet/markets')):'';
-  return {content,css:read('../services.css')+(L.lang==='ru'?require('../full-portrait/build').css:'')+(example?read('team-example-ru.css'):'')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
+  return {content,css:read('../services.css')+require('../full-portrait/build').css+(example?read('team-example-ru.css'):'')+(checkout?read('checkout.css'):''),title:x.title+' · '+ui['nav.services'],description:(cabinet?x.lead:w.lead)+' '+x.pdf,
     pageJs:`${fn(client)}(${JSON.stringify(options).replaceAll('<','\\u003c')},${fn(quote)},${fn(money)}${extras});`};
 }
 
@@ -161,10 +161,11 @@ function finish(dir,L,e,regular){
     const m=html.match(re);
     if(!m||!html.includes('<!--svc-additional-->'))throw Error('Missing services entry '+L.lang+' '+id);
     html=html.replace(re,'');
-    if(id==='portrait'&&L.lang==='ru'){
-      const offer=require('../full-portrait/build').offer('catalog');
-      const detail='<details class="product" id="portrait" data-categories="person"><summary>Условия заказа<span class="fold">'+icon('plus')+'</span></summary>'+
-        '<div class="more-info"><b>Полный портрет личности</b> · <bdi class="price">'+e(price)+'</bdi>'+m[2]+'</div></details>';
+    if(id==='portrait'){
+      const labels=require('../locales/full-portrait/'+L.lang+'.json');
+      const offer=require('../full-portrait/build').offer('catalog',L.lang);
+      const detail='<details class="product" id="portrait" data-categories="person"><summary>'+e(labels.terms)+'<span class="fold">'+icon('plus')+'</span></summary>'+
+        '<div class="more-info"><b>'+e(require('../locales/portrait/'+L.lang+'.json').full)+'</b> · <bdi class="price">'+e(price)+'</bdi>'+m[2]+'</div></details>';
       html=html.replace('<div class="items">',()=>'<section class="service pfFeatured">'+offer+detail+'</section><div class="items">');
       continue;
     }

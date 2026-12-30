@@ -90,9 +90,9 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
    client=[require('../socionics/model').classifySocionics,require('../types/model').profile,require('../enneagram/model').classify,
      read('journey/records.js'),read('../disc-profile.js'),read('disc.js'),client].join('\n');
    let layout=read('journey/account.js');
-   if(lang==='ru'){
+   {
      const promo=require('../full-portrait/build');
-     layout=layout.replace(/  if\(T.lang==='ru'\)\{[\s\S]*?\n  \}/,()=>promo.account);
+     layout=layout.replace('  /*__FULL_CARD__*/',()=>promo.account(lang));
      if(!layout.includes('pfAccount'))throw Error('Missing portrait offer');
      const save="     if(records&&!order&&location.hash==='#save'){";
      client=client.replace(save,()=>[
@@ -113,7 +113,7 @@ module.exports=function buildPortrait(out,endpoint,blocks,{L,pathOf,hl,escFull,a
  new (require('node:vm').Script)(js);
  const vars={LANG:hl(lang),DIR:L.dir,TITLE:copy.title,BRAND:L.brand,
    LOADING:copy.loading,NOSCRIPT:copy.noscript,PRIVACY:ui['nav.privacy'],
-   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css+'\n'+read('settings.css')+(lang==='ru'?require('../full-portrait/build').css:''))};
+   OFFER:T.offer,HELP:help.nav,CONTACT:ui['nav.contact'],CLOSE:ui['share.close'],JS:resource('js',js),CSS:resource('css',':root{--font-head:'+typography.head+';--font-body:'+typography.body+'}\n'+read('page.css')+read('../disc-profile.css')+read('disc.css')+discPreview.css+accountHeader.css+'\n'+read('settings.css')+require('../full-portrait/build').css)};
  const page=read('page.html').replace(/__([A-Z]+)__/g,(_,key)=>{
    if(key==='FONTS')return fonts;
    if(key==='SOCIALS')return socialLinks(lang).html;
