@@ -1136,6 +1136,8 @@ function writeContentPage(L, sub, opts) {
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
     .replace('__COMMON_JS__', () => (sub === 'big-five/' ? bigfiveMailJs + '\n' : '') +
       (sub === 'extended-report/' ? mailClickJs + '\n' : '') +
+      // Retain my-result privacy on the full test page, including reload and Back.
+      (sub === testPaths.socionics ? "if(dataHash().startsWith('#r=v1.socionics.')) window.DISC_ANALYTICS=window.DISC_VISIT=null;\n" : '') +
       (opts.localAnswers ? commonJs.replace(/  \(function\(\)\{\s+var A = window\.DISC_ANALYTICS[\s\S]*?\n  \}\)\(\);/, '') : opts.disableClickmap ? commonJs.replace('webvisor:true,clickmap:true', 'webvisor:false,clickmap:false') :
        opts.privateInputs ? commonJs.replace('webvisor:true', 'webvisor:false') : commonJs)).replace('__PAGE_JS__', () => (opts.pageJs || '') + contextHelp(L,sub));
   fs.mkdirSync(path.join(OUT, pathOf(L.lang), sub), { recursive: true });

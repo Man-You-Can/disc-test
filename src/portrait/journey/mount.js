@@ -40,8 +40,10 @@ function installJourney(tests,css,endpoint){
  }
  window.smAccount=mount;
  window.smResult=(element,current,afterResult=false,v,at,attempt)=>{
-  const disc=current===1&&typeof afterResult==='object'?afterResult:null;
-  if(disc)afterResult=false;
+  const options=typeof afterResult==='object'?afterResult:null;
+  const disc=current===1?options:null;
+  const fromMail=!!options?.fromMail;
+  if(options)afterResult=false;
   if(!element?.isConnected||element.querySelector('.sm-trail'))return;
   const host=document.createElement('div');
   host.className='sm-trail ym-hide-content no-print';
@@ -65,10 +67,11 @@ function installJourney(tests,css,endpoint){
    element.append(sidebar);
   }
   const transfer=pending(current,v,at,attempt);
-  if(current!==5&&current!==11)transfer();
+  // Viewing a link must not replace another pending attempt. Save is still explicit.
+  if(!fromMail&&current!==5&&current!==11)transfer();
   const connect=historyRows=>{
    const saved=disc&&historyRows?.some(row=>row.kind==='disc'&&row.at===disc.at);
-   if(host.isConnected)mount(host,{current,sidebar,transfer,historyRows,saved,pdf:disc?.pdf});
+   if(host.isConnected)mount(host,{current,sidebar,transfer,historyRows,saved,fromMail,pdf:disc?.pdf});
   };
   let signed=false;
   try{signed=localStorage.getItem('selfmio.resume')==='1'}catch{}

@@ -61,16 +61,17 @@ function startSocionics(data){
      focus(stage);return;
    }
    stage.replaceChildren();
-   const show=()=>result(scores,true);
+   const show=()=>result(scores,{scroll:true});
    window.testActivity?.('finish');
    track('complete');
    if(!window.resultEmailStep?.('socionics',scores,show,d.email))show();
  }
  function start(){
+   if(mailLink)dropHash();
    dispose?.();dispose=null;choices=[];clarifying=false;step=0;answers.fill(null);clearPair();save();
    window.testActivity?.('start');track('start');render();
  }
- function result(scores,scroll){
+ function result(scores,{scroll=false,fromMail=false}={}){
    window.testHeader();
    $('intro').hidden=true;stage.hidden=$('more').hidden=false;
    const code=(scores.length===5?'SC2.':'SC1.')+encode(scores);
@@ -97,19 +98,29 @@ function startSocionics(data){
  const link=document.createElement('button');link.className='sc-text';link.textContent=d.copy;
  link.onclick=async()=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);link.textContent=d.copied}catch{link.textContent=url}};
  $('compare').after(link);
- try{
-   const s=JSON.parse(sessionStorage.getItem(store));
-   if(s&&Number.isInteger(s.step)&&s.step>=0&&s.step<=8&&s.answers.length===32&&s.answers.every((v,k)=>(k>=4*s.step&&v===null)||(Number.isInteger(v)&&v>=0&&v<=4))){
+ // A mail link describes one attempt independently of the answers in this tab.
+ const hash=dataHash(),mailLink=hash.startsWith('#r=v1.socionics.');
+ function restore(){
+   if(mailLink){
+     const match=/^#r=v1\.socionics\.(\d{1,2}(?:\.\d{1,2}){3,4})$/.exec(hash);
+     const scores=match&&match[1].split('.').map(Number);
+     try{classifySocionics(scores)}catch{return}
+     return result(scores,{fromMail:true});
+   }
+   let s;
+   try{s=JSON.parse(sessionStorage.getItem(store))}catch{return}
+   if(s&&Number.isInteger(s.step)&&s.step>=0&&s.step<=8&&Array.isArray(s.answers)&&s.answers.length===32&&s.answers.every((v,k)=>(k>=4*s.step&&v===null)||(Number.isInteger(v)&&v>=0&&v<=4))){
      step=s.step;answers=s.answers;
      if(step===8){
        choices=axes.map((_,i)=>[0,1].includes(s.choices?.[i])?s.choices[i]:null);
        const sums=evaluateSocionics(items,answers);
        const resolved=s.choices?resolveSocionics(sums,choices):sums;
-       if(resolved)result(resolved,false);else finish();
+       if(resolved)result(resolved);else finish();
      }
      else $('resume').hidden=false;
    }
- }catch{}
+ }
+ restore();
  if(pay.returned)focus($('order'));
  document.querySelectorAll('#reports a[href="#sc-personal"]').forEach(a=>a.onclick=e=>{
    if(!$('socionics').hidden){e.preventDefault();focus($('socionics'))}

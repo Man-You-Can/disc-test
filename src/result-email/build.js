@@ -36,6 +36,22 @@ function catalog(L){
  const style='*{box-sizing:border-box}body{max-width:680px;margin:6vh auto;padding:24px;color:#1b2735;background:white;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid #dfe4ea;font-size:15px}.brand{font-weight:bold;letter-spacing:1px;color:#36546c}h1,h2{line-height:1.28}a{color:#215388}@page{size:A4;margin:16mm}@media print{body{margin:0;padding:0;font-size:11pt}a{display:none}}';
  return {form,terms,tests,style};
 }
+// Runs on my-result, including links in messages sent before the full view existed.
+function mountViewer(tests,socionicsPath){
+ function show(){
+   const m=/^#v1\.([a-z]+)\.([0-9.]{1,60})$/.exec(location.hash);
+   const scores=m&&m[2].split('.').map(x=>/^\d+$/.test(x)?Number(x):NaN);
+   const r=m&&Object.hasOwn(tests,m[1])&&resultSummary(tests[m[1]],scores);
+   if(r&&m[1]==='socionics'){
+     // Keep the scores in a private fragment, never in the request or query string.
+     location.replace('../'+socionicsPath+'#r=v1.socionics.'+scores.join('.'));
+     return;
+   }
+   document.querySelector('main').innerHTML=r?r.html:'';
+ }
+ show();
+ addEventListener('hashchange',show);
+}
 function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,pdConsentText,escFull}){
  const all={},script=read('contact.js')+'\n'+read('client.js'),summary=require('../socionics/model').classifySocionics.toString()+'\n'+read('summary.js').split("if(typeof module")[0],css=read('style.css');
  for(const L of locales){
@@ -62,7 +78,8 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    const hash=require('node:crypto').createHash('sha256').update(shared).digest('hex').slice(0,14);
    const js='result-email-'+lang+'-'+hash+'.js';
    fs.writeFileSync(path.join(OUT,js),shared);
-   for(const [key,sub] of Object.entries(pathsFor(L))){
+   const paths=pathsFor(L);
+   for(const [key,sub] of Object.entries(paths)){
      const file=path.join(dir,sub,'index.html'),old=fs.readFileSync(file,'utf8');
      const descriptor=key==='anxiety'?guide:d.tests[key];
      if(!descriptor?.name || (key!=='disc' && key!=='anxiety' && (!descriptor.labels?.length || !descriptor.max)) ||
@@ -74,7 +91,7 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    const target=path.join(dir,'my-result');
    fs.mkdirSync(target,{recursive:true});
    const view='<!doctype html><html lang="'+lang+'" dir="'+f.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\';script-src \'unsafe-inline\';base-uri \'none\';form-action \'none\'"><title>'+escFull(f.title)+'</title><style>'+d.style+'</style></head><body><main></main><p><a href="../tests/">'+escFull(L.ui['nav.tests'])+'</a></p><script>'+summary+'\n'+
-    'const tests='+safe(d.tests)+';function show(){const m=/^#v1\\.([a-z]+)\\.([0-9.]{1,60})$/.exec(location.hash);const r=m&&Object.hasOwn(tests,m[1])&&resultSummary(tests[m[1]],m[2].split(".").map(x=>/^\\d+$/.test(x)?+x:NaN));document.querySelector("main").innerHTML=r?r.html:"";}show();addEventListener("hashchange",show);</script></body></html>';
+    '('+mountViewer.toString()+')('+safe(d.tests)+','+safe(paths.socionics)+');</script></body></html>';
    fs.writeFileSync(path.join(target,'index.html'),view);
  }
  if(process.env.RESULT_EMAIL_CATALOG)fs.writeFileSync(process.env.RESULT_EMAIL_CATALOG,JSON.stringify(all));

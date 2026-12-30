@@ -12,7 +12,7 @@ const hooks={
  iq:['else question(focus);','if(m==="result"&&answered()>0)window.smResult?.(stage,6,false,banks.map((_,b)=>main.filter(t=>t.b===b&&success(t)).length).concat(24-answered()),0,state.id);',true],
  eq:["const b=root.querySelector('header button');","if(!demo&&mode==='summary')window.smResult?.(page,7,false,topics.map((_,k)=>profile(a,k).count));"],
  types:['countries(r.scores);','window.smResult?.(stage,8,false,r.scores,time);'],
- socionics:["$('print').onclick=","window.smResult?.(stage,9,false,scores);"],
+ socionics:["$('print').onclick=","window.smResult?.(stage,9,{fromMail},scores);"],
  enneagram:["el('restart').onclick=","window.smResult?.(stage,10,false,scores);"],
  anxiety:["info.hidden=false;el('ax-preview').hidden=limited;focus(run);","window.smResult?.(run,11,limited,[total],Date.now());"]
 };

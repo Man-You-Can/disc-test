@@ -162,8 +162,25 @@ async function run(b,lang,test,mode){
        assert.deepEqual(Object.keys(a).sort(),'action consent consentV lang requestId scores subscribe test to token'.split(' '));
        assert(a.scores.every(Number.isSafeInteger));
        if(mode==='retry')assert.equal(posts[0].requestId,a.requestId);
-       await p.goto(base+prefix+'my-result/#v1.'+test+'.'+a.scores.join('.'));
-       assert.equal(await p.locator('main tr').count(),test==='socionics'?4:a.scores.length);
+       const link=base+prefix+'my-result/#v1.'+test+'.'+a.scores.join('.');
+       if(test==='socionics'){
+         const original=await p.locator('#sc-stage .main-grid').innerText();
+         // Fresh tab with no session answers. Compare the full result, not just its type.
+         const view=await c.newPage();
+         view.setDefaultTimeout(4500);
+         view.on('pageerror',e=>errors.push(e.message));
+         await view.goto(link);
+         await view.locator('#sc-stage .main-grid').waitFor();
+         assert.equal(view.url(),base+prefix+paths[test]);
+         assert.equal(await view.locator('#sc-stage .main-grid').innerText(),original);
+         assert.equal(await view.locator('#result-email').count(),0);
+         assert.equal(await view.evaluate(()=>sessionStorage.getItem('selfmio.pending.socionics')),null);
+         assert.equal(posts.length,mode==='retry'?2:1);
+         await view.close();
+       }else{
+         await p.goto(link);
+         assert.equal(await p.locator('main tr').count(),a.scores.length);
+       }
        assert(!/undefined|\[object Object\]|\{[a-z]+\}/.test(await p.locator('main').innerText()));
      }
    }
