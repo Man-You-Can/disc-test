@@ -14,7 +14,6 @@ module.exports = function mobileMenu(css, icons, strings) {
 
   function prepare(menu) {
     if (menu.dataset.level) return;
-    const nav = menu.closest('.sitenav');
     const code = (bar.dataset.lang || document.documentElement.lang).toLowerCase();
     const [label, hint, backLabel] = strings[code] || strings[code.split('-')[0]] || strings.en;
     const rtl = getComputedStyle(bar).direction === 'rtl';
@@ -26,7 +25,6 @@ module.exports = function mobileMenu(css, icons, strings) {
     const accounts = root.querySelector('.nav-mobile-accounts');
     const choices = [...root.querySelectorAll('.nav-choice')];
     const topics = [...panel.querySelectorAll('.navmenu')];
-    const marks = nav.querySelectorAll('.nav-list .nav-mark');
     const views = document.createElement('div');
     const groups = document.createElement('div');
     views.className = 'nav-views';
@@ -62,15 +60,11 @@ module.exports = function mobileMenu(css, icons, strings) {
       const icon = a.matches('.nav-about') ? icons.about : a.pathname.endsWith('/help/') ? icons.help : icons.services;
       a.insertAdjacentHTML('afterbegin','<span class="nav-mark nav-touch">' + icon + '</span>');
     }
-    topics.forEach((topic,i) => {
-      // The first catalog row is the comparison shortcut.
-      const mark = marks[i+1].cloneNode(true);
-      mark.classList.add('nav-touch');
-      topic.querySelector('summary').prepend(mark);
+    topics.forEach(topic => {
       const first = topic.querySelector('a');
-      first.prepend(mark.cloneNode(true));
-      first.insertAdjacentHTML('beforeend',icons.arrow);
-      first.lastChild.classList.add('nav-touch');
+      const mark = topic.querySelector('summary .nav-mark').cloneNode(true);
+      mark.classList.add('nav-touch');
+      first.prepend(mark);
     });
 
     let active = null, scroll = 0, rootScroll = 0;

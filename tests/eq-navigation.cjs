@@ -16,7 +16,7 @@ for(const f of fs.readdirSync(stage,{recursive:true}).filter(s=>path.basename(s)
  const s=read(f),nav=s.match(/<nav class="sitenav\b[^>]*>(.*?)<\/nav>/s);
  if(!nav)continue;
  const l=cfg.languages.includes(f.split('/')[0])?f.split('/')[0]:cfg.defaultLang;
- const box=nav[1].match(/<details class="navmenu eq-menu"><summary(.*?)>(.*?)<svg.*?<\/summary><div class="navdrop">(.*?)<\/div><\/details>/s);
+ const box=nav[1].match(/<details class="navmenu eq-menu"><summary(.*?)><span class="nav-mark"><svg class="nav-icon nav-i-eq".*?<\/svg><\/span>([^<]+)<svg.*?<\/summary><div class="navdrop">(.*?)<\/div><\/details>/s);
  assert(box,f);assert.equal(box[1].includes('cur'),f.startsWith(base(l)),f);
  const targets=[...box[3].matchAll(/<a href="([^"]+)"([^>]*)>([^<]+)<\/a>/g)];
  assert.equal(targets.length,11,f);assert.equal(new Set(targets.map(x=>x[3])).size,11,f);

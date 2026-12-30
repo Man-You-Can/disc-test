@@ -22,7 +22,7 @@ for (const file of fs.readdirSync(root,{recursive:true}).filter(p=>path.basename
   const menu = html.match(/<nav class="sitenav\b[^>]*>(.*?)<\/nav>/s);
   if (!menu) continue;
   const lang = file.includes('/') && cfg.languages.includes(file.split('/')[0]) ? file.split('/')[0] : cfg.defaultLang;
-  const dropdowns = [...menu[1].matchAll(/<details class="navmenu iq-menu"><summary(.*?)>(.*?)<svg.*?<\/summary><div class="navdrop">(.*?)<\/div><\/details>/gs)];
+  const dropdowns = [...menu[1].matchAll(/<details class="navmenu iq-menu"><summary(.*?)><span class="nav-mark"><svg class="nav-icon nav-i-iq".*?<\/svg><\/span>([^<]+)<svg.*?<\/summary><div class="navdrop">(.*?)<\/div><\/details>/gs)];
   assert.equal(dropdowns.length,1,file);
   const [,active,label,body] = dropdowns[0];
   const L = locales[lang];

@@ -8,7 +8,7 @@ const sitemap=read('sitemap-ru.xml'), titles=new Set();
 assert.equal(entries.length,16);
 for (const [,sub,label] of entries) {
   const html=read('ru/'+sub+'index.html');
-  assert.match(html,/class="navmenu ct-menu"><summary class="cur">Профориентация/);
+  assert.match(html,/class="navmenu ct-menu"><summary class="cur"><span class="nav-mark"><svg class="nav-icon nav-i-job".*?<\/svg><\/span>Профориентация/);
   const links=html.split('class="navmenu ct-menu"')[1].split('</details>')[0];
   assert.equal((links.match(/<a /g)||[]).length,entries.length);
   assert.ok(links.includes('aria-current="page">'+label+'</a>'),sub);

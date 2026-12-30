@@ -125,11 +125,15 @@
 .nav-list a:first-child:hover{background:color-mix(in srgb,var(--c) 17%,var(--surface))}
 .nav-list a:first-child:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
 @media (forced-colors:active){.nav-list a:first-child{border:2px solid LinkText}}
-.navmenu summary::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--line-strong)}
-.navmenu .cur::before{background:var(--ink)}
-.navdrop{margin:4px 0 8px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
-.navdrop a:first-child{font-weight:600;background:var(--soft)}
-.navdrop a:first-child:hover{text-decoration:underline}
+.navmenu summary{padding-block:3px}
+.navmenu summary.cur{font-weight:600;background:var(--soft)}
+.navdrop{margin:4px 0 8px;margin-inline-start:29px;padding-inline-start:10px;border-inline-start:1px solid var(--line)}
+.navdrop a{font-size:15px}
+@media screen and (min-width:1100px){
+  /* The 14 compact rows fit a 768px-high desktop with 8px below the panel. */
+  .nav-library .nav-panel{max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px)}
+  .navmenu[open]>summary .nav-i-down{color:var(--c)}
+}
 @media screen{
   .wrap:not(.bf-result-mode,.tp-result-mode) .topbar:has(>.sitenav:not([hidden])){
     display:grid;position:relative;grid-template-areas:"brand pages tools accounts";grid-template-columns:auto 1fr auto auto;
@@ -240,15 +244,15 @@
   padding:10px 12px;min-height:44px;border-radius:10px;
   font-size:15px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;gap:10px
 }
-.nav-products a:is(.company-link,:last-child){
+.navdrop a:first-child,.nav-products a:is(.company-link,:last-child){
   color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--c) 11%,var(--surface))
 }
-.nav-products a:is(.company-link,:last-child):hover{background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.navdrop a:first-child:hover,.nav-products a:is(.company-link,:last-child):hover{background:color-mix(in srgb,var(--c) 18%,var(--surface))}
 .nav-products .company-link{margin-bottom:5px}
 .nav-products .company-link:hover{text-decoration:underline}
 .nav-products a:last-child{margin-top:6px;min-height:46px}
-.nav-products a:last-child::after{content:"→";margin-inline-start:auto;color:var(--c);font-size:20px}
-[dir=rtl] .nav-products a:last-child::after{content:"←"}
+:is(.nav-products a:last-child,.navdrop a:first-child)::after{content:"→";margin-inline-start:auto;color:var(--c);font-size:20px;line-height:1}
+[dir=rtl] :is(.nav-products a:last-child,.navdrop a:first-child)::after{content:"←"}
 .nav-audience:has(a[aria-current])>summary,.nav-choice:has(a[aria-current])>summary{color:var(--ink);font-weight:600}
 .nav-choice{display:none}
 .nav-choice>summary{display:flex;align-items:center;font-weight:500}

@@ -278,6 +278,17 @@ async function run(browser,lang){
       assert.equal(await page.locator('.navmenu summary:visible').count(),14);
       await screenshot(mode+'-topics');
     }else assert(await page.locator('.nav-mobile-accounts').isHidden());
+    const mismatches=await page.locator('.navmenu>summary:visible').evaluateAll(rows=>{
+      const catalog=[...document.querySelectorAll('.nav-list .nav-mark')].slice(1);
+      const same=(a,b)=>a.querySelector('svg').outerHTML===b.querySelector('svg').outerHTML&&
+        ['color','backgroundColor'].every(k=>getComputedStyle(a)[k]===getComputedStyle(b)[k]);
+      return rows.length!==catalog.length?['count']:rows.filter((row,i)=>{
+        const marks=row.querySelectorAll('.nav-mark');
+        return marks.length!==1||!marks[0].offsetWidth||!same(marks[0],catalog[i])||row.scrollWidth>row.clientWidth+1;
+      }).map(row=>row.textContent);
+    });
+    assert.deepEqual(mismatches,[],lang+' '+w+' material icons');
+    if(w>=1100)await screenshot('materials-'+w);
     await click('.f360-menu summary');
     assert(await page.locator('.f360-menu .navdrop').isVisible());
     assert.equal(await page.locator('.f360-menu a').count(),5);

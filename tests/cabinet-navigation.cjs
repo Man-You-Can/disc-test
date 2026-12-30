@@ -50,6 +50,11 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(x=>path.basename(
     'socionics/','emotional-intelligence/','360-feedback/','business/loyalty/customers/','business/loyalty/employees/'];
   assert.deepEqual(items.map(m=>new URL(m[1],at).pathname),['tests/',...tests].map(s=>'/'+prefix(lang)+s),file);
   assert.equal((body.match(/class="navmenu\b/g)||[]).length,tests.length,file);
+  const marks=section=>[...section.matchAll(/<span class="nav-mark">(<svg .*?<\/svg>)<\/span>/g)].map(m=>m[1]);
+  const catalog=marks(body.split('<div class="nav-list">')[1].split('</details>')[0]).slice(1);
+  const materials=[...body.matchAll(/<details class="navmenu[^"]*"><summary[^>]*>(.*?)<\/summary>/g)].flatMap(m=>marks(m[1]));
+  assert.equal(catalog.length,tests.length,file);
+  assert.deepEqual(materials,catalog,file+' material icons match the catalog before JavaScript');
   const t=require('../src/locales/loyalty/'+lang+'.json');
   for(const kind of ['customer','employee']){
     const sub='/'+prefix(lang)+'business/loyalty/'+kind+'s/';

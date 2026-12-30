@@ -51,11 +51,12 @@ module.exports=function navigation({L,base,cur,page,groups,services,company,extr
   }
   const link=([key,sub,label])=>'<a href="'+(sub.startsWith('/')?sub:base+sub)+'"'+(key==='nav.about'?' class="nav-about"':'')+(key===cur?' aria-current="page"':'')+'>'+esc(label||L.ui[key])+'</a>';
   const down=icon('down');
+  const mark=id=>'<span class="nav-mark">'+icon(id)+'</span>';
   const topic=([id,title,items,cls=''])=>'<details class="navmenu'+cls+'"><summary'+
-    (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
+    (items.some(([k])=>k===cur)?' class="cur"':'')+'>'+mark(id)+esc(title)+down+'</summary><div class="navdrop">'+items.map(link).join('')+'</div></details>';
   function shortcut(id,title,href,hint,current){
     return '<a href="'+href+'" class="nav-item"'+(current?' aria-current="page"':'')+'>'+
-      '<span class="nav-mark">'+icon(id)+'</span><span><b>'+esc(title)+'</b><small>'+(id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
+      mark(id)+'<span><b>'+esc(title)+'</b><small>'+(id==='circle'?esc(require('../feedback360/search').text[L.lang].hint):text(hint))+'</small></span>'+
       icon(id==='grid'?'arrow':'right')+'</a>';
   }
   const choices=groups.map(([id,title,[[key,sub]]])=>shortcut(id,title,base+sub,id,key===cur||(!sub&&cur==='nav.home')));
@@ -88,8 +89,8 @@ module.exports=function navigation({L,base,cur,page,groups,services,company,extr
   ]:[];
   const products=links=>'<div class="nav-products">'+links+'</div>';
   const desktop=lists.map(([kind,,links])=>panel('nav-audience nav-'+kind,offer(kind)+down,offer(kind),products(links))).join('');
-  const compact=lists.map(([kind,mark,links])=>'<details class="nav-choice nav-'+kind+'"><summary>'+
-    '<span class="nav-mark">'+icon(mark)+'</span>'+offer(kind)+icon('down')+'</summary>'+products(links)+'</details>').join('');
+  const compact=lists.map(([kind,id,links])=>'<details class="nav-choice nav-'+kind+'"><summary>'+
+    mark(id)+offer(kind)+icon('down')+'</summary>'+products(links)+'</details>').join('');
   const library=panel('nav-library',resources+'<span class="nav-medium">'+text('more')+'</span>'+down+
     '<span class="nav-narrow" aria-label="'+text('menu')+'" role="img">'+icon('hamburger')+'</span>',
     resources+'<span class="nav-compact">'+text('menu')+'</span>',
@@ -112,7 +113,7 @@ module.exports.homeTests=function homeTests(lang,base){
 // Cache one optional enhancement across the public site and both accounts.
 module.exports.mobile = function mobile() {
   const css = require('node:fs').readFileSync(require.resolve('./mobile.css'),'utf8');
-  const icons = Object.fromEntries(['back','book','services','about','help','close','arrow'].map(k=>[k,icon(k)]));
+  const icons = Object.fromEntries(['back','book','services','about','help','close'].map(k=>[k,icon(k)]));
   const strings = require('../locales/navigation/mobile.json');
   for (const lang of Object.keys(labels)) {
     if (strings[lang]?.length !== 3 || !strings[lang].every(Boolean)) throw Error('Missing mobile menu labels: '+lang);

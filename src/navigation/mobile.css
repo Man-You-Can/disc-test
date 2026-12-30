@@ -88,19 +88,17 @@
   .nav-library[data-level] .nav-compact>a.nav-about{--tone:color-mix(in srgb,#139dc2 80%,var(--ink))}
   .nav-library[data-level] .nav-compact>a:has(.nav-i-help){--tone:var(--d)}
   .nav-library[data-level] .nav-compact :is(.nav-mark,.nav-account-mark) svg{width:21px;height:21px}
-  .nav-library[data-level] .navmenu summary::before,.nav-library[data-level] .navmenu .nav-i-down{display:none}
+  .nav-library[data-level] .navmenu .nav-i-down{display:none}
   .nav-library[data-level] :is(.nav-compact a:not(.nav-products a:last-child),.nav-choice>summary,.nav-materials,.navmenu summary,.navdrop a:not(:first-child))::after{
     content:"";width:8px;height:8px;margin-inline:auto 6px;flex:none;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)
   }
-  [dir=rtl] .nav-library[data-level] :is(.nav-compact a:not(.nav-products a:last-child),.nav-choice>summary,.nav-materials,.navmenu summary,.navdrop a)::after{transform:rotate(135deg)}
+  [dir=rtl] .nav-library[data-level] :is(.nav-compact a:not(.nav-products a:last-child),.nav-choice>summary,.nav-materials,.navmenu summary,.navdrop a:not(:first-child))::after{transform:rotate(135deg)}
   .nav-library[data-level] .navdrop{padding:0;margin:0;border:none}
   .sitenav .nav-library[data-level] .navdrop a{min-height:50px;padding:12px 10px;font-size:15px;font-weight:400}
   .sitenav .nav-library[data-level] .navdrop a:first-child{
-    margin:4px 0 10px;padding:11px 12px;min-height:54px;font-weight:600;font-size:16px;
-    background:color-mix(in srgb,var(--c) 14%,var(--surface))
+    margin:4px 0 10px;padding:11px 12px;min-height:54px;font-weight:600;font-size:16px
   }
   .sitenav .nav-library[data-level] .navdrop a:first-child .nav-mark{width:28px;height:28px;background:none}
-  .sitenav .nav-library[data-level] .navdrop .nav-i-arrow{display:block;margin-inline-start:auto;color:color-mix(in srgb,var(--c) 80%,var(--ink))}
   .nav-library[data-level] .navdrop a:nth-child(n+3){position:relative}
   .nav-library[data-level] .navdrop a:nth-child(n+3)::before{content:"";position:absolute;inset:0 10px auto;height:1px;background:var(--line)}
 }
