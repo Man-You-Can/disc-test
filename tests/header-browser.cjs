@@ -173,6 +173,12 @@ async function run(browser,lang){
           [[a.textContent,r.left,r.right,r.height,a.scrollWidth,a.clientWidth]];
       }));
       assert.deepEqual(invalid,[],lang+' '+w+' '+kind+' row size');
+      if(kind==='business'){
+        await page.mouse.move(1,1);
+        const colors=await items.evaluateAll(links=>links.map(a=>getComputedStyle(a).backgroundColor));
+        assert.equal(colors[0],colors.at(-1),lang+' '+w+' company account and catalog highlight');
+        assert.notEqual(colors[0],colors[1],lang+' '+w+' highlighted company account');
+      }
       if(w===390||w===1366)await screenshot(kind+'-'+w);
       if(compact){
         await click('.nav-return');

@@ -365,15 +365,15 @@ html[lang=ar] body,html[lang=hi] body{font-size:17px;line-height:1.65}
   padding:10px 12px;min-height:44px;border-radius:10px;
   font-size:15px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;gap:10px
 }
-.nav-products a:last-child{
-  margin-top:6px;min-height:46px;color:var(--ink);font-weight:600;
-  background:color-mix(in srgb,var(--c) 11%,var(--surface))
+.nav-products a:is(.company-link,:last-child){
+  color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--c) 11%,var(--surface))
 }
+.nav-products a:is(.company-link,:last-child):hover{background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.nav-products .company-link{margin-bottom:5px}
+.nav-products .company-link:hover{text-decoration:underline}
+.nav-products a:last-child{margin-top:6px;min-height:46px}
 .nav-products a:last-child::after{content:"→";margin-inline-start:auto;color:var(--c);font-size:20px}
 [dir=rtl] .nav-products a:last-child::after{content:"←"}
-.nav-products a:last-child:hover{background:color-mix(in srgb,var(--c) 18%,var(--surface))}
-.nav-products .company-link{font-weight:600;background:var(--soft);margin-bottom:5px}
-.nav-products .company-link:hover{text-decoration:underline}
 .nav-audience:has(a[aria-current])>summary,.nav-choice:has(a[aria-current])>summary{color:var(--ink);font-weight:600}
 .nav-choice{display:none}
 .nav-choice>summary{display:flex;align-items:center;font-weight:500}
