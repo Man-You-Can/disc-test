@@ -36,12 +36,14 @@ function pages(L,esc,cfg,form,dir){
  const crumbs=[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name}];
  const labels={...C.checkout,t36:t.optional,t39:t.consent,consentLink:L.ui['pd.consentLink'],t46:t.book,t50:''};
  const payment={...cfg,labels,regularLabel:r.regularLabel,total:r.orderTotal,buy:r.buy,orderTitle:r.orderTitle};
+ const video=require('../test-video/attachment')(L.lang);
  const landing=`<div id="at"><section id="at-intro"><div class="at-hero at-card">
   <div><div class="at-tag">${esc(name)}</div><h1>${esc(t.headline)}</h1><p>${esc(t.lead)}</p>
   <div class="at-hint">${esc(t.facts)}</div>
   <button class="at-primary" id="at-start" disabled>${esc(t.start)}</button><noscript>${esc(d.nojs)}</noscript></div>
   <div class="at-art">${art}</div></div>
   ${require('../test-guide').preview(L,'attachment',esc)}
+  ${video.html}
   <div class="at-text"><h2>${esc(t.what)}</h2><p>${esc(t.about)}</p><p>${esc(t.intro)}</p>
   ${require('../test-guide').method(L,'attachment',esc)}
   <p>${esc(t.private)}</p><p class="at-links">${nav(L,'').filter(([key])=>['att:pdf','att:profiles','att:results','att:report'].includes(key)).map(x=>link(x[1].slice(pathName.length),x[2])).join('')}</p>
@@ -54,9 +56,9 @@ function pages(L,esc,cfg,form,dir){
  const files=['reading.'+L.lang+'.json','site.js','site.css','model.js','interpret.js','live.js','checkout.js','birds.svg','lang/'+L.lang+'.json'].map(x=>'src/attachment/'+x);
  const result=[[pathName,{navKey:'nav.attachment',noDate:true,ldType:'WebApplication',title:t.title,description:t.lead,
   application:{applicationCategory:'EducationalApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:payment.currency}},
-  crumbs,files,privateInputs:true,disableClickmap:true,freeTest:true,testCopy:literal(screen),
-  footer:t.facts,privacy:t.pilot,content:landing,css:read('site.css'),
-  pageJs:`;(${read('live.js')})(${literal(screen)},(${core.toString()})(),${interpret.toString()},${read('checkout.js')},${literal(payment)});`}]];
+  crumbs,files:[...files,...video.files],privateInputs:true,disableClickmap:true,freeTest:true,testCopy:literal(screen),
+  footer:t.facts,privacy:t.pilot,content:landing,css:read('site.css')+video.css,
+  pageJs:`;(${read('live.js')})(${literal(screen)},(${core.toString()})(),${interpret.toString()},${read('checkout.js')},${literal(payment)});`+video.js}]];
  const extra=(key,title,desc,body,more={})=>{
    result.push([route(key),{navKey:'att:'+key,title:title+' · '+d.names[0],description:desc,noDate:true,files,
      crumbs:[{name:L.ui['nav.tests'],href:'../../tests/',sub:'tests/'},{name,href:'../',sub:pathName},{name:title}],
@@ -72,6 +74,7 @@ function pages(L,esc,cfg,form,dir){
  extra('report',t.extended+' · '+name,t.pitch,report+para(t.orderInfo,t.focus,t.terms,t.pilot)+link('../../services/',L.ui['nav.services']));
  extra('faq',t.faq+' · '+name,t.a3,faq+para(t.private,t.pilot,t.safe)+link('../results/',t.method));
  fs.mkdirSync(dir,{recursive:true});
+ fs.copyFileSync(path.join(__dirname,'../test-video',video.poster),path.join(dir,video.poster));
  fs.copyFileSync(path.join(__dirname,'sample',L.lang,'example.pdf'),path.join(dir,'example.pdf'));
  return result;
 }

@@ -1177,7 +1177,48 @@ body.has-consent{padding-bottom:160px}
  #at .at-green{padding:14px}
  #at p,#at .at-lead,#at .at-hint{margin:6px 0;font-size:10pt}
  #at h1{font-size:17pt}#at h3{font-size:12pt}
+}.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
 }
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#atVideo .disc-film{max-width:none;margin:0 0 24px}#at #atVideo .disc-film h2{margin:0 0 12px}#atVideo [hidden]{display:none}
+
 .test-picker,.sample-result{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-block:24px;overflow-wrap:anywhere}
 .content .test-picker a{display:grid;grid-template-columns:1.55fr 1fr auto;align-items:center;gap:8px 18px;padding:15px 20px;text-decoration:none;color:inherit;line-height:1.38}
 .test-picker a+a{border-block-start:1px solid var(--line)}
@@ -1425,6 +1466,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <h2 id="sample-heading">Partnerim konuşmaya ara vermek istediğinde neden bu kadar zorlanıyorum?</h2><p>Bir tartışmadan sonra partneriniz daha sonra konuşmayı önerdi. Belirsizlik sizi kaygılandırıyorsa bir saat belirlemeyi deneyin. “Ne zaman devam edeceğimizi bilirsem içim rahatlar. Akşam yemeğinden sonra konuşalım mı?”</p>
     <p class="sample-read"><a href="profiles/#practical">Beklerken endişelenmem kaygılı bağlandığım anlamına mı gelir?</a></p>
     <small>Bu, kendi kendine gözlem için yazarın bir anketidir. Ölçekler ve alan sınırları henüz psikometrik testlerden geçmemiştir. Sonuç bir teşhis değildir.</small></section>
+  <div id="atVideo" class="no-print"></div>
   <div class="at-text"><h2>Bağlanma nedir</h2><p>Yakın ilişkilerde, destek almanın ve aynı zamanda kişisel alanı korumanın önemi olabilir. Bu anket, partnerin meşgul olduğu zamanlarda, yardıma ihtiyacınız olduğu zamanlarda ve görüşler ayrıştığında nasıl tepki verdiğinizi fark etmenize yardımcı olur.</p><p>Bir partner ile olan ilişkilerinizi hatırlayın, mevcut veya geçmiş olsun. Tüm durumlarda tek bir döneme ve o dönemde genellikle nasıl tepki verdiğinize odaklanın. Romantik deneyim yoksa sonuç yorumlamak zordur.</p>
   <p class="sample-context">DISC Test ekibinin hazırladığı bu ankette bazı maddeler ters puanlanır. Kaygı ve kaçınma puanlarının ortalamaları ayrı ayrı hesaplanır. İki ölçeğin birleşiminden dokuz farklı profil çıkabilir. Rehber ücretsiz, ayrıntılı PDF raporu ücretlidir. <a href="https://labs.psychology.illinois.edu/~rcfraley/attachment.htm"><bdi>R. C. Fraley · University of Illinois</bdi></a></p>
   <p>Ücretsiz sonuç e-posta olmadan erişilebilir. Cevaplar siparişi yapana kadar bu sekmede kalır. Sayfa yenilendiğinde kaybolurlar.</p><p class="at-links"><a href="pdf/">PDF&#39;de test</a><a href="profiles/">9 bağlanma profili</a><a href="results/">Sonucu nasıl yorumlamak</a><a href="report/">Yakınlık ve mesafe · PDF</a></p>
@@ -2290,6 +2332,312 @@ const stamp=completed;
   }
   return {form,bind,returned};
 },{"endpoint":"https://api.disc-test.org/pay","site":"https://disc-test.org","minutes":1440,"regular":4.99,"price":2.99,"lang":"tr","currency":"USD","labels":{"t0":"{price} tutarını öde","t1":"Ödeme yapılamıyor","t2":"Şu anda sipariş verilemiyor. Daha sonra tekrar dene.","t3":"Fiyat bilgisi alınamadı. Sayfayı yenile ve tekrar dene.","t4":"Yerel görüntüleme. Banka bağlantısı kapalı.","t5":"Kapak için bir isim girin.","t6":"Adresler eşleşmiyor. Her iki alanı kontrol edin.","t7":"Siparişi geri almak için tarayıcıya veri kaydetme izni verin.","t8":"Sonuç değişti. Sayfayı yenile ve cevaplarını kontrol et.","t9":"Sipariş hazırlanıyor...","t10":"Fiyat değişti. Yeni tutarı kontrol et ve ödemeni onayla.","t11":"E-posta adresini kontrol et.","t12":"Kapak için ismi kontrol et.","t13":"Sonuç kontrol edilemedi. Sayfayı yenileyin.","t14":"Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.","t15":"Sipariş oluşturuluyor. Bir dakika bekleyip tekrar deneyin.","t16":"Şu an rapor ödemesi yapılamıyor. Daha sonra tekrar deneyin.","t17":"Ödeme oluşturulamadı. Daha sonra tekrar deneyin.","t18":"Ödemeye yönlendirilemediniz. Bağlantınızı kontrol edin ve tekrar deneyin.","t19":"Sonuca geri dön","t20":"Teste","t21":"Sipariş durumu görüntülenemiyor","t22":"Siparişi yapan tarayıcıda bu sayfayı açın. Para çekildiyse, rapor e-postasını bekleyin veya sipariş numarasını destek ekibine bildirin.","t23":"Banka onayı bekleniyor","t24":"Para zaten çekildiyseniz, siparişi tekrar ödemeyin. Durum bu sayfadan kontrol edilebilir.","t25":"Ödeme tamamlandı","t26":"PDF hazır. E-posta yolda olduğu için şimdi burada indirebilirsiniz.","t27":"Raporunuz hazırlanıyor. Sayfayı kapatırsanız bile e-posta adresinize gönderilecek.","t28":"Rapor gönderildi","t29":"Gelen kutuyu ve 'Spam' klasörünü kontrol edin. E-posta yoksa, sipariş numarasını destek ekibine bildirin.","t30":"Ödeme iade edildi","t31":"Bu sipariş için indirme yapılamıyor.","t32":"Ödeme gerçekleşmedi","t33":"Banka durumunu kontrol edin. Çekiliş yoksa, sonucu tekrarlayıp ödeme yapabilirsiniz.","t34":"Ödeme durumu kontrol edilemedi","t35":"Para çekilirse tekrar ödeme yapmayın. Durumu bir dakika sonra güncelleyin.","t36":"Kapakta isterseniz adınız","t37":"Rapor için e-posta adresi","t38":"Adresi tekrarlayın","t39":"İsim, e-posta, 24 ifadenin yanı sıra durum seçimi, çalışma modu ve geçiş süresini sipariş hazırlığı ve rapor gönderimi için işleme tabi tutmaya rıza gösteriyorum.","t40":"Gizlilik","t41":"Siparişi ödediğinizde, sözleşme koşullarını kabul etmiş olursunuz.","t42":"Sözleşme koşulları","t43":"İade koşulları","t44":"Ödemeye geçin","t45":"Ödeme Prodamus üzerinden yapılır. Ödemeniz onaylandığında PDF dosyasını e-posta adresinize göndeririz.","t46":"Yakınlık ve mesafe","t47":"Ödemeyi kontrol ediyoruz","t48":"Tekrar kontrol et","t49":"Destek ile iletişime geçin","t50":"","consentLink":"kişisel verilerin işlenmesine ilişkin onay"},"regularLabel":"Normal fiyat","total":"Ödeme","buy":"Raporu satın al · {price}","orderTitle":"Siparişiniz"});
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindAttachmentGuide(cfg, lang, escape) {
+  const view = document.getElementById('atVideo');
+  const about = document.getElementById('at-intro');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'attachment');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/attachment/tr/1.3/","movie":"attachment.mp4","captions":"attachment.tr.vtt","poster":"attachment-tr-1.3.webp","duration":"2:00","watch":"Bağlanma stili testi nasıl yapılır?","title":"Bağlanma stili testi nasıl yapılır?","summary":"12 durum · 24 cevap · 5 dakika","subtitleLanguage":"Türkçe","loading":"Video yükleniyor…","unavailable":"Video şu anda kullanılamıyor","alternative":"YouTube olmadan izle","retry":"Tekrar dene"},"tr",esc);
+})();
+
 ;(function contextualHelp(url,labels){
   const targets={
     'form.xpay, #ct-payment, #checkout form, #giftOrder, #pairOrder, #bizBuy, #ckForm, #ddOrder, #bpForm, #eq-checkout form, [id^="ty-checkout"] form, [id^="sc-"] details form, .practice .buyform':'payment',
