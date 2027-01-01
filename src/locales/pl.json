@@ -13,7 +13,7 @@
   "keys": { "D": "Dominacja", "I": "Wpływ", "S": "Stałość", "C": "Sumienność" },
   "short": { "D": "Wyniki i kontrola", "I": "Ludzie i entuzjazm", "S": "Wsparcie i stabilność", "C": "Dokładność i jakość" },
   "addon": {
-    "D": "więcej siły przebicia, szybsze tempo działania i większą gotowość do podejmowania odpowiedzialnych decyzji",
+    "D": "więcej siły przebicia, szybsze tempo działania i większą gotowość do brania na siebie odpowiedzialności",
     "I": "większą swobodę w kontaktach z ludźmi, więcej optymizmu i zdolność zarażania innych entuzjazmem",
     "S": "więcej cierpliwości, niezawodności i troski o zespół",
     "C": "większą dokładność, ostrożność i skłonność do opierania decyzji na faktach"
@@ -27,17 +27,17 @@
     { "S": "Niezawodny/a", "D": "Wytrwały/a", "C": "Systematyczny/a", "I": "Czarujący/a" },
     { "C": "Działam zgodnie z planem", "I": "Inspiruję innych", "D": "Stawiam sobie ambitne cele", "S": "Dotrzymuję słowa" },
     { "D": "Niezależny/a", "C": "Myślę analitycznie", "S": "Zrównoważony/a", "I": "Ekspresyjny/a" },
-    { "I": "Lubię poznawać nowych ludzi", "S": "Lubię, gdy sprawy toczą się swoim zwykłym rytmem", "D": "Lubię trudne wyzwania", "C": "Lubię zgłębiać szczegóły" },
+    { "I": "Lubię poznawać nowych ludzi", "S": "Lubię, gdy sprawy toczą się swoim zwykłym rytmem", "D": "Lubię trudne zadania", "C": "Lubię zgłębiać szczegóły" },
     { "C": "Zdyscyplinowany/a", "D": "Wymagający/a", "I": "Rozmowny/a", "S": "Życzliwy/a" },
     { "S": "Unikam konfliktów", "I": "Łatwo wyrażam uczucia", "C": "Ważę każde słowo", "D": "Mówię wprost, co myślę" },
     { "D": "O silnej woli", "I": "Entuzjastyczny/a", "S": "Skromny/a", "C": "Drobiazgowy/a" },
     { "I": "Zarażam energią", "C": "Pilnuję jakości", "D": "Biorę odpowiedzialność na siebie", "S": "Pomagam zespołowi" },
-    { "C": "Racjonalny/a", "S": "Konsekwentny/a", "I": "Spontaniczny/a", "D": "Odważny/a" },
+    { "C": "Racjonalny/a", "S": "Konsekwentny/a", "I": "Chętnie dołączam, nawet gdy pomysł pada w ostatniej chwili", "D": "Odważny/a" },
     { "S": "Stawiam na stabilność", "D": "Stawiam na wyniki", "C": "Stawiam na jakość", "I": "Stawiam na kontakt z ludźmi" },
     { "D": "Niecierpliwy/a", "C": "Zbyt krytyczny/a", "S": "Powoli przyzwyczajam się do zmian", "I": "Impulsywny/a" },
-    { "I": "Ufam ludziom", "S": "Pozostaję lojalny/a", "D": "Podejmuję ryzyko", "C": "Przestrzegam standardów" },
+    { "I": "Ufam ludziom", "S": "Jestem lojalny/a wobec swojego zespołu", "D": "Podejmuję ryzyko", "C": "Przestrzegam standardów" },
     { "C": "Powściągliwy/a", "I": "Charyzmatyczny/a", "S": "Łagodny/a", "D": "Przebojowy/a" },
-    { "S": "Nie spieszę się z wnioskami", "C": "Dopytuję o wszystkie warunki", "D": "Szybko przechodzę do rzeczy", "I": "Łatwo znajduję wspólny język" },
+    { "S": "Nie spieszę się z wnioskami", "C": "Dopytuję o wszystkie warunki", "D": "Od razu przystępuję do działania", "I": "Łatwo znajduję wspólny język" },
     { "D": "Pewny/a siebie", "S": "Taktowny/a", "I": "Elokwentny/a", "C": "Zorganizowany/a" },
     { "I": "Lubię występować publicznie", "D": "Lubię przewodzić", "C": "Lubię analizować", "S": "Lubię pomagać" },
     { "C": "Skrupulatny/a", "S": "Troskliwy/a", "I": "Lubię towarzystwo innych ludzi", "D": "Zdeterminowany/a" },
@@ -79,7 +79,7 @@
       "motivation": ["Jasne standardy i kryteria jakości", "Czas na analizę i przygotowanie", "Uznanie dla wiedzy eksperckiej", "Logiczne, dobrze uzasadnione decyzje"],
       "stress": "Pod presją wycofujesz się, oceniasz wszystko zbyt krytycznie i grzęźniesz w szczegółach. Irytuje cię konieczność działania bez danych. Pomagają jasne kryteria i czas na sprawdzenie.",
       "communication": ["Przygotowywać fakty, liczby i argumenty", "Dawać czas do namysłu, nie wymagać natychmiastowej odpowiedzi", "Szanować procedury i ustalenia", "Krytykować konkretnie i merytorycznie, bez emocji"],
-      "environment": "Uporządkowane środowisko z jasnymi standardami, dostępem do informacji i możliwością pracy w skupieniu. Niepewność, pośpiech i granie na emocjach obniżają efektywność."
+      "environment": "Uporządkowane środowisko z jasnymi standardami, dostępem do informacji i możliwością pracy w skupieniu. Niepewność, pośpiech i presja emocjonalna obniżają efektywność."
     }
   },
   "profiles": {
@@ -90,7 +90,7 @@
       "team": "Przejmuje przywództwo, nawet bez formalnej nominacji, wyznacza cele i popycha zespół ku wynikom. Nie do zastąpienia, gdy trzeba podjąć niepopularną decyzję albo wyciągnąć projekt z kryzysu. Z taką osobą zespół działa szybko, choć nie zawsze komfortowo: warto pilnować, by ostrożniejsze głosy też zostały wysłuchane.",
       "with": {
         "D": "Z drugim D zawczasu rozdzielcie obszary odpowiedzialności i spierajcie się o kryteria, a nie o to, kto tu rządzi.",
-        "I": "Poświęć dwie minuty człowiekowi, zanim przejdziesz do sprawy, i głośno doceniaj wkład.",
+        "I": "Zanim przejdziesz do rzeczy, poświęć dwie minuty na rozmowę. Powiedz wprost, co cenisz we wkładzie tej osoby.",
         "S": "Zwolnij tempo, uprzedzaj o zmianach i czekaj na odpowiedź na pytanie, nie wypełniając ciszy.",
         "C": "Popieraj decyzje faktami i dawaj czas na sprawdzenie, bo dla C to nie gra na zwłokę, tylko praca."
       },
@@ -132,7 +132,7 @@
     "S": {
       "name": "Ostoja",
       "summary": "Wnosisz stabilność: dotrzymujesz słowa, doprowadzasz sprawy do końca, wspierasz ludzi i łagodzisz konflikty. Ważne są dla ciebie przewidywalność, zaufanie i czas na oswojenie się ze zmianami.",
-      "careers": ["Opieka nad klientem, wsparcie", "Koordynator projektów, asystent projektu", "Mentor, nauczyciel", "Medycyna, praca socjalna, opieka", "Role operacyjne i usługowe o stałych procesach"],
+      "careers": ["Opieka nad klientem, wsparcie", "Koordynator projektów, asystent projektu", "Mentor, nauczyciel", "Medycyna, praca socjalna, opieka", "Praca w działach operacyjnych i w obsłudze klienta według ustalonych procedur"],
       "team": "Osoba, na której można polegać: doprowadza sprawy do końca, pamięta o ustaleniach, pomaga nowym osobom w zespole i łagodzi konflikty. Często to ona spaja zespół, choć otoczenie tego nie zauważa. Grozi jej brak uznania i przeciążenie cudzymi zadaniami, bo nie umie odmawiać.",
       "with": {
         "D": "O sprzeciwie mów od razu i krótko, proś o jasne priorytety, zamiast się domyślać.",
@@ -181,10 +181,10 @@
       "careers": ["Założyciel, szef start-upu", "Dyrektor sprzedaży", "Wprowadzanie nowych produktów i ekspansja na nowe rynki", "Lider opinii, mówca", "Negocjator handlowy"],
       "team": "Uruchamia projekty: stawia ambitny cel, znajduje sojuszników i prowadzi ich za sobą. Nie do zastąpienia na starcie projektu i w negocjacjach, w których potrzeba jednocześnie impetu i uroku osobistego. Na długim dystansie potrzebuje w zespole osób o stylach S i C, które doprowadzą sprawy do końca i sprawdzą szczegóły.",
       "with": {
-        "D": "Podzielcie strefy wpływów i nie rywalizujcie o uwagę: dwójce liderów potrzebne są osobne fronty.",
+        "D": "Podzielcie się odpowiedzialnością i nie rywalizujcie o uwagę. Ustalcie, za co każde z was będzie odpowiadać.",
         "I": "Korzystaj ze wspólnego entuzjazmu, ale kończ rozmowę listą zadań z osobami odpowiedzialnymi i terminami.",
         "S": "Zmniejsz nacisk, uprzedzaj o zmianach i nie bierz milczenia za zgodę.",
-        "C": "Daj fakty i czas – C nie hamuje, tylko zabezpiecza twoje tempo przed błędami."
+        "C": "Przedstaw fakty i daj czas na ich sprawdzenie. Osoba o stylu C pomaga ci uniknąć błędów, gdy działasz szybko."
       },
       "deep": {
         "vs": "Pionier różni się od Motywatora (ID) kolejnością liter: impet wyprzedza urok osobisty. Motywator chce porwać ludzi i dopiero potem dojść do celu, Pionier chce dojść do celu i porywa ludzi po drodze. Od czystego Zdobywcy (D) Pioniera odróżnia umiejętność negocjowania i zjednywania sobie ludzi, od Stratega (DC) – szybkość i gotowość do ryzyka bez pełnej analizy.",
@@ -215,7 +215,7 @@
         "lead": "Kierując zespołem, Strateg stawia wymagania, postępuje sprawiedliwie i przewidywalnie: cele są jasne, standardy wysokie, błędy omawiane. Pod takim kierownictwem zespoły rozwijają się zawodowo. Słabe punkty: chłód i ciągłe ocenianie – rzadko chwali, szybko dostrzega potknięcia i potrafi wywołać wrażenie, że to, co zrobiono, zawsze jest za mało.",
         "managed": "Strateg potrzebuje kompetentnego przełożonego, którego może szanować: z jasną strategią, logicznymi decyzjami i gotowością do merytorycznej dyskusji. Ceni samodzielność i dostęp do pełnej informacji. Decyzje bez uzasadnienia, niekompetentne ingerencje i argument „tak się przyjęło” wywołują otwarty opór.",
         "pressure": "Pod presją Strateg twardnieje i więcej krytykuje: ostro wytyka błędy, przejmuje kontrolę, przestaje wyjaśniać. W konflikcie argumentuje logicznie i uparcie, nie ustępuje bez argumentów i potrafi wygrać spór kosztem relacji. Argumenty emocjonalne w takiej chwili odrzuca.",
-        "develop": ["Głośno doceniać wkład ludzi, a nie tylko poprawiać błędy", "Wyjaśniać przy decyzjach nie tylko „co”, ale i „dlaczego”", "Dopuszczać różne drogi do celu, jeśli wynik jest ten sam", "Zauważać, kiedy wymagania zaczynają demotywować zespół"],
+        "develop": ["Mówić wprost, co się ceni w pracy innych, zamiast tylko poprawiać błędy", "Wyjaśniać przy decyzjach nie tylko „co”, ale i „dlaczego”", "Dopuszczać różne drogi do celu, jeśli wynik jest ten sam", "Zauważać, kiedy wymagania zaczynają demotywować zespół"],
         "agree": "Do rozmowy ze Strategiem się przygotuj: cel, dane, warianty z plusami i minusami, ryzyka. Strateg szanuje tych, którzy spierają się argumentami, i traci zainteresowanie tymi, którzy próbują namawiać. Jeśli się nie zgadzasz, powiedz to wprost i wyjaśnij dlaczego – to wzbudzi więcej szacunku niż ustępstwo.",
         "example": "Strateg dostaje zadanie zaprowadzenia porządku w dziale, w którym ciągle przekraczane są terminy. W miesiąc wprowadza plan pracy, cotygodniowe omówienia i kryteria jakości. Terminy są dotrzymywane, ale dwie najmocniejsze osoby z zespołu proszą o przeniesienie: „tu tylko się krytykuje”. Kiedy Strateg zaczyna odnotowywać sukcesy na tych samych cotygodniowych omówieniach, odejścia ustają, a wyniki zostają."
       },
@@ -224,8 +224,8 @@
     "DS": {
       "name": "Praktyk",
       "summary": "Można na tobie polegać. Wytrwale dążysz do celu i bez zbędnego rozgłosu doprowadzasz sprawy do końca. Liczą się dla ciebie zarówno samodzielność, jak i stabilność.",
-      "careers": ["Kierownik produkcji lub działu operacyjnego", "Kierownik projektów wdrożeniowych", "Kierownik działu serwisu", "Przedsiębiorca w stabilnej branży", "Menedżer średniego szczebla w dużej firmie"],
-      "team": "Ciągnie pracę do przodu: bierze zadanie i doprowadza je do wyniku bez zbędnego szumu, nie porzuca w pół drogi, dotrzymuje słowa. Rzadkie połączenie samodzielności i niezawodności sprawia, że przełożony ma w takiej osobie oparcie. Z boku może wydawać się uparta i zamknięta; warto, by częściej mówiła o swoich planach i wysłuchiwała innych propozycji.",
+      "careers": ["Kierownik produkcji lub działu operacyjnego", "Kierownik projektów wdrożeniowych", "Kierownik działu serwisu", "Przedsiębiorca prowadzący stabilną firmę", "Menedżer średniego szczebla w dużej firmie"],
+      "team": "Gdy podejmuje się zadania, bez zbędnego rozgłosu doprowadza je do końca i dotrzymuje słowa. Rzadkie połączenie samodzielności i niezawodności sprawia, że przełożony ma w takiej osobie oparcie. Z boku może wydawać się uparta i zamknięta; warto, by częściej mówiła o swoich planach i wysłuchiwała innych propozycji.",
       "with": {
         "D": "Ustal z D cel i termin, a wybór drogi zostaw sobie, bo mikrozarządzanie cię demotywuje.",
         "I": "Nie zbywaj pomysłów jako gadaniny, ale proś o konkretny plan.",
@@ -238,7 +238,7 @@
         "lead": "Kierując zespołem, Praktyk działa spokojnie, stanowczo i konsekwentnie: stawia zadania, sprawdza wykonanie i pracuje na równi z zespołem. Ludzie wiedzą, czego się spodziewać. Słabe punkty: upór i zamknięcie – rzadko wyjaśnia swoje plany, niechętnie zmienia decyzje i może nie zauważyć, że zespół potrzebuje dyskusji i uznania.",
         "managed": "Praktyk potrzebuje przełożonego, który jasno stawia zadanie i powierza jego wykonanie z zaufaniem. Ceni trwałość ustaleń: jeśli cel się zmienił, chce zrozumieć przyczynę. Częste zmiany kursu, kontrola każdego kroku i zadania bez konkretnego wyniku obniżają motywację.",
         "pressure": "Pod presją Praktyk się zapiera: pracuje więcej, mówi mniej, trzyma się obranej drogi, nawet gdy sytuacja się zmieniła. W konflikcie nie podnosi głosu, ale też nie ustępuje; potrafi w milczeniu robić po swojemu. Z boku wygląda to na upór, od środka – na wierność decyzji.",
-        "develop": ["Mówić o planach na głos, żeby zespół rozumiał ich logikę", "Weryfikować decyzję, gdy zmieniają się warunki", "Pytać współpracowników o zdanie, zanim zacznie się działać", "Delegować, nawet jeśli osobiście zrobiłoby się to szybciej"],
+        "develop": ["Wyjaśniać zespołowi swoje plany i powody podejmowanych decyzji", "Weryfikować decyzję, gdy zmieniają się warunki", "Pytać współpracowników o zdanie, zanim zacznie się działać", "Delegować, nawet jeśli osobiście zrobiłoby się to szybciej"],
         "agree": "Z Praktykiem ustalaj sprawy konkretnie: co trzeba zrobić, na kiedy, jakie są zasoby. Nie przeciążaj uzasadnieniami i nie zmieniaj ustaleń bez powodu. Jeśli chcesz, żeby Praktyk zmienił podejście, pokaż fakty i daj czas do namysłu – na miejscu raczej odmówi.",
         "example": "Praktyk dostaje wdrożenie, które już dwa razy się nie powiodło. Nie robi prezentacji, tylko spisuje listę problemów i rozwiązuje je po kolei. Po trzech miesiącach system działa. Kierownictwo dowiaduje się o postępach dopiero z raportu końcowego – i następnym razem prosi o krótki status raz w tygodniu, żeby sukces był widoczny wcześniej."
       },
@@ -250,7 +250,7 @@
       "careers": ["Sprzedaż i negocjacje na wysokim szczeblu", "Szef zespołu sprzedaży lub marketingu", "Organizator wydarzeń i społeczności", "Trener, mówca motywacyjny", "Rozwój partnerstw"],
       "team": "Dodaje energii i prowadzi: zaraża pomysłami, poprawia nastrój, nie boi się inicjatywy ani publicznych wystąpień. Sprawdza się tam, gdzie trzeba przekonać i zainspirować wiele osób naraz. Może przecenić siły i obiecać więcej, niż to możliwe, dlatego potrzebuje u boku kogoś, kto odpowiada za realia: terminy, zasoby, szczegóły.",
       "with": {
-        "D": "Mów krótko, zaczynając od wyniku; impet D to nie wrogość, tylko szybkość.",
+        "D": "Mów krótko i zacznij od wyniku. Jeśli osoba o stylu D cię ponagla, zwykle zależy jej na czasie. Nie odbieraj tego jako oznaki wrogości.",
         "I": "Kończ spotkanie pisemnymi ustaleniami, inaczej entuzjazm rozminie się z działaniem.",
         "S": "Uprzedzaj o zmianach i nie decyduj za S: pytaj o zdanie wprost.",
         "C": "Przygotuj liczby i daj czas na odpowiedź – milczenie C to namysł, a nie odmowa."
@@ -261,7 +261,7 @@
         "lead": "Kierując zespołem, Motywator dodaje energii: stawia efektowne cele, publicznie świętuje zwycięstwa, wierzy w ludzi i daje im szansę. Zespół pracuje z zapałem. Słabe punkty: niestałość i optymizm – obiecuje więcej, niż zespół jest w stanie zrobić, zapomina o szczegółach i nie zawsze zauważa, że ludzie są zmęczeni ciągłą gorączką.",
         "managed": "Motywator potrzebuje przełożonego, który daje scenę i swobodę: możliwość proponowania, występowania, prowadzenia ludzi. Ceni uznanie i żywą informację zwrotną. Pomaga przełożony, który spokojnie sprowadza na ziemię – do zasobów, terminów, liczb – nie gasząc entuzjazmu.",
         "pressure": "Pod presją Motywatora jest jeszcze więcej: intensywniej przekonuje, rozdaje obietnice, bierze na siebie za dużo. Gdy to nie działa, może wybuchnąć albo obwinić okoliczności. W konflikcie dąży do przekonania rozmówcy i zdobycia poparcia większości.",
-        "develop": ["Liczyć zasoby, zanim poda się termin", "Doprowadzać zaczęte sprawy do końca, a nie tylko je uruchamiać", "Oddawać głos innym na spotkaniach", "Opierać się na liczbach, a nie tylko na wrażeniu"],
+        "develop": ["Sprawdzać, czy wystarczy zasobów, zanim poda się termin", "Doprowadzać zaczęte sprawy do końca, a nie tylko je uruchamiać", "Oddawać głos innym na spotkaniach", "Opierać się na liczbach, a nie tylko na wrażeniu"],
         "agree": "Z Motywatorem ustalaj sprawy z energią: zacznij od pomysłu i efektu, jaki da ludziom. Daj rolę, w której będzie mówić w imieniu zespołu. Liczby i terminy omów osobno i zapisz – Motywator raczej zapamięta nastrój spotkania niż jego ustalenia.",
         "example": "Na dorocznym zebraniu Motywator obiecuje, że dział podwoi sprzedaż – sala bije brawo. Po miesiącu okazuje się, że pod ten plan nie ma ani ludzi, ani budżetu. Motywator znajduje dwóch partnerów i osiąga wzrost o połowę, co też jest sukcesem, ale zespół przez pół roku pracuje ponad siły. Trzeźwy plan przed wystąpieniem pozwoliłby obiecać wzrost o połowę i przebić tę obietnicę."
       },
@@ -273,7 +273,7 @@
       "careers": ["Mentor, coach, nauczyciel", "HR business partner, onboarding i szkolenia", "Opieka nad kluczowymi klientami", "Lider zespołu obsługi lub zgranego zespołu", "Mediator, facylitator"],
       "team": "Osoba, do której przychodzi się porozmawiać: słucha, wspiera, łączy ludzi i dba o atmosferę. Z nią zespół jest życzliwszy i stabilniejszy. Trudno jej przychodzą twarde decyzje i nieprzyjemne rozmowy; warto, by pamiętała, że szczera informacja zwrotna to też troska.",
       "with": {
-        "D": "O sprawach mów krótko i nie obrażaj się o bezpośredniość; o sprzeciwie – od razu.",
+        "D": "Mów krótko i rzeczowo. Nie bierz bezpośredniości do siebie. Jeśli się nie zgadzasz, powiedz to od razu.",
         "I": "Wspieraj pomysły, ale proś o plan i terminy, inaczej wspólnie dacie się ponieść.",
         "S": "Nazywajcie problemy na głos i wyznaczajcie sobie nawzajem terminy, bo bez tego sprawy stoją w miejscu.",
         "C": "Traktuj krytykę szczegółów jako troskę o jakość, a nie ocenę twojej osoby."
@@ -363,7 +363,7 @@
       "name": "Realizator",
       "summary": "Cierpliwie i konsekwentnie dążysz do celu, nie tracąc czasu na zbędne dyskusje. Można na tobie polegać nawet przy długich projektach, choć inni mogą odbierać twoją wytrwałość jako upór.",
       "careers": ["Kierownik wydziału, zmiany, produkcji", "Kierownik projektów o długim cyklu", "Logistyka, zaopatrzenie, utrzymanie ruchu", "Zawody rzemieślnicze i inżynierskie", "Właściciel małej, stabilnej firmy"],
-      "team": "Doprowadza do wyniku spokojnie i stanowczo: bez pośpiechu, bez zbędnych dyskusji, ale i bez wycofywania się. Taka osoba sprawdza się na długim dystansie i nie boi się odpowiedzialności. Z boku może wydawać się uparta; warto, by wyjaśniała swoje decyzje i dawała współpracownikom możliwość wpływu na nie.",
+      "team": "Spokojnie i stanowczo doprowadza sprawy do końca: bez pośpiechu, bez zbędnych dyskusji, ale i bez wycofywania się. Taka osoba sprawdza się na długim dystansie i nie boi się odpowiedzialności. Z boku może wydawać się uparta; warto, by wyjaśniała swoje decyzje i dawała współpracownikom możliwość wpływu na nie.",
       "with": {
         "D": "Ustal z D cel i termin; sposób wybierz po swojemu i nie znoś mikrozarządzania w milczeniu.",
         "I": "Słuchaj pomysłów, ale proś o plan: twoja stanowczość pomoże osobie o stylu I doprowadzić sprawę do końca.",
@@ -409,7 +409,7 @@
       "name": "Ekspert",
       "summary": "Pracujesz z namysłem, dbasz o szczegóły i polegasz na sprawdzonych metodach. Inni cenią twoją fachowość i rzetelność. Trudno ci odnaleźć się w niepewnych warunkach i szybko dostosować się do zmian.",
       "careers": ["Inżynier, programista, tester", "Analityk danych, badacz", "Księgowy, audytor, specjalista ds. procedur", "Diagnostyka medyczna, laboratorium", "Technical writer, dokumentacja techniczna"],
-      "team": "Osoba, na której wiedzy można polegać: pracuje z namysłem, weryfikuje szczegóły, opiera się na sprawdzonych metodach i nie zawodzi. Zespół ufa jej wnioskom. Niepewność i szybkie zmiany przychodzą jej z trudem; pomaga, gdy zmiany wyjaśnia się z wyprzedzeniem, a zamiast natychmiastowej reakcji oczekuje się od niej wyważonej odpowiedzi.",
+      "team": "Osoba, na której wiedzy można polegać: pracuje z namysłem, weryfikuje szczegóły, opiera się na sprawdzonych metodach i nie zawodzi. Zespół ufa jej wnioskom. Źle znosi niepewność i szybkie zmiany; pomaga, gdy zmiany wyjaśnia się z wyprzedzeniem, a zamiast natychmiastowej reakcji oczekuje się od niej wyważonej odpowiedzi.",
       "with": {
         "D": "Proś o czas na sprawdzenie, ale podawaj termin, w którym dasz odpowiedź.",
         "I": "Wyjaśniaj wnioski prostymi słowami i nie bierz emocjonalności stylu I za lekkomyślność.",
@@ -432,7 +432,7 @@
       "name": "Doradca",
       "summary": "Potrafisz zgłębić temat i przystępnie wyjaśnić go innym. Swobodnie rozmawiasz z ludźmi, choć ostrożnie wyciągasz wnioski. Czasami wahasz się, czy podzielić się pomysłem od razu, czy najpierw jeszcze raz wszystko sprawdzić.",
       "careers": ["Konsultant, analityk prezentujący wyniki", "Nauczyciel, metodyk", "Analityk produktowy, badacz UX", "Sprzedaż techniczna, presales", "Autor materiałów szkoleniowych i dokumentacji"],
-      "team": "Tłumaczy z języka ekspertów na ludzki: zgłębia temat i umie wyjaśnić go tak, żeby inni zrozumieli. Najwięcej wnosi tam, gdzie trzeba zarazem zweryfikować i przekonać. Wewnętrzny konflikt między „sprawdzić” a „podzielić się” czasem spowalnia działanie; pomaga ustalenie, w jakich sytuacjach wystarczy wstępny wniosek.",
+      "team": "Tłumaczy z języka ekspertów na ludzki: zgłębia temat i umie wyjaśnić go tak, żeby inni zrozumieli. Najwięcej wnosi tam, gdzie trzeba zarazem sprawdzić informacje i przekonać innych do swoich wniosków. Wewnętrzny konflikt między „sprawdzić” a „podzielić się” czasem spowalnia działanie; pomaga ustalenie, w jakich sytuacjach wystarczy wstępny wniosek.",
       "with": {
         "D": "Zaczynaj od wniosku; uzasadnienie miej w pogotowiu, ale nie zaczynaj od niego.",
         "I": "Wspólny język znajdziecie łatwo; pilnuj, żeby z rozmowy wyniknął plan.",
@@ -4567,7 +4567,7 @@
         {
           "h": "Cztery style w skrócie",
           "p": [
-            "D – dominacja: wyniki, kontrola, szybkość, gotowość do konfrontacji. I – wpływ: kontakt z ludźmi, entuzjazm, umiejętność porywania innych. S – stałość: wsparcie, niezawodność, cierpliwość, stabilność. C – sumienność: dokładność, jakość, zasady, opieranie się na faktach.",
+            "D – dominacja: wyniki, kontrola, szybkość, gotowość do konfrontacji. I – wpływ: kontakt z ludźmi, entuzjazm, umiejętność zarażania innych zapałem. S – stałość: wsparcie, niezawodność, cierpliwość, stabilność. C – sumienność: dokładność, jakość, zasady, opieranie się na faktach.",
             "Szczegółowy opis każdego stylu – cechy, mocne strony, obszary rozwoju, motywacja i wskazówki, jak komunikować się z osobą o tym stylu – znajdziesz na stronie „Cztery style”. Połączenia stylu wiodącego i uzupełniającego dają 16 profili, a każdy z nich ma własną stronę."
           ]
         },
@@ -4575,7 +4575,7 @@
           "h": "Jak przebiega test i jak liczony jest wynik",
           "p": [
             "Test składa się z 24 pytań po cztery stwierdzenia. W każdym pytaniu zaznaczasz jedno stwierdzenie, które pasuje do ciebie najbardziej, i jedno, które pasuje najmniej. Każde stwierdzenie odnosi się do jednego z czterech stylów.",
-            "Dla każdego stylu liczona jest różnica między liczbą odpowiedzi „najbardziej” i „najmniej”: od −24 do +24. Styl z najwyższą wartością staje się stylem wiodącym. Styl uzupełniający jest uwzględniany, jeśli jego wartość jest dodatnia i wynosi co najmniej 40% wartości stylu wiodącego (minimum 3 punkty). Na wykresie są trzy linie: „styl adaptowany” (odpowiedzi „najbardziej”), „styl naturalny” (odpowiedzi „najmniej”, odwrócone) i profil wynikowy."
+            "Dla każdego stylu liczona jest różnica między liczbą odpowiedzi „najbardziej” i „najmniej”: od −24 do +24. Styl z najwyższą wartością staje się stylem wiodącym. Drugi styl uznajemy za uzupełniający, jeśli uzyskał co najmniej 3 punkty i osiągnął próg 40% najwyższego wyniku. Próg zaokrąglamy do najbliższej liczby całkowitej. Na wykresie są trzy linie: „styl adaptowany” (odpowiedzi „najbardziej”), „styl naturalny” (odpowiedzi „najmniej”, odwrócone) i profil wynikowy."
           ]
         },
         {
@@ -4620,11 +4620,11 @@
         },
         {
           "q": "Na ile dokładny jest wynik?",
-          "a": "DISC opiera się na samoocenie, więc dokładność zależy od tego, na ile szczerze odpowiadasz i czy myślisz o swoim rzeczywistym zachowaniu w pracy, a nie o pożądanym. Krótki kwestionariusz daje wiarygodną orientację co do stylu wiodącego, ale nie precyzyjny pomiar. Jeśli wynik budzi wątpliwości, zrób test jeszcze raz za kilka dni."
+          "a": "DISC opiera się na samoocenie, więc dokładność zależy od tego, na ile szczerze odpowiadasz i czy myślisz o swoim rzeczywistym zachowaniu w pracy, a nie o pożądanym. Krótki kwestionariusz pozwala wstępnie określić styl wiodący, ale nie daje precyzyjnego pomiaru. Jeśli wynik budzi wątpliwości, zrób test jeszcze raz za kilka dni."
         },
         {
-          "q": "Czym jest styl uzupełniający i profile takie jak DI czy SC?",
-          "a": "Styl wiodący to ten, który zdobył najwięcej punktów. Jeśli drugi pod względem wartości styl też jest wyraźnie zaznaczony (co najmniej 40% wartości stylu wiodącego), uznaje się go za styl uzupełniający, który nadaje profilowi własny odcień. Tak powstaje 16 profili: cztery czyste (D, I, S, C) i dwanaście połączeń, na przykład DI lub SC."
+          "q": "Czym jest styl uzupełniający i co oznaczają profile takie jak DI czy SC?",
+          "a": "Pierwsza litera oznacza styl z najwyższym wynikiem. Drugą dodajemy, jeśli kolejny styl uzyskał co najmniej 3 punkty i osiągnął próg 40% najwyższego wyniku. Próg zaokrąglamy do pełnych punktów. Cztery profile mają jedną literę (D, I, S, C), a dwanaście ma dwie, np. DI lub SC."
         },
         {
           "q": "Co oznacza „profil zrównoważony”?",
@@ -5886,12 +5886,12 @@
       "facts": ["13 rozdziałów", "około 28 stron A4", "trzy karty pracy", "PDF na twój e-mail"],
       "more": "Co zawiera raport rozszerzony",
       "sampleTitle": "Tak wygląda raport",
-      "sampleNote": "Cztery strony raportu przygotowanego dla fikcyjnej osoby z profilem Inspirator. W twoim raporcie będą twoje imię, twoje liczby i tekst dla twojego profilu. Kliknij lub dotknij strony, żeby ją powiększyć.",
+      "sampleNote": "To cztery strony przykładowego raportu dla fikcyjnej osoby o profilu Inspirator. W swoim raporcie znajdziesz imię, wyniki i opis swojego profilu. Aby powiększyć stronę, kliknij ją lub dotknij jej na ekranie.",
       "sampleAlt": ["Strona rozszerzonego raportu DISC: okładka z profilem i spis 13 rozdziałów", "Strona rozszerzonego raportu DISC: rozdział „Twój profil w szczegółach” z czterema skalami i ich znaczeniem", "Strona rozszerzonego raportu DISC: rozdział „Jak rozmawiać z osobami o różnych stylach DISC”", "Strona rozszerzonego raportu DISC: karta pracy „Plan na 30 dni”"],
       "sampleCaption": ["Okładka i spis treści", "Rozdział 2: twoje skale", "Rozdział 8: rozmowa z każdym stylem", "Rozdział 11: plan na 30 dni"],
       "forTitle": "Komu się przyda",
       "for": [
-        "Osobom, które chcą zrozumieć swoje liczby: co oznacza każda z czterech skal, skąd wzięła się nazwa profilu i co zrobić z najniższą skalą.",
+        "Osobom, które chcą zrozumieć swoje wyniki, poznać znaczenie czterech skal, dowiedzieć się, skąd pochodzi nazwa ich profilu i jak interpretować najniższy wynik.",
         "Osobom, które dużo pracują z ludźmi: w raporcie są techniki i gotowe sformułowania do rozmów z przedstawicielami każdego z czterech stylów.",
         "Osobom, które kierują zespołem albo szykują się do nowej roli: są tu rozdziały o decyzjach, konfliktach i stresie, o kierowaniu ludźmi i o pracy z własnym szefem."
       ],
@@ -5916,7 +5916,7 @@
       "compareHead": ["", "Raport podstawowy", "Raport rozszerzony"],
       "compare": [
         ["Pytanie", "Jakim jestem typem?", "Co mam z tym zrobić?"],
-        ["Podstawa", "Opis profilu", "Twoje liczby: skala po skali, dwie warstwy odpowiedzi, najniższa skala"],
+        ["Podstawa", "Opis profilu", "Wyniki na każdej z czterech skal, dwie warstwy odpowiedzi i skala z najniższym wynikiem"],
         ["Objętość", "Krótko o każdym temacie", "13 rozdziałów, około 28 stron"],
         ["Praktyka", "Ogólne wskazówki", "Pięć ćwiczeń, plan na 30 dni, karta „Najważniejsze na jednej stronie”"],
         ["Dla innych", "Link do Twojego wyniku", "Karta „Jak ze mną pracować” dla przełożonego i współpracowników"],
@@ -5931,7 +5931,7 @@
       ],
       "faqTitle": "Pytania i odpowiedzi",
       "faq": [
-        { "q": "Czy raport jest pisany specjalnie dla mnie, czy to ogólny tekst?", "a": "Raport powstaje na podstawie twoich odpowiedzi. Tekst jest napisany dla twojego profilu – jednego z szesnastu. Cały rozdział 2 i fragmenty rozdziałów 3, 5, 11, 12 i 13 zależą od twoich liczb: procentów na czterech skalach, liczby zaznaczeń „najbardziej” i „najmniej” oraz najniższej skali. Na każdej stronie jest twoje imię." },
+        { "q": "Czy raport jest pisany specjalnie dla mnie, czy to ogólny tekst?", "a": "Raport powstaje na podstawie twoich odpowiedzi. Tekst jest napisany dla twojego profilu – jednego z szesnastu. Cały rozdział 2 i fragmenty rozdziałów 3, 5, 11, 12 i 13 zależą od twoich wyników procentowych na czterech skalach, liczby zaznaczeń „najbardziej” i „najmniej” oraz tego, na której skali masz najniższy wynik. Na każdej stronie jest twoje imię." },
         { "q": "W jakiej formie przyjdzie raport?", "a": "Jako plik PDF w załączniku do e-maila, około 28 stron A4. Wygodnie czyta się go na ekranie i dobrze wygląda w druku; każda z trzech kart pracy mieści się na jednej stronie." },
         { "q": "W jakim języku jest raport?", "a": "Po polsku. Raport napisano od razu po polsku, z myślą o czytelniku w Polsce – to nie jest tłumaczenie." },
         { "q": "Czy to diagnoza albo ocena zdolności?", "a": "Nie. Raport opisuje styl zachowania na podstawie twoich odpowiedzi. Nie stawia diagnoz, nie mierzy inteligencji i nie przewiduje sukcesu." }
@@ -6109,7 +6109,7 @@
       },
       "promo": {
         "hooks": {
-          "low": "{k} ({name}), twoja najniższa skala, {pct}%: co to oznacza",
+          "low": "{k} ({name}) – twój najniższy wynik to {pct}%. Co to oznacza?",
           "flat": "Twój profil zrównoważony: co to oznacza i jak go czytać",
           "moderate": "Twój styl wiodący, {k}, ma tylko {pct}% (jest zaznaczony umiarkowanie): jak czytać opis",
           "pairMid": "Połączenie {a} + {b}: co daje i czym różni się od czystego {a}",
@@ -6276,20 +6276,20 @@
           "p": [
             "Profil wynikowy (gruba linia z kolorowymi punktami) jest najważniejszy. To różnica między odpowiedziami „najbardziej” i „najmniej” dla każdego stylu, przeliczona na skalę od 0 do 24. Środek skali to 12, na wykresie zaznaczony linią przerywaną. Styl powyżej środka uznaje się za wyraźnie zaznaczony, poniżej – za słabo zaznaczony.",
             "Styl adaptowany to linia oparta na odpowiedziach „najbardziej”. Pokazuje, jak starasz się zachowywać w pracy, jaki wizerunek świadomie utrzymujesz. Styl naturalny to linia oparta na odpowiedziach „najmniej”, odwrócona: im rzadziej dany styl był odrzucany, tym wyżej leży punkt. Ta linia jest bliższa zachowaniu, które nie wymaga wysiłku, „na autopilocie” – na przykład pod presją albo w nieznanej sytuacji.",
-            "Jeśli wszystkie trzy linie przebiegają podobnie, zachowujesz się mniej więcej tak samo w każdych okolicznościach. Jeśli styl adaptowany i styl naturalny się rozchodzą, to nie problem, lecz wskazówka: któryś styl włączasz siłą woli. Najczęściej oznacza to, że rola wymaga zachowania, które nie jest dla ciebie naturalne i pochłania energię."
+            "Porównaj kształt trzech linii. Mogą przebiegać na różnych wysokościach, a mimo to wznosić się i opadać w tych samych miejscach. Jeśli linie „Styl adaptowany” i „Styl naturalny” wyraźnie różnią się kształtem, zastanów się, w jakich sytuacjach w pracy zachowujesz się inaczej niż zwykle. Może to wymagać dodatkowego wysiłku."
           ]
         },
         {
           "h": "Styl wiodący i styl uzupełniający",
           "p": [
-            "Styl wiodący to ten, który ma najwyższą wartość wynikową. To pierwsza litera profilu i podstawa opisu. Styl uzupełniający jest uwzględniany, jeśli jego wartość jest dodatnia i wynosi co najmniej 40% wartości stylu wiodącego (minimum 3 punkty na „surowej” skali od −24 do +24). Staje się drugą literą i nadaje opisowi dodatkowy odcień: D ze stylem uzupełniającym I (DI) przekonuje siłą przebicia i entuzjazmem, D ze stylem uzupełniającym C (DC) – wysokimi wymaganiami i argumentami.",
-            "Kolejność liter ma znaczenie: DI i ID to różne profile. W DI stylem wiodącym jest dominacja, a wpływ ją wspiera; w ID mamy przede wszystkim osobę towarzyską i inspirującą, a stanowczość włącza się w razie potrzeby. Jeśli wartość drugiego stylu jest ujemna albo wyraźnie niższa od wartości stylu wiodącego, profil pozostaje „czysty”: D, I, S lub C."
+            "Styl wiodący to ten, który ma najwyższą wartość wynikową. To pierwsza litera profilu i podstawa opisu. Drugi styl uznajemy za uzupełniający, jeśli uzyskał co najmniej 3 punkty na skali od −24 do +24 i osiągnął próg 40% najwyższego wyniku. Próg zaokrąglamy do najbliższej liczby całkowitej. Styl uzupełniający oznaczamy drugą literą. Wpływa on na opis profilu: D ze stylem uzupełniającym I (DI) przekonuje siłą przebicia i entuzjazmem, D ze stylem uzupełniającym C (DC) – wysokimi wymaganiami i argumentami.",
+            "Kolejność liter ma znaczenie. W profilu DI na pierwszym miejscu jest dominacja, a na drugim wpływ. W profilu ID jest odwrotnie. Jeśli drugi styl nie uzyska wymaganej liczby punktów, profil oznaczamy jedną literą (D, I, S lub C)."
           ]
         },
         {
           "h": "Co oznaczają procenty",
           "p": [
-            "Procenty na czterech skalach to ta sama wartość wynikowa przeliczona na skalę od 0 do 100: −24 odpowiada 0%, 0 – 50%, a +24 – 100%. Wartość powyżej 50% oznacza, że styl był wybierany częściej niż odrzucany; poniżej 50% – odwrotnie. To nie „ile procent D jest we mnie”, lecz miara tego, na ile dany styl jest dla ciebie charakterystyczny w porównaniu z pozostałymi trzema.",
+            "Wynik surowy dla każdego stylu przeliczamy osobno na procenty i zaokrąglamy do pełnego procentu. Na tej skali −24 punkty odpowiadają 0%, 0 punktów – 50%, a +24 punkty – 100%. Wynik powyżej 50% oznacza, że przy danym stylu częściej pojawiała się odpowiedź „najbardziej” niż „najmniej”. Poniżej 50% jest odwrotnie. Każdy wynik pokazuje twoje miejsce na osobnej skali, więc suma czterech wartości nie musi wynosić 100%.",
             "Suma „surowych” wartości czterech stylów zawsze wynosi zero: test porównuje style między sobą, a nie mierzy każdego z osobna. Dlatego wysoki wynik w jednym stylu nieuchronnie oznacza niski w innym. Zwykle przeciwstawne okazują się style w parach D–S oraz I–C: leżą na przeciwnych końcach osi tempa i orientacji."
           ]
         },
@@ -6304,7 +6304,7 @@
           "h": "Co zrobić z wynikiem",
           "p": [
             "Zacznij od opisu mocnych stron i obszarów rozwoju: zaznacz, co u siebie rozpoznajesz, a co wydaje się nietrafne. Potem przeczytaj sekcję „Jak najlepiej się z tobą komunikować” i zastanów się, czy wiedzą o tym twoi współpracownicy. Najlepszy użytek z wyniku to rozmowa: porównajcie profile w zespole na stronie o dopasowaniu stylów i ustalcie, jak uwzględniać różnice.",
-            "Profil nie jest wyrokiem ani granicą twoich możliwości. Opisuje nawykowe zachowanie tu i teraz, a wraz z nową rolą, doświadczeniem i okolicznościami może się przesunąć. Warto zachować link do raportu i powtórzyć test po roku: zmiany pokażą, jak wpłynęła na ciebie praca."
+            "Profil nie jest wyrokiem ani granicą twoich możliwości. Opisuje twoje obecne nawyki i może się zmieniać wraz z rolą zawodową, doświadczeniem i warunkami pracy. Warto zachować link do raportu i powtórzyć test po roku: zmiany pokażą, jak wpłynęła na ciebie praca."
           ]
         },
         {
@@ -6314,7 +6314,7 @@
             "Mylenie kolejności liter. DI i ID, SC i CS to różne profile z innym stylem wiodącym.",
             "Czytanie procentów jak udziałów. 70% dla D nie znaczy, że ktoś jest „w 70% dominujący”, tylko że styl D był wybierany wyraźnie częściej niż odrzucany.",
             "Wyciąganie wniosków o kompetencjach. DISC opisuje styl zachowania, a nie zdolności, inteligencję czy przydatność na stanowisku.",
-            "Ocenianie człowieka na podstawie cudzego wyniku. Raport to samoocena, a sama osoba najlepiej wie, gdzie opis jest trafny, a gdzie nie."
+            "Ocenianie kogoś wyłącznie na podstawie wyniku testu. Raport opiera się na samoocenie. Osoba, która wypełniła test, najlepiej wie, które elementy opisu do niej pasują, a które nie."
           ]
         }
       ],
@@ -6409,7 +6409,7 @@
         {
           "h": "Kolory w książce Thomasa Eriksona „Otoczeni przez idiotów”",
           "p": [
-            "Szerokiej publiczności cztery kolory są znane przede wszystkim z książki szwedzkiego autora Thomasa Eriksona „Otoczeni przez idiotów” (Omgiven av idioter, 2014). Książka sprzedała się w milionach egzemplarzy i została przetłumaczona na kilkadziesiąt języków. Erikson opisuje te same cztery postacie co DISC: czerwonego – zdecydowanego i niecierpliwego, żółtego – towarzyskiego i łatwo się zapalającego, zielonego – spokojnego i ustępliwego, niebieskiego – dokładnego i powściągliwego. Tytuł jest ironiczny: ludzie w innym kolorze wydają nam się „idiotami”, dopóki nie zrozumiemy, jak działają.",
+            "Szerokiej publiczności cztery kolory są znane przede wszystkim z książki szwedzkiego autora Thomasa Eriksona „Otoczeni przez idiotów” (Omgiven av idioter, 2014). Książka sprzedała się w milionach egzemplarzy i została przetłumaczona na kilkadziesiąt języków. Erikson opisuje te same cztery postacie co DISC: czerwonego – zdecydowanego i niecierpliwego, żółtego – towarzyskiego i łatwo się zapalającego, zielonego – spokojnego i ustępliwego, niebieskiego – dokładnego i powściągliwego. Tytuł jest ironiczny. Dopóki nie rozumiemy, jak myślą osoby o stylu oznaczonym innym kolorem, mogą nam się wydawać „idiotami”.",
             "Erikson otwarcie opiera się na DISC, dlatego jego czerwony, żółty, zielony i niebieski odpowiadają stylom D, I, S i C w tym serwisie. Różnica tkwi w sposobie przedstawienia: książka tłumaczy model na przykładach z codzienności i wyrazistych typach, a test mierzy nasilenie każdego stylu. W Szwecji książkę krytykowali psycholodzy oraz stowarzyszenie popularyzujące naukę Vetenskap och Folkbildning – za uproszczenia i za przedstawianie popularnego tekstu jako naukowo uzasadnionego. To słuszne ostrzeżenie wobec wszelkich schematów kolorów: traktuj je jako język do rozmowy, a nie jako diagnozę."
           ]
         },
@@ -7166,7 +7166,7 @@
         "least": "„Najmniej”",
         "net": "Wynik",
         "sum": "Suma",
-        "sumNote": "W każdej kolumnie suma wynosi 24: w każdym z 24 pytań jest jedno zaznaczenie „najbardziej” i jedno „najmniej”.",
+        "sumNote": "Suma w każdej z kolumn „Najbardziej” i „Najmniej” powinna wynosić 24. W każdym z 24 pytań zaznaczasz po jednej odpowiedzi w każdej z tych kolumn.",
         "errEmpty": "Wpisz wszystkie osiem liczb: dla każdego stylu zaznaczenia „najbardziej” i „najmniej”.",
         "errSum": "Suma w kolumnie {col} wynosi {n}, a powinna wynosić 24. Sprawdź obliczenia według klucza.",
         "errStyle": "Styl {k} ma łącznie więcej niż 24 zaznaczenia „najbardziej” i „najmniej” – to niemożliwe. Sprawdź obliczenia.",
@@ -7229,7 +7229,7 @@
           "h": "Jak wypełniać i liczyć wynik",
           "p": [
             "W każdym pytaniu zaznacz jedno stwierdzenie, które pasuje do ciebie najbardziej, i jedno, które pasuje najmniej. Odpowiadaj, myśląc o swoim zwykłym zachowaniu w pracy, i nie zastanawiaj się długo. Następnie według klucza wpisz litery stylów obok zaznaczeń i policz dla każdego stylu liczbę zaznaczeń „najbardziej” i „najmniej”.",
-            "Różnica między nimi to wynik dla danego stylu, od −24 do +24. Styl z najwyższym wynikiem jest wiodący; jeśli drugi co do wielkości wynik jest dodatni i wynosi co najmniej 40% wyniku stylu wiodącego (minimum 3), jest to styl uzupełniający. Tak powstaje profil z jednej lub dwóch liter, na przykład D albo DI; jego opis znajdziesz w pliku, a szczegółową interpretację z przykładami – na osobnej stronie."
+            "Różnica między nimi to wynik dla danego stylu, od −24 do +24. Styl z najwyższym wynikiem jest wiodący. Drugi styl uznajemy za uzupełniający, jeśli uzyskał co najmniej 3 punkty i osiągnął próg 40% najwyższego wyniku. Próg zaokrąglamy do najbliższej liczby całkowitej. Tak powstaje profil z jednej lub dwóch liter, na przykład D albo DI; jego opis znajdziesz w pliku, a szczegółową interpretację z przykładami – na osobnej stronie."
           ]
         },
         {
@@ -7350,14 +7350,14 @@
     },
     "mbti": {
       "title": "DISC czy MBTI: czym się różnią, który test wybrać i co z Big Five",
-      "description": "Porównanie DISC, MBTI i Wielkiej Piątki: co mierzy każdy model, ile ma typów, jak jest rzetelny, gdzie się go stosuje i który test wybrać.",
+      "description": "Porównanie DISC, MBTI i Wielkiej Piątki: co mierzy każdy model, ile ma typów, na ile jest rzetelny, gdzie się go stosuje i który test wybrać.",
       "h1": "DISC a MBTI: na czym polega różnica",
-      "lead": "DISC i MBTI to dwie najbardziej znane typologie w pracy z zespołami i ciągle się je myli. Obie posługują się czterema literami, obie mówią o „typach”, ale mierzą co innego i odpowiadają na inne pytania. Poniżej krótkie porównanie, także z Wielką Piątką, i praktyczna rada, co wybrać.",
+      "lead": "DISC i MBTI to dwie najbardziej znane typologie w pracy z zespołami i ciągle się je myli. Obie typologie opisują typy za pomocą liter. W tym teście DISC profil oznaczamy jedną lub dwiema literami, a w MBTI kod typu ma cztery litery. Modele mierzą różne rzeczy i odpowiadają na różne pytania. Poniżej krótkie porównanie, także z Wielką Piątką, i praktyczna rada, co wybrać.",
       "sections": [
         {
           "h": "Co mierzy każdy model",
           "p": [
-            "DISC opisuje obserwowalne zachowanie: jak człowiek działa, komunikuje się i podejmuje decyzje, na czterech skalach – dominacja, wpływ, stałość, sumienność. Wynik to styl wiodący i uzupełniający, łącznie 16 profili. Model jest celowo prosty i skupiony na pracy: czego potrzebujesz od współpracowników i czego oni potrzebują od ciebie.",
+            "DISC opisuje, jak człowiek działa, komunikuje się i podejmuje decyzje. Do opisu tych zachowań służą cztery skale – dominacja, wpływ, stałość i sumienność. Wynik wskazuje styl wiodący oraz, jeśli jest wystarczająco wyraźny, styl uzupełniający. Łącznie jest 16 profili. Model jest celowo prosty i skupiony na pracy: czego potrzebujesz od współpracowników i czego oni potrzebują od ciebie.",
             "MBTI (Myers–Briggs Type Indicator) przypisuje ludzi do 16 typów na podstawie czterech dychotomii: ekstrawersja – introwersja, poznanie zmysłowe – intuicja, myślenie – odczuwanie, osądzanie – postrzeganie. To model preferencji w postrzeganiu świata i podejmowaniu decyzji, wyrosły z typologii Junga. Typ taki jak INTJ czy ESFP mówi o tym, jak człowiek zbiera informacje i co jest dla niego ważne, a nie o tym, jak zachowuje się na zebraniu.",
             "Wielka Piątka (Big Five) to nie typologia, lecz pięć ciągłych cech: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość, neurotyczność. To naukowy standard psychologii osobowości: ma najlepszą rzetelność i moc predykcyjną, ale wynik w postaci pięciu skal trudniej przełożyć na praktyczne wskazówki."
           ]
@@ -7398,7 +7398,7 @@
         "head": ["Kryterium", "DISC", "MBTI", "Big Five"],
         "rows": [
           ["Co opisuje", "Styl zachowania w pracy", "Preferencje w postrzeganiu świata i podejmowaniu decyzji", "Cechy osobowości"],
-          ["Wynik", "Styl wiodący i uzupełniający, 16 profili", "Jeden z 16 typów, na przykład INTJ", "Pięć skal w procentach"],
+          ["Wynik", "Jeden z 16 profili. Każdy ma styl wiodący, a niektóre także uzupełniający.", "Jeden z 16 typów, na przykład INTJ", "Pięć skal w procentach"],
           ["Format testu", "24 pytania „najbardziej – najmniej”, około 10 minut", "60–90 pytań, 15–25 minut", "Od 10 do 120 pytań z oceną na skali"],
           ["Główne zastosowanie", "Zespoły, zarządzanie, sprzedaż, informacja zwrotna", "Samopoznanie, doradztwo zawodowe", "Badania, selekcja, prognozowanie zachowań"],
           ["Podstawy naukowe", "Model Marstona (1928); umiarkowana rzetelność, duża praktyczność", "Jung (1921), Myers i Briggs (lata 40.); krytykowany za niską powtarzalność typu", "Podejście leksykalne i analiza czynnikowa; najlepiej zweryfikowany model"],
@@ -7746,15 +7746,15 @@
     },
     "home": {
       "getTitle": "Co otrzymasz",
-      "get": ["Styl wiodący i uzupełniający oraz nazwę profilu – jednego z 16", "Wykres z trzema liniami i nasilenie każdego stylu w procentach", "Mocne strony, obszary rozwoju, motywację i zachowanie pod presją", "Wskazówki, jak najlepiej się z tobą komunikować i współpracować", "Link do bezpłatnego skróconego raportu bez rejestracji"],
+      "get": ["Twój profil DISC (jeden z 16), styl wiodący i ewentualny styl uzupełniający", "Wykres z trzema liniami i nasilenie każdego stylu w procentach", "Mocne strony, obszary rozwoju, motywację i zachowanie pod presją", "Wskazówki, jak najlepiej się z tobą komunikować i współpracować", "Link do bezpłatnego skróconego raportu bez rejestracji"],
       "calcTitle": "Jak liczony jest wynik",
       "calc": "W każdym z 24 pytań zaznaczasz jedno stwierdzenie, które pasuje do ciebie najbardziej, i jedno, które pasuje najmniej. Każde stwierdzenie należy do jednego ze stylów: D, I, S lub C. Dla każdego stylu liczy się różnicę „najbardziej” minus „najmniej” – od −24 do +24 – i przelicza ją na procenty. Styl wiodący to ten o najwyższej wartości; styl uzupełniający jest uwzględniany, jeśli również jest wyraźnie zaznaczony.",
       "faqTitle": "Krótko o teście",
       "faq": [
         { "q": "Ile trwa test?", "a": "Około dziesięciu minut: 24 pytania po cztery stwierdzenia." },
-        { "q": "Czy test jest darmowy?", "a": "Tak: test i wynik są bezpłatne, bez rejestracji i reklam. Płatny jest tylko rozszerzony profil DISC — dla chętnych." },
+        { "q": "Czy test jest darmowy?", "a": "Tak. Test i podsumowanie wyniku są bezpłatne. Nie trzeba się rejestrować. Nie ma też reklam innych firm. Jeśli chcesz poznać szczegóły, możesz kupić jeden z dwóch spersonalizowanych raportów PDF." },
         { "q": "Czy są dobre odpowiedzi?", "a": "Nie. Każdy profil jest w porządku; odpowiadaj tak, jak zwykle zachowujesz się w pracy, a nie tak, jak chcesz się widzieć." },
-        { "q": "Czy test można zrobić całym zespołem?", "a": "Tak: każda osoba wypełnia test przez link, a wyniki trafiają do panelu administratora." }
+        { "q": "Czy test można zrobić całym zespołem?", "a": "Tak. Wyślij zespołowi link do testu. Każda osoba sama decyduje, czy udostępni swój wynik. Otrzymane linki możesz dodać w panelu administratora." }
       ],
       "profilesTitle": "16 profili DISC"
     },
@@ -7763,7 +7763,7 @@
         {
           "h": "Jak z czterech stylów powstaje 16 profili",
           "p": [
-            "Dla każdego stylu test liczy różnicę między odpowiedziami „najbardziej do mnie pasuje” i „najmniej do mnie pasuje”: od −24 do +24. Styl z najwyższym wynikiem staje się wiodący – to pierwsza litera profilu. Drugi co do wielkości styl jest uznawany za uzupełniający, jeśli jego wynik jest dodatni, wynosi co najmniej 40% wyniku stylu wiodącego i nie mniej niż 3 punkty. Wtedy staje się drugą literą.",
+            "Dla każdego stylu test liczy różnicę między odpowiedziami „najbardziej do mnie pasuje” i „najmniej do mnie pasuje”: od −24 do +24. Styl z najwyższym wynikiem staje się wiodący – to pierwsza litera profilu. Drugi styl uznajemy za uzupełniający, jeśli uzyskał co najmniej 3 punkty i osiągnął próg 40% najwyższego wyniku. Próg zaokrąglamy do najbliższej liczby całkowitej. Druga litera profilu oznacza styl uzupełniający.",
             "Jeśli drugi styl nie osiąga tego progu, profil jest „czysty”: D, I, S lub C. Jeśli osiąga – powstaje jedna z dwunastu kombinacji. Cztery czyste profile i dwanaście kombinacji dają razem 16 profili z tabeli powyżej."
           ]
         },
@@ -7776,7 +7776,7 @@
         },
         {
           "h": "Jak poznać swój profil",
-          "p": ["Zrób darmowy test: 24 pytania po cztery stwierdzenia, około 10 minut. Na ekranie wyniku zobaczysz wykres, styl wiodący i uzupełniający oraz link do strony swojego profilu – z opisem dopasowania do innych stylów i wskazówkami, jak najlepiej pracować i komunikować się z innymi."]
+          "p": ["Zrób darmowy test: 24 pytania po cztery stwierdzenia, około 10 minut. Na ekranie wyniku zobaczysz wykres, styl wiodący i ewentualny styl uzupełniający oraz link do strony swojego profilu – z opisem dopasowania do innych stylów i wskazówkami, jak najlepiej pracować i komunikować się z innymi."]
         }
       ]
     }
@@ -7986,7 +7986,7 @@
     "pages.profile.more": "Więcej o profilu „{name}”",
     "pages.profile.careers": "Pasujące role i zadania",
     "pages.profile.team": "W zespole",
-    "pages.profile.with": "Jak komunikować się z innymi stylami",
+    "pages.profile.with": "Jak rozmawiać z osobami reprezentującymi każdy z czterech stylów",
     "pages.profile.withKey": "{name} ({key})",
     "pages.profile.compatLink": "Dopasowanie stylów DISC: wszystkie pary →",
     "pages.profile.vs": "Czym różni się od podobnych profili",
@@ -8112,7 +8112,7 @@
     "print.countLeast": "Zaznaczenia „najmniej”",
     "print.countNet": "Wynik (różnica)",
     "print.decodeTitle": "Jak określić profil",
-    "print.decodeText": "Styl wiodący to ten z najwyższym wynikiem. Jeśli drugi co do wielkości wynik jest dodatni i wynosi co najmniej 40% wyniku stylu wiodącego (minimum 3 punkty), jest to styl uzupełniający. Profil oznacza się jedną literą (na przykład D) lub dwiema (na przykład DI: wiodący D, uzupełniający I). Jeśli żaden wynik nie przekracza 2, profil jest zrównoważony: style są wyrażone mniej więcej jednakowo.",
+    "print.decodeText": "Styl wiodący to ten z najwyższym wynikiem. Drugi styl uznajemy za uzupełniający, jeśli uzyskał co najmniej 3 punkty i osiągnął próg 40% najwyższego wyniku. Próg zaokrąglamy do najbliższej liczby całkowitej. Profil oznacza się jedną literą (na przykład D) lub dwiema (na przykład DI: wiodący D, uzupełniający I). Jeśli żaden wynik nie przekracza 2, profil jest zrównoważony: style są wyrażone mniej więcej jednakowo.",
     "print.profilesTitle": "16 profili DISC",
     "print.online": "Wersja online z automatycznym obliczaniem wyniku, wykresem i szczegółowym raportem: {url}",
 

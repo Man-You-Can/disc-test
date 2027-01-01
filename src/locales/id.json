@@ -27,26 +27,26 @@
     { "S": "Dapat diandalkan", "D": "Gigih", "C": "Sistematis", "I": "Memesona" },
     { "C": "Bertindak sesuai rencana", "I": "Menginspirasi orang sekitar", "D": "Memasang target tinggi", "S": "Menepati janji" },
     { "D": "Mandiri", "C": "Analitis", "S": "Stabil secara emosional", "I": "Ekspresif" },
-    { "I": "Suka bertemu orang baru", "S": "Suka cara kerja yang sudah biasa", "D": "Suka tugas yang menantang", "C": "Suka mendalami detail" },
-    { "C": "Disiplin", "D": "Menuntut kinerja tinggi", "I": "Suka mengobrol", "S": "Baik hati" },
+    { "I": "Suka bertemu orang baru", "S": "Suka rutinitas yang sudah dikenal", "D": "Suka tugas yang menantang", "C": "Suka mendalami detail" },
+    { "C": "Disiplin", "D": "Menuntut standar yang tinggi", "I": "Suka mengobrol", "S": "Baik hati" },
     { "S": "Menghindari konflik", "I": "Mudah mengungkapkan perasaan", "C": "Menimbang setiap kata", "D": "Mengutarakan pikiran secara terus terang" },
     { "D": "Berkemauan keras", "I": "Antusias", "S": "Rendah hati", "C": "Teliti hingga ke hal-hal terkecil" },
     { "I": "Menularkan semangat", "C": "Menjaga kualitas", "D": "Mengambil tanggung jawab", "S": "Membantu tim" },
-    { "C": "Rasional", "S": "Konsisten", "I": "Mudah diajak ikut kegiatan", "D": "Berani" },
+    { "C": "Rasional", "S": "Konsisten", "I": "Senang ikut meski diajak mendadak", "D": "Berani" },
     { "S": "Berorientasi pada stabilitas", "D": "Berorientasi pada hasil", "C": "Berorientasi pada kualitas", "I": "Berorientasi pada komunikasi" },
-    { "D": "Tidak sabaran", "C": "Terlalu kritis", "S": "Lambat menerima perubahan", "I": "Impulsif" },
-    { "I": "Percaya pada orang lain", "S": "Tetap setia", "D": "Mengambil risiko", "C": "Mematuhi standar" },
+    { "D": "Tidak sabaran", "C": "Terlalu kritis", "S": "Lambat menyesuaikan diri dengan perubahan", "I": "Impulsif" },
+    { "I": "Percaya pada orang lain", "S": "Tetap setia pada tim", "D": "Mengambil risiko", "C": "Mematuhi standar" },
     { "C": "Tidak mudah menunjukkan perasaan", "I": "Karismatik", "S": "Lembut", "D": "Asertif" },
-    { "S": "Tidak terburu-buru menyimpulkan", "C": "Memastikan semua ketentuan jelas", "D": "Langsung bertindak", "I": "Mudah berkomunikasi dengan orang lain" },
+    { "S": "Tidak terburu-buru menyimpulkan", "C": "Memastikan semua ketentuan jelas", "D": "Langsung bertindak", "I": "Mudah akrab dengan orang lain" },
     { "D": "Percaya diri", "S": "Bertenggang rasa", "I": "Pandai berbicara", "C": "Teratur" },
-    { "I": "Suka tampil di depan umum", "D": "Suka memimpin", "C": "Suka menganalisis", "S": "Suka membantu" },
+    { "I": "Suka berbicara di depan umum", "D": "Suka memimpin", "C": "Suka menganalisis", "S": "Suka membantu" },
     { "C": "Sangat cermat", "S": "Peduli", "I": "Supel", "D": "Fokus pada tujuan" },
-    { "S": "Menerima keadaan apa adanya", "I": "Cepat antusias pada hal baru", "D": "Mempertahankan pendapat", "C": "Menuntut ketepatan" },
+    { "S": "Menerima keadaan apa adanya", "I": "Mudah bersemangat dengan ide baru", "D": "Mempertahankan pendapat", "C": "Menuntut ketepatan" },
     { "D": "Berwibawa", "C": "Logis", "I": "Energik", "S": "Stabil" }
   ],
   "styles": {
     "D": {
-      "traits": ["Lugas", "Tegas", "Berfokus pada hasil", "Mandiri", "Menuntut kinerja tinggi"],
+      "traits": ["Lugas", "Tegas", "Berfokus pada hasil", "Mandiri", "Menuntut standar yang tinggi"],
       "strengths": ["Anda cepat mengambil keputusan dan bertanggung jawab atas keputusan itu", "Anda tidak panik saat krisis dan bertindak ketika orang lain masih ragu", "Anda memasang target yang ambisius dan mencapainya", "Anda berbicara lugas, tanpa makna ganda"],
       "growth": ["Kurang sabar terhadap orang yang bekerja lebih lambat atau lebih berhati-hati", "Cenderung memaksakan keputusan tanpa mendengarkan alternatif", "Nada bicara yang tajam bisa membuat orang lain merasa tertekan"],
       "motivation": ["Wewenang dan kesempatan memengaruhi jalannya pekerjaan", "Tugas sulit dan tantangan", "Bebas dari pengawasan yang terlalu mendetail", "Hasil yang terukur dan kemenangan"],
@@ -73,7 +73,7 @@
       "environment": "Lingkungan yang stabil dengan proses yang jelas, hubungan yang baik, dan laju perubahan yang wajar. Kekacauan, pergantian tugas yang terus-menerus, dan persaingan yang agresif sangat menguras tenaga."
     },
     "C": {
-      "traits": ["Teliti", "Analitis", "Berhati-hati", "Sistematis", "Pandai menahan diri"],
+      "traits": ["Teliti", "Analitis", "Berhati-hati", "Sistematis", "Tidak mudah menunjukkan perasaan"],
       "strengths": ["Kualitas kerja yang tinggi dan perhatian pada detail", "Logis dan objektif dalam menilai", "Kemampuan memperhitungkan risiko dan menyusun rencana", "Disiplin dan taat pada kesepakatan"],
       "growth": ["Terlalu mengejar kesempurnaan hingga pekerjaan terlambat selesai", "Terlalu kritis terhadap diri sendiri dan orang lain", "Tenggelam dalam analisis alih-alih bertindak"],
       "motivation": ["Standar dan kriteria kualitas yang jelas", "Waktu untuk analisis dan persiapan", "Pengakuan atas keahlian", "Keputusan yang logis dan berdasar"],
@@ -121,7 +121,7 @@
         "vs": "Inspirator adalah I murni: segalanya bertumpu pada hubungan dengan orang. Pada Motivator (ID), pesona ditambah daya dorong dan keinginan memimpin; pada Mentor (IS), kelembutan dan kepedulian; pada Komunikator (IC), kecintaan pada fakta. Inspirator terutama ingin agar semuanya menarik dan ada orang di sekitarnya. Dari Diplomat (SI) dan Konsultan (CI), yang huruf I-nya sekunder, ia dibedakan oleh suaranya yang lantang dan kecepatannya: ia tidak menunggu diajak bicara.",
         "work": "Di tempat kerja, Inspirator adalah orang yang mengenal semua orang: dialah yang pertama berkenalan dengan karyawan baru, mengumpulkan orang untuk bertemu, dan bisa akrab dengan klien yang sulit. Ia paling bersinar dalam tugas yang menuntut kemampuan meyakinkan, presentasi, menggagas ide, dan menyatukan orang. Ia kurang bersinar dalam proyek panjang yang penuh laporan, tabel, dan pekerjaan berulang: minatnya padam, dan hal penting ditunda “nanti saja”.",
         "lead": "Sebagai pemimpin, Inspirator menciptakan suasana: memuji, merayakan keberhasilan, menularkan ide, dan memberi orang kebebasan. Timnya menyukainya dan siap bekerja lebih dari biasanya selama masih percaya pada tujuannya. Titik lemahnya adalah konsistensi: ia mengubah prioritas demi ide baru, menghindari percakapan yang tidak menyenangkan, dan bisa lupa apa yang dijanjikannya minggu lalu.",
-        "managed": "Inspirator membutuhkan atasan yang menyebut keberhasilannya secara terbuka dan memberinya kesempatan berinteraksi dengan orang. Ia sulit bekerja sendirian dan di bawah pengawasan yang kaku. Ia terbantu bila atasannya membantu menata pekerjaan, seperti mencatat kesepakatan dan menetapkan tenggat antara, tetapi melakukannya sebagai mitra, bukan sebagai mandor.",
+        "managed": "Inspirator membutuhkan atasan yang menyebut keberhasilannya secara terbuka dan memberinya kesempatan berinteraksi dengan orang. Ia sulit bekerja sendirian dan di bawah pengawasan yang kaku. Atasan dapat membantunya menata pekerjaan dengan mencatat kesepakatan dan menetapkan tenggat untuk tiap tahap. Yang penting, atasan bersikap sebagai mitra, bukan sebagai pengawas.",
         "pressure": "Di bawah tekanan, Inspirator berbicara lebih banyak dan lebih cepat, mencari dukungan dan sekutu, dan bisa menjanjikan hal yang tidak sempat ia kerjakan. Kritik di depan orang lain sangat berat baginya dan ia rasakan sebagai penolakan. Dalam konflik, ia lebih suka meredakan suasana atau bercanda; bila benar-benar tersinggung, emosinya meledak, tetapi cepat reda.",
         "develop": ["Mencatat kesepakatan dan tenggat saat itu juga, bukan hanya mengingatnya", "Membawa satu ide sampai membuahkan hasil sebelum beralih ke ide berikutnya", "Memeriksa fakta sebelum membagikannya kepada orang lain", "Menyampaikan hal yang tidak menyenangkan secara langsung, tanpa menunggu masalahnya membesar"],
         "agree": "Saat membuat kesepakatan dengan Inspirator, mulailah dengan obrolan yang hidup dan ide-idenya, lalu bahas detailnya di akhir. Tunjukkan dampak keputusan itu bagi orang-orang dan seperti apa keberhasilannya nanti. Kirimkan hasil pertemuan secara tertulis dengan tanggal yang konkret: secara lisan ia akan setuju dengan senang hati, tetapi tanpa catatan ia bisa lupa.",
@@ -177,20 +177,20 @@
     },
     "DI": {
       "name": "Perintis",
-      "summary": "Anda bergerak cepat mengejar tujuan dan pandai mengajak orang lain ikut serta. Ketegasan dan antusiasme Anda meyakinkan orang. Anda bisa mengambil keputusan sambil jalan, tetapi kadang terburu-buru dan melewatkan detail penting.",
-      "careers": ["Pendiri, pemimpin startup", "Direktur penjualan", "Pemimpin peluncuran produk dan pasar baru", "Tokoh publik, pembicara", "Negosiator komersial"],
+      "summary": "Anda bergerak cepat mengejar tujuan dan pandai mengajak orang lain ikut serta. Ketegasan dan antusiasme Anda meyakinkan orang. Saat mengambil keputusan dengan cepat, Anda bisa melewatkan detail penting dan meremehkan risiko.",
+      "careers": ["Pendiri, pemimpin startup", "Direktur penjualan", "Kepala tim peluncuran produk baru dan ekspansi ke pasar baru", "Pemimpin yang mewakili organisasi di depan publik, pembicara", "Negosiator komersial"],
       "team": "Penggerak awal: menetapkan tujuan yang ambisius, mencari sekutu, dan memimpin di depan. Tak tergantikan di awal proyek dan dalam negosiasi yang menuntut daya dobrak sekaligus pesona. Untuk jangka panjang, ia membutuhkan rekan yang S dan C-nya menonjol untuk menuntaskan apa yang sudah dimulai dan memeriksa detailnya.",
       "with": {
         "D": "Bagi wilayah pengaruh dan jangan berebut perhatian, karena dua pemimpin butuh medan yang berbeda.",
         "I": "Nikmati antusiasme bersama, tetapi akhiri dengan daftar tugas lengkap dengan penanggung jawab dan tenggatnya.",
         "S": "Kurangi tekanan, beri tahu lebih dulu soal perubahan, dan jangan menganggap diam sebagai tanda setuju.",
-        "C": "Berikan fakta dan waktu. C tidak menghambat Anda, melainkan menjaga laju Anda dari kesalahan."
+        "C": "Berikan data yang dibutuhkan dan waktu untuk memeriksanya. Rekan bergaya C membantu Anda menghindari kesalahan saat bekerja cepat, bukan menghambat Anda."
       },
       "deep": {
         "vs": "Perintis berbeda dari Motivator (ID) dalam urutan hurufnya: daya dorongnya berada di depan pesonanya. Motivator ingin memikat orang lalu bersama mereka mencapai tujuan; Perintis ingin mencapai tujuan dan memikat orang sepanjang jalan. Dari Pencapai (D) yang murni, ia dibedakan oleh kemampuan bernegosiasi dan merebut simpati; dari Ahli Strategi (DC), oleh kecepatan dan kesiapan mengambil risiko tanpa analisis lengkap.",
         "work": "Di tempat kerja, Perintis adalah orang peluncuran: produk baru, pasar baru, klien baru, proyek dari nol. Ia cepat menemukan sekutu, meyakinkan pimpinan tentang idenya, dan mengambil alih negosiasi yang ditolak orang lain. Ketika proyek memasuki tahap pemeliharaan dan pelaporan, minatnya menurun dan ia mulai mencari awal yang baru.",
         "lead": "Sebagai pemimpin, Perintis memimpin dengan teladan dan energi: memasang target berani, cepat memutuskan, dan memuji di depan umum. Orang mengikutinya dengan senang hati. Titik lemahnya: ia mengubah rencana di tengah jalan, meremehkan besarnya pekerjaan, dan bisa meninggalkan timnya mengurus detail sementara ia sendiri berlari ke tujuan berikutnya.",
-        "managed": "Perintis membutuhkan atasan yang memberinya kemandirian dan panggung: tujuan yang menantang, kebebasan bertindak, dan kesempatan mempresentasikan hasilnya. Ia sulit menerima proses yang lambat dan laporan yang rinci. Yang berhasil adalah pasangan dengan atasan atau rekan yang memegang urusan risiko dan detail, serta berterus terang ketika rencananya tidak realistis.",
+        "managed": "Perintis membutuhkan atasan yang memberinya kemandirian dan panggung: tujuan yang menantang, kebebasan bertindak, dan kesempatan mempresentasikan hasilnya. Ia sulit menerima proses yang lambat dan laporan yang rinci. Ia cocok bekerja dengan atasan atau rekan yang menilai risiko, memeriksa detail, dan terus terang menunjukkan bagian rencana yang tidak realistis.",
         "pressure": "Di bawah tekanan, Perintis makin cepat dan makin keras meyakinkan orang: menjanjikan lebih banyak, berdebat lebih ngotot, dan beralih ke bagian tugas yang hasilnya bisa cepat ditunjukkan. Dalam konflik, ia mula-mula mencoba memikat; bila tidak berhasil, ia menekan. Kalah dalam perdebatan di depan umum sangat berat baginya.",
         "develop": ["Menilai besarnya pekerjaan secara realistis sebelum berjanji", "Menyerahkan proyek dengan rencana yang jelas, bukan sekadar “selanjutnya silakan urus sendiri”", "Mendengarkan keberatan rekan yang berhati-hati sebagai pengujian, bukan sebagai rem", "Mencatat di kalender janji yang dibuat secara spontan"],
         "agree": "Dengan Perintis, buatlah kesepakatan dengan cepat dan dengan gambaran hasil yang jelas: untuk apa, apa yang akan didapat, seperti apa wujudnya. Tawarkan peran yang membuatnya terlihat. Sebutkan batasannya sejak awal, yaitu anggaran, tenggat, dan risiko, lalu tuangkan secara tertulis; kalau tidak, semuanya akan hilang di tengah antusiasme.",
@@ -202,7 +202,7 @@
       "name": "Ahli Strategi",
       "summary": "Anda mengejar hasil dengan menetapkan standar tinggi bagi diri sendiri dan orang lain. Anda berpikir sistematis dan perlu alasan yang kuat sebelum mengambil keputusan. Anda unggul dalam tugas yang rumit, tetapi bisa terkesan dingin dan terlalu kritis.",
       "careers": ["Pemimpin proyek yang kompleks", "Direktur pengembangan bisnis, ahli strategi", "Kepala tim teknik atau tim analitik", "Konsultan manajemen", "Direktur keuangan"],
-      "team": "Memadukan daya dorong dan kualitas: memasang standar tinggi dan mencapainya, berpikir sistematis, serta melihat risiko lebih awal daripada yang lain. Bersamanya tim fokus dan produktif, tetapi bisa merasakan sikap dingin dan merasa terus-menerus dinilai. Ada baiknya ia lebih sering mengakui kontribusi orang lain dan menjelaskan keputusannya, bukan hanya menuntut.",
+      "team": "Ia gigih mengejar hasil dan tetap memperhatikan mutu pekerjaan. Ia menetapkan standar tinggi dan mencapainya, berpikir sistematis, serta melihat risiko lebih awal daripada yang lain. Bersamanya tim fokus dan produktif, tetapi bisa merasakan sikap dingin dan merasa terus-menerus dinilai. Ada baiknya ia lebih sering mengakui kontribusi orang lain dan menjelaskan keputusannya, bukan hanya menuntut.",
       "with": {
         "D": "Berdebatlah soal fakta dan kriteria; sepakati siapa yang memegang kata terakhir di wilayah yang diperdebatkan.",
         "I": "Dengarkan idenya sampai tuntas sebelum membedahnya, dan berikan pujian di depan orang lain.",
@@ -225,7 +225,7 @@
       "name": "Penuntas",
       "summary": "Kegigihan dan keandalan: Anda tekun mengejar tujuan, tetapi melakukannya tanpa banyak ribut dan menuntaskan apa yang sudah dimulai. Anda menghargai kemandirian sekaligus stabilitas, dan itu perpaduan yang langka.",
       "careers": ["Kepala produksi atau operasional", "Manajer proyek implementasi", "Kepala divisi layanan", "Pengusaha dengan bisnis yang stabil", "Manajer tingkat menengah di perusahaan besar"],
-      "team": "Tulang punggung pekerjaan: mengambil tugas dan membawanya sampai hasil tanpa banyak ribut, tidak berhenti di tengah jalan, dan menepati janji. Perpaduan langka antara kemandirian dan keandalan menjadikannya tumpuan bagi atasan. Dari luar ia bisa tampak keras kepala dan tertutup; ada baiknya ia lebih sering mengutarakan rencananya dan mendengarkan pilihan lain.",
+      "team": "Tulang punggung pekerjaan: menerima tugas dan menuntaskannya tanpa banyak bicara, tidak berhenti di tengah jalan, dan menepati janji. Perpaduan langka antara kemandirian dan keandalan menjadikannya tumpuan bagi atasan. Dari luar ia bisa tampak keras kepala dan tertutup; ada baiknya ia lebih sering mengutarakan rencananya dan mendengarkan pilihan lain.",
       "with": {
         "D": "Sepakati tujuan dan tenggatnya, tetapi cara mencapainya biarlah Anda yang menentukan, karena pengawasan yang terlalu mendetail mematikan motivasi Anda.",
         "I": "Jangan menepis idenya sebagai omong kosong, tetapi mintalah rencana yang konkret.",
@@ -248,9 +248,9 @@
       "name": "Motivator",
       "summary": "Anda bersemangat, berani mengambil inisiatif, dan pandai membuat orang lain tertarik pada gagasan Anda. Anda mudah meyakinkan mereka untuk mengejar tujuan bersama, tetapi terkadang terlalu yakin pada kemampuan sendiri dan meremehkan detail.",
       "careers": ["Penjualan dan negosiasi tingkat tinggi", "Kepala tim penjualan atau pemasaran", "Penyelenggara acara dan penggerak komunitas", "Trainer, pembicara motivasi", "Pengembangan kemitraan"],
-      "team": "Menyemangati dan memimpin: menularkan ide, membangkitkan suasana, tidak takut berinisiatif dan tampil di depan umum. Cocok untuk situasi ketika banyak orang perlu diyakinkan dan diinspirasi sekaligus. Berisiko menilai kemampuannya terlalu tinggi dan menjanjikan lebih dari yang mungkin, sehingga ia membutuhkan rekan yang menjaga sisi realitas: tenggat, sumber daya, detail.",
+      "team": "Menyemangati dan memimpin: menularkan ide, membangkitkan suasana, tidak takut berinisiatif dan tampil di depan umum. Cocok untuk situasi ketika banyak orang perlu diyakinkan dan diinspirasi sekaligus. Berisiko menilai kemampuannya terlalu tinggi dan menjanjikan lebih dari yang mungkin, sehingga ia membutuhkan rekan yang memastikan tenggat, sumber daya, dan rincian pekerjaan sesuai dengan kemampuan tim.",
       "with": {
-        "D": "Bicaralah singkat dan dahulukan hasilnya; desakan D bukan permusuhan, melainkan kecepatan.",
+        "D": "Sampaikan hasilnya terlebih dahulu dan bicaralah singkat. Rekan bergaya D biasanya mendesak karena ingin mempercepat pekerjaan, bukan karena memusuhi Anda.",
         "I": "Akhiri pertemuan dengan kesepakatan tertulis; kalau tidak, antusiasme tidak akan sejalan dengan tindakan.",
         "S": "Beri tahu lebih dulu soal perubahan dan jangan memutuskan atas nama S; tanyakan pendapatnya secara langsung.",
         "C": "Siapkan angka dan beri waktu untuk menjawab. Diamnya C berarti sedang menimbang, bukan menolak."
@@ -363,7 +363,7 @@
       "name": "Pelaksana",
       "summary": "Anda tekun dan sabar. Dengan tenang tetapi tegas, Anda menuntaskan pekerjaan tanpa berlama-lama dalam diskusi yang tidak perlu. Anda bisa diandalkan dalam jangka panjang, meski terkadang terkesan keras kepala.",
       "careers": ["Supervisor area kerja, shift, atau produksi", "Manajer proyek bersiklus panjang", "Logistik, pengadaan, pemeliharaan fasilitas", "Profesi kejuruan dan teknik", "Pemilik usaha kecil yang stabil"],
-      "team": "Membawa pekerjaan sampai hasil dengan tenang dan tegas: tanpa terburu-buru, tanpa diskusi yang tidak perlu, tetapi juga tanpa mundur. Dapat diandalkan untuk jangka panjang dan tidak takut memikul tanggung jawab. Dari luar ia bisa tampak keras kepala; ada baiknya ia menjelaskan keputusannya dan memberi rekan kerja kesempatan untuk ikut memengaruhinya.",
+      "team": "Menuntaskan pekerjaan dengan tenang dan tegas: tanpa terburu-buru, tanpa diskusi yang tidak perlu, tetapi juga tanpa mundur. Dapat diandalkan untuk jangka panjang dan tidak takut memikul tanggung jawab. Dari luar ia bisa tampak keras kepala; ada baiknya ia menjelaskan keputusannya dan memberi rekan kerja kesempatan untuk ikut memengaruhinya.",
       "with": {
         "D": "Sepakati tujuan dan tenggatnya; caranya Anda pilih sendiri, dan jangan diam saja bila diawasi terlalu mendetail.",
         "I": "Dengarkan idenya, tetapi mintalah rencana. Keteguhan Anda akan membantu I menuntaskan pekerjaan.",
@@ -4575,7 +4575,7 @@
           "h": "Cara kerja tes dan cara menghitung hasil",
           "p": [
             "Tes terdiri atas 24 soal, masing-masing berisi empat pernyataan. Di setiap soal, Anda menandai satu pernyataan yang paling menggambarkan Anda dan satu yang paling tidak menggambarkan Anda. Setiap pernyataan mewakili salah satu dari empat gaya.",
-            "Untuk setiap gaya dihitung selisih antara jumlah pilihan “paling menggambarkan” dan “paling tidak menggambarkan”: dari −24 sampai +24. Gaya dengan nilai tertinggi menjadi gaya utama. Gaya sekunder diperhitungkan jika nilainya positif dan sekurang-kurangnya 40% dari nilai gaya utama (minimal 3 poin). Grafik menampilkan tiga garis: “citra publik” (pilihan “paling menggambarkan”), “diri alami” (pilihan “paling tidak menggambarkan”, dibalik), dan profil akhir."
+            "Untuk setiap gaya dihitung selisih antara jumlah pilihan “paling menggambarkan” dan “paling tidak menggambarkan”: dari −24 sampai +24. Gaya dengan nilai tertinggi menjadi gaya utama. Gaya di urutan kedua menjadi gaya sekunder jika skornya minimal 3 poin dan mencapai ambang batas. Ambang ini dihitung dengan membulatkan 40% dari skor tertinggi ke bilangan bulat terdekat. Grafik menampilkan tiga garis: “citra publik” (pilihan “paling menggambarkan”), “diri alami” (pilihan “paling tidak menggambarkan”, dibalik), dan profil akhir."
           ]
         },
         {
@@ -4626,7 +4626,7 @@
         },
         {
           "q": "Apa itu gaya sekunder dan profil seperti DI atau SC?",
-          "a": "Gaya utama adalah gaya dengan skor tertinggi. Jika gaya tertinggi kedua juga cukup menonjol (sekurang-kurangnya 40% dari gaya utama), gaya itu dianggap sebagai gaya sekunder dan memberi nuansanya sendiri. Dari sinilah muncul 16 profil: empat profil murni (D, I, S, C) dan dua belas kombinasi, misalnya DI atau SC."
+          "a": "Huruf pertama menunjukkan gaya dengan skor tertinggi. Huruf kedua ditambahkan jika gaya di urutan kedua mendapat setidaknya 3 poin dan mencapai ambang 40% dari skor tertinggi. Nilai ambang ini dibulatkan ke bilangan bulat terdekat. Ada empat profil dengan satu huruf (D, I, S, C) dan dua belas dengan dua huruf, seperti DI atau SC."
         },
         {
           "q": "Apa arti “profil seimbang”?",
@@ -4658,7 +4658,7 @@
         },
         {
           "q": "Bisakah tes diunduh dalam bentuk PDF dan dikerjakan di kertas?",
-          "a": "Bisa. Di halaman “{pdf}” tersedia file gratis untuk dicetak: 24 soal berisi pernyataan, kunci jawaban (gaya di balik tiap pernyataan) beserta tabel penghitungan skor, dan uraian 16 profil. Hasilnya harus Anda hitung sendiri secara manual; versi online menghitungnya secara otomatis dan menggambar grafiknya."
+          "a": "Bisa. Di halaman “{pdf}” tersedia file gratis untuk dicetak: 24 soal berisi pernyataan, kunci penskoran (gaya yang diwakili tiap pernyataan) beserta tabel penghitungan skor, dan uraian 16 profil. Hasilnya harus Anda hitung sendiri secara manual; versi online menghitungnya secara otomatis dan menggambar grafiknya."
         }
       ]
     },
@@ -5848,7 +5848,7 @@
       "sampleTitle": "Seperti inilah laporannya",
       "sampleNote": "Empat halaman dari laporan untuk peserta rekaan dengan profil Inspirator. Laporan Anda memuat nama Anda, angka Anda, dan teks untuk profil Anda. Ketuk atau klik halaman untuk memperbesarnya.",
       "sampleAlt": ["Halaman laporan DISC mendalam: sampul dengan profil peserta dan daftar isi 13 bagian", "Halaman laporan DISC mendalam: bagian “Profil Anda secara terperinci” dengan empat skala dan artinya", "Halaman laporan DISC mendalam: bagian “Berkomunikasi dengan orang dari tiap gaya DISC”", "Halaman laporan DISC mendalam: lembar kerja “Rencana 30 hari”"],
-      "sampleCaption": ["Sampul dan daftar isi", "Bagian 2: skala Anda", "Bagian 8: berbicara dengan tiap gaya", "Bagian 11: rencana 30 hari"],
+      "sampleCaption": ["Sampul dan daftar isi", "Bagian 2: skala Anda", "Bagian 8: berkomunikasi dengan orang dari setiap gaya DISC", "Bagian 11: rencana 30 hari"],
       "forTitle": "Untuk siapa laporan ini",
       "for": [
         "Anda ingin memahami angka-angka Anda: apa arti tiap skala, mengapa profil Anda dinamai demikian, dan bagaimana menyikapi skala terendah Anda.",
@@ -5876,7 +5876,7 @@
       "compareHead": ["", "Laporan ringkas", "Laporan mendalam"],
       "compare": [
         ["Pertanyaan", "Apa tipe saya?", "Lalu saya harus bagaimana?"],
-        ["Dasar", "Uraian profil", "Angka Anda: skala demi skala, dua lapis jawaban, skala terendah"],
+        ["Dasar", "Uraian profil", "Skor tiap gaya, perbandingan citra publik dan diri alami, serta gaya dengan skor terendah"],
         ["Cakupan", "Tiap topik dibahas singkat", "13 bagian, sekitar 30 halaman"],
         ["Latihan", "Rekomendasi umum", "Lima latihan, rencana 30 hari, lembar “Intisari dalam satu halaman”"],
         ["Untuk orang lain", "Tautan ke hasil Anda", "Lembar “Cara bekerja sama dengan saya” untuk atasan dan rekan kerja"],
@@ -6009,7 +6009,7 @@
           "title": "Pembayaran tidak berhasil — Laporan DISC mendalam",
           "description": "Pembayaran laporan DISC mendalam tidak berhasil: apa yang bisa Anda lakukan dan cara menghubungi kami.",
           "h1": "Pembayaran tidak berhasil",
-          "lead": "Pesanan Anda tetap tersimpan; laporan belum dikirim.",
+          "lead": "Pembayaran belum selesai. Pesanan Anda belum dibayar dan laporan belum dikirim.",
           "order": "Nomor pesanan: {order}",
           "tryTitle": "Yang bisa Anda lakukan",
           "try": ["Periksa data kartu Anda, dan pastikan kartu itu bisa dipakai untuk pembayaran online dan pembayaran ke luar negeri.", "Coba kartu lain atau metode pembayaran lain.", "Coba lagi beberapa menit kemudian."],
@@ -6073,11 +6073,11 @@
           "flat": "Profil Anda yang seimbang: apa artinya dan cara membacanya",
           "moderate": "Gaya utama Anda, {k}, hanya {pct}% (tidak terlalu menonjol): cara membaca uraiannya",
           "pairMid": "Perpaduan {a} + {b}: apa yang diberikannya dan apa bedanya dengan {a} murni",
-          "pairClose": "Gaya {a} dan {b} Anda hampir setara: seberapa kuat urutan hurufnya",
+          "pairClose": "Skor {a} dan {b} Anda hampir sama. Seberapa jauh urutan hurufnya bisa diandalkan?",
           "pairEqual": "Gaya {a} dan {b} Anda setara: mengapa {a} disebut lebih dulu",
           "pairEdge": "{b} menjadi gaya sekunder Anda dengan selisih satu jawaban: apa artinya bagi Anda",
           "pureHigh": "{k} mencapai {pct}%, tetapi bukan gaya sekunder: arti profil “murni”",
-          "layersDiff": "Citra publik Anda ({a}) berbeda dari diri alami ({b}): apa ongkosnya bagi Anda",
+          "layersDiff": "Citra publik Anda ({a}) berbeda dari diri alami Anda ({b}). Seberapa besar upaya yang diperlukan untuk mempertahankan citra itu?",
           "layersSame": "Kesan yang Anda tampilkan dan diri Anda yang sebenarnya sejalan ({k}): keuntungan dan risikonya"
         },
         "tail": "Seluruhnya 13 bagian, termasuk lima latihan dan rencana 30 hari.",
@@ -6235,20 +6235,20 @@
           "p": [
             "Profil akhir (garis tebal dengan titik berwarna) adalah garis terpenting. Ini adalah selisih antara pilihan “paling menggambarkan” dan “paling tidak menggambarkan” untuk setiap gaya, yang dikonversi ke skala 0 sampai 24. Titik tengah skala adalah 12; pada grafik, titik ini ditandai dengan garis putus-putus. Gaya di atas titik tengah dianggap menonjol, sedangkan di bawahnya kurang menonjol.",
             "Citra publik adalah garis berdasarkan pilihan “paling menggambarkan”. Inilah cara Anda berusaha bersikap di tempat kerja, citra yang Anda jaga secara sadar. Diri alami adalah garis berdasarkan pilihan “paling tidak menggambarkan” yang dibalik: semakin jarang Anda menolak suatu gaya, semakin tinggi titiknya. Garis ini lebih dekat dengan perilaku tanpa usaha, yang berjalan “otomatis”, misalnya saat di bawah tekanan atau dalam situasi yang asing.",
-            "Jika ketiga garis membentuk pola yang sama, Anda berperilaku kurang lebih sama dalam suasana apa pun. Jika citra publik dan diri alami berbeda, itu bukan masalah, melainkan petunjuk: ada gaya yang Anda munculkan dengan usaha sadar. Paling sering ini berarti peran Anda menuntut perilaku yang tidak alami bagi Anda, dan perilaku itu menguras energi."
+            "Bandingkan pola naik turunnya ketiga garis, bukan ketinggiannya. Jika polanya mirip, Anda cenderung berperilaku serupa dalam berbagai situasi. Jika pola garis citra publik dan diri alami berbeda, coba ingat kapan pekerjaan menuntut Anda untuk bersikap di luar kebiasaan. Hal itu mungkin memerlukan usaha tambahan."
           ]
         },
         {
           "h": "Gaya utama dan gaya sekunder",
           "p": [
-            "Gaya utama adalah gaya dengan nilai akhir tertinggi. Inilah huruf pertama profil dan dasar uraiannya. Gaya sekunder diperhitungkan jika nilainya positif dan sekurang-kurangnya 40% dari nilai gaya utama (minimal 3 poin pada skala “mentah” dari −24 sampai +24). Gaya ini menjadi huruf kedua dan memberi nuansa pada uraian: D dengan gaya sekunder I (DI) meyakinkan orang lewat ketegasan dan antusiasme, sedangkan D dengan gaya sekunder C (DC) lewat standar tinggi dan argumen.",
-            "Urutan huruf itu penting: DI dan ID adalah profil yang berbeda. Pada DI, gaya utamanya Dominasi, sementara Pengaruh menjadi pendukung; pada ID, orangnya terutama supel dan menginspirasi, sedangkan ketegasan baru muncul bila diperlukan. Jika nilai gaya kedua negatif atau jauh lebih rendah daripada gaya utama, profil tetap “murni”: D, I, S, atau C."
+            "Gaya utama adalah gaya dengan nilai akhir tertinggi. Inilah huruf pertama profil dan dasar uraiannya. Gaya di urutan kedua menjadi gaya sekunder jika skornya minimal 3 poin pada skala mentah dari −24 sampai +24 dan mencapai ambang batas. Ambang ini dihitung dengan membulatkan 40% dari skor tertinggi ke bilangan bulat terdekat. Gaya ini menjadi huruf kedua dan memberi nuansa pada uraian: D dengan gaya sekunder I (DI) meyakinkan orang lewat ketegasan dan antusiasme, sedangkan D dengan gaya sekunder C (DC) lewat standar tinggi dan argumen.",
+            "Urutan huruf menentukan arti profil. Pada profil DI, Dominasi menempati urutan pertama dan Pengaruh urutan kedua. Pada profil ID, urutannya terbalik. Jika gaya di urutan kedua tidak mencapai skor yang disyaratkan, profil hanya terdiri dari satu huruf (D, I, S, atau C)."
           ]
         },
         {
           "h": "Apa arti persentase",
           "p": [
-            "Persentase pada empat skala adalah nilai akhir yang sama, yang diubah ke skala 0 sampai 100: −24 setara dengan 0%, 0 setara dengan 50%, dan +24 setara dengan 100%. Nilai di atas 50% berarti Anda lebih sering memilih gaya itu daripada menolaknya; di bawah 50% berarti sebaliknya. Ini bukan “berapa persen D dalam diri saya”, melainkan ukuran seberapa khas gaya itu bagi Anda dibandingkan dengan tiga gaya lainnya.",
+            "Skor tiap gaya diubah menjadi persentase dan dibulatkan ke bilangan bulat terdekat. Pada skala ini, skor −24 setara dengan 0%, skor 0 dengan 50%, dan skor +24 dengan 100%. Jika hasilnya di atas 50%, untuk gaya tersebut Anda lebih sering memilih “Paling menggambarkan saya” daripada “Paling tidak menggambarkan saya”. Jika hasilnya di bawah 50%, yang terjadi sebaliknya. Setiap persentase menunjukkan posisi Anda pada skala tersendiri, jadi jumlah keempatnya tidak harus 100%.",
             "Jumlah nilai “mentah” keempat gaya selalu nol: tes ini membandingkan gaya satu sama lain, bukan mengukurnya secara terpisah. Karena itu, hasil tinggi pada satu gaya pasti berarti hasil rendah pada gaya lain. Biasanya yang berlawanan adalah D dan S atau I dan C: keduanya berada di ujung yang berseberangan pada sumbu tempo dan fokus."
           ]
         },
@@ -7107,7 +7107,7 @@
         "guide": [
           "Cetak lembar tes untuk setiap peserta atau bagikan tautan versi online: {online} — di sana hasilnya dihitung otomatis.",
           "Minta peserta menjawab sesuai perilaku mereka yang biasa di tempat kerja, bukan seperti yang mereka inginkan. Menjawab butuh sekitar 10 menit.",
-          "Di kertas, skor setiap gaya adalah jumlah tanda “paling menggambarkan saya” dikurangi jumlah tanda “paling tidak menggambarkan saya”. Kunci jawaban ada di halaman keempat lembar tes, dan lewat kode QR di samping tabel penghitungan, angka hasil bisa dimasukkan di situs untuk mendapatkan uraian profil yang terperinci.",
+          "Di kertas, skor setiap gaya adalah jumlah tanda “paling menggambarkan saya” dikurangi jumlah tanda “paling tidak menggambarkan saya”. Kunci penskoran ada di halaman keempat lembar tes, dan lewat kode QR di samping tabel penghitungan, angka hasil bisa dimasukkan di situs untuk mendapatkan uraian profil yang terperinci.",
           "Bahas hasil tanpa memberi label: gaya menunjukkan apa yang lebih mudah dilakukan seseorang, bukan apa yang mampu ia lakukan. Berbagi hasil bersifat sukarela.",
           "Di akhir, minta setiap orang menyebutkan cara terbaik bersepakat dengannya, lalu catat 2–3 aturan kerja bersama."
         ]
@@ -7117,14 +7117,14 @@
         "title": "Masukkan hasil dari lembar tes",
         "lead": "Salin angka dari tabel “Penghitungan hasil” di halaman keempat lembar tes — situs akan menampilkan profil Anda dengan grafik dan uraian terperinci: kekuatan, area pengembangan, motivasi, dan saran tentang cara terbaik berkomunikasi dan bekerja dengan Anda.",
         "style": "Gaya",
-        "most": "Paling (+)",
-        "least": "Paling tidak (−)",
+        "most": "Paling sesuai (+)",
+        "least": "Paling tidak sesuai (−)",
         "net": "Hasil",
         "sum": "Jumlah",
-        "sumNote": "Jumlah setiap kolom adalah 24: di setiap soal dari 24 soal ada satu tanda “paling” dan satu tanda “paling tidak”.",
-        "errEmpty": "Isi kedelapan angka: untuk setiap gaya, jumlah tanda “paling” dan “paling tidak”.",
-        "errSum": "Jumlah di kolom “{col}” adalah {n}, seharusnya 24. Periksa lagi penghitungan dengan kunci jawaban.",
-        "errStyle": "Pada gaya {k}, tanda “paling” dan “paling tidak” jika dijumlahkan lebih dari 24 — itu tidak mungkin. Periksa lagi penghitungannya.",
+        "sumNote": "Jumlah di kolom “paling sesuai” dan “paling tidak sesuai” masing-masing harus 24. Di setiap soal, Anda memberi satu tanda di tiap kolom.",
+        "errEmpty": "Lengkapi kedelapan isian. Untuk setiap gaya, masukkan jumlah tanda “paling sesuai” dan “paling tidak sesuai”.",
+        "errSum": "Jumlah di kolom “{col}” adalah {n}, seharusnya 24. Periksa lagi penghitungan dengan kunci penskoran.",
+        "errStyle": "Jumlah tanda “paling sesuai” dan “paling tidak sesuai” untuk gaya {k} melebihi 24. Hitung kembali tanda untuk gaya ini.",
         "button": "Tampilkan hasil",
         "alt": "Lembar tes tidak ada di tangan?",
         "altButton": "Ikuti tes online — sekitar 10 menit"
@@ -7132,7 +7132,7 @@
       "fromPdf": {
         "title": "Sudah mengisi lembar tes kertas?",
         "text": "Salin tanda Anda ke sini: soal dan pernyataan disusun dalam urutan yang sama seperti di lembar tes, jadi hanya butuh 3–4 menit. Situs akan menghitung skor, menggambar grafik, dan menampilkan uraian terperinci profil Anda.",
-        "scoreLink": "Sudah menghitung skor dengan kunci jawaban? Masukkan angka dari tabel"
+        "scoreLink": "Sudah menghitung skor dengan kunci penskoran? Masukkan angka dari tabel"
       },
       "print": {
         "qrTitle": "Uraian terperinci profil Anda — di situs",
@@ -7155,10 +7155,10 @@
       }
     },
     "pdf": {
-      "title": "Tes DISC PDF Gratis: Soal, Kunci Jawaban, Cara Menghitung",
-      "description": "Tes DISC PDF gratis: 24 soal, kunci jawaban, tabel skor, dan uraian 16 profil. Unduh, cetak, lalu isi di kertas. Versi online menghitung hasilnya otomatis.",
+      "title": "Tes DISC PDF Gratis: Soal, Kunci Penskoran, dan Cara Menghitung Skor",
+      "description": "Tes DISC PDF gratis: 24 soal, kunci penskoran, tabel skor, dan uraian 16 profil. Unduh, cetak, lalu isi di kertas. Versi online menghitung hasilnya otomatis.",
       "h1": "Tes DISC PDF: Unduh dan Cetak",
-      "lead": "Versi lengkap yang sama dengan tes online, tetapi dalam bentuk file siap cetak: 24 soal yang masing-masing berisi empat pernyataan, kunci jawaban (gaya di balik tiap pernyataan), tabel penghitungan skor, dan uraian ke-16 profil. File ini gratis dan tidak memerlukan pendaftaran.",
+      "lead": "Versi lengkap yang sama dengan tes online, tetapi dalam bentuk file siap cetak: 24 soal yang masing-masing berisi empat pernyataan, kunci penskoran (gaya yang diwakili tiap pernyataan), tabel penghitungan skor, dan uraian ke-16 profil. File ini gratis dan tidak memerlukan pendaftaran.",
       "entry": "Masukkan skor dari lembar tes",
       "compare": {
         "paperTitle": "Di kertas",
@@ -7173,7 +7173,7 @@
           "ul": [
             "Petunjuk pengisian serta kolom untuk nama dan tanggal",
             "24 soal berisi empat pernyataan dengan kolom “Paling menggambarkan saya” dan “Paling tidak menggambarkan saya”, total 96 pernyataan",
-            "Kunci jawaban: setiap pernyataan di setiap soal termasuk gaya yang mana",
+            "Kunci penskoran yang menunjukkan gaya DISC yang diwakili setiap pernyataan",
             "Tabel penghitungan hasil untuk gaya D, I, S, C",
             "Aturan untuk menentukan gaya utama dan gaya sekunder",
             "Uraian singkat 16 profil DISC"
@@ -7190,8 +7190,8 @@
         {
           "h": "Cara mengisi dan menghitung",
           "p": [
-            "Di setiap soal, tandai satu pernyataan yang paling menggambarkan Anda dan satu yang paling tidak menggambarkan Anda. Jawablah berdasarkan perilaku Anda sehari-hari di tempat kerja dan jangan berpikir terlalu lama. Setelah itu, dengan bantuan kunci jawaban, tuliskan huruf gaya di samping setiap tanda, lalu hitung untuk tiap gaya berapa banyak tanda “paling menggambarkan saya” dan “paling tidak menggambarkan saya”.",
-            "Selisih keduanya adalah skor akhir gaya tersebut, dari −24 sampai +24. Gaya dengan skor tertinggi adalah gaya utama; jika skor tertinggi kedua bernilai positif dan tidak kurang dari 40% skor gaya utama (minimal 3), itulah gaya sekunder. Hasilnya adalah profil berupa satu atau dua huruf, misalnya D atau DI; uraiannya ada di dalam file, sedangkan penjelasan rinci tentang cara membaca hasil beserta contohnya ada di halaman tersendiri."
+            "Di setiap soal, tandai satu pernyataan yang paling menggambarkan Anda dan satu yang paling tidak menggambarkan Anda. Jawablah berdasarkan perilaku Anda sehari-hari di tempat kerja dan jangan berpikir terlalu lama. Setelah itu, dengan bantuan kunci penskoran, tuliskan huruf gaya di samping setiap tanda, lalu hitung untuk tiap gaya berapa banyak tanda “paling menggambarkan saya” dan “paling tidak menggambarkan saya”.",
+            "Selisih keduanya adalah skor akhir gaya tersebut, dari −24 sampai +24. Gaya dengan skor tertinggi adalah gaya utama. Gaya di urutan kedua menjadi gaya sekunder jika skornya minimal 3 poin dan mencapai ambang batas. Ambang ini dihitung dengan membulatkan 40% dari skor tertinggi ke bilangan bulat terdekat. Hasilnya adalah profil berupa satu atau dua huruf, misalnya D atau DI; uraiannya ada di dalam file, sedangkan penjelasan rinci tentang cara membaca hasil beserta contohnya ada di halaman tersendiri."
           ]
         },
         {
@@ -7314,12 +7314,12 @@
       "title": "DISC vs MBTI vs Big Five: Apa Bedanya dan Mana yang Dipilih",
       "description": "Perbandingan DISC, MBTI, dan Big Five: apa yang diukur tiap model, jumlah tipe, keandalan, penggunaan, dan tes mana yang sebaiknya dipilih.",
       "h1": "DISC dan MBTI: Apa Bedanya?",
-      "lead": "DISC dan MBTI adalah dua tipologi paling terkenal dalam pengembangan tim, dan keduanya sering sekali dicampuradukkan. Sama-sama menghasilkan empat huruf, sama-sama berbicara tentang “tipe”, tetapi yang diukur berbeda dan pertanyaan yang dijawab pun berbeda. Di bawah ini ada perbandingan singkat, termasuk dengan Big Five, serta saran praktis tentang mana yang sebaiknya dipilih.",
+      "lead": "DISC dan MBTI adalah dua tipologi paling terkenal dalam pengembangan tim, dan keduanya sering sekali dicampuradukkan. Keduanya dikenal dengan singkatan empat huruf dan sama-sama membahas “tipe”, tetapi hal yang diukur dan pertanyaan yang dijawab berbeda. Di bawah ini ada perbandingan singkat, termasuk dengan Big Five, serta saran praktis tentang mana yang sebaiknya dipilih.",
       "sections": [
         {
           "h": "Apa yang diukur tiap model",
           "p": [
-            "DISC menggambarkan perilaku yang dapat diamati: bagaimana seseorang bertindak, berkomunikasi, dan mengambil keputusan, berdasarkan empat skala — Dominasi, Pengaruh, Kestabilan, Ketelitian. Hasilnya berupa gaya utama dan gaya sekunder, seluruhnya ada 16 profil. Model ini sengaja dibuat sederhana dan berfokus pada pekerjaan: apa yang Anda butuhkan dari rekan kerja dan apa yang mereka butuhkan dari Anda.",
+            "DISC menggambarkan perilaku yang dapat diamati: bagaimana seseorang bertindak, berkomunikasi, dan mengambil keputusan, berdasarkan empat skala — Dominasi, Pengaruh, Kestabilan, Ketelitian. Hasil Anda berupa satu dari 16 profil. Setiap profil memiliki gaya utama, dan sebagian juga memiliki gaya sekunder. Model ini sengaja dibuat sederhana dan berfokus pada pekerjaan: apa yang Anda butuhkan dari rekan kerja dan apa yang mereka butuhkan dari Anda.",
             "MBTI (Myers–Briggs Type Indicator) mengelompokkan orang ke dalam 16 tipe berdasarkan empat dikotomi: ekstraversi–introversi, pengindraan–intuisi, pemikiran–perasaan, penilaian–persepsi. Ini adalah model preferensi dalam persepsi dan pengambilan keputusan yang berakar pada tipologi Jung. Tipe seperti INTJ atau ESFP menjelaskan bagaimana seseorang memperoleh informasi dan apa yang penting baginya, bukan bagaimana ia bersikap dalam rapat.",
             "Big Five (lima besar sifat kepribadian) bukanlah tipologi, melainkan lima sifat yang diukur pada skala kontinu: keterbukaan terhadap pengalaman, kehati-hatian (conscientiousness), ekstraversi, keramahan (agreeableness), dan neurotisisme. Inilah standar ilmiah dalam psikologi kepribadian: reliabilitas dan daya prediksinya paling baik, tetapi hasil berupa lima skala lebih sulit diubah menjadi rekomendasi praktis."
           ]
@@ -7362,7 +7362,7 @@
         "head": ["Kriteria", "DISC", "MBTI", "Big Five"],
         "rows": [
           ["Apa yang digambarkan", "Gaya perilaku di tempat kerja", "Preferensi dalam persepsi dan pengambilan keputusan", "Sifat kepribadian"],
-          ["Hasil", "Gaya utama dan gaya sekunder, 16 profil", "Salah satu dari 16 tipe, misalnya INTJ", "Lima skala dalam persen"],
+          ["Hasil", "Satu dari 16 profil dengan satu atau dua gaya", "Salah satu dari 16 tipe, misalnya INTJ", "Lima skala dalam persen"],
           ["Format tes", "24 soal “paling / paling tidak menggambarkan saya”, sekitar 10 menit", "60–90 pertanyaan, 15–25 menit", "10 hingga 120 pertanyaan dengan jawaban berskala"],
           ["Penggunaan utama", "Tim, kepemimpinan, penjualan, umpan balik", "Pengenalan diri, konseling karier", "Penelitian, seleksi, prediksi perilaku"],
           ["Dasar ilmiah", "Model Marston (1928); reliabilitas sedang, kepraktisan tinggi", "Jung (1921), Myers dan Briggs (1940-an); dikritik karena tipe sering berubah saat tes diulang", "Pendekatan leksikal dan analisis faktor; model yang paling teruji"],
@@ -7710,15 +7710,15 @@
     },
     "home": {
       "getTitle": "Yang akan Anda dapatkan",
-      "get": ["Gaya utama dan gaya sekunder serta nama profil Anda, salah satu dari 16 profil", "Grafik dengan tiga garis dan intensitas setiap gaya dalam persen", "Kekuatan, area pengembangan, motivasi, dan perilaku di bawah tekanan", "Saran tentang cara terbaik berkomunikasi dan bekerja dengan Anda", "Tautan ke laporan ringkas gratis tanpa perlu mendaftar"],
+      "get": ["Profil DISC Anda (satu dari 16 profil), gaya utama dan, jika ada, gaya sekunder Anda", "Grafik dengan tiga garis dan intensitas setiap gaya dalam persen", "Kekuatan, area pengembangan, motivasi, dan perilaku di bawah tekanan", "Saran tentang cara terbaik berkomunikasi dan bekerja dengan Anda", "Tautan ke laporan ringkas gratis tanpa perlu mendaftar"],
       "calcTitle": "Cara hasil dihitung",
       "calc": "Di setiap soal dari 24 soal, Anda memilih satu pernyataan yang paling mirip dengan Anda dan satu yang paling tidak mirip. Setiap pernyataan termasuk dalam salah satu gaya D, I, S, atau C. Untuk setiap gaya dihitung selisih “paling” dikurangi “paling tidak”, dari −24 hingga +24, lalu diubah menjadi persen. Gaya utama adalah gaya dengan nilai tertinggi; gaya sekunder ikut dihitung jika gaya itu juga cukup menonjol.",
       "faqTitle": "Sekilas tentang tes",
       "faq": [
         { "q": "Berapa lama tes ini?", "a": "Sekitar sepuluh menit: 24 soal, masing-masing berisi empat pernyataan." },
-        { "q": "Apakah tes ini gratis?", "a": "Ya: tes dan hasilnya gratis, tanpa pendaftaran dan tanpa iklan. Hanya profil DISC lengkap yang berbayar, dan itu opsional." },
+        { "q": "Apakah tes ini gratis?", "a": "Ya. Tes dan ringkasan hasilnya gratis, tanpa pendaftaran atau iklan pihak ketiga. Jika ingin penjelasan lebih lengkap, Anda bisa membeli salah satu dari dua laporan PDF yang disusun berdasarkan hasil Anda." },
         { "q": "Apakah ada jawaban yang benar?", "a": "Tidak. Setiap profil itu wajar; jawablah sesuai cara Anda biasanya bersikap di tempat kerja, bukan seperti yang Anda inginkan." },
-        { "q": "Bisakah tes ini diikuti oleh seluruh tim?", "a": "Bisa: setiap orang mengerjakan tes melalui tautan, lalu hasilnya dihimpun di panel admin." }
+        { "q": "Bisakah tes ini diikuti oleh seluruh tim?", "a": "Bisa. Kirim tautan tes kepada tim Anda. Setiap anggota bebas memutuskan apakah ingin membagikan hasilnya. Anda dapat menambahkan tautan hasil yang diterima ke panel admin." }
       ],
       "profilesTitle": "16 profil DISC"
     },
@@ -7727,7 +7727,7 @@
         {
           "h": "Bagaimana empat gaya membentuk 16 profil",
           "p": [
-            "Untuk setiap gaya, tes menghitung selisih antara jawaban “paling menggambarkan saya” dan “paling tidak menggambarkan saya”: dari −24 sampai +24. Gaya dengan nilai tertinggi menjadi gaya utama, yaitu huruf pertama profil. Gaya dengan nilai tertinggi kedua diperhitungkan sebagai gaya sekunder jika nilainya positif, sekurang-kurangnya 40% dari nilai gaya utama, dan tidak kurang dari 3 poin. Gaya itu kemudian menjadi huruf kedua.",
+            "Untuk setiap gaya, tes menghitung selisih antara jawaban “paling menggambarkan saya” dan “paling tidak menggambarkan saya”: dari −24 sampai +24. Gaya dengan nilai tertinggi menjadi gaya utama, yaitu huruf pertama profil. Gaya di urutan kedua menjadi gaya sekunder jika skornya minimal 3 poin dan mencapai ambang batas. Ambang ini dihitung dengan membulatkan 40% dari skor tertinggi ke bilangan bulat terdekat. Gaya itu kemudian menjadi huruf kedua.",
             "Jika gaya kedua tidak mencapai ambang tersebut, profilnya “murni”: D, I, S, atau C. Jika mencapainya, terbentuklah salah satu dari dua belas kombinasi. Empat profil murni dan dua belas kombinasi inilah yang menghasilkan 16 profil dalam tabel di atas."
           ]
         },
@@ -7740,7 +7740,7 @@
         },
         {
           "h": "Cara mengetahui profil Anda",
-          "p": ["Ikuti tes gratis: 24 soal yang masing-masing berisi empat pernyataan, sekitar 10 menit. Di layar hasil, Anda akan melihat grafik, gaya utama dan gaya sekunder, serta tautan ke halaman profil Anda, lengkap dengan kecocokan dengan gaya lain dan saran tentang cara terbaik Anda bekerja dan berkomunikasi."]
+          "p": ["Ikuti tes gratis: 24 soal yang masing-masing berisi empat pernyataan, sekitar 10 menit. Di layar hasil, Anda akan melihat grafik, gaya utama, gaya sekunder jika ada, serta tautan ke halaman profil Anda. Di sana Anda bisa membaca tentang kecocokan dengan gaya lain dan kiat bekerja serta berkomunikasi sesuai profil Anda."]
         }
       ]
     }
@@ -7813,7 +7813,7 @@
     "report.legendLeast": "Diri alami",
     "report.statsTitle": "Intensitas gaya",
     "report.statMeta": "Sesuai: {most} · Tidak sesuai: {least} · {net}",
-    "report.howto": "<b>Cara membaca grafik.</b> Profil akhir dihitung dari jumlah jawaban “paling sesuai” dikurangi jumlah jawaban “paling tidak sesuai”. Citra publik menggambarkan cara Anda berusaha bersikap di tempat kerja. Diri alami menggambarkan cara Anda bersikap secara spontan. Gaya dengan nilai di atas titik tengah (50%) dianggap menonjol.",
+    "report.howto": "<b>Cara membaca grafik.</b> Untuk setiap gaya, skor akhirnya adalah jumlah pilihan “paling sesuai” dikurangi jumlah pilihan “paling tidak sesuai”. Citra publik menggambarkan cara Anda berusaha bersikap di tempat kerja. Diri alami menggambarkan cara Anda bersikap secara spontan. Gaya dengan nilai di atas titik tengah (50%) dianggap menonjol.",
     "report.traits": "Ciri utama",
     "report.secondary": "Gaya sekunder: {k} · {name}.",
     "report.secondaryAddon": "Gaya ini melengkapi gaya utama dengan {addon}.",
@@ -7950,7 +7950,7 @@
     "pages.profile.more": "Selengkapnya tentang profil “{name}”",
     "pages.profile.careers": "Peran dan tugas yang cocok",
     "pages.profile.team": "Dalam tim",
-    "pages.profile.with": "Cara berkomunikasi dengan gaya lain",
+    "pages.profile.with": "Cara berkomunikasi dengan orang dari tiap gaya DISC",
     "pages.profile.withKey": "{name} ({key})",
     "pages.profile.compatLink": "Kecocokan gaya DISC: semua pasangan →",
     "pages.profile.vs": "Perbedaan dengan profil yang mirip",
@@ -7975,7 +7975,7 @@
     "pages.compat.lead": "Atasan {a}, bawahan {b}",
     "pages.compat.meeting": "Dalam rapat dan pesan tertulis",
     "pages.compat.conflict": "Konflik yang khas dan cara mengatasinya",
-    "pages.compat.life": "Di luar pekerjaan: persahabatan, hubungan, keluarga",
+    "pages.compat.life": "Di luar pekerjaan: persahabatan, hubungan asmara, dan keluarga",
     "pages.compat.rules": "Tiga aturan untuk pasangan ini",
     "pages.results.flatTitle": "Profil seimbang",
     "pages.pdf.download": "Unduh PDF",
@@ -8059,13 +8059,13 @@
     "pd.cookieDetails": "Yang disimpan di browser: nama dan email, jika Anda mengisinya; jawaban dan progres yang belum selesai; hasil terakhir; waktu Anda pertama kali menyelesaikan tes, untuk batas waktu harga khusus laporan; kode voucher hadiah, jika Anda membuka situs melalui tautan dari voucher; undangan “DISC Berdua” — nama dan hasil pengundang, jika Anda membuka situs melalui tautannya; bahasa yang dipilih; penanda bahwa Anda sudah melihat pemberitahuan ini. Data ini tetap berada di perangkat Anda dan terhapus saat Anda menghapus data situs. Layanan hosting menerima data teknis standar dari setiap permintaan. Saat Anda membuka situs untuk pertama kalinya dalam sehari, satu penanda kunjungan anonim dikirim ke server situs: hanya bahasa versi situs; server mencatatnya beserta waktu diterimanya, dan browser Anda menyimpan tanggalnya agar penanda itu tidak dikirim lagi pada hari yang sama. Dengan penanda ini kami menghitung berapa banyak orang yang mengunjungi situs. Saat Anda memulai tes, satu penanda mulai anonim dikirim ke server situs: hanya bahasa versi situs. Saat tes selesai, satu catatan anonim untuk statistik umum dikirim ke server situs: profil yang Anda peroleh dan bahasa versi situs, tanpa nama, email, maupun jawaban. Saat Anda menekan “Simpan sebagai PDF”, jawaban dan tanggal tes — tanpa nama dan email — dikirim ke server situs, yang membuat file laporan ringkas, mengembalikannya kepada Anda, dan tidak menyimpan apa pun. Saat Anda mengirim hasil ke email, nama, email, dan jawaban diteruskan ke server situs: server mengirimkan email berisi hasil kepada Anda dan menyimpan nama, email, tanggal, dan hasil di basis data hasil milik pemilik situs. Saat Anda berlangganan buletin di halaman utama, email dan bahasa versi situs dikirim ke server situs: server mengirimkan email berisi tautan konfirmasi dan menyimpan alamat itu di basis data yang sama; jika langganan tidak dikonfirmasi, alamat itu dihapus setelah 7 hari. Untuk mengirim tautan, kami mencatat email, peran, tes, bahasa, dan persetujuan Anda. Langganan sesuai peran dikonfirmasi secara terpisah saat mengunduh. Saat Anda memesan voucher hadiah, email Anda, baris “Dari”, serta — jika Anda mengisinya — nama dan alamat email penerima dikirim ke server situs: server membuat pesanan dan, setelah pembayaran, mengirimkan voucher; nama dan alamat email penerima dihapus 30 hari setelah voucher dikirim. Layanan analitik web menerima alamat halaman (di layar hasil, bersama kode hasil: jawaban Anda, tanggal tes, dan nama Anda jika Anda mengisinya, tetapi tanpa email Anda), sumber kunjungan, jenis perangkat dan browser, serta rekaman aktivitas di halaman (kolom nama dan email dikecualikan dari rekaman); layanan ini juga memasang cookie miliknya sendiri. Anda dapat memblokirnya melalui pengaturan browser atau dengan pemblokir pelacak. Pelacak iklan tidak digunakan.",
     "pd.cookieChange": "Ubah pilihan cookie",
 
-    "print.title": "Tes DISC untuk Dicetak: Soal, Kunci Jawaban, dan Cara Menghitung Skor",
+    "print.title": "Tes DISC untuk Dicetak: Soal, Kunci Penskoran, dan Cara Menghitung Skor",
     "print.name": "Nama",
     "print.date": "Tanggal",
     "print.howTitle": "Cara mengisi",
     "print.howText": "Setiap soal berisi empat pernyataan. Jawablah sesuai kebiasaan Anda di tempat kerja. Di kolom “+”, tandai satu pernyataan yang paling menggambarkan Anda. Di kolom “−”, tandai satu pernyataan lain yang paling tidak menggambarkan Anda. Tidak perlu berpikir terlalu lama. Tidak ada jawaban benar atau salah.",
     "print.block": "Soal {n}",
-    "print.keyTitle": "Kunci jawaban: gaya dari setiap pernyataan",
+    "print.keyTitle": "Kunci penskoran: gaya yang diwakili setiap pernyataan",
     "print.keyText": "Untuk setiap soal, kunci ini menunjukkan gaya dari pernyataan 1, 2, 3, dan 4 sesuai urutannya. Tuliskan huruf gaya di samping setiap tanda yang Anda buat.",
     "print.keyBlock": "Soal",
     "print.keyRows": "Pernyataan 1–4",
@@ -8076,7 +8076,7 @@
     "print.countLeast": "Tanda “paling tidak menggambarkan saya”",
     "print.countNet": "Hasil (selisih)",
     "print.decodeTitle": "Cara menentukan profil",
-    "print.decodeText": "Gaya utama adalah gaya dengan hasil tertinggi. Jika hasil tertinggi kedua bernilai positif dan besarnya minimal 40% dari hasil gaya utama (paling sedikit 3 poin), itulah gaya sekunder. Profil ditulis dengan satu huruf (misalnya D) atau dua huruf (misalnya DI: gaya utama D, gaya sekunder I). Jika tidak ada hasil yang lebih dari 2, profilnya seimbang: keempat gaya kurang lebih sama kuat.",
+    "print.decodeText": "Gaya utama adalah gaya dengan hasil tertinggi. Bulatkan 40% dari hasil tertinggi ke bilangan bulat terdekat. Gaya kedua menjadi gaya sekunder jika skornya mencapai angka itu dan minimal 3 poin. Profil ditulis dengan satu huruf (misalnya D) atau dua huruf (misalnya DI: gaya utama D, gaya sekunder I). Jika tidak ada hasil yang lebih dari 2, profilnya seimbang: keempat gaya kurang lebih sama kuat.",
     "print.profilesTitle": "16 profil DISC",
     "print.online": "Versi online dengan penghitungan otomatis, grafik, dan laporan terperinci: {url}",
 

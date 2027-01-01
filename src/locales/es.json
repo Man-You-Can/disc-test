@@ -16,7 +16,7 @@
     "D": "más empuje, rapidez y disposición para asumir responsabilidades",
     "I": "más sociabilidad, optimismo y capacidad de entusiasmar a los demás",
     "S": "más paciencia, confiabilidad y atención al equipo",
-    "C": "más precisión, prudencia y apoyo en los hechos"
+    "C": "más precisión, más prudencia y una mayor tendencia a basarse en los hechos"
   },
   "blocks": [
     { "I": "Sociable", "D": "Decidido/a", "C": "Preciso/a", "S": "Paciente" },
@@ -31,18 +31,18 @@
     { "C": "Disciplinado/a", "D": "Exigente", "I": "Conversador/a", "S": "Amable" },
     { "S": "Evito los conflictos", "I": "Expreso mis sentimientos con facilidad", "C": "Mido cada palabra", "D": "Digo lo que pienso sin rodeos" },
     { "D": "De carácter firme", "I": "Entusiasta", "S": "Modesto/a", "C": "Meticuloso/a" },
-    { "I": "Contagio energía", "C": "Cuido la calidad", "D": "Asumo la responsabilidad", "S": "Ayudo al equipo" },
+    { "I": "Transmito mi energía a los demás", "C": "Cuido la calidad", "D": "Asumo la responsabilidad", "S": "Ayudo al equipo" },
     { "C": "Racional", "S": "Constante", "I": "Me sumo enseguida a nuevos planes", "D": "Audaz" },
     { "S": "Doy prioridad a la estabilidad", "D": "Doy prioridad a los resultados", "C": "Doy prioridad a la calidad", "I": "Doy prioridad al trato con la gente" },
-    { "D": "Impaciente", "C": "Demasiado crítico/a", "S": "Lento/a para aceptar cambios", "I": "Impulsivo/a" },
-    { "I": "Confío en la gente", "S": "Soy leal", "D": "Asumo riesgos", "C": "Cumplo las normas" },
+    { "D": "Impaciente", "C": "Demasiado crítico/a", "S": "Tardo en acostumbrarme a los cambios", "I": "Impulsivo/a" },
+    { "I": "Confío en la gente", "S": "Soy leal a mi equipo", "D": "Asumo riesgos", "C": "Cumplo las normas" },
     { "C": "Reservado/a", "I": "Carismático/a", "S": "Apacible", "D": "Con empuje" },
     { "S": "No saco conclusiones precipitadas", "C": "Aclaro todas las condiciones", "D": "Me pongo manos a la obra enseguida", "I": "Conecto fácilmente con los demás" },
     { "D": "Seguro/a de mí mismo/a", "S": "Con tacto", "I": "Elocuente", "C": "Organizado/a" },
     { "I": "Me gusta hablar en público", "D": "Me gusta dirigir", "C": "Me gusta analizar", "S": "Me gusta ayudar" },
     { "C": "Minucioso/a", "S": "Atento/a con los demás", "I": "Extrovertido/a", "D": "Con determinación" },
-    { "S": "Acepto las cosas como son", "I": "Me entusiasmo fácilmente con lo nuevo", "D": "Defiendo mi opinión", "C": "Insisto en la exactitud" },
-    { "D": "Inspiro respeto", "C": "Lógico/a", "I": "Vivaz", "S": "Estable" }
+    { "S": "Acepto las cosas como son", "I": "Me entusiasmo fácilmente con las ideas nuevas", "D": "Defiendo mi opinión", "C": "Insisto en la exactitud" },
+    { "D": "Inspiro respeto", "C": "Lógico/a", "I": "Vivaz", "S": "Soy constante en mi forma de actuar" }
   ],
   "styles": {
     "D": {
@@ -77,7 +77,7 @@
       "strengths": ["Alta calidad de trabajo y atención al detalle", "Lógica y objetividad en las valoraciones", "Capacidad de prever riesgos y planificar", "Disciplina y cumplimiento de los acuerdos"],
       "growth": ["Dificultad para cumplir los plazos por querer que todo quede perfecto", "Exceso de autocrítica y de exigencia hacia los demás", "Refugiarse en el análisis en lugar de actuar"],
       "motivation": ["Estándares y criterios de calidad claros", "Tiempo para analizar y prepararse", "Reconocimiento de su experiencia", "Decisiones lógicas y bien fundamentadas"],
-      "stress": "Bajo presión se retrae, critica en exceso y se atasca en los detalles. Le irrita tener que actuar sin datos. Le ayudan criterios claros y tiempo para comprobar.",
+      "stress": "Bajo presión se retrae, critica en exceso y se atasca en los detalles. Le irrita tener que actuar sin datos. Le ayuda contar con criterios claros y tiempo para verificar los datos.",
       "communication": ["Hechos, cifras y argumentos preparados de antemano", "Tiempo para reflexionar, sin exigir una respuesta inmediata", "Respeto por los procedimientos y los acuerdos", "Críticas concretas, centradas en el fondo y sin emociones"],
       "environment": "Un entorno estructurado, con estándares claros, acceso a la información y posibilidad de trabajar con concentración. La incertidumbre, las prisas y la presión emocional reducen la eficacia."
     }
@@ -177,14 +177,14 @@
     },
     "DI": {
       "name": "Pionero",
-      "summary": "Empuje y carisma: avanza con rapidez hacia la meta y sabe llevar a los demás consigo. Convence con ímpetu y entusiasmo y decide sobre la marcha, aunque a menudo le faltan paciencia para los detalles y prudencia.",
-      "careers": ["Fundador, director de una startup", "Director comercial", "Responsable del lanzamiento de nuevos productos y mercados", "Portavoz, conferenciante", "Negociador comercial"],
+      "summary": "Avanza con rapidez hacia sus metas y sabe cómo hacer que los demás se sumen a sus planes. Su energía y entusiasmo le ayudan a convencer. Al tomar decisiones sobre la marcha, puede pasar por alto algunos detalles o subestimar los riesgos.",
+      "careers": ["Fundador, director de una startup", "Director comercial", "Responsable del lanzamiento de productos y de la entrada en nuevos mercados", "Portavoz, conferenciante", "Negociador comercial"],
       "team": "Es quien pone las cosas en marcha: fija una meta ambiciosa, encuentra aliados y lidera. Es insustituible al inicio de un proyecto y en negociaciones que exigen empuje y encanto a la vez. A largo plazo necesita compañeros con S y C que lleven lo empezado hasta el final y revisen los detalles.",
       "with": {
         "D": "Reparta las áreas de influencia y no compita por la atención: dos líderes necesitan frentes distintos.",
         "I": "Aproveche el entusiasmo compartido, pero termine con una lista de tareas con responsables y plazos.",
         "S": "Modere el empuje, avise de los cambios y no tome el silencio por consentimiento.",
-        "C": "Dé hechos y tiempo: C no es un freno, sino quien evita que su rapidez acabe en errores."
+        "C": "Presente los datos y dé tiempo para revisarlos. Una persona de estilo C puede ayudarle a evitar errores sin hacerle perder el ritmo."
       },
       "deep": {
         "vs": "El Pionero se diferencia del Motivador (ID) por el orden de las letras: en él, el empuje va por delante del encanto. El Motivador quiere entusiasmar a la gente y después llegar a la meta; el Pionero quiere llegar a la meta y entusiasma a la gente por el camino. Del Impulsor (D) puro lo distingue su habilidad para negociar y ganarse a los demás; del Estratega (DC), la velocidad y la disposición a arriesgar sin un análisis completo.",
@@ -206,7 +206,7 @@
       "with": {
         "D": "Discuta sobre hechos y criterios; acuerden quién tiene la última palabra en los temas en disputa.",
         "I": "Escuche las ideas hasta el final antes de desmenuzarlas y elogie en público.",
-        "S": "Explique para qué son los cambios y agradezca su confiabilidad: S no lo va a pedir por sí mismo.",
+        "S": "Explique por qué son necesarios los cambios y dé las gracias a su colega de estilo S por ser alguien con quien puede contar. Es poco probable que pida ese reconocimiento.",
         "C": "Definan dónde hace falta velocidad y dónde precisión, y no presione con los plazos donde lo que cuenta es la calidad."
       },
       "deep": {
@@ -215,7 +215,7 @@
         "lead": "Al frente de un equipo, el Estratega es exigente, justo y predecible: las metas están claras, los estándares son altos y los errores se analizan. Bajo su dirección, los equipos crecen profesionalmente. Sus puntos débiles son la frialdad y la evaluación constante: rara vez elogia, detecta enseguida los fallos y puede transmitir la sensación de que lo hecho nunca es suficiente.",
         "managed": "El Estratega necesita un líder competente al que respetar: con una estrategia clara, decisiones lógicas y disposición a debatir sobre el fondo. Valora la autonomía y el acceso a toda la información. Las decisiones sin justificación, la intervención incompetente y el «siempre se ha hecho así» le provocan una resistencia abierta.",
         "pressure": "Bajo presión, el Estratega se vuelve más duro y crítico: señala los errores con aspereza, asume el control y deja de explicar. En un conflicto discute con lógica y persistencia, no cede sin argumentos y puede ganar la discusión a costa de la relación. En esos momentos rechaza los argumentos emocionales.",
-        "develop": ["Reconocer en voz alta la aportación de las personas, no solo corregir errores", "Explicar no solo el «qué», sino también el «porqué» de las decisiones", "Aceptar distintas formas de llegar a la meta si el resultado es el mismo", "Notar cuándo la exigencia empieza a desmotivar al equipo"],
+        "develop": ["Reconocer expresamente las aportaciones de los demás, además de señalar los errores", "Explicar no solo el «qué», sino también el «porqué» de las decisiones", "Aceptar distintas formas de llegar a la meta si el resultado es el mismo", "Notar cuándo la exigencia empieza a desmotivar al equipo"],
         "agree": "Llegue preparado a un acuerdo con el Estratega: meta, datos, opciones con sus pros y contras, riesgos. Respeta a quien discute con argumentos y pierde el interés en quien intenta convencerlo con insistencia. Si no está de acuerdo, dígalo directamente y explique por qué: eso le ganará más respeto que ceder.",
         "example": "Al Estratega le encargan poner orden en un departamento que incumple los plazos una y otra vez. En un mes introduce un plan de trabajo, una revisión semanal y criterios de calidad. Los plazos se cumplen, pero dos de las personas más capaces piden el traslado: «aquí solo se critica». Cuando el Estratega empieza a destacar los logros en esas mismas revisiones semanales, la rotación se detiene y el resultado se mantiene."
       },
@@ -225,7 +225,7 @@
       "name": "Pragmático",
       "summary": "Tenacidad y confiabilidad: avanza con firmeza hacia la meta, pero sin hacer ruido, y termina lo que empieza. Valora a la vez la autonomía y la estabilidad, una combinación poco común.",
       "careers": ["Director de producción o de operaciones", "Jefe de proyectos de implantación", "Responsable de un departamento de servicio", "Emprendedor en un negocio estable", "Responsable de área en una gran empresa"],
-      "team": "Saca el trabajo adelante: toma una tarea y la lleva hasta el resultado sin hacer ruido, no la deja a medias y cumple su palabra. La rara combinación de autonomía y confiabilidad lo convierte en un gran apoyo para su jefe. Desde fuera puede parecer obstinado y cerrado; le conviene contar sus planes con más frecuencia y escuchar otras opciones.",
+      "team": "Cuando asume una tarea, la termina sin hacer ruido. Cumple su palabra. La rara combinación de autonomía y confiabilidad lo convierte en un gran apoyo para su jefe. Desde fuera puede parecer obstinado y cerrado; le conviene contar sus planes con más frecuencia y escuchar otras opciones.",
       "with": {
         "D": "Acuerde la meta y el plazo, y deje claro que el camino lo elige usted: la microgestión lo desmotiva.",
         "I": "No descarte las ideas como palabrería, pero pida un plan concreto.",
@@ -238,7 +238,7 @@
         "lead": "Al frente de un equipo, el Pragmático es tranquilo, firme y coherente: asigna tareas, comprueba su cumplimiento y trabaja a la par que el equipo. La gente sabe qué esperar. Sus puntos débiles son la terquedad y la reserva: rara vez explica sus planes, cambia de decisión a regañadientes y puede no darse cuenta de que el equipo necesita debate y reconocimiento.",
         "managed": "El Pragmático necesita un líder que plantee una tarea clara y confíe en su ejecución. Valora que los acuerdos sean estables: si la meta cambia, necesita entender por qué. Los cambios de rumbo frecuentes, el control de cada paso y las tareas sin un resultado concreto reducen su motivación.",
         "pressure": "Bajo presión, el Pragmático se atrinchera: trabaja más, habla menos y se aferra al camino elegido aunque la situación haya cambiado. En un conflicto no hace ruido, pero tampoco cede; puede seguir haciéndolo a su manera sin decir nada. Desde fuera parece terquedad; desde dentro, fidelidad a una decisión.",
-        "develop": ["Explicar sus planes en voz alta para que el equipo entienda la lógica", "Revisar una decisión cuando cambian las condiciones", "Pedir la opinión de los compañeros antes de actuar", "Delegar, en lugar de hacer personalmente lo que es más rápido hacer uno mismo"],
+        "develop": ["Explicar al equipo en qué consisten sus planes y por qué ha elegido ese enfoque", "Revisar una decisión cuando cambian las condiciones", "Pedir la opinión de los compañeros antes de actuar", "Delegar, en lugar de hacer personalmente lo que es más rápido hacer uno mismo"],
         "agree": "Con el Pragmático, llegue a acuerdos concretos: qué hay que hacer, para cuándo y con qué recursos. No lo sature con justificaciones ni cambie lo acordado sin motivo. Si quiere que cambie de enfoque, muestre hechos y dé tiempo para pensarlo: en el momento, lo más probable es que diga que no.",
         "example": "Al Pragmático le toca una implantación que ya ha fracasado dos veces. No hace presentaciones: elabora una lista de problemas y los resuelve uno por uno. A los tres meses, el sistema funciona. La dirección se entera del avance solo por el informe final, y la próxima vez le pide un breve informe de estado semanal para que el éxito se vea antes."
       },
@@ -250,7 +250,7 @@
       "careers": ["Ventas y negociaciones de alto nivel", "Responsable de un equipo de ventas o de marketing", "Organizador de eventos y comunidades", "Formador, conferenciante motivacional", "Desarrollo de alianzas"],
       "team": "Contagia entusiasmo y lidera: transmite ideas, levanta el ánimo, no teme la iniciativa ni la exposición pública. Rinde al máximo donde hay que convencer e inspirar a muchas personas a la vez. Corre el riesgo de sobrestimar sus fuerzas y prometer más de lo posible, así que necesita un compañero que lo mantenga con los pies en la tierra: plazos, recursos, detalles.",
       "with": {
-        "D": "Hable de forma breve, con el resultado por delante; el empuje de D no es hostilidad, sino velocidad.",
+        "D": "Sea breve y empiece por el resultado. Si la persona de estilo D insiste, suele ser porque quiere avanzar rápido. No lo tome como una muestra de hostilidad.",
         "I": "Termine la reunión con acuerdos por escrito; si no, el entusiasmo se alejará de la acción.",
         "S": "Avise de los cambios y no decida por S: pregúntele su opinión directamente.",
         "C": "Prepare cifras y dé tiempo para la respuesta: el silencio de C es reflexión, no rechazo."
@@ -271,7 +271,7 @@
       "name": "Mentor",
       "summary": "Calidez y cercanía: se gana a la gente, sabe apoyar y unir a las personas. Le importan las relaciones y el ambiente; los conflictos y las exigencias duras le cuestan.",
       "careers": ["Tutor, coach, docente", "Business partner de Recursos Humanos, incorporación y formación", "Gestión de cuentas clave", "Responsable de un equipo de servicio o de un equipo muy unido", "Mediador, facilitador"],
-      "team": "Es la persona a la que todos acuden para hablar: escucha, apoya, conecta a la gente y mantiene el ambiente. Con él, el equipo es más cordial y más estable. Le cuestan las decisiones duras y las conversaciones desagradables; le conviene recordar que el feedback sincero también es una forma de cuidar.",
+      "team": "Es la persona a la que todos acuden para hablar: escucha, apoya, acerca a las personas y fomenta un buen ambiente de trabajo. Gracias a su apoyo, el equipo es más cordial y más estable. Le cuesta tomar decisiones difíciles y mantener conversaciones incómodas. Le conviene recordar que hablar con franqueza sobre el trabajo de los demás también es una forma de cuidarlos.",
       "with": {
         "D": "Hable del asunto de forma breve, no se ofenda por la franqueza y exprese el desacuerdo enseguida.",
         "I": "Apoye las ideas, pero pida un plan y plazos; si no, los dos se dejarán llevar.",
@@ -284,7 +284,7 @@
         "lead": "Al frente de un equipo, el Mentor hace crecer a las personas: ve su potencial, las apoya y les da una segunda oportunidad. En su equipo es seguro equivocarse y aprender. Sus puntos débiles son evitar el feedback duro y las decisiones impopulares: tolera durante mucho tiempo un mal desempeño y puede defender a alguien más de lo que conviene.",
         "managed": "El Mentor necesita un líder amable que valore su aportación al ambiente y a las personas, no solo las cifras. Trabaja bien cuando siente confianza y puede comentar las decisiones. El tono frío, la crítica en público y la presión sin explicaciones le quitan energía más rápido que la carga de trabajo.",
         "pressure": "Bajo presión, el Mentor busca apoyo e intenta reconciliar a todos. Acepta para no disgustar a nadie y puede prometer cosas opuestas a partes distintas. Si el conflicto se alarga, se lo toma muy a pecho y pierde energía; evita el enfrentamiento abierto hasta el último momento.",
-        "develop": ["Dar feedback sincero, recordando que eso también es cuidar", "Tomar decisiones que no gustarán a todos", "Separar las ganas de ayudar de la obligación de resolver el problema de otro", "Basarse en hechos, no solo en la impresión que se tiene de una persona"],
+        "develop": ["Dar una opinión sincera y recordar que la franqueza también es una forma de cuidar a los demás", "Tomar decisiones que no gustarán a todos", "Separar las ganas de ayudar de la obligación de resolver el problema de otro", "Basarse en hechos, no solo en la impresión que se tiene de una persona"],
         "agree": "Con el Mentor, llegue a acuerdos en un tono cálido: muestre cómo afectará la decisión a las personas y cómo las va a apoyar. Pregúntele su opinión: a menudo ve cómo recibirá el equipo los cambios. Si hace falta una decisión dura, explique por qué es justa y ayúdele a encontrar la manera de comunicarla al equipo.",
         "example": "Una persona del equipo del Mentor lleva tres meses incumpliendo los plazos. El Mentor la ayuda, asume parte de sus tareas y la justifica ante la dirección. Cuando el problema llega al cliente, resulta que esa persona simplemente no puede con su puesto. Una conversación sincera en el primer mes habría permitido encontrarle antes una tarea adecuada y sin perjuicio para el equipo."
       },
@@ -363,7 +363,7 @@
       "name": "Ejecutor",
       "summary": "Con calma y firmeza, termina lo que empieza sin enredarse en discusiones innecesarias. Los demás saben que pueden contar con usted a largo plazo, aunque a veces confunden su constancia con obstinación.",
       "careers": ["Jefe de sección, de turno o de producción", "Jefe de proyectos de ciclo largo", "Logística, aprovisionamiento, mantenimiento", "Oficios manuales y profesiones de ingeniería", "Propietario de un pequeño negocio estable"],
-      "team": "Lleva las cosas al resultado con calma y firmeza: sin prisas, sin discusiones innecesarias, pero también sin retroceder. Confiable a largo plazo, no teme la responsabilidad. Desde fuera puede parecer obstinado; le conviene explicar sus decisiones y dar a los compañeros la posibilidad de influir en ellas.",
+      "team": "Con calma y firmeza, lleva a término lo que empieza: sin prisas, sin discusiones innecesarias, pero también sin retroceder. Confiable a largo plazo, no teme la responsabilidad. Desde fuera puede parecer obstinado; le conviene explicar sus decisiones y dar a los compañeros la posibilidad de influir en ellas.",
       "with": {
         "D": "Acuerde la meta y el plazo; elija usted el método y no aguante la microgestión en silencio.",
         "I": "Escuche las ideas, pero pida un plan: su firmeza ayudará a I a llevar las cosas hasta el final.",
@@ -399,7 +399,7 @@
         "lead": "Al frente de un equipo, el Perfeccionista fija estándares altos y es el primero en cumplirlos. El equipo trabaja con profesionalidad y comete pocos errores. Sus puntos débiles son la crítica y el control: nota los fallos antes que los logros, rehace el trabajo de otros y puede transmitir la sensación de que es imposible dejarlo satisfecho.",
         "managed": "El Perfeccionista necesita un líder competente que valore la calidad y explique por qué a veces basta con «bien». Trabaja bien cuando los criterios están claros de antemano y las decisiones están fundamentadas. Las prisas sin motivo, el descuido y las observaciones incompetentes le provocan una resistencia firme.",
         "pressure": "Bajo presión, el Perfeccionista se vuelve más cortante y exigente: señala los errores con dureza, deja de confiar en el trabajo ajeno y lo hace todo por su cuenta. En un conflicto discute con argumentos y no retrocede hasta convencerse de que se equivoca. Puede tener razón en el fondo y perder en la relación.",
-        "develop": ["Empezar el feedback por lo que está bien hecho", "Explicar los criterios de calidad antes de empezar el trabajo, no después", "Distinguir los errores importantes de los que se pueden dejar pasar", "Confiar partes del trabajo a los compañeros sin volver a revisarlo todo"],
+        "develop": ["Empezar por señalar los aciertos al comentar el trabajo de otra persona", "Explicar los criterios de calidad antes de empezar el trabajo, no después", "Distinguir los errores importantes de los que se pueden dejar pasar", "Confiar partes del trabajo a los compañeros sin volver a revisarlo todo"],
         "agree": "Llegue preparado a un acuerdo con el Perfeccionista: hechos, criterios, lógica. No discuta con él desde las emociones. Si hay que entregar un trabajo antes de que lo considere terminado, acuerden un nivel mínimo de calidad y qué se completará más adelante: eso elimina su rechazo interno.",
         "example": "Antes de un lanzamiento, el Perfeccionista encuentra doce observaciones y exige aplazar la versión. El jefe de proyecto le pide elegir las tres más importantes. El Perfeccionista acepta, el lanzamiento sale a tiempo y las nueve restantes se corrigen en la versión siguiente. El cambio principal: el criterio de «qué bloquea el lanzamiento» ahora se acuerda antes de empezar la revisión."
       },
@@ -4575,7 +4575,7 @@
           "h": "Cómo funciona el test y cómo se calcula el resultado",
           "p": [
             "El test consta de 24 bloques de cuatro afirmaciones. En cada bloque, usted marca la afirmación que más lo describe y la que menos lo describe. Cada afirmación pertenece a uno de los cuatro estilos.",
-            "Para cada estilo se calcula la diferencia entre el número de marcas «más» y «menos»: de −24 a +24. El estilo con el valor más alto es el predominante. El estilo secundario cuenta si su valor es positivo y alcanza al menos el 40 % del predominante (mínimo 3 puntos). En el gráfico hay tres líneas: el «estilo adaptado» (marcas «más»), el «estilo natural» (marcas «menos», invertidas) y el perfil general."
+            "Para cada estilo se calcula la diferencia entre el número de marcas «más» y «menos»: de −24 a +24. El estilo con el valor más alto es el predominante. Calcule el 40 % de la puntuación más alta y redondee el resultado al entero más cercano. El estilo que ocupa el segundo lugar se considera secundario si alcanza ese umbral y obtiene al menos 3 puntos. En el gráfico hay tres líneas: el «estilo adaptado» (marcas «más»), el «estilo natural» (marcas «menos», invertidas) y el perfil general."
           ]
         },
         {
@@ -4626,7 +4626,7 @@
         },
         {
           "q": "¿Qué es el estilo secundario y qué son los perfiles como DI o SC?",
-          "a": "El estilo predominante es el que obtiene más puntos. Si el segundo estilo también está marcado (al menos el 40 % del predominante), se considera secundario y aporta su matiz. Así se obtienen 16 perfiles: cuatro puros (D, I, S, C) y doce combinaciones, como DI o SC."
+          "a": "La primera letra indica el estilo con mayor puntuación. Añadimos una segunda letra si el siguiente estilo obtiene al menos 3 puntos y alcanza el umbral del 40 % de la puntuación más alta. Redondeamos ese umbral al entero más cercano. Hay cuatro perfiles de una letra (D, I, S, C) y doce de dos, como DI o SC."
         },
         {
           "q": "¿Qué significa «perfil equilibrado»?",
@@ -5867,7 +5867,7 @@
       "insideLead": "El orden y los títulos de las secciones son los mismos para los dieciséis perfiles; el texto es distinto para cada uno.",
       "inside": [
         "<b>Cómo leer este informe.</b> Qué describe DISC, qué no describe y hasta dónde llega el informe.",
-        "<b>Su perfil en detalle.</b> Las cuatro escalas con sus porcentajes, el análisis de cada una y la comparación de las dos capas de sus respuestas: el estilo adaptado y el estilo natural.",
+        "<b>Su perfil en detalle.</b> Las cuatro escalas con sus porcentajes, el análisis de cada una y la comparación entre su estilo adaptado y su estilo natural.",
         "<b>Cómo le ven los demás.</b> La primera impresión, lo que se nota al cabo de un mes, cinco puntos ciegos y cómo le perciben las personas de cada estilo.",
         "<b>Sus puntos fuertes y cómo aprovecharlos.</b> Cinco puntos fuertes y una técnica para potenciar cada uno.",
         "<b>Áreas de mejora: cinco prácticas.</b> Qué ocurre, qué hacer y cómo saber que la práctica funciona.",
@@ -5884,7 +5884,7 @@
       "compareHead": ["", "Informe breve", "Informe ampliado"],
       "compare": [
         ["Pregunta", "¿Cuál es mi tipo?", "¿Y qué hago con eso?"],
-        ["Se basa en", "La descripción del perfil", "Sus puntuaciones: escala por escala, las dos capas de sus respuestas y su escala más baja"],
+        ["Se basa en", "La descripción del perfil", "Sus puntuaciones en las cuatro escalas, la comparación de su estilo adaptado con el natural y la escala en la que obtuvo la puntuación más baja"],
         ["Extensión", "Lo esencial de cada tema", "13 secciones, unas 28 páginas"],
         ["Aplicación práctica", "Recomendaciones generales", "Cinco prácticas, un plan de 30 días y la hoja «Lo esencial en una página»"],
         ["Para los demás", "Un enlace a su resultado", "La hoja «Cómo trabajar conmigo», para su jefe y sus compañeros"],
@@ -5948,7 +5948,7 @@
           "button": "Recibir el informe",
           "back": "Comprar sin código",
           "wait": "Comprobando el código…",
-          "note": "Quien le dio o le regaló el código ya ha pagado su informe: usted no tiene que pagar nada. Sin su consentimiento, no le facilitamos su resultado ni su correo electrónico. Al pulsar «Recibir el informe», acepta las {offer}.",
+          "note": "La persona u organización que le dio el código ya pagó su informe. Usted no tiene que pagar nada. Sin su consentimiento, no compartiremos su resultado ni su dirección de correo electrónico con quien le dio el código. Al pulsar «Recibir el informe», acepta las {offer}.",
           "badEmail": "Revise la dirección de correo: a ella enviaremos el informe.",
           "empty": "Introduzca el código de acceso.",
           "done": "Código aceptado. El informe llegará a {to} en pocos minutos. Si no lo ve, revise la carpeta de correo no deseado.",
@@ -5963,7 +5963,7 @@
             "titleNoOrg": "Este código es para el informe de un equipo",
             "text": "Si da su consentimiento, el responsable del equipo recibirá un informe del equipo que incluirá:",
             "list": ["su nombre,", "su perfil DISC,", "sus porcentajes en las cuatro escalas."],
-            "not": "No le facilitamos su informe ampliado, sus respuestas al test ni su correo electrónico.",
+            "not": "El responsable del equipo no recibirá su informe ampliado, sus respuestas al test ni su dirección de correo electrónico.",
             "share": "Recibir el informe y compartir mi resultado",
             "skip": "Recibir el informe sin compartir",
             "note": "El informe le llegará en los dos casos. Puede retirar su consentimiento en cualquier momento escribiendo a {email}; un informe ya enviado al responsable no se puede retirar. Al pulsar un botón, acepta las {offer}, y al pulsar «Recibir el informe y compartir mi resultado», acepta que estos datos se comuniquen a la organización.",
@@ -6249,22 +6249,22 @@
         {
           "h": "Las tres líneas del gráfico",
           "p": [
-            "El perfil general (la línea gruesa con puntos de colores) es la principal. Es la diferencia entre las marcas «más» y «menos» de cada estilo, llevada a una escala de 0 a 24. El punto medio de la escala es 12, y en el gráfico está señalado con una línea de puntos. Un estilo por encima del punto medio se considera marcado; por debajo, poco marcado.",
+            "La línea principal del gráfico, más gruesa y con puntos de colores, representa su perfil general. Es la diferencia entre las marcas «más» y «menos» de cada estilo, llevada a una escala de 0 a 24. El punto medio de la escala es 12, y en el gráfico está señalado con una línea de puntos. Un estilo por encima del punto medio se considera marcado; por debajo, poco marcado.",
             "El estilo adaptado es la línea de las marcas «más»: cómo intenta comportarse en el trabajo, la imagen que mantiene de forma consciente. El estilo natural es la línea de las marcas «menos», invertida: cuantas menos veces rechazó un estilo, más alto está el punto. Se acerca más al comportamiento sin esfuerzo, «en automático», por ejemplo bajo presión o en una situación desconocida.",
-            "Si las tres líneas coinciden, se comporta más o menos igual en cualquier entorno. Si el estilo adaptado y el natural divergen, no es un problema, sino una pista: algún estilo lo activa a fuerza de voluntad. Casi siempre significa que el rol exige un comportamiento que no le resulta natural y que le consume energía."
+            "Si las tres líneas tienen una forma parecida, su manera de actuar es bastante similar en distintas situaciones. Si la línea del estilo adaptado y la del natural siguen patrones diferentes, piense en qué situaciones de trabajo tiene que actuar de una manera poco habitual para usted. Esto puede exigirle un esfuerzo adicional."
           ]
         },
         {
           "h": "Estilo predominante y estilo secundario",
           "p": [
-            "El estilo predominante es el que tiene el valor final más alto. Es la primera letra del perfil y la base de la descripción. El estilo secundario cuenta si su valor es positivo y alcanza al menos el 40 % del predominante (mínimo 3 puntos en la escala «bruta» de −24 a +24). Se convierte en la segunda letra y añade un matiz a la descripción: un D con secundario I (DI) convence con ímpetu y entusiasmo; un D con secundario C (DC), con exigencia y argumentos.",
-            "El orden de las letras importa: DI e ID son perfiles distintos. En DI el estilo predominante es la dominancia y la influencia ayuda; en ID la persona es ante todo sociable e inspiradora, y el empuje se activa cuando hace falta. Si el segundo estilo tiene un valor negativo o claramente inferior al predominante, el perfil se queda «puro»: D, I, S o C."
+            "El estilo predominante es el que tiene el valor final más alto. Es la primera letra del perfil y la base de la descripción. Calcule el 40 % de la puntuación más alta y redondee el resultado al entero más cercano. El estilo que ocupa el segundo lugar se considera secundario si alcanza ese umbral y obtiene al menos 3 puntos en la escala de −24 a +24. Se convierte en la segunda letra y añade un matiz a la descripción: un D con secundario I (DI) convence con ímpetu y entusiasmo; un D con secundario C (DC), con exigencia y argumentos.",
+            "El orden de las letras importa. En el perfil DI, la dominancia ocupa el primer lugar y la influencia, el segundo. En el perfil ID ocurre al revés. Si el segundo estilo no alcanza la puntuación requerida, el perfil se indica con una sola letra (D, I, S o C)."
           ]
         },
         {
           "h": "Qué significan los porcentajes",
           "p": [
-            "Los porcentajes de las cuatro escalas son el mismo valor final llevado a una escala de 0 a 100: −24 corresponde al 0 %; 0, al 50 %; +24, al 100 %. Un valor por encima del 50 % indica que eligió ese estilo más veces de las que lo rechazó; por debajo del 50 %, lo contrario. No es «qué porcentaje de D hay en mí», sino una medida de cuán característico es ese estilo para usted en comparación con los otros tres.",
+            "La puntuación de cada estilo se convierte por separado en un porcentaje y se redondea al entero más cercano. En esta escala, −24 puntos equivalen al 0 %, 0 puntos al 50 % y +24 puntos al 100 %. Si el valor supera el 50 %, marcó las frases de ese estilo más veces como «lo que más se parece a mí» que como «lo que menos se parece a mí». Por debajo del 50 % ocurre lo contrario. Cada porcentaje indica su posición en una escala distinta, por lo que los cuatro valores no tienen por qué sumar el 100 %.",
             "La suma de los valores «brutos» de los cuatro estilos siempre es cero: el test compara los estilos entre sí, no los mide por separado. Por eso un resultado alto en un estilo implica necesariamente uno bajo en otro. Normalmente los opuestos son D y S, o bien I y C: están en extremos distintos de los ejes de ritmo y foco."
           ]
         },
@@ -7140,8 +7140,8 @@
         "least": "«Menos»",
         "net": "Total",
         "sum": "Suma",
-        "sumNote": "Cada columna suma 24: en cada uno de los 24 bloques hay una marca «más» y una marca «menos».",
-        "errEmpty": "Complete las ocho cifras: para cada estilo, las marcas «más» y las marcas «menos».",
+        "sumNote": "Las columnas «Más» y «Menos» deben sumar 24 cada una, porque en cada bloque se marca una opción de cada tipo.",
+        "errEmpty": "Complete los ocho campos. Para cada estilo, indique cuántas veces marcó «Más» y cuántas marcó «Menos».",
         "errSum": "La columna {col} suma {n}, pero debe sumar 24. Revise el cálculo con la clave.",
         "errStyle": "En el estilo {k}, las marcas «más» y «menos» suman más de 24, y eso no es posible. Revise el cálculo.",
         "button": "Ver el resultado",
@@ -7181,7 +7181,7 @@
       "entry": "Introducir mis puntuaciones",
       "exampleTitle": "Ejemplo de puntuación del test DISC",
       "example": "En el primer bloque, imagine que marca «Decidido/a» como «más» y «Paciente» como «menos». Según la clave, la segunda fila corresponde a D y la cuarta a S. Sume una marca en la columna «más» de D y otra en la columna «menos» de S.",
-      "sumExample": "Si al terminar los 24 bloques tiene 9 marcas «más» y 3 «menos» en D, la puntuación de D es 9 − 3 = 6. Introduzca el 9 y el 3 por separado. Cada columna debe sumar 24.",
+      "sumExample": "Si al terminar los 24 bloques tiene 9 marcas «más» y 3 «menos» en D, la puntuación de D es 9 − 3 = 6. Introduzca el 9 y el 3 por separado. Las columnas «más» y «menos» deben sumar 24 cada una.",
       "exerciseTitle": "Dinámica de equipo de 10 minutos con el test DISC",
       "exercise": "Una vez calculados los resultados, dediquen dos minutos a anotar qué necesita cada persona si se adelanta una fecha de entrega. En parejas, prueben durante cinco minutos dos maneras de pedir ayuda. En los tres minutos finales, acuerden un cambio para el próximo proyecto. Cada participante puede reservarse sus puntuaciones.",
       "exerciseLink": "Cuestionario DISC para imprimir y dinámica de 10 minutos",
@@ -7202,7 +7202,7 @@
         {
           "h": "Cuándo hace falta la versión en papel",
           "p": [
-            "El test en papel resulta práctico en una formación o una sesión estratégica en la que no todos los participantes tienen un dispositivo a mano, en un grupo de estudio y también donde no se puede usar el teléfono. A algunas personas les resulta más fácil concentrarse en papel: marcó, pasó la página y no se distrajo con las notificaciones.",
+            "El test en papel resulta práctico en una formación o una sesión estratégica en la que no todos los participantes tienen un dispositivo a mano, en un grupo de estudio y también donde no se puede usar el teléfono. A algunas personas les resulta más fácil concentrarse con la versión en papel. Marcan sus respuestas y pasan de página sin distraerse con las notificaciones.",
             "Si los participantes sí tienen el teléfono a mano, la versión online es más sencilla: calcula el resultado sola, dibuja el gráfico y da un enlace que se puede compartir. Para el equipo hay además un panel de administración donde se reúnen los resultados de todos los participantes."
           ]
         },
@@ -7210,7 +7210,7 @@
           "h": "Cómo completarlo y calcular el resultado",
           "p": [
             "En cada bloque marque la afirmación que más lo describe y la que menos lo describe. Responda según su comportamiento habitual en el trabajo y no lo piense demasiado. Después, con la clave, anote las letras de los estilos junto a las marcas y cuente para cada estilo el número de marcas «más» y «menos».",
-            "La diferencia entre ambas es el total del estilo, de −24 a +24. El estilo con el total más alto es el predominante; si el segundo total más alto es positivo y alcanza al menos el 40 % del predominante (mínimo 3), es el estilo secundario. Así se obtiene un perfil de una o dos letras, por ejemplo D o DI; su descripción está en el archivo, y la interpretación detallada con ejemplos, en una página aparte."
+            "La diferencia entre ambas es el total del estilo, de −24 a +24. El estilo con el total más alto es el predominante. Calcule el 40 % de la puntuación más alta y redondee el resultado al entero más cercano. El estilo que ocupa el segundo lugar se considera secundario si alcanza ese umbral y obtiene al menos 3 puntos. Así se obtiene un perfil de una o dos letras, por ejemplo D o DI; su descripción está en el archivo, y la interpretación detallada con ejemplos, en una página aparte."
           ]
         },
         {
@@ -7333,12 +7333,12 @@
       "title": "DISC vs MBTI: diferencias, cuál elegir y qué papel juega Big Five",
       "description": "Comparación de DISC, MBTI y Big Five: qué mide cada modelo, cuántos tipos, su confiabilidad, dónde se aplican y qué test elegir. Test DISC gratis online.",
       "h1": "DISC vs MBTI: en qué se diferencian",
-      "lead": "DISC y MBTI son las dos tipologías más conocidas en el trabajo con equipos, y se confunden constantemente. Ambas dan cuatro letras, ambas hablan de «tipos», pero miden cosas distintas y responden a preguntas distintas. A continuación, una comparación breve, también con los «Cinco grandes» (Big Five), y un consejo práctico sobre cuál elegir.",
+      "lead": "Es fácil confundir DISC y MBTI. Ambos nombres tienen cuatro letras y ambos modelos hablan de «tipos», pero miden cosas distintas. El resultado del MBTI tiene cuatro letras y el perfil DISC, una o dos. A continuación, una comparación breve, también con los «Cinco grandes» (Big Five), y un consejo práctico sobre cuál elegir.",
       "sections": [
         {
           "h": "Qué mide cada modelo",
           "p": [
-            "DISC describe el comportamiento observable: cómo actúa una persona, cómo se comunica y cómo toma decisiones, en cuatro escalas: dominancia, influencia, estabilidad y cumplimiento. El resultado es el estilo predominante y el secundario, 16 perfiles en total. El modelo es deliberadamente sencillo y se centra en el trabajo: qué necesita usted de sus compañeros y qué necesitan ellos de usted.",
+            "DISC describe el comportamiento observable: cómo actúa una persona, cómo se comunica y cómo toma decisiones, en cuatro escalas: dominancia, influencia, estabilidad y cumplimiento. El resultado indica el estilo predominante y, si lo hay, el secundario. En total hay 16 perfiles posibles. El modelo es deliberadamente sencillo y se centra en el trabajo: qué necesita usted de sus compañeros y qué necesitan ellos de usted.",
             "MBTI (Myers-Briggs Type Indicator) reparte a las personas en 16 tipos a partir de cuatro dicotomías: extraversión – introversión, sensación – intuición, pensamiento – sentimiento, juicio – percepción. Es un modelo de preferencias en la percepción y la toma de decisiones que surgió de la tipología de Jung. Un tipo como INTJ o ESFP dice cómo la persona recibe la información y qué le importa, no cómo se comporta en una reunión.",
             "Los «Cinco grandes» (Big Five) no son una tipología, sino cinco rasgos continuos: apertura a la experiencia, responsabilidad, extraversión, amabilidad y neuroticismo. Es el estándar científico de la psicología de la personalidad: tiene la mejor confiabilidad y capacidad predictiva, pero un resultado en forma de cinco escalas es más difícil de convertir en recomendaciones prácticas."
           ]
@@ -7379,7 +7379,7 @@
         "head": ["Criterio", "DISC", "MBTI", "Big Five"],
         "rows": [
           ["Qué describe", "Estilo de comportamiento en el trabajo", "Preferencias en la percepción y la toma de decisiones", "Rasgos de personalidad"],
-          ["Resultado", "Estilo predominante y secundario, 16 perfiles", "Uno de 16 tipos, por ejemplo INTJ", "Cinco escalas en porcentaje"],
+          ["Resultado", "Uno de 16 perfiles, con un estilo predominante y, en algunos casos, uno secundario", "Uno de 16 tipos, por ejemplo INTJ", "Cinco escalas en porcentaje"],
           ["Formato del test", "24 bloques «más – menos», unos 10 minutos", "60–90 preguntas, 15–25 minutos", "De 10 a 120 preguntas con valoración en una escala"],
           ["Uso principal", "Equipos, dirección, ventas, feedback", "Autoconocimiento, orientación profesional", "Investigación, selección, predicción del comportamiento"],
           ["Base científica", "Modelo de Marston (1928); confiabilidad moderada, alta practicidad", "Jung (1921), Myers y Briggs (década de 1940); criticado por la baja reproducibilidad del tipo", "Enfoque léxico y análisis factorial; el modelo más contrastado"],
@@ -7479,7 +7479,7 @@
           }
         },
         "II": {
-          "summary": "Dos personas a las que les gustan la gente, las ideas y la atención. Juntas se divierten y todo les resulta fácil, pero alguien tiene que vigilar los plazos y los detalles.",
+          "summary": "Dos personas que disfrutan del trato con los demás, de las ideas nuevas y de ser el centro de atención. Se divierten trabajando juntas, aunque alguien tiene que estar pendiente de los plazos y los detalles.",
           "text": "La combinación I e I es energía, optimismo y un torrente de ideas. Se entienden enseguida, se apoyan mutuamente y crean a su alrededor un ambiente en el que dan ganas de trabajar. Los problemas se ven desde fuera: se han hecho promesas, se han olvidado los plazos y nadie ha revisado los detalles. Otra trampa es la competencia por la atención: ambos quieren ser el centro, y la conversación se convierte en dos monólogos. Esta combinación necesita un ancla externa: acuerdos por escrito, un calendario y un compañero con C o S marcado.",
           "common": ["Sociabilidad y facilidad para el contacto", "Optimismo y fe en las ideas", "Aversión a las formalidades y a la rutina"],
           "friction": ["Ambos hablan, nadie escucha", "Promesas sin plan: los plazos y los detalles se quedan en el aire", "Los conflictos se callan para no estropear el buen ambiente"],
@@ -7495,7 +7495,7 @@
           }
         },
         "IS": {
-          "summary": "Una combinación cálida y cordial: I inspira, S apoya. Buena para el ambiente y los clientes, peor para las decisiones difíciles.",
+          "summary": "La persona de estilo I inspira y la de estilo S brinda apoyo. Juntas favorecen un buen ambiente de trabajo y una relación cercana con los clientes. Tomar decisiones difíciles puede costarles más.",
           "text": "A I y S los une el foco en las personas: a ambos les importan las relaciones, el ambiente y el reconocimiento. La diferencia está en el ritmo: I es rápido, espontáneo y le gusta lo nuevo; S es pausado y prefiere el orden conocido. Juntos crean el entorno más cordial del equipo, pero les cuesta tomar decisiones duras, evitan las conversaciones desagradables y pueden dejar que un problema se alargue con tal de no ofender a nadie. I es capaz de animar a S a cambiar; S, de frenar a I ante las promesas impulsivas.",
           "common": ["Atención a las personas y las relaciones", "Búsqueda del acuerdo y de un buen ambiente", "Disposición a ayudar y a apoyar"],
           "friction": ["I cambia los planes sobre la marcha y eso desconcierta a S", "Ambos evitan el conflicto y los problemas se acumulan", "I habla mucho, S cede y calla sus necesidades"],
@@ -7728,7 +7728,7 @@
     "home": {
       "getTitle": "Qué obtendrá",
       "get": [
-        "Su estilo predominante y su estilo secundario, y el nombre de su perfil, uno de 16",
+        "Su perfil DISC (uno de los 16 posibles), su estilo predominante y, si lo hay, su estilo secundario",
         "Un gráfico con tres líneas y la intensidad de cada estilo en porcentaje",
         "Puntos fuertes, áreas de mejora, motivación y comportamiento bajo estrés",
         "Consejos sobre cómo comunicarse y trabajar mejor con usted",
@@ -7739,9 +7739,9 @@
       "faqTitle": "El test en pocas palabras",
       "faq": [
         { "q": "¿Cuánto dura el test?", "a": "Unos diez minutos: 24 bloques de cuatro afirmaciones." },
-        { "q": "¿Es gratis?", "a": "Sí: el test y el resultado son gratuitos, sin registro y sin publicidad. Solo es de pago el perfil DISC ampliado, y es opcional." },
+        { "q": "¿Es gratis?", "a": "Sí. El test y el resumen de sus resultados son gratuitos, sin registro ni publicidad de terceros. Si desea más información, puede comprar uno de los dos informes personalizados en PDF." },
         { "q": "¿Hay respuestas correctas?", "a": "No. Cualquier perfil es normal; responda según cómo se comporta habitualmente en el trabajo, no según cómo le gustaría comportarse." },
-        { "q": "¿Puede hacer el test todo un equipo?", "a": "Sí: cada persona hace el test desde el enlace, y los resultados se reúnen en el panel de administración." }
+        { "q": "¿Puede hacer el test todo un equipo?", "a": "Sí. Envíe el enlace del test a su equipo. Cada persona decide si comparte su resultado. Puede añadir al panel de administración los enlaces que reciba." }
       ],
       "profilesTitle": "Los 16 perfiles DISC"
     },
@@ -7750,7 +7750,7 @@
         {
           "h": "Cómo cuatro estilos dan lugar a 16 perfiles",
           "p": [
-            "Para cada estilo, el test calcula la diferencia entre las marcas «lo que más se parece a mí» y «lo que menos se parece a mí»: de −24 a +24. El estilo con el valor más alto pasa a ser el predominante, es decir, la primera letra del perfil. El estilo que queda en segundo lugar cuenta como secundario si su valor es positivo, alcanza al menos el 40 % del predominante y no baja de 3 puntos. En ese caso se convierte en la segunda letra.",
+            "Para cada estilo, el test calcula la diferencia entre las marcas «lo que más se parece a mí» y «lo que menos se parece a mí»: de −24 a +24. El estilo con el valor más alto pasa a ser el predominante, es decir, la primera letra del perfil. Calcule el 40 % de la puntuación más alta y redondee el resultado al entero más cercano. El estilo que ocupa el segundo lugar se considera secundario si alcanza ese umbral y obtiene al menos 3 puntos. En ese caso se convierte en la segunda letra.",
             "Si el segundo estilo no llega a ese umbral, el perfil es «puro»: D, I, S o C. Si lo alcanza, se obtiene una de las doce combinaciones. Los cuatro perfiles puros y las doce combinaciones suman los 16 perfiles de la tabla anterior."
           ]
         },
@@ -7763,7 +7763,7 @@
         },
         {
           "h": "Cómo descubrir su perfil",
-          "p": ["Haga el test gratuito: 24 bloques de cuatro afirmaciones, unos 10 minutos. En la pantalla de resultado verá el gráfico, su estilo predominante y el secundario, y un enlace a la página de su perfil: compatibilidad con los demás estilos y consejos sobre cómo trabajar y comunicarse mejor."]
+          "p": ["Haga el test gratuito: 24 bloques de cuatro afirmaciones, unos 10 minutos. En la pantalla de resultado verá el gráfico, su estilo predominante, el secundario si lo hay y un enlace a la página de su perfil: compatibilidad con los demás estilos y consejos sobre cómo trabajar y comunicarse mejor."]
         }
       ]
     }
@@ -7807,12 +7807,12 @@
     "test.leastHead": "Lo que menos<br>se parece a mí",
     "test.mostAria": "Más parecido a mí: {t}",
     "test.leastAria": "Menos parecido a mí: {t}",
-    "test.ask1": "¿Qué se parece <b>más</b> a usted?",
-    "test.ask2": "¿Y qué se parece <b>menos</b> a usted?",
+    "test.ask1": "¿Qué afirmación se ajusta <b>más</b> a su forma de actuar?",
+    "test.ask2": "¿Y cuál se ajusta <b>menos</b>?",
     "test.askDone": "Listo. Haga clic en «{next}»",
     "test.needMost": "Marque también lo que más se parece a usted",
     "test.needLeast": "Marque también lo que menos se parece a usted",
-    "test.needBoth": "Marque lo que más y lo que menos se parece a usted",
+    "test.needBoth": "Marque dos afirmaciones distintas. Elija la que más se ajusta a su forma de actuar y la que menos.",
     "test.mostTag": "se parece más",
     "test.leastTag": "se parece menos",
     "test.done": "{n} % completado",
@@ -7973,7 +7973,7 @@
     "pages.profile.more": "Más sobre el perfil «{name}»",
     "pages.profile.careers": "Roles y tareas adecuados",
     "pages.profile.team": "En el equipo",
-    "pages.profile.with": "Cómo comunicarse con los demás estilos",
+    "pages.profile.with": "Cómo comunicarse con personas de cada estilo DISC",
     "pages.profile.withKey": "Con {name} ({key})",
     "pages.profile.compatLink": "Compatibilidad de estilos DISC: todas las combinaciones →",
     "pages.profile.vs": "En qué se diferencia de perfiles similares",
@@ -8099,7 +8099,7 @@
     "print.countLeast": "Marcas «menos»",
     "print.countNet": "Total (diferencia)",
     "print.decodeTitle": "Cómo determinar el perfil",
-    "print.decodeText": "El estilo predominante es el que tiene el total más alto. Si el segundo total más alto es positivo y alcanza al menos el 40 % del predominante (mínimo 3 puntos), es el estilo secundario. El perfil se indica con una letra (por ejemplo, D) o con dos (por ejemplo, DI: predominante D, secundario I). Si ningún total supera 2, el perfil es equilibrado: los estilos están expresados de forma parecida.",
+    "print.decodeText": "El estilo predominante es el que tiene el total más alto. Calcule el 40 % del total más alto y redondee al entero más cercano. El estilo que queda segundo es secundario si alcanza ese umbral y suma al menos 3 puntos. El perfil se indica con una letra (por ejemplo, D) o con dos (por ejemplo, DI: predominante D, secundario I). Si ningún total supera 2, el perfil es equilibrado: los estilos están expresados de forma parecida.",
     "print.profilesTitle": "Los 16 perfiles DISC",
     "print.online": "Versión online con cálculo automático, gráfico e informe detallado: {url}",
 

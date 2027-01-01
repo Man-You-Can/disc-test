@@ -31,18 +31,18 @@
     { "C": "Disciplined", "D": "Demanding", "I": "Talkative", "S": "Friendly" },
     { "S": "I avoid conflict", "I": "I express my feelings easily", "C": "I weigh every word", "D": "I say exactly what I think" },
     { "D": "Strong-willed", "I": "Enthusiastic", "S": "Modest", "C": "Meticulous" },
-    { "I": "I energize people", "C": "I keep a close eye on quality", "D": "I take responsibility", "S": "I help the team" },
-    { "C": "Rational", "S": "Consistent", "I": "Quick to join in", "D": "Bold" },
+    { "I": "My energy rubs off on others", "C": "I keep a close eye on quality", "D": "I take responsibility", "S": "I help the team" },
+    { "C": "Rational", "S": "Consistent", "I": "I’m quick to join in when others make plans", "D": "Bold" },
     { "S": "I focus on stability", "D": "I focus on results", "C": "I focus on quality", "I": "I focus on communication" },
-    { "D": "Impatient", "C": "Overly critical", "S": "Slow to accept change", "I": "Impulsive" },
-    { "I": "I trust people", "S": "I stay loyal", "D": "I take risks", "C": "I follow standards" },
+    { "D": "Impatient", "C": "Overly critical", "S": "I’m slow to adjust to change", "I": "Impulsive" },
+    { "I": "I trust people", "S": "I stay loyal to my team", "D": "I take risks", "C": "I follow standards" },
     { "C": "Reserved", "I": "Charismatic", "S": "Gentle", "D": "Assertive" },
-    { "S": "I don’t jump to conclusions", "C": "I clarify every requirement", "D": "I get straight down to business", "I": "I find common ground easily" },
+    { "S": "I don’t jump to conclusions", "C": "I make sure all the conditions are clear", "D": "I get straight down to business", "I": "I get along with people easily" },
     { "D": "Self-confident", "S": "Tactful", "I": "Eloquent", "C": "Organized" },
-    { "I": "I like to speak in public", "D": "I like to lead", "C": "I like to analyze", "S": "I like to help" },
+    { "I": "I like to speak in public", "D": "I like to lead", "C": "I like to analyze things", "S": "I like to help" },
     { "C": "Thorough", "S": "Caring", "I": "Outgoing", "D": "Goal-driven" },
     { "S": "I accept things as they are", "I": "I quickly get excited about new ideas", "D": "I defend my point of view", "C": "I insist on accuracy" },
-    { "D": "Authoritative", "C": "Logical", "I": "Lively", "S": "Steady" }
+    { "D": "People respect my judgment", "C": "Logical", "I": "Lively", "S": "Steady" }
   ],
   "styles": {
     "D": {
@@ -85,12 +85,12 @@
   "profiles": {
     "D": {
       "name": "Achiever",
-      "summary": "You go straight for the goal, and fast. You take the initiative, decide without long debates and don’t mind pushback. You want to stay in control and see results you can measure.",
+      "summary": "Once you know what you want to achieve, you move quickly. You take the initiative, make decisions without lengthy debate and don’t mind pushback. You like to stay in control and see measurable results.",
       "careers": ["Department or project head", "Entrepreneur, founder", "Crisis manager", "Sales leader, negotiator", "Chief operating officer"],
       "team": "Steps up to lead even when nobody asked them to, sets goals and pushes the team toward results. Invaluable when someone has to make an unpopular call or pull a project out of a crisis. The team moves fast with them, though not always comfortably, so make sure the cautious voices get heard too.",
       "with": {
         "D": "With another D, split up responsibilities in advance and argue about criteria, not about who’s in charge.",
-        "I": "Take two minutes for the person before you get down to business, and recognize their contribution out loud.",
+        "I": "Spend a couple of minutes catching up before you get down to business. Let your colleague know what you appreciate about their work.",
         "S": "Slow down, give notice before changes and wait for an answer without filling the pause.",
         "C": "Back your decisions with facts and give them time to check. For a C, that isn’t stalling; it’s the job."
       },
@@ -100,7 +100,7 @@
         "lead": "As a leader, the Achiever sets ambitious goals, decides quickly and takes the blame when things fail. The team knows where it’s going and gets there fast. The weak spot: they decide for everyone. They don’t ask for input, they interrupt, and they take silence as agreement. Independent, assertive people thrive on their team, while cautious, thoughtful ones fade into the background or leave altogether.",
         "managed": "The Achiever needs a manager who sets the goal and stays out of how they reach it. They value directness, quick answers and credit for results rather than effort. Micromanagement, slow approvals and vague assignments irritate them and tempt them to go around the system. A clear deal works well: here’s the goal, here are the limits, here’s the deadline, the rest is up to you.",
         "pressure": "Under pressure the Achiever goes faster and harder. They talk in shorter, sharper sentences, start doing other people’s work and take decisions out of others’ hands. In conflict they go on the attack and treat the argument as a contest to win. They cool off fast and rarely hold a grudge, but other people remember what was said longer than they do.",
-        "develop": ["Asking “What do you think?” before announcing their own decision", "Telling colleagues’ caution apart from sabotage", "Noticing and naming other people’s contributions, not just the result", "Finishing the boring part of the work or honestly delegating it"],
+        "develop": ["Asking “What do you think?” before announcing a decision", "Telling colleagues’ caution apart from sabotage", "Noticing and naming other people’s contributions, not just the result", "Finishing the boring part of the work or honestly delegating it"],
         "agree": "Keep it short and to the point with the Achiever: goal, benefit, options, deadline. Don’t argue with them emotionally. Use facts, and offer a choice instead of a single solution. If you need to stop them, show how rushing puts the result at risk. That’s an argument they’ll hear.",
         "example": "A project is a month behind. The Achiever gathers the team, reassigns tasks in 10 minutes, cuts two approval steps and calls the client personally. A week later the project is back on schedule, but two team members complain that nobody asked them, and in the rush a mistake in the contract slipped through. They could have gotten the same result without the fallout by spending another half hour on one question: “What risks am I not seeing?”"
       },
@@ -114,7 +114,7 @@
       "with": {
         "D": "Get to the point, lead with the result and save the feelings for later.",
         "I": "Agree on who takes notes, and end the conversation with a to-do list and deadlines.",
-        "S": "Don’t change plans on the fly, and ask for their opinion directly. An S won’t volunteer it.",
+        "S": "Give your colleague advance notice of any changes. Ask what they think, since they may wait to be asked.",
         "C": "Come with the facts, give them time to think, and don’t mistake checking details for a no."
       },
       "deep": {
@@ -123,7 +123,7 @@
         "lead": "In charge, the Enthusiast sets the tone: they praise people, celebrate wins, get everyone excited about an idea and give people freedom. The team loves them and will go the extra mile as long as it believes in the goal. Consistency is where they struggle: they reshuffle priorities for every new idea, avoid uncomfortable conversations and may forget what they promised last week.",
         "managed": "The Enthusiast does best with a manager who recognizes their wins out loud and lets them work with people. They struggle when they work alone or under dry, rigid supervision. It helps when a manager gives the work some structure, writing down agreements and setting interim deadlines, but does it as a partner, not a watchdog.",
         "pressure": "Under pressure the Enthusiast talks more and faster, looks for support and allies, and may promise things they won’t have time to deliver. Public criticism hits them hard, and they take it as a sign that people no longer like them. In conflict they’d rather smooth things over or laugh it off. If they’re really hurt, they flare up but get over it quickly.",
-        "develop": ["Writing down agreements and deadlines right away instead of keeping them in their head", "Taking one idea all the way to a result before starting the next", "Checking the facts before sharing them with people", "Saying unpleasant things directly, before the problem grows"],
+        "develop": ["Writing down agreements and deadlines right away instead of relying on memory", "Taking one idea all the way to a result before starting the next", "Checking the facts before sharing them with people", "Saying unpleasant things directly, before the problem grows"],
         "agree": "When you’re working something out with the Enthusiast, start with a lively conversation and their ideas, and save the details for the end. Show how the decision will affect people and what success will look like. Afterward, send a written recap with specific dates. They’ll happily agree in person, but without a record they may forget.",
         "example": "In one evening the Enthusiast sets up a joint promotion with a partner, and the next day tells the whole company about it. The marketing team finds out the dates from the company chat, and the budget hasn’t been approved. The promotion still works, thanks to their energy, but it takes a scramble. If they had brought in a high-C colleague from the start, that colleague could have drawn up a plan in an hour, and the enthusiasm would have been just as strong."
       },
@@ -138,7 +138,7 @@
         "D": "Speak up about disagreement right away and keep it short. Ask for clear priorities instead of guessing.",
         "I": "Set your boundaries out loud and ask for a plan. An idea alone isn’t enough for you.",
         "S": "Set deadlines for each other and take turns being the one who decides.",
-        "C": "Take their critical comments as care for quality, and suggest changes in small steps."
+        "C": "Keep in mind that critical feedback may come from a desire to get things right. Suggest making changes one step at a time."
       },
       "deep": {
         "vs": "The Anchor is a pure S: stability and relationships come first. In the Diplomat (SI), that calm comes with sociability; in the Specialist (SC), with a love of rules; in the Implementer (SD), with persistence toward a goal. The Anchor holds the middle ground. They don’t rush ahead, seek attention or build systems. They just make sure everything works and people feel secure. Next to the Expert (CS) and the Mentor (IS), stability matters more to them than either precision or socializing.",
@@ -160,7 +160,7 @@
       "with": {
         "D": "Offer a “good enough for now” option, and report risks briefly, with their consequences.",
         "I": "Start by acknowledging the idea, and explain your conclusions in plain language.",
-        "S": "Soften criticism and acknowledge their contribution out loud. For an S, the atmosphere is part of the result.",
+        "S": "Give feedback tactfully and acknowledge your colleague’s contribution. How the conversation feels can matter as much as what you say.",
         "C": "Agree up front on what quality is good enough, and put a time limit on analysis."
       },
       "deep": {
@@ -169,7 +169,7 @@
         "lead": "When the Analyst leads, they build processes, set clear standards and make well-grounded decisions. Their team has little chaos and little rework. The downside: they’re slow to decide, keep control of the details, criticize more than they praise and may miss that people need more warmth and recognition.",
         "managed": "What the Analyst wants from a manager: clear tasks in writing, explained quality criteria and no demands for an answer “right now.” They value competence and logic more than charisma. Vague instructions, requirements that change with no explanation and criticism without specifics erode their trust fastest.",
         "pressure": "Under pressure the Analyst retreats into details: they double-check, gather more data, put off the decision and turn withdrawn and critical. In conflict they argue with evidence and quote the rules. If that doesn’t work, they go quiet and hold their position. They read the other side’s emotional pressure as a sign of a weak case.",
-        "develop": ["Making decisions on incomplete information when a mistake would cost little", "Separating what matters from what doesn’t, and not polishing what’s already good enough", "Starting feedback with what was done well", "Sharing work in progress, not just finished results"],
+        "develop": ["Making decisions with limited information when the stakes are low", "Separating what matters from what doesn’t, and not polishing what’s already good enough", "Starting feedback with what was done well", "Sharing work in progress, not just finished results"],
         "agree": "Come to the Analyst with numbers, documents and clear logic. Send materials ahead of time so they can study them. Answer their questions, even the ones that seem petty. That’s how they check whether a decision has been thought through. If you’re rushing them, explain why speed matters more here than a full review.",
         "example": "Before a client report goes out, the Analyst spots a 3% discrepancy in the data. The manager says, “Just send it as is. Nobody will notice.” The Analyst spends three hours tracking down the cause and finds an error in the data export that would have skewed every future report. The deadline slips by half a day, and this time they were right to hold their ground. But on another day the same habit will stall a project over a comma in an appendix."
       },
@@ -181,10 +181,10 @@
       "careers": ["Founder, startup CEO", "Sales director", "Head of new product launches and market entry", "Public-facing leader, speaker", "Commercial negotiator"],
       "team": "Gets things off the ground: sets an ambitious goal, finds allies and leads the way. Especially valuable at the start of a project and in negotiations that need drive and charm at once. Over the long haul they need high-S and high-C colleagues to see things through and check the details.",
       "with": {
-        "D": "Divide up areas of influence and don’t compete for the spotlight. Two leaders need separate fronts.",
+        "D": "Agree on what each of you will lead so you both have room to take the initiative.",
         "I": "Ride the shared excitement, but finish with a to-do list that has owners and deadlines.",
         "S": "Ease off the pressure, warn them before changes and don’t take silence for agreement.",
-        "C": "Give them facts and time. A C protects your pace from mistakes rather than slowing it."
+        "C": "Share the facts and allow time for a review. Catching mistakes early can save you time later."
       },
       "deep": {
         "vs": "The Pioneer differs from the Motivator (ID) in the order of the letters: their drive comes before their charm. The Motivator wants to win people over and then reach the goal. The Pioneer wants to reach the goal and wins people over along the way. Next to the pure Achiever (D), the Pioneer is better at negotiating and building rapport. Next to the Strategist (DC), they’re faster and more willing to take risks without a full analysis.",
@@ -200,7 +200,7 @@
     },
     "DC": {
       "name": "Strategist",
-      "summary": "Results through quality: you’re demanding of yourself and others, think in systems and don’t decide without solid reasons. You’re strong at complex tasks but can come across as cold and overly critical.",
+      "summary": "You set high standards for yourself and others. You look at how the pieces fit together and want sound reasons for a decision. You handle complex work well, though others may find you distant or overly critical.",
       "careers": ["Manager of complex projects", "Business development director, strategist", "Head of an engineering or analytics team", "Management consultant", "Chief financial officer"],
       "team": "Combines drive and quality: sets a high bar and clears it, thinks in systems and spots risks before others do. They keep the team focused and productive, but people may find them cold and feel constantly judged. They should recognize people’s contributions more often and explain decisions instead of only making demands.",
       "with": {
@@ -223,11 +223,11 @@
     },
     "DS": {
       "name": "Doer",
-      "summary": "Persistence and reliability: you push steadily toward the goal without making a fuss, and you finish what you start. You value independence and stability at once, which is a rare combination.",
+      "summary": "You work steadily toward a goal and finish what you start without making a fuss. You value the freedom to decide how to work and the reassurance of knowing what to expect.",
       "careers": ["Head of production or operations", "Implementation project manager", "Head of a service department", "Entrepreneur in a stable business", "Middle manager in a large company"],
-      "team": "The workhorse: takes on a task and sees it through without fuss, doesn’t quit halfway and keeps their word. A rare mix of independence and reliability makes them someone a manager can lean on. Others may see them as stubborn and closed off, so they’d do well to talk through their plans more often and hear out other options.",
+      "team": "They take responsibility for a task, see it through and keep their word. A rare mix of independence and reliability makes them someone a manager can lean on. Others may see them as stubborn and closed off, so they’d do well to talk through their plans more often and hear out other options.",
       "with": {
-        "D": "Agree on the goal and the deadline, but keep the route your call. Micromanagement kills your motivation.",
+        "D": "Agree on the goal and deadline, then ask for the freedom to decide how to get there. Too much oversight can sap your motivation.",
         "I": "Don’t brush off their ideas as idle talk, but do ask for a concrete plan.",
         "S": "Make the call yourself, but explain it and give them time to adjust.",
         "C": "Recognize the value of checking, and agree on the criteria for “done” up front."
@@ -238,7 +238,7 @@
         "lead": "The Doer leads calmly, firmly and consistently: they hand out tasks, check that they get done and work alongside the team. People know what to expect from them. Stubbornness and reserve hold them back: they rarely explain their plans, are slow to change a decision and may miss that the team needs discussion and recognition.",
         "managed": "The Doer needs a manager who sets a clear task and trusts them to deliver. They value agreements that stick: if the goal changes, they need to understand why. Frequent changes of course, oversight of every step and tasks with no concrete result drain their motivation.",
         "pressure": "When pressure mounts, the Doer digs in: works more, talks less and sticks to the chosen path even after the situation has changed. In conflict they don’t make noise, but they don’t give in either, and they may quietly do things their own way. From the outside it looks like stubbornness. From the inside it feels like commitment to a decision.",
-        "develop": ["Talking through plans out loud so the team sees the logic", "Revisiting a decision when circumstances change", "Asking colleagues for their views before taking action", "Delegating, even what’s faster to do themselves"],
+        "develop": ["Explaining the reasoning behind a plan to the team", "Revisiting a decision when circumstances change", "Asking colleagues for their views before taking action", "Delegating, even what’s faster to do themselves"],
         "agree": "Be specific with the Doer: what needs doing, by when and with what resources. Don’t bury them in justifications, and don’t change an agreement without a reason. If you want them to change their approach, show them the facts and give them time to think it over. Pressed on the spot, they’re more likely to say no.",
         "example": "The Doer is handed a rollout that has already failed twice. Instead of giving presentations, they make a list of problems and fix them one at a time. Three months later the system works. Leadership hears about the progress only from the final report, and next time asks for a short weekly status update so the success shows up sooner."
       },
@@ -250,7 +250,7 @@
       "careers": ["High-level sales and negotiation", "Head of a sales or marketing team", "Event and community organizer", "Trainer, motivational speaker", "Partnership development"],
       "team": "Energizes and leads: spreads ideas, lifts the mood, isn’t afraid to take the initiative or the spotlight. Great when lots of people need to be persuaded and inspired at once. Tends to overestimate what they can handle and promising more than is possible, so they need a partner who keeps them grounded: deadlines, resources, details.",
       "with": {
-        "D": "Be brief and lead with the result. A D pushes for speed, not out of hostility.",
+        "D": "Keep it brief and lead with the outcome. If your colleague presses you for an answer, they may just want to move things along. Try not to take it personally.",
         "I": "End the meeting with written action items, or all that enthusiasm won’t turn into work.",
         "S": "Warn an S about changes early, and don’t decide for them. Ask their opinion directly.",
         "C": "Prepare the numbers and give them time to answer. When a C goes quiet, they’re thinking, not refusing."
@@ -261,7 +261,7 @@
         "lead": "As a leader, the Motivator energizes the team: they set bold goals, celebrate wins in public, believe in their people and give them a shot. The team works with real enthusiasm. What trips them up is inconsistency and optimism. They promise more than the team can deliver, forget the details and don’t always notice that people are worn out by constant crunch mode.",
         "managed": "The Motivator thrives under a manager who gives them a stage and freedom: room to pitch ideas, speak up and lead people. They value recognition and lively feedback. It helps to have a manager who calmly brings them back to reality (resources, deadlines, numbers) without dampening their enthusiasm.",
         "pressure": "Under pressure the Motivator gets even louder: they push harder to persuade, hand out promises and take on too much. If that doesn’t work, they may lose their temper or blame circumstances. In conflict they try to win the other person over and get the majority on their side.",
-        "develop": ["Counting resources before naming a deadline", "Seeing things through, not just launching them", "Letting others have the floor in meetings", "Relying on numbers, not just impressions"],
+        "develop": ["Checking how much time and help a task will take before committing to a deadline", "Seeing things through, not just launching them", "Letting others have the floor in meetings", "Relying on numbers, not just impressions"],
         "agree": "Bring energy when you work things out with the Motivator. Start with the idea and the difference it will make for people. Give them a role where they speak for the team. Discuss numbers and deadlines separately and put them in writing. They’re more likely to remember the mood of a meeting than what it decided.",
         "example": "At the annual meeting the Motivator promises the department will double its sales, and the room applauds. A month later it turns out there are neither the people nor the budget for that plan. The Motivator brings in two partners and grows sales 1.5x, which is still a success, but the team spends six months running itself into the ground. A realistic plan before the speech would have let them promise 1.5x and beat it."
       },
@@ -275,7 +275,7 @@
       "with": {
         "D": "Keep it short and businesslike, don’t take their bluntness personally, and say so right away when you disagree.",
         "I": "Back their ideas, but ask for a plan and deadlines, or you’ll both get carried away.",
-        "S": "Name problems out loud and set deadlines for each other, or things will stall.",
+        "S": "Raise concerns openly and agree on deadlines together to keep things moving.",
         "C": "Take their criticism of details as concern for quality, not as a judgment of you."
       },
       "deep": {
@@ -292,7 +292,7 @@
     },
     "IC": {
       "name": "Presenter",
-      "summary": "Eloquence and precision: you can make a well-thought-out case convincingly. You pair sociability with attention to facts, but you may swing between spontaneity and caution.",
+      "summary": "You put your ideas across clearly and back them up with facts. You enjoy talking to people and pay attention to detail. At times, you may hesitate between speaking off the cuff and checking your facts first.",
       "careers": ["Marketing and product presentations", "Teacher, lecturer, author of training materials", "Sales consultant for complex products", "Analyst who presents findings", "Communications and public relations"],
       "team": "A natural explainer: makes complicated things easy to understand and presents a well-considered position convincingly. Valuable where experts meet their audience. The pull between “say it” and “check it” can hold up decisions, so it’s worth agreeing clearly on when speed matters and when precision does.",
       "with": {
@@ -330,7 +330,7 @@
         "lead": "The Diplomat leads by building trust: they listen, take opinions into account and settle conflicts quietly. Their team has few arguments and plenty of mutual support. The downside is slow decisions and softness: they wait for everyone to agree, put off difficult conversations and don’t always stand their ground with senior leadership.",
         "managed": "The Diplomat needs a calm, supportive manager who explains changes in advance and values what they bring to relationships. They work well on a stable team with clear roles. Pressure, a harsh tone and having to answer contentious questions on the spot throw them off balance.",
         "pressure": "Under pressure the Diplomat gives in: they agree to ease the tension and take on more than they should. They keep their disagreement to themselves, and it builds up. In conflict they look for a compromise at any cost; if that fails, they pull away from the person rather than argue.",
-        "develop": ["Voicing disagreement right away and calmly", "Saying “no” when a request falls outside their job", "Making a decision without waiting for everyone to agree", "Standing up for the team’s interests with leadership"],
+        "develop": ["Expressing disagreement calmly as soon as it arises", "Saying “no” when a request falls outside their job", "Making a decision without waiting for everyone to agree", "Standing up for the team’s interests with leadership"],
         "agree": "Take your time with the Diplomat and keep it friendly. Show that their opinion matters, and ask for it one-on-one rather than in front of the group. Explain how the decision will affect people. Don’t treat their “okay” as final agreement: check back a day later and ask whether they have any doubts.",
         "example": "In a meeting with a partner, the Diplomat agrees to extra work at no extra charge to avoid straining the relationship. The team finds out after the fact and isn’t happy. Their manager suggests a line: “Let me check with the team and get back to you.” The Diplomat starts using it and keeps both the partner relationship and the team’s trust."
       },
@@ -344,7 +344,7 @@
       "with": {
         "D": "Ask for clear priorities, and report risks briefly, along with their consequences.",
         "I": "Don’t mistake enthusiasm for a plan; ask for deadlines and owners.",
-        "S": "Set deadlines for each other and name problems out loud, even small ones.",
+        "S": "Agree on deadlines together and bring up small problems before they grow.",
         "C": "Agree in advance on what quality is good enough, or you’ll both drown in details."
       },
       "deep": {
@@ -353,7 +353,7 @@
         "lead": "As a leader, the Specialist is organized and dependable: clear processes, clear responsibilities and few surprises. People know the rules and feel secure. The weak spots are wariness of change and too much focus on keeping order, so new ideas are slow to take root in their department.",
         "managed": "The Specialist works best for a manager who gives clear instructions, warns them about changes ahead of time and values careful work. They do well in a stable environment with clear expectations. Rushing, improvising and conflicting instructions cause them stress they rarely mention.",
         "pressure": "Under pressure the Specialist clings to rules and familiar routines, slows down and starts double-checking everything. They put up with overload in silence until they’re completely worn out. In conflict they point to agreements and policies; they don’t like open arguments, but they find it hard to let go of the “right” way of doing things.",
-        "develop": ["Flagging overload right away instead of putting up with it", "Trying new ways of working on small tasks", "Telling rules that matter apart from habits that can change", "Suggesting improvements, not just keeping things as they are"],
+        "develop": ["Letting the team know as soon as the workload becomes too much", "Trying new ways of working on small tasks", "Telling rules that matter apart from habits that can change", "Suggesting improvements, not just keeping things as they are"],
         "agree": "Talk to the Specialist early and in detail: what’s changing, under what rules, on what timeline and what stays the same. Give them written instructions and time to prepare. Ask what risks they see; they often spot what will break during the switch.",
         "example": "The department is given two weeks to switch to a new CRM. The Specialist keeps working the old way until the last minute, and the manager gets frustrated. It turns out no one explained how to move the old data over. When the Specialist is asked to write a migration guide, they finish it in three days, and the department makes the switch without losing anything."
       },
@@ -390,7 +390,7 @@
       "with": {
         "D": "Report risks briefly with an estimate of the consequences, and offer a “good enough for now” option.",
         "I": "Start by acknowledging the idea, and keep criticism specific rather than harsh.",
-        "S": "Soften your criticism and acknowledge their contribution out loud. Coldness hurts an S more than you might think.",
+        "S": "Be tactful when giving feedback and point out what your colleague did well. A distant tone may come across as harsher than you intend.",
         "C": "Put a time limit on analysis and decide in advance where to stop."
       },
       "deep": {
@@ -4575,7 +4575,7 @@
           "h": "How the test works and how it’s scored",
           "p": [
             "The test has 24 blocks of four statements. In each block, you mark one statement as most like you and one as least like you. Every statement belongs to one of the four styles.",
-            "A style’s score is its number of “most” marks minus its number of “least” marks, so it ranges from −24 to +24. The style with the highest score becomes your primary style. A secondary style counts if its score is positive and at least 40% of the primary style’s score (with a minimum of 3 points). The chart shows three lines: the adapted style (your “most” marks), the natural style (your “least” marks, inverted) and the overall profile."
+            "A style’s score is its number of “most” marks minus its number of “least” marks, so it ranges from −24 to +24. The style with the highest score becomes your primary style. Take 40% of the highest score and round it to the nearest whole point. The style in second place becomes your secondary style if it reaches that threshold and scores at least 3 points. The chart shows three lines: the adapted style (your “most” marks), the natural style (your “least” marks, inverted) and the overall profile."
           ]
         },
         {
@@ -4624,7 +4624,7 @@
         },
         {
           "q": "What is a secondary style, and what are profiles like DI or SC?",
-          "a": "Your primary style is the one with the highest score. If your second-highest style is strong enough too (at least 40% of the primary one), it counts as secondary and adds its own shade. That gives 16 profiles: four pure ones (D, I, S, C) and 12 combinations such as DI or SC."
+          "a": "The first letter represents the style with the highest score. To find the threshold for a second letter, multiply the top score by 40% and round to the nearest whole point. We add the letter if the second-highest score reaches that threshold and is at least 3 points. There are 16 profiles, four with one letter (D, I, S, C) and 12 with two, such as DI or SC."
         },
         {
           "q": "What does a “balanced profile” mean?",
@@ -6704,13 +6704,13 @@
         "D": "You’re quick to pick a starting point and take charge. You like to see results and have room to change course.",
         "I": "You make connections easily and get people excited about ideas. You thrive on a lively exchange and tire of routine.",
         "S": "You keep your word, follow through and help people find common ground. Trust and a predictable pace matter to you.",
-        "C": "You check the facts and clarify the brief before deciding. You like to know how people will judge the work.",
+        "C": "You check the facts and make sure you understand what’s expected before you decide. You like to know how your work will be assessed.",
         "DI": "You set a direction quickly and bring people along. In the moment, it’s easy to promise more than the team can deliver.",
         "DC": "You break down complex problems and test the assumptions behind a plan. Your questions can sound sharper than you intend.",
         "DS": "You like to choose your own route to a goal. Once priorities are clear, you keep things moving until the job is done.",
         "ID": "You get people interested in a project and often volunteer to lead it. You may leave yourself too little time for the details.",
         "IS": "You notice when someone on the team could use a hand. Telling them their work needs another pass can be harder.",
-        "IC": "You know how to make a point stick and back it up with facts. You may want one last check before you speak up.",
+        "IC": "You know how to make an idea memorable and back it up with facts. Before presenting it, you may want to check everything one last time.",
         "SI": "You hear both sides out and help people agree. Sometimes that means keeping your own objections to yourself.",
         "SC": "You like a clear routine and check the details as you go. A sudden change of plan can throw you off your stride.",
         "SD": "You have the patience to stick with a task for the long haul. Once you trust a plan, it takes a lot to change your mind.",
@@ -7186,22 +7186,22 @@
         {
           "h": "The three lines on the chart",
           "p": [
-            "The overall profile (the bold line with colored dots) is the main one. It’s the difference between your “most” and “least” marks for each style, converted to a scale from 0 to 24. The midline of the scale is 12, shown as a dashed line on the chart. A style above the midline counts as high; one below it counts as low.",
+            "Start with the thick line marked with colored dots. It shows your overall profile. It’s the difference between your “most” and “least” marks for each style, converted to a scale from 0 to 24. The midline of the scale is 12, shown as a dashed line on the chart. A style above the midline counts as high; one below it counts as low.",
             "The adapted style is the line built from your “most” marks. It shows how you try to behave at work, the image you consciously keep up. The natural style is the line built from your “least” marks, inverted: the less often you rejected a style, the higher its point. It’s closer to how you act on autopilot, without effort: under pressure, for example, or in an unfamiliar situation.",
-            "If all three lines track each other, you behave much the same in any setting. If your adapted and natural styles pull apart, treat it as a clue rather than a problem: you’re switching on a style by sheer willpower. Most often, that means your role calls for behavior that doesn’t come naturally to you, and that behavior costs you energy."
+            "If all three lines track each other, you behave much the same in any setting. If the lines for your adapted and natural styles follow different patterns, think about when your role calls for behavior that doesn’t come naturally to you. You may find those situations more tiring."
           ]
         },
         {
           "h": "Primary and secondary style",
           "p": [
-            "Your primary style is the one with the highest overall score. It’s the first letter of your profile and the basis of the description. A secondary style counts if its score is positive and at least 40% of the primary one (with a minimum of 3 points on the “raw” scale from −24 to +24). It becomes the second letter and adds a shade to the description: a D with a secondary I (DI) persuades with drive and enthusiasm, a D with a secondary C (DC) with firm demands and solid arguments.",
-            "The order of the letters matters: DI and ID are different profiles. In DI, Dominance leads and Influence backs it up. In ID, the person is sociable and inspiring first and turns on the pressure when needed. If the second style’s score is negative or well below the primary one, the profile stays “pure”: D, I, S or C."
+            "Your primary style is the one with the highest overall score. It’s the first letter of your profile and the basis of the description. Take 40% of the highest score and round it to the nearest whole point. The style in second place becomes your secondary style if it reaches that threshold and scores at least 3 points on the −24 to +24 scale. It becomes the second letter and adds a shade to the description: a D with a secondary I (DI) persuades with drive and enthusiasm, a D with a secondary C (DC) with firm demands and solid arguments.",
+            "The order of the letters matters. In a DI profile, Dominance comes first and Influence comes second. In an ID profile, it’s the other way around. If the second style falls short of the required score, the profile has just one letter (D, I, S or C)."
           ]
         },
         {
           "h": "What the percentages mean",
           "p": [
-            "The percentages on the four scales are the same overall score converted to a scale from 0 to 100: −24 equals 0%, 0 equals 50% and +24 equals 100%. Above 50% means you chose the style more often than you rejected it; below 50% means the reverse. The number doesn’t tell you “how much D is in me.” It measures how typical the style is for you compared with the other three.",
+            "We convert each style’s score to a percentage and round it to the nearest whole number. A score of −24 gives 0%, 0 gives 50% and +24 gives 100%. A result above 50% means you chose “Most like me” more often than “Least like me” for this style. Below 50%, the reverse is true. Each percentage shows where you fall on a separate scale, so the four values don’t have to add up to 100%.",
             "The “raw” scores of the four styles always add up to zero, because the test compares the styles with one another rather than measuring each on its own. So a high score in one style inevitably means a low score in another. The opposites are usually D and S or I and C, which sit at opposite ends of the pace and focus axes."
           ]
         },
@@ -8075,7 +8075,7 @@
         "least": "“Least like me”",
         "net": "Total",
         "sum": "Sum",
-        "sumNote": "Each column adds up to 24, because each of the 24 blocks has one “most like me” mark and one “least like me” mark.",
+        "sumNote": "The “Most like me” and “Least like me” columns should each total 24. Each block gives you one mark in each of these two columns.",
         "errEmpty": "Fill in all eight numbers: the “most like me” and “least like me” marks for each style.",
         "errSum": "The {col} column adds up to {n}, but it should be 24. Check your count against the key.",
         "errStyle": "For style {k}, the “most like me” and “least like me” marks add up to more than 24. That isn’t possible, so check your count.",
@@ -8116,9 +8116,9 @@
       "entry": "Enter my scores",
       "exampleTitle": "How to score a DISC answer sheet",
       "example": "In block 1, suppose you choose “Decisive” as most like you and “Patient” as least like you. The key maps the second row to D and the fourth to S. Add one mark to D in the “most” column and one to S in the “least” column.",
-      "sumExample": "After 24 blocks, suppose D has 9 “most” and 3 “least” marks. Its score is 9 − 3 = 6. Enter 9 and 3 separately. Check that each column adds up to 24.",
+      "sumExample": "After 24 blocks, suppose D has 9 “most” and 3 “least” marks. Its score is 9 − 3 = 6. Enter 9 and 3 separately. Check that the “most” and “least” columns each add up to 24.",
       "exerciseTitle": "A 10-minute DISC activity for teams",
-      "exercise": "Once everyone has scored their form, give each person two minutes to write down what they need when a deadline moves forward. In pairs, spend five minutes trying two ways to ask for help. Use the final three minutes to agree on one change for the next project. Participants can keep their scores private.",
+      "exercise": "Once everyone has scored their form, give each person two minutes to write down what they need when a deadline is moved to an earlier date. In pairs, spend five minutes trying two ways to ask for help. Use the final three minutes to agree on one change for the next project. Participants can keep their scores private.",
       "exerciseLink": "Printable DISC worksheet and 10-minute team activity",
       "offline": "Meeting in person without laptops?",
       "compare": {
@@ -8145,7 +8145,7 @@
           "h": "How to fill out and score the test",
           "p": [
             "In each block, mark the one statement that describes you most and the one that describes you least. Answer based on how you usually act at work, and don’t overthink it. Then use the key to write the style letter next to each mark and count the “most like me” and “least like me” marks for each style.",
-            "Subtract the second count from the first to get the style’s total, from −24 to +24. The style with the highest total is primary. If the second-highest total is positive and at least 40% of the primary one (and no less than 3), that’s the secondary style. The result is a one- or two-letter profile, such as D or DI. Its description is in the file, and a detailed explanation with examples is on a separate page."
+            "Subtract the second count from the first to get the style’s total, from −24 to +24. The style with the highest total is primary. Take 40% of the highest score and round it to the nearest whole point. The style in second place becomes your secondary style if it reaches that threshold and scores at least 3 points. The result is a one- or two-letter profile, such as D or DI. Its description is in the file, and a detailed explanation with examples is on a separate page."
           ]
         },
         {
@@ -8274,12 +8274,12 @@
       "title": "DISC vs MBTI vs Big Five: How They Differ and Which to Pick",
       "description": "DISC vs MBTI vs Big Five: what each model measures, how many types it has, how reliable it is, where it’s used and which test to choose. Free DISC test online.",
       "h1": "DISC vs MBTI: what’s the difference?",
-      "lead": "DISC and MBTI are the two best-known typologies used with teams, and people mix them up all the time. Both give you four letters and both talk about “types,” but they measure different things and answer different questions. Below is a short comparison that also covers the Big Five, plus practical advice on which one to pick.",
+      "lead": "DISC and MBTI both have four-letter names and use the word “type,” so it’s easy to confuse them. They describe different things. Here’s how they compare with each other and with the Big Five, and how to choose a tool for your team.",
       "sections": [
         {
           "h": "What each model measures",
           "p": [
-            "DISC describes observable behavior: how a person acts, communicates and makes decisions. It uses four scales: Dominance, Influence, Steadiness and Conscientiousness. The result is a primary and a secondary style, with 16 profiles in all. The model is simple on purpose and focused on work: what you need from colleagues and what they need from you.",
+            "DISC describes observable behavior: how a person acts, communicates and makes decisions. It uses four scales: Dominance, Influence, Steadiness and Conscientiousness. You get one of 16 profiles. Each has a primary style, and some also have a secondary style. The model is simple on purpose and focused on work: what you need from colleagues and what they need from you.",
             "MBTI (Myers–Briggs Type Indicator) sorts people into 16 types based on four dichotomies: extraversion vs. introversion, sensing vs. intuition, thinking vs. feeling and judging vs. perceiving. It’s a model of preferences in perception and decision-making, rooted in Jung’s typology. A type like INTJ or ESFP tells you how someone takes in information and what matters to them. It doesn’t tell you how they behave in a meeting.",
             "The Big Five isn’t a typology but a set of five continuous traits: openness to experience, conscientiousness, extraversion, agreeableness and neuroticism. It’s the scientific standard in personality psychology, with the best reliability and predictive power, but a result made of five scales is harder to turn into practical advice."
           ]
@@ -8320,7 +8320,7 @@
         "head": ["Criterion", "DISC", "MBTI", "Big Five"],
         "rows": [
           ["What it describes", "Behavioral style at work", "Preferences in perception and decision-making", "Personality traits"],
-          ["Result", "Primary and secondary style, 16 profiles", "One of 16 types, such as INTJ", "Five scales in percent"],
+          ["Result", "One of 16 profiles with one or two styles", "One of 16 types, such as INTJ", "Five scales in percent"],
           ["Test format", "24 “most / least like me” blocks, about 10 minutes", "60–90 questions, 15–25 minutes", "10 to 120 scale-rated questions"],
           ["Main use", "Teams, management, sales, feedback", "Self-discovery, career counseling", "Research, selection, predicting behavior"],
           ["Scientific basis", "Marston’s model (1928); moderate reliability, very practical", "Jung (1921), Myers and Briggs (1940s); criticized for poor type reproducibility", "Lexical approach and factor analysis; the most thoroughly tested model"],
@@ -8668,14 +8668,14 @@
     },
     "home": {
       "getTitle": "What you’ll get",
-      "get": ["Your primary and secondary style and your profile name — one of 16", "A three-line chart showing how strong each style is, in percent", "Your strengths, growth areas, motivation and behavior under stress", "Tips on how best to communicate and work with you", "A link to your free summary report, with no sign-up"],
+      "get": ["Your DISC profile (one of 16), your primary style and, if applicable, your secondary style", "A three-line chart and a percentage score for each style", "Your strengths, growth areas, motivation and behavior under stress", "Tips on how best to communicate and work with you", "A link to your free summary report, with no sign-up"],
       "calcTitle": "How scoring works",
       "calc": "In each of the 24 blocks, you mark one statement as most like you and one as least like you. Each statement belongs to one of the styles: D, I, S or C. A style’s score is its “most” marks minus its “least” marks, from −24 to +24, and it’s then converted to a percentage. The style with the highest score is your primary style. A secondary style counts if it also clearly stands out.",
       "faqTitle": "The test in brief",
       "faq": [
         { "q": "How long does it take?", "a": "About 10 minutes: 24 blocks of four statements each." },
-        { "q": "Is it free?", "a": "Yes. The test and the result are free, with no sign-up and no third-party ads. Only the in-depth DISC profile is paid, and it’s optional." },
-        { "q": "Are there right answers?", "a": "No. Every profile is normal. Answer the way you usually act at work, not the way you’d like to." },
+        { "q": "Is it free?", "a": "Yes. The test and your summary are free, with no sign-up or third-party ads. If you’d like more detail, you can buy one of two personalized PDF reports." },
+        { "q": "Are there right answers?", "a": "No. Choose the statements that best reflect how you usually act at work, even if you wish you did things differently." },
         { "q": "Can a whole team take the test?", "a": "Yes. Each person takes the test individually and decides whether to share their result with the team.", "guide": "How managers can use DISC for team feedback" }
       ],
       "profilesTitle": "16 DISC profiles"
@@ -8685,7 +8685,7 @@
         {
           "h": "How four styles make 16 profiles",
           "p": [
-            "For each style, the test subtracts your “least like me” answers from your “most like me” answers, for a total from −24 to +24. The style with the highest total becomes your primary style and the first letter of your profile. The second-highest style counts as secondary if its total is positive, at least 40% of the primary one and no less than 3 points; it then becomes the second letter.",
+            "For each style, the test subtracts your “least like me” answers from your “most like me” answers, for a total from −24 to +24. The style with the highest total becomes your primary style and the first letter of your profile. Take 40% of the highest score and round it to the nearest whole point. The style in second place becomes your secondary style if it reaches that threshold and scores at least 3 points. It then becomes the second letter of your profile.",
             "If the second style falls short of that bar, the profile is pure: D, I, S or C. If it clears the bar, you get one of 12 combinations. Four pure profiles plus 12 combinations make up the 16 profiles in the table above."
           ]
         },
@@ -8698,7 +8698,7 @@
         },
         {
           "h": "How to find your profile",
-          "p": ["Take the free test: 24 blocks of four statements, about 10 minutes. Your result screen shows a chart, your primary and secondary style and a link to your profile page, which covers compatibility with other styles and tips on how you work and communicate best."]
+          "p": ["Take the free test: 24 blocks of four statements, about 10 minutes. Your result screen shows a chart, your profile name and a link to your profile page, which covers compatibility with other styles and tips on how you work and communicate best."]
         }
       ]
     }
@@ -8714,7 +8714,7 @@
 
     "intro.eyebrow": "Behavioral style questionnaire",
     "intro.h1": "Free DISC personality test: how you act, communicate and make decisions",
-    "intro.lead": "DISC describes four behavioral styles. Everyone has all four, in different amounts. The test shows your primary style, strengths and growth areas, and how others can work with you best.",
+    "intro.lead": "DISC describes four ways people behave. You use all four, though some may come more naturally to you. Find out which style you use most, what you do well, where you can grow and how others can work with you.",
     "intro.stylesTitle": "The four DISC styles",
     "intro.howTitle": "How it works",
     "intro.howText": "The test has 24 blocks of four statements, 96 in total. Think about how you usually act at work. In each block, choose two different statements. Mark the one that describes you <b>most</b> and the one that describes you <b>least</b>. Don’t spend too long on each block.",
@@ -8747,7 +8747,7 @@
     "test.askDone": "Done. Press “{next}”",
     "test.needMost": "Now mark the one most like you",
     "test.needLeast": "Now mark the one least like you",
-    "test.needBoth": "Mark the one most like you and the one least like you",
+    "test.needBoth": "Choose two different statements. Pick the one most like you and the one least like you.",
     "test.mostTag": "most like me",
     "test.leastTag": "least like me",
     "test.done": "{n}% done",
@@ -8908,7 +8908,7 @@
     "pages.profile.more": "More about the “{name}” profile",
     "pages.profile.careers": "Roles and tasks that fit",
     "pages.profile.team": "On a team",
-    "pages.profile.with": "How to communicate with other styles",
+    "pages.profile.with": "How to communicate with people of each DISC style",
     "pages.profile.withKey": "With {name} ({key})",
     "pages.profile.compatLink": "DISC style compatibility: all pairs →",
     "pages.profile.vs": "How it differs from similar profiles",
@@ -9034,7 +9034,7 @@
     "print.countLeast": "“Least like me” marks",
     "print.countNet": "Total (difference)",
     "print.decodeTitle": "How to determine your profile",
-    "print.decodeText": "The primary style is the one with the highest total. If the second-highest total is positive and at least 40% of the primary one (minimum 3 points), it is the secondary style. A profile is written as one letter (for example, D) or two (for example, DI: primary D, secondary I). If no total is above 2, the profile is balanced: the styles are expressed about equally.",
+    "print.decodeText": "The primary style is the one with the highest total. Round 40% of the top score to the nearest whole point. The next style qualifies as secondary if it reaches that threshold and scores at least 3 points. A profile is written as one letter (for example, D) or two (for example, DI: primary D, secondary I). If no total is above 2, the profile is balanced: the styles are expressed about equally.",
     "print.profilesTitle": "The 16 DISC profiles",
     "print.online": "Online version with automatic scoring, a chart and a detailed report: {url}",
 

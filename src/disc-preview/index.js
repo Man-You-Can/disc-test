@@ -4,7 +4,7 @@ const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
 exports.css = read('reader.css');
 const hints={
   en:'Choose a page to read a short excerpt.',ru:'Выберите страницу, чтобы прочитать короткий фрагмент.',
-  de:'Wählen Sie eine Seite, um einen kurzen Auszug zu lesen.',es:'Elige una página para leer un breve fragmento.',
+  de:'Wählen Sie eine Seite, um einen kurzen Auszug zu lesen.',es:'Elija una página para leer un breve fragmento.',
   pt:'Escolha uma página para ler um trecho curto.',fr:'Choisissez une page pour en lire un court extrait.',
   tr:'Kısa bir bölüm okumak için bir sayfa seçin.',pl:'Wybierz stronę, aby przeczytać krótki fragment.',
   id:'Pilih halaman untuk membaca cuplikan singkat.',ar:'اختر صفحة لقراءة مقتطف قصير.',

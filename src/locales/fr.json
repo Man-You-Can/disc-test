@@ -16,7 +16,7 @@
     "D": "davantage d'allant, de rapidité et de volonté d'assumer des responsabilités",
     "I": "davantage de sociabilité, d'optimisme et de capacité à entraîner les autres",
     "S": "davantage de patience, de fiabilité et d'attention portée à l'équipe",
-    "C": "davantage de précision, de prudence et d'appui sur les faits"
+    "C": "davantage de précision, de prudence et d’attention aux faits"
   },
   "blocks": [
     { "I": "Sociabilité", "D": "Esprit de décision", "C": "Précision", "S": "Patience" },
@@ -32,17 +32,17 @@
     { "S": "J'évite les conflits", "I": "J'exprime facilement mes émotions", "C": "Je pèse chacun de mes mots", "D": "Je dis franchement ce que je pense" },
     { "D": "Volonté", "I": "Enthousiasme", "S": "Modestie", "C": "Minutie" },
     { "I": "Je donne de l'énergie aux autres", "C": "Je veille à la qualité", "D": "Je prends mes responsabilités", "S": "J'aide l'équipe" },
-    { "C": "Esprit rationnel", "S": "Constance", "I": "Facilité à se lancer", "D": "Audace" },
+    { "C": "Esprit rationnel", "S": "Constance", "I": "Je dis vite oui quand on me propose une activité", "D": "Audace" },
     { "S": "Priorité à la stabilité", "D": "Priorité aux résultats", "C": "Priorité à la qualité", "I": "Priorité à la communication" },
-    { "D": "Impatience", "C": "Esprit trop critique", "S": "Lenteur face au changement", "I": "Impulsivité" },
-    { "I": "Je fais confiance aux gens", "S": "Je reste fidèle", "D": "Je prends des risques", "C": "Je respecte les normes" },
+    { "D": "Impatience", "C": "Esprit trop critique", "S": "Je mets du temps à m’habituer aux changements", "I": "Impulsivité" },
+    { "I": "Je fais confiance aux gens", "S": "Je reste fidèle à mon équipe", "D": "Je prends des risques", "C": "Je respecte les normes" },
     { "C": "Réserve", "I": "Charisme", "S": "Douceur", "D": "Affirmation de soi" },
     { "S": "Je ne tire pas de conclusions hâtives", "C": "Je clarifie toutes les conditions", "D": "Je passe vite à l'action", "I": "Je m'entends facilement avec les autres" },
     { "D": "Assurance", "S": "Tact", "I": "Éloquence", "C": "Sens de l'organisation" },
     { "I": "J'aime prendre la parole en public", "D": "J'aime diriger", "C": "J'aime analyser", "S": "J'aime aider" },
     { "C": "Rigueur", "S": "Attention aux autres", "I": "Convivialité", "D": "Détermination" },
-    { "S": "J'accepte les choses telles qu'elles sont", "I": "Je m'enthousiasme vite pour la nouveauté", "D": "Je défends mon point de vue", "C": "J'insiste sur l'exactitude" },
-    { "D": "Autorité naturelle", "C": "Logique", "I": "Vivacité", "S": "Stabilité" }
+    { "S": "J'accepte les choses telles qu'elles sont", "I": "Je m’enthousiasme vite pour les idées nouvelles", "D": "Je défends mon point de vue", "C": "J'insiste sur l'exactitude" },
+    { "D": "Autorité naturelle", "C": "Logique", "I": "Vivacité", "S": "Constance dans ma façon d’agir" }
   ],
   "styles": {
     "D": {
@@ -70,12 +70,12 @@
       "motivation": ["Stabilité et prévisibilité", "Une gratitude sincère pour votre contribution", "Des attentes claires et des règles du jeu définies", "Le travail dans une équipe soudée"],
       "stress": "Sous pression, vous avez tendance à vous replier sur vous-même, à céder trop facilement et à reporter les décisions. Les changements soudains et les conflits ouverts vous pèsent particulièrement. Il vous est utile d’avoir du temps pour vous adapter et d’en parler au calme.",
       "communication": ["Des changements annoncés à l'avance, avec une explication de leur nécessité", "Qu'on vous demande directement votre avis : vous le donnez rarement spontanément", "Pas de pression, et le temps de répondre sans précipitation", "Des remerciements pour votre contribution concrète"],
-      "environment": "Un environnement stable, avec des processus clairs, de bonnes relations et un rythme de changement raisonnable. Le chaos, les changements de cap permanents et une concurrence agressive vous épuisent."
+      "environment": "Un environnement stable, avec des processus clairs, de bonnes relations et un rythme de changement raisonnable. Le chaos, le fait de passer sans cesse d’une tâche à l’autre et une concurrence agressive vous épuisent."
     },
     "C": {
       "traits": ["Précision", "Esprit d'analyse", "Prudence", "Esprit méthodique", "Réserve"],
       "strengths": ["Un travail de grande qualité et le souci du détail", "Logique et objectivité dans les évaluations", "Capacité à anticiper les risques et à planifier", "Discipline et respect des engagements"],
-      "growth": ["Difficulté à tenir les délais à force de vouloir tout perfectionner", "Excès de critique envers vous-même et les autres", "Tendance à se réfugier dans l'analyse au lieu d'agir"],
+      "growth": ["Difficulté à tenir les délais à force de vouloir tout perfectionner", "Tendance à porter un jugement trop sévère sur vous-même et sur les autres", "Tendance à se réfugier dans l'analyse au lieu d'agir"],
       "motivation": ["Des normes et des critères de qualité clairs", "Du temps pour analyser et se préparer", "La reconnaissance de votre expertise", "Des décisions logiques et argumentées"],
       "stress": "Sous pression, vous vous repliez sur vous-même, devenez excessivement critique et vous enlisez dans les détails. Devoir agir sans données vous irrite. Des critères clairs et du temps pour vérifier vous aident.",
       "communication": ["Des faits, des chiffres et des arguments préparés à l'avance", "Du temps pour réfléchir plutôt qu'une réponse exigée sur-le-champ", "Le respect des procédures et des accords", "Des critiques précises, sur le fond et sans émotion"],
@@ -87,7 +87,7 @@
       "name": "Battant",
       "summary": "Vous allez droit au but, et vite : vous prenez l'initiative, décidez sans longues discussions et ne craignez pas les résistances. Ce qui compte pour vous : garder le contrôle et obtenir des résultats mesurables.",
       "careers": ["Direction de service ou de projet", "Entrepreneuriat, création d'entreprise", "Gestion de crise, management de transition", "Direction commerciale, négociation", "Direction des opérations"],
-      "team": "Prend les commandes, même sans y avoir été désigné, fixe les objectifs et pousse l'équipe vers le résultat. Irremplaçable quand il faut prendre une décision impopulaire ou sortir un projet de la crise. Avec lui, l'équipe va vite, mais n'est pas toujours à l'aise : il lui faut veiller à ce que les voix prudentes soient elles aussi entendues.",
+      "team": "Il prend les commandes, même si personne ne lui a confié ce rôle, fixe les objectifs et mobilise l’équipe pour les atteindre. Irremplaçable quand il faut prendre une décision impopulaire ou sortir un projet de la crise. Avec lui, l'équipe va vite, mais n'est pas toujours à l'aise : il lui faut veiller à ce que les voix prudentes soient elles aussi entendues.",
       "with": {
         "D": "Avec un autre D, répartissez les zones de responsabilité à l'avance et débattez des critères, pas de qui commande.",
         "I": "Consacrez deux minutes à la personne avant d'en venir au sujet, et reconnaissez ouvertement sa contribution.",
@@ -177,14 +177,14 @@
     },
     "DI": {
       "name": "Pionnier",
-      "summary": "Allant et charme : vous avancez vite vers l'objectif et savez entraîner les autres. Vous convainquez par l'élan et l'enthousiasme, décidez dans l'action, mais manquez souvent de patience pour les détails et de prudence.",
+      "summary": "Vous avancez vite vers votre objectif et savez entraîner les autres. Votre dynamisme et votre enthousiasme vous aident à convaincre. Quand vous décidez sur le vif, vous risquez de négliger certains détails ou de sous-estimer les risques.",
       "careers": ["Création et direction de start-up", "Direction des ventes", "Lancement de nouveaux produits, conquête de nouveaux marchés", "Porte-parole, conférences", "Négociation commerciale"],
       "team": "Donne l'impulsion : fixe un objectif ambitieux, trouve des alliés et entraîne les autres. Irremplaçable au démarrage d'un projet et dans les négociations qui demandent à la fois de l'allant et du charme. Sur la durée, il a besoin de collègues S et C qui mèneront à terme ce qu'il a commencé et vérifieront les détails.",
       "with": {
         "D": "Répartissez les zones d'influence et ne rivalisez pas pour l'attention : à deux leaders, il faut deux terrains différents.",
         "I": "Profitez de l'enthousiasme partagé, mais terminez par une liste de tâches avec des responsables et des délais.",
         "S": "Modérez votre allant, prévenez des changements et ne prenez pas le silence pour un accord.",
-        "C": "Donnez des faits et du temps : un C ne freine pas, il protège votre rythme des erreurs."
+        "C": "Présentez les faits et laissez à la personne de style C le temps de les vérifier. Vous pourrez ainsi éviter les erreurs sans ralentir."
       },
       "deep": {
         "vs": "Le Pionnier se distingue du Fédérateur (ID) par l'ordre des lettres : chez lui, l'allant passe avant le charme. Le Fédérateur veut d'abord entraîner les gens, puis atteindre l'objectif ; le Pionnier veut atteindre l'objectif et entraîne les gens en chemin. Il se distingue du Battant (D) pur par son art de négocier et de se rendre sympathique, et du Stratège (DC) par sa rapidité et sa disposition à prendre des risques sans analyse complète.",
@@ -202,11 +202,11 @@
       "name": "Stratège",
       "summary": "Vous visez la qualité et attendez autant de vous-même que des autres. Vous cherchez à comprendre les liens entre les éléments d’un problème et vous fondez vos décisions sur des arguments solides. Les tâches complexes vous réussissent, mais votre rigueur peut parfois passer pour de la froideur ou un excès de sévérité.",
       "careers": ["Pilotage de projets complexes", "Direction du développement, stratégie", "Responsable d'une équipe d'ingénieurs ou d'analystes", "Conseil en management", "Direction financière"],
-      "team": "Allie l'allant et la qualité : place la barre haut et l'atteint, pense en systèmes, voit les risques avant les autres. Avec lui, l'équipe est concentrée et efficace, mais peut souffrir de sa froideur et se sentir constamment évaluée. Il gagne à reconnaître plus souvent la contribution des autres et à expliquer ses décisions au lieu de seulement exiger.",
+      "team": "Il allie dynamisme et souci de la qualité. Il se fixe des objectifs ambitieux et les atteint, voit comment les différents éléments s’articulent et repère les risques avant les autres. Avec lui, l'équipe est concentrée et efficace, mais peut souffrir de sa froideur et se sentir constamment évaluée. Il gagne à reconnaître plus souvent la contribution des autres et à expliquer ses décisions au lieu de se contenter d’exiger des résultats.",
       "with": {
         "D": "Débattez des faits et des critères ; convenez de qui a le dernier mot dans les zones litigieuses.",
         "I": "Écoutez les idées jusqu'au bout avant de les décortiquer, et félicitez en public.",
-        "S": "Expliquez pourquoi les changements sont nécessaires et remerciez pour la fiabilité : un S ne le demandera pas de lui-même.",
+        "S": "Expliquez pourquoi les changements sont nécessaires et remerciez votre collègue de style S pour sa fiabilité. Il est peu probable qu’il réclame cette reconnaissance.",
         "C": "Définissez où il faut de la vitesse et où il faut de la précision, et ne serrez pas les délais là où la qualité prime."
       },
       "deep": {
@@ -215,7 +215,7 @@
         "lead": "En tant que manager, le Stratège est exigeant, juste et prévisible : les objectifs sont clairs, les normes élevées, les erreurs analysées. Sous sa direction, les équipes progressent professionnellement. Ses points faibles : la froideur et l'évaluation permanente. Il félicite rarement, repère vite les ratés et peut donner l'impression que ce qui a été fait ne suffit jamais.",
         "managed": "Le Stratège a besoin d'un manager compétent qu'il respecte : avec une stratégie claire, des décisions logiques et la volonté de débattre sur le fond. Il apprécie l'autonomie et l'accès à l'information complète. Les décisions sans justification, les interventions incompétentes et le « c'est comme ça qu'on fait » suscitent chez lui une résistance ouverte.",
         "pressure": "Sous pression, le Stratège se durcit et devient plus critique : il pointe les erreurs sèchement, reprend le contrôle et cesse d'expliquer. En conflit, il argumente avec logique et insistance, ne cède pas sans arguments et peut gagner le débat au prix de la relation. Dans ces moments-là, il rejette les arguments émotionnels.",
-        "develop": ["Reconnaître à voix haute la contribution des autres, et pas seulement corriger les erreurs", "Expliquer non seulement le « quoi », mais aussi le « pourquoi » de ses décisions", "Accepter différentes façons d'atteindre l'objectif si le résultat est le même", "Remarquer quand son exigence commence à démotiver l'équipe"],
+        "develop": ["Dire aux collègues ce qu’ils ont apporté au travail commun au lieu de se limiter à corriger les erreurs", "Expliquer non seulement le « quoi », mais aussi le « pourquoi » de ses décisions", "Accepter différentes façons d'atteindre l'objectif si le résultat est le même", "Remarquer quand son exigence commence à démotiver l'équipe"],
         "agree": "Avec le Stratège, arrivez avec un dossier prêt : objectif, données, options avec leurs avantages et inconvénients, risques. Il respecte ceux qui argumentent et se désintéresse de ceux qui cherchent à l'amadouer. Si vous n'êtes pas d'accord, dites-le franchement et expliquez pourquoi : vous gagnerez davantage son respect qu'en cédant.",
         "example": "On confie au Stratège la mission de remettre de l'ordre dans un service où les délais dérapent sans cesse. En un mois, il instaure un plan de travail, un point hebdomadaire et des critères de qualité. Les délais sont tenus, mais deux collaborateurs performants demandent une mutation : « ici, on ne fait que se faire reprendre ». Quand le Stratège commence à souligner les réussites lors de ces mêmes points hebdomadaires, les départs cessent et les résultats se maintiennent."
       },
@@ -229,7 +229,7 @@
       "with": {
         "D": "Convenez de l'objectif et du délai, mais gardez la main sur la manière d'y arriver : le micro-management vous démotive.",
         "I": "Ne balayez pas les idées comme du bavardage, mais demandez un plan concret.",
-        "S": "Assumez la décision, mais expliquez-la et laissez le temps de s'y habituer.",
+        "S": "Prenez vous-même la décision, expliquez-la à votre interlocuteur et laissez-lui le temps de s’y habituer.",
         "C": "Reconnaissez la valeur de la vérification et convenez à l'avance de ce que « terminé » veut dire."
       },
       "deep": {
@@ -250,7 +250,7 @@
       "careers": ["Vente et négociations de haut niveau", "Responsable d'une équipe commerciale ou marketing", "Organisation d'événements, animation de communautés", "Formation, conférences de motivation", "Développement de partenariats"],
       "team": "Dynamise et mène : communique ses idées, remonte le moral, n'a peur ni de l'initiative ni de la scène. Excellent là où il faut convaincre et inspirer beaucoup de gens à la fois. Il risque de surestimer ses forces et de promettre plus qu'il ne peut tenir ; il lui faut donc un partenaire qui le ramène aux réalités : délais, ressources, détails.",
       "with": {
-        "D": "Soyez bref, le résultat en premier ; l'allant d'un D n'est pas de l'hostilité, mais de la vitesse.",
+        "D": "Faites court et commencez par le résultat. Si la personne de style D vous presse, c’est souvent pour avancer plus vite. N’y voyez pas de l’hostilité.",
         "I": "Terminez la réunion par des accords écrits, sinon l'enthousiasme ne se traduira pas en actes.",
         "S": "Prévenez des changements et ne décidez pas à la place d'un S : demandez-lui directement son avis.",
         "C": "Préparez des chiffres et laissez le temps de répondre : le silence d'un C est de la réflexion, pas un refus."
@@ -271,7 +271,7 @@
       "name": "Mentor",
       "summary": "Votre chaleur inspire confiance. Vous savez soutenir les autres et les rassembler. Vous tenez beaucoup à la qualité des relations et à l’ambiance du groupe. Les conflits et les demandes trop fermes peuvent vous mettre mal à l’aise.",
       "careers": ["Tutorat, coaching, enseignement", "Business partner RH, intégration et formation", "Suivi des clients clés", "Responsable d'une équipe de service ou d'une équipe soudée", "Médiation, facilitation"],
-      "team": "Celui vers qui l'on va pour parler : il écoute, soutient, relie les gens et entretient l'ambiance. Avec lui, l'équipe est plus bienveillante et plus stable. Les décisions dures et les conversations désagréables lui coûtent ; il gagne à se rappeler qu'un retour honnête est aussi une forme d'attention.",
+      "team": "Celui vers qui l'on va pour parler : il écoute, soutient, rapproche les gens et entretient une ambiance chaleureuse. Avec lui, l'équipe est plus bienveillante et plus stable. Les décisions dures et les conversations désagréables lui coûtent ; il gagne à se rappeler qu'un retour honnête est aussi une forme d'attention.",
       "with": {
         "D": "Allez droit au sujet, brièvement, sans vous vexer de sa franchise ; si vous n'êtes pas d'accord, dites-le tout de suite.",
         "I": "Soutenez les idées, mais demandez un plan et des délais, sinon vous vous emballerez tous les deux.",
@@ -316,7 +316,7 @@
     "SI": {
       "name": "Diplomate",
       "summary": "Votre calme et votre bienveillance créent un climat de confiance. Vous arrondissez les angles et soutenez l’équipe. Vous avez du mal à dire non et à défendre une décision impopulaire.",
-      "careers": ["Relations clients et partenaires", "Coordination d'équipe, office management", "RH : recrutement, intégration, communication interne", "Enseignement, éducation, travail social", "Suivi de projets à nombreux participants"],
+      "careers": ["Relations clients et partenaires", "Coordination d'équipe, office management", "RH : recrutement, intégration, communication interne", "Enseignement, éducation, travail social", "Suivi de projets réunissant de nombreux participants"],
       "team": "Crée la confiance : calme, amical, attentif à chacun, il arrondit les angles et aide à trouver un accord. Avec lui, l'équipe se dispute moins. Dire « non » et défendre une décision impopulaire lui est difficile ; il gagne à apprendre à exprimer son désaccord avant qu'il ne s'accumule.",
       "with": {
         "D": "Exprimez votre désaccord tout de suite et brièvement : un D respecte la franchise plus que la docilité.",
@@ -340,7 +340,7 @@
       "name": "Spécialiste",
       "summary": "Fiabilité et soin : vous travaillez avec méthode, respectez les règles et menez les choses à terme sans précipitation. Vous appréciez la stabilité et des attentes claires ; les changements brusques et la pression vous pèsent.",
       "careers": ["Comptabilité, gestion documentaire, secrétariat", "Contrôle qualité, normalisation", "Support et maintenance techniques", "Laboratoire, recherche selon protocole", "Administration de systèmes et de processus"],
-      "team": "Gardien de l'ordre : travaille avec méthode, respecte les règles, mène à terme, se souvient de la façon dont on a procédé la dernière fois. Les processus reposent sur lui. Les changements brusques et la pression lui pèsent ; l'équipe gagne à l'associer aux changements en amont, et lui à signaler la surcharge plutôt que de la subir.",
+      "team": "Il veille à la bonne organisation du travail, procède avec méthode, respecte les règles, va au bout de chaque tâche et se souvient de la façon dont l’équipe a procédé la fois précédente. Les processus reposent sur lui. Les changements brusques et la pression lui pèsent ; l'équipe gagne à l'associer aux changements en amont, et lui à signaler la surcharge plutôt que de la subir.",
       "with": {
         "D": "Demandez des priorités claires et signalez les risques brièvement, avec leurs conséquences.",
         "I": "Ne prenez pas l'enthousiasme pour un plan : demandez des délais et des responsables.",
@@ -367,7 +367,7 @@
       "with": {
         "D": "Convenez de l'objectif et du délai ; choisissez vous-même la méthode et ne subissez pas le micro-management en silence.",
         "I": "Écoutez les idées, mais demandez un plan : votre fermeté aidera un I à mener les choses à terme.",
-        "S": "Assumez la décision, mais expliquez-la et laissez le temps de s'y habituer.",
+        "S": "Prenez vous-même la décision, expliquez-la à votre interlocuteur et laissez-lui le temps de s’y habituer.",
         "C": "Convenez à l'avance de ce que « terminé » veut dire et respectez le temps de vérification."
       },
       "deep": {
@@ -435,7 +435,7 @@
       "team": "Traducteur entre les experts et le public : il maîtrise le sujet et sait l'expliquer de façon à être compris. Précieux là où il faut à la fois vérifier et convaincre. La contradiction intérieure entre « vérifier » et « partager » le freine parfois ; un accord sur les cas où une conclusion provisoire suffit l'aide.",
       "with": {
         "D": "Commencez par la conclusion ; gardez les arguments sous la main, mais ne commencez pas par eux.",
-        "I": "Vous vous entendrez facilement ; veillez à ce qu'un plan sorte de la conversation.",
+        "I": "Vous vous entendrez facilement. Veillez à ce que la discussion débouche sur un plan d’action.",
         "S": "Ne changez pas vos conclusions en cours de route et laissez du temps : un S a besoin de prévisibilité.",
         "C": "Parlez le langage des données, mais ne débattez pas de chaque détail."
       },
@@ -4575,7 +4575,7 @@
           "h": "Comment se déroule le test et comment le résultat est calculé",
           "p": [
             "Le test comporte 24 blocs de quatre affirmations. Dans chaque bloc, vous cochez l'affirmation qui vous décrit le plus et celle qui vous décrit le moins. Chaque affirmation correspond à l'un des quatre styles.",
-            "Pour chaque style, on calcule la différence entre le nombre de réponses « le plus » et « le moins » : de −24 à +24. Le style ayant la valeur la plus élevée devient dominant. Le style secondaire est retenu si sa valeur est positive et atteint au moins 40 % du style dominant (3 points minimum). Le graphique montre trois courbes : le « style adapté » (réponses « le plus »), le « style naturel » (réponses « le moins », inversées) et le profil global."
+            "Pour chaque style, on calcule la différence entre le nombre de réponses « le plus » et « le moins » : de −24 à +24. Le style ayant la valeur la plus élevée devient dominant. Calculez 40 % du score le plus élevé et arrondissez le résultat à l’entier le plus proche. Le style arrivé en deuxième position est retenu comme style secondaire s’il atteint ce seuil et obtient au moins 3 points. Le graphique montre trois courbes : le « style adapté » (réponses « le plus »), le « style naturel » (réponses « le moins », inversées) et le profil global."
           ]
         },
         {
@@ -4626,7 +4626,7 @@
         },
         {
           "q": "Qu'est-ce qu'un style secondaire, et que sont les profils comme DI ou SC ?",
-          "a": "Le style dominant est celui qui obtient le plus de points. Si le deuxième style est lui aussi marqué (au moins 40 % du dominant), il est considéré comme secondaire et apporte sa nuance. On obtient ainsi 16 profils : quatre purs (D, I, S, C) et douze combinaisons, comme DI ou SC."
+          "a": "La première lettre correspond au style qui obtient le plus de points. On ajoute une seconde lettre si le style suivant obtient au moins 3 points et atteint le seuil de 40 % du score le plus élevé. Ce seuil est arrondi à l’entier le plus proche. Il existe quatre profils à une lettre (D, I, S, C) et douze à deux lettres, comme DI ou SC."
         },
         {
           "q": "Que signifie « profil équilibré » ?",
@@ -7205,22 +7205,22 @@
         {
           "h": "Les trois courbes du graphique",
           "p": [
-            "Le profil global (la courbe épaisse avec des points de couleur) est la principale. C'est la différence entre les réponses « le plus » et « le moins » pour chaque style, ramenée à une échelle de 0 à 24. Le milieu de l'échelle est 12, marqué sur le graphique par un trait pointillé. Un style au-dessus du milieu est considéré comme marqué, en dessous comme peu marqué.",
+            "La courbe principale du graphique, plus épaisse et marquée de points de couleur, représente votre profil global. C'est la différence entre les réponses « le plus » et « le moins » pour chaque style, ramenée à une échelle de 0 à 24. Le milieu de l'échelle est 12, marqué sur le graphique par un trait pointillé. Un style au-dessus du milieu est considéré comme marqué, en dessous comme peu marqué.",
             "Le style adapté est la courbe des réponses « le plus ». C'est la façon dont vous essayez de vous comporter au travail, l'image que vous entretenez consciemment. Le style naturel est la courbe des réponses « le moins », inversée : moins vous avez rejeté un style, plus le point est haut. Il est plus proche du comportement sans effort, « en pilote automatique », par exemple sous pression ou dans une situation inconnue.",
-            "Si les trois courbes se superposent, vous vous comportez à peu près de la même façon en toutes circonstances. Si le style adapté et le style naturel divergent, ce n'est pas un problème mais un indice : vous activez un style par un effort de volonté. Le plus souvent, cela signifie que votre rôle exige un comportement qui ne vous est pas naturel et qui vous coûte de l'énergie."
+            "Si les trois courbes ont une forme semblable, vous vous comportez à peu près de la même façon dans différentes situations. Si la courbe du style adapté et celle du style naturel ont des formes différentes, demandez-vous dans quelles situations de travail vous devez agir autrement que d’habitude. Cela peut vous demander un effort supplémentaire."
           ]
         },
         {
           "h": "Style dominant et style secondaire",
           "p": [
-            "Le style dominant est celui dont la valeur finale est la plus élevée. C'est la première lettre du profil et la base de la description. Le style secondaire est retenu si sa valeur est positive et atteint au moins 40 % du dominant (3 points minimum sur l'échelle « brute » de −24 à +24). Il devient la deuxième lettre et ajoute une nuance à la description : un D avec un I secondaire (DI) convainc par l'élan et l'enthousiasme, un D avec un C secondaire (DC) par l'exigence et les arguments.",
-            "L'ordre des lettres compte : DI et ID sont des profils différents. Dans DI, le style dominant est la dominance et l'influence vient en appui ; dans ID, la personne est avant tout sociable et inspirante, et l'allant s'active au besoin. Si le deuxième style a une valeur négative ou nettement inférieure au dominant, le profil reste « pur » : D, I, S ou C."
+            "Le style dominant est celui dont la valeur finale est la plus élevée. C'est la première lettre du profil et la base de la description. Calculez 40 % du score le plus élevé et arrondissez le résultat à l’entier le plus proche. Le style arrivé en deuxième position est retenu comme style secondaire s’il atteint ce seuil et obtient au moins 3 points sur l’échelle de −24 à +24. Il devient la deuxième lettre et ajoute une nuance à la description : un D avec un I secondaire (DI) convainc par l'élan et l'enthousiasme, un D avec un C secondaire (DC) par l'exigence et les arguments.",
+            "L’ordre des lettres compte. Dans le profil DI, la dominance vient en premier et l’influence en second. Dans le profil ID, c’est l’inverse. Si le deuxième style n’atteint pas le score requis, le profil est désigné par une seule lettre (D, I, S ou C)."
           ]
         },
         {
           "h": "Ce que signifient les pourcentages",
           "p": [
-            "Les pourcentages des quatre échelles sont la même valeur finale convertie sur une échelle de 0 à 100 : −24 correspond à 0 %, 0 à 50 %, +24 à 100 %. Une valeur au-dessus de 50 % signifie que vous avez choisi le style plus souvent que vous ne l'avez rejeté ; en dessous de 50 %, c'est l'inverse. Ce n'est pas « le pourcentage de D en moi », mais une indication de la place qu'occupe ce style chez vous par rapport aux trois autres.",
+            "Le score de chaque style est converti en pourcentage et arrondi à l’entier le plus proche. Sur cette échelle, −24 points correspondent à 0 %, 0 point à 50 % et +24 points à 100 %. Au-dessus de 50 %, vous avez coché plus souvent « Me ressemble le plus » que « Me ressemble le moins » pour ce style. En dessous de 50 %, c’est l’inverse. Chaque pourcentage vous situe sur une échelle distincte. La somme des quatre valeurs n’est donc pas forcément égale à 100 %.",
             "La somme des valeurs « brutes » des quatre styles est toujours égale à zéro : le test compare les styles entre eux, il ne les mesure pas séparément. Un score élevé sur un style implique donc forcément un score bas sur un autre. Le plus souvent, ce sont les styles D et S, ou I et C, qui s'opposent : ils se situent aux extrémités opposées des axes du rythme et de l'orientation."
           ]
         },
@@ -7234,7 +7234,7 @@
         {
           "h": "Que faire de votre résultat",
           "p": [
-            "Commencez par la description des points forts et des axes de progression : notez ce que vous reconnaissez et ce qui vous semble inexact. Lisez ensuite la section « Comment communiquer avec vous » et demandez-vous si vos collègues le savent. L'usage le plus utile du résultat est la conversation : comparez les profils avec votre équipe sur la page de compatibilité des styles et convenez de la façon de tenir compte des différences.",
+            "Commencez par la description des points forts et des axes de progression : notez ce que vous reconnaissez et ce qui vous semble inexact. Lisez ensuite la section « Comment communiquer avec vous » et demandez-vous si vos collègues le savent. Pour tirer le meilleur parti du résultat, discutez-en : comparez les profils avec votre équipe sur la page de compatibilité des styles et convenez de la façon de tenir compte des différences.",
             "Le profil n'est ni un verdict ni un plafond. Il décrit votre comportement habituel aujourd'hui, et il peut évoluer avec un nouveau rôle, l'expérience et les circonstances. Il est utile de conserver le lien vers le rapport et de refaire le test dans un an : les changements montreront comment le travail vous a influencé."
           ]
         },
@@ -8103,8 +8103,8 @@
         "least": "« Le moins »",
         "net": "Total",
         "sum": "Somme",
-        "sumNote": "Chaque colonne totalise 24 : chacun des 24 blocs compte une coche « le plus » et une coche « le moins ».",
-        "errEmpty": "Remplissez les huit nombres : pour chaque style, les coches « le plus » et « le moins ».",
+        "sumNote": "Les colonnes « Le plus » et « Le moins » doivent chacune totaliser 24, car vous faites un choix dans chacune d’elles à chaque bloc.",
+        "errEmpty": "Renseignez les huit cases. Pour chaque style, indiquez le nombre de réponses « le plus » et « le moins ».",
         "errSum": "La colonne {col} totalise {n} au lieu de 24. Vérifiez votre calcul avec la clé.",
         "errStyle": "Pour le style {k}, les coches « le plus » et « le moins » dépassent 24 au total, ce qui est impossible. Vérifiez votre calcul.",
         "button": "Afficher le résultat",
@@ -8143,8 +8143,8 @@
       "lead": "La même version complète du test qu'en ligne, mais dans un fichier à imprimer : 24 blocs de quatre affirmations, la clé des styles, la grille de calcul et la description des 16 profils. Le fichier est gratuit et ne demande aucune inscription.",
       "entry": "Saisir mes scores",
       "exampleTitle": "Exemple de calcul du score DISC",
-      "example": "Dans le premier bloc, imaginez que vous cochez « Détermination » dans la colonne « le plus » et « Patience » dans la colonne « le moins ». La clé associe la deuxième ligne au D et la quatrième au S. Ajoutez une marque dans la colonne « le plus » du D et une dans la colonne « le moins » du S.",
-      "sumExample": "Après les 24 blocs, si le D compte 9 réponses « le plus » et 3 réponses « le moins », son score est de 9 − 3 = 6. Saisissez séparément 9 et 3. Le total de chaque colonne doit être égal à 24.",
+      "example": "Dans le premier bloc, imaginez que vous cochez « Esprit de décision » dans la colonne « le plus » et « Patience » dans la colonne « le moins ». La clé associe la deuxième ligne au D et la quatrième au S. Ajoutez une marque dans la colonne « le plus » du D et une dans la colonne « le moins » du S.",
+      "sumExample": "Après les 24 blocs, si le D compte 9 réponses « le plus » et 3 réponses « le moins », son score est de 9 − 3 = 6. Saisissez séparément 9 et 3. Les colonnes « le plus » et « le moins » doivent chacune totaliser 24.",
       "exerciseTitle": "Un exercice DISC de 10 minutes en équipe",
       "exercise": "Après le calcul des scores, chacun prend deux minutes pour noter ce dont il a besoin quand une échéance est avancée. En binômes, essayez deux façons de demander de l’aide pendant cinq minutes. Consacrez les trois dernières minutes à convenir d’un changement pour le prochain projet. Chacun peut garder ses scores pour soi.",
       "exerciseLink": "Questionnaire DISC à imprimer et exercice de 10 minutes",
@@ -8177,10 +8177,10 @@
           ]
         },
         {
-          "h": "Comment remplir et calculer",
+          "h": "Comment remplir le questionnaire et calculer votre score",
           "p": [
             "Dans chaque bloc, cochez l'affirmation qui vous décrit le plus et celle qui vous décrit le moins. Répondez selon votre comportement habituel au travail et ne réfléchissez pas trop. Ensuite, à l'aide de la clé, notez la lettre du style à côté de chaque coche et comptez, pour chaque style, le nombre de coches « le plus » et « le moins ».",
-            "La différence entre les deux est le total du style, de −24 à +24. Le style ayant le total le plus élevé est dominant ; si le deuxième total est positif et atteint au moins 40 % du dominant (3 minimum), c'est le style secondaire. On obtient ainsi un profil d'une ou deux lettres, par exemple D ou DI ; sa description figure dans le fichier, et l'interprétation détaillée avec des exemples se trouve sur une page à part."
+            "La différence entre les deux est le total du style, de −24 à +24. Le style ayant le total le plus élevé est dominant. Calculez 40 % du score le plus élevé et arrondissez le résultat à l’entier le plus proche. Le style arrivé en deuxième position est retenu comme style secondaire s’il atteint ce seuil et obtient au moins 3 points. On obtient ainsi un profil d'une ou deux lettres, par exemple D ou DI ; sa description figure dans le fichier, et l'interprétation détaillée avec des exemples se trouve sur une page à part."
           ]
         },
         {
@@ -8303,12 +8303,12 @@
       "title": "DISC vs MBTI : différences, quel test choisir, et les Big Five",
       "description": "DISC, MBTI et Big Five comparés : ce que mesure chaque modèle, nombre de types, fiabilité, domaines d'application et quel test choisir.",
       "h1": "DISC vs MBTI : quelles différences ?",
-      "lead": "Le DISC et le MBTI sont les deux typologies les plus connues dans le travail en équipe, et on les confond sans cesse. Toutes deux donnent quatre lettres, toutes deux parlent de « types », mais elles mesurent des choses différentes et répondent à des questions différentes. Voici une comparaison rapide, avec les Big Five au passage, et un conseil pratique pour choisir.",
+      "lead": "Il est facile de confondre le DISC et le MBTI. Les deux sigles comptent quatre lettres et les deux modèles parlent de « types », mais ils mesurent des choses différentes. Le résultat du MBTI comporte quatre lettres et le profil DISC, une ou deux. Voici une comparaison rapide, avec les Big Five au passage, et un conseil pratique pour choisir.",
       "sections": [
         {
           "h": "Ce que mesure chaque modèle",
           "p": [
-            "Le DISC décrit le comportement observable : comment une personne agit, communique et prend des décisions, sur quatre échelles : dominance, influence, stabilité, conformité. Le résultat est un style dominant et un style secondaire, soit 16 profils au total. Le modèle est volontairement simple et centré sur le travail : ce dont vous avez besoin de la part de vos collègues, et ce dont ils ont besoin de votre part.",
+            "Le DISC décrit le comportement observable : comment une personne agit, communique et prend des décisions, sur quatre échelles : dominance, influence, stabilité, conformité. Le résultat indique votre style dominant et, le cas échéant, votre style secondaire. Il existe 16 profils possibles. Le modèle est volontairement simple et centré sur le travail : ce dont vous avez besoin de la part de vos collègues, et ce dont ils ont besoin de votre part.",
             "Le MBTI (Myers–Briggs Type Indicator) répartit les personnes en 16 types à partir de quatre dichotomies : extraversion – introversion, sensation – intuition, pensée – sentiment, jugement – perception. C'est un modèle des préférences de perception et de prise de décision, issu de la typologie de Jung. Un type comme INTJ ou ESFP dit comment la personne reçoit l'information et ce qui compte pour elle, pas comment elle se comporte en réunion.",
             "Les Big Five (« les cinq grands ») ne sont pas une typologie, mais cinq traits continus : ouverture à l'expérience, conscienciosité, extraversion, agréabilité, névrosisme. C'est la référence scientifique de la psychologie de la personnalité : elle offre la meilleure fiabilité et la meilleure valeur prédictive, mais un résultat sous forme de cinq échelles est plus difficile à transformer en recommandations pratiques."
           ]
@@ -8349,7 +8349,7 @@
         "head": ["Critère", "DISC", "MBTI", "Big Five"],
         "rows": [
           ["Ce qu'il décrit", "Le style de comportement au travail", "Les préférences de perception et de décision", "Les traits de personnalité"],
-          ["Résultat", "Style dominant et secondaire, 16 profils", "Un des 16 types, par exemple INTJ", "Cinq échelles en pourcentage"],
+          ["Résultat", "Un des 16 profils, avec un style dominant et parfois un style secondaire", "Un des 16 types, par exemple INTJ", "Cinq échelles en pourcentage"],
           ["Format du test", "24 blocs « le plus – le moins », environ 10 minutes", "60 à 90 questions, 15 à 25 minutes", "De 10 à 120 questions notées sur une échelle"],
           ["Usage principal", "Équipes, management, vente, feedback", "Connaissance de soi, orientation professionnelle", "Recherche, sélection, prédiction du comportement"],
           ["Base scientifique", "Modèle de Marston (1928) ; fiabilité modérée, grande utilité pratique", "Jung (1921), Myers et Briggs (années 1940) ; critiqué pour la faible reproductibilité du type", "Approche lexicale et analyse factorielle ; le modèle le plus validé"],
@@ -8361,7 +8361,7 @@
       "title": "Compatibilité DISC entre profils : D, I, S et C au travail",
       "description": "Compatibilité des types DISC, toutes les paires : D et I, D et S, D et C, I et S, I et C, S et C, styles identiques. Points communs, frictions et conseils.",
       "h1": "Compatibilité des styles DISC",
-      "lead": "Dans le modèle DISC, il n'y a pas de paires incompatibles : deux styles quelconques peuvent travailler ensemble s'ils comprennent leurs différences. Mais chaque paire a ses forces et ses conflits typiques. Choisissez deux styles dans la matrice pour découvrir ce qui les rapproche, où naissent les frictions et que faire de chaque côté.",
+      "lead": "Dans le modèle DISC, tous les styles sont compatibles. Deux personnes peuvent travailler ensemble si elles comprennent leurs différences. Chaque combinaison présente des atouts et des sources de tension. Sélectionnez deux styles dans la matrice pour découvrir ce qui rapproche ces personnes, ce qui peut les opposer et ce que chacune peut faire.",
       "sections": [
         {
           "h": "Ce que signifie la compatibilité dans le modèle DISC",
@@ -8379,7 +8379,7 @@
       ],
       "pairs": {
         "DD": {
-          "summary": "Deux personnes habituées à décider et à mener. Ensemble, elles font avancer les choses vite, mais se disputent le contrôle et cèdent rarement.",
+          "summary": "Deux personnes qui ont l’habitude de prendre des décisions et de diriger une équipe. Ensemble, elles font avancer les choses vite, mais se disputent le contrôle et cèdent rarement.",
           "text": "La paire D et D, c'est la vitesse et la clarté : les deux parlent franchement, ne s'offusquent pas de la franchise en retour, décident vite et détestent les discussions interminables. Le problème commence quand il ne doit y avoir qu'une seule décision. Chacun est sûr de la sienne, les deux ont l'habitude de gagner, et un désaccord sur le fond tourne facilement à la lutte pour savoir qui commande. Pour que la paire fonctionne, il faut se répartir à l'avance les zones de responsabilité.",
           "common": ["L'orientation vers les résultats et les délais", "Un parler direct, sans sous-entendus ni susceptibilités", "La volonté d'assumer des responsabilités et de prendre des risques"],
           "friction": ["La lutte pour le contrôle et le dernier mot", "L'impatience : les deux se coupent la parole et se pressent", "Personne ne vérifie les détails ni n'écoute les prudents"],
@@ -8698,7 +8698,7 @@
     "home": {
       "getTitle": "Ce que vous obtenez",
       "get": [
-        "Votre style dominant et votre style secondaire, et le nom de votre profil parmi les 16",
+        "Votre profil DISC parmi les 16 possibles, votre style dominant et, le cas échéant, votre style secondaire",
         "Un graphique à trois courbes et l'intensité de chaque style en pourcentage",
         "Vos points forts, vos axes de progression, votre motivation et votre comportement sous stress",
         "Des conseils pour mieux communiquer et travailler avec vous",
@@ -8709,9 +8709,9 @@
       "faqTitle": "Le test en bref",
       "faq": [
         { "q": "Combien de temps dure le test ?", "a": "Une dizaine de minutes : 24 blocs de quatre affirmations." },
-        { "q": "Est-ce gratuit ?", "a": "Oui : le test et le résultat sont gratuits, sans inscription et sans publicité. Seul le profil DISC détaillé est payant, et il est facultatif." },
+        { "q": "Est-ce gratuit ?", "a": "Oui. Le test et la synthèse de vos résultats sont gratuits, sans inscription ni publicité de tiers. Si vous le souhaitez, vous pouvez acheter l’un des deux rapports personnalisés au format PDF." },
         { "q": "Y a-t-il de bonnes réponses ?", "a": "Non. Tous les profils sont normaux ; répondez selon votre comportement habituel au travail, pas selon celui que vous aimeriez avoir." },
-        { "q": "Toute une équipe peut-elle passer le test ?", "a": "Oui : chacun passe le test via le lien, et les résultats sont réunis dans l'espace administrateur." }
+        { "q": "Toute une équipe peut-elle passer le test ?", "a": "Oui. Envoyez le lien du test à votre équipe. Chacun décide ensuite de partager ou non son résultat. Vous pouvez ajouter les liens reçus dans l’espace administrateur." }
       ],
       "profilesTitle": "Les 16 profils DISC"
     },
@@ -8720,7 +8720,7 @@
         {
           "h": "Comment quatre styles donnent 16 profils",
           "p": [
-            "Pour chaque style, le test calcule la différence entre les réponses « me ressemble le plus » et « me ressemble le moins » : de −24 à +24. Le style au total le plus élevé devient le style dominant, c'est-à-dire la première lettre du profil. Le style arrivé en deuxième position est retenu comme secondaire si son total est positif, atteint au moins 40 % de celui du dominant et n'est pas inférieur à 3 points. Il devient alors la deuxième lettre.",
+            "Pour chaque style, le test calcule la différence entre les réponses « me ressemble le plus » et « me ressemble le moins » : de −24 à +24. Le style au total le plus élevé devient le style dominant, c'est-à-dire la première lettre du profil. Calculez 40 % du score le plus élevé et arrondissez le résultat à l’entier le plus proche. Le style arrivé en deuxième position est retenu comme style secondaire s’il atteint ce seuil et obtient au moins 3 points. Il devient alors la deuxième lettre.",
             "Si le deuxième style n'atteint pas ce seuil, le profil est « pur » : D, I, S ou C. S'il l'atteint, on obtient l'une des douze combinaisons. Les quatre profils purs et les douze combinaisons forment les 16 profils du tableau ci-dessus."
           ]
         },
@@ -8733,7 +8733,7 @@
         },
         {
           "h": "Comment découvrir votre profil",
-          "p": ["Passez le test gratuit : 24 blocs de quatre affirmations, environ 10 minutes. L'écran de résultat affiche le graphique, vos styles dominant et secondaire, ainsi qu'un lien vers la page de votre profil : compatibilité avec les autres styles et conseils pour travailler et communiquer au mieux."]
+          "p": ["Passez le test gratuit : 24 blocs de quatre affirmations, environ 10 minutes. L'écran de résultat affiche le graphique, votre style dominant et, le cas échéant, votre style secondaire, ainsi qu’un lien vers la page de votre profil : compatibilité avec les autres styles et conseils pour travailler et communiquer au mieux."]
         }
       ]
     }
@@ -8943,7 +8943,7 @@
     "pages.profile.more": "En savoir plus sur le profil « {name} »",
     "pages.profile.careers": "Rôles et missions qui conviennent",
     "pages.profile.team": "En équipe",
-    "pages.profile.with": "Comment communiquer avec les autres styles",
+    "pages.profile.with": "Comment communiquer avec les personnes de chaque style DISC",
     "pages.profile.withKey": "Avec le style {name} ({key})",
     "pages.profile.compatLink": "Compatibilité des styles DISC : toutes les paires →",
     "pages.profile.vs": "Ce qui le distingue des profils proches",
@@ -8951,7 +8951,7 @@
     "pages.profile.lead": "{name} dans le rôle de manager",
     "pages.profile.managed": "Ce qu'il attend de son manager",
     "pages.profile.pressure": "Sous pression et en conflit",
-    "pages.profile.develop": "Ce qu'il gagne à développer",
+    "pages.profile.develop": "Pistes de progression",
     "pages.profile.agree": "Comment trouver un terrain d'entente",
     "pages.profile.example": "Un cas concret",
     "pages.profile.styleMore": "En savoir plus sur le style {key} : {name}",
@@ -9069,7 +9069,7 @@
     "print.countLeast": "Coches « le moins »",
     "print.countNet": "Total (différence)",
     "print.decodeTitle": "Comment déterminer le profil",
-    "print.decodeText": "Le style dominant est celui dont le total est le plus élevé. Si le deuxième total est positif et atteint au moins 40 % du dominant (3 points minimum), il s'agit du style secondaire. Le profil se note avec une lettre (par exemple D) ou deux (par exemple DI : D dominant, I secondaire). Si aucun total ne dépasse 2, le profil est équilibré : les styles sont exprimés à peu près au même degré.",
+    "print.decodeText": "Le style dominant est celui dont le total est le plus élevé. Calculez 40 % du meilleur score et arrondissez à l’entier le plus proche. Le deuxième style est secondaire s’il atteint ce seuil et obtient au moins 3 points. Le profil se note avec une lettre (par exemple D) ou deux (par exemple DI : D dominant, I secondaire). Si aucun total ne dépasse 2, le profil est équilibré : les styles sont exprimés à peu près au même degré.",
     "print.profilesTitle": "Les 16 profils DISC",
     "print.online": "Version en ligne avec calcul automatique, graphique et rapport détaillé : {url}",
 

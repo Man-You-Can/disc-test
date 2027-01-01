@@ -32,16 +32,16 @@
     { "S": "Çatışmadan kaçınırım", "I": "Duygularımı kolayca ifade ederim", "C": "Her kelimeyi tartarak konuşurum", "D": "Düşündüğümü açıkça söylerim" },
     { "D": "İradeli", "I": "Hevesli", "S": "Alçak gönüllü", "C": "Ayrıntılar konusunda çok titiz" },
     { "I": "Ortama enerji katarım", "C": "Kaliteye dikkat ederim", "D": "Sorumluluğu üstlenirim", "S": "Ekibe yardımcı olurum" },
-    { "C": "Rasyonel", "S": "Tutarlı", "I": "Kolayca harekete geçen", "D": "Cesur" },
+    { "C": "Rasyonel", "S": "Tutarlı", "I": "Bir etkinlik önerildiğinde hemen katılmak isterim", "D": "Cesur" },
     { "S": "İstikrar odaklı", "D": "Sonuç odaklı", "C": "Kalite odaklı", "I": "İletişim odaklı" },
     { "D": "Sabırsız", "C": "Aşırı eleştirel", "S": "Değişime geç alışan", "I": "Fevri" },
-    { "I": "İnsanlara güvenirim", "S": "Sadakatimi korurum", "D": "Risk alırım", "C": "Standartlara uyarım" },
+    { "I": "İnsanlara güvenirim", "S": "Ekibime sadık kalırım", "D": "Risk alırım", "C": "Standartlara uyarım" },
     { "C": "Ölçülü", "I": "Karizmatik", "S": "Yumuşak huylu", "D": "Atılgan" },
     { "S": "Yargıya varmakta acele etmem", "C": "Tüm koşulları netleştiririm", "D": "Hemen işe koyulurum", "I": "İnsanlarla kolayca ortak bir dil bulurum" },
     { "D": "Kendinden emin", "S": "İnce düşünceli", "I": "Hitabeti güçlü", "C": "Düzenli" },
     { "I": "Topluluk önünde konuşmayı severim", "D": "Yönetmeyi severim", "C": "Analiz etmeyi severim", "S": "Yardım etmeyi severim" },
     { "C": "İnce eleyip sık dokuyan", "S": "Şefkatli", "I": "Dışa dönük", "D": "Hedef odaklı" },
-    { "S": "Her şeyi olduğu gibi kabul ederim", "I": "Yeniliklere hemen heveslenirim", "D": "Görüşümü savunurum", "C": "Doğruluk ve kesinlikte ısrar ederim" },
+    { "S": "Her şeyi olduğu gibi kabul ederim", "I": "Yeni fikirlere hemen heveslenirim", "D": "Görüşümü savunurum", "C": "Doğruluk ve kesinlikte ısrar ederim" },
     { "D": "Sözü dinlenen", "C": "Mantıklı", "I": "Hayat dolu", "S": "İstikrarlı" }
   ],
   "styles": {
@@ -100,7 +100,7 @@
         "lead": "Hedef Avcısı yönetici olarak iddialı hedefler koyar, hızlı karar verir ve başarısızlıkların sorumluluğunu üstlenir. Ekip nereye gittiğini bilir ve hızla ilerler. Zayıf noktası herkes adına karar vermesidir: fikir sormaz, sözü keser, sessizliği onay sayar. Onun ekibinde bağımsız ve atak çalışanlar yükselir; temkinli ve düşünceli olanlar ise gölgede kalır ya da tamamen ayrılır.",
         "managed": "Hedef Avcısı, hedefi koyan ama ona nasıl ulaşılacağına karışmayan bir yöneticiyle en iyi çalışır. Açık sözlülüğe, hızlı yanıtlara ve çabanın değil sonucun takdir edilmesine değer verir. Mikro yönetim, uzun onay süreçleri ve belirsiz görevler onu sinirlendirir ve işi dolambaçlı yoldan halletme isteği uyandırır. İşe yarayan anlaşma şudur: hedef bu, sınırlar bunlar, son tarih bu; gerisi sizde.",
         "pressure": "Baskı altında Hedef Avcısı hızlanır ve sertleşir: daha kısa ve daha keskin konuşur, başkalarının işini yapmaya başlar, kararları başkalarının elinden alır. Çatışmada doğrudan saldırıya geçer ve tartışmayı kazanılması gereken bir yarış olarak görür. Çabuk yatışır ve genellikle kin tutmaz, ama söylediklerini çevresindekiler ondan daha uzun süre hatırlar.",
-        "develop": ["Kararını açıklamadan önce “Siz ne düşünüyorsunuz?” diye sormak", "İş arkadaşlarının temkinliliğini sabotajdan ayırt etmek", "Yalnızca sonucu değil, başkalarının katkısını da fark edip dile getirmek", "İşin sıkıcı kısmını sonuna kadar götürmek ya da açıkça başkasına devretmek"],
+        "develop": ["Bir kararı açıklamadan önce “Siz ne düşünüyorsunuz?” diye sormak", "İş arkadaşlarının temkinliliğini sabotajdan ayırt etmek", "Yalnızca sonucu değil, başkalarının katkısını da fark edip dile getirmek", "İşin sıkıcı kısmını sonuna kadar götürmek ya da açıkça başkasına devretmek"],
         "agree": "Hedef Avcısı ile kısa ve öz anlaşılır: hedef, fayda, seçenekler, süre. Onunla duygularla değil, olgularla tartışın ve tek bir çözüm yerine seçenekler sunun. Onu durdurmanız gerekiyorsa aceleciliğin sonucu nasıl tehlikeye attığını gösterin: bu, kulak vereceği bir argümandır.",
         "example": "Proje bir ay gecikmiş. Hedef Avcısı ekibi toplar, on dakikada görevleri yeniden dağıtır, iki onay adımını iptal eder ve müşteriyi kendisi arar. Bir hafta sonra proje takvimi yakalar, ama iki çalışan fikirlerinin sorulmadığından yakınır ve acele içinde sözleşmedeki bir hata gözden kaçar. “Hangi riskleri görmüyorum?” sorusuna yarım saat daha ayırsaydı, aynı sonuca kayıpsız ulaşılabilirdi."
       },
@@ -110,11 +110,11 @@
       "name": "İlham Veren",
       "summary": "Yeni insanlarla kolayca tanışır, enerjiniz ve coşkunuzla onları fikirlerinize ortak edersiniz. İnsanlarla birebir iletişim kurmak ve takdir görmek sizin için önemlidir. Formaliteler ve rutin işler sizi çabuk yorar.",
       "careers": ["Satış ve iş geliştirme", "Pazarlama, halkla ilişkiler, medya ilişkileri", "Etkinlik sunucusu, eğitmen, konuşmacı", "İK: işe alım ve oryantasyon", "Müşteri ve iş ortağı ilişkileri"],
-      "team": "Ekibin havasını ve bağlarını o kurar: insanları tanıştırır, karamsarlığı dağıtır, fikri ilk ortaya atan da onu dışarıya anlatmaya ilk gönüllü olan da odur. Onunla ekip daha canlı, sunumlar daha ikna edici olur. Tarihleri ve ayrıntıları takip eden bir iş arkadaşı ona iyi gelir; yoksa coşku gerçeklerden kopar.",
+      "team": "Ekibin havasını o belirler, insanlar arasında bağ kurar: insanları tanıştırır, karamsarlığı dağıtır, fikri ilk ortaya atan da onu dışarıya anlatmaya ilk gönüllü olan da odur. Onunla ekip daha canlı, sunumlar daha ikna edici olur. Tarihleri ve ayrıntıları takip eden bir iş arkadaşı ona iyi gelir; yoksa coşku gerçeklerden kopar.",
       "with": {
         "D": "Kısa ve öz konuşun, söze sonuçla başlayın, duyguları sonraya bırakın.",
         "I": "Notları kimin tutacağını kararlaştırın ve konuşmayı tarihleri belli bir yapılacaklar listesiyle bitirin.",
-        "S": "Planları yolda değiştirmeyin ve fikrini doğrudan sorun: S fikrini kendiliğinden öne sürmez.",
+        "S": "Planları son anda değiştirmeyin ve fikrini doğrudan sorun: S fikrini kendiliğinden öne sürmez.",
         "C": "Verilerinizi hazırlayın, düşünmesi için zaman tanıyın ve ayrıntıları kontrol etmesini ret olarak yorumlamayın."
       },
       "deep": {
@@ -133,7 +133,7 @@
       "name": "Dayanak",
       "summary": "Sözünüzü tutar, başladığınız işi bitirir, çevrenizdekilere destek olur ve gerginlikleri azaltırsınız. İnsanlar size güvenebilir. Önünüzü görebilmek, başkalarına güvenmek ve değişime alışacak zaman bulmak sizin için önemlidir.",
       "careers": ["Müşteri ilişkileri ve destek", "Koordinatör, proje asistanı", "Mentor, öğretmen", "Sağlık, sosyal hizmet, bakım", "Süreçleri oturmuş operasyon ve hizmet rolleri"],
-      "team": "Güvenilecek kişi odur: işi sonuna kadar götürür, verilen sözleri unutmaz, yeni gelenlere yardım eder ve çatışmaları yumuşatır. Çoğu zaman ekibi, kimse fark etmeden bir arada tutan odur. Hayır demeyi beceremediği için emeğinin görülmemesi ve başkalarının işleri altında ezilmesi riski vardır.",
+      "team": "Güvenilecek kişi odur: işi sonuna kadar götürür, verilen sözleri unutmaz, yeni gelenlere yardım eder ve çatışmaları yumuşatır. Çoğu zaman ekibi, kimse fark etmeden bir arada tutan odur. Hayır demekte zorlandığı için emeğinin görülmemesi ve başkalarının işleri altında ezilmesi riski vardır.",
       "with": {
         "D": "Katılmadığınızı hemen ve kısaca söyleyin; tahmin yürütmek yerine net öncelikler isteyin.",
         "I": "Sınırlarınızı açıkça söyleyin ve plan isteyin: tek başına fikir sizin için yeterli değildir.",
@@ -146,7 +146,7 @@
         "lead": "Dayanak yönetici olarak ilgili ve adildir: her çalışanını tanır, ekibini korur, zor anda kimseyi yalnız bırakmaz. Ekibinde işten ayrılma oranı düşük, ortam sakindir. Zayıf noktaları: sevilmeyecek kararları erteler, nadiren sert geri bildirim verir ve ekibine fazla yük bindirmemek için onların işini kendisi üstlenir.",
         "managed": "Dayanak, değişiklikleri önceden haber veren, nedenlerini açıklayan ve alışması için zaman tanıyan bir yöneticiye ihtiyaç duyar. Sakin bir üsluba, net beklentilere ve göze batmayan emeğine teşekkür edilmesine değer verir. Ani rota değişiklikleri, bağırma ve herkesin önünde baskı, hiçbir şey söylemese bile güvenini uzun süre sarsar.",
         "pressure": "Baskı altında Dayanak yavaşlar ve susar. Tartışmamak için kabul eder, daha da fazla iş üstlenir ve çevresinin fark etmediği bir hoşnutsuzluk biriktirir. Çatışmada kenara çekilir ya da geri adım atar; baskı uzun sürerse herkesi şaşırtarak direnebilir ya da istifa edebilir. Dışarıdan “birdenbire” gibi görünür, oysa bu karar onun için çoktan verilmiştir.",
-        "develop": ["Zaten yükü ağırken yeni görevlere “hayır” demek", "Katılmadığını, mesele henüz küçükken hemen dile getirmek", "Tam emin olmayı beklemeden yeni şeyleri küçük adımlarla denemek", "Başkalarının fark etmesini beklemek yerine kendi sonuçlarından söz etmek"],
+        "develop": ["İş yükü zaten fazlayken yeni görevlere “hayır” demek", "Katılmadığını, mesele henüz küçükken hemen dile getirmek", "Tam emin olmayı beklemeden yeni şeyleri küçük adımlarla denemek", "Başkalarının fark etmesini beklemek yerine kendi sonuçlarından söz etmek"],
         "agree": "Dayanak ile sakin bir şekilde ve önceden anlaşın. Neyin ve neden değiştiğini, neyin aynı kalacağını ve ona nasıl destek olacağınızı açıklayın. Hemen yanıt beklemeyin: düşünmesi için bir gün tanıyın ve fikrini genel toplantıda değil, birebir sorun. Bir süre düşündükten sonra verdiği “evet”, baskı altında hızla verilen “evet”ten daha güvenilirdir.",
         "example": "Şirket yeni bir muhasebe sistemine geçiyor. Dayanak sistemi akşamları sessizce öğrenir, iş arkadaşlarına yardım eder ve kimseye şikâyet etmez. Bir ay sonra bir buçuk kişilik iş yaptığı ve ayrılmayı düşündüğü ortaya çıkar. Yönetici erkenden “Geçiş nasıl gidiyor, sizi zorlayan ne?” diye sorsaydı, sorunu istifa dilekçesinden üç hafta önce öğrenirdi."
       },
@@ -181,10 +181,10 @@
       "careers": ["Kurucu, startup yöneticisi", "Satış direktörü", "Yeni ürün lansmanı ve yeni pazarlara açılma", "Kanaat önderi, konuşmacı", "Ticari müzakereci"],
       "team": "İşi başlatan odur: iddialı bir hedef koyar, müttefikler bulur ve herkesi peşinden sürükler. Projenin başlangıcında ve hem kararlılığın hem karizmanın gerektiği müzakerelerde yeri doldurulmaz. Uzun vadede, başlanan işi sonuna kadar götürecek ve ayrıntıları kontrol edecek S ve C stilindeki iş arkadaşlarına ihtiyaç duyar.",
       "with": {
-        "D": "Etki alanlarınızı paylaşın ve ilgi için yarışmayın: iki lidere ayrı cepheler gerekir.",
+        "D": "Sorumluluk alanlarınızı paylaşın ve ilgi odağı olmak için yarışmayın. Her biriniz farklı bir alana liderlik edin.",
         "I": "Ortak coşkunun tadını çıkarın, ama sorumluları ve tarihleri belli bir yapılacaklar listesiyle bitirin.",
         "S": "Baskıyı azaltın, değişiklikleri önceden haber verin ve sessizliği onay saymayın.",
-        "C": "Veri ve zaman verin: C sizi yavaşlatmıyor, hızınızı hatalara karşı sigortalıyor."
+        "C": "Verileri paylaşın ve iş arkadaşınıza bunları kontrol etmesi için zaman tanıyın. C stiline sahip biri, hızlı ilerlerken hata yapmamanıza yardımcı olur."
       },
       "deep": {
         "vs": "Öncü, Motivatör (ID) profilinden harflerin sırasıyla ayrılır: onda kararlılık çekiciliğin önündedir. Motivatör önce insanları peşinden sürükler, sonra hedefe ulaşır; Öncü ise hedefe ulaşmak ister ve insanları yol üstünde peşine takar. Saf Hedef Avcısı (D) profilinden anlaşma kurma ve insanları kendine ısındırma becerisiyle, Stratejist (DC) profilinden ise hızı ve tam bir analiz yapmadan risk almaya hazır olmasıyla ayrılır.",
@@ -215,7 +215,7 @@
         "lead": "Stratejist yönetici olarak talepkâr, adil ve öngörülebilirdir: hedefler nettir, standartlar yüksektir, hatalar analiz edilir. Onun yönetiminde ekipler mesleki olarak gelişir. Zayıf noktaları soğukluk ve sürekli değerlendirmedir: nadiren över, hataları çabuk fark eder ve yapılanın hiçbir zaman yeterli olmadığı hissini yaratabilir.",
         "managed": "Stratejist, saygı duyduğu yetkin bir yöneticiye ihtiyaç duyar: net bir stratejisi olan, kararlarında mantık bulunan ve işin özü üzerine tartışmaya hazır olan. Bağımsızlığa ve bilginin tamamına erişebilmeye değer verir. Gerekçesiz kararlar, yetkin olmayan müdahaleler ve “burada böyle yapılır” yaklaşımı onda açık bir direniş uyandırır.",
         "pressure": "Baskı altında Stratejist daha sert ve daha eleştirel olur: hataları sert bir dille gösterir, kontrolü ele alır, açıklama yapmayı bırakır. Çatışmada mantıklı ve ısrarlı tartışır, argüman olmadan geri adım atmaz ve tartışmayı ilişkiler pahasına kazanabilir. Böyle anlarda duygusal argümanları reddeder.",
-        "develop": ["Yalnızca hataları düzeltmekle kalmayıp insanların katkısını yüksek sesle takdir etmek", "Kararların yalnızca “ne”sini değil, “neden”ini de açıklamak", "Sonuç aynıysa hedefe farklı yollardan ulaşılmasına izin vermek", "Talepkârlığın ekibin motivasyonunu düşürmeye başladığı anı fark etmek"],
+        "develop": ["Yalnızca hataları düzeltmekle kalmayıp başkalarının katkılarını açıkça takdir etmek", "Kararların yalnızca “ne”sini değil, “neden”ini de açıklamak", "Sonuç aynıysa hedefe farklı yollardan ulaşılmasına izin vermek", "Talepkârlığın ekibin motivasyonunu düşürmeye başladığı anı fark etmek"],
         "agree": "Stratejist ile hazırlıklı gelerek anlaşın: hedef, veriler, artıları ve eksileriyle seçenekler, riskler. Argümanla tartışanlara saygı duyar, dil dökenlere ise ilgisini kaybeder. Katılmıyorsanız bunu açıkça söyleyin ve nedenini açıklayın: bu, geri adım atmaktan daha çok saygı uyandırır.",
         "example": "Stratejist, tarihlerin sürekli kaçırıldığı bir departmanı toparlamakla görevlendirilir. Bir ay içinde iş planı, haftalık değerlendirme toplantıları ve kalite kriterleri getirir. Tarihlere uyulmaya başlanır, ama iki güçlü çalışan “burada sadece azar işitiyoruz” diyerek başka bir birime geçmek ister. Stratejist aynı haftalık toplantılarda başarıları da vurgulamaya başladığında ayrılmalar durur, sonuçlar da korunur."
       },
@@ -227,7 +227,7 @@
       "careers": ["Üretim veya operasyon yöneticisi", "Uygulama projeleri yöneticisi", "Hizmet birimi yöneticisi", "Oturmuş bir işi olan girişimci", "Büyük bir şirkette orta kademe yönetici"],
       "team": "Yükü sırtlayan odur: işi alır ve gürültü koparmadan sonuca ulaştırır, yarı yolda bırakmaz, sözünü tutar. Bağımsızlık ile güvenilirliğin bu ender bileşimi onu yöneticinin sağ kolu yapar. Dışarıdan inatçı ve içine kapalı görünebilir; planlarını daha sık dile getirmesi ve başka seçeneklere kulak vermesi yerinde olur.",
       "with": {
-        "D": "Hedef ve tarih üzerinde anlaşın, yolu seçmeyi ise kendinize bırakın: mikro yönetim motivasyonunuzu düşürür.",
+        "D": "Hedef ve tarih üzerinde anlaşın, yöntemi ise kendiniz seçin: mikro yönetim motivasyonunuzu düşürür.",
         "I": "Fikirleri boş laf diye geçiştirmeyin, ama somut bir plan isteyin.",
         "S": "Karar verme işini siz üstlenin, ama kararınızı açıklayın ve alışması için zaman tanıyın.",
         "C": "Kontrolün değerini kabul edin ve işin hangi kriterlerle tamamlanmış sayılacağını baştan kararlaştırın."
@@ -238,7 +238,7 @@
         "lead": "Pragmatist yönetici olarak sakin, kararlı ve tutarlıdır: görev verir, yerine getirilip getirilmediğini kontrol eder ve ekiple omuz omuza çalışır. İnsanlar ondan ne bekleyeceklerini bilir. Zayıf noktaları inatçılık ve içine kapanıklıktır: planlarını nadiren açıklar, kararını değiştirmekte isteksizdir ve ekibin tartışmaya ve takdire ihtiyaç duyduğunu fark etmeyebilir.",
         "managed": "Pragmatist, net bir görev veren ve onu yerine getirmesi için ona güvenen bir yöneticiye ihtiyaç duyar. Anlaşmaların kalıcı olmasına değer verir: hedef değiştiyse nedenini anlamak onun için önemlidir. Sık rota değişiklikleri, her adımın denetlenmesi ve somut sonucu olmayan görevler motivasyonunu düşürür.",
         "pressure": "Baskı altında Pragmatist direnir: daha çok çalışır, daha az konuşur, koşullar değişmiş olsa bile seçtiği yoldan şaşmaz. Çatışmada ortalığı karıştırmaz ama geri de adım atmaz; sessizce bildiğini okuyabilir. Dışarıdan inatçılık gibi görünen şey, içeriden bakınca karara sadakattir.",
-        "develop": ["Ekip mantığını anlasın diye planlarını yüksek sesle dile getirmek", "Koşullar değiştiğinde kararını gözden geçirmek", "Harekete geçmeden önce iş arkadaşlarının fikrini sormak", "Kendi yapması daha hızlı olan işleri bile kendisi yapmak yerine devretmek"],
+        "develop": ["Planları ve gerekçelerini ekiple açıkça paylaşmak", "Koşullar değiştiğinde kararını gözden geçirmek", "Harekete geçmeden önce iş arkadaşlarının fikrini sormak", "Kendi yapması daha hızlı olan işleri bile kendisi yapmak yerine devretmek"],
         "agree": "Pragmatist ile somut konuşarak anlaşın: ne yapılması gerekiyor, hangi tarihe kadar, hangi kaynaklar var. Onu gerekçelere boğmayın ve anlaşmayı nedensiz değiştirmeyin. Yaklaşımını değiştirmesini istiyorsanız olguları gösterin ve düşünmesi için zaman tanıyın: anında sorarsanız büyük olasılıkla reddeder.",
         "example": "Pragmatist, daha önce iki kez başarısız olmuş bir sistem geçişini devralır. Sunum yapmaz; sorunların bir listesini çıkarır ve onları tek tek çözer. Üç ay sonra sistem çalışır durumdadır. Üst yönetim ilerlemeyi ancak son rapordan öğrenir ve bir dahaki sefere başarı daha erken görünsün diye ondan haftada bir kısa durum özeti göndermesini ister."
       },
@@ -250,7 +250,7 @@
       "careers": ["Üst düzey satış ve müzakere", "Satış veya pazarlama ekibi yöneticisi", "Etkinlik ve topluluk organizatörü", "Eğitmen, motivasyon konuşmacısı", "İş ortaklıkları geliştirme"],
       "team": "Enerji verir ve yön gösterir: fikirleriyle heyecanlandırır, moralleri yükseltir, inisiyatif almaktan da göz önünde olmaktan da çekinmez. Aynı anda çok sayıda insanı ikna etmek ve onlara ilham vermek gereken yerde başarılıdır. Gücünü abartıp mümkün olandan fazlasını vaat edebilir; bu yüzden işin gerçekçi tarafından, yani tarihlerden, kaynaklardan ve ayrıntılardan sorumlu bir iş arkadaşına ihtiyacı vardır.",
       "with": {
-        "D": "Kısa konuşun, sonucu başa alın; D’nin baskısı düşmanlık değil, hızdır.",
+        "D": "Kısa konuşun ve söze sonuçla başlayın. D sizi acele ettirdiğinde bunu düşmanlık olarak algılamayın. Hızlı ilerlemek istiyor olabilir.",
         "I": "Toplantıyı yazılı kararlarla bitirin, yoksa coşku işe dönüşmez.",
         "S": "Değişiklikleri önceden haber verin ve S adına karar vermeyin: fikrini doğrudan sorun.",
         "C": "Rakamlarınızı hazırlayın ve yanıt için zaman tanıyın: C’nin sessizliği ret değil, düşünme payıdır."
@@ -298,7 +298,7 @@
       "with": {
         "D": "Söze vardığınız sonuçla başlayın; ayrıntıları ve gerekçeleri hazır tutun, ama ilk onları anlatmayın.",
         "I": "Aynı dili konuşmanın keyfini çıkarın, ama kimin neyi hangi tarihe kadar yapacağını yazıya dökün.",
-        "S": "Planları yolda değiştirmeyin; fikrini doğrudan sorun ve yanıtlaması için zaman tanıyın.",
+        "S": "Planları son anda değiştirmeyin; fikrini doğrudan sorun ve yanıtlaması için zaman tanıyın.",
         "C": "Verilerin diliyle konuşun ve hatanın bedelinin düşük olduğu yerde “yeterince iyi”ye razı olun."
       },
       "deep": {
@@ -343,7 +343,7 @@
       "team": "Düzenin bekçisi: yöntemli çalışır, kurallara uyar, işi sonuna kadar götürür, geçen sefer nasıl yapıldığını hatırlar. Süreçler onun sayesinde ayakta durur. Ani değişiklikler ve baskı onu zorlar; ekibin onu değişim sürecine erkenden katması, onun da aşırı yükü sineye çekmek yerine dile getirmesi gerekir.",
       "with": {
         "D": "Net öncelikler isteyin ve riskleri kısaca, sonuçlarıyla birlikte bildirin.",
-        "I": "Coşkuyu plan sanmayın: tarih ve sorumlu isteyin.",
+        "I": "Coşkuyu plan sanmayın. İşi kimin ne zamana kadar yapacağını sorun.",
         "S": "Birbirinize son tarih koyun ve küçük de olsa sorunları açıkça dile getirin.",
         "C": "Yeterli kalite düzeyini baştan belirleyin, yoksa ikiniz de ayrıntılarda boğulursunuz."
       },
@@ -436,7 +436,7 @@
       "with": {
         "D": "Söze vardığınız sonuçla başlayın; gerekçeyi hazır tutun, ama ilk onu anlatmayın.",
         "I": "Ortak dili kolayca bulursunuz; sohbetin bir plana bağlanmasına dikkat edin.",
-        "S": "Vardığınız sonuçları yolda değiştirmeyin ve zaman tanıyın: S öngörülebilirliğe ihtiyaç duyar.",
+        "S": "Vardığınız sonuçları aniden değiştirmeyin ve zaman tanıyın: S öngörülebilirliğe ihtiyaç duyar.",
         "C": "Verilerin diliyle konuşun, ama her ayrıntıyı tartışma konusu yapmayın."
       },
       "deep": {
@@ -4575,7 +4575,7 @@
           "h": "Test nasıl uygulanır ve sonuç nasıl hesaplanır",
           "p": [
             "Test, her biri dört ifadeden oluşan 24 sorudan meydana gelir. Her soruda sizi en çok tanımlayan bir ifadeyi ve en az tanımlayan bir ifadeyi işaretlersiniz. Her ifade dört stilden birine aittir.",
-            "Her stil için “en çok” ve “en az” işaretlerinin sayıları arasındaki fark hesaplanır: sonuç −24 ile +24 arasında bir değerdir. En yüksek değere sahip stil ana stil olur. İkincil stil, değeri pozitifse ve ana stilin değerinin en az %40’ı kadarsa (en az 3 puan) sayılır. Grafikte üç çizgi vardır: “uyarlanmış stil” (“en çok” işaretleri), “doğal stil” (“en az” işaretleri, ters çevrilmiş olarak) ve genel profil."
+            "Her stil için “en çok” ve “en az” işaretlerinin sayıları arasındaki fark hesaplanır: sonuç −24 ile +24 arasında bir değerdir. En yüksek değere sahip stil ana stil olur. İkinci sıradaki stil en az 3 puan alır ve en yüksek puanın %40’ına karşılık gelen eşiğe ulaşırsa ikincil stil sayılır. Bu eşik en yakın tam sayıya yuvarlanır. Grafikte üç çizgi vardır: “uyarlanmış stil” (“en çok” işaretleri), “doğal stil” (“en az” işaretleri, ters çevrilmiş olarak) ve genel profil."
           ]
         },
         {
@@ -4624,7 +4624,7 @@
         },
         {
           "q": "İkincil stil nedir, DI ya da SC gibi profiller ne demek?",
-          "a": "Ana stil, en yüksek puanı alan stildir. İkinci en yüksek stil de yeterince belirginse (ana stilin en az %40’ı kadarsa) ikincil stil sayılır ve profile kendi rengini katar. Böylece 16 profil ortaya çıkar: dört saf profil (D, I, S, C) ve DI ya da SC gibi on iki kombinasyon."
+          "a": "İlk harf, en yüksek puanı alan stili gösterir. İkinci sıradaki stil en az 3 puan alır ve en yüksek puanın %40’ına karşılık gelen eşiğe ulaşırsa ikinci harfi ekleriz. Bu eşiği en yakın tam sayıya yuvarlarız. Dört profil tek harflidir (D, I, S, C), on iki profil ise DI veya SC gibi iki harflidir."
         },
         {
           "q": "“Dengeli profil” ne demek?",
@@ -5764,7 +5764,7 @@
         "DI": "Yönünüzü çabuk belirler, başkalarını da peşinizden sürüklersiniz. Heyecanla ekibin yetiştirebileceğinden fazlasına söz verebilirsiniz.",
         "DC": "Karmaşık işleri parçalara ayırır, planın dayandığı varsayımları incelersiniz. Sorularınız bazen istediğinizden daha sert duyulabilir.",
         "DS": "Hedefe nasıl ulaşacağınızı kendiniz belirlemek istersiniz. Öncelikler belli olduğunda istikrarlı bir şekilde ilerleyip işi bitirirsiniz.",
-        "ID": "İnsanların ilgisini çeker, çoğu zaman projeye öncülük etmeye gönüllü olursunuz. Bazen ayrıntılara yeterince zaman kalmaz.",
+        "ID": "İnsanların bir projeye ilgi duymasını sağlar, çoğu zaman o projeye öncülük etmeye gönüllü olursunuz. Bazen ayrıntılara yeterince zaman kalmaz.",
         "IS": "Ekipte kimin desteğe ihtiyacı olduğunu fark edersiniz. Birine yaptığı işi yeniden ele alması gerektiğini söylemek size zor gelebilir.",
         "IC": "Fikirlerinizi akılda kalacak şekilde anlatır, verilerle desteklersiniz. Bazen söz almadan önce her şeyi bir kez daha kontrol etmek istersiniz.",
         "SI": "İki tarafı da dinler, ortak bir nokta bulursunuz. Bazen kendi itirazlarınızı dile getirmeyebilirsiniz.",
@@ -5844,7 +5844,7 @@
       "sampleCaption": ["Kapak ve içindekiler", "2. bölüm: ölçekleriniz", "8. bölüm: her stille konuşmak", "11. bölüm: 30 günlük plan"],
       "forTitle": "Kimler için",
       "for": [
-        "Puanlarınızı anlamak istiyorsanız: dört ölçeğin her biri ne anlatıyor, profiliniz adını nereden alıyor ve en düşük ölçeğinizle ne yapabilirsiniz.",
+        "Puanlarınızı daha iyi anlamak istiyorsanız bu rapor dört ölçeğin ne anlama geldiğini, profilinizin adının nereden geldiğini ve en düşük puanınızı nasıl yorumlayacağınızı açıklar.",
         "Gününüz insanlarla geçiyorsa: raporda, dört stilin her birinden insanlarla konuşurken işinize yarayacak yöntemler ve hazır cümleler var.",
         "Bir ekibi yönetiyor ya da yeni bir role hazırlanıyorsanız: kararlar, çatışma ve stres üzerine bölümlerin yanında, yöneticilik ve kendi yöneticinizle çalışma üzerine bir bölüm de var."
       ],
@@ -5869,7 +5869,7 @@
       "compareHead": ["", "Özet rapor", "Genişletilmiş rapor"],
       "compare": [
         ["Soru", "Tipim ne?", "Bununla ne yapacağım?"],
-        ["Neye dayanır", "Profil açıklaması", "Puanlarınız: ölçek ölçek, yanıtların iki katmanı, en düşük ölçek"],
+        ["Neye dayanır", "Profil açıklaması", "Her ölçekteki puanınız, yanıtlarınızın iki boyutu ve en düşük puanı aldığınız ölçek"],
         ["Kapsam", "Her konuda kısa bir açıklama", "13 bölüm, yaklaşık 28 sayfa"],
         ["Uygulama", "Genel öneriler", "Beş alıştırma, 30 günlük plan, “Tek sayfada işin özü” kâğıdı"],
         ["Başkaları için", "Sonucunuzun bağlantısı", "Yöneticiniz ve iş arkadaşlarınız için “Benimle nasıl çalışılır” sayfası"],
@@ -5884,7 +5884,7 @@
       ],
       "faqTitle": "Sık sorulan sorular",
       "faq": [
-        { "q": "Rapor bana özel mi yazılıyor, yoksa genel bir metin mi?", "a": "Rapor sizin yanıtlarınıza göre hazırlanır. Metin, on altı profilden biri olan sizin profiliniz için yazılmıştır. 2. bölümün tamamı ile 3, 5, 11, 12 ve 13. bölümlerin bazı kısımları sizin sonuçlarınıza göre değişir: dört ölçekteki yüzdelerinize, “en çok” ve “en az” işaretlerinizin sayısına ve en düşük ölçeğinize. Her sayfada adınız yer alır." },
+        { "q": "Rapor bana özel mi yazılıyor, yoksa genel bir metin mi?", "a": "Rapor sizin yanıtlarınıza göre hazırlanır. Metin, on altı profilden biri olan sizin profiliniz için yazılmıştır. 2. bölümün tamamı ile 3, 5, 11, 12 ve 13. bölümlerin bazı kısımları sizin sonuçlarınıza göre değişir: dört ölçekteki yüzdelerinize, “en çok” ve “en az” işaretlerinizin sayısına ve en düşük puanı hangi ölçekte aldığınıza. Her sayfada adınız yer alır." },
         { "q": "Rapor hangi biçimde gelir?", "a": "E-postaya ekli bir PDF dosyası olarak gelir; yaklaşık 28 A4 sayfadır. Ekrandan rahatça okunur, çıktısı da alınabilir; üç çalışma kâğıdının her biri tek sayfaya sığar." },
         { "q": "Rapor hangi dilde?", "a": "Türkçe. Rapor çeviri değildir: doğrudan Türkçe, Türkiye’deki okur için yazılmıştır." },
         { "q": "Bu bir teşhis ya da yetenek testi mi?", "a": "Hayır. Rapor, yanıtlarınıza dayanarak davranış stilinizi anlatır. Teşhis koymaz, zekâyı ölçmez, başarıyı öngörmez." }
@@ -6002,10 +6002,10 @@
           "title": "Ödeme yapılamadı — Genişletilmiş DISC raporu",
           "description": "Genişletilmiş DISC raporunun ödemesi yapılamadı: neler yapabilirsiniz ve bize nasıl ulaşabilirsiniz.",
           "h1": "Ödeme yapılamadı",
-          "lead": "Siparişiniz duruyor; rapor gönderilmedi.",
+          "lead": "Siparişiniz kayıtlı. Raporunuz henüz gönderilmedi.",
           "order": "Sipariş numarası: {order}",
           "tryTitle": "Neler yapabilirsiniz",
-          "try": ["Kart bilgilerinizi kontrol edin; kartınızın internetten ve yurt dışına ödemeye açık olduğundan emin olun.", "Başka bir kartla ya da başka bir ödeme yöntemiyle deneyin.", "Birkaç dakika sonra yeniden deneyin."],
+          "try": ["Kart bilgilerinizi kontrol edin. Kartınızın çevrim içi ödemelere ve yurt dışı işlemlerine açık olduğundan emin olun.", "Başka bir kartla ya da başka bir ödeme yöntemiyle deneyin.", "Birkaç dakika sonra yeniden deneyin."],
           "button": "Yeniden dene",
           "charged": "Paranız yine de çekildiyse sipariş numaranızı belirterek {email} adresine ya da “{contact}” formu üzerinden bize yazın. Kontrol edip üç iş günü içinde yanıt veririz."
         },
@@ -6062,7 +6062,7 @@
       },
       "promo": {
         "hooks": {
-          "low": "{k} ({name}), en düşük ölçeğiniz, %{pct}: ne anlama geliyor",
+          "low": "En düşük puanınızı {k} ({name}) ölçeğinde aldınız (%{pct}). Bu ne anlama geliyor?",
           "flat": "Dengeli profiliniz: ne anlama geliyor ve nasıl okunmalı",
           "moderate": "Ana stiliniz {k} yalnızca %{pct} (belirgin ama güçlü değil): açıklama nasıl okunmalı",
           "pairMid": "{a} + {b} birleşimi: size ne kazandırıyor ve saf {a} profilinden farkı ne",
@@ -6228,20 +6228,20 @@
           "p": [
             "Genel profil (renkli noktalı kalın çizgi) asıl çizgidir. Her stil için “en çok” ve “en az” işaretleri arasındaki farkın 0–24 ölçeğine dönüştürülmüş hâlidir. Ölçeğin orta noktası 12’dir; grafikte kesikli çizgiyle gösterilir. Orta noktanın üzerindeki stil belirgin, altındaki stil ise zayıf sayılır.",
             "Uyarlanmış stil, “en çok” işaretlerine dayanan çizgidir. İş yerinde nasıl davranmaya çalıştığınızı, bilinçli olarak sürdürdüğünüz imajı gösterir. Doğal stil ise “en az” işaretlerine dayanan, ters çevrilmiş çizgidir: bir stili ne kadar seyrek reddettiyseniz nokta o kadar yüksektir. Bu çizgi, çaba harcamadan, “otomatik pilotta” sergilediğiniz davranışa daha yakındır; örneğin baskı altında ya da alışık olmadığınız bir durumda.",
-            "Üç çizgi birbirini izliyorsa her ortamda aşağı yukarı aynı şekilde davranıyorsunuz demektir. Uyarlanmış stil ile doğal stil birbirinden ayrılıyorsa bu bir sorun değil, bir ipucudur: stillerden birini irade gücüyle devreye sokuyorsunuz. Çoğu zaman bu, rolünüzün size doğal gelmeyen bir davranış gerektirdiği ve bunun için enerji harcadığınız anlamına gelir."
+            "Üç çizginin şeklini karşılaştırın. Çizgiler farklı yüksekliklerde olsalar da aynı noktalarda yükselip alçalabilir. “Uyarlanmış stil” ve “Doğal stil” çizgilerinin şekilleri belirgin biçimde farklıysa işte hangi durumlarda alıştığınızdan farklı davrandığınızı düşünün. Bu durumlarda daha fazla çaba harcamanız gerekebilir."
           ]
         },
         {
           "h": "Ana stil ve ikincil stil",
           "p": [
-            "Ana stil, genel değeri en yüksek olan stildir. Profilin ilk harfi ve açıklamanın temeli odur. İkincil stil, değeri pozitifse ve ana stilin değerinin en az %40’ı kadarsa (−24 ile +24 arasındaki “ham” ölçekte en az 3 puan) sayılır. Profilin ikinci harfi olur ve açıklamaya bir renk katar: ikincil stili I olan D (DI) atılganlığı ve coşkusuyla, ikincil stili C olan D (DC) ise talepkârlığı ve gerekçeleriyle ikna eder.",
-            "Harflerin sırası önemlidir: DI ve ID farklı profillerdir. DI profilinde ana stil Baskınlık (D) olur, Etkileyicilik (I) ise onu destekler; ID profilinde kişi her şeyden önce sosyal ve ilham vericidir, atılganlık ise gerektiğinde devreye girer. İkinci stilin değeri negatifse ya da ana stilin değerinden belirgin biçimde düşükse profil “saf” kalır: D, I, S ya da C."
+            "Ana stil, genel değeri en yüksek olan stildir. Profilin ilk harfi ve açıklamanın temeli odur. İkinci sıradaki stil −24 ile +24 arasındaki ölçekte en az 3 puan alır ve en yüksek puanın %40’ına karşılık gelen eşiğe ulaşırsa ikincil stil sayılır. Bu eşik en yakın tam sayıya yuvarlanır. Profilin ikinci harfi olur ve açıklamaya bir renk katar: ikincil stili I olan D (DI) atılganlığı ve coşkusuyla, ikincil stili C olan D (DC) ise talepkârlığı ve gerekçeleriyle ikna eder.",
+            "Harflerin sırası önemlidir. DI profilinde ilk sırada Baskınlık, ikinci sırada Etkileyicilik yer alır. ID profilinde ise sıralama tam tersidir. İkinci sıradaki stil gerekli puana ulaşamazsa profil tek harfle gösterilir (D, I, S veya C)."
           ]
         },
         {
           "h": "Yüzdeler ne anlama gelir",
           "p": [
-            "Dört ölçekteki yüzdeler, aynı genel değerin 0–100 ölçeğine dönüştürülmüş hâlidir: −24 değeri %0’a, 0 değeri %50’ye, +24 değeri %100’e karşılık gelir. %50’nin üzerindeki bir değer, o stili reddettiğinizden daha sık seçtiğinizi gösterir; %50’nin altındaki bir değer ise tam tersini. Bu, “yüzde kaç D’yim” sorusunun yanıtı değil, stilin diğer üç stile kıyasla size ne kadar özgü olduğunun ölçüsüdür.",
+            "Her stilin ham puanı ayrı ayrı yüzdeye çevrilir ve en yakın tam sayıya yuvarlanır. Bu ölçekte −24 puan %0’a, 0 puan %50’ye, +24 puan ise %100’e karşılık gelir. Sonuç %50’nin üzerindeyse o stil için “en çok” seçeneğini “en az” seçeneğinden daha sık işaretlemişsiniz demektir. %50’nin altındaysa durum tersidir. Her yüzde, puanınızın kendi ölçeğindeki yerini gösterir. Bu yüzden dört değerin toplamının %100 olması gerekmez.",
             "Dört stilin “ham” değerlerinin toplamı her zaman sıfırdır: test stilleri tek tek ölçmez, birbiriyle karşılaştırır. Bu nedenle bir stilde yüksek sonuç, kaçınılmaz olarak bir başka stilde düşük sonuç demektir. Genellikle D ile S ya da I ile C birbirinin karşıtı çıkar: bu stiller tempo ve odak eksenlerinin zıt uçlarında yer alır."
           ]
         },
@@ -6255,8 +6255,8 @@
         {
           "h": "Sonuçla ne yapmalı",
           "p": [
-            "Güçlü yönlerin ve gelişim alanlarının açıklamasıyla başlayın: nelerde kendinizi tanıdığınızı, nelerin size isabetsiz geldiğini not edin. Ardından “Sizinle nasıl iletişim kurulmalı” bölümünü okuyun ve iş arkadaşlarınızın bunları bilip bilmediğini düşünün. Sonucun en yararlı kullanımı konuşmaktır: stillerin uyumu sayfasında profillerinizi ekibinizle karşılaştırın ve farklılıkları nasıl gözeteceğiniz konusunda anlaşın.",
-            "Profil ne bir hükümdür ne de bir tavandır. Şu anki alışılmış davranışınızı tanımlar; yeni bir rol, deneyim ve koşullarla birlikte kayabilir. Rapor bağlantısını saklamak ve testi bir yıl sonra tekrarlamak yararlıdır: değişiklikler, işin sizi nasıl etkilediğini gösterir."
+            "Güçlü yönlerin ve gelişim alanlarının açıklamasıyla başlayın: nelerde kendinizi tanıdığınızı, nelerin size isabetsiz geldiğini not edin. Ardından “Sizinle nasıl iletişim kurulmalı” bölümünü okuyun ve iş arkadaşlarınızın bunları bilip bilmediğini düşünün. Sonucunuzdan en iyi şekilde yararlanmak için onu ekibinizle konuşun. Stillerin uyumu sayfasında profillerinizi karşılaştırın ve aranızdaki farkları nasıl dikkate alacağınızı birlikte belirleyin.",
+            "Profiliniz sizin hakkınızda kesin bir yargıya varmaz ve neler başarabileceğinizi sınırlamaz. Bugün genellikle nasıl davrandığınızı gösterir. Göreviniz, deneyiminiz ve çalışma koşullarınız değiştikçe profiliniz de değişebilir. Rapor bağlantısını saklamak ve testi bir yıl sonra tekrarlamak yararlıdır: değişiklikler, işin sizi nasıl etkilediğini gösterir."
           ]
         },
         {
@@ -6287,7 +6287,7 @@
     },
     "colors": {
       "title": "Renklere göre kişilik: kırmızı, sarı, yeşil, mavi tipler (DISC renkleri)",
-      "description": "DISC’te kırmızı, sarı, yeşil ve mavi kişilik: her rengi nasıl tanırsınız, onunla nasıl iletişim kurarsınız ve “Etrafım Aptallarla Dolu” ile bağı. Ücretsiz test.",
+      "description": "DISC’te kırmızı, sarı, yeşil ve mavi ne anlama gelir? Her stilden insanla nasıl iletişim kurulur? “Etrafım Aptallarla Dolu” kitabının DISC ile ne ilgisi var? Ücretsiz test.",
       "h1": "DISC renkleri: kırmızı, sarı, yeşil, mavi",
       "lead": "DISC’in dört stili çoğu zaman renklerle gösterilir: kırmızı — Baskınlık, sarı — Etkileyicilik, yeşil — İstikrar, mavi — Titizlik. Renkler modele yeni bir şey katmaz, ama stilleri çabucak akılda tutmayı ve ekip içinde konuşmayı kolaylaştırır. Bu sayfada her rengin ardında ne olduğunu ve kendi renginizi nasıl öğreneceğinizi anlatıyoruz.",
       "colors": {
@@ -6361,7 +6361,7 @@
         {
           "h": "Thomas Erikson’un “Etrafım Aptallarla Dolu” kitabında renkler",
           "p": [
-            "Dört renk geniş kitlelerce her şeyden önce İsveçli yazar Thomas Erikson’un “Etrafım Aptallarla Dolu” (Omgiven av idioter, 2014) kitabıyla tanındı. Kitap milyonlarca sattı ve onlarca dile çevrildi. Erikson, DISC’teki dört karakterin aynısını anlatır: kararlı ve sabırsız kırmızı, sosyal ve çabuk heyecanlanan sarı, sakin ve uzlaşmacı yeşil, titiz ve ölçülü mavi. Başlık ironiktir: başka renkten insanlar, nasıl işlediklerini anlayana kadar bize “aptal” gibi görünür.",
+            "Dört renk geniş kitlelerce her şeyden önce İsveçli yazar Thomas Erikson’un “Etrafım Aptallarla Dolu” (Omgiven av idioter, 2014) kitabıyla tanındı. Kitap milyonlarca sattı ve onlarca dile çevrildi. Erikson, DISC’teki dört karakterin aynısını anlatır: kararlı ve sabırsız kırmızı, sosyal ve çabuk heyecanlanan sarı, sakin ve uzlaşmacı yeşil, titiz ve ölçülü mavi. Başlık ironiktir. DISC modelinde başka bir renkle temsil edilen kişilerin nasıl düşündüğünü anlamadığımızda onları “aptal” sanabiliriz.",
             "Erikson doğrudan DISC’e dayanır; bu yüzden onun kırmızısı, sarısı, yeşili ve mavisi bu sitedeki D, I, S ve C stilleriyle örtüşür. Fark anlatım biçimindedir: kitap modeli gündelik hikâyeler ve tiplemelerle açıklar, test ise her stilin ne kadar belirgin olduğunu ölçer. İsveç’te kitap, psikologlar ve bilimi yaygınlaştırma derneği Vetenskap och Folkbildning tarafından eleştirildi: basitleştirmeleri ve popüler bir metnin bilimsel temelli gibi sunulması nedeniyle. Bu, tüm renk şemaları için yerinde bir uyarıdır: onları teşhis olarak değil, konuşmak için ortak bir dil olarak kullanın."
           ]
         },
@@ -7114,7 +7114,7 @@
         "least": "“En az”",
         "net": "Net puan",
         "sum": "Toplam",
-        "sumNote": "Her sütunun toplamı 24’tür: 24 sorunun her birinde bir “en çok” ve bir “en az” işareti vardır.",
+        "sumNote": "“En çok” ve “En az” sütunlarının her birinin toplamı 24 olmalıdır. Her soruda bu iki sütunun her birinde bir seçenek işaretlersiniz.",
         "errEmpty": "Sekiz sayının hepsini girin: her stil için “en çok” ve “en az” işaretlerinin sayısı.",
         "errSum": "{col} sütununun toplamı {n}, oysa 24 olmalı. Hesabınızı anahtara göre kontrol edin.",
         "errStyle": "{k} stilinde “en çok” ve “en az” işaretleri birlikte 24’ten fazla; bu mümkün değil. Hesabınızı kontrol edin.",
@@ -7177,7 +7177,7 @@
           "h": "Nasıl doldurulur ve puanlanır?",
           "p": [
             "Her soruda sizi en çok tanımlayan bir ifadeyi ve en az tanımlayan bir ifadeyi işaretleyin. İş yerindeki alışılmış davranışınızı düşünerek yanıt verin, üzerinde uzun uzun durmayın. Ardından anahtara bakarak işaretlerinizin yanına stil harflerini yazın ve her stil için “en çok” ve “en az” işaretlerini sayın.",
-            "İkisi arasındaki fark, stilin −24 ile +24 arasında değişen puanıdır. En yüksek puanlı stil ana stildir; ikinci en yüksek puan pozitifse ve ana stilin puanının en az %40’ı kadarsa (ve en az 3 ise), bu stil ikincil stildir. Böylece bir ya da iki harfli bir profil ortaya çıkar, örneğin D veya DI. Profilin açıklaması dosyada, sonuçların örneklerle ayrıntılı yorumlanması ise ayrı bir sayfada yer alır."
+            "İkisi arasındaki fark, stilin −24 ile +24 arasında değişen puanıdır. En yüksek puanlı stil ana stildir. İkinci sıradaki stil en az 3 puan alır ve en yüksek puanın %40’ına karşılık gelen eşiğe ulaşırsa ikincil stil sayılır. Bu eşik en yakın tam sayıya yuvarlanır. Böylece bir ya da iki harfli bir profil ortaya çıkar, örneğin D veya DI. Profilin açıklaması dosyada, sonuçların örneklerle ayrıntılı yorumlanması ise ayrı bir sayfada yer alır."
           ]
         },
         {
@@ -7300,12 +7300,12 @@
       "title": "DISC mi, MBTI mi? Farkları, hangisini seçmeli ve Big Five’ın yeri",
       "description": "DISC, MBTI ve Büyük Beşli karşılaştırması: her model neyi ölçer, kaç tip var, ne kadar güvenilir, nerede kullanılır, hangisini seçmeli?",
       "h1": "DISC ve MBTI: aralarındaki fark nedir?",
-      "lead": "DISC ve MBTI, ekiplerle yapılan çalışmalarda en çok bilinen iki tipolojidir ve sürekli birbirine karıştırılır. İkisi de dört harf verir, ikisi de “tiplerden” söz eder, ama farklı şeyleri ölçer ve farklı sorulara yanıt verir. Aşağıda Büyük Beşli’yi de kapsayan kısa bir karşılaştırma ve hangisini seçeceğinize dair pratik bir öneri bulacaksınız.",
+      "lead": "DISC ve MBTI, ekiplerle yapılan çalışmalarda en çok bilinen iki tipolojidir ve sürekli birbirine karıştırılır. Her iki model de tipleri harflerle gösterir. Bu testte DISC profili bir ya da iki harfle, MBTI tipi ise dört harfle ifade edilir. Modeller farklı özellikleri ölçer ve farklı sorulara yanıt verir. Aşağıda Büyük Beşli’yi de kapsayan kısa bir karşılaştırma ve hangisini seçeceğinize dair pratik bir öneri bulacaksınız.",
       "sections": [
         {
           "h": "Her model neyi ölçer?",
           "p": [
-            "DISC gözlemlenebilir davranışı tanımlar; kişinin nasıl hareket ettiğini, nasıl iletişim kurduğunu ve nasıl karar verdiğini dört ölçekte ele alır: Baskınlık, Etkileyicilik, İstikrar ve Titizlik. Sonuç, ana stil ile ikincil stildir; toplam 16 profil vardır. Model bilerek basit tutulmuştur ve iş hayatına odaklanır; iş arkadaşlarınızdan neye ihtiyaç duyduğunuzu ve onların sizden neye ihtiyaç duyduğunu gösterir.",
+            "DISC gözlemlenebilir davranışı tanımlar; kişinin nasıl hareket ettiğini, nasıl iletişim kurduğunu ve nasıl karar verdiğini dört ölçekte ele alır: Baskınlık, Etkileyicilik, İstikrar ve Titizlik. Sonuçta ana stiliniz ve yeterince belirginse ikincil stiliniz gösterilir. Toplam 16 profil vardır. Model bilerek basit tutulmuştur ve iş hayatına odaklanır; iş arkadaşlarınızdan ne beklediğinizi ve onların sizden ne beklediğini gösterir.",
             "MBTI (Myers–Briggs Type Indicator) insanları dört tercih çifti (dikotomi) temelinde 16 tipe ayırır: dışadönüklük – içedönüklük, duyumsama – sezgi, düşünme – hissetme, yargılama – algılama. Jung’un tipolojisinden doğan bu model, algılama ve karar verme tercihlerini tanımlar. INTJ ya da ESFP gibi bir tip, kişinin toplantıda nasıl davrandığını değil, bilgiyi nasıl edindiğini ve onun için neyin önemli olduğunu anlatır.",
             "Büyük Beşli (Big Five, beş faktör modeli) bir tipoloji değil, beş sürekli özellikten oluşan bir modeldir: deneyime açıklık, sorumluluk, dışadönüklük, uyumluluk ve nevrotizm. Kişilik psikolojisinin bilimsel standardıdır; güvenilirliği ve öngörü gücü en yüksek olan model odur, ancak beş ölçekten oluşan bir sonucu pratik önerilere dönüştürmek daha zordur."
           ]
@@ -7346,7 +7346,7 @@
         "head": ["Kriter", "DISC", "MBTI", "Big Five"],
         "rows": [
           ["Neyi tanımlar", "İş yerindeki davranış stili", "Algılama ve karar verme tercihleri", "Kişilik özellikleri"],
-          ["Sonuç", "Ana stil ve ikincil stil, 16 profil", "16 tipten biri, örneğin INTJ", "Yüzde olarak beş ölçek"],
+          ["Sonuç", "Bir ya da iki stilden oluşan 16 profilden biri", "16 tipten biri, örneğin INTJ", "Yüzde olarak beş ölçek"],
           ["Test biçimi", "“En çok – en az” biçiminde 24 soru, yaklaşık 10 dakika", "60–90 soru, 15–25 dakika", "Ölçek üzerinde puanlanan 10 ila 120 soru"],
           ["Başlıca kullanım alanı", "Ekipler, yöneticilik, satış, geri bildirim", "Kendini tanıma, kariyer danışmanlığı", "Araştırma, personel seçimi, davranış öngörüsü"],
           ["Bilimsel temel", "Marston’ın modeli (1928); orta düzeyde güvenilirlik, yüksek pratiklik", "Jung (1921), Myers ve Briggs (1940’lar); tipin tekrarlanabilirliğinin düşük olması nedeniyle eleştirilir", "Sözcüksel yaklaşım ve faktör analizi; en çok sınanmış model"],
@@ -7695,20 +7695,20 @@
     "home": {
       "getTitle": "Neler elde edeceksiniz",
       "get": [
-        "Ana ve ikincil stiliniz ile 16 profilden hangisine sahip olduğunuz",
+        "16 DISC profilinden size uyan profil, ana stiliniz ve varsa ikincil stiliniz",
         "Üç çizgili bir grafik ve her stilin yüzde olarak ne kadar belirgin olduğu",
         "Güçlü yönleriniz, gelişim alanlarınız, motivasyonunuz ve stres altındaki davranışınız",
         "Sizinle en iyi nasıl iletişim kurulacağına ve çalışılacağına dair öneriler",
         "Kayıt olmadan erişebileceğiniz ücretsiz kısa raporun bağlantısı"
       ],
       "calcTitle": "Sonuç nasıl hesaplanır",
-      "calc": "24 sorunun her birinde size en çok benzeyen bir ifadeyi ve en az benzeyen bir ifadeyi işaretlersiniz. Her ifade D, I, S veya C stillerinden birine aittir. Her stil için “en çok” işaretlerinin sayısından “en az” işaretlerinin sayısı çıkarılır; −24 ile +24 arasındaki bu değer yüzdeye dönüştürülür. Ana stil, değeri en yüksek olan stildir; ikincil stil ise o da belirgin biçimde öne çıkıyorsa sayılır.",
+      "calc": "24 sorunun her birinde sizi en çok ve en az tanımlayan iki farklı ifadeyi işaretlersiniz. Her ifade D, I, S veya C stillerinden birine aittir. Her stil için “en çok” işaretlerinin sayısından “en az” işaretlerinin sayısı çıkarılır; −24 ile +24 arasındaki bu değer yüzdeye dönüştürülür. En yüksek puanı alan stil ana stilinizdir. İkinci sıradaki stil yeterince belirginse profilinize ikincil stil olarak eklenir.",
       "faqTitle": "Test hakkında kısaca",
       "faq": [
         { "q": "Test ne kadar sürer?", "a": "Yaklaşık on dakika: her biri dört ifadeden oluşan 24 soru." },
-        { "q": "Ücretsiz mi?", "a": "Evet: test ve sonuç ücretsizdir; kayıt ve reklam yoktur. Yalnızca genişletilmiş DISC profili ücretlidir ve isteğe bağlıdır." },
+        { "q": "Ücretsiz mi?", "a": "Evet. Test ve sonuç özeti ücretsizdir. Kayıt gerekmez ve başka firmaların reklamları gösterilmez. İsterseniz size özel hazırlanan iki PDF raporundan birini satın alabilirsiniz." },
         { "q": "Doğru cevaplar var mı?", "a": "Hayır. Her profil normaldir; olmak istediğiniz gibi değil, işte genellikle nasıl davranıyorsanız öyle yanıtlayın." },
-        { "q": "Testi bütün ekip çözebilir mi?", "a": "Evet: herkes testi bağlantı üzerinden çözer, sonuçlar yönetici panelinde toplanır." }
+        { "q": "Testi bütün ekip çözebilir mi?", "a": "Evet. Test bağlantısını ekibinize gönderin. Herkes sonucunu paylaşıp paylaşmayacağına kendisi karar verir. Size gönderilen sonuç bağlantılarını yönetim paneline ekleyebilirsiniz." }
       ],
       "profilesTitle": "16 DISC profili"
     },
@@ -7717,7 +7717,7 @@
         {
           "h": "Dört stilden 16 profil nasıl ortaya çıkar",
           "p": [
-            "Test, her stil için “Beni en çok tanımlayan” ve “Beni en az tanımlayan” yanıtlarınız arasındaki farkı hesaplar; bu fark −24 ile +24 arasındadır. En yüksek değeri alan stil ana stil olur: profilin ilk harfi odur. İkinci en yüksek stil, değeri pozitifse, ana stilin değerinin en az %40’ı kadarsa ve en az 3 puansa ikincil stil sayılır. Bu durumda profilin ikinci harfi olur.",
+            "Test, her stil için “Beni en çok tanımlayan” ve “Beni en az tanımlayan” yanıtlarınız arasındaki farkı hesaplar; bu fark −24 ile +24 arasındadır. En yüksek değeri alan stil ana stil olur: profilin ilk harfi odur. İkinci sıradaki stil en az 3 puan alır ve en yüksek puanın %40’ına karşılık gelen eşiğe ulaşırsa ikincil stil sayılır. Bu eşik en yakın tam sayıya yuvarlanır. Bu durumda profilin ikinci harfi olur.",
             "İkinci stil bu eşiğe ulaşmazsa profil “saf” kalır: D, I, S ya da C. Ulaşırsa on iki kombinasyondan biri ortaya çıkar. Dört saf profil ve on iki kombinasyon, yukarıdaki tablodaki 16 profili oluşturur."
           ]
         },
@@ -7730,7 +7730,7 @@
         },
         {
           "h": "Profilinizi nasıl öğrenirsiniz",
-          "p": ["Ücretsiz testi çözün: her biri dört ifadeden oluşan 24 soru, yaklaşık 10 dakika. Sonuç ekranında bir grafik, ana ve ikincil stiliniz ve profil sayfanızın bağlantısı yer alır. Bu sayfada diğer stillerle uyumunuzu ve en iyi nasıl çalışıp iletişim kuracağınıza dair önerileri bulursunuz."]
+          "p": ["Ücretsiz testi çözün: her biri dört ifadeden oluşan 24 soru, yaklaşık 10 dakika. Sonuç ekranında bir grafik, ana stiliniz, varsa ikincil stiliniz ve profil sayfanızın bağlantısı yer alır. Bu sayfada diğer stillerle uyumunuzu ve en iyi nasıl çalışıp iletişim kuracağınıza dair önerileri bulursunuz."]
         }
       ]
     }
@@ -7767,7 +7767,7 @@
     "intro.showLast": "{date} tarihli önceki sonucumu aç",
     "intro.nameRequired": "Adınızı yazın",
     "intro.emailRequired": "Geçerli bir e-posta adresi yazın",
-    "intro.pdfNote": "Yazdırılabilir kâğıt sürüm: {link}.",
+    "intro.pdfNote": "Yazdırılabilir sürüm: {link}.",
 
     "test.step": "Soru {n} / 24",
     "test.mostHead": "Beni en çok<br>tanımlayan",
@@ -7940,7 +7940,7 @@
     "pages.profile.more": "“{name}” profili hakkında ayrıntılar",
     "pages.profile.careers": "Uygun roller ve görevler",
     "pages.profile.team": "Ekipte",
-    "pages.profile.with": "Diğer stillerle nasıl iletişim kurulmalı",
+    "pages.profile.with": "Dört stilin her birinden kişilerle nasıl iletişim kurulur?",
     "pages.profile.withKey": "{name} ({key})",
     "pages.profile.compatLink": "DISC stillerinin uyumu: tüm ikililer →",
     "pages.profile.vs": "Benzer profillerden farkı",
@@ -8066,7 +8066,7 @@
     "print.countLeast": "“En az” işareti sayısı",
     "print.countNet": "Net puan (fark)",
     "print.decodeTitle": "Profil nasıl belirlenir?",
-    "print.decodeText": "Ana stil, net puanı en yüksek olan stildir. İkinci en yüksek net puan pozitifse ve ana stilin puanının en az %40’ı kadarsa (en az 3 puan), bu stil ikincil stildir. Profil tek harfle (örneğin D) veya iki harfle (örneğin DI: ana stil D, ikincil stil I) gösterilir. Hiçbir net puan 2’den yüksek değilse profil dengelidir: stiller aşağı yukarı eşit ölçüde belirgindir.",
+    "print.decodeText": "Ana stil, net puanı en yüksek olan stildir. İkinci sıradaki stil en az 3 puan alır ve en yüksek puanın %40’ına karşılık gelen eşiğe ulaşırsa ikincil stil sayılır. Bu eşik en yakın tam sayıya yuvarlanır. Profil tek harfle (örneğin D) veya iki harfle (örneğin DI: ana stil D, ikincil stil I) gösterilir. Hiçbir net puan 2’den yüksek değilse profil dengelidir: stiller aşağı yukarı eşit ölçüde belirgindir.",
     "print.profilesTitle": "16 DISC profili",
     "print.online": "Otomatik hesaplama, grafik ve ayrıntılı rapor sunan online sürüm: {url}",
 

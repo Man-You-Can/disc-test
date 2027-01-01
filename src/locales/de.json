@@ -32,17 +32,17 @@
     { "S": "Ich vermeide Konflikte", "I": "Es fällt mir leicht, meine Gefühle auszudrücken", "C": "Ich wäge jedes Wort ab", "D": "Ich sage direkt, was ich denke" },
     { "D": "Willensstark", "I": "Begeisterungsfähig", "S": "Bescheiden", "C": "Akribisch" },
     { "I": "Ich stecke andere mit meiner Energie an", "C": "Ich achte auf Qualität", "D": "Ich übernehme Verantwortung", "S": "Ich helfe dem Team" },
-    { "C": "Rational", "S": "Konsequent", "I": "Unternehmungslustig", "D": "Mutig" },
+    { "C": "Rational", "S": "Konsequent", "I": "Ich bin auch kurzfristig gern dabei", "D": "Mutig" },
     { "S": "Stabilitätsorientiert", "D": "Ergebnisorientiert", "C": "Qualitätsorientiert", "I": "Kommunikationsorientiert" },
-    { "D": "Ungeduldig", "C": "Überkritisch", "S": "Langsam bei Veränderungen", "I": "Impulsiv" },
-    { "I": "Ich vertraue Menschen", "S": "Ich bleibe loyal", "D": "Ich gehe Risiken ein", "C": "Ich halte mich an Standards" },
+    { "D": "Ungeduldig", "C": "Überkritisch", "S": "Ich gewöhne mich langsam an Veränderungen", "I": "Impulsiv" },
+    { "I": "Ich vertraue Menschen", "S": "Ich stehe zu meinem Team", "D": "Ich gehe Risiken ein", "C": "Ich halte mich an Standards" },
     { "C": "Zurückhaltend", "I": "Charismatisch", "S": "Sanft", "D": "Durchsetzungsstark" },
-    { "S": "Ich ziehe keine voreiligen Schlüsse", "C": "Ich kläre alle Bedingungen", "D": "Ich komme schnell zur Sache", "I": "Ich finde leicht einen Draht zu anderen" },
+    { "S": "Ich ziehe keine voreiligen Schlüsse", "C": "Ich kläre alle Bedingungen", "D": "Ich lege gleich los", "I": "Ich finde leicht einen Draht zu anderen" },
     { "D": "Selbstbewusst", "S": "Taktvoll", "I": "Wortgewandt", "C": "Organisiert" },
     { "I": "Ich spreche gern vor Publikum", "D": "Ich führe gern", "C": "Ich analysiere gern", "S": "Ich helfe gern" },
     { "C": "Gründlich", "S": "Fürsorglich", "I": "Kontaktfreudig", "D": "Zielstrebig" },
-    { "S": "Ich nehme die Dinge, wie sie sind", "I": "Ich begeistere mich schnell für Neues", "D": "Ich vertrete meinen Standpunkt", "C": "Ich bestehe auf Genauigkeit" },
-    { "D": "Angesehen", "C": "Logisch", "I": "Lebhaft", "S": "Beständig" }
+    { "S": "Ich nehme die Dinge, wie sie sind", "I": "Ich begeistere mich schnell für neue Ideen", "D": "Ich vertrete meinen Standpunkt", "C": "Ich bestehe auf Genauigkeit" },
+    { "D": "Mein Wort hat Gewicht", "C": "Logisch", "I": "Lebhaft", "S": "Beständig" }
   ],
   "styles": {
     "D": {
@@ -69,7 +69,7 @@
       "growth": ["Widerstand gegen Veränderungen, auch gegen sinnvolle", "Schwierigkeiten, Nein zu sagen und die eigene Position zu vertreten", "Widerspruch herunterschlucken, um den Frieden zu wahren"],
       "motivation": ["Stabilität und Planbarkeit", "Aufrichtiger Dank für Ihren Beitrag", "Klare Erwartungen und Spielregeln", "Arbeit in einem eingespielten Team"],
       "stress": "Unter Druck ziehen Sie sich zurück, werden nachgiebig und schieben Entscheidungen auf. Plötzliche Veränderungen und offene Konflikte belasten Sie besonders. Zeit zur Anpassung und ein ruhiges Gespräch helfen.",
-      "communication": ["Frühzeitige Ankündigung von Veränderungen und eine Erklärung, warum sie nötig sind", "Ausdrücklich nach Ihrer Meinung gefragt zu werden – von sich aus äußern Sie sie selten", "Genug Zeit für eine Antwort, ohne unter Druck zu geraten", "Dank für Ihre konkreten Beiträge"],
+      "communication": ["Frühzeitige Ankündigung von Veränderungen und eine Erklärung, warum sie nötig sind", "Es hilft, wenn andere Sie direkt nach Ihrer Meinung fragen. Von sich aus äußern Sie sich eher selten.", "Genug Zeit für eine Antwort, ohne unter Druck zu geraten", "Dank für Ihre konkreten Beiträge"],
       "environment": "Ein stabiles Umfeld mit klaren Abläufen, guten Beziehungen und einem vernünftigen Tempo bei Veränderungen. Chaos, ständiges Umschalten und aggressiver Wettbewerb zehren an den Kräften."
     },
     "C": {
@@ -87,7 +87,7 @@
       "name": "Macher",
       "summary": "Sie steuern direkt und schnell auf das Ziel zu: Sie gehen voran, entscheiden ohne lange Diskussionen und scheuen keinen Widerstand. Ihnen ist es wichtig, die Situation im Griff zu haben und messbare Ergebnisse zu sehen.",
       "careers": ["Leitung einer Abteilung oder eines Projekts", "Unternehmertum, Gründung", "Krisenmanagement", "Vertriebsleitung, Verhandlungsführung", "Operative Geschäftsführung (COO)"],
-      "team": "Sie übernehmen die Führung, auch wenn niemand sie Ihnen übertragen hat, setzen Ziele und treiben das Team zum Ergebnis. Unersetzlich, wenn eine unpopuläre Entscheidung ansteht oder ein Projekt aus der Krise geholt werden muss. Mit Ihnen geht es im Team schnell, aber nicht immer angenehm: Achten Sie darauf, dass auch die vorsichtigen Stimmen gehört werden.",
+      "team": "Sie übernehmen die Führung, auch wenn niemand sie Ihnen übertragen hat, setzen Ziele und treiben das Team zum Ergebnis. Unersetzlich, wenn eine unpopuläre Entscheidung ansteht oder ein Projekt aus der Krise geholt werden muss. Mit Ihnen kommt das Team schnell voran, doch nicht alle fühlen sich dabei wohl. Achten Sie darauf, dass auch die vorsichtigen Stimmen gehört werden.",
       "with": {
         "D": "Teilen Sie mit einem anderen D die Verantwortungsbereiche vorab auf und streiten Sie über Kriterien, nicht darüber, wer das Sagen hat.",
         "I": "Nehmen Sie sich zwei Minuten für den Menschen, bevor Sie zur Sache kommen, und würdigen Sie den Beitrag ausdrücklich.",
@@ -177,14 +177,14 @@
     },
     "DI": {
       "name": "Pionier",
-      "summary": "Sie verbinden Tatendrang mit Charme, kommen zügig ans Ziel und verstehen es, andere mitzureißen. Sie überzeugen mit Schwung und Begeisterung und entscheiden spontan, doch Geduld für Details und Vorsicht kommen oft zu kurz.",
+      "summary": "Sie verbinden Tatendrang mit Charme, kommen zügig ans Ziel und verstehen es, andere mitzureißen. Sie überzeugen andere mit Ihrer Begeisterung. Wenn Sie schnell entscheiden, können Sie dabei Details übersehen und Risiken unterschätzen.",
       "careers": ["Gründung, Leitung eines Start-ups", "Vertriebsleitung", "Markteinführung neuer Produkte, Erschließung neuer Märkte", "Repräsentative Führungsrolle, Keynote-Speaker", "Verhandlungen mit Kunden und Partnern"],
       "team": "Sie bringen Dinge ins Rollen: Sie setzen ein ehrgeiziges Ziel, finden Verbündete und gehen voran. Unersetzlich am Anfang eines Projekts und in Verhandlungen, in denen Durchsetzungskraft und Charme zugleich gefragt sind. Auf der langen Strecke brauchen Sie Kolleginnen und Kollegen mit S und C, die das Begonnene zu Ende bringen und die Details prüfen.",
       "with": {
         "D": "Teilen Sie die Einflussbereiche auf und konkurrieren Sie nicht um Aufmerksamkeit: Zwei Führungspersönlichkeiten brauchen getrennte Wirkungsfelder.",
         "I": "Genießen Sie die gemeinsame Begeisterung, aber schließen Sie mit einer Aufgabenliste samt Verantwortlichen und Terminen ab.",
         "S": "Nehmen Sie den Druck zurück, kündigen Sie Veränderungen an und deuten Sie Schweigen nicht als Zustimmung.",
-        "C": "Liefern Sie Fakten und lassen Sie Zeit: C bremst nicht, sondern sichert Ihr Tempo gegen Fehler ab."
+        "C": "Geben Sie Ihrem Gegenüber die nötigen Fakten und Zeit für die Prüfung. Wer den Stil C hat, hilft Ihnen, auch bei hohem Tempo Fehler zu vermeiden."
       },
       "deep": {
         "vs": "Der Typ Pionier unterscheidet sich vom Typ Motivator (ID) durch die Reihenfolge der Buchstaben: Hier steht der Tatendrang vor dem Charme. Motivatoren wollen zuerst Menschen begeistern und dann das Ziel erreichen, Pioniere wollen das Ziel erreichen und reißen unterwegs Menschen mit. Vom reinen Typ Macher (D) unterscheidet Pioniere die Fähigkeit, zu verhandeln und andere für sich zu gewinnen, vom Typ Stratege (DC) das Tempo und die Bereitschaft, ohne vollständige Analyse Risiken einzugehen.",
@@ -207,7 +207,7 @@
         "D": "Streiten Sie über Fakten und Kriterien; vereinbaren Sie, wer in strittigen Bereichen das letzte Wort hat.",
         "I": "Hören Sie sich Ideen bis zum Ende an, bevor Sie sie zerlegen, und loben Sie öffentlich.",
         "S": "Erklären Sie, wozu Veränderungen nötig sind, und danken Sie für die Verlässlichkeit: S wird nicht selbst darum bitten.",
-        "C": "Legen Sie fest, wo Tempo gefragt ist und wo Genauigkeit, und drängen Sie im Qualitätsbereich nicht auf Termine."
+        "C": "Klären Sie gemeinsam, wann es auf Tempo ankommt und wann auf Genauigkeit. Drängen Sie nicht zur Eile, wenn die Qualität Vorrang hat."
       },
       "deep": {
         "vs": "Der Typ Stratege verbindet den Tatendrang von D mit der Genauigkeit von C und unterscheidet sich dadurch von seinen Nachbarn. Perfektionisten (CD) beginnen bei der Qualität und machen erst dann Druck, Strategen beginnen beim Ziel und verlangen auf dem Weg dorthin Qualität. Vom Typ Macher (D) unterscheidet Strategen das Kalkül: sie stürzen sich nicht ins Gefecht, solange sie keinen Plan sehen. Vom Typ Pionier (DI) weniger Charme und mehr Argumente: sie überzeugen mit Logik, nicht mit Begeisterung.",
@@ -215,7 +215,7 @@
         "lead": "Als Führungskraft sind Strategen anspruchsvoll, gerecht und berechenbar: Die Ziele sind klar, die Standards hoch, Fehler werden aufgearbeitet. Unter ihrer Leitung wachsen Teams fachlich. Die Schwachstellen sind Kühle und ständige Bewertung: Strategen loben selten, bemerken Fehler schnell und können den Eindruck erwecken, dass das Erreichte nie genügt.",
         "managed": "Strategen brauchen eine kompetente Führungskraft, die sie respektieren: mit klarer Strategie, nachvollziehbaren Entscheidungen und der Bereitschaft, in der Sache zu streiten. Wichtig sind ihnen Eigenständigkeit und Zugang zu allen Informationen. Entscheidungen ohne Begründung, inkompetente Einmischung und „Das macht man hier so“ rufen bei ihnen offenen Widerstand hervor.",
         "pressure": "Unter Druck werden Strategen härter und kritischer: sie weisen scharf auf Fehler hin, reißen die Kontrolle an sich und hören auf zu erklären. Im Konflikt argumentieren sie logisch und hartnäckig, geben ohne Argumente nicht nach und können einen Streit auf Kosten der Beziehung gewinnen. Emotionale Argumente weisen sie in solchen Momenten zurück.",
-        "develop": ["Den Beitrag von Menschen laut würdigen, nicht nur Fehler korrigieren", "Bei Entscheidungen nicht nur das „Was“, sondern auch das „Warum“ erklären", "Verschiedene Wege zum Ziel zulassen, wenn das Ergebnis dasselbe ist", "Bemerken, wann der eigene Anspruch das Team zu demotivieren beginnt"],
+        "develop": ["Den Beitrag anderer ausdrücklich anerkennen und nicht nur Fehler korrigieren", "Bei Entscheidungen nicht nur das „Was“, sondern auch das „Warum“ erklären", "Verschiedene Wege zum Ziel zulassen, wenn das Ergebnis dasselbe ist", "Bemerken, wann der eigene Anspruch das Team zu demotivieren beginnt"],
         "agree": "Mit Strategen einigen Sie sich gut vorbereitet: Ziel, Daten, Optionen mit Vor- und Nachteilen, Risiken. Strategen respektieren alle, die mit Argumenten streiten, und verlieren das Interesse an denen, die nur überreden wollen. Wenn Sie anderer Meinung sind, sagen Sie es direkt und begründen Sie es – das bringt Ihnen mehr Respekt ein als ein Nachgeben.",
         "example": "Eine Person vom Typ Stratege soll in einer Abteilung Ordnung schaffen, in der ständig Termine platzen. Innerhalb eines Monats führt sie einen Arbeitsplan, eine wöchentliche Auswertung und Qualitätskriterien ein. Die Termine werden eingehalten, doch zwei starke Mitarbeitende bitten um Versetzung: „Hier wird nur geschimpft.“ Als die Person beginnt, in denselben wöchentlichen Auswertungen auch Erfolge zu würdigen, hört die Fluktuation auf, und das Ergebnis bleibt."
       },
@@ -224,7 +224,7 @@
     "DS": {
       "name": "Praktiker",
       "summary": "Beharrlich und verlässlich gehen Sie auf Ihr Ziel zu, aber ohne viel Aufhebens, und bringen Begonnenes zu Ende. Sie schätzen Eigenständigkeit und Stabilität gleichermaßen – eine seltene Kombination.",
-      "careers": ["Produktions- oder Betriebsleitung", "Leitung von Einführungsprojekten", "Leitung einer Serviceabteilung", "Unternehmertum in einem stabilen Geschäft", "Mittleres Management in einem großen Unternehmen"],
+      "careers": ["Produktions- oder Betriebsleitung", "Leitung von Einführungsprojekten", "Leitung einer Serviceabteilung", "Selbstständigkeit mit einem etablierten Unternehmen", "Mittleres Management in einem großen Unternehmen"],
       "team": "Sie ziehen die Sache durch: Sie übernehmen eine Aufgabe und bringen sie ohne viel Aufhebens zum Ergebnis, geben nicht auf halbem Weg auf und halten Ihr Wort. Die seltene Verbindung aus Selbstständigkeit und Verlässlichkeit macht Sie zur Stütze der Führungskraft. Von außen können Sie stur und verschlossen wirken; sprechen Sie Ihre Pläne öfter aus und hören Sie sich andere Ansätze an.",
       "with": {
         "D": "Vereinbaren Sie Ziel und Frist, behalten Sie sich aber den Weg vor: Mikromanagement demotiviert Sie.",
@@ -238,7 +238,7 @@
         "lead": "Als Führungskraft sind Praktiker ruhig, bestimmt und konsequent: sie verteilen Aufgaben, kontrollieren die Umsetzung und packen selbst mit an wie alle im Team. Die Leute wissen, woran sie sind. Die Schwachstellen sind Sturheit und Verschlossenheit: Praktiker erklären ihre Pläne selten, ändern Entscheidungen nur ungern und übersehen mitunter, dass das Team Austausch und Anerkennung braucht.",
         "managed": "Praktiker brauchen eine Führungskraft, die eine klare Aufgabe stellt und ihnen die Umsetzung anvertraut. Wichtig sind ihnen verlässliche Absprachen: Ändert sich das Ziel, wollen sie den Grund verstehen. Häufige Kurswechsel, Kontrolle jedes Schritts und Aufgaben ohne greifbares Ergebnis senken ihre Motivation.",
         "pressure": "Unter Druck werden Praktiker stur: sie arbeiten mehr, reden weniger und halten am eingeschlagenen Weg fest, auch wenn sich die Lage geändert hat. Im Konflikt werden sie nicht laut, geben aber auch nicht nach; manchmal machen sie stillschweigend weiter wie geplant. Von außen wirkt das wie Sturheit, von innen wie Treue zur eigenen Entscheidung.",
-        "develop": ["Pläne laut aussprechen, damit das Team die Logik versteht", "Entscheidungen überprüfen, wenn sich die Bedingungen ändern", "Kolleginnen und Kollegen nach ihrer Meinung fragen, bevor es losgeht", "Delegieren, auch wenn es schneller ginge, die Sache selbst zu erledigen"],
+        "develop": ["Dem Team die eigenen Pläne erklären, damit es die Überlegungen dahinter versteht", "Entscheidungen überprüfen, wenn sich die Bedingungen ändern", "Kolleginnen und Kollegen nach ihrer Meinung fragen, bevor es losgeht", "Delegieren, auch wenn es schneller ginge, die Sache selbst zu erledigen"],
         "agree": "Mit Praktikern einigen Sie sich konkret: was zu tun ist, bis wann und mit welchen Ressourcen. Überfrachten Sie sie nicht mit Begründungen und ändern Sie Absprachen nicht ohne Grund. Wenn Sie wollen, dass sie ihr Vorgehen ändern, legen Sie Fakten vor und lassen Sie Zeit zum Nachdenken – auf der Stelle lehnen Praktiker eher ab.",
         "example": "Eine Person vom Typ Praktiker übernimmt eine Systemeinführung, die schon zweimal gescheitert ist. Statt Präsentationen zu halten, erstellt sie eine Liste der Probleme und arbeitet sie eines nach dem anderen ab. Nach drei Monaten läuft das System. Die Geschäftsleitung erfährt vom Fortschritt erst aus dem Abschlussbericht – und bittet beim nächsten Mal um einen kurzen wöchentlichen Statusbericht, damit der Erfolg früher sichtbar wird."
       },
@@ -250,7 +250,7 @@
       "careers": ["Vertrieb und Verhandlungen auf Geschäftsführungsebene", "Leitung eines Vertriebs- oder Marketingteams", "Organisation von Veranstaltungen und Communitys", "Training, Motivationsvorträge", "Aufbau von Partnerschaften"],
       "team": "Sie begeistern und führen: Sie stecken mit Ideen an, heben die Stimmung, gehen gern voran und scheuen keine Öffentlichkeit. Gut überall dort, wo viele Menschen auf einmal überzeugt und inspiriert werden müssen. Sie laufen Gefahr, Ihre Kräfte zu überschätzen und mehr zu versprechen, als möglich ist; deshalb brauchen Sie jemanden an Ihrer Seite, der die Realität im Blick behält: Termine, Ressourcen, Details.",
       "with": {
-        "D": "Fassen Sie sich kurz, das Ergebnis zuerst; der Druck von D ist keine Feindseligkeit, sondern Tempo.",
+        "D": "Fassen Sie sich kurz und nennen Sie zuerst das Ergebnis. Wenn jemand mit dem Stil D Druck macht, möchte die Person meist schnell vorankommen. Nehmen Sie das nicht persönlich.",
         "I": "Beenden Sie das Treffen mit schriftlichen Vereinbarungen, sonst verliert die Begeisterung den Bezug zur Sache.",
         "S": "Kündigen Sie Veränderungen an und entscheiden Sie nicht über den Kopf von S hinweg: Fragen Sie direkt nach der Meinung.",
         "C": "Bereiten Sie Zahlen vor und geben Sie Zeit für die Antwort: Das Schweigen von C ist Nachdenken, keine Absage."
@@ -298,7 +298,7 @@
       "with": {
         "D": "Beginnen Sie mit dem Fazit; halten Sie Details und Begründung bereit, aber fangen Sie nicht damit an.",
         "I": "Genießen Sie den guten Draht zueinander, aber halten Sie fest, wer was bis wann macht.",
-        "S": "Ändern Sie Pläne nicht kurzfristig und fragen Sie direkt nach der Meinung, mit Zeit für die Antwort.",
+        "S": "Ändern Sie Pläne nicht kurzfristig. Fragen Sie direkt nach der Meinung Ihres Gegenübers und lassen Sie ihm Zeit für die Antwort.",
         "C": "Sprechen Sie die Sprache der Daten und geben Sie sich mit „gut genug“ zufrieden, wo der Preis eines Fehlers gering ist."
       },
       "deep": {
@@ -317,12 +317,12 @@
       "name": "Diplomat",
       "summary": "Ruhig und freundlich schaffen Sie eine Atmosphäre des Vertrauens, glätten die Wogen und unterstützen das Team. Nein zu sagen und eine unpopuläre Entscheidung zu vertreten, fällt Ihnen schwer.",
       "careers": ["Kunden- und Partnerbetreuung", "Teamkoordination, Office-Management", "HR: Recruiting, Onboarding, interne Kommunikation", "Lehre, Erziehung, Sozialarbeit", "Betreuung von Projekten mit vielen Beteiligten"],
-      "team": "Sie schaffen Vertrauen: Ruhig, freundlich und aufmerksam für jeden, glätten Sie Ecken und Kanten und helfen dabei, sich zu einigen. Mit Ihnen gibt es im Team weniger Konflikte. „Nein“ zu sagen und eine unpopuläre Entscheidung zu vertreten, fällt Ihnen schwer; lernen Sie, Widerspruch zu äußern, bevor er sich anstaut.",
+      "team": "Sie schaffen Vertrauen, indem Sie jedem ruhig und freundlich begegnen. Sie bauen Spannungen ab und helfen dem Team, sich zu einigen. Mit Ihnen gibt es im Team weniger Konflikte. „Nein“ zu sagen und eine unpopuläre Entscheidung zu vertreten, fällt Ihnen schwer; lernen Sie, Widerspruch zu äußern, bevor er sich anstaut.",
       "with": {
         "D": "Sprechen Sie Widerspruch sofort und kurz aus: D respektiert Direktheit mehr als Nachgiebigkeit.",
         "I": "Benennen Sie Grenzen und bitten Sie um Konkretes: Eine Idee allein reicht nicht.",
         "S": "Machen Sie abwechselnd den ersten Schritt und schieben Sie schwierige Gespräche nicht auf.",
-        "C": "Bitten Sie um die Logik hinter einer Regel und schlagen Sie Veränderungen in kleinen Schritten vor."
+        "C": "Lassen Sie sich den Sinn einer Regel erklären und schlagen Sie Veränderungen in kleinen Schritten vor."
       },
       "deep": {
         "vs": "Der Typ Diplomat unterscheidet sich vom Typ Mentor (IS) durch die Reihenfolge: Hier steht die Ruhe vor dem Austausch, deshalb führen Diplomaten weniger das Gespräch, als dass sie Bedingungen schaffen, unter denen sich Menschen leicht einigen. Vom Typ Anker (S) unterscheiden sie Offenheit und Freundlichkeit, vom Typ Spezialist (SC) die Ausrichtung auf Menschen statt auf Regeln. Vom Typ Umsetzer (SD) das Fehlen von Druck: Diplomaten erreichen ihr Ziel über Zustimmung, nicht über Beharrlichkeit.",
@@ -340,7 +340,7 @@
       "name": "Spezialist",
       "summary": "Sie arbeiten verlässlich, sorgfältig und methodisch, halten sich an Regeln und bringen Aufgaben ohne Hast zu Ende. Sie schätzen Stabilität und klare Erwartungen; abrupte Veränderungen und Druck belasten Sie.",
       "careers": ["Buchhaltung, Dokumentenverwaltung, Sachbearbeitung", "Qualitätskontrolle, Standardisierung", "Technischer Support und Betreuung", "Laborarbeit, Forschung nach standardisierten Methoden", "Administration von Systemen und Prozessen"],
-      "team": "Sie hüten die Ordnung: Sie arbeiten methodisch, halten sich an Regeln, bringen Aufgaben zu Ende und wissen noch, wie es beim letzten Mal gemacht wurde. Auf Ihnen ruhen die Prozesse. Abrupte Veränderungen und Druck belasten Sie; das Team sollte Sie frühzeitig in Veränderungen einbeziehen, und Sie selbst sollten Überlastung ansprechen, statt sie zu ertragen.",
+      "team": "Sie hüten die Ordnung: Sie arbeiten methodisch, halten sich an Regeln, bringen Aufgaben zu Ende und wissen noch, wie es beim letzten Mal gemacht wurde. Sie sorgen dafür, dass die Abläufe funktionieren. Abrupte Veränderungen und Druck belasten Sie; das Team sollte Sie frühzeitig in Veränderungen einbeziehen, und Sie selbst sollten Überlastung ansprechen, statt sie zu ertragen.",
       "with": {
         "D": "Bitten Sie um klare Prioritäten und nennen Sie Risiken kurz, mit ihren Folgen.",
         "I": "Halten Sie Enthusiasmus nicht für einen Plan: Bitten Sie um Termine und Verantwortliche.",
@@ -362,7 +362,7 @@
     "SD": {
       "name": "Umsetzer",
       "summary": "Mit Ausdauer und Geduld führen Sie Dinge ruhig, aber bestimmt zum Ergebnis, ohne sich in überflüssigen Diskussionen zu verlieren. Auf lange Sicht sind Sie verlässlich, auch wenn Sie nach außen stur wirken können.",
-      "careers": ["Leitung eines Bereichs, einer Schicht, einer Produktion", "Projektleitung mit langen Zyklen", "Logistik, Beschaffung, Betrieb", "Handwerkliche und technische Berufe", "Führung eines kleinen, stabilen Unternehmens"],
+      "careers": ["Leitung eines Bereichs, einer Schicht, einer Produktion", "Projektleitung mit langen Zyklen", "Logistik, Beschaffung, Betrieb", "Handwerkliche und technische Berufe", "Inhaberin oder Inhaber eines kleinen, stabilen Unternehmens"],
       "team": "Sie führen Dinge ruhig und beharrlich zum Ergebnis: ohne Hast, ohne überflüssige Diskussionen, aber auch ohne Rückzieher. Verlässlich auf der langen Strecke, scheuen Sie keine Verantwortung. Von außen können Sie stur wirken; erklären Sie Ihre Entscheidungen und geben Sie den Kolleginnen und Kollegen die Möglichkeit, Einfluss darauf zu nehmen.",
       "with": {
         "D": "Vereinbaren Sie Ziel und Frist; wählen Sie den Weg selbst und nehmen Sie Mikromanagement nicht schweigend hin.",
@@ -436,7 +436,7 @@
       "with": {
         "D": "Beginnen Sie mit dem Fazit; halten Sie die Begründung bereit, aber fangen Sie nicht damit an.",
         "I": "Einen Draht zueinander finden Sie leicht; achten Sie darauf, dass aus dem Gespräch ein Plan entsteht.",
-        "S": "Werfen Sie Ihre Schlüsse nicht kurzfristig um und lassen Sie Zeit: S braucht Planbarkeit.",
+        "S": "Ändern Sie Ihre Schlussfolgerungen nicht von einem Moment auf den anderen. Geben Sie Ihrem Gegenüber Zeit zum Nachdenken. Menschen mit dem Stil S brauchen Verlässlichkeit.",
         "C": "Sprechen Sie die Sprache der Daten, aber streiten Sie nicht über jedes Detail."
       },
       "deep": {
@@ -4575,7 +4575,7 @@
           "h": "Wie der Test abläuft und wie das Ergebnis berechnet wird",
           "p": [
             "Der Test besteht aus 24 Blöcken mit je vier Aussagen. In jedem Block markieren Sie die Aussage, die am meisten auf Sie zutrifft, und die, die am wenigsten zutrifft. Jede Aussage gehört zu einem der vier Stile.",
-            "Für jeden Stil wird die Differenz zwischen den Markierungen „am meisten“ und „am wenigsten“ berechnet: von −24 bis +24. Der Stil mit dem höchsten Wert wird zum Hauptstil. Ein Nebenstil zählt, wenn sein Wert positiv ist und mindestens 40 % des Hauptstils erreicht (mindestens 3 Punkte). Das Diagramm zeigt drei Linien: das „angepasste Verhalten“ (Markierungen „am meisten“), das „natürliche Verhalten“ (Markierungen „am wenigsten“, umgekehrt) und das Gesamtprofil."
+            "Für jeden Stil wird die Differenz zwischen den Markierungen „am meisten“ und „am wenigsten“ berechnet: von −24 bis +24. Der Stil mit dem höchsten Wert wird zum Hauptstil. Der zweitstärkste Stil zählt als Nebenstil, wenn er mindestens 3 Punkte und die Schwelle von 40 % der höchsten Punktzahl erreicht. Die Schwelle wird auf ganze Punkte gerundet. Das Diagramm zeigt drei Linien: das „angepasste Verhalten“ (Markierungen „am meisten“), das „natürliche Verhalten“ (Markierungen „am wenigsten“, umgekehrt) und das Gesamtprofil."
           ]
         },
         {
@@ -4626,7 +4626,7 @@
         },
         {
           "q": "Was ist ein Nebenstil, und was sind Profile wie DI oder SC?",
-          "a": "Der Hauptstil ist der Stil mit den meisten Punkten. Ist der zweitstärkste Stil ebenfalls ausgeprägt (mindestens 40 % des Hauptstils), gilt er als Nebenstil und fügt seine Nuance hinzu. So entstehen 16 Profile: vier reine (D, I, S, C) und zwölf Kombinationen wie DI oder SC."
+          "a": "Der erste Buchstabe steht für den Stil mit der höchsten Punktzahl. Ein zweiter kommt hinzu, wenn der nächststärkste Stil mindestens 3 Punkte hat und die Schwelle von 40 % der höchsten Punktzahl erreicht. Diese Schwelle wird auf ganze Punkte gerundet. Es gibt vier Profile mit einem Buchstaben (D, I, S, C) und zwölf mit zwei Buchstaben, etwa DI oder SC."
         },
         {
           "q": "Was bedeutet „ausgeglichenes Profil“?",
@@ -6896,9 +6896,9 @@
           "back": "Ohne Code kaufen",
           "wait": "Der Code wird geprüft …",
           "note": "Den Bericht hat bereits die Person oder Organisation bezahlt, die Ihnen den Code gegeben oder geschenkt hat: Sie zahlen nichts. Ohne Ihre Einwilligung geben wir Ihr Ergebnis und Ihre E-Mail-Adresse nicht an sie weiter. Mit einem Klick auf „Bericht erhalten“ akzeptieren Sie unsere {offer}.",
-          "badEmail": "Prüfen Sie die E-Mail-Adresse: An sie senden wir den Bericht.",
+          "badEmail": "Bitte prüfen Sie Ihre E-Mail-Adresse. Wir schicken den Bericht an diese Adresse.",
           "empty": "Geben Sie den Zugangscode ein.",
-          "done": "Code angenommen. Der Bericht kommt in wenigen Minuten an {to}. Wenn keine E-Mail ankommt, sehen Sie im Spam-Ordner nach.",
+          "done": "Code angenommen. Wir senden den Bericht in wenigen Minuten an {to}. Falls Sie keine E-Mail erhalten, schauen Sie bitte im Spam-Ordner nach.",
           "bad": "Diesen Code gibt es nicht. Prüfen Sie, ob er richtig eingegeben ist.",
           "used": "Dieser Code wurde bereits verwendet. Wenn Sie ihn selbst eingegeben haben und der Bericht nicht angekommen ist, schreiben Sie uns an {email}.",
           "expired": "Dieser Code ist abgelaufen. Wenden Sie sich an die Person oder Organisation, die ihn Ihnen gegeben hat.",
@@ -7200,22 +7200,22 @@
         {
           "h": "Die drei Linien im Diagramm",
           "p": [
-            "Das Gesamtprofil (die dicke Linie mit farbigen Punkten) ist die wichtigste. Es ist die Differenz zwischen den Markierungen „am meisten“ und „am wenigsten“ für jeden Stil, umgerechnet auf eine Skala von 0 bis 24. Die Mitte der Skala liegt bei 12; im Diagramm ist sie gestrichelt markiert. Ein Stil über der Mitte gilt als ausgeprägt, einer darunter als schwach ausgeprägt.",
+            "Die wichtigste Linie im Diagramm ist die dicke Linie mit den farbigen Punkten. Sie zeigt Ihr Gesamtprofil. Es ist die Differenz zwischen den Markierungen „am meisten“ und „am wenigsten“ für jeden Stil, umgerechnet auf eine Skala von 0 bis 24. Die Mitte der Skala liegt bei 12; im Diagramm ist sie gestrichelt markiert. Ein Stil über der Mitte gilt als ausgeprägt, einer darunter als schwach ausgeprägt.",
             "Das angepasste Verhalten ist die Linie der Markierungen „am meisten“. Sie zeigt, wie Sie bei der Arbeit aufzutreten versuchen, welches Bild Sie bewusst pflegen. Das natürliche Verhalten ist die Linie der Markierungen „am wenigsten“, umgekehrt: Je seltener Sie einen Stil abgelehnt haben, desto höher liegt der Punkt. Sie kommt dem mühelosen Verhalten näher, dem „Autopiloten“, etwa unter Druck oder in einer ungewohnten Situation.",
-            "Wenn alle drei Linien einander folgen, verhalten Sie sich in jeder Umgebung etwa gleich. Wenn angepasstes und natürliches Verhalten auseinanderlaufen, ist das kein Problem, sondern ein Hinweis: Einen Stil schalten Sie mit Willenskraft ein. Meist heißt das, dass Ihre Rolle ein Verhalten verlangt, das Ihnen nicht natürlich ist, und das kostet Energie."
+            "Vergleichen Sie den Verlauf der drei Linien. Sie können auf unterschiedlicher Höhe liegen und dennoch an denselben Stellen steigen und fallen. Wenn die Linien „Angepasstes Verhalten“ und „Natürliches Verhalten“ deutlich unterschiedlich verlaufen, überlegen Sie, wann Sie sich bei der Arbeit anders verhalten als gewohnt. Das kann zusätzliche Kraft kosten."
           ]
         },
         {
           "h": "Hauptstil und Nebenstil",
           "p": [
-            "Der Hauptstil ist der Stil mit dem höchsten Gesamtwert. Er ist der erste Buchstabe des Profils und die Grundlage der Beschreibung. Ein Nebenstil zählt, wenn sein Wert positiv ist und mindestens 40 % des Hauptstils erreicht (mindestens 3 Punkte auf der „Rohskala“ von −24 bis +24). Er wird zum zweiten Buchstaben und gibt der Beschreibung eine Nuance: Ein D mit Nebenstil I (DI) überzeugt mit Schwung und Begeisterung, ein D mit Nebenstil C (DC) mit Anspruch und Argumenten.",
-            "Die Reihenfolge der Buchstaben ist wichtig: DI und ID sind verschiedene Profile. Bei DI ist Dominanz der Hauptstil, und Initiative ergänzt ihn; bei ID ist der Mensch vor allem gesellig und inspirierend, und Durchsetzungskraft kommt bei Bedarf hinzu. Ist der Wert des zweiten Stils negativ oder deutlich kleiner als der des Hauptstils, bleibt das Profil „rein“: D, I, S oder C."
+            "Der Hauptstil ist der Stil mit dem höchsten Gesamtwert. Er ist der erste Buchstabe des Profils und die Grundlage der Beschreibung. Der zweitstärkste Stil zählt als Nebenstil, wenn er mindestens 3 Punkte auf der Skala von −24 bis +24 und die Schwelle von 40 % der höchsten Punktzahl erreicht. Die Schwelle wird auf ganze Punkte gerundet. Er wird zum zweiten Buchstaben und gibt der Beschreibung eine Nuance: Ein D mit Nebenstil I (DI) überzeugt mit Schwung und Begeisterung, ein D mit Nebenstil C (DC) mit Anspruch und Argumenten.",
+            "Die Reihenfolge der Buchstaben ist wichtig. Beim Profil DI steht Dominanz an erster Stelle und Initiative an zweiter. Beim Profil ID ist es umgekehrt. Erreicht der zweitplatzierte Stil die erforderliche Punktzahl nicht, hat das Profil nur einen Buchstaben (D, I, S oder C)."
           ]
         },
         {
           "h": "Was die Prozentwerte bedeuten",
           "p": [
-            "Die Prozentwerte auf den vier Skalen sind derselbe Gesamtwert, übertragen auf eine Skala von 0 bis 100: −24 entspricht 0 %, 0 entspricht 50 %, +24 entspricht 100 %. Ein Wert über 50 % bedeutet, dass Sie den Stil öfter gewählt als abgelehnt haben; unter 50 % ist es umgekehrt. Das ist nicht „wie viel Prozent D in mir stecken“, sondern ein Maß dafür, wie typisch der Stil für Sie im Vergleich zu den drei anderen ist.",
+            "Der Rohwert jedes Stils wird einzeln in Prozent umgerechnet und auf volle Prozent gerundet. Dabei entsprechen −24 Punkte 0 %, 0 Punkte 50 % und +24 Punkte 100 %. Bei einem Wert über 50 % haben Sie für diesen Stil häufiger „am meisten“ als „am wenigsten“ angekreuzt. Bei einem Wert unter 50 % ist es umgekehrt. Jeder Prozentwert zeigt Ihre Position auf der jeweiligen Skala. Die vier Werte müssen zusammen also keine 100 % ergeben.",
             "Die Summe der „Rohwerte“ der vier Stile ist immer null: Der Test vergleicht die Stile miteinander, statt sie einzeln zu messen. Deshalb bedeutet ein hoher Wert bei einem Stil zwangsläufig einen niedrigen bei einem anderen. Meist stehen sich D und S oder I und C gegenüber: Sie liegen an entgegengesetzten Enden der Achsen Tempo und Fokus."
           ]
         },
@@ -7230,7 +7230,7 @@
           "h": "Was Sie mit dem Ergebnis anfangen",
           "p": [
             "Beginnen Sie mit der Beschreibung der Stärken und Entwicklungsfelder: Markieren Sie, was Sie wiedererkennen und was Ihnen ungenau erscheint. Lesen Sie dann den Abschnitt „So kommuniziert man am besten mit Ihnen“ und überlegen Sie, ob Ihre Kolleginnen und Kollegen das wissen. Am nützlichsten ist das Ergebnis im Gespräch: Vergleichen Sie Ihre Profile im Team auf der Seite zur Zusammenarbeit der Stile und vereinbaren Sie, wie Sie die Unterschiede berücksichtigen.",
-            "Ein Profil ist weder Urteil noch Obergrenze. Es beschreibt das gewohnte Verhalten von heute; mit neuer Rolle, Erfahrung und Umständen kann es sich verschieben. Es lohnt sich, den Link zum Bericht zu speichern und den Test nach einem Jahr zu wiederholen: Die Veränderungen zeigen, wie die Arbeit Sie geprägt hat."
+            "Ihr Profil ist kein abschließendes Urteil und legt nicht fest, was Sie erreichen können. Es beschreibt das gewohnte Verhalten von heute; mit neuer Rolle, Erfahrung und Umständen kann es sich verschieben. Es lohnt sich, den Link zum Bericht zu speichern und den Test nach einem Jahr zu wiederholen: Die Veränderungen zeigen, wie die Arbeit Sie geprägt hat."
           ]
         },
         {
@@ -8090,7 +8090,7 @@
         "least": "„Am wenigsten“",
         "net": "Ergebnis",
         "sum": "Summe",
-        "sumNote": "In jeder Spalte ist die Summe 24: In jedem der 24 Blöcke gibt es genau eine Markierung „am meisten“ und eine „am wenigsten“.",
+        "sumNote": "Die Spalten „Am meisten“ und „Am wenigsten“ müssen jeweils 24 ergeben. In jedem der 24 Blöcke setzen Sie in beiden Spalten je ein Kreuz.",
         "errEmpty": "Bitte füllen Sie alle acht Felder aus: für jeden Stil die Markierungen „am meisten“ und „am wenigsten“.",
         "errSum": "Die Summe in der Spalte {col} ist {n}, sie muss aber 24 sein. Prüfen Sie die Auszählung mit dem Schlüssel.",
         "errStyle": "Beim Stil {k} ergeben die Markierungen „am meisten“ und „am wenigsten“ zusammen mehr als 24 – das ist nicht möglich. Prüfen Sie die Auszählung.",
@@ -8153,7 +8153,7 @@
           "h": "Ausfüllen und auswerten",
           "p": [
             "Markieren Sie in jedem Block die Aussage, die am meisten auf Sie zutrifft, und die, die am wenigsten zutrifft. Beziehen Sie Ihre Antworten auf Ihr gewohntes Verhalten bei der Arbeit und überlegen Sie nicht lange. Tragen Sie dann nach dem Schlüssel die Buchstaben der Stile neben Ihren Markierungen ein und zählen Sie für jeden Stil die Markierungen „am meisten“ und „am wenigsten“.",
-            "Die Differenz zwischen beiden ist das Ergebnis für den Stil, von −24 bis +24. Der Stil mit dem höchsten Ergebnis ist der Hauptstil; ist das zweithöchste Ergebnis positiv und erreicht es mindestens 40 % des Hauptstils (mindestens 3), ist das der Nebenstil. So entsteht ein Profil aus einem oder zwei Buchstaben, zum Beispiel D oder DI; seine Beschreibung steht in der Datei, die ausführliche Auswertung mit Beispielen auf einer eigenen Seite."
+            "Die Differenz zwischen beiden ist das Ergebnis für den Stil, von −24 bis +24. Der Stil mit dem höchsten Ergebnis ist der Hauptstil. Der zweitstärkste Stil zählt als Nebenstil, wenn er mindestens 3 Punkte und die Schwelle von 40 % der höchsten Punktzahl erreicht. Die Schwelle wird auf ganze Punkte gerundet. So entsteht ein Profil aus einem oder zwei Buchstaben, zum Beispiel D oder DI; seine Beschreibung steht in der Datei, die ausführliche Auswertung mit Beispielen auf einer eigenen Seite."
           ]
         },
         {
@@ -8276,12 +8276,12 @@
       "title": "DISG oder MBTI: Unterschiede, Testwahl und die Rolle der Big Five",
       "description": "DISG, MBTI und Big Five im Vergleich: Was jedes Modell misst, wie viele Typen, wie zuverlässig, wo es eingesetzt wird und welcher Test passt.",
       "h1": "DISG oder MBTI: der Unterschied",
-      "lead": "DISG und MBTI sind die beiden bekanntesten Typologien in der Teamarbeit, und sie werden ständig verwechselt. Beide liefern vier Buchstaben, beide sprechen von „Typen“, aber sie messen Verschiedenes und beantworten verschiedene Fragen. Im Folgenden ein kurzer Vergleich, auch mit den Big Five, und ein praktischer Rat, was Sie wählen sollten.",
+      "lead": "DISG und MBTI sind die beiden bekanntesten Typologien in der Teamarbeit, und sie werden ständig verwechselt. Beide Modelle arbeiten mit Buchstaben und sprechen von „Typen“. Ein DISG-Profil hat hier einen oder zwei Buchstaben, ein MBTI-Typ dagegen vier. Die Modelle messen unterschiedliche Dinge und beantworten unterschiedliche Fragen. Im Folgenden ein kurzer Vergleich, auch mit den Big Five, und ein praktischer Rat, was Sie wählen sollten.",
       "sections": [
         {
           "h": "Was jedes Modell misst",
           "p": [
-            "DISG beschreibt beobachtbares Verhalten: wie ein Mensch handelt, kommuniziert und entscheidet, auf vier Skalen – Dominanz, Initiative, Stetigkeit, Gewissenhaftigkeit. Das Ergebnis sind Haupt- und Nebenstil, insgesamt 16 Profile. Das Modell ist bewusst einfach und auf die Arbeit ausgerichtet: was Sie von Kolleginnen und Kollegen brauchen und was sie von Ihnen brauchen.",
+            "DISG beschreibt, wie ein Mensch handelt, kommuniziert und Entscheidungen trifft. Das Modell erfasst dieses beobachtbare Verhalten auf vier Skalen – Dominanz, Initiative, Stetigkeit und Gewissenhaftigkeit. Das Ergebnis zeigt Ihren Hauptstil und gegebenenfalls einen Nebenstil. Insgesamt gibt es 16 Profile. Das Modell ist bewusst einfach und auf die Arbeit ausgerichtet: was Sie von Kolleginnen und Kollegen brauchen und was sie von Ihnen brauchen.",
             "MBTI (Myers-Briggs Type Indicator) ordnet Menschen anhand von vier Dichotomien 16 Typen zu: Extraversion – Introversion, Sensorik – Intuition, Denken – Fühlen, Urteilen – Wahrnehmen. Es ist ein Modell der Präferenzen bei Wahrnehmung und Entscheidung, entstanden aus der Typologie von Jung. Ein Typ wie INTJ oder ESFP sagt, wie ein Mensch Informationen aufnimmt und was ihm wichtig ist, nicht, wie er sich in einer Besprechung verhält.",
             "Die Big Five („Große Fünf“) sind keine Typologie, sondern fünf kontinuierliche Merkmale: Offenheit für Erfahrungen, Gewissenhaftigkeit, Extraversion, Verträglichkeit, Neurotizismus. Sie sind der wissenschaftliche Standard der Persönlichkeitspsychologie: mit der besten Zuverlässigkeit und Vorhersagekraft, doch ein Ergebnis in Form von fünf Skalen lässt sich schwerer in praktische Empfehlungen übersetzen."
           ]
@@ -8322,7 +8322,7 @@
         "head": ["Kriterium", "DISG", "MBTI", "Big Five"],
         "rows": [
           ["Was es beschreibt", "Verhaltensstil bei der Arbeit", "Präferenzen bei Wahrnehmung und Entscheidung", "Persönlichkeitsmerkmale"],
-          ["Ergebnis", "Haupt- und Nebenstil, 16 Profile", "Einer von 16 Typen, z. B. INTJ", "Fünf Skalen in Prozent"],
+          ["Ergebnis", "Eines von 16 Profilen mit einem oder zwei Stilen", "Einer von 16 Typen, z. B. INTJ", "Fünf Skalen in Prozent"],
           ["Testformat", "24 Blöcke „am meisten – am wenigsten“, etwa 10 Minuten", "60–90 Fragen, 15–25 Minuten", "10 bis 120 Fragen mit Skalenbewertung"],
           ["Hauptanwendung", "Teams, Führung, Vertrieb, Feedback", "Selbsterkenntnis, Karriereberatung", "Forschung, Personalauswahl, Verhaltensprognose"],
           ["Wissenschaftliche Basis", "Modell von Marston (1928); mäßige Zuverlässigkeit, hohe Praxistauglichkeit", "Jung (1921), Myers und Briggs (1940er-Jahre); kritisiert wegen geringer Reproduzierbarkeit des Typs", "Lexikalischer Ansatz und Faktorenanalyse; das am besten geprüfte Modell"],
@@ -8671,7 +8671,7 @@
     "home": {
       "getTitle": "Das erhalten Sie",
       "get": [
-        "Haupt- und Nebenstil sowie den Namen Ihres Profils – eines von 16",
+        "Ihr DISG-Profil (eines von 16), Ihren Hauptstil und gegebenenfalls Ihren Nebenstil",
         "Ein Diagramm mit drei Linien und die Ausprägung jedes Stils in Prozent",
         "Stärken, Entwicklungsfelder, Motivation und Verhalten unter Druck",
         "Tipps, wie man am besten mit Ihnen kommuniziert und zusammenarbeitet",
@@ -8682,9 +8682,9 @@
       "faqTitle": "Der Test in Kürze",
       "faq": [
         { "q": "Wie lange dauert der Test?", "a": "Etwa zehn Minuten: 24 Blöcke mit je vier Aussagen." },
-        { "q": "Ist der Test kostenlos?", "a": "Ja: Test und Ergebnis sind kostenlos, ohne Anmeldung und ohne Werbung. Kostenpflichtig ist nur das ausführliche DISG-Profil – und das ist freiwillig." },
+        { "q": "Ist der Test kostenlos?", "a": "Ja. Der Test und die Zusammenfassung Ihres Ergebnisses sind kostenlos, ohne Anmeldung und ohne Werbung Dritter. Auf Wunsch können Sie einen von zwei persönlichen PDF-Berichten kaufen." },
         { "q": "Gibt es richtige Antworten?", "a": "Nein. Jedes Profil ist normal; antworten Sie so, wie Sie sich bei der Arbeit gewöhnlich verhalten, nicht so, wie Sie es gern hätten." },
-        { "q": "Kann ein ganzes Team den Test machen?", "a": "Ja: Alle machen den Test über einen Link, und die Ergebnisse werden im Admin-Bereich gesammelt." }
+        { "q": "Kann ein ganzes Team den Test machen?", "a": "Ja. Schicken Sie Ihrem Team den Link zum Test. Alle entscheiden selbst, ob sie ihr Ergebnis teilen. Die erhaltenen Ergebnislinks können Sie im Admin-Bereich einfügen." }
       ],
       "profilesTitle": "16 DISG-Profile"
     },
@@ -8693,7 +8693,7 @@
         {
           "h": "Wie aus vier Stilen 16 Profile werden",
           "p": [
-            "Für jeden Stil berechnet der Test die Differenz zwischen den Antworten „trifft am meisten auf mich zu“ und „trifft am wenigsten auf mich zu“: von −24 bis +24. Der Stil mit dem höchsten Wert wird zum Hauptstil – das ist der erste Buchstabe des Profils. Der zweitstärkste Stil zählt als Nebenstil, wenn sein Wert positiv ist, mindestens 40 % des Hauptstils erreicht und nicht unter 3 Punkten liegt. Dann wird er zum zweiten Buchstaben.",
+            "Für jeden Stil berechnet der Test die Differenz zwischen den Antworten „trifft am meisten auf mich zu“ und „trifft am wenigsten auf mich zu“: von −24 bis +24. Der Stil mit dem höchsten Wert wird zum Hauptstil – das ist der erste Buchstabe des Profils. Der zweitstärkste Stil zählt als Nebenstil, wenn er mindestens 3 Punkte und die Schwelle von 40 % der höchsten Punktzahl erreicht. Die Schwelle wird auf ganze Punkte gerundet. Dann wird er zum zweiten Buchstaben.",
             "Erreicht der zweite Stil diese Schwelle nicht, ist das Profil „rein“: D, I, S oder C. Erreicht er sie, entsteht eine von zwölf Kombinationen. Vier reine Profile und zwölf Kombinationen ergeben zusammen die 16 Profile aus der Tabelle oben."
           ]
         },
@@ -8706,7 +8706,7 @@
         },
         {
           "h": "So finden Sie Ihr Profil",
-          "p": ["Machen Sie den kostenlosen Test: 24 Blöcke mit je vier Aussagen, etwa 10 Minuten. Auf dem Ergebnisbildschirm sehen Sie ein Diagramm, Ihren Haupt- und Nebenstil und einen Link zur Seite Ihres Profils – mit Hinweisen zur Zusammenarbeit mit anderen Stilen und Tipps, wie Sie am besten arbeiten und kommunizieren."]
+          "p": ["Machen Sie den kostenlosen Test: 24 Blöcke mit je vier Aussagen, etwa 10 Minuten. Auf dem Ergebnisbildschirm sehen Sie ein Diagramm, Ihren Hauptstil, gegebenenfalls Ihren Nebenstil und einen Link zur Seite Ihres Profils – mit Hinweisen zur Zusammenarbeit mit anderen Stilen und Tipps, wie Sie am besten arbeiten und kommunizieren."]
         }
       ]
     }
@@ -8725,7 +8725,7 @@
     "intro.lead": "DISG (international DISC) beschreibt vier Verhaltensstile. Jeder Mensch trägt alle vier in sich, aber unterschiedlich stark ausgeprägt. Der Test zeigt Ihren Hauptstil, Ihre Stärken, Ihre Entwicklungsfelder und wie andere am besten mit Ihnen zusammenarbeiten.",
     "intro.stylesTitle": "Die vier DISG-Stile",
     "intro.howTitle": "So funktioniert es",
-    "intro.howText": "Der Test besteht aus 24 Blöcken mit je vier Aussagen, insgesamt 96. Denken Sie daran, wie Sie sich bei der Arbeit normalerweise verhalten. Wählen Sie in jedem Block zwei verschiedene Aussagen aus. Markieren Sie die Aussage, die <b>am meisten</b> auf Sie zutrifft, und die, die <b>am wenigsten</b> auf Sie zutrifft. Überlegen Sie nicht zu lange.",
+    "intro.howText": "Der Test besteht aus 24 Blöcken mit je vier Aussagen, insgesamt 96. Denken Sie daran, wie Sie sich bei der Arbeit normalerweise verhalten, nicht daran, wie Sie sich gern verhalten würden. Wählen Sie in jedem Block zwei verschiedene Aussagen aus. Markieren Sie die Aussage, die <b>am meisten</b> auf Sie zutrifft, und die, die <b>am wenigsten</b> auf Sie zutrifft. Überlegen Sie nicht zu lange.",
     "intro.nameLabel": "Name",
     "intro.emailLabel": "E-Mail-Adresse für das Ergebnis",
     "intro.emailHint": "An diese Adresse erhalten Sie eine E-Mail mit dem Kurzbericht als PDF und dem Link zu Ihrem Ergebnis. Name, E-Mail-Adresse und Ergebnis werden in der Ergebnisdatenbank des Seitenbetreibers gespeichert.",
@@ -8916,7 +8916,7 @@
     "pages.profile.more": "Mehr zum Profil „{name}“",
     "pages.profile.careers": "Passende Rollen und Aufgaben",
     "pages.profile.team": "Im Team",
-    "pages.profile.with": "So kommunizieren Sie mit anderen Stilen",
+    "pages.profile.with": "So kommunizieren Sie mit Menschen aller vier Stile",
     "pages.profile.withKey": "Mit dem Stil {name} ({key})",
     "pages.profile.compatLink": "Zusammenarbeit der DISG-Typen: alle Paare →",
     "pages.profile.vs": "Abgrenzung zu ähnlichen Profilen",
@@ -9042,7 +9042,7 @@
     "print.countLeast": "Markierungen „am wenigsten“",
     "print.countNet": "Ergebnis (Differenz)",
     "print.decodeTitle": "So bestimmen Sie Ihr Profil",
-    "print.decodeText": "Der Hauptstil ist der Stil mit dem höchsten Ergebnis. Ist das zweithöchste Ergebnis positiv und erreicht es mindestens 40 % des Hauptstils (mindestens 3 Punkte), ist das der Nebenstil. Das Profil wird mit einem Buchstaben (z. B. D) oder mit zwei Buchstaben bezeichnet (z. B. DI: Hauptstil D, Nebenstil I). Liegt kein Ergebnis über 2, ist das Profil ausgeglichen: Die Stile sind etwa gleich stark ausgeprägt.",
+    "print.decodeText": "Der Hauptstil ist der Stil mit dem höchsten Ergebnis. Der zweitstärkste Stil zählt als Nebenstil, wenn er mindestens 3 Punkte und die Schwelle von 40 % der höchsten Punktzahl erreicht. Die Schwelle wird auf ganze Punkte gerundet. Das Profil wird mit einem Buchstaben (z. B. D) oder mit zwei Buchstaben bezeichnet (z. B. DI: Hauptstil D, Nebenstil I). Liegt kein Ergebnis über 2, ist das Profil ausgeglichen: Die Stile sind etwa gleich stark ausgeprägt.",
     "print.profilesTitle": "Die 16 DISG-Profile",
     "print.online": "Online-Version mit automatischer Auswertung, Diagramm und ausführlichem Bericht: {url}",
 

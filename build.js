@@ -92,13 +92,20 @@ const typo = require('./src/typo.js');
 // в русской версии сразу, в остальных — после согласия). Текст уведомления в режиме optin — ui["pd.cookieAsk"], в режиме always — ui["consent.text"].
 const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlwaysLangs || []).includes(L.lang) ? "always" : "optin";
 const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
-const headExtraFor = L => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
+// Общие формы и подписи используются также в других тестах. Уточнения для DISC применяем только на его страницах.
+const discOverrides = require('./src/disc-overrides.json');
+const discPayText = L => ({...L.content.product.pay, ...discOverrides[L.lang]?.pay});
+const discSituations = L => {
+  const T = L.content.situations;
+  return {...T, display: {...T.display, ...discOverrides[L.lang]?.display}};
+};
+const headExtraFor = (L,disc=false) => [["google-site-verification", cfg.googleSiteVerification], ["yandex-verification", cfg.yandexVerification]]
   .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${String(v).replace(/["<>&]/g, "")}">`)
   .concat(cfg.yandexMetrikaId ? [`<script>window.DISC_ANALYTICS=${JSON.stringify({ ym: String(cfg.yandexMetrikaId).replace(/\D/g, ""), mode: analyticsMode(L) })};</script>`] : [])
   // цены и срок из панели (src/common.js, discPriceApply): где спросить, валюта и запись чисел языка; packs — цены пакетов кодов для пересчёта скидок
   .concat(payEndpoint && hasServices(L) ? [`<script>window.DISC_PRICE=${JSON.stringify(Object.assign({ url: payEndpoint + '/offer', cur: L.content.services.currency, lang: L.lang, loc: L.dateLocale },
     hasBusiness(L) ? { packs: packPrices(L) } : {})).replace(/</g, "\\u003c")};</script>`] : [])
-  .concat(payEndpoint ? ['<script src="/delivery-' + L.lang + '.js"></script>'] : [])
+  .concat(payEndpoint ? ['<script src="/delivery-' + (disc && discOverrides[L.lang]?.delivery ? 'disc-' : '') + L.lang + '.js"></script>'] : [])
   .concat(visitStats ? [`<script>window.DISC_VISIT=${JSON.stringify({ url: String(cfg.sendEndpoint), token: String(cfg.sendToken || ''), host: new URL(cfg.siteUrl).hostname, admin: String(cfg.adminUrl || 'https://admin.disc-test.org/') }).replace(/</g, "\\u003c")};</script>`] : [])
   .join("\n");
 // Персональные данные (план боевого режима, этап Д). pdConsent в site.config.json включает схему «свой сервер в России»:
@@ -771,7 +778,7 @@ const homeLocale = ({ homeShare, ...L }) => Object.assign({}, L, {
     L.content.temperament ? {temperament:{home:L.content.temperament.home}} : {},
     L.content.bigfive && L.content.bigfive.home ? { bigfive: { home: L.content.bigfive.home } } : {},
     // Сохранённый результат Big Five на главной. Пути к образцам считаем от страницы языка.
-    hasBfBuy(L) ? { bfHome: (() => { const B = L.content.bigfive, R = B.report, HP = homePay(L), copy = bfCatalog[L.lang];
+    hasBfBuy(L) ? { bfHome: (() => { const B = L.content.bigfive, R = B.report, HP = homePay(L, false), copy = bfCatalog[L.lang];
       const {name, open, above, below, button} = R.home;
       const label = L.content.product.promo?.homeLabel || R.home.label;
       return { choice: bfReportChoice(L, ''), redeem: packCopy(L)?.redeem?.open, T: {...HP, code: null, guarantee: '', payPage: '', nameHint: R.block.nameHint || HP.nameHint},
@@ -785,14 +792,14 @@ const homeLocale = ({ homeShare, ...L }) => Object.assign({}, L, {
     hasPair(L) ? { pair: { result: L.content.pair.result, invite: { consent: L.content.pair.invite.consent, consentNoName: L.content.pair.invite.consentNoName, needConsent: L.content.pair.invite.needConsent }, inviteMsg: L.content.pair.inviteMsg,
       inviteBtn: L.content.pair.inviteBtn, yourName: L.content.pair.yourName, yourNameHint: L.content.pair.yourNameHint, needYourName: L.content.pair.needYourName,   // имя для результата без имени — с 2026-11-15
       copy: L.content.pair.compare.copy, copied: L.content.pair.compare.copied, share: L.content.pair.compare.share } } : {},
-    homePay(L) ? { situations: Object.assign(withPrice(L, L.content.situations), { editions: { ...reportChoices(L), personal:true }, captions: L.content.product.sampleCaption }) } : {},
+    homePay(L) ? { situations: Object.assign(withPrice(L, discSituations(L)), { editions: { ...reportChoices(L), personal:true }, captions: L.content.product.sampleCaption }) } : {},
     hasProduct(L) ? { product: Object.assign(withPrice(L, L.content.product.block), hasSamples(L) ? {} : { sample: '' },
       L.content.product.promo ? { promo: withPrice(L, L.content.product.promo) } : {}, homePay(L) ? { pay: homePay(L) } : {}) } : {})
 });
 // Покупка прямо на экране результата (src/pay.js, payForms): тексты формы — те же, что на странице отчёта; ссылки в условии оферты и в ошибке —
 // готовая разметка, адрес оферты начинается с {base} (скрипт главной подставляет путь языковой версии). Без payEndpoint кнопки ведут на страницу отчёта
-function homePay(L) {
-  const C = L.content, pay = payEndpoint && C.product && C.product.pay ? withPrice(L, C.product.pay) : null; if (!pay) return null;
+function homePay(L, disc = true) {
+  const C = L.content, pay = payEndpoint && C.product && C.product.pay ? withPrice(L, disc ? discPayText(L) : C.product.pay) : null; if (!pay) return null;
   const vars = { offer: `<a href="{base}offer/">${escFull(C.offer.linkText)}</a>`, email: feedbackEmail ? `<a href="mailto:${escFull(feedbackEmail)}">${escFull(feedbackEmail)}</a>` : '—' };
   const fill = h => h.replace(/\{(offer|email)\}/g, (m, k) => vars[k]);
   return Object.assign({ checkout: pay.remind.button, noteHtml: fill(escFull(pay.note)), errorHtml: fill(escFull(pay.error)), methodsHtml: payMethodsHtml(L), more: C.product.more, offer: payOffer(L), sale: paySale(L), code: payCodeT(L, fill) },
@@ -823,6 +830,9 @@ for (const L of locales) {
       throw Error('Missing delivery text for '+L.lang);
     fs.writeFileSync(path.join(OUT,'delivery-'+L.lang+'.js'),deliveryUI
       .replace('__ENDPOINT__',JSON.stringify(payEndpoint)).replace('__STRINGS__',JSON.stringify(deliveryStrings)));
+    const custom = discOverrides[L.lang]?.delivery;
+    if(custom) fs.writeFileSync(path.join(OUT,'delivery-disc-'+L.lang+'.js'),deliveryUI
+      .replace('__ENDPOINT__',JSON.stringify(payEndpoint)).replace('__STRINGS__',JSON.stringify({...deliveryStrings,...custom})));
   }
   const f = FONTS[L.lang] || FONTS.default;
   const isRoot = L.lang === def.lang, rootRel = isRoot ? './' : '../';
@@ -879,7 +889,7 @@ for (const L of locales) {
     .replace('__COMMON_JS__', () => commonJs + contextHelp(L,'')).replace('__GRAPH_JS__', () => graphJs)
     .replace('__NAV__</nav>', () => navHtml + '</nav>' + mobileTag).replace('__FOOT_LINKS__', () => footHtml).replace('__FOOT_SHORT__', () => footShortHtml).replace('__MATERIALS__', () => materialsHtml(L, rootRel + pathOf(L.lang), null))
     .replace('__INTRO_HTML__', () => introBuilt)
-    .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L) + (film ? '<style>'+filmAsset('style.css')+'</style>' : ''))
+    .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L,true) + (film ? '<style>'+filmAsset('style.css')+'</style>' : ''))
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body)
     .replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
     .replace('__LANG_SWITCHER__', () => switcher).replace('__LANG_LINKS__', () => links).replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
@@ -1118,7 +1128,7 @@ function writeContentPage(L, sub, opts) {
     .replace('__ROBOTS__', opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
     .replace(/__CANONICAL__/g, urlOf(L.lang) + sub).replace(/__OG_LOCALE__/g, OG_LOCALE[L.lang] || L.lang)
     .replace(/__OG_ALTERNATES__/g, () => own.filter(x => x !== L).map(x => `<meta property="og:locale:alternate" content="${OG_LOCALE[x.lang] || x.lang}">`).join('\n'))
-    .replace(/__OG_IMAGE__/g, opts.ogImage || `${siteUrl}/og/${L.lang}.png`).replace(/__HREFLANG__/g, hreflang).replace(/__HEAD_EXTRA__/g, () => opts.localAnswers ? '<meta name="referrer" content="no-referrer"><script src="/delivery-'+L.lang+'.js"></script>' : headExtraFor(L))
+    .replace(/__OG_IMAGE__/g, opts.ogImage || `${siteUrl}/og/${L.lang}.png`).replace(/__HREFLANG__/g, hreflang).replace(/__HEAD_EXTRA__/g, () => opts.localAnswers ? '<meta name="referrer" content="no-referrer"><script src="/delivery-'+L.lang+'.js"></script>' : headExtraFor(L,sub==='pdf/' || sub.startsWith('extended-report/')))
     .replace(/__ROOT_REL__/g, rootRel).replace('__JSON_LD__', () => ld)
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace('__STYLE__', () => styleBlock.replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body))
     .replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
@@ -2068,7 +2078,7 @@ for (const L of locales) {
         paper: B.paper && B.paper.entry && paperFiles[`big-five-test-${L.lang}.pdf`] ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
       // покупка расширенного отчёта под результатом (hasBfBuy): тексты формы — те же, что у отчёта DISC (homePay), имя — своя подсказка; листы образца — /bigfive/
       const BR = B.report, bfSheets = ['standard','premium',2,3,4];
-      const buy = hasBfBuy(L) ? (() => { const HP = homePay(L), base = '../../' + pathOf(L.lang);
+      const buy = hasBfBuy(L) ? (() => { const HP = homePay(L, false), base = '../../' + pathOf(L.lang);
         const T = Object.assign({}, HP, { code: null, guarantee: '', payPage: '', noteHtml: HP.noteHtml.replace(/\{base\}/g, base), errorHtml: HP.errorHtml.replace(/\{base\}/g, base), nameHint: BR.block.nameHint || HP.nameHint });
         const choice = bfReportChoice(L);
         return { T, choice,
@@ -2180,7 +2190,7 @@ for (const L of locales) {
     // при заданном payEndpoint — на форму с полем e-mail и кнопкой «Купить» (src/pay.js), без него — на заявку через форму обратной связи
     // с готовым текстом и ссылкой на результат (передаются через sessionStorage, см. src/contact.js)
     if (hasProduct(L)) {
-      const pr = withPrice(L, C.product), root = '../' + (pathOf(L.lang) ? '../' : ''), rich = str => escFull(str).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+      const pr = withPrice(L, {...C.product, pay: discPayText(L)}), root = '../' + (pathOf(L.lang) ? '../' : ''), rich = str => escFull(str).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
       const pay = payEndpoint && C.product.pay ? pr.pay : null;
       const choices = retailOffer;
       const full = escFull(choices.premiumName), basic = escFull(choices.standardName);
