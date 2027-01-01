@@ -2,11 +2,11 @@
   "ui": {
     "title": "Bağlanma stili testi",
     "headline": "Bağlanma stilim nedir?",
-    "lead": "Ortadaki yakınlaşma, ayrılık ve belirsizlik karşısında nasıl tepki verdiğinizi öğrenin. Cevaplarınızdan oluşan profilinizi, analizinizi ve konuşma cümlelerinizi alın.",
+    "lead": "İlişkinizde yakınlığa, ayrı kalmaya ve belirsizliğe nasıl tepki verdiğinizi keşfedin. Bağlanma profilinizi, yanıtlarınızın yorumunu ve partnerinizle konuşurken kullanabileceğiniz örnek cümleleri görün.",
     "facts": "12 durum · 24 cevap · 5 dakika",
     "start": "Teste ücretsiz başla",
-    "intro": "Bir partner ile olan ilişkilerinizi hatırlayın, mevcut veya geçmiş olsun. Tüm durumlarda tek bir döneme ve o dönemde genellikle nasıl tepki verdiğinize odaklanın. Romantik deneyim yoksa sonuç yorumlamak zordur.",
-    "prompt": "Herhangi bir tepki ne kadar sizin tarzınıza benziyor?",
+    "intro": "Şu anki ya da geçmişteki bir ilişkinizi düşünün. Tüm soruları yanıtlarken aynı dönemi ve o dönemde genellikle nasıl tepki verdiğinizi göz önünde bulundurun. Daha önce romantik bir ilişki yaşamadıysanız sonucu yorumlamak zor olabilir.",
+    "prompt": "Bu tepkilerin her biri size ne kadar uyuyor?",
     "labels": [
       "Bana hiç uymuyor",
       "Bana pek uymuyor",
@@ -20,8 +20,8 @@
     "finish": "Sonucu Görüntüle",
     "change": "Cevapları Değiştir",
     "reset": "Baştan Başla",
-    "choose": "Her iki tepkileyi de değerlendirin. Cevap veremiyorsanız, «Değerlendiremiyorum» seçeneğini seçin.",
-    "uniform": "Tüm değerlendirmeler aynıdır. Farklı, hatta zıt ifadelerle nasıl karşılandığınızı kontrol edin. Henüz profili göstermiyoruz.",
+    "choose": "Her iki tepkiyi de değerlendirin. Yanıt veremiyorsanız “Değerlendiremiyorum” seçeneğini işaretleyin.",
+    "uniform": "Tüm ifadelere aynı puanı verdiniz. Bazıları birbirine zıt tepkileri anlatıyor. Her ifadenin size ne kadar uyduğunu tekrar kontrol edin. Bütün puanlar aynı olduğunda profilinizi gösteremiyoruz.",
     "missing": "Sonuç için her ölçekte en az 10 cevap gerekir. Eksik ifadeleri tekrar gözden geçirebilirsiniz. Tahmin etmenize gerek yok.",
     "anx": "İlişki kaygısı",
     "avo": "Yakınlıktan kaçınma",
@@ -29,224 +29,225 @@
     "right": "Daha Fazla Kaçınma",
     "average": "Ortalama Puan",
     "count": "Cevap Sayısı",
-    "help": "Ne Sizinize Yardımcı Oluyor",
-    "hard": "Neredeyse zorluk yaşanır",
+    "help": "Size ne yardımcı oluyor?",
+    "hard": "Nerelerde zorlanıyorsunuz?",
     "consider": "Düşünmek için bir soru",
     "choice": "Benim 12 durumum",
     "today": "Bugün denenebilecekler",
-    "memo": "Hatırlatıcıyı PDF olarak kaydet",
+    "memo": "Özeti PDF olarak kaydet",
     "memoInfo": "Harita, iki sonuç ve seçilen durum tek bir sayfada. Kayıt gerektirmez.",
     "print": "Yazdırma veya PDF olarak kaydetme",
-    "method": "Sonucu nasıl yorumlamak",
+    "method": "Sonuç nasıl yorumlanır?",
     "why": "Puanlar nasıl elde edildi",
-    "limit": "Harita, ilişkileriniz hakkında cevaplarınızı açıklar. Başka bir zamanda farklı olabilir. Bu puanlarla partnerin duygularına veya çift uyumuna hükmedilemez.",
-    "pilot": "Bu, kendi kendine gözlem için yazarın bir anketidir. Ölçekler ve alan sınırları henüz psikometrik testlerden geçmemiştir. Sonuç bir teşhis değildir.",
-    "calc": "Her ölçek 12 ifadeden oluşur, bunlardan 6'sı ters yönlüdür. Ters yönlü ifade için puanı 6'dan çıkarın. Atıtlar dikkate alınmaz. Ortalama puandan 1 çıkarın ve 25 ile çarpan. Sadece son indeksi yuvarlayın.",
-    "zones": "P noktası ne kadar yüksekse, partnerin uzaklaşacağından o kadar büyük endişe vardır. P noktası ne kadar sağa kayarsa, mesafede durma isteği o kadar belirgindir. Her ölçeğin orta bölgesi 2,50 ile 3,50 puan aralığında puanları içerir. Böylece 9 kombinasyon elde edilir.",
-    "near": "P noktanız sınır yakınındadır. Bir cevap profil adını değiştirebilir. Spesifik durumlara dikkat edin.",
+    "limit": "Harita, tek bir ilişkiye dair yanıtlarınızı yansıtır. Başka bir dönemde farklı yanıtlar verebilirsiniz. Bu sonuçlardan partnerinizin ne hissettiğini ya da birbirinizle ne kadar uyumlu olduğunuzu çıkaramazsınız.",
+    "pilot": "Bu özgün anket, kendi tepkilerinizi gözlemlemenize yardımcı olmak için hazırlandı. Ölçekler ve bölgelerin sınırları henüz psikometrik açıdan test edilmedi. Sonuç bir tanı değildir.",
+    "calc": "Her ölçekte 12 ifade vardır. Bunların 6’sı ters puanlanır. Ters puanlanan ifadelerde verdiğiniz puanı 6’dan çıkarırız. Puan vermediğiniz ifadeleri hesaba katmayız. Ortalama puandan 1 çıkarır ve sonucu 25 ile çarparız. Yalnızca son değeri yuvarlarız.",
+    "zones": "Nokta ne kadar yukarıdaysa partnerinizin sizden uzaklaşacağına dair kaygınız o kadar güçlüdür. Nokta sağa doğru ilerledikçe mesafeyi koruma isteği artar. Her iki ölçekte de 2,50 ile 3,50 arasındaki ortalama puanlar, bu iki değer dâhil, orta bölgede yer alır. Böylece 9 farklı birleşim ortaya çıkar.",
+    "near": "Noktanız iki bölge arasındaki sınıra yakın. Tek bir yanıt bile farklı bir profil görmenize yol açabilir. Her durumda nasıl tepki verdiğinize bakın.",
     "private": "Ücretsiz sonuç e-posta olmadan erişilebilir. Cevaplar siparişi yapana kadar bu sekmede kalır. Sayfa yenilendiğinde kaybolurlar.",
-    "safe": "Kişisel konuları konuşmak riskliyse veya geçmiş ilişkileri hatırlıyorsanız, egzersizi tek başınıza yapın. Eski partnerle iletişime geçmeyin.",
+    "safe": "Özel konuları konuşmak sizin için güvenli değilse ya da geçmişteki bir ilişkiyi düşünüyorsanız alıştırmayı tek başınıza yapın. Eski partnerinizle iletişime geçmeniz gerekmez.",
     "extended": "Genişletilmiş rapor",
     "book": "Yakınlık ve mesafe",
     "tag": "İlişkilerimdeki rehberim",
-    "pitch": "Neler tekrarlıyor, neler farklı şekilde yapıyorsunuz? 14 sayfada cevapları karşılaştıracağız, 3 durumu detaylı inceleyeceğiz, 2 diyalog örneği, bir hafta pratiği ve ikili konuşma için bir liste sunacağız.",
+    "pitch": "Hangi tepkileriniz tekrarlanıyor, hangi durumlarda farklı davranıyorsunuz? 14 sayfalık raporda yanıtlarınızı karşılaştırıyor ve üç durumu ayrıntılı olarak ele alıyoruz. Raporda iki örnek diyalog, bir haftalık alıştırma ve partnerinizle konuşurken kullanabileceğiniz bir çalışma sayfası da var.",
     "focus": "Detaylı inceleme için bir durumu seçin. İki tane daha cevaplarınıza göre seçeceğiz.",
     "self": "Kendi kendim için incelemek",
     "talk": "Konuşmaya hazırlanmak",
     "preview": "Rapor örneğini görmek",
-    "example": "Yalancı cevaplarla örnek",
+    "example": "Kurgusal yanıtlarla hazırlanmış örnek",
     "pay": "Genişletilmiş raporu almak",
-    "consent": "İsim, e-posta, 24 ifadenin yanı sıra durum seçimi, çalışma modu ve geçiş süresini sipariş hazırlığı ve rapor gönderimi için işleme tabi tutmaya rıza gösteriyorum.",
-    "orderInfo": "Sipariş için e-posta adresi gerekir. Kapak ismi isteğe bağlı. Ödeme sonrası PDF'i e-posta ile göndereceğiz. Bu tarayıcıda da indirebilirsiniz.",
-    "policy": "Bağlanma raporu için ücretli işlemde, lütfen onay verdiğinizde e-posta adresinizi, isterseniz adınızı, 24 ifadenin puanlamasını, seçtiğiniz durumu, çalışma rejiminizi ve tamamlama sürenizi işlemlerimize dahil ediyor, PDF hazırlığı için bunlar gereklidir. Cevaplar ödeme hizmetine gönderilmez.",
+    "consent": "Siparişimin işleme alınması, raporumun hazırlanması ve bana gönderilmesi için adımın (belirttiysem), e-posta adresimin, 24 ifadeye verdiğim yanıtların, seçtiğim durumun ve modun yanı sıra testi tamamladığım tarih ve saatin işlenmesine onay veriyorum.",
+    "orderInfo": "Sipariş için e-posta adresiniz gerekir. Dilerseniz adınızı raporun kapağına ekleyebilirsiniz. Ödemeden sonra PDF dosyasını e-posta adresinize göndeririz. Dosyayı bu tarayıcıdan da indirebilirsiniz.",
+    "policy": "Ücretli bağlanma raporu için onayınızla e-posta adresinizi, adınızı (belirttiyseniz), 24 ifadeye verdiğiniz puanları, seçtiğiniz durumu ve modu, ayrıca testi tamamladığınız tarih ve saati işleriz. Bu bilgiler siparişinizi işleme almak ve PDF dosyasını hazırlamak için gereklidir. Yanıtlarınız ödeme hizmeti sağlayıcısına iletilmez.",
     "terms": "Bağlanma raporu, cevaplarınıza göre oluşturulur. İçinde 3 durum analizi, diyaloglar ve egzersizler bulunur. Ödeme sonrası PDF e-posta ile gönderilir. Hizmet, psikolog danışmanlığını içermez.",
-    "optional": "Kapakta isterseniz adınız",
+    "optional": "Kapakta yer alacak adınız (isteğe bağlı)",
     "pdfTest": "PDF'de test",
     "what": "Bağlanma nedir",
     "about": "Yakın ilişkilerde, destek almanın ve aynı zamanda kişisel alanı korumanın önemi olabilir. Bu anket, partnerin meşgul olduğu zamanlarda, yardıma ihtiyacınız olduğu zamanlarda ve görüşler ayrıştığında nasıl tepki verdiğinizi fark etmenize yardımcı olur.",
     "nine": "9 bağlanma profili",
     "faq": "Soru ve cevaplar",
-    "q1": "Partner olmadan testi geçilebilir mi?",
-    "a1": "Evet. Sadece kendi tepkilerinizi değerlendirirsiniz. Geçmiş ilişkilerden birini hatırlayıp tek başınıza testi geçebilirsiniz.",
+    "q1": "Testi tek başıma yapabilir miyim?",
+    "a1": "Evet. Yalnızca kendi tepkilerinizi değerlendirirsiniz. Geçmişteki bir ilişkinizi düşünerek testi tek başınıza yapabilirsiniz.",
     "q2": "Sonuçlarım değişebilir mi?",
-    "a2": "Cevaplar seçilen ilişkiler ve dönemlere bağlıdır. Testi tekrar geçerseniz, tanıdık durumlarda neyin değiştiğini karşılaştırın.",
+    "a2": "Yanıtlarınız seçtiğiniz ilişkiye ve döneme bağlıdır. Testi yeniden yaparsanız aynı durumlarda tepkilerinizin nasıl değiştiğine bakın.",
     "q3": "Ne ücretsizdir?",
-    "a3": "Ekran üzerinde harita, iki ölçek ve tüm 12 durumun analizi görülecektir. Hatıratı kaydetmeden kayıt olmadan kaydedebilirsiniz. Geniş rapor ayrı olarak satın alınır.",
-    "catalog": "Kendinizde yakınlaşma ve mesafe konusundaki tepkilerinizi anlamak isteyenler için.",
+    "a3": "Haritayı ve iki ölçeğin puanlarını görürsünüz. 12 durumdan her iki tepkiyi de değerlendirdikleriniz için yorum sunulur. Özeti kayıt olmadan kaydedebilirsiniz. Ayrıntılı rapor ayrıca satın alınabilir.",
+    "catalog": "İlişkide yakınlığa ve mesafeye nasıl tepki verdiğini anlamak isteyenler için.",
     "privacy": "Cevaplar nasıl kullanılır",
-    "paired": "Bu cütlekte cevap eksik. Bunu sizin için tamamlamayız.",
+    "paired": "Bu iki ifadeden biri yanıtsız kalmış. Sizin yerinize yanıt vermeyeceğiz.",
     "equal": "Bu durumlarda değerlendirmeler benzer. Farklı hareket ettiğiniz bir durumu hatırlayın. Ne size yardımcı oldu?",
-    "compare": "Bu iki durumda ne hissediyor ve ne söyleyeceğinizi karşılaştırın.",
-    "aboutProfile": "Bağlanma haritasını nasıl okunur",
-    "oneStep": "Ne fark ettiğinizi ve ne hakkında sormak istediğinizi not edin. Kendi cümlelerinizle ifade edin.",
-    "note": "Analizde cevaplar, ters puanlanan maddelerden önce gösterilir.",
+    "compare": "Bu iki durumda neler hissettiğinizi ve neleri söylemeye hazır olduğunuzu karşılaştırın.",
+    "aboutProfile": "Bağlanma haritası nasıl okunur?",
+    "oneStep": "Neyi fark ettiğinizi ve partnerinizden ne rica etmek istediğinizi kendi sözlerinizle yazmayı deneyin.",
+    "note": "Yanıtlarınız, ters puanlama uygulanmadan önceki hâliyle gösterilir.",
     "sum": "Ters puanlama sonrası toplam",
     "select": "Durumu seçin",
     "answers": "Cevaplarım",
     "sheets": "14 sayfalık PDF",
-    "feedback": "Destek ekibine yazın"
+    "feedback": "Destek ekibine yazın",
+    "nearGuide": "Noktanız iki bölge arasındaki sınıra yakınsa tek bir yanıt bile profilinizin adını değiştirebilir. Belirli durumlardaki tepkilerinize bakın."
   },
   "questions": [
     {
-      "title": "Kavga sonrası bir duraklama",
-      "scene": "Kavgaya çıkarsınız. Partneriniz, her ikiniz de sakinleştiğinizde akşam konuşmaya devam etmeyi önerir.",
+      "title": "Tartışmadan sonra konuşmaya ara vermek",
+      "scene": "Partnerinizle tartıştınız. Partneriniz, ikiniz de sakinleşince akşam konuşmaya devam etmeyi öneriyor.",
       "items": [
-        "Durma süresince, partnerimin hala benimle olmak istediğinden şüphelenmeye başlarım.",
-        "Hatta sakinleşse bile, kendi düşüncelerimi saklamak isteyeceğim."
+        "Bu arada partnerimin hâlâ benimle olmak isteyip istemediğinden kuşku duymaya başlıyorum.",
+        "Sakinleştiğimde bile duygularımı kendime saklamak isteyeceğim."
       ]
     },
     {
-      "title": "Ağır bir gün",
+      "title": "Zor bir gün",
       "scene": "Partneriniz, bir şeyin sizi üzdüğünü fark eder, yanınıza oturur ve ne olduğunu sorar.",
       "items": [
-        "Şu an özellikle desteğe ihtiyacım olduğunu söylemek kolay.",
-        "Partnerimin duygularım yorgunluğa nedenip uzaklaşabileceğinden korkarım."
+        "Şu anda desteğe özellikle ihtiyaç duyduğumu söylemek bana kolay geliyor.",
+        "Yaşadığım sıkıntıların partnerimi yoracağından ve onun benden uzaklaşacağından korkuyorum."
       ]
     },
     {
-      "title": "Tek başına tatiller",
-      "scene": "Genellikle tatilleri birlikte geçirirsiniz. Bu sefer partneriniz arkadaşlarıyla gitti ve siz özlediniz.",
+      "title": "Ayrı geçirilen hafta sonu",
+      "scene": "Hafta sonlarını genellikle birlikte geçirirsiniz. Bu kez partneriniz arkadaşlarıyla bir yere gitti ve siz onu özlüyorsunuz.",
       "items": [
-        "Tek başına zaman geçirmemize rağmen yakın olduğumuzu hissediyorum.",
-        "Partnerime özlediğimi kabul etmek utanç verici."
+        "Birbirimizden ayrı zaman geçirdiğimizde bile aramızdaki yakınlığı hissediyorum.",
+        "Partnerime onu özlediğimi söylemekten çekiniyorum."
       ]
     },
     {
       "title": "Derin bir konuşmadan sonra",
-      "scene": "Dün partneriniz size çok özel bir şeyi anlattı.",
+      "scene": "Dün partnerinize çok kişisel bir şey anlattınız.",
       "items": [
         "Bu kadar samimiyetten sonra, bir süre uzaklaşmak istiyorum.",
-        "Şimdi eşimin beni daha kötü düşündüğünü düşündüğünü işaretlerini arıyorum."
+        "Partnerimin artık benim hakkımda daha olumsuz düşündüğüne dair işaretler arıyorum."
       ]
     },
     {
-      "title": "Önemli bir buluşma",
-      "scene": "Önemli bir buluşmadan önce endişeleniyorsun. Eşin sana buluşmadan sonra buluşmanızı teklif ediyor.",
+      "title": "Önemli bir görüşme",
+      "scene": "Önemli bir görüşme öncesinde gerginsiniz. Partneriniz görüşmeden sonra sizi karşılamayı teklif ediyor.",
       "items": [
-        "Eşimin başarısız olsa bile beni aynı derecede değerlendireceğini inanıyorum.",
-        "Eşime hemen dayanabileceğimi hissetmekten sonra buluşmadan hemen sonra mutlu oldum."
+        "Görüşme kötü geçse bile partnerimin bana eskisi kadar değer vereceğine inanıyorum.",
+        "Görüşmenin hemen ardından partnerimden destek alabileceğimi bilmek bana iyi geliyor."
       ]
     },
     {
       "title": "Sevgi sözleri",
-      "scene": "Eşin aniden ne kadar önemli olduğunu söyledi.",
+      "scene": "Partneriniz birdenbire onun için ne kadar önemli olduğunuzu söylüyor.",
       "items": [
-        "Konuşma çok sevgi dolu olduğunda her şeyi komik yapmak istiyorum.",
+        "Konuşma bu kadar duygusal bir hâl alınca konuyu şakaya vurmak istiyorum.",
         "Bu sözlerin samimiyetine kolayca inanıyorum."
       ]
     },
     {
-      "title": "İstek reddi",
-      "scene": "Eşine küçük bir hizmet için yardım etmesini istedin. Bugün gerçekten yardım edebilecek bir zamanı yoktu.",
+      "title": "Partneriniz bugün yardım edemediğinde",
+      "scene": "Partnerinizden küçük bir ricada bulundunuz. Bugün size gerçekten yardım etme imkânı yok.",
       "items": [
-        "Eşimin benim durumuma ne kadar değer verdiğini hala hissediyorum.",
-        "Yine yardım etmem gerekiyorsa, eşime kolayca başvurabilirim."
+        "Partnerimin nasıl olduğumu hâlâ önemsediğini hissediyorum.",
+        "Yeniden yardıma ihtiyacım olursa partnerimden kolayca yardım isteyebilirim."
       ]
     },
     {
-      "title": "İki kişilik akşam",
-      "scene": "Gergin bir hafta sonra, neredeyse hiç görüştüğünüz için sonunda yalnızca ikiliye ait sessiz bir akşam var.",
+      "title": "Baş başa bir akşam",
+      "scene": "Birbirinizi neredeyse hiç göremediğiniz yoğun bir haftanın ardından sonunda baş başa sakin bir akşam geçirme fırsatınız var.",
       "items": [
-        "Partnerimle içimdeki şeyi paylaşmak istiyorum.",
-        "Partnerim aramızda her şeyin iyi olduğunu gösterene kadar rahatlamanın zor olduğunu düşünüyorum."
+        "Partnerime içimden geçenleri anlatmak istiyorum.",
+        "Partnerim aramızda her şeyin yolunda olduğunu belli edene kadar rahatlamakta zorlanıyorum."
       ]
     },
     {
       "title": "Kısa mesajlar",
-      "scene": "Son birkaç gün partnerim genelliklekinden çok daha kısa cevaplar veriyor. Nedenini bilmiyorsun.",
+      "scene": "Son birkaç gündür partneriniz normalden çok daha kısa yanıtlar veriyor. Nedenini bilmiyorsunuz.",
       "items": [
         "Partnerimin bana duyduğu hislerin soğuduğunu düşünmeye başlıyorum.",
-        "Partnerime alıştığımız iletişimin eksik olduğunu söylemek bana kolay geliyor."
+        "Partnerime eskisi gibi sohbet etmeyi özlediğimi rahatça söyleyebilirim."
       ]
     },
     {
       "title": "Ortak planlar",
-      "scene": "Birlikte geçirmek istediğiniz bir sonraki yılı tartışıyorsunuz.",
+      "scene": "Gelecek yılı birlikte nasıl geçirmek istediğinizi konuşuyorsunuz.",
       "items": [
-        "Hayatlarımızın her geçen gün daha da birbirine bağlanacağını düşünmek bana iyi gelmiyor.",
-        "Partnerimin planlarında benim yerin olduğunu hissediyorum."
+        "Hayatlarımızın giderek daha çok iç içe geçeceğini düşününce huzursuz oluyorum.",
+        "Partnerimin planlarında bana da yer olduğunu hissediyorum."
       ]
     },
     {
-      "title": "Akşam yemeği",
-      "scene": "Günde partnerim akşamın neredeyse tamamını diğer insanlarla konuşuyor. Şimdi ikiliye kalmışsınız.",
+      "title": "Başkalarıyla geçirilen bir akşam",
+      "scene": "Bir davette partneriniz neredeyse bütün akşam başkalarıyla konuştu. Şimdi baş başasınız.",
       "items": [
-        "Partnerimin bana artık o kadar ilgisiz olduğunu endişeleniyorum.",
-        "Hatta dikkat eksikliği olsa bile, bunu partnerimden gizlemek istiyorum."
+        "Partnerimin beni artık eskisi kadar ilgi çekici bulmadığından kaygılanıyorum.",
+        "Partnerimden beklediğim ilgiyi göremesem bile bunu ondan gizlemek istiyorum."
       ]
     },
     {
-      "title": "Farklı bakış açılar",
-      "scene": "Sizinle önemli bir konuda farklı bakış açılarınız var. Partnerim bunu sizin için neden bu kadar önemli olduğunu soruyor.",
+      "title": "Farklı bakış açıları",
+      "scene": "Partnerinizle sizin için önemli bir konuda farklı düşünüyorsunuz. Partneriniz bu konunun sizin için neden bu kadar önemli olduğunu soruyor.",
       "items": [
-        "Konumumun arkasındaki kişisel deneyimleri anlatmak bana kolay geliyor.",
-        "Her biri kendi görüşüne bağlı kalsa bile, yakın kalabileceğimizi hissediyorum."
+        "Görüşümün ardında hangi duyguların ve kişisel deneyimlerin yattığını anlatmak bana kolay geliyor.",
+        "İkimiz de kendi görüşümüzü korusak bile birbirimize yakın kalabileceğimizi hissediyorum."
       ]
     }
   ],
   "profiles": {
     "LL": {
       "title": "Güvenli bağlanmaya yakın",
-      "summary": "Bu ilişkilerde, her birinin kendi planları olsa bile, yakın hissetmeyi koruyabiliyorsunuz. Cevaplarınıza bakıldığında, destek istemekte ve kabul etmekte oldukça rahat olduğunuzu görüyoruz.",
-      "example": "Argümandan sonra hala öfkelenmek ve yine de birlikte hissetmek mümkün. Bu yüzden size konuşmaya zaman vermek daha kolay olabilir.",
-      "practice": "Son kez nasıl uzlaştığınızı hatırlayın. Partnerinize tekrarlamak istediğiniz bir spesifik eylemi belirtin.",
-      "phrase": "Bana yardımcı oldu ki, yürüyüşten sonra dün konuşmaya döndük. Bir sonraki sefer de böyle bir fırsat bırakalım."
+      "summary": "Bu ilişkide, ikinizin ayrı planları olduğunda bile genellikle kendinizi partnerinize yakın hissediyorsunuz. Yanıtlarınıza göre destek istemek de sunulan desteği kabul etmek de size oldukça kolay geliyor.",
+      "example": "Tartışmadan sonra hâlâ öfkeli olsanız bile aranızdaki bağı hissedebilirsiniz. Belki de bu yüzden konuşmaya biraz zaman tanımak size daha kolay geliyor.",
+      "practice": "En son barıştığınızda neyin işe yaradığını hatırlayın. Partnerinize bir dahaki sefere de yapmak istediğiniz somut bir şey söyleyin.",
+      "phrase": "Dün yürüyüşten sonra konuşmaya devam etmek bana iyi geldi. Bir dahaki sefere de kendimize bu fırsatı verelim."
     },
     "LM": {
       "title": "Düşük kaygı, orta düzeyde mesafe",
       "summary": "Genellikle iletişimdeki bir duraklamayı ilişki tehdidi olarak algılamıyorsunuz. Ancak kişisel paylaşımda ne kadar rahat olduğunuzu, ayrıntılı cevaplar daha iyi gösteriyor.",
-      "example": "Zor bir günün ardından partnerin yanında olmak hoşunuza gidebilir, ancak olayları henüz anlatmak istemiyorsunuz. Böyle bir anda en hoş olan ne? Konuşmak, sessizlikte birlikte olmak mı yoksa yalnız kalma mı?",
-      "practice": "Bir sonraki zor akşamda, şu anda size en iyi destek olanı nasıl adlandırabileceğinizi deneyin.",
-      "phrase": "Sessizlikte biraz yanınızda olmak istiyorum. Düşüncelerimi toplayınca, ne olduğunu anlatacağım."
+      "example": "Zor bir günün ardından olanları henüz anlatmak istemeseniz de partnerinizin yanınızda olması size iyi gelebilir. Öyle bir anda hangisini tercih edersiniz? Konuşmayı mı, sessizce yan yana oturmayı mı, yoksa biraz yalnız kalmayı mı?",
+      "practice": "Bir dahaki sefere zor bir akşam geçirdiğinizde o anda nasıl bir desteğe ihtiyaç duyduğunuzu söylemeyi deneyin.",
+      "phrase": "Biraz sessizce yanında oturmak istiyorum. Düşüncelerimi toparlayınca olanları anlatırım."
     },
     "LH": {
       "title": "Kaçıngan bağlanmaya yakın",
-      "summary": "İlişkinizin dayanıklılığında şüphe etmeniz nadirdir. Ancak destek ihtiyacınızı göstermeniz gerektiği düşüncesi, sizi rahatsız edebilir.",
-      "example": "Bir yakın kişi nasıl olduğunuzu sorduğunda, ilk cevap",
-      "practice": "Eğer katılım istiyorsanız, hemen her şeyi anlatmaya gerek olmayan küçük bir istek seçin.",
-      "phrase": "Gün ağır geçti. Henüz onu konuşmak istemiyorum. Birlikte yürüyelim mi?"
+      "summary": "İlişkinizin sağlamlığından nadiren kuşku duyuyorsunuz. Yine de desteğe ne kadar ihtiyaç duyduğunuzu belli etme düşüncesi sizi rahatsız edebilir.",
+      "example": "Yakınınız size nasıl olduğunuzu sorduğunda ilk yanıtınız “Her şey yolunda” olabilir. Ardından gerçekten her seferinde duygularınızla baş başa kalmak isteyip istemediğinize dikkat edin.",
+      "practice": "Destek istiyorsanız her şeyi bir anda anlatmadan partnerinizden isteyebileceğiniz küçük bir şey düşünün.",
+      "phrase": "Zor bir gündü. Şimdilik bu konuda konuşmak istemiyorum. Birlikte yürüyelim mi?"
     },
     "ML": {
       "title": "Orta düzeyde kaygı, kolay yakınlaşma",
-      "summary": "Kişisel konular hakkında konuşmak ve desteği kabul etmek için size cevaplarınızdan oldukça kolay. Partnerinizin size olan güveni daha az net bir şekilde ifade edilmiştir.",
-      "example": "Adetlik sıcak mesaj yerine kısa bir",
-      "practice": "Değişimi fark ettiğinizle başlayın, ardından tek bir açık soru sorun. Böylece partnerinizin ne olduğunu anlamanın fırsatı olacaktır.",
-      "phrase": "Bu hafta az yazıştık. Sizinle konuşmamızı özledim. Nasılsın?"
+      "summary": "Yanıtlarınıza göre kişisel konulardan söz etmek ve destek almak size oldukça kolay geliyor. Partnerinizin size karşı neler hissettiğinden ne kadar emin olduğunuz ise yanıtlarınızdan daha az anlaşılıyor.",
+      "example": "Her zamanki sıcak mesajın yerine kısacık bir “Tamam” gelince aranızda her şeyin yolunda olup olmadığını merak edebilirsiniz. Böyle bir anda konuyu açmaya istekli olmanız işinize yarayabilir.",
+      "practice": "Önce fark ettiğiniz değişiklikten söz edin, ardından açık uçlu bir soru sorun. Böylece partneriniz neler olduğunu anlatma fırsatı bulur.",
+      "phrase": "Bu hafta pek yazışmadık. Seninle sohbet etmeyi özledim. Nasılsın?"
     },
     "MM": {
       "title": "Her iki puan da orta aralıkta",
-      "summary": "İki eğilimden de açıkça birinin diğerinin üstünlüğü yok. Ortalamalar, birçok 'biraz' cevabından veya farklı olaylara karşı tamamen farklı tepkilerden de oluşabilir.",
-      "example": "İki kişilik akşam ve kavgadan sonraki sessizlik anına verdiklerinizden nasıl cevap verdiğinizi karşılaştırın. Sessiz bir anda ve tartışmanın ortasında kişisel konularda konuşmak sizin için aynı kolaylıkta mı?",
-      "practice": "Size kolayca açılmanıza yardımcı olan bir konuşmayı hatırlayın. Ne yardımcı oldu? Zaman, yer mi yoksa partnerinizin sözleri mi? Bunlardan birini tekrarlamaya çalışın.",
-      "phrase": "Önemli konularda konuşmamızda zaman kaybetmiyoruz. Akşam yemeğinden sonra zaman ayıralım mı?"
+      "summary": "Yanıtlarınızda iki eğilimden hiçbiri belirgin biçimde öne çıkmıyor. Orta aralıktaki puanlar, sık sık “Bana kısmen uyuyor” seçeneğini işaretlemenizden de farklı durumlarda çok farklı tepkiler vermenizden de kaynaklanabilir.",
+      "example": "Baş başa geçirdiğiniz akşamla ilgili yanıtlarınızı, tartışmadan sonra konuşmaya ara verdiğiniz durumdaki yanıtlarınızla karşılaştırın. Sakin bir anda ve bir tartışmanın ortasında kişisel konuları konuşmak sizin için aynı ölçüde kolay mı?",
+      "practice": "Kendinizi rahatça açabildiğiniz bir konuşmayı hatırlayın. Bunu kolaylaştıran neydi? Zaman mı, yer mi, yoksa partnerinizin sözleri mi? Bu koşullardan birini yeniden oluşturmayı deneyin.",
+      "phrase": "Acelemiz olmadığında benim için önemli şeyleri konuşmak daha kolay oluyor. Akşam yemeğinden sonra biraz zaman ayıralım mı?"
     },
     "MH": {
       "title": "Orta düzeyde kaygı, yüksek kaçınma",
-      "summary": "Cevaplarda duyguları kendinde tutma eğilimi belirgin. Bu durumda partnerinizin uzaklaşmasından ne kadar korkuyorsunuz? Bu konuda daha fazla bilgi için somut durumlarda netleştirmeniz faydalı olacaktır.",
-      "example": "Açık bir konuşmadan sonra geri çekilmek istenebilir. Sadece dinlenmek mi yoksa partnerinizin söylediği şeyleri nasıl algıladığını da öğrenmek mi istediğinizi dinlemeye yarar.",
+      "summary": "Yanıtlarınız, duygularınızı kendinize saklama eğiliminde olduğunuzu gösteriyor. Partnerinizin sizden uzaklaşmasından ne kadar kaygı duyduğunuzu anlamak için belirli durumlardaki tepkilerinize bakın.",
+      "example": "İçinizi döktükten sonra bir süre geri çekilmek isteyebilirsiniz. Kendinize sorun, yalnızca biraz soluklanmaya mı ihtiyacınız var, yoksa partnerinizin söylediklerinizi nasıl karşıladığını da öğrenmek istiyor musunuz?",
       "practice": "Sizin için bir mola gerekiyorsa, konuşmaya geri dönebileceğiniz zamanı belirtmeye çalışın. Sizin için gerçekten uygun olan bir zaman seçin.",
-      "phrase": "Her şeyi düşüneyim için biraz zamanım gerekiyor. Akşam yazacağım, birlikte bir zaman seçelim."
+      "phrase": "Her şeyi düşünmek için biraz zamana ihtiyacım var. Akşam sana yazarım, birlikte bir saat belirleriz."
     },
     "HL": {
       "title": "Kaygılı bağlanmaya yakın",
-      "summary": "Genellikle yakınlık kurmak ve desteği kabul etmek sizin için kolaydır. Alışılmış iletişim değiştiğinde, partnerinizin eskisi kadar önemli olduğunuzdan şüphelenmeniz hızlıca başlayabilir.",
-      "example": "Sürgüden sonra bekleme, bazen konuşmaktan daha zor gelebilir. Sizin barışacağınız zaman belli değilken, o boşluk ilişkilerin tehlikede olduğunu işaret edebilir.",
-      "practice": "Beklemek zor geliyorsa, bir sonraki iletişime dair anlaşma yapmayı deneyin. Bu küçük bir istektir; her iki taraf da tartışmayı henüz konuşmaya hazır olmasa bile yanıtlanabilir.",
-      "phrase": "Belirsizlikte kalmak benim için zor. Konuşmayı ne zaman devam ettirebileceğimizi çözelim mi?"
+      "summary": "Genellikle yakınlık kurmak ve destek almak size kolay geliyor. Alıştığınız iletişim biçimi değiştiğinde partneriniz için hâlâ eskisi kadar önemli olup olmadığınızı hemen sorgulamaya başlayabilirsiniz.",
+      "example": "Tartışmadan sonra beklemek bazen konuşmanın kendisinden daha zor gelebilir. Ne zaman barışacağınız belirsizken bu ara, ilişkinizin tehlikede olduğuna dair bir işaret gibi görünebilir.",
+      "practice": "Beklemek zor geliyorsa ne zaman tekrar konuşacağınızı birlikte belirlemeyi deneyin. İkiniz de tartışmanın kendisi hakkında konuşmaya henüz hazır olmasanız bile bir zaman belirleyebilirsiniz.",
+      "phrase": "Belirsizlik bana zor geliyor. Konuşmaya ne zaman devam edeceğimizi birlikte belirleyelim mi?"
     },
     "HM": {
       "title": "Yüksek kaygı, orta düzeyde mesafe",
-      "summary": "Cevaplarda, partnerin ne kadar önemli olduğunuz konusunda endişe sıkça görülür. Duygularınızı göstermeye hazırlıklı olmanız orta düzeydedir.",
-      "example": "Partide partnerinizin dikkatini eksik hissedebilirsiniz. Böyle anlarda daha basit soruyu kaçırmak kolaydır — şu an tam olarak ne istediğinizi.",
-      "practice": "Bir kural olarak kendinize tek bir somut ihtiyacı söyleyin. Konfor seviyorsanız, onu karşılayabilecek küçük bir adım önerin.",
-      "phrase": "Bugün ikili olarak zamanım yetmedi. Eve giderken biraz yürüyüş yapmamı ister misin?"
+      "summary": "Yanıtlarınız, partneriniz için ne kadar önemli olduğunuz konusunda sık sık kaygılandığınızı gösteriyor. Duygularınızı paylaşma isteğiniz ise orta düzeyde.",
+      "example": "Bir davette partnerinizden beklediğiniz ilgiyi göremeyebilirsiniz. Böyle anlarda tahminlere dalıp daha basit bir soruyu gözden kaçırabilirsiniz. Şu anda tam olarak ne istiyorsunuz?",
+      "practice": "Şu anda ne istediğinizi kendinize sorun. Bu konuda rahatça konuşabiliyorsanız partnerinize somut bir şey önerin. Örneğin, baş başa kısa bir yürüyüşe çıkmayı teklif edebilirsiniz.",
+      "phrase": "Bugün baş başa geçirdiğimiz zaman bana yetmedi. Eve dönerken benimle biraz yürümek ister misin?"
     },
     "HH": {
       "title": "Korkulu-kaçıngan bağlanmaya yakın",
-      "summary": "Cevaplarda hemen iki eğilim fark edilir. Partnerinizin uzaklaşabileceği ihtimalinden çok endişelenirsiniz ve aynı zamanda yakınlığın sizin için ne kadar önemli olduğunu göstermek zor bulunursunuz.",
+      "summary": "Yanıtlarınızda iki eğilim bir arada görülüyor. Partnerinizin sizden uzaklaşabileceği düşüncesi sizi çok kaygılandırabilir. Aynı zamanda yakınlığın sizin için ne kadar önemli olduğunu göstermekte zorlanabilirsiniz.",
       "example": "Derin bir konuşmadan sonra bazen aynı anda sıcak bir karşılık duymak ve yalnız kalmak istersiniz. Her iki ihtiyaca da dikkat edilmelidir. Farklı anlarda da ortaya çıkabilirler.",
-      "practice": "Güvenli hissettiğinizde, iletişimi korumak ve şu an önemli olan sınırları belirtmeye çalışın. Detaylar daha sonra bırakılabilir.",
-      "phrase": "İletişimimizde kalması benim için önemli. Şu an detayları konuşmak istemiyorum. Biraz bana eşlik edebilir misin?"
+      "practice": "Kendinizi güvende hissettiğinizde hem iletişimde kalmak istediğinizi hem de şu anda sizin için hangi sınırın önemli olduğunu söylemeyi deneyin. Ayrıntıları sonraya bırakabilirsiniz.",
+      "phrase": "İletişimde kalmamız benim için önemli. Şimdilik ayrıntıları konuşmak istemiyorum. Biraz yanımda kalır mısın?"
     }
   },
   "reflections": [
@@ -255,21 +256,21 @@
       "one": "Duraklama, ilişkinin kalıcılığında şüpheler uyandırıyorsa, bir sonraki konuşmayı beklemek için ne yardımcı olurdu?",
       "two": "Kelimeleri seçmek için kendinize zaman verebilirsiniz. Hazır olduğunuzda, yaşadıklarınızdan ne anlatmak istersiniz?",
       "reflect": "Duraklamadan sonra konuşmaya nasıl geri döndüğünüzde genellikle size ne yardımcı olur?",
-      "phrase": "Sözleşmemize gelmem için önemli. Şu an kelimeleri seçiyorum. Akşam yemeğinden sonra buna geri dönelim mi?"
+      "phrase": "Barışmamız benim için önemli. Henüz doğru kelimeleri bulmaya çalışıyorum. Akşam yemeğinden sonra buna dönelim mi?"
     },
     {
-      "both": "Katılımınızı doğrudan isteyebilir ve partnerinizin sorunlarınızdan yorulabileceğinden endişelenebilirsiniz. Bazen şu an konuşmak uygun mu diye sormak daha kolaydır.",
+      "both": "Doğrudan destek isteyebilir, bir yandan da sorunlarınızı dinlemenin partnerinizi yoracağından endişe edebilirsiniz. Bazen önce konuşmak için uygun bir zaman olup olmadığını sormak daha kolaydır.",
       "one": "Destek isteme haziniz bilginiz var mı? Bir kere size ne kadar yardımcı olan bir istek hatırlayabilir misiniz?",
       "two": "Partnerinizi yormaktan korkuyorsanız, şu an sizi dinlemeye zamanları var mı diye sormayı deneyin.",
       "reflect": "Ağır bir gün için size daha çok konuşma, pratik yardım veya sessizlikte yanınızda olmak mı daha çok yardımcı olur?",
-      "phrase": "Saniyelerin on beşi var mı? Bugünkü günümü anlatmak istiyorum. Sadece dinlememi önemli."
+      "phrase": "On dakikan var mı? Bugün neler yaşadığımı anlatmak istiyorum. Benim için önemli olan sadece beni dinlemen."
     },
     {
-      "both": "Bakış mesafesinde yakınlık hissedebilirsiniz, ancak",
-      "one": "Birebir ayrıyken de birbirinize yakın hissettiğiniz durumu tanıyorsunuz. Bu hissi korumada size ne yardımcı oluyor?",
-      "two": "Biriyle özlemini ifade etmek size sıkıntı yaratıyor. Partnerinizle ilgili düşüncelerinizi başka hangi yollarla belli ediyorsunuz?",
-      "reflect": "Aralıklı iletişim için size ve partnerinize uygun ritim nedir?",
-      "phrase": "Bugün kahvemizi yanından geçip seni düşündüm. Dönünce birlikte oraya bakalım mı?"
+      "both": "Ayrı olduğunuzda da partnerinize yakın hissedebilir, yine de “Seni özledim” demekten çekinebilirsiniz. Bazen güzel bir anıyı paylaşmak daha kolaydır.",
+      "one": "Ayrıyken bile kendinizi partnerinize yakın hissediyorsunuz. Bu duyguyu korumanıza ne yardımcı oluyor?",
+      "two": "Partnerinize onu özlediğinizi söylemekten çekinebiliyorsunuz. Onu düşündüğünüzü başka nasıl belli ediyorsunuz?",
+      "reflect": "Ayrıyken ne sıklıkta iletişim kurmak ikinize de iyi gelir?",
+      "phrase": "Bugün bizim kafenin önünden geçerken seni düşündüm. Dönünce birlikte uğrayalım mı?"
     },
     {
       "both": "Derin bir konuşma sonrası geri çekilme isteği duyabilir ve aynı anda size karşı değişip değişmediğini sorgulama isteği de olabilir. Geri dönüşü almak için tüm hikayeyi tekrar anlatmak zorunda değilsiniz.",
@@ -283,14 +284,14 @@
       "one": "İlişkinin sonucuna bakılmaksızın partnerinizin size karşı tutumunun aynı kalması sizin için önemlidir. Bunu nasıl fark ediyorsunuz?",
       "two": "Partnerinize güvenle sığınıp sığınabildiğinizi fark ediyorsunuz. İlk görüşme anlarında size ne faydalı olurdu?",
       "reflect": "Önemli bir olaydan sonra ilk yarım saatinizi nasıl geçirmek istersiniz?",
-      "phrase": "Birlikte buluşalım ve biraz yürüyelim. Ben kendimi toparladığımda görüşmenin kendisiyle ilgili şeyleri anlatacağım."
+      "phrase": "Buluşup biraz yürüyelim mi? Biraz soluklanınca görüşmenin nasıl geçtiğini anlatırım."
     },
     {
       "both": "Sıcak sözlerinize inanabilir ve yine de şakalamak isteyebilirsiniz. Belki de bu, sevginizi ifade etme yolunuzdur. Bu durumda konuşmaya devam etmek için uygun olup olmadığını nasıl anlayabilirsiniz?",
       "one": "Şakalamak istediğinizde, şakanın sıcak anı paylaşmada mı yoksa onu daha hızlı sonlandırmada mı yardımcı olduğunu fark etmeye çalışın.",
       "two": "Partnerinizin sözlerine kolayca inanırsınız. Kendi başınıza sevgi karşısında nasıl cevap vermek istersiniz?",
       "reflect": "Hangi sevgi gösterimlerini kabul etmek ve fark etmek daha kolaydır?",
-      "phrase": "Bunu duymak benim için çok hoş. Sen böyle konuşduğunda biraz kayboluyorum bile."
+      "phrase": "Bunu duymak çok hoşuma gidiyor. Böyle söyleyince biraz da ne diyeceğimi bilemiyorum."
     },
     {
       "both": "Bu durumda işlerin partneriniz için önemli olduğunu hissederek ve tekrar dönme hazırlığıyla kalırsınız. Reddi sadece zaman yetersizliği olarak algılamada size ne yardımcı olur?",
@@ -304,21 +305,21 @@
       "one": "Duygularınızı paylaşmak istiyorsunuz. Haftanın hangi saatinden itibaren başlamak istersiniz?",
       "two": "Gerginliği azaltmak için hala yakın olduğunuzu gösteren bir işaret ihtiyacınız olabilir. Sizin için en anlaşılır işaret ne olurdu?",
       "reflect": "Meşgul haftadan sonra yakınlığı hissetmenize yardımcı olan şey nedir?",
-      "phrase": "Eskiyi özledim. Telefonları yarım saatliğine bir yana bırakalım ve birlikte geçelim mi?"
+      "phrase": "Birlikte geçirdiğimiz akşamları özledim. Telefonları yarım saatliğine bir kenara bırakalım da biraz baş başa kalalım mı?"
     },
     {
       "both": "Kısa cevaplar duyguların soğuduğu endişesini uyandırabilir. Bununla birlikte, alışkanlıklarınıza ait iletişimi özlediğinizi doğrudan söylemeye hazırsınız. Bu, neyin olduğunu netleştirmenize olanak tanır.",
       "one": "Mesajlaşmadaki değişiklikleri partnerinizin duygularıyla bağdaştırmak istiyorsunuz. Hangi başka açıklamalar da olabilir ve ne hakkında sormak istersiniz?",
       "two": "Eskiyi özlediğinizi söylemeniz kolay geliyor. Şu anda sizin için ve partneriniz için uygun olan konuşma formatı hangisi?",
       "reflect": "Genellikle kısa bir cevap meşguliyetle veya başka bir şeyle ilişkili olduğunu nasıl anlıyorsunuz?",
-      "phrase": "Son günlerde az mesajlaşıyoruz. Sizinle konuşmamız eksik. Nasıl?"
+      "phrase": "Son günlerde normalden daha kısa yanıtlar veriyorsun. Sohbetlerimizi özledim. Nasılsın?"
     },
     {
       "both": "Ortak planlarda yerinizi görüyorsunuz, ancak her geçen gün sıkılaşan bağ gerginlik yaratabilir. Hangi kararları birlikte almak hoşunuza gider, hangilerini kendi başınıza almak istersiniz?",
       "one": "Hayatlarınızın birbirine daha sıkı bağlanacağından endişeleniyorsunuz. Geleceğin hangi kısmında bağımsızlık için özellikle önemli?",
       "two": "Partner'in planlarında yerinizi hissediyor musunuz? Bu konuşmada kendi isteklerinizi eklemek ister misiniz?",
       "reflect": "Planlarınızda ortak ve özel işler için zaman nasıl paylaşılmaktadır?",
-      "phrase": "Birlikte yapmak istediklerimiz ve her birimizin kendi alanı kalacakları şeyleri seçelim."
+      "phrase": "Neleri birlikte yapmak istediğimizi, bir de ikimizin ayrı ayrı ne gibi planları olduğunu konuşalım."
     },
     {
       "both": "Partnerinize ilgi duymadığınızı şüphelenirken, dikkatiniz yetersiz olduğunu gizleyebilirsiniz. Yakınlık kurmak istiyorsanız, biraz daha yalnız geçirmek teklif edebilirsiniz.",
@@ -332,22 +333,22 @@
       "one": "Görüşünüze neyin neden olduğunu açıklamak kolay mı? Partnerinizin sizi daha iyi anlamasını sağlayacak kişisel bir örnek var mı?",
       "two": "Uyuşmazlık durumunda yakınlık hissi koruyabiliyor musunuz? Birbirinizi anladığınızı hangi işaretlerle biliyorsunuz?",
       "reflect": "İletişimi koruyabildiğiniz bir uyuşmazlığı hatırlayın. O zaman neye yardımcı oldu?",
-      "phrase": "Önce birbirimize neden bu kadar önemli olduğunu anlatalım. Çözümü daha sonra tekrar ele alabiliriz."
+      "phrase": "Önce bu konunun her birimiz için neden bu kadar önemli olduğunu birbirimize anlatalım. Kararı sonra verebiliriz."
     }
   ],
   "steps": [
-    "Geri dönmeye karar verdiğiniz zamanı mutabakata varın. Tartışmanın detaylarını her iki taraf da hazır olduğunda daha sonra konuşabilirsiniz.",
-    "Şu an konuşmaya hazır olduğunuzu sorun ve ne tür yardım beklediğinizi belirtin.",
-    "Her ikinize de güzel gelen günün bir detayını paylaşın.",
-    "Dünkünlük konuşmaya dair bir sorun sorun. Tüm detaylara geri dönmenin zorunlu olmadığını unutmayın.",
-    "Toplantının sonucu ne olursa olsun, ilk dakikaları nasıl geçireceğinizi teklif edin.",
-    "Bu kelimeleri duyduğunuzda ne hissettiğinizi söyleyin. Kısa bir özür ile başlayabilirsiniz.",
-    "Eğer yardıma hala ihtiyacınız varsa, eşinizin bu fırsatı bulma zamanını netleştirin.",
-    "Her ikisi de gücünüz yetecek kısa bir aktivite teklif edin.",
-    "Hangi değişikliği fark ettiğinizi ve ne eksik olduğunu söyleyin. Eşinize ne olduğunu anlatmasını bırakın.",
-    "Birlikte planlamak istediğiniz tek bir iş seçin ve eşinizin bunu nasıl gördüğünü sorun.",
+    "Konuşmaya ne zaman döneceğinizi birlikte kararlaştırın. Tartışmanın ayrıntılarını daha sonra, ikiniz de hazır olduğunuzda konuşabilirsiniz.",
+    "Partnerinize şu anda konuşmak için uygun olup olmadığını sorun ve nasıl bir destek beklediğinizi söyleyin.",
+    "Gününüzden küçük bir ayrıntı paylaşın. İkiniz için de güzel olan bir anıyı size hatırlatan bir şey seçin.",
+    "Dünkü konuşmayla ilgili tek bir soru sorun. Bütün ayrıntıları yeniden ele almanız gerekmez.",
+    "Görüşme nasıl geçerse geçsin, sonrasında birlikte geçireceğiniz ilk birkaç dakika için bir öneride bulunun.",
+    "Bu sözleri duyduğunuzda ne hissettiğinizi söyleyin. Duygunuzu kısaca dile getirerek başlayabilirsiniz.",
+    "Hâlâ yardıma ihtiyacınız varsa partnerinize ne zaman yardımcı olabileceğini sorun.",
+    "İkinizin de enerjisinin yeteceği, birlikte yapabileceğiniz kısa bir etkinlik önerin.",
+    "Neyin değiştiğini fark ettiğinizi ve neyi özlediğinizi söyleyin. Partnerinize de neler olduğunu anlatması için fırsat verin.",
+    "Birlikte planlamak istediğiniz bir şey seçin ve partnerinize bu konuda ne düşündüğünü sorun.",
     "Birlikte biraz zaman geçirmeyi teklif edin. Şu an istediğinizle başlayın.",
-    "Sıra sırasıyla her biriniz için bu karara neyin yattığını anlatmayı teklif edin."
+    "Bu konunun her biriniz için neden önemli olduğunu sırayla birbirinize anlatmayı önerin."
   ],
   "anna": "Duraklama anında hala birlikte olduğunuzu teyit etmek isteme ihtimaliniz olabilir. Sizi rahatsız eden şeyi söylemek henüz zor. Bazen bu duraklama dışarıdan sakin görünse de iç dünyada farklı bir hisse sahip olabilir.",
   "names": [
@@ -368,7 +369,7 @@
     "notes": [
       "Duraklama anında hala birlikte olduğunuzu teyit etmek istiyebilirsiniz. Ancak rahatsız ettiğinizi söylemek henüz zor. Bu tür duraklamalar bazen dışarıdan daha sakin görünse de iç dünyada hissedilen kadar sakin değildir.",
       "Destek istemek sizin için oldukça kolaydır. Ancak partnerinizin sizi dinlemeye yetecek kadar enerjiye sahip olduğunu inandığınızda daha zordur.",
-      "Tek başınızda olduğunuzda yakın hissetmek daha zor olabilir. Buna rağmen, cevaplarınız gösteriyor ki",
+      "Ayrıyken aranızdaki yakınlığı hissetmek zor olabilir. Yine de yanıtlarınıza göre partnerinize onu özlediğinizi söyleyebiliyorsunuz.",
       "Kişisel bir konuşmadan sonra, partnerinizin düşüncenizin değişip değişmediğini ararken de yanınızda kalmayı tercih edebilirsiniz.",
       "Partnerinizin sizi karşılayacağından mutlusunuz. Önemli bir olayın hemen öncesinde, onun muhtemel başarısızlığa nasıl tepki vereceğini hayal etmek zor olabilir.",
       "İlginçlik karşısında şakalaşmak istemezsiniz. Ancak yine de ilk kez sıcak sözlerin inandığınızda zor olabilir.",
@@ -429,5 +430,21 @@
         3
       ]
     ]
+  },
+  "checkout": {
+    "t2": "Şu anda sipariş verilemiyor. Lütfen daha sonra tekrar deneyin.",
+    "t3": "Fiyat bilgisi alınamadı. Aşağıdaki düğmeyle tekrar deneyin. Sayfayı yenilerseniz yanıtlarınız silinir.",
+    "t5": "Kapakta yer alacak adı kontrol edin veya bu alanı boş bırakın.",
+    "t7": "Siparişinize geri dönebilmek için sitenin tarayıcınıza veri kaydetmesine izin verin.",
+    "t8": "Sonucunuz değişti. Yeniden sipariş vermeden önce yanıtlarınızı kontrol edin.",
+    "t10": "Fiyat değişti. Yeni tutarı kontrol edip ödemeyi onaylayın.",
+    "t11": "E-posta adresinizi kontrol edin.",
+    "t12": "Kapakta yer alacak adı kontrol edin veya bu alanı boş bırakın.",
+    "t13": "Sonucunuz doğrulanamadı. Yanıtlarınızı kontrol edip yeniden deneyin.",
+    "t22": "Bu sayfayı sipariş verdiğiniz tarayıcıda açın. Hesabınızdan para çekildiyse raporun e-postayla gelmesini bekleyin veya sipariş numaranızla destek ekibine başvurun.",
+    "t24": "Tutar hesabınızdan zaten çekildiyse tekrar ödeme yapmayın. Ödeme durumunu bu sayfadan kontrol edebilirsiniz.",
+    "t26": "PDF dosyanız hazır. E-postayı beklerken dosyayı buradan indirebilirsiniz.",
+    "t33": "Tutarın hesabınızdan çekilip çekilmediğini kontrol edin. Tutar çekildiyse veya emin değilseniz tekrar ödeme yapmayın. Sipariş numaranızla destek ekibine başvurun. Hesabınızdan para çekilmediğinden eminseniz aşağıdaki bağlantıdan testi yeniden çözebilirsiniz.",
+    "t35": "Hesabınızdan para çekildiyse tekrar ödeme yapmayın. Bir dakika sonra ödeme durumunu tekrar kontrol edin."
   }
 }

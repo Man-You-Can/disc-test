@@ -34,23 +34,26 @@ function pages(L,esc,cfg,form,dir){
  const cta=`<p><a class="btn" href="../" data-goal="attachment-article-start">${esc(t.start)}</a></p>`;
  const report=`<h2>${esc(t.book)}</h2><p>${esc(t.pitch)}</p><p>${link('../example.pdf',t.preview+' · PDF')}</p>`;
  const crumbs=[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name}];
- const labels={...C.checkout,t36:t.optional,t39:t.consent,consentLink:L.ui['pd.consentLink'],t46:t.book,t50:''};
- const payment={...cfg,labels,regularLabel:r.regularLabel,total:r.orderTotal,buy:r.buy,orderTitle:r.orderTitle};
+ // Shared checkout labels are fallbacks. Attachment has its own instructions and errors.
+ const {orderTotal=r.orderTotal,orderTitle=r.orderTitle,...overrides}=d.checkout;
+ const labels={...C.checkout,...overrides,t36:t.optional,t39:t.consent,consentLink:L.ui['pd.consentLink'],t46:t.book,t50:''};
+ const payment={...cfg,labels,regularLabel:r.regularLabel,total:orderTotal,buy:r.buy,orderTitle};
  const video=require('../test-video/attachment')(L.lang);
  const landing=`<div id="at"><section id="at-intro"><div class="at-hero at-card">
   <div><div class="at-tag">${esc(name)}</div><h1>${esc(t.headline)}</h1><p>${esc(t.lead)}</p>
   <div class="at-hint">${esc(t.facts)}</div>
+  <p class="at-hint">${esc(t.intro)}</p>
   <button class="at-primary" id="at-start" disabled>${esc(t.start)}</button><noscript>${esc(d.nojs)}</noscript></div>
   <div class="at-art">${art}</div></div>
   ${require('../test-guide').preview(L,'attachment',esc)}
   ${video.html}
-  <div class="at-text"><h2>${esc(t.what)}</h2><p>${esc(t.about)}</p><p>${esc(t.intro)}</p>
+  <div class="at-text"><h2>${esc(t.what)}</h2><p>${esc(t.about)}</p>
   ${require('../test-guide').method(L,'attachment',esc)}
   <p>${esc(t.private)}</p><p class="at-links">${nav(L,'').filter(([key])=>['att:pdf','att:profiles','att:results','att:report'].includes(key)).map(x=>link(x[1].slice(pathName.length),x[2])).join('')}</p>
   <h2>${esc(t.faq)}</h2>${faq}</div></section>
   <div id="at-screen" class="ym-hide-content ym-disable-keys" hidden></div></div>`;
  const reading=require('./reading.'+L.lang+'.json');
- const {evidence,reflections,...screen}=d;
+ const {evidence,reflections,checkout,...screen}=d;
  screen.reading=reading;
  screen.phrases=reflections.map(r=>r.phrase);
  const files=['reading.'+L.lang+'.json','site.js','site.css','model.js','interpret.js','live.js','checkout.js','birds.svg','lang/'+L.lang+'.json'].map(x=>'src/attachment/'+x);
@@ -60,7 +63,7 @@ function pages(L,esc,cfg,form,dir){
   footer:t.facts,privacy:t.pilot,content:landing,css:read('site.css')+video.css,
   pageJs:`;(${read('live.js')})(${literal(screen)},(${core.toString()})(),${interpret.toString()},${read('checkout.js')},${literal(payment)});`+video.js}]];
  const extra=(key,title,desc,body,more={})=>{
-   result.push([route(key),{navKey:'att:'+key,title:title+' · '+d.names[0],description:desc,noDate:true,files,
+   result.push([route(key),{navKey:'att:'+key,footer:t.facts,title:title+' · '+d.names[0],description:desc,noDate:true,files,
      crumbs:[{name:L.ui['nav.tests'],href:'../../tests/',sub:'tests/'},{name,href:'../',sub:pathName},{name:title}],
      content:`<h1>${esc(title)}</h1>${body}${cta}`,...more}]);
  };
@@ -70,7 +73,7 @@ function pages(L,esc,cfg,form,dir){
  extra('what',t.what,t.about,para(t.about,t.intro)+`<h2>${esc(t.aboutProfile)}</h2>`+para(t.zones,t.limit,t.pilot)+link('../profiles/',t.nine));
  extra('profiles',t.nine,t.zones,para(t.zones,t.pilot)+require('../test-guide').practical(L,'attachment','profiles',esc)+Object.entries(d.profiles).map(([id,a])=>
     `<section id="${id}"><h2>${esc(a.title)}</h2>${para(a.summary,a.example)}<h3>${esc(t.today)}</h3>${para(a.practice,a.phrase)}</section>`).join(''));
- extra('results',t.method,t.limit,para(t.limit,t.zones)+`<h2>${esc(t.why)}</h2>`+para(t.calc,t.near,t.pilot)+link('../profiles/',t.nine));
+ extra('results',t.method,t.limit,para(t.limit,t.zones)+`<h2>${esc(t.why)}</h2>`+para(t.calc,t.nearGuide,t.pilot)+link('../profiles/',t.nine));
  extra('report',t.extended+' · '+name,t.pitch,report+para(t.orderInfo,t.focus,t.terms,t.pilot)+link('../../services/',L.ui['nav.services']));
  extra('faq',t.faq+' · '+name,t.a3,faq+para(t.private,t.pilot,t.safe)+link('../results/',t.method));
  fs.mkdirSync(dir,{recursive:true});

@@ -36,6 +36,22 @@ for(const lang of langs){
   const pages = ['','pdf','what','profiles','results','report','faq'];
   assert.equal(copy.questions.length,12);
   assert.equal(copy.ui.labels.length,6);
+  assert.ok(copy.ui.choose.includes(copy.ui.labels[5]),lang+' skip option');
+  const escaped = value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const guide=main('attachment/results/');
+  assert.ok(guide.includes(escaped(copy.ui.nearGuide)),lang+' conditional boundary explanation');
+  assert.ok(!guide.includes(escaped(copy.ui.near)),lang+' general guide must not report a personal score');
+  const app=read('attachment/');
+  for (const [k,v] of Object.entries(copy.checkout)) {
+    const key=k==='orderTotal'?'total':k;
+    assert.ok(app.includes(JSON.stringify(key)+':'+JSON.stringify(v)),lang+' attachment label '+k);
+    if(k==='t0') assert.ok(v.includes('{price}'),lang+' total placeholder');
+  }
+  assert.ok(main('attachment/faq/').includes(escaped(copy.ui.a3)),lang+' FAQ');
+  if(lang==='ru'){
+    assert.deepEqual(copy.reflections,require('../src/attachment/reflections.ru.json'));
+    assert.deepEqual(copy.profiles,require('../src/attachment/profiles.ru.json'));
+  }
   assert.deepEqual(copy.questions.map(q=>q.items.length),Array(12).fill(2));
   assert.equal(copy.steps.length,12);
   assert.equal(copy.reflections.length,12);
@@ -51,6 +67,8 @@ for(const lang of langs){
   assert.deepEqual(copy.evidence.pairs.flat(),samples.HL);
   for(const part of pages){
     const text=fs.readFileSync(path.join(dest,part,'index.html'),'utf8');
+    const foot=text.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/);
+    assert.ok(foot && foot[1].includes(escaped(copy.ui.facts)),lang+' '+part+' test duration');
     assert(text.includes('at-menu') && text.includes('hreflang='));
     if(!part)assert(text.includes('AT1') && text.includes('/attachment/order') && text.includes('id="at-start"'));
     if(part==='pdf')assert(text.includes('id="pmForm"') && text.includes('attachment-test-'));

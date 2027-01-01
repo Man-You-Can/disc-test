@@ -2,11 +2,11 @@
   "ui": {
     "title": "Tes gaya kelekatan",
     "headline": "Apa gaya kelekatan saya?",
-    "lead": "Pelajari bagaimana Anda merespons kedekatan, terpisah, dan ketidakpastian dalam hubungan dengan pasangan. Dapatkan profil Anda, analisis jawaban, dan kalimat untuk percakapan.",
+    "lead": "Kenali cara Anda menyikapi kedekatan, waktu berjauhan, dan ketidakpastian dalam hubungan. Lihat profil Anda, ulasan jawaban, dan contoh kalimat untuk berbicara dengan pasangan.",
     "facts": "12 Situasi · 24 Jawaban · 5 Menit",
     "start": "Mulai tes gratis",
-    "intro": "Ingatlah hubungan dengan satu pasangan, saat ini atau masa lalu. Dalam semua situasi, berorientasikan pada satu periode dan bagaimana Anda biasanya merespons pada waktu itu. Tanpa pengalaman hubungan romantis, hasilnya akan sulit diinterpretasikan.",
-    "prompt": "Seberapa mirip setiap reaksi dengan Anda?",
+    "intro": "Ingat kembali hubungan Anda dengan satu orang, baik pasangan saat ini maupun mantan pasangan. Untuk semua situasi, pilih satu periode yang sama dan ingat bagaimana Anda biasanya bereaksi saat itu. Jika Anda belum pernah menjalin hubungan romantis, hasilnya akan sulit ditafsirkan.",
+    "prompt": "Seberapa mirip masing-masing reaksi ini dengan cara Anda biasanya bereaksi?",
     "labels": [
       "Sama sekali tidak sesuai",
       "Kurang sesuai",
@@ -20,8 +20,8 @@
     "finish": "Lihat Hasil",
     "change": "Ubah Jawaban",
     "reset": "Mulai Ulang",
-    "choose": "Hargai kedua reaksi. Jika tidak bisa menjawab, pilih «Tidak bisa menilai».",
-    "uniform": "Semua penilaian sama. Periksa bagaimana Anda diperlakukan oleh pernyataan yang berbeda, termasuk yang berlawanan. Saat ini kami belum menampilkan profil.",
+    "choose": "Beri nilai untuk kedua reaksi. Jika ragu, pilih “Sulit menilai”.",
+    "uniform": "Semua nilai yang Anda pilih sama. Periksa kembali apakah setiap pernyataan sama cocoknya dengan Anda, termasuk yang maknanya berlawanan. Untuk saat ini, profil belum dapat ditampilkan.",
     "missing": "Untuk hasil diperlukan setidaknya 10 jawaban untuk setiap skala. Jika ingin, kembali ke pernyataan yang dilewati. Tidak perlu menebak.",
     "anx": "Kecemasan Hubungan",
     "avo": "Penghindaran Intimitas",
@@ -30,7 +30,7 @@
     "average": "Nilai Rata-rata",
     "count": "Jumlah Jawaban",
     "help": "Apa yang Membantu Anda",
-    "hard": "Di mana hal itu sulit terjadi",
+    "hard": "Hal yang mungkin terasa sulit",
     "consider": "Pertanyaan untuk refleksi diri",
     "choice": "12 situasi saya",
     "today": "Apa yang bisa dicoba hari ini",
@@ -39,11 +39,11 @@
     "print": "Cetak atau simpan sebagai PDF",
     "method": "Bagaimana memahami hasil",
     "why": "Bagaimana skor diperoleh",
-    "limit": "Peta ini menggambarkan jawaban Anda tentang satu jenis hubungan. Pada waktu lain, jawaban tersebut bisa berbeda. Dari sini Anda tidak bisa menyimpulkan perasaan pasangan atau kecocokan pasangan.",
+    "limit": "Peta ini mencerminkan jawaban Anda tentang satu hubungan. Jawaban Anda bisa berbeda pada waktu lain. Hasil ini tidak menunjukkan perasaan pasangan atau kecocokan Anda berdua.",
     "pilot": "Ini adalah kuesioner asli untuk observasi diri. Skala dan batas zona belum melalui uji psikometri. Hasil ini bukan diagnosis.",
-    "calc": "Di setiap skala ada 12 pernyataan, di mana 6 adalah pernyataan sebaliknya. Untuk pernyataan sebaliknya, kurangi nilai dari 6. Jarak tidak dihitung. Kurangi rata-rata nilai dengan 1 dan kalikan dengan 25. Bulatkan hanya indeks akhir.",
+    "calc": "Setiap skala terdiri dari 12 pernyataan. Untuk 6 di antaranya, skornya dihitung dengan rumus 6 − nilai yang Anda pilih. Pernyataan yang dilewati tidak ikut dihitung. Kurangi skor rata-rata dengan 1, lalu kalikan hasilnya dengan 25. Bulatkan hanya nilai indeks akhir.",
     "zones": "Semakin tinggi titiknya, semakin kuat kecemasan bahwa pasangan akan menjauh. Semakin ke kanan titiknya, semakin jelas keinginan untuk menjaga jarak. Zona tengah setiap skala mencakup nilai dari 2,50 hingga 3,50. Dengan demikian terbentuk 9 kombinasi.",
-    "near": "Titik Anda dekat dengan batas. Satu jawaban saja bisa mengubah nama profil. Perhatikan situasi-situasi spesifik.",
+    "near": "Titik Anda berada di dekat batas antara dua zona. Satu jawaban saja bisa mengubah profil yang ditampilkan. Perhatikan reaksi Anda dalam tiap situasi.",
     "private": "Hasil gratis tersedia tanpa email. Jawaban tetap di tab ini sampai Anda memesan. Jika halaman di-refresh, jawaban akan hilang.",
     "safe": "Jika membahas hal pribadi dianggap tidak aman atau Anda mengingat hubungan masa lalu, lakukan latihan ini sendiri. Tidak perlu menghubungi mantan pasangan.",
     "extended": "Laporan lengkap",
@@ -52,18 +52,18 @@
     "pitch": "Reaksi apa yang berulang, dan di mana Anda bertindak berbeda? Di 14 halaman kami akan membandingkan jawaban, menganalisis 3 situasi secara detail, dan menawarkan 2 dialog, latihan selama seminggu, dan lembar untuk berbicara berdua.",
     "focus": "Pilih satu situasi untuk dianalisis secara detail. Dua situasi lainnya kami akan pilih sesuai jawaban Anda.",
     "self": "Analisis untuk diri sendiri",
-    "talk": "Siapkan untuk berbicara",
+    "talk": "Bersiap untuk berbicara dengan pasangan",
     "preview": "Lihat contoh laporan",
     "example": "Contoh dengan jawaban fiktif",
     "pay": "Dapatkan laporan lengkap",
-    "consent": "Saya setuju untuk memproses nama, email, jawaban atas 24 pernyataan, pilihan situasi, mode kerja, dan waktu pengerjaan untuk pemesanan, persiapan, dan pengiriman laporan.",
+    "consent": "Saya menyetujui pemrosesan alamat email, nama (jika diisi), jawaban atas 24 pernyataan, situasi dan mode yang dipilih, serta tanggal dan waktu saya menyelesaikan tes. Data ini diperlukan untuk memproses pesanan, menyiapkan laporan, dan mengirimkannya.",
     "orderInfo": "Untuk pemesanan diperlukan alamat email. Nama di sampul opsional. Setelah pembayaran, kami akan mengirim PDF ke email. Anda juga bisa mengunduhnya di browser ini.",
-    "policy": "Dengan persetujuan Anda, kami memproses alamat email, nama (sesuai keinginan), penilaian dari 24 pernyataan, situasi yang dipilih, mode kerja, dan waktu pengerjaan untuk laporan berbayar. Informasi ini diperlukan untuk memproses pesanan dan menyiapkan dokumen PDF. Jawaban Anda tidak dikirim ke layanan pembayaran.",
+    "policy": "Dengan persetujuan Anda, kami memproses alamat email, nama (jika diisi), penilaian atas 24 pernyataan, situasi dan mode yang dipilih, serta tanggal dan waktu Anda menyelesaikan tes. Data ini diperlukan untuk memproses pesanan dan menyiapkan laporan kelekatan berbayar dalam format PDF. Jawaban Anda tidak dikirim ke penyedia layanan pembayaran.",
     "terms": "Laporan lanjutan tentang kelekatan disusun berdasarkan jawaban Anda. Laporan ini mencakup 3 analisis situasi, dialog, dan latihan. Setelah dibayar, PDF akan dikirimkan melalui email. Layanan ini tidak termasuk konsultasi psikolog.",
     "optional": "Nama di sampul, sesuai keinginan",
     "pdfTest": "Tes dalam format PDF",
     "what": "Apa itu kelekatan",
-    "about": "Dalam hubungan yang dekat, kami kadang perlu mendapatkan dukungan sekaligus menjaga ruang pribadi. Kuesioner ini membantu Anda melihat bagaimana Anda bereaksi ketika pasangan sibuk, ketika Anda membutuhkan bantuan, dan ketika pendapat kami berbeda.",
+    "about": "Dalam hubungan yang dekat, kita terkadang membutuhkan dukungan sekaligus ruang pribadi. Kuesioner ini membantu Anda mengenali reaksi Anda saat pasangan sedang sibuk, saat Anda membutuhkan bantuan, dan saat Anda berbeda pendapat dengan pasangan.",
     "nine": "9 profil kelekatan",
     "faq": "Pertanyaan dan jawaban",
     "q1": "Apakah tes bisa dilakukan tanpa pasangan?",
@@ -71,10 +71,10 @@
     "q2": "Apakah hasil saya bisa berubah?",
     "a2": "Jawaban tergantung pada hubungan yang dipilih dan periode waktu. Jika Anda melakukan tes lagi, bandingkan apa yang sebenarnya berubah dalam situasi yang sudah dikenal.",
     "q3": "Apa yang tersedia secara gratis?",
-    "a3": "Di layar Anda akan melihat peta, kedua sumbu, dan analisis dari 12 situasi. Panduan dapat disimpan tanpa mendaftar. Laporan lanjutan dibeli secara terpisah.",
+    "a3": "Anda akan melihat peta dan skor pada kedua skala. Dari 12 situasi, Anda akan mendapat ulasan untuk setiap situasi yang kedua reaksinya Anda nilai. Panduan dapat disimpan tanpa mendaftar. Laporan lengkap dijual terpisah.",
     "catalog": "Bagi Anda yang ingin memahami reaksi Anda terhadap keintiman dan jarak dalam pasangan.",
     "privacy": "Bagaimana jawaban digunakan",
-    "paired": "Jawaban ini kurang dalam pasangan ini. Kami tidak akan menebaknya untuk Anda.",
+    "paired": "Jawaban untuk kedua pernyataan ini belum lengkap. Kami tidak akan menebak jawaban Anda.",
     "equal": "Penilaian dalam situasi ini serupa. Ingatlah sebuah kasus ketika Anda bertindak berbeda. Apa yang membantu?",
     "compare": "Bandingkan apa yang Anda rasakan dan apa yang siap Anda katakan dalam dua situasi ini.",
     "aboutProfile": "Bagaimana membaca peta gaya kelekatan",
@@ -84,12 +84,13 @@
     "select": "Pilih situasi",
     "answers": "Jawaban saya",
     "sheets": "14 halaman PDF",
-    "feedback": "Tulis ke dukungan"
+    "feedback": "Tulis ke dukungan",
+    "nearGuide": "Jika titik Anda berada di dekat batas antara dua zona, satu jawaban saja bisa mengubah nama profil Anda. Perhatikan reaksi Anda dalam tiap situasi."
   },
   "questions": [
     {
       "title": "Jeda setelah pertengkaran",
-      "scene": "Anda bertengkar. Pasangan menawarkan melanjutkan percakapan malam ini ketika Anda berdua sudah tenang.",
+      "scene": "Anda dan pasangan bertengkar. Pasangan Anda mengusulkan agar pembicaraan dilanjutkan nanti malam setelah Anda berdua tenang.",
       "items": [
         "Selama jeda, saya mulai ragu bahwa pasangan masih ingin bersama saya.",
         "Bahkan ketika saya tenang, saya ingin menyimpan perasaan saya sendiri."
@@ -97,17 +98,17 @@
     },
     {
       "title": "Hari yang berat",
-      "scene": "Pasangan menyadari bahwa Anda tersinggung, duduk di samping dan bertanya apa yang terjadi.",
+      "scene": "Pasangan Anda melihat ada sesuatu yang membuat Anda sedih, lalu duduk di samping Anda dan bertanya apa yang terjadi.",
       "items": [
-        "Saya mudah mengatakan bahwa saat ini saya sangat membutuhkan dukungan.",
+        "Mudah bagi saya untuk mengatakan bahwa saat ini saya sangat membutuhkan dukungan.",
         "Saya takut pasangan lelah dengan perasaan saya dan menjauh."
       ]
     },
     {
-      "title": "Liburan terpisah",
-      "scene": "Biasanya Anda menghabiskan liburan bersama. Kali ini pasangan pergi dengan teman, dan Anda rindu.",
+      "title": "Akhir pekan terpisah",
+      "scene": "Biasanya Anda dan pasangan menghabiskan akhir pekan bersama. Kali ini pasangan Anda pergi bersama teman-temannya dan Anda merindukannya.",
       "items": [
-        "Saya merasa kita tetap dekat, bahkan ketika menghabiskan waktu terpisah.",
+        "Saya merasa kami tetap dekat meski sedang berjauhan.",
         "Saya tidak nyaman mengakui kepada pasangan bahwa saya rindu."
       ]
     },
@@ -115,72 +116,72 @@
       "title": "Setelah percakapan terbuka",
       "scene": "Kemarin Anda bercerita kepada pasangan tentang sesuatu yang sangat pribadi.",
       "items": [
-        "Setelah kerentanan seperti itu, saya ingin menjauh untuk sementara waktu.",
-        "Saya mencari tanda-tanda bahwa sekarang pasangan saya berpikir tentang saya dengan lebih buruk."
+        "Setelah bercerita seterbuka itu, saya ingin menjaga jarak untuk sementara.",
+        "Saya mencari tanda-tanda bahwa pasangan saya kini memandang saya lebih buruk daripada sebelumnya."
       ]
     },
     {
       "title": "Pertemuan yang penting",
       "scene": "Anda gugup sebelum pertemuan yang penting. Pasangan Anda menawarkan untuk bertemu Anda setelahnya.",
       "items": [
-        "Saya percaya bahwa pasangan saya akan tetap menghargai saya, bahkan jika pertemuannya berakhir tidak berhasil.",
-        "Saya senang bahwa segera setelah pertemuan saya bisa bersandar pada pasangan saya."
+        "Saya percaya pasangan saya akan tetap menghargai saya seperti sebelumnya, sekalipun pertemuan itu tidak berjalan lancar.",
+        "Saya senang bisa mengandalkan pasangan saya begitu pertemuan itu selesai."
       ]
     },
     {
       "title": "Kata-kata kasih sayang",
       "scene": "Pasangan Anda tiba-tiba mengatakan betapa berarti Anda baginya.",
       "items": [
-        "Saya ingin mengubah semuanya menjadi lelucon ketika percakapan menjadi begitu penuh kasih sayang.",
-        "Saya mudah percaya pada keaslian kata-kata ini."
+        "Saat pasangan berbicara selembut itu, saya ingin menanggapinya dengan bercanda.",
+        "Mudah bagi saya untuk percaya bahwa pasangan saya tulus saat mengatakan itu."
       ]
     },
     {
       "title": "Penolakan permintaan",
-      "scene": "Anda meminta bantuan kecil dari pasangan Anda. Hari ini memang tidak ada kesempatan baginya untuk membantu.",
+      "scene": "Anda meminta bantuan kecil kepada pasangan. Hari ini pasangan Anda memang tidak bisa membantu.",
       "items": [
-        "Saya masih merasa bahwa pasangan saya peduli tentang bagaimana saya.",
+        "Saya tetap merasa bahwa pasangan saya peduli pada keadaan saya.",
         "Jika saya membutuhkan bantuan lagi, saya akan mudah meminta bantuan kepada pasangan saya."
       ]
     },
     {
       "title": "Malam berdua",
-      "scene": "Setelah seminggu yang tegang di mana Anda hampir tidak bertemu, akhirnya Anda memiliki malam yang tenang berdua.",
+      "scene": "Selama seminggu yang melelahkan ini, Anda dan pasangan hampir tidak sempat bertemu. Akhirnya, malam ini Anda bisa bersantai berdua.",
       "items": [
         "Saya ingin berbagi dengan pasangan saya tentang apa yang ada di hati saya.",
-        "Saya sulit rileks sampai pasangan saya menunjukkan bahwa semuanya baik-baik saja di antara kita."
+        "Saya sulit merasa tenang sebelum pasangan saya menunjukkan bahwa hubungan kami baik-baik saja."
       ]
     },
     {
       "title": "Pesan singkat",
       "scene": "Beberapa hari terakhir pasangan Anda menjawab jauh lebih singkat daripada biasanya. Anda tidak tahu mengapa.",
       "items": [
-        "Saya mulai berpikir bahwa perasaan pasangan saya terhadap saya sudah mereda.",
-        "Saya mudah mengatakan kepada pasangan saya bahwa saya kurang komunikasi kita yang biasa."
+        "Saya mulai berpikir bahwa perasaan pasangan terhadap saya sudah memudar.",
+        "Mudah bagi saya untuk mengatakan kepada pasangan bahwa saya merindukan obrolan kami seperti dulu."
       ]
     },
     {
       "title": "Rencana bersama",
       "scene": "Anda membahas bagaimana Anda ingin menghabiskan tahun depan bersama.",
       "items": [
-        "Saya tidak nyaman dengan pikiran bahwa kehidupan kita akan semakin terhubung erat.",
+        "Saya merasa tidak nyaman saat membayangkan kehidupan kami akan semakin saling terkait.",
         "Saya merasa bahwa dalam rencana pasangan saya ada tempat untuk saya."
       ]
     },
     {
-      "title": "Malam bersama",
-      "scene": "Di rumah pasangan Anda hampir seluruh malam berbicara dengan orang lain. Sekarang Anda berdua tersisa.",
+      "title": "Malam bersama teman-teman",
+      "scene": "Saat bertamu, pasangan Anda menghabiskan hampir sepanjang malam mengobrol dengan orang lain. Sekarang tinggal Anda berdua.",
       "items": [
-        "Saya khawatir bahwa pasangan saya sudah tidak begitu tertarik pada saya.",
-        "Meskipun saya merasa kurang perhatian, saya ingin menyembunyikannya dari pasangan."
+        "Saya khawatir pasangan tidak lagi menikmati waktu bersama saya seperti dulu.",
+        "Walaupun saya merasa kurang mendapat perhatian dari pasangan, saya ingin menyembunyikan perasaan itu darinya."
       ]
     },
     {
       "title": "Perspektif yang berbeda",
-      "scene": "Anda dan pasangan memiliki pandangan yang berbeda tentang pertanyaan penting bagi Anda. Pasangan bertanya mengapa hal itu begitu berarti bagi Anda.",
+      "scene": "Anda dan pasangan berbeda pendapat tentang sesuatu yang penting bagi Anda. Pasangan bertanya mengapa hal itu begitu berarti bagi Anda.",
       "items": [
-        "Saya mudah menjelaskan perasaan pribadi yang mendasari posisi saya.",
-        "Saya merasa kita bisa tetap dekat, bahkan jika masing-masing tetap pada pendapatnya sendiri."
+        "Mudah bagi saya untuk menjelaskan perasaan yang mendasari pendapat saya.",
+        "Saya merasa kami bisa tetap dekat meski masing-masing mempertahankan pendapatnya."
       ]
     }
   ],
@@ -188,65 +189,65 @@
     "LL": {
       "title": "Cenderung aman",
       "summary": "Dalam hubungan ini, Anda biasanya berhasil menjaga rasa kedekatan, bahkan ketika masing-masing memiliki rencana sendiri. Berdasarkan jawaban, Anda cukup mudah meminta dukungan dan menerimanya.",
-      "example": "Setelah perdebatan, Anda masih bisa marah namun tetap merasa bersatu. Mungkin karena itu, Anda lebih mudah memberi waktu pada percakapan tersebut.",
+      "example": "Meski masih marah setelah bertengkar, Anda tetap bisa merasa dekat dengan pasangan. Mungkin itu sebabnya Anda lebih mudah menunggu sebelum melanjutkan pembicaraan.",
       "practice": "Ingat apa yang membantu Anda berdamai sebelumnya. Sebutkan satu tindakan spesifik kepada pasangan yang ingin Anda ulangi.",
-      "phrase": "Yang membantu saya adalah kita kembali membahasnya setelah berjalan-jalan kemarin. Mari kita juga sediakan kesempatan serupa untuk kita berdua di kesempatan berikutnya."
+      "phrase": "Kemarin aku merasa terbantu waktu kita lanjut ngobrol setelah jalan-jalan. Lain kali kita coba begitu lagi, ya?"
     },
     "LM": {
       "title": "Kecemasan rendah, jarak sedang",
       "summary": "Anda jarang menganggap jeda dalam komunikasi sebagai ancaman terhadap hubungan. Namun, seberapa mudah bagi Anda berbagi hal pribadi terlihat lebih jelas dari jawaban individual.",
-      "example": "Anda mungkin suka ketika pasangan ada di samping setelah hari yang sulit, meskipun belum ingin menceritakan apa yang terjadi. Dalam momen seperti itu, apa yang paling menyenangkan—percakapan, teman yang tenang, atau waktu sendiri?",
-      "practice": "Coba sebutkan di malam hari yang sulit ini, dukungan apa yang saat ini paling cocok untuk Anda.",
-      "phrase": "Saya ingin sedikit bersamamu dalam keheningan. Setelah saya mengumpulkan pikiran, saya akan menceritakan apa yang terjadi."
+      "example": "Setelah hari yang berat, Anda mungkin senang ditemani pasangan meski belum ingin bercerita. Saat itu, mana yang paling nyaman bagi Anda, mengobrol, duduk berdua dalam diam, atau menyendiri?",
+      "practice": "Lain kali, saat Anda merasa lelah setelah hari yang berat, coba sampaikan dukungan seperti apa yang paling Anda butuhkan.",
+      "phrase": "Aku ingin duduk sebentar sama kamu tanpa banyak bicara. Kalau pikiranku sudah lebih tenang, aku akan cerita apa yang terjadi."
     },
     "LH": {
       "title": "Cenderung menghindar",
       "summary": "Anda jarang ragu akan kekuatan hubungan. Namun, pikiran bahwa Anda harus menunjukkan seberapa besar Anda membutuhkan dukungan bisa menimbulkan rasa tidak nyaman.",
       "example": "Ketika orang dekat bertanya bagaimana Anda, jawaban pertama bisa jadi 'semua baik-baik saja'. Amati, apakah Anda benar-benar ingin bersendirian dengan perasaan setelah itu.",
-      "practice": "Jika Anda ingin terlibat, pilih satu permintaan kecil yang tidak memerlukan menceritakan semuanya sekaligus.",
-      "phrase": "Hari itu berat. Saya belum ingin membicarakannya. Mari berjalan bersama?"
+      "practice": "Jika Anda ingin mendapat dukungan, coba minta satu hal kecil kepada pasangan tanpa perlu langsung menceritakan semuanya.",
+      "phrase": "Hari ini berat sekali. Aku belum ingin cerita. Mau jalan sebentar bareng aku?"
     },
     "ML": {
       "title": "Kecemasan sedang, mudah dekat",
-      "summary": "Berdasarkan jawaban Anda, cukup mudah berbicara tentang hal pribadi dan menerima dukungan. Kepercayaan terhadap pasangan Anda terhadap Anda kurang dinyatakan dengan jelas.",
-      "example": "Ketika pesan hangat biasa datang sebagai singkat 'oke', mungkin timbul pertanyaan apakah semuanya baik antara Anda. Di sini mungkin berguna kesiapan Anda untuk membicarakan ini.",
+      "summary": "Dari jawaban Anda, tampaknya cukup mudah bagi Anda untuk membicarakan hal pribadi dan menerima dukungan. Yang belum begitu jelas adalah seberapa yakin Anda akan perasaan pasangan terhadap Anda.",
+      "example": "Biasanya pasangan mengirim pesan yang hangat, tetapi kali ini hanya membalas “oke”. Anda mungkin bertanya-tanya apakah hubungan Anda baik-baik saja. Di saat seperti ini, kesediaan Anda untuk membicarakannya bisa membantu.",
       "practice": "Coba mulai dengan perubahan yang Anda perhatikan, lalu ajukan satu pertanyaan terbuka. Dengan demikian pasangan Anda akan memiliki kesempatan untuk menceritakan apa yang terjadi.",
-      "phrase": "Kami jarang bertukar pesan minggu ini. Saya rindu percakapan kami. Bagaimana kabarmu?"
+      "phrase": "Minggu ini kita jarang berkirim pesan. Aku kangen obrolan kita. Apa kabar?"
     },
     "MM": {
       "title": "Kedua skor berada di rentang tengah",
-      "summary": "Tidak ada dua kecenderungan dalam jawaban yang secara jelas mendominasi. Nilai rata-rata bisa berasal dari banyak jawaban 'sebagian', atau dari reaksi yang sangat berbeda terhadap berbagai peristiwa.",
+      "summary": "Tidak satu pun dari kedua kecenderungan itu tampak menonjol dalam jawaban Anda. Skor di rentang tengah bisa muncul karena Anda sering memilih “Sebagian sesuai” atau karena reaksi Anda sangat berbeda dari satu situasi ke situasi lain.",
       "example": "Bandingkan bagaimana Anda menjawab tentang malam berdua dan tentang jeda setelah bertengkar. Apakah sama mudahnya bagi Anda untuk berbicara tentang hal pribadi saat suasana tenang dan saat sedang bertengkar?",
       "practice": "Ingatlah satu percakapan di mana Anda merasa mudah terbuka. Apa yang membantu—waktu, tempat, atau kata-kata pasangan? Cobalah ulangi salah satu kondisi tersebut.",
       "phrase": "Saya lebih mudah berbicara tentang hal penting ketika kita tidak terburu-buru. Mari kita cari waktu setelah makan malam?"
     },
     "MH": {
       "title": "Kecemasan sedang, penghindaran tinggi",
-      "summary": "Dalam jawaban terlihat keinginan untuk menahan perasaan di dalam diri. Sejauh mana Anda takut akan menjauhnya pasangan, lebih baik jelaskan pada situasi konkret.",
-      "example": "Setelah percakapan terbuka, mungkin Anda ingin menjauh ke samping. Berguna untuk mendengarkan apakah Anda hanya ingin beristirahat atau juga ingin tahu bagaimana pasangan menerima apa yang Anda katakan.",
+      "summary": "Jawaban Anda menunjukkan bahwa Anda cenderung menyimpan perasaan sendiri. Untuk melihat seberapa khawatir Anda bahwa pasangan akan menjauh, perhatikan jawaban Anda dalam setiap situasi.",
+      "example": "Setelah membicarakan hal pribadi, Anda mungkin ingin menyendiri. Coba tanyakan pada diri sendiri apakah Anda hanya ingin beristirahat atau juga ingin tahu bagaimana pasangan menanggapi cerita Anda.",
       "practice": "Jika Anda membutuhkan jeda, cobalah jelaskan kapan Anda sendiri bisa kembali ke percakapan. Pilih waktu yang benar-benar cocok bagi Anda.",
-      "phrase": "Saya butuh sedikit waktu untuk memikirkan semuanya. Saya akan menulis malam ini agar kita bisa memilih waktu."
+      "phrase": "Aku perlu waktu untuk memikirkan semuanya. Nanti malam aku kirim pesan supaya kita bisa menentukan kapan mau ngobrol lagi."
     },
     "HL": {
       "title": "Cenderung cemas",
-      "summary": "Anda biasanya mudah bersatu dan menerima dukungan. Ketika komunikasi biasa berubah, Anda mungkin dengan cepat muncul keraguan, apakah Anda masih penting bagi pasangan seperti dulu.",
+      "summary": "Biasanya Anda mudah merasa dekat dengan pasangan dan menerima dukungan. Ketika pola komunikasi berubah, Anda mungkin cepat ragu apakah Anda masih sama pentingnya bagi pasangan seperti sebelumnya.",
       "example": "Setelah bertengkar, menunggu seringkali lebih sulit daripada berbicara itu sendiri. Sebelum jelas kapan Anda akan berdamai, jeda bisa terasa seperti tanda bahwa hubungan sedang terancam.",
-      "practice": "Jika sulit menunggu, cobalah sepakat untuk kontak berikutnya. Ini permintaan kecil yang bisa Anda jawab, bahkan jika Anda berdua belum siap membahas argumen itu sendiri.",
-      "phrase": "Saya sulit bertahan dalam ketidakpastian. Mari kita tentukan kapan kita bisa melanjutkan pembicaraan?"
+      "practice": "Jika menunggu terasa berat, coba sepakati kapan Anda akan berbicara lagi. Anda bisa menentukan waktunya meski Anda berdua belum siap membahas pertengkaran tadi.",
+      "phrase": "Aku merasa gelisah kalau belum tahu kapan kita bisa lanjut ngobrol. Kita tentukan waktunya sekarang, yuk?"
     },
     "HM": {
       "title": "Kecemasan tinggi, jarak sedang",
-      "summary": "Dalam jawaban sering muncul kecemasan tentang seberapa penting Anda bagi pasangan. Kesiapan untuk menunjukkan perasaan Anda dinyatakan secara moderat.",
+      "summary": "Jawaban Anda menunjukkan bahwa Anda sering merasa cemas soal seberapa penting diri Anda bagi pasangan. Kesediaan Anda untuk mengungkapkan perasaan berada di tingkat sedang.",
       "example": "Di pesta Anda mungkin merasa kurang perhatian dari pasangan. Pada saat seperti itu mudah tergiur spekulasi dan melewatkan pertanyaan yang lebih sederhana — apa yang sebenarnya Anda inginkan saat ini?",
-      "practice": "Cobalah sebutkan satu kebutuhan spesifik di dalam hati. Jika Anda merasa nyaman, tawarkan langkah kecil yang mungkin memenuhi kebutuhan itu.",
-      "phrase": "Hari ini saya tidak punya waktu berdua. Mau sedikit jalan-jalan bersama saya di jalan pulang?"
+      "practice": "Tanyakan pada diri sendiri apa yang Anda inginkan saat ini. Jika Anda nyaman membicarakannya, usulkan sesuatu yang konkret kepada pasangan, misalnya berjalan-jalan sebentar berdua.",
+      "phrase": "Rasanya hari ini kita kurang punya waktu berdua. Mau jalan sebentar sama aku dalam perjalanan pulang?"
     },
     "HH": {
       "title": "Cenderung takut dan menghindar",
-      "summary": "Dalam jawaban terlihat dua tren segera. Anda bisa sangat cemas karena kemungkinan pasangan menjauh, dan pada saat yang sama Anda sulit menunjukkan betapa berarti dekat bagi Anda.",
-      "example": "Setelah pembicaraan terbuka, kadang bersamaan ingin mendengar respons hangat dan ingin bersendirian. Kedua kebutuhan layak mendapat perhatian. Mereka bisa muncul pada waktu yang berbeda.",
+      "summary": "Dua kecenderungan tampak dalam jawaban Anda. Anda mungkin sangat khawatir pasangan akan menjauh, tetapi juga sulit menunjukkan betapa pentingnya kedekatan bagi Anda.",
+      "example": "Setelah berbicara dari hati ke hati, Anda mungkin ingin mendengar tanggapan yang hangat sekaligus ingin menyendiri. Kedua kebutuhan ini sama pentingnya dan bisa juga muncul pada waktu yang berbeda.",
       "practice": "Saat Anda merasa aman, cobalah untuk menyebutkan keinginan Anda untuk tetap terhubung dan batas yang penting bagi Anda saat ini. Detail-detailnya bisa dibiarkan untuk nanti.",
-      "phrase": "Bagiku penting agar kita tetap terhubung. Saat ini aku belum ingin membahas detailnya. Kamu bisa saja bersamaku sebentar?"
+      "phrase": "Aku ingin kita tetap dekat. Aku belum ingin membahas detailnya. Bisa temani aku sebentar?"
     }
   },
   "reflections": [
@@ -255,99 +256,99 @@
       "one": "Jika jeda menimbulkan keraguan tentang kekuatan hubungan, apa yang akan membantu Anda menunggu percakapan berikutnya?",
       "two": "Anda bisa memberi waktu untuk memilih kata-kata. Dari apa yang telah terjadi, apa yang ingin Anda ceritakan saat Anda siap?",
       "reflect": "Apa yang biasanya membantu Anda kembali ke percakapan setelah jeda?",
-      "phrase": "Bagiku penting untuk berdamai. Saat ini aku sedang memilih kata-kata. Mari kita kembali ke ini setelah makan malam?"
+      "phrase": "Aku ingin kita baikan. Aku masih mencari kata-kata yang pas. Kita lanjut ngobrol setelah makan malam, ya?"
     },
     {
-      "both": "Anda bisa meminta partisipasi secara langsung sambil merasa khawatir bahwa pasangan akan lelah dengan masalah Anda. Kadang lebih mudah bertanya apakah nyaman untuk berbicara saat ini.",
+      "both": "Anda bisa meminta dukungan secara langsung meski khawatir pasangan akan lelah mendengarkan masalah Anda. Kadang lebih mudah memulai dengan bertanya apakah sekarang waktu yang tepat untuk mengobrol.",
       "one": "Apakah Anda mengenal keinginan untuk meminta dukungan? Ingatlah, permintaan spesifik apa yang pernah membantu pada suatu hari.",
       "two": "Jika Anda takut membuat pasangan lelah, cobalah untuk memperjelas apakah ada waktu untuk mendengarkan Anda saat ini.",
       "reflect": "Pada hari yang berat, apakah percakapan, bantuan praktis, atau kesempatan untuk bersamamu dalam keheningan yang lebih membantu Anda?",
-      "phrase": "Kamu punya waktu sepuluh menit? Aku ingin bercerita tentang hari ini. Bagiku penting agar aku hanya didengarkan."
+      "phrase": "Kamu punya waktu sepuluh menit? Aku ingin cerita tentang hari ini. Cukup dengarkan aku saja, ya?"
     },
     {
       "both": "Anda bisa merasakan kedekatan baik saat berdekatan maupun dari jarak jauh, meskipun mengatakan 'aku rindu' kadang terasa tidak nyaman. Terkadang lebih mudah berbagi kenangan hangat.",
       "one": "Apakah Anda mengenal perasaan bahwa Anda dekat meskipun terpisah? Apa yang secara khusus membantu mempertahankan perasaan itu?",
       "two": "Apakah Anda pernah merasa tidak nyaman mengatakan bahwa Anda rindu. Dengan cara lain apa saja yang Anda lakukan untuk memberi tahu bahwa Anda memikirkan pasangan?",
       "reflect": "Pola komunikasi apa yang cocok bagi Anda berdua saat terpisah?",
-      "phrase": "Hari ini aku lewat di dekat kedai kopi kita dan memikirkanmu. Mari kita pergi ke sana bersama saat kamu kembali?"
+      "phrase": "Aku baru lewat di depan kedai kopi langganan kita dan jadi ingat kamu. Kalau kamu sudah pulang, kita mampir ke sana lagi, yuk?"
     },
     {
       "both": "Setelah percakapan yang jujur, Anda mungkin ingin mundur ke samping dan sekaligus ingin tahu apakah sikap terhadap Anda telah berubah. Untuk mendapatkan tanggapan, Anda tidak perlu menceritakan ulang seluruh cerita.",
       "one": "Setelah percakapan yang jujur, Anda mungkin ingin bersendirian. Bagaimana cara mengatakan ini sambil tetap menjaga kontak?",
       "two": "Anda bisa mengamati reaksi pasangan. Pertanyaan apa yang akan membantu memperjelas bagaimana dia menerima cerita tersebut?",
       "reflect": "Bagaimana cara terbaik bagi Anda untuk mengakhiri percakapan yang sangat pribadi?",
-      "phrase": "Kemarin aku merasa sulit untuk berbicara tentang ini. Aku ingin sedikit beristirahat, lalu mendengar bagaimana hal itu terasa bagimu."
+      "phrase": "Kemarin berat rasanya buatku untuk cerita soal itu. Aku mau istirahat sebentar, lalu aku ingin tahu apa yang kamu rasakan waktu itu."
     },
     {
       "both": "Apakah Anda mengenal kepastian tentang sikap pasangan terhadap Anda, dan juga keinginan untuk menerima bantuan? Ingatlah apa yang membuat tawaran bertemu terasa sangat menyenangkan.",
       "one": "Bagi Anda penting bahwa sikap pasangan terhadap Anda bisa tetap sama terlepas dari hasil pertemuan. Bagaimana Anda menyadarinya?",
       "two": "Anda merasa nyaman bersandar pada pasangan. Apa yang akan berguna bagi Anda dalam menit-menit pertama setelah bertemu?",
       "reflect": "Bagaimana Anda ingin menghabiskan setengah jam pertama setelah acara penting?",
-      "phrase": "Mari kita bertemu dan berjalan sedikit. Saya akan menceritakan tentang pertemuan itu setelah saya bernapas lega."
+      "phrase": "Kita ketemu lalu jalan sebentar, yuk? Nanti kalau aku sudah lebih tenang, aku cerita soal pertemuan tadi."
     },
     {
       "both": "Anda bisa percaya pada kata-kata hangat dan tetap ingin bercanda. Mungkin, demikianlah cara Anda menunjukkan kasih sayang. Bagaimana cara memahami apakah Anda merasa nyaman tetap berada dalam percakapan?",
       "one": "Ketika ingin bercanda, cobalah perhatikan apakah candaan itu membantu membagi momen hangat atau justru mengakhiri secepat mungkin.",
       "two": "Anda dengan mudah percaya pada kata-kata pasangan. Bagaimana Anda sendiri merasa merespons kasih sayang?",
       "reflect": "Apa bentuk-bentuk kasih sayang yang lebih mudah Anda terima dan perhatikan?",
-      "phrase": "Saya sangat senang mendengar ini. Bahkan saya sedikit bingung ketika Anda berbicara demikian."
+      "phrase": "Aku senang sekali mendengarnya. Aku malah agak salah tingkah kalau kamu bilang begitu."
     },
     {
       "both": "Dalam situasi ini, Anda tetap merasa bahwa urusan Anda penting bagi pasangan, dan siap untuk menghubungi kembali. Apa yang membantu menerima penolakan sebagai kekurangan waktu?",
       "one": "Anda berhasil mempertahankan perasaan keterlibatan pasangan, bahkan ketika tidak bisa membantu. Apa yang menjadi tanda keterlibatan tersebut bagi Anda?",
       "two": "Anda siap untuk menghubungi kembali. Apa yang akan membuat permintaan berikutnya lebih jelas bagi Anda berdua?",
       "reflect": "Ketika bantuan hari ini tidak mungkin, apa yang lebih nyaman bagi Anda — sepakat untuk hari lain atau mencari cara lain?",
-      "phrase": "Saya mengerti bahwa hari ini tidak berhasil. Mari kita lihat, kapan akan lebih nyaman?"
+      "phrase": "Aku paham kalau hari ini kamu belum bisa membantu. Kira-kira kapan kamu bisa?"
     },
     {
       "both": "Anda ingin berbagi apa yang terakumulasi, tetapi pertama-tama penting untuk merasakan bahwa semuanya baik-baik saja di antara Anda. Awal yang lembut dalam percakapan dapat membantu untuk kedua tujuan tersebut.",
       "one": "Anda ingin berbagi perasaan. Dari saat mana dalam minggu ini Anda ingin memulai?",
       "two": "Untuk menjadi rileks, Anda mungkin membutuhkan tanda bahwa Anda masih dekat. Tanda apa yang akan paling mudah dipahami bagi Anda?",
       "reflect": "Apa yang membantu Anda merasa dekat kembali setelah minggu yang sibuk?",
-      "phrase": "Saya rindu malam-malam kita. Mari kita telatkan ponsel selama setengah jam dan habiskan waktu bersama?"
+      "phrase": "Aku kangen menghabiskan malam berdua. Bagaimana kalau kita simpan dulu ponsel kita selama setengah jam dan menikmati waktu berdua?"
     },
     {
       "both": "Jawaban singkat dapat menimbulkan kekhawatiran bahwa perasaan telah meredup. Namun, Anda siap langsung menyatakan bahwa Anda rindu komunikasi yang biasa. Ini memberikan kesempatan untuk mengklarifikasi apa yang terjadi.",
       "one": "Anda dapat menghubungkan perubahan dalam pesan dengan perasaan pasangan. Penjelasan lain apa yang mungkin dan tentang apa yang ingin ditanyakan?",
       "two": "Anda mudah mengatakan bahwa Anda rindu komunikasi yang biasa. Format percakapan apa yang sekarang cocok untuk Anda berdua?",
       "reflect": "Bagaimana Anda biasanya memahami bahwa jawaban singkat terkait dengan kesibukan atau sesuatu lainnya?",
-      "phrase": "Hari-hari terakhir kita jarang berbalas pesan. Saya kurang percakapan kita. Bagaimana denganmu?"
+      "phrase": "Akhir-akhir ini balasanmu lebih singkat dari biasanya. Aku kangen obrolan kita. Kamu gimana?"
     },
     {
       "both": "Anda melihat tempat Anda dalam rencana bersama, meskipun ikatan yang semakin erat dapat menimbulkan ketegangan. Keputusan apa yang menyenangkan untuk diambil bersama, dan mana yang Anda ingin tinggalkan untuk diri sendiri?",
       "one": "Anda mungkin khawatir bahwa kehidupan Anda akan semakin terhubung erat. Di bagian masa depan mana kemandirian Anda sangat penting?",
       "two": "Apakah Anda merasa pasangan Anda memperhitungkan Anda dalam rencananya. Apa keinginan pribadi Anda yang penting untuk ditambahkan dalam percakapan ini?",
       "reflect": "Bagaimana waktu untuk hal-hal bersama dan pribadi didistribusikan dalam rencana Anda?",
-      "phrase": "Mari kita pilih apa yang ingin kita lakukan bersama, dan apa yang akan tetap menjadi milik masing-masing."
+      "phrase": "Yuk, kita obrolkan apa yang ingin kita lakukan bersama dan apa rencana kita masing-masing."
     },
     {
       "both": "Anda bisa meragukan minat pasangan Anda terhadap Anda dan pada saat yang sama menyembunyikan bahwa Anda merasa kurang diperhatikan. Jika ingin lebih dekat, bisa tawarkan sedikit waktu berdua.",
       "one": "Setelah malam bersama, Anda mungkin merasa cemas tentang minat pasangan Anda terhadap Anda. Moment malam apa yang ingin Anda obrolkan?",
       "two": "Anda bisa menyimpan keinginan untuk mendapatkan lebih banyak perhatian. Apa yang akan lebih mudah dikatakan tentang ini sebelumnya?",
       "reflect": "Bagaimana Anda suka menjaga kontak satu sama lain dalam kelompok besar?",
-      "phrase": "Saya ingin sedikit bersamamu berdua. Apakah kita akan berjalan bersama sebelum tidur?"
+      "phrase": "Aku ingin berdua saja sama kamu sebentar. Mau jalan-jalan bareng sebelum tidur?"
     },
     {
       "both": "Anda berhasil menjaga rasa kedekatan dengan perbedaan pandangan dan menceritakan alasan pribadi dari posisi Anda. Apa yang membantu berbicara seperti itu satu sama lain?",
       "one": "Anda dengan mudah menjelaskan apa yang ada di balik pendapat Anda. Contoh pribadi apa yang akan membantu pasangan Anda memahami Anda lebih baik?",
       "two": "Anda menjaga rasa kedekatan saat tidak setuju. Dengan tanda-tanda apa Anda memahami bahwa Anda saling mendengar?",
       "reflect": "Ingatlah perbedaan pendapat, setelah itu Anda berhasil menjaga kontak. Apa yang membantu pada saat itu?",
-      "phrase": "Mari kita dulu saling menceritakan satu sama lain, mengapa ini begitu penting bagi masing-masing. Solusi bisa dikembalikan nanti."
+      "phrase": "Bagaimana kalau kita bergantian cerita dulu kenapa hal ini penting bagi kita masing-masing? Soal keputusannya bisa kita bahas nanti."
     }
   ],
   "steps": [
     "Sepakati kapan akan kembali berbicara. Detail tentang pertengkaran bisa dibahas nanti, saat kalian berdua sudah siap.",
-    "Tanyakan apakah sekarang waktu yang tepat untuk berbicara, dan sampaikan bantuan apa yang Anda tunggu.",
-    "Berikan satu detail hari ini yang mengingatkan Anda tentang sesuatu yang menyenangkan bagi kalian berdua.",
+    "Tanyakan apakah pasangan punya waktu untuk berbicara sekarang, lalu jelaskan dukungan seperti apa yang Anda butuhkan.",
+    "Ceritakan satu hal kecil yang terjadi hari ini dan mengingatkan Anda pada kenangan indah bersama pasangan.",
     "Ajukan satu pertanyaan tentang percakapan kemarin. Tidak perlu kembali ke semua detail.",
-    "Usulkan bagaimana menghabiskan menit-m menit pertama bersama, apapun hasil pertemuan tersebut.",
-    "Katakan apa yang Anda rasakan saat mendengar kata-kata ini. Bisa dimulai dengan pengakuan singkat.",
-    "Jika bantuan masih diperlukan, jelaskan kapan pasangan Anda akan memiliki kesempatan tersebut.",
-    "Usulkan aktivitas singkat berdua yang cukup untuk kekuatan kalian berdua.",
+    "Usulkan apa yang bisa Anda lakukan berdua pada menit-menit pertama setelah pertemuan, apa pun hasilnya.",
+    "Ceritakan apa yang Anda rasakan saat mendengar kata-kata itu. Satu kalimat sederhana sudah cukup untuk memulai.",
+    "Jika Anda masih membutuhkan bantuan, tanyakan kapan pasangan Anda bisa membantu.",
+    "Ajak pasangan melakukan kegiatan singkat yang tidak terlalu melelahkan bagi Anda berdua.",
     "Katakan perubahan apa yang Anda perhatikan dan apa yang Anda butuhkan. Berikan kesempatan kepada pasangan untuk menceritakan apa yang terjadi.",
     "Pilih satu hal yang ingin Anda rencanakan bersama, dan tanyakan bagaimana pasangan Anda melihatnya.",
-    "Usulkan menghabiskan sedikit waktu berdua. Mulai dengan apa yang Anda inginkan tepat sekarang.",
-    "Usulkan bercerita bergantian tentang apa yang berarti keputusan ini bagi masing-masing Anda."
+    "Ajak pasangan meluangkan sedikit waktu berdua. Mulailah dengan menyampaikan apa yang Anda inginkan saat ini.",
+    "Ajak pasangan bergantian bercerita mengapa hal ini begitu penting bagi Anda masing-masing."
   ],
   "anna": "Selama jeda, Anda mungkin ingin memastikan bahwa Anda masih bersama. Namun, sulit untuk berbicara tentang apa yang Anda rasakan. Jeda semacam itu kadang terlihat lebih tenang daripada yang dirasakan di dalam.",
   "names": [
@@ -429,5 +430,16 @@
         3
       ]
     ]
+  },
+  "checkout": {
+    "t0": "Bayar {price}",
+    "t2": "Saat ini Anda belum bisa membuat pesanan. Coba lagi nanti.",
+    "t3": "Harga belum dapat ditampilkan. Gunakan tombol di bawah untuk mencoba lagi. Jika halaman dimuat ulang, jawaban Anda akan hilang.",
+    "t5": "Perbaiki nama untuk sampul atau kosongkan kolom ini.",
+    "t8": "Hasil tes berubah. Periksa kembali jawaban Anda sebelum memesan.",
+    "t12": "Periksa nama untuk sampul. Kolom ini boleh dikosongkan.",
+    "t13": "Hasil tes tidak dapat diverifikasi. Periksa kembali jawaban Anda, lalu coba lagi.",
+    "t33": "Periksa apakah pembayaran sudah didebit dari rekening Anda. Jika sudah atau Anda belum yakin, jangan membayar lagi. Hubungi tim bantuan dan sertakan nomor pesanan Anda. Jika Anda yakin saldo Anda tidak terpotong, Anda dapat mengulangi tes melalui tautan di bawah ini.",
+    "t35": "Jika saldo Anda sudah terpotong, jangan membayar lagi. Perbarui status pembayaran satu menit lagi."
   }
 }

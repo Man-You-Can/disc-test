@@ -23,6 +23,7 @@ function attachmentCheckout(cfg) {
     <p>${esc(T.t41)} <a href="../offer/#attachment" target="_blank" rel="noopener">${esc(T.t42)}</a> · <a href="../refund/#attachment" target="_blank" rel="noopener">${esc(T.t43)}</a></p>
     <button class="ct-primary" type="submit" id="ct-submit">${esc(T.t44)}</button>
     <p role="alert" id="ct-problem"></p>
+    <button type="button" class="ct-link" hidden id="ct-retry-price">${esc(T.t48)}</button>
     <p>${esc(T.t45)}</p>
   </form>`;
 
@@ -46,6 +47,7 @@ function attachmentCheckout(cfg) {
     if(live)fillAccountName(get('name'));
     const order=get('order'), submit=get('submit'), problem=get('problem'), f=get('payment');
     let shown=0, busy=false, corrected=null, leaving=false;
+    const retryPrice=get('retry-price');
     const paint=()=>{
       if (!f.isConnected || busy) return;
       const n=allowed && discPriceNow();
@@ -63,11 +65,22 @@ function attachmentCheckout(cfg) {
         submit.disabled=!ready || leaving;
         if (!ready) submit.textContent=T.t1;
         if (discOffer.data && !ready) problem.textContent=T.t2;
-        if (!n && discOffer.on===false) problem.textContent=T.t3;
+        retryPrice.hidden=!!n || discOffer.on!==false;
+        if (!retryPrice.hidden) problem.textContent=T.t3;
+        else if (ready && problem.textContent===T.t3) problem.textContent='';
       }
     };
     paint();
-    if (allowed) discOffer(endpoint+'/offer',paint);
+    if (allowed) {
+      // Answers live in this tab only. Retry the price request without reloading the page.
+      retryPrice.onclick=()=>{
+        if (busy || leaving || retryPrice.hidden) return;
+        retryPrice.hidden=true;
+        problem.textContent='';
+        discOfferRefresh(endpoint+'/offer',paint);
+      };
+      discOffer(endpoint+'/offer',paint);
+    }
     else {
       submit.disabled=true;
       problem.textContent=T.t4;
