@@ -755,7 +755,7 @@ const contentDate = (key, text, files) => { const h = crypto.createHash('sha1').
 // Локаль для скрипта главной — только то, что нужно тесту, отчёту и блоку под тестом: у профилей название и краткое описание,
 // из статей — content.home (ссылка «Ваш цвет DISC» в отчёте и названия цветов для неё убраны 2026-10-21). Тексты статей и страниц профилей
 // (profiles.*.deep, careers, team, with, content.*) раньше попадали в скрипт целиком — ~150 КБ лишнего на главной (аудит 3, п. 4).
-const homeLocale = L => Object.assign({}, L, {
+const homeLocale = ({ homeShare, ...L }) => Object.assign({}, L, {
   // ui: тексты уведомления о cookie — по режиму языка; ключи pd.* нужны главной только при включённой галочке согласия (pd.cookie* — никогда: они уже подставлены)
   ui: Object.assign(Object.fromEntries(Object.entries(L.ui).filter(([k]) => !k.startsWith('pd.') || (pdOn && !k.startsWith('pd.cookie')))), noticeUi(L)),
   balancedTip: require('./src/result-copy')(L.lang).balanced,
@@ -867,9 +867,11 @@ for (const L of locales) {
     .replace('__DISC_FILM_BIND__', () => film ? '\n  bindDiscVideo('+JSON.stringify(film).replace(/</g,'\\u003c')+');' : '')
     .replace(/__LANG__/g, hl(L.lang)).replace(/__DIR__/g, L.dir)
     .replace(/__TITLE__/g, esc(L.title)).replace(/__DESC__/g, esc(L.description))
+    .replace(/__SHARE_TITLE__/g, () => esc(L.homeShare.title))
+    .replace(/__SHARE_DESC__/g, () => esc(L.homeShare.description))
     .replace(/__CANONICAL__/g, urlOf(L.lang)).replace(/__OG_LOCALE__/g, OG_LOCALE[L.lang] || L.lang)
     .replace(/__OG_ALTERNATES__/g, () => locales.filter(x => x !== L).map(x => `<meta property="og:locale:alternate" content="${OG_LOCALE[x.lang] || x.lang}">`).join('\n'))
-    .replace(/__OG_IMAGE__/g, `${siteUrl}/og/${L.lang}.png`)
+    .replace(/__OG_IMAGE__/g, `${siteUrl}/img/selfmio-card-v1.png`)
     .replace(/__ROOT_REL__/g, rootRel).replace(/__IS_ROOT__/g, isRoot ? '1' : '0')
     .replace('__LANG_PATH_JSON__', () => JSON.stringify(LANG_PATH)).replace('__LANG_META_JSON__', () => JSON.stringify(LANG_META).replace(/</g, '\\u003c'))
     .replace('__JSON_LD__', () => jsonLd(L))
@@ -879,7 +881,7 @@ for (const L of locales) {
     .replace('__INTRO_HTML__', () => introBuilt)
     .replace(/__HREFLANG__/g, hreflangTags).replace(/__HEAD_EXTRA__/g, () => headExtraFor(L) + (film ? '<style>'+filmAsset('style.css')+'</style>' : ''))
     .replace(/__FONTS_HEAD__/g, () => fontsHead(f, L)).replace(/__FONT_HEAD__/g, f.head).replace(/__FONT_BODY__/g, f.body)
-    .replace(/__BRAND__/g, esc(L.brand)).replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
+    .replace(/__LANG_LABEL__/g, esc(L.ui.langLabel))
     .replace('__LANG_SWITCHER__', () => switcher).replace('__LANG_LINKS__', () => links).replace('__FLAG_SPRITE__', () => flagSprite(locales.map(x => x.lang)))
     .replace('__SOCIALS__', () => socials.html)
     .replace('__SOCIAL_CONTAINER__', socials.container).replace('__SOCIAL_ANCHOR__', socials.anchor)
