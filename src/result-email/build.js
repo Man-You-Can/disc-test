@@ -84,6 +84,8 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    const {shared,js}=writeForm(browser);
    const discCopy=require('../disc-overrides.json')[lang]?.email;
    const discJS=discCopy ? writeForm({...browser,...discCopy}).js : js;
+   const bigFiveCopy=require('../bigfive-email.json')[lang];
+   const bigFiveJS=bigFiveCopy ? writeForm({...browser,...bigFiveCopy}).js : js;
    const paths=pathsFor(L);
    for(const [key,sub] of Object.entries(paths)){
      const file=path.join(dir,sub,'index.html'),old=fs.readFileSync(file,'utf8');
@@ -91,7 +93,7 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
      if(!descriptor?.name || (key!=='disc' && key!=='anxiety' && (!descriptor.labels?.length || !descriptor.max)) ||
          !old.includes("window.resultEmailStep?.('"+key+"'") || !old.includes('</head>'))throw Error('Missing email completion hook '+key+' / '+lang);
      // IQ deliberately forbids external scripts. Keep its CSP intact.
-     const tag=key==='iq'?'<script>'+shared+'</script>':'<script defer src="/'+(key==='disc'?discJS:js)+'"></script>';
+     const tag=key==='iq'?'<script>'+shared+'</script>':'<script defer src="/'+(key==='disc'?discJS:key==='bigfive'?bigFiveJS:js)+'"></script>';
      if(enabled)fs.writeFileSync(file,old.replace('</head>',()=>tag+'</head>'));
    }
    const target=path.join(dir,'my-result');

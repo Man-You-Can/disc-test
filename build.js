@@ -2073,7 +2073,7 @@ for (const L of locales) {
         save:L.ui['share.title'], share:L.ui['share.profile'], copy:L.content.group.copyText, copied:L.ui['toast.copied'],
         manual:L.ui['toast.copyManual'], printNA:L.ui['toast.printNA'], discName:L.brand, footer:footShort(L,'../'),
         kit:facCopy(L) ? {h1:B.facilitatorKit.h1, text:B.facilitatorKit.tagline, more:B.facilitatorKit.more} : null};
-      const BT = { ui, situations: B.situations, redeem:packCopy(L)?B.reportPack.redeem:undefined, start: B.start, resume: B.resume, restart: B.restart, showLast: B.showLast, step: B.step, count: B.count, hint: B.hint, scale: B.scale,
+      const BT = { ui, lang:L.lang, situations: B.situations, redeem:packCopy(L)?B.reportPack.redeem:undefined, start: B.start, resume: B.resume, restart: B.restart, showLast: B.showLast, step: B.step, count: B.count, hint: B.hint, scale: B.scale,
         next: B.next, back: B.back, finish: B.finish, needAll: B.needAll, items: B.items, result: B.result, traits: B.traits, aspects: B.aspects,
         paper: B.paper && B.paper.entry && paperFiles[`big-five-test-${L.lang}.pdf`] ? B.paper.entry : undefined };   // ввод сумм с бланка (#paper, с 2026-11-16)
       // покупка расширенного отчёта под результатом (hasBfBuy): тексты формы — те же, что у отчёта DISC (homePay), имя — своя подсказка; листы образца — /bigfive/
@@ -2098,7 +2098,7 @@ for (const L of locales) {
         // ссылка на статью о черте), как сетка «16 профилей» у DISC; тексты — content.bigfive.traits и aspects (те же, что в результате теста)
         const LV = B.result.levels, capF = v => String(v).charAt(0).toUpperCase() + String(v).slice(1);
         const aspCards = x.cards === 'aspects' ? `<h2>${escFull(x.cardsTitle)}</h2><div class="bf-acards">` + BF_TRAITS.map(([k, as]) => { const T = B.traits[k];
-          return `<section class="bf-acard"><h3>${escFull(T.name)} <span>(${escFull(T.en)})</span></h3><p class="bf-awhat">${escFull(T.what)}</p><div class="bf-apair">` +
+          return `<section class="bf-acard"><h3>${escFull(T.name)}${T.en && !T.name.includes(T.en) ? ' <span>('+escFull(T.en)+')</span>' : ''}</h3><p class="bf-awhat">${escFull(T.what)}</p><div class="bf-apair">` +
             as.map(a => { const A = B.aspects[a]; return `<div><strong>${escFull(A.name)}</strong><p><b>${escFull(capF(LV[4]))}:</b> ${escFull(A.high)}</p><p><b>${escFull(capF(LV[0]))}:</b> ${escFull(A.low)}</p></div>`; }).join('') +
             `</div>` + (artBySlug[TRAIT_ART[k]] ? `<a class="bf-amore" href="../${TRAIT_ART[k]}/">${escFull(fmtT(AU.traitMore, { name: T.name }))} ${arrow(L)}</a>` : '') + `</section>`; }).join('') + `</div>` : '';
         const secs = x.sections.map((sec, i) => sectionsHtml([sec]) + (i === (aspCards ? 0 : 1) && x.sections.length > 3 ? cta('bf-article') : '') + (i === 0 ? aspCards : '')).join('');

@@ -8,7 +8,7 @@ function bigfivePrintHTML(c){
   var site=url.replace(/^https?:\/\//,'').replace(/\/$/,'');
   var bare=function(u){ return String(u).replace(/^https?:\/\//,'').replace(/\?.*$/,''); };
   var qrBox=function(u){ return '<div class="qr">'+qr(u,{dark:'#111'})+'</div>'; };
-  var link=function(u){ var b=esc(bare(u)); return '<a href="'+esc(u)+'">'+b+'</a>'; };
+  var link=function(u){ var b=esc(bare(u)); return '<a dir="ltr" href="'+esc(u)+'">'+b+'</a>'; };
   // номер утверждения на бланке — его место в порядке онлайн-теста (1–100)
   var pos={}; K.ORDER.forEach(function(id, i){ pos[id]=i+1; });
   var rev=function(id){ return +id.slice(2) > K.POS[id.slice(0,2)]; };
@@ -30,7 +30,7 @@ function bigfivePrintHTML(c){
     K.TRAITS.map(function(t){ return '<tr class="tr"><td><b>'+esc(B.traits[t[0]].name)+'</b></td>'+ranges(t[0], 20, 100, 20).map(function(x){ return '<td>'+x+'</td>'; }).join('')+'</tr>'+
       t[1].map(function(a){ return '<tr><td class="as">'+esc(B.aspects[a].name)+'</td>'+ranges(a, 10, 50, 10).map(function(x){ return '<td>'+x+'</td>'; }).join('')+'</tr>'; }).join(''); }).join('')+'</tbody></table>';
   var meaning='<div class="meaning">'+K.TRAITS.map(function(t){ var T=B.traits[t[0]];
-    return '<section class="mt"><h3>'+esc(T.name)+' <span>('+esc(T.en)+')</span></h3><p>'+esc(T.what)+'</p>'+t[1].map(function(a){ var A=B.aspects[a];
+    return '<section class="mt"><h3>'+esc(T.name)+(T.en && !T.name.includes(T.en) ? ' <span>('+esc(T.en)+')</span>' : '')+'</h3><p>'+esc(T.what)+'</p>'+t[1].map(function(a){ var A=B.aspects[a];
       return '<div class="ma"><b>'+esc(A.name)+'</b><p><em>'+esc(P.high)+':</em> '+esc(A.high)+'</p><p><em>'+esc(P.low)+':</em> '+esc(A.low)+'</p></div>'; }).join('')+'</section>'; }).join('')+'</div>';
   return '<!doctype html><html lang="'+L.lang+'" dir="'+L.dir+'"><head><meta charset="utf-8"><title>'+esc(P.title)+'</title><style>'+fontsCss+'\n'+CSS.replace('__FONT__',fontFamily)+'</style></head><body>'+
     // шапка с логотипом и адресом на каждом листе — как в бланке DISC (src/print.js)
@@ -64,7 +64,7 @@ var CSS='@page{size:A4;margin:8mm 13mm 12mm}*{box-sizing:border-box}body{font-fa
   '.items td{border-bottom:1px solid #e2e2e2;padding:0.62mm 0.5mm;vertical-align:middle}.items tr{break-inside:avoid}.items td.t{padding-inline-end:2mm}'+
   '.items td.o{text-align:center}.items td.o span{display:inline-block;width:5mm;height:5mm;line-height:4.6mm;border:1px solid #888;border-radius:50%;font-size:8pt;color:#555;text-align:center}'+
   // В этих переводах длинные подписи шкалы и вопросы. Все 100 строк помещаются на трёх листах.
-  'html[lang=tr] .items td{padding-block:.52mm}html[lang=id] .items td{padding-block:.35mm}'+
+  'html[lang=ru] .items td,html[lang=fr] .items td{padding-block:.44mm}html[lang=tr] .items td{padding-block:.52mm}html[lang=id] .items td{padding-block:.35mm}'+
   '.items tbody tr:nth-child(10n) td{border-bottom:1.2px solid #999}'+
   '.pb{break-before:page;page-break-before:always}'+
   '.score{width:100%;border-collapse:collapse;margin-top:2mm}.score th{font-size:8.5pt;font-weight:600;color:#555;text-align:start;padding:0 1mm 1mm}.score th.s{text-align:center;width:16mm;line-height:1.15}'+
