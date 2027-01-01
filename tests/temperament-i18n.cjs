@@ -66,24 +66,27 @@ console.log('SEO OK',urls.size,'URLs, metadata, canonical, hreflang, sitemap, JS
 async function checkProfiles(page,lang,url,fit){
   const copy=require('../src/locales/'+lang+'.json');
   require('../src/temperament/build').prepare(copy);
-  const {profiles,texts}=require('../src/typo')(copy).content.temperament;
+  const {profiles,texts,aspectCopy}=require('../src/typo')(copy).content.temperament;
   assert.equal(new Set(Object.values(profiles).map(p=>p[1])).size,9,lang);
   await page.setViewportSize({width:320,height:800});
+  async function showAnswers(sums){
+    const answers=bf.ORDER.map(id=>{
+      const k=id.slice(0,2),i=+id.slice(2);
+      if(!sums[k])return 0;
+      const score=Math.floor(sums[k]/10)+(i<=sums[k]%10?1:0);
+      return i<=bf.POS[k]?score:6-score;
+    }).join('');
+    await page.evaluate(a=>localStorage.setItem('disc.temperament.v1',JSON.stringify({v:1,a,done:true})),answers);
+  }
   for(const [x,EN,AS] of [['L',31,29],['M',36,32],['H',40,36]]){
     for(const [y,VO,WI] of [['L',32,33],['M',28,28],['H',23,24]]){
       const sums={EN,AS,VO,WI}, profile=profiles[x+y];
-      const answers=bf.ORDER.map(id=>{
-        const k=id.slice(0,2),i=+id.slice(2);
-        if(!sums[k])return 0;
-        const score=Math.floor(sums[k]/10)+(i<=sums[k]%10?1:0);
-        return i<=bf.POS[k]?score:6-score;
-      }).join('');
-      await page.evaluate(a=>localStorage.setItem('disc.temperament.v1',JSON.stringify({v:1,a,done:true})),answers);
+      await showAnswers(sums);
       await page.goto(url+'?profile='+x+y+'#result');
       await page.locator('#tp-heading').waitFor();
       assert.equal(await page.locator('#tp-heading').textContent(),profile[0]);
       const middle=x==='M'&&y!=='M'?texts.result11:y==='M'&&x!=='M'?texts.result12:'';
-      const reason=middle?' '+require('../src/result-copy')(lang).middle.replace('{axis}',middle):'';
+      const reason=middle?(['ja','zh','zh-hant'].includes(lang)?'':' ')+require('../src/result-copy')(lang).middle.replace('{axis}',middle):'';
       assert.equal(await page.locator('#tp-lead').textContent(),profile[1]+reason);
       for(let j=0;j<3;j++){
         await page.locator('.tp-tabs button').nth(j).click();
@@ -92,6 +95,18 @@ async function checkProfiles(page,lang,url,fit){
       }
       assert.doesNotMatch(await page.locator('#tp-result').innerText(),/undefined|\{\w+\}/);
       await fit('profile '+x+y);
+    }
+  }
+  // The larger of two very different aspect scores can still be in the middle band.
+  // Russian has separate comparisons instead of reusing individual aspect descriptions.
+  if(lang!=='ru'){
+    for(const [k,n] of Object.entries({AS:33,EN:35,VO:27,WI:29})){
+      await showAnswers({AS:24,EN:26,VO:17,WI:19,[k]:n});
+      await page.goto(url+'?aspect='+k+'#result');
+      await page.locator('#tp-heading').waitFor();
+      const selector=['AS','EN'].includes(k)?'#tp-extext':'#tp-sttext';
+      assert.equal(await page.locator(selector).textContent(),aspectCopy[k].M,lang+' '+k);
+      await fit('middle '+k);
     }
   }
 }

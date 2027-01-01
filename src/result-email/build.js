@@ -8,7 +8,7 @@ const copies=Object.fromEntries(read('copy.txt').split(/\r?\n/).map(line=>{
  if(v.length!==13 || v.some(s=>!s))throw Error('Missing result text '+key);
  return [key,v];
 }));
-const VERSION='2026-12-29.2';
+const VERSION='2027-01-01.1';
 const safe=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 function catalog(L){
  const C=L.content,ui=L.ui,lang=L.lang;
@@ -86,6 +86,8 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
    const discJS=discCopy ? writeForm({...browser,...discCopy}).js : js;
    const bigFiveCopy=require('../bigfive-email.json')[lang];
    const bigFiveJS=bigFiveCopy ? writeForm({...browser,...bigFiveCopy}).js : js;
+   const tempCopy=require('../temperament/copy').wording(L).email;
+   const tempJS=tempCopy ? writeForm({...browser,...tempCopy}).js : js;
    const paths=pathsFor(L);
    for(const [key,sub] of Object.entries(paths)){
      const file=path.join(dir,sub,'index.html'),old=fs.readFileSync(file,'utf8');
@@ -93,7 +95,7 @@ function publish({OUT,locales,pathsFor,pathOf,endpoint,token,enabled,newsletter,
      if(!descriptor?.name || (key!=='disc' && key!=='anxiety' && (!descriptor.labels?.length || !descriptor.max)) ||
          !old.includes("window.resultEmailStep?.('"+key+"'") || !old.includes('</head>'))throw Error('Missing email completion hook '+key+' / '+lang);
      // IQ deliberately forbids external scripts. Keep its CSP intact.
-     const tag=key==='iq'?'<script>'+shared+'</script>':'<script defer src="/'+(key==='disc'?discJS:key==='bigfive'?bigFiveJS:js)+'"></script>';
+     const tag=key==='iq'?'<script>'+shared+'</script>':'<script defer src="/'+(key==='disc'?discJS:key==='bigfive'?bigFiveJS:key==='temperament'?tempJS:js)+'"></script>';
      if(enabled)fs.writeFileSync(file,old.replace('</head>',()=>tag+'</head>'));
    }
    const target=path.join(dir,'my-result');

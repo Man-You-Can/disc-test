@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path');
 const bf = require('../bigfive');
 const guide = require('./guide');
+const { questionnaire, wording, merge } = require('./copy');
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
 const literal = data => JSON.stringify(data).replace(/</g,'\\u003c');
 const keys = id => ['EN','AS','VO','WI'].includes(id.slice(0,2));
@@ -21,7 +22,7 @@ function continuation(L) {
 }
 
 function page(L, esc, bigfiveCss) {
-  const t=L.content.temperament, B=L.content.bigfive;
+  const t=L.content.temperament, B=questionnaire(L);
   const result=read('result.html').replace(/\{\{(\w+)\}\}/g,(_,k)=>{
     if(!t.texts[k]) throw new Error('temperament: '+k);
     return esc(t.texts[k]);
@@ -66,6 +67,9 @@ function page(L, esc, bigfiveCss) {
 function prepare(L) {
   require('./localize').localize(L);
   const t=L.content.temperament;
+  const copy=wording(L);
+  t.paper.requestForm=merge(t.paper.requestForm||{},copy.form);
+  if(copy.letter) Object.assign(t.paper.letter,copy.letter);
   t.texts.you=L.lang==='ru'?'Вы':require('./lang/'+L.lang+'.json').you;
 }
 module.exports={catalog,continuation,page,prepare,menu:(L,label)=>guide(L).menu(label),

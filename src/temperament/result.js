@@ -2,18 +2,23 @@ function showTemperament(root,flow,L,B,current,remaining,completed,onNext,onRese
   const get=id=>root.querySelector('#tp-'+id), set=(id,v)=>{get(id).textContent=v};
   const {x,y,a}=current, xt=flow.band(x),yt=flow.band(y),id=xt+yt,line=L.profiles[id];
   const tabs=Array.from(root.querySelectorAll('.tp-tabs button'));
-  const detail=(texts,p,q,band)=>Math.abs(p-q)>=30&&flow.band(p)!==flow.band(q)?texts[p>q?'first':'second']:texts[band];
+  function detail(texts,p,q,band){
+    if(Math.abs(p-q)<30 || flow.band(p)===flow.band(q))return texts[band];
+    // A larger score may still be in the middle band. Keep the written comparisons in Russian.
+    const value=texts[p>q?'first':'second'];
+    return Object.hasOwn(L.aspectCopy,value)?L.aspectCopy[value][flow.band(Math.max(p,q))]:value;
+  }
   set('over',id==='MM'?L.over:id.includes('M')?L.two:L.one);
   set('heading',line[0]);
   const axis=id.indexOf('M');
-  const why=axis>=0 && id!=='MM' ? ' '+flow.format(L.middle,{axis:L.axes[axis]}) : '';
+  const why=axis>=0 && id!=='MM' ? (/^(ja|zh)/i.test(document.documentElement.lang)?'':' ')+flow.format(L.middle,{axis:L.axes[axis]}) : '';
   set('lead',line[1]+why);
   set('note',L.note);
   const units=new Intl.PluralRules(document.documentElement.lang).select(remaining);
   const unit=L.questionUnits?.[units==='one'?0:units==='few'?1:2]||'';
   set('brand',L.heading);
   set('next',(completed?L.fullLink:!remaining?L.check:remaining===60?L.cta:L.again)+(document.dir==='rtl'?' ←':' →'));
-  set('cap',!remaining?L.end:flow.format(L.free,{n:remaining,unit}));
+  set('cap',!remaining?(!completed&&L.allAnswered?flow.format(L.allAnswered,{n:100}):L.end):flow.format(L.free,{n:remaining,unit}));
   set('next-heading',completed?L.already:L.nextTitle);
   set('next-text',completed?L.alreadyText:flow.persistent?L.nextText:L.scoresOnly);
   get('prompts').hidden=completed||!flow.persistent;

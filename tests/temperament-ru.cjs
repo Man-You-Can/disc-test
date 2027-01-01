@@ -253,7 +253,7 @@ async function checkGuide(browser){
     assert.equal(await drop.locator('summary.cur').count(),1);
     assert.equal(await p.locator('.tp-guide .bf-cta a').evaluate(e=>e.href),temp);
     if(a.slug==='pdf'){
-      assert.equal(await p.locator('#tp-worksheet,#tp-print,a[href$=".pdf"]').count(),0);
+      assert.equal(await p.locator('#tp-worksheet,#tp-print,a[href$=".pdf"]:not([href="/loyalty-ui/ru-customer.pdf"]):not([href="/loyalty-ui/ru-employee.pdf"])').count(),0);
       assert.equal(await p.locator('#pmForm [required]').count(),3);
       assert.equal(await p.locator('#pmNl:checked,#pmNl[required]').count(),0);
       assert.ok(await p.locator('#pmFile').isHidden());

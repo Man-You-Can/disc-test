@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const facilitator=require('./bf-facilitator'), career=require('./bf-career');
+const { merge, wording }=require('./temperament/copy');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Same regional price tiers as the two Big Five kits. Product codes and files are separate.
 const products=[
@@ -11,17 +12,19 @@ function list(L,cfg,endpoint){
  const t=L.content.hrKits;
  if(!t||!endpoint)return [];
  return products.filter(p=>t[p.id]&&(p.id==='career'?L.content.careerTest:L.content.temperament)).map(p=>({
-   ...p, ...p.rate(L,cfg), page:p.root+'facilitator-kit/', copy:t[p.id]
+   ...p, ...p.rate(L,cfg), page:p.root+'facilitator-kit/', copy:t[p.id],
+   more:(p.id==='tempo' && wording(L).shop?.more)||L.content.bigfive.facilitatorKit.more
  }));
 }
 function card(p,L,e){
  const t=p.copy;
  return `<section class="service no-print"><div><h2>${e(t.name)}</h2><p>${e(t.lead)}</p>
-  <p><a class="more" href="../${p.page}">${e(L.content.bigfive.facilitatorKit.more)} ${L.dir==='rtl'?'←':'→'}</a></p></div><p class="price"><bdi>${e(p.cost)}</bdi></p></section>`;
+  <p><a class="more" href="../${p.page}">${e(p.more)} ${L.dir==='rtl'?'←':'→'}</a></p></div><p class="price"><bdi>${e(p.cost)}</bdi></p></section>`;
 }
 function render(p,L,endpoint,email,url,e){
  const {price,currency,sku,prefix,filename,copy:t}=p;
- const b=L.content.bigfive.facilitatorKit,c=L.content.hrKits.common;
+ const scoped=p.id==='tempo'?wording(L):{};
+ const b=merge(L.content.bigfive.facilitatorKit,scoped.shop),c=merge(L.content.hrKits.common,scoped.common);
  const cta=e(b.cta.replace('{cost}',p.cost));
  const file=p.id==='career'?'02-session.html':'02-room.html';
  const content=`<div class="career hrkit hr-${p.id}">

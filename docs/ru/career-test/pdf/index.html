@@ -1688,7 +1688,7 @@ initCommon({L:L, t:t, esc:esc, lsGet:lsGet, lsSet:lsSet, langHref:langHref, $:$,
     message(c.sending,'muted');
     try {
       const r=await post('',{action:'paperMail',token:c.token,product:c.product,lang:c.lang,to,role,
-        consent:true,consentV:c.version,subscribe});
+        consent:true,consentV:c.version,subscribe,...(subscribe&&c.newsletterEdition?{newsletterEdition:c.newsletterEdition}:{})});
       const j=await r.json();
       if(!r.ok||!j.ok) throw Error();
       message(c.sent.replace('{email}',()=>to),'ok');

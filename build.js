@@ -360,7 +360,10 @@ const policyPurchase = L => { const po = L.content.policy, add = [].concat(po.pu
   if (payEndpoint && po.purchaseCareer) add.push(po.purchaseCareer);
   if (duoCopy(L)) add.push(duoCopy(L).privacyNote);
   const hr=hrProducts(L);
-  if(hr.length) add.push(hr.map(p=>p.copy.name).join(' / ')+' · '+L.content.hrKits.common.termsNote);
+  if(hr.length) {
+    const terms=hr.some(p=>p.id==='tempo') && require('./src/temperament/copy').wording(L).common?.termsNote;
+    add.push(hr.map(p=>p.copy.name).join(' / ')+' · '+(terms||L.content.hrKits.common.termsNote));
+  }
   return add.length ? Object.assign({}, po.purchase, { p: po.purchase.p.concat(add) }) : po.purchase; };
 // Набор ведущего (/kit/, с 2026-10-25; пока только русская версия): сценарий занятия, слайды, таблица группы, карта команды и карточки —
 // платные файлы в private/kit (вне репозитория), на странице — описание, картинки-образцы src/assets/kit/<язык>-*.jpg и заявка через форму
@@ -1743,7 +1746,7 @@ for (const L of locales) {
         }
         for(const p of hrProducts(L))offers.push({id:'guide-'+p.id,facilitator:true,tags:p.id==='career'?'career training':'training',
           name:p.copy.name,price:p.cost,info:p.copy.meta,lead:p.copy.lead,href:'../'+p.page,
-          action:C.bigfive.facilitatorKit.more,image:p.id==='career'?'sign':'pulse'});
+          action:p.more,image:p.id==='career'?'sign':'pulse'});
         if(C.group&&L.ui['nav.group'])offers.push({id:'group',tags:'training',name:C.group.h1,lead:C.group.lead,
           price:require('./src/locales/cabinet/'+L.lang+'.json').free,href:'../group/',action:t('nav.group'),image:'grid'});
       }
@@ -2679,7 +2682,13 @@ for (const L of locales) {
   const paper = L.content.paper, bfGuide = L.content.bigfive.paperPage.sections[0];
   mailData[L.lang].paper = {copy:paper.mail, letter:paper.letter, online:urlOf(L.lang)+'?ref=mail',
     bigfive:{guideTitle:bfGuide.h,guide:bfGuide.p}, download:L.ui['pages.pdf.download']};
-  if (L.content.temperament) mailData[L.lang].paper.temperament=L.content.temperament.paper.letter;
+  if (L.content.temperament) {
+    const { wording, newsletterEdition } = require('./src/temperament/copy');
+    const t=L.content.temperament.paper;
+    mailData[L.lang].paper.temperament={...t.letter,
+      download:wording(L).download||L.ui['pages.pdf.download'],
+      newsletter:t.requestForm?.newsletter||paper.mail.newsletter,newsletterEdition};
+  }
   // покупка набора ведущего на сайте (hasKitBuy, с 2026-11-06): название и цена для платёжной страницы и чека, письмо со ссылками на файлы и адреса страниц для него
   if (L.content.careerTest) mailData[L.lang].paper.career=careerGuide(L).paper;
   if (hasKitBuy(L)) { const home = urlOf(L.lang);

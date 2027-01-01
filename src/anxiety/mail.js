@@ -1,7 +1,7 @@
 'use strict';
 // Static guide only. This template has no score input and is never part of my-result.
 const fs=require('node:fs'),path=require('node:path');
-const version='2026-12-29.2';
+const version='2027-01-01.1';
 const translations=Object.fromEntries(fs.readFileSync(path.join(__dirname,'mail.txt'),'utf8').trim().split(/\r?\n/).map(line=>{
  const [lang,...items]=line.split('|');
  if(items.length!==4||items.some(x=>!x)||!items[2].includes('{email}'))throw Error('Missing GAD-7 mail copy: '+lang);

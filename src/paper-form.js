@@ -34,7 +34,7 @@ function initPaper(c) {
     message(c.sending,'muted');
     try {
       const r=await post('',{action:'paperMail',token:c.token,product:c.product,lang:c.lang,to,role,
-        consent:true,consentV:c.version,subscribe});
+        consent:true,consentV:c.version,subscribe,...(subscribe&&c.newsletterEdition?{newsletterEdition:c.newsletterEdition}:{})});
       const j=await r.json();
       if(!r.ok||!j.ok) throw Error();
       message(c.sent.replace('{email}',()=>to),'ok');
@@ -86,8 +86,9 @@ const css = `
 `;
 function render({L,product,esc,pd,meta,endpoint,token,version}){
   const mail=L.content.paper.mail;
-  const m=product==='temperament'?{...mail,...L.content.temperament.paper.requestForm}:mail;
-  const download=L.ui['pages.pdf.download'];
+  const { merge, wording } = require('./temperament/copy');
+  const m=product==='temperament'?merge(mail,L.content.temperament.paper.requestForm):mail;
+  const download=(product==='temperament' && wording(L).download)||L.ui['pages.pdf.download'];
   const [stem,prefix] = {disc:['disc',''],bigfive:['big-five','bf-'],temperament:['temperament','tp-'],career:['career','career-'],attachment:['attachment','attachment-']}[product];
   const options=Object.entries(m.roles).map(([v,label])=>`<option value="${v}">${esc(label)}</option>`).join('');
   const html=`<div id="paper-request" class="paper-form no-print">
@@ -106,6 +107,7 @@ function render({L,product,esc,pd,meta,endpoint,token,version}){
     <p class="small sendstatus ym-hide-content" id="pmStatus" role="status" aria-live="polite" hidden></p>
   </div>`;
   const c={product,lang:L.lang,endpoint,token,version,prefix,name:stem+'-test-'+L.lang+'.pdf',
+    newsletterEdition:product==='temperament'?require('./temperament/copy').newsletterEdition:undefined,
     download,confirm:m.confirm,expired:m.expired,sending:m.sending,sent:m.sent,failed:m.failed};
   return {html,css,js:'('+initPaper.toString()+')('+JSON.stringify(c).replace(/</g,'\\u003c')+');\n'};
 }

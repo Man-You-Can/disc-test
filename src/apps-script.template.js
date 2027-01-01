@@ -351,22 +351,24 @@ function composeSubscribeMail(lang, url) {
 }
 
 // Только запрошенный тест и памятка. В письмо не попадают платные материалы или реклама.
-function composePaperMail(lang, product, link, unsubUrl) {
+function composePaperMail(lang, product, link, unsubUrl, newsletterEdition) {
   var L = DATA[lang], P = L.paper, M = P.copy, big = product === 'bigfive';
   var custom = product === 'temperament' || product === 'career';
   var X = custom ? P[product] : big ? P.bigfive : P.letter, vars = {test: custom ? X.name : big ? 'Big Five' : 'DISC', online:P.online};
-  var intro = custom && X.intro || fmt(M.intro,vars), guide = X.guide.map(function(g){return fmt(g,vars);});
+  var download = product === 'temperament' && X.download || P.download;
+  var newsletter = product === 'temperament' && (newsletterEdition === undefined || newsletterEdition === X.newsletterEdition) && X.newsletter || M.newsletter;
+  var intro = fmt(custom && X.intro || M.intro,vars), guide = X.guide.map(function(g){return fmt(g,vars);});
   var html = '<!doctype html><html lang="' + lang + '" dir="' + (L.dir || 'ltr') + '"><body style="background:#f3f4f6;padding:20px">' +
     '<div style="max-width:540px;margin:auto;background:white;color:#1b2027;padding:24px;border-radius:12px;font:16px/1.5 Arial,sans-serif">' +
     '<p style="margin:0 0 16px">' + mailLogo() + '</p>' +
     '<b>' + esc(custom ? X.title : vars.test) + '</b><p>' + esc(intro) + '</p><p><a style="display:inline-block;background:#1b2027;color:white;text-decoration:none;padding:12px 20px;border-radius:8px" href="' +
-    esc(link) + '">' + esc(P.download) + '</a></p>' +
+    esc(link) + '">' + esc(download) + '</a></p>' +
     '<h3>' + esc(X.guideTitle) + '</h3><ol>' + guide.map(function(g){return '<li>' + esc(g) + '</li>';}).join('') + '</ol>' +
-    (unsubUrl ? '<p style="font-size:14px">' + esc(M.newsletter) + ' <a href="' + esc(unsubUrl) + '">' + esc(M.unsubscribe) + '</a></p>' : '') +
+    (unsubUrl ? '<p style="font-size:14px">' + esc(newsletter) + ' <a href="' + esc(unsubUrl) + '">' + esc(M.unsubscribe) + '</a></p>' : '') +
     '</div></body></html>';
-  var text = intro + '\n\n' + P.download + '\n' + link + '\n\n' + X.guideTitle + '\n' + guide.join('\n') +
-    (unsubUrl ? '\n\n' + M.newsletter + '\n' + M.unsubscribe + ' ' + unsubUrl : '');
-  return {subject:custom && X.subject || fmt(M.subject,vars),html:html,text:text};
+  var text = intro + '\n\n' + download + '\n' + link + '\n\n' + X.guideTitle + '\n' + guide.join('\n') +
+    (unsubUrl ? '\n\n' + newsletter + '\n' + M.unsubscribe + ' ' + unsubUrl : '');
+  return {subject:fmt(custom && X.subject || M.subject,vars),html:html,text:text};
 }
 
 /**

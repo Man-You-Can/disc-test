@@ -1,6 +1,7 @@
 'use strict';
 // The questionnaire, trait descriptions and response anchors come from the same
 // language as the full test. Only the interpretation of the pair is specific here.
+const { questionnaire, wording } = require('./copy');
 const reference = require('./guide.ru.json');
 const corners = ['HH','HL','LH','LL'];
 const nearby = {MH:['HH','LH'], ML:['HL','LL'], HM:['HH','HL'], LM:['LH','LL']};
@@ -10,7 +11,7 @@ const bands = (low,mid,high) => ({L:low,M:mid,H:high});
 const values = o => bands(o.low,o.mid,o.high);
 
 function localize(L) {
-  const b=L.content.bigfive, r=b.result, a=b.aspects, t=b.traits;
+  const b=questionnaire(L), r=b.result, a=b.aspects, t=b.traits;
   if (L.lang==='ru') return;
   const w=require('./lang/'+L.lang+'.json');
   const join=(...s)=>s.join(/^(ja|zh)/.test(L.lang)?'':' ');
@@ -38,7 +39,7 @@ function localize(L) {
   const facts=[w.count,w.steps,b.facts[2]], privacy=b.facts[3], heading=r.eyebrow;
   const cta=w.continue, resume=n=>b.resume.replace('{total}',String(n));
   const resultInfo=join(w.reading,w.middle), introNext=join(w.compare,w.carry);
-  const paper={requestForm:w.requestForm,revision:'2026-12-22',privacy:w.requestForm?.lead||L.content.paper.mail.lead,
+  const paper={requestForm:w.requestForm,revision:'2026-12-22',privacy:w.requestForm?.lead||wording(L).form?.lead||L.content.paper.mail.lead,
     letter:{name:w.mailName||name,title:name,guideTitle:w.guideTitle,guide:[w.print,w.answer,w.score],
       ...(w.mailIntro?{intro:w.mailIntro}:{}),...(w.mailSubject?{subject:w.mailSubject}:{})}};
   const axes=t.E.name+' {x} · '+w.stability+' {y}';
@@ -46,7 +47,7 @@ function localize(L) {
     nav,name,title,description,lead,facts,types,privacy,paper,footer:w.count+' · '+b.facts[2],footPrivacy:privacy,
     aboutBody:w.aboutBody||lead,aboutCarry:w.aboutCarry||w.carry,
     home:{name,text:join(description,w.count+' · '+b.facts[2]),button:b.start},
-    catalog:{text:description,facts,button:b.start,choose:join(w.lead,w.carry)},
+    catalog:{text:description,facts,button:b.start,choose:L.lang==='es'?join(w.aboutBody,w.aboutCarry):join(w.lead,w.carry)},
     typeList:corners.map(id=>[w[id],w.profiles[id].summary]),
     start:b.start,more:w.results,resultInfo,introNext,method:w.what,methodText:join(w.model,w.limits),
     repeat:r.again,resume:resume(40),show:b.showLast,fromFull:w.saved,saved:w.savedNote+'{date}',date:' · {date}',
@@ -54,12 +55,12 @@ function localize(L) {
     noStorage:w.temporary,thisTab:w.temporary,conflict:w.conflict,separate:b.home.name,stale:w.stale,retry:w.reload,
     resetText:w.reset,confirm:b.restart,cancel:b.back,allSame:w.uniform,check:w.review,done:b.finish,
     pause:w.back,cta,free:w.left,big:w.credited,again:cta,nextQuestions:[w.q1,w.q2,w.q3],
-    scoresOnly:w.offline,end:w.complete,heading,continueIntro:w.counted,continuing:w.continue+' ({n}/100)',
+    scoresOnly:w.offline,end:w.complete,allAnswered:w.credited,heading,continueIntro:w.counted,continuing:w.continue+' ({n}/100)',
     returnLink:w.back,notHere:w.absent,reminder:w.counted,miss:w.miss,finish:b.finish,full:r.summary,
     note:r.scaleCap,mapLabel:'{name}. '+axes,zones:bands(r.levels[0],r.levels[2],r.levels[4]),
     why:t.E.name+' {x} ({ex}) · '+w.stability+' {y} ({st})',
-    ex:{...values(t.E),first:a.EN.high,second:a.AS.high},
-    st:{...bands(t.N.high,t.N.mid,t.N.low),first:a.VO.high,second:a.WI.high},
+    ex:{...values(t.E),first:'EN',second:'AS'},
+    st:{...bands(t.N.high,t.N.mid,t.N.low),first:'VO',second:'WI'},
     aspectCopy:Object.fromEntries(['EN','AS','VO','WI'].map(k=>[k,values(a[k])])),
     profiles,texts:Object.fromEntries(texts.map((v,i)=>['result'+(i+1),v]))
   };
@@ -67,7 +68,7 @@ function localize(L) {
 
 function directory(L) {
   if(L.lang==='ru')return reference;
-  const w=require('./lang/'+L.lang+'.json'), b=L.content.bigfive, ui=b.articlesUi;
+  const w=require('./lang/'+L.lang+'.json'), b=questionnaire(L), ui=b.articlesUi;
   const {traits:t,aspects:a}=b;
   const [profileTitle,workTitle,relationshipsTitle,resultsTitle,mixedTitle]=w.pageTitles;
   const join=(...s)=>s.join(/^(ja|zh)/.test(L.lang)?'':' ');

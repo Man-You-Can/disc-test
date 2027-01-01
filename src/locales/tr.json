@@ -1316,7 +1316,7 @@
           },
           "temperament": {
             "question": "İki mizaç tipinin özelliklerini birden taşıyabilir miyim?",
-            "result": "Dört mizaç tipinin yer aldığı haritadaki konumunuz"
+            "result": "Dört mizaç tipinin haritasındaki yeriniz"
           },
           "attachment": {
             "question": "İlişkimde yakınlığa ve mesafeye nasıl tepki veriyorum?",
@@ -1340,10 +1340,10 @@
           "title": "Ücretsiz mizaç testi ve dört mizaç tipinin haritası",
           "description": "40 soruyu yanıtlayın, mizaç haritasındaki yerinizi görün ve kendinizi neden iki tipe birden yakın hissedebileceğinizi keşfedin.",
           "heading": "Hem sanguinik hem flegmatik özellikler taşıyabilir miyim?",
-          "example": "Haritanın üst kısmında ortada yer alan nokta, genellikle sakin kalabildiğinizi gösterir. Arkadaşlarınızla sohbeti yönlendirirken yeni bir ortamda önce dinlemeyi tercih edebilirsiniz.",
+          "example": "Haritanın üst kısmında, ortaya yakın bir nokta genellikle sakin kalabildiğinizi gösterir. Arkadaşlarınızla sohbeti yönlendirirken yeni bir ortamda önce dinlemeyi tercih edebilirsiniz.",
           "question": "Hangi mizacın daha baskın olduğunu nasıl anlarım?",
-          "answer": "Planların aniden değiştiği iki toplantıyı hatırlayın. İlk öneriyi kim sundu? Yeniden sakinleşmeniz ne kadar sürdü? Bu sorular, konuşmada inisiyatif almakla değişime verdiğiniz tepkiyi ayrı ayrı değerlendirmenizi sağlar.",
-          "context": "DISC Test ekibi BFAS maddelerini çevirdi ve bu haritayı hazırladı. Harita ve açıklaması ücretsizdir."
+          "answer": "Planların aniden değiştiği iki toplantıyı hatırlayın. Başka bir çözüm öneren ilk kişi kimdi? Yeniden sakinleşmeniz ne kadar sürdü? Bu iki soru, ne kadar sık inisiyatif aldığınızı ve değişime nasıl tepki verdiğinizi ayrı ayrı değerlendirmenize yardımcı olur.",
+          "context": "BFAS maddelerini çevirdik ve bu haritayı hazırladık. Harita ve açıklaması ücretsizdir."
         },
         "career": {
           "privacy": "Ücretsiz sonuç tarayıcınızda saklanır. Rapor sipariş ederseniz raporu hazırlayıp göndermek için gereken bilgileri alırız.",
@@ -4223,7 +4223,7 @@
         "WI1": "İçim kuşkularla doludur.",
         "WI2": "Kendimi kolayca tehdit altında hissederim.",
         "WI3": "Çeşitli konularda endişelenirim.",
-        "WI4": "Çabuk cesaretim kırılır.",
+        "WI4": "Cesaretim çabuk kırılır.",
         "WI5": "Olaylar karşısında bunalırım.",
         "WI6": "Pek çok şeyden korkarım.",
         "WI7": "Nadiren kendimi hüzünlü hissederim.",
@@ -4276,7 +4276,7 @@
         "EN4": "Çok eğlenirim.",
         "EN5": "Çok gülerim.",
         "EN6": "Beni tanımak zordur.",
-        "EN7": "İnsanları belli bir mesafede tutarım.",
+        "EN7": "İnsanlarla arama mesafe koyarım.",
         "EN8": "Kendimle ilgili pek az şey anlatırım.",
         "EN9": "Ortamdaki heyecana nadiren kapılırım.",
         "EN10": "Çok coşkulu biri değilim.",
@@ -4923,16 +4923,16 @@
         "app": "Dijital çalışma defteri"
       },
       "tempo": {
-        "lead": "Ekibinizle iletişim temposunu ele alın. Katılımcılar iş yerinden bir sahneyi iki kez canlandırır ve planlar değiştiğinde nasıl davranacaklarını kararlaştırır.",
+        "lead": "Ekibinizle iş yerinde mesajlara ne zaman ve nasıl yanıt vereceğinizi konuşun. Katılımcılar iş hayatından bir örneği iki kez canlandırır ve planlar değiştiğinde nasıl davranacaklarını kararlaştırır.",
         "meta": "3–12 kişi için 45 dakika veya 6–18 kişi için 90 dakika",
-        "paper": "19 sayfada süreleri belirtilmiş iki oturum planı, 12 rol kartı, 4 çalışma kâğıdı ve ekip kuralı için bir afiş bulunur.",
+        "paper": "19 sayfalık kılavuzda süreleri belirtilmiş iki oturum planı, 12 rol kartı, 4 çalışma kâğıdı ve ekibin aldığı ortak kararı yazabileceği bir afiş bulunur.",
         "tool": "Sahneyi gösterin, zamanlayıcıyı başlatın ve beklenmedik gelişmeyi açıklayın. Bir hafta sonra değerlendirmek için ortak kararı kaydedin.",
-        "terms": "Kişilik eğitimi için takım çalışması e-kitabı, kartlar, çalışma sayfaları ve PDF'de afiş ile HTML'de eğitmen ekranı içerir. Eğitimi yürütme ve kişisel raporlar fiyata dahil değildir.",
-        "sample": "10:00'da «Hemen hesaba bakın» mesajı geliyor. Alıcı 10:40'a kadar toplantıyı sürdürüyor. Ardından müşteri 10:50'e kadar sonucu istiyor. Ne cevap verilir?",
-        "try": "Alındığını onaylamayı tamamlama süresinden ayırın. Kimin yerini bulacağını ve başka bir koleginin görevi kabul ettiğini ne zaman bildireceğini onaylayın.",
-        "name": "Mizaç Eğitmen Seti",
+        "terms": "Mizaç atölyesi için hazırlanan dijital sette PDF biçiminde bir kılavuz ve HTML biçiminde bir yürütücü ekranı bulunur. Kılavuzda rol kartları, çalışma kâğıtları ve bir afiş yer alır. Atölyenin yürütülmesi ve kişisel raporlar fiyata dahil değildir.",
+        "sample": "Saat 10:00’da “Hesaplamayı acilen kontrol eder misiniz?” diye bir mesaj alıyorsunuz. Saat 10:40’a kadar bir toplantıyı yönetiyorsunuz. Ardından müşteri sonucu saat 10:50’ye kadar istiyor. Ne yanıt verirsiniz?",
+        "try": "Önce mesajı aldığınızı bildirin. Ardından işi ne zaman bitirebileceğinizi söyleyin. Görevi devralacak kişiyi kim bulacak? Bu kişi görevi kabul edince mesajı gönderene kim, ne zaman haber verecek? Birlikte kararlaştırın.",
+        "name": "Mizaç atölyesi için yürütücü seti",
         "title": "Çalışma temposunda anlaşmak",
-        "app": "Eğitmen ekranı"
+        "app": "Atölye yürütücüsünün ekranı"
       },
       "common": {
         "audience": "Eğitmenler ve İnsan Kaynakları için",

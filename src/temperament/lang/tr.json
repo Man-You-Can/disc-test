@@ -2,7 +2,7 @@
   "nav": "Mizaç",
   "name": "Mizaç testi",
   "title": "Ücretsiz mizaç testi: 40 soruda mizacınızı keşfedin",
-  "description": "Sanguinik, kolerik, flegmatik veya melankolik misiniz? Mizaç haritasındaki yerinizi görün, iş ve ilişkileriniz için pratik öneriler alın.",
+  "description": "Sanguinik, kolerik, flegmatik veya melankolik misiniz? Mizaç haritasındaki yerinizi görün. İş hayatınız ve ilişkileriniz için pratik öneriler alın.",
   "lead": "Planlar değiştiğinde hemen biriyle konuşmak mı istersiniz, yoksa önce kendi başınıza düşünmeyi mi tercih edersiniz? İnsanlarla nasıl iletişim kurduğunuzu ve baskı altında nasıl tepki verdiğinizi keşfedin.",
   "count": "40 soru",
   "steps": "4 adım",
@@ -20,8 +20,8 @@
   "what": "Mizaç nedir?",
   "model": "İnsanlarla ne kadar kolay iletişim kurduğunuz ve olaylara ne kadar yoğun tepki verdiğiniz mizacınız hakkında ipucu verir. BFAS ölçeklerinden alınan 40 ifadeyle dışa dönüklüğü ve nevrotikliği ölçüyoruz. Haritada nevrotiklik ölçeğini tersine çevirerek duygusal dengeyi gösteriyoruz.",
   "limits": "Sonuçlarınız, Weisberg, DeYoung ve Hirsh’in 2011 yılında İngilizce konuşan katılımcılarla yaptığı araştırmaya göre yaklaşık olarak değerlendirilir. Dört mizaç tipine ilişkin yorumumuzun geçerliliği ayrıca sınanmamıştır. Sonucu tanı koymak veya işe alım kararı vermek için kullanmayın.",
-  "reading": "Haritadaki noktanız sağa yaklaştıkça iletişimde ilk adımı atma eğiliminiz artar. Noktanız ne kadar yukarıdaysa baskı altında o kadar sakin kalma eğilimindesiniz. Haritada ideal bir yer yoktur.",
-  "middle": "36 ile 64 arasındaki puanlar orta aralıkta yer alır. Puanlarınızdan biri bu aralıktaysa kendinizi iki tipin tarifinde de bulabilirsiniz. İkisi de bu aralıktaysa tek bir tip öne çıkmaz.",
+  "reading": "Noktanız haritada ne kadar sağdaysa başkalarıyla iletişim kurarken ilk adımı atmaya o kadar yatkınsınız. Noktanız ne kadar yukarıdaysa baskı altında o kadar sakin kalırsınız. Haritada ideal bir yer yoktur.",
+  "middle": "36 ile 64 arasındaki puanlar orta aralıkta yer alır. Puanlarınızdan biri bu aralıktaysa komşu iki mizaç tipinin özelliklerini kendinizde görebilirsiniz. İkisi de bu aralıktaysa tek bir tip öne çıkmaz.",
   "example": "Örneğin dışa dönüklük puanınız 75, duygusal denge puanınız 50 ise profiliniz sanguinik ve kolerik tiplerin arasında kalır. Planlar son anda değiştiğinde nasıl tepki verirsiniz?",
   "map": "Mizaç haritası",
   "results": "Sonucunuzu nasıl yorumlayabilirsiniz?",
@@ -41,28 +41,28 @@
   "left": "Ücretsiz · Kalan soru sayısı: {n}",
   "credited": "100 sorudan {n} tanesini yanıtladınız",
   "saved": "Büyük Beşli sonucuma göre mizacımı göster",
-  "conflict": "Büyük Beşli testine ayrıca başladıysanız o testteki yanıtlarınız kayıtlı kalır.",
+  "conflict": "Ayrı olarak başladığınız Büyük Beşli testine de dönebilirsiniz. O testteki yanıtlarınız kayıtlı kalır.",
   "stale": "Yanıtlar başka bir sekmede değişti. Sayfayı yenileyin.",
-  "reset": "Baştan başlarsanız bu testte verdiğiniz yanıtlar ve devamında yanıtladığınız Büyük Beşli sorularına ait kayıtlar silinir.",
-  "uniform": "40 ifadenin tümü için aynı seçeneği işaretlediniz. Bazı ifadeler birbirinin zıddı. Lütfen yanıtlarınızı kontrol edin.",
+  "reset": "Baştan başlarsanız bu denemedeki yanıtlarınız silinir. Büyük Beşli testine devam ederken verdiğiniz ek yanıtlar da silinir. Daha önce kaydedilmiş Büyük Beşli sonucunuz varsa korunur.",
+  "uniform": "40 ifadenin tümü için aynı seçeneği işaretlediniz. Bazı ifadeler birbirinin zıddı. Tüm yanıtlarınız aynı olduğunda sonuç gösteremiyoruz. Lütfen yanıtlarınızı kontrol edin.",
   "complete": "Büyük Beşli testini tamamladınız.",
   "absent": "Bu tarayıcıda mizaç testine ait yanıt bulunamadı.",
   "temporary": "Sekmeyi açık tutun. Sayfayı yenilerseniz ilerlemeniz kaybolabilir.",
   "pdf": "Yazdırılabilir mizaç testi (PDF)",
-  "pdfIntro": "40 soruyu ve puanlama anahtarını e-postayla alın. Üçüncü sayfadaki tabloyu kullanarak internet bağlantısı olmadan da sonucunuzu öğrenebilirsiniz.",
+  "pdfIntro": "40 soru ve puanlama anahtarı içeren PDF dosyasının bağlantısını e-postayla alın. Üçüncü sayfadaki tabloyu kullanarak internet bağlantısı olmadan da sonucunuzu öğrenebilirsiniz.",
   "print": "İlk iki sayfayı yazdırın. Puanları hesaplarken üçüncü sayfayı elinizin altında bulundurun.",
-  "answer": "Her satırda, sizi en iyi anlatan seçeneğe karşılık gelen sayıyı (1–5) daire içine alın.",
-  "score": "3. sayfadaki puanlama anahtarını kullanın. Her sütundaki puanları toplayın. İki sütundan elde ettiğiniz sonuçları toplayarak o ölçeğin puanını bulun.",
-  "reverse": "② numaralı sütunda işaretlediğiniz her sayıyı 6’dan çıkarın. Örneğin 4’ü işaretlediyseniz 2 puan yazın.",
+  "answer": "Her ifadenin size genellikle ne kadar uyduğunu düşünün. Her satırda 1 ile 5 arasında bir sayıyı daire içine alın.",
+  "score": "3. sayfadaki sütunlarda soru numaraları yer alır. ① numaralı sütundaki sorular için işaretlediğiniz sayıları olduğu gibi alın. ② numaralı sütundakiler için her sayıyı 6’dan çıkarın. Her ölçekte sütunları ayrı ayrı toplayın. İki ara toplamı birbirine ekleyin.",
+  "reverse": "Örneğin 4 yanıtı, ① numaralı sütundaki sorularda 4 puan, ② numaralı sütundaki sorularda 2 puan değerindedir.",
   "sum": "Ara toplam",
-  "match": "Dışa dönüklük puanınıza karşılık gelen sütunla duygusal denge puanınıza karşılık gelen satırın kesiştiği hücrede mizaç tipinizi bulabilirsiniz.",
+  "match": "Önce dışa dönüklük puanınızın bulunduğu sütunu, ardından duygusal denge puanınızın bulunduğu satırı bulun. Mizaç tipinizi satırla sütunun kesiştiği kutuda görebilirsiniz.",
   "typeIntro": "Haritanın her köşesi bir mizaç tipini temsil eder. Dışa dönük iki tipin baskı altında nasıl farklı tepkiler verdiğine bakın.",
-  "mixture": "Misafir ağırlamayı sevip ertesi gün sessizliğe ihtiyaç duyabilirsiniz. Her davranışın bir ayda ne sıklıkta ortaya çıktığını düşünün.",
+  "mixture": "Misafir ağırlamaktan hoşlanıp ertesi gün biraz sessizlik isteyebilirsiniz. Son bir ayı düşünün. Ne zaman başkalarıyla birlikte olmak, ne zaman yalnız kalmak istediniz?",
   "exampleWork": "Bir sonraki toplantıda ne zaman konuştuğunuzu ve başkalarını dinleyince fikrinizin nasıl değiştiğini not edin.",
   "exampleLove": "Zor bir günün sonunda neye ihtiyaç duyduğunuzu birbirinize sorun. Bir öneri mi, sizi dinleyecek biri mi, yoksa biraz yalnız kalmak mı iyi gelir?",
   "faq": "Mizaç testi hakkında sorular",
   "retake": "Sonucum değişebilir mi?",
-  "retakeAnswer": "Uykunuz, stres düzeyiniz ve aklınızdaki durum yanıtlarınızı etkileyebilir. Sınıra yakın bir puanda küçük bir fark bile tipin adını değiştirebilir. İki puanınızın da ne kadar değiştiğine bakın.",
+  "retakeAnswer": "Uyku düzeniniz, stres düzeyiniz ve yanıt verirken aklınızda olan durum sonucunuzu etkileyebilir. Puanınız sınır değerine yakınsa küçük bir değişiklik bile sonuçta farklı bir mizaç tipinin öne çıkmasına yol açabilir. İki puanınızın da ne kadar değiştiğine bakın.",
   "privacyQuestion": "Yanıtlarım nerede saklanıyor?",
   "freeQuestion": "Sonucumu ücretsiz görebilir miyim?",
   "profiles": {
@@ -73,20 +73,20 @@
       "stress": "Ekibi rahatlatmadan önce neyin ters gidebileceğini not edin."
     },
     "HL": {
-      "summary": "Çoğu zaman ilk adımı siz atarsınız. Bir engelle karşılaştığınızda sert tepki verebilirsiniz.",
+      "summary": "Çoğu zaman ilk adımı siz atarsınız. Bir engelle karşılaştığınızda yoğun bir duygusal tepki verebilirsiniz.",
       "work": "Konuyu kapatmadan önce farklı düşünen biri olup olmadığını sorun.",
       "relationships": "İhtiyacınızı tek cümlede söyleyin ve yanıtı bekleyin.",
-      "stress": "Taslak yanıtınızı kısa bir yürüyüşten sonra tekrar okuyun."
+      "stress": "Yanıtınızı önce taslak olarak yazın. Kısa bir yürüyüşten sonra tekrar okuyun."
     },
     "LH": {
       "summary": "Genellikle önce dinler, düzeniniz değişince sakin kalırsınız.",
       "work": "Fikrinizin ele alınması için önerinizi toplantıdan önce iletin.",
       "relationships": "Çok açık görünse bile neye değer verdiğinizi söyleyin.",
-      "stress": "Sessiz kalan bir ekip arkadaşınıza değişim konusunda yardım isteyip istemediğini sorun."
+      "stress": "Ekipte sessiz kalan birine, değişikliğe uyum sağlamak için yardıma ihtiyacı olup olmadığını sorun."
     },
     "LL": {
       "summary": "Küçük grupları tercih edebilir, gergin bir konuşmayı uzun süre düşünebilirsiniz.",
-      "work": "Gündemi isteyin ve dile getirmek istediğiniz bir noktayı hazırlayın.",
+      "work": "Toplantı gündemini isteyin ve söz aldığınızda söylemek istediğiniz bir şeyi önceden düşünün.",
       "relationships": "Kısa bir yanıtı yorumlamadan önce ne anlama geldiğini sorun.",
       "stress": "Kesin olarak bildiklerinizi sizi kaygılandıran olasılıklardan ayırın. Şimdi atabileceğiniz küçük bir adım seçin."
     }
@@ -96,7 +96,7 @@
   "review": "Yanıtları kontrol et",
   "mailName": "mizaç testi",
   "compareTitle": "Mizaç ve Büyük Beşli testleri neyi ölçer?",
-  "guideTitle": "Testi kâğıt üzerinde nasıl çözebilirsiniz?",
+  "guideTitle": "Basılı test nasıl doldurulur?",
   "online": "Haritanızı çevrimiçi görmek için işaretlediğiniz yanıtları sırayla girin. Site her toplamı 1 ile 99 arasında bir puana dönüştürür.",
   "scenes": "Günlük hayatta",
   "detail": "Sonucunuz nasıl hesaplanıyor?",
@@ -105,7 +105,7 @@
   "continue": "Büyük Beşli testine devam et",
   "seeFull": "Büyük Beşli sonucumu göster",
   "savedNote": "Büyük Beşli sonucunuz hazır",
-  "counted": "Mizaç testindeki 40 yanıtınızı aktardık. Geriye 60 soru kaldı.",
+  "counted": "Mizaç testindeki 40 yanıtınızı aktardık. Bu bölümde 60 soru var.",
   "offline": "Beş özelliğe ait puanlarınızı görmek için bu sekmede devam edin. Sekmeyi kapatırsanız yanıtlarınız kaybolur.",
   "blends": {
     "MH": "Planlar değiştiğinde genellikle sakin kalırsınız. Bazen söze ilk siz girer, bazen de önce dinlersiniz.",
@@ -122,5 +122,5 @@
     "Mizaç testi sonucunuzu nasıl yorumlayabilirsiniz?",
     "Karma mizaç ne anlama gelir?"
   ],
-  "aspectsTitle": "Profilinizin dört boyutu"
+  "aspectsTitle": "Profilinizin dört alt boyutu"
 }
