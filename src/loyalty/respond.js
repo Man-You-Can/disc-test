@@ -31,19 +31,19 @@
  async function locale(l){
    if(l===t.lang)return t;
    if(!Object.hasOwn(names,l))throw Error('invalid');
-   const r=await fetch('/loyalty-ui/'+l+'.json',{credentials:'omit',redirect:'error'});
+   const r=await fetch('/loyalty-ui/'+l+'.json?v=20270102',{credentials:'omit',redirect:'error'});
    const pack=await r.json();if(pack.lang!==l)throw Error('unavailable');return pack;
  }
  function render(){
    const {form:f,kind:k}=data;
    document.title=t[k].title;
    root.lang=t.lang==='pt'?'pt-BR':t.lang;root.dir=t.dir;
-   area.innerHTML=`<div class="lo-row"><b>${demo?t.sample:t[k].title}</b><select aria-label="${t.ui.locale}" id="lo-language">
+   area.innerHTML=`<div class="lo-row"><b>${demo?(t.context?.previewHint||t.sample):t[k].title}</b><select aria-label="${t.ui.locale}" id="lo-language">
      ${f.langs.map(l=>'<option value="'+l+'" '+(l===t.lang?'selected':'')+'>'+E(names[l])+'</option>').join('')}</select></div>
      ${data.logo?'<img class="lo-logo" src="data:image/png;base64,'+data.logo+'" alt="">':''}
-     <p>${t.free} ${t.protect} ${k==='employee'?t.teams:''}</p>
-     <small>${E(f.legal)} · ${E(f.contact)} ${data.due?' · '+t.ui.deadline+' '+new Date(data.due).toLocaleString(t.lang,{timeZone:f.zone})+' '+E(f.zone):''}</small>
-     <form autocomplete="off">${loyForm(t,k,f,model,demo)}
+     ${demo?'':`<p>${t.free} ${t.protect} ${k==='employee'?t.teams:''}</p>
+     <small>${E(f.legal)} · ${E(f.contact)} ${data.due?' · '+t.ui.deadline+' '+new Date(data.due).toLocaleString(t.lang,{timeZone:f.zone})+' '+E(f.zone):''}</small>`}
+     <form autocomplete="off">${loyForm(t,k,demo?{...f,brand:t[k].title}:f,model,false)}
      ${demo?`<p><a href="${t.prefix}business/loyalty/${k}s/">${t.demoEnd}</a></p>`:`<p>${t.storage} · ${E(data.policyVersion)}</p>
      <details id="lo-consent"><summary>${E(t.sales.consent)}</summary><div class="lo-consent">
        <p>${E(f.legal)} · ${E(f.contact)}</p><p>${E(t.sales.seller)} · ${E(t.sales.contact)}</p>
@@ -64,7 +64,7 @@
       });
    };
    if(data.personal)area.querySelector('#lo-decline').onclick=()=>{
-      if(confirm(t.decline+'?'))guard(async()=>{await call('decline',{pass:data.pass,confirm:true});end('<p>'+t.declined+'</p>');});
+      if(confirm(t.context?.declineConfirm||t.decline+'?'))guard(async()=>{await call('decline',{pass:data.pass,confirm:true});end('',t.declined);});
    };
    area.querySelector('form').onsubmit=e=>{
      e.preventDefault();if(demo||locked)return;
@@ -82,7 +82,7 @@
           <button id="lo-copy">${t.ui.copy}</button>${data.kiosk?'<button id="lo-next">'+t.ui.next+'</button>':''}`);
        area.querySelector('#lo-copy').onclick=async()=>{
           const x=area.querySelector('#lo-receipt');x.select();
-          try{await navigator.clipboard.writeText(x.value);status(t.ui.success);}catch{}
+          try{await navigator.clipboard.writeText(x.value);status(t.context?.copied||t.ui.success);}catch{}
        };
        if(area.querySelector('#lo-next')){
          const next=()=>{area.replaceChildren();secret=null;guard(start);};
@@ -92,18 +92,18 @@
      });
    };
  }
- function end(extra=''){
-   area.innerHTML='<h1>'+t.thanks+'</h1>'+extra;area.scrollIntoView();
+ function end(extra='',heading=t.thanks){
+   area.innerHTML='<h1>'+heading+'</h1>'+extra;area.scrollIntoView();
    model={};pending=secret=data=null;
  }
  async function start(){
    if(type==='w'&&/^[\w-]{43}$/.test(token)){
      area.innerHTML=`<h1>${t.withdraw}</h1><p>${t.storage}</p><button>${t.ui.confirm}</button>`;
-     area.querySelector('button').onclick=()=>guard(async()=>{await call('withdraw',{token,confirm:true});end('<p>'+t.ui.revoked+'</p>');});
+     area.querySelector('button').onclick=()=>guard(async()=>{await call('withdraw',{token,confirm:true});end('',t.context?.withdrawn||t.ui.revoked);});
      return;
    }
    if(demo&&['customer','employee'].includes(token)){
-     data={form:{brand:'DISC',legal:t.sample,contact:'',langs:Object.keys(names),extra:[],comments:token==='customer'},kind:token};
+     data={form:{langs:Object.keys(names),extra:[],comments:token==='customer'},kind:token};
    }else{
      if(!type||!token)throw Error('missing');
      if(type==='s'){

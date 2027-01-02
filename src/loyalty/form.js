@@ -12,12 +12,12 @@ function loyForm(t,kind,form,model,preview){
  <div id="lo-more" ${model.score==null?'hidden':''}>
  <fieldset><legend>${t.reasons}</legend><p>${t.maxThree}</p>
  <div class="lo-choices">${k.topics.map((v,i)=>`<label><input type="checkbox" name="reason" value="${codes[i]}" ${model.reasons?.includes(codes[i])?'checked':''}>${E(v)}</label>`).join('')}</div></fieldset>
- ${form.comments?`<label><b id="lo-follow" aria-live="polite">${follow}</b><small>${t.commentHint}</small>
+ ${form.comments?`<label><b id="lo-follow" aria-live="polite">${follow}</b><small>${t.context?.[kind+'Hint']||t.commentHint}</small>
  <textarea name="comment" rows="3" maxlength="1000" dir="auto">${E(model.comment)}</textarea></label>`:''}
  ${(form.extra||[]).map((x,i)=>`<fieldset><legend>${E(x.question)}</legend>
  <div class="${x.scale?'lo-scale lo-five':'lo-options'}" dir="${x.scale?'ltr':t.dir}">${(x.scale?[1,2,3,4,5]:x.options).map((label,j)=>radio('ex'+i,j,label,model.extra?.[i])).join('')}</div>
  ${x.scale?'<div dir="ltr" class="lo-ends"><span>'+E(x.options[0])+'</span><span>'+E(x.options[1])+'</span></div>':''}</fieldset>`).join('')}
- </div>${preview?'<p>'+t.sample+' · '+t.insufficient+'</p>':''}</div>`;
+ </div>${preview?'<p>'+(t.context?.previewHint||t.sample)+'</p>':''}</div>`;
 }
 function loySync(el,model,t,kind){
  const score=el.querySelector('[name=score]:checked');

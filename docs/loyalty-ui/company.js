@@ -88,35 +88,37 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = qrSVG; m
 function loyaltySummary(t,w,r){
  const E=x=>String(x??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
  const signed=n=>n==null?'—':'<bdi dir="ltr">'+(n>0?'+':n<0?'−':'')+Math.abs(n)+'</bdi>';
- const pct=(n,total)=>(n*100/total).toLocaleString(t.lang,{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+ const pct=(n,total)=>(n/total).toLocaleString(t.lang,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
  const day=d=>new Date(d).toLocaleString(t.lang,{dateStyle:'medium',timeStyle:'short',timeZone:w.config.zone});
  const table=(headers,rows)=>'<div class="lo-table"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  if(r.state!=='ready')return '<p>'+t.insufficient+'</p>';
  const c=w.config,n=r.n,k=w.kind;
- const counts=[r.p,r.m,r.d],labels=[t.supporters+' (9–10)',t.neutral+' (7–8)',t.critics+' (0–6)'];
+ const ltr=value=>'<bdi dir="ltr">'+value+'</bdi>';
+ const counts=[r.p,r.m,r.d],labels=[t.supporters+' '+ltr('(9–10)'),t.neutral+' '+ltr('(7–8)'),t.critics+' '+ltr('(0–6)')];
  const group=counts.map((x,i)=>[labels[i],x,pct(x,n)]);
  const codes=k==='customer'?['quality','price','speed','service','ease','support','other']:['manager','pay','growth','load','team','conditions','recognition','other'];
- let s=`<div class="lo-report"><p>${E(c.brand)} · ${E(w.title)} · ${t.wave} ${w.seq}</p>
+ let s=`<div class="lo-report"><p>${E(c.brand)}${w.title===c.brand?'':' · '+E(w.title)} · ${t.wave} ${w.seq}</p>
  <h2>${t[k].title}</h2><p>${day(w.starts)} — ${day(w.closed||w.due)} · ${E(c.zone)} · ${c.mode==='open'?t.openMode:t.personal}</p>
  <div class="lo-big">${signed(r.index)}</div>
- <div dir="ltr" class="lo-range" aria-hidden="true"><i style="left:${(r.index+100)/2}%"></i></div><div class="lo-ticks" dir="ltr"><span>−100</span><span>0</span><span>+100</span></div><p>${t.responses} <b>${n}</b> ${r.invited?' / '+r.invited+' · '+t.rateText+' '+pct(n,r.invited):t.openHint}</p>
+ <div dir="ltr" class="lo-range" aria-hidden="true"><i style="left:${(r.index+100)/2}%"></i></div><div class="lo-ticks" dir="ltr"><span>−100</span><span>0</span><span>+100</span></div><p>${t.context.responseCount} · ${ltr('<b>'+n+'</b>'+(r.invited?' / '+r.invited:''))} · ${r.invited?t.rateText+' '+pct(n,r.invited):t.openHint}</p>
  ${n<30?'<p>'+t.small+'</p>':''}${r.delta!=null?'<p>'+t.trend+' · '+day(r.previousDate)+' '+signed(r.previous)+' → '+signed(r.index)+' (Δ '+signed(r.delta)+')</p>':''}
  <div class="lo-dist">${counts.map((x,i)=>'<i class="lo-color'+i+'" style="width:'+100*x/n+'%"></i>').join('')}</div>
  ${table(['',t.responses,'%'],group)}`;
  if(r.h)s+='<div class="lo-hist">'+r.h.map((x,i)=>'<div><span>'+x+'</span><i style="height:'+Math.round(54*x/Math.max(...r.h))+'px"></i><b>'+i+'</b></div>').join('')+'</div>';
- if(r.segments.length)s+=table([t.segment,'N','P','M','D',t[k].title,'Δ'],r.segments.map(x=>[E(x.name||'—'),x.n,x.p,x.m,x.d,signed(x.index),signed(x.delta)]));
- else if(c.segments.length>1)s+='<p>'+t.segment+' · '+t.insufficient+'</p>';
+ if(r.segments.length)s+=table([t.segment,t.responses,ltr('9–10'),ltr('7–8'),ltr('0–6'),t.context.index,'Δ'],r.segments.map(x=>[E(x.name||'—'),x.n,x.p,x.m,x.d,signed(x.index),signed(x.delta)]));
+ else if(c.segments.length>1)s+='<p>'+t.limit+'</p>';
+ s+='<div class="lo-analysis">';
  for(const field of ['reasons','tags']){
    const x=r[field];if(!x)continue;
-   s+='<h3>'+(field==='tags'?t.comment:t.reasons)+'</h3>'+table(['',t.responses+' / '+x.n,'%'],x.items.map(y=>[t[k].topics[codes.indexOf(y.code)],y.count,pct(y.count,x.n)]));
-   if(field==='reasons')s+='<h3>'+t.action+'</h3>'+x.items.map(y=>'<p><b>'+t[k].topics[codes.indexOf(y.code)]+' · '+y.count+' / '+x.n+'</b> '+t[k].tips[codes.indexOf(y.code)]+'</p>').join('');
+   s+='<h3>'+(field==='tags'?t.context.commentsTitle:t.context.reasonsTitle)+'</h3>'+table(['',t.responses+' / '+x.n,'%'],x.items.map(y=>[t[k].topics[codes.indexOf(y.code)],y.count,pct(y.count,x.n)]));
+   if(field==='reasons')s+='<h3>'+t.action+'</h3>'+x.items.map(y=>'<p><b>'+t[k].topics[codes.indexOf(y.code)]+' · '+ltr(y.count+' / '+x.n)+'</b> '+t[k].tips[codes.indexOf(y.code)]+'</p>').join('');
  }
  for(const item of r.extra){
    const f=c.extra[item.i],l=f.question[t.lang]?t.lang:c.lang;
-   s+='<h3>'+E(f.question[l])+(l===t.lang?'':' · '+l)+'</h3>'+table(['','N = '+item.n,'%'],item.counts.map((v,i)=>[f.scale?i+1:E(f.options[i][l]),v,pct(v,item.n)]));
-   if(item.mean!=null)s+='<p>Ø '+item.mean.toLocaleString(t.lang)+' / 5</p>';
+   s+='<h3>'+E(f.question[l])+(l===t.lang?'':' · '+l)+'</h3>'+table(['',t.responses+' / '+item.n,'%'],item.counts.map((v,i)=>[f.scale?i+1:E(f.options[i][l]),v,pct(v,item.n)]));
+   if(item.mean!=null)s+='<p>'+t.context.average+' · '+ltr(item.mean.toLocaleString(t.lang)+' / 5')+'</p>';
  }
- return s+'<h3>'+t[k].question+'</h3><p>'+t.guide+'</p><p dir="ltr">100 × ('+r.p+' − '+r.d+') / '+n+' ≈ '+signed(r.index)+'</p><small>'+c.version+' · '+day(w.closed||w.due)+'</small></div>';
+ return s+'<div class="lo-method"><h3>'+t[k].question+'</h3><p>'+t.guide+'</p><p dir="ltr">100 × ('+r.p+' − '+r.d+') / '+n+' ≈ '+signed(r.index)+'</p><small>'+c.version+' · '+day(w.closed||w.due)+'</small></div></div></div>';
 }
 if(typeof module!=='undefined')module.exports=loyaltySummary;
 
@@ -135,12 +137,12 @@ function loyForm(t,kind,form,model,preview){
  <div id="lo-more" ${model.score==null?'hidden':''}>
  <fieldset><legend>${t.reasons}</legend><p>${t.maxThree}</p>
  <div class="lo-choices">${k.topics.map((v,i)=>`<label><input type="checkbox" name="reason" value="${codes[i]}" ${model.reasons?.includes(codes[i])?'checked':''}>${E(v)}</label>`).join('')}</div></fieldset>
- ${form.comments?`<label><b id="lo-follow" aria-live="polite">${follow}</b><small>${t.commentHint}</small>
+ ${form.comments?`<label><b id="lo-follow" aria-live="polite">${follow}</b><small>${t.context?.[kind+'Hint']||t.commentHint}</small>
  <textarea name="comment" rows="3" maxlength="1000" dir="auto">${E(model.comment)}</textarea></label>`:''}
  ${(form.extra||[]).map((x,i)=>`<fieldset><legend>${E(x.question)}</legend>
  <div class="${x.scale?'lo-scale lo-five':'lo-options'}" dir="${x.scale?'ltr':t.dir}">${(x.scale?[1,2,3,4,5]:x.options).map((label,j)=>radio('ex'+i,j,label,model.extra?.[i])).join('')}</div>
  ${x.scale?'<div dir="ltr" class="lo-ends"><span>'+E(x.options[0])+'</span><span>'+E(x.options[1])+'</span></div>':''}</fieldset>`).join('')}
- </div>${preview?'<p>'+t.sample+' · '+t.insufficient+'</p>':''}</div>`;
+ </div>${preview?'<p>'+(t.context?.previewHint||t.sample)+'</p>':''}</div>`;
 }
 function loySync(el,model,t,kind){
  const score=el.querySelector('[name=score]:checked');
@@ -238,7 +240,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
  const notice=(msg,bad=false)=>{
    const p=$('#lo-alert');if(p){p.textContent=msg;if(bad){p.scrollIntoView({block:'center'});p.focus();}}
  };
- const actions={Create:t.create,Save:u.save,Apply:u.people,Logo:u.brand,Request:u.topup,Order:u.purchase,Archive:t.archive,Repeat:t.repeat,Action:t.action,Launch:t.launch,Start:t.launch,Pause:t.pause,Resume:t.resume,Extend:t.extend,Close:t.finish,Remind:u.remind,Cancel:u.cancel,Rotate:t.sharing};
+ const actions={Create:t.create,Save:u.save,Apply:u.people,Logo:u.brand,Request:u.topup,Order:u.purchase,Archive:t.archive,Repeat:t.repeat,Action:t.action,Launch:t.launch,Start:t.launch,Pause:t.pause,Resume:t.resume,Extend:t.extend,Close:t.finish,Remind:u.remind,Cancel:u.cancel,Rotate:t.context.rotate};
  const eventText=(x,zone)=>E([actions[x.action.slice(7)]||u.edit,x.name,when(x.at,zone)].filter(Boolean).join(' · '));
  function problem(e){
    if(signal.aborted||e.name==='AbortError')return;
@@ -285,7 +287,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     ${row(select('kind',t.section,f.kind,[...all,...productMenu])+select('state',u.state,f.state,[...all,...['draft','scheduled','collecting','paused','closing','closed','cancelled'].map(k=>[k,say(k)])])+select('coordinator',t.manager,f.coordinator,[...all,...team]))}
     ${row(input('search',t.projectTitle,f.search,'search')+input('from',u.from,f.from,'date')+input('to',u.to,f.to,'date')+check('archived',t.archive,f.archived)+btn('filter',u.filter))}
     ${list.items.map(x=>card(`<h2>${E(x.title)} · ${t.wave} ${x.seq}</h2><p>${t[x.kind].title} · ${E(new Map(team).get(x.coordinator))} · ${status(x)} ${x.index??''}</p>
-    <p>${when(x.starts,x.zone)} — ${when(x.due,x.zone)} ${E(x.zone)}</p>${x.requested?u.topup+' · ':''}${btn('show',x.state==='draft'?u.edit:x.state==='closed'?u.results:u.home,x.id)}`)).join('')||'<p>'+u.empty+'</p>'}
+    <p>${when(x.starts,x.zone)} — ${when(x.due,x.zone)} ${E(x.zone)}</p>${x.requested?t.context.requestSent+' · ':''}${btn('show',x.state==='draft'?u.edit:x.state==='closed'?u.results:u.home,x.id)}`)).join('')||'<p>'+u.empty+'</p>'}
     ${row((f.page?btn('page',u.back,-1):'')+(list.more?btn('page',u.next,1):''))}`);
  }
  function newDraft(kind,x){
@@ -310,7 +312,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
    for(const p of people)groups.set(p.segment,(groups.get(p.segment)||0)+1);
    return `<b>${u.participants} ${people.length} · ${t.duplicate} ${duplicates}</b>
     <p>${[...groups].slice(0,51).map(([v,n])=>E(v||t.noGroup)+' ('+n+')').join(' · ')}</p>
-    ${errors.length?'<p role="alert">'+u.invalid+' · '+t.line+' '+errors.slice(0,30).join(', ')+'</p>':''}${people.length<5?t.insufficient:''}`;
+    ${errors.length?'<p role="alert">'+u.invalid+' · '+t.line+' '+errors.slice(0,30).join(', ')+'</p>':''}${people.length<5?t.context.minResponses:''}`;
  }
  function wizard(){
    const stages=[u.purpose,u.company,u.people,t.survey,u.deadline,t.sample,t.launch];
@@ -324,18 +326,18 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
       ${d.logo?'<img alt="" class="lo-logo" src="data:image/png;base64,'+d.logo+'">'+btn('noLogo','×'):''}
       ${list.draftsOnly?'':'<label>PNG / JPEG · 2 MB<input id="lo-logo" type="file" accept="image/jpeg,image/png"></label>'}
       ${language}${input('intro.'+d.locale,t.intro,d.intro?.[d.locale],'text','maxlength="300"')+localeSettings()}`,
-    ()=>row(cap+(d.kind==='customer'?select('mode',t.section,d.mode,[['open',t.openMode],['personal',t.personal]]):t.personal))+
+    ()=>row(cap+(d.kind==='customer'?select('mode',t.context.inviteMethod,d.mode,[['open',t.openMode],['personal',t.personal]]):t.personal))+
       (list.draftsOnly?'<p>'+t.draftMode+'</p>':d.mode==='open'?'<p>'+t.openHint+' '+t.sharing+'</p>'+box('points',t.segment+' (1–50)',d.points)+check('kiosk',t.kiosk,d.kiosk):
        legalLinks()+check('mandate',sales.mandate,!!d.mandate)+(!d.mandate?'':`<label>CSV · UTF-8 · 2 MB<input type="file" accept=".csv,text/csv" id="lo-csv"></label>
        ${box('raw','email,lang,'+(d.kind==='customer'?'segment':'dept'),d.raw)}<div id="lo-stats">${stats()}</div>
        ${d.kind==='employee'?row(input('find',u.search,d.find)+input('dept',u.dept,d.dept)+btn('people',u.people,0))+'<div id="lo-pick"></div>':''}`)),
     ()=>`<p>${t[d.kind].question}</p><p>${t[d.kind].topics.join(' · ')}</p>${check('comments',t.comment,d.comments)}<small>${t.commentHint}</small>
       ${localeSettings()}${language}${d.extra.map((x,i)=>card(input('extra.'+i+'.question.'+d.locale,t.extra+' '+(i+1),x.question[d.locale],'text','maxlength="180" required')+
-       select('scale'+i,t.survey,x.scale?'scale':x.options.length,[['scale','1–5'],2,3,4,5,6])+x.options.map((o,j)=>input('extra.'+i+'.options.'+j+'.'+d.locale,x.scale?(j?'5':'1'):j+1,o[d.locale],'text','maxlength="80" required')).join('')+btn('remove','×',i))).join('')}
+       select('scale'+i,t.context.answerFormat,x.scale?'scale':x.options.length,[['scale','1–5'],2,3,4,5,6])+x.options.map((o,j)=>input('extra.'+i+'.options.'+j+'.'+d.locale,x.scale?(j?'5':'1'):j+1,o[d.locale],'text','maxlength="80" required')).join('')+btn('remove','×',i))).join('')}
       ${d.extra.length<3?btn('add',t.add+' · '+t.extra):''}`,
     ()=>`${input('zone',u.zone,d.zone,'text','required')}${row(input('begin',u.from,d.begin,'datetime-local')+input('until',u.to,d.until,'datetime-local','required'))}
-     ${d.mode==='personal'?row([0,1].map(i=>input('reminders.'+i,u.remind+' · '+t.hours,d.reminders[i],'number','min="24" max="2156"')).join('')):''}
-     ${row(select('defaultLang',u.language,d.defaultLang,languages)+select('reportLang',u.results,d.reportLang,languages))}
+     ${d.mode==='personal'?row([0,1].map(i=>input('reminders.'+i,t.context.reminderDate+' '+(i+1)+' · '+t.hours,d.reminders[i],'number','min="24" max="2156"')).join('')):''}
+     ${row(select('defaultLang',u.language,d.defaultLang,languages)+select('reportLang',t.context.reportLanguage,d.reportLang,languages))}
      <div class="lo-choices">${languages.map(([l,n])=>check('allow.'+l,n,d.langs.includes(l))).join('')}</div>`,
     ()=>language+`<div id="lo-preview"></div>`
    ];
@@ -348,12 +350,12 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
      if(!$('#lo-preview')||d.locale!==tt.lang)return;
      const c={...d,intro:d.intro?.[l],extra:d.extra.map(x=>({...x,question:x.question[l],options:x.options.map(y=>y[l])}))};
      const v=$('#lo-preview');v.dir=tt.dir;v.lang=l;
-     v.innerHTML=loyForm(tt,d.kind,c,preview,true)+'<p>'+tt.protect+'</p>'+card(tt.personal+' · '+E(d.brand)+' · '+when(d.end,d.zone)+'<br>'+tt.free+' '+tt.protect+'<br>'+E(d.contact))+
+     v.innerHTML=loyForm(tt,d.kind,c,preview,true)+card((d.mode==='open'?tt.openMode:tt.personal)+' · '+E(d.brand)+' · '+when(d.end,d.zone)+'<br>'+tt.free+' '+tt.protect+'<br>'+E(d.contact))+
       (d.mode==='open'?'<div class="lo-channel">'+qrSVG(link(l,'demo='+d.kind))+'</div>':'');
      v.oninput=()=>loySync(v,preview,tt,d.kind);
     };
     if(pack)showPreview(pack);
-    else fetch('/loyalty-ui/'+l+'.json',{signal}).then(r=>r.json()).then(showPreview).catch(problem);
+    else fetch('/loyalty-ui/'+l+'.json?v=20270102',{signal}).then(r=>r.json()).then(showPreview).catch(problem);
    }
  }
 
@@ -417,14 +419,14 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     ${order?'<p>'+u.orders+' '+E(order.order_no)+' · '+say(order.status)+' · '+money(order.amount,order.currency)+'</p>':''}
     ${w.available?check('approved',t.confirm,false)+btn('launch',t.launch,'',true):
      owner?current?'<a class="lo-primary" rel="noreferrer" href="'+E(current)+'">'+u.pay+'</a>':btn('quote',u.quote,'',true)+'<div id="lo-quote"></div>':
-     w.requested?u.sent:btn('request',u.topup,'',true)}`),t.launch);
+     w.requested?t.context.requestSent:btn('request',u.topup,'',true)}`),t.launch);
  }
  function channels(){
    return (w.channels||[]).map(x=>{
     const url=x.token?link(w.config.lang,'s='+x.token):'';
     return `<div class="lo-channel lo-card" data-channel="${x.id}"><h2>${E(x.segment||w.config.brand)}</h2>
     <p>${t.customer.question}</p>${url?qrSVG(url)+`<p>${t.free} · ${when(w.due,w.zone)}</p><a dir="ltr" href="${url}" rel="noreferrer">${url}</a>`:''}
-    ${row((url?btn('copy',u.copy)+btn('svg','SVG')+btn('png','PNG')+btn('print',t.print)+btn('rotate',u.resend):'')+btn('channel',url?t.pause:t.resume,url?'pause':''))}</div>`;
+    ${row((url?btn('copy',u.copy)+btn('svg','SVG')+btn('png','PNG')+btn('print',t.print)+btn('rotate',t.context.rotate):'')+btn('channel',url?t.pause:t.resume,url?'pause':''))}</div>`;
    }).join('');
  }
  async function show(id,tab=s.tab||'home'){
@@ -457,7 +459,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
      html+=channels();
    }else if(tab==='survey'){
      const l=c.langs.includes(lang)?lang:c.lang;
-     const tt=CABINET.data[l]?.loyalty||await fetch('/loyalty-ui/'+l+'.json',{signal}).then(r=>r.json());
+     const tt=CABINET.data[l]?.loyalty||await fetch('/loyalty-ui/'+l+'.json?v=20270102',{signal}).then(r=>r.json());
      const form={...c,intro:c.intro?.[l],extra:c.extra.map(x=>({...x,question:x.question[l],options:x.options.map(y=>y[l])}))};
      html='<div id="lo-preview" dir="'+tt.dir+'" lang="'+l+'">'+loyForm(tt,w.kind,form,{},true)+'</div>';
      preview={tt};
@@ -473,10 +475,10 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
       row(series.map(x=>btn('show',t.wave+' '+x.seq+' · '+when(x.closed,x.zone)+' · '+(x.index??'—'),x.id)).join(''));
      if(w.result==='ready'){
        const choices=series.filter(x=>x.seq<w.seq&&x.index!=null);
-       if(choices.length)html+=row(select('previous',t.reference,s.previous||'',[['','—'],...choices.map(x=>[x.id,t.wave+' '+x.seq+' · '+when(x.closed,x.zone)])])+btn('compare',u.filter));
+       if(choices.length)html+=row(select('previous',t.reference,s.previous||'',[['','—'],...choices.map(x=>[x.id,t.wave+' '+x.seq+' · '+when(x.closed,x.zone)])])+btn('compare',t.context.compare));
        report=await call('Report',{id,previous:s.previous});
        action={owner:c.coordinator,state:'planned',days:0,...w.plan};
-       html+=loyaltySummary(t,w,report)+row(select('out',u.locale,c.reportLang,languages)+btn('pdf',u.download)+btn('csv','CSV'))+
+       html+=loyaltySummary(t,w,report)+row(select('out',t.context.reportLanguage,c.reportLang,languages)+btn('pdf',u.download)+btn('csv','CSV'))+
        (report.comments?'<details><summary>'+t.comment+'</summary>'+report.comments.map(v=>'<p>'+E(v)+'</p>').join('')+'</details>':'')+
        '<h2>'+t.action+'</h2>'+input('problem',t.problem,action.problem,'text','maxlength="240"')+input('action',t.action,action.action,'text','maxlength="500"')+
        row(select('owner',t.manager,action.owner,team)+input('due',u.deadline,action.due,'date')+select('state',u.state,action.state,[['planned',t.scheduled],['running',u.started],['done',t.done]])+
@@ -515,7 +517,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
  async function click(a,v,b){
    const flags=Object.fromEntries([...el.querySelectorAll('[data-model]')].map(x=>[x.dataset.model,x.type==='checkbox'?x.checked:x.value]));
    switch(a){
-   case 'list':if(d&&step<6&&d.dirty&&!confirm(u.cancel+'?'))return;return index();
+   case 'list':if(d&&step<6&&d.dirty&&!confirm(t.context.exitConfirm))return;return index();
    case 'filter':s.search=flags;return index();
    case 'page':s.search.page=Math.max(0,(s.search.page||0)+Number(v));return index();
    case 'show':return show(v);
@@ -561,7 +563,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     await call('Launch',{...ref(w),approved:true});return show(w.id,'home');
    case 'copy':case 'svg':case 'png':case 'print':return qr(a,b.closest('.lo-channel'));
    case 'channel':case 'rotate':
-    if(!confirm(b.textContent+'?'))return;
+    if(!confirm(a==='rotate'?t.context.rotateConfirm:v==='pause'?t.context.pauseConfirm:t.context.resumeConfirm))return;
     await call(a==='channel'?'Channel':'Rotate',{...ref(w),channel:b.closest('.lo-channel').dataset.channel,pause:v==='pause'});
     return show(w.id);
    case 'compare':s.previous=flags.previous||null;return show(w.id,'results');
@@ -573,8 +575,8 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     const result=await call('Repeat',ref(w));w=await call('Get',result);return newDraft(w.kind,w);
    }
    case 'Delete':case 'Cancel':case 'Close':case 'Archive':case 'Extend':case 'Pause':case 'Resume':case 'Remind':{
-    if(a==='Delete'&&!confirm(t.wave+' · '+u.all+'\n'+t.storage))return;
-    if(['Delete','Cancel','Close'].includes(a)&&!confirm(b.textContent+' · '+w.title+'\n'+t.permanent+(a==='Close'?'\n'+t.cost+'\n'+t.closeVote:'')))return;
+    if(a==='Delete'&&!confirm(t.context.deleteConfirm+'\n'+t.storage))return;
+    if(['Delete','Cancel','Close'].includes(a)&&!confirm(b.textContent+' · '+w.title+'\n'+t.permanent+(a==='Close'?'\n'+t.closeVote:'')))return;
     await call(a,{...ref(w),confirm:true,archive:!w.archived,due:a==='Extend'?loyaltyInstant(flags.due,w.zone):undefined});
     return ['Archive','Delete'].includes(a)?index():show(w.id);
    }

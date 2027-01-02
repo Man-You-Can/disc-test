@@ -567,9 +567,9 @@ function guest(){
     <div class="sm-mini"><div class="sm-distribute"><span>${E(u.demo)} · ${E(u.sampleSize)}</span><bdi>+45</bdi></div>
       <div class="sm-splits" aria-hidden="true"><i></i><i></i><i></i></div></div>
     <details><summary>${E(l.how)}</summary><p>${E(l.meaning)}</p>
-      <ul>${[[l.supporters,'9–10','60%'],[l.neutral,'7–8','25%'],[l.critics,'0–6','15%']].map(([label,score,n])=>
-        `<li>${E(label)} <bdi>(${score})</bdi> · <bdi>${n}</bdi></li>`).join('')}</ul><bdi dir="ltr">60 − 15 = +45</bdi>
-      <p>${anchor('/loyalty-ui/'+lang+'-customer.pdf',l.ui.download)}</p></details>`,
+      <ul>${[[l.supporters,'9–10',.6],[l.neutral,'7–8',.25],[l.critics,'0–6',.15]].map(([label,score,n])=>
+        `<li>${E(label)} <bdi dir="ltr">(${score})</bdi> · <bdi>${n.toLocaleString(lang,{style:'percent'})}</bdi></li>`).join('')}</ul><bdi dir="ltr">60 − 15 = +45</bdi>
+      <p>${anchor('/loyalty-ui/'+lang+'-customer.pdf',l.context.sampleTitle+' (PDF)')}</p></details>`,
     anchor('../../loyalty/respond/#demo=customer',l.demo)+anchor('../loyalty/customers/',dict.entry.details)):'';
   return box(`<div class="sm-advantages"><h2>${E(u.benefits)}</h2>
     <div class="sm-benefits">${printed}${team}${customers}</div>
@@ -1969,4 +1969,4 @@ function initAccountLanguage(picker,onChange){
   });
 }
 
-// loyalty 7ececb2c679cb667a4081fc2f88180119e681ccbb70b431aaf27e2564721f414
+// loyalty e0cdcbf22590793d42cd47af7f4eaa4927f27dfb818b0e4d9f5da4d4ce0f29bc

@@ -331,3 +331,7 @@
 
 .lo-range,.lo-trend{position:relative;background:#d7e5e9;border-radius:6px;margin:12px 6px 6px;height:7px}.lo-range i,.lo-trend i{position:absolute;height:14px;width:14px;background:#075e61;border-radius:50%;transform:translate(-50%,-25%)}.lo-ticks{display:flex;justify-content:space-between;font-size:.85em;color:#3e5b6d}
 .lo-trend{display:flex;height:110px;margin:16px 0;background:linear-gradient(to bottom,#eef6f6 49.5%,#8faeb8 50%,#eef6f6 50.5%)}.lo-trend>div{flex:1;position:relative}.lo-trend i{left:50%;transform:translate(-50%,50%)}
+
+.lo-report .lo-table th{word-break:normal;overflow-wrap:normal;hyphens:auto}.lo-report .lo-table td{font-variant-numeric:tabular-nums}.lo-report .lo-table th:empty{min-width:3em}@media print{.lo-report .lo-table th{font-size:.92em;overflow-wrap:anywhere}.lo-report .lo-table{break-inside:avoid}}
+@media print{.lo-analysis,.lo-method{break-inside:avoid}.lo-method small{display:block;direction:ltr;text-align:start}.lo-method{margin-top:20px}}
+@page{@bottom-center{direction:ltr;unicode-bidi:isolate}}

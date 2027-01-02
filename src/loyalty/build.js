@@ -27,11 +27,11 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
   const section='business/loyalty/',prefix=t.prefix,home=prefix+section;
   const html=`<!doctype html><html lang="${l==='pt'?'pt-BR':l}" dir="${t.dir}"`;
   const head=`<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">`;
-  const css='<link rel="stylesheet" href="/loyalty-ui/site.css">';
+  const css='<link rel="stylesheet" href="/loyalty-ui/site.css?v=20270102">';
   const locked='<meta name="robots" content="noindex,nofollow,noarchive">';
   write(pathOf(l)+'loyalty/respond/index.html',`${html} data-api="${payEndpoint}" data-names='${JSON.stringify(names)}'>${head}${locked}
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' ${new URL(payEndpoint).origin}; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
-   <title>${t.section}</title>${css}<script src="/loyalty-ui/${l}.js" defer></script><script src="/loyalty-ui/respond.js" defer></script></head>
+   <title>${t.section}</title>${css}<script src="/loyalty-ui/${l}.js?v=20270102" defer></script><script src="/loyalty-ui/respond.js?v=20270102" defer></script></head>
    <body class="lo-page"><div class="lo-wrap lo-answer"><div role="alert" id="lo-err" tabindex="-1"></div><main class="lo-card"></main></div></body></html>`);
   if(!publicSite)continue;
   const products=['customer','employee'];
@@ -49,7 +49,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
     const card=k=>`<article class="lo-card"><p class="lo-eyebrow">${k==='customer'?t.openMode+' · ':''}${t.personal}</p>
      <h2>${kind?t.survey:'<a href="'+home+k+'s/">'+t[k].title+'</a>'}</h2><p>${t[k].question}</p>
      <p>${t[k].topics.join(' · ')}</p><div class="lo-row"><a class="${selling&&cabinet?'':'lo-primary'}" href="${prefix}loyalty/respond/#demo=${k}">${t.demo}</a>
-     <a href="/loyalty-ui/${l}-${k}.pdf">${u.download}</a>
+     <a href="/loyalty-ui/${l}-${k}.pdf">${require('../locales/navigation/header.json')[l].sampleReport}</a>
      ${cabinet?`<a class="${selling?'lo-primary':''}" href="${prefix}business/account/#loyalty-${k}">${selling?t.create:t.draftLink}</a>
      <a href="${prefix}business/account/?survey=${k}#consult">${u.consult}</a>`:''}</div></article>`;
     if(kind)fs.copyFileSync(path.join(__dirname,'samples',l+'-'+kind+'.pdf'),path.join(OUT,ui,l+'-'+kind+'.pdf'));
@@ -60,9 +60,9 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
       ${selling?require('./sale').priceBlock(t,kind):''}
       <section class="lo-card" id="calculation"><h2>${t.how}</h2><p>${t.meaning}</p>
       <div class="lo-example" dir="ltr">100 × (60 − 15) / 100 = +45</div>
-      <p>${t.supporters} (9–10) 60 · ${t.neutral} (7–8) 25 · ${t.critics} (0–6) 15</p><p>${t.guide}</p>
-      <h2>${t.privacyQ}</h2><p>${t.limit} ${t.commentHint}</p>
-      <details><summary>${t.insufficient}</summary><p>${t.protect} ${t.small}</p></details>
+      <p>${t.supporters} <bdi dir="ltr">(9–10) 60</bdi> · ${t.neutral} <bdi dir="ltr">(7–8) 25</bdi> · ${t.critics} <bdi dir="ltr">(0–6) 15</bdi></p><p>${t.guide}</p>
+      <h2>${t.privacyQ}</h2><p>${t.limit} ${kind?t.context[kind+'Hint']:t.commentHint}</p>
+      <details><summary>${t.insufficient}</summary><p>${t.context.minResponses} ${t.small}</p></details>
       <details><summary>${t.withdraw}</summary><p>${t.withdrawHint} ${t.storage}</p></details>
       </section>
       <div class="lo-row"><a href="${prefix}business/">DISC · ${u.company}</a><a href="${prefix}help/#loyalty">${L.ui['nav.help']}</a><a href="${prefix}contact/">${L.ui['nav.contact']}</a>${kind?'<a href="'+home+other+'s/">'+t[other].title+'</a>':''}</div></main>`;
@@ -71,7 +71,7 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
       <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
       <link rel="canonical" href="${urlOf(l)+sub}">${links}<link rel="alternate" hreflang="x-default" href="${urlOf('en')+sub}"><link rel="stylesheet" href="/loyalty-ui/site.css?v=${navVersion}">
       ${accountHeader?'<script defer src="/loyalty-ui/nav.js?v='+navVersion+'"></script>':''}</head><body class="lo-page">${nav}${body}</body></html>`);
-    pages.push({lang:l,sub,date:'2026-12-25'});
+    pages.push({lang:l,sub,date:'2027-01-02'});
   }
   for(const d of ['business','services']){
     const file=path.join(OUT,pathOf(l),d,'index.html');

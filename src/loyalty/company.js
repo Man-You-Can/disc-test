@@ -79,7 +79,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
  const notice=(msg,bad=false)=>{
    const p=$('#lo-alert');if(p){p.textContent=msg;if(bad){p.scrollIntoView({block:'center'});p.focus();}}
  };
- const actions={Create:t.create,Save:u.save,Apply:u.people,Logo:u.brand,Request:u.topup,Order:u.purchase,Archive:t.archive,Repeat:t.repeat,Action:t.action,Launch:t.launch,Start:t.launch,Pause:t.pause,Resume:t.resume,Extend:t.extend,Close:t.finish,Remind:u.remind,Cancel:u.cancel,Rotate:t.sharing};
+ const actions={Create:t.create,Save:u.save,Apply:u.people,Logo:u.brand,Request:u.topup,Order:u.purchase,Archive:t.archive,Repeat:t.repeat,Action:t.action,Launch:t.launch,Start:t.launch,Pause:t.pause,Resume:t.resume,Extend:t.extend,Close:t.finish,Remind:u.remind,Cancel:u.cancel,Rotate:t.context.rotate};
  const eventText=(x,zone)=>E([actions[x.action.slice(7)]||u.edit,x.name,when(x.at,zone)].filter(Boolean).join(' · '));
  function problem(e){
    if(signal.aborted||e.name==='AbortError')return;
@@ -126,7 +126,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     ${row(select('kind',t.section,f.kind,[...all,...productMenu])+select('state',u.state,f.state,[...all,...['draft','scheduled','collecting','paused','closing','closed','cancelled'].map(k=>[k,say(k)])])+select('coordinator',t.manager,f.coordinator,[...all,...team]))}
     ${row(input('search',t.projectTitle,f.search,'search')+input('from',u.from,f.from,'date')+input('to',u.to,f.to,'date')+check('archived',t.archive,f.archived)+btn('filter',u.filter))}
     ${list.items.map(x=>card(`<h2>${E(x.title)} · ${t.wave} ${x.seq}</h2><p>${t[x.kind].title} · ${E(new Map(team).get(x.coordinator))} · ${status(x)} ${x.index??''}</p>
-    <p>${when(x.starts,x.zone)} — ${when(x.due,x.zone)} ${E(x.zone)}</p>${x.requested?u.topup+' · ':''}${btn('show',x.state==='draft'?u.edit:x.state==='closed'?u.results:u.home,x.id)}`)).join('')||'<p>'+u.empty+'</p>'}
+    <p>${when(x.starts,x.zone)} — ${when(x.due,x.zone)} ${E(x.zone)}</p>${x.requested?t.context.requestSent+' · ':''}${btn('show',x.state==='draft'?u.edit:x.state==='closed'?u.results:u.home,x.id)}`)).join('')||'<p>'+u.empty+'</p>'}
     ${row((f.page?btn('page',u.back,-1):'')+(list.more?btn('page',u.next,1):''))}`);
  }
  function newDraft(kind,x){
@@ -151,7 +151,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
    for(const p of people)groups.set(p.segment,(groups.get(p.segment)||0)+1);
    return `<b>${u.participants} ${people.length} · ${t.duplicate} ${duplicates}</b>
     <p>${[...groups].slice(0,51).map(([v,n])=>E(v||t.noGroup)+' ('+n+')').join(' · ')}</p>
-    ${errors.length?'<p role="alert">'+u.invalid+' · '+t.line+' '+errors.slice(0,30).join(', ')+'</p>':''}${people.length<5?t.insufficient:''}`;
+    ${errors.length?'<p role="alert">'+u.invalid+' · '+t.line+' '+errors.slice(0,30).join(', ')+'</p>':''}${people.length<5?t.context.minResponses:''}`;
  }
  function wizard(){
    const stages=[u.purpose,u.company,u.people,t.survey,u.deadline,t.sample,t.launch];
@@ -165,18 +165,18 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
       ${d.logo?'<img alt="" class="lo-logo" src="data:image/png;base64,'+d.logo+'">'+btn('noLogo','×'):''}
       ${list.draftsOnly?'':'<label>PNG / JPEG · 2 MB<input id="lo-logo" type="file" accept="image/jpeg,image/png"></label>'}
       ${language}${input('intro.'+d.locale,t.intro,d.intro?.[d.locale],'text','maxlength="300"')+localeSettings()}`,
-    ()=>row(cap+(d.kind==='customer'?select('mode',t.section,d.mode,[['open',t.openMode],['personal',t.personal]]):t.personal))+
+    ()=>row(cap+(d.kind==='customer'?select('mode',t.context.inviteMethod,d.mode,[['open',t.openMode],['personal',t.personal]]):t.personal))+
       (list.draftsOnly?'<p>'+t.draftMode+'</p>':d.mode==='open'?'<p>'+t.openHint+' '+t.sharing+'</p>'+box('points',t.segment+' (1–50)',d.points)+check('kiosk',t.kiosk,d.kiosk):
        legalLinks()+check('mandate',sales.mandate,!!d.mandate)+(!d.mandate?'':`<label>CSV · UTF-8 · 2 MB<input type="file" accept=".csv,text/csv" id="lo-csv"></label>
        ${box('raw','email,lang,'+(d.kind==='customer'?'segment':'dept'),d.raw)}<div id="lo-stats">${stats()}</div>
        ${d.kind==='employee'?row(input('find',u.search,d.find)+input('dept',u.dept,d.dept)+btn('people',u.people,0))+'<div id="lo-pick"></div>':''}`)),
     ()=>`<p>${t[d.kind].question}</p><p>${t[d.kind].topics.join(' · ')}</p>${check('comments',t.comment,d.comments)}<small>${t.commentHint}</small>
       ${localeSettings()}${language}${d.extra.map((x,i)=>card(input('extra.'+i+'.question.'+d.locale,t.extra+' '+(i+1),x.question[d.locale],'text','maxlength="180" required')+
-       select('scale'+i,t.survey,x.scale?'scale':x.options.length,[['scale','1–5'],2,3,4,5,6])+x.options.map((o,j)=>input('extra.'+i+'.options.'+j+'.'+d.locale,x.scale?(j?'5':'1'):j+1,o[d.locale],'text','maxlength="80" required')).join('')+btn('remove','×',i))).join('')}
+       select('scale'+i,t.context.answerFormat,x.scale?'scale':x.options.length,[['scale','1–5'],2,3,4,5,6])+x.options.map((o,j)=>input('extra.'+i+'.options.'+j+'.'+d.locale,x.scale?(j?'5':'1'):j+1,o[d.locale],'text','maxlength="80" required')).join('')+btn('remove','×',i))).join('')}
       ${d.extra.length<3?btn('add',t.add+' · '+t.extra):''}`,
     ()=>`${input('zone',u.zone,d.zone,'text','required')}${row(input('begin',u.from,d.begin,'datetime-local')+input('until',u.to,d.until,'datetime-local','required'))}
-     ${d.mode==='personal'?row([0,1].map(i=>input('reminders.'+i,u.remind+' · '+t.hours,d.reminders[i],'number','min="24" max="2156"')).join('')):''}
-     ${row(select('defaultLang',u.language,d.defaultLang,languages)+select('reportLang',u.results,d.reportLang,languages))}
+     ${d.mode==='personal'?row([0,1].map(i=>input('reminders.'+i,t.context.reminderDate+' '+(i+1)+' · '+t.hours,d.reminders[i],'number','min="24" max="2156"')).join('')):''}
+     ${row(select('defaultLang',u.language,d.defaultLang,languages)+select('reportLang',t.context.reportLanguage,d.reportLang,languages))}
      <div class="lo-choices">${languages.map(([l,n])=>check('allow.'+l,n,d.langs.includes(l))).join('')}</div>`,
     ()=>language+`<div id="lo-preview"></div>`
    ];
@@ -189,12 +189,12 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
      if(!$('#lo-preview')||d.locale!==tt.lang)return;
      const c={...d,intro:d.intro?.[l],extra:d.extra.map(x=>({...x,question:x.question[l],options:x.options.map(y=>y[l])}))};
      const v=$('#lo-preview');v.dir=tt.dir;v.lang=l;
-     v.innerHTML=loyForm(tt,d.kind,c,preview,true)+'<p>'+tt.protect+'</p>'+card(tt.personal+' · '+E(d.brand)+' · '+when(d.end,d.zone)+'<br>'+tt.free+' '+tt.protect+'<br>'+E(d.contact))+
+     v.innerHTML=loyForm(tt,d.kind,c,preview,true)+card((d.mode==='open'?tt.openMode:tt.personal)+' · '+E(d.brand)+' · '+when(d.end,d.zone)+'<br>'+tt.free+' '+tt.protect+'<br>'+E(d.contact))+
       (d.mode==='open'?'<div class="lo-channel">'+qrSVG(link(l,'demo='+d.kind))+'</div>':'');
      v.oninput=()=>loySync(v,preview,tt,d.kind);
     };
     if(pack)showPreview(pack);
-    else fetch('/loyalty-ui/'+l+'.json',{signal}).then(r=>r.json()).then(showPreview).catch(problem);
+    else fetch('/loyalty-ui/'+l+'.json?v=20270102',{signal}).then(r=>r.json()).then(showPreview).catch(problem);
    }
  }
 
@@ -258,14 +258,14 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     ${order?'<p>'+u.orders+' '+E(order.order_no)+' · '+say(order.status)+' · '+money(order.amount,order.currency)+'</p>':''}
     ${w.available?check('approved',t.confirm,false)+btn('launch',t.launch,'',true):
      owner?current?'<a class="lo-primary" rel="noreferrer" href="'+E(current)+'">'+u.pay+'</a>':btn('quote',u.quote,'',true)+'<div id="lo-quote"></div>':
-     w.requested?u.sent:btn('request',u.topup,'',true)}`),t.launch);
+     w.requested?t.context.requestSent:btn('request',u.topup,'',true)}`),t.launch);
  }
  function channels(){
    return (w.channels||[]).map(x=>{
     const url=x.token?link(w.config.lang,'s='+x.token):'';
     return `<div class="lo-channel lo-card" data-channel="${x.id}"><h2>${E(x.segment||w.config.brand)}</h2>
     <p>${t.customer.question}</p>${url?qrSVG(url)+`<p>${t.free} · ${when(w.due,w.zone)}</p><a dir="ltr" href="${url}" rel="noreferrer">${url}</a>`:''}
-    ${row((url?btn('copy',u.copy)+btn('svg','SVG')+btn('png','PNG')+btn('print',t.print)+btn('rotate',u.resend):'')+btn('channel',url?t.pause:t.resume,url?'pause':''))}</div>`;
+    ${row((url?btn('copy',u.copy)+btn('svg','SVG')+btn('png','PNG')+btn('print',t.print)+btn('rotate',t.context.rotate):'')+btn('channel',url?t.pause:t.resume,url?'pause':''))}</div>`;
    }).join('');
  }
  async function show(id,tab=s.tab||'home'){
@@ -298,7 +298,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
      html+=channels();
    }else if(tab==='survey'){
      const l=c.langs.includes(lang)?lang:c.lang;
-     const tt=CABINET.data[l]?.loyalty||await fetch('/loyalty-ui/'+l+'.json',{signal}).then(r=>r.json());
+     const tt=CABINET.data[l]?.loyalty||await fetch('/loyalty-ui/'+l+'.json?v=20270102',{signal}).then(r=>r.json());
      const form={...c,intro:c.intro?.[l],extra:c.extra.map(x=>({...x,question:x.question[l],options:x.options.map(y=>y[l])}))};
      html='<div id="lo-preview" dir="'+tt.dir+'" lang="'+l+'">'+loyForm(tt,w.kind,form,{},true)+'</div>';
      preview={tt};
@@ -314,10 +314,10 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
       row(series.map(x=>btn('show',t.wave+' '+x.seq+' · '+when(x.closed,x.zone)+' · '+(x.index??'—'),x.id)).join(''));
      if(w.result==='ready'){
        const choices=series.filter(x=>x.seq<w.seq&&x.index!=null);
-       if(choices.length)html+=row(select('previous',t.reference,s.previous||'',[['','—'],...choices.map(x=>[x.id,t.wave+' '+x.seq+' · '+when(x.closed,x.zone)])])+btn('compare',u.filter));
+       if(choices.length)html+=row(select('previous',t.reference,s.previous||'',[['','—'],...choices.map(x=>[x.id,t.wave+' '+x.seq+' · '+when(x.closed,x.zone)])])+btn('compare',t.context.compare));
        report=await call('Report',{id,previous:s.previous});
        action={owner:c.coordinator,state:'planned',days:0,...w.plan};
-       html+=loyaltySummary(t,w,report)+row(select('out',u.locale,c.reportLang,languages)+btn('pdf',u.download)+btn('csv','CSV'))+
+       html+=loyaltySummary(t,w,report)+row(select('out',t.context.reportLanguage,c.reportLang,languages)+btn('pdf',u.download)+btn('csv','CSV'))+
        (report.comments?'<details><summary>'+t.comment+'</summary>'+report.comments.map(v=>'<p>'+E(v)+'</p>').join('')+'</details>':'')+
        '<h2>'+t.action+'</h2>'+input('problem',t.problem,action.problem,'text','maxlength="240"')+input('action',t.action,action.action,'text','maxlength="500"')+
        row(select('owner',t.manager,action.owner,team)+input('due',u.deadline,action.due,'date')+select('state',u.state,action.state,[['planned',t.scheduled],['running',u.started],['done',t.done]])+
@@ -356,7 +356,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
  async function click(a,v,b){
    const flags=Object.fromEntries([...el.querySelectorAll('[data-model]')].map(x=>[x.dataset.model,x.type==='checkbox'?x.checked:x.value]));
    switch(a){
-   case 'list':if(d&&step<6&&d.dirty&&!confirm(u.cancel+'?'))return;return index();
+   case 'list':if(d&&step<6&&d.dirty&&!confirm(t.context.exitConfirm))return;return index();
    case 'filter':s.search=flags;return index();
    case 'page':s.search.page=Math.max(0,(s.search.page||0)+Number(v));return index();
    case 'show':return show(v);
@@ -402,7 +402,7 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     await call('Launch',{...ref(w),approved:true});return show(w.id,'home');
    case 'copy':case 'svg':case 'png':case 'print':return qr(a,b.closest('.lo-channel'));
    case 'channel':case 'rotate':
-    if(!confirm(b.textContent+'?'))return;
+    if(!confirm(a==='rotate'?t.context.rotateConfirm:v==='pause'?t.context.pauseConfirm:t.context.resumeConfirm))return;
     await call(a==='channel'?'Channel':'Rotate',{...ref(w),channel:b.closest('.lo-channel').dataset.channel,pause:v==='pause'});
     return show(w.id);
    case 'compare':s.previous=flags.previous||null;return show(w.id,'results');
@@ -414,8 +414,8 @@ else window.DiscLoyalty=async function mount({target:el,api,lang,t,org,user,lang
     const result=await call('Repeat',ref(w));w=await call('Get',result);return newDraft(w.kind,w);
    }
    case 'Delete':case 'Cancel':case 'Close':case 'Archive':case 'Extend':case 'Pause':case 'Resume':case 'Remind':{
-    if(a==='Delete'&&!confirm(t.wave+' · '+u.all+'\n'+t.storage))return;
-    if(['Delete','Cancel','Close'].includes(a)&&!confirm(b.textContent+' · '+w.title+'\n'+t.permanent+(a==='Close'?'\n'+t.cost+'\n'+t.closeVote:'')))return;
+    if(a==='Delete'&&!confirm(t.context.deleteConfirm+'\n'+t.storage))return;
+    if(['Delete','Cancel','Close'].includes(a)&&!confirm(b.textContent+' · '+w.title+'\n'+t.permanent+(a==='Close'?'\n'+t.closeVote:'')))return;
     await call(a,{...ref(w),confirm:true,archive:!w.archived,due:a==='Extend'?loyaltyInstant(flags.due,w.zone):undefined});
     return ['Archive','Delete'].includes(a)?index():show(w.id);
    }
