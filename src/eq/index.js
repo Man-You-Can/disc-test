@@ -23,7 +23,7 @@ function read(L){
  const test=require('./data/'+L.lang+'.json');
  test.ui.privacy=product(L.lang).retention;
  const ui=test.ui, meta=test.meta;
- const shared=L.content.tests.iqGuide.labels;
+ const shared=require('./shared-labels.json')[L.lang].guide;
  const labels={...shared,what,...Object.fromEntries(topics.map((k,i)=>[k,test.topics[i]]))};
  if(L.lang==='en')labels.results='Understanding your results';
  labels.try=({ru:'Попробуйте сами',en:'Try it yourself',es:'Pruébalo',pt:'Experimente',fr:'À vous de jouer',de:'Probieren Sie es aus',ja:'練習してみましょう',ar:'جرّب بنفسك',pl:'Proste ćwiczenie',id:'Coba sendiri',zh:'自己试一试','zh-hant':'自己試一試',tr:'Siz de deneyin'})[L.lang];

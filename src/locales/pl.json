@@ -1107,28 +1107,37 @@
       "eyebrow": "Testy",
       "h1": "6 bezpłatnych testów IQ, osobowości, kariery i relacji",
       "lead": "Wybierz pytanie, które Cię interesuje. Porównaj czas potrzebny na każdy test i zobacz, jakie wyniki otrzymasz bezpłatnie i bez rejestracji.",
-      "iq": {"name": "Test IQ", "text": "Rozwiąż 24 zadania z figurami, liczbami i słowami. Bezpłatnie sprawdź liczbę poprawnych odpowiedzi i rozwiązanie każdego zadania.", "facts": ["24 zadania · Bez limitu czasu", "Bezpłatne omówienie", "Wersja pilotażowa"], "button": "Rozwiąż test IQ"},
+      "iq": {
+        "name": "Test IQ",
+        "text": "Rozwiązuj zadania z figurami, liczbami i słowami. Bezpłatnie sprawdzisz, ile z 24 punktowanych zadań udało Ci się rozwiązać poprawnie. Zobaczysz też wszystkie rozwiązania.",
+        "facts": [
+          "24 punktowane zadania · Bez limitu czasu",
+          "Bezpłatne omówienie",
+          "Wersja pilotażowa"
+        ],
+        "button": "Rozwiąż test IQ"
+      },
       "iqGuide": {
         "seo": {
           "test": {
             "title": "Darmowy test IQ online z wynikiem i wyjaśnieniami",
             "h1": "Darmowy test IQ online",
-            "answer": "Rozwiąż 24 zadania z figurami, liczbami i słowami bez limitu czasu. Od razu zobaczysz wynik każdej części i wyjaśnienia odpowiedzi, bez rejestracji."
+            "answer": "Rozwiąż 24 punktowane zadania z figurami, liczbami i słowami bez limitu czasu. Wyniki poszczególnych części i rozwiązania zobaczysz od razu, bez rejestracji. Test nie mierzy IQ."
           },
-          "points": "Punkty za ćwiczenia",
+          "points": "Punkty za zadania",
           "table": "Przykładowe wyniki dla 24 zadań",
           "questions": [
             {
               "q": "Czy mogę rozwiązać test IQ za darmo i bez rejestracji?",
-              "a": "Tak. Wynik i wyjaśnienia zobaczysz od razu na ekranie. Płatność i adres e-mail są potrzebne tylko przy zamówieniu indywidualnego raportu PDF."
+              "a": "Tak. Wynik i wyjaśnienia zobaczysz bezpłatnie na ekranie. Możesz też poprosić o przesłanie wyniku e-mailem. Płatny jest tylko indywidualny raport PDF."
             },
             {
               "q": "Co oznacza tutaj 100 punktów?",
-              "a": "To 12 poprawnych odpowiedzi na 24. W wielu testach z ustalonymi normami 100 oznacza średnią. W tej wersji pilotażowej nie mamy jeszcze norm pozwalających na porównanie wyniku z wynikami rówieśników."
+              "a": "To 12 poprawnych odpowiedzi na 24. W wielu testach z ustalonymi normami 100 oznacza średnią. Dla tej wersji pilotażowej nie ustalono norm wiekowych, więc nie da się porównać wyniku z wynikami rówieśników."
             }
           ],
           "what": {
-            "title": "Czym jest iloraz inteligencji i skąd średnia IQ 100?",
+            "title": "Czym jest iloraz inteligencji i dlaczego średnia często wynosi 100?",
             "answer": "IQ to iloraz inteligencji. W teście z ustalonymi normami pokazuje, jak wynik danej osoby wypada na tle wyników grupy odniesienia."
           },
           "patterns": {
@@ -1148,12 +1157,12 @@
             "answer": "Ułóż zdanie z pierwszą parą słów. Wstaw w ich miejsce drugą parę i sprawdź, czy przy tej samej kolejności nadal pasuje ten sam czasownik."
           },
           "results": {
-            "title": "Jak obliczamy wynik testu IQ w skali od 40 do 160?",
-            "answer": "W tym teście 17 poprawnych odpowiedzi na 24 daje 125 punktów. Brakuje jeszcze norm wiekowych, które pozwoliłyby porównać wynik z wynikami rówieśników."
+            "title": "Jak obliczamy punkty w skali od 40 do 160?",
+            "answer": "W tym teście 17 poprawnych odpowiedzi na 24 daje 125 punktów. Nie ma norm wiekowych, które pozwoliłyby porównać wynik z wynikami rówieśników."
           },
           "practice": {
             "title": "Jak ćwiczyć po teście IQ i uczyć się na błędach?",
-            "answer": "Zapisz regułę, która doprowadziła do błędu. Zmień jeden warunek i sprawdź na nowym zadaniu, czy umiesz zastosować poznaną metodę."
+            "answer": "Zapisz zastosowaną regułę i sprawdź, w którym miejscu zawodzi. Zmień jeden warunek i wypróbuj poprawioną regułę w nowym zadaniu."
           },
           "report": {
             "title": "Bezpłatny wynik testu IQ i plan ćwiczeń na 30 dni",
@@ -1161,7 +1170,7 @@
           },
           "faq": {
             "title": "Test IQ online — pytania o czas i dostęp do wyniku",
-            "answer": "Test obejmuje cztery części po sześć punktowanych zadań oraz łącznie osiem przykładów. Nie ma limitu czasu. Przed zakończeniem możesz sprawdzić odpowiedzi."
+            "answer": "W każdej z czterech części są dwa przykłady i sześć punktowanych zadań. Nie ma limitu czasu. Przed zakończeniem testu możesz sprawdzić i zmienić odpowiedzi."
           }
         },
         "labels": {
@@ -1189,7 +1198,7 @@
           "second": "Jakie zadania tu znajdziesz?",
           "q": "Poszukasz reguł na rysunkach, obrócisz figury w wyobraźni, uzupełnisz ciągi liczb i wyciągniesz wnioski na podstawie słów. Każda część zawiera dwa przykłady i sześć punktowanych zadań.",
           "third": "Jak skorzystać z wersji pilotażowej?",
-          "r": "Nie mamy jeszcze norm dla poszczególnych grup wieku. Wynik odzwierciedla liczbę poprawnych odpowiedzi w tej próbie. Nie pozwala określić, jak wypadasz na tle rówieśników. Zacznij od zadania, które budziło wątpliwości, nawet jeśli odpowiedź była trafna."
+          "r": "Dla tego testu nie ustalono norm wiekowych. Wynik pokazuje, ile zadań udało Ci się tym razem rozwiązać poprawnie. Nie określa Twojego IQ i nie pozwala porównać Cię z rówieśnikami. Zacznij od zadania, które budziło wątpliwości, nawet jeśli odpowiedź była trafna."
         },
         "patterns": {
           "title": "Jak znaleźć drugą regułę w układzie figur",
@@ -1233,14 +1242,14 @@
           "z": "Meta"
         },
         "results": {
-          "title": "Jak liczymy punkty za ćwiczenia",
+          "title": "Jak liczymy punkty za zadania",
           "lead": "Zaczynasz od 40 punktów. Za każdą poprawną odpowiedź doliczamy 5. Przesuń suwak, żeby sprawdzić różne wyniki. Kalkulator nie korzysta z Twoich odpowiedzi.",
           "first": "Dlaczego 17 poprawnych odpowiedzi daje 125 punktów?",
-          "p": "17 poprawnych odpowiedzi na 24 daje 125 punktów. Błędne i pominięte odpowiedzi nie dodają punktów. Osiem przykładów i czas nie wpływają na wynik. Jeśli pominiesz wszystkie zadania, wynik się nie wyświetli.",
+          "p": "17 poprawnych odpowiedzi na 24 daje 125 punktów. Za błędną odpowiedź ani za pominięcie zadania nie dostajesz punktów. Osiem przykładów i czas rozwiązywania testu nie wpływają na wynik. Jeśli pominiesz wszystkie punktowane zadania, nie obliczymy wyniku.",
           "second": "Dlaczego skala kończy się na 160?",
-          "q": "Mamy 24 punktowane zadania. Komplet poprawnych odpowiedzi daje 160 punktów. Inne testy mogą mieć inne zakresy. Tutaj 100 oznacza 12 trafień. Nie znamy jeszcze średniej uczestników.",
-          "third": "Dwa sposoby na 17 trafień",
-          "r": "Wyniki 6, 5, 4 i 2 dają taką samą sumę jak 3, 4, 5 i 5. Pierwsza osoba może zacząć od zadań słownych, druga od szukania wzorów na rysunkach."
+          "q": "W teście są 24 punktowane zadania. Za komplet poprawnych odpowiedzi otrzymasz 160 punktów. W innych testach zakres skali może być inny. Tutaj 100 punktów oznacza 12 poprawnych odpowiedzi. Nie jest to ustalona średnia.",
+          "third": "Dwa sposoby na 17 poprawnych odpowiedzi",
+          "r": "Wyniki w kolejnych częściach mogą wynosić 6, 5, 4 i 2 albo 3, 4, 5 i 5. Suma jest taka sama. W pierwszym przypadku warto zacząć od zadań słownych, w drugim od szukania wzorów na rysunkach."
         },
         "practice": {
           "title": "Jak wyciągnąć wnioski z błędnej odpowiedzi",
@@ -1255,13 +1264,13 @@
           "answer": "65 i 89. Różnice 4, 8, 12 i 16 rosną o 4. Kolejne wynoszą 20 i 24. Druga liczba pozwala sprawdzić regułę."
         },
         "report": {
-          "title": "Co zawierają raport IQ i plan ćwiczeń na 30 dni?",
+          "title": "Co zawierają indywidualny raport i plan ćwiczeń na 30 dni?",
           "lead": "Wszystkie rozwiązania przeczytasz bezpłatnie. W dodatkowym zeszycie ćwiczeń możesz przeanalizować swoje błędy i rozwiązać nowe zadania.",
           "free": "Na ekranie zobaczysz wyniki czterech części, odpowiedzi poprawne i błędne oraz pominięte zadania. Wybierz numer, aby przeczytać wyjaśnienie. Odpowiedzi możesz zapisać w pliku CSV.",
           "paid": "PDF ma 40 stron. Zawiera omówienie 24 zadań, kalendarz i 60 nowych ćwiczeń z rozwiązaniami. Na każdy dzień przypadają dwa zadania i miejsce na odpowiedzi oraz zapis postępów.",
           "heading": "Jeden dzień z zeszytem",
           "step": "Wybierz dzień w kalendarzu na stronie 15. Rozwiąż oba zadania przed zajrzeniem do odpowiedzi na końcu. Zapisz liczbę zadań rozwiązanych bez pomocy.",
-          "example": "Jeśli mylisz obrót z odbiciem, odróżnianie ich może być jednym z sześciu priorytetów. Każdą z tych umiejętności przećwiczysz cztery razy, pozostałe po dwa razy."
+          "example": "Jeśli mylisz obrót z odbiciem lustrzanym, ich rozróżnianie może być jednym z sześciu głównych tematów ćwiczeń. Każdy z tych tematów przećwiczysz cztery razy, a pozostałe po dwa razy."
         },
         "faq": {
           "title": "Częste pytania o test IQ",
@@ -1285,11 +1294,11 @@
             },
             {
               "q": "Który język wybrać?",
-              "a": "Ten, w którym najłatwiej wychwytujesz niuanse znaczeniowe. Zadania słowne dostosowaliśmy do każdego języka. Porównywalność wyników między wersjami wymaga jeszcze sprawdzenia."
+              "a": "Wybierz język, w którym najłatwiej wychwytujesz niuanse znaczeniowe. Zadania słowne dostosowaliśmy do każdego języka. Nie sprawdzono, czy można porównywać wyniki z różnych wersji językowych."
             },
             {
               "q": "Czy do wyświetlenia wyniku potrzebny jest adres e-mail?",
-              "a": "Nie. Wynik i wyjaśnienia zobaczysz bezpłatnie na ekranie. O adres prosimy tylko przy zamówieniu indywidualnego raportu PDF."
+              "a": "Nie. Wynik i wyjaśnienia zobaczysz bezpłatnie na ekranie. Podaj adres e-mail, jeśli chcesz otrzymać wynik pocztą elektroniczną lub zamówić indywidualny raport PDF."
             }
           ]
         }
@@ -1324,7 +1333,7 @@
           },
           "iq": {
             "question": "Z jakimi zadaniami radzę sobie najlepiej?",
-            "result": "Liczba poprawnych odpowiedzi na 24 pytania i omówienie czterech części"
+            "result": "Ile z 24 zadań udało Ci się rozwiązać poprawnie i jakie masz wyniki w każdej części"
           }
         },
         "bigfive": {

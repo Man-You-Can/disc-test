@@ -1107,24 +1107,33 @@
       "eyebrow": "Tests",
       "h1": "6 kostenlose Tests zu IQ, Persönlichkeit, Beruf und Beziehung",
       "lead": "Was möchten Sie über sich erfahren? Vergleichen Sie, wie lange die Tests dauern und welche Ergebnisse Sie kostenlos und ohne Anmeldung erhalten.",
-      "iq": {"name": "IQ-Test", "text": "Lösen Sie 24 Aufgaben mit Figuren, Zahlen und Wörtern. Sehen Sie kostenlos, wie viele Antworten richtig waren, und prüfen Sie jeden Lösungsweg.", "facts": ["24 Aufgaben · Ohne Zeitlimit", "Kostenlose Lösungswege", "Pilotversion"], "button": "IQ-Test starten"},
+      "iq": {
+        "name": "IQ-Test",
+        "text": "Lösen Sie Aufgaben mit Figuren, Zahlen und Wörtern. Sie sehen kostenlos, wie viele der 24 gewerteten Aufgaben Sie richtig gelöst haben, und können jeden Lösungsweg nachlesen.",
+        "facts": [
+          "24 gewertete Aufgaben · Ohne Zeitlimit",
+          "Kostenlose Lösungswege",
+          "Pilotversion"
+        ],
+        "button": "IQ-Test starten"
+      },
       "iqGuide": {
         "seo": {
           "test": {
             "title": "Kostenloser IQ-Test online mit Lösungen und Auswertung",
             "h1": "Kostenloser IQ-Test online",
-            "answer": "Lösen Sie 24 Aufgaben zu Figuren, Zahlen und Wörtern ohne Zeitdruck. Die Ergebnisse für alle vier Teile und die Lösungswege sehen Sie sofort, ohne Anmeldung."
+            "answer": "Lösen Sie ohne Zeitdruck 24 gewertete Aufgaben mit Figuren, Zahlen und Wörtern. Die Ergebnisse aller vier Teile und die Lösungswege sehen Sie sofort und ohne Anmeldung. Der Test misst Ihren IQ nicht."
           },
           "points": "Übungspunkte",
           "table": "Beispiele für die Auswertung von 24 Aufgaben",
           "questions": [
             {
               "q": "Kann ich den IQ-Test kostenlos und ohne Anmeldung machen?",
-              "a": "Ja. Sie sehen Ihr Ergebnis und alle Erklärungen direkt am Bildschirm. Nur das persönliche PDF ist kostenpflichtig und erfordert eine E-Mail-Adresse."
+              "a": "Ja. Ergebnis und Erklärungen sehen Sie kostenlos und ohne Anmeldung auf dem Bildschirm. Auf Wunsch erhalten Sie das Ergebnis per E-Mail. Das persönliche PDF ist kostenpflichtig."
             },
             {
               "q": "Was bedeuten hier 100 Punkte?",
-              "a": "Sie haben 12 von 24 Aufgaben richtig gelöst. Bei vielen normierten Tests ist 100 der Mittelwert. Für diesen Pilotversuch gibt es noch keine Altersnormen, die einen solchen Vergleich erlauben."
+              "a": "Sie haben 12 von 24 Aufgaben richtig gelöst. Bei vielen normierten IQ-Tests liegt der Mittelwert bei 100. Für diesen Test gibt es keine Altersnormen."
             }
           ],
           "what": {
@@ -1137,7 +1146,7 @@
           },
           "spatial": {
             "title": "Räumliches Denken üben mit einer Drehung um 90 Grad",
-            "answer": "Verfolgen Sie einen Punkt, während Sie die Figur im Kopf drehen. An seiner neuen Position können Sie eine Vierteldrehung von einer Spiegelung unterscheiden."
+            "answer": "Verfolgen Sie beim Drehen der Figur den Punkt und die lange Seite. Vergleichen Sie die Lage beider nach einer Vierteldrehung und nach einer Spiegelung."
           },
           "numbers": {
             "title": "Zahlenreihen im IQ-Test mit Differenzen lösen",
@@ -1149,15 +1158,15 @@
           },
           "results": {
             "title": "So berechnen wir den Testwert auf der Skala von 40 bis 160",
-            "answer": "17 von 24 richtigen Antworten ergeben in diesem IQ-Test 125 Punkte. Für einen Vergleich mit Gleichaltrigen fehlen bisher die Altersnormen."
+            "answer": "Wer 17 von 24 Aufgaben richtig löst, erhält 125 Übungspunkte. Daraus lässt sich weder der IQ ablesen noch die Leistung mit der von Gleichaltrigen vergleichen."
           },
           "practice": {
             "title": "Nach dem IQ-Test gezielt üben und Fehler verstehen",
-            "answer": "Schreiben Sie die Regel auf, die zum Fehler geführt hat. Ändern Sie eine Bedingung und testen Sie an einer neuen Aufgabe, ob Sie die Methode anwenden können."
+            "answer": "Schreiben Sie auf, nach welcher Regel Sie vorgegangen sind. Prüfen Sie, wo diese Regel versagt. Ändern Sie eine Bedingung und probieren Sie die korrigierte Regel an einer neuen Aufgabe aus."
           },
           "report": {
             "title": "IQ-Test mit kostenloser Auswertung und 30-Tage-Plan",
-            "answer": "Den Punktwert und die Lösungen aller 24 Aufgaben sehen Sie kostenlos. Das kostenpflichtige PDF enthält eine persönliche Analyse und 60 neue Übungen für 30 Tage."
+            "answer": "Das Ergebnis und die Lösungswege für alle 24 Aufgaben sind kostenlos. Das kostenpflichtige PDF enthält eine persönliche Auswertung und 60 neue Übungen für 30 Tage."
           },
           "faq": {
             "title": "Häufige Fragen zu Dauer und Auswertung des IQ-Tests",
@@ -1189,7 +1198,7 @@
           "second": "Welche Aufgaben Sie hier erwarten",
           "q": "Sie erkennen Muster, bewegen Figuren in Gedanken, finden Regeln für Zahlenfolgen und ziehen Schlüsse aus sprachlichen Angaben. Jeder Teil beginnt mit zwei Beispielen. Danach folgen sechs Aufgaben, die in die Wertung eingehen.",
           "third": "Was Sie aus dem Pilotversuch mitnehmen können",
-          "r": "Für diese Aufgaben liegen noch keine Altersnormen vor. Der Wert gibt an, wie viele Aufgaben Sie diesmal gelöst haben. Ein Vergleich mit Gleichaltrigen ist damit nicht möglich. Sehen Sie sich zuerst eine Aufgabe an, bei der Sie unsicher waren."
+          "r": "Für diese Aufgaben gibt es keine Altersnormen. Die Punkte zeigen, wie viele Aufgaben Sie diesmal richtig gelöst haben. Sie geben weder Ihren IQ an noch erlauben sie einen Vergleich mit Gleichaltrigen. Sehen Sie sich zuerst eine Aufgabe an, bei der Sie unsicher waren."
         },
         "patterns": {
           "title": "Zwei Regeln in einem Figurenmuster erkennen",
@@ -1198,7 +1207,7 @@
           "prompt": "Welche Figur fehlt rechts unten? Legen Sie Form und Füllung fest.",
           "answer": "Ein ausgefülltes Dreieck. Die erste Figur jeder Zeile rückt in der nächsten ans Ende. Auf Quadrat und Kreis folgt also ein Dreieck. Die Füllung wechselt von Feld zu Feld. Nach dem leeren Kreis kommt eine ausgefüllte Figur.",
           "tip": "Prüfen Sie die rechte Spalte. Quadrat und Kreis sind schon vorhanden. Die letzte Figur muss die gleiche Füllung haben wie die erste.",
-          "alt": "Oben ein ausgefüllter Kreis, ein leeres Dreieck und ein volles Quadrat. In der Mitte ein leeres Dreieck, ein volles Quadrat und ein leerer Kreis. Unten ein volles Quadrat, ein leerer Kreis und eine Lücke."
+          "alt": "Oben ein ausgefüllter Kreis, ein leeres Dreieck und ein ausgefülltes Quadrat. In der Mitte ein leeres Dreieck, ein ausgefülltes Quadrat und ein leerer Kreis. Unten ein ausgefülltes Quadrat, ein leerer Kreis und eine Lücke."
         },
         "spatial": {
           "title": "Räumliches Denken beim Drehen einer Figur im Kopf",
@@ -1215,7 +1224,7 @@
           "lead": "Betrachten Sie die Schritte von einer Zahl zur nächsten. Schreiben Sie unter jedes Zahlenpaar, um wie viel die zweite Zahl größer ist als die erste.",
           "method": "Die ersten drei Schritte sind 3, 6 und 9. Passt der vierte dazu? Heben Sie die letzte Zahl der Folge für die Probe auf.",
           "prompt": "Die Schrittweite wächst immer um denselben Betrag. Welche Zahl fehlt?",
-          "answer": "49. Nach 12 beträgt die Schrittweite 15. Addiert man 15 zu 34, erhält man 49. Der nächste Schritt von 18 führt genau zu 67.",
+          "answer": "49. Auf einen Schritt von 12 folgt einer von 15. Addiert man 15 zu 34, erhält man 49. Der nächste Schritt von 18 führt genau zu 67.",
           "tip": "Wiederholen Sie den Schritt von 12, kommen Sie auf 46. Bis 67 fehlen dann 21. Das passt nicht mehr zum gleichmäßigen Zuwachs."
         },
         "verbal": {
@@ -1236,11 +1245,11 @@
           "title": "So werden die Übungspunkte berechnet",
           "lead": "Zu einem Ausgangswert von 40 kommen pro richtiger Antwort 5 Punkte hinzu. Probieren Sie den Regler aus. Er greift nicht auf Ihre Antworten zu.",
           "first": "Wie 17 richtige Antworten 125 Punkte ergeben",
-          "p": "17 von 24 Aufgaben ergeben 125 Punkte. Falsche und ausgelassene Antworten bringen keine Punkte. Die acht Beispiele und die Bearbeitungszeit zählen nicht. Wer alle Aufgaben auslässt, erhält keinen Wert.",
+          "p": "Für 17 richtige Antworten bei 24 gewerteten Aufgaben erhalten Sie 125 Punkte. Falsche Antworten und ausgelassene Aufgaben bringen keine Punkte. Die acht Beispiele und die Bearbeitungszeit zählen nicht. Wer alle gewerteten Aufgaben auslässt, erhält keinen Punktwert.",
           "second": "Warum die Skala bei 160 endet",
-          "q": "Mit 24 richtigen Antworten erreichen Sie hier 160 Punkte. Andere Tests können andere Grenzen haben. 100 Punkte entsprechen hier 12 richtigen Antworten. Der tatsächliche Durchschnitt ist noch unbekannt.",
+          "q": "Mit 24 richtigen Antworten erreichen Sie hier 160 Punkte. Andere Tests können andere Grenzen haben. 100 Punkte entsprechen hier 12 richtigen Antworten und sind kein festgelegter Durchschnittswert.",
           "third": "Zwei Wege zu 17 richtigen Antworten",
-          "r": "6, 5, 4 und 2 ergeben ebenso 17 wie 3, 4, 5 und 5. Die erste Person könnte mit Sprachaufgaben beginnen, die zweite mit visuellen Mustern. Die vier Teilergebnisse helfen bei der Auswahl der Übungen."
+          "r": "Mit 6, 5, 4 und 2 richtigen Antworten in den vier Bereichen kommen Sie ebenso auf 17 wie mit 3, 4, 5 und 5. Im ersten Fall könnten Sie mit Sprachaufgaben beginnen, im zweiten mit Figurenmustern."
         },
         "practice": {
           "title": "Wie Sie aus einer falschen Antwort lernen",
@@ -1248,14 +1257,14 @@
           "first": "Den eigenen Lösungsweg nachzeichnen",
           "p": "Decken Sie die Lösung ab und schreiben Sie Ihre Regel auf. Haben Sie in jeder Zeile drei verschiedene Formen erkannt? Suchen Sie eine falsche Antwort, die ebenfalls zu dieser Regel passt.",
           "second": "Eine Bedingung ändern",
-          "q": "Haben Sie die Füllung übersehen, tauschen Sie beim Zeichnen einer Zeile leere und ausgefüllte Figuren. Sagen Sie vorher voraus, was sich an der Lösung ändert.",
+          "q": "Haben Sie die Füllung übersehen, tauschen Sie beim Zeichnen einer Zeile leere und ausgefüllte Figuren. Überlegen Sie vorher, wie sich die Lösung dadurch ändert.",
           "third": "An einer neuen Aufgabe prüfen",
           "r": "Versuchen Sie es nach ein paar Tagen mit einem unbekannten Beispiel. Erkennen Sie beide Regeln ohne Hilfe? Schon die Vertrautheit mit dem Test kann das Ergebnis verbessern. Ein höherer Wert allein belegt keine Veränderung des IQ.",
           "challenge": "Die Schrittweite nimmt um einen festen Betrag zu. Wie lauten die nächsten beiden Zahlen?",
           "answer": "65 und 89. Die Schritte 4, 8, 12 und 16 wachsen jeweils um 4. Es folgen also 20 und 24. Mit der zweiten Zahl prüfen Sie Ihre Regel."
         },
         "report": {
-          "title": "Was der IQ-Bericht und der 30-Tage-Plan enthalten",
+          "title": "Was die persönliche Auswertung und der 30-Tage-Plan enthalten",
           "lead": "Alle Lösungswege können Sie kostenlos nachlesen. Im optionalen Übungsheft arbeiten Sie Ihre Fehler auf und erproben das Gelernte an neuen Aufgaben.",
           "free": "Sie sehen die Ergebnisse der vier Teile sowie richtige, falsche und ausgelassene Antworten. Wählen Sie eine Aufgabennummer, um die Erklärung zu lesen. Ihre Antworten können Sie als CSV-Datei speichern.",
           "paid": "Das 40-seitige PDF enthält eine Auswertung aller 24 Aufgaben, einen Kalender und 60 neue Übungen mit Lösungen. Für jeden Tag gibt es zwei Übungen und Platz für Antworten und Fortschritte.",
@@ -1285,11 +1294,11 @@
             },
             {
               "q": "In welcher Sprache soll ich den Test machen?",
-              "a": "Wählen Sie die Sprache, in der Ihnen feine Bedeutungsunterschiede am ehesten auffallen. Die Sprachaufgaben wurden für jede Sprache angepasst. Die Vergleichbarkeit der Ergebnisse zwischen den Sprachen ist noch offen."
+              "a": "Wählen Sie die Sprache, in der Ihnen feine Bedeutungsunterschiede am ehesten auffallen. Die Sprachaufgaben wurden für jede Sprache angepasst. Ob die Ergebnisse der verschiedenen Sprachversionen vergleichbar sind, ist nicht belegt."
             },
             {
               "q": "Muss ich meine E-Mail-Adresse angeben?",
-              "a": "Nein. Ergebnis und Erklärungen sehen Sie kostenlos auf dem Bildschirm. Ihre E-Mail-Adresse benötigen wir nur, wenn Sie das persönliche PDF bestellen."
+              "a": "Nein. Ergebnis und Erklärungen sehen Sie kostenlos auf dem Bildschirm. Geben Sie Ihre E-Mail-Adresse an, wenn Sie das Ergebnis per E-Mail erhalten oder das persönliche PDF bestellen möchten."
             }
           ]
         }
@@ -1324,7 +1333,7 @@
           },
           "iq": {
             "question": "Welche Aufgaben fallen mir am leichtesten?",
-            "result": "Richtige Antworten von 24 und Auswertung nach Bereichen"
+            "result": "Anzahl richtiger Antworten von 24 und Ergebnisse je Bereich"
           }
         },
         "bigfive": {

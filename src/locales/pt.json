@@ -1107,29 +1107,38 @@
       "eyebrow": "Testes",
       "h1": "6 testes grátis de QI, personalidade, carreira e relacionamentos",
       "lead": "Escolha o que você quer descobrir. Compare o tempo de cada teste e veja quais resultados você recebe de graça, sem fazer cadastro.",
-      "iq": {"name": "Teste de QI", "text": "Resolva 24 questões com figuras, números e palavras. Confira grátis quantas acertou e veja a solução de cada uma.", "facts": ["24 questões · Sem limite de tempo", "Resolução gratuita", "Versão piloto"], "button": "Fazer o teste de QI"},
+      "iq": {
+        "name": "Teste de QI",
+        "text": "Resolva 24 questões com figuras, números e palavras. Confira grátis quantas acertou e veja a solução de cada uma.",
+        "facts": [
+          "24 questões que valem pontos · Sem limite de tempo",
+          "Soluções gratuitas",
+          "Versão piloto"
+        ],
+        "button": "Fazer o teste de QI"
+      },
       "iqGuide": {
         "seo": {
           "test": {
             "title": "Teste de QI grátis online com respostas comentadas",
             "h1": "Teste de QI online grátis",
-            "answer": "Resolva 24 questões de figuras, números e palavras sem limite de tempo. Veja na hora sua pontuação por parte e as explicações, sem fazer cadastro."
+            "answer": "Resolva 24 questões de padrões visuais, raciocínio espacial, números e palavras sem limite de tempo. Confira na hora quantas acertou em cada bloco e veja as explicações de graça, sem cadastro."
           },
           "points": "Pontos de treino",
           "table": "Exemplos de pontuação para 24 questões",
           "questions": [
             {
               "q": "Posso fazer o teste de QI grátis e sem cadastro?",
-              "a": "Sim. O resultado e as explicações aparecem na tela. Só pedimos pagamento e e-mail se você decidir comprar o PDF personalizado."
+              "a": "Sim. Você pode ver o resultado e as explicações de graça, sem cadastro. Informe seu e-mail se quiser receber o resultado gratuitamente por esse meio ou comprar o PDF personalizado."
             },
             {
               "q": "O que significa tirar 100 pontos aqui?",
-              "a": "Significa acertar 12 das 24 questões. Muitos testes padronizados usam 100 como média. Esta versão piloto ainda não tem normas por idade para comparar seu desempenho com o de outras pessoas."
+              "a": "Significa acertar 12 das 24 questões. Muitos testes padronizados usam 100 como média. Esta versão piloto não tem normas por faixa etária que permitam comparar seu desempenho com o de pessoas da sua idade."
             }
           ],
           "what": {
             "title": "O que é QI e por que a média costuma ser 100?",
-            "answer": "QI é a sigla de quociente de inteligência. Em um teste padronizado, a pontuação compara seu desempenho com o de um grupo de referência."
+            "answer": "QI é a sigla de quociente de inteligência. Em um teste padronizado, a pontuação indica como foi seu desempenho em relação ao de um grupo de referência."
           },
           "patterns": {
             "title": "Como resolver matrizes de figuras no teste de QI",
@@ -1137,7 +1146,7 @@
           },
           "spatial": {
             "title": "Raciocínio espacial com rotação mental de 90 graus",
-            "answer": "Acompanhe um ponto enquanto gira a figura na cabeça. A posição final ajuda a distinguir um quarto de volta de uma imagem espelhada."
+            "answer": "Acompanhe o ponto e o lado mais comprido da figura enquanto a gira mentalmente. Observe o que muda depois de um quarto de volta e compare com a imagem espelhada."
           },
           "numbers": {
             "title": "Como completar sequências numéricas no teste de QI",
@@ -1148,8 +1157,8 @@
             "answer": "Monte uma frase com o primeiro par de palavras. Troque as duas pelo segundo par e confira se o mesmo verbo ainda funciona na mesma ordem."
           },
           "results": {
-            "title": "Como calcular a pontuação do teste de QI de 40 a 160",
-            "answer": "Neste teste, 17 acertos em 24 questões valem 125 pontos. Ainda não há normas por faixa etária para comparar a pontuação com a de pessoas da sua idade."
+            "title": "Como calcular os pontos do teste de QI na escala de 40 a 160",
+            "answer": "Neste teste, 17 acertos em 24 questões valem 125 pontos. Não há normas por faixa etária que permitam comparar seu resultado com o de pessoas da sua idade."
           },
           "practice": {
             "title": "Como praticar depois do teste de QI e rever os erros",
@@ -1157,11 +1166,11 @@
           },
           "report": {
             "title": "Resultado grátis do teste de QI e plano de 30 dias em PDF",
-            "answer": "A pontuação e as soluções das 24 questões são gratuitas. O PDF pago traz uma análise das respostas e 60 exercícios novos para praticar durante 30 dias."
+            "answer": "A pontuação e as soluções das 24 questões são gratuitas. O PDF pago traz uma análise das respostas e 60 exercícios novos com soluções para praticar durante 30 dias."
           },
           "faq": {
             "title": "Dúvidas sobre o teste de QI, o tempo e o resultado",
-            "answer": "São quatro partes com seis questões valendo pontos em cada uma e oito exemplos no total. Não há limite de tempo. Você pode revisar as respostas antes de concluir."
+            "answer": "Cada um dos quatro blocos tem seis questões que valem pontos. Há também oito questões de treino no total. Não há limite de tempo. Você pode revisar e alterar as respostas antes de concluir."
           }
         },
         "labels": {
@@ -1179,7 +1188,7 @@
           "before": "Antes da rotação",
           "after": "Depois da rotação",
           "free": "Resultado gratuito",
-          "paid": "PDF personalizado"
+          "paid": "PDF personalizado pago"
         },
         "what": {
           "title": "O que é QI e o que dá para saber com este teste?",
@@ -1187,16 +1196,16 @@
           "first": "Por que a média costuma ser 100?",
           "p": "Em um teste de QI padronizado, o desempenho é comparado ao de um grupo de referência. Muitas escalas adotam 100 como média. Para interpretar o resultado, é preciso saber quem fez parte do grupo e como foi feita a comparação.",
           "second": "O que você vai fazer aqui",
-          "q": "Você vai identificar padrões em figuras, imaginar movimentos, descobrir regras em sequências numéricas e tirar conclusões a partir de palavras. Cada parte tem dois exemplos para praticar e seis questões que valem pontos.",
+          "q": "Você vai identificar padrões em figuras, imaginar movimentos, descobrir regras em sequências numéricas e tirar conclusões a partir de frases. Cada bloco tem dois exemplos para praticar e seis questões que valem pontos.",
           "third": "Como aproveitar o teste piloto",
-          "r": "Ainda não temos normas por faixa etária. A pontuação reflete seus acertos nesta tentativa e não indica sua posição entre pessoas da mesma idade. Comece revendo uma questão que deixou você em dúvida, mesmo que tenha acertado."
+          "r": "Este teste não tem normas por faixa etária. A pontuação reflete seus acertos nesta tentativa e não indica sua posição entre pessoas da mesma idade. Comece revendo uma questão que deixou você em dúvida, mesmo que tenha acertado."
         },
         "patterns": {
           "title": "Como descobrir duas regras em uma sequência de figuras",
           "lead": "A forma pode seguir uma regra e o preenchimento, outra. É fácil acertar o formato e deixar passar um detalhe na hora de escolher a resposta.",
           "method": "Leia a primeira linha da esquerda para a direita. Onde foi parar a primeira figura na linha seguinte? Agora deixe a forma de lado e compare o preenchimento das casas vizinhas.",
           "prompt": "Que figura falta no canto inferior direito? Ela tem preenchimento ou só contorno?",
-          "answer": "Um triângulo preenchido. A primeira figura de cada linha passa para o fim da próxima. Depois do quadrado e do círculo vem o triângulo. Como o preenchimento se alterna, depois do círculo sem preenchimento vem uma figura preenchida.",
+          "answer": "Um triângulo preenchido. A primeira figura de cada linha passa para o fim da seguinte. Depois do quadrado e do círculo vem o triângulo. Como as figuras preenchidas e vazadas se alternam, o círculo vazado é seguido de um triângulo preenchido.",
           "tip": "Confira a coluna da direita. Já há um quadrado e um círculo. A última figura deve ter o mesmo tipo de preenchimento da primeira.",
           "alt": "Primeira linha com círculo preenchido, triângulo vazado e quadrado preenchido. Segunda com triângulo vazado, quadrado preenchido e círculo vazado. Terceira com quadrado preenchido, círculo vazado e uma lacuna."
         },
@@ -1215,7 +1224,7 @@
           "lead": "Às vezes é mais fácil enxergar o padrão olhando para os saltos entre os números. Anote de quanto foi o aumento entre cada par de termos consecutivos.",
           "method": "Os três primeiros saltos são 3, 6 e 9. Veja se o quarto segue a mesma regra. Guarde o último número da sequência para conferir sua hipótese.",
           "prompt": "Os saltos aumentam sempre na mesma medida. Que número falta?",
-          "answer": "49. Depois de 12, o salto é de 15. Somando 15 a 34, chegamos a 49. O salto seguinte é de 18, o que nos leva a 67.",
+          "answer": "49. Depois de somar 12, o próximo passo é somar 15. Somando 15 a 34, chegamos a 49. Com mais 18, chegamos a 67.",
           "tip": "Se você repetir o salto de 12, chega a 46. Para ir de 46 a 67, precisaria somar 21, fugindo do padrão."
         },
         "verbal": {
@@ -1236,11 +1245,11 @@
           "title": "Como calculamos os pontos de treino",
           "lead": "A pontuação começa em 40 e aumenta 5 pontos a cada acerto. Mova o controle para simular outros resultados. O simulador não acessa suas respostas.",
           "first": "Como 17 acertos rendem 125 pontos",
-          "p": "Com 17 acertos em 24 questões, o cálculo dá 125. Erros e questões em branco não somam pontos. Os oito exemplos e o tempo gasto ficam fora da conta. Se você pular todas as questões, não exibiremos uma pontuação.",
+          "p": "Com 17 acertos em 24 questões, você faz 125 pontos. Erros e questões em branco não somam pontos. Os oito exemplos e o tempo gasto ficam fora da conta. Se você pular todas as questões que valem pontos, não haverá pontuação.",
           "second": "Por que a escala vai até 160?",
-          "q": "São 24 questões valendo pontos. Acertar todas rende 160. Outros testes usam escalas diferentes. Aqui, 100 equivale a 12 acertos. Ainda não sabemos qual é a média dos participantes.",
+          "q": "Há 24 questões que valem pontos. Quem acerta todas faz 160 pontos. Outros testes usam escalas diferentes. Aqui, 100 pontos equivalem a 12 acertos. Isso não significa que essa seja a média dos participantes.",
           "third": "Duas maneiras de chegar a 17",
-          "r": "Os acertos por parte podem ser 6, 5, 4 e 2 ou 3, 4, 5 e 5. Nos dois casos, a soma é 17. A primeira pessoa pode começar treinando o raciocínio verbal e a segunda, os padrões visuais."
+          "r": "Os acertos por bloco podem ser 6, 5, 4 e 2 ou 3, 4, 5 e 5. Nos dois casos, a soma é 17. No primeiro caso, você pode começar pelo raciocínio verbal. No segundo, pelos padrões visuais."
         },
         "practice": {
           "title": "Como aprender com uma questão que você errou",
@@ -1248,20 +1257,20 @@
           "first": "Refaça o caminho até a resposta",
           "p": "Cubra a solução e escreva a regra que usou. Se você percebeu que cada linha tem três formas diferentes, procure uma alternativa errada que também atenda a essa regra.",
           "second": "Mude uma condição",
-          "q": "Se o preenchimento passou despercebido, desenhe a mesma linha trocando as figuras preenchidas pelas vazadas e vice-versa. Antes de desenhar a resposta, tente prever o que muda.",
+          "q": "Se você não percebeu a regra do preenchimento, mantenha as figuras no lugar. Preencha as vazadas e deixe só o contorno das preenchidas. Antes de desenhar a linha, tente prever como a resposta vai mudar.",
           "third": "Confira se consegue resolver uma questão nova",
           "r": "Alguns dias depois, resolva outro exemplo sem consultar as dicas. Conseguiu identificar as duas regras? Lembrar do teste pode melhorar o resultado na segunda tentativa. A pontuação maior, por si só, não comprova aumento do QI.",
           "challenge": "Os saltos aumentam sempre na mesma medida. Quais são os dois próximos números?",
           "answer": "65 e 89. Os saltos de 4, 8, 12 e 16 aumentam de 4 em 4. Os próximos são 20 e 24. Calcular o segundo número ajuda a conferir a regra."
         },
         "report": {
-          "title": "O que vem no relatório de QI e no plano de 30 dias",
+          "title": "O que vem no caderno de exercícios e no plano de 30 dias",
           "lead": "Você pode consultar todas as soluções gratuitamente. O caderno opcional ajuda a rever os erros e praticar com exercícios novos.",
-          "free": "Veja na tela os resultados das quatro partes, os acertos, os erros e as questões em branco. Selecione o número de uma questão para ler a explicação. Você pode salvar as respostas em CSV.",
-          "paid": "O PDF de 40 páginas traz a análise das 24 questões, um calendário e 60 exercícios inéditos com solução. São dois por dia, com espaço para respostas e registro do progresso.",
+          "free": "Veja na tela o resultado dos quatro blocos, os acertos, os erros e as questões em branco. Selecione o número de uma questão para ler a explicação. Você pode salvar as respostas em CSV.",
+          "paid": "O PDF de 40 páginas traz a análise das suas respostas às 24 questões, um calendário e 60 exercícios novos com soluções. São dois por dia, com espaço para anotar as respostas e acompanhar seu progresso.",
           "heading": "Como usar o caderno no dia a dia",
           "step": "Escolha um dia no calendário da página 15. Resolva os dois exercícios antes de consultar as soluções no fim do caderno. Registre quantos resolveu sem ajuda.",
-          "example": "Se você confundiu uma imagem espelhada com uma rotação, essa habilidade pode entrar na lista das seis prioridades. Cada uma aparece quatro vezes no plano e as demais, duas vezes."
+          "example": "Se você confundiu uma imagem espelhada com uma rotação, aprender a distinguir as duas pode ser uma das seis prioridades do seu plano. Você pratica cada tema prioritário quatro vezes e os demais, duas vezes."
         },
         "faq": {
           "title": "Dúvidas frequentes sobre o teste de QI",
@@ -1272,7 +1281,7 @@
               "a": "Não. Escolha um momento tranquilo. Você pode fazer uma pausa e a rapidez não influencia a pontuação."
             },
             {
-              "q": "Por que há dois exemplos no início de cada parte?",
+              "q": "Por que há dois exemplos no início de cada bloco?",
               "a": "Eles apresentam o formato das questões. Leia as explicações para entender a tarefa. Só as seis questões seguintes valem pontos."
             },
             {
@@ -1285,11 +1294,11 @@
             },
             {
               "q": "Em que idioma devo fazer o teste?",
-              "a": "Escolha aquele em que percebe melhor as nuances das palavras. Adaptamos as questões verbais a cada idioma. Ainda precisamos verificar se os resultados em línguas diferentes são comparáveis."
+              "a": "Escolha o idioma em que você percebe melhor as nuances das palavras. Adaptamos as questões verbais a cada idioma. Não foi verificado se os resultados em idiomas diferentes são comparáveis."
             },
             {
               "q": "Preciso informar meu e-mail para ver o resultado?",
-              "a": "Não. O resultado e as explicações ficam disponíveis gratuitamente na tela. Só pedimos o e-mail se você encomendar o PDF personalizado."
+              "a": "Não. Você pode ver o resultado e as explicações de graça na tela. Precisamos do seu e-mail se você quiser receber o resultado por esse meio ou se comprar o PDF personalizado."
             }
           ]
         }
@@ -1323,8 +1332,8 @@
             "result": "Duas pontuações e um roteiro para conversar a dois"
           },
           "iq": {
-            "question": "Que tipo de problema resolvo com mais facilidade?",
-            "result": "Acertos em 24 questões e análise por seção"
+            "question": "Em que tipo de questão tive mais acertos?",
+            "result": "Total de acertos em 24 questões e acertos por bloco"
           }
         },
         "bigfive": {

@@ -8,7 +8,8 @@ const ru={price:'990 ₽',currency:'RUB',cents:99000,L:{
 const cache=new Map();
 function sharedProduct(lang){
  if(cache.has(lang))return cache.get(lang);
- const {price,cents,currency,L}=lang==='ru'?ru:intl.pack(lang);
+ const {price,cents,currency}=lang==='ru'?ru:intl.pack(lang);
+ const L=lang==='ru'?ru.L:Object.fromEntries(Object.entries(require('./shared-labels.json')[lang].order).map(([k,v])=>[k,v.replaceAll('@',price)]));
  const [consent,retention,intro,compare,apply]=rows[lang];
  const data=require('./data/'+lang+'.json');
  const title=data.meta[2]+' · '+data.meta[6];

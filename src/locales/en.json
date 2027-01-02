@@ -1107,20 +1107,29 @@
       "eyebrow": "Tests",
       "h1": "6 free tests for IQ, personality, careers and relationships",
       "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
-      "iq": {"name": "IQ test", "text": "Try 24 puzzles with shapes, numbers and words. See how many you got right and review every solution for free.", "facts": ["24 questions · No time limit", "Free solutions", "Pilot version"], "button": "Take the IQ test"},
+      "iq": {
+        "name": "IQ test",
+        "text": "Try 24 puzzles with shapes, numbers and words. See how many you got right and review every solution for free.",
+        "facts": [
+          "24 scored questions · No time limit",
+          "Free solutions",
+          "Pilot version"
+        ],
+        "button": "Take the IQ test"
+      },
       "iqGuide": {
         "seo": {
           "test": {
             "title": "Free Online IQ Test with 24 Questions and Explanations",
             "h1": "Take a free IQ test online",
-            "answer": "Try 24 untimed questions on shapes, numbers and words. See your score for each section and every solution right away. No sign-up or email required."
+            "answer": "Try 24 questions on visual patterns, spatial reasoning, numbers and words with no time limit. See how many you got right in each section and review every solution for free. No sign-up or email required."
           },
           "points": "Practice points",
           "table": "Sample scores for a 24-question test",
           "questions": [
             {
               "q": "Can I take the IQ test for free without signing up?",
-              "a": "Yes. You can see your score and all the explanations on screen. Only the optional personalized PDF requires payment and an email address."
+              "a": "Yes. You can view your results and all the solutions for free without signing up. Enter your email address if you’d like us to send your results for free or if you order the paid PDF."
             },
             {
               "q": "What does a score of 100 mean here?",
@@ -1137,11 +1146,11 @@
           },
           "spatial": {
             "title": "Spatial reasoning practice with a 90° mental rotation",
-            "answer": "Track one corner as you turn a shape in your head. A quarter turn and a mirror reflection move that corner in different ways. Try it on a three-by-three grid."
+            "answer": "Track the dot and the long side of a shape on a three-by-three grid. Compare a clockwise quarter turn with a left-to-right reflection. Where does the dot end up in each case?"
           },
           "numbers": {
             "title": "Number sequence questions on IQ tests, step by step",
-            "answer": "Subtract each number from the next. If the gaps grow by a fixed amount, use that pattern to fill the gap and check your answer against the final number."
+            "answer": "Subtract each number from the next. If the differences grow by a fixed amount, use that pattern to find the missing number. Check your answer against the final number."
           },
           "verbal": {
             "title": "How to solve verbal analogies on an IQ test",
@@ -1156,12 +1165,12 @@
             "answer": "Write down the rule behind a wrong answer, change one condition and try a fresh problem. This helps you check what you learned even if you remember the old answer."
           },
           "report": {
-            "title": "Free IQ results and the 30-day PDF practice plan",
+            "title": "Free IQ test results and the 30-day PDF practice plan",
             "answer": "The score and solutions to all 24 questions are free. The optional paid PDF adds a review of your answers and 60 new exercises with solutions over 30 days."
           },
           "faq": {
             "title": "IQ test FAQ on timing, questions and free results",
-            "answer": "The test has four sections of six scored questions and eight practice examples in total. There’s no timer, and you can review your answers before finishing."
+            "answer": "Each of the four sections has six scored questions. There are also eight unscored practice questions in total. There’s no time limit. You can review and change your answers before you finish."
           }
         },
         "labels": {
@@ -1179,21 +1188,21 @@
           "before": "Before rotation",
           "after": "After rotation",
           "free": "Free results",
-          "paid": "Personalized PDF"
+          "paid": "Personalized PDF for purchase"
         },
         "what": {
           "title": "What is IQ and what can a test tell you?",
-          "lead": "Two people get 17 questions right. One can picture a shape turning in space. The other spots connections between words. They share a score, yet each has a different reason to look more closely at the answers.",
+          "lead": "Two people each get 17 questions right. One can easily picture a shape turning in space. The other quickly spots connections between words. What would you miss if you looked only at their total scores?",
           "first": "Where does 100 come from?",
           "p": "A standardized IQ test compares performance with that of a reference group. Many IQ scales set the average at 100. To interpret a score you need to know which group was used and how the comparison was made.",
           "second": "What you’ll do here",
           "q": "First, find patterns in pictures and imagine moving shapes. Then look for rules in numbers and draw conclusions from words. Each section starts with two practice questions, followed by six scored questions.",
           "third": "What the pilot can tell you",
-          "r": "We don’t have age norms for these questions yet. The scale reflects the number you solved on this attempt. It can’t tell you where you rank among people your age. Start by revisiting a question you were unsure of, even if you got it right."
+          "r": "This test has no age norms. Your score reflects how many questions you got right on this attempt. It can’t tell you where you rank among people your age. Start by revisiting a question you were unsure of, even if you got it right."
         },
         "patterns": {
           "title": "How to find a second rule in a pattern of shapes",
-          "lead": "The shape and the shading can follow different rules. You might pick the right shape and still miss the answer because of its fill.",
+          "lead": "Shape and shading can follow different rules. You might pick the right shape and still get the answer wrong if you overlook the shading.",
           "method": "Name the shapes in the first row from left to right. Where does the first shape go in the next row? Now ignore the shapes and compare the shading of neighboring cells.",
           "prompt": "What belongs in the bottom right corner? Decide on both the shape and the shading.",
           "answer": "A solid triangle. The first shape moves to the end of each new row, so a triangle follows the square and circle. Solid and outline shapes alternate. A solid shape follows the outline circle.",
@@ -1208,7 +1217,7 @@
           "answer": "The dot moves from the top center to the middle of the right edge. The left column becomes the top row. The dotted cell sits just below the right end of that row.",
           "tip": "If you ended up with a vertical strip on the right, you may have reflected the shape from left to right. That would leave the dot at the top.",
           "alt": "A three-by-three grid with the left column and the top middle cell filled. The dot is in the top middle cell.",
-          "final": "The top row is filled. A dot marks the middle cell on the right."
+          "final": "The top row and the middle cell in the right column are filled. A dot marks that middle cell."
         },
         "numbers": {
           "title": "Number sequences and the gaps between terms",
@@ -1224,7 +1233,7 @@
           "method": "Turn the first pair into a sentence in which you can replace both nouns. Keep the same verb and word order when you try the second pair.",
           "prompt": "Which option completes the second pair with the same relationship?",
           "answer": "Elapsed time. A thermometer measures temperature and a stopwatch measures elapsed time. Each pair links an instrument to the quantity it measures.",
-          "tip": "To calculate speed you would also need a distance. A finish line tells you where the race ends. Neither is the reading on a stopwatch.",
+          "tip": "To calculate speed, you would also need to know the distance. A finish line marks where the race ends. Which option can you read directly from the stopwatch?",
           "from": "Thermometer",
           "to": "Temperature",
           "tool": "Stopwatch",
@@ -1236,11 +1245,11 @@
           "title": "How practice points are calculated",
           "lead": "Start at 40 and add 5 points for each correct answer. Move the slider to explore the scale. This example doesn’t access your answers.",
           "first": "How 17 correct answers give 125",
-          "p": "With 17 correct answers out of 24, the formula gives 125. Incorrect and skipped answers add zero. The eight practice questions and time taken don’t count. If you skip every question, no score is displayed.",
+          "p": "With 17 correct answers out of 24, you get 125 points. Wrong answers and skipped questions add no points. The eight practice questions and time taken don’t count. If you skip every scored question, there’s no score.",
           "second": "Why the scale stops at 160",
-          "q": "There are 24 scored questions, so a perfect score gives 160. Other tests have their own ranges. On this scale 100 means 12 correct answers. We don’t yet know the average score of participants.",
+          "q": "There are 24 scored questions, so a perfect score gives 160. Other tests have their own ranges. On this scale 100 means 12 correct answers. There’s no reason to assume that’s the average score.",
           "third": "Two ways to get 17",
-          "r": "Section totals of 6, 5, 4 and 2 add up to 17. So do 3, 4, 5 and 5. The first person could start with verbal reasoning, the second with visual patterns. Those four numbers give you a better starting point for practice."
+          "r": "One person gets 6, 5, 4 and 2 answers right across the four sections, for a total of 17. Another gets the same total with 3, 4, 5 and 5. The first could start with verbal reasoning and the second with visual patterns."
         },
         "practice": {
           "title": "How to learn from a question you missed",
@@ -1248,20 +1257,20 @@
           "first": "Reconstruct your reasoning",
           "p": "Cover the solution and write down the rule you used. You may have noticed that each row has three different shapes. Find an incorrect option that also fits your rule.",
           "second": "Change one condition",
-          "q": "If you missed a shading rule, draw the same row with the solid and outline shapes swapped. Predict what will change in the answer before you draw it.",
+          "q": "If you missed the shading rule, keep the shapes in place and switch the shading of each one. Before drawing the row, predict how the answer will change.",
           "third": "Track what you can do on a fresh problem",
           "r": "A few days later, try an unfamiliar example. Could you spot both rules without a hint? Remembering a test can improve your score on a second attempt. A higher score alone doesn’t establish a change in IQ.",
           "challenge": "The jumps in this sequence increase by a constant amount. Find the next two numbers.",
           "answer": "65 and 89. The jumps of 4, 8, 12 and 16 grow by 4, so the next jumps are 20 and 24. Finding a second number helps check your rule."
         },
         "report": {
-          "title": "Inside the IQ report and 30-day practice plan",
+          "title": "Inside the reasoning workbook and 30-day practice plan",
           "lead": "You can review every solution for free. The optional workbook lets you revisit your own mistakes and apply the same ideas to new problems.",
           "free": "See the four section scores, correct answers, mistakes and skips on screen. Select a question number to see the reasoning. You can save your answers as a CSV file.",
-          "paid": "The 40-page PDF covers all 24 questions and includes a calendar and 60 new problems with solutions. You get two a day, with space to enter answers and track your progress.",
+          "paid": "The 40-page PDF reviews your answers to all 24 questions. It includes a calendar and 60 new problems with solutions, arranged in pairs for each day. There’s space to record your answers and track your progress.",
           "heading": "A day in the workbook",
           "step": "Choose a day on the calendar on page 15. Try both problems before checking the solutions at the back. Enter the number you solved on your own.",
-          "example": "If you confused a reflection with a rotation, that skill might be one of your six priorities. You practice each priority four times and each remaining skill twice."
+          "example": "If you mistook a reflection for a rotation, telling the two apart might be one of your six priorities. You’ll practice each priority four times and each remaining skill twice."
         },
         "faq": {
           "title": "Common questions about taking the IQ test",
@@ -1285,11 +1294,11 @@
             },
             {
               "q": "Which language should I use?",
-              "a": "Choose the language in which you find it easiest to pick up nuances. We adapted the verbal questions for each language. Comparability across languages has yet to be verified."
+              "a": "Choose the language in which you find it easiest to pick up nuances. We adapted the verbal questions for each language. We haven’t established whether scores are comparable across languages."
             },
             {
               "q": "Do I need an email address for my results?",
-              "a": "No. Your results and the solutions are free to view on screen. We ask for an email address only if you order the personalized PDF."
+              "a": "No. You can view your results and all the solutions on screen for free. You’ll need an email address if you want us to send your results or if you order the personalized PDF."
             }
           ]
         }
@@ -1323,7 +1332,7 @@
             "result": "Two scores and a conversation guide"
           },
           "iq": {
-            "question": "Which types of problems do I solve best?",
+            "question": "Which types of questions did I get right most often?",
             "result": "Correct answers out of 24 and a breakdown by section"
           }
         },

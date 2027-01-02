@@ -1107,28 +1107,37 @@
       "eyebrow": "Tests",
       "h1": "6 tests gratis de CI, personalidad, trabajo y relaciones",
       "lead": "Elige la pregunta que más te interese. Compara cuánto dura cada test y qué resultados puedes consultar gratis y sin registrarte.",
-      "iq": {"name": "Test de CI", "text": "Resuelve 24 ejercicios con figuras, números y palabras. Consulta gratis tus aciertos y la solución de cada ejercicio.", "facts": ["24 preguntas · Sin límite de tiempo", "Soluciones gratuitas", "Versión piloto"], "button": "Hacer el test de CI"},
+      "iq": {
+        "name": "Test de CI",
+        "text": "Resuelve 24 ejercicios con figuras, números y palabras. Consulta gratis tus aciertos y la solución de cada ejercicio.",
+        "facts": [
+          "24 preguntas puntuables · Sin límite de tiempo",
+          "Soluciones gratuitas",
+          "Versión piloto"
+        ],
+        "button": "Hacer el test de CI"
+      },
       "iqGuide": {
         "seo": {
           "test": {
             "title": "Test de inteligencia (CI) gratis online con soluciones",
             "h1": "Test de CI gratis online",
-            "answer": "Resuelve 24 ejercicios de figuras, números y palabras sin límite de tiempo. Consulta al instante los resultados por sección y las soluciones sin registrarte."
+            "answer": "Resuelve 24 ejercicios de patrones visuales, razonamiento espacial, números y palabras sin límite de tiempo. Consulta gratis los aciertos por bloque y todas las soluciones sin registrarte."
           },
           "points": "Puntos de práctica",
           "table": "Ejemplos de puntuación para 24 preguntas",
           "questions": [
             {
               "q": "¿Puedo hacer el test de CI gratis y sin registrarme?",
-              "a": "Sí. Verás el resultado y las explicaciones en pantalla. Solo tendrás que pagar y dar tu correo si decides pedir el PDF personalizado."
+              "a": "Sí. Puedes consultar gratis los resultados y todas las soluciones sin registrarte. Necesitarás una dirección de correo si quieres recibir los resultados gratis por esa vía o comprar el PDF personalizado."
             },
             {
               "q": "¿Qué significan 100 puntos en este test?",
-              "a": "Equivalen a 12 aciertos de 24. En muchas pruebas estandarizadas, 100 es la media. Este piloto aún no tiene baremos por edad para saber cómo te sitúas respecto a los demás."
+              "a": "Equivalen a 12 aciertos de 24. En muchas pruebas estandarizadas, 100 es la media. Este test piloto no tiene baremos que permitan comparar tu resultado con el de otras personas de tu edad."
             }
           ],
           "what": {
-            "title": "¿Qué es el cociente intelectual y por qué la media es 100?",
+            "title": "¿Qué es el cociente intelectual y por qué la media suele ser 100?",
             "answer": "El cociente intelectual (CI) es una puntuación que, en una prueba estandarizada, sitúa tu rendimiento en relación con el de un grupo de referencia."
           },
           "patterns": {
@@ -1137,7 +1146,7 @@
           },
           "spatial": {
             "title": "Razonamiento espacial con giros de 90 grados",
-            "answer": "Sigue un punto de la figura mientras la giras mentalmente. Su posición final te ayudará a distinguir un cuarto de vuelta de un reflejo en el espejo."
+            "answer": "Sigue el punto marcado y el lado largo de la figura mientras la giras mentalmente. Compara su posición tras un cuarto de vuelta con la que tendrían al reflejar la figura en un espejo."
           },
           "numbers": {
             "title": "Cómo completar series numéricas en un test de CI",
@@ -1148,8 +1157,8 @@
             "answer": "Forma una frase con el primer par de palabras. Sustituye ambas por las del segundo par y comprueba si puedes conservar el verbo y el orden."
           },
           "results": {
-            "title": "Cómo se calcula el resultado del test de CI de 40 a 160",
-            "answer": "En este test, 17 aciertos de 24 equivalen a 125 puntos. Aún no hay baremos por edad que permitan comparar tu resultado con el de otras personas de tu edad."
+            "title": "Cómo calcular tu puntuación en la escala de 40 a 160 del test de CI",
+            "answer": "En este test, 17 aciertos de 24 equivalen a 125 puntos. No hay baremos que permitan comparar tu resultado con el de otras personas de tu edad."
           },
           "practice": {
             "title": "Cómo practicar después de un test de CI",
@@ -1157,18 +1166,18 @@
           },
           "report": {
             "title": "Resultados gratis del test de CI y plan de 30 días en PDF",
-            "answer": "Puedes ver la puntuación y las soluciones de las 24 preguntas gratis. El PDF de pago incluye un análisis personal y 60 ejercicios nuevos para 30 días."
+            "answer": "Puedes consultar gratis la puntuación y las soluciones de las 24 preguntas. El PDF de pago incluye un análisis de tus respuestas y 60 ejercicios nuevos con soluciones para practicar durante 30 días."
           },
           "faq": {
             "title": "Preguntas frecuentes sobre el test de CI y los resultados",
-            "answer": "El test tiene cuatro secciones de seis preguntas puntuables y ocho ejemplos en total. No hay límite de tiempo y puedes revisar las respuestas antes de terminar."
+            "answer": "Cada uno de los cuatro bloques tiene seis preguntas puntuables. Hay además ocho ejercicios de práctica en total. No hay límite de tiempo y puedes revisar y cambiar tus respuestas antes de terminar."
           }
         },
         "labels": {
           "what": "¿Qué es el CI?",
           "results": "Cómo interpretar tu resultado",
           "practice": "Cómo practicar",
-          "report": "Informe y plan de 30 días",
+          "report": "Informe en PDF y plan de 30 días",
           "faq": "Preguntas frecuentes",
           "try": "Pruébalo",
           "reveal": "Ver la solución",
@@ -1179,7 +1188,7 @@
           "before": "Antes del giro",
           "after": "Después del giro",
           "free": "Resultado gratuito",
-          "paid": "PDF personalizado"
+          "paid": "PDF personalizado de pago"
         },
         "what": {
           "title": "Qué es el cociente intelectual y qué te dice un test",
@@ -1189,14 +1198,14 @@
           "second": "Qué ejercicios encontrarás",
           "q": "Primero descubrirás patrones y moverás figuras mentalmente. Después trabajarás con números y sacarás conclusiones a partir de textos. Cada parte incluye dos ejemplos y seis ejercicios que puntúan.",
           "third": "Qué significa que sea una versión piloto",
-          "r": "Aún no disponemos de baremos por edad. La puntuación refleja los aciertos de este intento. No permite saber qué posición ocupas entre las personas de tu edad. Revisa primero una pregunta que te haya hecho dudar, aunque hayas acertado."
+          "r": "El test no tiene baremos por edad. La puntuación refleja los aciertos de este intento. No permite saber qué posición ocupas entre las personas de tu edad. Revisa primero una pregunta que te haya hecho dudar, aunque hayas acertado."
         },
         "patterns": {
           "title": "Cómo detectar dos reglas en una serie de figuras",
           "lead": "La forma puede seguir una regla y el relleno, otra. Es fácil elegir la figura adecuada y fallar al decidir si va rellena.",
           "method": "Nombra las figuras de la primera fila de izquierda a derecha. Busca la primera figura en la fila siguiente. Ahora fíjate solo en cómo se alternan las figuras rellenas y las que tienen únicamente el contorno.",
           "prompt": "¿Qué figura falta abajo a la derecha? Decide también si debe ir rellena.",
-          "answer": "Un triángulo relleno. En cada fila, la primera figura de la anterior pasa al final. Tras el cuadrado y el círculo toca un triángulo. Como el círculo está vacío, el triángulo va relleno.",
+          "answer": "Un triángulo relleno. La primera figura de cada fila pasa al final de la siguiente. Después del cuadrado y el círculo viene un triángulo. Las figuras rellenas y vacías se alternan, así que tras el círculo vacío va el triángulo relleno.",
           "tip": "Recorre la última columna de arriba abajo. Ya hay un cuadrado y un círculo. La figura de abajo debe tener el mismo relleno que la de arriba.",
           "alt": "Primera fila, círculo relleno, triángulo vacío y cuadrado relleno. Segunda, triángulo vacío, cuadrado relleno y círculo vacío. Tercera, cuadrado relleno, círculo vacío y un hueco."
         },
@@ -1236,11 +1245,11 @@
           "title": "Cómo se calculan los puntos de práctica",
           "lead": "Se parte de 40 y se suman 5 puntos por acierto. Mueve el control para probar distintos resultados. Este ejemplo funciona sin consultar tus respuestas.",
           "first": "Cómo se obtienen 125 puntos",
-          "p": "Con 17 aciertos de 24 sumas 125 puntos. Los errores y las preguntas en blanco suman cero. El tiempo y los ocho ejemplos no cuentan. Si dejas todo en blanco, no verás una puntuación.",
+          "p": "Con 17 aciertos de 24 sumas 125 puntos. Los errores y las preguntas en blanco no suman puntos. El tiempo y los ocho ejemplos no cuentan. Si dejas en blanco todas las preguntas puntuables, no se calcula el resultado.",
           "second": "Por qué la escala termina en 160",
-          "q": "Hay 24 preguntas puntuables. Si aciertas todas, la fórmula da 160. Otros tests tienen sus propios límites. Aquí 100 equivale a 12 aciertos. Todavía desconocemos la media de los participantes.",
+          "q": "Hay 24 preguntas puntuables. Si aciertas todas, obtienes 160 puntos. Otros tests tienen sus propias escalas. Aquí 100 puntos equivalen a 12 aciertos. Eso no significa que sea la puntuación media.",
           "third": "Dos maneras de sumar 17",
-          "r": "Puedes acertar 6, 5, 4 y 2 preguntas por bloque, o bien 3, 4, 5 y 5. En el primer caso, empieza por las analogías verbales. En el segundo, revisa los patrones visuales. El desglose te ayuda a decidir qué practicar."
+          "r": "Puedes acertar 6, 5, 4 y 2 preguntas en los cuatro bloques, o bien 3, 4, 5 y 5. En el primer caso, podrías empezar por el razonamiento verbal. En el segundo, por los patrones visuales. El desglose te ayuda a decidir qué practicar."
         },
         "practice": {
           "title": "Cómo aprender de un ejercicio que te costó resolver",
@@ -1248,20 +1257,20 @@
           "first": "Reconstruye tu razonamiento",
           "p": "Oculta la solución y escribe la regla que aplicaste. Por ejemplo, cada fila contiene tres figuras distintas. Busca una opción incorrecta que también cumpla esa regla.",
           "second": "Cambia una condición",
-          "q": "Si pasaste por alto el relleno, dibuja la misma fila intercambiando las figuras vacías y las rellenas. Predice cómo cambiará la respuesta antes de dibujarla.",
+          "q": "Si pasaste por alto el relleno, deja cada figura en su sitio y cambia las vacías por rellenas y viceversa. Antes de dibujar la fila, piensa cómo cambiará la respuesta.",
           "third": "Prueba con un ejercicio nuevo",
           "r": "Unos días después, intenta detectar las dos reglas sin pistas en otro ejemplo. Recordar los ejercicios puede mejorar la puntuación al repetir el test. Ese aumento por sí solo no demuestra un cambio en el CI.",
           "challenge": "Los saltos crecen siempre en la misma cantidad. ¿Cuáles son los dos números siguientes?",
           "answer": "65 y 89. Los saltos de 4, 8, 12 y 16 aumentan de 4 en 4. Ahora toca sumar 20 y después 24. El segundo número sirve para comprobar la regla."
         },
         "report": {
-          "title": "Qué incluye el informe de CI con el plan de 30 días",
+          "title": "Qué incluye el cuaderno de práctica de 30 días del test de CI",
           "lead": "Puedes consultar todas las soluciones gratis. El cuaderno opcional te permite volver a tus errores y practicar con nuevos ejercicios.",
           "free": "En pantalla verás los resultados por bloque, los aciertos, los errores y las preguntas en blanco. Pulsa un número para ver la explicación. Puedes descargar tus respuestas en CSV.",
-          "paid": "El PDF de 40 páginas incluye el análisis de las 24 preguntas, un calendario y 60 ejercicios nuevos con soluciones. Hay dos por día y espacio para registrar tus respuestas.",
+          "paid": "El PDF de 40 páginas analiza tus respuestas a las 24 preguntas e incluye un calendario y 60 ejercicios nuevos con soluciones. Hay dos por día y espacio para anotar tus respuestas y tus avances.",
           "heading": "Un día de práctica",
           "step": "Elige un día en el calendario de la página 15. Resuelve los dos ejercicios antes de consultar las soluciones del final. Anota cuántos has resuelto sin ayuda.",
-          "example": "Si confundiste un giro con un reflejo, esa destreza podría estar entre tus seis prioridades. Practicarás cada una de ellas cuatro veces y las demás dos veces."
+          "example": "Si confundiste un giro con un reflejo, aprender a distinguirlos podría ser una de tus seis prioridades. Practicarás cada tema prioritario cuatro veces y los demás, dos veces."
         },
         "faq": {
           "title": "Preguntas frecuentes sobre el test de CI",
@@ -1285,11 +1294,11 @@
             },
             {
               "q": "¿En qué idioma me conviene hacer el test?",
-              "a": "Elige el idioma en el que percibas mejor los matices. Las preguntas verbales están adaptadas y todavía no se ha comprobado si las puntuaciones son comparables entre idiomas."
+              "a": "Elige el idioma en el que percibas mejor los matices. Las preguntas verbales se han adaptado a cada idioma. No se ha comprobado si las puntuaciones son comparables entre idiomas."
             },
             {
               "q": "¿Tengo que dar mi correo para ver los resultados?",
-              "a": "No. Los resultados y las soluciones se consultan gratis en pantalla. Solo pedimos tu correo si encargas el PDF personalizado."
+              "a": "No. Puedes consultar los resultados y las soluciones gratis en pantalla. Necesitamos tu correo si quieres recibir los resultados por esa vía o si encargas el PDF personalizado."
             }
           ]
         }
@@ -1323,8 +1332,8 @@
             "result": "Dos puntuaciones y una guía para hablar en pareja"
           },
           "iq": {
-            "question": "¿Qué tipo de problemas se me dan mejor?",
-            "result": "Aciertos de un total de 24 y análisis por secciones"
+            "question": "¿En qué tipo de preguntas tuve más aciertos?",
+            "result": "Aciertos de un total de 24 y desglose por bloques"
           }
         },
         "bigfive": {

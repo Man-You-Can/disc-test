@@ -1107,28 +1107,37 @@
       "eyebrow": "Tests",
       "h1": "6 tests gratuits sur le QI, la personnalité, le travail et le couple",
       "lead": "Choisissez la question qui vous intéresse. Comparez la durée des tests et découvrez ce que vous obtiendrez gratuitement, sans inscription.",
-      "iq": {"name": "Test de QI", "text": "Résolvez 24 exercices avec des figures, des nombres et des mots. Consultez gratuitement le nombre de bonnes réponses et chaque solution.", "facts": ["24 questions · Sans limite de temps", "Corrigé gratuit", "Version pilote"], "button": "Passer le test de QI"},
+      "iq": {
+        "name": "Test de QI",
+        "text": "Résolvez 24 exercices avec des figures, des nombres et des mots. Découvrez combien de bonnes réponses vous avez données et consultez gratuitement tous les corrigés.",
+        "facts": [
+          "24 questions notées · Sans limite de temps",
+          "Corrigé gratuit",
+          "Version pilote"
+        ],
+        "button": "Passer le test de QI"
+      },
       "iqGuide": {
         "seo": {
           "test": {
             "title": "Test de QI gratuit en ligne avec corrigé détaillé",
             "h1": "Test de QI gratuit en ligne",
-            "answer": "Résolvez 24 exercices de logique sans limite de temps. Consultez aussitôt votre score par partie et les explications de chaque réponse, sans inscription."
+            "answer": "Résolvez 24 exercices de logique sans limite de temps. Consultez aussitôt le nombre de bonnes réponses par partie et tous les corrigés, gratuitement et sans inscription."
           },
           "points": "Points d’entraînement",
           "table": "Exemples de scores sur 24 questions",
           "questions": [
             {
               "q": "Puis-je passer le test de QI gratuitement et sans inscription ?",
-              "a": "Oui. Le résultat et les explications s’affichent à l’écran. Seule la commande du PDF personnalisé nécessite un paiement et une adresse e-mail."
+              "a": "Oui. Les résultats et les corrigés sont gratuits et accessibles sans inscription. Indiquez votre adresse e-mail si vous souhaitez recevoir vos résultats gratuitement par e-mail ou acheter le PDF personnalisé."
             },
             {
               "q": "Que signifie un score de 100 ici ?",
-              "a": "Vous avez répondu correctement à 12 questions sur 24. Dans de nombreux tests étalonnés, 100 correspond à la moyenne. Ce test pilote ne dispose pas encore de normes par âge permettant une telle comparaison."
+              "a": "Vous avez répondu correctement à 12 questions sur 24. Dans de nombreux tests étalonnés, 100 correspond à la moyenne. Faute de normes par tranche d’âge, ce test pilote ne permet pas de vous comparer aux personnes de votre âge."
             }
           ],
           "what": {
-            "title": "Qu’est-ce que le QI et pourquoi la moyenne est-elle de 100 ?",
+            "title": "Qu’est-ce que le QI et pourquoi la moyenne est-elle souvent de 100 ?",
             "answer": "Le quotient intellectuel (QI) est un score qui, dans un test étalonné, situe votre performance par rapport à celle d’un groupe de référence."
           },
           "patterns": {
@@ -1137,7 +1146,7 @@
           },
           "spatial": {
             "title": "Raisonnement spatial et rotation mentale de 90 degrés",
-            "answer": "Suivez un point pendant que vous faites tourner la figure en pensée. Sa position finale permet de distinguer un quart de tour d’une image en miroir."
+            "answer": "Suivez le point et le côté le plus long de la figure pendant que vous la faites pivoter mentalement. Comparez le résultat d’un quart de tour avec une image en miroir."
           },
           "numbers": {
             "title": "Comment compléter une suite de nombres dans un test de QI ?",
@@ -1145,7 +1154,7 @@
           },
           "verbal": {
             "title": "Résoudre une analogie verbale à l’aide d’une phrase",
-            "answer": "Construisez une phrase avec les deux premiers mots. Remplacez-les par la seconde paire et vérifiez si le verbe et l’ordre des mots restent les mêmes."
+            "answer": "Construisez une phrase avec les deux premiers mots. Remplacez-les par les deux suivants sans changer le verbe ni l’ordre des mots. La phrase garde-t-elle un sens ?"
           },
           "results": {
             "title": "Calcul du score au test de QI sur notre échelle de 40 à 160",
@@ -1157,11 +1166,11 @@
           },
           "report": {
             "title": "Résultat gratuit du test de QI et programme de 30 jours",
-            "answer": "Le score et le corrigé des 24 questions sont gratuits. Le PDF payant comprend une analyse personnalisée et 60 nouveaux exercices répartis sur 30 jours."
+            "answer": "Le score et le corrigé des 24 questions sont gratuits. Le PDF payant comprend une analyse de vos réponses et 60 nouveaux exercices corrigés répartis sur 30 jours."
           },
           "faq": {
             "title": "Test de QI en ligne, durée et accès aux résultats",
-            "answer": "Le test compte quatre parties de six questions notées et huit exemples en tout. Il n’y a pas de chronomètre. Vous pouvez revoir vos réponses avant de terminer."
+            "answer": "Chacune des quatre parties comporte six questions notées. Le test comprend aussi huit exercices d’entraînement au total. Il n’y a pas de limite de temps. Vous pouvez revoir et modifier vos réponses avant de terminer."
           }
         },
         "labels": {
@@ -1179,24 +1188,24 @@
           "before": "Avant la rotation",
           "after": "Après la rotation",
           "free": "Résultats gratuits",
-          "paid": "PDF personnalisé"
+          "paid": "PDF personnalisé payant"
         },
         "what": {
           "title": "Qu’est-ce que le QI et que peut vous apprendre un test ?",
           "lead": "Deux personnes ont chacune 17 bonnes réponses. L’une fait facilement tourner les figures dans sa tête. L’autre repère vite les liens entre les mots. Que découvre-t-on en regardant leurs réponses de plus près ?",
-          "first": "Pourquoi le chiffre 100 ?",
+          "first": "Pourquoi le nombre 100 ?",
           "p": "Un test de quotient intellectuel (QI) étalonné situe une performance par rapport à un groupe de référence. Sur de nombreuses échelles, la moyenne est fixée à 100. Pour comprendre un score, il faut savoir à qui on vous compare et comment.",
           "second": "Les exercices proposés",
           "q": "Vous cherchez des régularités dans des dessins, puis vous déplacez des formes mentalement. Vous étudiez ensuite des suites de nombres et tirez des conclusions à partir de textes. Chaque partie commence par deux exemples suivis de six questions notées.",
           "third": "Ce que permet la version pilote",
-          "r": "Nous ne disposons pas encore de normes par âge. Le score reflète vos bonnes réponses à cet essai. Il ne permet pas de vous situer parmi les personnes de votre âge. Revenez sur une question qui vous a fait hésiter, même si vous avez vu juste."
+          "r": "Ce test n’a pas de normes par tranche d’âge. Votre score dépend du nombre de bonnes réponses données cette fois-ci. Il ne vous situe pas par rapport aux personnes de votre âge. Revenez sur une question qui vous a fait hésiter, même si vous avez vu juste."
         },
         "patterns": {
           "title": "Suites de figures et règles de remplissage",
-          "lead": "La forme et le remplissage peuvent suivre deux règles différentes. On peut trouver la bonne forme et se tromper en choisissant une figure pleine.",
+          "lead": "La forme et le remplissage peuvent suivre deux règles différentes. Même si vous avez trouvé la bonne forme, il vous reste à déterminer si elle doit être pleine ou vide.",
           "method": "Nommez les figures de la première ligne de gauche à droite. Où passe la première sur la ligne suivante ? Observez ensuite uniquement l’alternance entre figures pleines et figures vides.",
           "prompt": "Quelle figure manque en bas à droite ? Précisez sa forme et son remplissage.",
-          "answer": "Un triangle plein. À chaque ligne, la première figure de la ligne précédente passe à la fin. Après le carré et le cercle vient donc le triangle. Le cercle est vide, le triangle doit être plein.",
+          "answer": "Un triangle plein. La première figure de chaque ligne passe à la fin de la suivante. Après le carré et le cercle vient donc le triangle. Les figures pleines et vides alternent. Le cercle étant vide, le triangle doit être plein.",
           "tip": "Parcourez la colonne de droite de haut en bas. Elle contient déjà un carré et un cercle. La dernière figure doit avoir le même remplissage que la première.",
           "alt": "Première ligne, cercle plein, triangle vide, carré plein. Deuxième ligne, triangle vide, carré plein, cercle vide. Troisième ligne, carré plein, cercle vide et une case manquante."
         },
@@ -1204,18 +1213,18 @@
           "title": "Comment faire pivoter une figure mentalement",
           "lead": "Choisissez un point de repère sur la figure et suivez-le pendant la rotation. Vous distinguerez plus facilement une rotation d’une image en miroir.",
           "method": "Imaginez une feuille posée sur une table. Faites-la pivoter sans la retourner. Suivez d’abord le point, puis le côté le plus long de la figure.",
-          "prompt": "Faites un quart de tour dans le sens des aiguilles d’une montre. Où arrive le point ? Quelles sont les trois cases alignées ?",
+          "prompt": "Faites pivoter la figure d’un quart de tour dans le sens des aiguilles d’une montre. Où se retrouve le point ? Quelles sont les trois cases qui se retrouvent alignées ?",
           "answer": "Le point passe du milieu du bord supérieur au milieu du bord droit. La colonne de gauche devient la ligne du haut. La case marquée se trouve juste sous son extrémité droite.",
           "tip": "Si vous obtenez une colonne verticale à droite, vous avez peut-être inversé la gauche et la droite. Dans ce cas, le point serait resté en haut.",
           "alt": "Grille de trois cases sur trois. La colonne de gauche et la case centrale du haut sont occupées. Le point marque cette dernière case.",
-          "final": "La ligne du haut est occupée. Le point se trouve dans la case du milieu à droite."
+          "final": "La ligne du haut et la case centrale de la colonne de droite sont coloriées. Le point marque cette dernière case."
         },
         "numbers": {
           "title": "Suites numériques et écarts entre les nombres",
           "lead": "La règle d’une suite se lit parfois plus facilement dans les écarts. Sous chaque paire de nombres voisins, notez de combien le second dépasse le premier.",
           "method": "Les trois premiers écarts valent 3, 6 et 9. Vérifiez que le quatrième suit la même progression. Gardez le dernier nombre pour contrôler votre réponse.",
           "prompt": "Les écarts augmentent toujours de la même valeur. Quel nombre manque ?",
-          "answer": "49. Après 12, l’écart suivant vaut 15. Ajoutez 15 à 34 pour obtenir 49. L’écart suivant vaut 18, ce qui conduit bien à 67.",
+          "answer": "49. Après un écart de 12, on passe à un écart de 15. Ajoutez 15 à 34 pour obtenir 49. L’écart suivant vaut 18, ce qui conduit bien à 67.",
           "tip": "Si vous ajoutez encore 12, vous arrivez à 46. Il faudrait alors ajouter 21 pour atteindre 67. La progression ne serait plus régulière."
         },
         "verbal": {
@@ -1236,9 +1245,9 @@
           "title": "Calcul des points d’entraînement",
           "lead": "On part de 40 et on ajoute 5 points par bonne réponse. Déplacez le curseur pour essayer différents scores. Cet exemple n’utilise pas vos réponses.",
           "first": "Comment obtenir 125 points",
-          "p": "Avec 17 bonnes réponses sur 24, vous obtenez 125 points. Une erreur ou une question passée rapporte zéro. Le temps et les huit exemples ne comptent pas. Si vous passez toutes les questions, aucun score ne s’affiche.",
+          "p": "Avec 17 bonnes réponses sur 24, vous obtenez 125 points. Les erreurs et les questions sans réponse ne rapportent aucun point. Le temps et les huit exemples ne comptent pas. Si vous passez toutes les questions notées, aucun score n’est calculé.",
           "second": "Pourquoi l’échelle s’arrête à 160",
-          "q": "Les 24 questions notées donnent un maximum de 160 avec cette formule. D’autres tests ont leurs propres limites. Ici, 100 correspond à 12 bonnes réponses. La moyenne des participants reste à déterminer.",
+          "q": "Avec 24 questions notées, le maximum est de 160 points. D’autres tests utilisent d’autres échelles. Ici, 100 points correspondent à 12 bonnes réponses. Cela ne signifie pas que ce score soit la moyenne des participants.",
           "third": "Deux façons d’arriver à 17",
           "r": "Les résultats par partie peuvent être 6, 5, 4 et 2 ou bien 3, 4, 5 et 5. Dans le premier cas, commencez par les exercices verbaux. Dans le second, revoyez les suites de figures. Le détail aide à choisir les exercices."
         },
@@ -1248,20 +1257,20 @@
           "first": "Retrouvez votre raisonnement",
           "p": "Cachez la solution et écrivez la règle que vous avez suivie. Chaque ligne comporte par exemple trois formes différentes. Cherchez une réponse fausse qui respecte aussi cette règle.",
           "second": "Changez un seul élément",
-          "q": "Si le remplissage vous a échappé, redessinez la ligne en inversant les figures pleines et vides. Prévoyez ce qui changera dans la réponse avant de la dessiner.",
+          "q": "Si le remplissage vous a échappé, gardez chaque figure à sa place. Remplissez les figures vides et ne gardez que le contour des figures pleines. Avant de dessiner la ligne, imaginez comment la réponse va changer.",
           "third": "Faites le point sur un nouvel exemple",
-          "r": "Quelques jours plus tard, cherchez les deux règles sans indice sur un exercice inédit. Le souvenir des questions peut améliorer le score au deuxième essai. Une hausse seule ne suffit pas à établir une évolution du QI.",
+          "r": "Quelques jours plus tard, essayez de repérer les deux règles dans un nouvel exercice sans consulter les indices. Si vous vous souvenez des questions, vous pouvez améliorer votre score au deuxième essai. Cette hausse ne suffit pas à démontrer que votre QI a changé.",
           "challenge": "Les écarts augmentent toujours de la même valeur. Quels sont les deux nombres suivants ?",
           "answer": "65 et 89. Les écarts de 4, 8, 12 et 16 augmentent de 4 en 4. Ajoutez ensuite 20, puis 24. Le deuxième nombre permet de vérifier la règle."
         },
         "report": {
-          "title": "Le rapport de QI et le programme de 30 jours",
+          "title": "Le cahier d’exercices et le programme de 30 jours",
           "lead": "Tous les corrigés sont gratuits. Le cahier proposé en complément permet de revenir sur vos erreurs et de reprendre les mêmes notions dans de nouveaux exercices.",
-          "free": "À l’écran, vous retrouvez les résultats des quatre parties, vos réussites, vos erreurs et les questions passées. Sélectionnez un numéro pour voir le corrigé. Vous pouvez enregistrer vos réponses au format CSV.",
-          "paid": "Le PDF de 40 pages reprend les 24 questions et propose un calendrier et 60 nouveaux exercices corrigés. Deux exercices par jour et des champs à remplir vous permettent de suivre vos progrès.",
+          "free": "Vous voyez à l’écran les résultats des quatre parties, vos bonnes réponses, vos erreurs et les questions laissées sans réponse. Sélectionnez un numéro pour voir le corrigé. Vous pouvez enregistrer vos réponses au format CSV.",
+          "paid": "Le PDF de 40 pages analyse vos réponses aux 24 questions. Il comprend un calendrier et 60 nouveaux exercices corrigés, à raison de deux par jour. Des champs vous permettent de noter vos réponses et de suivre vos progrès.",
           "heading": "Une journée dans le cahier",
           "step": "Choisissez un jour dans le calendrier de la page 15. Faites les deux exercices avant de consulter les corrigés à la fin du cahier. Notez combien vous en avez réussi sans aide.",
-          "example": "Si vous avez confondu rotation et symétrie, ce point peut figurer parmi vos six priorités. Chacune revient quatre fois et les autres notions deux fois."
+          "example": "Si vous avez confondu une rotation et une image en miroir, apprendre à les distinguer peut figurer parmi vos six priorités. Chaque thème prioritaire revient quatre fois et les autres deux fois chacun."
         },
         "faq": {
           "title": "Questions fréquentes sur le test de QI",
@@ -1285,11 +1294,11 @@
             },
             {
               "q": "Quelle langue choisir ?",
-              "a": "Choisissez celle dans laquelle vous percevez le mieux les nuances. Les questions verbales ont été adaptées. La comparabilité des scores entre les langues reste à vérifier."
+              "a": "Choisissez la langue dans laquelle vous percevez le mieux les nuances. Nous avons adapté les questions verbales à chaque langue. Nous n’avons pas établi si les scores sont comparables d’une langue à l’autre."
             },
             {
-              "q": "Dois-je donner mon adresse e-mail ?",
-              "a": "Non. Les résultats et les corrigés sont gratuits à l’écran. Votre adresse ne sera demandée que si vous commandez le PDF personnalisé."
+              "q": "Dois-je donner mon adresse e-mail pour voir mes résultats ?",
+              "a": "Non. Vous pouvez consulter gratuitement les résultats et les corrigés à l’écran. Votre adresse e-mail est nécessaire si vous souhaitez recevoir vos résultats par e-mail ou commander le PDF personnalisé."
             }
           ]
         }
@@ -1323,8 +1332,8 @@
             "result": "Deux scores et une fiche pour en parler à deux"
           },
           "iq": {
-            "question": "Quels types de problèmes est-ce que je résous le mieux ?",
-            "result": "Nombre de bonnes réponses sur 24 et analyse par section"
+            "question": "Pour quel type de questions ai-je eu le plus de bonnes réponses ?",
+            "result": "Nombre de bonnes réponses sur 24 et résultats par partie"
           }
         },
         "bigfive": {
