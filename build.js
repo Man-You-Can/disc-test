@@ -91,7 +91,7 @@ const typo = require('./src/typo.js');
 // analyticsAlwaysLangs — языки, где счётчик загружается сразу, даже когда analyticsMode — "optin" (решение заказчика от 2026-10-10:
 // в русской версии сразу, в остальных — после согласия). Текст уведомления в режиме optin — ui["pd.cookieAsk"], в режиме always — ui["consent.text"].
 const analyticsMode = L => cfg.analyticsMode === "always" || (cfg.analyticsAlwaysLangs || []).includes(L.lang) ? "always" : "optin";
-const deliveryUI = ['api-failover.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
+const deliveryUI = ['api-failover.js','buy-clicks.js','delivery-ui.js'].map(file => fs.readFileSync(path.join(SRC,file),'utf8')).join('');
 // Общие формы и подписи используются также в других тестах. Уточнения для DISC применяем только на его страницах.
 const discOverrides = require('./src/disc-overrides.json');
 const discPayText = L => ({...L.content.product.pay, ...discOverrides[L.lang]?.pay});
