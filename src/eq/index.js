@@ -19,7 +19,7 @@ function read(L){
  const rows=source('copy/'+L.lang+'.txt').trim().split(/\r?\n/).map(x=>x.split('|').map(v=>v.trim()));
  assert.deepEqual(rows.map(r=>r.length),[15,1,1,1,6,6,6,6,6,3,3,3,2,2,2,2,2,2],L.lang);
  assert.ok(rows.every(r=>r.every(Boolean)),L.lang);
- const [name,title,what,week,example,reply,day,explore,scale,free,catalog,lead,reportQuestion,pickQuestion,pickResult]=rows[0];
+ const [name,title,what,week,example,reply,day,explore,scale,eqFree,catalog,lead,reportQuestion,pickQuestion,pickResult]=rows[0];
  const test=require('./data/'+L.lang+'.json');
  test.ui.privacy=product(L.lang).retention;
  const ui=test.ui, meta=test.meta;
@@ -28,7 +28,10 @@ function read(L){
  if(L.lang==='en')labels.results='Understanding your results';
  labels.try=({ru:'Попробуйте сами',en:'Try it yourself',es:'Pruébalo',pt:'Experimente',fr:'À vous de jouer',de:'Probieren Sie es aus',ja:'練習してみましょう',ar:'جرّب بنفسك',pl:'Proste ćwiczenie',id:'Coba sendiri',zh:'自己试一试','zh-hant':'自己試一試',tr:'Siz de deneyin'})[L.lang];
  const start=L.content.bigfive.nav.find(it=>!it.slug).label;
- const all={name,title,what,week,example,reply,day,explore,scale,free,catalog,lead,reportQuestion,pickQuestion,pickResult,labels,test,ui,meta,start,
+ // Other tests still use start and free for their catalogue cards.
+ const eqStart=L.lang==='ja'?'テストを始める':start;
+ const free=L.lang==='id'?'Gratis tanpa daftar':eqFree;
+ const all={eqStart,eqFree,name,title,what,week,example,reply,day,explore,scale,free,catalog,lead,reportQuestion,pickQuestion,pickResult,labels,test,ui,meta,start,
    intro:rows[1][0],definition:rows[2][0],story:rows[3][0],chapters:rows.slice(4,9),result:rows[9],practice:rows[10],report:rows[11],faq:rows.slice(12)};
  memo.set(L.lang,all);return all;
 }
@@ -38,7 +41,7 @@ function nav(L,start){
 }
 function card(L){
  const a=read(L);
- return {test:'eq',name:a.title,text:a.intro,facts:[a.ui.minutes,a.ui.items,a.free],button:a.start,more:a.what};
+ return {test:'eq',name:a.title,text:a.intro,facts:[a.ui.minutes,a.ui.items,a.eqFree],button:a.eqStart,more:a.what};
 }
 function catalog(L,t){
  const a=read(L);
@@ -95,7 +98,7 @@ function pages(L,esc,base){
  const p=s=>'<p>'+txt(s)+'</p>',h=s=>'<h2>'+txt(s)+'</h2>';
  const disclosure=(q,html,attr='')=>'<details'+attr+'><summary>'+txt(q)+'</summary>'+html+'</details>';
  const card=(title,body,className='')=>'<section class="eq-panel '+className+'">'+h(title)+body+'</section>';
- const action='<a class="btn" href="../">'+txt(a.start)+' <span aria-hidden="true">'+forward+'</span></a>';
+ const action='<a class="btn" href="../">'+txt(a.eqStart)+' <span aria-hidden="true">'+forward+'</span></a>';
  const topicLabels=d.topics;
  const dayName=n=>['zh','zh-hant'].includes(L.lang)?'第'+n+'天':L.lang==='ja'?n+'日目':L.lang==='tr'?n+'. gün':a.day+' '+n;
  const strip=all=>'<div class="eq-tiles">'+all.map(k=>'<a href="'+k+'/"><span>'+txt(t[k])+'</span><span aria-hidden="true">'+forward+'</span></a>').join('')+'</div>';
@@ -118,8 +121,8 @@ function pages(L,esc,base){
     '<div><dt><a href="'+topics[i]+'/">'+txt(topicLabels[i])+'</a></dt><dd><bdi dir="ltr">'+count+' / 4</bdi></dd></div>').join('')+'</dl>';
    const example=card(search.example.question,scales+p(search.example.answer)+'<a href="results/">'+txt(a.scale)+' '+forward+'</a>','eq-faint');
    body='<section class="eq-panel" id="eq-order" data-nosnippet hidden></section><div id="eq-welcome"><div class="eq-intro"><div><div class="eyebrow">'+txt(m[4])+'</div><h1>'+txt(a.title)+'</h1></div>'+portrait+'</div>'+
-    '<p class="lead" id="summary">'+txt(a.intro)+'</p><ul class="eq-facts">'+[u.minutes,u.items,a.free].map(x=>'<li>'+txt(x)+'</li>').join('')+'</ul>'+
-    '<div class="eq-actions"><button class="btn" type="button" id="eq-start">'+txt(a.start)+' '+forward+'</button><button type="button" id="eq-sample">'+txt(u.demo)+'</button></div>'+
+    '<p class="lead" id="summary">'+txt(a.intro)+'</p><ul class="eq-facts">'+[u.minutes,u.items,a.eqFree].map(x=>'<li>'+txt(x)+'</li>').join('')+'</ul>'+
+    '<div class="eq-actions"><button class="btn" type="button" id="eq-start">'+txt(a.eqStart)+' '+forward+'</button><button type="button" id="eq-sample">'+txt(u.demo)+'</button></div>'+
     '<p class="eq-small">'+txt(u.privacy)+'</p>'+h(u.how)+p(a.faq[0][1])+p(u.how1)+p(u.how2)+example+
     h(search.cost.question)+p(search.cost.answer)+'<a href="report/">'+txt(a.reportQuestion)+' '+forward+'</a></div>'+
     '<div id="eq-runner" data-nosnippet hidden></div><section class="eq-panel" id="eq-buy" data-nosnippet hidden></section><div id="eq-examples" hidden>'+samplesBox(rel)+'</div>'+
@@ -173,7 +176,7 @@ function pages(L,esc,base){
   }));
   const ogAlt=[a.title,u.items,u.minutes].join(' · ');
   return [route(k),{title,navKey:keyOf(k),description,ogImage,ogAlt,crumbs,article,freeTest:true,noDate:root,disableClickmap:true,css,pageJs,
-   files:['src/eq/index.js','src/eq/copy/'+L.lang+'.txt','src/eq/data/'+L.lang+'.json','src/eq/guide.css','src/eq/test.js','src/eq/checkout.js','src/eq/product.js','src/eq/order-copy.txt'],
+   files:['src/eq/index.js','src/eq/copy/'+L.lang+'.txt','src/eq/data/'+L.lang+'.json','src/eq/guide.css','src/eq/test.js','src/eq/checkout.js','src/eq/product.js','src/eq/wording.json','src/eq/order-copy.txt'],
    content:'<article class="eq-guide" data-section="'+(k||'test')+'">'+body+'<p class="eq-small"><a href="'+rel+'../about/" rel="author">DISC Test · '+txt(L.ui['nav.about'])+'</a></p></article>',...extra}];
  });
 }

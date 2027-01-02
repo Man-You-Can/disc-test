@@ -6,7 +6,7 @@ const read=lang=>require('./lang/'+lang+'.json');
 const safe=v=>JSON.stringify(v).replaceAll('<','\\u003c');
 const price=(l,n,c)=>new Intl.NumberFormat(l,{style:'currency',currency:c,minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
 function product(lang,regular) {
-  const copy=require('../eq/product').product(lang),d=read(lang);
+  const copy=require('../eq/product').sharedProduct(lang),d=read(lang);
   const {currency,mail,privacy,terms,shipping,pay,bademail,blocked,pending,reprice,retry,order,checking,status,confirmed,sent,creating,get,failed,refund,wait,resumePay,other,support,deadline}=copy;
   const retention=lang==='ar'?copy.retention.replace('الثلاثين','العشرين'):copy.retention.replace('30','20');
   const returns=copy.returns.replaceAll('EQ-','TY-').replace('отчёту EQ','отчёту о личности');
