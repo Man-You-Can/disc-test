@@ -5,7 +5,6 @@ const count=l=>l==='ru'?'32 вопроса':read(l).count;
 const short=l=>l==='ru'?'Соционика':read(l).short;
 function content(l){
  const {ui,extra:x,end:h}=base.read(l),labels=require('./labels.json')[l];
- const {u,v}=require('../enneagram/lang/'+l+'.json');
  const ru=l==='ru',d=ru?require('./content'):read(l);
  const amounts=ru?[d.products.socionics.price,d.products.socduo.price]:d.amounts;
  const payment=base.product(l,amounts[0]);
@@ -22,7 +21,7 @@ function content(l){
    if(!aliases[p.slug])throw Error('Missing socionics alias '+l+' '+p.slug);
    return {...p,alias:aliases[p.slug],label:p.code+' ('+aliases[p.slug]+')'};
  });
- const common={...d,view,profiles,products,short:short(l),method:ui[10],compare:u[3],example:labels.demo,preview:x[18],phrase:x[12],risk:x[11],diff:v[14],same:v[10],switchRoles:v[11],ask:labels.dialog,practice:labels.practice,
+ const common={...d,view,profiles,products,short:short(l),method:ui[10],compare:labels.compare,example:labels.demo,preview:x[18],phrase:x[12],risk:x[11],diff:labels.diff,same:labels.same,switchRoles:labels.switchRoles,ask:labels.dialog,practice:labels.practice,
   reports:labels.reports,answer:labels.your,missing:labels.missing,again:ui[8],result:labels.result,next:labels.next,back:labels.back,print:labels.print+' / PDF',
   resume:h[12],both:'A + B',and:' + ',a:'A',b:'B',other:ui[0],cases:labels.cases,
   payment:{...payment,title:products.socionics.title,consent:products.socionics.consent,retention:d.retention,returns:payment.returns.replaceAll('TY-','SC- / SD-')}};

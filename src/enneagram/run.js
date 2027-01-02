@@ -58,7 +58,7 @@ function run(data){
      ids.map(i=>'<p><strong>'+title(i)+'</strong> · '+esc(types[i][2])+'</p>').join('')+'</section>':'';
    stage.innerHTML='<div class="eyebrow">'+esc(ids.length===2?v[8]:ids.length?v[9]:h[11])+'</div><h1 tabindex="-1">'+head+'</h1>'+
     (example||'<p>'+esc(m[8])+'</p>')+
-    (ids.length?'<h2>'+esc(v[6])+'</h2><p>'+esc(data.choiceHint)+'</p><div class="en-motives">'+options.map(i=>'<button type="button" class="ty-plain" data-choice="'+i+'">'+(i>8?esc(v[i===9?15:16]):esc(v[17]+' '+types[i][1]))+'</button>').join('')+'</div>':'')+
+    (ids.length?'<h2>'+esc(v[6])+'</h2><p>'+esc(data.choiceHint)+'</p><div class="en-motives">'+options.map(i=>'<button type="button" class="ty-plain" data-choice="'+i+'">'+(i>8?esc(v[i===9?15:16]):esc(data.motives[i]))+'</button>').join('')+'</div>':'')+
     '<div class="ty-tip" aria-live="polite" id="ty-advice"></div>'+
     rows+'<details class="en-evidence"><summary>'+esc(data.rules)+'</summary><p>'+esc(m[3])+'</p></details>'+
     '<details class="en-evidence"><summary>'+esc(x[10])+'</summary>'+scenes.map((s,k)=>'<h3>'+esc(s)+'</h3>'+enOrder[k].map((id,j)=>'<p><bdi>'+a[k*9+j]+'/4</bdi> · '+esc(types[id][k+2])+' <small>('+title(id)+')</small></p>').join('')).join('')+'</details>'+
@@ -81,7 +81,7 @@ function run(data){
    duo.clear();el('pair').replaceChildren();
    if(!el('a').value||!el('b').value)return;
    const i=+el('a').value,j=+el('b').value;
-   el('pair').innerHTML=(i===j?'<p>'+esc(v[10])+'</p>':'')+ (i===j?[i]:[i,j]).map((k,l)=>'<div class="ty-tip"><strong>'+(i===j?'A + B':'AB'[l])+' · '+title(k)+'</strong><p>'+esc(v[17]+' '+types[k][1])+'</p><p>'+esc(data.thoughts[k])+'</p><p>'+esc(types[k][8])+'</p></div>').join('');
+   el('pair').innerHTML=(i===j?'<p>'+esc(v[10])+'</p>':'')+ (i===j?[i]:[i,j]).map((k,l)=>'<div class="ty-tip"><strong>'+(i===j?'A + B':'AB'[l])+' · '+title(k)+'</strong><p>'+esc(data.motives[k])+'</p><p>'+esc(data.thoughts[k])+'</p><p>'+esc(types[k][8])+'</p></div>').join('');
    duo.show('ED1.'+i+j);
  }
  for(const id of ['a','b'])el(id).onchange=()=>{compare();track('compare')};

@@ -5,14 +5,21 @@ const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const safe=obj=>JSON.stringify(obj).replaceAll('<','\\u003c');
 const samples=l=>['personal','duo'].map(name=>'enneagram-'+name+'-'+l+'.pdf');
 const base=require('../types').shared;
+const wording=require('./wording.json');
+function labels(l){
+ const {ui,extra:x,end:h}=base.read(l),w=wording[l],c=w.common;
+ return {ui:{...ui,...w.ui},x:{...x,10:w.answers,18:c.preview},h:{...h,0:c.read,11:c.result,12:c.resume}};
+}
+const east=l=>['ja','zh','zh-hant'].includes(l);
+const phrase=(l,prefix,text)=>prefix+(east(l)||!prefix?'':' ')+text;
 const product=l=>{
  const {m,u}=read(l);
  const q=base.product(l,read(l).amounts[0]);
- return {...q,consent:m[1],retention:m[2],title:u[4],returns:q.returns.replaceAll('TY-','EN- / ED-').replace('К персональному отчёту о личности','К отчётам по эннеаграмме')};
+ return {...q,...wording[l].payment,consent:m[1],retention:m[2],title:u[4],returns:wording[l].payment.returns||q.returns.replaceAll('TY-','EN- / ED-').replace('К персональному отчёту о личности','К отчётам по эннеаграмме')};
 };
 function card(L){
  const l=L.lang,{u}=read(l),common=require('../eq').read(L);
- return {test:'enneagram',name:u[0],text:u[1],facts:[u[8],common.free],button:common.start,more:base.read(l).ui[10]};
+ return {test:'enneagram',name:u[0],text:u[1],facts:[u[8],common.free],button:common.start,more:labels(l).ui[10]};
 }
 function catalog(L,t){
  const a=card(L),items=[...t.items,a],n=String(items.length+(t.iq?1:0));
@@ -22,11 +29,11 @@ function catalog(L,t){
 }
 function descriptor(l){
  const {u,m,v,types}=read(l);
- return {kind:'enneagram',name:u[9],labels:types.map((t,i)=>i+1+' · '+t[0]),max:20,motives:types.map(t=>v[17]+' '+t[1]),flat:v[7],observe:v[12],note:m[4]};
+ return {kind:'enneagram',name:u[9],labels:types.map((t,i)=>i+1+' · '+t[0]),max:20,motives:types.map(t=>phrase(l,v[17],t[1])),flat:v[7],observe:v[12],note:m[4]};
 }
 function nav(L,start){
  const {u}=read(L.lang);
- return ['enneagram',u[9],[['enneagram',prefix,start],['enneagram:method',prefix+'method/',base.read(L.lang).ui[10]],['enneagram:types',prefix+'#types-list',u[2]],['enneagram:compare',prefix+'#compare',u[3]],['enneagram:pdf',prefix+'#report',u[4]+' · PDF']],' en-menu'];
+ return ['enneagram',u[9],[['enneagram',prefix,start],['enneagram:method',prefix+'method/',labels(L.lang).ui[10]],['enneagram:types',prefix+'#types-list',u[2]],['enneagram:compare',prefix+'#compare',u[3]],['enneagram:pdf',prefix+'#report',u[4]+' · PDF']],' en-menu'];
 }
 function wheel(active){
  const xy=n=>[96+78*Math.sin(n*Math.PI*2/9),96-78*Math.cos(n*Math.PI*2/9)].map(Math.round);
@@ -37,11 +44,11 @@ function wheel(active){
 }
 function pages(L,e,endpoint,url){
  const l=L.lang,d=read(l),{u,m,v,scenes,types,amounts}=d,a=card(L),p=product(l);
- const {ui,extra:x,end:h}=base.read(l),example=require('./examples.json')[l];
- const files=['index.js','examples.json','style.css','model.js','checkout.js','run.js','lang/'+l+'.json'].map(f=>'src/enneagram/'+f);
+ const {ui,x,h}=labels(l),example=require('./examples.json')[l];
+ const files=['index.js','wording.json','examples.json','style.css','model.js','checkout.js','run.js','lang/'+l+'.json'].map(f=>'src/enneagram/'+f);
  const css=source('style.css'),list=[],test={name:u[9],href:'../',sub:prefix};
  const label=i=>(i+1)+' · '+types[i][0], slug=i=>'type-'+(i+1)+'/';
- const motive=i=>v[17]+' '+types[i][1];
+ const motive=i=>phrase(l,v[17],types[i][1]);
  const link=(href,text)=>'<a href="'+href+'">'+e(text)+'</a>';
  const sources='<p class="ty-note">'+link('https://pubmed.ncbi.nlm.nih.gov/33332604/','Hook et al. (2021) · Journal of Clinical Psychology')+' · '+link('https://www.mdpi.com/2076-328X/16/12/2391','Behavioral Sciences (2026) · 16(12), 2391')+'</p>';
  const txt=s=>'<p>'+e(s)+'</p>',head=s=>'<h2>'+e(s)+'</h2>';
@@ -52,8 +59,8 @@ function pages(L,e,endpoint,url){
   list.push([prefix+sub,{title,description,navKey,article:true,files,css,crumbs:[test,{name:title,sub:prefix+sub}],
    content:'<article id="enneagram">'+body+txt(m[4])+sources+'<div class="ty-actions">'+start+link('../#compare',u[3])+'</div></article>'}]);
  }
- const {motive:choiceHint,rules}=require('../result-copy')(l);
- const pageJs='(function(){\n'+source('model.js').split('if(typeof module')[0]+'\n'+source('checkout.js')+'\n'+source('run.js')+'\nrun('+safe({...d,choiceHint,rules,thoughts:example.thoughts,ui,x,h,product:p,endpoint,samples:samples(l)})+');\n})();';
+ const {motive:choiceHint,rules}=wording[l].common;
+ const pageJs='(function(){\n'+source('model.js').split('if(typeof module')[0]+'\n'+source('checkout.js')+'\n'+source('run.js')+'\nrun('+safe({...d,choiceHint,rules,motives:types.map((_,i)=>motive(i)),thoughts:example.thoughts,ui,x,h,product:p,endpoint,samples:samples(l)})+');\n})();';
  const reports=amounts.map((n,k)=>'<section class="ty-panel">'+head(u[4+k])+txt(u[6+k])+'<p><bdi>'+e(p.once.replace('{price}',base.price(l,n,p.currency)))+'</bdi></p>'+link(samples(l)[k],x[18]+' ↗')+'</section>').join('');
  const compare='<section id="compare">'+head(u[3])+txt(example.intro)+'<div class="en-grid">'+['a','b'].map(id=>'<label>'+id.toUpperCase()+'<select id="ty-'+id+'" class="ym-disable-keys"><option value="">—</option>'+types.map((t,i)=>'<option value="'+i+'">'+e(label(i))+'</option>').join('')+'</select></label>').join('')+'</div><div id="ty-pair" data-nosnippet class="ym-hide-content" aria-live="polite"></div><section id="ty-buy-pair" class="ty-panel ym-hide-content" data-nosnippet hidden></section></section>';
  const topics='<section id="types-list">'+head(u[2])+txt(m[8])+grid('')+'<p>'+link('method/#example',example.topic+' →')+'</p>'+'</section>';
@@ -66,10 +73,10 @@ function pages(L,e,endpoint,url){
   content:'<article id="enneagram">'+order('order')+order('order-pair')+'<div id="ty-welcome">'+hero(u[0])+'<p class="lead">'+e(u[1])+'</p><div id="start" class="ty-actions"><button type="button" class="btn" id="ty-start">'+e(a.button)+'</button><button type="button" class="ty-plain" id="ty-continue" hidden>'+e(h[12])+'</button>'+link('#types-list',u[2])+link('#compare',u[3])+'</div><p class="ty-note">'+e(m[4])+'</p></div><div id="ty-run" data-nosnippet class="ym-hide-content" hidden></div>'+order('buy')+'<div id="ty-after">'+compare+topics+method+'<div id="report">'+reports+'</div></div></article>'}]);
  const story='<section id="example">'+head(example.heading)+txt(example.intro)+types.map((t,i)=>'<div class="en-situation en-case">'+link('../'+slug(i),label(i))+txt(example.thoughts[i])+'</div>').join('')+txt(example.reflection)+'</section>';
  const how=u[9]+' — '+ui[10];
- guide('method/',how,m[8],hero(how)+txt(m[8])+head(h[0])+txt(m[3])+'<div class="ty-tip"><bdi>4 + 3 + 4 + 2 + 4 = 17 / 20</bdi>'+txt(v[8]+' · 17/20 + 16/20')+txt(v[7]+' · 17/20 + 16/20 + 15/20')+'</div>'+head(v[14])+txt(m[7])+'<p>'+link('../../','DISC')+' · '+link('../../big-five/','Big Five')+'</p>'+story+head(m[5])+txt(m[6])+head(u[2])+grid('../'),'enneagram:method');
+ guide('method/',how,m[8],hero(how)+txt(m[8])+head(h[0])+txt(m[3])+'<div class="ty-tip"><bdi>4 + 3 + 4 + 2 + 4 = 17 / 20</bdi>'+txt(v[8]+' · 17/20, 16/20')+txt(v[7]+' · 17/20, 16/20, 15/20')+'</div>'+head(wording[l].models)+txt(m[7])+'<p>'+link('../../','DISC')+' · '+link('../../big-five/','Big Five')+'</p>'+story+head(m[5])+txt(m[6])+head(u[2])+grid('../'),'enneagram:method');
  const contrasts=[5,8,0,6,5,0,2,1,1];
  types.forEach((t,i)=>{
-   const other=contrasts[i],title=u[9]+' '+label(i),desc=motive(i)+'. '+t[7]+' '+t[8];
+   const other=contrasts[i],title=u[9]+' '+label(i),desc=motive(i)+(east(l)?'。':'. ')+t[7]+(east(l)?'':' ')+t[8];
    guide(slug(i),title,desc,hero(title,i)+'<p class="lead">'+e(motive(i))+'</p>'+txt(t[7])+
     head(h[0])+scenes.map((s,k)=>'<div class="en-situation"><strong>'+e(s)+'</strong>'+txt(t[k+2])+'</div>').join('')+
     head(v[14])+txt(example.intro)+'<div class="ty-tip"><strong>'+e(label(i))+'</strong>'+txt(example.thoughts[i])+txt(t[8])+'</div><div class="ty-tip"><strong>'+link('../'+slug(other),label(other))+'</strong>'+txt(example.thoughts[other])+txt(types[other][8])+'</div>'+
