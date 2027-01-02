@@ -1058,7 +1058,49 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#tpVideo .disc-film{max-width:none;margin:0 0 24px}#tp-home #tpVideo .disc-film h2{margin:0 0 12px}#tpVideo [hidden]{display:none}
+
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -1636,6 +1678,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <div><strong>Сангвиник и флегматик</strong><span>Экстраверсия <bdi>50</bdi></span>
     <span>Эмоциональная устойчивость <bdi>75</bdi></span></div></div><small>Числа показывают, примерно у скольких человек из ста в группе сравнения результат ниже вашего.</small><p class="sample-read"><a href="mixed/#practical">Как понять, какой темперамент проявляется чаще?</a></p>
     </section>
+    <div id="tpVideo" class="no-print"></div>
     <h2>Что вы получите</h2><p>На карте вы увидите, насколько вы общительны и как обычно реагируете на стресс. Если вам близки два типа, мы объясним, что их объединяет. Вы также получите советы для работы и отношений.</p><p>Эти 40 вопросов входят в «Большую пятёрку». После теста на темперамент вы сможете прямо со страницы результата перейти к 41-му вопросу. Во второй части 60 вопросов. <a href="../big-five/">Тест «Большая пятёрка» (Big Five)</a></p>
     <h2>Четыре темперамента</h2><div class="tp-types"><a class="tp-t-LH" href="phlegmatic/"><strong>Флегматик</strong><span>Предпочитает спокойный ритм общения и редко выходит из себя.</span></a><a class="tp-t-HH" href="sanguine/"><strong>Сангвиник</strong><span>Охотно вступает в разговор и обычно спокойно реагирует на перемены.</span></a><a class="tp-t-LL" href="melancholic/"><strong>Меланхолик</strong><span>Может раскрываться постепенно и глубоко переживать важные события.</span></a><a class="tp-t-HL" href="choleric/"><strong>Холерик</strong><span>Часто берёт инициативу на себя и ярко реагирует на происходящее.</span></a></div><h2>О темпераменте</h2><ul class="bf-arts tp-links"><li><a href="pdf/"><strong>Тест в PDF</strong><span aria-hidden="true">→</span></a></li><li><a href="what/"><strong>Что такое темперамент</strong><span aria-hidden="true">→</span></a></li><li><a href="types/"><strong>Четыре типа темперамента</strong><span aria-hidden="true">→</span></a></li><li><a href="mixed/"><strong>Смешанный темперамент</strong><span aria-hidden="true">→</span></a></li><li><a href="results/"><strong>Расшифровка результатов</strong><span aria-hidden="true">→</span></a></li><li><a href="work/"><strong>Работа и карьера</strong><span aria-hidden="true">→</span></a></li><li><a href="relationships/"><strong>Отношения и совместимость</strong><span aria-hidden="true">→</span></a></li><li><a href="big-five/"><strong>Темперамент и «Большая пятёрка»</strong><span aria-hidden="true">→</span></a></li><li><a href="faq/"><strong>Вопросы и ответы</strong><span aria-hidden="true">→</span></a></li></ul>
     <p class="no-print"><a href="facilitator-kit/">Набор ведущего «Темперамент»</a></p>
@@ -2479,6 +2522,313 @@ function startTemperament(L,B) {
 }
 
 startTemperament({"nav":"Темперамент","footer":"40 вопросов · Бесплатный результат","footPrivacy":"Ответы и результат теста на темперамент хранятся в вашем браузере. Если вы продолжите «Большую пятёрку», эти 40 ответов войдут в её результат. В статистику прохождения теста на темперамент не передаются ваши ответы и баллы.","name":"Тест на темперамент","title":"Бесплатный тест на темперамент онлайн — 40 вопросов","description":"Ответьте на 40 вопросов, чтобы узнать свой темперамент. Посмотрите на карте, как сочетаются ваша общительность и эмоциональная устойчивость.","lead":"Узнайте, какой темперамент вам ближе и как это проявляется в общении, на работе и при стрессе.","facts":["40 вопросов","4 шага","Бесплатно, без регистрации"],"start":"Пройти тест на темперамент","more":"Что вы получите","resultInfo":"На карте вы увидите, насколько вы общительны и как обычно реагируете на стресс. Если вам близки два типа, мы объясним, что их объединяет. Вы также получите советы для работы и отношений.","introNext":"Эти 40 вопросов входят в «Большую пятёрку». После теста на темперамент вы сможете прямо со страницы результата перейти к 41-му вопросу. Во второй части 60 вопросов.","privacy":"Прогресс и результат сохраняются в этом браузере. Можно прерваться и продолжить позже.","method":"Как устроен тест","methodText":"Мы используем две шкалы «Большой пятёрки» (BFAS) — экстраверсию и нейротизм. На карте показываем эмоциональную устойчивость. Чем ниже балл по нейротизму, тем она выше. Названия темпераментов условны. Такое сопоставление черт и темпераментов пока не проверяли отдельно на русскоязычной аудитории.","types":"Четыре темперамента","typeList":[["Сангвиник","Охотно вступает в разговор и обычно спокойно реагирует на перемены."],["Флегматик","Предпочитает спокойный ритм общения и редко выходит из себя."],["Холерик","Часто берёт инициативу на себя и ярко реагирует на происходящее."],["Меланхолик","Может раскрываться постепенно и глубоко переживать важные события."]],"repeat":"Пройти заново","resume":"Продолжить · {n} из 40","show":"Открыть свой результат","fromFull":"Узнать темперамент по результату «Большой пятёрки»","saved":"В этом браузере есть результат «Большой пятёрки»{date}. Можно использовать его без повторных вопросов.","date":" от {date}","already":"Вы уже прошли «Большую пятёрку»","alreadyText":"Откройте полный профиль, чтобы посмотреть все пять черт и десять аспектов.","fullLink":"Открыть «Большую пятёрку»","over":"Ваш темперамент","two":"Вам близки два темперамента","one":"Вам ближе всего","noStorage":"Хранилище браузера недоступно. Завершите тест в этой вкладке. При обновлении страницы ответы пропадут.","thisTab":"Прогресс сохранится до закрытия этой вкладки.","conflict":"Вы уже начали проходить «Большую пятёрку» отдельно. Ваши ответы в том тесте сохранятся.","separate":"Продолжить прежнюю попытку","stale":"Ответы изменились в другой вкладке. Обновите страницу, чтобы увидеть последние изменения.","retry":"Обновить страницу","reset":"Начать заново?","resetText":"Если начать заново, все ответы в этой попытке будут удалены, в том числе ответы на дополнительные вопросы «Большой пятёрки». Сохранённый результат полного теста останется доступен.","confirm":"Начать заново","cancel":"Отмена","allSame":"Вы выбрали один вариант во всех 40 вопросах. Среди утверждений есть противоположные по смыслу, поэтому результат может ввести в заблуждение. Проверьте ответы.","check":"Проверить ответы","done":"Узнать темперамент","pause":"Вернуться к описанию","cta":"Пройти «Большую пятёрку»","free":"Бесплатно · ещё {n} {unit}","questionUnits":["вопрос","вопроса","вопросов"],"big":"Мы уже учли {n} из 100 ответов","again":"Продолжить «Большую пятёрку»","nextQuestions":["Как понять, что я беру на себя слишком много?","Часто ли я уступаю в ущерб себе, чтобы избежать ссоры?","Мне интереснее пробовать новое или идти проверенным путём?"],"scoresOnly":"Вы увидите, насколько у вас выражены все пять черт характера.","end":"Вы ответили на все 100 вопросов","heading":"Большая пятёрка","continueIntro":"Мы учли ваши 40 ответов из теста на темперамент. В этой части 60 вопросов об открытости опыту, добросовестности и доброжелательности.","continuing":"Продолжить после теста на темперамент · {n} из 100","returnLink":"Вернуться к тесту на темперамент","notHere":"Ответы из теста на темперамент в этом браузере не найдены.","reminder":"Ответы из теста на темперамент уже учтены.","miss":"Выберите ответ на вопрос {n}.","finish":"Узнать результат","later":"Сохранить и выйти","newAttempt":"Новая попытка","full":"Ваши пять черт","note":"Числа показывают, примерно у скольких человек из ста в группе сравнения результат ниже вашего.","mapLabel":"{name}. Экстраверсия {x}, эмоциональная устойчивость {y}.","zones":{"L":"в нижней зоне","M":"в средней зоне","H":"в верхней зоне"},"why":"Экстраверсия — {ex} ({x}), эмоциональная устойчивость — {st} ({y}). На обеих шкалах средний диапазон — от 36 до 64 включительно.","ex":{"L":"Вам обычно ближе спокойное общение в небольшом кругу.","M":"Вы можете задавать тон беседе или оставаться внимательным слушателем.","H":"Вы часто начинаете разговор и берёте инициативу на себя.","first":"Вы охотно общаетесь, хотя не всегда стремитесь вести разговор.","second":"Вам проще взять слово по делу, чем завязать непринуждённую беседу."},"st":{"L":"Резкие перемены могут вас задеть, и вы порой долго из-за этого переживаете.","M":"Вы по-разному реагируете на напряжение в зависимости от обстоятельств.","H":"Вы редко вспыхиваете из-за мелочей и обычно быстро справляетесь с сомнениями.","first":"Вы можете вспылить, но реже тревожитесь заранее.","second":"Вы можете сильно переживать внутри, даже когда внешне спокойны."},"aspectCopy":{"EN":{"L":"Обычно вам нужно время, чтобы раскрыться.","M":"Вам проще проявлять теплоту в знакомом кругу.","H":"Вы охотно знакомитесь и открыто выражаете радость."},"AS":{"L":"Вам комфортно, когда инициативу берёт кто-то другой.","M":"Вы можете вести беседу или уступить слово.","H":"Вы охотно высказываете своё мнение и берёте слово."},"VO":{"L":"Вы редко отвечаете раздражением на досадные мелочи.","M":"Иногда вас легко задеть, а иногда вы пропускаете замечание мимо ушей.","H":"Раздражение может возникать быстро и быть заметным окружающим."},"WI":{"L":"Вы редко надолго погружаетесь в сомнения.","M":"Незнакомые ситуации иногда заставляют вас поволноваться.","H":"Вам может быть трудно отвлечься от мыслей о возможной неудаче."}},"profiles":{"HH":["Сангвиник","Вам легко начать разговор и увлечь других своей идеей. Если планы внезапно меняются, вы обычно сохраняете спокойствие.",["Вы помогаете группе сдвинуться с места","Когда на встрече повисает пауза, вы легко предлагаете первый вариант. Иногда коллеги принимают его просто потому, что остальные ещё обдумывают задачу.","Предложив свой вариант, спросите, у кого есть другие идеи. Дайте всем минуту подумать."],["Вы умеете разрядить обстановку","После ссоры вам может уже хотеться пошутить, хотя близкий человек всё ещё переживает.","Прежде чем сменить тему, уточните, всё ли вы обсудили и не осталось ли чего-то важного."],["Вы быстро переключаетесь на следующий шаг","Если поездку отменили, вы, вероятно, уже ищете другой маршрут, пока спутники привыкают к новости.","Сначала спросите, что для каждого важно сохранить в новом плане."]],"MH":["Сангвиник и флегматик","В знакомой компании вы можете вести разговор, а среди новых людей сначала присмотреться. В обоих случаях вам обычно удаётся сохранять спокойствие.",["Вы умеете и слушать, и вести обсуждение","Если коллеги спорят, вы можете дать им договорить и спокойно подвести итог. За этим иногда теряется ваше собственное мнение.","Подведите итог и объясните, какой вариант вы сами поддерживаете и почему."],["Вам подходят и встречи, и тихие вечера","После насыщенного дня желание побыть в тишине может показаться близкому человеку признаком обиды.","Скажите, когда будете готовы поговорить. Например, предложите немного отдохнуть и прогуляться вместе после ужина."],["Вы сохраняете ровный тон","Когда сроки сдвигаются, вы можете спокойно выслушать всех участников. Окружающим бывает трудно понять, насколько серьёзным вы считаете риск.","Скажите, что именно требует внимания и когда вы к этому вернётесь."]],"LH":["Флегматик","Вы чаще даёте себе время присмотреться к ситуации. Даже в шумном обсуждении вам обычно удаётся спокойно обдумать свой ответ.",["Вы обдумываете решение, прежде чем высказаться","Если обсуждение идёт быстро, вопрос может прийти вам в голову уже после того, как коллеги сменили тему.","Если вам нужно что-то проверить, скажите об этом коллегам и договоритесь, когда вернётесь к вопросу."],["Вам комфортно быть рядом без долгих разговоров","Иногда вам достаточно вместе приготовить ужин или погулять. Близкому человеку может хотеться услышать, что вы чувствуете.","Назовите одну конкретную вещь, которая сегодня вас порадовала."],["Вы берёте паузу","В напряжённом разговоре молчание помогает вам собраться. Собеседник может принять эту паузу за безразличие.","Скажите, что вам нужна пауза, и договоритесь, когда продолжите разговор."]],"HM":["Сангвиник и холерик","Вы охотно берёте слово и задаёте темп разговору. На одни перемены реагируете спокойно, другие могут вас сильно задеть.",["Вы охотно вступаете в дискуссию","Вам легко отстоять важное предложение. Если разговор идёт по кругу, вы можете незаметно для себя ускорять темп и перебивать.","Прежде чем привести ещё один аргумент, спросите собеседника, что его беспокоит в этом решении."],["Вы готовы говорить о сложном","Вам может хотеться обсудить разногласие сразу, пока другому человеку ещё нужно собраться с мыслями.","Спросите, удобно ли поговорить сейчас. Если нет, договоритесь, когда вернётесь к разговору."],["Вы ищете выход в разговоре","Когда что-то идёт не по плану, вы часто начинаете думать вслух. Коллеги могут принять первый вариант за готовое решение.","Объясните, что пока только перебираете идеи, и предложите выбрать одну из них через пять минут."]],"LM":["Флегматик и меланхолик","Вы предпочитаете обдумать мысль, прежде чем делиться ею. Некоторые события вы переживаете дольше, чем это заметно со стороны.",["Вы предпочитаете заранее обдумать свою позицию","Когда решение нужно принять прямо на созвоне, может не хватить времени, чтобы сформулировать важное возражение.","Попросите повестку заранее и запишите главный вопрос до встречи."],["Вы раскрываетесь в спокойной обстановке","Самые точные слова могут прийти к вам уже после разговора. Из-за этого близкие не всегда понимают, что вас волнует.","Вернитесь к одному моменту позже, когда поймёте, что именно хотели сказать."],["Вам важно разобраться в деталях","Одна неясная фраза в сообщении может отвлечь вас от всего остального.","Отделите то, что сказано прямо, от своих догадок и задайте один уточняющий вопрос."]],"HL":["Холерик","Вы быстро включаетесь в обсуждение и открыто выражаете своё мнение. Если что-то идёт не так, ваша первая реакция может быть очень яркой.",["Вы быстро замечаете, когда нужно вмешаться","Если есть риск не уложиться в срок, вы готовы сразу об этом сказать. Из-за резкого тона коллеги могут начать оправдываться, хотя сейчас важно вместе найти решение.","Если на три задачи осталось два дня, спросите коллег, какую задачу можно перенести."],["Вы прямо говорите о своих желаниях","В пылу спора собеседник может услышать только недовольство и пропустить то, о чём вы просите.","Сформулируйте просьбу в одной фразе. Уточните, что именно нужно сделать."],["Вы готовы действовать сразу","После резкого письма ответ может быть готов ещё до того, как вы проверите детали.","Сохраните ответ в черновике. Вернитесь к нему через десять минут и проверьте первую фразу."]],"ML":["Холерик и меланхолик","Вы остро переживаете важные события. Иногда хочется обсудить всё сразу, а иногда сначала остаться наедине со своими мыслями.",["Вы чувствительны к обратной связи","Услышав неожиданное замечание, вы можете сразу возразить, а после встречи ещё долго мысленно возвращаться к разговору.","Попросите один конкретный пример и уточните, что стоит сделать иначе в следующий раз."],["Вам важно прояснить, что произошло","Когда близкий человек внезапно замолкает, вы можете долго подбирать объяснение.","Уточните, хочет ли близкий человек побыть наедине с собой или готов поговорить."],["Ваша реакция зависит от ситуации","Одна и та же неприятная новость может вызвать желание действовать немедленно или взять длинную паузу.","Выберите одно небольшое действие, которое можно будет пересмотреть завтра."]],"LL":["Меланхолик","Вам может понадобиться время, чтобы освоиться среди новых людей. Важные разговоры вы порой продолжаете обдумывать, даже когда они уже закончились.",["Вы обдумываете замечания в деталях","После обсуждения проекта вы можете запомнить одно критическое замечание и упустить из виду всё, за что вас похвалили.","Запишите в один столбец, что коллеги предложили оставить как есть, а в другой — что они попросили изменить."],["Вам легче открыться в разговоре один на один","Трудный разговор в компании может оставить ощущение, что вы не смогли объяснить самого важного.","Предложите поговорить наедине и начните с одной ситуации, которая вас задела."],["Вам нужно время, чтобы переключиться","Когда планы резко меняются, вы можете долго перебирать возможные последствия.","Запишите один факт, который уже известен, и один вопрос, ответ на который поможет двигаться дальше."]],"MM":["Без ведущего типа","Ваши показатели по обеим шкалам близки к середине, поэтому ни один тип явно не преобладает. Обратите внимание, как вы общаетесь и реагируете на перемены в разных ситуациях.",["Ваша роль может меняться от встречи к встрече","Если тема вам знакома, вы можете вести обсуждение. Если она для вас новая, возможно, вам захочется сначала послушать.","Вспомните две последние встречи. На какой из них вы начали разговор? Что вам помогло?"],["Обстановка влияет на то, как вы общаетесь","В один день хочется встретиться с друзьями, в другой приятнее провести вечер вдвоём.","Скажите близким, как вам сегодня хочется провести время вместе."],["Разные события вызывают разный отклик","После срыва срока и после ссоры с близким человеком вам может понадобиться разное время, чтобы прийти в себя.","Вспомните недавнюю трудную ситуацию и отметьте, что помогло успокоиться именно тогда."]]},"middle":"Ваш результат по шкале «{axis}» близок к середине, поэтому в описании сочетаются два темперамента.","axes":["Экстраверсия","Эмоциональная устойчивость"],"nextTitle":"Хотите узнать о себе больше?","nextText":"Пройдите «Большую пятёрку», чтобы узнать, как у вас выражены пять черт личности и десять их аспектов. Результат поможет разобраться в привычках, которые влияют на работу и отношения."},{"scale":["Совсем не про меня","Скорее не про меня","И да и нет","Скорее про меня","Точно про меня"],"hint":"Оцените, насколько каждое утверждение вам подходит. Отвечайте с учётом того, как вы обычно себя ведёте, даже если вам хотелось бы вести себя иначе. Правильных ответов нет.","step":"Шаг {n} из {total}","count":"Ответов: {n} из {total}","next":"Далее","back":"Назад","items":{"VO1":"Меня легко разозлить.","VO2":"Я легко расстраиваюсь.","VO3":"Моё настроение часто меняется.","VO4":"Моё настроение легко меняется от хорошего к плохому и обратно.","VO5":"Меня легко взвинтить.","VO6":"Меня легко взбудоражить.","VO7":"Я редко раздражаюсь.","VO8":"Я держу свои эмоции под контролем.","VO9":"Я редко теряю самообладание.","VO10":"Я не так легко раздражаюсь.","WI1":"Меня одолевают сомнения.","WI2":"У меня легко возникает чувство угрозы.","WI3":"Я тревожусь по разным поводам.","WI4":"Я легко падаю духом.","WI5":"Я чувствую, что не справляюсь с происходящим.","WI6":"Я многого боюсь.","WI7":"Мне редко бывает грустно.","WI8":"Я в ладу с собой.","WI9":"Я редко бываю в подавленном настроении.","WI10":"Меня трудно смутить.","CO1":"Я чувствую эмоции других людей.","CO2":"Я интересуюсь, как дела у других.","CO3":"Я сочувствую переживаниям других людей.","CO4":"Я интересуюсь жизнью других людей.","CO5":"Мне нравится что-то делать для других.","CO6":"Чужие проблемы мне неинтересны.","CO7":"Чужие нужды меня не волнуют.","CO8":"Я равнодушно отношусь к чувствам других.","CO9":"Я не нахожу времени для других людей.","CO10":"Мягкость — это не про меня.","PO1":"Я уважаю авторитеты.","PO2":"Терпеть не могу, когда людям кажется, что я на них давлю.","PO3":"Я стараюсь не навязывать свою волю другим.","PO4":"Я редко давлю на людей.","PO5":"Я оскорбляю людей.","PO6":"Я считаю себя лучше других.","PO7":"Я использую других в своих интересах.","PO8":"Я ищу повод для конфликта.","PO9":"Мне нравятся стычки и жаркие споры.","PO10":"Я ищу личной выгоды.","IN1":"Я выполняю свои планы.","IN2":"Я довожу начатое до конца.","IN3":"Я быстро справляюсь с делами.","IN4":"Я всегда знаю, что делаю.","IN5":"Я трачу время впустую.","IN6":"Мне трудно взяться за работу.","IN7":"Из-за меня дела идут наперекосяк.","IN8":"Я не сосредотачиваюсь на том, что делаю.","IN9":"Я откладываю принятие решений.","IN10":"Я легко отвлекаюсь.","OR1":"Я люблю порядок.","OR2":"Я поддерживаю порядок в своих вещах.","OR3":"Я живу по расписанию.","OR4":"Я хочу, чтобы всё было сделано как следует.","OR5":"Я слежу, чтобы правила соблюдались.","OR6":"Мне важно, чтобы ни одна мелочь не была упущена.","OR7":"Я оставляю свои вещи где попало.","OR8":"Неаккуратные люди меня не раздражают.","OR9":"Беспорядок меня не беспокоит.","OR10":"Я не люблю рутину.","EN1":"Я легко завожу друзей.","EN2":"Я быстро сближаюсь с людьми.","EN3":"Я открыто выражаю свою радость.","EN4":"Мне часто бывает весело.","EN5":"Я много смеюсь.","EN6":"Меня трудно узнать по-настоящему.","EN7":"Я держу людей на расстоянии.","EN8":"Я мало рассказываю о себе.","EN9":"Меня редко заражает общий азарт.","EN10":"Во мне не так много энтузиазма.","AS1":"Я беру руководство на себя.","AS2":"У меня сильный характер.","AS3":"Я умею увлечь людей.","AS4":"Я считаю себя хорошим лидером.","AS5":"Я умею уговорить других что-то сделать.","AS6":"Я начинаю действовать раньше других.","AS7":"Напористость — не моя черта.","AS8":"У меня нет таланта влиять на людей.","AS9":"Я жду, пока другие возьмут инициативу на себя.","AS10":"Я держу своё мнение при себе.","IT1":"Я быстро всё схватываю.","IT2":"Я справляюсь с большим объёмом информации.","IT3":"Мне нравится решать сложные задачи.","IT4":"У меня богатый словарный запас.","IT5":"Я быстро соображаю.","IT6":"Я ясно формулирую мысли.","IT7":"Мне трудно понимать абстрактные идеи.","IT8":"Я избегаю философских разговоров.","IT9":"Я избегаю чтения сложных текстов.","IT10":"Я медленно осваиваю новое.","OP1":"Я наслаждаюсь красотой природы.","OP2":"Я считаю искусство важным.","OP3":"Я люблю поразмышлять.","OP4":"Я глубоко погружаюсь в музыку.","OP5":"Я вижу красоту в том, чего другие могут не заметить.","OP6":"Мне нужно творчество, чтобы выразить себя.","OP7":"Я не люблю стихи.","OP8":"Я редко погружаюсь в свои мысли.","OP9":"Я редко витаю в облаках.","OP10":"Я редко замечаю, какое настроение передают картины и фотографии."},"traits":{"O":"Открытость опыту","C":"Добросовестность","E":"Экстраверсия","A":"Доброжелательность","N":"Нейротизм"},"aspectNames":{"EN":"Энтузиазм","AS":"Напористость","VO":"Вспыльчивость","WI":"Тревожность"}});
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindTemperamentGuide(cfg, lang, escape) {
+  const view = document.getElementById('tpVideo');
+  const about = document.getElementById('tp-home');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'temperament');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/temperament/ru/1.2/","movie":"temperament.mp4","captions":"temperament.ru.vtt","poster":"temperament-ru-1.2.webp","duration":"1:20","watch":"Как пройти тест на темперамент","title":"Как пройти тест на темперамент","summary":"40 вопросов · 4 шага","subtitleLanguage":"Русский","loading":"Загружаем видео…","unavailable":"Видео сейчас недоступно","alternative":"Смотреть без YouTube","retry":"Загрузить ещё раз"},"ru",esc);
+})();
+
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.
