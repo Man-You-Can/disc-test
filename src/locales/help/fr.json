@@ -7,7 +7,7 @@
   "results": "Résultats de recherche",
   "empty": "Aucun résultat. Essayez d’autres mots ou contactez-nous.",
   "clear": "Effacer la recherche",
-  "useful": "Cette réponse vous a-t-elle aidé ?",
+  "useful": "Cette réponse vous a-t-elle été utile ?",
   "yes": "Oui",
   "no": "Non",
   "thanks": "Merci pour votre avis !",
@@ -24,7 +24,7 @@
     ],
     "reports": [
       "Résultats et rapports",
-      "Enregistrer un résultat, télécharger un PDF et créer un portrait"
+      "Enregistrer vos résultats, télécharger un PDF et obtenir votre portrait complet"
     ],
     "payment": [
       "Paiements et remboursements",
@@ -54,7 +54,7 @@
   "answers": {
     "choose": [
       "Quel test choisir ?",
-      "Le DISC décrit votre façon de communiquer, le Big Five vos traits de personnalité et les 16 types vos préférences. Pour explorer des métiers, commencez par le test d’orientation."
+      "Le DISC décrit votre façon de communiquer. Le test des Big Five mesure vos traits de personnalité et celui des 16 types explore vos préférences. Pour découvrir des métiers, commencez par le test d’orientation."
     ],
     "free": [
       "Quels tests sont gratuits ? Faut-il s’inscrire ?",
@@ -70,15 +70,15 @@
     ],
     "paper": [
       "Comment passer un test sur papier ?",
-      "Choisissez un formulaire et indiquez votre adresse e-mail et votre rôle. Le lien de téléchargement est valable 7 jours. L’abonnement est facultatif."
+      "Choisissez un formulaire et indiquez votre adresse e-mail et votre rôle. Le lien de téléchargement est valable 7 jours. Vous êtes libre de vous abonner ou non à la newsletter."
     ],
     "find": [
       "J’ai fermé la page. Où retrouver mon résultat ?",
-      "Ouvrez votre compte dans le même navigateur. Consultez les résultats de l’appareil ou connectez-vous si vous les avez enregistrés dans votre profil. Pour le DISC, le lien du courriel de résultat fonctionne aussi."
+      "Ouvrez votre compte dans le navigateur où vous avez passé le test. Consultez les résultats disponibles sur cet appareil ou connectez-vous si vous les avez enregistrés dans votre profil. Pour le DISC, vous pouvez aussi utiliser le lien reçu par e-mail avec votre résultat."
     ],
     "pdf": [
       "Comment télécharger un PDF ?",
-      "Ouvrez les rapports de votre compte. Choisissez un rapport gratuit pour un résultat disponible ou un fichier prêt dans vos achats."
+      "Dans votre compte, ouvrez la rubrique des rapports. Vous pouvez télécharger le rapport gratuit associé à un résultat disponible ou retrouver un PDF déjà prêt dans vos achats."
     ],
     "email": [
       "Comment recevoir mon résultat DISC par e-mail ?",
@@ -90,7 +90,7 @@
     ],
     "sample": [
       "Puis-je voir un exemple avant l’achat ?",
-      "La page du rapport DISC présente des extraits. Le bouton PDF ouvre un exemple du rapport Big Five à deux."
+      "La page du rapport DISC présente des extraits. Le bouton « Voir un exemple en PDF » ouvre un exemple du rapport Big Five à deux."
     ],
     "full": [
       "Comment obtenir mon portrait complet ?",
@@ -98,23 +98,23 @@
     ],
     "credit": [
       "Mes achats précédents sont-ils déduits du prix du portrait ?",
-      "Connectez-vous avec l’adresse d’achat. Seuls les rapports individuels DISC, Big Five, orientation et attachement réglés en roubles comptent. Les achats remboursés, cadeaux, lots, rapports à deux et commandes d’entreprise sont exclus."
+      "Connectez-vous avec l’adresse e-mail utilisée lors de l’achat. Seuls les rapports individuels DISC, Big Five, d’orientation et d’attachement payés en roubles sont pris en compte. Les achats remboursés, les cadeaux, les lots, les rapports à deux et les commandes d’entreprise sont exclus."
     ],
     "missing": [
       "J’ai payé mais je n’ai pas reçu mon rapport",
-      "Vérifiez les indésirables. Connectez-vous avec l’adresse d’achat et consultez vos achats dans la rubrique des rapports. Si le fichier manque, envoyez-nous la date de paiement et, si possible, le numéro de commande."
+      "Vérifiez votre dossier de courrier indésirable. Connectez-vous avec l’adresse e-mail utilisée lors de l’achat et consultez vos achats dans la rubrique des rapports. Si vous ne trouvez pas le fichier, indiquez-nous la date du paiement et, si possible, le numéro de commande."
     ],
     "charged": [
       "Mon compte a été débité mais le site affiche une erreur",
-      "Ne payez pas à nouveau. Vérifiez vos e-mails et vos achats. Si la commande manque, indiquez-nous la date, le montant et l’adresse d’achat, sans les données de carte."
+      "Ne payez pas une deuxième fois. Vérifiez vos e-mails et vos achats. Si la commande n’apparaît pas, indiquez-nous la date et le montant du paiement ainsi que l’adresse e-mail utilisée pour l’achat. Ne communiquez aucune donnée de votre carte bancaire."
     ],
     "wrong": [
       "J’ai indiqué une mauvaise adresse e-mail",
-      "Envoyez-nous l’adresse correcte, la date, le montant et le numéro de commande si possible. Ne communiquez ni données de carte ni codes de vérification."
+      "Indiquez-nous l’adresse correcte, la date et le montant du paiement et, si possible, le numéro de commande. Ne communiquez ni les données de votre carte bancaire ni vos codes de vérification."
     ],
     "checkout": [
       "La page de paiement ne s’ouvre pas",
-      "Utilisez le lien de paiement s’il apparaît. Si le débit a eu lieu ou que l’erreur persiste, indiquez-nous à quelle étape."
+      "Si un lien de paiement apparaît, utilisez-le. Si votre compte a déjà été débité ou si l’erreur persiste, dites-nous à quelle étape le problème s’est produit."
     ],
     "card": [
       "Puis-je payer avec une carte étrangère ?",
@@ -122,11 +122,11 @@
     ],
     "receipt": [
       "Où trouver mon reçu ?",
-      "Le reçu électronique est envoyé à l’adresse d’achat. Vérifiez les indésirables. Si le reçu manque, indiquez-nous la date et le montant."
+      "Nous envoyons le reçu électronique à l’adresse e-mail indiquée lors de l’achat. Vérifiez votre dossier de courrier indésirable. Si vous ne trouvez pas le reçu, indiquez-nous la date et le montant du paiement."
     ],
     "refund": [
       "Comment demander un remboursement ?",
-      "Consultez les conditions du service concerné. Envoyez-nous l’adresse d’achat, la date, le montant et le motif de votre demande."
+      "Consultez les conditions du service concerné. Indiquez-nous l’adresse e-mail utilisée lors de l’achat, la date et le montant du paiement ainsi que le motif de votre demande."
     ],
     "once": [
       "L’achat d’un rapport implique-t-il un abonnement ?",
@@ -134,23 +134,23 @@
     ],
     "login": [
       "Comment me connecter sans mot de passe ?",
-      "Demandez le courriel de connexion. Ouvrez le lien ou saisissez le code sous 10 minutes. Utilisez l’adresse d’achat pour retrouver vos commandes."
+      "Demandez un e-mail de connexion. Vous avez 10 minutes pour ouvrir le lien ou saisir le code. Pour retrouver vos commandes, utilisez l’adresse e-mail indiquée lors de l’achat."
     ],
     "code": [
       "Je ne reçois pas mon code de connexion",
-      "Vérifiez l’adresse et les indésirables. Demandez un nouveau message dans votre compte et utilisez le plus récent. Si rien n’arrive, écrivez-nous."
+      "Vérifiez votre adresse e-mail et votre dossier de courrier indésirable. Demandez un nouvel e-mail depuis votre compte et utilisez le dernier message reçu. Si rien n’arrive, écrivez-nous."
     ],
     "transfer": [
       "Comment transférer les résultats du téléphone à l’ordinateur ?",
-      "Sur le téléphone, connectez-vous depuis le navigateur du test. Sélectionnez et enregistrez vos résultats. Sur l’ordinateur, connectez-vous avec la même adresse."
+      "Sur votre téléphone, connectez-vous dans le navigateur où vous avez passé le test. Sélectionnez et enregistrez vos résultats. Sur votre ordinateur, connectez-vous avec la même adresse e-mail."
     ],
     "lost": [
       "Pourquoi certains tests manquent-ils dans mon compte ?",
-      "Seuls les résultats que vous choisissez d’enregistrer figurent dans votre profil. Vérifiez le navigateur et l’adresse utilisés. Le profil accepte DISC, Big Five, tempérament, orientation et attachement."
+      "Seuls les résultats que vous choisissez d’enregistrer figurent dans votre profil. Vérifiez l’adresse e-mail utilisée pour vous connecter et rouvrez votre compte dans le navigateur où vous avez passé le test. Pour enregistrer votre score au questionnaire sur l’anxiété, vous devez créer un mot de passe distinct."
     ],
     "dates": [
       "Combien de temps les résultats sont-ils disponibles ?",
-      "L’historique est conservé 365 jours. Les PDF payants sont téléchargeables dans vos achats pendant 30 jours une fois prêts. Gardez une copie."
+      "L’historique est conservé pendant 365 jours. Dès qu’un PDF payant est prêt, vous disposez de 30 jours pour le télécharger depuis vos achats. Gardez-en une copie."
     ],
     "delete": [
       "Comment supprimer une entrée ou mon profil ?",
@@ -158,15 +158,15 @@
     ],
     "buy": [
       "Comment offrir un rapport DISC ?",
-      "Choisissez le nombre de bons et le mode d’envoi. Chaque code donne droit à un rapport approfondi. Le test est gratuit."
+      "Choisissez le nombre de bons cadeaux et le mode d’envoi. Chaque code donne droit à un rapport détaillé. Le test est gratuit."
     ],
     "activate": [
       "Comment utiliser un bon cadeau ou un code DISC ?",
-      "Passez le DISC ou ouvrez votre résultat. Dans la zone d’achat, choisissez « {voucher} » et saisissez le code et l’adresse du bénéficiaire. Aucun paiement supplémentaire."
+      "Passez le test DISC ou ouvrez votre résultat. Lors de la commande, choisissez « {voucher} » et saisissez le code et l’adresse e-mail du bénéficiaire. Vous n’avez rien à payer."
     ],
     "invite": [
       "Comment inviter quelqu’un à comparer nos profils DISC ?",
-      "Après le test, ouvrez la page à deux dans le même navigateur. Créez une invitation et envoyez le lien. L’autre personne décide de partager ou non son résultat."
+      "Après le test, ouvrez la page « DISC à deux » dans le même navigateur. Créez une invitation et envoyez le lien. L’autre personne décide de partager ou non son résultat."
     ],
     "compare": [
       "Comment obtenir un rapport commun ?",
@@ -174,23 +174,23 @@
     ],
     "team": [
       "Comment organiser des tests pour mes salariés ?",
-      "Choisissez l’objectif et l’effectif dans le compte entreprise. Inscrivez-vous ou connectez-vous, invitez les salariés et attribuez les tests. Vérifiez le solde de rapports payants."
+      "Dans le compte de l’entreprise, indiquez l’objectif et la taille de l’équipe. Inscrivez-vous ou connectez-vous, invitez les salariés et attribuez les tests. Vérifiez que le solde est suffisant pour les rapports payants."
     ],
     "invited": [
       "Mon entreprise m’a invité. Comment la rejoindre ?",
-      "Ouvrez le lien et utilisez l’adresse qui a reçu l’invitation. Inutile d’inscrire l’entreprise. Si le lien a expiré, demandez-en un autre à l’organisateur."
+      "Ouvrez le lien et utilisez l’adresse e-mail à laquelle vous avez reçu l’invitation. Vous n’avez pas à inscrire l’entreprise. Si le lien a expiré, demandez-en un autre à la personne qui vous a invité."
     ],
     "visibility": [
       "Que voit mon employeur ?",
-      "Pour les tests attribués, l’entreprise voit le statut et la date de fin. Vous seul voyez vos réponses et votre PDF. Le partage du résumé et la participation au rapport DISC d’équipe exigent deux accords distincts."
+      "Pour les tests qui vous sont attribués, l’entreprise voit votre progression et la date de fin. Vous êtes la seule personne à avoir accès à vos réponses et à votre PDF personnel. Vous décidez séparément si vous souhaitez partager le résumé et si vous acceptez que vos résultats figurent dans le rapport DISC d’équipe."
     ],
     "teamreport": [
       "Comment obtenir le rapport DISC d’équipe ?",
-      "Au moins trois personnes du même groupe doivent accepter d’y figurer. Lancez la génération dans le compte entreprise. Le PDF gratuit apparaîtra dans les archives."
+      "Au moins trois personnes du même groupe doivent accepter d’y figurer. Créez le rapport depuis le compte de l’entreprise. Le PDF gratuit apparaîtra dans les archives."
     ],
     "circle": [
       "Comment lancer une évaluation à 360° ?",
-      "Pour vous, faites l’autoévaluation et invitez vos collègues. Pour une équipe, choisissez l’option entreprise sur la page 360°."
+      "Pour une évaluation individuelle, remplissez votre autoévaluation et invitez vos collègues. Pour une équipe, choisissez l’option destinée aux entreprises sur la page de l’évaluation à 360°."
     ],
     "loyalty": [
       "Comment mesurer la fidélité des clients ou des collaborateurs ?",
@@ -202,11 +202,11 @@
     ],
     "saved": [
       "Que conserve mon compte personnel ?",
-      "Lorsque vous enregistrez un résultat, le profil conserve le test, la date et les scores par échelle. Les réponses individuelles ne sont pas ajoutées au profil. Vous pouvez enregistrer les 11 résultats. Connectez-vous avec la même adresse e-mail pour retrouver votre parcours et vos réussites. Test d’anxiété (GAD-7) · Transférez le score dans cet onglet et créez un mot de passe pour l’enregistrer. Au moins 10 caractères. Conservez-le pour vos autres appareils. Impossible de le réinitialiser par e-mail."
+      "Vous pouvez enregistrer les résultats des 11 tests. Votre profil conserve le nom du test, la date et les scores par échelle. Vos réponses à chaque question n’y figurent pas. Connectez-vous avec la même adresse e-mail pour retrouver votre parcours et vos réussites. Pour les tests sur l’attachement et l’anxiété, transférez d’abord votre résultat depuis la page de chaque test. Pour le questionnaire sur l’anxiété (GAD-7), faites-le dans l’onglet où vous avez répondu aux questions. Pour enregistrer votre score, créez un mot de passe distinct d’au moins 10 caractères. Conservez-le pour consulter ce résultat sur d’autres appareils. Vous ne pourrez pas le réinitialiser par e-mail."
     ],
     "unsubscribe": [
       "Comment me désabonner ?",
-      "Cliquez sur le lien de désabonnement au bas de la newsletter et attendez la confirmation. Sans le message, écrivez-nous depuis l’adresse inscrite. Vous recevrez toujours les résultats demandés."
+      "Ouvrez le lien de désabonnement au bas de la newsletter et attendez la confirmation. Si vous ne retrouvez pas le message, écrivez-nous depuis l’adresse utilisée pour l’abonnement. Vous continuerez à recevoir les résultats que vous demandez."
     ],
     "erase": [
       "Comment supprimer des données hors du profil ?",
@@ -214,7 +214,7 @@
     ],
     "password": [
       "Comment réinitialiser mon mot de passe entreprise ?",
-      "À la connexion, choisissez « {reset} ». Renseignez votre e-mail professionnel, demandez le message, confirmez votre adresse avec le lien ou le code et choisissez un nouveau mot de passe."
+      "Sur la page de connexion, choisissez « {reset} ». Indiquez votre adresse e-mail professionnelle et demandez l’envoi du message. Confirmez votre adresse avec le lien ou le code, puis choisissez un nouveau mot de passe."
     ]
   },
   "keywords": {

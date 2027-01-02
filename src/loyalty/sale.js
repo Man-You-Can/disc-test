@@ -40,6 +40,13 @@ function amend(L,sub,opts){
  const block=head+paragraphs('scope')+body+contact+'<p>'+links(t,page)+'</p></section>';
  let content=opts.content;
  if(page==='offer'){
+   opts={...opts,css:(opts.css||'')+`
+    #loyalty .lo-prices{min-width:0}
+    #loyalty .lo-prices thead th{white-space:normal}
+    @media(max-width:480px){
+      #loyalty .lo-prices :is(th,td){padding-inline:5px}
+      #loyalty .lo-prices thead th:first-child{width:40%}
+    }`};
    const old=esc(L.content.offer.edition);
    if(!content.includes(old))throw Error('Missing edition '+L.lang);
    content=content.replace(old,()=>esc(s.method)+' · '+s.version);

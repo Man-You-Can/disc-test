@@ -24,15 +24,15 @@
     ],
     "reports": [
       "Hasil dan laporan",
-      "Simpan hasil, unduh PDF, dan susun profil"
+      "Simpan hasil, unduh PDF, dan susun profil lengkap"
     ],
     "payment": [
       "Pembayaran dan pengembalian dana",
-      "Email, masalah pembayaran, bukti bayar, dan pengembalian dana"
+      "Email yang belum diterima, kendala pembayaran, bukti pembayaran, dan pengembalian dana"
     ],
     "account": [
       "Akun pribadi",
-      "Masuk, kode, dan riwayat di perangkat lain"
+      "Cara masuk, kode verifikasi, dan akses riwayat dari perangkat lain"
     ],
     "gifts": [
       "Hadiah dan kode",
@@ -44,21 +44,21 @@
     ],
     "company": [
       "Perusahaan dan praktisi",
-      "Karyawan, laporan tim, penilaian 360°, dan survei"
+      "Tes karyawan, laporan tim, penilaian 360°, dan survei"
     ],
     "privacy": [
       "Data pribadi",
-      "Penyimpanan, penghapusan, dan berhenti berlangganan"
+      "Cara menyimpan dan menghapus data serta berhenti berlangganan"
     ]
   },
   "answers": {
     "choose": [
       "Tes mana yang sebaiknya saya pilih?",
-      "Pilih DISC untuk gaya komunikasi, Big Five untuk sifat kepribadian, atau 16 tipe kepribadian untuk preferensi. Untuk mencari profesi, coba tes minat karier."
+      "Untuk mengenali gaya komunikasi Anda, pilih DISC. Untuk memahami sifat kepribadian, coba Big Five. Tes 16 tipe kepribadian membantu Anda mengenali kombinasi preferensi Anda. Jika sedang mempertimbangkan pilihan pekerjaan, cobalah tes minat karier."
     ],
     "free": [
       "Tes mana yang gratis? Perlukah mendaftar?",
-      "Anda bisa mengikuti tes individu di katalog dan melihat ringkasan gratis tanpa mendaftar. Laporan terperinci berbayar dapat dipesan terpisah."
+      "Anda bisa mengikuti semua tes individu di katalog dan melihat ringkasan hasilnya secara gratis tanpa mendaftar. Jika ingin penjelasan lebih terperinci, Anda bisa membeli laporan secara terpisah."
     ],
     "resume": [
       "Bisakah saya melanjutkan nanti?",
@@ -69,12 +69,12 @@
       "Bandingkan deskripsi dengan perilaku Anda dalam beberapa situasi kerja. Profil mencerminkan jawaban Anda dan tidak memprediksi keberhasilan dalam suatu jabatan."
     ],
     "paper": [
-      "Bagaimana mengerjakan tes di kertas?",
-      "Pilih formulir, masukkan email dan peran Anda. Tautan unduhan berlaku 7 hari. Berlangganan buletin bersifat opsional."
+      "Bagaimana cara mengikuti tes di atas kertas?",
+      "Pilih formulir, lalu masukkan alamat email dan peran Anda. Tautan unduhan berlaku selama 7 hari. Anda bebas memilih apakah ingin berlangganan buletin."
     ],
     "find": [
       "Halaman sudah ditutup. Di mana hasil saya?",
-      "Buka akun di peramban yang sama. Periksa hasil di perangkat atau masuk jika Anda menyimpannya di profil. Untuk DISC, Anda juga bisa memakai tautan di email hasil."
+      "Buka akun pribadi di peramban yang Anda gunakan saat mengikuti tes. Periksa hasil yang tersimpan di perangkat, atau masuk jika Anda sudah menyimpan hasil di profil. Hasil DISC juga bisa dibuka lewat tautan di email berisi hasil tes."
     ],
     "pdf": [
       "Bagaimana mengunduh PDF?",
@@ -82,7 +82,7 @@
     ],
     "email": [
       "Bagaimana menerima hasil DISC lewat email?",
-      "Di layar hasil, pilih “{send}”, isi alamat email dan konfirmasi. Pendaftaran buletin terpisah."
+      "Di halaman hasil, pilih “{send}”, masukkan alamat email, lalu konfirmasikan permintaan Anda. Berlangganan buletin memerlukan persetujuan terpisah."
     ],
     "paid": [
       "Apa kelebihan laporan DISC berbayar?",
@@ -90,27 +90,27 @@
     ],
     "sample": [
       "Bisakah saya melihat contoh sebelum membayar?",
-      "Halaman laporan DISC memuat contoh halaman. Tombol PDF membuka contoh laporan Big Five untuk berdua."
+      "Contoh isi laporan tersedia di halaman laporan DISC. Tekan tombol PDF di bawah ini untuk melihat contoh laporan Big Five untuk dua orang."
     ],
     "full": [
       "Bagaimana mendapatkan profil kepribadian lengkap?",
-      "Simpan hasil DISC, Big Five, karier, dan kelekatan di akun. Temperamen dihitung dari Big Five. {pages}"
+      "Simpan hasil tes DISC, Big Five, minat karier, dan gaya kelekatan di akun Anda. Hasil tes temperamen dihitung dari hasil Big Five. {pages}"
     ],
     "credit": [
       "Apakah pembelian sebelumnya mengurangi harga profil?",
-      "Masuk dengan email pembelian. Hanya laporan pribadi DISC, Big Five, karier, dan kelekatan yang dibayar dalam rubel yang dihitung. Pembelian yang dikembalikan dananya, hadiah, paket, pesanan berdua dan perusahaan dikecualikan."
+      "Masuk dengan alamat email yang Anda gunakan saat membeli laporan. Hanya pembayaran dalam rubel untuk laporan pribadi DISC, Big Five, minat karier, dan kelekatan yang bisa mengurangi harga profil. Pembelian yang dananya telah dikembalikan, hadiah, paket, laporan untuk dua orang, dan pesanan perusahaan tidak termasuk."
     ],
     "missing": [
       "Sudah bayar tetapi laporan belum masuk",
-      "Periksa spam. Masuk dengan email pembelian dan lihat pembelian di bagian laporan. Jika berkas belum ada, kirim tanggal pembayaran dan nomor pesanan jika tersedia."
+      "Periksa folder spam. Masuk dengan alamat email yang Anda gunakan saat membeli laporan dan buka riwayat pembelian di bagian laporan. Jika laporan belum tersedia, beri tahu kami tanggal pembayaran dan nomor pesanan jika ada."
     ],
     "charged": [
       "Saldo terpotong tetapi situs menampilkan kesalahan",
-      "Jangan bayar lagi. Periksa email dan pembelian. Jika pesanan tidak ada, kirim tanggal, jumlah, dan email pembelian tanpa data kartu."
+      "Jangan membayar lagi. Periksa email dan riwayat pembelian Anda. Jika pesanan tidak tercantum, beri tahu kami tanggal dan jumlah pembayaran serta alamat email yang Anda gunakan saat memesan. Jangan sertakan data kartu."
     ],
     "wrong": [
       "Saya salah memasukkan email saat membeli",
-      "Kirim alamat yang benar, tanggal, jumlah, dan nomor pesanan jika ada. Jangan kirim data kartu atau kode verifikasi."
+      "Kirimkan alamat email yang benar, tanggal dan jumlah pembayaran, serta nomor pesanan jika ada. Jangan kirim data kartu atau kode verifikasi."
     ],
     "checkout": [
       "Halaman pembayaran tidak terbuka",
@@ -122,11 +122,11 @@
     ],
     "receipt": [
       "Di mana bukti pembayaran saya?",
-      "Bukti pembayaran elektronik dikirim ke email pembelian. Periksa spam. Jika tidak ada, sampaikan tanggal dan jumlah pembayaran."
+      "Bukti pembayaran elektronik dikirim ke alamat email yang Anda cantumkan saat memesan. Periksa folder spam. Jika belum ada, beri tahu kami tanggal dan jumlah pembayaran."
     ],
     "refund": [
       "Bagaimana meminta pengembalian dana?",
-      "Baca ketentuan layanan terkait. Kirim email pembelian, tanggal, jumlah, dan alasan pengajuan."
+      "Baca ketentuan pengembalian dana untuk layanan yang Anda beli. Hubungi kami dan sebutkan alamat email yang Anda gunakan saat membeli, tanggal dan jumlah pembayaran, serta alasan pengajuan."
     ],
     "once": [
       "Apakah membeli laporan berarti berlangganan?",
@@ -134,11 +134,11 @@
     ],
     "login": [
       "Bagaimana masuk tanpa kata sandi?",
-      "Minta email untuk masuk. Buka tautan atau masukkan kode dalam 10 menit. Gunakan email pembelian untuk menemukan pesanan."
+      "Minta tautan masuk melalui email. Buka tautan atau masukkan kode dalam 10 menit. Untuk melihat pesanan, gunakan alamat email yang Anda cantumkan saat membeli."
     ],
     "code": [
       "Kode masuk belum diterima",
-      "Periksa alamat dan spam. Minta email baru di akun pribadi dan gunakan yang terbaru. Hubungi kami jika belum masuk."
+      "Periksa alamat email dan folder spam. Minta kode baru dari halaman akun pribadi dan gunakan kode di email terbaru. Jika email masih belum masuk, hubungi kami."
     ],
     "transfer": [
       "Bagaimana memindahkan hasil dari ponsel ke komputer?",
@@ -146,11 +146,11 @@
     ],
     "lost": [
       "Mengapa ada tes yang tidak muncul di akun?",
-      "Hanya hasil yang Anda pilih dan simpan yang muncul. Periksa peramban awal dan email. Profil mendukung DISC, Big Five, temperamen, karier, dan kelekatan."
+      "Hanya hasil yang Anda pilih dan simpan sendiri yang muncul di profil. Pastikan Anda menggunakan peramban yang sama seperti saat mengikuti tes dan masuk dengan alamat email yang benar. Untuk menyimpan skor tes kecemasan, Anda perlu membuat kata sandi khusus."
     ],
     "dates": [
       "Berapa lama hasil dan laporan tersedia?",
-      "Riwayat disimpan 365 hari. PDF berbayar bisa diunduh di bagian pembelian selama 30 hari setelah siap. Simpan salinannya."
+      "Riwayat di akun pribadi disimpan selama 365 hari. Laporan PDF berbayar dapat diunduh dari riwayat pembelian selama 30 hari sejak laporan selesai dibuat. Simpan salinannya."
     ],
     "delete": [
       "Bagaimana menghapus satu hasil atau profil?",
@@ -162,7 +162,7 @@
     ],
     "activate": [
       "Bagaimana menukarkan voucher atau kode DISC?",
-      "Ikuti DISC atau buka hasil Anda. Di bagian pembelian pilih “{voucher}”, masukkan kode dan email penerima. Tidak perlu membayar lagi."
+      "Ikuti tes DISC atau buka hasil Anda. Di bagian pembelian, pilih “{voucher}”, lalu masukkan kode dan alamat email penerima. Tidak perlu membayar lagi."
     ],
     "invite": [
       "Bagaimana mengundang orang untuk membandingkan profil DISC?",
@@ -170,7 +170,7 @@
     ],
     "compare": [
       "Bagaimana mendapatkan laporan bersama?",
-      "Setelah keduanya berbagi hasil, buka perbandingan profil DISC gratis. PDF terperinci dapat dipesan terpisah di halaman tersebut."
+      "Setelah Anda berdua membagikan hasil, buka halaman perbandingan profil DISC. Perbandingan ini gratis. Anda bisa membeli laporan PDF yang lebih terperinci di halaman yang sama."
     ],
     "team": [
       "Bagaimana mengatur tes karyawan?",
@@ -182,7 +182,7 @@
     ],
     "visibility": [
       "Apa yang dapat dilihat perusahaan?",
-      "Untuk tes yang ditugaskan, perusahaan melihat status dan tanggal selesai. Hanya Anda yang melihat jawaban dan PDF pribadi. Berbagi ringkasan dan ikut laporan tim DISC memerlukan persetujuan terpisah."
+      "Perusahaan dapat melihat status dan tanggal penyelesaian tes yang ditugaskan kepada Anda. Hanya Anda yang dapat melihat jawaban dan laporan PDF pribadi. Anda perlu memberikan persetujuan terpisah untuk membagikan ringkasan hasil dan untuk menyertakan hasil Anda dalam laporan tim DISC."
     ],
     "teamreport": [
       "Bagaimana mendapatkan laporan tim DISC?",
@@ -202,11 +202,11 @@
     ],
     "saved": [
       "Apa yang disimpan di akun pribadi?",
-      "Saat Anda menyimpan hasil, profil mencatat jenis tes, tanggal, dan skor per skala. Jawaban setiap soal tidak masuk ke profil. Anda bisa menyimpan semua 11 hasil. Masuk dengan email yang sama untuk memulihkan rute dan pencapaian. Tes kecemasan (GAD-7) · Pindahkan skor ke tab ini dan buat kata sandi untuk menyimpannya. Minimal 10 karakter. Simpan untuk perangkat lain. Kata sandi tidak dapat diatur ulang melalui email."
+      "Anda bisa menyimpan hasil dari seluruh 11 tes. Profil mencatat jenis tes, tanggal, dan skor tiap skala tanpa menyimpan jawaban per soal. Masuk dengan alamat email yang sama untuk melihat kembali kemajuan dan pencapaian Anda di perangkat lain. Untuk tes gaya kelekatan dan kecemasan, pindahkan dulu hasilnya ke profil dari halaman masing-masing tes. Pindahkan skor tes kecemasan (GAD-7) di tab tempat Anda mengikuti tes. Untuk menyimpannya, buat kata sandi khusus yang terdiri dari minimal 10 karakter. Simpan kata sandi ini karena Anda juga memerlukannya di perangkat lain dan tidak bisa mengatur ulang kata sandi melalui email."
     ],
     "unsubscribe": [
       "Bagaimana berhenti berlangganan buletin?",
-      "Buka tautan berhenti berlangganan di bagian bawah buletin dan tunggu konfirmasi. Jika email hilang, tulis dari alamat yang terdaftar. Hasil yang Anda minta tetap dikirim."
+      "Buka tautan berhenti berlangganan di bagian bawah buletin dan tunggu konfirmasi di layar. Jika buletin tidak ditemukan, hubungi kami dari alamat email yang terdaftar. Kami tetap akan mengirimkan hasil tes jika Anda memintanya."
     ],
     "erase": [
       "Bagaimana menghapus data di luar profil?",
@@ -214,7 +214,7 @@
     ],
     "password": [
       "Bagaimana mengatur ulang kata sandi akun perusahaan?",
-      "Pada layar masuk pilih “{reset}”. Masukkan email kerja dan minta pesan. Verifikasi alamat lewat tautan atau kode, lalu buat kata sandi baru."
+      "Di halaman masuk, pilih “{reset}”. Masukkan alamat email kantor dan minta email verifikasi. Gunakan tautan atau kode di email tersebut untuk memverifikasi alamat, lalu buat kata sandi baru."
     ]
   },
   "keywords": {

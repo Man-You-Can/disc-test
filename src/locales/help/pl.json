@@ -16,7 +16,7 @@
   "lead": "Opisz, co się stało. Odpowiemy e-mailem.",
   "find": "Znajdź mój raport",
   "example": "Zobacz przykładowy PDF",
-  "intro": "Pomoc dotycząca testów, wyników, zakupów i kont Selfmio. Znajdź raport lub skontaktuj się z nami.",
+  "intro": "Pomoc w korzystaniu z Selfmio. Znajdź odpowiedzi na pytania o testy, wyniki, zakupy i konto, odszukaj swój raport lub napisz do nas.",
   "topics": {
     "tests": [
       "Wybór i rozwiązywanie testów",
@@ -28,7 +28,7 @@
     ],
     "payment": [
       "Płatności i zwroty",
-      "Brak wiadomości, błędy płatności, potwierdzenia i zwroty"
+      "Gdy brakuje wiadomości lub płatność się nie udała. Potwierdzenia i zwroty"
     ],
     "account": [
       "Konto osobiste",
@@ -54,11 +54,11 @@
   "answers": {
     "choose": [
       "Który test wybrać?",
-      "DISC opisuje styl komunikacji, Wielka Piątka mierzy cechy osobowości, a 16 typów pokazuje preferencje. Przy wyborze zawodu zacznij od testu zainteresowań zawodowych."
+      "DISC opisuje styl komunikacji, Wielka Piątka mierzy cechy osobowości, a test 16 typów pomaga określić Twoje preferencje. Jeśli zastanawiasz się nad wyborem zawodu, zacznij od testu zainteresowań zawodowych."
     ],
     "free": [
       "Które testy są darmowe? Czy trzeba się rejestrować?",
-      "Testy indywidualne z katalogu i krótkie wyniki są dostępne bezpłatnie bez rejestracji. Szczegółowe płatne raporty zamawiasz osobno."
+      "Testy indywidualne z katalogu możesz rozwiązać bezpłatnie i bez rejestracji. Od razu otrzymasz krótkie omówienie wyniku. Szczegółowe raporty możesz zamówić osobno za opłatą."
     ],
     "resume": [
       "Czy mogę wrócić do testu później?",
@@ -74,11 +74,11 @@
     ],
     "find": [
       "Gdzie znaleźć wynik po zamknięciu strony?",
-      "Otwórz konto w tej samej przeglądarce. Sprawdź wyniki na urządzeniu lub zaloguj się, jeśli masz je w profilu. W przypadku DISC możesz też użyć linku z wiadomości z wynikiem."
+      "Otwórz stronę konta w przeglądarce, w której udało Ci się ukończyć test. Sprawdź wyniki na tym urządzeniu lub zaloguj się, by zobaczyć wyniki zapisane w profilu. W przypadku DISC możesz też skorzystać z linku w wiadomości z wynikiem."
     ],
     "pdf": [
       "Jak pobrać wynik w PDF?",
-      "Otwórz raporty na koncie. Wybierz bezpłatny raport dla dostępnego wyniku lub gotowy plik w zakupach."
+      "Na koncie przejdź do raportów. Wybierz bezpłatny raport dla jednego z dostępnych wyników lub pobierz gotowy plik z listy zakupów."
     ],
     "email": [
       "Jak otrzymać wynik DISC e-mailem?",
@@ -86,27 +86,27 @@
     ],
     "paid": [
       "Co zawiera płatny raport DISC?",
-      "Profil i krótki opis są bezpłatne. Płatny PDF zawiera też wskazówki i przykłady zależne od wersji."
+      "Profil z krótkim omówieniem otrzymujesz bezpłatnie. W płatnym pliku PDF znajdziesz też szczegółowe wskazówki i przykłady sytuacji. Zawartość zależy od wybranej wersji."
     ],
     "sample": [
       "Czy mogę zobaczyć przykład przed zakupem?",
-      "Na stronie raportu DISC znajdziesz przykładowe strony. Przycisk PDF otwiera przykładowy raport Wielkiej Piątki dla dwojga."
+      "Na stronie raportu DISC znajdziesz fragmenty raportu. Przycisk „Zobacz przykładowy PDF” otwiera przykładowy raport Wielkiej Piątki dla dwojga."
     ],
     "full": [
       "Jak uzyskać pełny profil osobowości?",
-      "Zapisz wyniki DISC, Wielkiej Piątki, zainteresowań zawodowych i przywiązania. Temperament wynika z Wielkiej Piątki. {pages}"
+      "Zapisz na koncie wyniki testów DISC, Wielkiej Piątki, zainteresowań zawodowych i stylu przywiązania. Temperament określimy na podstawie wyniku Wielkiej Piątki. {pages}"
     ],
     "credit": [
       "Czy wcześniejsze zakupy obniżają cenę profilu?",
-      "Zaloguj się adresem z zamówienia. Liczą się tylko raporty indywidualne DISC, Wielkiej Piątki, zainteresowań zawodowych i przywiązania opłacone w rublach. Wyłączone są zwroty, prezenty, pakiety, raporty dla dwojga i zamówienia firmowe."
+      "Zaloguj się, podając adres e-mail z zamówienia. Od ceny profilu odliczamy koszt raportów indywidualnych DISC, Wielkiej Piątki, zainteresowań zawodowych i stylu przywiązania opłaconych w rublach. Nie uwzględniamy zwróconych zakupów, prezentów, pakietów, raportów dla dwojga ani zamówień firmowych."
     ],
     "missing": [
       "Płatność zrealizowana, a raport nie dotarł",
-      "Sprawdź spam. Zaloguj się adresem z zamówienia i sprawdź zakupy w raportach. Jeśli brakuje pliku, podaj datę płatności i numer zamówienia, jeśli go masz."
+      "Sprawdź folder ze spamem. Zaloguj się, podając adres e-mail z zamówienia, i sprawdź listę zakupów w sekcji raportów. Jeśli nie ma tam pliku, napisz do nas. Podaj datę płatności i numer zamówienia, jeśli go masz."
     ],
     "charged": [
       "Pobrano pieniądze, ale strona pokazuje błąd",
-      "Nie płać ponownie. Sprawdź pocztę i zakupy. Jeśli nie ma zamówienia, podaj datę, kwotę i adres e-mail z zakupu bez danych karty."
+      "Nie płać ponownie. Sprawdź pocztę i listę zakupów. Jeśli nie ma tam zamówienia, prześlij nam datę płatności, kwotę i adres e-mail z zamówienia. Nie podawaj danych karty."
     ],
     "wrong": [
       "W zamówieniu jest błędny adres e-mail",
@@ -134,11 +134,11 @@
     ],
     "login": [
       "Jak zalogować się bez hasła?",
-      "Poproś o wiadomość i w ciągu 10 minut otwórz link lub wpisz kod. Do zakupów użyj adresu z zamówienia."
+      "Poproś o wiadomość z linkiem i kodem. W ciągu 10 minut kliknij link lub wpisz kod. Aby uzyskać dostęp do zakupów, użyj adresu e-mail z zamówienia."
     ],
     "code": [
       "Nie otrzymuję kodu logowania",
-      "Sprawdź adres i spam. Poproś o nową wiadomość na koncie osobistym i użyj najnowszej. Jeśli nie dotrze, napisz do nas."
+      "Sprawdź poprawność adresu e-mail i zajrzyj do folderu ze spamem. Na stronie konta poproś o nową wiadomość i użyj najnowszego kodu. Jeśli wiadomość nie dotrze, napisz do nas."
     ],
     "transfer": [
       "Jak przenieść wyniki z telefonu na komputer?",
@@ -146,11 +146,11 @@
     ],
     "lost": [
       "Dlaczego nie widzę wszystkich testów na koncie?",
-      "Profil pokazuje tylko wybrane i zapisane wyniki. Sprawdź pierwotną przeglądarkę i adres. Profil obsługuje DISC, Wielką Piątkę, temperament, zainteresowania zawodowe i przywiązanie."
+      "W profilu widać tylko te wyniki, które zdecydujesz się w nim zapisać. Sprawdź wyniki w przeglądarce użytej do testu i upewnij się, że logujesz się właściwym adresem e-mail. Do zapisania wyniku testu lęku potrzebujesz osobnego hasła."
     ],
     "dates": [
       "Jak długo wyniki są dostępne?",
-      "Historia jest przechowywana przez 365 dni. Gotowe płatne PDF-y można pobierać z zakupów przez 30 dni. Zapisz kopię."
+      "Historię wyników przechowujemy przez 365 dni. Gotowe płatne raporty PDF możesz pobierać z listy zakupów przez 30 dni. Zapisz kopię na swoim urządzeniu."
     ],
     "delete": [
       "Jak usunąć wpis lub profil?",
@@ -162,7 +162,7 @@
     ],
     "activate": [
       "Jak wykorzystać bon lub kod DISC?",
-      "Rozwiąż DISC lub otwórz wynik. W sekcji zakupu wybierz „{voucher}”, wpisz kod i e-mail odbiorcy. Nie trzeba płacić ponownie."
+      "Rozwiąż test DISC lub otwórz swój wynik. W sekcji zakupu wybierz „{voucher}”, wpisz kod i adres e-mail odbiorcy. Nie musisz płacić ponownie."
     ],
     "invite": [
       "Jak zaprosić kogoś do porównania profili DISC?",
@@ -182,7 +182,7 @@
     ],
     "visibility": [
       "Co widzi pracodawca?",
-      "Przy przydzielonych testach firma widzi status i datę ukończenia. Tylko Ty widzisz odpowiedzi i osobisty PDF. Udostępnienie podsumowania i udział w raporcie zespołu DISC wymagają osobnych zgód."
+      "W przypadku przydzielonych testów firma widzi status i datę ukończenia. Tylko Ty masz dostęp do swoich odpowiedzi i indywidualnego raportu PDF. Na udostępnienie podsumowania i na udział w raporcie zespołu DISC wyrażasz osobne zgody."
     ],
     "teamreport": [
       "Jak uzyskać raport DISC dla zespołu?",
@@ -201,12 +201,12 @@
       "W sprawie faktury, umowy lub potwierdzenia wykonania usługi skontaktuj się z konsultantem przed płatnością. Podaj kraj, usługę i liczbę uczestników."
     ],
     "saved": [
-      "Co przechowuje konto osobiste?",
-      "Po zapisaniu wyniku w profilu pojawia się rodzaj testu, data i wyniki na skalach. Poszczególne odpowiedzi nie trafiają do profilu. Możesz zapisać wszystkie 11 wyników. Zaloguj się tym samym adresem e-mail, aby odzyskać trasę i osiągnięcia. Test na lęk (GAD-7) · Przenieś wynik do tej karty i ustaw hasło, aby go zapisać. Co najmniej 10 znaków. Zachowaj hasło do użycia na innych urządzeniach. Nie można go odzyskać e-mailem."
+      "Jakie informacje zapisują się na moim koncie?",
+      "W profilu możesz zapisać wyniki wszystkich 11 testów. Zapisujemy nazwę testu, datę i wyniki na skalach. Odpowiedzi na poszczególne pytania pozostają poza profilem. Zaloguj się na innym urządzeniu tym samym adresem e-mail, aby odzyskać swoją ścieżkę i osiągnięcia. Wyniki testu stylu przywiązania i testu lęku (GAD-7) przenieś najpierw ze stron tych testów. W przypadku testu lęku zrób to w tej samej karcie przeglądarki. Aby zapisać wynik testu lęku, ustaw osobne hasło o długości co najmniej 10 znaków. Zachowaj je do użycia na innych urządzeniach. Hasła nie można zresetować e-mailem."
     ],
     "unsubscribe": [
       "Jak zrezygnować z newslettera?",
-      "Użyj linku na dole newslettera i poczekaj na potwierdzenie. Jeśli nie masz wiadomości, napisz z adresu subskrypcji. Nadal będziesz otrzymywać zamówione wyniki."
+      "Kliknij link rezygnacji na dole wiadomości i poczekaj na potwierdzenie na stronie. Jeśli nie masz już wiadomości, napisz do nas z adresu użytego przy zapisie. Nadal możesz otrzymywać wyniki na swoją prośbę."
     ],
     "erase": [
       "Jak usunąć dane poza profilem?",
