@@ -454,9 +454,9 @@
   },
   "content": {
     "delivery": {
-      "warning": "Bu alan adına gönderilen e-postalar çoğu zaman ulaşmıyor. Mümkünse başka bir adres kullanın. Bu adresle de devam edebilirsiniz.",
+      "warning": "Bu alan adını kullanan adreslere gönderilen e-postalar çoğu zaman ulaşmıyor. Mümkünse başka bir adres kullanın. Dilerseniz bu adresle de devam edebilirsiniz.",
       "download": "Raporu PDF olarak indir",
-      "check": "PDF hazır mı diye kontrol et",
+      "check": "PDF’nin hazır olup olmadığını kontrol et",
       "unavailable": "Dosya şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
     },
     "attachment": {
@@ -1103,7 +1103,7 @@
       "careerWork": "Her gün hangi işleri severek yaparsınız? 30 etkinliği değerlendirip ilgi alanlarınızı bir araya getiren meslekleri keşfedin.",
       "careerJobs": "İki iş ilanı arasında mı kaldınız? Her iki pozisyonun günlük görevlerini en çok keyif aldığınız etkinliklerle karşılaştırın.",
       "title": "IQ, kişilik, kariyer ve ilişkiler üzerine 6 ücretsiz test",
-      "description": "IQ testini çözün veya DISC tarzınızı, mizacınızı, Beş Büyük kişilik özelliğinizi, mesleki ilgi alanlarınızı ve bağlanma stilinizi keşfedin. Üyelik gerekmez.",
+      "description": "IQ testini çözün veya DISC tarzınızı, mizacınızı, beş temel kişilik özelliğinizi, mesleki ilgi alanlarınızı ve bağlanma stilinizi keşfedin. Üyelik gerekmez.",
       "eyebrow": "Testler",
       "h1": "IQ, kişilik, kariyer ve ilişkiler üzerine 6 ücretsiz test",
       "lead": "Merak ettiğiniz soruyu seçin. Testlerin ne kadar sürdüğünü ve üye olmadan hangi sonuçları ücretsiz görebileceğinizi karşılaştırın.",
@@ -1286,7 +1286,7 @@
             },
             {
               "q": "Yanıtımı değiştirebilir miyim?",
-              "a": "Testi bitirmeden önce gözden geçirme ekranında soru numarasını seçin. Testten sonra aynı numara çözümü açar."
+              "a": "Testi bitirmeden önce gözden geçirme ekranında soru numarasını seçerek yanıtınızı değiştirebilirsiniz. Testten sonra aynı numarayı seçtiğinizde çözüm açılır."
             },
             {
               "q": "Başka bir çözüm bulursam ne yapmalıyım?",
@@ -1317,7 +1317,7 @@
           },
           "bigfive": {
             "question": "Hangi kişilik özelliklerim alışkanlıklarımı etkiliyor?",
-            "result": "Beş kişilik özelliği ve on alt boyut"
+            "result": "Beş temel kişilik özelliği ve on alt boyut"
           },
           "career": {
             "question": "Nasıl bir iş yapmaktan keyif alırım?",
@@ -1376,15 +1376,15 @@
       },
       "chooseTitle": "Hangi testi seçmeli?",
       "choose": [
-        "DISC davranışla ilgilidir: işte, ekipte ve iletişimde nasıl davrandığınızı gösterir. İş görüşmesinden önce, yeni bir ekip birbirini tanırken ya da iş arkadaşlarınızla daha iyi çalışmak istediğinizde işe yarar.",
-        "Büyük Beşli ise kişiliğin bütünüyle ilgilidir: iş hayatının çok ötesinde kendini gösteren ve yıllar içinde pek az değişen özellikler.",
+        "DISC, iş yerinde nasıl davrandığınızı ve başkalarıyla nasıl iletişim kurduğunuzu gösterir. İş görüşmesine hazırlanırken, yeni bir ekip birbirini tanırken veya iş arkadaşlarınızla daha iyi çalışmak istediğinizde yararlı olabilir.",
+        "Büyük Beşli, kişiliğinizi bir bütün olarak ele alır. İş hayatı dışında da kendini gösteren ve yıllar içinde görece az değişen özelliklerinizi inceler.",
         "İnsanlarla vakit geçirmeyi sevip toplantıda dinlemeyi tercih edebilirsiniz. DISC konuşmadaki rolünüzü ele almanıza yardımcı olur. Büyük Beşli ise coşku ve atılganlığı ayrı ayrı ölçer."
       ],
       "formatsTitle": "DISC testinin diğer biçimleri",
       "formats": {
         "pdf": "Yazdırılabilir form: testi kâğıt üzerinde çözün, sonucu tabloyla hesaplayın.",
         "group": "Testi tek bir bağlantıyla bir gruba gönderin, tüm sonuçları tek tabloda toplayın.",
-        "pair": "İki kişinin DISC sonuçlarına dayanan bir rapor: iş hayatında ve özel hayatta."
+        "pair": "İki kişinin DISC sonuçlarına göre hazırlanan, iş ve özel hayattaki iletişimlerini ele alan bir rapor."
       },
       "foot": { "title": "Testler", "disc": "DISC testi", "bigfive": "Büyük Beşli" }
     },
@@ -4945,24 +4945,24 @@
       },
       "common": {
         "audience": "Eğitmenler ve İnsan Kaynakları için",
-        "test": "Ücretsiz test sonucu uygun olacaktır. Test yapmadan da katılabilirsiniz. Kişisel sonuçlar katılımcılarda kalır.",
-        "offline": "Bilgisayarda ZIP'i açın. Rehberi PDF formatında, HTML dosyasını tarayıcıda açın. Egzersizler için internet gerekmez.",
+        "test": "Ücretsiz test sonucu yeterlidir. Testi çözmeden de katılabilirsiniz. Her katılımcı kendi sonucunu kendine saklayabilir.",
+        "offline": "ZIP dosyasını bilgisayarınızda bir klasöre çıkarın. PDF kılavuzunu ve HTML dosyasını tarayıcınızda açın. Alıştırmalar için internet bağlantısı gerekmez.",
         "guide": "Kılavuz ve yazdırılabilir materyaller",
-        "termsNote": "Kiti ödemek ve teslim etmek için elektronik posta ve sipariş bilgilerini işliyoruz. Bağımsız egzersizlerden alınan kayıtlar siteye gönderilmez.",
-        "safe": "Malzemeler tartışma ve gelişim için tasarlanmıştır. Aday seçimi ve personel değerlendirmesi için sonuçları kullanmayın."
+        "termsNote": "Ödemeyi işleme almak ve kiti size ulaştırmak için e-posta adresinizi ve sipariş bilgilerinizi kullanırız. Çevrim dışı alıştırmalarda aldığınız notlar siteye gönderilmez.",
+        "safe": "Materyaller görüş alışverişi ve gelişim için hazırlanmıştır. Sonuçları aday seçimi veya çalışan değerlendirmesi için kullanmayın."
       }
     },
     "services": {
       "title": "DISC, Büyük Beşli, kariyer ve bağlanma stili raporları",
-      "description": "Bireysel ve iki kişilik raporların, hediye çeklerinin, rapor paketlerinin ve uzman setlerinin fiyatları.",
+      "description": "Bireysel ve iki kişilik raporların, hediye sertifikalarının, rapor paketlerinin ve uzman setlerinin fiyatları.",
       "h1": "Hizmetler",
-      "lead": "Tüm testler ve kısa sonuçlar ücretsizdir. Kendiniz veya iki kişi için ayrıntılı bir PDF raporu sipariş edebilirsiniz.",
+      "lead": "Tüm testler ve kısa sonuç özetleri ücretsizdir. Kendiniz veya iki kişi için ayrıntılı bir PDF raporu sipariş edebilirsiniz.",
       "name": "Genişletilmiş DISC profili",
-      "text": "Çözdüğünüz teste dayanan, DISC profilinizin daha ayrıntılı bir değerlendirmesi. Genişletilmiş profil, hizmetin ücretini ödeyen kullanıcılara sunulur.",
+      "text": "Testte verdiğiniz yanıtlara göre hazırlanan genişletilmiş raporda DISC profiliniz ayrıntılı olarak ele alınır. Bu raporu ayrıca satın alabilirsiniz.",
       "priceLabel": "Ücret",
       "price": "{price} USD",
       "currency": "USD",
-      "docs": "Hizmet, {offer} uyarınca sunulur; para iadesinin hangi durumlarda ve nasıl yapıldığı {refund} sayfasında açıklanır.",
+      "docs": "Hizmeti {offer} uyarınca sunuyoruz. Hangi durumlarda nasıl para iadesi yapıldığını {refund} sayfasından öğrenebilirsiniz.",
       "sections": [
         {
           "h": "Raporunuzu nasıl alırsınız?",
@@ -4975,7 +4975,7 @@
       "catalog": {
         "personal": "Bireysel raporlar",
         "pairs": "İki kişilik raporlar",
-        "extras": "Hediye çekleri, paketler ve setler",
+        "extras": "Hediye sertifikaları, paketler ve setler",
         "contents": "Rapor bölümleri",
         "test": "Teste veya sonuca git"
       }
@@ -5137,14 +5137,14 @@
     },
     "workshop": {
       "audience": "Yöneticiler, İK ve eğitmenler için",
-      "headline": "Ekibinizle DISC atölyesi",
-      "duration": "60 dakikada",
-      "lead": "Hazır akış ve 16 slaytla ekip içinde nasıl geri bildirim vereceğinizi konuşun. Gelecek hafta denemek için iki kural belirleyin.",
+      "headline": "Ekibiniz için DISC atölyesi",
+      "duration": "60 dakika",
+      "lead": "Hazır planı ve 16 slaydı kullanarak ekip içinde nasıl geri bildirim vereceğinizi konuşun. Gelecek hafta denemek üzere iki kural belirleyin.",
       "choose": "Paket seç",
-      "example": "Örnek atölyeye bak",
+      "example": "Örnek atölyeyi incele",
       "from": "Yalnızca rapor kodları için başlangıç fiyatı {price}",
       "format": "Atölye için ne gerekiyor?",
-      "info": "Test ücretsizdir. Her kod bir kişinin ayrıntılı PDF raporunu açar. Atölye kitini tekrar kullanabilirsiniz.",
+      "info": "Test ücretsizdir. Her kod bir kişinin PDF biçimindeki Premium DISC raporuna erişmesini sağlar. Atölye kitini tekrar kullanabilirsiniz.",
       "solo": "Kendi başıma",
       "onlyKit": "Yalnızca kit",
       "noReports": "Bireysel rapor yok",
@@ -5157,36 +5157,36 @@
       "kit": "Atölye kiti",
       "contents": "4–30 kişilik gruplar için 60 ve 90 dakikalık iki plan, 16 slayt, Excel dosyası, ekip haritası ve kartlar.",
       "preview": "Kiti incele",
-      "consent": "En az üç kişi adını, profilini ve dört ölçek puanını sizinle paylaşmayı kabul etmelidir. Yalnızca izin verenler rapora girer. Rapor talebinizden sonra üç gün içinde gelir.",
+      "consent": "Ekip raporu için en az üç katılımcının adını, profilini ve dört ölçekteki puanlarını sizinle paylaşmayı kabul etmesi gerekir. Raporda yalnızca onay verenler yer alır. Raporu talebinizden itibaren üç gün içinde göndeririz.",
       "checkout": "Siparişiniz",
       "documents": "Fatura hakkında bilgi al",
       "sample": "Ekip içinde geri bildirim",
-      "exerciseLead": "“Bir işi yeniden yapmanız gerekse bunu nasıl duymak isterdiniz?” diye sorun. Kuralları belirlerken yanıtlara dönün.",
+      "exerciseLead": "“Yaptığınız bir işte düzeltme gerekiyorsa bunun size nasıl söylenmesini istersiniz?” diye sorun. Kuralları belirlerken yanıtları hatırlatın.",
       "step1": "Kuralları belirleyin",
       "step2": "Testi çözün",
-      "step3": "Dört tarzı tanıyın",
-      "step4": "Dört Köşe oynayın",
+      "step3": "Dört stili tanıyın",
+      "step4": "Dört Köşe oyununu oynayın",
       "step5": "Ekip haritası çıkarın",
       "step6": "İki kural seçin",
       "exercise": "Dört Köşe",
-      "mark": "Odanın köşelerini D, I, S ve C ile işaretleyin. Herkesi baskın tarzına uygun köşeye davet edin. İsteyen gözlemci kalabilir.",
-      "ask": "Gruplara beş dakika verin. Bizi ne motive eder? Ne rahatsız eder? Bizimle nasıl anlaşmak daha kolay olur?",
-      "finish": "Her gruptan geri bildirim görüşmesinin başında duymak istediği bir cümle isteyin.",
+      "mark": "Odanın dört köşesine D, I, S ve C harflerini yerleştirin. Herkesi kendi baskın stiline uygun köşeye davet edin. İsteyen yalnızca izleyebilir.",
+      "ask": "Gruplara beş dakika verin. Bizi ne motive eder? Neler rahatsız eder? Bizimle anlaşmanın en kolay yolu nedir?",
+      "finish": "Her gruptan, geri bildirim alırken ilk olarak duymak isteyecekleri bir cümle yazmalarını isteyin.",
       "mapLabel": "Örnek ekip raporu",
-      "mapIntro": "Bu kurgusal ekibin beş üyesi de sonuçlarını paylaşmayı kabul etti. Grafik baskın tarzlarını gösteriyor.",
+      "mapIntro": "Bu örnekteki hayalî ekibin beş üyesi de sonuçlarını paylaşmayı kabul etti. Grafik, her üyenin baskın stilini gösteriyor.",
       "decisions": "Ekibin kararları",
-      "dispute": "Bazıları hemen değişiklik yapmak, bazıları önce ayrıntıları kontrol etmek istedi. Ekip bir hafta denemek için iki kural seçti.",
+      "dispute": "Bazıları hemen değişiklik yapmak, bazıları önce ayrıntıları kontrol etmek istedi. Ekip bir hafta boyunca denemek üzere iki kural seçti.",
       "one": "Somut bir örnek verin.",
       "first": "“Ölçü birimleri görülsün diye grafiğin eksenlerine etiket ekler misin?”",
       "two": "Yanıt için zaman tanıyın.",
-      "second": "Değişikliği göreve yazın. Sorumlu kişi gün sonuna kadar teslim tarihini teyit eder veya sorularını iletir.",
+      "second": "Değişikliği görev açıklamasına yazın. Sorumlu kişi gün sonuna kadar teslim tarihini teyit eder veya sorularını iletir.",
       "teaser": "Atölye mi yönetiyorsunuz?",
-      "openPlan": "60 dakikalık DISC planını inceleyin",
+      "openPlan": "60 dakikalık DISC atölyesinin planını inceleyin",
       "personal": "Kendim için",
       "group": "Atölye yönetiyorum",
       "next": "Örnek slaydı, 60 dakikalık akışı ve ekip haritasını görün.",
       "wantCodes": "Bireysel rapor da gerekiyor mu?",
-      "withKit": "Kodlu kiti seç",
+      "withKit": "Kiti ve kodları birlikte seç",
       "how": "Kod sayısını seçin. Kitiniz varsa işareti kaldırın. Fatura veya diğer belgeler için formdan bilgi isteyebilirsiniz.",
       "few": "Atölye en az dört kişiyle daha verimli olur. Dördüncü kişi ücretsiz sonucu kullanabilir.",
       "many": "Katılımcıları en fazla 30 kişilik gruplara ayırın. Aynı eğitmen kiti yeniden kullanabilir.",
@@ -5196,76 +5196,76 @@
       "withoutKit": "Atölye kiti olmadan",
       "withoutReport": "Ekip raporu olmadan",
       "paid": "Ödeme alındı. Kodları ve kiti {email} adresine iki ayrı e-postayla göndereceğiz.",
-      "sent": "Kodları ve kiti {email} adresine gönderdik. İki e-postayı ve spam klasörünü kontrol edin.",
+      "sent": "Kodları ve kiti {email} adresine iki ayrı e-postayla gönderdik. Biri eksikse spam klasörünü kontrol edin.",
       "changed": "Fiyatlar değişti. Sayfayı yenileyip toplamı kontrol edin.",
-      "unknown": "Girdiğiniz e-posta adresini kontrol edin. Ödeme sonrası siparişiniz ulaşmadıysa bize yazın.",
+      "unknown": "Gelen kutunuzu kontrol edin. Ödeme yaptığınız hâlde siparişiniz ulaşmadıysa bize yazın.",
       "refund": "Ödeme iade edildi.",
       "shortKit": "kit",
       "usage": "Formu nasıl kullanacaksınız?",
       "question": "Soru sor",
       "plan": [
-        "İşyerindeki durumları konuşun. Herkes ne paylaşacağına kendi karar verir.",
+        "İş yerinde karşılaştığınız durumları konuşun. Herkes neyi paylaşacağına kendisi karar verir.",
         "Telefon veya kâğıt form kullanın. Herkes kendi sonucunu saklar.",
         "Çalışma temposunu ve karar alma biçimlerini karşılaştırın.",
-        "Gruplarda anlaşmaya varmayı kolaylaştıran etkenleri konuşun.",
-        "Gönüllülerin tarzlarını işaretleyin. Kimin görüşlerini nadiren duyuyorsunuz?",
+        "Gruplar hâlinde, birbirinizi anlamanıza nelerin yardımcı olduğunu konuşun.",
+        "Yalnızca paylaşmak isteyenlerin stillerini işaretleyin. Kimin görüşlerini nadiren duyuyorsunuz?",
         "Bir sonraki toplantıda neyi deneyeceğinize karar verin."
       ],
-      "seoTitle": "Ekipler için 60 dakikalık DISC eğitimi ve ekip raporu",
-      "seoDescription": "DISC atölyenizi kendiniz yönetin. Örnek bir geri bildirim çalışmasını ve ekip haritasını inceleyin. Bireysel rapor fiyatlarını kitli ve kitsiz karşılaştırın.",
+      "seoTitle": "Ekipler için 60 dakikalık DISC atölyesi, alıştırmalar ve raporlar",
+      "seoDescription": "DISC atölyenizi kendiniz yönetin. Örnek bir geri bildirim çalışmasını ve ekip haritasını inceleyin. Bireysel raporları tek başına ya da atölye kitiyle almanın maliyetini karşılaştırın.",
       "costTitle": "Ekip için DISC atölyesinin maliyeti nedir?",
       "headCount": "Kişi",
       "justCodes": "Yalnızca kodlar",
       "bundle": "Kodlar ve kit",
       "participantHead": "Katılımcılar ne alır?",
-      "participantText": "Ücretsiz test DISC profilini gösterir. Kod, ayrıntılı PDF raporunu açar. Katılımcılar puanlarını açıklamadan bir iş durumunu tartışabilir.",
+      "participantText": "Ücretsiz testte herkes DISC profilini öğrenir. Kodla PDF biçimindeki Premium DISC raporuna erişebilir. Katılımcılar puanlarını paylaşmadan iş yerinde yaşadıkları bir durumu tartışabilir.",
       "hostHead": "Atölyeyi kendim yönetebilir miyim?",
-      "hostText": "Ekip lideri veya İK uzmanı rehberi izleyebilir. Yakın tarihli bir görev seçin, dört tarzın yer aldığı slaydı gösterin ve herkesin nasıl geri bildirim almak istediğini sorun.",
+      "hostText": "Evet. Ekip lideri veya İK uzmanı kılavuzu izleyerek atölyeyi yönetebilir. Yakın zamanda yapılan bir işi seçin, dört stilin yer aldığı slaydı gösterin ve herkesin nasıl geri bildirim almak istediğini sorun.",
       "repeatQ": "Atölyeyi başka ekiplerle tekrarlayabilir miyim?",
       "repeatA": "Evet. Aynı eğitmen materyalleri tekrar kullanabilir. Bireysel rapor isteyen her yeni katılımcı için kullanılmamış bir kod gerekir.",
       "paperTitle": "Basılı DISC testini grupla uygulama",
-      "paperTip": "Herkes için bir kopya yazdırın. Herkes kendi puanını hesaplasın ve formunu saklasın. İkişerli gruplarda şu cümleyi tamamlayın. “Geri bildirimi uygulamak benim için şu durumda daha kolay…”",
+      "paperTip": "Her katılımcı için bir form yazdırın. Herkes kendi puanını hesaplasın ve formunu saklasın. İkişerli gruplar hâlinde şu cümleyi tamamlayın: “Şu durumda geri bildirimlere göre düzeltme yapmam daha kolay olur…”",
       "qrLink": "Grup daveti ve QR kodu",
       "mapLink": "Örnek DISC ekip haritası ve ekibin aldığı iki karar"
     },
     "business": {
-      "title": "Kurumlar için DISC: genişletilmiş rapor paketleri",
-      "description": "Çalışanlar, danışanlar ve eğitim katılımcıları için paket hâlinde genişletilmiş DISC raporları, en fazla %{maxDiscount} indirimle. Erişim kodları ödemenin hemen ardından e-postanızda, ekip raporu ücretsiz.",
+      "title": "Kurumlar için DISC: Premium rapor paketleri",
+      "description": "Çalışanlarınız, danışanlarınız ve eğitim katılımcıları için Premium DISC raporlarını paket hâlinde alın. İndirim oranı en fazla %{maxDiscount}. Ekip raporu ücretsizdir. Erişim kodlarını ödemeden hemen sonra e-postayla göndeririz.",
       "h1": "Kurumlar için DISC",
-      "lead": "Sitedeki DISC testi ücretsizdir ve kayıt gerektirmez. Testi çalışanlarınıza, danışanlarınıza ya da eğitim katılımcılarınıza uyguluyorsanız onlar için genişletilmiş raporları paket hâlinde alabilirsiniz: tek tek almaktan daha ucuzdur ve yanında **ücretsiz bir ekip raporu** da gelir. Ödemeyi sitede kartla yaparsınız, kodlar ödemenin hemen ardından e-postanıza gelir.",
+      "lead": "Sitedeki DISC testi ücretsizdir ve kayıt gerektirmez. Testi çalışanlarınıza, danışanlarınıza ya da eğitim katılımcılarınıza uyguluyorsanız onlar için Premium raporları paket hâlinde alabilirsiniz: tek tek almaktan daha ucuzdur ve yanında **ücretsiz bir ekip raporu** da gelir. Ödemeyi sitede kartla yaparsınız, kodlar ödemenin hemen ardından e-postanıza gelir.",
       "facts": ["en az {minPack} rapor", "en fazla %{maxDiscount} indirim", "kodlar ödemenin hemen ardından e-postanızda", "**ekip raporu ücretsiz**"],
-      "forTitle": "Kimler için uygun",
+      "forTitle": "Kimler için uygun?",
       "for": [
-        "İK uzmanları ve yöneticiler: ekibi tanımak, yeni çalışanların işe uyumu, iş arkadaşları arasındaki sürtüşmeleri konuşmak.",
+        "İK uzmanları ve yöneticiler ekibi tanımak, yeni çalışanların işe uyumunu kolaylaştırmak ve ekip içindeki anlaşmazlıkları konuşmak için kullanabilir.",
         "Kurum içi akademiler ve kurumsal eğitmenler: iletişim, liderlik ve ekip çalışması programları için materyal.",
-        "İnsan kaynakları danışmanlık firmaları ve kariyer danışmanları: adaya ya da danışana bir hediye ve ona hangi işin uygun olduğunu konuşmak için bir dayanak.",
-        "Koçlar: ilk görüşmeden önce danışanın ayrıntılı raporu."
+        "İşe alım ajansları ve kariyer danışmanları raporu adaylara veya danışanlarına hediye edebilir, onlara hangi işin uygun olduğunu birlikte konuşabilir.",
+        "Koçlar ilk görüşmeden önce danışanlarına ayrıntılı bir rapor sunabilir."
       ],
       "services": {
         "person": "Bireyler için",
         "personPick": "Test sonucunuza göre genişletilmiş rapor",
         "org": "Kurumlar için",
-        "orgPick": "Çalışanlar, danışanlar ve katılımcılar için paket hâlinde genişletilmiş raporlar, sitede kartla ödeme",
-        "orgName": "Genişletilmiş rapor paketleri",
+        "orgPick": "Çalışanlar, danışanlar ve katılımcılar için paket hâlinde Premium raporlar, sitede kartla ödeme",
+        "orgName": "Premium rapor paketleri",
         "orgText": "İK ekipleri, insan kaynakları danışmanlık firmaları, kurum içi akademiler, eğitmenler ve koçlar için. Erişim kodlarını satın alır ve kişilere dağıtırsınız: her kişi testi çözer ve kendi raporunu e-postayla alır. Sitede kartla ödeme, en fazla %{maxDiscount} indirim. **Ekip raporu ücretsiz.**",
         "orgPriceLabel": "Fiyat",
         "orgPrice": "rapor başına {minPrice} USD’den başlayan fiyatlarla",
         "orgButton": "Ayrıntılar ve satın alma"
       },
-      "packsTitle": "Genişletilmiş rapor paketleri",
-      "packsText": "Erişim kodlarını satın alır ve her kişiye bir kod olacak şekilde dağıtırsınız. Her kişi testi çözer, sonuç ekranında kodu girer ve kendi adına hazırlanmış genişletilmiş raporu PDF olarak kendi e-posta adresine alır. Raporda neler olduğunu ve sayfalarının nasıl göründüğünü “{report}” sayfasında görebilirsiniz.",
+      "packsTitle": "Premium rapor paketleri",
+      "packsText": "Satın aldığınız erişim kodlarından her katılımcıya bir tane verin. Katılımcı testi çözüp sonuç ekranında kodu girdiğinde adına hazırlanan Premium raporu PDF olarak e-postayla alır. Raporun içeriğini ve örnek sayfalarını “{report}” sayfasında inceleyebilirsiniz.",
       "packsHead": ["Paket", "Rapor başına fiyat", "İndirim"],
       "packRow": "{n} koddan itibaren",
       "packPrice": "{price} USD",
       "packDiscount": "−%{pct}",
       "packsNote": "Raporun normal fiyatı {retail} USD. Kod, verildiği tarihten itibaren {months} ay geçerlidir. Bir kod, bir kişi için bir rapor demektir.",
-      "csv": ["Erişim kodu", "Kullanıldı", "Son geçerlilik tarihi", "Nereye girilir"],
+      "csv": ["Erişim kodu", "Kullanıldı", "Son geçerlilik tarihi", "Kodu nereye girmeliyim?"],
       "buy": {
         "title": "Kod satın al",
-        "lead": "Ödeme sitede kartla yapılır. Kodlar ödemenin hemen ardından e-postanıza gelir: e-postanın içinde liste olarak ve Excel’de açılabilen bir dosya olarak.",
+        "lead": "Sitede kartla ödeme yapabilirsiniz. Ödemenin hemen ardından kodları hem e-postanın içinde liste hâlinde hem de Excel’de açabileceğiniz bir dosya olarak göndeririz.",
         "button": "Kod satın al",
-        "payName": "Genişletilmiş DISC raporu için erişim kodları, {n} adet",
-        "qtyLabel": "Kaç kod",
+        "payName": "Premium DISC raporu için erişim kodları, {n} adet",
+        "qtyLabel": "Kaç kod almak istiyorsunuz?",
         "qtyHint": "En az {min} kod. Kod sayısı arttıkça her birinin fiyatı düşer.",
         "units": {
           "one": "kod",
@@ -5275,9 +5275,9 @@
         "addMore": "{k} kod daha eklerseniz her biri {unit} olur",
         "save": "tek tek almaya göre {sum} tasarruf",
         "teamLabel": "Ekip raporu ekle (ücretsiz)",
-        "teamHint": "Ekip raporu ücretsizdir. Her katılımcı, kodu girerken adını, profilini ve dört ölçekteki sonuçlarını size gösterip göstermeyeceğine kendisi karar verir. Herkes testi çözdüğünde raporu ekip sayfasından istersiniz; rapor üç gün içinde e-postanıza gelir.",
+        "teamHint": "Ekip raporu ücretsizdir. Her katılımcı kodu girerken adını, profilini ve dört ölçekteki sonuçlarını sizinle paylaşıp paylaşmayacağına kendisi karar verir. Herkes testi tamamladığında ekip sayfasından rapor isteyin. Rapor üç gün içinde e-posta adresinize gönderilir.",
         "orgLabel": "Kurumun ya da ekibin adı",
-        "orgHint": "Katılımcılar bu adı onay sorusunda görür.",
+        "orgHint": "Katılımcılardan onay isterken bu adı gösteririz.",
         "emailLabel": "Kodların gönderileceği e-posta adresi",
         "emailHint": "Kodlar, ödeme onayı ve ekip raporu bu adrese gelir.",
         "total": "Toplam",
@@ -5285,7 +5285,7 @@
         "submit": "Satın al: {total}",
         "wait": "Ödeme sayfası açılıyor…",
         "note": "“Satın al” düğmesine bastığınızda {offer} kabul edilmiş olur. Kart bilgilerinizi güvenli bir ödeme sayfasında girersiniz.",
-        "invoice": "Fatura ya da başka belgeler gerekiyorsa {request} yazın.",
+        "invoice": "Fatura ya da başka bir belgeye ihtiyacınız varsa {request} bize yazın.",
         "invoiceLink": "sayfanın altındaki formdan",
         "checkEmail": "E-posta adresini kontrol edin: kodlar bu adrese gelecek.",
         "checkOrg": "Kurumun adını yazın: katılımcılar bu adı görecek.",
@@ -5295,21 +5295,21 @@
         "status": {
           "wait": "Ödeme kontrol ediliyor…",
           "paid": "Ödeme alındı. Kodları içeren e-posta birkaç dakika içinde {email} adresine gelecek.",
-          "sent": "Tamam: kodları içeren e-posta {email} adresine gönderildi. Göremiyorsanız istenmeyen e-posta (spam) klasörüne bakın.",
+          "sent": "Kodları içeren e-postayı {email} adresine gönderdik. Gelen kutunuzda göremiyorsanız spam klasörünü kontrol edin.",
           "failed": "Ödeme yapılamadı, kartınızdan para çekilmedi. Yeniden deneyebilirsiniz.",
           "thanks": "Ödemeniz için teşekkür ederiz. Kodları içeren e-posta, satın alırken belirttiğiniz adrese gelecek."
         }
       },
-      "howTitle": "Nasıl işler",
+      "howTitle": "Nasıl çalışır?",
       "how": [
         "“Kod satın al” bölümünde kaç koda ihtiyacınız olduğunu seçin ve kartla ödeyin. Ekip raporunu da istiyorsanız işaretleyin: **ekip raporu ücretsizdir**.",
-        "Kodlar ödemenin hemen ardından e-postanıza gelir: e-postanın içinde liste olarak ve dosya olarak. Muhasebeniz için fatura ya da başka belgeler gerekiyorsa sayfanın altındaki formdan bize yazın.",
-        "Kişilere test bağlantısını ve her birine bir kod gönderin. Test yaklaşık 10 dakika sürer, kayıt gerekmez.",
+        "Ödemenin hemen ardından kodlar hem e-postanın içinde hem de ekli dosyada size ulaşır. Muhasebe biriminizin faturaya veya başka belgelere ihtiyacı varsa sayfanın altındaki formdan bize yazın.",
+        "Her katılımcıya test bağlantısını ve bir erişim kodu gönderin. Test yaklaşık 10 dakika sürer, kayıt gerekmez.",
         "Kişi sonuç ekranında “Kodum var” bağlantısına tıklar, kodu ve e-posta adresini girer. Rapor birkaç dakika içinde e-postasına gelir.",
-        "Ekip raporu için: herkes testi çözdüğünde ekip sayfasında “Ekip raporunu iste” düğmesine basın. Sayfanın bağlantısı, kodları içeren e-postada gelir."
+        "Herkes testi tamamladığında ekip sayfasındaki “Ekip raporunu iste” düğmesine basın. Sayfanın bağlantısını kodları içeren e-postada bulabilirsiniz."
       ],
       "guide": {
-        "title": "Katılımcı kodu nasıl girer",
+        "title": "Katılımcı kodu nasıl girer?",
         "lead": "Bu talimatı kodlarla ve test bağlantısıyla birlikte katılımcılara iletin. Talimatın bağlantısı: {link}",
         "steps": [
           {
@@ -5318,7 +5318,7 @@
           },
           {
             "t": "“Kodum var” bağlantısına tıklayın",
-            "p": "Sonuç ekranında genişletilmiş rapor bölümüne kadar kaydırın. “Satın al” düğmesinin altında “Kodum var” bağlantısı var: ona tıklayın. Hiçbir ödeme yapmanız gerekmez.",
+            "p": "Sonuç ekranını genişletilmiş rapor bölümüne kadar aşağı kaydırın. “Satın al” düğmesinin altındaki “Kodum var” bağlantısına tıklayın. Ödeme yapmanız gerekmez.",
             "img": "code-1-link",
             "alt": "Sonuç ekranındaki genişletilmiş rapor bölümü: e-posta alanı, “Satın al” düğmesi ve altında işaretlenmiş “Kodum var” bağlantısı"
           },
@@ -5330,13 +5330,13 @@
           },
           {
             "t": "Sonucunuzu paylaşıp paylaşmayacağınıza karar verin",
-            "p": "Kod ekip raporu için verildiyse bir soru çıkar. “Raporu al ve sonucumu paylaş” düğmesine basarsanız yönetici, ekip raporunda adınızı, DISC profilinizi ve dört ölçekteki yüzdelerinizi görür. “Paylaşmadan raporu al” bağlantısına basarsanız hiçbir şey görmez. Kendi genişletilmiş raporunuzu her iki durumda da alırsınız.",
+            "p": "Kod ekip raporu için verildiyse sonucunuzu paylaşmak isteyip istemediğinizi sorarız. “Raporu al ve sonucumu paylaş” düğmesine basarsanız yöneticiniz ekip raporunda adınızı, DISC profilinizi ve dört ölçekteki yüzdelerinizi görür. “Paylaşmadan raporu al” bağlantısına tıklarsanız bu bilgiler paylaşılmaz. Kendi Premium raporunuzu her iki durumda da alırsınız.",
             "img": "code-3-consent",
             "alt": "“Bu kod ekip raporu için verildi” kartı: işaretlenmiş “Raporu al ve sonucumu paylaş” düğmesi ve “Paylaşmadan raporu al” bağlantısı"
           },
           {
             "t": "E-postanızı kontrol edin",
-            "p": "Birkaç dakika içinde genişletilmiş rapor PDF olarak e-postanıza gelir. E-posta gelmezse istenmeyen e-posta (spam) klasörüne bakın.",
+            "p": "Birkaç dakika içinde Premium rapor PDF olarak e-postanıza gelir. E-posta gelmezse istenmeyen e-posta (spam) klasörüne bakın.",
             "img": "code-4-done",
             "alt": "“Kod kabul edildi. Rapor birkaç dakika içinde gelecek” mesajı"
           }
@@ -5344,8 +5344,8 @@
         "note": "Testi bu cihazda daha önce çözdünüz mü? Yeniden çözmeniz gerekmez: kayıtlı sonucunuzu ya da “{report}” sayfasını açın ve kodu orada girin."
       },
       "guideTeam": {
-        "title": "Ekip raporu nasıl alınır",
-        "lead": "Bu talimat kodları satın alan kişi içindir: genellikle yönetici ya da İK. **Kod paketine eklenen ekip raporu ücretsizdir.**",
+        "title": "Ekip raporunu nasıl alabilirsiniz?",
+        "lead": "Bu adımlar kodları satın alan yönetici veya İK uzmanı içindir. **Kod paketine eklenen ekip raporu ücretsizdir.**",
         "steps": [
           {
             "t": "Satın alırken raporu işaretleyin",
@@ -5365,7 +5365,7 @@
           },
           {
             "t": "E-postayı bekleyin",
-            "p": "Ekip raporu, kodların geldiği e-posta adresine üç gün içinde PDF olarak gelir. Rapora yalnızca sonucunu paylaşanlar girer. Ekibe daha sonra yeni kişiler katılırsa aynı sayfadan yeni bir rapor isteyebilirsiniz.",
+            "p": "Ekip raporunu üç gün içinde kodları gönderdiğimiz e-posta adresine PDF olarak iletiriz. Raporda yalnızca sonucunu paylaşanlar yer alır. Ekibe daha sonra yeni kişiler katılırsa aynı sayfadan yeni bir rapor isteyebilirsiniz.",
             "img": "team-3-requested",
             "alt": "İstekten sonra ekip sayfası: “Rapor istendi. 3 gün içinde kodları satın alanın e-posta adresine gelecek” mesajı"
           }
@@ -5373,13 +5373,13 @@
       },
       "privacyTitle": "Sonuçlar kişilerin kendisinde kalır",
       "privacy": [
-        "Rapor yalnızca testi çözüp kodu giren kişiye gönderilir. Katılımcının onayı olmadan, kodların ücretini ödeyenlere ne sonuçları, ne raporları ne de e-posta adreslerini iletiriz: kişisel verilerin korunmasına ilişkin kurallar bunu gerektirir. Onay olmadan yalnızca kaç kodun kullanıldığını öğrenirsiniz.",
-        "Ekip raporunda her katılımcı, kodu girerken adını, profilini ve dört ölçekteki sonuçlarını yöneticiyle paylaşıp paylaşmayacağına kendisi karar verir; kendi raporunu her durumda alır. Ekip raporuna yalnızca paylaşmayı kabul edenler girer. Ekip tablosunu kendiniz hazırlamayı tercih ederseniz bunun nasıl yapılacağı “{teams}” sayfasında anlatılıyor."
+        "Raporu yalnızca testi çözüp kodu giren kişiye göndeririz. Kişisel verilerin korunmasına ilişkin kurallar gereği, katılımcıların onayı olmadan sonuçlarını, raporlarını veya e-posta adreslerini kodları satın alanlarla paylaşmayız. Onay verilmediğinde yalnızca kaç kodun kullanıldığını görebilirsiniz.",
+        "Katılımcılar kodu girerken adlarını, profillerini ve dört ölçekteki sonuçlarını yöneticileriyle paylaşıp paylaşmayacaklarına karar verir. Her katılımcı kendi raporunu alır. Ekip raporunda yalnızca paylaşmayı kabul edenler yer alır. Ekip tablosunu kendiniz hazırlamak isterseniz “{teams}” sayfasındaki adımları izleyin."
       ],
-      "boundsTitle": "DISC neye uygun değildir",
+      "boundsTitle": "DISC hangi amaçlarla kullanılmamalı?",
       "bounds": "DISC davranış tarzını tanımlar; yetenekleri, bilgiyi ya da dürüstlüğü ölçmez. Aday seçmek ve işe alma, işten çıkarma ya da ücret kararları vermek için tasarlanmamıştır. Kişilerin kendilerini ve birbirlerini daha iyi anlamaları için kullanın: işe uyum sürecinde, ekip çalışmasında, yöneticilerin gelişiminde.",
       "teamTitle": "Paketle birlikte ücretsiz ekip raporu",
-      "team": "**Kod paketine eklenen ekip raporu ücretsizdir.** Bu, yönetici için ekibin bütününü ele alan bir rapordur: stil haritası, ekibin portresi, sürtüşmelerin nerede çıkabileceği ve bunlarla ne yapılabileceği, kimin hangi işi doğal olarak üstlendiği ve her kişiyle nasıl çalışılacağı. Rapor, sonucunu göstermeyi kabul eden kişilere göre hazırlanır; en az üç kişi gerekir. Herkes testi çözdüğünde raporu ekip sayfasından isteyin: üç gün içinde e-postanıza gelir.",
+      "team": "**Kod paketine eklenen ekip raporu ücretsizdir.** Yöneticiler için hazırlanan raporda stil haritası, ekip profili, olası anlaşmazlıklar ve çözüm önerileri yer alır. Kimin hangi rolü üstlenmeye yatkın olduğunu ve her ekip üyesiyle nasıl çalışabileceğinizi görebilirsiniz. Rapor yalnızca sonuçlarını paylaşmayı kabul edenlerin verilerine dayanır. En az üç kişinin onayı gerekir. Herkes testi bitirdiğinde ekip sayfasından rapor isteyin. Rapor üç gün içinde e-postayla gönderilir.",
       "teamPage": {
         "title": "Ekip raporu",
         "description": "Ekip sayfası: kodlarla testi çözen ve sonucunu paylaşan kişi sayısı, ekip raporu isteği.",
@@ -5391,7 +5391,7 @@
         "codes": "Kod sayısı",
         "used": "Kodla testi çözen",
         "shared": "Sonucunu paylaşan",
-        "privacy": "Kimin sonucunu paylaştığı, kimin paylaşmadığı burada gösterilmez. Rapora yalnızca paylaşanlar girer: adları, profilleri ve dört ölçekteki sonuçlarıyla.",
+        "privacy": "Kimin sonucunu paylaştığını burada göremezsiniz. Raporda yalnızca paylaşmayı kabul eden kişilerin adları, profilleri ve dört ölçekteki sonuçları yer alır.",
         "button": "Ekip raporunu iste",
         "few": "Rapor için en az {min} kişinin sonucunu paylaşması gerekir. Şu ana kadar paylaşan: {n}.",
         "requested": "Rapor {date} tarihinde istendi. {days} gün içinde kodları satın alanın e-posta adresine gelecek.",
@@ -5399,24 +5399,24 @@
         "again": "Yeni rapor iste",
         "revoked": "Bu partideki kodlar iptal edildi.",
         "error": "İşlem yapılamadı. Bir dakika sonra yeniden deneyin ya da {email} adresine yazın.",
-        "howTitle": "Nasıl işler",
+        "howTitle": "Nasıl çalışır?",
         "how": [
           "Her katılımcıya kendi kodunu ve test bağlantısını verin. Hazır davet metni {group} sayfasında.",
-          "Katılımcı testi çözer, kodu girer ve sonucunu yöneticiyle paylaşıp paylaşmayacağını seçer. Kendi genişletilmiş raporunu her durumda alır.",
+          "Katılımcı testi çözer, kodu girer ve sonucunu yöneticiyle paylaşıp paylaşmayacağını seçer. Kendi Premium raporunu her durumda alır.",
           "Herkes bitirdiğinde “Ekip raporunu iste” düğmesine basın. Rapor, kodların geldiği e-posta adresine gelir."
         ],
         "groupLink": "“Grup için test”"
       },
       "mail": {
         "brand": "DISC · erişim kodları",
-        "subject": "Genişletilmiş DISC raporu için erişim kodları: {n} adet",
+        "subject": "Premium DISC raporu için erişim kodları: {n} adet",
         "hello": "Merhaba,",
-        "intro": "Satın aldığınız için teşekkür ederiz. Aşağıda genişletilmiş DISC raporu için erişim kodları yer alıyor ({n} adet). Bir kod, bir kişi için bir rapor demektir; kodlar {until} tarihine kadar geçerlidir.",
-        "howTitle": "Kodlar nasıl dağıtılır",
+        "intro": "Satın aldığınız için teşekkür ederiz. Aşağıda Premium DISC raporu için erişim kodları yer alıyor ({n} adet). Bir kod, bir kişi için bir rapor demektir; kodlar {until} tarihine kadar geçerlidir.",
+        "howTitle": "Kodlar nasıl dağıtılır?",
         "steps": [
           "Her katılımcıya bir kod ve test bağlantısını gönderin: {test}. Hazır davet metni {group} sayfasında.",
-          "Katılımcı testi çözer (yaklaşık 10 dakika, kayıt gerekmez), sonuç ekranında “Kodum var” bağlantısına tıklar, kodu ve e-posta adresini girer. Katılımcılara iletebileceğiniz, ekran görüntüleriyle adım adım talimatı {guide} bulabilirsiniz.",
-          "Genişletilmiş rapor birkaç dakika içinde katılımcının e-postasına gelir. Size yalnızca hangi kodların kullanıldığını bildiririz: katılımcıların sonuçlarını ve adreslerini onların onayı olmadan iletmeyiz."
+          "Katılımcı testi tamamlar (yaklaşık 10 dakika, kayıt gerekmez), sonuç ekranında “Kodum var” bağlantısına tıklar, kodu ve e-posta adresini girer. Ekran görüntüleriyle hazırladığımız adım adım rehberi {guide} bulabilir ve katılımcılara iletebilirsiniz.",
+          "Katılımcılar Premium raporlarını birkaç dakika içinde e-postayla alır. Size kaç kodun kullanıldığını bildiririz. Katılımcıların onayı olmadan sonuçlarını veya e-posta adreslerini sizinle paylaşmayız."
         ],
         "groupLink": "“Grup için test”",
         "guideLink": "“Kurumlar için” sayfasında",
@@ -5436,12 +5436,12 @@
       "teamMail": {
         "subject": "Ekip raporu: {org}",
         "hello": "Merhaba,",
-        "intro": "Ekip raporu ektedir: {org}. Rapora, sonucunu size göstermeyi kabul eden katılımcılar girdi: {n}.",
-        "howTitle": "Rapor nasıl kullanılır",
+        "intro": "{org} için hazırlanan ekip raporu ektedir. Raporda yalnızca sonucunu sizinle paylaşmayı kabul eden katılımcılar yer alıyor. Katılımcı sayısı: {n}.",
+        "howTitle": "Raporu nasıl kullanabilirsiniz?",
         "how": [
           "Önce 2, 3 ve 4. bölümleri kendiniz okuyun: ekip haritası, portre ve olası sürtüşmeler.",
           "3, 4 ve 6. bölümleri ekiple konuşun: bunlar ortak kurallar üzerinde anlaşmak için bir fırsattır, kişileri değerlendirmek için değil.",
-          "7. bölüm sizin için yazıldı: her kişiye görev nasıl verilir.",
+          "7. bölümde, ekip üyelerine görev verirken nelere dikkat edebileceğinizi anlattık.",
           "Rapora dayanarak personel kararları almayın ve raporu ekip dışına iletmeyin."
         ],
         "again": "Ekip değişirse {team} yeni bir rapor isteyin.",
@@ -5451,7 +5451,7 @@
       },
       "payTitle": "Ödeme ve belgeler",
       "pay": [
-        "Ödemeyi, şirket kartı dâhil olmak üzere kartla sitede yaparsınız: tutar kod sayısına göre hesaplanır ve ABD doları (USD) cinsindendir. Kart bilgilerinizi güvenli bir ödeme sayfasında girersiniz; elektronik ödeme onayı e-postanıza gelir.",
+        "Ödemeyi sitede kişisel kartınızla veya şirket kartıyla yapabilirsiniz. Tutar, kod sayısına göre ABD doları (USD) cinsinden hesaplanır. Kart bilgilerinizi güvenli ödeme sayfasında girersiniz. Ödeme onayı e-posta adresinize gönderilir.",
         "Muhasebeniz için fatura ya da başka belgeler gerekiyorsa sayfanın altındaki formdan bize yazın: hangi belgeleri sağlayabileceğimizi bildiririz."
       ],
       "faqTitle": "Sorular",
@@ -5460,7 +5460,7 @@
           "q": "{minPack} rapordan az satın alabilir miyim?",
           "a": "Paket fiyatı {minPack} koddan itibaren geçerlidir. Bir ya da birkaç raporu herkes “{report}” sayfasından normal fiyatla kendisi satın alabilir."
         },
-        { "q": "Raporlar hangi dilde?", "a": "Kod, sitenin tüm dil sürümlerinde çalışır: test, rapor ve e-posta, kişinin kodu girdiği sürümün dilinde olur. Testin kendisi 13 dilde ücretsiz olarak sunulur." },
+        { "q": "Raporlar hangi dilde?", "a": "Kodu sitenin tüm dil sürümlerinde kullanabilirsiniz. Test, rapor ve e-posta, katılımcının kodu girdiği sayfanın dilinde sunulur. Test 13 dilde ücretsizdir." },
         { "q": "Kişi testi daha önce çözdüyse ne olur?", "a": "Yeniden çözmesi gerekmez: kod, aynı cihazda kayıtlı sonuç ekranında ya da genişletilmiş rapor sayfasında girilebilir." },
         {
           "q": "Raporlar eğitimde kullanılabilir mi?",
@@ -5470,14 +5470,14 @@
       "form": {
         "title": "Talep",
         "lead": "Fatura gerekiyorsa ya da sorularınız varsa yazın: belirttiğiniz e-posta adresine bir iş günü içinde yanıt veririz.",
-        "size": "Kaç kişi",
+        "size": "Kaç kişi katılacak?",
         "sizes": ["10’a kadar", "10–50", "50–100", "100’den fazla"],
-        "interest": "Neyle ilgileniyorsunuz",
-        "interests": ["Genişletilmiş rapor paketi", "Ekip raporu", "Diğer"],
+        "interest": "Neyle ilgileniyorsunuz?",
+        "interests": ["Premium rapor paketi", "Ekip raporu", "Diğer"],
         "comment": "Yorum",
         "commentPlaceholder": "Örneğin: raporlar kimler için, ne zamana kadar gerekli, muhasebeniz için fatura gerekiyor mu",
         "button": "Talebi gönder",
-        "subject": "Заявка для организации: {name}",
+        "subject": "Kurumsal talep – {name}",
         "sent": "Talebiniz gönderildi. {email} adresine bir iş günü içinde yanıt vereceğiz.",
         "needInterest": "Neyle ilgilendiğinizi işaretleyin.",
         "privacy": "Adınız, e-posta adresiniz ve talebinizin metni {email} adresine e-postayla gönderilir ve yalnızca size yanıt vermek için kullanılır."
@@ -5750,19 +5750,19 @@
     },
     "extendedMail": {
       "subject": "Genişletilmiş DISC raporunuz: {label}",
-      "intro": "Satın aldığınız için teşekkürler. Genişletilmiş DISC raporunuz hazır. Rapor şu profil için hazırlandı:",
+      "intro": "Satın aldığınız için teşekkürler. Genişletilmiş DISC raporunuz hazır. Profiliniz:",
       "attached": "Genişletilmiş rapor bu e-postaya PDF dosyası olarak eklidir.",
-      "how": "Rapor 13 bölümden oluşur. 1. bölümden başlayın: geri kalanının nasıl okunacağını o anlatır.",
+      "how": "Rapor 13 bölümden oluşur. Önce 1. bölümü okuyun. Burada diğer bölümleri nasıl yorumlayacağınızı öğrenebilirsiniz.",
       "help": "Dosya açılmazsa ya da raporda size yanlış gelen bir şey olursa bu e-postayı yanıtlamanız yeterli.",
       "reviewTitle": "Raporun işinize yarayıp yaramadığını bize anlatın",
-      "review": "Raporu okuduktan sonra bu e-postayı birkaç satırla yanıtlayın: neler doğru çıktı, neler çıkmadı ve şimdiden neleri denediniz. Her yanıtı okuyor ve raporlarımızı bunlarla geliştiriyoruz.",
-      "reviewConsent": "Yorumunuzun sitede gösterilmesine izin veriyorsanız bunu yanıtınızda belirtin. Yorumunuzu adınız ve sizinle ilgili başka hiçbir bilgi olmadan yayımlarız.",
+      "review": "Raporu okuduktan sonra bu e-postayı birkaç cümleyle yanıtlar mısınız? Hangi yorumlar size uydu, hangileri uymadı? Önerilerden hangilerini denediniz? Her yanıtı okuyor ve raporlarımızı geri bildirimlerinizle geliştiriyoruz.",
+      "reviewConsent": "Yorumunuzu sitede yayımlamamıza izin veriyorsanız lütfen yanıtınızda belirtin. Yorumunuzla birlikte adınızı ya da size ait başka bir bilgiyi paylaşmayız.",
       "inviteTitle": "Arkadaşlarınızı, iş arkadaşlarınızı ve yakınlarınızı teste davet edin",
       "invite": "Raporun 8. bölümü, her stilden insanla nasıl konuşulacağını anlatır. Çevrenizdekilerin stilini, onları teste davet ederek öğrenebilirsiniz: test ücretsizdir ve yaklaşık 10 dakika sürer. Karşınızdakinin stilini bildiğinizde onu anlamak kolaylaşır.",
       "inviteLink": "Paylaşabileceğiniz test bağlantısı:",
       "footer": "Bu e-postayı, disc-test.org sitesinde “Genişletilmiş DISC profili” hizmetinin ücretini ödediğiniz için aldınız. Rapor kişiye özeldir ve yalnızca kişisel kullanım içindir.",
-      "codeIntro": "Genişletilmiş DISC raporunuz hazır. Ücretini, size erişim kodunu verenler ödedi. Rapor şu profil için hazırlandı:",
-      "codeFooter": "Bu e-postayı, disc-test.org sitesinde “Genişletilmiş DISC profili” hizmeti için bir erişim kodu girdiğiniz için aldınız. Bu raporu kodu verenlere iletmeyiz. Sonucunuz yalnızca kod ekip raporu için verildiyse ve paylaşmayı siz seçtiyseniz iletilir: bu durumda ekip raporunda adınız, DISC profiliniz ve dört ölçekteki yüzdeleriniz yer alır. Rapor kişiye özeldir ve yalnızca kişisel kullanım içindir."
+      "codeIntro": "DISC raporunuz hazır. Raporun ücretini size erişim kodunu veren kişi ya da kurum ödedi. Profiliniz:",
+      "codeFooter": "Bu e-postayı, disc-test.org sitesinde “Genişletilmiş DISC profili” hizmeti için bir erişim kodu girdiğiniz için aldınız. Bu raporu size kodu veren kişi ya da kurumla paylaşmayız. Sonucunuz yalnızca kod ekip raporu için verildiyse ve paylaşmayı siz seçtiyseniz iletilir: bu durumda ekip raporunda adınız, DISC profiliniz ve dört ölçekteki yüzdelik sonuçlarınız yer alır. Rapor kişiye özeldir ve yalnızca kişisel kullanım içindir."
     },
     "situations": {
       "intro": {
@@ -5771,7 +5771,7 @@
         "S": "Sözünüzü tutar, başladığınız işi bitirir ve insanların uzlaşmasına yardımcı olursunuz. Güven duymak ve önünüzü görebilmek sizin için önemlidir.",
         "C": "Karar vermeden önce bilgileri kontrol eder, sizden ne beklendiğini netleştirirsiniz. İşinizin nasıl değerlendirileceğini bilmek istersiniz.",
         "DI": "Yönünüzü çabuk belirler, başkalarını da peşinizden sürüklersiniz. Heyecanla ekibin yetiştirebileceğinden fazlasına söz verebilirsiniz.",
-        "DC": "Karmaşık işleri parçalara ayırır, planın dayandığı varsayımları incelersiniz. Sorularınız bazen istediğinizden daha sert duyulabilir.",
+        "DC": "Karmaşık işleri parçalara ayırır, planın dayandığı varsayımları incelersiniz. Sorularınız bazen kulağa düşündüğünüzden daha sert gelebilir.",
         "DS": "Hedefe nasıl ulaşacağınızı kendiniz belirlemek istersiniz. Öncelikler belli olduğunda istikrarlı bir şekilde ilerleyip işi bitirirsiniz.",
         "ID": "İnsanların bir projeye ilgi duymasını sağlar, çoğu zaman o projeye öncülük etmeye gönüllü olursunuz. Bazen ayrıntılara yeterince zaman kalmaz.",
         "IS": "Ekipte kimin desteğe ihtiyacı olduğunu fark edersiniz. Birine yaptığı işi yeniden ele alması gerektiğini söylemek size zor gelebilir.",
@@ -5785,9 +5785,9 @@
       },
       "homePitch": {
         "D": "Hızlı karar verirsiniz. Ekip arkadaşlarınızın itirazlarını zamanında fark edip ortak bir yol belirlemeyi öğrenin.",
-        "I": "Fikirlerinizle insanları heyecanlandırırsınız. Rapor, gereğinden fazla söz vermeden bir sonraki adımda nasıl anlaşacağınızı gösterir.",
+        "I": "Fikirlerinizle insanları heyecanlandırırsınız. Rapor, gereğinden fazla söz vermeden bir sonraki adım üzerinde nasıl anlaşabileceğinizi gösterir.",
         "S": "İnsanların uzlaşmasına yardımcı olursunuz. Kendi ihtiyaçlarınızı nasıl savunacağınızı ve yoğunken nasıl hayır diyeceğinizi öğrenin.",
-        "C": "Başkalarının gözden kaçırdığı ayrıntıları fark edersiniz. Kontrolü bırakıp karar verme zamanını nasıl anlayacağınızı öğrenin.",
+        "C": "Başkalarının gözden kaçırdığı ayrıntıları fark edersiniz. Ayrıntıları kontrol etmeyi bırakıp karar verme zamanının geldiğini nasıl anlayabileceğinizi öğrenin.",
         "flat": "Profilinizde tek bir stil öne çıkmıyor. Özelliklerinizin birlikte çalışma ve iletişim biçiminizi nasıl etkilediğini görün."
       },
       "display": {
@@ -5818,17 +5818,17 @@
         "energy": "Hangi işler size enerji veriyor?",
         "pair": "İletişim tarzlarınızı karşılaştırın ve daha kolay anlaşmanın yollarını bulun.",
         "pairGo": "Profilleri karşılaştır",
-        "five": "Beş kişilik özelliğini inceleyin ve strese nasıl tepki verdiğinizi öğrenin.",
+        "five": "Beş temel kişilik özelliğinizi inceleyin ve strese nasıl tepki verdiğinizi öğrenin.",
         "fiveGo": "Teste başla",
         "teamTitle": "Ekipler için DISC",
-        "team": "Hazır 60 dakikalık planla bir ekip toplantısı düzenleyin.",
+        "team": "Hazır planı kullanarak 60 dakikalık bir ekip toplantısı düzenleyin.",
         "teamGo": "Programı incele",
         "compact": [
           "5 alıştırma",
           "İş ve motivasyon",
           "Örnek ifadeler",
           "Stres ve çatışma",
-          "Görev verme ve yönetime karşı görüşünüzü savunma",
+          "Görevleri devretme ve yöneticinize farklı düşündüğünüzü söyleme",
           "30 günlük plan"
         ]
       },
@@ -5842,60 +5842,60 @@
     },
     "product": {
       "title": "Genişletilmiş DISC raporu — sonucunuza özel 13 bölüm",
-      "description": "Test sonucunuza özel genişletilmiş DISC raporu: her ölçeğin yorumu, beş alıştırma, 30 günlük plan ve ekibiniz için bir sayfa. E-postayla PDF, {price} USD.",
+      "description": "Test sonucunuza özel genişletilmiş DISC raporunda dört ölçeğin yorumu, beş alıştırma, 30 günlük plan ve ekibiniz için bir sayfa yer alır. Raporu e-postayla PDF olarak göndeririz. Fiyatı {price} USD.",
       "h1": "Genişletilmiş DISC raporu",
-      "lead": "Testten sonra aldığınız özet rapor tek bir soruyu yanıtlar: “Tipim ne?” Genişletilmiş rapor ise bir sonrakini: “Peki, bununla ne yapacağım?” Rapor sizin yanıtlarınıza göre hazırlanır: puanlar sizin, profil sizin, her sayfada da sizin adınız.",
-      "facts": ["13 bölüm", "yaklaşık 28 sayfa", "üç çalışma kâğıdı", "PDF olarak e-postanıza"],
-      "more": "Genişletilmiş raporda neler var",
-      "sampleTitle": "Rapor nasıl görünüyor",
-      "sampleNote": "Profili İlham Veren olan hayalî bir katılımcı için hazırlanmış rapordan dört sayfa. Sizin raporunuzda adınız, puanlarınız ve profilinize göre yazılmış metin yer alır. Büyütmek için sayfaya dokunun ya da tıklayın.",
+      "lead": "Ücretsiz özet raporda DISC profilinizi öğrenirsiniz. Ücretli raporlarda ise bu bilgiyi nasıl kullanabileceğinizi gösteririz. Her iki raporu da yanıtlarınıza ve puanlarınıza göre hazırlarız. Her sayfada adınız yer alır.",
+      "facts": ["13 bölüm", "yaklaşık 28 sayfa", "üç çalışma kâğıdı", "E-postayla PDF"],
+      "more": "Genişletilmiş raporda neler var?",
+      "sampleTitle": "Rapor nasıl görünüyor?",
+      "sampleNote": "“İlham Veren” profiline sahip hayalî bir katılımcı için hazırlanmış rapordan dört sayfa. Sizin raporunuzda adınız, puanlarınız ve profilinize göre yazılmış metin yer alır. Büyütmek için sayfaya dokunun ya da tıklayın.",
       "sampleAlt": ["Genişletilmiş DISC raporundan bir sayfa: katılımcının profilini ve 13 bölümlük içindekiler listesini gösteren kapak", "Genişletilmiş DISC raporundan bir sayfa: dört ölçeği ve anlamlarını anlatan “Ayrıntılarıyla profiliniz” bölümü", "Genişletilmiş DISC raporundan bir sayfa: “Dört stilin her biriyle iletişim” bölümü", "Genişletilmiş DISC raporundan bir sayfa: “30 günlük plan” çalışma kâğıdı"],
-      "sampleCaption": ["Kapak ve içindekiler", "2. bölüm: ölçekleriniz", "8. bölüm: her stille konuşmak", "11. bölüm: 30 günlük plan"],
-      "forTitle": "Kimler için",
+      "sampleCaption": ["Kapak ve içindekiler", "2. bölüm: Dört ölçekteki puanlarınız", "8. bölüm: Farklı stillere sahip kişilerle iletişim", "11. bölüm: 30 günlük plan"],
+      "forTitle": "Kimler için?",
       "for": [
         "Puanlarınızı daha iyi anlamak istiyorsanız bu rapor dört ölçeğin ne anlama geldiğini, profilinizin adının nereden geldiğini ve en düşük puanınızı nasıl yorumlayacağınızı açıklar.",
-        "Gününüz insanlarla geçiyorsa: raporda, dört stilin her birinden insanlarla konuşurken işinize yarayacak yöntemler ve hazır cümleler var.",
-        "Bir ekibi yönetiyor ya da yeni bir role hazırlanıyorsanız: kararlar, çatışma ve stres üzerine bölümlerin yanında, yöneticilik ve kendi yöneticinizle çalışma üzerine bir bölüm de var."
+        "Gün içinde pek çok kişiyle görüşüyorsanız raporda dört farklı iletişim tarzına uygun öneriler ve örnek cümleler bulacaksınız.",
+        "Bir ekibi yönetiyor ya da yeni bir göreve hazırlanıyorsanız karar verme, çatışma ve stresle ilgili bölümlerden yararlanabilirsiniz. Ayrıca yöneticiliğe ve kendi yöneticinizle çalışmaya ayrılmış bir bölüm de var."
       ],
-      "insideTitle": "İçinde neler var",
+      "insideTitle": "Raporda neler var?",
       "insideLead": "Bölümlerin sırası ve başlıkları on altı profilin hepsinde aynıdır; metin ise her profil için ayrı yazılmıştır.",
       "inside": [
-        "<b>Bu rapor nasıl okunur.</b> DISC neyi anlatır, neyi anlatmaz ve raporun sınırları nerede.",
-        "<b>Ayrıntılarıyla profiliniz.</b> Yüzdelerinizle dört ölçek, her ölçeğin ayrı ayrı yorumu ve yanıtlarınızın iki katmanının karşılaştırması: uyarlanmış stil ve doğal stil.",
-        "<b>Başkaları sizi nasıl görüyor.</b> İlk izlenim, bir ay sonra fark edilenler, beş kör nokta ve her stilden insanın sizi nasıl algıladığı.",
-        "<b>Güçlü yönleriniz ve onları kullanmanın yolları.</b> Beş güçlü yön ve her birini daha da güçlendiren bir yöntem.",
-        "<b>Gelişim alanları: beş alıştırma.</b> Ne oluyor, ne yapmalı ve alıştırmanın işe yaradığı nereden anlaşılır.",
-        "<b>Sizi motive edenler ve hevesinizi kıranlar.</b> Size ne enerji verir, hevesinizi ne söndürür ve kendinize nasıl hedef koyarsınız.",
-        "<b>İş ve kariyer.</b> Stilinizin en iyi sonuç verdiği ortamlar, sizi tuzağa düşüren görevler, karar verme biçiminiz ve bir rolün size uymadığını gösteren işaretler.",
-        "<b>Dört stilin her biriyle iletişim.</b> Karşınızdakinin stilini nasıl tanırsınız, konuşmaya nereden başlarsınız, sürtüşme nerede çıkar; ayrıca her durum için hazır bir cümle.",
+        "<b>Bu rapor nasıl okunur?</b> DISC neleri açıklar? Raporu yorumlarken hangi sınırları göz önünde bulundurmalısınız?",
+        "<b>Ayrıntılarıyla profiliniz.</b> Dört ölçekteki yüzdelik sonuçlarınız, bunların ayrı ayrı yorumları ve uyarlanmış stilinizle doğal stilinizin karşılaştırması.",
+        "<b>Başkaları sizi nasıl görüyor?</b> İlk izleniminiz, bir ay sonra fark edilen özellikleriniz, beş kör noktanız ve farklı stillere sahip kişilerin sizi nasıl algıladığı.",
+        "<b>Güçlü yönleriniz.</b> Beş güçlü yönünüz ve her birinden daha iyi yararlanmak için birer öneri.",
+        "<b>Gelişim alanları: beş alıştırma.</b> Hangi durumlarda ne yapabilirsiniz? Alıştırmanın işe yaradığını nasıl anlarsınız?",
+        "<b>Motivasyonunuz.</b> Size ne enerji verir, hevesinizi ne kırar? Kendinize nasıl hedef koyabilirsiniz?",
+        "<b>İş ve kariyer.</b> Stilinizin en iyi sonuç verdiği ortamlar, sizi zorlayabilecek görevler, karar verme biçiminiz ve bir rolün size uymadığını gösteren işaretler.",
+        "<b>Dört stilin her biriyle iletişim.</b> Karşınızdakinin stilini nasıl fark edersiniz? Söze nasıl başlarsınız? Nerelerde anlaşmazlık çıkabilir? Her durum için bir örnek cümle bulacaksınız.",
         "<b>Çatışma ve stres.</b> Üç tipik senaryo, baskının erken belirtileri ve o anda yapılabilecekler.",
-        "<b>Yönetici ve çalışan olarak siz.</b> Nelerde iyisiniz, neler sizi yarı yolda bırakır; her stilden yöneticiye nasıl rapor verilir, nasıl itiraz edilir ve ondan nasıl bir şey istenir.",
-        "<b>30 günlük plan.</b> Çalışma kâğıdı: dört hafta, her hafta için onay kutulu üç adım.",
+        "<b>Yönetici ve çalışan olarak siz.</b> Güçlü yanlarınız ve zorlanabileceğiniz konular. Yöneticinizin stiline göre sonuçları nasıl sunabilir, itirazınızı ya da talebinizi nasıl dile getirebilirsiniz?",
+        "<b>30 günlük plan.</b> Dört haftalık çalışma kâğıdı. Her hafta tamamladıkça işaretleyebileceğiniz üç adım var.",
         "<b>Tek sayfada işin özü.</b> Çalışma kâğıdı: raporun en önemli noktaları, hep göz önünde tutabileceğiniz tek bir sayfada.",
-        "<b>Benimle nasıl çalışılır.</b> Yöneticiniz ve iş arkadaşlarınız için bir sayfa: çıktısını alabilir ya da e-postayla iletebilirsiniz."
+        "<b>Benimle nasıl çalışılır?</b> Yöneticiniz ve iş arkadaşlarınız için tek sayfalık bir özet. Çıktısını alabilir ya da e-postayla iletebilirsiniz."
       ],
-      "compareTitle": "Özet rapordan farkı ne",
+      "compareTitle": "Özet rapordan farkı ne?",
       "compareHead": ["", "Özet rapor", "Genişletilmiş rapor"],
       "compare": [
-        ["Soru", "Tipim ne?", "Bununla ne yapacağım?"],
-        ["Neye dayanır", "Profil açıklaması", "Her ölçekteki puanınız, yanıtlarınızın iki boyutu ve en düşük puanı aldığınız ölçek"],
+        ["Soru", "DISC profilim ne?", "Bu bilgiyi nasıl kullanabilirim?"],
+        ["Neye dayanır?", "Profil açıklaması", "Dört ölçekteki puanlarınız, uyarlanmış ve doğal stiliniz, en düşük puanı aldığınız ölçek"],
         ["Kapsam", "Her konuda kısa bir açıklama", "13 bölüm, yaklaşık 28 sayfa"],
-        ["Uygulama", "Genel öneriler", "Beş alıştırma, 30 günlük plan, “Tek sayfada işin özü” kâğıdı"],
-        ["Başkaları için", "Sonucunuzun bağlantısı", "Yöneticiniz ve iş arkadaşlarınız için “Benimle nasıl çalışılır” sayfası"],
+        ["Uygulama", "Genel öneriler", "Beş alıştırma, 30 günlük plan ve “Tek sayfada işin özü” başlıklı çalışma kâğıdı"],
+        ["Başkaları için", "Sonucunuzun bağlantısı", "Yöneticiniz ve iş arkadaşlarınız için “Benimle nasıl çalışılır?” sayfası"],
         ["Ücret", "Ücretsiz", "{price} USD"]
       ],
       "compareNote": "Test, ekrandaki sonuç ve PDF biçimindeki özet rapor ücretsiz kalır. Genişletilmiş rapor yalnızca isteyenler içindir.",
-      "howTitle": "Rapor nasıl alınır",
+      "howTitle": "Raporu nasıl alabilirim?",
       "how": [
         "Ücretsiz testi çözün: 24 soru, yaklaşık 10 dakika. Testi daha önce çözdüyseniz yeniden çözmeniz gerekmez: rapor mevcut sonucunuza göre hazırlanır.",
-        "Raporu, ödeme aracımız Prodamus’un güvenli ödeme sayfasında satın alın.",
+        "Ödemeyi Prodamus’un güvenli ödeme sayfasında yapın.",
         "Rapor, ödemenin hemen ardından PDF eki olarak e-postanıza gelir."
       ],
       "faqTitle": "Sık sorulan sorular",
       "faq": [
-        { "q": "Rapor bana özel mi yazılıyor, yoksa genel bir metin mi?", "a": "Rapor sizin yanıtlarınıza göre hazırlanır. Metin, on altı profilden biri olan sizin profiliniz için yazılmıştır. 2. bölümün tamamı ile 3, 5, 11, 12 ve 13. bölümlerin bazı kısımları sizin sonuçlarınıza göre değişir: dört ölçekteki yüzdelerinize, “en çok” ve “en az” işaretlerinizin sayısına ve en düşük puanı hangi ölçekte aldığınıza. Her sayfada adınız yer alır." },
-        { "q": "Rapor hangi biçimde gelir?", "a": "E-postaya ekli bir PDF dosyası olarak gelir; yaklaşık 28 A4 sayfadır. Ekrandan rahatça okunur, çıktısı da alınabilir; üç çalışma kâğıdının her biri tek sayfaya sığar." },
-        { "q": "Rapor hangi dilde?", "a": "Türkçe. Rapor çeviri değildir: doğrudan Türkçe, Türkiye’deki okur için yazılmıştır." },
+        { "q": "Rapor bana özel mi yazılıyor, yoksa genel bir metin mi?", "a": "On altı profilin her biri için ayrı bir metin hazırladık. Raporunuzda size uyan profilin açıklamasını görürsünüz. 2. bölümün tamamı ile 3, 5, 11, 12 ve 13. bölümlerin bazı kısımları yanıtlarınıza göre değişir. Bunun için dört ölçekteki yüzdelik sonuçlarınızı, “en çok” ve “en az” seçeneklerini kaç kez işaretlediğinizi ve en düşük puanı hangi ölçekte aldığınızı dikkate alırız. Her sayfada adınız yer alır." },
+        { "q": "Rapor hangi biçimde gelir?", "a": "Rapor e-postanıza ekli bir PDF dosyası olarak gelir. Premium rapor A4 boyutunda yaklaşık 28 sayfadır. Ekrandan okuyabilir ya da çıktısını alabilirsiniz. Üç çalışma kâğıdının her biri tek sayfaya sığar." },
+        { "q": "Rapor hangi dilde?", "a": "Raporunuzu Türkçe olarak alırsınız." },
         { "q": "Bu bir teşhis ya da yetenek testi mi?", "a": "Hayır. Rapor, yanıtlarınıza dayanarak davranış stilinizi anlatır. Teşhis koymaz, zekâyı ölçmez, başarıyı öngörmez." }
       ],
       "priceLabel": "Ücret",
@@ -5906,7 +5906,7 @@
         "testText": "Önce ücretsiz testi çözün: 24 soru, yaklaşık 10 dakika. Sonucunuzu ve özet raporunuzu hemen görürsünüz.",
         "testButton": "Testi çöz",
         "orderTitle": "Raporunuz {date} tarihli test sonucunuza göre hazırlanacak",
-        "orderText": "Çevrim içi ödeme şu anda kullanılamıyor. İletişim bilgilerinizi bırakın: ödeme yeniden çalışınca size e-posta göndeririz.",
+        "orderText": "Şu anda çevrim içi ödeme yapılamıyor. İletişim bilgilerinizi bırakırsanız ödeme seçeneği yeniden açıldığında size e-postayla haber veririz.",
         "orderButton": "Bilgilerimi bırak",
         "orderMsg": "Genişletilmiş DISC raporunu satın almak istiyorum. Ödeme yeniden yapılabildiğinde lütfen bana e-postayla haber verin.\n\nSonucum: {link}"
       },
@@ -5916,7 +5916,7 @@
         "emailLabel": "Rapor ve makbuz için e-posta adresi",
         "nameLabel": "Rapordaki adınız",
         "nameHint": "Adınız raporun kapağında ve sayfalarında yer alır.",
-        "nameRequired": "Lütfen adınızı yazın: raporda yer alacak.",
+        "nameRequired": "Lütfen raporda görünmesini istediğiniz adı yazın.",
         "emailPlaceholder": "E-posta adresinizi yazın",
         "button": "Satın al",
         "offer": {
@@ -5942,44 +5942,44 @@
           "button": "Raporu al",
           "back": "Kodsuz satın al",
           "wait": "Kod kontrol ediliyor…",
-          "note": "Bu kodla alınan raporun ücretini, kodu size veren ya da hediye eden kişi veya kurum zaten ödedi: sizin ödeme yapmanız gerekmez. Onayınız olmadan sonucunuzu ve e-posta adresinizi onlara iletmeyiz. “Raporu al” düğmesine bastığınızda {offer} kabul edilmiş olur.",
+          "note": "Raporun ücretini, kodu size veren kişi ya da kurum ödedi. Sizin ödeme yapmanız gerekmez. Onayınız olmadan sonucunuzu ve e-posta adresinizi bu kişi ya da kurumla paylaşmayız. “Raporu al” düğmesine bastığınızda {offer} kabul edilmiş olur.",
           "badEmail": "E-posta adresinizi kontrol edin: rapor bu adrese gönderilecek.",
           "empty": "Erişim kodunu girin.",
           "done": "Kod kabul edildi. Rapor birkaç dakika içinde {to} adresine gelecek. E-posta gelmezse istenmeyen e-posta (spam) klasörünü kontrol edin.",
-          "bad": "Böyle bir kod yok. Kodu hatasız girdiğinizi kontrol edin.",
+          "bad": "Kodu bulamadık. Lütfen doğru girdiğinizden emin olun.",
           "used": "Bu kod zaten kullanılmış. Kodu kendiniz girdiyseniz ve rapor gelmediyse {email} adresine yazın.",
-          "expired": "Kodun geçerlilik süresi dolmuş. Kodu size verenlere başvurun.",
+          "expired": "Bu kodun süresi dolmuş. Kodu size veren kişi ya da kurumla iletişime geçin.",
           "error": "Kod kontrol edilemedi. Bir dakika sonra yeniden deneyin ya da {email} adresine yazın.",
           "team": {
             "v": "team-tr-2026-11-16",
             "kicker": "Kurumdan gelen kod",
             "title": "Bu kod ekip raporu için verildi: {org}",
             "titleNoOrg": "Bu kod ekip raporu için verildi",
-            "text": "Kabul ederseniz ekip yöneticisi, şunların yer aldığı bir ekip raporu alır:",
+            "text": "Onay verirseniz ekip yöneticisine gönderilecek ekip raporunda şu bilgiler yer alır:",
             "list": [
               "adınız,",
               "DISC profiliniz,",
-              "dört ölçekteki yüzdeleriniz."
+              "dört ölçekteki yüzdelik sonuçlarınız."
             ],
-            "not": "Genişletilmiş raporunuzu, testteki yanıtlarınızı ve e-posta adresinizi iletmeyiz.",
+            "not": "Kişisel raporunuzu, testteki yanıtlarınızı ve e-posta adresinizi yöneticiyle paylaşmayız.",
             "share": "Raporu al ve sonucumu paylaş",
             "skip": "Paylaşmadan raporu al",
             "note": "Rapor her iki durumda da gelir. Onayınızı dilediğiniz zaman {email} adresine yazarak geri alabilirsiniz; yöneticiye önceden gönderilmiş bir rapor ise geri alınamaz. Düğmeye bastığınızda {offer} kabul edilmiş olur; “Raporu al ve sonucumu paylaş” düğmesiyle ayrıca bu bilgilerin kuruma iletilmesine onay vermiş olursunuz.",
             "doneShared": "Sonucunuz ekip raporunda yer alacak.",
-            "doneSkip": "Sonucunuzu iletmiyoruz. Fikrinizi değiştirirseniz {email} adresine yazın."
+            "doneSkip": "Sonucunuzu paylaşmayacağız. Fikrinizi değiştirirseniz {email} adresine yazın."
           }
         },
         "how": [
           "Ücretsiz testi çözün: 24 soru, yaklaşık 10 dakika. Testi daha önce çözdüyseniz yeniden çözmeniz gerekmez: rapor mevcut sonucunuza göre hazırlanır.",
-          "E-posta adresinizi yazıp “Satın al” düğmesine basın. Ödeme, Visa veya Mastercard kartla güvenli bir ödeme sayfasında yapılır.",
+          "E-posta adresinizi yazıp “Satın al” düğmesine basın. Ödeme, Visa veya Mastercard logolu bir kartla güvenli bir ödeme sayfasında yapılır.",
           "Rapor, ödemenin hemen ardından PDF eki olarak e-postanıza gelir. Ödeme makbuzu da aynı adrese gönderilir."
         ],
         "thanks": {
           "title": "Satın aldığınız için teşekkürler — Genişletilmiş DISC raporu",
-          "description": "Genişletilmiş DISC raporunun ödemesi: rapor ne zaman ve nereye gönderilir, e-posta gelmezse ne yapmalı.",
+          "description": "Genişletilmiş DISC raporunun ödemesinden sonra rapor ne zaman ve nereye gönderilir? E-posta gelmezse ne yapabilirsiniz?",
           "h1": "Satın aldığınız için teşekkürler",
-          "lead": "Rapor birazdan, ödeme sırasında belirttiğiniz e-posta adresine PDF eki olarak gelir.",
-          "leadEmail": "Rapor birazdan {email} adresine PDF eki olarak gelir.",
+          "lead": "Raporunuz birazdan ödeme sırasında belirttiğiniz e-posta adresine PDF eki olarak gönderilecek.",
+          "leadEmail": "Raporunuz birazdan {email} adresine PDF eki olarak gönderilecek.",
           "order": "Sipariş numarası: {order}",
           "statusWait": "Prodamus’tan ödeme onayını bekliyoruz.",
           "statusPaid": "Ödeme alındı. Raporunuz hazırlanıyor.",
@@ -5988,7 +5988,7 @@
             "label": "DISC + Big Five",
             "title": "İş yerinde size ne enerji verir?",
             "intro": "DISC, iletişim tarzınızı açıklar. Büyük Beşli testi, hangi görevlerin size uygun olduğunu ve strese nasıl tepki verdiğinizi anlamanıza yardımcı olur.",
-            "start": "Ücretsiz Big Five testine başlayın",
+            "start": "Ücretsiz Büyük Beşli testine başlayın",
             "time": "Yaklaşık 15 dakika",
             "resume": "Teste devam edin",
             "saved": "Yanıtlarınız kaydedildi",
@@ -6001,26 +6001,26 @@
             "regular": "Raporun fiyatı {regular}.",
             "standard": "Raporun normal fiyatı {regular}. Testi bitirdikten sonra {duration} içinde alırsanız yalnızca {special} ödersiniz."
           },
-          "nextTitle": "Sırada ne var",
-          "next": ["E-posta {email} adresinden gelir; konusu “Genişletilmiş DISC raporunuz” diye başlar.", "Ödeme makbuzu, Prodamus için kart ödemelerini işleyen bePaid şirketinden ayrı bir e-postayla gelir. Hesap ekstrenizde ödeme simpleway.by adıyla görünebilir.", "Rapor 13 bölümden oluşur. 1. bölümden başlayın: geri kalanının nasıl okunacağını o anlatır."],
+          "nextTitle": "Sırada ne var?",
+          "next": ["E-posta {email} adresinden gelir; konusu “Genişletilmiş DISC raporunuz” diye başlar.", "Ödeme makbuzu, Prodamus için kart ödemelerini işleyen bePaid şirketinden ayrı bir e-postayla gelir. Hesap ekstrenizde ödeme simpleway.by adıyla görünebilir.", "Rapor 13 bölümden oluşur. Önce 1. bölümü okuyun. Burada diğer bölümleri nasıl yorumlayacağınızı öğrenebilirsiniz."],
           "helpTitle": "E-posta gelmezse",
           "help": ["İstenmeyen e-posta (spam) klasörüne ve “Promosyonlar” gibi klasörlere bakın.", "E-posta yine de yoksa sipariş numaranızı belirterek {email} adresine ya da “{contact}” formu üzerinden bize yazın. Raporu yeniden göndeririz."],
           "back": "Siteye dön"
         },
         "fail": {
           "title": "Ödeme yapılamadı — Genişletilmiş DISC raporu",
-          "description": "Genişletilmiş DISC raporunun ödemesi yapılamadı: neler yapabilirsiniz ve bize nasıl ulaşabilirsiniz.",
+          "description": "Genişletilmiş DISC raporunun ödemesi tamamlanamadı. Neler yapabilirsiniz, bize nasıl ulaşabilirsiniz?",
           "h1": "Ödeme yapılamadı",
           "lead": "Siparişiniz kayıtlı. Raporunuz henüz gönderilmedi.",
           "order": "Sipariş numarası: {order}",
-          "tryTitle": "Neler yapabilirsiniz",
+          "tryTitle": "Neler yapabilirsiniz?",
           "try": ["Kart bilgilerinizi kontrol edin. Kartınızın çevrim içi ödemelere ve yurt dışı işlemlerine açık olduğundan emin olun.", "Başka bir kartla ya da başka bir ödeme yöntemiyle deneyin.", "Birkaç dakika sonra yeniden deneyin."],
           "button": "Yeniden dene",
           "charged": "Paranız yine de çekildiyse sipariş numaranızı belirterek {email} adresine ya da “{contact}” formu üzerinden bize yazın. Kontrol edip üç iş günü içinde yanıt veririz."
         },
         "remind": {
-          "subject": "Genişletilmiş DISC raporunuz ödeme bekliyor",
-          "intro": "{site} sitesinde genişletilmiş DISC raporunu satın almaya başladınız, ancak ödeme tamamlanmadı. Siparişiniz duruyor: rapor sizin sonucunuza göre, şu profil için hazırlanacak:",
+          "subject": "Genişletilmiş DISC raporunuz için ödemeyi tamamlayabilirsiniz",
+          "intro": "{site} sitesinde genişletilmiş DISC raporu için sipariş verdiniz ancak ödeme tamamlanmadı. Siparişiniz hâlâ geçerli. Test sonucunuza göre raporunuzu şu profil için hazırlayacağız:",
           "price": "Ücreti {price} USD. Ödemeden sonra rapor PDF eki olarak bu adrese, ödeme makbuzu da ayrı bir e-postayla gelir.",
           "button": "Ödemeyi tamamla",
           "valid": "Bağlantı, Prodamus’un güvenli ödeme sayfasını açar ve {date} tarihine kadar geçerlidir.",
@@ -6028,40 +6028,40 @@
         }
       },
       "pdf": {
-        "lead": "Özet rapor “Tipim ne?” sorusunu yanıtlar; genişletilmiş rapor ise “Bununla ne yapacağım?” sorusunu.",
+        "lead": "Özet rapor DISC profilinizi açıklar. Genişletilmiş rapor ise bu bilgiyi nasıl kullanabileceğinizi gösterir.",
         "facts": [
           ["28", "sayfa"],
           ["13", "bölüm"],
           ["5", "alıştırma"],
           ["3", "çalışma kâğıdı"]
         ],
-        "list": ["Puanlarınız ne anlama geliyor", "Diğer profillerle nasıl çalışılır", "Daha verimli olmak için pratik öneriler"],
+        "list": ["Puanlarınız ne anlama geliyor?", "Farklı profillere sahip kişilerle nasıl çalışabilirsiniz?", "Daha verimli olmak için pratik öneriler"],
         "sheets": [2, 4],
         "where": "Ayrıntılı bilgi ve sipariş:"
       },
       "block": {
         "eyebrow": "Genişletilmiş rapor",
         "title": "Profilinizi daha yakından tanıyın: 25 sayfayı aşan ayrıntılı analiz",
-        "hook": "En düşük ölçeğiniz {name} ({k}): %{pct}. Genişletilmiş rapor bunun ne anlama geldiğini ve bunun üzerinde nasıl çalışabileceğinizi anlatır.",
+        "hook": "En düşük puanınızı {name} ({k}) ölçeğinde aldınız (%{pct}). Genişletilmiş raporda bu sonucun anlamını ve bu alanda neler yapabileceğinizi görebilirsiniz.",
         "list": [
-          "Dört puanınızın her biri ne anlama geliyor",
+          "Dört ölçekteki puanlarınız ne anlama geliyor?",
           "Beş kör nokta ve bunlar üzerinde çalışmak için beş alıştırma",
-          "Farklı tiplerden insanlarla nasıl iletişim kurulur: yöntemler ve hazır cümleler",
+          "Farklı profillere sahip kişilerle iletişim kurmak için yöntemler ve örnek cümleler",
           "30 günlük gelişim planı"
         ],
         "screen": {
-          "title": "Özet rapor nasıl biri olduğunuzu gösterir. Genişletilmiş rapor ise bununla iş hayatında ne yapacağınızı",
-          "hook": "En düşük ölçeğiniz {k} ({name}): %{pct}. Raporda bu ayrıntılı olarak ele alınıyor: tavsiyelerin bir kısmı, en düşük ölçeği bu olan kişiler için özel olarak yazıldı.",
+          "title": "Özet rapor profilinizi tanıtır. Genişletilmiş rapor bu bilgiyi iş hayatında nasıl kullanabileceğinizi gösterir.",
+          "hook": "En düşük puanınızı {k} ({name}) ölçeğinde aldınız (%{pct}). Raporda bu sonucu ayrıntılı olarak ele alıyor ve size bu ölçeğe özel öneriler sunuyoruz.",
           "nameLower": false,
-          "onlyTitle": "Ücretsiz raporda olmayan, genişletilmiş raporda olanlar:",
-          "jump": {"text": "Bu özellikleri iş hayatında nasıl kullanacağınız genişletilmiş raporda", "button": "Raporda neler var"},
+          "onlyTitle": "Genişletilmiş raporda ayrıca şunlar var:",
+          "jump": {"text": "Genişletilmiş raporda bu özelliklerinizden iş hayatında nasıl yararlanabileceğinizi görebilirsiniz.", "button": "Raporda neler var?"},
           "only": [
-            ["Başkaları sizi nasıl görüyor", "ilk izlenim, beş kör nokta ve her birini nasıl sınayacağınız"],
+            ["Başkaları sizi nasıl görüyor?", "ilk izlenim, beş kör nokta ve her birini nasıl sınayacağınız"],
             ["Yöneticinizle konuşmak", "yöneticiniz D, I, S veya C stilindeyse sonuçları nasıl sunacağınız, nasıl itiraz edeceğiniz ve nasıl iletişim kuracağınız"],
-            ["Karşınızdakinin stili", "bir kişinin stilini nasıl tanıyacağınız ve her stille konuşmak için hazır bir cümle: D, I, S ve C"],
-            ["Kariyer", "en güçlü olduğunuz alanlar, sizi tuzağa düşüren görevler ve bir rolün size uymadığını gösteren işaretler"],
+            ["Karşınızdakinin stili", "bir kişinin stilini nasıl tanıyacağınız ve D, I, S ve C stillerinin her biri için birer örnek cümle"],
+            ["Kariyer", "en güçlü olduğunuz alanlar, sizi zorlayabilecek görevler ve bir rolün size uymadığını gösteren işaretler"],
             ["Çatışma", "üç tipik senaryo ve o anda atılacak beş adım"],
-            ["Üç çalışma kâğıdı", "30 günlük plan, tek sayfada işin özü ve iş arkadaşlarınız için “Benimle nasıl çalışılır” sayfası"]
+            ["Üç çalışma kâğıdı", "30 günlük plan, tek sayfada işin özü ve iş arkadaşlarınız için “Benimle nasıl çalışılır?” sayfası"]
           ]
         },
         "sample": "Hayalî bir katılımcı için hazırlanmış rapordan sayfalar",
@@ -6072,17 +6072,17 @@
       "promo": {
         "hooks": {
           "low": "En düşük puanınızı {k} ({name}) ölçeğinde aldınız (%{pct}). Bu ne anlama geliyor?",
-          "flat": "Dengeli profiliniz: ne anlama geliyor ve nasıl okunmalı",
-          "moderate": "Ana stiliniz {k} yalnızca %{pct} (belirgin ama güçlü değil): açıklama nasıl okunmalı",
-          "pairMid": "{a} + {b} birleşimi: size ne kazandırıyor ve saf {a} profilinden farkı ne",
-          "pairClose": "{a} ve {b} stilleriniz neredeyse eşit: harflerin sırası ne kadar kesin",
-          "pairEqual": "{a} ve {b} stilleriniz eşit: neden önce {a} yazılıyor",
-          "pairEdge": "{b} tek bir yanıt farkıyla ikincil stiliniz oldu: bu sizin için ne anlama geliyor",
-          "pureHigh": "{k} %{pct}, ama ikincil stil değil: “saf” profil ne demek",
-          "layersDiff": "Uyarlanmış stiliniz ({a}) doğal stilinizden ({b}) farklı: bunun size maliyeti ne",
-          "layersSame": "Uyarlanmış stiliniz ve doğal stiliniz örtüşüyor ({k}): avantajı ve riski"
+          "flat": "Dengeli bir profiliniz var. Bunu nasıl yorumlayabilirsiniz?",
+          "moderate": "Ana stiliniz {k} (%{pct}) öne çıkıyor ama çok baskın değil. Bunu nasıl yorumlayabilirsiniz?",
+          "pairMid": "{a} ve {b} birleşimi size ne kazandırıyor? Yalnızca {a} stilinin öne çıktığı bir profilden farkı ne?",
+          "pairClose": "{a} ve {b} puanlarınız birbirine çok yakın. Harflerin sırası ne kadar belirleyici?",
+          "pairEqual": "{a} ve {b} puanlarınız eşit. Neden önce {a} yazılıyor?",
+          "pairEdge": "{b} tek bir yanıt farkıyla ikincil stiliniz oldu. Bu sizin için ne anlama geliyor?",
+          "pureHigh": "{k} puanınız %{pct} olmasına rağmen ikincil stiliniz yok. Tek harfli profil ne anlama geliyor?",
+          "layersDiff": "Uyarlanmış stiliniz ({a}) doğal stilinizden ({b}) farklı. Bu fark sizi nasıl zorlayabilir?",
+          "layersSame": "Uyarlanmış stilinizle doğal stiliniz örtüşüyor ({k}). Bunun avantajı ve riski ne?"
         },
-        "tail": "Toplam 13 bölüm; beş alıştırma ve 30 günlük plan da içinde.",
+        "tail": "Raporda toplam 13 bölüm, beş alıştırma ve 30 günlük bir plan var.",
         "button": "Kişiye özel genişletilmiş raporu satın al — {price} USD",
         "close": "Gizle",
         "homeLabel": "{date} tarihli sonucunuz",
@@ -6393,12 +6393,12 @@
       }
     },
     "pair": {
-      "title": "İki kişilik DISC — DISC testine göre iki kişi hakkında rapor",
-      "description": "DISC testi sonuçlarına göre iki kişi hakkında bir rapor: birbirinizi nasıl gördüğünüz, sürtüşmenin nerede çıkacağı ve iş yerinde de özel hayatta da nasıl anlaşabileceğiniz. İkiliniz için yazılır, 24 saat içinde gelir.",
+      "title": "İki kişilik DISC — İkinizin test sonuçlarına göre hazırlanan rapor",
+      "description": "İkinizin DISC sonuçlarına göre hazırlanan raporda birbirinizi nasıl algılayabileceğinizi, nerelerde zorlanabileceğinizi ve işte ya da özel hayatınızda nasıl anlaşabileceğinizi keşfedin. Rapor 24 saat içinde e-postanıza gelir.",
       "name": "“İki kişilik DISC” raporu",
       "eyebrow": "Yeni rapor",
       "h1": "İki kişilik DISC",
-      "lead": "İki kişinin DISC testi sonuçlarına dayanan bir rapor: birbirinizi nasıl gördüğünüz, sürtüşmenin nerede çıkacağı ve iş yerinde de özel hayatta da nasıl anlaşabileceğiniz. Rapor, ikinizin dört ölçeğinin tamamına bakılarak sizin ikiliniz için yazılır.",
+      "lead": "Birbirinizi nasıl algılıyorsunuz? Hangi konularda anlaşmazlık yaşayabilirsiniz? İşte ve özel hayatınızda nasıl daha iyi anlaşabilirsiniz? Bu raporu ikinizin de dört DISC ölçeğindeki puanlarına göre hazırlıyoruz.",
       "facts": [
         "Yaklaşık 22 sayfalık PDF",
         "İş ve özel hayat",
@@ -6407,33 +6407,33 @@
       ],
       "cta": "İkinci kişiyi davet et",
       "ctaTest": "Teste başla",
-      "howTitle": "Nasıl işler",
+      "howTitle": "Nasıl işliyor?",
       "how": [
         ["Testi çözün ve ikinci kişiyi davet edin", "“Davet et” düğmesi sonuç ekranınızda ve bu sayfada: bağlantıyı bir mesajlaşma uygulamasıyla gönderebilir ya da kopyalayabilirsiniz."],
-        ["İkinci kişi testi çözer", "Ücretsiz, yaklaşık 10 dakika. Sonunda kendi sonucunu size göstermeyi kabul ettiğini işaretler; bu onay olmadan karşılaştırma yapılmaz."],
-        ["Karşılaştırma ve rapor", "Karşılaştırma sayfasında profilleriniz yan yana durur, ikiliniz hakkında ücretsiz bir açıklama da yer alır. Raporu da orada sipariş edebilirsiniz: 24 saat içinde e-postanıza gelir, bir kopyasını ikinci katılımcıya da gönderebilirsiniz."]
+        ["İkinci kişi testi çözer", "Test ücretsizdir ve yaklaşık 10 dakika sürer. Davet ettiğiniz kişi, testin sonunda sonucunu sizinle paylaşmak isterse onay kutusunu işaretler. Bu onay olmadan karşılaştırma yapılmaz."],
+        ["Karşılaştırma ve rapor", "Karşılaştırma sayfasında profillerinizi yan yana görebilir ve size dair kısa bir yorumu ücretsiz okuyabilirsiniz. Raporu aynı sayfadan sipariş edebilirsiniz. Rapor 24 saat içinde e-postanıza gelir. İsterseniz diğer katılımcıya da bir kopyasını gönderebilirsiniz."]
       ],
-      "insideTitle": "Raporda neler var",
+      "insideTitle": "Raporda neler var?",
       "inside": [
-        ["İki profil yan yana", "ikinizin ölçekleri tek grafikte: nerede benzediğiniz, nerede en çok ayrıldığınız ve bunun ikiliniz için ne anlama geldiği."],
+        ["İki profil yan yana", "ikinizin de sonuçları tek grafikte. Hangi yönlerden birbirinize benziyorsunuz? En büyük fark nerede ve bu sizin için ne anlama geliyor?"],
         ["Birbirinize kattıklarınız", "birbirinizi nasıl tamamladığınız ve hangi işlerde birlikte en güçlü olduğunuz."],
-        ["Birbirinizi nasıl görüyorsunuz", "her birinizin ötekinde fark ettikleri ve bunların ardında gerçekte ne olduğu."],
-        ["Beş sürtüşme durumu", "iş yerinde ve evde nasıl göründükleri, her birinizin ne hissettiği ve neyin işe yaradığı."],
-        ["Konuşmak, karar vermek, tartışmak", "her biriniz için kurallar ve hazır cümleler, birlikte karar vermek, bir tartışmayı durdurmak."],
-        ["İş ve özel hayat", "iş arkadaşları ile yönetici ve çalışan için, ayrıca çiftler, arkadaşlar ve aileler için ayrı bölümler."],
+        ["Birbirinizi nasıl görüyorsunuz?", "birbirinizde neleri fark edebileceğiniz ve bu davranışların olası nedenleri."],
+        ["Anlaşmazlık yaşayabileceğiniz beş durum", "bu durumların işte ve evde nasıl yaşanabileceği, her birinizin neler hissedebileceği ve nelerin işe yarayabileceği."],
+        ["Konuşmak, karar vermek, tartışmak", "her biriniz için öneriler ve örnek cümleler, birlikte karar vermenin ve tartışmayı büyümeden durdurmanın yolları."],
+        ["İş ve özel hayat", "iş arkadaşları, yöneticiler ve çalışanları, çiftler, arkadaşlar ve aileler için ayrı bölümler."],
         ["Çalışma kâğıtları", "“Aramızdaki anlaşma”, ikiniz için 30 günlük plan ve tek sayfada işin özü."]
       ],
       "sheetsTitle": "Örnek sayfalar",
       "sheetAlt": "“İki kişilik DISC” raporu örneğinin {n}. sayfası",
-      "forTitle": "Kimler için",
+      "forTitle": "Bu rapor kimler için?",
       "for": [
         ["İş arkadaşları", "İşi nasıl paylaşacağınız, toplantıları nasıl yürüteceğiniz ve birbirinizi kırmadan işe dair nasıl tartışacağınız."],
         ["Yönetici ve çalışan", "Görev vermek, geri bildirimde bulunmak ve aynı fikirde olmadığınızı söylemek."],
-        ["Çiftler", "Ev düzeni, para, tatil, ilgi ve kırgınlıklar: stilleriniz evde nasıl ortaya çıkıyor."],
-        ["Arkadaşlar ve aile", "İlişkinin “biri karar verir, öteki uyar” düzenine dönüşmemesi için."]
+        ["Çiftler", "Ev işleri, para, tatil, ilgi ve kırgınlıklar söz konusu olduğunda davranış tarzlarınız ilişkinize nasıl yansıyor?"],
+        ["Arkadaşlar ve aile", "İlişkinizde hep aynı kişinin karar vermesini ve diğerinin bu kararlara uymasını nasıl önleyebilirsiniz?"]
       ],
-      "madeTitle": "Rapor nasıl hazırlanır",
-      "made": "Rapor hazır parçalardan derlenmez, ikiliniz için yazılır. Metni, editör ekibinin kurallarına göre yapay zekâ yazar ve yalnızca anonim verilere dayanır: ikinizin profilleri ve puanları, adlarınız ve adresleriniz olmadan. Yazılım metni kontrol eder ve adlarınızın yer aldığı PDF’i oluşturur; rapor gönderilmeden önce bir insan onu baştan sona okur. Ayrıntılar {howMade} sayfasında.",
+      "madeTitle": "Rapor nasıl hazırlanır?",
+      "made": "Raporu hazır metinleri birleştirmeden, ikinize özel olarak hazırlarız. Yapay zekâ metni editörlerimizin belirlediği kurallara göre yazar. Yalnızca anonim verileri, yani ikinizin profillerini ve puanlarını kullanır. Adlarınız ve e-posta adresleriniz yapay zekâya iletilmez. Yazılım metni kontrol eder ve adlarınızın yer aldığı PDF dosyasını oluşturur. Göndermeden önce ekibimizden biri raporu baştan sona okur. Ayrıntılar {howMade} sayfasında.",
       "limits": "Rapor duyguları ve yetenekleri değil, davranış stilini anlatır. Uyumunuzu değerlendirmez; işe alma, işten çıkarma ve ücretle ilgili kararlarda kullanılamaz.",
       "inviteTitle": "İkinci kişiyi davet edin",
       "inviteText": "Sonuçlarınızı karşılaştırmak istediğiniz kişiye bağlantıyı gönderin. Adınızı ve özet sonucunuzu görecek.",
@@ -6451,14 +6451,14 @@
         },
         {
           "q": "Sonucumu kim görecek?",
-          "a": "Daveti ya da karşılaştırma bağlantısını gönderdiğiniz kişi: adınızı ve özet sonucunuzu. E-posta adresiniz bağlantılarda yer almaz. Raporu, siparişi veren kişi ve — adresini belirttiyse — ikinci katılımcı alır."
+          "a": "Davet ya da karşılaştırma bağlantısını gönderdiğiniz kişi adınızı ve özet sonucunuzu görür. E-posta adresiniz bağlantılarda yer almaz. Raporu sipariş veren kişiye göndeririz. Siparişte diğer katılımcının da e-posta adresi belirtilmişse ona da bir kopya göndeririz."
         },
         {
           "q": "Ücreti ne kadar, ne zaman gelir?",
-          "a": "{price} USD; bu e-posta adresiyle daha önce genişletilmiş rapor satın aldıysanız {owner} USD. Rapor, ödemeden sonra 24 saat içinde e-postanıza gelir: ikiliniz için yazılır ve gönderilmeden önce bir insan tarafından okunur."
+          "a": "{price} USD. Bu e-posta adresiyle daha önce genişletilmiş rapor satın aldıysanız fiyat {owner} USD olur. Raporu ikinize özel olarak hazırlarız. Ekibimizden biri metni baştan sona okuduktan sonra raporu ödemeden itibaren 24 saat içinde e-posta adresinize göndeririz."
         },
         {
-          "q": "İş arkadaşı değil de çiftsek bize uyar mı?",
+          "q": "Bu rapor çiftler için de uygun mu?",
           "a": "Evet. Raporda hem iş hem özel hayat hakkında bölümler var; sipariş verirken aranızdaki ilişkiyi belirtebilirsiniz, rapor da buna ağırlık verir."
         }
       ],
@@ -6466,18 +6466,18 @@
       "howMadeLink": "“Raporların hazırlanışı”",
       "services": {
         "name": "İki kişilik DISC",
-        "text": "DISC testi sonuçlarına göre iki kişi hakkında bir rapor: birbirinizi nasıl gördüğünüz, sürtüşmenin nerede çıkacağı ve iş yerinde de özel hayatta da nasıl anlaşabileceğiniz. 24 saat içinde gelir.",
+        "text": "DISC sonuçlarınıza göre birbirinizi nasıl algılayabileceğinizi, hangi konularda zorlanabileceğinizi ve işte ya da özel hayatınızda nasıl daha iyi anlaşabileceğinizi keşfedin. Rapor 24 saat içinde e-postanıza gelir.",
         "more": "İki kişilik rapor hakkında daha fazla bilgi",
         "price": "{price} USD"
       },
       "invite": {
         "eyebrow": "Davet",
         "title": "{name} sizi DISC testine davet ediyor",
-        "text": "Test ücretsiz, yaklaşık 10 dakika sürer. Ardından kendi sonucunuzu, kabul ederseniz iki profilin karşılaştırmasını da görürsünüz: birlikte nasıl çalıştığınızı ve iletişim kurduğunuzu.",
+        "text": "Test ücretsizdir ve yaklaşık 10 dakika sürer. Testin sonunda kendi sonucunuzu görürsünüz. Onay verirseniz iki profilin karşılaştırmasını da görebilir, birlikte nasıl çalıştığınızı ve iletişim kurduğunuzu inceleyebilirsiniz.",
         "profile": "{name} — “{profile}” profili",
         "start": "Teste başla",
         "haveTitle": "Testi bu cihazda daha önce çözdünüz mü?",
-        "haveText": "Testi yeniden çözmeden o sonuçla karşılaştırabilirsiniz.",
+        "haveText": "Testi yeniden çözmeden önceki sonucunuzu kullanabilirsiniz.",
         "consent": "Sonucumun ve adımın beni davet eden kişiye ({name}) gösterilmesine ve sipariş edilirse “İki kişilik DISC” raporu için kullanılmasına izin veriyorum",
         "compare": "Sonucumla karşılaştır",
         "needConsent": "Karşılaştırmayı görmek için onay kutusunu işaretleyin.",
@@ -6488,17 +6488,17 @@
       },
       "result": {
         "eyebrow": "İki kişilik DISC",
-        "title": "Testi ikinci bir kişiyle çözün: bir iş arkadaşınızla, partnerinizle ya da bir arkadaşınızla",
-        "text": "İkinci kişiyi teste davet edin ve birlikte nasıl daha verimli çalışıp iletişim kurabileceğinizi öğrenin:",
+        "title": "Bir iş arkadaşınızı, partnerinizi ya da bir arkadaşınızı DISC testine davet edin",
+        "text": "Sonuçlarınıza göre şu konularda öneriler alın:",
         "points": [
           "hangi işlerde birlikte daha güçlü olduğunuzu, hangilerini bölüşmenin daha iyi olacağını",
-          "sürtüşmenin nerede çıkacağını ve onu aşmaya neyin yardımcı olduğunu",
-          "her birinizin duyulması için birbirinizle nasıl konuşacağınızı: ikiniz için hazır cümleler",
+          "hangi konularda anlaşmazlık yaşayabileceğinizi ve bunları nasıl çözebileceğinizi",
+          "birbirinizi daha iyi anlamak için hangi cümleleri kullanabileceğinizi",
           "ortak kararları nasıl vereceğinizi ve bir tartışmayı büyümeden nasıl durduracağınızı",
           "iş yerinde ve özel hayatta ikinizin nelere dikkat etmesi gerektiğini"
         ],
         "button": "İkinci kişiyi davet et",
-        "more": "Raporda neler var",
+        "more": "Raporda neler var?",
         "dlgTitle": "Teste davet et",
         "compareTitle": "Sonuçları karşılaştırın: siz ve {name}",
         "compareText": "{name} sizi DISC testi sonuçlarınızı karşılaştırmaya davet ediyor.",
@@ -6509,20 +6509,20 @@
       },
       "compat": {
         "eyebrow": "İki kişilik DISC",
-        "title": "Peki sizin ikilinizde durum ne?",
-        "text": "Bu açıklama, ana stilleri {a} ve {b} olan her iki kişi için geçerlidir.",
-        "textSame": "Bu açıklama, ana stili {a} olan her iki kişi için geçerlidir.",
-        "more": "Sizin ikilinizde işlerin nasıl yürüdüğünü — ikinizin tüm ölçeklerine göre, sürtüşme durumları, hazır cümleler, iş ve özel hayat bölümleriyle — “İki kişilik DISC” raporu ayrıntılı olarak anlatır.",
-        "note": "İkiniz de testi çözersiniz, ardından raporu sipariş edersiniz: yaklaşık 22 sayfalık PDF, 24 saat içinde, {price} USD.",
+        "title": "Peki bu, sizin için ne anlama geliyor?",
+        "text": "Bu açıklama, birinin ana stili {a}, diğerininki {b} olan tüm ikililer için geçerlidir.",
+        "textSame": "Bu açıklama, her iki kişinin de ana stilinin {a} olduğu tüm ikililer için geçerlidir.",
+        "more": "“İki kişilik DISC” raporunda tüm ölçeklerdeki sonuçlarınızı birlikte ele alıyoruz. İşte ve özel hayatınızda karşılaşabileceğiniz anlaşmazlıklara ayrı bölümler ayırıyor, kullanabileceğiniz örnek cümleler sunuyoruz.",
+        "note": "İkiniz de testi tamamladıktan sonra raporu sipariş edebilirsiniz. Yaklaşık 22 sayfalık PDF dosyası 24 saat içinde e-postanıza gelir. Fiyatı {price} USD.",
         "button": "İkinci kişiyi davet et",
         "link": "Rapor hakkında daha fazla bilgi"
       },
       "compare": {
         "title": "{a} ve {b}",
         "lead": "Burada iki DISC profilini ücretsiz karşılaştırabilirsiniz. “İki kişilik DISC” raporunda ise stillerinizin günlük hayatınıza nasıl yansıdığını ayrıntılı olarak görebilirsiniz.",
-        "legend": "Dolu çubuk {a}, çerçeveli çubuk {b}. Ölçeğin ortası (%50) bir çizgiyle işaretlidir.",
+        "legend": "Dolu çubuk {a}, çerçeveli çubuk ise {b} için sonuçları gösterir. Çizgi, ölçeğin orta noktasını (%50) belirtir.",
         "profiles": "Profiller",
-        "pairTitle": "Kısaca ikiniz",
+        "pairTitle": "Kısaca profilleriniz",
         "closeTitle": "Benzer yönleriniz",
         "close": "Puanlarınızın birbirinden en fazla 15 puan farklı olduğu ölçekler: {list}. Bu konularda birbirinizi daha kolay anlayabilirsiniz.",
         "closeNone": "Her ölçekte puanlarınız arasındaki fark 15 puandan fazla. Birlikte nasıl hareket edeceğinizi önceden konuşmanız yararlı olabilir.",
@@ -6534,7 +6534,7 @@
           "text": "Yukarıdaki kısa açıklama, sizinle aynı ana stil birleşimine sahip tüm ikililer için geçerlidir. Ayrıntılı raporda her birinizin sonuçlarını ayrı ayrı ele alırız.",
           "items": [
             ["İkinize özel değerlendirme", "her birinizin dört ölçekteki puanları, ana stili ve ikincil stili dikkate alınır"],
-            ["Anlaşmazlık yaşayabileceğiniz beş durum", "her birinin iş yerinde ve evde nasıl göründüğü, her birinizin ne hissettiği ve neyin işe yaradığı"],
+            ["Anlaşmazlık yaşayabileceğiniz beş durum", "bu durumların işte ve evde nasıl yaşanabileceği, her birinizin neler hissedebileceği ve nelerin işe yarayabileceği"],
             ["Her biriniz için hazır cümleler", "her birinize özel konuşma ve yazışma önerileri, söze nasıl başlayabileceğinizi gösteren örnekler"],
             ["Birlikte karar vermek ve tartışmayı durdurmak", "birlikte karar vermeden önce sorulacak üç soru ve aranızdaki tartışmanın nasıl büyüdüğüne, onu nasıl durdurabileceğinize dair öneriler"],
             ["İş ve özel hayat", "aranızdaki ilişkiye göre ayrı bölümler: iş arkadaşları, yönetici ve çalışan, çift, arkadaşlar ya da aile"],
@@ -6543,7 +6543,7 @@
           ]
         },
         "shareTitle": "Bu sayfayı sonuçlarınızı karşılaştırdığınız kişiye gönderin",
-        "shareText": "Bağlantı aynı karşılaştırmayı açar. İçinde ikinizin adı ve özet sonuçları var, e-posta adresleri yok.",
+        "shareText": "Bağlantı aynı karşılaştırmayı açar. Bağlantıda ikinizin de adı ve sonuç özeti yer alır. E-posta adresleriniz yer almaz.",
         "copy": "Bağlantıyı kopyala",
         "copied": "Bağlantı kopyalandı",
         "share": "Paylaş",
@@ -6562,18 +6562,18 @@
         "emailHint": "Rapor ve ödeme makbuzu bu adrese gelir.",
         "copyLabel": "İkinci katılımcının e-posta adresi",
         "copyOptional": "(isteğe bağlı)",
-        "copyHint": "Raporun bir kopyasını göndeririz. Yalnızca bu kişi e-posta almayı kabul ediyorsa yazın.",
+        "copyHint": "Diğer katılımcıya da raporun bir kopyasını göndeririz. E-posta adresini yalnızca kendisi kabul ediyorsa girin.",
         "relTitle": "Aranızdaki ilişki",
         "relHint": "Raporda hem iş hem özel hayat hakkında bölümler var; yanıtınız raporun neye ağırlık vereceğini belirler.",
         "rels": [
-          ["colleagues", "Eşit konumda iş arkadaşları"],
-          ["boss", "Biri ötekinin yöneticisi"],
+          ["colleagues", "Aynı düzeyde çalışan iş arkadaşları"],
+          ["boss", "Birimiz diğerinin yöneticisi"],
           ["couple", "Çift"],
           ["friends", "Arkadaş"],
           ["family", "Akraba"],
           ["", "Belirtmek istemiyorum"]
         ],
-        "leadTitle": "Yönetici kim",
+        "leadTitle": "Yönetici hanginiz?",
         "priceNote": "Bu e-posta adresiyle daha önce genişletilmiş rapor satın aldıysanız ücret {owner} USD olur: “Satın al” düğmesine bastıktan sonra yeniden hesaplanır.",
         "agree": "{offer} metnini kabul ediyorum",
         "buy": "Satın al · {price} USD",
@@ -6581,7 +6581,7 @@
         "when": "Rapor, ödemeden sonra 24 saat içinde e-postanıza gelir.",
         "badEmail": "E-posta adresinizi kontrol edin.",
         "badCopy": "İkinci katılımcının adresini kontrol edin.",
-        "needAgree": "Satış koşullarını kabul ettiğinizi işaretleyin.",
+        "needAgree": "Satış koşullarını kabul ediyorsanız ilgili kutuyu işaretleyin.",
         "needLead": "Yöneticinin kim olduğunu belirtin.",
         "nameA": "Dolu çubuktaki kişinin adı ({profile})",
         "nameB": "Çerçeveli çubuktaki kişinin adı ({profile})",
@@ -6602,22 +6602,22 @@
         "paidSubject": "Ödeme alındı: “İki kişilik DISC” raporu 24 saat içinde geliyor",
         "paidIntro": "“İki kişilik DISC” raporunu sipariş ettiğiniz için teşekkür ederiz. Katılımcılar: {a} ve {b}.",
         "paidWhen": "Rapor, ödemeden sonra 24 saat içinde bu adrese gelecek.",
-        "paidCopy": "Bir kopyası, belirttiğiniz adrese, ikinci katılımcıya da gönderilecek.",
-        "paidMeanwhile": "Rapor ikiliniz için yazılıyor: ikinizin tüm ölçeklerine ve aranızdaki ilişkiye göre. Gönderilmeden önce bir insan tarafından okunur.",
+        "paidCopy": "Raporun bir kopyasını diğer katılımcı için belirttiğiniz adrese de göndereceğiz.",
+        "paidMeanwhile": "Raporu ikinizin de tüm ölçeklerdeki puanlarını ve aranızdaki ilişkiyi dikkate alarak hazırlıyoruz. Göndermeden önce ekibimizden biri raporu baştan sona okuyacak.",
         "question": "Sorularınız için bu e-postayı yanıtlayabilir ya da {email} adresine yazabilirsiniz.",
         "bye": "disc-test.org ekibi",
         "order": "Sipariş {order} ·",
         "subject": "“İki kişilik DISC” raporu: {a} ve {b}",
         "intro": "“İki kişilik DISC” raporunuz hazır; ekte PDF olarak yer alıyor. Katılımcılar: {a} ve {b}.",
-        "copyIntro": "Bu, “İki kişilik DISC” raporunun bir kopyası; rapor ekte PDF olarak yer alıyor. Katılımcılar: {a} ve {b}. Rapor, DISC testi sonuçlarına göre disc-test.org sitesinde sipariş edildi: iki katılımcı da bu rapor için sonuçlarını göstermeyi kabul etti.",
-        "howTitle": "Nasıl okunur",
+        "copyIntro": "Ekte “İki kişilik DISC” raporunun bir kopyasını PDF olarak bulabilirsiniz. Katılımcılar: {a} ve {b}. Rapor disc-test.org sitesinden sipariş edildi. Her iki katılımcı da raporun hazırlanması için DISC testi sonuçlarının paylaşılmasına izin verdi.",
+        "howTitle": "Raporu nasıl okuyabilirsiniz?",
         "how": [
-          "Önce her biriniz kendi başına, sonra birlikte.",
-          "1–8. bölümler her türlü işte ikinizi anlatır; 9. bölüm iş hayatı, 10. bölüm özel hayat hakkındadır.",
+          "Önce ayrı ayrı, sonra birlikte okuyun.",
+          "1–8. bölümlerde genel olarak nasıl etkileşim kurduğunuz anlatılıyor. 9. bölüm iş hayatınıza, 10. bölüm ise özel hayatınıza ayrıldı.",
           "11. bölümdeki “Aramızdaki anlaşma” ile başlayın: ikinizin yirmi dakikasını alır."
         ],
         "copySent": "Raporun bir kopyası ikinci katılımcıya gönderildi.",
-        "copyWhy": "Bu e-postayı, rapor sipariş edilirken adresiniz belirtildiği için aldınız. Burada bir abonelik yok: başka e-posta gelmeyecek.",
+        "copyWhy": "Siparişte e-posta adresiniz belirtildiği için bu raporu aldınız. Herhangi bir abonelik başlatılmadı. Size başka e-posta göndermeyeceğiz.",
         "noName": [
           "1. katılımcı",
           "2. katılımcı"
@@ -6638,11 +6638,11 @@
       ],
       "cta": "Sertifikaları seç",
       "sampleLink": "Örneği gör",
-      "whoTitle": "Kimlere hediye edebilirsiniz",
+      "whoTitle": "Kimlere hediye edebilirsiniz?",
       "who": [
         [
           "İş arkadaşlarınıza ve ekibinize",
-          "doğum gününde, bayramda ya da özel bir günde, bir projenin sonunda veya şirketteki ilk yılın şerefine"
+          "doğum günlerinde, bayramlarda ve özel günlerde, bir projenin bitiminde veya şirketteki ilk yıllarını kutlamak için"
         ],
         [
           "Yeni çalışanlara",
@@ -6657,7 +6657,7 @@
           "iş arayanlara, rol değiştirenlere ya da kendini daha iyi tanımak isteyenlere"
         ]
       ],
-      "sampleTitle": "Sertifika nasıl görünüyor",
+      "sampleTitle": "Sertifika nasıl görünüyor?",
       "sampleText": "Her sertifika A4 boyutunda ayrı bir PDF dosyasıdır: iletebilir, yazdırabilir ya da elden verebilirsiniz. Üzerinde kod, QR kod ve kısa bir kullanım talimatı bulunur; alıcının başka bir şey araması gerekmez.",
       "tabsLabel": "Sertifika türü",
       "tabs": [
@@ -6672,18 +6672,18 @@
       "ticks": [
         [
           "Kod kolayca kopyalanır.",
-          "Dosyada kod düz metin olarak yer alır: seçip kopyalayın — girerken tireler ve boşluklar sorun çıkarmaz."
+          "Dosyadaki kodu seçip kopyalayabilirsiniz. Kodu girerken tireleri ve boşlukları kullanmak zorunda değilsiniz."
         ],
         [
           "Hatta kopyalamanız bile gerekmez.",
-          "PDF’teki koda tıklayın ya da telefonunuzun kamerasını QR koda tutun — site, kod girilmiş hâlde açılır."
+          "PDF’teki koda tıklayın ya da telefonunuzun kamerasıyla QR kodunu okutun. Site açıldığında kodunuz ilgili alana otomatik olarak girilmiş olur."
         ],
         [
           "Bir kod, bir rapor.",
           "Kod {months} ay geçerlidir ve sitenin tüm dil sürümlerinde çalışır: rapor, kodun girildiği dilde gelir."
         ]
       ],
-      "howTitle": "Sertifika nasıl kullanılır",
+      "howTitle": "Sertifika nasıl kullanılır?",
       "howLead": "Bu talimatı alıcıya iletebilirsiniz — aynısı sertifikanın üzerinde de yazılı.",
       "how": [
         [
@@ -6711,13 +6711,13 @@
         "emailSample": "elif@example.com"
       },
       "howNote": "Siteyi sertifikadaki bağlantıdan ya da QR koddan açarsanız kod kendiliğinden girilir — geriye testi çözmek ve e-posta adresinizi yazmak kalır. Testi daha önce çözdüyseniz sonucunuzu açın (bağlantısı sonuç e-postanızda bulunur) ve kodu orada girin.",
-      "getTitle": "Alıcı ne alacak",
-      "getLead": "Genişletilmiş DISC raporu: kendi profili hakkında 25 sayfayı aşan, her sayfasında alıcının adının yazdığı bir rapor. Ücretsiz raporda olmayan, genişletilmiş raporda olanlar:",
+      "getTitle": "Hediyeyi alan kişiye ne göndereceğiz?",
+      "getLead": "Kendi DISC profilini açıklayan, 25 sayfayı aşan genişletilmiş bir rapor. Her sayfada alıcının adı yer alır. Genişletilmiş raporda ayrıca şunlar var:",
       "sheetAlt": "Genişletilmiş rapor örneğinin {n}. sayfası",
       "more": "Genişletilmiş rapor hakkında daha fazla bilgi",
       "order": {
         "title": "Sertifika siparişi",
-        "qtyTitle": "Kaç sertifika",
+        "qtyTitle": "Kaç sertifika istiyorsunuz?",
         "less": "Azalt",
         "moreBtn": "Artır",
         "qtyLabel": "Sertifika sayısı",
@@ -6742,7 +6742,7 @@
             "Her sertifikaya alıcının adını yazarız"
           ]
         ],
-        "toTitle": "Sertifikalar nereye gönderilsin",
+        "toTitle": "Sertifikalar nereye gönderilsin?",
         "to": [
           [
             "Hepsi benim e-posta adresime",
@@ -6774,9 +6774,9 @@
         "emailLabel": "E-posta adresiniz",
         "emailHint": "Sertifikalar ve ödeme onayı bu adrese gelir",
         "emailHintEach": "Tüm sertifikaların kopyaları ve ödeme onayı bu adrese gelir",
-        "agreeNamed": "Alıcılar onlara sertifika hediye ettiğimi biliyor ve adlarının sertifikada yer almasını kabul ediyor",
-        "agreeEach": "Alıcılar onlara sertifika gönderdiğimi biliyor ve sertifikayı belirtilen adreslere almayı kabul ediyor",
-        "agreeBoth": "Alıcılar onlara sertifika hediye ettiğimi biliyor; adlarının sertifikada yer almasını ve sertifikanın belirtilen adrese gönderilmesini kabul ediyor",
+        "agreeNamed": "Alıcılar kendilerine sertifika hediye ettiğimi biliyor ve adlarının sertifikada yer almasını kabul ediyor.",
+        "agreeEach": "Alıcılar kendilerine sertifika gönderdiğimi biliyor ve sertifikaların belirttiğim e-posta adreslerine gönderilmesini kabul ediyor.",
+        "agreeBoth": "Alıcılar kendilerine sertifika hediye ettiğimi biliyor. Adlarının sertifikada yer almasını ve sertifikaların belirttiğim e-posta adreslerine gönderilmesini kabul ediyorlar.",
         "previewTitle": "Sertifika böyle görünecek",
         "previewName": "Alıcının adı",
         "sumNamed": "isme özel",
@@ -6790,7 +6790,7 @@
         "checkEmail": "e-posta adresiniz",
         "checkNames": "alıcıların adları",
         "checkEmails": "alıcıların e-posta adresleri",
-        "checkAgree": "alıcıların onayı kutucuğu",
+        "checkAgree": "alıcıların onayını doğrulayan kutu",
         "error": "Ödeme sayfası açılamadı. Bir dakika sonra yeniden deneyin ya da bize yazın: {email}.",
         "priceChanged": "Fiyat az önce değişti — tutarı kontrol edip “Öde” düğmesine yeniden basın.",
         "status": {
@@ -6814,7 +6814,7 @@
       "faq": [
         {
           "q": "Test ücretli mi?",
-          "a": "Hayır. Test ve sitedeki özet sonuç herkes için ücretsizdir. Sertifika, genişletilmiş raporun ücretini karşılar: kişinin profili hakkında 25 sayfayı aşan bir rapor."
+          "a": "Hayır. Test ve sitedeki sonuç özeti herkes için ücretsizdir. Sertifika, alıcının profilini anlatan ve 25 sayfayı aşan genişletilmiş raporun ücretini karşılar."
         },
         {
           "q": "Sertifika ne kadar süre geçerli?",
@@ -6829,12 +6829,12 @@
           "a": "Hayır. Sonucu ve raporu yalnızca alıcının kendisi görür. Size yalnızca hangi sertifikaların kullanıldığını bildiririz."
         },
         {
-          "q": "Sertifika kayboldu ya da e-posta gelmedi",
-          "a": "Ödeme yaptığınız e-posta adresinden {email} adresine yazın ve sipariş numarasını belirtin — sertifikaları yeniden göndeririz."
+          "q": "Sertifika kaybolduysa ya da e-posta gelmediyse ne yapmalıyım?",
+          "a": "Sipariş verirken kullandığınız e-posta adresinden {email} adresine yazın. Sipariş numaranızı belirtirseniz sertifikaları yeniden göndeririz."
         },
         {
           "q": "Para iadesi alabilir miyim?",
-          "a": "Evet, kullanılmamış sertifikalar için, geçerlilik süreleri dolmadan: {email} adresine yazın ve sipariş numarasını belirtin. Kullanılmamış her sertifika için satın aldığınız fiyat iade edilir ve o sertifikanın kodu geçersiz olur. Kodu sitede girilmiş sertifikanın ücreti iade edilmez. Ayrıntılar {refund} sayfasında."
+          "a": "Evet. Kullanmadığınız sertifikalar için geçerlilik süresi dolmadan {email} adresine yazın ve sipariş numaranızı belirtin. Kullanılmamış her sertifika için ödediğiniz tutarı iade ederiz. İade edilen sertifikanın kodu geçersiz olur. Kodu sitede girilmiş sertifikalar için iade yapılmaz. Ayrıntılar {refund} sayfasında."
         },
         {
           "q": "Şirketim ya da ekibim için satın alabilir miyim?",
@@ -6854,10 +6854,10 @@
         "title": "Genişletilmiş DISC raporu",
         "to": "Kime",
         "from": "Kimden",
-        "desc": "İş hayatındaki davranış tarzınızı ele alan, kişiye özel, 25 sayfayı aşan bir rapor: başkaları sizi nasıl görüyor, yöneticinizle konuşmak, kariyer, çatışmalar ve 30 günlük plan.",
+        "desc": "Çalışma tarzınıza özel, 25 sayfayı aşan bir rapor. Başkalarının sizi nasıl gördüğünü, yöneticinizle iletişimi, kariyerinizi ve çatışmaları ele alır. Ayrıca 30 günlük bir plan içerir.",
         "codeLabel": "Kodunuz",
-        "hint": "Koda tıklayın ya da telefonunuzun kamerasını QR koda tutun — site, kod girilmiş hâlde açılır",
-        "stepsTitle": "Raporu nasıl alırsınız",
+        "hint": "Koda tıklayın ya da telefonunuzun kamerasıyla QR kodunu okutun. Site açıldığında kodunuz otomatik olarak girilmiş olur.",
+        "stepsTitle": "Raporu nasıl alabilirsiniz?",
         "steps": [
           [
             "Ücretsiz testi çözün",
@@ -6886,10 +6886,10 @@
           "one": "hediye sertifikası",
           "other": "hediye sertifikası"
         },
-        "partNote": "Sertifika sayısı fazla olduğu için birkaç e-postaya bölündü: bu, {part}/{parts} numaralı e-posta.",
+        "partNote": "Sertifika sayısı fazla olduğu için dosyaları birkaç e-postayla gönderiyoruz. E-posta sırası: {part}/{parts}.",
         "each": "Her alıcıya kendi sertifikasını içeren bir e-posta gönderdik:",
         "forward": "Dosyayı alıcıya iletin ya da sertifikayı yazdırıp elden verin.",
-        "howTitle": "Alıcı sertifikayı nasıl kullanacak:",
+        "howTitle": "Alıcı sertifikayı nasıl kullanabilir?",
         "refund": "Kullanılmamış bir sertifikayı geçerlilik süresi içinde iade edebilirsiniz: {email} adresine yazın ve sipariş numarasını belirtin.",
         "bye": "Bizi tercih ettiğiniz için teşekkür ederiz!",
         "order": "Sipariş numarası: {order}."
@@ -6898,11 +6898,11 @@
         "subject": "Size bir hediye var: genişletilmiş DISC raporu",
         "hello": "Merhaba,",
         "helloName": "Merhaba {name},",
-        "intro": "Size genişletilmiş DISC raporu hediye edildi: çalışma tarzınızı kişiye özel olarak ele alan, 25 sayfayı aşan bir rapor — başkaları sizi nasıl görüyor, yöneticinizle konuşmak, kariyer, çatışmalar ve 30 günlük plan.",
+        "intro": "Size genişletilmiş DISC raporu hediye edildi! Çalışma tarzınıza özel, 25 sayfayı aşan bu rapor başkalarının sizi nasıl gördüğünü, yöneticinizle iletişimi, kariyerinizi ve çatışmaları ele alır. Ayrıca 30 günlük bir plan içerir.",
         "fromLine": "Kimden: {from}",
         "button": "Raporu al",
-        "buttonNote": "Düğme siteyi kod girilmiş hâlde açar: geriye testi çözmek ve e-posta adresinizi yazmak kalır.",
-        "howTitle": "Raporu nasıl alırsınız:",
+        "buttonNote": "Düğmeye tıkladığınızda site açılır ve kodunuz otomatik olarak girilir. Size yalnızca testi çözmek ve e-posta adresinizi yazmak kalır.",
+        "howTitle": "Raporu nasıl alabilirsiniz?",
         "attach": "Kodlu sertifika ekte: kaydedebilir ya da yazdırabilirsiniz.",
         "bye": "Keyifli okumalar!",
         "why": "E-posta adresinizi, size sertifikayı hediye eden kişi belirtti. Kendiniz abone olmadıkça size başka e-posta göndermeyeceğiz."
@@ -6920,8 +6920,8 @@
         "PDF ve Excel",
         "{price} USD"
       ],
-      "button": "Talep bırakın",
-      "insideTitle": "Kitte neler var",
+      "button": "Talep gönder",
+      "insideTitle": "Kitte neler var?",
       "inside": [
         {
           "title": "Atölye rehberi",
@@ -6937,7 +6937,7 @@
         },
         {
           "title": "Grup tablosu",
-          "text": "40 katılımcılık Excel dosyası. Kâğıt testteki sayıları ya da online sonuçtaki yüzdeleri girin: tablo net puanları hesaplar, herkesin profilini belirler ve grubun özetini gösterir — her stilden kaç kişi olduğunu ve nelere dikkat etmek gerektiğini.",
+          "text": "Excel tablosuna 40 katılımcının verilerini girebilirsiniz. Kâğıt testteki puanları veya çevrim içi sonuç ekranındaki yüzdeleri yazın. Tablo net puanları hesaplayıp herkesin profilini belirler. Özette her stilden kaç kişi olduğunu ve nelere dikkat etmeniz gerektiğini görebilirsiniz.",
           "img": "",
           "alt": ""
         },
@@ -6961,9 +6961,9 @@
         "Üniversite ve meslek yüksekokulu öğretim elemanları: iletişim psikolojisi, yönetim ya da kariyer gelişimi dersi.",
         "Kariyer danışmanları ve koçlar: güçlü yönler ve çalışma tarzı üzerine bir grup oturumu."
       ],
-      "planTitle": "Atölye nasıl ilerler",
+      "planTitle": "Atölye nasıl ilerler?",
       "plan": [
-        "Açılış ve kurallar: iş yerindeki davranışları konuşuruz, sonucunu paylaşmak isteğe bağlıdır, etiket yoktur.",
+        "Açılışta iş yerindeki davranışları ele alacağınızı, sonuçları paylaşmanın gönüllü olduğunu ve kimseyi etiketlemeyeceğinizi açıklayın.",
         "Katılımcılar testi çözer — telefondan QR koduyla ya da kâğıt üzerinde.",
         "Dört stil ve sonucun nasıl okunacağı.",
         "“Dört köşe” alıştırması: stillere göre oluşan gruplar, kendilerine neyin enerji verdiğini ve kendileriyle nasıl anlaşılacağını konuşur.",
@@ -6972,11 +6972,11 @@
         "Ortak kararlar: toplantıları nasıl yapacağız, görevleri nasıl vereceğiz, geri bildirimi nasıl paylaşacağız."
       ],
       "reportTitle": "Her katılımcıya ayrıntılı rapor",
-      "report": "Atölyeden sonra katılımcılar kendi profilleri hakkında yaklaşık 28 sayfalık genişletilmiş DISC raporunu sipariş edebilir. Raporların ücretini kurumunuz ödeyecekse indirimli {business} almak daha avantajlıdır.",
+      "report": "Atölyeden sonra katılımcılar kendi profilleri hakkında yaklaşık 28 sayfalık Premium DISC raporunu sipariş edebilir. Raporların ücretini kurumunuz ödeyecekse indirimli {business} almak daha avantajlıdır.",
       "reportLink": "kurumsal rapor paketi",
       "priceTitle": "Fiyat ve teslimat",
       "price": [
-        "Kitin fiyatı {price} USD. Talep bırakın: bir iş günü içinde size kartla ödeme bağlantısı göndeririz.",
+        "Kitin fiyatı {price} USD. Talebinizi gönderin. Bir iş günü içinde size kartla ödeme yapabileceğiniz bir bağlantı iletiriz.",
         "Ödemeden sonra dosyalar e-posta adresinize gelir. Haritayı, kartları ve test kâğıdını kendi atölyelerinizin katılımcıları için istediğiniz kadar yazdırabilirsiniz."
       ],
       "faqTitle": "Sorular",
@@ -7005,14 +7005,14 @@
       "form": {
         "title": "Kit talebi",
         "lead": "Belirttiğiniz e-posta adresine bir iş günü içinde yanıt veririz.",
-        "size": "Grubunuzda genellikle kaç katılımcı oluyor",
+        "size": "Grubunuzda genellikle kaç katılımcı oluyor?",
         "sizes": [
           "10’a kadar",
           "10–20",
           "20–30",
           "30’dan fazla"
         ],
-        "interest": "Kiti kimlerle kullanacaksınız",
+        "interest": "Kiti kimlerle kullanacaksınız?",
         "interests": [
           "Kendi ekibimde ya da kurumumda",
           "Müşterilerim veya öğrencilerimle"
@@ -7028,8 +7028,8 @@
       "buy": {
         "button": "Kiti satın al",
         "price": [
-          "Kitin fiyatı {price} USD. Kartla ödeyin: ödemenin hemen ardından kitin tüm dosyalarının bağlantılarını içeren bir e-posta adresinize gelir.",
-          "Bağlantılar 30 gün geçerlidir: dosyaları indirip kendinizde saklayın. Haritayı, kartları ve test kâğıdını kendi atölyelerinizin katılımcıları için istediğiniz kadar yazdırabilirsiniz."
+          "Kitin fiyatı {price} USD. Kartla ödeme yapar yapmaz tüm dosyaların bağlantılarını e-postayla göndeririz.",
+          "Bağlantılar 30 gün geçerlidir. Dosyaları indirip cihazınıza kaydedin. Haritayı, kartları ve test formunu kendi atölyelerinizin katılımcıları için istediğiniz kadar yazdırabilirsiniz."
         ],
         "emailLabel": "Dosyaların gönderileceği e-posta adresi",
         "submit": "Satın al",
@@ -7050,7 +7050,7 @@
       "mail": {
         "subject": "DISC Atölye Kiti: dosya bağlantıları",
         "hello": "Merhaba,",
-        "intro": "DISC Atölye Kiti’ni satın aldığınız için teşekkür ederiz! Dosyaları aşağıdaki bağlantılardan indirip kendinizde saklayın: bağlantılar {until} tarihine kadar geçerlidir.",
+        "intro": "DISC Atölye Kiti’ni satın aldığınız için teşekkür ederiz! Dosyaları aşağıdaki bağlantılardan indirip cihazınıza kaydedin. Bağlantılar {until} tarihine kadar geçerlidir.",
         "zip": "Tüm dosyaları tek bir arşiv olarak indirin",
         "filesTitle": "Ya da tek tek:",
         "files": [
@@ -7207,27 +7207,27 @@
         "Anında sonuç"
       ],
       "inviteTitle": "Grup için davet metni",
-      "inviteLead": "Metni kopyalayın ve sohbet grubuna, e-postaya ya da eğitim platformuna gönderin.",
-      "invite": "Merhaba! Lütfen bu ücretsiz DISC testini çözün: iş hayatındaki ve iletişimdeki davranış tarzınızı gösteriyor. Yaklaşık 10 dakika sürüyor, kayıt gerekmiyor ve sonuç hemen ekranda çıkıyor.\n\n{link}\n\nSonucunuzu gördüğünüzde önce “{share}”, sonra “{copy}” düğmesine dokunun ve bağlantıyı bana gönderin.",
+      "inviteLead": "Metni kopyalayıp sohbet grubunda veya eğitim platformunda paylaşın ya da e-postayla gönderin.",
+      "invite": "Merhaba! Lütfen bu ücretsiz DISC testini çözün: iş hayatındaki ve iletişimdeki davranış tarzınızı gösteriyor. Yaklaşık 10 dakika sürüyor, kayıt gerekmiyor ve sonuç hemen ekranda çıkıyor.\n\n{link}\n\nSonucunuzu benimle paylaşmak isterseniz önce “{share}”, sonra “{copy}” düğmesine dokunun ve bağlantıyı bana gönderin.",
       "copyText": "Metni kopyala",
       "copied": "Kopyalandı",
       "linkTitle": "Bağlantı ve QR kod",
-      "linkLead": "Bağlantıyı istediğiniz yere yapıştırabilir, QR kodu slayda veya çıktıya koyabilirsiniz: katılımcılar telefon kamerasıyla okutur ve test açılır.",
+      "linkLead": "Bağlantıyı dilediğiniz yere yapıştırabilir, QR kodunu bir slayda ya da basılı materyale ekleyebilirsiniz. Katılımcılar telefonlarının kamerasıyla kodu okuttuklarında test açılır.",
       "copyLink": "Bağlantıyı kopyala",
       "qrDownload": "QR kodu indir (SVG)",
       "qrAlt": "DISC testine giden QR kod",
-      "collectTitle": "Grubun sonuçları nasıl toplanır",
+      "collectTitle": "Grup sonuçları nasıl toplanır?",
       "collect": [
-        "Katılımcılar davetinize sonuçlarının bağlantısıyla yanıt verir.",
+        "Katılımcılar davetinize yanıt olarak kendi sonuçlarının bağlantısını gönderir.",
         "{admin} açın ve bağlantıları yapıştırın. Hepsini birden, hatta e-postaların tamamını yapıştırabilirsiniz.",
-        "Panel; ad, profil ve dört ölçekteki yüzdelerle bir tablo oluşturur. Tabloyu Excel’e kopyalayabilirsiniz. Tablo yalnızca tarayıcınızda saklanır."
+        "Panelde katılımcıların adlarını, profillerini ve dört ölçekteki yüzdelerini içeren bir tablo oluşturulur. Tablo yalnızca tarayıcınızda saklanır. Dilerseniz Excel’e kopyalayabilirsiniz."
       ],
       "adminLink": "Yönetici panelini",
-      "rulesTitle": "Katılımcılara ne söylemeli",
+      "rulesTitle": "Katılımcılara ne söyleyebilirsiniz?",
       "rules": [
-        "Sonuç katılımcıya aittir: size göndermek isteğe bağlıdır.",
+        "Sonucunu sizinle paylaşıp paylaşmayacağına her katılımcı kendisi karar verir.",
         "Test yetenekleri değil, davranış tarzını anlatır. İyi ya da kötü profil yoktur.",
-        "Sonuç, insanlar hakkında karar vermenin değil, sohbetin başlangıç noktasıdır."
+        "Sonucu bir sohbet başlatmak için kullanın. Kişiler hakkında bu sonuca dayanarak karar vermeyin."
       ],
       "teamsLink": "Grup için hazır davet metni, bağlantı ve test QR kodu:",
       "resultLine": "Testi bir gruba mı uyguluyorsunuz? Hazır davet metni ve QR kod",
@@ -7235,8 +7235,8 @@
       "more": [
         "{kit}: 60 veya 90 dakikalık akış, 16 slayt, grup tablosu ve ekip haritası.",
         "{pdf}: katılımcıların telefonu veya interneti yoksa kâğıt cevap formu.",
-        "{teams}: ekip haritasını okumak ve sonuçları etiketlemeden konuşmak için.",
-        "{business}: katılımcılar için paket hâlinde, indirimli genişletilmiş raporlar."
+        "{teams} ile ekip haritasını nasıl okuyacağınızı ve katılımcıları etiketlemeden sonuçları nasıl konuşacağınızı öğrenin.",
+        "{business}: katılımcılar için paket hâlinde, indirimli Premium raporlar."
       ]
     },
     "teams": {
@@ -7702,21 +7702,21 @@
       ]
     },
     "home": {
-      "getTitle": "Neler elde edeceksiniz",
+      "getTitle": "Neler öğreneceksiniz?",
       "get": [
         "16 DISC profilinden size uyan profil, ana stiliniz ve varsa ikincil stiliniz",
-        "Üç çizgili bir grafik ve her stilin yüzde olarak ne kadar belirgin olduğu",
+        "Üç çizgiden oluşan bir grafik ve her stilin yüzde cinsinden puanı",
         "Güçlü yönleriniz, gelişim alanlarınız, motivasyonunuz ve stres altındaki davranışınız",
         "Sizinle en iyi nasıl iletişim kurulacağına ve çalışılacağına dair öneriler",
         "Kayıt olmadan erişebileceğiniz ücretsiz kısa raporun bağlantısı"
       ],
-      "calcTitle": "Sonuç nasıl hesaplanır",
-      "calc": "24 sorunun her birinde sizi en çok ve en az tanımlayan iki farklı ifadeyi işaretlersiniz. Her ifade D, I, S veya C stillerinden birine aittir. Her stil için “en çok” işaretlerinin sayısından “en az” işaretlerinin sayısı çıkarılır; −24 ile +24 arasındaki bu değer yüzdeye dönüştürülür. En yüksek puanı alan stil ana stilinizdir. İkinci sıradaki stil yeterince belirginse profilinize ikincil stil olarak eklenir.",
+      "calcTitle": "Sonuç nasıl hesaplanır?",
+      "calc": "24 sorunun her birinde sizi en çok ve en az tanımlayan iki farklı ifadeyi işaretlersiniz. Her ifade D, I, S veya C stillerinden birine karşılık gelir. Her stil için “en çok” seçimlerinizin sayısından “en az” seçimlerinizin sayısını çıkarırız. −24 ile +24 arasındaki bu farkı yüzdeye dönüştürürüz. En yüksek puanı alan stil ana stilinizdir. İkinci sıradaki stil yeterince belirginse profilinize ikincil stil olarak eklenir.",
       "faqTitle": "Test hakkında kısaca",
       "faq": [
         { "q": "Test ne kadar sürer?", "a": "Yaklaşık on dakika: her biri dört ifadeden oluşan 24 soru." },
         { "q": "Ücretsiz mi?", "a": "Evet. Test ve sonuç özeti ücretsizdir. Kayıt gerekmez ve başka firmaların reklamları gösterilmez. İsterseniz size özel hazırlanan iki PDF raporundan birini satın alabilirsiniz." },
-        { "q": "Doğru cevaplar var mı?", "a": "Hayır. Her profil normaldir; olmak istediğiniz gibi değil, işte genellikle nasıl davranıyorsanız öyle yanıtlayın." },
+        { "q": "Doğru cevaplar var mı?", "a": "Hayır. Her profilin kendine özgü güçlü yanları vardır. Yanıtlarken iş yerinde genellikle nasıl davrandığınızı düşünün." },
         { "q": "Testi bütün ekip çözebilir mi?", "a": "Evet. Test bağlantısını ekibinize gönderin. Herkes sonucunu paylaşıp paylaşmayacağına kendisi karar verir. Size gönderilen sonuç bağlantılarını yönetim paneline ekleyebilirsiniz." }
       ],
       "profilesTitle": "16 DISC profili"
@@ -7838,17 +7838,17 @@
     "share.sendFailed": "{email} adresine e-posta gönderilemedi. Rapor bağlantısını kopyalayın veya tekrar deneyin.",
     "share.sendQueued": "E-posta hizmeti şu anda yanıt vermiyor. Sonucunuz kaydedildi: hizmet yeniden çalıştığında e-posta {email} adresine gönderilecek. Tekrar göndermeniz gerekmez.",
     "share.retry": "Tekrar gönder",
-    "share.subscribe": "İş, iletişim ve kariyer gelişimi için DISC profilime özel ipuçları almak istiyorum. Ara sıra disc-test.org’dan yeni testler ve tanıtım teklifleri de gelebilir. İstediğiniz zaman her e-postadaki bağlantıdan abonelikten çıkabilirsiniz.",
-    "share.subscribeB": "Bana iş ve kariyer için DISC profilime özel ipuçları, yeni testler ve disc-test.org’un tanıtım tekliflerini gönderin — haftada en fazla bir kez. Her e-postadaki bağlantıyla tek tıkla abonelikten çıkabilirsiniz.",
+    "share.subscribe": "DISC profilime göre iş, iletişim ve kariyer gelişimiyle ilgili öneriler, zaman zaman da disc-test.org’dan yeni testler ve kampanya haberleri almak istiyorum. Her e-postadaki bağlantıyla istediğim zaman abonelikten çıkabilirim.",
+    "share.subscribeB": "disc-test.org’dan haftada en fazla bir kez DISC profilime uygun iş ve kariyer önerileri, yeni testler ve kampanya haberleri almak istiyorum. Her e-postadaki bağlantıyla tek tıkla abonelikten çıkabilirim.",
     "share.subscribed": "disc-test.org e-postalarına abonesiniz. Bu e-postalardaki bağlantıdan abonelikten çıkabilirsiniz.",
     "share.subscribeFailed": "Abonelik kaydedilemedi. Lütfen daha sonra tekrar deneyin.",
     "share.emailTitle": "Özet raporu PDF olarak e-postayla alın",
     "share.send": "E-postama gönder",
-    "share.mailtoHint": "E-posta programınız bu adrese hazırlanmış bir e-postayla açılır; size yalnızca “Gönder”e basmak kalır.",
-    "share.mailtoOpened": "Sonucunuzu içeren e-posta, e-posta programınızda açıldı; {email} adresine gönderin.",
+    "share.mailtoHint": "E-posta uygulamanızda bu adrese göndereceğiniz hazır bir ileti açılır. “Gönder” düğmesine basmanız yeterlidir.",
+    "share.mailtoOpened": "Sonucunuzu içeren ileti e-posta uygulamanızda açıldı. İletiyi {email} adresine gönderin.",
 
     "invite.title": "Arkadaşınızın tipi: “{name}”. Peki sizinki?",
-    "invite.text": "Ücretsiz DISC testini çözün: 24 blok, yaklaşık 10 dakika, kayıt gerekmez. Kendi tipinizi ve birlikte en iyi nasıl çalışıp iletişim kuracağınızı öğrenin.",
+    "invite.text": "Yaklaşık 10 dakika süren 24 soruluk ücretsiz DISC testini kayıt olmadan çözün. Kendi profilinizi keşfedin. Arkadaşınızla nasıl daha iyi iletişim kurabileceğinizi ve birlikte çalışabileceğinizi öğrenin.",
 
     "mail.subject": "DISC: {name} — {label}",
     "mail.title": "DISC testi sonucu",
@@ -7868,7 +7868,7 @@
     "email.linkNote": "Düğme çalışmıyorsa bağlantıyı kopyalayıp tarayıcınıza yapıştırın:",
     "email.attached": "Özet rapor bu e-postanın ekinde PDF olarak yer alıyor.",
     "email.footer": "Bu e-posta, test sırasında bu adres belirtildiği için otomatik olarak gönderildi. Güçlü yönlerin, gelişim alanlarının ve önerilerin yer aldığı özet rapora yukarıdaki bağlantıdan ulaşabilirsiniz.",
-    "email.subscribed": "Bu adrese disc-test.org’dan e-posta almayı kabul ettiniz.",
+    "email.subscribed": "Bu adreste disc-test.org’dan e-posta almayı kabul ettiniz.",
     "email.unsubscribe": "Abonelikten çık",
 
     "toast.copied": "Kopyalandı",
@@ -7878,7 +7878,7 @@
     "admin.step": "Yönetici",
     "admin.eyebrow": "Yönetici paneli",
     "admin.h1": "Katılımcı sonuçları",
-    "admin.lead": "Katılımcı testi çözer ve sonuç ekranında bir bağlantı alır. Bunu size göndermesini isteyin ve aşağıya yapıştırın: tablo yalnızca bu tarayıcıda saklanır.",
+    "admin.lead": "Katılımcılar testi tamamladığında sonuç sayfasında bir bağlantı görür. Sonuçlarını paylaşmak isteyenlerden bağlantılarını size göndermelerini isteyin ve bunları aşağıya yapıştırın. Tablo yalnızca bu tarayıcıda saklanır.",
     "admin.codesLabel": "Sonuç kodları veya bağlantıları",
     "admin.placeholder": "DISC1.eyJuIjoi…  (birkaç kod, bağlantı ya da e-postanın tüm metnini yapıştırabilirsiniz)",
     "admin.add": "Tabloya ekle",
@@ -7993,13 +7993,13 @@
     "cta.inline": "DISC stilinizi keşfedin — 10 dakikalık ücretsiz test, kayıt gerekmez.",
     "cta.inlineProfile": "Size mi benziyor? DISC tipinizi öğrenin — 10 dakikalık ücretsiz test.",
     "cta.inlineResults": "Henüz kendi sonucunuz yok mu? Testi çözün — 10 dakika, ücretsiz.",
-    "cta.inlinePdf": "Elle puanlamak istemiyor musunuz? Online sürüm kendisi hesaplar — 10 dakika, ücretsiz.",
-    "cta.inlinePair": "Sizin stiliniz ne, ya iş arkadaşlarınızın? Ücretsiz test 10 dakikada gösterir.",
+    "cta.inlinePdf": "Puanınızı elle hesaplamak istemiyor musunuz? Çevrim içi test puanınızı otomatik olarak hesaplar. Test ücretsizdir ve 10 dakika sürer.",
+    "cta.inlinePair": "Sizin ve iş arkadaşlarınızın DISC stili ne? Ücretsiz testle 10 dakikada öğrenin.",
     "cta.inlineColors": "Sizin renginiz hangisi? Ücretsiz test 10 dakikada gösterir.",
     "embed.eyebrow": "DISC testi · ücretsiz",
     "embed.lead": "İş yerinde genellikle nasıl davrandığınızı düşünün. İki farklı ifade seçin. Biri sizi en çok, diğeri en az tanımlayan ifade olsun. Yanıtınız kaydedilecek ve test 2. sorudan devam edecek.",
     "embed.next": "Teste devam et",
-    "embed.meta": "23 soru daha · sonuç hemen",
+    "embed.meta": "23 soru kaldı · sonucunuzu hemen görün",
 
     "contact.emailLabel": "Size yanıt vereceğimiz e-posta adresi",
     "contact.subjectLabel": "Konu",
@@ -8045,17 +8045,17 @@
     "contact.mb": "MB",
 
     "consent.label": "Çerez bildirimi",
-    "consent.text": "Site; ilerlemenizi, sonucunuzu ve seçtiğiniz dili tarayıcının yerel depolama alanında saklar. Bir web analiz hizmeti ise siteyi geliştirebilmemiz için anonimleştirilmiş ziyaret istatistiklerini ve sayfadaki hareketlerin kaydını toplar. Adınız, e-posta adresiniz ve sonucunuz analiz hizmetine aktarılmaz.",
+    "consent.text": "Site ilerlemenizi, sonucunuzu ve seçtiğiniz dili tarayıcının yerel depolama alanında saklar. Bir web analiz hizmeti ise siteyi geliştirebilmemiz için anonimleştirilmiş ziyaret istatistiklerini ve sayfadaki hareketlerin kaydını toplar. Adınız, e-posta adresiniz ve sonucunuz analiz hizmetine aktarılmaz.",
     "consent.more": "Ayrıntılar",
-    "consent.details": "Tarayıcıda saklananlar: belirttiyseniz adınız ve e-posta adresiniz; yanıtlarınız ve tamamlanmamış ilerlemeniz; son sonucunuz; seçtiğiniz dil; bu bildirimi gördüğünüze dair işaret. Bu veriler cihazınızda kalır ve site verilerini temizlediğinizde silinir. Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır. Sonucunuzu e-postanıza gönderdiğinizde adınız, e-posta adresiniz ve yanıtlarınız e-posta gönderim hizmetine (Google Apps Script) aktarılır: bu hizmet size sonucunuzu içeren bir e-posta gönderir ve adınızı, e-posta adresinizi, tarihi ve sonucu site sahibinin sonuç veri tabanına (Google E-Tablolar’daki bir tablo) kaydeder. Web analiz hizmeti şunları alır: sonuç kodu içermeyen sayfa adresi, ziyaretin geldiği kaynak, cihaz ve tarayıcı türü, sayfadaki hareketlerin anonimleştirilmiş kaydı (ad ve e-posta alanları ile sonuç bağlantısı ve kodu kayda dahil edilmez); ayrıca kendi çerezlerini yerleştirir. Bu hizmeti tarayıcı ayarlarından ya da bir izleyici engelleyiciyle engelleyebilirsiniz. Reklam amaçlı izleyiciler kullanılmaz.",
+    "consent.details": "Tarayıcıda saklananlar: belirttiyseniz adınız ve e-posta adresiniz; yanıtlarınız ve yarım kalan testte hangi soruya kadar geldiğiniz; son sonucunuz; seçtiğiniz dil; bu bildirimi gördüğünüze dair bilgi. Bu veriler cihazınızda kalır ve site verilerini temizlediğinizde silinir. Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır. Sonucunuzu e-postayla almak istediğinizde adınız, e-posta adresiniz ve yanıtlarınız e-posta gönderim hizmetine (Google Apps Script) aktarılır: bu hizmet size sonucunuzu içeren bir e-posta gönderir ve adınızı, e-posta adresinizi, tarihi ve sonucu site sahibinin sonuç veri tabanına (Google E-Tablolar’daki bir tablo) kaydeder. Web analiz hizmeti şunları alır: sonuç kodu içermeyen sayfa adresi, ziyaretin geldiği kaynak, cihaz ve tarayıcı türü, sayfadaki hareketlerin anonimleştirilmiş kaydı (ad ve e-posta alanları ile sonuç bağlantısı ve kodu kayda dahil edilmez); ayrıca kendi çerezlerini yerleştirir. Bu hizmeti tarayıcı ayarlarından ya da izleme önleyici bir eklentiyle devre dışı bırakabilirsiniz. Reklam amaçlı izleyiciler kullanılmaz.",
     "consent.accept": "Kabul et",
     "consent.decline": "Yalnızca gerekli olanlar",
     "consent.ok": "Anladım",
     "pd.consent": "Bu kutuyu işaretleyerek {consent} veriyorum. Verileri nasıl işlediğimiz “{privacy}” sayfasında açıklanır.",
     "pd.consentLink": "kişisel verilerin işlenmesine ilişkin onay",
-    "pd.required": "Kişisel verilerin işlenmesine ilişkin onay kutusunu işaretleyin: bu onay olmadan verilerinizi kabul edemeyiz.",
-    "pd.cookieAsk": "Site; ilerlemenizi, sonucunuzu ve seçtiğiniz dili tarayıcının yerel depolama alanında saklar. Onay verirseniz bir web analiz hizmeti, siteyi geliştirebilmemiz için anonimleştirilmiş ziyaret istatistiklerini ve sayfadaki hareketlerin kaydını toplar. Adınız, e-posta adresiniz ve sonucunuz analiz hizmetine aktarılmaz.",
-    "pd.cookieDetails": "Tarayıcıda saklananlar: belirttiyseniz adınız ve e-posta adresiniz; yanıtlarınız ve tamamlanmamış ilerlemeniz; son sonucunuz; testi ilk kez tamamladığınız zaman — genişletilmiş rapordaki özel fiyatın süresi için; siteyi bir sertifikadaki bağlantıyla açtıysanız hediye sertifikasının kodu; siteyi davet eden kişinin bağlantısıyla açtıysanız “İki kişilik DISC” daveti: davet edenin adı ve sonucu; seçtiğiniz dil; bu bildirimi gördüğünüze dair işaret. Bu veriler cihazınızda kalır ve site verilerini temizlediğinizde silinir. Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır. Siteyi gün içinde ilk kez açtığınızda sitenin sunucusuna anonim bir ziyaret kaydı gönderilir: yalnızca sitenin dil sürümü; sunucu bu kaydı ulaştığı saatle birlikte saklar, tarayıcınız da aynı gün yeniden gönderilmemesi için tarihi hatırlar. Bu kayıtlarla siteyi kaç kişinin ziyaret ettiğini sayarız. Teste başladığınızda sitenin sunucusuna anonim bir başlangıç kaydı gönderilir: yalnızca sitenin dil sürümü. Testi tamamladığınızda genel istatistik için sitenin sunucusuna anonim bir kayıt gönderilir: çıkan profiliniz ve sitenin dil sürümü. Adınız, e-posta adresiniz ve yanıtlarınız bu kayıtta yer almaz. “PDF olarak kaydet” düğmesine bastığınızda yanıtlarınız ve test tarihi, adınız ve e-posta adresiniz olmadan, sitenin sunucusuna iletilir; sunucu bunlardan özet rapor dosyasını oluşturup size geri gönderir ve hiçbir şey saklamaz. Sonucunuzu e-postanıza gönderdiğinizde adınız, e-posta adresiniz ve yanıtlarınız sitenin sunucusuna aktarılır: sunucu size sonucunuzu içeren bir e-posta gönderir ve adınızı, e-posta adresinizi, tarihi ve sonucu site sahibinin sonuç veri tabanına kaydeder. Ana sayfada bültene abone olduğunuzda e-posta adresiniz ve sitenin dil sürümü sitenin sunucusuna aktarılır: sunucu size onay bağlantısı içeren bir e-posta gönderir ve adresi aynı veri tabanına kaydeder; aboneliği onaylamazsanız adres 7 gün sonra silinir. Form bağlantısı için e-postanızı, rolünüzü, testi, dili ve onayınızı kaydederiz. Rolünüze göre aboneliği indirirken ayrıca onaylarsınız. Hediye sertifikası siparişi verdiğinizde e-posta adresiniz, “Kimden” satırı ve — belirttiyseniz — alıcıların adları ve e-posta adresleri sitenin sunucusuna aktarılır: sunucu siparişi oluşturur ve ödemeden sonra sertifikaları gönderir; alıcıların adları ve adresleri gönderimden 30 gün sonra silinir. Web analiz hizmeti şunları alır: sayfa adresi (sonuç ekranında sonuç koduyla birlikte: yanıtlarınız, test tarihi ve belirttiyseniz adınız; e-posta adresiniz dahil değildir), ziyaretin geldiği kaynak, cihaz ve tarayıcı türü, sayfadaki hareketlerin kaydı (ad ve e-posta alanları kayda dahil edilmez); ayrıca kendi çerezlerini yerleştirir. Bu hizmeti tarayıcı ayarlarından ya da bir izleyici engelleyiciyle engelleyebilirsiniz. Reklam amaçlı izleyiciler kullanılmaz.",
+    "pd.required": "Kişisel verilerinizin işlenmesi için onay kutusunu işaretleyin. Onayınız olmadan verilerinizi kabul edemeyiz.",
+    "pd.cookieAsk": "Site ilerlemenizi, sonucunuzu ve seçtiğiniz dili tarayıcının yerel depolama alanında saklar. Onay verirseniz bir web analiz hizmeti, siteyi geliştirebilmemiz için anonimleştirilmiş ziyaret istatistiklerini ve sayfadaki hareketlerin kaydını toplar. Adınız, e-posta adresiniz ve sonucunuz analiz hizmetine aktarılmaz.",
+    "pd.cookieDetails": "Tarayıcıda saklananlar: belirttiyseniz adınız ve e-posta adresiniz; yanıtlarınız ve yarım kalan testte hangi soruya kadar geldiğiniz; son sonucunuz; genişletilmiş raporun özel fiyatının ne zamana kadar geçerli olacağını belirlemek için testi ilk kez tamamladığınız tarih ve saat; siteyi bir sertifikadaki bağlantıyla açtıysanız hediye sertifikasının kodu; siteyi davet eden kişinin bağlantısıyla açtıysanız “İki kişilik DISC” daveti: davet edenin adı ve sonucu; seçtiğiniz dil; bu bildirimi gördüğünüze dair bilgi. Bu veriler cihazınızda kalır ve site verilerini temizlediğinizde silinir. Barındırma hizmeti, isteğe ilişkin standart teknik verileri alır. Siteyi gün içinde ilk kez açtığınızda sitenin sunucusuna anonim bir ziyaret kaydı gönderilir: yalnızca sitenin dil sürümü; sunucu bu kaydı ulaştığı saatle birlikte saklar, tarayıcınız da aynı gün yeniden gönderilmemesi için tarihi hatırlar. Bu kayıtlarla siteyi kaç kişinin ziyaret ettiğini sayarız. Teste başladığınızda sitenin sunucusuna anonim bir başlangıç kaydı gönderilir: yalnızca sitenin dil sürümü. Testi tamamladığınızda genel istatistik için sitenin sunucusuna anonim bir kayıt gönderilir: çıkan profiliniz ve sitenin dil sürümü. Adınız, e-posta adresiniz ve yanıtlarınız bu kayıtta yer almaz. “PDF olarak kaydet” düğmesine bastığınızda yanıtlarınız ve test tarihi, adınız ve e-posta adresiniz olmadan, sitenin sunucusuna iletilir; sunucu bunlardan özet rapor dosyasını oluşturup size geri gönderir ve hiçbir şey saklamaz. Sonucunuzu e-postayla almak istediğinizde adınız, e-posta adresiniz ve yanıtlarınız sitenin sunucusuna aktarılır: sunucu size sonucunuzu içeren bir e-posta gönderir ve adınızı, e-posta adresinizi, tarihi ve sonucu site sahibinin sonuç veri tabanına kaydeder. Ana sayfada bültene abone olduğunuzda e-posta adresiniz ve sitenin dil sürümü sitenin sunucusuna aktarılır: sunucu size onay bağlantısı içeren bir e-posta gönderir ve adresi aynı veri tabanına kaydeder; aboneliği onaylamazsanız adres 7 gün sonra silinir. Form bağlantısı için e-postanızı, rolünüzü, testi, dili ve onayınızı kaydederiz. Rolünüze özel bülten aboneliğini formu indirirken ayrıca onaylarsınız. Hediye sertifikası siparişi verdiğinizde e-posta adresiniz, “Kimden” satırı ve — belirttiyseniz — alıcıların adları ve e-posta adresleri sitenin sunucusuna aktarılır: sunucu siparişi oluşturur ve ödemeden sonra sertifikaları gönderir; alıcıların adları ve adresleri gönderimden 30 gün sonra silinir. Web analiz hizmeti şunları alır: sayfa adresinin sonuç kodunu içeren bölüm çıkarıldıktan sonra kalan kısmı, ziyaretin geldiği kaynak, cihaz ve tarayıcı türü, sayfadaki hareketlerin kaydı (ad ve e-posta alanları kayda dahil edilmez); ayrıca kendi çerezlerini yerleştirir. Bu hizmeti tarayıcı ayarlarından ya da izleme önleyici bir eklentiyle devre dışı bırakabilirsiniz. Reklam amaçlı izleyiciler kullanılmaz.",
     "pd.cookieChange": "Çerez tercihini değiştir",
 
     "print.title": "DISC kişilik envanteri: yazdırılabilir test, cevap anahtarı, puanlama",

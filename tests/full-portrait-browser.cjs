@@ -126,7 +126,7 @@ async function run(browser,width){
    await $('#afterDisc .pfMain').click();await page.waitForURL(url);
    await wait('.step');
    assert.equal(await text('#money'),'2 500 ₽');
-   assert.match(await text('#credit'),/Предварительный расчёт/);
+   assert.match(await text('#credit'),/Пока мы учли только последнюю покупку/);
    assert.equal(await page.evaluate(()=>sessionStorage.getItem('disc.portrait.estimate')),null);
    await record(790);status='paid';await page.goto(receipt);await wait('#afterDisc');
    assert.equal(await text('.pfPrices div+div dd'),'2 200 ₽');

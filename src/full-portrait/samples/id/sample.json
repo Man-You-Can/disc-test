@@ -4,24 +4,24 @@
  "pages": [
   {
    "title": "Profil kepribadian lengkap",
-   "tag": "Peta hasil",
+   "tag": "Ringkasan hasil",
    "lead": "Bertukar ide dengan antusias bisa membantu Anda membaca reaksi lawan bicara. Perubahan mendadak mungkin membuat Anda perlu waktu untuk pulih.",
    "bars": [],
    "blocks": [
     {
      "title": "Titik awal Anda",
-     "text": "I · Pengaruh   /   Keterbukaan terhadap pengalaman · di atas rata-rata   / Minat terkuat Anda adalah Kreativitas."
+     "text": "I · Pengaruh   /   Keterbukaan terhadap pengalaman · di atas rata-rata   /   Minat utama · Kreativitas"
     },
     {
      "title": "Hasil dan tanggal",
-     "text": "DISC · 15/12/2026   /   Big Five · 16/12/2026   /   Pilihan karier · 17/12/2026   /   Kelekatan · 18/12/2026\nTemperamen dihitung dari dua sifat Big Five. Sumber jawabannya sama."
+     "text": "DISC · 15/12/2026   /   Big Five · 16/12/2026   /   Minat karier · 17/12/2026   /   Kelekatan · 18/12/2026\nSkor temperamen dihitung dari jawaban yang sama untuk dua sifat Big Five."
     },
     {
      "title": "Cara membaca profil",
-     "text": "Uji dugaan ini dengan pengalaman pribadi. Kuesioner tidak menentukan diagnosis, kecocokan pasangan, atau kelayakan kerja."
+     "text": "Bandingkan dugaan ini dengan pengalaman Anda. Kuesioner ini tidak dapat digunakan untuk mendiagnosis, menilai kecocokan pasangan, atau menentukan kelayakan kerja."
     }
    ],
-   "exercise": "Ingat dua percakapan baru-baru ini. Dalam satu percakapan tujuan Anda tercapai, dalam yang lain belum. Gunakan keduanya saat membaca.",
+   "exercise": "Ingat dua percakapan baru-baru ini. Dalam satu percakapan Anda mencapai tujuan, dalam percakapan lainnya tidak. Gunakan keduanya sebagai acuan saat membaca.",
    "prompt": "Situasi apa yang ingin saya pahami?"
   },
   {
@@ -53,20 +53,20 @@
    "blocks": [
     {
      "title": "Membaca skor",
-     "text": "Kurangi jumlah pilihan “paling mirip saya” dengan pilihan “paling tidak mirip saya”. Bandingkan skor −24 hingga +24 dalam profil Anda."
+     "text": "Untuk tiap gaya, kurangi jumlah pilihan “paling sesuai” dengan jumlah pilihan “paling tidak sesuai”. Bandingkan skor tiap gaya dalam profil Anda, dari −24 hingga +24."
     },
     {
      "title": "Tambahan dari Big Five",
      "text": "Antusiasme tinggi bisa membangun kedekatan. Pastikan hasil pertemuan tetap jelas."
     }
    ],
-   "exercise": "Sambutan hangat bisa disangka persetujuan. Pastikan tindakan yang disanggupi.",
+   "exercise": "Anda mungkin mengira tanggapan hangat berarti setuju. Tanyakan apa yang benar-benar bersedia dilakukan lawan bicara.",
    "prompt": "Apa yang akan saya tanyakan pada rapat berikutnya?"
   },
   {
-   "title": "Cara Anda memutuskan",
-   "tag": "Sifat pribadi · persentil",
-   "lead": "Alternatif baru mungkin memikat sebelum Anda menetapkan kriteria.",
+   "title": "Cara Anda mengambil keputusan",
+   "tag": "Sifat kepribadian · persentil",
+   "lead": "Anda mungkin tertarik pada pilihan baru sebelum menentukan kriteria.",
    "bars": [
     [
      "Keterbukaan terhadap pengalaman",
@@ -97,11 +97,11 @@
    "blocks": [
     {
      "title": "Dari ide ke tindakan",
-     "text": "Ketekunan membantu menjalankan rencana rumit. Tentukan kapan berhenti."
+     "text": "Ketekunan membantu Anda menjalankan rencana yang rumit. Tentukan sejak awal kapan pekerjaan dianggap selesai."
     },
     {
      "title": "Makna angka",
-     "text": "Perkiraan persentil dalam sampel acuan BFAS. Skor 70 melebihi sekitar 70% nilai sampel. Ini bukan ukuran mutu atau norma lokal."
+     "text": "Angka ini menunjukkan perkiraan persentil Anda dalam sampel acuan BFAS. Persentil 70 berarti skor Anda lebih tinggi daripada skor sekitar 70% peserta. Angka ini bukan penilaian mutu atau norma lokal."
     }
    ],
    "exercise": "Tulis satu keberatan atas pilihan favorit Anda dan cara mengujinya.",
@@ -131,15 +131,15 @@
    "blocks": [
     {
      "title": "Klien memangkas anggaran",
-     "text": "Siapkan satu kalimat singkat dan beri waktu untuk menjawab. Anda bisa menolak beban berlebihan dengan sopan."
+     "text": "Siapkan satu kalimat singkat dan beri klien waktu untuk menjawab. Anda bisa menolak beban kerja yang berlebihan dengan sopan."
     },
     {
      "title": "Contoh jawaban",
-     "text": "“Dengan anggaran ini bagian pertama selesai Jumat. Untuk semua pekerjaan, harganya tetap seperti semula. Mana yang lebih penting?”"
+     "text": "“Dengan anggaran ini, saya bisa menyelesaikan bagian pertama paling lambat Jumat. Untuk seluruh pekerjaan, harganya tetap seperti semula. Mana yang Anda pilih?”"
     },
     {
      "title": "Jika diminta segera memutuskan",
-     "text": "Tetapkan waktu menjawab dan siapkan dua tawaran."
+     "text": "Beri tahu kapan Anda akan menjawab dan siapkan dua penawaran."
     }
    ],
    "exercise": "Catat harga, cakupan dan tenggat. Sepakati dua hal sebelum berkompromi pada yang ketiga.",
@@ -147,7 +147,7 @@
   },
   {
    "title": "Pekerjaan yang layak dicoba",
-   "tag": "Minat · skor dari 20",
+   "tag": "Minat · skor maksimal 20",
    "lead": "Minat utama Anda adalah Kreativitas. Keterampilan perlu dinilai terpisah.",
    "bars": [
     [
@@ -183,8 +183,8 @@
    ],
    "blocks": [
     {
-     "title": "Percobaan satu malam",
-     "text": "Gabungkan dua kegiatan dalam satu proyek kecil. 1. Membuat dua versi sketsa. 2. Mengajari rekan memakai hasilnya."
+     "title": "Latihan untuk satu malam",
+     "text": "Coba dua kegiatan dalam satu proyek kecil. 1. Buat dua versi sketsa. 2. Tunjukkan cara menggunakan sketsa itu kepada rekan kerja."
     },
     {
      "title": "Suasana yang mendukung",
@@ -218,7 +218,7 @@
    "blocks": [
     {
      "title": "Tugas yang bisa ditawarkan",
-     "text": "Tawarkan tugas berikut kepada tim. Membuat dua versi sketsa. Catat penanggung jawab dan tenggat setelah diskusi."
+     "text": "Tawarkan diri untuk membuat dua versi sketsa. Setelah berdiskusi, catat siapa penanggung jawabnya dan kapan tenggatnya."
     },
     {
      "title": "Saat rekan tertinggal",
@@ -226,7 +226,7 @@
     },
     {
      "title": "Berbagi tanggung jawab",
-     "text": "Sepakati kapan kalian akan meninjau pekerjaan dan apa saja yang harus ada dalam draf pertama agar bisa dianggap selesai."
+     "text": "Bersama rekan Anda, tentukan kapan akan memeriksa kemajuan dan apa saja yang harus ada agar draf pertama dianggap selesai."
     }
    ],
    "exercise": "Jelaskan tugas Anda, bantuan yang diperlukan dan waktu peninjauan. Catat hal yang harus diulang.",
@@ -235,7 +235,7 @@
   {
    "title": "Ketika rencana berubah",
    "tag": "Temperamen · persentil",
-   "lead": "Reaksi emosi mendadak lebih menonjol daripada kekhawatiran berkepanjangan. Ingat cara Anda biasanya mencapai kesepakatan. Saat tertekan, tunggu sepuluh menit dan bandingkan kedua versi jawaban.",
+   "lead": "Anda cenderung bereaksi secara spontan daripada merasa khawatir berkepanjangan. Saat bernegosiasi di bawah tekanan, tulis draf balasan, tunggu sepuluh menit, lalu tulis draf kedua dan bandingkan.",
    "bars": [
     [
      "Ekstraversi",
@@ -259,7 +259,7 @@
     },
     {
      "title": "Hubungan antarskala",
-     "text": "Stabilitas adalah 100 dikurangi persentil neurotisisme. Keduanya menggambarkan sisi berlawanan dari sifat yang sama."
+     "text": "Persentil kestabilan emosi sama dengan 100 dikurangi persentil neurotisisme. Keduanya menggambarkan sifat yang sama dari dua sisi yang berlawanan."
     }
    ],
    "exercise": "Setelah rapat menegangkan, catat waktu sampai bisa fokus lagi. Coba cara pemulihan lain di kesempatan berikut.",
@@ -268,15 +268,15 @@
   {
    "title": "Kedekatan dan ruang pribadi",
    "tag": "Hubungan · skor rata-rata",
-   "lead": "Menunggu balasan dapat memicu cemas. Sepakati kapan akan berbicara lagi.",
+   "lead": "Menunggu lama tanpa kabar bisa membuat Anda cemas. Sepakati kapan Anda akan berbicara lagi.",
    "bars": [
     [
-     "Kecemasan Hubungan",
+     "Kecemasan dalam hubungan",
      0.6875,
      "3,75 / 5"
     ],
     [
-     "Penghindaran Intimitas",
+     "Menghindari keintiman",
      0.2875,
      "2,15 / 5"
     ]
@@ -284,7 +284,7 @@
    "blocks": [
     {
      "title": "Bicara dengan orang terdekat",
-     "text": "Empati bisa membuat Anda mengambil alih tugas orang lain. Sepakati batas bantuan. Periksa apakah Anda memahami maksudnya."
+     "text": "Rasa empati bisa membuat Anda mengambil alih urusan orang terdekat. Pastikan Anda memahami maksudnya, lalu sepakati sejauh mana Anda bisa membantu."
     },
     {
      "title": "Cara memulai",
@@ -292,16 +292,16 @@
     },
     {
      "title": "Batas penafsiran",
-     "text": "Kedua skala bernilai 1 sampai 5. Dekat 2,5 dan 3,5 satu jawaban dapat mengubah kategori. Hindari menerapkan hasil Anda kepada pasangan."
+     "text": "Kedua skala berkisar dari 1 hingga 5. Jika skor mendekati 2,5 atau 3,5, satu jawaban saja bisa mengubah kategori. Hindari menilai pasangan dari hasil tes Anda."
     }
    ],
    "exercise": "Saat tenang, sepakati lama jeda dan siapa yang memulai kembali percakapan. Tinjau setelah seminggu.",
-   "prompt": "Bagaimana saya meminta dukungan dengan kata sendiri?"
+   "prompt": "Bagaimana saya meminta dukungan dengan kata-kata saya sendiri?"
   },
   {
-   "title": "Berbeda pendapat tanpa menduga",
+   "title": "Berbeda pendapat tanpa berprasangka",
    "tag": "Konflik · persentil",
-   "lead": "Sambutan hangat bisa disangka persetujuan. Pastikan tindakan yang disanggupi.",
+   "lead": "Anda mungkin mengira tanggapan hangat berarti setuju. Tanyakan apa yang benar-benar bersedia dilakukan lawan bicara.",
    "bars": [
     [
      "Ketegasan",
@@ -322,7 +322,7 @@
    "blocks": [
     {
      "title": "Potensi ketegangan",
-     "text": "Cemas dan kurang tegas dapat mempersulit permintaan. Mulailah dari fakta yang terlihat."
+     "text": "Rasa cemas dan kesulitan bersikap tegas bisa membuat Anda enggan meminta bantuan. Mulailah dari fakta yang bisa diamati."
     },
     {
      "title": "Kesepakatan yang terlewat",
@@ -333,8 +333,8 @@
      "text": "Siapkan satu kalimat singkat dan beri waktu untuk menjawab."
     }
    ],
-   "exercise": "Tulis ucapan persis orang itu di samping penafsiran Anda. Ajukan pertanyaan yang membedakan keduanya.",
-   "prompt": "Apa yang saya ketahui dan masih perlu saya cari tahu?"
+   "exercise": "Tulis persis apa yang dikatakan lawan bicara. Di sampingnya, tulis penafsiran Anda. Pertanyaan apa yang bisa memastikan penafsiran itu tepat?",
+   "prompt": "Apa yang sudah saya ketahui dan apa yang masih perlu saya pastikan?"
   },
   {
    "title": "Empat minggu latihan",
@@ -348,7 +348,7 @@
     },
     {
      "title": "Minggu 2 · Pekerjaan",
-     "text": "Gabungkan dua kegiatan dalam satu proyek kecil. 1. Membuat dua versi sketsa. 2. Mengajari rekan memakai hasilnya. Pilih tugas yang ingin diulang."
+     "text": "Coba dua kegiatan dalam satu proyek kecil. 1. Buat dua versi sketsa. 2. Tunjukkan cara menggunakan sketsa itu kepada rekan kerja. Pilih tugas yang ingin Anda ulangi."
     },
     {
      "title": "Minggu 3 · Hubungan",
@@ -356,7 +356,7 @@
     },
     {
      "title": "Minggu 4 · Tinjauan",
-     "text": "Apakah jeda membantu menjawab dengan tenang? Bandingkan dua kasus."
+     "text": "Apakah jeda membantu Anda menjawab dengan lebih tenang? Bandingkan dua situasi serupa."
     }
    ],
    "exercise": "Pada hari ke-30, ingat kembali kedua percakapan awal. Apa yang akan Anda ulangi? Dugaan mana yang tidak terbukti?",

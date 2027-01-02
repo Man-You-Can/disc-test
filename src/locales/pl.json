@@ -454,7 +454,7 @@
   },
   "content": {
     "delivery": {
-      "warning": "Wiadomości wysyłane do tej domeny często nie docierają. Jeśli możesz, podaj inny adres. Możesz też użyć tego adresu.",
+      "warning": "Wiadomości wysyłane na adresy w tej domenie często nie docierają. Jeśli możesz, podaj inny adres. Możesz też zostać przy obecnym.",
       "download": "Pobierz raport w formacie PDF",
       "check": "Sprawdź, czy PDF jest gotowy",
       "unavailable": "Plik jest niedostępny. Spróbuj ponownie później."
@@ -1304,7 +1304,7 @@
         }
       },
       "items": [
-        { "test": "disc", "name": "Test DISC", "text": "Jak działasz, komunikujesz się i podejmujesz decyzje. Zobaczysz swój styl wiodący spośród czterech (D, I, S, C), dowiesz się, który z 16 profili do ciebie pasuje, jakie masz mocne strony i obszary rozwoju.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
+        { "test": "disc", "name": "Test DISC", "text": "Sprawdź, jak działasz, komunikujesz się i podejmujesz decyzje. Poznasz swój wiodący styl (D, I, S lub C) i jeden z 16 profili DISC. Dowiesz się, jakie masz mocne strony i co warto rozwijać.", "facts": ["96 stwierdzeń · około 10 minut", "4 style i 16 profili", "Za darmo, bez rejestracji"], "button": "Zrób test DISC", "more": "Czym jest DISC" },
         { "test": "bigfive", "name": "Test Wielkiej Piątki (Big Five)", "text": "Pięć głównych cech osobowości, które bada współczesna psychologia: otwartość na doświadczenie, sumienność, ekstrawersja, ugodowość i neurotyczność.", "facts": ["100 stwierdzeń · około 15 minut", "5 cech i 10 aspektów", "Za darmo, bez rejestracji"], "button": "Zrób test Wielkiej Piątki", "more": "Czym jest Wielka Piątka" }
       ],
       "guide": {
@@ -1351,7 +1351,7 @@
           "heading": "Czy można być jednocześnie sangwinikiem i flegmatykiem?",
           "example": "Punkt pośrodku górnej części mapy sugeruje, że zwykle zachowujesz spokój. Wśród znajomych możesz nadawać ton rozmowie, a w nowym gronie wolisz najpierw posłuchać.",
           "question": "Jak sprawdzić, który temperament u mnie przeważa?",
-          "answer": "Przypomnij sobie dwa spotkania, podczas których nagle zmieniły się plany. Kto pierwszy zaproponował inne rozwiązanie? Ile czasu zajęło ci odzyskanie spokoju? W ten sposób odróżnisz skłonność do przejmowania inicjatywy od reakcji na zmianę.",
+          "answer": "Przypomnij sobie dwa spotkania, podczas których nagle zmieniły się plany. Kto pierwszy zaproponował inne rozwiązanie? Ile czasu zajęło Ci odzyskanie spokoju? W ten sposób odróżnisz skłonność do przejmowania inicjatywy od reakcji na zmianę.",
           "context": "Przetłumaczyliśmy stwierdzenia z kwestionariusza BFAS i opracowaliśmy mapę. Mapa i jej omówienie są bezpłatne."
         },
         "career": {
@@ -1378,7 +1378,7 @@
       "choose": [
         "DISC dotyczy zachowania: tego, jak działasz w pracy, w zespole i w rozmowach z ludźmi. Przydaje się przed rozmową kwalifikacyjną, gdy nowy zespół się poznaje, albo gdy chcesz lepiej współpracować z innymi.",
         "Wielka Piątka dotyczy osobowości jako całości: cech, które widać nie tylko w pracy i które z wiekiem zmieniają się niewiele.",
-        "Można lubić towarzystwo i rzadko zabierać głos. DISC ułatwia rozmowę o twojej roli w dyskusji. Wielka Piątka pokazuje osobno entuzjazm i asertywność."
+        "Można lubić towarzystwo i rzadko zabierać głos. DISC ułatwia rozmowę o Twojej roli w dyskusji. Wielka Piątka pokazuje osobno entuzjazm i asertywność."
       ],
       "formatsTitle": "Test DISC w innych formach",
       "formats": {
@@ -4946,9 +4946,9 @@
       "common": {
         "audience": "Dla trenerów i HR",
         "test": "Wystarczy bezpłatny wynik testu. Można też uczestniczyć bez testu. Każdy zachowuje wyniki dla siebie.",
-        "offline": "Wytnij ZIP na komputerze. Otwórz przewodnik w formacie PDF i plik HTML w przeglądarce. Do ćwiczeń nie jest potrzebny internet.",
+        "offline": "Rozpakuj archiwum ZIP na komputerze. Otwórz przewodnik PDF, a plik HTML uruchom w przeglądarce. Do ćwiczeń nie potrzebujesz internetu.",
         "guide": "Poradnik i materiały do druku",
-        "termsNote": "Do płatności i wydania zestawu przetwarzamy e-mail i dane zamówienia. Zapisy z ćwiczeń autonomicznych nie są wysyłane na stronę.",
+        "termsNote": "Do obsługi płatności i dostarczenia zestawu wykorzystujemy adres e-mail i dane zamówienia. Notatki z ćwiczeń wykonywanych offline nie są wysyłane do serwisu.",
         "safe": "Materiały służą do dyskusji i rozwoju. Nie używaj wyników do rekrutacji kandydatów i oceny pracowników."
       }
     },
@@ -4956,9 +4956,9 @@
       "title": "Raporty DISC, Wielka Piątka, wybór zawodu i styl przywiązania",
       "description": "Ceny raportów indywidualnych i dla dwojga, bonów podarunkowych, pakietów raportów i zestawów dla specjalistów.",
       "h1": "Usługi",
-      "lead": "Wszystkie testy i krótkie wyniki są bezpłatne. Możesz zamówić szczegółowy raport PDF dla siebie lub dla dwóch osób.",
+      "lead": "Wszystkie testy i krótkie podsumowania wyników są bezpłatne. Możesz zamówić szczegółowy raport PDF dla siebie lub dla dwojga.",
       "name": "Rozszerzony profil DISC",
-      "text": "Bardziej szczegółowa analiza Twojego profilu DISC na podstawie wypełnionego testu. Profil rozszerzony jest dostępny dla użytkowników, którzy opłacili usługę.",
+      "text": "Po wypełnieniu testu możesz kupić rozszerzony raport ze szczegółowym omówieniem Twojego profilu DISC.",
       "priceLabel": "Cena",
       "price": "{price} USD",
       "currency": "USD",
@@ -5144,7 +5144,7 @@
       "example": "Zobacz przykład",
       "from": "Same kody do raportów od {price}",
       "format": "Czego potrzebujesz na warsztat?",
-      "info": "Test jest bezpłatny. Jeden kod odblokowuje szczegółowy raport PDF dla jednej osoby. Zestaw prowadzącego jest wielokrotnego użytku.",
+      "info": "Test jest bezpłatny. Każdy kod daje jednej osobie dostęp do raportu DISC Premium w formacie PDF. Zestawu dla prowadzącego możesz używać wielokrotnie.",
       "solo": "Samodzielnie",
       "onlyKit": "Tylko zestaw",
       "noReports": "Bez raportów indywidualnych",
@@ -5157,29 +5157,29 @@
       "kit": "Zestaw prowadzącego",
       "contents": "Scenariusze na 60 i 90 minut, 16 slajdów, arkusz Excel, mapa zespołu i karty dla grup od 4 do 30 osób.",
       "preview": "Zobacz materiały",
-      "consent": "Co najmniej trzy osoby muszą zgodzić się na udostępnienie Ci imienia, profilu i wyników na czterech skalach. Raport obejmuje tylko te osoby. Otrzymasz go w ciągu trzech dni od zgłoszenia.",
+      "consent": "Do przygotowania raportu potrzebujemy zgody co najmniej trzech osób na udostępnienie Ci ich imion, profili i wyników na czterech skalach. Uwzględnimy tylko osoby, które wyraziły zgodę. Raport otrzymasz w ciągu trzech dni od zgłoszenia.",
       "checkout": "Twoje zamówienie",
       "documents": "Zapytaj o fakturę",
       "sample": "Jak przekazywać informację zwrotną w zespole",
-      "exerciseLead": "Zacznij od pytania „Jak chcesz się dowiedzieć, że trzeba poprawić zadanie?”. Wróć do odpowiedzi przy ustalaniu zasad.",
+      "exerciseLead": "Zacznij od pytania „Jak chcesz usłyszeć, że w Twojej pracy trzeba coś poprawić?”. Wróć do odpowiedzi przy ustalaniu zasad.",
       "step1": "Ustalcie zasady",
       "step2": "Zróbcie test",
       "step3": "Poznajcie cztery style",
-      "step4": "Zagrajcie w Cztery kąty",
+      "step4": "Zagrajcie w „Cztery kąty”",
       "step5": "Stwórzcie mapę zespołu",
       "step6": "Wybierzcie dwie zasady",
       "exercise": "Cztery kąty",
-      "mark": "Oznacz kąty sali literami D, I, S i C. Zaproś uczestników do kąta odpowiadającego ich dominującemu stylowi. Chętni mogą obserwować.",
+      "mark": "Oznacz rogi sali literami D, I, S i C. Poproś uczestników, by stanęli w rogu odpowiadającym ich dominującemu stylowi. Kto woli, może się przyglądać.",
       "ask": "Daj grupom pięć minut. Co nas motywuje? Co nas irytuje? Jak najłatwiej się z nami porozumieć?",
-      "finish": "Poproś każdą grupę o zdanie, które chętnie usłyszałaby na początku rozmowy.",
+      "finish": "Poproś każdą grupę o przykład zdania, które jej członkowie chcieliby usłyszeć na początku rozmowy.",
       "mapLabel": "Przykładowy raport zespołu",
-      "mapIntro": "Wszystkie pięć osób z tego fikcyjnego zespołu zgodziło się udostępnić wyniki. Wykres pokazuje ich dominujące style.",
+      "mapIntro": "Każda z pięciu osób z tego fikcyjnego zespołu zgodziła się udostępnić swój wynik. Wykres pokazuje dominujące style uczestników.",
       "decisions": "Ustalenia zespołu",
-      "dispute": "Część osób chciała zacząć poprawki od razu, inne wolały najpierw sprawdzić szczegóły. Zespół wybrał dwie zasady na próbę na tydzień.",
+      "dispute": "Jedni chcieli od razu wprowadzić poprawki, inni woleli najpierw sprawdzić szczegóły. Zespół wybrał dwie zasady do wypróbowania przez tydzień.",
       "one": "Podaj konkretny przykład.",
       "first": "„Podpisz proszę osie wykresu, żeby było widać jednostki miary”.",
       "two": "Daj czas na odpowiedź.",
-      "second": "Zapisz zmianę w treści zadania. Do końca dnia osoba odpowiedzialna potwierdza termin lub zadaje pytania.",
+      "second": "Zapisz zmianę w opisie zadania. Do końca dnia osoba odpowiedzialna potwierdza termin lub zadaje pytania.",
       "teaser": "Prowadzisz spotkanie zespołu?",
       "openPlan": "Zobacz plan warsztatu DISC na 60 minut",
       "personal": "Dla siebie",
@@ -5188,18 +5188,18 @@
       "wantCodes": "Potrzebujesz też raportów indywidualnych?",
       "withKit": "Wybierz zestaw z kodami",
       "how": "Wybierz liczbę kodów. Jeśli masz już zestaw, odznacz go. O fakturę i inne dokumenty zapytaj przez formularz.",
-      "few": "Warsztat najlepiej działa w grupie co najmniej czterech osób. Czwarta osoba może skorzystać z bezpłatnego wyniku.",
+      "few": "Warsztat najlepiej sprawdza się w grupie co najmniej czterech osób. Czwarta osoba może skorzystać z bezpłatnego wyniku.",
       "many": "Podziel uczestników na grupy do 30 osób. Jedna osoba prowadząca może używać zestawu wielokrotnie.",
       "delivery": "Po opłaceniu zamówienia otrzymasz kody i zestaw w dwóch osobnych wiadomościach.",
-      "codesOnly": "Kody otrzymasz w e-mailu i w pliku do otwarcia w Excelu.",
+      "codesOnly": "Kody otrzymasz w treści e-maila oraz w pliku, który możesz otworzyć w Excelu.",
       "invoice": "Proszę o informację, jakie dokumenty rozliczeniowe mogę otrzymać do tego zamówienia.",
       "withoutKit": "Bez zestawu prowadzącego",
       "withoutReport": "Bez raportu zespołu",
       "paid": "Płatność przyjęta. Wyślemy kody i zestaw w dwóch wiadomościach na adres {email}.",
       "sent": "Kody i zestaw wysłaliśmy na adres {email}. Poszukaj dwóch wiadomości, również w spamie.",
-      "changed": "Ceny się zmieniły. Odśwież stronę i sprawdź sumę.",
-      "unknown": "Sprawdź podaną skrzynkę. Jeśli po opłaceniu zakupu przesyłka nie dotarła, skontaktuj się z nami.",
-      "refund": "Płatność zwrócona.",
+      "changed": "Ceny się zmieniły. Odśwież stronę i sprawdź łączną kwotę.",
+      "unknown": "Sprawdź skrzynkę odbiorczą. Jeśli po opłaceniu zamówienia nic do Ciebie nie dotarło, skontaktuj się z nami.",
+      "refund": "Pieniądze zostały zwrócone.",
       "shortKit": "zestaw",
       "usage": "Jak wykorzystasz arkusz?",
       "question": "Zadaj pytanie",
@@ -5207,8 +5207,8 @@
         "Porozmawiajcie o sytuacjach w pracy. Każdy decyduje, czym się podzieli.",
         "Na telefonie lub na papierze. Każdy zachowuje swój wynik.",
         "Porównajcie tempo pracy i sposoby podejmowania decyzji.",
-        "Omówcie w grupach, co pomaga wam się porozumieć.",
-        "Zaznaczcie style chętnych osób. Czyj głos rzadko słychać?",
+        "Omówcie w grupach, co pomaga Wam się porozumieć.",
+        "Zaznaczcie na mapie style osób, które się na to zgadzają. Czyj głos rzadko słychać?",
         "Wybierzcie, co wypróbujecie na kolejnym spotkaniu."
       ],
       "seoTitle": "Warsztat DISC dla zespołu w 60 minut – ćwiczenia i raporty",
@@ -5218,9 +5218,9 @@
       "justCodes": "Same kody",
       "bundle": "Kody i zestaw",
       "participantHead": "Co otrzyma każda osoba?",
-      "participantText": "Bezpłatny test pokazuje profil DISC. Kod odblokowuje szczegółowy raport w PDF. Można omówić sytuację z pracy bez ujawniania swoich wyników.",
+      "participantText": "W bezpłatnym teście każdy poznaje swój profil DISC. Kod daje dostęp do raportu DISC Premium w formacie PDF. Uczestnicy mogą omówić sytuację z pracy bez ujawniania swoich wyników.",
       "hostHead": "Czy mogę samodzielnie poprowadzić warsztat?",
-      "hostText": "Lider zespołu lub osoba z HR może skorzystać ze scenariusza. Wybierz niedawne zadanie, pokaż slajd z czterema stylami i zapytaj, jak każdy chce otrzymywać uwagi.",
+      "hostText": "Tak. Lider zespołu lub osoba z działu HR może skorzystać ze scenariusza. Wybierz niedawne zadanie, pokaż slajd z czterema stylami i zapytaj uczestników, w jaki sposób chcą otrzymywać uwagi.",
       "repeatQ": "Czy mogę powtórzyć warsztat z innym zespołem?",
       "repeatA": "Tak. Ta sama osoba może ponownie wykorzystać materiały. Każdy nowy uczestnik, który chce otrzymać indywidualny raport, potrzebuje niewykorzystanego kodu.",
       "paperTitle": "Jak korzystać z drukowanego testu DISC w grupie",
@@ -5229,10 +5229,10 @@
       "mapLink": "Zobacz przykładową mapę DISC i dwa ustalenia zespołu"
     },
     "business": {
-      "title": "DISC dla organizacji: pakiety raportów rozszerzonych",
-      "description": "Rozszerzone raporty DISC dla pracowników, klientów i uczestników szkoleń w pakiecie, z rabatem do {maxDiscount}%. Kody dostępu na e-mail zaraz po płatności, raport o zespole za darmo.",
+      "title": "DISC dla organizacji: pakiety raportów Premium",
+      "description": "Kup raporty DISC Premium dla pracowników, klientów lub uczestników szkoleń z rabatem do {maxDiscount}%. Kody wyślemy e-mailem zaraz po płatności. Raport o zespole jest bezpłatny.",
       "h1": "DISC dla organizacji",
-      "lead": "Test DISC w serwisie jest bezpłatny i nie wymaga rejestracji. Jeśli przeprowadzasz go dla pracowników, klientów lub uczestników szkoleń, rozszerzone raporty możesz kupić dla nich w pakiecie: taniej niż pojedynczo i z raportem o zespole w prezencie, **za darmo**. Płacisz kartą w serwisie, a kody przychodzą na e-mail zaraz po płatności.",
+      "lead": "Test DISC jest bezpłatny i nie wymaga rejestracji. Jeśli organizujesz go dla pracowników, klientów lub uczestników szkolenia, możesz kupić raporty Premium w pakiecie. Zapłacisz mniej niż przy zakupie pojedynczych raportów, a **raport o zespole otrzymasz bezpłatnie**. Zapłać kartą na stronie. Kody wyślemy e-mailem zaraz po płatności.",
       "facts": [
         "od {minPack} raportów",
         "rabat do {maxDiscount}%",
@@ -5244,21 +5244,21 @@
         "Dla HR i menedżerów: poznanie zespołu, wdrażanie nowych pracowników, rozmowa o tarciach między współpracownikami.",
         "Dla akademii korporacyjnych i trenerów biznesu: materiał do programów o komunikacji, przywództwie i pracy zespołowej.",
         "Dla agencji rekrutacyjnych i doradców zawodowych: prezent dla kandydata lub klienta i punkt wyjścia do rozmowy o tym, jaka praca mu odpowiada.",
-        "Dla coachów: szczegółowy raport klienta jeszcze przed pierwszą sesją."
+        "Dla coachów, którzy chcą zaproponować klientowi raport Premium jeszcze przed pierwszą sesją."
       ],
       "services": {
         "person": "Dla osób prywatnych",
-        "personPick": "Raport rozszerzony na podstawie twojego wyniku testu",
+        "personPick": "Raport rozszerzony na podstawie Twojego wyniku testu",
         "org": "Dla organizacji",
-        "orgPick": "Raporty rozszerzone dla pracowników, klientów i uczestników szkoleń w pakiecie, z płatnością kartą",
-        "orgName": "Pakiety raportów rozszerzonych",
+        "orgPick": "Raporty Premium dla pracowników, klientów i uczestników szkoleń w pakiecie, z płatnością kartą",
+        "orgName": "Pakiety raportów Premium",
         "orgText": "Dla działów HR, agencji rekrutacyjnych, akademii korporacyjnych, trenerów i coachów. Kupujesz kody dostępu i przekazujesz je uczestnikom: każdy robi test i dostaje własny raport na e-mail. Płatność kartą w serwisie, rabat do {maxDiscount}%. **Raport o zespole za darmo.**",
         "orgPriceLabel": "Cena",
         "orgPrice": "od {minPrice} USD za raport",
         "orgButton": "Szczegóły i zakup"
       },
-      "packsTitle": "Pakiety raportów rozszerzonych",
-      "packsText": "Kupujesz kody dostępu i przekazujesz je uczestnikom, po jednym kodzie na osobę. Każdy robi test, wpisuje kod na ekranie swojego wyniku i dostaje na swój e-mail imienny raport rozszerzony w PDF. Co jest w raporcie i jak wyglądają jego strony, zobaczysz na stronie „{report}”.",
+      "packsTitle": "Pakiety raportów Premium",
+      "packsText": "Przekaż każdemu uczestnikowi jeden kod dostępu. Po wypełnieniu testu uczestnik wpisuje kod na ekranie wyniku i otrzymuje e-mailem imienny raport Premium w formacie PDF. Zawartość raportu i przykładowe strony zobaczysz w sekcji „{report}”.",
       "packsHead": [
         "Pakiet",
         "Cena jednego raportu",
@@ -5276,9 +5276,9 @@
       ],
       "buy": {
         "title": "Kup kody",
-        "lead": "Płatność kartą w serwisie. Zaraz po płatności kody przyjdą na twój e-mail: listą w wiadomości i w pliku do Excela.",
+        "lead": "Zapłać kartą na stronie. Zaraz po płatności wyślemy Ci kody e-mailem, zarówno w treści wiadomości, jak i w pliku do otwarcia w Excelu.",
         "button": "Kup kody",
-        "payName": "Kody dostępu do raportu rozszerzonego DISC: {n} szt.",
+        "payName": "Kody dostępu do raportu DISC Premium: {n} szt.",
         "qtyLabel": "Ile kodów",
         "qtyHint": "Od {min} kodów. Im więcej kodów, tym niższa cena każdego z nich.",
         "units": {
@@ -5288,9 +5288,9 @@
         },
         "line": "{n} {units} po {unit}",
         "addMore": "dodaj {k} szt., a cena kodu spadnie do {unit}",
-        "save": "oszczędzasz {sum} w porównaniu z zakupem pojedynczo",
+        "save": "oszczędzasz {sum} w porównaniu z zakupem każdego raportu osobno",
         "teamLabel": "Dodaj raport o zespole (za darmo)",
-        "teamHint": "Raport o zespole jest bezpłatny. Wpisując kod, każdy uczestnik sam zdecyduje, czy pokazać ci swoje imię, profil i wyniki na czterech skalach. Kiedy wszyscy zrobią test, zamówisz raport na stronie zespołu, a przyjdzie on na twój e-mail w ciągu trzech dni.",
+        "teamHint": "Raport o zespole jest bezpłatny. Przy wpisywaniu kodu każdy uczestnik sam zdecyduje, czy udostępnić Ci swoje imię, profil i wyniki na czterech skalach. Gdy wszyscy ukończą test, zamów raport na stronie zespołu. Wyślemy go e-mailem w ciągu trzech dni.",
         "orgLabel": "Nazwa organizacji lub zespołu",
         "orgHint": "Uczestnicy zobaczą ją w pytaniu o zgodę.",
         "emailLabel": "E-mail do wysyłki kodów",
@@ -5318,7 +5318,7 @@
       "howTitle": "Jak to działa",
       "how": [
         "W sekcji „Kup kody” wybierz, ile kodów potrzebujesz, i zapłać kartą. Jeśli chcesz raport o zespole, zaznacz go: **jest za darmo**.",
-        "Zaraz po płatności kody przyjdą na twój e-mail: listą w wiadomości i w pliku. Jeśli księgowość potrzebuje faktury lub innych dokumentów, napisz do nas przez formularz na dole strony.",
+        "Zaraz po płatności wyślemy Ci listę kodów w treści wiadomości e-mail i w załączniku. Jeśli księgowość potrzebuje faktury lub innych dokumentów, napisz do nas przez formularz na dole strony.",
         "Wyślij uczestnikom link do testu i każdemu jeden kod. Test trwa około 10 minut i nie wymaga rejestracji.",
         "Na ekranie wyniku uczestnik klika „Mam kod”, wpisuje kod i swój adres e-mail. Raport przychodzi do niego e-mailem w ciągu kilku minut.",
         "Raport o zespole: kiedy wszyscy zrobią test, kliknij „Zamów raport o zespole” na stronie zespołu. Link do niej przyjdzie w wiadomości z kodami."
@@ -5345,22 +5345,22 @@
           },
           {
             "t": "Zdecyduj, czy udostępnić wynik",
-            "p": "Jeśli kod wydano do raportu o zespole, pojawi się pytanie. Po kliknięciu „Odbierz raport i udostępnij wynik” kierownik zobaczy w raporcie o zespole twoje imię, profil DISC i wyniki na czterech skalach. Po kliknięciu „Odbierz raport bez udostępniania” nie zobaczy niczego. Swój raport rozszerzony dostaniesz w obu przypadkach.",
+            "p": "Jeśli kod wydano do raportu o zespole, pojawi się pytanie. Po kliknięciu „Odbierz raport i udostępnij wynik” kierownik zobaczy w raporcie o zespole Twoje imię, profil DISC i wyniki na czterech skalach. Po kliknięciu „Odbierz raport bez udostępniania” nie zobaczy tych danych. Swój raport Premium dostaniesz w obu przypadkach.",
             "img": "code-3-consent",
             "alt": "Karta „Ten kod wydano do raportu o zespole” z zaznaczonym przyciskiem „Odbierz raport i udostępnij wynik” i linkiem „Odbierz raport bez udostępniania”"
           },
           {
             "t": "Sprawdź pocztę",
-            "p": "Po kilku minutach raport rozszerzony przyjdzie na twój e-mail w PDF. Jeśli nie widzisz wiadomości, zajrzyj do folderu ze spamem.",
+            "p": "W ciągu kilku minut otrzymasz e-mailem raport Premium w formacie PDF. Jeśli nie widzisz wiadomości, zajrzyj do folderu ze spamem.",
             "img": "code-4-done",
             "alt": "Komunikat „Kod przyjęty. Raport przyjdzie w ciągu kilku minut”"
           }
         ],
-        "note": "Test był już robiony na tym urządzeniu? Nie trzeba go powtarzać: otwórz swój zapisany wynik albo stronę „{report}” i wpisz kod tam."
+        "note": "Masz już wynik na tym urządzeniu? Nie musisz powtarzać testu. Wpisz kod na ekranie zapisanego wyniku lub na stronie „{report}”."
       },
       "guideTeam": {
         "title": "Jak zamówić raport o zespole",
-        "lead": "To instrukcja dla osoby, która kupuje kody: zwykle kierownika albo działu HR. **Raport o zespole do pakietu kodów jest za darmo.**",
+        "lead": "Instrukcja dla osoby kupującej kody, zazwyczaj kierownika lub specjalisty HR. **Kupując pakiet kodów, otrzymujesz raport o zespole bezpłatnie.**",
         "steps": [
           {
             "t": "Zaznacz raport przy zakupie",
@@ -5374,13 +5374,13 @@
           },
           {
             "t": "Kliknij „Zamów raport o zespole”",
-            "p": "Link do strony zespołu jest w wiadomości z kodami, w części „Raport o zespole”. Na stronie widać, ile osób zrobiło test i ile udostępniło wynik, ale nie widać, kto konkretnie. Kiedy wszyscy skończą, kliknij przycisk. Działa, gdy wynik udostępniły co najmniej trzy osoby.",
+            "p": "W wiadomości z kodami, w sekcji „Raport o zespole”, znajdziesz link do strony zespołu. Sprawdzisz tam, ile osób ukończyło test i ile udostępniło wynik. Nie zobaczysz ich imion. Po zakończeniu testu przez grupę kliknij przycisk zamówienia raportu. Będzie aktywny, gdy przynajmniej trzy osoby udostępnią wynik.",
             "img": "team-2-page",
             "alt": "Strona zespołu: organizacja, 24 kody, test zrobiło 21 osób, wynik udostępniło 18, zaznaczony przycisk „Zamów raport o zespole”"
           },
           {
             "t": "Poczekaj na wiadomość",
-            "p": "Raport o zespole przyjdzie w PDF w ciągu trzech dni na ten sam e-mail, na który przyszły kody. Obejmie tylko osoby, które udostępniły wynik. Jeśli później do zespołu dołączą nowe osoby, na tej samej stronie możesz zamówić nowy raport.",
+            "p": "W ciągu trzech dni wyślemy raport o zespole w formacie PDF na adres e-mail, na który wysłaliśmy kody. Raport obejmie tylko osoby, które udostępniły wynik. Jeśli do zespołu dołączą nowe osoby, na tej samej stronie możesz zamówić nowy raport.",
             "img": "team-3-requested",
             "alt": "Strona zespołu po zamówieniu: „Raport zamówiony. Przyjdzie na e-mail nabywcy kodów w ciągu 3 dni”"
           }
@@ -5394,21 +5394,21 @@
       "boundsTitle": "Do czego DISC się nie nadaje",
       "bounds": "DISC opisuje styl zachowania, a nie zdolności, wiedzę czy uczciwość. Nie służy do selekcji kandydatów ani do decyzji o zatrudnieniu, zwolnieniu czy wynagrodzeniu. Korzystaj z niego, żeby ludzie lepiej rozumieli siebie i innych: przy wdrażaniu nowych osób, w pracy zespołowej, w rozwoju menedżerów.",
       "teamTitle": "Raport o zespole za darmo do pakietu",
-      "team": "**Raport o zespole do pakietu kodów jest za darmo.** To raport dla kierownika o całym zespole: mapa stylów, portret zespołu, miejsca, w których mogą pojawić się tarcia, i co z nimi zrobić, kto naturalnie bierze na siebie jakie role i jak pracować z każdą osobą. Powstaje na podstawie wyników osób, które zgodziły się je pokazać. Potrzebne są co najmniej trzy takie osoby. Zamów go na stronie zespołu, kiedy wszyscy zrobią test: raport przyjdzie na twój e-mail w ciągu trzech dni.",
+      "team": "**Raport o zespole otrzymujesz bezpłatnie w pakiecie z kodami.** Kierownik znajdzie w nim mapę stylów, opis zespołu, możliwe źródła napięć i sposoby ich rozładowania. Dowie się, jakie role chętnie przyjmują poszczególne osoby i jak z nimi współpracować. Raport obejmuje tylko uczestników, którzy zgodzili się udostępnić wynik. Potrzebna jest zgoda przynajmniej trzech osób. Gdy wszyscy ukończą test, zamów raport na stronie zespołu. Wyślemy go e-mailem w ciągu trzech dni.",
       "teamPage": {
         "title": "Raport o zespole",
         "description": "Strona zespołu: ile osób zrobiło test z kodami i udostępniło wynik, zamówienie raportu o zespole.",
         "h1": "Raport o zespole",
-        "lead": "Tu widać, ile osób zrobiło test z twoimi kodami i udostępniło swój wynik. Kiedy wszyscy skończą, zamów raport: przyjdzie na e-mail nabywcy kodów w ciągu {days} dni.",
+        "lead": "Tu sprawdzisz, ile osób skorzystało z Twoich kodów i ile udostępniło swój wynik. Gdy wszyscy ukończą test, zamów raport. Wyślemy go na adres e-mail nabywcy kodów w ciągu {days} dni.",
         "loading": "Wczytujemy…",
         "notFound": "Link się nie otwiera: sprawdź, czy został skopiowany z wiadomości z kodami w całości. Jeśli to nie pomoże, napisz do nas: {email}.",
         "org": "Organizacja",
         "codes": "Liczba kodów",
         "used": "Test z kodem zrobiło",
         "shared": "Wynik udostępniło",
-        "privacy": "Nie pokazujemy tutaj, kto konkretnie udostępnił wynik, a kto nie. Raport obejmie tylko osoby, które go udostępniły: z imieniem, profilem i czterema skalami.",
+        "privacy": "Na tej stronie nie pokazujemy, kto udostępnił wynik. W raporcie znajdziesz imiona, profile i wyniki na czterech skalach tylko tych osób, które wyraziły zgodę.",
         "button": "Zamów raport o zespole",
-        "few": "Do raportu potrzeba, żeby wynik udostępniły co najmniej {min} osoby. Teraz: {n}.",
+        "few": "Do przygotowania raportu potrzebujemy zgody co najmniej {min} osób na udostępnienie wyniku. Liczba uzyskanych zgód: {n}.",
         "requested": "Raport zamówiony {date}. Przyjdzie na e-mail nabywcy kodów w ciągu {days} dni.",
         "sent": "Raport wysłany {date}. Jeśli zespół się zmienił, możesz zamówić nowy: obejmie osoby, które do tego czasu udostępniły wynik.",
         "again": "Zamów nowy raport",
@@ -5417,32 +5417,32 @@
         "howTitle": "Jak to działa",
         "how": [
           "Przekaż każdemu uczestnikowi jego kod i link do testu. Gotowe zaproszenie znajdziesz na stronie {group}.",
-          "Uczestnik robi test, wpisuje kod i wybiera, czy udostępnić wynik kierownikowi. Swój raport rozszerzony dostaje w każdym przypadku.",
+          "Uczestnik robi test, wpisuje kod i wybiera, czy udostępnić wynik kierownikowi. Swój raport Premium dostaje w każdym przypadku.",
           "Kiedy wszyscy skończą, kliknij „Zamów raport o zespole”. Raport przyjdzie na e-mail, na który przyszły kody."
         ],
         "groupLink": "„Test DISC w grupie”"
       },
       "mail": {
         "brand": "DISC · kody dostępu",
-        "subject": "Kody dostępu do raportu rozszerzonego DISC: {n} szt.",
+        "subject": "Kody dostępu do raportu DISC Premium: {n} szt.",
         "hello": "Dzień dobry,",
-        "intro": "dziękujemy za zakup. Poniżej znajdziesz kody dostępu do raportu rozszerzonego DISC ({n} szt.). Jeden kod to jeden raport dla jednej osoby; kody są ważne do {until}.",
+        "intro": "dziękujemy za zakup. Poniżej znajdziesz kody dostępu do raportu DISC Premium ({n} szt.). Jeden kod to jeden raport dla jednej osoby; kody są ważne do {until}.",
         "howTitle": "Jak przekazać kody",
         "steps": [
           "Wyślij każdemu uczestnikowi jeden kod i link do testu: {test}. Gotowy tekst zaproszenia znajdziesz na stronie {group}.",
-          "Uczestnik robi test (około 10 minut, bez rejestracji), na ekranie wyniku klika „Mam kod” i wpisuje kod oraz swój e-mail. Instrukcję krok po kroku ze zrzutami ekranu, którą wygodnie przesłać uczestnikom, znajdziesz {guide}.",
-          "Raport rozszerzony przychodzi do uczestnika e-mailem w ciągu kilku minut. Tobie przekazujemy tylko informację, które kody zostały wykorzystane: wyników i adresów uczestników bez ich zgody nie przekazujemy."
+          "Uczestnik wypełnia test (około 10 minut, bez rejestracji), na ekranie wyniku klika „Mam kod” i wpisuje kod oraz swój adres e-mail. Instrukcję ze zrzutami ekranu znajdziesz {guide}. Możesz ją przesłać uczestnikom.",
+          "Uczestnik otrzyma raport Premium e-mailem w ciągu kilku minut. Poinformujemy Cię o wykorzystaniu kodów. Bez zgody uczestników nie udostępnimy Ci ich wyników ani adresów e-mail."
         ],
         "groupLink": "„Test DISC w grupie”",
         "guideLink": "na stronie „Dla organizacji”",
         "teamTitle": "Raport o zespole: {org}",
         "team": [
           "Wpisując kod, uczestnik zobaczy pytanie, czy pokazać kierownikowi swoje imię, profil i wyniki na czterech skalach. Własny raport dostanie w każdym przypadku.",
-          "Kiedy wszyscy zrobią test, otwórz {team} i kliknij „Zamów raport o zespole”. Raport przyjdzie na ten adres w ciągu {days} dni. Do raportu potrzeba, żeby wynik udostępniły co najmniej {min} osoby."
+          "Gdy wszyscy ukończą test, otwórz {team} i kliknij „Zamów raport o zespole”. Wyślemy raport na ten adres w ciągu {days} dni. Potrzebujemy zgody co najmniej {min} osób na udostępnienie wyniku."
         ],
         "teamLink": "stronę zespołu",
         "codesTitle": "Twoje kody ({n})",
-        "file": "Te same kody są w załączonym pliku: wygodnie otworzyć go w Excelu i zaznaczać, kto dostał który kod.",
+        "file": "Kody znajdziesz też w załączonym pliku. Możesz otworzyć go w Excelu i zaznaczyć, kto otrzymał dany kod.",
         "question": "Pytania wyślij w odpowiedzi na tę wiadomość albo na {email}.",
         "bye": "Zespół disc-test.org",
         "foot": "Zamówienie {order}. Otrzymujesz tę wiadomość, ponieważ na ten adres zamówiono kody w serwisie {test}.",
@@ -5451,12 +5451,12 @@
       "teamMail": {
         "subject": "Raport o zespole: {org}",
         "hello": "Dzień dobry,",
-        "intro": "w załączniku przesyłamy raport o zespole: {org}. Obejmuje osoby, które zgodziły się pokazać ci swój wynik: {n}.",
+        "intro": "w załączniku przesyłamy raport o zespole „{org}”. Liczba uczestników, którzy wyrazili zgodę na udostępnienie wyniku: {n}.",
         "howTitle": "Jak korzystać z raportu",
         "how": [
           "Najpierw przeczytaj rozdziały 2, 3 i 4: mapę zespołu, portret i możliwe tarcia.",
           "Omów rozdziały 3, 4 i 6 z zespołem: to okazja do ustalenia wspólnych zasad, a nie ocena ludzi.",
-          "Rozdział 7 jest dla ciebie: jak przydzielać zadania każdej osobie.",
+          "W rozdziale 7 znajdziesz wskazówki, jak przydzielać zadania poszczególnym osobom.",
           "Nie podejmuj na podstawie raportu decyzji kadrowych i nie przesyłaj go poza zespół."
         ],
         "again": "Jeśli zespół się zmieni, zamów nowy raport na {team}.",
@@ -5466,7 +5466,7 @@
       },
       "payTitle": "Płatność i dokumenty",
       "pay": [
-        "Płacisz kartą, także firmową, w serwisie: kwota zależy od liczby kodów i jest w dolarach amerykańskich (USD). Dane karty podajesz na zabezpieczonej stronie płatności, a elektroniczne potwierdzenie płatności przychodzi na e-mail.",
+        "W serwisie możesz zapłacić kartą, również firmową. Kwota zależy od liczby kodów i jest podana w dolarach amerykańskich (USD). Dane karty wpisujesz na zabezpieczonej stronie płatności. Potwierdzenie płatności otrzymasz e-mailem.",
         "Jeśli księgowość potrzebuje faktury lub innych dokumentów, napisz o tym w zgłoszeniu na dole strony: odpowiemy, co możemy przygotować."
       ],
       "faqTitle": "Pytania",
@@ -5485,7 +5485,7 @@
         },
         {
           "q": "Czy raporty można wykorzystać na szkoleniu?",
-          "a": "Tak: uczestnicy pracują na zajęciach z własnymi raportami. Nie wolno natomiast kopiować tekstów raportów do własnych materiałów i handoutów: prawa do nich opisuje rozdział 6 {offer}."
+          "a": "Tak. Uczestnicy korzystają podczas szkolenia z własnych raportów. Nie wolno kopiować ich treści do materiałów szkoleniowych. Prawa do treści opisuje rozdział 6 {offer}."
         }
       ],
       "form": {
@@ -5498,19 +5498,19 @@
           "50–100",
           "ponad 100"
         ],
-        "interest": "Co cię interesuje",
+        "interest": "Co Cię interesuje?",
         "interests": [
-          "Pakiet raportów rozszerzonych",
+          "Pakiet raportów Premium",
           "Raport o zespole",
           "Coś innego"
         ],
         "comment": "Komentarz",
         "commentPlaceholder": "Na przykład: dla kogo są raporty, na kiedy i czy księgowość potrzebuje faktury",
         "button": "Wyślij zgłoszenie",
-        "subject": "Заявка для организации: {name}",
+        "subject": "Zgłoszenie firmy – {name}",
         "sent": "Zgłoszenie wysłane. Odpowiemy na {email} w ciągu jednego dnia roboczego.",
-        "needInterest": "Zaznacz, co cię interesuje.",
-        "privacy": "Imię, e-mail i treść zgłoszenia zostaną wysłane e-mailem na adres {email} i posłużą wyłącznie do udzielenia ci odpowiedzi."
+        "needInterest": "Zaznacz, co Cię interesuje.",
+        "privacy": "Imię, e-mail i treść zgłoszenia zostaną wysłane e-mailem na adres {email} i posłużą wyłącznie do udzielenia Ci odpowiedzi."
       }
     },
     "offer": {
@@ -5788,34 +5788,34 @@
       "intro": "Dziękujemy za zakup. Twój rozszerzony raport DISC jest gotowy. Przygotowaliśmy go dla profilu:",
       "attached": "Raport rozszerzony jest w załączniku do tego e-maila, w pliku PDF.",
       "how": "Raport ma 13 rozdziałów. Zacznij od rozdziału 1: wyjaśnia, jak czytać pozostałe.",
-      "help": "Jeśli plik się nie otwiera albo coś w raporcie wydaje ci się nie tak, po prostu odpowiedz na tę wiadomość.",
-      "reviewTitle": "Napisz, czy raport ci się przydał",
-      "review": "Kiedy przeczytasz raport, odpowiedz na tę wiadomość kilkoma zdaniami: co się zgadzało, co nie i co już wypróbowujesz w praktyce. Czytamy każdą odpowiedź i na jej podstawie ulepszamy raporty.",
-      "reviewConsent": "Jeśli zgadzasz się, żebyśmy pokazali twoją opinię na stronie, napisz o tym w odpowiedzi. Opublikujemy ją bez imienia i innych danych o tobie.",
+      "help": "Jeśli plik się nie otwiera lub masz wątpliwości dotyczące treści raportu, odpowiedz na tę wiadomość.",
+      "reviewTitle": "Napisz, czy raport Ci się przydał",
+      "review": "Po lekturze odpowiedz na tę wiadomość w kilku zdaniach. Co do Ciebie pasuje, z czym się nie zgadzasz i które wskazówki udało Ci się wypróbować? Czytamy każdą odpowiedź i na tej podstawie ulepszamy raporty.",
+      "reviewConsent": "Jeśli zgadzasz się, żebyśmy pokazali Twoją opinię na stronie, napisz o tym w odpowiedzi. Opublikujemy ją bez imienia i innych danych o Tobie.",
       "inviteTitle": "Zaproś do testu znajomych, współpracowników i bliskich",
-      "invite": "Rozdział 8 raportu mówi, jak rozmawiać z przedstawicielami każdego stylu. Styl osób wokół siebie poznasz, jeśli zaprosisz je do testu: jest bezpłatny i zajmuje około 10 minut. Kto zna styl rozmówcy, łatwiej się z nim porozumiewa.",
+      "invite": "Rozdział 8 pokazuje, jak rozmawiać z osobami o różnych stylach. Zaproś bliskich i współpracowników do bezpłatnego testu. Zajmie im około 10 minut. Jeśli zechcą podzielić się wynikiem, możecie porównać swoje style komunikacji.",
       "inviteLink": "Link do testu, który możesz przesłać dalej:",
       "footer": "Otrzymujesz tę wiadomość, ponieważ opłacono usługę „Rozszerzony profil DISC” w serwisie disc-test.org na ten adres. Raport jest imienny i przeznaczony wyłącznie do użytku własnego.",
-      "codeIntro": "Twój rozszerzony raport DISC jest gotowy. Zapłaciła za niego osoba lub organizacja, która dała ci kod dostępu. Przygotowaliśmy go dla profilu:",
+      "codeIntro": "Twój raport DISC jest gotowy. Zapłaciła za niego osoba lub organizacja, która przekazała Ci kod dostępu. Przygotowaliśmy go dla profilu:",
       "codeFooter": "Otrzymujesz tę wiadomość, ponieważ w serwisie disc-test.org wpisano kod dostępu do usługi „Rozszerzony profil DISC” z tym adresem e-mail. Tego raportu nie przekazujemy osobie, która wydała kod. Twój wynik trafia do raportu o zespole (imię, profil DISC i wyniki w procentach na czterech skalach) tylko wtedy, gdy kod wydano do takiego raportu, a przy wpisywaniu kodu wybrano „Odbierz raport i udostępnij wynik”. Raport jest imienny i przeznaczony wyłącznie do użytku własnego."
     },
     "situations": {
       "intro": {
-        "D": "Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla ciebie widoczne efekty i swoboda zmiany planu.",
-        "I": "Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje ci energii, a rutyna szybko męczy.",
+        "D": "Szybko decydujesz, od czego zacząć, i przejmujesz inicjatywę. Liczą się dla Ciebie widoczne efekty i swoboda zmiany planu.",
+        "I": "Łatwo nawiązujesz kontakty i zarażasz innych entuzjazmem. Rozmowa dodaje Ci energii, a rutyna szybko męczy.",
         "S": "Dotrzymujesz słowa, kończysz rozpoczęte sprawy i pomagasz innym się porozumieć. Cenisz zaufanie i przewidywalność.",
-        "C": "Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana twoja praca.",
+        "C": "Przed podjęciem decyzji sprawdzasz fakty i doprecyzowujesz wymagania. Lubisz wiedzieć, jak będzie oceniana Twoja praca.",
         "DI": "Szybko wyznaczasz kierunek i pociągasz za sobą innych. W przypływie entuzjazmu możesz obiecać więcej, niż zespół zdąży zrobić.",
         "DC": "Dzielisz złożony problem na części i sprawdzasz założenia planu. Twoje pytania czasem brzmią ostrzej, niż zamierzasz.",
         "DS": "Lubisz samodzielnie wybierać drogę do celu. Gdy priorytety są jasne, konsekwentnie doprowadzasz sprawy do końca.",
-        "ID": "Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje ci czasu na szczegóły.",
-        "IS": "Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa ci powiedzieć komuś, że musi poprawić swoją pracę.",
+        "ID": "Potrafisz zainteresować ludzi projektem i często zgłaszasz się do jego prowadzenia. Czasem brakuje Ci czasu na szczegóły.",
+        "IS": "Dostrzegasz, kto w zespole potrzebuje wsparcia. Trudniej bywa Ci powiedzieć komuś, że musi poprawić swoją pracę.",
         "IC": "Umiesz przedstawić pomysł tak, że zapada w pamięć, i poprzeć go faktami. Przed wystąpieniem lubisz jeszcze raz wszystko sprawdzić.",
         "SI": "Wysłuchujesz obu stron i znajdujesz wspólny punkt widzenia. Czasami zachowujesz własne zastrzeżenia dla siebie.",
-        "SC": "Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może cię wybić z rytmu.",
-        "SD": "Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno cię przekonać do zmiany zdania.",
-        "CD": "Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.",
-        "CS": "Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.",
+        "SC": "Lubisz ustalony porządek i na bieżąco sprawdzasz szczegóły. Nagła zmiana planu może Cię wybić z rytmu.",
+        "SD": "Potrafisz cierpliwie pracować nad jednym zadaniem przez długi czas. Kiedy wierzysz w plan, trudno Cię przekonać do zmiany zdania.",
+        "CD": "Szybko zauważasz błędy i mówisz o nich wprost. Innym łatwiej przyjąć Twoje uwagi, gdy wyjaśniasz, jakie skutki ma pomyłka.",
+        "CS": "Starannie sprawdzasz szczegóły i ufasz sprawdzonym metodom. Łatwiej Ci zacząć, gdy wiesz, jakiego wyniku oczekuje zespół.",
         "CI": "Zgłębiasz trudne tematy i potrafisz je prosto wyjaśnić. Czasem czekasz z przedstawieniem wniosków, aż sprawdzisz ostatni szczegół."
       },
       "homePitch": {
@@ -5828,9 +5828,9 @@
       "display": {
         "how": "Jak czytać wykres",
         "net": "Wynik",
-        "heading": "Co oznaczają twoje wyniki?",
+        "heading": "Co oznaczają Twoje wyniki?",
         "equal": "{a} – {x}, a {b} i {c} – po {y}.",
-        "question": "Jak to połączenie wpływa na twoją pracę i rozmowy z innymi?",
+        "question": "Jak to połączenie wpływa na Twoją pracę i rozmowy z innymi?",
         "inside": "Z raportu rozszerzonego dowiesz się",
         "overview": "Twój profil w szczegółach",
         "excerpt": "Zobacz fragmenty raportu",
@@ -5840,17 +5840,17 @@
         "visible": "Podgląd {shown} z {total} stron",
         "zoom": "Powiększ",
         "fit": "Cała strona",
-        "related": "Może cię też zainteresować",
+        "related": "Może Cię też zainteresować",
         "delivery": "PDF na e-mail",
-        "others": "Jak postrzegają cię współpracownicy",
+        "others": "Jak postrzegają Cię współpracownicy",
         "risk": {
-          "D": "Kiedy twoja stanowczość utrudnia innym zabranie głosu",
-          "I": "Kiedy zdarza ci się obiecywać za dużo",
+          "D": "Kiedy Twoja stanowczość utrudnia innym zabranie głosu",
+          "I": "Kiedy zdarza Ci się obiecywać za dużo",
           "S": "Kiedy dla świętego spokoju bierzesz na siebie za dużo",
           "C": "Kiedy zakończyć sprawdzanie i podjąć decyzję",
           "flat": "Jak dostosowujesz styl komunikacji"
         },
-        "energy": "Które zadania dodają ci energii",
+        "energy": "Które zadania dodają Ci energii",
         "pair": "Porównajcie swoje style komunikacji i sprawdźcie, jak łatwiej dojść do porozumienia.",
         "pairGo": "Porównaj profile",
         "five": "Poznaj pięć cech osobowości i sprawdź, jak reagujesz na stres.",
@@ -5888,16 +5888,16 @@
       "close": "Zamknij formularz"
     },
     "product": {
-      "title": "Rozszerzony raport DISC – 13 rozdziałów o twoim wyniku",
-      "description": "Rozszerzony raport DISC na podstawie twojego wyniku: skala po skali, pięć ćwiczeń, plan na 30 dni i karta dla współpracowników. PDF na e-mail, {price} USD.",
+      "title": "Raport DISC Premium – 13 rozdziałów o Twoim wyniku",
+      "description": "Rozszerzony raport DISC na podstawie Twojego wyniku. Omówienie czterech skal, pięć ćwiczeń, plan na 30 dni i karta dla współpracowników. Raport PDF wyślemy e-mailem. Cena wynosi {price} USD.",
       "h1": "Rozszerzony raport DISC",
-      "lead": "Raport podstawowy, który dostajesz po teście, odpowiada na pytanie „jakim jestem typem?”. Raport rozszerzony – na kolejne: „co mam z tym zrobić?”. Powstaje na podstawie twoich odpowiedzi: z twoimi liczbami, dla twojego profilu, z twoim imieniem na każdej stronie.",
-      "facts": ["13 rozdziałów", "około 28 stron A4", "trzy karty pracy", "PDF na twój e-mail"],
+      "lead": "Raport podstawowy odpowiada na pytanie „Jaki jest mój profil?”. Z obu płatnych raportów dowiesz się, jak wykorzystać tę wiedzę w praktyce. Każdy z nich przygotujemy na podstawie Twoich odpowiedzi, z uwzględnieniem Twoich wyników i profilu. Na każdej stronie znajdziesz swoje imię.",
+      "facts": ["13 rozdziałów", "około 28 stron A4", "trzy karty pracy", "PDF na Twój e-mail"],
       "more": "Co zawiera raport rozszerzony",
       "sampleTitle": "Tak wygląda raport",
       "sampleNote": "To cztery strony przykładowego raportu dla fikcyjnej osoby o profilu Inspirator. W swoim raporcie znajdziesz imię, wyniki i opis swojego profilu. Aby powiększyć stronę, kliknij ją lub dotknij jej na ekranie.",
       "sampleAlt": ["Strona rozszerzonego raportu DISC: okładka z profilem i spis 13 rozdziałów", "Strona rozszerzonego raportu DISC: rozdział „Twój profil w szczegółach” z czterema skalami i ich znaczeniem", "Strona rozszerzonego raportu DISC: rozdział „Jak rozmawiać z osobami o różnych stylach DISC”", "Strona rozszerzonego raportu DISC: karta pracy „Plan na 30 dni”"],
-      "sampleCaption": ["Okładka i spis treści", "Rozdział 2: twoje skale", "Rozdział 8: rozmowa z każdym stylem", "Rozdział 11: plan na 30 dni"],
+      "sampleCaption": ["Okładka i spis treści", "Rozdział 2: Twoje skale", "Rozdział 8. Jak rozmawiać z osobami o różnych stylach", "Rozdział 11: plan na 30 dni"],
       "forTitle": "Komu się przyda",
       "for": [
         "Osobom, które chcą zrozumieć swoje wyniki, poznać znaczenie czterech skal, dowiedzieć się, skąd pochodzi nazwa ich profilu i jak interpretować najniższy wynik.",
@@ -5908,41 +5908,41 @@
       "insideLead": "Kolejność i tytuły rozdziałów są takie same dla wszystkich szesnastu profili, ale każdy profil ma własny tekst.",
       "inside": [
         "<b>Jak czytać ten raport.</b> Co opisuje DISC, czego nie opisuje i gdzie kończą się możliwości raportu.",
-        "<b>Twój profil w szczegółach.</b> Cztery skale z twoimi procentami, omówienie każdej z nich i porównanie dwóch warstw odpowiedzi: stylu adaptowanego i stylu naturalnego.",
-        "<b>Jak widzą cię inni.</b> Pierwsze wrażenie, co widać po miesiącu, pięć ślepych plamek i to, jak odbierają cię przedstawiciele każdego ze stylów.",
+        "<b>Twój profil w szczegółach.</b> Twoje wyniki procentowe na czterech skalach, omówienie każdej z nich oraz porównanie stylu adaptowanego i naturalnego.",
+        "<b>Jak widzą Cię inni.</b> Jakie robisz pierwsze wrażenie, co widać po miesiącu, jak odbierają Cię osoby o różnych stylach i jakich pięciu rzeczy możesz u siebie nie zauważać.",
         "<b>Mocne strony i jak z nich korzystać.</b> Pięć mocnych stron i sposób na wzmocnienie każdej z nich.",
         "<b>Obszary rozwoju: pięć ćwiczeń.</b> Co się dzieje, co z tym robić i po czym poznać, że ćwiczenie działa.",
-        "<b>Co cię motywuje, a co zniechęca.</b> Co dodaje ci energii, co ją odbiera i jak wyznaczać sobie cele.",
-        "<b>Praca i kariera.</b> Gdzie twój styl sprawdza się najlepiej, które zadania są dla ciebie pułapką, jak podejmujesz decyzje i po czym poznać, że dana rola ci nie służy.",
+        "<b>Co Cię motywuje, a co zniechęca.</b> Co dodaje Ci energii, co ją odbiera i jak wyznaczać sobie cele.",
+        "<b>Praca i kariera.</b> Gdzie Twój styl sprawdza się najlepiej, które zadania są dla Ciebie pułapką, jak podejmujesz decyzje i po czym poznać, że dana rola Ci nie służy.",
         "<b>Jak rozmawiać z osobami o różnych stylach DISC.</b> Jak rozpoznać styl rozmówcy, od czego zacząć rozmowę, gdzie pojawiają się tarcia – i gotowe sformułowanie na każdą z tych sytuacji.",
         "<b>Konflikt i stres.</b> Trzy typowe scenariusze, wczesne oznaki presji i co robić tu i teraz.",
-        "<b>Ty w roli szefa i w roli pracownika.</b> Co ci wychodzi, a co cię zawodzi, oraz jak zdawać relację przełożonemu, jak się z nim nie zgadzać i jak go o coś prosić – zależnie od jego stylu.",
-        "<b>Plan na 30 dni.</b> Karta pracy: cztery tygodnie, na każdy trzy kroki do odhaczenia.",
-        "<b>Najważniejsze na jednej stronie.</b> Karta pracy: esencja raportu, którą dobrze mieć przed oczami.",
+        "<b>Ty w roli szefa i w roli pracownika.</b> Co Ci się udaje, a co sprawia trudność. Jak przedstawiać przełożonemu wyniki, wyrażać sprzeciw i zwracać się z prośbą w zależności od jego stylu.",
+        "<b>Plan na 30 dni.</b> Karta pracy z trzema krokami do wykonania w każdym z czterech tygodni.",
+        "<b>Najważniejsze na jednej stronie.</b> Karta pracy z najważniejszymi wnioskami z raportu, do których możesz szybko wrócić.",
         "<b>Jak ze mną pracować.</b> Karta pracy dla przełożonego i współpracowników: można ją wydrukować albo przesłać dalej."
       ],
       "compareTitle": "Czym się różni od raportu podstawowego",
       "compareHead": ["", "Raport podstawowy", "Raport rozszerzony"],
       "compare": [
         ["Pytanie", "Jakim jestem typem?", "Co mam z tym zrobić?"],
-        ["Podstawa", "Opis profilu", "Wyniki na każdej z czterech skal, dwie warstwy odpowiedzi i skala z najniższym wynikiem"],
+        ["Podstawa", "Opis profilu", "Wyniki na czterech skalach, porównanie stylu adaptowanego i naturalnego oraz omówienie najniższego wyniku"],
         ["Objętość", "Krótko o każdym temacie", "13 rozdziałów, około 28 stron"],
         ["Praktyka", "Ogólne wskazówki", "Pięć ćwiczeń, plan na 30 dni, karta „Najważniejsze na jednej stronie”"],
         ["Dla innych", "Link do Twojego wyniku", "Karta „Jak ze mną pracować” dla przełożonego i współpracowników"],
         ["Cena", "Bezpłatnie", "{price} USD"]
       ],
-      "compareNote": "Test, wynik na ekranie i raport podstawowy w PDF pozostają bezpłatne. Raport rozszerzony to propozycja dla chętnych.",
+      "compareNote": "Test, wynik na ekranie i raport podstawowy w PDF pozostają bezpłatne. Jeśli chcesz, możesz kupić jeden z dwóch raportów indywidualnych.",
       "howTitle": "Jak otrzymać raport",
       "how": [
         "Zrób bezpłatny test: 24 pytania, około 10 minut. Jeśli masz go już za sobą, nie musisz go powtarzać – raport powstaje na podstawie gotowego wyniku.",
-        "Opłać raport na zabezpieczonej stronie płatności Prodamus, naszego operatora płatności.",
+        "Opłać raport na bezpiecznej stronie naszego operatora płatności Prodamus.",
         "Raport przyjdzie e-mailem jako załącznik PDF od razu po płatności."
       ],
       "faqTitle": "Pytania i odpowiedzi",
       "faq": [
-        { "q": "Czy raport jest pisany specjalnie dla mnie, czy to ogólny tekst?", "a": "Raport powstaje na podstawie twoich odpowiedzi. Tekst jest napisany dla twojego profilu – jednego z szesnastu. Cały rozdział 2 i fragmenty rozdziałów 3, 5, 11, 12 i 13 zależą od twoich wyników procentowych na czterech skalach, liczby zaznaczeń „najbardziej” i „najmniej” oraz tego, na której skali masz najniższy wynik. Na każdej stronie jest twoje imię." },
-        { "q": "W jakiej formie przyjdzie raport?", "a": "Jako plik PDF w załączniku do e-maila, około 28 stron A4. Wygodnie czyta się go na ekranie i dobrze wygląda w druku; każda z trzech kart pracy mieści się na jednej stronie." },
-        { "q": "W jakim języku jest raport?", "a": "Po polsku. Raport napisano od razu po polsku, z myślą o czytelniku w Polsce – to nie jest tłumaczenie." },
+        { "q": "Czy raport jest pisany specjalnie dla mnie, czy to ogólny tekst?", "a": "Raport przygotujemy na podstawie Twoich odpowiedzi. Treść odpowiada Twojemu profilowi, jednemu z szesnastu możliwych. Cały rozdział 2 i fragmenty rozdziałów 3, 5, 11, 12 i 13 zależą od Twoich wyników procentowych na czterech skalach, liczby wskazań „najbardziej” i „najmniej” oraz tego, na której skali masz najniższy wynik. Na każdej stronie znajdziesz swoje imię." },
+        { "q": "W jakiej formie przyjdzie raport?", "a": "Otrzymasz e-mailem raport w formacie PDF. Wersja Premium ma około 28 stron A4. Możesz czytać ją na ekranie lub wydrukować. Każda z trzech kart pracy mieści się na jednej stronie." },
+        { "q": "W jakim języku jest raport?", "a": "Raport otrzymasz po polsku." },
         { "q": "Czy to diagnoza albo ocena zdolności?", "a": "Nie. Raport opisuje styl zachowania na podstawie twoich odpowiedzi. Nie stawia diagnoz, nie mierzy inteligencji i nie przewiduje sukcesu." }
       ],
       "priceLabel": "Cena",
@@ -5952,13 +5952,13 @@
         "testTitle": "Raport powstaje na podstawie wyniku testu",
         "testText": "Najpierw zrób bezpłatny test: 24 pytania, około 10 minut. Wynik i raport podstawowy zobaczysz od razu.",
         "testButton": "Zrób test",
-        "orderTitle": "Raport przygotujemy na podstawie twojego wyniku z {date}",
-        "orderText": "Płatność online jest chwilowo niedostępna. Zostaw kontakt – napiszemy e-mailem, gdy tylko znów zacznie działać.",
-        "orderButton": "Zostaw kontakt",
+        "orderTitle": "Raport przygotujemy na podstawie Twojego wyniku z {date}",
+        "orderText": "Płatności online są chwilowo niedostępne. Zostaw adres e-mail, a powiadomimy Cię, gdy znów będzie można zapłacić.",
+        "orderButton": "Zostaw adres e-mail",
         "orderMsg": "Chcę kupić rozszerzony raport DISC. Proszę o wiadomość, gdy płatność znów będzie możliwa.\n\nMój wynik: {link}"
       },
       "pay": {
-        "title": "Raport przygotujemy na podstawie twojego wyniku z {date}",
+        "title": "Raport przygotujemy na podstawie Twojego wyniku z {date}",
         "text": "Raport przyjdzie e-mailem od razu po płatności, jako załącznik PDF. Dowód zakupu wyślemy na ten sam adres.",
         "emailLabel": "E-mail, na który wyślemy raport w PDF",
         "nameLabel": "Imię do raportu",
@@ -5989,12 +5989,12 @@
           "button": "Odbierz raport",
           "back": "Kup bez kodu",
           "wait": "Sprawdzamy kod…",
-          "note": "Za raport zapłacił już ten, kto dał ci kod lub podarował bon, więc ty nic nie płacisz. Bez twojej zgody nie przekazujemy mu twojego wyniku ani adresu e-mail. Klikając „Odbierz raport”, akceptujesz warunki {offer}.",
+          "note": "Raport jest już opłacony przez osobę, która przekazała Ci kod lub bon. Nie musisz nic płacić. Bez Twojej zgody nie udostępnimy tej osobie Twojego wyniku ani adresu e-mail. Klikając „Odbierz raport”, akceptujesz warunki {offer}.",
           "badEmail": "Sprawdź adres e-mail: na niego wyślemy raport.",
           "empty": "Wpisz kod dostępu.",
           "done": "Kod przyjęty. Raport przyjdzie na {to} w ciągu kilku minut. Jeśli nie widzisz wiadomości, sprawdź folder ze spamem.",
           "bad": "Nie ma takiego kodu. Sprawdź, czy został wpisany bez błędów.",
-          "used": "Ten kod został już wykorzystany. Jeśli kod został wpisany przez ciebie, a raport nie przyszedł, napisz do nas: {email}.",
+          "used": "Ten kod został już wykorzystany. Jeśli po jego wpisaniu raport nie dotarł, napisz na {email}.",
           "expired": "Kod stracił ważność. Zwróć się do osoby lub organizacji, która go wydała.",
           "error": "Nie udało się sprawdzić kodu. Spróbuj ponownie za minutę albo napisz do nas: {email}.",
           "team": {
@@ -6004,14 +6004,14 @@
             "titleNoOrg": "Ten kod wydano do raportu o zespole",
             "text": "Jeśli się zgodzisz, kierownik zespołu dostanie raport o zespole, w którym znajdą się:",
             "list": [
-              "twoje imię,",
-              "twój profil DISC,",
-              "twoje wyniki w procentach na czterech skalach."
+              "Twoje imię,",
+              "Twój profil DISC,",
+              "Twoje wyniki procentowe na czterech skalach."
             ],
-            "not": "Twojego raportu rozszerzonego, odpowiedzi z testu ani adresu e-mail nie przekazujemy.",
+            "not": "Nie przekazujemy kierownikowi Twojego osobistego raportu, odpowiedzi z testu ani adresu e-mail.",
             "share": "Odbierz raport i udostępnij wynik",
             "skip": "Odbierz raport bez udostępniania",
-            "note": "Raport przyjdzie w obu przypadkach. Zgodę możesz w każdej chwili wycofać, pisząc na {email}; raportu już wysłanego kierownikowi nie da się wycofać. Klikając przycisk, akceptujesz warunki {offer}, a klikając „Odbierz raport i udostępnij wynik”, zgadzasz się na przekazanie tych danych organizacji.",
+            "note": "Raport otrzymasz niezależnie od swojej decyzji. Możesz w każdej chwili wycofać zgodę, pisząc na {email}. Nie można jednak wycofać raportu, który kierownik już otrzymał. Klikając przycisk, akceptujesz warunki {offer}. Gdy wybierasz „Odbierz raport i udostępnij wynik”, zgadzasz się też na przekazanie tych danych organizacji.",
             "doneShared": "Twój wynik trafi do raportu o zespole.",
             "doneSkip": "Twojego wyniku nie przekazujemy. Jeśli zmienisz zdanie, napisz na {email}."
           }
@@ -6022,19 +6022,19 @@
           "Raport przyjdzie e-mailem od razu po płatności, jako załącznik PDF. Dowód zakupu wyślemy na ten sam adres."
         ],
         "thanks": {
-          "title": "Dziękujemy za zakup – Rozszerzony raport DISC",
-          "description": "Płatność za rozszerzony raport DISC: kiedy i dokąd przyjdzie raport i co zrobić, jeśli e-mail nie dotarł.",
+          "title": "Dziękujemy za zakup raportu DISC",
+          "description": "Sprawdź, kiedy i na jaki adres wyślemy raport DISC oraz co zrobić, jeśli wiadomość nie dotrze.",
           "h1": "Dziękujemy za zakup",
-          "lead": "Raport przyjdzie zaraz na adres e-mail podany przy płatności, jako załącznik PDF.",
-          "leadEmail": "Raport przyjdzie zaraz na adres {email}, jako załącznik PDF.",
+          "lead": "Za chwilę otrzymasz raport w załączniku PDF na adres e-mail podany przy płatności.",
+          "leadEmail": "Za chwilę wyślemy raport w załączniku PDF na adres {email}.",
           "order": "Numer zamówienia: {order}",
           "statusWait": "Czekamy na potwierdzenie płatności od Prodamus.",
           "statusPaid": "Płatność otrzymana. Raport jest przygotowywany.",
           "statusSent": "Raport został wysłany. Sprawdź skrzynkę odbiorczą.",
           "bigFive": {
             "label": "DISC + Big Five",
-            "title": "Co dodaje ci energii w pracy?",
-            "intro": "DISC opisuje twój styl komunikacji. Test Wielkiej Piątki pomoże ci zrozumieć, jakie zadania ci odpowiadają i jak reagujesz na stres.",
+            "title": "Co dodaje Ci energii w pracy?",
+            "intro": "DISC opisuje Twój styl komunikacji. Test Wielkiej Piątki pomoże Ci zrozumieć, jakie zadania Ci odpowiadają i jak reagujesz na stres.",
             "start": "Zrób bezpłatny test Big Five",
             "time": "Około 15 minut",
             "resume": "Kontynuuj test Big Five",
@@ -6055,10 +6055,10 @@
           "back": "Wróć do serwisu"
         },
         "fail": {
-          "title": "Płatność nie powiodła się – Rozszerzony raport DISC",
-          "description": "Płatność za rozszerzony raport DISC nie powiodła się: co możesz zrobić i jak się z nami skontaktować.",
+          "title": "Nie udało się opłacić raportu DISC",
+          "description": "Płatność za raport DISC nie powiodła się. Sprawdź, co możesz zrobić i jak się z nami skontaktować.",
           "h1": "Płatność nie powiodła się",
-          "lead": "Twoje zamówienie jest zapisane; raport nie został jeszcze wysłany.",
+          "lead": "Zamówienie jest zapisane. Raport nie został jeszcze wysłany.",
           "order": "Numer zamówienia: {order}",
           "tryTitle": "Co możesz zrobić",
           "try": ["Sprawdź dane karty i upewnij się, że karta obsługuje płatności internetowe i zagraniczne.", "Spróbuj zapłacić inną kartą albo inną metodą płatności.", "Spróbuj ponownie za kilka minut."],
@@ -6067,11 +6067,11 @@
         },
         "remind": {
           "subject": "Twój rozszerzony raport DISC czeka na płatność",
-          "intro": "W serwisie {site} rozpoczęto zakup rozszerzonego raportu DISC, ale płatność nie została dokończona. Zamówienie jest zapisane: raport przygotujemy na podstawie twojego wyniku, dla tego profilu:",
+          "intro": "W serwisie {site} rozpoczęto zakup rozszerzonego raportu DISC, ale płatność nie została dokończona. Zachowaliśmy zamówienie. Na podstawie Twojego wyniku przygotujemy raport dla profilu:",
           "price": "Cena: {price} USD. Po płatności raport przyjdzie na ten adres jako załącznik PDF, a dowód zakupu – w osobnym e-mailu.",
           "button": "Dokończ płatność",
           "valid": "Link otwiera zabezpieczoną stronę płatności Prodamus i jest ważny do {date}.",
-          "footer": "Wysyłamy tę wiadomość tylko raz, ponieważ w serwisie {site} jest zamówienie (nr {order}) z tym adresem. Jeśli raport nie jest ci już potrzebny albo nie składano tego zamówienia, nic nie musisz robić: zamówienie zostanie automatycznie anulowane i nie dostaniesz w tej sprawie żadnych innych wiadomości."
+          "footer": "Wysyłamy tę wiadomość tylko raz, ponieważ w zamówieniu nr {order} w serwisie {site} podano ten adres e-mail. Jeśli nie potrzebujesz już raportu lub to nie Twoje zamówienie, nie musisz nic robić. Automatycznie je anulujemy i nie wyślemy Ci więcej wiadomości w tej sprawie."
         }
       },
       "pdf": {
@@ -6089,24 +6089,24 @@
       "block": {
         "eyebrow": "Raport rozszerzony",
         "title": "Dowiedz się więcej o swoim profilu: ponad 25 stron ze szczegółową analizą",
-        "hook": "Twoja najniższa skala to {k}, {name}: {pct}%. Raport rozszerzony wyjaśnia, co to oznacza i jak z tym pracować.",
+        "hook": "Najniższy wynik masz na skali {k} ({name}) – {pct}%. W raporcie rozszerzonym wyjaśniamy, co to oznacza i jak wykorzystać tę wiedzę.",
         "list": [
           "Co oznacza każdy z twoich czterech wskaźników",
-          "Pięć ślepych plamek i pięć ćwiczeń, jak sobie z nimi radzić",
+          "Pięć nawyków, których możesz u siebie nie zauważać, i pięć praktycznych ćwiczeń",
           "Jak współpracować z przedstawicielami różnych typów: techniki i gotowe sformułowania",
           "Plan rozwoju na 30 dni"
         ],
         "screen": {
-          "title": "Raport podstawowy opisuje twój profil. Rozszerzony pokazuje, co z tym zrobić w pracy",
-          "hook": "Twoja najniższa skala to {k} ({name}): {pct}%. Raport omawia to szczegółowo: część porad napisano właśnie dla osób, u których ta skala jest najniższa.",
+          "title": "Raport podstawowy opisuje Twój profil. Rozszerzony pokazuje, co z tym zrobić w pracy",
+          "hook": "Na skali {k} ({name}) masz najniższy wynik – {pct}%. W raporcie omawiamy go szczegółowo. Część porad przygotowaliśmy specjalnie dla osób, które na tej skali uzyskały najmniej punktów.",
           "nameLower": false,
           "onlyTitle": "Czego nie ma w bezpłatnym raporcie, a jest w rozszerzonym:",
           "jump": {"text": "Jak wykorzystać te cechy w pracy – w raporcie rozszerzonym", "button": "Co zawiera raport"},
           "only": [
-            ["Jak widzą cię inni", "pierwsze wrażenie, pięć ślepych plamek i jak sprawdzić każdą z nich"],
-            ["Rozmowa z szefem", "jak przedstawiać wyniki, wyrażać sprzeciw i komunikować się, jeśli twój szef ma styl D, I, S lub C"],
-            ["Styl rozmówcy", "jak rozpoznać styl danej osoby i gotowe zdanie do rozmowy z każdym stylem: D, I, S i C"],
-            ["Kariera", "gdzie najlepiej się sprawdzasz, zadania, które są pułapką, i sygnały, że rola ci nie służy"],
+            ["Jak widzą Cię inni", "pierwsze wrażenie i pięć rzeczy, których możesz u siebie nie zauważać, wraz ze wskazówkami, jak to sprawdzić"],
+            ["Rozmowa z szefem", "jak przedstawiać wyniki, wyrażać sprzeciw i komunikować się, jeśli Twój szef ma styl D, I, S lub C"],
+            ["Styl rozmówcy", "jak rozpoznać styl rozmówcy i zacząć rozmowę z osobami o stylu D, I, S lub C"],
+            ["Kariera", "w jakiej pracy najlepiej się sprawdzasz, które zadania mogą sprawić Ci trudność i po czym poznać, że dana rola Ci nie służy"],
             ["Konflikt", "trzy typowe scenariusze i pięć kroków: co robić tu i teraz"],
             ["Trzy karty pracy", "plan na 30 dni, najważniejsze na jednej stronie i karta „Jak ze mną pracować” dla współpracowników"]
           ]
@@ -6118,15 +6118,15 @@
       },
       "promo": {
         "hooks": {
-          "low": "{k} ({name}) – twój najniższy wynik to {pct}%. Co to oznacza?",
+          "low": "{k} ({name}) – Twój najniższy wynik to {pct}%. Co to oznacza?",
           "flat": "Twój profil zrównoważony: co to oznacza i jak go czytać",
-          "moderate": "Twój styl wiodący, {k}, ma tylko {pct}% (jest zaznaczony umiarkowanie): jak czytać opis",
+          "moderate": "Twój styl wiodący {k} zaznacza się umiarkowanie ({pct}%). Jak odczytać ten wynik?",
           "pairMid": "Połączenie {a} + {b}: co daje i czym różni się od czystego {a}",
           "pairClose": "Twoje style {a} i {b} są prawie równe: na ile pewna jest kolejność liter",
           "pairEqual": "Twoje style {a} i {b} są równe: dlaczego {a} jest na pierwszym miejscu",
-          "pairEdge": "Styl {b} jest uzupełniający dzięki jednej odpowiedzi: co to dla ciebie znaczy",
+          "pairEdge": "O tym, że {b} jest stylem uzupełniającym, przesądziła jedna odpowiedź. Co to dla Ciebie oznacza?",
           "pureHigh": "{k} ma {pct}%, a mimo to nie jest stylem uzupełniającym: co znaczy profil „czysty”",
-          "layersDiff": "Twój styl adaptowany ({a}) różni się od naturalnego ({b}): ile cię to kosztuje",
+          "layersDiff": "Twój styl adaptowany ({a}) różni się od naturalnego ({b}): ile Cię to kosztuje",
           "layersSame": "Twój styl adaptowany i naturalny są zgodne ({k}): zalety i ryzyka"
         },
         "tail": "Razem 13 rozdziałów, w tym pięć ćwiczeń i plan na 30 dni.",
@@ -6442,11 +6442,11 @@
     },
     "pair": {
       "title": "DISC w duecie – raport o dwóch osobach na podstawie testu DISC",
-      "description": "Raport o dwóch osobach na podstawie wyników testu DISC: jak się nawzajem postrzegacie, gdzie pojawią się tarcia i jak się dogadywać – w pracy i w życiu prywatnym. Pisany specjalnie dla was, przychodzi w ciągu 24 godzin.",
+      "description": "Dowiedzcie się, jak się nawzajem postrzegacie, co może prowadzić do nieporozumień i jak się dogadywać w pracy i w życiu prywatnym. Raport na podstawie Waszych wyników DISC otrzymacie w ciągu 24 godzin.",
       "name": "Raport „DISC w duecie”",
       "eyebrow": "Nowy raport",
       "h1": "DISC w duecie",
-      "lead": "Raport o dwóch osobach na podstawie ich wyników testu DISC: jak się nawzajem postrzegacie, gdzie pojawią się tarcia i jak się dogadywać – w pracy i w życiu prywatnym. Powstaje specjalnie dla was, na podstawie wszystkich czterech skal obu osób.",
+      "lead": "Zobaczcie, jak się wzajemnie postrzegacie, kiedy mogą pojawić się nieporozumienia i jak się dogadywać w pracy i w życiu prywatnym. Raport przygotujemy specjalnie dla Was na podstawie wyników obu osób na wszystkich czterech skalach DISC.",
       "facts": [
         "Około 22 stron PDF",
         "Praca i życie prywatne",
@@ -6457,16 +6457,16 @@
       "ctaTest": "Zrób test",
       "howTitle": "Jak to działa",
       "how": [
-        ["Zrób test i zaproś drugą osobę", "Przycisk „Zaproś” jest na ekranie twojego wyniku i na tej stronie: link możesz wysłać w komunikatorze albo skopiować."],
-        ["Druga osoba robi test", "Bezpłatnie, około 10 minut. Na końcu zaznacza zgodę na pokazanie ci swojego wyniku – bez tej zgody porównania nie będzie."],
-        ["Porównanie i raport", "Na stronie porównania zobaczycie swoje profile obok siebie i bezpłatny opis waszego duetu. Tam też można zamówić raport: przyjdzie e-mailem w ciągu 24 godzin, a kopię można wysłać drugiej osobie."]
+        ["Zrób test i zaproś drugą osobę", "Przycisk „Zaproś” jest na ekranie Twojego wyniku i na tej stronie: link możesz wysłać w komunikatorze albo skopiować."],
+        ["Druga osoba robi test", "Test jest bezpłatny i trwa około 10 minut. Na koniec zaproszona osoba może wyrazić zgodę na pokazanie Ci swojego wyniku. Bez tej zgody nie można porównać profili."],
+        ["Porównanie i raport", "Na stronie porównania zobaczycie swoje profile obok siebie i bezpłatny opis Waszego duetu. Tam też można zamówić raport: przyjdzie e-mailem w ciągu 24 godzin, a kopię można wysłać drugiej osobie."]
       ],
       "insideTitle": "Co jest w raporcie",
       "inside": [
-        ["Dwa profile obok siebie", "skale obu osób na jednym wykresie: gdzie wasze wyniki są zbliżone, gdzie różnicie się najbardziej i co to oznacza dla waszego duetu."],
+        ["Dwa profile obok siebie", "skale obu osób na jednym wykresie: gdzie Wasze wyniki są zbliżone, gdzie różnicie się najbardziej i co to oznacza dla Waszego duetu."],
         ["Co sobie nawzajem dajecie", "czym się uzupełniacie i w jakich sprawach razem radzicie sobie najlepiej."],
         ["Jak się nawzajem postrzegacie", "co jedna osoba zauważa w drugiej i co naprawdę za tym stoi."],
-        ["Pięć sytuacji tarć", "jak wyglądają w pracy i w domu, co czuje każda ze stron i co pomaga."],
+        ["Pięć sytuacji, w których mogą pojawić się napięcia", "jak mogą wyglądać w pracy i w domu, co może odczuwać każda ze stron i jak złagodzić napięcie."],
         ["Jak rozmawiać, decydować i się spierać", "zasady i gotowe sformułowania dla każdej ze stron, wspólne decyzje i sposób na zatrzymanie sporu."],
         ["Praca i życie prywatne", "osobne rozdziały o pracy – dla współpracowników oraz szefa i pracownika – i o życiu prywatnym: dla pary, przyjaciół i rodziny."],
         ["Karty pracy", "„Wspólna umowa”, wspólny plan na 30 dni i najważniejsze na jednej stronie."]
@@ -6477,17 +6477,17 @@
       "for": [
         ["Współpracownicy", "Jak dzielić pracę, prowadzić spotkania i spierać się merytorycznie, nie raniąc się nawzajem."],
         ["Szef i pracownik", "Jak wyznaczać zadania, przekazywać informację zwrotną i mówić o tym, że się nie zgadzacie."],
-        ["Para", "Codzienność, pieniądze, odpoczynek, troska i urazy: jak wasze style widać w domu."],
+        ["Para", "Codzienność, pieniądze, odpoczynek, troska i urazy: jak Wasze style widać w domu."],
         ["Przyjaciele i rodzina", "Jak nie sprowadzać relacji do schematu „jedna osoba decyduje, druga się dostosowuje”."]
       ],
       "madeTitle": "Jak powstaje raport",
-      "made": "Raport jest pisany specjalnie dla was, a nie składany z gotowych fragmentów. Tekst pisze AI według zasad redakcji na podstawie zanonimizowanych danych – profili i wyników obu osób, bez imion i adresów. Program sprawdza tekst i składa PDF z waszymi imionami, a człowiek czyta cały raport przed wysyłką. Więcej – na stronie {howMade}.",
+      "made": "Raport powstaje specjalnie dla Was. AI opracowuje tekst zgodnie z wytycznymi redakcji na podstawie zanonimizowanych profili i wyników obu osób, bez imion i adresów e-mail. Program sprawdza tekst i tworzy plik PDF z Waszymi imionami. Przed wysyłką cały raport czyta człowiek. Więcej informacji znajdziesz na stronie {howMade}.",
       "limits": "Raport opisuje styl zachowania, a nie uczucia i zdolności. Nie ocenia, czy do siebie pasujecie, i nie nadaje się do decyzji o zatrudnieniu, zwolnieniu ani wynagrodzeniu.",
       "inviteTitle": "Zaproś drugą osobę",
-      "inviteText": "Wyślij link osobie, z którą chcesz porównać wyniki. Zobaczy twoje imię i krótki wynik.",
-      "inviteNoTest": "Najpierw zrób test: przycisk „Zaproś” pojawi się na ekranie twojego wyniku.",
+      "inviteText": "Wyślij link osobie, z którą chcesz porównać wyniki. Zobaczy Twoje imię i krótkie podsumowanie wyniku.",
+      "inviteNoTest": "Najpierw zrób test: przycisk „Zaproś” pojawi się na ekranie Twojego wyniku.",
       "inviteBtn": "Zaproś",
-      "inviteMsg": "Zrób test DISC – zobaczmy, jak razem pracujemy i się dogadujemy. Zaprasza cię {name}:",
+      "inviteMsg": "Zrób test DISC – zobaczmy, jak razem pracujemy i się dogadujemy. Zaprasza Cię {name}:",
       "yourName": "Twoje imię",
       "yourNameHint": "Zobaczy je druga osoba i znajdzie się ono w raporcie.",
       "needYourName": "Wpisz swoje imię.",
@@ -6499,33 +6499,33 @@
         },
         {
           "q": "Kto zobaczy mój wynik?",
-          "a": "Osoba, której wyślesz zaproszenie albo link do porównania: twoje imię i krótki wynik. Adres e-mail nie trafia do linków. Raport dostaje osoba, która go zamówiła, oraz – jeśli podała jej adres – druga osoba."
+          "a": "Osoba, której wyślesz zaproszenie lub link do porównania, zobaczy Twoje imię i krótkie podsumowanie wyniku. Linki nie zawierają adresów e-mail. Raport otrzymuje osoba, która go zamówiła. Jeśli podała adres drugiej osoby, ta również otrzyma kopię."
         },
         {
           "q": "Ile kosztuje i kiedy przyjdzie?",
-          "a": "{price} USD, a jeśli z tego adresu e-mail kupiono już raport rozszerzony – {owner} USD. Raport przychodzi e-mailem w ciągu 24 godzin od płatności: jest pisany specjalnie dla was i przed wysyłką czyta go człowiek."
+          "a": "{price} USD, a jeśli z tego adresu e-mail kupiono już raport rozszerzony – {owner} USD. Raport przychodzi e-mailem w ciągu 24 godzin od płatności: jest pisany specjalnie dla Was i przed wysyłką czyta go człowiek."
         },
         {
-          "q": "Czy raport pasuje do pary, a nie tylko do współpracowników?",
-          "a": "Tak. W raporcie są rozdziały i o pracy, i o życiu prywatnym; przy zamówieniu można zaznaczyć, kim dla siebie jesteście – wtedy raport położy nacisk właśnie na to."
+          "q": "Czy raport sprawdzi się też w związku?",
+          "a": "Tak. Raport zawiera rozdziały o pracy i życiu prywatnym. Przy zamówieniu możecie wskazać, jaka relacja Was łączy. Wtedy w raporcie poświęcimy jej więcej uwagi."
         }
       ],
       "refundLink": "zasadach zwrotu płatności",
       "howMadeLink": "„Jak powstają raporty”",
       "services": {
         "name": "DISC w duecie",
-        "text": "Raport o dwóch osobach na podstawie wyników testu DISC: jak się nawzajem postrzegacie, gdzie pojawią się tarcia i jak się dogadywać w pracy i w życiu prywatnym. Przychodzi w ciągu 24 godzin.",
+        "text": "Raport na podstawie wyników DISC dwóch osób. Zobaczcie, jak się nawzajem postrzegacie, co może prowadzić do nieporozumień i jak się dogadywać w pracy i w życiu prywatnym. Raport otrzymacie w ciągu 24 godzin.",
         "more": "Więcej o raporcie „DISC w duecie”",
         "price": "{price} USD"
       },
       "invite": {
         "eyebrow": "Zaproszenie",
-        "title": "{name} zaprasza cię do testu DISC",
+        "title": "{name} zaprasza Cię do testu DISC",
         "text": "Test jest bezpłatny i trwa około 10 minut. Potem zobaczysz swój wynik, a jeśli wyrazisz zgodę – także porównanie dwóch profili: jak razem pracujecie i się komunikujecie.",
         "profile": "{name} – profil „{profile}”",
         "start": "Zrób test",
         "haveTitle": "Test masz już za sobą na tym urządzeniu?",
-        "haveText": "Możesz porównać z nim wyniki bez powtarzania testu.",
+        "haveText": "Możesz porównać wyniki bez ponownego wypełniania testu.",
         "consent": "Zgadzam się na pokazanie mojego wyniku i imienia osobie zapraszającej ({name}) i na wykorzystanie ich w raporcie „DISC w duecie”, jeśli zostanie zamówiony",
         "compare": "Porównaj z moim wynikiem",
         "needConsent": "Zaznacz zgodę, aby zobaczyć porównanie.",
@@ -6540,58 +6540,58 @@
         "text": "Zaproś drugą osobę do testu, a dowiecie się, jak skuteczniej działać razem:",
         "points": [
           "w czym razem radzicie sobie najlepiej, a co lepiej podzielić między siebie",
-          "gdzie pojawią się tarcia i co pomaga ich uniknąć",
+          "kiedy mogą pojawić się napięcia i jak im zapobiegać",
           "jak ze sobą rozmawiać, żeby każda strona została usłyszana – gotowe sformułowania dla obu stron",
-          "jak podejmować wspólne decyzje i zatrzymać spór, zanim się rozrośnie",
+          "jak podejmować wspólne decyzje i łagodzić spór, zanim się zaostrzy",
           "co wziąć pod uwagę w pracy i w życiu prywatnym"
         ],
         "button": "Zaproś drugą osobę",
         "more": "Co jest w raporcie",
         "dlgTitle": "Zaproś do testu",
-        "compareTitle": "Porównaj wyniki: ty i {name}",
-        "compareText": "{name} zaprasza cię do porównania wyników testu DISC.",
+        "compareTitle": "Porównaj wyniki: Ty i {name}",
+        "compareText": "{name} zaprasza Cię do porównania wyników testu DISC.",
         "compareTitleNoName": "Porównaj wyniki z osobą zapraszającą",
-        "compareTextNoName": "Zaproszono cię do porównania wyników testu DISC.",
+        "compareTextNoName": "Zaproszono Cię do porównania wyników testu DISC.",
         "compareBtn": "Pokaż porównanie",
         "dismiss": "Nie porównuj"
       },
       "compat": {
         "eyebrow": "DISC w duecie",
-        "title": "A jak to wygląda u was?",
+        "title": "A jak to wygląda u Was?",
         "text": "Ten opis pasuje do dowolnych dwóch osób ze stylami wiodącymi {a} i {b}.",
         "textSame": "Ten opis pasuje do dowolnych dwóch osób, których styl wiodący to {a}.",
-        "more": "Jak to wygląda właśnie u was – na podstawie wszystkich skal obu osób, z sytuacjami tarć, gotowymi sformułowaniami i rozdziałami o pracy i życiu prywatnym – omówi raport „DISC w duecie”.",
+        "more": "Raport „DISC w duecie” uwzględnia wyniki obu osób na wszystkich skalach. Znajdziecie w nim przykłady nieporozumień, podpowiedzi, co powiedzieć, oraz rozdziały o pracy i życiu prywatnym.",
         "note": "Obie osoby robią test, potem zamawiacie raport: około 22 stron PDF w ciągu 24 godzin, {price} USD.",
         "button": "Zaproś drugą osobę",
         "link": "Więcej o raporcie"
       },
       "compare": {
         "title": "{a} i {b}",
-        "lead": "Tutaj możecie bezpłatnie porównać dwa profile DISC. W raporcie „DISC w duecie” przeczytacie, jak wasze style wpływają na codzienne sytuacje.",
+        "lead": "Tutaj możecie bezpłatnie porównać dwa profile DISC. W raporcie „DISC w duecie” przeczytacie, jak Wasze style wpływają na codzienne sytuacje.",
         "legend": "Pełny pasek – {a}, obrysowany – {b}. Środek skali, 50%, zaznaczono kreską.",
         "profiles": "Profile",
         "pairTitle": "Wasz duet w skrócie",
-        "closeTitle": "Co was łączy",
-        "close": "Na tych skalach wasze wyniki różnią się o najwyżej 15 punktów: {list}. W tych kwestiach może wam być łatwiej się zrozumieć.",
-        "closeNone": "Na każdej skali wasze wyniki różnią się o ponad 15 punktów. Warto wcześniej ustalić, jak będziecie wspólnie działać.",
+        "closeTitle": "Co Was łączy",
+        "close": "Na tych skalach Wasze wyniki różnią się o najwyżej 15 punktów: {list}. W tych kwestiach może Wam być łatwiej się zrozumieć.",
+        "closeNone": "Na każdej skali Wasze wyniki różnią się o ponad 15 punktów. Warto wcześniej ustalić, jak będziecie wspólnie działać.",
         "gapTitle": "Gdzie różnica jest największa",
-        "gap": "Na skali {k}: {a} – {pa}%, {b} – {pb}%. Co ta różnica oznacza dla was, wyjaśnia raport.",
-        "gapSmall": "Nawet największa różnica jest niewielka. Na skali {k} wasze wyniki to {a} – {pa}%, {b} – {pb}%.",
+        "gap": "Na skali {k}: {a} – {pa}%, {b} – {pb}%. Co ta różnica oznacza dla Was, wyjaśnia raport.",
+        "gapSmall": "Nawet największa różnica jest niewielka. Na skali {k} Wasze wyniki to {a} – {pa}%, {b} – {pb}%.",
         "only": {
           "title": "Czego nie ma w bezpłatnym porównaniu, a jest w raporcie",
           "text": "Powyższy opis dotyczy wszystkich duetów o takim samym połączeniu stylów wiodących. Pełny raport uwzględnia indywidualne wyniki każdej osoby.",
           "items": [
-            ["Napisany specjalnie dla was", "na podstawie wszystkich czterech skal obu osób i stylów uzupełniających, a nie tylko stylu wiodącego"],
-            ["Pięć sytuacji, w których może dojść do nieporozumień", "jak każda wygląda w pracy i w domu, co czuje każda ze stron i co pomaga"],
+            ["Napisany specjalnie dla Was", "na podstawie wszystkich czterech skal obu osób i stylów uzupełniających, a nie tylko stylu wiodącego"],
+            ["Pięć sytuacji, w których może dojść do nieporozumień", "jak mogą wyglądać w pracy i w domu, co może odczuwać każda ze stron i co pomaga"],
             ["Gotowe sformułowania dla każdej ze stron", "zasady rozmowy i korespondencji oraz zdanie na początek – osobno dla każdej osoby"],
-            ["Jak wspólnie podejmować decyzje i łagodzić spory", "trzy pytania przed wspólną decyzją oraz opis tego, jak narasta między wami napięcie i kiedy warto zareagować"],
-            ["Praca i życie prywatne", "osobne rozdziały dopasowane do waszej relacji – współpracy w zespole, relacji służbowej między przełożonym a pracownikiem, związku, przyjaźni lub więzi rodzinnych"],
-            ["Karty pracy", "„Wspólna umowa”, plan na 30 dni dla was obojga i najważniejsze wnioski na jednej stronie"],
+            ["Jak wspólnie podejmować decyzje i łagodzić spory", "trzy pytania przed wspólną decyzją oraz opis tego, jak narasta między Wami napięcie i kiedy warto zareagować"],
+            ["Praca i życie prywatne", "osobne rozdziały dopasowane do Waszej relacji – współpracy w zespole, relacji służbowej między przełożonym a pracownikiem, związku, przyjaźni lub więzi rodzinnych"],
+            ["Karty pracy", "„Wspólna umowa”, plan na 30 dni dla Was obojga i najważniejsze wnioski na jednej stronie"],
             ["Raport PDF liczący około 22 stron w ciągu 24 godzin", "przygotowujemy raport na zamówienie i osobiście sprawdzamy go przed wysłaniem"]
           ]
         },
         "shareTitle": "Wyślij tę stronę drugiej osobie",
-        "shareText": "Link prowadzi do tego samego porównania. Zawiera wasze imiona i skrót wyników, bez adresów e-mail.",
+        "shareText": "Link prowadzi do tego samego porównania. Zawiera Wasze imiona i skrót wyników, bez adresów e-mail.",
         "copy": "Kopiuj link",
         "copied": "Link skopiowany",
         "share": "Udostępnij",
@@ -6612,7 +6612,7 @@
         "copyOptional": "(opcjonalnie)",
         "copyHint": "Wyślemy kopię raportu. Podaj adres tylko wtedy, gdy ta osoba zgadza się otrzymać wiadomość.",
         "relTitle": "Kim dla siebie jesteście",
-        "relHint": "W raporcie są rozdziały i o pracy, i o życiu prywatnym; odpowiedź pomoże rozłożyć akcenty.",
+        "relHint": "Raport zawiera rozdziały o pracy i życiu prywatnym. Wasza odpowiedź pomoże nam ustalić, którym sytuacjom poświęcić więcej uwagi.",
         "rels": [
           ["colleagues", "Równorzędni współpracownicy"],
           ["boss", "Jedna osoba kieruje pracą drugiej"],
@@ -6622,7 +6622,7 @@
           ["", "Wolę nie podawać"]
         ],
         "leadTitle": "Kto kieruje",
-        "priceNote": "{owner} USD, jeśli z tego adresu e-mail kupiono już raport rozszerzony: cena przeliczy się po kliknięciu „Kup”.",
+        "priceNote": "Jeśli przy zakupie raportu rozszerzonego podano ten sam adres e-mail, zapłacisz {owner} USD. Cenę przeliczymy po kliknięciu „Kup”.",
         "agree": "Akceptuję warunki {offer}",
         "buy": "Kup za {price} USD",
         "wait": "Tworzymy zamówienie…",
@@ -6633,17 +6633,17 @@
         "needLead": "Wskaż, kto kieruje.",
         "nameA": "Imię osoby z pełnym paskiem ({profile})",
         "nameB": "Imię osoby z obrysowanym paskiem ({profile})",
-        "nameHint": "Tak ta osoba będzie nazwana w raporcie.",
+        "nameHint": "To imię pojawi się w raporcie.",
         "needName": "Wpisz imię: raport zwraca się do obu osób po imieniu.",
         "priceChanged": "Z tego adresu e-mail kupiono już raport rozszerzony, dlatego cena wynosi {price} USD. Kliknij „Kup” jeszcze raz.",
         "error": "Nie udało się utworzyć zamówienia. Spróbuj ponownie albo napisz na {email}."
       },
       "status": {
         "wait": "Sprawdzamy płatność…",
-        "ok": "Płatność otrzymana. Raport „DISC w duecie” przyjdzie na twój e-mail w ciągu 24 godzin; wiadomość o zamówieniu jest już w skrzynce.",
-        "sent": "Raport został wysłany na twój e-mail.",
+        "ok": "Otrzymaliśmy płatność. Raport „DISC w duecie” wyślemy e-mailem w ciągu 24 godzin. Potwierdzenie zamówienia już wysłaliśmy.",
+        "sent": "Raport został wysłany na Twój e-mail.",
         "fail": "Płatność nie powiodła się, pieniądze nie zostały pobrane. Możesz spróbować ponownie na stronie porównania.",
-        "unknown": "Nie udało się sprawdzić statusu płatności. Jeśli pieniądze zostały pobrane, raport przyjdzie w ciągu 24 godzin; pytania – na {email}."
+        "unknown": "Nie udało się sprawdzić statusu płatności. Jeśli pieniądze zostały pobrane, otrzymasz raport w ciągu 24 godzin. W razie pytań napisz na {email}."
       },
       "mail": {
         "hello": "Dzień dobry!",
@@ -6651,7 +6651,7 @@
         "paidIntro": "Dziękujemy za zamówienie raportu „DISC w duecie”. W raporcie: {a} i {b}.",
         "paidWhen": "Raport przyjdzie na ten adres w ciągu 24 godzin od płatności.",
         "paidCopy": "Kopię otrzyma też druga osoba – na adres podany w zamówieniu.",
-        "paidMeanwhile": "Raport jest pisany specjalnie dla was – na podstawie wszystkich skal obu osób i z uwzględnieniem tego, kim dla siebie jesteście. Przed wysyłką czyta go człowiek.",
+        "paidMeanwhile": "Raport jest pisany specjalnie dla Was – na podstawie wszystkich skal obu osób i z uwzględnieniem tego, kim dla siebie jesteście. Przed wysyłką czyta go człowiek.",
         "question": "Pytania – w odpowiedzi na tę wiadomość albo na {email}.",
         "bye": "Zespół disc-test.org",
         "order": "Zamówienie {order} ·",
@@ -6660,12 +6660,12 @@
         "copyIntro": "To kopia raportu „DISC w duecie” – znajdziesz go w załączniku (PDF). W raporcie: {a} i {b}. Raport zamówiono w serwisie disc-test.org na podstawie wyników testu DISC: obie osoby zgodziły się udostępnić na jego potrzeby swoje wyniki.",
         "howTitle": "Jak czytać",
         "how": [
-          "Każda osoba najpierw samodzielnie, potem razem.",
-          "Rozdziały 1–8 dotyczą was w każdej sytuacji, 9 – pracy, 10 – życia prywatnego.",
+          "Najpierw przeczytajcie raport osobno, a potem wspólnie.",
+          "Rozdziały 1–8 dotyczą Was w każdej sytuacji, 9 – pracy, 10 – życia prywatnego.",
           "Zacznijcie od rozdziału 11 „Wspólna umowa”: to dwadzieścia minut razem."
         ],
         "copySent": "Kopia raportu została wysłana drugiej osobie.",
-        "copyWhy": "Dostajesz tę wiadomość, ponieważ twój adres podano przy zamówieniu raportu. To nie jest subskrypcja: innych wiadomości nie będzie.",
+        "copyWhy": "Wysyłamy tę wiadomość, ponieważ przy zamówieniu raportu podano Twój adres e-mail. Nie oznacza to zapisu na listę mailingową. Nie wyślemy Ci kolejnych wiadomości.",
         "noName": [
           "osoba 1",
           "osoba 2"
@@ -6677,7 +6677,7 @@
       "description": "Podaruj współpracownikom i bliskim rozszerzony raport DISC: bon PDF z kodem, ważny {months} miesięcy, przy zamówieniu od {from} sztuk – rabat {pct}%.",
       "eyebrow": "Prezent",
       "h1": "Bony podarunkowe na rozszerzony raport DISC",
-      "lead": "Podaruj współpracownikom, zespołowi lub bliskim osobisty raport o stylu pracy. Każdy bon to plik PDF z kodem: obdarowany robi test, wpisuje kod i dostaje raport rozszerzony bez płacenia.",
+      "lead": "Podaruj współpracownikom lub bliskim indywidualny raport o stylu pracy. Każdy bon to plik PDF z kodem. Obdarowana osoba wypełnia test, wpisuje kod i otrzymuje raport rozszerzony bez dodatkowych opłat.",
       "facts": [
         "PDF z kodem",
         "Ważny {months} miesięcy",
@@ -6720,7 +6720,7 @@
       "ticks": [
         [
           "Kod łatwo skopiować.",
-          "W pliku to zwykły tekst: zaznacz go i skopiuj – myślniki i spacje nie przeszkadzają przy wpisywaniu."
+          "W pliku PDF możesz zaznaczyć i skopiować kod. Przy wpisywaniu kodu możesz pominąć myślniki i spacje."
         ],
         [
           "Albo nie kopiuj go wcale.",
@@ -6758,7 +6758,7 @@
         "get": "Odbierz raport",
         "emailSample": "anna@example.com"
       },
-      "howNote": "Jeśli otworzysz serwis z linku albo kodu QR na bonie, kod wpisze się sam – wystarczy zrobić test i podać e-mail. Jeśli test jest już zrobiony, otwórz swój wynik (link jest w wiadomości z wynikiem) i wpisz kod tam.",
+      "howNote": "Jeśli otworzysz stronę za pomocą linku lub kodu QR z bonu, kod pojawi się automatycznie. Wystarczy wypełnić test i podać adres e-mail. Masz już wynik? Otwórz go za pomocą linku z wiadomości i wpisz kod.",
       "getTitle": "Co dostanie obdarowany",
       "getLead": "Rozszerzony raport DISC – ponad 25 stron o własnym profilu, z imieniem odbiorcy na każdej stronie. Czego nie ma w bezpłatnym raporcie, a jest w rozszerzonym:",
       "sheetAlt": "Strona {n} przykładowego raportu rozszerzonego",
@@ -6800,7 +6800,7 @@
           ],
           [
             "Do każdego odbiorcy",
-            "Każdy dostanie wiadomość ze swoim bonem, a ty – kopię wszystkich plików"
+            "Każdy dostanie wiadomość ze swoim bonem, a Ty – kopię wszystkich plików"
           ]
         ],
         "recipBoth": "Imiona i adresy e-mail odbiorców",
@@ -6816,7 +6816,7 @@
         "emailPh": "E-mail",
         "nameAria": "Imię odbiorcy {n}",
         "emailAria": "E-mail odbiorcy {n}",
-        "signTitle": "Podpis i twój e-mail",
+        "signTitle": "Podpis i Twój e-mail",
         "fromLabel": "Od kogo",
         "fromOptional": "– opcjonalnie",
         "fromPh": "Na przykład: zespół działu sprzedaży",
@@ -6832,12 +6832,12 @@
         "sumNamed": "imienne",
         "sumPlain": "bez imienia",
         "sumEach": "do każdego odbiorcy",
-        "sumMe": "na twój e-mail",
+        "sumMe": "na Twój e-mail",
         "pay": "Zapłać {total}",
         "wait": "Przechodzimy do płatności…",
         "note": "Klikając „Zapłać”, akceptujesz warunki {offer}. Dane karty podajesz na zabezpieczonej stronie płatności. Bony przyjdą od razu po płatności.",
         "check": "Sprawdź: {what}.",
-        "checkEmail": "twój e-mail",
+        "checkEmail": "Twój e-mail",
         "checkNames": "imiona odbiorców",
         "checkEmails": "adresy e-mail odbiorców",
         "checkAgree": "potwierdzenie zgody odbiorców",
@@ -6852,7 +6852,7 @@
         }
       },
       "recipient": {
-        "eyebrow": "Prezent dla ciebie",
+        "eyebrow": "Prezent dla Ciebie",
         "title": "Dostajesz w prezencie rozszerzony raport DISC",
         "text": "Kod bonu {code} jest zapisany na tym urządzeniu. Zrób test – na ekranie wyniku kod sam pojawi się w sekcji „Raport rozszerzony”, wystarczy podać e-mail.",
         "start": "Zrób test",
@@ -6864,7 +6864,7 @@
       "faq": [
         {
           "q": "Czy test jest płatny?",
-          "a": "Nie. Test i krótki wynik w serwisie są bezpłatne dla wszystkich. Bon opłaca raport rozszerzony – ponad 25 stron o profilu danej osoby."
+          "a": "Nie. Test i krótkie podsumowanie wyniku są bezpłatne dla wszystkich. Bon uprawnia do otrzymania rozszerzonego raportu liczącego ponad 25 stron."
         },
         {
           "q": "Jak długo bon jest ważny?",
@@ -6904,7 +6904,7 @@
         "title": "Rozszerzony raport DISC",
         "to": "Dla",
         "from": "Od",
-        "desc": "Osobisty raport o stylu zachowania w pracy – ponad 25 stron: jak widzą cię inni, rozmowa z szefem, kariera, konflikty i plan na 30 dni.",
+        "desc": "Osobisty raport o stylu zachowania w pracy – ponad 25 stron: jak widzą Cię inni, rozmowa z szefem, kariera, konflikty i plan na 30 dni.",
         "codeLabel": "Twój kod",
         "hint": "Kliknij kod albo zeskanuj kod QR aparatem telefonu – serwis otworzy się z już wpisanym kodem",
         "stepsTitle": "Jak odebrać raport",
@@ -6919,7 +6919,7 @@
           ],
           [
             "Wpisz kod i swój e-mail",
-            "Raport przyjdzie na skrzynkę w ciągu kilku minut"
+            "Raport otrzymasz e-mailem w ciągu kilku minut"
           ]
         ],
         "until": "Ważny do {date}",
@@ -6947,17 +6947,17 @@
         "order": "Zamówienie {order}."
       },
       "rmail": {
-        "subject": "Prezent dla ciebie: rozszerzony raport DISC",
+        "subject": "Prezent dla Ciebie: rozszerzony raport DISC",
         "hello": "Dzień dobry!",
         "helloName": "Dzień dobry, {name}!",
-        "intro": "Dostajesz w prezencie rozszerzony raport DISC – osobistą analizę twojego stylu pracy na ponad 25 stronach: jak widzą cię inni, rozmowa z szefem, kariera, konflikty i plan na 30 dni.",
+        "intro": "Dostajesz w prezencie rozszerzony raport DISC – osobistą analizę Twojego stylu pracy na ponad 25 stronach: jak widzą Cię inni, rozmowa z szefem, kariera, konflikty i plan na 30 dni.",
         "fromLine": "Od: {from}",
         "button": "Odbierz raport",
         "buttonNote": "Przycisk otworzy serwis z już wpisanym kodem: wystarczy zrobić test i podać e-mail.",
         "howTitle": "Jak odebrać raport:",
         "attach": "Bon z kodem jest w załączniku: możesz go zapisać albo wydrukować.",
         "bye": "Miłej lektury!",
-        "why": "Twój adres podała nam osoba, która podarowała ci bon. Nie wyślemy ci innych wiadomości, chyba że samodzielnie zapiszesz się na nasz newsletter."
+        "why": "Twój adres podała nam osoba, która podarowała Ci bon. Nie wyślemy Ci innych wiadomości, chyba że samodzielnie zapiszesz się na nasz newsletter."
       },
       "name": "Bony podarunkowe na rozszerzony raport DISC"
     },
@@ -6972,7 +6972,7 @@
         "PDF i Excel",
         "{price} USD"
       ],
-      "button": "Zostaw zgłoszenie",
+      "button": "Wyślij zgłoszenie",
       "insideTitle": "Co zawiera zestaw",
       "inside": [
         {
@@ -7017,19 +7017,19 @@
       "plan": [
         "Wprowadzenie i zasady: mówimy o zachowaniu w pracy, wynikiem dzielimy się tylko z własnej woli, bez etykiet.",
         "Uczestnicy robią test – na telefonie przez kod QR albo na papierowym arkuszu.",
-        "Cztery style i jak czytać wynik.",
+        "Omówienie czterech stylów i sposobu interpretacji wyniku.",
         "Ćwiczenie „Cztery narożniki”: grupy według stylów rozmawiają o tym, co je napędza i jak się z nimi dogadywać.",
         "Mapa zespołu: kogo jest więcej, kogo brakuje, gdzie mogą pojawić się tarcia.",
         "„Jak ze mną pracować” – wymiana kart w parach (w wersji 90-minutowej).",
         "Wspólne ustalenia: jak prowadzimy spotkania, jak przydzielamy zadania i jak przekazujemy informację zwrotną."
       ],
       "reportTitle": "Szczegółowy raport dla uczestników",
-      "report": "Po warsztacie każdy uczestnik może zamówić rozszerzony raport DISC – ponad 25 stron o swoim profilu. Jeśli za raporty płaci organizacja, korzystniej jest kupić {business}: z rabatem.",
+      "report": "Po warsztacie każdy uczestnik może zamówić raport DISC Premium z ponad 25 stronami o swoim profilu. Jeśli za raporty płaci organizacja, warto kupić {business} z rabatem.",
       "reportLink": "pakiet raportów dla organizacji",
-      "priceTitle": "Cena i jak otrzymać zestaw",
+      "priceTitle": "Cena i sposób zakupu",
       "price": [
-        "Zestaw kosztuje {price} USD. Zostaw zgłoszenie – w ciągu jednego dnia roboczego odpowiemy i wyślemy link do płatności kartą.",
-        "Po opłaceniu pliki przyjdą na twój adres e-mail. Mapę, karty i arkusz testu możesz drukować dla uczestników swoich warsztatów tyle razy, ile potrzebujesz."
+        "Zestaw kosztuje {price} USD. Wyślij zgłoszenie. Odpowiemy w ciągu jednego dnia roboczego i prześlemy link do płatności kartą.",
+        "Po opłaceniu pliki przyjdą na Twój adres e-mail. Mapę, karty i arkusz testu możesz drukować dla uczestników swoich warsztatów tyle razy, ile potrzebujesz."
       ],
       "faqTitle": "Pytania",
       "faq": [
@@ -7051,20 +7051,20 @@
         },
         {
           "q": "Czy widzicie wyniki moich uczestników?",
-          "a": "Nie. Tabela grupy działa na twoim komputerze i nigdzie nie wysyła danych. Test online uczestnicy robią samodzielnie i bez rejestracji."
+          "a": "Nie. Tabela grupy działa na Twoim komputerze i nigdzie nie wysyła danych. Test online uczestnicy robią samodzielnie i bez rejestracji."
         }
       ],
       "form": {
         "title": "Zgłoszenie – zestaw prowadzącego",
         "lead": "Odpowiemy w ciągu jednego dnia roboczego na adres e-mail, który podasz.",
-        "size": "Ile osób zwykle liczy twoja grupa",
+        "size": "Ile osób zwykle liczy Twoja grupa?",
         "sizes": [
           "do 10",
           "10–20",
           "20–30",
           "ponad 30"
         ],
-        "interest": "Kto płaci za zestaw",
+        "interest": "Kto płaci za zestaw?",
         "interests": [
           "Ja, prywatnie",
           "Firma, szkoła lub uczelnia"
@@ -7075,12 +7075,12 @@
         "subject": "Zgłoszenie na zestaw prowadzącego: {name}",
         "sent": "Zgłoszenie wysłane. Odpowiemy na {email} w ciągu jednego dnia roboczego.",
         "needInterest": "Zaznacz, kto płaci za zestaw.",
-        "privacy": "Imię, e-mail i treść zgłoszenia zostaną wysłane e-mailem na adres {email} i posłużą wyłącznie do udzielenia ci odpowiedzi."
+        "privacy": "Imię, e-mail i treść zgłoszenia zostaną wysłane e-mailem na adres {email} i posłużą wyłącznie do udzielenia Ci odpowiedzi."
       },
       "buy": {
         "button": "Kup zestaw",
         "price": [
-          "Zestaw kosztuje {price} USD. Zapłać kartą – od razu po płatności na twój adres e-mail przyjdzie wiadomość z linkami do wszystkich plików zestawu.",
+          "Zestaw kosztuje {price} USD. Po opłaceniu zamówienia kartą od razu otrzymasz e-mail z linkami do wszystkich plików.",
           "Linki działają przez 30 dni: pobierz pliki i zachowaj je u siebie. Mapę, karty i arkusz testu możesz drukować dla uczestników swoich warsztatów tyle razy, ile potrzebujesz."
         ],
         "emailLabel": "E-mail, na który wyślemy pliki",
@@ -7251,7 +7251,7 @@
       "title": "Test DISC w grupie – zaproszenie i kod QR dla uczestników",
       "description": "Darmowy test DISC dla klasy, zespołu lub uczestników szkolenia: gotowe zaproszenie, kod QR na slajd i wyniki wszystkich w jednej tabeli. Bez rejestracji.",
       "h1": "Test DISC w grupie",
-      "lead": "Dla nauczycieli, HR, menedżerów i trenerów. Test jest bezpłatny, nie wymaga rejestracji i trwa około 10 minut; każdy uczestnik od razu widzi swój wynik. Tutaj masz wszystko, żeby w minutę wysłać go grupie, a potem zebrać wyniki w jednej tabeli.",
+      "lead": "Dla nauczycieli, specjalistów HR, menedżerów i trenerów. Test jest bezpłatny, nie wymaga rejestracji i trwa około 10 minut. Każdy od razu widzi swój wynik. Skorzystaj z gotowego zaproszenia i kodu QR, a potem zbierz wyniki w jednej tabeli.",
       "facts": [
         "Bezpłatnie",
         "Bez rejestracji",
@@ -7260,11 +7260,11 @@
       ],
       "inviteTitle": "Zaproszenie dla grupy",
       "inviteLead": "Skopiuj tekst i wyślij go na czacie, mailem albo przez platformę kursu.",
-      "invite": "Dzień dobry! Proszę o wypełnienie bezpłatnego testu DISC: pokazuje styl zachowania w pracy i w komunikacji. Zajmuje około 10 minut, nie trzeba się rejestrować, a wynik pojawia się od razu na ekranie.\n\n{link}\n\nPo zobaczeniu wyniku kliknijcie „{share}”, potem „{copy}” i wyślijcie mi link.",
+      "invite": "Dzień dobry! Zapraszam do wypełnienia bezpłatnego testu DISC. Pomoże Wam lepiej poznać swój styl pracy i komunikacji. Udział jest dobrowolny. Test trwa około 10 minut, nie wymaga rejestracji, a wynik widać od razu na ekranie.\n\n{link}\n\nJeśli chcecie podzielić się ze mną wynikiem, kliknijcie „{share}”, potem „{copy}” i wyślijcie mi link.",
       "copyText": "Kopiuj tekst",
       "copied": "Skopiowano",
       "linkTitle": "Link i kod QR",
-      "linkLead": "Link możesz wkleić gdziekolwiek, a kod QR umieścić na slajdzie lub wydruku: uczestnicy skanują go aparatem telefonu i test się otwiera.",
+      "linkLead": "Wklej link do wiadomości albo umieść kod QR na slajdzie lub wydruku. Uczestnicy otworzą test, skanując kod aparatem w telefonie.",
       "copyLink": "Kopiuj link",
       "qrDownload": "Pobierz kod QR (SVG)",
       "qrAlt": "Kod QR z linkiem do testu DISC",
@@ -7272,14 +7272,14 @@
       "collect": [
         "Uczestnicy odpowiadają na zaproszenie, wysyłając link do swojego wyniku.",
         "Otwórz {admin} i wklej linki. Możesz wkleić wszystkie naraz, nawet całe maile.",
-        "Panel utworzy tabelę z imionami, profilami i procentami na czterech skalach. Można ją skopiować do Excela. Tabela jest przechowywana tylko w twojej przeglądarce."
+        "Panel utworzy tabelę z imionami, profilami i procentami na czterech skalach. Można ją skopiować do Excela. Tabela jest przechowywana tylko w Twojej przeglądarce."
       ],
       "adminLink": "panel administratora",
       "rulesTitle": "Co powiedzieć uczestnikom",
       "rules": [
-        "Wynik należy do uczestnika: wysłanie go tobie jest dobrowolne.",
+        "Każdy uczestnik sam decyduje, czy przesłać Ci wynik.",
         "Test opisuje styl zachowania, a nie zdolności. Nie ma dobrych ani złych profili.",
-        "Wynik to punkt wyjścia do rozmowy, a nie podstawa do decyzji o ludziach."
+        "Potraktuj wynik jako punkt wyjścia do rozmowy. Nie podejmuj na jego podstawie decyzji dotyczących uczestników."
       ],
       "teamsLink": "Gotowe zaproszenie dla grupy, link i kod QR do testu:",
       "resultLine": "Przeprowadzasz test w grupie? Gotowe zaproszenie i kod QR",
@@ -7288,7 +7288,7 @@
         "{kit}: scenariusz na 60 lub 90 minut, 16 slajdów, tabela grupy i mapa zespołu.",
         "{pdf}: papierowy arkusz odpowiedzi, jeśli uczestnicy nie mają telefonów lub internetu.",
         "{teams}: jak czytać mapę zespołu i omawiać wyniki bez etykietowania.",
-        "{business}: rozszerzone raporty dla uczestników w pakiecie, z rabatem."
+        "{business}: raporty Premium dla uczestników w pakiecie, z rabatem."
       ]
     },
     "teams": {
@@ -7755,14 +7755,14 @@
     },
     "home": {
       "getTitle": "Co otrzymasz",
-      "get": ["Twój profil DISC (jeden z 16), styl wiodący i ewentualny styl uzupełniający", "Wykres z trzema liniami i nasilenie każdego stylu w procentach", "Mocne strony, obszary rozwoju, motywację i zachowanie pod presją", "Wskazówki, jak najlepiej się z tobą komunikować i współpracować", "Link do bezpłatnego skróconego raportu bez rejestracji"],
+      "get": ["Twój profil DISC (jeden z 16), styl wiodący i ewentualny styl uzupełniający", "Wykres z trzema liniami i nasilenie każdego stylu w procentach", "Opis mocnych stron, obszarów rozwoju, motywacji i zachowania pod presją", "Wskazówki, jak najlepiej się z Tobą komunikować i współpracować", "Link do bezpłatnego skróconego raportu bez rejestracji"],
       "calcTitle": "Jak liczony jest wynik",
-      "calc": "W każdym z 24 pytań zaznaczasz jedno stwierdzenie, które pasuje do ciebie najbardziej, i jedno, które pasuje najmniej. Każde stwierdzenie należy do jednego ze stylów: D, I, S lub C. Dla każdego stylu liczy się różnicę „najbardziej” minus „najmniej” – od −24 do +24 – i przelicza ją na procenty. Styl wiodący to ten o najwyższej wartości; styl uzupełniający jest uwzględniany, jeśli również jest wyraźnie zaznaczony.",
+      "calc": "W każdym z 24 pytań zaznaczasz jedno stwierdzenie, które pasuje do Ciebie najbardziej, i jedno, które pasuje najmniej. Każde stwierdzenie odpowiada jednemu ze stylów D, I, S lub C. Dla każdego stylu od liczby wskazań „najbardziej” odejmujemy liczbę wskazań „najmniej”. Różnicę od −24 do +24 przeliczamy na procenty. Styl z najwyższym wynikiem jest stylem wiodącym. Jeśli drugi styl też wyraźnie się zaznacza, uwzględniamy go jako uzupełniający.",
       "faqTitle": "Krótko o teście",
       "faq": [
-        { "q": "Ile trwa test?", "a": "Około dziesięciu minut: 24 pytania po cztery stwierdzenia." },
+        { "q": "Ile trwa test?", "a": "Około dziesięciu minut. Odpowiesz na 24 pytania, każde z czterema stwierdzeniami." },
         { "q": "Czy test jest darmowy?", "a": "Tak. Test i podsumowanie wyniku są bezpłatne. Nie trzeba się rejestrować. Nie ma też reklam innych firm. Jeśli chcesz poznać szczegóły, możesz kupić jeden z dwóch spersonalizowanych raportów PDF." },
-        { "q": "Czy są dobre odpowiedzi?", "a": "Nie. Każdy profil jest w porządku; odpowiadaj tak, jak zwykle zachowujesz się w pracy, a nie tak, jak chcesz się widzieć." },
+        { "q": "Czy w tym teście są poprawne i błędne odpowiedzi?", "a": "Nie. Każdy profil ma swoje mocne strony. Odpowiadając, pomyśl o tym, jak zwykle zachowujesz się w pracy." },
         { "q": "Czy test można zrobić całym zespołem?", "a": "Tak. Wyślij zespołowi link do testu. Każda osoba sama decyduje, czy udostępni swój wynik. Otrzymane linki możesz dodać w panelu administratora." }
       ],
       "profilesTitle": "16 profili DISC"
@@ -7801,16 +7801,16 @@
 
     "intro.eyebrow": "Kwestionariusz stylów zachowania",
     "intro.h1": "Darmowy test osobowości DISC: jak działasz, komunikujesz się i podejmujesz decyzje",
-    "intro.lead": "DISC opisuje cztery style zachowania. Każdy człowiek ma w sobie wszystkie cztery, ale w różnym nasileniu. Test pokaże twój styl wiodący, mocne strony, obszary rozwoju oraz to, jak najlepiej z tobą współpracować.",
+    "intro.lead": "DISC opisuje cztery style zachowania. Każdy człowiek ma w sobie wszystkie cztery, ale w różnym nasileniu. Test pokaże Twój styl wiodący, mocne strony, obszary rozwoju oraz to, jak najlepiej z Tobą współpracować.",
     "intro.stylesTitle": "Cztery style DISC",
     "intro.howTitle": "Jak wypełniać test",
-    "intro.howText": "Test składa się z 24 pytań. Każde zawiera cztery stwierdzenia, co daje łącznie 96 stwierdzeń. W każdym pytaniu zaznacz dwa różne stwierdzenia. Wybierz to, które pasuje do ciebie <b>najbardziej</b>, i to, które pasuje do ciebie <b>najmniej</b>. Kieruj się tym, jak zwykle zachowujesz się w pracy, a nie tym, jak chcesz się zachowywać. Nie zastanawiaj się zbyt długo.",
+    "intro.howText": "Test składa się z 24 pytań. Każde zawiera cztery stwierdzenia, co daje łącznie 96 stwierdzeń. W każdym pytaniu zaznacz dwa różne stwierdzenia. Wybierz to, które pasuje do Ciebie <b>najbardziej</b>, i to, które pasuje do Ciebie <b>najmniej</b>. Kieruj się tym, jak zwykle zachowujesz się w pracy, a nie tym, jak chcesz się zachowywać. Nie zastanawiaj się zbyt długo.",
     "intro.nameLabel": "Imię",
     "intro.emailLabel": "Adres e-mail, na który wysłać wynik",
     "intro.emailHint": "Na ten adres przyjdzie wiadomość z raportem podstawowym w formacie PDF i linkiem do wyniku. Imię, e-mail i wynik są zapisywane w bazie wyników właściciela serwisu.",
     "estep.step": "Test ukończony",
     "estep.title": "Twój wynik jest gotowy",
-    "estep.lead": "Gdzie wysłać raport podstawowy w PDF i link do wyniku? Dzięki temu go nie zgubisz.",
+    "estep.lead": "Na jaki adres e-mail wysłać podstawowy raport PDF i link do wyniku? Dzięki temu łatwo wrócisz do wyniku.",
     "estep.hint": "Na ten adres przyjdzie wiadomość z raportem podstawowym w formacie PDF i linkiem do wyniku. E-mail i wynik są zapisywane w bazie wyników właściciela serwisu.",
     "estep.send": "Wyślij i pokaż wynik",
     "estep.skip": "Pokaż wynik bez e-maila",
@@ -7818,7 +7818,7 @@
     "intro.start": "Rozpocznij test",
     "intro.startNote": "24 pytania · około 10 minut · bez rejestracji",
     "intro.passes": "Ukończone testy w ostatnich 7 dniach: {n}",
-    "intro.resume": "Dokończ rozpoczęty test (wypełniono {n} z 24 pytań)",
+    "intro.resume": "Dokończ test. Udzielone odpowiedzi: {n} z 24",
     "intro.showLast": "Otwórz mój poprzedni wynik z {date}",
     "intro.nameRequired": "Podaj imię",
     "intro.emailRequired": "Podaj poprawny adres e-mail",
@@ -7870,7 +7870,7 @@
     "report.environment": "Sprzyjające środowisko",
 
     "share.title": "Zapisz wynik",
-    "share.text": "Wynik jest zapisany w twojej przeglądarce. Skopiuj link, aby otworzyć raport później lub na innym urządzeniu, albo prześlij go osobie, która poprosiła cię o wypełnienie testu.",
+    "share.text": "Wynik jest zapisany w Twojej przeglądarce. Skopiuj link, aby otworzyć raport później lub na innym urządzeniu, albo prześlij go osobie, która poprosiła Cię o wypełnienie testu.",
     "share.copyLink": "Kopiuj link",
     "share.profile": "Udostępnij profil",
     "share.saveProfile": "Zapisz profil",
@@ -7884,17 +7884,17 @@
     "share.sendFailed": "Nie udało się wysłać wiadomości na adres {email}. Skopiuj link do raportu lub spróbuj ponownie.",
     "share.sendQueued": "Usługa pocztowa chwilowo nie odpowiada. Twój wynik jest zapisany: wiadomość zostanie wysłana na adres {email}, gdy tylko usługa znów zacznie działać. Nie trzeba wysyłać jej ponownie.",
     "share.retry": "Wyślij ponownie",
-    "share.subscribe": "Chcę otrzymywać wskazówki dotyczące mojego profilu DISC: jak pracować, komunikować się i rozwijać karierę. Od czasu do czasu także nowe testy i oferty promocyjne od disc-test.org. W każdej chwili możesz zrezygnować, klikając link w dowolnej wiadomości.",
-    "share.subscribeB": "Chcę, aby disc-test.org przysyłał mi wskazówki dotyczące mojego profilu DISC w pracy i karierze, nowe testy i oferty promocyjne — nie częściej niż raz w tygodniu. Zrezygnować możesz jednym kliknięciem w dowolnej wiadomości.",
+    "share.subscribe": "Chcę otrzymywać wskazówki, jak wykorzystać mój profil DISC w pracy, komunikacji i rozwoju zawodowym. Od czasu do czasu chcę też otrzymywać nowe testy i oferty promocyjne od disc-test.org. Mogę zrezygnować w każdej chwili, klikając link w dowolnej wiadomości.",
+    "share.subscribeB": "Chcę otrzymywać od disc-test.org wskazówki, jak wykorzystać mój profil DISC w pracy i rozwoju zawodowym, a także nowe testy i oferty promocyjne, nie częściej niż raz w tygodniu. Mogę zrezygnować jednym kliknięciem w dowolnej wiadomości.",
     "share.subscribed": "Subskrybujesz e-maile od disc-test.org. Możesz zrezygnować, klikając link w dowolnej z tych wiadomości.",
     "share.subscribeFailed": "Nie udało się zapisać subskrypcji. Spróbuj ponownie później.",
-    "share.emailTitle": "Otrzymaj raport podstawowy w PDF e-mailem",
+    "share.emailTitle": "Zamów bezpłatną wysyłkę podstawowego raportu PDF na e-mail",
     "share.send": "Wyślij na mój e-mail",
-    "share.mailtoHint": "Otworzy się twój program pocztowy z gotową wiadomością na ten adres – wystarczy kliknąć „Wyślij”.",
-    "share.mailtoOpened": "Wiadomość z wynikiem otworzyła się w twoim programie pocztowym – wyślij ją na adres {email}.",
+    "share.mailtoHint": "Otworzy się Twój program pocztowy z gotową wiadomością na ten adres – wystarczy kliknąć „Wyślij”.",
+    "share.mailtoOpened": "Wiadomość z wynikiem otworzyła się w Twoim programie pocztowym – wyślij ją na adres {email}.",
 
-    "invite.title": "Twój znajomy to „{name}”. A jaki jest twój typ?",
-    "invite.text": "Zrób darmowy test DISC: 24 bloki, około 10 minut, bez rejestracji. Poznasz swój typ i dowiesz się, jak najlepiej ze sobą współpracować i rozmawiać.",
+    "invite.title": "Profil DISC Twojego znajomego to „{name}”. A jaki jest Twój?",
+    "invite.text": "Rozwiąż bezpłatny test DISC. To 24 zestawy stwierdzeń i około 10 minut, bez rejestracji. Poznasz swój profil i dowiesz się, jak inni mogą skutecznie się z Tobą komunikować i współpracować.",
 
     "mail.subject": "DISC: {name} – {label}",
     "mail.title": "Wynik testu DISC",
@@ -7924,7 +7924,7 @@
     "admin.step": "Administrator",
     "admin.eyebrow": "Panel administratora",
     "admin.h1": "Wyniki uczestników",
-    "admin.lead": "Uczestnik wypełnia test i na ekranie wyniku otrzymuje link. Poproś o jego przesłanie i wklej go poniżej: tabela jest przechowywana wyłącznie w tej przeglądarce.",
+    "admin.lead": "Po ukończeniu testu uczestnik zobaczy link do swojego wyniku. Poproś o ten link i wklej go poniżej. Tabela jest przechowywana wyłącznie w tej przeglądarce.",
     "admin.codesLabel": "Kody lub linki do wyników",
     "admin.placeholder": "DISC1.eyJuIjoi…  (można wkleić kilka kodów, linków albo całą treść wiadomości)",
     "admin.add": "Dodaj do tabeli",
@@ -7939,7 +7939,7 @@
     "admin.clear": "Wyczyść listę",
     "admin.linkNote": "Link dla uczestników to adres tej strony.",
     "admin.back": "← Wróć do testu",
-    "admin.noCode": "Nie znaleziono kodu: kod zaczyna się od „{v}.”",
+    "admin.noCode": "Nie znaleziono kodu. Sprawdź, czy zaczyna się od „{v}.”.",
     "admin.added": "Dodano: {n}",
     "admin.withErrors": ", z błędem: {n}",
     "admin.broken": "Kod jest uszkodzony",
@@ -8034,16 +8034,16 @@
     "pages.profiles.colPure": "Bez uzupełniającego",
 
     "cta.title": "Poznaj swój profil DISC",
-    "cta.text": "Bezpłatny test obejmuje 24 zestawy stwierdzeń. Zajmie ci około 10 minut, a wynik poznasz od razu.",
+    "cta.text": "Bezpłatny test obejmuje 24 zestawy stwierdzeń. Zajmie Ci około 10 minut, a wynik poznasz od razu.",
     "cta.button": "Zrób test",
     "cta.inline": "Poznaj swój styl DISC – darmowy test w 10 minut, bez rejestracji.",
-    "cta.inlineProfile": "To o tobie? Sprawdź swój typ DISC – darmowy test w 10 minut.",
+    "cta.inlineProfile": "To o Tobie? Sprawdź swój typ DISC – darmowy test w 10 minut.",
     "cta.inlineResults": "Nie masz jeszcze swojego wyniku? Zrób test – 10 minut, za darmo.",
-    "cta.inlinePdf": "Nie chcesz liczyć punktów ręcznie? Wersja online zrobi to za ciebie – 10 minut, za darmo.",
-    "cta.inlinePair": "Jaki styl masz ty, a jaki twoi współpracownicy? Darmowy test pokaże to w 10 minut.",
-    "cta.inlineColors": "Jaki jest twój kolor? Darmowy test pokaże to w 10 minut.",
+    "cta.inlinePdf": "Nie chcesz liczyć punktów ręcznie? Wersja online zrobi to za Ciebie – 10 minut, za darmo.",
+    "cta.inlinePair": "Jaki styl masz Ty, a jaki Twoi współpracownicy? Darmowy test pokaże to w 10 minut.",
+    "cta.inlineColors": "Jaki jest Twój kolor? Darmowy test pokaże to w 10 minut.",
     "embed.eyebrow": "Test DISC · za darmo",
-    "embed.lead": "Pomyśl, jak zwykle zachowujesz się w pracy. Wybierz dwa różne stwierdzenia – to, które pasuje do ciebie najbardziej, i to, które pasuje najmniej. Twoja odpowiedź zostanie zapisana i przejdziesz do drugiego pytania.",
+    "embed.lead": "Pomyśl, jak zwykle zachowujesz się w pracy. Wybierz dwa różne stwierdzenia – to, które pasuje do Ciebie najbardziej, i to, które pasuje najmniej. Twoja odpowiedź zostanie zapisana i przejdziesz do drugiego pytania.",
     "embed.next": "Kontynuuj test",
     "embed.meta": "Jeszcze 23 pytania · wynik od razu",
 
@@ -8091,17 +8091,17 @@
     "contact.mb": "MB",
 
     "consent.label": "Informacja o plikach cookie",
-    "consent.text": "Serwis przechowuje twoje postępy, wynik i wybrany język w pamięci lokalnej przeglądarki, a usługa analityki internetowej zbiera zanonimizowane statystyki odwiedzin oraz zapis działań na stronie, abyśmy mogli ulepszać serwis. Imię, e-mail i wynik nie są przekazywane do usługi analitycznej.",
+    "consent.text": "Serwis przechowuje Twoje postępy, wynik i wybrany język w pamięci lokalnej przeglądarki, a usługa analityki internetowej zbiera zanonimizowane statystyki odwiedzin oraz zapis działań na stronie, abyśmy mogli ulepszać serwis. Imię, e-mail i wynik nie są przekazywane do usługi analitycznej.",
     "consent.more": "Więcej informacji",
-    "consent.details": "W przeglądarce przechowywane są: imię i e-mail, jeśli je podano; odpowiedzi i nieukończone postępy; ostatni wynik; wybrany język; informacja, że ten komunikat został już wyświetlony. Te dane pozostają na twoim urządzeniu i są usuwane przy czyszczeniu danych witryny. Dostawca hostingu otrzymuje standardowe dane techniczne żądania. Gdy wysyłasz wynik na e-mail, imię, e-mail i odpowiedzi są przekazywane do usługi wysyłki wiadomości (Google Apps Script): wysyła ona do ciebie wiadomość z wynikiem i zapisuje imię, e-mail, datę oraz wynik w bazie wyników właściciela serwisu (Arkusz Google). Usługa analityki internetowej otrzymuje adres strony bez kodu wyniku, źródło wejścia, typ urządzenia i przeglądarki, zanonimizowany zapis działań na stronie (pola z imieniem i e-mailem oraz link i kod wyniku są z zapisu wyłączone) i zapisuje własne pliki cookie. Możesz ją zablokować w ustawieniach przeglądarki lub za pomocą programu blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane.",
+    "consent.details": "W przeglądarce przechowywane są: imię i e-mail, jeśli je podano; odpowiedzi i postępy w niedokończonym teście; ostatni wynik; wybrany język; informacja, że ten komunikat został już wyświetlony. Te dane pozostają na Twoim urządzeniu i są usuwane przy czyszczeniu danych witryny. Dostawca hostingu otrzymuje standardowe dane techniczne żądania. Gdy wysyłasz wynik na e-mail, imię, e-mail i odpowiedzi są przekazywane do usługi wysyłki wiadomości (Google Apps Script): wysyła ona do Ciebie wiadomość z wynikiem i zapisuje imię, e-mail, datę oraz wynik w bazie wyników właściciela serwisu (Arkusz Google). Usługa analityki internetowej otrzymuje adres strony bez kodu wyniku, źródło wejścia, typ urządzenia i przeglądarki, zanonimizowany zapis działań na stronie (pola z imieniem i e-mailem oraz link i kod wyniku są z zapisu wyłączone) i zapisuje własne pliki cookie. Możesz ją zablokować w ustawieniach przeglądarki lub za pomocą programu blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane.",
     "consent.accept": "Akceptuję",
     "consent.decline": "Tylko niezbędne",
     "consent.ok": "Rozumiem",
     "pd.consent": "Wyrażam {consent}. Sposób przetwarzania danych opisujemy na stronie „{privacy}”.",
     "pd.consentLink": "zgodę na przetwarzanie danych osobowych",
-    "pd.required": "Zaznacz zgodę na przetwarzanie danych osobowych: bez niej nie możemy przyjąć twoich danych.",
-    "pd.cookieAsk": "Serwis przechowuje twoje postępy, wynik i wybrany język w pamięci lokalnej przeglądarki. Za twoją zgodą system analityki internetowej będzie zbierać zanonimizowane statystyki odwiedzin oraz zapis działań na stronie, abyśmy mogli ulepszać serwis. Imię, e-mail i wynik nie są przekazywane do systemu analitycznego.",
-    "pd.cookieDetails": "W przeglądarce przechowywane są: imię i e-mail, jeśli je podano; odpowiedzi i nieukończone postępy; ostatni wynik; czas pierwszego ukończenia testu, do liczenia terminu ceny specjalnej raportu; kod bonu podarunkowego, jeśli otworzysz serwis z linku na bonie; zaproszenie „DISC w duecie” – imię i wynik osoby zapraszającej, jeśli otworzysz serwis z jej linku; wybrany język; informacja, że ten komunikat został już wyświetlony. Te dane pozostają na twoim urządzeniu i są usuwane przy czyszczeniu danych witryny. Dostawca hostingu otrzymuje standardowe dane techniczne żądania. Gdy pierwszy raz danego dnia otwierasz serwis, na serwer serwisu trafia anonimowa informacja o wizycie: tylko wersja językowa serwisu; serwer zapisuje ją z godziną otrzymania, a przeglądarka zapamiętuje datę, żeby tego samego dnia nie wysyłać jej ponownie. Na tej podstawie liczymy, ile osób odwiedza serwis. Gdy zaczynasz test, na serwer serwisu trafia anonimowa informacja o rozpoczęciu: tylko wersja językowa serwisu. Po ukończeniu testu na serwer serwisu trafia anonimowy zapis do ogólnej statystyki: uzyskany profil i wersja językowa serwisu – bez imienia, adresu e-mail i odpowiedzi. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer serwisu, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje. Gdy wysyłasz wynik na e-mail, imię, e-mail i odpowiedzi są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z wynikiem i zapisuje imię, e-mail, datę oraz wynik w bazie wyników właściciela serwisu. Gdy zapisujesz się do newslettera na stronie głównej, e-mail i wersja językowa serwisu są przekazywane na serwer serwisu: wysyła on do ciebie wiadomość z linkiem potwierdzającym i zapisuje adres w tej samej bazie; jeśli subskrypcja nie zostanie potwierdzona, adres jest usuwany po 7 dniach. Aby przesłać link, zapisujemy adres e-mail, rolę, test, język i zgodę. Subskrypcję według roli potwierdzasz oddzielnie przy pobieraniu. Gdy zamawiasz bony podarunkowe, twój e-mail, podpis „Od kogo” oraz – jeśli je podasz – imiona i adresy e-mail odbiorców są przekazywane na serwer serwisu: tworzy on zamówienie, a po płatności wysyła bony; imiona i adresy odbiorców są usuwane po 30 dniach od wysłania. System analityki internetowej otrzymuje adres strony (na ekranie wyniku – razem z kodem wyniku: odpowiedziami, datą testu i imieniem, jeśli je podano, ale bez adresu e-mail), źródło wejścia, typ urządzenia i przeglądarki, zapis działań na stronie (pola z imieniem i e-mailem są z zapisu wyłączone) i zapisuje własne pliki cookie. Możesz go zablokować w ustawieniach przeglądarki lub za pomocą programu blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane.",
+    "pd.required": "Zaznacz pole zgody na przetwarzanie danych osobowych. Bez Twojej zgody nie możemy przyjąć danych.",
+    "pd.cookieAsk": "Serwis przechowuje Twoje postępy, wynik i wybrany język w pamięci lokalnej przeglądarki. Za Twoją zgodą system analityki internetowej będzie zbierać zanonimizowane statystyki odwiedzin oraz zapis działań na stronie, abyśmy mogli ulepszać serwis. Imię, e-mail i wynik nie są przekazywane do systemu analitycznego.",
+    "pd.cookieDetails": "W przeglądarce przechowywane są: imię i e-mail, jeśli je podano; odpowiedzi i postępy w niedokończonym teście; ostatni wynik; data i godzina pierwszego ukończenia testu, na podstawie których ustalamy okres obowiązywania specjalnej ceny raportu; kod bonu podarunkowego, jeśli otworzysz serwis z linku na bonie; zaproszenie „DISC w duecie” – imię i wynik osoby zapraszającej, jeśli otworzysz serwis z jej linku; wybrany język; informacja, że ten komunikat został już wyświetlony. Te dane pozostają na Twoim urządzeniu i są usuwane przy czyszczeniu danych witryny. Dostawca hostingu otrzymuje standardowe dane techniczne żądania. Gdy pierwszy raz danego dnia otwierasz serwis, na serwer trafia anonimowa informacja o wizycie: tylko wersja językowa serwisu; serwer zapisuje ją z godziną otrzymania, a przeglądarka zapamiętuje datę, żeby tego samego dnia nie wysyłać jej ponownie. Na tej podstawie liczymy, ile osób odwiedza serwis. Gdy zaczynasz test, na serwer trafia anonimowa informacja o rozpoczęciu: tylko wersja językowa serwisu. Po ukończeniu testu na serwer trafia anonimowy zapis do ogólnej statystyki: uzyskany profil i wersja językowa serwisu – bez imienia, adresu e-mail i odpowiedzi. Gdy klikniesz „Zapisz jako PDF”, odpowiedzi i data testu – bez imienia i e-maila – trafiają na serwer, który tworzy z nich plik raportu podstawowego, odsyła go i niczego nie zapisuje. Gdy wysyłasz wynik na e-mail, imię, e-mail i odpowiedzi są przekazywane na serwer: wysyła on do Ciebie wiadomość z wynikiem i zapisuje imię, e-mail, datę oraz wynik w bazie wyników właściciela serwisu. Gdy zapisujesz się do newslettera na stronie głównej, e-mail i wersja językowa serwisu są przekazywane na serwer: wysyła on do Ciebie wiadomość z linkiem potwierdzającym i zapisuje adres w tej samej bazie; jeśli subskrypcja nie zostanie potwierdzona, adres jest usuwany po 7 dniach. Aby przesłać link, zapisujemy adres e-mail, rolę, test, język i zgodę. Subskrypcję dopasowaną do Twojej roli potwierdzasz oddzielnie przy pobieraniu. Gdy zamawiasz bony podarunkowe, Twój e-mail, podpis „Od kogo” oraz – jeśli je podasz – imiona i adresy e-mail odbiorców są przekazywane na serwer: tworzy on zamówienie, a po płatności wysyła bony; imiona i adresy odbiorców są usuwane po 30 dniach od wysłania. System analityki internetowej otrzymuje adres strony bez fragmentu zawierającego kod wyniku, źródło wejścia, typ urządzenia i przeglądarki, zapis działań na stronie (pola z imieniem i e-mailem są z zapisu wyłączone) i zapisuje własne pliki cookie. Możesz go zablokować w ustawieniach przeglądarki lub za pomocą programu blokującego skrypty śledzące. Reklamowe skrypty śledzące nie są używane.",
     "pd.cookieChange": "Zmień wybór dotyczący plików cookie",
 
     "print.title": "Test DISC do druku: kwestionariusz z kluczem i interpretacją",

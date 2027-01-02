@@ -3,7 +3,7 @@
   "dir": "ltr",
   "name": "English",
   "dateLocale": "en-US",
-  "title": "Free DISC Personality Test & Assessment — No Sign-Up",
+  "title": "Free DISC Personality Test — 10 Minutes, No Sign-Up",
   "description": "Take a free DISC personality test in 10 minutes. Get your DISC profile, a chart of all four styles and tips for communicating at work. No sign-up.",
   "homeShare": {
     "title": "Selfmio — Free Personality Tests",
@@ -454,9 +454,9 @@
   },
   "content": {
     "delivery": {
-      "warning": "Email often fails to reach this domain. Use another address if you can, or continue with this one.",
+      "warning": "Messages often go undelivered to addresses on this domain. You can use a different address or continue with this one.",
       "download": "Download PDF report",
-      "check": "Check if the PDF is ready",
+      "check": "Check PDF status",
       "unavailable": "The file is unavailable. Please try again later."
     },
     "attachment": {
@@ -1106,7 +1106,7 @@
       "description": "Try the IQ test or explore your DISC style, temperament, Big Five traits, career interests and attachment style. Free results with no sign-up.",
       "eyebrow": "Tests",
       "h1": "6 free tests for IQ, personality, careers and relationships",
-      "lead": "Choose a question you’d like to explore. Compare how long each test takes and see what you’ll get for free, with no sign-up.",
+      "lead": "Choose what you’d like to learn about yourself. Compare how long each test takes and what you’ll get for free. No sign-up required.",
       "iq": {
         "name": "IQ test",
         "text": "Try 24 puzzles with shapes, numbers and words. See how many you got right and review every solution for free.",
@@ -1376,15 +1376,15 @@
       },
       "chooseTitle": "Which test should I take?",
       "choose": [
-        "DISC is about behavior: how you come across at work, on a team and in conversation. It is handy before a job interview, when a new team is getting to know each other, or when you want to work better with colleagues.",
+        "DISC describes how you communicate and work with others. Try it before a job interview, when you’re getting to know a new team or when you’d like to work better with colleagues.",
         "The Big Five is about personality as a whole: traits that show up well beyond work and stay fairly stable over the years.",
         "You might enjoy company yet rarely take the floor. DISC can help you talk about your role in a conversation. The Big Five gives you separate scores for enthusiasm and assertiveness."
       ],
       "formatsTitle": "Other ways to take the DISC test",
       "formats": {
-        "pdf": "A printable form: take the test on paper and score it with the table.",
-        "group": "Send the test to a group with one link and collect everyone’s results in one table.",
-        "pair": "A report on two people based on their DISC results, at work and in their personal life."
+        "pdf": "Take the test on paper and use the scoring table to work out your result.",
+        "group": "Share one test link with your group and collect the results participants send you in a single table.",
+        "pair": "See how two people’s DISC styles interact at work and in their personal lives."
       },
       "foot": { "title": "Tests", "disc": "DISC test", "bigfive": "Big Five" }
     },
@@ -4954,20 +4954,20 @@
     },
     "services": {
       "title": "DISC, Big Five, career and attachment style reports",
-      "description": "Prices for individual and joint reports, gift certificates, report packs and professional kits.",
+      "description": "Compare prices for individual reports, reports for two, gift certificates, report packages and facilitator kits.",
       "h1": "Services",
-      "lead": "All tests and brief results are free. You can order a detailed PDF report for yourself or for two people.",
+      "lead": "All tests and summaries are free. You can order a detailed PDF report for yourself or a joint report for two.",
       "name": "In-depth DISC profile",
-      "text": "A more detailed analysis of your DISC profile, based on the test you took. The in-depth profile is available once you’ve paid for the service.",
+      "text": "After you pay, you’ll get a detailed analysis of your DISC test results.",
       "priceLabel": "Price",
       "price": "US${price}",
       "currency": "USD",
-      "docs": "The service is provided under our {offer}. See the {refund} for when and how refunds are made.",
+      "docs": "Our {offer} applies to your purchase. See {refund} for details on eligibility and how to request a refund.",
       "sections": [
         {
           "h": "How to get your report",
           "p": [
-            "Take the relevant test and choose a report on the results page. A report for two requires both people’s results. We’ll send the PDF to the email address you enter at checkout.",
+            "Take the test and choose a report on the results page. A joint report requires both people’s results. We’ll send the PDF to the email address you enter at checkout.",
             "For help with payment or delivery, use the {contact} form."
           ]
         }
@@ -4975,7 +4975,7 @@
       "catalog": {
         "personal": "Individual reports",
         "pairs": "Reports for two",
-        "extras": "Gift certificates, packs and kits",
+        "extras": "Gift certificates, packages and kits",
         "contents": "Report sections",
         "test": "Go to the test or your results"
       }
@@ -5136,15 +5136,15 @@
       ]
     },
     "workshop": {
-      "audience": "For team leads, HR and facilitators",
+      "audience": "For team leaders, HR professionals and facilitators",
       "headline": "Run a DISC team workshop",
       "duration": "in 60 minutes",
-      "lead": "Use a ready-made plan and 16 slides to talk about feedback. Leave with two rules your team can try next week.",
+      "lead": "Use the workshop plan and 16 slides to discuss how your team gives feedback. Agree on two ground rules to try next week.",
       "choose": "Choose a package",
       "example": "See a sample session",
-      "from": "Report codes only from {price}",
+      "from": "Report codes from {price}",
       "format": "What do you need for your session?",
-      "info": "The test is free. One code unlocks an in-depth PDF report for one person. You can reuse the facilitator kit.",
+      "info": "The test is free. Each code gives one participant access to a Premium DISC report in PDF format. You can reuse the facilitator kit.",
       "solo": "Self-guided",
       "onlyKit": "Kit only",
       "noReports": "No individual reports",
@@ -5155,13 +5155,13 @@
       "validity": "Codes are valid for {months} months.",
       "rates": "Price per code",
       "kit": "Facilitator kit",
-      "contents": "60- and 90-minute plans, 16 slides, an Excel workbook, a team map and cards for groups of 4–30.",
+      "contents": "Plans for 60- and 90-minute workshops, 16 slides, an Excel workbook, a team map and cards for groups of 4–30.",
       "preview": "Preview the kit",
-      "consent": "At least three participants must agree to share their name, profile and four scores with you. Only those who agree are included. Request the report and receive it within three days.",
+      "consent": "For a team report, at least three people must agree to share their name, profile and scores for all four styles with you. The report includes only those who agree. We’ll send it within three days of your request.",
       "checkout": "Your order",
       "documents": "Ask about an invoice",
       "sample": "Giving feedback as a team",
-      "exerciseLead": "Start by asking “If you had to redo a task, how would you like to hear about it?” Revisit the answers when you agree on ground rules.",
+      "exerciseLead": "Ask the team, “If you needed to redo a task, how would you like someone to tell you?” Come back to their answers when you agree on ground rules.",
       "step1": "Set ground rules",
       "step2": "Take the test",
       "step3": "Explore the four styles",
@@ -5169,17 +5169,17 @@
       "step5": "Map your team",
       "step6": "Agree on two rules",
       "exercise": "Four Corners",
-      "mark": "Label the corners D, I, S and C. Invite people to stand by their leading style. Anyone can choose to observe.",
-      "ask": "Give groups five minutes. What energizes us? What frustrates us? How can others reach agreement with us?",
+      "mark": "Label the four corners of the room D, I, S and C. Invite people to stand in the corner that matches their primary style. Anyone who prefers to watch can do so.",
+      "ask": "Give each group five minutes to discuss what energizes them, what frustrates them and how others can reach an agreement with them.",
       "finish": "Ask each group for one sentence they’d like to hear at the start of a feedback conversation.",
       "mapLabel": "Sample team report",
-      "mapIntro": "All five members of this fictional team agreed to share their results. The chart shows their leading styles.",
+      "mapIntro": "All five members of this fictional team agreed to share their results. The chart shows their primary styles.",
       "decisions": "What the team agreed on",
       "dispute": "Some wanted to start editing right away. Others needed time to check the details. They chose two rules to try for a week.",
       "one": "Give a concrete example.",
       "first": "“Please label the axes so readers can see the units.”",
       "two": "Allow time to reply.",
-      "second": "Write the change in the task. By the end of the day, the person responsible confirms a deadline or asks questions.",
+      "second": "Add the requested change to the task description. By the end of the day, the person responsible agrees on a deadline or asks for clarification.",
       "teaser": "Leading a team session?",
       "openPlan": "See the 60-minute DISC workshop plan",
       "personal": "For myself",
@@ -5187,18 +5187,18 @@
       "next": "See a sample slide, the 60-minute agenda and a team map.",
       "wantCodes": "Need individual reports too?",
       "withKit": "Choose the kit with codes",
-      "how": "Choose the number of codes. If you already have the kit, uncheck it. Use the request form to ask about an invoice or other documents.",
-      "few": "The session works best with at least four people. A fourth person can use the free result.",
-      "many": "Split the group into sessions of up to 30. One facilitator can reuse the kit.",
+      "how": "Choose how many codes you need. If you already have the kit, clear the checkbox next to it. Use the form to request an invoice or other documents.",
+      "few": "Plan for at least four people. The fourth person can take part using their free results.",
+      "many": "Divide participants into groups of up to 30. The same facilitator can use the kit for each session.",
       "delivery": "Your codes and kit will arrive in two separate emails after payment.",
       "codesOnly": "You’ll receive the codes by email and in a file you can open in Excel.",
       "invoice": "Please let me know what billing documents are available for this order.",
       "withoutKit": "No facilitator kit",
       "withoutReport": "No team report",
       "paid": "Payment received. We’ll send the codes and kit to {email} in two emails.",
-      "sent": "We sent the codes and kit to {email}. Look for two emails and check your spam folder.",
+      "sent": "We’ve sent two emails to {email}, one with the codes and one with the kit. If either is missing, check your spam folder.",
       "changed": "Prices changed. Reload the page and check the new total.",
-      "unknown": "Check the email address you entered. Contact us if your purchase hasn’t arrived after payment.",
+      "unknown": "Check the inbox for the address you entered at checkout. Contact us if you’ve paid and haven’t received your order.",
       "refund": "Payment refunded.",
       "shortKit": "kit",
       "usage": "How will you use the form?",
@@ -5208,7 +5208,7 @@
         "Use a phone or the paper form. Everyone keeps their own result.",
         "Compare how people set their pace and make decisions.",
         "Discuss what helps each group reach an agreement.",
-        "Include volunteers’ styles and ask whose views are rarely heard.",
+        "Add the styles of people who volunteer to the team map. Discuss whose views the team rarely hears.",
         "Decide what to try at your next team meeting."
       ],
       "seoTitle": "DISC Team Workshop – 60-Minute Training Plan & Team Reports",
@@ -5218,9 +5218,9 @@
       "justCodes": "Codes only",
       "bundle": "Codes and kit",
       "participantHead": "What does each person get?",
-      "participantText": "The free test shows your DISC profile. A code unlocks an in-depth PDF report. You can discuss what helps you at work without sharing your scores.",
+      "participantText": "The free test shows you your DISC profile. A code gives you access to your Premium DISC report as a PDF. You can discuss what helps you at work without sharing your scores.",
       "hostHead": "Can I lead the workshop myself?",
-      "hostText": "A manager or HR partner can use the facilitator guide. Pick a recent task, show the four styles on a slide and ask how each person would like to receive feedback.",
+      "hostText": "Yes. A manager or HR professional can follow the facilitator guide. Choose a recent task, show a slide with the four styles and ask how each person would like to receive feedback.",
       "repeatQ": "Can I run the workshop with another team?",
       "repeatA": "Yes. The same facilitator can reuse the materials. Each new participant who wants an individual report needs an unused code.",
       "paperTitle": "Using the printable DISC assessment with a group",
@@ -5229,31 +5229,31 @@
       "mapLink": "See a sample DISC team map and two team agreements"
     },
     "business": {
-      "title": "DISC for Organizations: In-Depth Report Packs for Teams",
-      "description": "Buy in-depth DISC reports in bulk for employees, clients and trainees, at up to {maxDiscount}% off. Access codes by email right after payment, plus a free team report.",
+      "title": "DISC for Organizations: Premium Report Packs for Teams",
+      "description": "Buy Premium DISC reports for employees, clients and trainees in bulk and save up to {maxDiscount}%. We’ll email the codes as soon as you pay. The team report is free.",
       "h1": "DISC for organizations",
-      "lead": "The DISC test on this site is free, with no sign-up. If you use it with employees, clients or trainees, you can buy in-depth reports for them in bulk. It costs less than buying them one at a time, and a team report comes with your pack, **free of charge**. You pay by card right here on the site, and the codes arrive by email as soon as your payment goes through.",
+      "lead": "Anyone can take the DISC test for free without signing up. If you’re testing employees, clients or trainees, you can save money by buying Premium DISC reports in bulk. Your pack includes a team report **free of charge**. Pay by card on the site and we’ll email the codes as soon as payment goes through.",
       "facts": ["from {minPack} reports", "up to {maxDiscount}% off", "codes by email right after payment", "**free team report**"],
       "forTitle": "Who it’s for",
       "for": [
         "HR teams and managers: getting to know a team, onboarding new hires and working through friction between colleagues.",
         "Corporate universities, L&D teams and corporate trainers: material for programs on communication, leadership and teamwork.",
         "Recruitment agencies and career consultants: a gift for a candidate or client, and a starting point for talking about what kind of work suits them.",
-        "Coaches: a detailed report on a client before your first session."
+        "Coaches can use the report to guide a first session if their client chooses to share it."
       ],
       "services": {
         "person": "For individuals",
         "personPick": "An in-depth report on your own test result",
         "org": "For organizations",
-        "orgPick": "In-depth reports for employees, clients and trainees in bulk, paid by card",
-        "orgName": "In-depth report packs",
+        "orgPick": "Premium reports for employees, clients and trainees, with bulk discounts and card payment",
+        "orgName": "Premium report packs",
         "orgText": "For HR teams, recruitment agencies, corporate universities, trainers and coaches. You buy access codes and hand them out. Each person takes the test and gets their own report by email. Pay by card on the site and save up to {maxDiscount}%. **The team report is free.**",
         "orgPriceLabel": "Price",
         "orgPrice": "from US${minPrice} per report",
-        "orgButton": "Details and buying"
+        "orgButton": "View options and prices"
       },
-      "packsTitle": "In-depth report packs",
-      "packsText": "You buy access codes and hand them out, one code per person. Each person takes the test, enters the code on their result screen and gets a personalized in-depth report as a PDF at their own email address. The “{report}” page shows what’s inside the report and what its pages look like.",
+      "packsTitle": "Premium report packs",
+      "packsText": "Give each participant one access code. After the test, they enter their code on the results page. We’ll email them their personalized Premium DISC report as a PDF. See “{report}” for a description and sample pages.",
       "packsHead": ["Pack", "Price per report", "Discount"],
       "packRow": "{n}+ codes",
       "packPrice": "US${price}",
@@ -5262,9 +5262,9 @@
       "csv": ["Access code", "Used", "Valid until", "Where to enter it"],
       "buy": {
         "title": "Buy codes",
-        "lead": "Pay by card right here on the site. As soon as your payment goes through, the codes arrive at your email address: listed in the email and in a file you can open in Excel.",
+        "lead": "Pay by card on this site. We’ll email your codes as soon as payment goes through. You’ll find them in the message and in an attachment you can open in Excel.",
         "button": "Buy codes",
-        "payName": "Access codes for the in-depth DISC report: {n}",
+        "payName": "Access codes for the Premium DISC report: {n}",
         "qtyLabel": "Number of codes",
         "qtyHint": "At least {min} codes. The more codes you buy, the less each one costs.",
         "units": {
@@ -5272,14 +5272,14 @@
           "other": "codes"
         },
         "line": "{n} {units} at {unit} each",
-        "addMore": "Add {k} more and each code drops to {unit}",
-        "save": "You save {sum} compared with buying one at a time",
+        "addMore": "Add {k} more to pay {unit} per code",
+        "save": "Save {sum} compared with buying codes individually",
         "teamLabel": "Add a team report (free)",
-        "teamHint": "The team report is free. When entering their code, each participant decides whether to show you their name, profile and scores on the four scales. Once everyone has taken the test, you request the report on your team page, and it arrives at your email address within three days.",
+        "teamHint": "Each participant can choose whether to share their name, profile and scores for the four styles with you. Once everyone has taken the test, you can request a free report from your team page if at least three people have agreed to share. We’ll email it within three days.",
         "orgLabel": "Organization or team name",
-        "orgHint": "Participants will see it when they’re asked for consent.",
+        "orgHint": "Participants will see this name when deciding whether to share their results.",
         "emailLabel": "Email for your codes",
-        "emailHint": "Your codes, payment receipt and team report will be sent here.",
+        "emailHint": "We’ll send your codes, receipt and any team report to this address.",
         "total": "Total",
         "money": "US${n}",
         "submit": "Buy for {total}",
@@ -5287,17 +5287,17 @@
         "note": "By clicking “Buy,” you accept our {offer}. You enter your card details on a secure payment page.",
         "invoice": "Need an invoice or other documents? Write to us using the {request}.",
         "invoiceLink": "form at the bottom of the page",
-        "checkEmail": "Please check your email address: your codes will be sent there.",
-        "checkOrg": "Please enter the organization name: participants will see it.",
-        "checkQty": "Number of codes: {min} to {max}.",
+        "checkEmail": "Check your email address. We’ll send the codes there.",
+        "checkOrg": "Enter your organization’s name so participants know who’s asking to see their results.",
+        "checkQty": "Enter a number of codes between {min} and {max}.",
         "priceChanged": "The price per code has just changed. Please check the total and click “Buy” again.",
-        "error": "We couldn’t take you to payment. Please try again in a minute or email us at {email}.",
+        "error": "We couldn’t open the payment page. Please try again in a minute or email {email}.",
         "status": {
           "wait": "Checking your payment…",
-          "paid": "Payment received. The email with your codes will arrive at {email} within a few minutes.",
-          "sent": "Done: the email with your codes has been sent to {email}. If you can’t find it, check your spam folder.",
+          "paid": "Payment received. We’ll send the codes to {email} within a few minutes.",
+          "sent": "We’ve sent the codes to {email}. If you can’t find the message, check your spam folder.",
           "failed": "The payment didn’t go through, and you haven’t been charged. You can try again.",
-          "thanks": "Thank you for your payment! The email with your codes will arrive at the address you gave."
+          "thanks": "Thank you for your payment. We’ll send the codes to the email address you entered."
         }
       },
       "howTitle": "How it works",
@@ -5330,13 +5330,13 @@
           },
           {
             "t": "Decide whether to share your result",
-            "p": "If the code was issued for a team report, you’ll see a question. If you click “Get my report and share my result,” the manager will see your name, DISC profile and percentages on the four scales in the team report. If you click “Get my report without sharing,” they won’t see anything. You get your own in-depth report either way.",
+            "p": "If the code was issued for a team report, you’ll see a question. If you click “Get my report and share my result,” the manager will see your name, DISC profile and percentages on the four scales in the team report. If you click “Get my report without sharing,” they won’t see these details. You’ll receive your own Premium report either way.",
             "img": "code-3-consent",
             "alt": "The card “This code was issued for a team report” with the “Get my report and share my result” button highlighted and the “Get my report without sharing” link"
           },
           {
             "t": "Check your inbox",
-            "p": "Within a few minutes, your in-depth report arrives at your email address as a PDF. If you can’t find the email, check your spam folder.",
+            "p": "We’ll email you your Premium DISC report as a PDF within a few minutes. If you can’t find it, check your spam folder.",
             "img": "code-4-done",
             "alt": "The message “Code accepted. Your report will arrive within a few minutes” with the address it will be sent to"
           }
@@ -5365,16 +5365,16 @@
           },
           {
             "t": "Watch for the email",
-            "p": "Within three days, the team report arrives as a PDF at the same email address your codes went to. It includes only the people who shared their results. If more people join the team later, you can request a new report on the same page.",
+            "p": "We’ll email the team report as a PDF within three days of your request. It goes to the same address as the codes and includes only participants who chose to share their results. If more people join later, you can request a new report on this page.",
             "img": "team-3-requested",
             "alt": "The team page after the request: “Report requested. It will arrive within 3 days at the email address the codes were sent to”"
           }
         ]
       },
-      "privacyTitle": "Results stay with the people who took the test",
+      "privacyTitle": "Participants decide who sees their results",
       "privacy": [
-        "The report goes only to the person who took the test and entered the code. Without a participant’s consent, we don’t share their result, report or email address with whoever paid for the codes: data protection rules require this. Without that consent, you only learn how many codes have been used.",
-        "For the team report, each participant decides when entering their code whether to show the manager their name, profile and scores on the four scales; they get their own report either way. The team report includes only those who agreed to share. If you’d rather put together a team table yourself, the “{teams}” page explains how."
+        "We send each report directly to the participant who used the code. To protect their privacy, we don’t share their results, report or email address with the buyer without their consent. Without consent, the buyer only sees how many codes have been used.",
+        "When participants enter their codes, they decide whether to share their name, profile and scores for all four styles with the manager. They get their individual reports either way. Only people who agree to share appear in the team report. To create your own team table, see “{teams}”."
       ],
       "boundsTitle": "What DISC is not for",
       "bounds": "DISC describes behavioral style, not ability, knowledge or honesty. It isn’t designed for screening candidates or for decisions about hiring, firing or pay. Use it to help people understand themselves and each other better: during onboarding, in teamwork and in leadership development.",
@@ -5382,48 +5382,48 @@
       "team": "**The team report is free with a pack of codes.** It’s a report for the manager about the team as a whole: a map of styles, a portrait of the team, where friction may come up and what to do about it, who naturally takes on which roles and how to work with each person. It’s based on the people who agreed to share their results, and you need at least three of them. Request it on your team page once everyone has taken the test: the report arrives at your email address within three days.",
       "teamPage": {
         "title": "Team Report",
-        "description": "Team page: how many participants have taken the test with your codes and shared their results, and a request for the team report.",
+        "description": "See how many people have used your codes and shared their results, and request a team report.",
         "h1": "Team report",
-        "lead": "This page shows how many participants have taken the test with your codes and shared their results. Once everyone is done, request the report: it will arrive within {days} days at the email address the codes were sent to.",
+        "lead": "See how many people have used your codes and how many have agreed to share their results. When everyone has finished, request a team report. Within {days} days, we’ll email it to the address we used for your codes.",
         "loading": "Loading…",
         "notFound": "This link doesn’t open. Please check that you copied the whole link from the email with your codes. If that doesn’t help, email us at {email}.",
         "org": "Organization",
         "codes": "Codes",
         "used": "Took the test with a code",
         "shared": "Shared their result",
-        "privacy": "This page doesn’t show who shared their result and who didn’t. The report includes only those who shared, with their name, profile and four scales.",
+        "privacy": "You can see the totals here. The report lists each participant who agreed to share, along with their name, profile and scores for all four styles.",
         "button": "Request the team report",
-        "few": "The report needs at least {min} people to share their results. So far: {n}.",
-        "requested": "Report requested on {date}. It will arrive within {days} days at the email address the codes were sent to.",
-        "sent": "Report sent on {date}. If the team has changed, you can request a new one based on everyone who has shared their result by then.",
+        "few": "At least {min} people need to agree to share their results. So far, {n} have agreed.",
+        "requested": "You requested the report on {date}. Within {days} days, we’ll send it to the same address as the codes.",
+        "sent": "We sent the report on {date}. If the team has changed, you can request an updated report. It will include everyone who has agreed to share by then.",
         "again": "Request a new report",
         "revoked": "The codes in this batch have been revoked.",
         "error": "Something went wrong. Please try again in a minute or email us at {email}.",
         "howTitle": "How it works",
         "how": [
           "Give each participant their own code and the link to the test. You’ll find a ready-made invitation on the {group} page.",
-          "Each participant takes the test, enters their code and chooses whether to share their result with the manager. They get their own in-depth report either way.",
+          "Each participant takes the test, enters their code and chooses whether to share their result with the manager. They get their own Premium report either way.",
           "Once everyone is done, click “Request the team report.” The report will arrive at the email address the codes were sent to."
         ],
-        "groupLink": "“Run the DISC test with a group”"
+        "groupLink": "“Run a group DISC test”"
       },
       "mail": {
         "brand": "DISC · access codes",
-        "subject": "Your access codes for the in-depth DISC report: {n}",
+        "subject": "Your access codes for the Premium DISC report: {n}",
         "hello": "Hello,",
-        "intro": "Thank you for your purchase. Below are your access codes for the in-depth DISC report ({n} in total). One code gives one person one report; the codes are valid until {until}.",
+        "intro": "Thank you for your purchase. Below are your codes for the Premium DISC report ({n} in total). Each code gives one person access to one report. The codes are valid until {until}.",
         "howTitle": "How to hand out the codes",
         "steps": [
           "Send each participant one code and the link to the test: {test}. You’ll find a ready-made invitation on the {group} page.",
           "The participant takes the test (about 10 minutes, no sign-up), clicks “I have a code” on the result screen and enters the code and their email address. You’ll find a step-by-step guide with screenshots, ready to forward to participants, {guide}.",
-          "The in-depth report arrives in the participant’s inbox within a few minutes. We only tell you which codes have been used: we don’t share participants’ results or email addresses without their consent."
+          "Participants receive their Premium report by email within a few minutes. We’ll let you know how many codes have been used. We won’t share participants’ results or email addresses without their consent."
         ],
-        "groupLink": "“Run the DISC test with a group”",
+        "groupLink": "“Run a group DISC test”",
         "guideLink": "on the “For organizations” page",
         "teamTitle": "Team report: {org}",
         "team": [
-          "When entering their code, each participant will be asked whether to show the manager their name, profile and scores on the four scales. They get their own report either way.",
-          "Once everyone has taken the test, open {team} and click “Request the team report.” The report will arrive at this address within {days} days. It needs at least {min} people to share their results."
+          "When participants enter their code, they choose whether to share their name, profile and scores for all four styles with the manager. They receive their own report either way.",
+          "Once everyone has taken the test and at least {min} people have agreed to share, open {team} and click “Request the team report.” We’ll email it to this address within {days} days."
         ],
         "teamLink": "your team page",
         "codesTitle": "Your codes ({n})",
@@ -5472,15 +5472,15 @@
         "lead": "If you need an invoice or have questions, write to us. We’ll reply within one business day to the email address you give.",
         "size": "Number of people",
         "sizes": ["up to 10", "10–50", "50–100", "more than 100"],
-        "interest": "What you’re interested in",
-        "interests": ["In-depth report pack", "Team report", "Something else"],
+        "interest": "What do you need?",
+        "interests": ["Premium report pack", "Team report", "Something else"],
         "comment": "Comment",
-        "commentPlaceholder": "For example: who the reports are for, when you need them, whether your finance team needs an invoice",
+        "commentPlaceholder": "Tell us who the reports are for, when you need them and whether you need an invoice.",
         "button": "Send request",
-        "subject": "Заявка для организации: {name}",
+        "subject": "Inquiry from an organization — {name}",
         "sent": "Request sent. We’ll reply to {email} within one business day.",
-        "needInterest": "Please select what you’re interested in.",
-        "privacy": "Your name, email address and message will be emailed to {email} and used only to reply to you."
+        "needInterest": "Choose at least one option.",
+        "privacy": "We’ll send your name, email address and message to {email} and use them only to respond to your request."
       }
     },
     "cv": {
@@ -6696,16 +6696,16 @@
       "subject": "Your in-depth DISC report: {label}",
       "intro": "Thank you for your purchase. Your in-depth DISC report is ready. It was prepared for this profile:",
       "attached": "Your in-depth report is attached to this email as a PDF.",
-      "how": "The report has 13 sections. Start with section 1: it explains how to read the rest.",
+      "how": "Your report has 13 sections. Section 1 explains how to use the rest of the report.",
       "help": "If the file won’t open or something in the report looks wrong, just reply to this email.",
       "reviewTitle": "Tell us whether the report helped",
-      "review": "Once you’ve read it, reply to this email with a few lines: what rang true, what didn’t, and what you’ve already tried. We read every reply and use them to improve our reports.",
+      "review": "After you’ve read the report, we’d love a short reply. What rang true? What didn’t? Which ideas have you tried so far? We read every reply and use your feedback to improve our reports.",
       "reviewConsent": "If you’re happy for us to show your feedback on the site, say so in your reply. We’ll publish it without your name or any other details about you.",
       "inviteTitle": "Invite your friends, colleagues and family to take the test",
-      "invite": "Section 8 of the report shows how to talk to people of each of the four styles. To find out the styles of the people around you, invite them to take the test: it’s free and takes about 10 minutes. Once you know each other’s styles, it’s easier to find common ground.",
+      "invite": "Section 8 offers tips for talking to people with each of the four DISC styles. Invite your friends, family and colleagues to take the free test. It takes about 10 minutes. If you choose to share your results with each other, you may find it easier to reach an agreement.",
       "inviteLink": "Here’s a link to the test you can pass on:",
       "footer": "You’re receiving this email because you paid for the “In-depth DISC profile” service on disc-test.org. The report is personalized and intended for your personal use only.",
-      "codeIntro": "Your in-depth DISC report is ready. It was paid for by whoever gave you the access code. It was prepared for this profile:",
+      "codeIntro": "Your DISC report is ready. The person or organization that gave you the access code paid for it. We used the following profile:",
       "codeFooter": "You’re receiving this email because you entered an access code for the “In-depth DISC profile” service on disc-test.org. We don’t pass this report on to whoever gave you the code. Your result is shared only if the code was issued for a team report and you chose to share it: the team report then includes your name, your DISC profile and your percentages on the four scales. The report is personalized and intended for your personal use only."
     },
     "situations": {
@@ -6788,7 +6788,7 @@
       "title": "In-Depth DISC Report — 13 Sections Built From Your Result",
       "description": "An in-depth DISC report built from your test result: every scale explained, five practices, a 30-day plan, a sheet for your colleagues. PDF by email, US${price}.",
       "h1": "In-depth DISC report",
-      "lead": "The summary report you get after the test answers one question: what’s my type? The in-depth report answers the next one: what do I do with it? It’s built from your own answers — your scores, your profile, your name on every page.",
+      "lead": "Your free summary identifies your DISC style. The paid reports show how you can use what you’ve learned. Both draw on your answers, explain your scores and include your name on every page.",
       "facts": ["13 sections", "about 27 pages", "three worksheets", "PDF by email"],
       "more": "What’s in the in-depth report",
       "sampleTitle": "What the report looks like",
@@ -6833,46 +6833,46 @@
         ["For others", "A link to your result", "The “How to work with me” sheet for your manager and colleagues"],
         ["Price", "Free", "US${price}"]
       ],
-      "compareNote": "The test, the on-screen result and the PDF summary report stay free. The in-depth report is entirely optional.",
+      "compareNote": "The test, on-screen result and PDF summary are free. You decide whether to buy a more detailed report.",
       "howTitle": "How to get the report",
       "how": [
-        "Take the free test: 24 blocks, about 10 minutes. Already taken it? No need to retake it. The report is built from the result you already have.",
-        "Pay for the report on the secure payment page of Prodamus, our payment provider.",
-        "Your report arrives by email right after you pay, attached as a PDF."
+        "Take the free test. It takes about 10 minutes to complete all 24 blocks. If you already have a result, you can use it without taking the test again.",
+        "Pay on the secure checkout page provided by Prodamus.",
+        "We’ll email your PDF report as soon as payment goes through."
       ],
       "faqTitle": "Questions and answers",
       "faq": [
-        { "q": "Is the report written for me, or is it generic?", "a": "It’s built from your answers. The text is written for your profile, one of 16. All of section 2 and parts of sections 3, 5, 11, 12 and 13 depend on your numbers: your percentages on the four scales, your “most” and “least” counts and your lowest scale. Your name is on every page." },
-        { "q": "What format does it come in?", "a": "It’s a PDF attached to an email, about 27 A4 pages. It’s easy to read on screen and prints cleanly, and each of the three worksheets fits on one page." },
-        { "q": "What language is the report in?", "a": "In English. The report was written in English from the start rather than translated from another language." },
+        { "q": "How is the report personalized?", "a": "Each of the 16 DISC profiles has its own description. We tailor all of section 2 and parts of sections 3, 5, 11, 12 and 13 to your results. We use your percentage scores for the four styles, the number of “most” and “least” choices and the style with your lowest score. Your name appears on every page." },
+        { "q": "What format does it come in?", "a": "We’ll email you a PDF. The premium report is about 27 A4 pages long. You can read it on screen or print it. Each of the three worksheets fits on one page." },
+        { "q": "What language is the report in?", "a": "You’ll receive your report in English." },
         { "q": "Is this a diagnosis or an ability test?", "a": "No. The report describes your behavioral style based on your answers. It doesn’t diagnose anything, measure intelligence or predict success." }
       ],
       "priceLabel": "Price",
       "price": "US${price}",
       "docs": "The service is called “In-depth DISC profile” and is provided under our {offer}. See the {refund} for when and how refunds are issued.",
       "buy": {
-        "testTitle": "The report is built from your test result",
+        "testTitle": "We use your test result to prepare your report",
         "testText": "Take the free test first: 24 blocks, about 10 minutes. You’ll see your result and your summary report right away.",
         "testButton": "Take the test",
-        "orderTitle": "Your report will be built from the test you took on {date}",
-        "orderText": "Online payment is temporarily unavailable. Leave a request and we’ll email you as soon as you can pay.",
-        "orderButton": "Leave a request",
+        "orderTitle": "We’ll use your test result from {date}",
+        "orderText": "Online payments are temporarily unavailable. Send us a request and we’ll email you when you can pay.",
+        "orderButton": "Notify me",
         "orderMsg": "I’d like to buy the in-depth DISC report. Please email me when I can pay for it.\n\nMy result: {link}"
       },
       "pay": {
-        "title": "Your report will be built from the test you took on {date}",
-        "text": "Your report arrives by email right after you pay, attached as a PDF. Your payment receipt goes to the same address.",
+        "title": "We’ll use your test result from {date}",
+        "text": "After payment, we’ll email you the PDF report and send your receipt to the same address.",
         "offer": {
           "regular": "Regular price",
           "cta": "Your report for US${offerPrice}",
-          "note": "Your discount is valid for {duration} after the test. Pay once, no subscription.",
+          "note": "Your discount lasts for {duration} after the test. This is a one-time purchase with no subscription.",
           "left": "Time left",
-          "expired": "The special price has ended: the report now costs US${price}. Click “Buy” again."
+          "expired": "The discount has expired. The report now costs US${price}. Click “Buy” again to continue."
         },
         "sale": {
           "cta": "{occasion}: your report for US${salePrice}",
           "note": "Offer ends {day}.",
-          "expired": "The sale has ended: the report now costs US${price}. Click “Buy” again."
+          "expired": "The sale has ended. The report now costs US${price}. Click “Buy” again to continue."
         },
         "emailLabel": "Email for your PDF report",
         "nameLabel": "Name for the report",
@@ -6891,8 +6891,8 @@
           "button": "Get my report",
           "back": "Buy without a code",
           "wait": "Checking your code…",
-          "note": "Whoever gave you this code, whether your organization or someone giving you a gift, has already paid for your report, so there’s nothing to pay. We don’t share your result or email address with them without your consent. By clicking “Get my report,” you accept our {offer}.",
-          "badEmail": "Please check the address. Your report will be sent there.",
+          "note": "Your code covers the full cost of the report. We won’t share your result or email address with the person or organization that gave you the code without your consent. By clicking “Get my report,” you accept our {offer}.",
+          "badEmail": "Check your email address. We’ll send your report there.",
           "empty": "Please enter your access code.",
           "done": "Code accepted. Your report will arrive at {to} within a few minutes. If you can’t find the email, check your spam folder.",
           "bad": "We couldn’t find that code. Please check that you entered it correctly.",
@@ -6904,33 +6904,33 @@
             "kicker": "Code from your organization",
             "title": "This code was issued for a team report: {org}",
             "titleNoOrg": "This code was issued for a team report",
-            "text": "If you agree, the team’s manager will get a team report that includes:",
+            "text": "If you agree, the team report we send to your manager will include:",
             "list": [
               "your name",
               "your DISC profile",
-              "your percentages on the four scales"
+              "your percentage score for each of the four styles"
             ],
-            "not": "We don’t share your in-depth report, your test answers or your email address.",
+            "not": "We won’t share your personal report, answers or email address with your manager.",
             "share": "Get my report and share my result",
             "skip": "Get my report without sharing",
-            "note": "You’ll get your report either way. You can withdraw your consent at any time by writing to {email}; a team report that has already been sent to the manager can’t be recalled. By clicking either button, you accept our {offer}, and by clicking “Get my report and share my result,” you agree to these details being shared with the organization.",
+            "note": "You’ll receive your report either way. You can withdraw consent at any time by emailing {email}. We can’t recall a team report your manager has already received. Both buttons confirm that you accept our {offer}. Only “Get my report and share my result” gives us permission to share the details above with the organization.",
             "doneShared": "Your result will be included in the team report.",
             "doneSkip": "We won’t share your result. If you change your mind, write to {email}."
           }
         },
         "how": [
-          "Take the free test: 24 blocks, about 10 minutes. Already taken it? No need to retake it. The report is built from the result you already have.",
+          "Take the free test. It takes about 10 minutes to complete all 24 blocks. If you already have a result, you can use it without taking the test again.",
           "Enter your email and click “Buy.” Pay with Visa or Mastercard on a secure payment page.",
-          "Your report arrives by email right after you pay, attached as a PDF. Your payment receipt goes to the same address."
+          "After payment, we’ll email you the PDF report and send your receipt to the same address."
         ],
         "thanks": {
-          "title": "Thank You for Your Purchase — In-Depth DISC Report",
-          "description": "Your payment for the in-depth DISC report went through. Here’s where and when your report will arrive, and what to do if the email doesn’t show up.",
+          "title": "Thank You for Your Purchase — DISC Report",
+          "description": "Your payment went through. Find out when to expect your DISC report and what to do if it hasn’t arrived.",
           "h1": "Thank you! Payment complete",
-          "lead": "Your report will arrive right away as a PDF attachment, sent to the email address you gave when you paid.",
+          "lead": "Once payment is confirmed, we’ll email your PDF report to the address you entered at checkout.",
           "leadEmail": "Your report will arrive at {email} right away as a PDF attachment.",
           "order": "Order number: {order}",
-          "statusWait": "Waiting for the payment service to confirm your payment.",
+          "statusWait": "We’re waiting for the payment provider to confirm your payment.",
           "statusPaid": "Payment received. Your report is being prepared.",
           "statusSent": "Your report has been sent. Check your inbox.",
           "bigFive": {
@@ -6952,22 +6952,22 @@
           },
           "nextTitle": "What happens next",
           "next": [
-            "The email will come from {email}, with a subject line that starts with “Your in-depth DISC report.”",
+            "Look for an email from {email} with your DISC report.",
             "Your payment receipt comes in a separate email from bePaid, the card processor Prodamus works with. The charge may appear on your card statement as simpleway.by rather than DISC Test.",
             "The report has 13 sections. Start with section 1, which explains how to read the rest."
           ],
           "helpTitle": "If the email doesn’t arrive",
           "help": [
             "Check your spam and promotions folders.",
-            "Still can’t find it? Email us at {email} or use the “{contact}” form, and include your order number. We’ll resend the report."
+            "Still can’t find it? Send your order number to {email} or use the “{contact}” form. We’ll resend your report."
           ],
           "back": "Back to the site"
         },
         "fail": {
-          "title": "Payment Not Completed — In-Depth DISC Report",
-          "description": "Your payment for the in-depth DISC report didn’t go through. Here’s what you can do next and how to reach us if you need help.",
+          "title": "Payment Incomplete — DISC Report",
+          "description": "Your payment didn’t go through. Here’s what you can try and how to get help with your DISC report.",
           "h1": "Your payment didn’t go through",
-          "lead": "The payment wasn’t completed, so your order is unpaid and no report has been sent.",
+          "lead": "Your order is still unpaid. We haven’t sent your report.",
           "order": "Order number: {order}",
           "tryTitle": "What you can do",
           "try": [
@@ -6979,8 +6979,8 @@
           "charged": "If you were charged anyway, email us at {email} or use the “{contact}” form, and include your order number. We’ll look into it and reply within three business days."
         },
         "remind": {
-          "subject": "Your in-depth DISC report is waiting for payment",
-          "intro": "You started ordering the in-depth DISC report on {site}, but the payment wasn’t completed. Your order has been saved, and the report will be built from your result for this profile:",
+          "subject": "Complete your order for a DISC report",
+          "intro": "You started an order on {site} but didn’t finish paying. We’ve saved your order. Your report will be based on this profile:",
           "price": "The price is US${price}. Once you pay, the report will arrive at this address as a PDF attachment, and your receipt will follow in a separate email.",
           "button": "Complete payment",
           "valid": "The link takes you to the secure Prodamus payment page and works until {date}.",
@@ -7024,7 +7024,7 @@
             ["Three worksheets", "a 30-day plan, the essentials on one page and a “How to work with me” sheet for colleagues"]
           ]
         },
-        "sample": "Pages from a sample participant’s report",
+        "sample": "Sample report pages",
         "price": "US${price} · PDF by email",
         "button": "Get the in-depth report",
         "free": "The test and the summary report stay free."
@@ -7354,12 +7354,12 @@
       }
     },
     "pair": {
-      "title": "DISC for Two — A Report on Two People Based on the DISC Test",
-      "description": "A report on two people based on their DISC test results: how you see each other, where friction will come up and how to reach agreement, at work and in your personal life. Written for the two of you and delivered within 24 hours.",
+      "title": "DISC for Two — Compare Your DISC Profiles",
+      "description": "Compare how you work and communicate, where your styles might clash and how to find common ground. Get your personalized DISC for Two report within 24 hours.",
       "name": "DISC for Two report",
       "eyebrow": "New report",
       "h1": "DISC for Two",
-      "lead": "A report on two people based on their DISC test results: how you see each other, where friction will come up and how to reach agreement, at work and in your personal life. It’s written for the two of you, from all four scales of each of you.",
+      "lead": "Explore how you see each other, where your styles might clash and how to find common ground at work and in everyday life. The report draws on both of your DISC results.",
       "facts": [
         "About 22 PDF pages",
         "Work and personal life",
@@ -7371,30 +7371,30 @@
       "howTitle": "How it works",
       "how": [
         ["Take the test and invite the other person", "The “Invite” button is on your result screen and on this page. You can send the link in a messaging app or copy it."],
-        ["The other person takes the test", "It’s free and takes about 10 minutes. At the end, they tick a box to share their result with you. Without it, there’s no comparison."],
-        ["Comparison and report", "The comparison page shows your profiles side by side and a free description of your pair. You can order the report there too: it arrives by email within 24 hours, and a copy can go to the other participant."]
+        ["The other person takes the test", "The test is free and takes about 10 minutes. At the end, the person you invited can choose to share their result with you. You can only compare results if they agree."],
+        ["Comparison and report", "You can see your profiles side by side and read a short comparison for free. Order your report on the same page and we’ll email it within 24 hours. You can also ask us to send a copy to the other person."]
       ],
       "insideTitle": "What’s in the report",
       "inside": [
         ["Your two profiles side by side", "both sets of scales on one chart: where you’re alike, where you differ most and what that means for the two of you."],
         ["What you give each other", "how you complement each other and where you’re strongest together."],
-        ["How you see each other", "what each of you notices in the other and what’s really behind it."],
+        ["How you see each other", "what you might notice about each other and what could explain those behaviors."],
         ["Five friction points", "what they look like at work and at home, how each of you experiences them and what helps."],
-        ["How to talk, decide and disagree", "rules and ready-made phrases for each of you, making decisions together and how to stop an argument."],
-        ["Work and personal life", "separate sections for colleagues and for a manager and team member, and for couples, friends and family."],
+        ["How to talk, decide and disagree", "sample phrases you can each try, ways to make decisions together and tips for stopping an argument before it escalates."],
+        ["Work and personal life", "separate sections for colleagues, managers and their direct reports, couples, friends and family."],
         ["Worksheets", "your agreement, a 30-day plan for the two of you and the essentials on one page."]
       ],
       "sheetsTitle": "Sample pages",
       "sheetAlt": "Sample DISC for Two report, page {n}",
       "forTitle": "Who it’s for",
       "for": [
-        ["Colleagues", "How to divide the work, run meetings and disagree about the substance without stepping on each other’s toes."],
+        ["Colleagues", "How to divide tasks, run meetings and disagree without making it personal."],
         ["Manager and team member", "How to assign tasks, give feedback and talk about disagreement."],
         ["Couples", "Chores, money, time off, care and hurt feelings: how your styles play out at home."],
         ["Friends and family", "How to keep the relationship from turning into “one decides, the other goes along.”"]
       ],
       "madeTitle": "How the report is prepared",
-      "made": "The report is written for the two of you, not pieced together from prewritten texts. AI writes it under our editorial rules from anonymized data: both of your profiles and scores, without names or email addresses. A program checks the text and builds a PDF with your names, and a person reads the whole report before it’s sent. More on the {howMade} page.",
+      "made": "We create an original report for the two of you. AI writes the text using our editorial guidelines and anonymized data. It receives both DISC profiles and sets of scores without names or email addresses. Software checks the text and creates a PDF with your names. A member of our team reads the entire report before we send it. Learn more on the {howMade} page.",
       "limits": "The report describes behavioral style, not feelings or abilities. It doesn’t assess compatibility and isn’t suitable for decisions about hiring, firing or pay.",
       "inviteTitle": "Invite the other person",
       "inviteText": "Send the link to the person you want to compare results with. They’ll see your name and your summary result.",
@@ -7408,15 +7408,15 @@
       "faq": [
         {
           "q": "What if the other person doesn’t want to take the test?",
-          "a": "Then there won’t be a report for two. It’s built only from both results, and the other person decides whether to share theirs. You can invite someone else."
+          "a": "We need both results to prepare your report. The person you invite decides whether to share their result. If they decline, you can invite someone else."
         },
         {
           "q": "Who will see my result?",
-          "a": "The person you sent the invitation or the comparison link to: your name and summary result. Your email address isn’t included in the links. The report goes to the person who ordered it and, if they gave an address, to the other participant."
+          "a": "Anyone you send the invitation or comparison link to can see your name and a summary of your result. Neither link includes your email address. We send the report to the person who ordered it and a copy to the other participant if they’ve agreed to receive it and their email address was provided."
         },
         {
           "q": "How much does it cost, and when will it arrive?",
-          "a": "US${price}, or US${owner} if you’ve already bought the in-depth report with this email address. The report arrives by email within 24 hours of payment: it’s written for the two of you, and a person reads it before it’s sent."
+          "a": "US${price}, or US${owner} if you’ve already bought the in-depth report using this email address. We prepare it specifically for the two of you. A member of our team reads it before we email it to you within 24 hours of payment."
         },
         {
           "q": "Does it work if we’re a couple rather than colleagues?",
@@ -7427,33 +7427,33 @@
       "howMadeLink": "“How reports are made”",
       "services": {
         "name": "DISC for Two",
-        "text": "A report on two people based on their DISC test results: how you see each other, where friction will come up and how to reach agreement at work and in your personal life. Delivered within 24 hours.",
+        "text": "Explore how your DISC styles shape the way you see each other, where you may disagree and how to find common ground at work and in your personal life. We’ll email the report within 24 hours.",
         "more": "More about DISC for Two",
         "price": "US${price}"
       },
       "invite": {
         "eyebrow": "Invitation",
         "title": "{name} invites you to take the DISC test",
-        "text": "The test is free and takes about 10 minutes. Afterward you’ll see your result and, if you agree, a comparison of your two profiles: how you work and communicate together.",
+        "text": "The free test takes about 10 minutes. You’ll see your own result first. If you agree to share it, you can also compare how the two of you work and communicate.",
         "profile": "{name}: the {profile} profile",
         "start": "Take the test",
         "haveTitle": "Already taken the test on this device?",
-        "haveText": "You can compare that result without retaking the test.",
-        "consent": "I allow my result and name to be shown to the person who invited me ({name}) and to be used for a DISC for Two report if one is ordered",
+        "haveText": "Use your existing result to compare profiles without taking the test again.",
+        "consent": "I agree to share my name and result with the person who invited me ({name}) and to have both included in a DISC for Two report if one is ordered",
         "compare": "Compare with my result",
         "needConsent": "Tick the consent box to see the comparison.",
         "titleNoName": "You’re invited to take the DISC test",
         "profileNoName": "The person who invited you has the {profile} profile",
-        "consentNoName": "I allow my result and name to be shown to the person who invited me and to be used for a DISC for Two report if one is ordered",
+        "consentNoName": "I agree to share my name and result with the person who invited me and to have both included in a DISC for Two report if one is ordered",
         "bad": "This invitation link is damaged or incomplete. Ask for it to be sent again."
       },
       "result": {
         "eyebrow": "DISC for Two",
-        "title": "Take the test as a pair: with a colleague, your partner or a friend",
+        "title": "Take the test with a colleague, partner or friend",
         "text": "Invite another person to take the test, and you’ll see how the two of you can work together better:",
         "points": [
           "where you’re stronger together and what’s better split between you",
-          "where friction will come up and what helps you get past it",
+          "where you might disagree and how to work through it",
           "how to talk so that each of you is heard, with ready-made phrases for both",
           "how to make joint decisions and stop an argument before it grows",
           "what the two of you should keep in mind at work and in your personal life"
@@ -7471,16 +7471,16 @@
       "compat": {
         "eyebrow": "DISC for Two",
         "title": "What about the two of you?",
-        "text": "This description fits any two people whose primary styles are {a} and {b}.",
-        "textSame": "This description fits any two people whose primary style is {a}.",
-        "more": "How it works for the two of you specifically, from all four scales of each of you, with friction points, ready-made phrases and sections on work and personal life, is what the DISC for Two report covers.",
-        "note": "You both take the test, then you order the report: about 22 PDF pages within 24 hours, US${price}.",
+        "text": "This overview describes the combination of primary styles {a} and {b}.",
+        "textSame": "This overview is for people who share the same primary style, {a}.",
+        "more": "The DISC for Two report looks at both sets of scores across all four scales. It covers work and personal life, with examples of situations where you might disagree and phrases you can try.",
+        "note": "Once you’ve both taken the test, you can order the report for US${price}. We’ll email the PDF of about 22 pages within 24 hours.",
         "button": "Invite the other person",
         "link": "More about the report"
       },
       "compare": {
         "title": "{a} and {b}",
-        "lead": "Two DISC profiles side by side. This comparison is free; the DISC for Two report covers how things work for the two of you specifically.",
+        "lead": "Compare two DISC profiles side by side for free. The DISC for Two report explores how your styles interact in everyday situations.",
         "legend": "The solid bar shows {a}’s score and the outlined bar shows {b}’s. The line marks the midpoint at 50%.",
         "profiles": "Profiles",
         "pairTitle": "The two of you in brief",
@@ -7492,11 +7492,11 @@
         "gapSmall": "Your most noticeable difference is on {k}, and it’s small: {a} {pa}%, {b} {pb}%.",
         "only": {
           "title": "What the full report adds to the free comparison",
-          "text": "The line about your pair above is the same for everyone with these primary styles. The report is written for the two of you:",
+          "text": "The overview above is the same for everyone with this combination of primary styles. The full report takes both sets of scores into account.",
           "items": [
             ["Written for the two of you", "based on both of your scores across all four scales, including your primary and secondary styles"],
             ["Five friction points", "what each one looks like at work and at home, how each of you experiences it and what helps"],
-            ["Ready-made phrases for each of you", "rules for conversations and messages, and a line to start with, separately for each of you"],
+            ["Ready-made phrases for each of you", "tips for conversations and messages, with a different example for each of you showing how to start"],
             ["How to decide together and stop an argument", "three questions before a joint decision, how an argument escalates between the two of you and how to stop it"],
             ["Work and personal life", "separate sections, shaped by how you know each other: colleagues, manager and team member, couple, friends or family"],
             ["Worksheets", "your agreement, a 30-day plan for the two of you and the essentials on one page"],
@@ -7523,8 +7523,8 @@
         "emailHint": "We’ll send your report and payment confirmation here.",
         "copyLabel": "The other participant’s email",
         "copyOptional": "(optional)",
-        "copyHint": "We’ll send them a copy of the report. Only enter it if they’re happy to receive the email.",
-        "relTitle": "How you know each other",
+        "copyHint": "We’ll send a copy to this address. Enter it only if the other person has agreed to receive the email.",
+        "relTitle": "How do you know each other?",
         "relHint": "The report covers both work and personal life; your answer helps it focus on what matters to you.",
         "rels": [
           ["colleagues", "Colleagues at the same level"],
@@ -7534,7 +7534,7 @@
           ["family", "Family"],
           ["", "I’d rather not say"]
         ],
-        "leadTitle": "Who’s the manager",
+        "leadTitle": "Who manages whom?",
         "priceNote": "US${owner} if you’ve already bought the in-depth report with this email address: the price will update after you click “Buy.”",
         "agree": "I accept the {offer}",
         "buy": "Buy for US${price}",
@@ -7543,42 +7543,42 @@
         "badEmail": "Please check your email address.",
         "badCopy": "Please check the other participant’s email address.",
         "needAgree": "Please tick the box to accept the terms.",
-        "needLead": "Please choose who’s the manager.",
+        "needLead": "Select which of you is the manager.",
         "nameA": "Name of the person with the solid bar: {profile}",
         "nameB": "Name of the person with the outlined bar: {profile}",
         "nameHint": "This is how they’ll be named in the report.",
-        "needName": "Please enter the name: the report uses both names.",
-        "priceChanged": "The in-depth report has already been bought with this email address, so the price is US${price}. Click “Buy” again.",
+        "needName": "Enter the participant’s name. Both names appear in the report.",
+        "priceChanged": "You’ve already purchased an in-depth report using this email address. Your price is US${price}. Click “Buy” again to continue.",
         "error": "We couldn’t create your order. Please try again or email us at {email}."
       },
       "status": {
         "wait": "Checking your payment…",
-        "ok": "Payment received. Your DISC for Two report will arrive by email within 24 hours; an order confirmation is already in your inbox.",
-        "sent": "Your report has been sent to your email.",
+        "ok": "Payment received. We’ve sent your order confirmation. Your DISC for Two report will follow by email within 24 hours.",
+        "sent": "We’ve emailed your report.",
         "fail": "The payment didn’t go through, and you haven’t been charged. You can try again on the comparison page.",
-        "unknown": "We couldn’t check your payment status. If you were charged, the report will arrive within 24 hours; questions to {email}."
+        "unknown": "We couldn’t confirm the payment status. If you were charged, your report will arrive within 24 hours. For help, email {email}."
       },
       "mail": {
         "hello": "Hello,",
-        "paidSubject": "Payment received: your DISC for Two report within 24 hours",
+        "paidSubject": "Payment received — expect your DISC for Two report within 24 hours",
         "paidIntro": "Thank you for ordering the DISC for Two report. Participants: {a} and {b}.",
         "paidWhen": "The report will arrive at this address within 24 hours of payment.",
         "paidCopy": "A copy will also go to the other participant, at the address you gave.",
-        "paidMeanwhile": "The report is written for the two of you, from all of both your scales and with how you know each other in mind. A person reads it before it’s sent.",
+        "paidMeanwhile": "We’re preparing a report for the two of you based on your scores across all four scales and your relationship to each other. A member of our team will read the full report before we send it.",
         "question": "Questions? Reply to this email or write to {email}.",
         "bye": "The disc-test.org team",
         "order": "Order {order} ·",
         "subject": "DISC for Two report: {a} and {b}",
         "intro": "Your DISC for Two report is ready. It’s attached as a PDF. Participants: {a} and {b}.",
-        "copyIntro": "Here’s a copy of the DISC for Two report, attached as a PDF. Participants: {a} and {b}. The report was ordered on disc-test.org from DISC test results, and both participants agreed to share their results for it.",
+        "copyIntro": "We’ve attached a PDF copy of the DISC for Two report for {a} and {b}. Both participants agreed to share their DISC results for this report, which was ordered on disc-test.org.",
         "howTitle": "How to read it",
         "how": [
-          "Each of you on your own first, then together.",
-          "Sections 1–8 are about the two of you in any setting, 9 is about work and 10 is about personal life.",
-          "Start with section 11, your agreement: it takes about 20 minutes together."
+          "Read it separately first, then compare notes.",
+          "Sections 1–8 explore how you interact in different settings. Section 9 focuses on work and section 10 on your personal life.",
+          "Set aside about 20 minutes to work through section 11 together and agree on what you’ll try."
         ],
         "copySent": "A copy of the report has been sent to the other participant.",
-        "copyWhy": "You’re receiving this email because your address was given when the report was ordered. This isn’t a subscription, and you won’t get any other emails.",
+        "copyWhy": "You’re receiving this email because your address was included in the report order. We haven’t added you to a mailing list and won’t send any further emails.",
         "noName": [
           "participant 1",
           "participant 2"
@@ -7590,7 +7590,7 @@
       "description": "Give coworkers, friends and family an in-depth DISC report: a PDF gift certificate with a code, valid for {months} months. Buy {from} or more and save {pct}%.",
       "eyebrow": "Gift",
       "h1": "In-depth DISC report gift certificates",
-      "lead": "Give your coworkers, your team or someone close to you a personal report on how they work. Each gift certificate is a PDF with a code: the recipient takes the test, enters the code and gets the in-depth report at no cost.",
+      "lead": "Give colleagues, friends or family a personalized report on how they work. Each PDF certificate comes with a code. The recipient takes the free test and enters the code to get their report at no extra cost.",
       "facts": [
         "PDF with a code",
         "Valid for {months} months",
@@ -7689,7 +7689,7 @@
         "money": "US${n}",
         "line": "{n} {units} × {unit} = {total}",
         "off": "{pct}% off",
-        "addMore": "Add {k} more and each certificate will cost {unit} ({pct}% off)",
+        "addMore": "Add {k} more to pay {unit} per certificate ({pct}% off)",
         "big": "Need more than {max} certificates? See our {business}.",
         "businessLink": "report packs for organizations",
         "namedTitle": "Name on the certificate",
@@ -7703,15 +7703,15 @@
             "We’ll print the recipient’s name on each certificate"
           ]
         ],
-        "toTitle": "Where to send the certificates",
+        "toTitle": "Where should we send the certificates?",
         "to": [
           [
-            "All to my email",
-            "We’ll send all the files in one email, and you forward or print them yourself"
+            "Send them all to me",
+            "We’ll email you all the files so you can forward them or print them"
           ],
           [
-            "Straight to each recipient",
-            "Each person gets an email with their own certificate, and you get copies of all the files"
+            "Email each recipient directly",
+            "Each person gets their own certificate. You get copies of all the files"
           ]
         ],
         "recipBoth": "Recipients’ names and emails",
@@ -7727,7 +7727,7 @@
         "emailPh": "Email",
         "nameAria": "Recipient {n} name",
         "emailAria": "Recipient {n} email",
-        "signTitle": "Signature and your email",
+        "signTitle": "Your name or message and email address",
         "fromLabel": "From",
         "fromOptional": "(optional)",
         "fromPh": "e.g., The Sales Team",
@@ -7735,10 +7735,10 @@
         "emailLabel": "Your email",
         "emailHint": "We’ll send your certificates and payment confirmation here",
         "emailHintEach": "We’ll send copies of all the certificates and your payment confirmation here",
-        "agreeNamed": "My recipients know I’m giving them a certificate and agree to have their name printed on it",
-        "agreeEach": "My recipients know I’m sending them a certificate and agree to receive it at the addresses I’ve entered",
-        "agreeBoth": "My recipients know I’m giving them a certificate and agree to have their name printed on it and to receive it at the address I’ve entered",
-        "previewTitle": "Here’s how the certificate will look",
+        "agreeNamed": "The recipients know about the gift and agree to have their names printed on their certificates",
+        "agreeEach": "The recipients know about the gift and agree to receive their certificates at the email addresses I’ve entered",
+        "agreeBoth": "The recipients know about the gift and agree to have their names printed on their certificates and receive them at the email addresses I’ve entered",
+        "previewTitle": "Certificate preview",
         "previewName": "Recipient’s name",
         "sumNamed": "personalized",
         "sumPlain": "no name",
@@ -7752,12 +7752,12 @@
         "checkNames": "recipients’ names",
         "checkEmails": "recipients’ emails",
         "checkAgree": "the box confirming your recipients agree",
-        "error": "We couldn’t take you to payment. Please try again in a minute or email us at {email}.",
+        "error": "We couldn’t open the payment page. Please try again in a minute or email {email}.",
         "priceChanged": "The price has just changed. Please check the total and click “Pay” again.",
         "status": {
           "wait": "Checking your payment…",
-          "paid": "Payment received. We’re preparing your certificates — the email will arrive at {email} within a few minutes.",
-          "sent": "All set! Your certificates have been sent to {email}. If you don’t see the email, check your spam folder.",
+          "paid": "Payment received. We’re preparing your certificates and will email them to {email} within a few minutes.",
+          "sent": "We’ve sent your certificates to {email}. If you can’t find the message, check your spam folder.",
           "failed": "The payment didn’t go through. You can try again.",
           "thanks": "Thank you! If your payment went through, the email with your certificates will arrive within a few minutes."
         }
@@ -7862,7 +7862,7 @@
         "intro": "Someone has given you an in-depth DISC report: a personal breakdown of how you work, more than 25 pages long. It covers how others see you, working with your manager, your career, conflict and a 30-day plan.",
         "fromLine": "From: {from}",
         "button": "Get my report",
-        "buttonNote": "The button opens the site with your code already filled in. Just take the test and enter your email.",
+        "buttonNote": "The button opens the site with your code filled in. Take the test and enter your email address to get your report.",
         "howTitle": "How to get your report:",
         "attach": "Your certificate with the code is attached, so you can save or print it.",
         "bye": "Happy reading!",
@@ -7886,7 +7886,7 @@
       "inside": [
         {
           "title": "Facilitator guide",
-          "text": "Six pages: how to prepare, a 60- and a 90-minute plan, what to say and do at each step, two exercises, how to discuss results without labels, tricky situations, and answers to participants’ common questions.",
+          "text": "This six-page guide includes plans for 60- and 90-minute sessions, preparation tips, talking points for each step and two exercises. It also covers how to discuss results without labeling people, handle tricky situations and answer common questions.",
           "img": "en-guide",
           "alt": "First page of the facilitator guide"
         },
@@ -7932,8 +7932,8 @@
         "“How to work with me”: participants swap cards in pairs (90-minute version).",
         "Team agreements: how we run meetings, assign tasks and give feedback."
       ],
-      "reportTitle": "An in-depth report for each participant",
-      "report": "After the session, participants can order an in-depth DISC report on their profile that runs more than 25 pages. If your organization is paying for the reports, {business} are available at a discount.",
+      "reportTitle": "A Premium report for each participant",
+      "report": "After the session, participants can order a Premium DISC report with more than 25 pages about their own profile. If your organization is paying for the reports, you can save money by buying {business}.",
       "reportLink": "report packs for organizations",
       "priceTitle": "Price and how to get it",
       "price": [
@@ -7952,11 +7952,11 @@
         },
         {
           "q": "Can I run the session online?",
-          "a": "Yes. The guide covers an online version: breakout rooms instead of corners of the room and a shared whiteboard instead of the paper map."
+          "a": "Yes. The guide explains how to use breakout rooms for the Four Corners exercise and a shared whiteboard for the team map."
         },
         {
           "q": "What if my group has more than 30 people?",
-          "a": "Run the exercises in smaller groups and build the team map by department. The group workbook holds up to 40 participants."
+          "a": "Run the exercises in smaller groups and create a separate team map for each department. The workbook can hold up to 40 participants."
         },
         {
           "q": "Can you see my participants’ results?",
@@ -8016,9 +8016,9 @@
         "filesTitle": "Or one at a time:",
         "files": [
           "preparation, a 60- and a 90-minute plan, and what to say and do at each step",
-          "16 slides for the screen",
+          "16 presentation slides",
           "the team map to print on A3 or A4 and the “How to work with me” cards",
-          "an Excel workbook for 40 participants: enter the numbers from the paper test or the percentages from the online result, and it works out everyone’s profile and the group summary"
+          "an Excel workbook for up to 40 people. Enter the numbers from each paper form or the percentages from each online result to see individual profiles and a group summary"
         ],
         "testTitle": "The test is free for participants:",
         "online": "online",
@@ -8166,8 +8166,8 @@
     "group": {
       "title": "Group DISC Assessment – Free Test, Invitation and QR Code",
       "description": "Free DISC test for a class, team or training group: a ready-to-send invitation, a QR code for your slides and one table with everyone’s results. No sign-up.",
-      "h1": "Run the DISC test with a group",
-      "lead": "For teachers, HR, managers and trainers. The test is free, needs no sign-up and takes about 10 minutes, and each participant sees their result right away. This page has everything you need to send it to your group in a minute and then collect the results in one table.",
+      "h1": "Run a group DISC test",
+      "lead": "Teachers, HR teams, managers and trainers can use the invitation below to share the test and collect results in one table. The test is free and takes about 10 minutes. Participants see their results right away, with no sign-up.",
       "facts": [
         "Free",
         "No sign-up",
@@ -8175,27 +8175,27 @@
         "Instant result"
       ],
       "inviteTitle": "Invitation for your group",
-      "inviteLead": "Copy the text and paste it into a chat, an email or your learning platform.",
-      "invite": "Hi everyone! Please take this free DISC test. It shows how you tend to work and communicate. It takes about 10 minutes, there’s no sign-up, and you’ll see your result right away.\n\n{link}\n\nOnce you see your result, tap “{share},” then “{copy},” and send me the link.",
+      "inviteLead": "Copy this invitation into a chat, email or message on your learning platform.",
+      "invite": "Hi everyone! Please take this free DISC test to learn about how you work and communicate. It takes about 10 minutes. You’ll get your result right away, with no sign-up.\n\n{link}\n\nIf you’d like to share your result with me, tap “{share},” then “{copy},” and send me the link.",
       "copyText": "Copy text",
       "copied": "Copied",
       "linkTitle": "Link and QR code",
-      "linkLead": "Paste the link anywhere, and put the QR code on a slide or a handout. Participants point their phone camera at it, and the test opens.",
+      "linkLead": "Share the link in a message or display the QR code on a slide or handout.",
       "copyLink": "Copy link",
       "qrDownload": "Download QR code (SVG)",
       "qrAlt": "QR code linking to the DISC test",
       "collectTitle": "How to collect your group’s results",
       "collect": [
-        "Participants reply to your invitation with links to their results.",
-        "Open the {admin} and paste in the links. You can paste them all at once, even along with the rest of the email text.",
-        "The panel builds a table with names, profiles and percentages on all four scales. You can copy it into Excel. The table is stored only in your browser."
+        "Participants who choose to share their results can reply to your invitation with a link.",
+        "Open the {admin} and paste the links. You can paste several at once, even if they’re part of a longer message.",
+        "The table shows each participant’s name, profile and percentage scores for the four styles. You can copy it into Excel. It’s stored only in your browser."
       ],
       "adminLink": "admin panel",
       "rulesTitle": "What to tell participants",
       "rules": [
-        "Each result belongs to the participant. Sharing it with you is optional.",
+        "Participants decide whether to share their results with you.",
         "The test describes behavioral style, not ability. There are no good or bad profiles.",
-        "A result is a starting point for conversation. Don’t use it to make decisions about people."
+        "Use the result to start a conversation. Don’t use it to make employment decisions."
       ],
       "teamsLink": "A ready-made invitation, link and QR code for your group:",
       "resultLine": "Running the test with a group? Get a ready-made invitation and QR code",
@@ -8204,7 +8204,7 @@
         "{kit}: a 60- or 90-minute session plan, 16 slides, a group workbook and a team map.",
         "{pdf}: a paper test form for participants without phones or internet access.",
         "{teams}: how to read a team map and discuss results without labels.",
-        "{business}: in-depth reports for participants, bought in bulk at a discount."
+        "{business}: buy Premium reports for participants in bulk at a discount."
       ]
     },
     "teams": {
@@ -8677,15 +8677,15 @@
     },
     "home": {
       "getTitle": "What you’ll get",
-      "get": ["Your DISC profile (one of 16), your primary style and, if applicable, your secondary style", "A three-line chart and a percentage score for each style", "Your strengths, growth areas, motivation and behavior under stress", "Tips on how best to communicate and work with you", "A link to your free summary report, with no sign-up"],
+      "get": ["One of 16 DISC profiles, with your primary style and a secondary style if one stands out", "A three-line chart and a percentage score for each style", "A breakdown of your strengths, what motivates you, where you can grow and how you respond to stress", "Tips on how best to communicate and work with you", "A link to your free summary report. No sign-up required."],
       "calcTitle": "How scoring works",
-      "calc": "In each of the 24 blocks, you mark one statement as most like you and one as least like you. Each statement belongs to one of the styles: D, I, S or C. A style’s score is its “most” marks minus its “least” marks, from −24 to +24, and it’s then converted to a percentage. The style with the highest score is your primary style. A secondary style counts if it also clearly stands out.",
+      "calc": "In each of the 24 groups, choose the statement that describes you best and the one that describes you least. Each statement corresponds to one style (D, I, S or C). For each style, we subtract the number of “least” choices from the number of “most” choices. We convert the score, which ranges from −24 to +24, to a percentage. The highest score determines your primary style. If a second style also stands out, we include it in your profile.",
       "faqTitle": "The test in brief",
       "faq": [
-        { "q": "How long does it take?", "a": "About 10 minutes: 24 blocks of four statements each." },
+        { "q": "How long does it take?", "a": "About 10 minutes. There are 24 groups of four statements." },
         { "q": "Is it free?", "a": "Yes. The test and your summary are free, with no sign-up or third-party ads. If you’d like more detail, you can buy one of two personalized PDF reports." },
-        { "q": "Are there right answers?", "a": "No. Choose the statements that best reflect how you usually act at work, even if you wish you did things differently." },
-        { "q": "Can a whole team take the test?", "a": "Yes. Each person takes the test individually and decides whether to share their result with the team.", "guide": "How managers can use DISC for team feedback" }
+        { "q": "Are there right or wrong answers?", "a": "No. Choose the statements that best reflect how you usually act at work, even if you wish you did things differently." },
+        { "q": "Can my whole team take the test?", "a": "Yes. Each person takes the test individually and decides whether to share their result with the team.", "guide": "How managers can use DISC for team feedback" }
       ],
       "profilesTitle": "16 DISC profiles"
     },
@@ -8715,7 +8715,7 @@
   "ui": {
     "langLabel": "Language",
     "footer": "24 blocks · about 10 minutes · no right or wrong answers",
-    "legal": "Manukyan Armen · Taxpayer ID (INN) {inn}",
+    "legal": "Armen Manukyan · Taxpayer ID (INN) {inn}",
     "rights": "© {year} disc-test.org. Copying text from this site or its reports without written permission is prohibited.",
     "foot.pay": "We accept:",
     "foot.payMethods": "Visa, Mastercard",
@@ -8732,7 +8732,7 @@
     "intro.emailHint": "We’ll send your summary report (PDF) and a link to your result to this address. Your name, email and result are stored in the site owner’s results database.",
     "estep.step": "Test complete",
     "estep.title": "Your result is ready",
-    "estep.lead": "Where should we send your summary report (PDF) and a link to your result? That way you won’t lose it.",
+    "estep.lead": "Where should we send your PDF summary and a link to your result?",
     "estep.hint": "We’ll send your summary report (PDF) and a link to your result to this address. Your email and result are stored in the site owner’s results database.",
     "estep.send": "Email it and show my result",
     "estep.skip": "Show my result without email",
@@ -8744,7 +8744,7 @@
     "intro.showLast": "Open my previous result from {date}",
     "intro.nameRequired": "Please enter your name",
     "intro.emailRequired": "Please enter a valid email address",
-    "intro.pdfNote": "Printable paper version: {link}.",
+    "intro.pdfNote": "Printable version — {link}",
 
     "test.step": "Block {n} of 24",
     "test.mostHead": "Most<br>like me",
@@ -8846,7 +8846,7 @@
     "admin.step": "Admin",
     "admin.eyebrow": "Admin panel",
     "admin.h1": "Participant results",
-    "admin.lead": "A participant takes the test and receives a link on the result screen. Ask them to send it to you, then paste it below. The table is stored only in this browser.",
+    "admin.lead": "Invite participants to share the link from their results page if they wish. Paste the links below. The table is saved only in this browser.",
     "admin.codesLabel": "Result codes or links",
     "admin.placeholder": "DISC1.eyJuIjoi…  (you can paste several codes, links or the whole email)",
     "admin.add": "Add to table",
@@ -8856,15 +8856,15 @@
     "admin.thProfile": "Profile",
     "admin.open": "Report",
     "admin.delete": "Delete",
-    "admin.empty": "No results yet. Send participants the link to this page and wait for their codes.",
+    "admin.empty": "No results yet. Send participants the link to this page. Anyone who wants to share their result can send you their code.",
     "admin.csv": "Copy table for Excel",
     "admin.clear": "Clear list",
-    "admin.linkNote": "The link for participants is the address of this page.",
+    "admin.linkNote": "Share this page’s address with participants.",
     "admin.back": "← Back to the test",
-    "admin.noCode": "No code found: a code starts with “{v}.”",
+    "admin.noCode": "We couldn’t find a code. Codes start with “{v}.”",
     "admin.added": "Added: {n}",
     "admin.withErrors": ", invalid: {n}",
-    "admin.broken": "The code is corrupted",
+    "admin.broken": "This code is damaged or incomplete",
     "admin.dup": "These results are already in the table",
     "admin.confirmDel": "Delete the result for “{name}”?",
     "admin.confirmClear": "Delete all results from the table?",
@@ -8889,12 +8889,12 @@
     "nav.tests": "All tests",
     "nav.aboutDisc": "DISC",
     "nav.mbti": "DISC vs MBTI",
-    "nav.pdf": "PDF test",
+    "nav.pdf": "Printable DISC test",
     "nav.materials": "DISC resources",
     "nav.howMade": "How reports are made",
     "nav.business": "For organizations",
     "nav.gift": "Gift certificates",
-    "nav.pair": "DISC for Two",
+    "nav.pair": "DISC for two",
 
     "pages.styles.title": "DISC Personality Types: D, I, S, C Styles and Traits",
     "pages.styles.description": "The four DISC personality types: Dominance, Influence, Steadiness, Conscientiousness. Traits, strengths, growth areas, motivation and behavior under stress.",
@@ -8960,9 +8960,9 @@
     "cta.button": "Take the test",
     "cta.inline": "Find your DISC style — a free 10-minute test, no sign-up.",
     "cta.inlineProfile": "Sounds like you? Check your DISC type — a free 10-minute test.",
-    "cta.inlineResults": "No result of your own yet? Take the test — 10 minutes, free.",
-    "cta.inlinePdf": "Don’t want to score it by hand? The online version does it for you — 10 minutes, free.",
-    "cta.inlinePair": "What’s your style — and your colleagues’? A free 10-minute test will show you.",
+    "cta.inlineResults": "Haven’t taken the test yet? Get your result for free in 10 minutes.",
+    "cta.inlinePdf": "Prefer automatic scoring? Take the free online test in 10 minutes.",
+    "cta.inlinePair": "How does your DISC style compare with your colleagues’ styles? Take the free 10-minute test.",
     "cta.inlineColors": "What’s your color? A free 10-minute test will show you.",
     "embed.eyebrow": "DISC test · free",
     "embed.lead": "Think about how you usually act at work. Choose two different statements. Mark the one that’s most like you and the one that’s least like you. We’ll save your answer and take you to block 2.",
@@ -9019,12 +9019,12 @@
     "consent.accept": "Accept",
     "consent.decline": "Essential only",
     "consent.ok": "Got it",
-    "pd.consent": "I give my {consent}. How we process data is described on the “{privacy}” page.",
+    "pd.consent": "I give my {consent}. Learn how we handle your data on the “{privacy}” page.",
     "pd.consentLink": "consent to the processing of personal data",
-    "pd.required": "Please tick the consent to the processing of personal data: without it we cannot accept your data.",
-    "pd.cookieAsk": "This site keeps your progress, result and chosen language in your browser’s local storage. With your consent, a web analytics system will collect anonymized visit statistics and a recording of on-page actions to help us improve the site. Your name, email and result are not sent to the analytics system.",
-    "pd.cookieDetails": "Stored in your browser: your name and email, if you entered them; your answers and unfinished progress; your latest result; the time you first finished the test, for the deadline of the special report price; the gift certificate code, if you opened the site from a certificate link; a DISC for Two invitation: the name and result of the person who invited you, if you opened the site from their link; your chosen language; a note that you have seen this notice. This data stays on your device and is removed when you clear the site’s data. The hosting provider receives standard technical request data. When you first open the site on a given day, an anonymous visit note goes to the site’s server: the site language only; the server records it with the time it arrived, and your browser remembers the date so the note is not sent again that day. We use these notes to count how many people visit the site. When you start the test, an anonymous start note goes to the site’s server: the site language only. When you finish the test, an anonymous record for overall statistics goes to the site’s server: your resulting profile and the site language — without your name, email or answers. When you click “Save as PDF”, your answers and the test date — without your name or email — are sent to the site’s server, which builds the summary report file, returns it to you and stores nothing. When you send your result by email, your name, email and answers are passed to the site’s server, which emails you your result and stores your name, email, date and result in the site owner’s results database. When you subscribe to the newsletter on the home page, your email and the site language are passed to the site’s server, which sends you an email with a confirmation link and stores the address in the same database; if you don’t confirm the subscription, the address is deleted after 7 days. For a questionnaire link, we collect your email, role, test and language and record your consent. You can separately confirm a role-based subscription when downloading. When you order gift certificates, your email, the “From” line and, if you entered them, the recipients’ names and email addresses are passed to the site’s server, which creates the order and sends the certificates after payment; recipients’ names and email addresses are deleted 30 days after the certificates are sent. The web analytics system receives the page address (on the result screen, together with the result code: your answers, the test date and your name if you entered it, but not your email), the referrer, device and browser type, a recording of on-page actions (the name and email fields are excluded), and sets its own cookies. You can block it in your browser settings or with a tracker blocker. No advertising trackers are used.",
-    "pd.cookieChange": "Change cookie choice",
+    "pd.required": "To continue, please check the box to consent to the processing of your personal data.",
+    "pd.cookieAsk": "This site saves your progress, result and language in your browser. With your permission, we use analytics to collect anonymous visit statistics and record how people use our pages. This helps us improve the site. We don’t send your name, email or result to the analytics service.",
+    "pd.cookieDetails": "Your browser stores your name and email address if you enter them, your answers, your progress on an unfinished test and your latest result. It also stores the time you first completed the test so we can calculate when the special report price expires. If you follow a gift certificate link, your browser saves the code. If you follow a DISC for Two invitation link, it saves the name and result of the person who invited you. It also remembers your language and that you’ve seen this notice. These details stay on your device until you clear the site’s data. The hosting provider receives standard technical information about each request. The first time you open the site each day, your browser sends our server an anonymous visit record containing only the site language. The server records when it received the data, and your browser remembers the date to avoid sending another record that day. We use these records to estimate how many people visit the site. When you start the test, our server receives an anonymous record of that event containing only the site language. When you finish, it receives your profile and the site language for anonymous statistics, without your name, email or answers. When you click “Save as PDF”, our server receives your answers and the test date without your name or email. It creates the summary report, sends it back to you and stores nothing. When you request your result by email, our server receives your name, email address and answers. It emails you the result and stores your name, email address, the date and your result in the site owner’s results database. When you subscribe to the newsletter on the home page, our server receives your email address and the site language. It emails you a confirmation link and stores your address in the same database. If you don’t confirm, we delete the address after 7 days. To send you a link to a questionnaire, we collect your email address, role, test and language and record your consent. You can opt in separately to a newsletter for your role when you download the questionnaire. When you order gift certificates, our server receives your email address, the “From” line and any recipient names and email addresses you provide. It creates the order and sends the certificates after payment. We delete recipients’ names and email addresses 30 days after sending the certificates. The analytics service receives the page address without the fragment containing your result code, the referring page, your device and browser type, and a recording of your actions on the page. The recording excludes the name and email fields. The service sets its own cookies. You can block it in your browser settings or with a tracker blocker. We don’t use advertising trackers.",
+    "pd.cookieChange": "Change cookie preferences",
 
     "print.title": "Printable DISC Test: Questionnaire, Answer Key and Scoring",
     "print.name": "Name",

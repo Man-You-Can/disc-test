@@ -6,7 +6,7 @@
   "outOf": "sur 100",
   "suggestion": "Une personne au profil {CD} pourrait renforcer l’équipe en repérant les erreurs dans les données et en osant les signaler même si la majorité soutient déjà le projet.",
   "breakdown": "Comment la note est calculée",
-  "formula": "Dans cet exemple, on fait la moyenne de quatre notes attribuées à l’équipe et on arrondit à l’entier le plus proche. 1 signifie « presque jamais » et 100 « presque toujours ».",
+  "formula": "Dans cet exemple, on fait la moyenne de quatre notes attribuées à l’équipe et on arrondit à l’entier le plus proche. 1 signifie « presque jamais » et 100 « presque toujours ».",
   "criteria": [
     "Répartir les tâches à l’avance",
     "Transmettre les données à temps",
@@ -16,7 +16,7 @@
   "levels": [
     "L’équipe a du mal à se coordonner.",
     "L’équipe manque parfois de coordination.",
-    "L’équipe travaille bien ensemble.",
+    "Les membres de l’équipe travaillent bien ensemble.",
     "L’équipe est très bien coordonnée."
   ],
   "factors": [
@@ -47,7 +47,7 @@
   "before": "Alexandre Bernard vérifie les chiffres et Camille Laurent recueille d’autres propositions.",
   "duringTitle": "En réunion,",
   "during": "Manon Dubois donne la parole à chacun. Ensuite, Julien Martin choisit un plan et Hugo Moreau précise qui fait quoi et pour quand.",
-  "separateTitle": "Quand former des sous-groupes ?",
+  "separateTitle": "Quand former des sous-groupes ?",
   "separate": "Si les désaccords continuent de retarder plusieurs tâches, confiez temporairement des missions indépendantes à de petits groupes. Comparez les retards et le volume de travail à refaire.",
   "consent": "Le PDF ne présente que les personnes ayant donné leur accord. Il faut l’accord d’au moins trois personnes du même groupe.",
   "people": [
@@ -55,36 +55,36 @@
       "name": "Julien Martin",
       "role": "Anime la discussion",
       "style": "Il aime échanger, prendre les devants et avoir le dernier mot. Allez droit au but et précisez ce qu’il peut décider.",
-      "brief": "« Proposez deux options. Écoutez les réserves, puis choisissez celle que nous pouvons réaliser à temps. »",
-      "dispute": "« Quel élément pourrait vous faire changer d’avis ? Vérifions-le d’abord. »"
+      "brief": "« Proposez deux options. Écoutez les réserves, puis choisissez celle que nous pouvons réaliser à temps. »",
+      "dispute": "« Quel élément pourrait vous faire changer d’avis ? Vérifions-le d’abord. »"
     },
     {
       "name": "Alexandre Bernard",
       "role": "Vérifie les données",
       "style": "Il aime analyser les chiffres et remarque les détails qui échappent aux autres. Transmettez-lui les données en amont et indiquez les priorités.",
-      "brief": "« Comparez les deux plans. Avant la réunion, relevez les écarts qui pourraient influer sur notre choix. »",
-      "dispute": "« Quel risque vous préoccupe le plus ? Montrez-nous les données et ce que vous changeriez. »"
+      "brief": "« Comparez les deux plans. Avant la réunion, relevez les écarts qui pourraient influer sur notre choix. »",
+      "dispute": "« Quel risque vous préoccupe le plus ? Montrez-nous les données et ce que vous changeriez. »"
     },
     {
       "name": "Camille Laurent",
       "role": "Mobilise le groupe",
       "style": "Son enthousiasme est communicatif. Si elle soutient trop vite une idée, les autres peuvent hésiter à la contester. Demandez-lui de recueillir plusieurs avis.",
-      "brief": "« Demandez à chacun quelles autres options il envisage et présentez-les brièvement. »",
-      "dispute": "« Qui n’a pas encore parlé ? Aidez-nous à lui donner la parole. »"
+      "brief": "« Demandez à chacun quelles autres options il envisage et présentez-les brièvement. »",
+      "dispute": "« Qui n’a pas encore parlé ? Aidez-nous à lui donner la parole. »"
     },
     {
       "name": "Manon Dubois",
       "role": "Recueille les réserves",
       "style": "Attentive aux tensions, elle tait parfois ses réserves pour éviter un conflit. Demandez-lui son avis en privé avant la réunion.",
-      "brief": "« Recensez les questions en suspens. Qu’est-ce qui vous préoccupe personnellement ? »",
-      "dispute": "« Sur quoi les deux parties sont-elles d’accord ? Notons ce qui reste à trancher. »"
+      "brief": "« Recensez les questions en suspens. Qu’est-ce qui vous préoccupe personnellement ? »",
+      "dispute": "« Sur quoi les deux parties sont-elles d’accord ? Notons ce qui reste à trancher. »"
     },
     {
       "name": "Hugo Moreau",
       "role": "Coordonne les tâches",
       "style": "Il transforme les décisions en actions et suit les échéances. Distinguez les décisions prises des sujets encore ouverts.",
-      "brief": "« Une fois le plan choisi, notez les responsables et les délais. Demandez à chacun de confirmer sa tâche. »",
-      "dispute": "« Que pouvons-nous commencer maintenant ? Qu’est-ce qui dépend de cette décision ? »"
+      "brief": "« Une fois le plan choisi, notez les responsables et les délais. Demandez à chacun de confirmer sa tâche. »",
+      "dispute": "« Que pouvons-nous commencer maintenant ? Qu’est-ce qui dépend de cette décision ? »"
     }
   ]
 }

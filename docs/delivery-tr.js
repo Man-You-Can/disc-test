@@ -203,4 +203,4 @@
         .then(function(){button.disabled=false;});
     };
   };
-})("https://api.disc-test.org/pay",{"warning":"Bu alan adına gönderilen e-postalar çoğu zaman ulaşmıyor. Mümkünse başka bir adres kullanın. Bu adresle de devam edebilirsiniz.","download":"Raporu PDF olarak indir","check":"PDF hazır mı diye kontrol et","unavailable":"Dosya şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."});
+})("https://api.disc-test.org/pay",{"warning":"Bu alan adını kullanan adreslere gönderilen e-postalar çoğu zaman ulaşmıyor. Mümkünse başka bir adres kullanın. Dilerseniz bu adresle de devam edebilirsiniz.","download":"Raporu PDF olarak indir","check":"PDF’nin hazır olup olmadığını kontrol et","unavailable":"Dosya şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."});

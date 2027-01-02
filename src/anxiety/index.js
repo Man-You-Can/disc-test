@@ -14,11 +14,11 @@ function card(L){
  return {test:'anxiety',name:d.meta[0]+' GAD-7',text:d.meta[2],facts:[d.meta[3],common.free],button:wording[L.lang].start||common.start,more:d.scale[0]};
 }
 function catalog(L,t){
- const a=card(L),items=[...t.items,a],d=read(L.lang);
+ const a=card(L),items=[...t.items,a],guideQuestion=require('./catalog-question.json')[L.lang];
  const total=items.length+(t.iq?1:0);
  const title=t.title.replace(/10|9|8/,String(total)).replace('11つの','11の').replace('11 اختبارات مجانية','11 اختبارًا مجانيًا');
  const lead=t.lead.replace('الاختبارات التسعة','الاختبارات الأحد عشر').replace('All nine','All eleven').replace('dziewięciu','jedenastu').replace('Dokuz','On bir').replace('Kesembilan','Kesebelas');
- return {...t,items,title,h1:title,lead,description:lead+' '+a.name+'.',guide:{...t.guide,questions:{...t.guide.questions,anxiety:{question:d.q[0],result:a.text}}}};
+ return {...t,items,title,h1:title,lead,description:lead,guide:{...t.guide,questions:{...t.guide.questions,anxiety:{question:guideQuestion,result:a.text}}}};
 }
 const topics=d=>[['gad-7/',d.scale],['overthinking/',d.thought],['sleep/',d.sleep]];
 function nav(L,start){

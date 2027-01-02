@@ -203,4 +203,4 @@
         .then(function(){button.disabled=false;});
     };
   };
-})("https://api.disc-test.org/pay",{"warning":"Wiadomości wysyłane do tej domeny często nie docierają. Jeśli możesz, podaj inny adres. Możesz też użyć tego adresu.","download":"Pobierz raport w formacie PDF","check":"Sprawdź, czy PDF jest gotowy","unavailable":"Plik jest niedostępny. Spróbuj ponownie później."});
+})("https://api.disc-test.org/pay",{"warning":"Wiadomości wysyłane na adresy w tej domenie często nie docierają. Jeśli możesz, podaj inny adres. Możesz też zostać przy obecnym.","download":"Pobierz raport w formacie PDF","check":"Sprawdź, czy PDF jest gotowy","unavailable":"Plik jest niedostępny. Spróbuj ponownie później."});

@@ -203,4 +203,4 @@
         .then(function(){button.disabled=false;});
     };
   };
-})("https://api.disc-test.org/pay",{"warning":"Email often fails to reach this domain. Use another address if you can, or continue with this one.","download":"Download PDF report","check":"Check if the PDF is ready","unavailable":"The file is unavailable. Please try again later."});
+})("https://api.disc-test.org/pay",{"warning":"Messages often go undelivered to addresses on this domain. You can use a different address or continue with this one.","download":"Download PDF report","check":"Check PDF status","unavailable":"The file is unavailable. Please try again later."});

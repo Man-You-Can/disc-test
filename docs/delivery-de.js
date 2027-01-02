@@ -203,4 +203,4 @@
         .then(function(){button.disabled=false;});
     };
   };
-})("https://api.disc-test.org/pay",{"warning":"E-Mails an diese Domain kommen oft nicht an. Wenn möglich, gib eine andere Adresse an. Du kannst auch mit dieser fortfahren.","download":"Bericht als PDF herunterladen","check":"Prüfen, ob das PDF bereit ist","unavailable":"Die Datei ist derzeit nicht verfügbar. Bitte versuche es später erneut."});
+})("https://api.disc-test.org/pay",{"warning":"E-Mails an diese Domain kommen oft nicht an. Geben Sie möglichst eine andere Adresse an. Sie können auch mit dieser Adresse fortfahren.","download":"Bericht als PDF herunterladen","check":"Prüfen, ob das PDF bereit ist","unavailable":"Die Datei ist derzeit nicht verfügbar. Versuchen Sie es später erneut."});

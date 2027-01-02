@@ -32,7 +32,7 @@ async function check(browser,lang){
  assert.equal(await help.evaluate(a=>a.href),home+'help/#code');
  assert.equal(await help.textContent(),require('../src/locales/portrait/'+lang+'.json').codeHelp);
  if(lang==='ru'){
-   assert.equal(await help.textContent(),'Не приходит код?');
+   assert.equal(await help.textContent(),'Код не пришёл?');
    assert.equal(await link.textContent(),'обработку данных');
    assert.equal(await label.textContent(),'Даю согласие на обработку данных для входа в кабинет и поиска моих заказов.');
  }

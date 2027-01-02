@@ -14,11 +14,11 @@
     },
     {
      "title": "Sonuçlar ve tarihler",
-     "text": "DISC · 15.12.2026   /   Büyük Beşli · 16.12.2026   /   Meslek seçimi · 17.12.2026   /   Bağlanma · 18.12.2026\nMizaç, Beş Büyük modelinin iki özelliğinden hesaplanır. Kaynakları aynıdır."
+     "text": "DISC · 15.12.2026   /   Büyük Beşli · 16.12.2026   /   Meslek seçimi · 17.12.2026   /   Bağlanma · 18.12.2026\nMizaç değerlendirmesinde Büyük Beşli testindeki iki özelliği kullanıyoruz. Her iki sonuç da aynı yanıtlara dayanıyor."
     },
     {
      "title": "Profili okurken",
-     "text": "Bu varsayımları deneyimlerinizle karşılaştırın. Anketler tanı koymaz, uyumu veya mesleki yeterliliği belirlemez."
+     "text": "Bu varsayımları kendi deneyimlerinizle karşılaştırın. Testler tanı koymak, ilişkide uyumu ya da mesleki yeterliliği belirlemek için kullanılmaz."
     }
    ],
    "exercise": "Yakın zamanda yaptığınız iki konuşmayı hatırlayın. Birinde amacınıza ulaştınız, diğerinde ulaşamadınız. Okurken ikisini de düşünün.",
@@ -53,11 +53,11 @@
    "blocks": [
     {
      "title": "Ölçeği yorumlama",
-     "text": "Her tarz için “bana en çok benzeyen” seçimlerinden “en az benzeyen” seçimleri çıkarılır. −24 ile +24 arasındaki puanları kendi profiliniz içinde karşılaştırın."
+     "text": "Her stil için “bana en çok benzeyen” yanıtlarının sayısından “en az benzeyen” yanıtlarının sayısını çıkarırız. −24 ile +24 arasındaki puanlarınızı kendi profiliniz içinde karşılaştırın."
     },
     {
-     "title": "Beş Büyük ne ekliyor?",
-     "text": "Yüksek coşku bağ kurmayı kolaylaştırabilir. Görüşmenin net bir sonuca vardığını kontrol edin."
+     "title": "Büyük Beşli bu tabloya ne katıyor?",
+     "text": "Coşkunuz iletişim kurmayı kolaylaştırabilir. Görüşme biterken neye karar verdiğinizi netleştirin."
     }
    ],
    "exercise": "Sıcak bir tepkiyi onay sanabilirsiniz. Kimin neyi üstlendiğini netleştirin.",
@@ -97,20 +97,20 @@
    "blocks": [
     {
      "title": "Fikirden eyleme",
-     "text": "Sebat karmaşık planlarda yardımcıdır. Ne zaman duracağınızı belirleyin."
+     "text": "Kararlılık, karmaşık planları uygulamanızı kolaylaştırır. Ne zaman duracağınızı belirleyin."
     },
     {
      "title": "Rakamların anlamı",
-     "text": "BFAS referans örneklemindeki yaklaşık yüzdeliklerdir. 70, değerlerin yaklaşık %70’inden yüksek demektir. Kalite ölçüsü ya da yerel norm değildir."
+     "text": "Bunlar BFAS referans grubuna göre yaklaşık yüzdelik değerlerdir. 70, puanınızın gruptaki kişilerin yaklaşık %70’inden yüksek olduğunu gösterir. Bu bir başarı ölçütü ya da yerel norm değildir."
     }
    ],
-   "exercise": "En sevdiğiniz seçeneğe bir itiraz ve bunu sınama yöntemi yazın.",
+   "exercise": "Tercih ettiğiniz seçeneğe karşı bir gerekçe yazın. Bu gerekçenin geçerli olup olmadığını nasıl sınarsınız?",
    "prompt": "Hangi bilgi fikrimi değiştirir?"
   },
   {
-   "title": "Fiyat ve taviz sınırları",
+   "title": "Fiyat ve ne kadar taviz verebileceğiniz",
    "tag": "Müzakere · yüzdelikler",
-   "lead": "I tarzı öne çıkıyor ve coşkunuz girişkenliğinizden güçlü. Bağ kurmak fiyat söylemekten kolay gelebilir. Asgari koşullarınızı önceden yazın.",
+   "lead": "Profilinizde I stili öne çıkıyor. Coşku puanınız atılganlık puanınızdan yüksek. İletişim kurmak, fiyat vermekten daha kolay gelebilir. Kabul edebileceğiniz asgari koşulları önceden yazın.",
    "bars": [
     [
      "Coşku",
@@ -135,20 +135,20 @@
     },
     {
      "title": "Örnek yanıt",
-     "text": "“Bu bütçeyle ilk kısmı cumaya bitirebilirim. Tamamı için ilk fiyatı koruyalım. Hangisi daha önemli?”"
+     "text": "“Bu bütçeyle ilk bölümü cumaya kadar bitirebilirim. İşin tamamı için ilk teklifimdeki fiyat geçerli. Hangisi sizin için daha önemli?”"
     },
     {
-     "title": "Hemen karar istenirse",
+     "title": "Hemen karar vermeniz istenirse",
      "text": "Yanıt vereceğiniz saati belirtin ve iki teklif hazırlayın."
     }
    ],
-   "exercise": "Fiyatı, kapsamı ve süreyi yazın. Birinden taviz vermeden diğer ikisinde anlaşın.",
+   "exercise": "Fiyatı, işin kapsamını ve teslim tarihini yazın. Birinden taviz vermeden önce diğer ikisi üzerinde anlaşın.",
    "prompt": "Hangi koşulu mutlaka koruyacağım?"
   },
   {
    "title": "Denemeye değer işler",
-   "tag": "İlgiler · 20 üzerinden puan",
-   "lead": "“Yaratıcılık” ilk sırada. Beceri ayrıca değerlendirilir.",
+   "tag": "İlgi alanları · 20 üzerinden puan",
+   "lead": "“Yaratıcılık” ilk sırada. Becerilerinizi ayrıca değerlendirmeniz gerekir.",
    "bars": [
     [
      "Uygulamalı işler",
@@ -184,19 +184,19 @@
    "blocks": [
     {
      "title": "Bir akşamlık deneme",
-     "text": "İki etkinliği küçük bir projede birleştirin. 1. İki taslak çizmek. 2. Bir iş arkadaşına sonucu kullanmayı öğretmek."
+     "text": "İki etkinliği küçük bir projede birleştirin. 1. İki taslak çizin. 2. Bir iş arkadaşınıza bu taslakları nasıl kullanacağını gösterin."
     },
     {
      "title": "Destekleyici ortam",
-     "text": "Adımları ve sonucu yazın. Sürpriz bir bulguya yer bırakın."
+     "text": "Adımları ve beklediğiniz sonucu yazın. Yeni fikirlere de yer bırakın."
     }
    ],
-   "exercise": "Çalışırken ilginizi ve yarın tekrarlama isteğinizi ayrı değerlendirin. Hangi bölüm daha çok enerji verdi?",
+   "exercise": "İşi yaparken ne kadar ilgi duyduğunuzu ve yarın yeniden yapmak isteyip istemediğinizi ayrı ayrı değerlendirin. Hangi bölüm size daha çok enerji verdi?",
    "prompt": "Ertesi gün neyi tekrarlamak istedim?"
   },
   {
    "title": "Ekipteki rolünüz",
-   "tag": "İlgiler ve çalışma tarzı",
+   "tag": "İlgi alanları ve çalışma tarzı",
    "lead": "Yaratıcılık · Ekibe fikir sunun ve işin kendisinden keyif alıp almadığınızı düşünün.",
    "bars": [
     [
@@ -218,24 +218,24 @@
    "blocks": [
     {
      "title": "Üstlenebileceğiniz iş",
-     "text": "Ekibe şu görevi önerin. İki taslak çizmek. Görüşme sonunda sorumluyu ve tarihi yazın."
+     "text": "Ekibe iki taslak hazırlamayı teklif edin. Görüşmenin sonunda kimin neyi ne zamana kadar yapacağını yazın."
     },
     {
      "title": "Bir ekip arkadaşı gecikirse",
-     "text": "Empatiyle başkasının işini üstlenebilirsiniz. Yardımın sınırını belirleyin."
+     "text": "Empati kurarken başkasının işini üstlenebilirsiniz. Ne kadar yardım edebileceğinizi birlikte netleştirin."
     },
     {
      "title": "Sorumluluğu paylaşmak",
      "text": "Birlikte gözden geçirmek için bir zaman belirleyin. İlk taslakta neler olursa işi tamamlanmış sayacağınızı konuşun."
     }
    ],
-   "exercise": "Ne yapacağınızı, nerede yardım gerektiğini ve ne zaman kontrol edeceğinizi söyleyin. Tekrarlanan işleri kaydedin.",
+   "exercise": "Ne yapacağınızı, nerede desteğe ihtiyaç duyduğunuzu ve sonucu ne zaman gözden geçireceğinizi söyleyin. Tekrar yapmanız gereken işleri not edin.",
    "prompt": "İlk adımı kim atacak?"
   },
   {
    "title": "Planlar değiştiğinde",
    "tag": "Mizaç · yüzdelikler",
-   "lead": "Ani duygusal tepkiler uzun süren kaygıdan daha belirgin. Genelde nasıl anlaştığınızı düşünün. Baskı altındayken on dakika bekleyip iki yanıtı karşılaştırın.",
+   "lead": "Ani duygusal tepkileriniz, uzun süren kaygıya göre daha belirgin. Genellikle nasıl uzlaştığınızı düşünün. Baskı altındayken yanıtınızı yazın. On dakika sonra yeniden yazıp iki metni karşılaştırın.",
    "bars": [
     [
      "Dışadönüklük",
@@ -251,18 +251,18 @@
    "blocks": [
     {
      "title": "Yeniden odaklanmak",
-     "text": "Kısa bir aramayla yalnız düşünmeyi karşılaştırın. Hangisi daha hızlı netlik sağlıyor?"
+     "text": "Kısa bir telefon görüşmesi yapmayı ve kendi başınıza düşünmeyi deneyin. Hangisi düşüncelerinizi daha çabuk toparlamanıza yardımcı oluyor?"
     },
     {
      "title": "Teslim tarihi değişirse",
-     "text": "Taslak yazın. Moladan sonra olguları, isteği ve tarihi bırakın."
+     "text": "Yanıtınızın taslağını yazın. Moladan sonra metinde yalnızca ne olduğunu, ne istediğinizi ve tarihi belirtin."
     },
     {
      "title": "Ölçeklerin ilişkisi",
-     "text": "Duygusal denge, 100’den nevrotiklik yüzdeliğinin çıkarılmasıyla bulunur. Aynı özelliğin karşıt uçlarını anlatırlar."
+     "text": "Duygusal denge puanını bulmak için 100’den nevrotiklik yüzdeliğini çıkarırız. Bu iki ölçek aynı özelliğin karşıt uçlarını gösterir."
     }
    ],
-   "exercise": "Gergin bir toplantıdan sonra odaklanmanın ne kadar sürdüğünü kaydedin. Sonraki sefer başka bir yol deneyin.",
+   "exercise": "Gergin bir toplantıdan sonra yeniden odaklanmanızın ne kadar sürdüğünü not edin. Bir dahaki sefer başka bir yol deneyin.",
    "prompt": "Göreve daha hızlı dönmemi ne sağlıyor?"
   },
   {
@@ -284,7 +284,7 @@
    "blocks": [
     {
      "title": "Yakın biriyle konuşurken",
-     "text": "Empatiyle başkasının işini üstlenebilirsiniz. Yardımın sınırını belirleyin. Karşınızdakinin niyetini doğru anlayıp anlamadığınızı sorun."
+     "text": "Empati kurarken başkasının işini üstlenebilirsiniz. Ne kadar yardım edebileceğinizi birlikte netleştirin. Karşınızdakine, ne demek istediğini doğru anlayıp anlamadığınızı sorun."
     },
     {
      "title": "İlk sözler",
@@ -292,14 +292,14 @@
     },
     {
      "title": "Yorumun sınırları",
-     "text": "İki ölçek de 1 ile 5 arasındadır. 2,5 ve 3,5 yakınında tek yanıt kategoriyi değiştirebilir. Sonucunuzu partnerinize yüklemeyin."
+     "text": "İki ölçekte de puanlar 1 ile 5 arasında değişir. 2,5 ve 3,5 eşiklerine yakınsanız tek bir yanıt kategoriyi değiştirebilir. Kendi sonucunuzu partneriniz için de geçerli saymayın."
     }
    ],
-   "exercise": "Sakin bir anda molanın süresini ve kimin konuşmayı başlatacağını belirleyin. Bir hafta sonra yararını konuşun.",
+   "exercise": "Sakin bir anda molanın ne kadar süreceğini ve konuşmayı kimin yeniden başlatacağını belirleyin. Bir hafta sonra bu yöntemin işe yarayıp yaramadığını konuşun.",
    "prompt": "Kendi sözlerimle nasıl destek isteyeceğim?"
   },
   {
-   "title": "Varsaymadan anlaşmazlığı konuşmak",
+   "title": "Varsayımlara kapılmadan anlaşmazlığı ele almak",
    "tag": "Çatışma · yüzdelikler",
    "lead": "Sıcak bir tepkiyi onay sanabilirsiniz. Kimin neyi üstlendiğini netleştirin.",
    "bars": [
@@ -322,7 +322,7 @@
    "blocks": [
     {
      "title": "Olası gerilim",
-     "text": "Kaygı ve düşük girişkenlik istekte bulunmayı zorlaştırabilir. Gözlenen bir olguyla başlayın."
+     "text": "Kaygı ve düşük atılganlık, isteğinizi dile getirmenizi zorlaştırabilir. Önce ne olduğunu anlatın."
     },
     {
      "title": "Söz tutulmadığında",
@@ -344,11 +344,11 @@
    "blocks": [
     {
      "title": "1. hafta · İletişim",
-     "text": "Karar öncesinde bir risk sorun. Üç örneği ve yanıtları yazın."
+     "text": "Karar vermeden önce neyin ters gidebileceğini sorun. Üç ayrı durumu ve aldığınız yanıtları yazın."
     },
     {
      "title": "2. hafta · İş",
-     "text": "İki etkinliği küçük bir projede birleştirin. 1. İki taslak çizmek. 2. Bir iş arkadaşına sonucu kullanmayı öğretmek. Tekrarlamak istediğiniz görevi seçin."
+     "text": "İki etkinliği küçük bir projede birleştirin. 1. İki taslak çizin. 2. Bir iş arkadaşınıza bu taslakları nasıl kullanacağını gösterin. Tekrarlamak istediğiniz görevi seçin."
     },
     {
      "title": "3. hafta · İlişkiler",

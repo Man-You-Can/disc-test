@@ -103,7 +103,7 @@ async function run(engine,width,fixture){
   assert.equal(calls.find(c=>c.op==='trainingSave').b.data.duration,90);
   assert.equal(await loc('#training a[href$="/kit/"]').count(),1);
   if(!register){await checkTotal(3*unit);await act('assign');await ready('#pick');await page.keyboard.press('Escape')}
-  await act('step',2);await fit();await act('stage',1);await loc('#training details>summary').click();await ready('.team-demo');await fit();
+  await act('step',2);await fit();await act('stage',1);await loc('#training details:has(> .sm-work)>summary').click();await ready('.team-demo');await fit();
   await act('stage',2);await act('stage',3);await act('step',3);
   await loc('[name=tr-lead]').fill('HR');await act('agreement');await ready('[name=tr-score]');await fit();
   await loc('[name=tr-score]').fill('0');await act('score');

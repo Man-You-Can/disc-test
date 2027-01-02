@@ -16,11 +16,11 @@ function showOffer({done,owned,n,credit,due,ready,time,unsaved,next,account,unav
  });
  el('checkResults').href=accountPath+(unsaved?'#save':'#full');
  el('checkResults').querySelector('span').textContent=unsaved?'Сохранить результаты':'Проверить результаты';
- el('costLabel').textContent=owned?'Ваш заказ':credit?(due?'К доплате':'Все покупки зачтены'):'Стоимость отчёта';
+ el('costLabel').textContent=owned?'Ваш заказ':credit?(due?'К доплате':'Доплачивать не нужно'):'Стоимость отчёта';
  el('fee').textContent=owned?'Портрет личности':due?'Разовый платёж':'';
  el('money').textContent=owned?'Оформлен':due?rub(due):'Без доплаты';
  el('discount').textContent=credit&&!owned?'Стоимость '+rub(M.price)+' · Зачтено '+rub(credit):'';
- el('credit').textContent=owned?'Повторное прохождение не изменит заказанный PDF.':credit?'Учли подходящие личные отчёты, которые вы покупали в рублях на тот же адрес почты.':unavailable?'Не удалось проверить сохранённые результаты и зачёт. Указана полная цена.':'Уже покупали личные отчёты? Зачтём подходящие покупки в рублях на ту же почту. Например, после покупки DISC за 490 ₽ останется доплатить 2 500 ₽.';
+ el('credit').textContent=owned?'Если вы пройдёте тесты ещё раз, уже заказанный отчёт не изменится.':credit?'Мы учли подходящие личные отчёты, которые вы оплатили в рублях, указав этот же адрес электронной почты.':unavailable?'Не удалось проверить сохранённые результаты и прошлые покупки. Пока показываем полную цену.':'Уже покупали личные отчёты? Зачтём подходящие покупки в рублях на ту же почту. Например, после покупки DISC за 490 ₽ останется доплатить 2 500 ₽.';
  if(estimate){
    const balance=M.price-estimate;
    el('topPrice').textContent=balance?'С учётом DISC — '+rub(balance):'С учётом DISC — без доплаты';
@@ -28,7 +28,7 @@ function showOffer({done,owned,n,credit,due,ready,time,unsaved,next,account,unav
    el('fee').textContent='';
    el('money').textContent=balance?rub(balance):'Без доплаты';
    el('discount').textContent='Полная цена '+rub(M.price)+' · DISC '+rub(estimate);
-   el('credit').textContent='Предварительный расчёт по последней покупке. Войдите с почтой заказа, чтобы учесть все подходящие покупки и узнать точную сумму.';
+   el('credit').textContent='Пока мы учли только последнюю покупку. Чтобы проверить остальные, войдите с адресом электронной почты, который указали при заказе.';
  }
  if(!account){
    const a=document.createElement('a');a.href=accountPath+'#full';a.textContent='Проверить зачёт в кабинете';
