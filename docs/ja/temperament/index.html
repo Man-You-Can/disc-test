@@ -1029,7 +1029,49 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#tpVideo .disc-film{max-width:none;margin:0 0 24px}#tp-home #tpVideo .disc-film h2{margin:0 0 12px}#tpVideo [hidden]{display:none}
+
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -1607,6 +1649,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <div><strong>多血質 / 粘液質</strong><span>外向性 <bdi>50</bdi></span>
     <span>情緒の安定性 <bdi>75</bdi></span></div></div><small>この得点は、比較対象の集団で、あなたより得点が低い人が100人あたり何人いるかを示す目安です。</small><p class="sample-read"><a href="mixed/#practical">自分はどちらの気質に近い？</a></p>
     </section>
+    <div id="tpVideo" class="no-print"></div>
     <h2>結果の見方</h2><p>点が右にあるほど自分から人に働きかけ、上にあるほどプレッシャーの中で落ち着きを保つ傾向があります。位置に優劣はありません。36〜64点は中間の範囲です。どちらか一方がこの範囲に入ると、隣り合う2つの気質の特徴が当てはまることがあります。両方ともこの範囲なら、特定の気質に偏らないタイプです。</p><p>ビッグファイブでは、経験への開放性、誠実性、協調性も測ります。同じくらい社交的な人でも、予定の立て方や意見が食い違ったときの対応、新しいことへの取り組み方は人それぞれです。ビッグファイブに進むと、40問分の回答が引き継がれます。残りは60問です。 <a href="../big-five/">ビッグファイブ性格診断（Big Five）</a></p>
     <h2>4つの気質</h2><div class="tp-types"><a class="tp-t-LH" href="phlegmatic/"><strong>粘液質</strong><span>まずは相手の話に耳を傾け、予定が変わっても落ち着いて対応できるほうです。</span></a><a class="tp-t-HH" href="sanguine/"><strong>多血質</strong><span>会話を盛り上げるのが得意で、予定が変わってもすぐに適応できる傾向があります。</span></a><a class="tp-t-LL" href="melancholic/"><strong>憂うつ質</strong><span>少人数で過ごすのを好み、気の張るやり取りをした後も、その会話を何度も思い返すことがあります。</span></a><a class="tp-t-HL" href="choleric/"><strong>胆汁質</strong><span>自分から進んで行動することが多く、思うように進まないときは、強く反応することがあります。</span></a></div><h2>気質</h2><ul class="bf-arts tp-links"><li><a href="pdf/"><strong>PDF</strong><span aria-hidden="true">→</span></a></li><li><a href="what/"><strong>気質とは？</strong><span aria-hidden="true">→</span></a></li><li><a href="types/"><strong>4つの気質</strong><span aria-hidden="true">→</span></a></li><li><a href="mixed/"><strong>2つの気質が重なる場合</strong><span aria-hidden="true">→</span></a></li><li><a href="results/"><strong>結果の見方</strong><span aria-hidden="true">→</span></a></li><li><a href="work/"><strong>仕事</strong><span aria-hidden="true">→</span></a></li><li><a href="relationships/"><strong>人間関係</strong><span aria-hidden="true">→</span></a></li><li><a href="big-five/"><strong>ビッグファイブ</strong><span aria-hidden="true">→</span></a></li><li><a href="faq/"><strong>よくある質問</strong><span aria-hidden="true">→</span></a></li></ul>
     <p class="no-print"><a href="facilitator-kit/">気質をテーマにした研修の進行キット</a></p>
@@ -2466,6 +2509,313 @@ function startTemperament(L,B) {
 }
 
 startTemperament({"nav":"気質","name":"気質診断テスト","title":"無料の気質診断テスト｜40問でわかる4つの気質","description":"あなたは多血質、胆汁質、粘液質、憂うつ質のどれに近いでしょうか。40問に答えると、気質マップとともに、仕事や人間関係、ストレス対策に役立つヒントが得られます。","lead":"急に予定が変わったら、すぐに誰かに相談しますか？　それとも、まずは一人で考えますか？　人との関わり方とストレスへの反応から、あなたの気質を探ってみましょう。","facts":["全40問","全4ページ","無料・登録不要"],"types":"4つの気質","privacy":"回答はお使いのブラウザに残ります","footer":"全40問 · 無料・登録不要","footPrivacy":"回答はお使いのブラウザに残ります","aboutBody":"急に予定が変わったら、すぐに誰かに相談しますか？　それとも、まずは一人で考えますか？　人との関わり方とストレスへの反応から、あなたの気質を探ってみましょう。","aboutCarry":"ビッグファイブに進むと、40問分の回答が引き継がれます。残りは60問です。","typeList":[["多血質","会話を盛り上げるのが得意で、予定が変わってもすぐに適応できる傾向があります。"],["胆汁質","自分から進んで行動することが多く、思うように進まないときは、強く反応することがあります。"],["粘液質","まずは相手の話に耳を傾け、予定が変わっても落ち着いて対応できるほうです。"],["憂うつ質","少人数で過ごすのを好み、気の張るやり取りをした後も、その会話を何度も思い返すことがあります。"]],"start":"診断を始める","more":"結果の見方","resultInfo":"点が右にあるほど自分から人に働きかけ、上にあるほどプレッシャーの中で落ち着きを保つ傾向があります。位置に優劣はありません。36〜64点は中間の範囲です。どちらか一方がこの範囲に入ると、隣り合う2つの気質の特徴が当てはまることがあります。両方ともこの範囲なら、特定の気質に偏らないタイプです。","introNext":"ビッグファイブでは、経験への開放性、誠実性、協調性も測ります。同じくらい社交的な人でも、予定の立て方や意見が食い違ったときの対応、新しいことへの取り組み方は人それぞれです。ビッグファイブに進むと、40問分の回答が引き継がれます。残りは60問です。","method":"気質とは？","methodText":"気質は、人との関わり方や出来事に対する反応の強さに表れます。このテストでは、ビッグファイブの質問紙（BFAS）から選んだ40項目で、外向性と神経症傾向を測ります。マップでは神経症傾向の得点を反転させ、情緒の安定性として示します。得点は、Weisberg、DeYoung、Hirsh（2011）の研究に参加した英語話者のデータと比較した目安です。4つの気質に当てはめる方法は当サイト独自のもので、妥当性は別途検証されていません。「憂うつ質」は病名ではありません。医療上の診断や採用の判断には使わないでください。","repeat":"もう一度診断する","resume":"続きから再開（{n} / 40）","show":"前回の結果を見る","fromFull":"ビッグファイブの結果から気質を見る","saved":"ビッグファイブの結果が保存されています{date}","date":" · {date}","already":"ビッグファイブ診断は完了しています。","alreadyText":"ビッグファイブでは、経験への開放性、誠実性、協調性も測ります。同じくらい社交的な人でも、予定の立て方や意見が食い違ったときの対応、新しいことへの取り組み方は人それぞれです。","fullLink":"ビッグファイブの結果を見る","over":"気質","two":"2つの気質が重なる場合","one":"気質","noStorage":"このタブを開いたままにしてください。再読み込みすると回答が消えることがあります。","thisTab":"このタブを開いたままにしてください。再読み込みすると回答が消えることがあります。","conflict":"別に始めたビッグファイブ診断の回答も、そのまま残ります。","separate":"ビッグファイブ性格診断（Big Five）","stale":"別のタブで回答が変更されました。再読み込みしてください。","retry":"再読み込み","resetText":"最初からやり直すと、今回の回答は消えます。このテストからビッグファイブ診断に進んだ場合は、追加の設問への回答も消えます。保存済みのビッグファイブ診断の結果は引き続き確認できます。","confirm":"最初からやり直す","cancel":"戻る","allSame":"40問すべてで同じ選択肢が選ばれています。意味が正反対の項目もあるため、回答をもう一度確認してください。","check":"回答を確認","done":"結果を見る","pause":"気質診断テストに戻る","cta":"ビッグファイブ診断を続ける","free":"無料・残り{n}問","big":"100問中{n}問に回答済み","again":"ビッグファイブ診断を続ける","nextQuestions":["どんなときに仕事を抱え込みすぎる？","対立を避けるために譲ることが多い？","新しい方法と慣れた手順のどちらが好き？"],"scoresOnly":"このタブで続けると、5つの特性の得点を確認できます。タブを閉じると回答は消えます。","end":"ビッグファイブ診断は完了しています。","allAnswered":"100問中{n}問に回答済み","heading":"ビッグファイブ","continueIntro":"気質診断テストの40問分の回答を引き継ぎました。続きは第41問から第100問までの60問です。","continuing":"ビッグファイブ診断を続ける ({n}/100)","returnLink":"気質診断テストに戻る","notHere":"このブラウザに気質診断テストの回答が見つかりませんでした。","reminder":"気質診断テストの40問分の回答を引き継ぎました。続きは第41問から第100問までの60問です。","miss":"第{n}問に回答してください。","finish":"結果を見る","full":"5つの特性","note":"この得点は、比較対象の集団で、あなたより得点が低い人が100人あたり何人いるかを示す目安です。","mapLabel":"{name}. 外向性 {x} · 情緒の安定性 {y}","zones":{"L":"低い","M":"平均的","H":"高い"},"why":"外向性 {x} ({ex}) · 情緒の安定性 {y} ({st})","ex":{"L":"少人数でじっくり話したり、一人で過ごしたりする時間を大切にします。自分から注目を集めようとすることは少なく、発言するときは自分の考えを整理してから話すほうです。","M":"人といるのも一人で過ごすのも、どちらも心地よく感じます。話の中心になることもあれば、聞き役に回ることもあり、場面と相手しだいです。","H":"人と会ったり、いろいろな活動に参加したりすると元気が出ます。初対面でもよく話し、自分から動くほうです。静かな場所で一人で過ごす時間が長引くと、退屈しがちです。自分からはあまり話さない人も発言できるよう、少し間を置くとよいでしょう。","first":"EN","second":"AS"},"st":{"L":"ストレスを強く感じやすく、心配したり迷ったりすることが多いほうです。嫌なことがあると、気持ちを切り替えるのに時間がかかることもあります。敏感なぶん、リスクに早く気づけますが、気疲れもしやすいでしょう。どうすれば気持ちが落ち着くかを知っておき、不安を一人で抱え込まないことが大切です。","M":"ストレスへの反応は多くの人と同じくらいです。心配したり腹を立てたりすることはあっても、たいていはすぐに落ち着きを取り戻します。","H":"気持ちが安定しています。プレッシャーにも落ち着いて対応し、不安になることは少なく、すぐに立ち直ります。その反面、現実のリスクや人の不安を軽く見てしまうことがあります。","first":"VO","second":"WI"},"aspectCopy":{"EN":{"L":"控えめで、心を開くまでに時間がかかり、相手も選びます。","M":"人当たりはよいものの、誰にでもすぐ心を開くわけではありません。","H":"人とすぐに打ち解け、喜びを素直に表します。"},"AS":{"L":"人に先頭に立ってもらい、自分の意見はあまり口にしないほうです。","M":"必要なときは発言し、先頭に立つこともできます。","H":"リーダー役を引き受け、人を引っ張っていけます。"},"VO":{"L":"イライラすることは少なく、感情をうまくコントロールできます。","M":"カッとなることもありますが、すぐに落ち着きます。","H":"すぐにイライラし、気分が変わりやすいほうです。"},"WI":{"L":"心配することは少なく、失敗も落ち着いて受け止めます。","M":"理由があれば心配しますが、ずっと不安なわけではありません。","H":"心配したり、自分の判断に迷ったりすることが多く、気落ちしやすいほうです。"}},"profiles":{"HH":["多血質","会話を盛り上げるのが得意で、予定が変わってもすぐに適応できる傾向があります。",["主張性","AS","新しい仕事を引き受ける前に、まず何を終えるか決めましょう。"],["熱意","EN","自分の話をした後、相手の印象に残ったことを聞いてみましょう。"],["感情の揺れやすさ","VO","周りを安心させる前に、考えられるリスクを一つ書き出しましょう。"]],"HL":["胆汁質","自分から進んで行動することが多く、思うように進まないときは、強く反応することがあります。",["主張性","AS","議論を終える前に、反対意見がないか聞いてみましょう。"],["熱意","EN","どうしてほしいかを一言で伝え、相手の返事を待ちましょう。"],["感情の揺れやすさ","VO","返信を下書きし、少し歩いてから読み返しましょう。"]],"LH":["粘液質","まずは相手の話に耳を傾け、予定が変わっても落ち着いて対応できるほうです。",["主張性","AS","会議前に提案を共有し、議題に取り上げてもらいましょう。"],["熱意","EN","当たり前に思えることでも、相手の好きなところを言葉にしましょう。"],["感情の揺れやすさ","VO","あまり発言していない同僚に、予定が変わって困っていることはないか聞いてみましょう。"]],"LL":["憂うつ質","少人数で過ごすのを好み、気の張るやり取りをした後も、その会話を何度も思い返すことがあります。",["主張性","AS","議題を事前に確認し、伝えたいことを一つ用意しましょう。"],["熱意","EN","短い返事の意味を決めつけず、相手に確かめましょう。"],["感情の揺れやすさ","VO","事実と心配事を分けて書き、今できる小さな行動を一つ選びましょう。"]],"MH":["多血質 / 粘液質","予定が変わっても落ち着いて対応できるほうです。相手や場面によって、自分から話しかけることもあれば、聞き役に回ることもあります。",["主張性","AS","次の会議が終わったら、いつ最初に発言したか、何を伝えたかったか、ほかの人の話を聞いて考えがどう変わったかを書き留めてみましょう。"],["熱意","EN","疲れた日に、アドバイスがほしいのか、ただ話を聞いてほしいのか、それとも一人で過ごしたいのか、お互いに聞いてみましょう。"],["感情の揺れやすさ","VO","あまり発言していない同僚に、予定が変わって困っていることはないか聞いてみましょう。"]],"ML":["胆汁質 / 憂うつ質","周りの緊張を敏感に感じ取るほうです。話すと気持ちが楽になるときもあれば、一人で考えたいときもあります。",["主張性","AS","次の会議が終わったら、いつ最初に発言したか、何を伝えたかったか、ほかの人の話を聞いて考えがどう変わったかを書き留めてみましょう。"],["熱意","EN","疲れた日に、アドバイスがほしいのか、ただ話を聞いてほしいのか、それとも一人で過ごしたいのか、お互いに聞いてみましょう。"],["感情の揺れやすさ","VO","事実と心配事を分けて書き、今できる小さな行動を一つ選びましょう。"]],"HM":["多血質 / 胆汁質","自分から話しかけるのが得意なほうです。思いがけない出来事への反応は、その出来事が自分にとってどれほど重要かによって変わります。",["主張性","AS","議論を終える前に、反対意見がないか聞いてみましょう。"],["熱意","EN","どうしてほしいかを一言で伝え、相手の返事を待ちましょう。"],["感情の揺れやすさ","VO","返事をする前にひと呼吸置き、今いちばん大切なことを考えてみましょう。"]],"LM":["粘液質 / 憂うつ質","まずは相手の話を聞くことが多いようです。予定の変更をすぐに受け入れられるときもあれば、気持ちの切り替えに時間がかかるときもあります。",["主張性","AS","会議前に提案を共有し、議題に取り上げてもらいましょう。"],["熱意","EN","当たり前に思えることでも、相手の好きなところを言葉にしましょう。"],["感情の揺れやすさ","VO","返事をする前にひと呼吸置き、今いちばん大切なことを考えてみましょう。"]],"MM":["特定の気質に偏らないタイプ","どちらの得点も中間の範囲にあり、特定の気質に偏っていません。どんな場面で自分から動き、どんな場面で様子を見ることが多いか、振り返ってみましょう。",["主張性","AS","次の会議が終わったら、いつ最初に発言したか、何を伝えたかったか、ほかの人の話を聞いて考えがどう変わったかを書き留めてみましょう。"],["熱意","EN","疲れた日に、アドバイスがほしいのか、ただ話を聞いてほしいのか、それとも一人で過ごしたいのか、お互いに聞いてみましょう。"],["感情の揺れやすさ","VO","返事をする前にひと呼吸置き、今いちばん大切なことを考えてみましょう。"]]},"middle":"「{axis}」の得点が中間の範囲にあるため、ここでは2つの気質の特徴をあわせて紹介します。","axes":["外向性","情緒の安定性"],"nextTitle":"自分のことをもっと知りたいですか？","nextText":"続けてビッグファイブ診断を受けると、5つの性格特性を10の側面から詳しく見られます。自分の行動を振り返るヒントが見つかります。"},{"scale":["まったくあてはまらない","あまりあてはまらない","半分くらいあてはまる","おおむねあてはまる","ぴったりあてはまる"],"hint":"それぞれの文が自分にどのくらいあてはまるかを選んでください。理想の姿ではなく、普段の自分を基準に答えてください。正解はありません。","step":"ページ{n} / {total}","count":"回答済み：{n} / {total}","next":"次へ","back":"戻る","items":{"VO1":"すぐに腹を立てる","VO2":"すぐに動揺する","VO3":"気分がよく変わる","VO4":"気分が上がったり下がったりしやすい","VO5":"すぐに気が立つ","VO6":"ちょっとしたことで気持ちが高ぶる","VO7":"イライラすることはめったにない","VO8":"自分の感情をコントロールしている","VO9":"取り乱すことはめったにない","VO10":"少しのことではムッとしない","WI1":"いろいろなことに確信が持てない","WI2":"ちょっとしたことでも脅威を感じる","WI3":"いろいろなことを心配する","WI4":"すぐに気落ちする","WI5":"身の回りで起こることに圧倒されてしまう","WI6":"怖いものが多い","WI7":"気分がふさぐことはめったにない","WI8":"ありのままの自分でいるのが心地よい","WI9":"気分が落ち込むことはめったにない","WI10":"少しのことでは恥ずかしくならない","CO1":"人の気持ちを感じ取る","CO2":"周りの人に「調子はどう？」と声をかける","CO3":"人の気持ちに共感する","CO4":"周りの人の暮らしや近況に関心がある","CO5":"人のために何かをするのが好き","CO6":"人の悩みごとには興味がない","CO7":"人が何を必要としているかなど、気にかけない","CO8":"人の気持ちには無関心","CO9":"人のために時間を割かない","CO10":"自分にはやさしい一面がない","PO1":"上に立つ人を尊重する","PO2":"押しつけがましいと思われるのはとても嫌だ","PO3":"自分の意志を人に押しつけないようにしている","PO4":"人にプレッシャーをかけることはめったにない","PO5":"人を侮辱するようなことを言う","PO6":"自分はほかの人より優れていると思う","PO7":"人を自分のために利用する","PO8":"自分から人と対立しようとする","PO9":"とことん言い争うのが好き","PO10":"自分の得を第一に考えて動く","IN1":"立てた計画は実行に移す","IN2":"始めたことは最後までやり遂げる","IN3":"物事をてきぱきと片づける","IN4":"自分が何をしているのか、いつもわかっている","IN5":"時間を無駄にする","IN6":"やるべきことになかなか取りかかれない","IN7":"物事をしくじりがちだ","IN8":"目の前の作業に集中していない","IN9":"決めることを先延ばしにする","IN10":"気が散りやすい","OR1":"きちんと整っているのが好き","OR2":"身の回りをきれいに片づけている","OR3":"スケジュールどおりに行動する","OR4":"何もかもきちんとしていてほしい","OR5":"ルールがきちんと守られるようにする","OR6":"細かいところまですべてきちんとしておきたい","OR7":"持ち物をあちこちに置きっぱなしにする","OR8":"物を散らかす人がいても気にならない","OR9":"散らかっていても気にならない","OR10":"決まりきった繰り返しは好きではない","EN1":"すぐに友達ができる","EN2":"人とすぐに打ち解ける","EN3":"うれしいときはその気持ちを表に出す","EN4":"楽しく過ごすことが多い","EN5":"よく笑う","EN6":"他の人には、私がどんな人間かわかりにくい","EN7":"人と距離を置く","EN8":"自分のことはあまり話さない","EN9":"周りが盛り上がっても、つられて熱くなることはめったにない","EN10":"あまり熱意のあるほうではない","AS1":"自分が先頭に立って取り仕切る","AS2":"気が強いほうだ","AS3":"人の心をつかむのがうまい","AS4":"自分はよいリーダーだと思う","AS5":"人を説得して動かすことができる","AS6":"真っ先に行動する","AS7":"自己主張が強い性格ではない","AS8":"人に影響を与える才能がない","AS9":"誰かが先導してくれるのを待つ","AS10":"自分の意見は胸の内にしまっておく","IT1":"物事をすぐに理解する","IT2":"大量の情報を扱える","IT3":"複雑な問題を解くのが好き","IT4":"語彙が豊富","IT5":"頭の回転が速い","IT6":"考えをはっきりと言葉にできる","IT7":"抽象的な考えを理解するのが苦手","IT8":"哲学的な議論は避ける","IT9":"難しい本や文章は避ける","IT10":"新しいことを身につけるのに時間がかかる","OP1":"自然の美しさを楽しむ","OP2":"芸術は大切だと思う","OP3":"物事についてじっくり考えるのが好き","OP4":"音楽に深く浸る","OP5":"ほかの人が気づかないようなものに美しさを見いだす","OP6":"創作を通じて自分を表現する機会が必要だ","OP7":"詩は好きではない","OP8":"物思いにふけることはめったにない","OP9":"空想することはめったにない","OP10":"絵や写真から伝わる感情に気づくことはめったにない"},"traits":{"O":"経験への開放性","C":"誠実性","E":"外向性","A":"協調性","N":"神経症傾向"},"aspectNames":{"EN":"熱意","AS":"主張性","VO":"感情の揺れやすさ","WI":"不安の感じやすさ"}});
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindTemperamentGuide(cfg, lang, escape) {
+  const view = document.getElementById('tpVideo');
+  const about = document.getElementById('tp-home');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'temperament');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/temperament/ja/1.2/","movie":"temperament.mp4","captions":"temperament.ja.vtt","poster":"temperament-ja-1.2.webp","duration":"1:20","watch":"気質診断テストの受け方","title":"気質診断テストの受け方","summary":"全40問 · 全4ページ","subtitleLanguage":"日本語","loading":"動画を読み込んでいます…","unavailable":"現在、動画を再生できません","alternative":"YouTubeを使わずに見る","retry":"もう一度試す"},"ja",esc);
+})();
+
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

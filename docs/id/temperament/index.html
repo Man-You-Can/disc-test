@@ -1058,7 +1058,49 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#tpVideo .disc-film{max-width:none;margin:0 0 24px}#tp-home #tpVideo .disc-film h2{margin:0 0 12px}#tpVideo [hidden]{display:none}
+
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -1636,6 +1678,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <div><strong>Sanguinis / Plegmatis</strong><span>Ekstraversi <bdi>50</bdi></span>
     <span>Stabilitas emosi <bdi>75</bdi></span></div></div><small>Misalnya, skor 70 berarti sekitar 70 dari 100 orang dalam kelompok pembanding mendapat skor lebih rendah daripada Anda.</small><p class="sample-read"><a href="mixed/#practical">Bagaimana cara mengetahui tipe temperamen yang paling sesuai dengan diri saya?</a></p>
     </section>
+    <div id="tpVideo" class="no-print"></div>
     <h2>Cara membaca hasil</h2><p>Makin ke kanan letak titik Anda, makin besar kecenderungan Anda untuk mengambil inisiatif saat berinteraksi dengan orang lain. Makin tinggi letaknya, makin tenang Anda biasanya menghadapi tekanan. Tidak ada posisi yang paling baik. Skor 36–64 termasuk dalam rentang tengah. Jika hanya satu skor yang berada dalam rentang ini, Anda mungkin memiliki ciri-ciri dua tipe yang bersebelahan pada peta. Jika kedua skor berada dalam rentang ini, tidak ada tipe yang dominan.</p><p>Big Five juga mencakup keterbukaan, kehati-hatian, dan keramahan. Dua orang yang sama-sama suka bergaul bisa berbeda dalam mengatur waktu, menyikapi perbedaan, dan mencoba hal baru. Jika Anda melanjutkan ke tes Big Five, 40 jawaban Anda akan digunakan kembali. Tinggal 60 pertanyaan lagi. <a href="../big-five/">Tes kepribadian Big Five</a></p>
     <h2>Empat tipe temperamen</h2><div class="tp-types"><a class="tp-t-LH" href="phlegmatic/"><strong>Plegmatis</strong><span>Anda biasanya mendengarkan dahulu dan tetap tenang saat rutinitas berubah.</span></a><a class="tp-t-HH" href="sanguine/"><strong>Sanguinis</strong><span>Anda mudah menghidupkan suasana dan cepat menyesuaikan diri saat rencana berubah.</span></a><a class="tp-t-LL" href="melancholic/"><strong>Melankolis</strong><span>Anda mungkin lebih nyaman dalam kelompok kecil. Percakapan yang menegangkan bisa terus terlintas di benak Anda.</span></a><a class="tp-t-HL" href="choleric/"><strong>Koleris</strong><span>Anda sering mengambil kendali dan bereaksi kuat saat ada hambatan.</span></a></div><h2>Temperamen</h2><ul class="bf-arts tp-links"><li><a href="pdf/"><strong>PDF</strong><span aria-hidden="true">→</span></a></li><li><a href="what/"><strong>Apa itu temperamen?</strong><span aria-hidden="true">→</span></a></li><li><a href="types/"><strong>Empat tipe temperamen</strong><span aria-hidden="true">→</span></a></li><li><a href="mixed/"><strong>Temperamen campuran</strong><span aria-hidden="true">→</span></a></li><li><a href="results/"><strong>Cara membaca hasil</strong><span aria-hidden="true">→</span></a></li><li><a href="work/"><strong>Di tempat kerja</strong><span aria-hidden="true">→</span></a></li><li><a href="relationships/"><strong>Dalam hubungan</strong><span aria-hidden="true">→</span></a></li><li><a href="big-five/"><strong>Big Five</strong><span aria-hidden="true">→</span></a></li><li><a href="faq/"><strong>Tanya jawab</strong><span aria-hidden="true">→</span></a></li></ul>
     <p class="no-print"><a href="facilitator-kit/">Paket fasilitator untuk lokakarya temperamen</a></p>
@@ -2495,6 +2538,313 @@ function startTemperament(L,B) {
 }
 
 startTemperament({"nav":"Temperamen","name":"Tes temperamen","title":"Tes temperamen gratis dengan 40 pertanyaan","description":"Sanguinis, koleris, plegmatis, atau melankolis? Kenali temperamen Anda dan temukan kiat untuk bekerja, menjalin hubungan, dan menghadapi stres.","lead":"Jika rencana berubah, apakah Anda langsung membicarakannya dengan orang lain atau lebih suka memikirkannya dulu? Kenali cara Anda bergaul dan menghadapi tekanan.","facts":["40 pertanyaan","4 langkah","Gratis, tanpa pendaftaran"],"types":"Empat tipe temperamen","privacy":"Jawaban tetap di browser Anda","footer":"40 pertanyaan · Gratis, tanpa pendaftaran","footPrivacy":"Jawaban tetap di browser Anda","aboutBody":"Jika rencana berubah, apakah Anda langsung membicarakannya dengan orang lain atau lebih suka memikirkannya dulu? Kenali cara Anda bergaul dan menghadapi tekanan.","aboutCarry":"Jika Anda melanjutkan ke tes Big Five, 40 jawaban Anda akan digunakan kembali. Tinggal 60 pertanyaan lagi.","typeList":[["Sanguinis","Anda mudah menghidupkan suasana dan cepat menyesuaikan diri saat rencana berubah."],["Koleris","Anda sering mengambil kendali dan bereaksi kuat saat ada hambatan."],["Plegmatis","Anda biasanya mendengarkan dahulu dan tetap tenang saat rutinitas berubah."],["Melankolis","Anda mungkin lebih nyaman dalam kelompok kecil. Percakapan yang menegangkan bisa terus terlintas di benak Anda."]],"start":"Mulai tes","more":"Cara membaca hasil","resultInfo":"Makin ke kanan letak titik Anda, makin besar kecenderungan Anda untuk mengambil inisiatif saat berinteraksi dengan orang lain. Makin tinggi letaknya, makin tenang Anda biasanya menghadapi tekanan. Tidak ada posisi yang paling baik. Skor 36–64 termasuk dalam rentang tengah. Jika hanya satu skor yang berada dalam rentang ini, Anda mungkin memiliki ciri-ciri dua tipe yang bersebelahan pada peta. Jika kedua skor berada dalam rentang ini, tidak ada tipe yang dominan.","introNext":"Big Five juga mencakup keterbukaan, kehati-hatian, dan keramahan. Dua orang yang sama-sama suka bergaul bisa berbeda dalam mengatur waktu, menyikapi perbedaan, dan mencoba hal baru. Jika Anda melanjutkan ke tes Big Five, 40 jawaban Anda akan digunakan kembali. Tinggal 60 pertanyaan lagi.","method":"Apa itu temperamen?","methodText":"Temperamen terlihat dari cara Anda berinteraksi dengan orang lain dan seberapa kuat reaksi Anda saat menghadapi suatu peristiwa. Kami menggunakan 40 pernyataan dari Big Five Aspect Scales (BFAS) untuk mengukur ekstraversi dan neurotisisme. Pada peta, skala neurotisisme dibalik untuk menunjukkan stabilitas emosi. Sebagai gambaran, kami membandingkan skor Anda dengan skor peserta berbahasa Inggris dalam penelitian Weisberg, DeYoung, dan Hirsh (2011). Cara kami mengaitkan kedua skor dengan empat tipe temperamen belum diuji secara independen. Jangan gunakan hasilnya untuk menegakkan diagnosis atau menyeleksi pelamar kerja.","repeat":"Ulangi tes","resume":"Lanjutkan ({n} dari 40)","show":"Lihat hasil saya sebelumnya","fromFull":"Lihat temperamen saya berdasarkan hasil Big Five","saved":"Hasil tes Big Five Anda tersedia{date}","date":" · {date}","already":"Anda sudah menyelesaikan tes Big Five.","alreadyText":"Big Five juga mencakup keterbukaan, kehati-hatian, dan keramahan. Dua orang yang sama-sama suka bergaul bisa berbeda dalam mengatur waktu, menyikapi perbedaan, dan mencoba hal baru.","fullLink":"Lihat hasil Big Five saya","over":"Temperamen","two":"Temperamen campuran","one":"Temperamen","noStorage":"Biarkan tab ini tetap terbuka. Jika halaman dimuat ulang, jawaban Anda bisa hilang.","thisTab":"Biarkan tab ini tetap terbuka. Jika halaman dimuat ulang, jawaban Anda bisa hilang.","conflict":"Jika Anda juga memulai tes Big Five secara terpisah, jawaban Anda di sana tetap tersimpan.","separate":"Tes kepribadian Big Five","stale":"Jawaban Anda berubah di tab lain. Muat ulang halaman ini.","retry":"Muat ulang","resetText":"Jika Anda memulai dari awal, jawaban pada sesi ini akan dihapus, termasuk jawaban untuk soal tambahan dalam tes Big Five. Hasil tes Big Five yang sudah tersimpan tetap bisa Anda lihat.","confirm":"Mulai dari awal","cancel":"Kembali","allSame":"Anda memilih jawaban yang sama untuk 40 pernyataan. Beberapa pernyataan memiliki arti yang berlawanan. Periksa kembali jawaban Anda.","check":"Periksa jawaban","done":"Lihat hasil","pause":"Kembali ke tes temperamen","cta":"Lanjutkan tes Big Five","free":"Gratis · Sisa pertanyaan: {n}","big":"{n} dari 100 pertanyaan sudah dijawab","again":"Lanjutkan tes Big Five","nextQuestions":["Kapan saya mengambil terlalu banyak tanggung jawab?","Apakah saya mengalah demi menghindari konflik?","Apakah saya lebih suka hal baru atau rutinitas?"],"scoresOnly":"Lanjutkan di tab ini untuk melihat skor kelima ciri kepribadian Anda. Jika tab ditutup, jawaban Anda akan hilang.","end":"Anda sudah menyelesaikan tes Big Five.","allAnswered":"{n} dari 100 pertanyaan sudah dijawab","heading":"Big Five","continueIntro":"Jawaban Anda untuk 40 soal tes temperamen sudah tercatat dalam tes Big Five. Bagian ini mencakup soal nomor 41 hingga 100.","continuing":"Lanjutkan tes Big Five ({n}/100)","returnLink":"Kembali ke tes temperamen","notHere":"Jawaban tes temperamen Anda tidak ditemukan di browser ini.","reminder":"Jawaban Anda untuk 40 soal tes temperamen sudah tercatat dalam tes Big Five. Bagian ini mencakup soal nomor 41 hingga 100.","miss":"Jawab pertanyaan nomor {n}.","finish":"Lihat hasil","full":"Lima sifat","note":"Misalnya, skor 70 berarti sekitar 70 dari 100 orang dalam kelompok pembanding mendapat skor lebih rendah daripada Anda.","mapLabel":"{name}. Ekstraversi {x} · Stabilitas emosi {y}","zones":{"L":"rendah","M":"sedang","H":"tinggi"},"why":"Ekstraversi {x} ({ex}) · Stabilitas emosi {y} ({st})","ex":{"L":"Anda lebih suka bergaul dengan beberapa teman dekat, berbincang secara mendalam, dan meluangkan waktu untuk diri sendiri. Anda tidak berusaha menjadi pusat perhatian. Anda biasanya memikirkan apa yang ingin Anda sampaikan sebelum berbicara.","M":"Anda merasa nyaman di tengah keramaian maupun saat sendirian. Anda bisa memimpin percakapan, bisa juga mendengarkan — tergantung situasi dan orangnya.","H":"Bertemu orang dan mengikuti berbagai kegiatan membuat Anda bersemangat. Anda mudah berkenalan, banyak bicara, dan sering mengambil inisiatif. Terlalu lama sendirian dalam suasana sepi membuat Anda bosan. Saat mengobrol, ingatlah untuk memberi kesempatan bicara kepada orang yang lebih pendiam.","first":"EN","second":"AS"},"st":{"L":"Saat menghadapi tekanan, Anda mudah cemas dan ragu. Anda juga perlu waktu cukup lama untuk kembali tenang. Kepekaan ini membantu Anda melihat risiko lebih awal, tetapi bisa menguras tenaga. Kenali apa yang membantu Anda pulih dan ceritakan kekhawatiran Anda kepada orang yang Anda percaya.","M":"Reaksi Anda terhadap stres mirip dengan reaksi kebanyakan orang. Anda bisa merasa cemas atau marah, tetapi biasanya cepat tenang kembali.","H":"Emosi Anda stabil: Anda tenang menghadapi tekanan, jarang cemas, dan cepat pulih. Namun, terkadang Anda bisa meremehkan risiko yang nyata atau menganggap enteng kekhawatiran orang lain.","first":"VO","second":"WI"},"aspectCopy":{"EN":{"L":"Anda cenderung pendiam dan perlu waktu untuk membuka diri. Biasanya Anda hanya terbuka kepada orang-orang tertentu.","M":"Anda ramah, tetapi tidak langsung terbuka kepada semua orang.","H":"Anda mudah akrab dengan orang lain dan tidak segan menunjukkan rasa senang."},"AS":{"L":"Anda lebih suka menyerahkan peran pemimpin kepada orang lain dan cenderung tidak mengutarakan pendapat sendiri.","M":"Anda bisa angkat bicara dan memimpin saat diperlukan.","H":"Anda sering memimpin dan tahu cara mengajak orang lain mengikuti arahan Anda."},"VO":{"L":"Anda jarang jengkel dan bisa menjaga emosi tetap terkendali.","M":"Kadang Anda tersulut emosi, tetapi Anda cepat tenang kembali.","H":"Anda cepat jengkel, dan suasana hati Anda mudah berubah."},"WI":{"L":"Anda jarang cemas dan tenang menghadapi kegagalan.","M":"Anda cemas jika memang ada alasannya, tetapi tidak terus-menerus.","H":"Anda sering cemas, ragu, dan mudah patah semangat."}},"profiles":{"HH":["Sanguinis","Anda mudah menghidupkan suasana dan cepat menyesuaikan diri saat rencana berubah.",["Ketegasan","AS","Sebelum menerima proyek baru, tentukan tugas yang akan Anda selesaikan lebih dahulu."],["Antusiasme","EN","Seusai bercerita, tanyakan bagian yang paling menarik bagi lawan bicara."],["Gejolak emosi","VO","Catat satu risiko sebelum menenangkan tim."]],"HL":["Koleris","Anda sering mengambil kendali dan bereaksi kuat saat ada hambatan.",["Ketegasan","AS","Sebelum mengakhiri diskusi, tanyakan apakah ada yang punya pandangan berbeda."],["Antusiasme","EN","Sampaikan kebutuhan Anda dalam satu kalimat, lalu beri lawan bicara kesempatan untuk menanggapi."],["Gejolak emosi","VO","Baca kembali draf balasan setelah berjalan kaki sebentar."]],"LH":["Plegmatis","Anda biasanya mendengarkan dahulu dan tetap tenang saat rutinitas berubah.",["Ketegasan","AS","Kirim usulan sebelum rapat agar sempat dibahas."],["Antusiasme","EN","Katakan kepada orang terdekat apa yang Anda hargai dari dirinya, meski Anda merasa ia sudah tahu."],["Gejolak emosi","VO","Tanyakan kepada rekan yang belum banyak bicara apakah ia perlu bantuan saat rencana berubah."]],"LL":["Melankolis","Anda mungkin lebih nyaman dalam kelompok kecil. Percakapan yang menegangkan bisa terus terlintas di benak Anda.",["Ketegasan","AS","Minta agenda rapat dan siapkan satu hal untuk dibahas."],["Antusiasme","EN","Tanyakan maksud balasan singkat sebelum menarik kesimpulan."],["Gejolak emosi","VO","Bedakan apa yang benar-benar terjadi dari apa yang Anda khawatirkan. Pilih satu langkah kecil yang bisa Anda lakukan sekarang."]],"MH":["Sanguinis / Plegmatis","Anda biasanya tetap tenang saat rencana berubah. Tergantung siapa yang bersama Anda, Anda bisa memulai percakapan atau memilih untuk mendengarkan.",["Ketegasan","AS","Setelah rapat berikutnya, catat kapan Anda pertama kali berbicara, apa yang ingin Anda sampaikan, dan bagaimana pendapat Anda berubah setelah mendengarkan orang lain."],["Antusiasme","EN","Tanyakan kepada pasangan apa yang paling ia butuhkan setelah hari yang melelahkan. Apakah ia ingin mendengar saran, bercerita, atau menyendiri sejenak?"],["Gejolak emosi","VO","Tanyakan kepada rekan yang belum banyak bicara apakah ia perlu bantuan saat rencana berubah."]],"ML":["Koleris / Melankolis","Anda cepat merasakan suasana tegang. Kadang Anda ingin membicarakannya, kadang Anda perlu waktu sendiri.",["Ketegasan","AS","Setelah rapat berikutnya, catat kapan Anda pertama kali berbicara, apa yang ingin Anda sampaikan, dan bagaimana pendapat Anda berubah setelah mendengarkan orang lain."],["Antusiasme","EN","Tanyakan kepada pasangan apa yang paling ia butuhkan setelah hari yang melelahkan. Apakah ia ingin mendengar saran, bercerita, atau menyendiri sejenak?"],["Gejolak emosi","VO","Bedakan apa yang benar-benar terjadi dari apa yang Anda khawatirkan. Pilih satu langkah kecil yang bisa Anda lakukan sekarang."]],"HM":["Sanguinis / Koleris","Anda mudah memulai percakapan. Reaksi Anda saat menghadapi hambatan bergantung pada seberapa penting persoalannya bagi Anda.",["Ketegasan","AS","Sebelum mengakhiri diskusi, tanyakan apakah ada yang punya pandangan berbeda."],["Antusiasme","EN","Sampaikan kebutuhan Anda dalam satu kalimat, lalu beri lawan bicara kesempatan untuk menanggapi."],["Gejolak emosi","VO","Sebelum menanggapi, berhentilah sejenak. Apa yang paling perlu Anda perhatikan saat ini?"]],"LM":["Plegmatis / Melankolis","Anda biasanya mendengarkan lebih dulu. Ada perubahan yang mudah Anda terima, ada pula yang butuh waktu untuk Anda cerna.",["Ketegasan","AS","Kirim usulan sebelum rapat agar sempat dibahas."],["Antusiasme","EN","Katakan kepada orang terdekat apa yang Anda hargai dari dirinya, meski Anda merasa ia sudah tahu."],["Gejolak emosi","VO","Sebelum menanggapi, berhentilah sejenak. Apa yang paling perlu Anda perhatikan saat ini?"]],"MM":["Tanpa tipe dominan","Tidak ada satu tipe yang dominan. Kapan Anda senang mengambil inisiatif dan kapan Anda lebih suka mengamati dulu?",["Ketegasan","AS","Setelah rapat berikutnya, catat kapan Anda pertama kali berbicara, apa yang ingin Anda sampaikan, dan bagaimana pendapat Anda berubah setelah mendengarkan orang lain."],["Antusiasme","EN","Tanyakan kepada pasangan apa yang paling ia butuhkan setelah hari yang melelahkan. Apakah ia ingin mendengar saran, bercerita, atau menyendiri sejenak?"],["Gejolak emosi","VO","Sebelum menanggapi, berhentilah sejenak. Apa yang paling perlu Anda perhatikan saat ini?"]]},"middle":"Skor Anda pada skala “{axis}” mendekati titik tengah, sehingga deskripsi ini memadukan dua temperamen.","axes":["Ekstraversi","Stabilitas emosi"],"nextTitle":"Ingin mengenal diri lebih jauh?","nextText":"Lanjutkan ke tes Big Five untuk melihat lima ciri kepribadian Anda beserta sepuluh aspeknya. Hasilnya bisa membantu Anda menjawab pertanyaan berikut."},{"scale":["Sama sekali tidak sesuai","Cenderung tidak sesuai","Sebagian sesuai, sebagian tidak","Cenderung sesuai","Sepenuhnya sesuai"],"hint":"Untuk setiap pernyataan, pilih jawaban yang paling sesuai dengan diri Anda sehari-hari, bukan dengan gambaran diri yang Anda idamkan. Tidak ada jawaban benar atau salah.","step":"Halaman {n} dari {total}","count":"Dijawab: {n} dari {total}","next":"Lanjut","back":"Kembali","items":{"VO1":"Saya mudah marah.","VO2":"Perasaan saya mudah terusik.","VO3":"Suasana hati saya sering berubah.","VO4":"Suasana hati saya mudah naik turun.","VO5":"Saya mudah terbawa emosi.","VO6":"Saya mudah terpancing emosi.","VO7":"Saya jarang merasa jengkel.","VO8":"Saya menjaga agar emosi saya tetap terkendali.","VO9":"Saya jarang kehilangan ketenangan.","VO10":"Saya tidak mudah kesal.","WI1":"Saya diliputi keraguan tentang berbagai hal.","WI2":"Saya mudah merasa terancam.","WI3":"Saya mengkhawatirkan berbagai hal.","WI4":"Saya mudah patah semangat.","WI5":"Saya merasa kewalahan menghadapi apa yang terjadi.","WI6":"Saya takut pada banyak hal.","WI7":"Saya jarang merasa sedih.","WI8":"Saya merasa nyaman dengan diri sendiri.","WI9":"Saya jarang merasa murung.","WI10":"Saya tidak mudah merasa malu.","CO1":"Saya ikut merasakan emosi orang lain.","CO2":"Saya menanyakan kabar orang lain.","CO3":"Saya bersimpati pada perasaan orang lain.","CO4":"Saya menaruh perhatian pada kehidupan orang lain.","CO5":"Saya senang melakukan sesuatu untuk orang lain.","CO6":"Saya tidak tertarik pada masalah orang lain.","CO7":"Saya enggan repot memikirkan kebutuhan orang lain.","CO8":"Saya acuh tak acuh terhadap perasaan orang lain.","CO9":"Saya tidak meluangkan waktu untuk orang lain.","CO10":"Saya tidak punya sisi yang lembut.","PO1":"Saya menghormati otoritas.","PO2":"Saya sangat tidak suka terkesan memaksa.","PO3":"Saya berusaha untuk tidak memaksakan kehendak saya kepada orang lain.","PO4":"Saya jarang memberi tekanan kepada orang lain.","PO5":"Saya menghina orang lain.","PO6":"Saya menganggap diri saya lebih unggul daripada orang lain.","PO7":"Saya memanfaatkan orang lain untuk kepentingan sendiri.","PO8":"Saya mencari-cari alasan untuk bertengkar.","PO9":"Saya sangat menikmati adu mulut yang sengit.","PO10":"Saya mengutamakan keuntungan pribadi.","IN1":"Saya menjalankan rencana yang sudah saya buat.","IN2":"Saya menyelesaikan apa yang saya mulai.","IN3":"Saya menyelesaikan pekerjaan dengan cepat.","IN4":"Saya selalu tahu apa yang sedang saya kerjakan.","IN5":"Saya membuang-buang waktu.","IN6":"Saya sulit memulai pekerjaan.","IN7":"Saya mengacaukan apa yang saya kerjakan.","IN8":"Saya tidak memusatkan perhatian pada tugas yang sedang saya kerjakan.","IN9":"Saya menunda-nunda mengambil keputusan.","IN10":"Perhatian saya mudah teralihkan.","OR1":"Saya menyukai keteraturan.","OR2":"Saya menjaga barang-barang tetap rapi.","OR3":"Saya mengikuti jadwal.","OR4":"Saya ingin semuanya beres sebagaimana mestinya.","OR5":"Saya memastikan aturan dipatuhi.","OR6":"Saya ingin setiap detail diurus dengan baik.","OR7":"Saya membiarkan barang-barang saya berserakan.","OR8":"Saya tidak terganggu oleh orang yang tidak rapi.","OR9":"Saya tidak terganggu oleh keadaan yang berantakan.","OR10":"Saya tidak suka rutinitas.","EN1":"Saya mudah berteman.","EN2":"Saya cepat akrab dengan orang lain.","EN3":"Saya menunjukkan perasaan saya saat sedang senang.","EN4":"Saya sering bersenang-senang.","EN5":"Saya banyak tertawa.","EN6":"Saya termasuk orang yang sulit dikenal lebih dekat.","EN7":"Saya menjaga jarak dengan orang lain.","EN8":"Saya tidak banyak bercerita tentang diri sendiri.","EN9":"Saya jarang ikut terbawa semangat orang-orang di sekitar saya.","EN10":"Saya bukan orang yang begitu antusias.","AS1":"Saya mengambil kendali.","AS2":"Saya punya kepribadian yang kuat.","AS3":"Saya tahu cara memikat orang.","AS4":"Saya melihat diri saya sebagai pemimpin yang baik.","AS5":"Saya bisa membujuk orang lain untuk melakukan sesuatu.","AS6":"Saya biasanya yang pertama bertindak.","AS7":"Saya bukan orang yang asertif.","AS8":"Saya tidak punya bakat memengaruhi orang.","AS9":"Saya menunggu orang lain mengambil inisiatif.","AS10":"Saya memilih untuk tidak mengutarakan pendapat saya.","IT1":"Saya cepat memahami sesuatu.","IT2":"Saya mampu mengolah banyak informasi.","IT3":"Saya suka memecahkan masalah yang rumit.","IT4":"Saya punya kosakata yang kaya.","IT5":"Saya berpikir cepat.","IT6":"Saya mampu merumuskan gagasan dengan jelas.","IT7":"Saya sulit memahami gagasan yang abstrak.","IT8":"Saya menghindari diskusi filosofis.","IT9":"Saya menghindari bacaan yang sulit.","IT10":"Saya lambat mempelajari hal baru.","OP1":"Saya menikmati keindahan alam.","OP2":"Saya percaya seni itu penting.","OP3":"Saya senang merenungkan berbagai hal.","OP4":"Saya benar-benar larut dalam musik.","OP5":"Saya melihat keindahan pada hal-hal yang mungkin luput dari perhatian orang lain.","OP6":"Saya butuh wadah untuk menyalurkan kreativitas.","OP7":"Saya tidak suka puisi.","OP8":"Saya jarang tenggelam dalam pikiran.","OP9":"Saya jarang melamun.","OP10":"Saya jarang menangkap emosi yang disampaikan lewat lukisan dan gambar."},"traits":{"O":"Keterbukaan terhadap pengalaman","C":"Kehati-hatian","E":"Ekstraversi","A":"Keramahan","N":"Neurotisisme"},"aspectNames":{"EN":"Antusiasme","AS":"Ketegasan","VO":"Gejolak emosi","WI":"Kecemasan"}});
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindTemperamentGuide(cfg, lang, escape) {
+  const view = document.getElementById('tpVideo');
+  const about = document.getElementById('tp-home');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'temperament');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/temperament/id/1.2/","movie":"temperament.mp4","captions":"temperament.id.vtt","poster":"temperament-id-1.2.webp","duration":"1:20","watch":"Cara mengikuti tes temperamen","title":"Cara mengikuti tes temperamen","summary":"40 pertanyaan · 4 langkah","subtitleLanguage":"Bahasa Indonesia","loading":"Memuat video…","unavailable":"Video belum bisa diputar","alternative":"Tonton tanpa YouTube","retry":"Coba lagi"},"id",esc);
+})();
+
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

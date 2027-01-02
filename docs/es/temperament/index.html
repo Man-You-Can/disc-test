@@ -1058,7 +1058,49 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#tpVideo .disc-film{max-width:none;margin:0 0 24px}#tp-home #tpVideo .disc-film h2{margin:0 0 12px}#tpVideo [hidden]{display:none}
+
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -1636,6 +1678,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <div><strong>Sanguíneo / Flemático</strong><span>Extraversión <bdi>50</bdi></span>
     <span>Estabilidad emocional <bdi>75</bdi></span></div></div><small>El número indica aproximadamente cuántas personas de cada 100 del grupo de referencia obtendrían una puntuación inferior a la suya.</small><p class="sample-read"><a href="mixed/#practical">¿Cómo sé qué temperamento predomina en mí?</a></p>
     </section>
+    <div id="tpVideo" class="no-print"></div>
     <h2>Cómo interpretar su resultado</h2><p>Cuanto más a la derecha esté su punto, más probable es que tome la iniciativa al relacionarse con otras personas. Cuanto más arriba esté, más fácil le resulta mantener la calma bajo presión. No hay una posición ideal. Las puntuaciones de 36 a 64 están en la franja intermedia. Si solo una de las dos cae en esa franja, puede identificarse con dos tipos vecinos en el mapa. Si ambas están en la franja intermedia, no predomina ningún tipo.</p><p>El test Big Five también mide la apertura a la experiencia, la responsabilidad y la amabilidad. Dos personas igual de sociables pueden organizar su semana o afrontar un desacuerdo de maneras muy distintas. Si continúa con el test Big Five, se conservarán sus 40 respuestas y solo tendrá que responder a 60 preguntas más. <a href="../big-five/">Test de personalidad Big Five (los cinco grandes)</a></p>
     <h2>Los cuatro temperamentos</h2><div class="tp-types"><a class="tp-t-LH" href="phlegmatic/"><strong>Flemático</strong><span>Suele escuchar antes de hablar y mantiene la calma ante los cambios.</span></a><a class="tp-t-HH" href="sanguine/"><strong>Sanguíneo</strong><span>Le resulta fácil animar una conversación y adaptarse cuando cambian los planes.</span></a><a class="tp-t-LL" href="melancholic/"><strong>Melancólico</strong><span>Tal vez prefiera los grupos pequeños y siga pensando en una conversación tensa mucho después de que termine.</span></a><a class="tp-t-HL" href="choleric/"><strong>Colérico</strong><span>Suele tomar la iniciativa y reaccionar con intensidad si algo le frena.</span></a></div><h2>Temperamento</h2><ul class="bf-arts tp-links"><li><a href="pdf/"><strong>PDF</strong><span aria-hidden="true">→</span></a></li><li><a href="what/"><strong>¿Qué es el temperamento?</strong><span aria-hidden="true">→</span></a></li><li><a href="types/"><strong>Los cuatro temperamentos</strong><span aria-hidden="true">→</span></a></li><li><a href="mixed/"><strong>Temperamento mixto</strong><span aria-hidden="true">→</span></a></li><li><a href="results/"><strong>Cómo interpretar su resultado</strong><span aria-hidden="true">→</span></a></li><li><a href="work/"><strong>En el trabajo</strong><span aria-hidden="true">→</span></a></li><li><a href="relationships/"><strong>En las relaciones</strong><span aria-hidden="true">→</span></a></li><li><a href="big-five/"><strong>Big Five</strong><span aria-hidden="true">→</span></a></li><li><a href="faq/"><strong>Preguntas frecuentes</strong><span aria-hidden="true">→</span></a></li></ul>
     <p class="no-print"><a href="facilitator-kit/">Kit de temperamento para facilitadores</a></p>
@@ -2495,6 +2538,313 @@ function startTemperament(L,B) {
 }
 
 startTemperament({"nav":"Temperamento","name":"Test de temperamento","title":"Test de temperamento gratis en 40 preguntas","description":"¿Sanguíneo, colérico, flemático o melancólico? Descubra en qué zona del mapa se sitúa su perfil y reciba consejos para el trabajo, las relaciones y el manejo del estrés.","lead":"Cuando cambian los planes, ¿prefiere hablarlo enseguida o pensarlo a solas? Descubra cómo se relaciona con los demás y cómo reacciona bajo presión.","facts":["40 preguntas","4 pasos","Gratis, sin registro"],"types":"Los cuatro temperamentos","privacy":"Las respuestas se guardan en este navegador","footer":"40 preguntas · Gratis, sin registro","footPrivacy":"Las respuestas se guardan en este navegador","aboutBody":"¿Qué haces cuando cambian los planes? Descubre cómo te relacionas con los demás y cómo reaccionas bajo presión.","aboutCarry":"Si sigues con el Big Five, se guardan tus 40 respuestas y solo te quedan 60 preguntas.","typeList":[["Sanguíneo","Le resulta fácil animar una conversación y adaptarse cuando cambian los planes."],["Colérico","Suele tomar la iniciativa y reaccionar con intensidad si algo le frena."],["Flemático","Suele escuchar antes de hablar y mantiene la calma ante los cambios."],["Melancólico","Tal vez prefiera los grupos pequeños y siga pensando en una conversación tensa mucho después de que termine."]],"start":"Empezar el test","more":"Cómo interpretar su resultado","resultInfo":"Cuanto más a la derecha esté su punto, más probable es que tome la iniciativa al relacionarse con otras personas. Cuanto más arriba esté, más fácil le resulta mantener la calma bajo presión. No hay una posición ideal. Las puntuaciones de 36 a 64 están en la franja intermedia. Si solo una de las dos cae en esa franja, puede identificarse con dos tipos vecinos en el mapa. Si ambas están en la franja intermedia, no predomina ningún tipo.","introNext":"El test Big Five también mide la apertura a la experiencia, la responsabilidad y la amabilidad. Dos personas igual de sociables pueden organizar su semana o afrontar un desacuerdo de maneras muy distintas. Si continúa con el test Big Five, se conservarán sus 40 respuestas y solo tendrá que responder a 60 preguntas más.","method":"¿Qué es el temperamento?","methodText":"El temperamento se refleja en cómo nos relacionamos y con qué intensidad reaccionamos. Con 40 afirmaciones del cuestionario Big Five Aspect Scales (BFAS) medimos la extraversión y el neuroticismo. Invertimos la escala de neuroticismo para mostrar la estabilidad emocional en el mapa. La comparación con la muestra de habla inglesa de Weisberg, DeYoung y Hirsh (2011) es aproximada. Nuestra interpretación de los cuatro temperamentos no cuenta con una validación independiente. No debe emplearse para hacer diagnósticos ni para seleccionar personal.","repeat":"Repetir el test","resume":"Continuar ({n} de 40)","show":"Ver mi resultado anterior","fromFull":"Ver mi temperamento a partir del resultado del Big Five","saved":"Su resultado del Big Five está disponible{date}","date":" · {date}","already":"Ya ha completado el test Big Five.","alreadyText":"El test Big Five también mide la apertura a la experiencia, la responsabilidad y la amabilidad. Dos personas igual de sociables pueden organizar su semana o afrontar un desacuerdo de maneras muy distintas.","fullLink":"Ver mi resultado del Big Five","over":"Temperamento","two":"Temperamento mixto","one":"Temperamento","noStorage":"Mantenga esta pestaña abierta. Al recargar podría perder su progreso.","thisTab":"Mantenga esta pestaña abierta. Al recargar podría perder su progreso.","conflict":"Si empezó el test Big Five por separado, podrá retomarlo donde lo dejó.","separate":"Test de personalidad Big Five (los cinco grandes)","stale":"Las respuestas han cambiado en otra pestaña. Actualice la página.","retry":"Actualizar","resetText":"Si vuelve a empezar, se borrarán las respuestas de este intento, incluidas las que haya dado al continuar con el Big Five. Podrá seguir consultando el resultado del Big Five si ya lo había guardado.","confirm":"Empezar de nuevo","cancel":"Atrás","allSame":"Ha elegido la misma respuesta en las 40 preguntas. Algunas afirmaciones expresan ideas opuestas. Revise sus respuestas.","check":"Revisar respuestas","done":"Ver el resultado","pause":"Volver al test de temperamento","cta":"Continuar con el test Big Five","free":"Gratis · Preguntas pendientes: {n}","big":"Ha respondido a {n} de 100 preguntas","again":"Continuar con el test Big Five","nextQuestions":["¿Cuándo asumo demasiadas tareas?","¿Cedo para evitar conflictos?","¿Prefiero probar algo nuevo o seguir una rutina?"],"scoresOnly":"Continúe en esta pestaña para ver las puntuaciones de los cinco rasgos. Al cerrarla se perderán las respuestas.","end":"Ya ha completado el test Big Five.","allAnswered":"Ha respondido a {n} de 100 preguntas","heading":"Big Five","continueIntro":"Ya hemos incorporado al Big Five sus 40 respuestas del test de temperamento. Esta parte consta de 60 preguntas.","continuing":"Continuar con el test Big Five ({n}/100)","returnLink":"Volver al test de temperamento","notHere":"No encontramos sus respuestas al test de temperamento en este navegador.","reminder":"Ya hemos incorporado al Big Five sus 40 respuestas del test de temperamento. Esta parte consta de 60 preguntas.","miss":"Responda a la pregunta {n}.","finish":"Ver el resultado","full":"Cinco rasgos","note":"El número indica aproximadamente cuántas personas de cada 100 del grupo de referencia obtendrían una puntuación inferior a la suya.","mapLabel":"{name}. Extraversión {x} · Estabilidad emocional {y}","zones":{"L":"nivel bajo","M":"nivel medio","H":"nivel alto"},"why":"Extraversión {x} ({ex}) · Estabilidad emocional {y} ({st})","ex":{"L":"Prefiere un círculo reducido, las conversaciones profundas y el tiempo a solas para recuperar energía. No busca ser el centro de atención y suele pensar bien lo que va a decir antes de intervenir.","M":"Se encuentra a gusto tanto en compañía como a solas. Puede llevar la conversación o escuchar, según la situación y las personas.","H":"El contacto con otras personas y la actividad le dan energía. Le resulta fácil conocer gente, habla mucho y toma la iniciativa. El silencio y la soledad prolongados le aburren pronto. Conviene dejar espacio también a quienes hablan menos.","first":"EN","second":"AS"},"st":{"L":"Vive el estrés con intensidad: se preocupa, duda y tarda en recuperarse de los contratiempos. Esa sensibilidad ayuda a ver los riesgos a tiempo, pero consume energía; conviene saber qué le ayuda a recuperarse y no quedarse a solas con la preocupación.","M":"Reacciona al estrés como la mayoría de la gente: puede preocuparse o irritarse, pero normalmente recupera pronto el equilibrio.","H":"Mantiene la calma bajo presión, rara vez se preocupa y se recupera pronto de los contratiempos. A veces puede subestimar un riesgo o no darse cuenta de cuánto afecta la situación a los demás.","first":"VO","second":"WI"},"aspectCopy":{"EN":{"L":"Es una persona reservada y solo se abre poco a poco con algunas personas.","M":"Trata a la gente con cordialidad, aunque tarda un poco en abrirse.","H":"Conecta con la gente con facilidad y muestra su alegría abiertamente."},"AS":{"L":"Prefiere dejar que otros dirijan y se guarda su opinión.","M":"Puede tomar la palabra y dirigir cuando hace falta.","H":"Toma el mando y sabe guiar a los demás."},"VO":{"L":"Rara vez se irrita y mantiene sus emociones bajo control.","M":"A veces se exalta, pero se le pasa enseguida.","H":"Se irrita pronto y su humor cambia con facilidad."},"WI":{"L":"Rara vez se preocupa y afronta los contratiempos con calma.","M":"Se preocupa cuando hay motivo, pero no de forma constante.","H":"Se preocupa a menudo, duda de sí y se desanima con facilidad."}},"profiles":{"HH":["Sanguíneo","Le resulta fácil animar una conversación y adaptarse cuando cambian los planes.",["Asertividad","AS","Antes de aceptar otro proyecto, decida qué tarea va a terminar primero."],["Entusiasmo","EN","Después de contar cómo vivió una situación, pregunte a la otra persona qué le llamó más la atención."],["Volatilidad","VO","Anote un riesgo antes de tranquilizar al equipo."]],"HL":["Colérico","Suele tomar la iniciativa y reaccionar con intensidad si algo le frena.",["Asertividad","AS","Pida una opinión crítica antes de dar por cerrado el debate."],["Entusiasmo","EN","Diga en una frase qué necesita y dé tiempo a la otra persona para responder."],["Volatilidad","VO","Escriba un borrador y vuelva a leerlo después de caminar un rato."]],"LH":["Flemático","Suele escuchar antes de hablar y mantiene la calma ante los cambios.",["Asertividad","AS","Envíe su propuesta antes de la reunión para que se tenga en cuenta."],["Entusiasmo","EN","Diga qué valora de la otra persona, aunque parezca evidente."],["Volatilidad","VO","Pregunte a un compañero que guarda silencio si necesita ayuda con el cambio."]],"LL":["Melancólico","Tal vez prefiera los grupos pequeños y siga pensando en una conversación tensa mucho después de que termine.",["Asertividad","AS","Pida el orden del día y prepare un punto que quiera plantear."],["Entusiasmo","EN","Antes de interpretar una respuesta breve, pregunte qué quiso decir la otra persona."],["Volatilidad","VO","Distinga los hechos de lo que teme que pueda ocurrir. Elija un primer paso sencillo que pueda dar ahora."]],"MH":["Sanguíneo / Flemático","Suele mantener la calma ante los cambios. Según con quién esté, puede tomar la iniciativa o preferir escuchar.",["Asertividad","AS","En su próxima reunión, fíjese en cuándo interviene por primera vez y en cómo cambia lo que quería decir al escuchar a los demás."],["Entusiasmo","EN","Después de un día difícil, ¿qué les ayuda más a usted y a su pareja? Pregúntense si prefieren un consejo, que alguien los escuche o un rato a solas."],["Volatilidad","VO","Pregunte a un compañero que guarda silencio si necesita ayuda con el cambio."]],"ML":["Colérico / Melancólico","Percibe enseguida la tensión. A veces le ayuda hablar de lo que pasa y otras veces prefiere pensarlo a solas.",["Asertividad","AS","En su próxima reunión, fíjese en cuándo interviene por primera vez y en cómo cambia lo que quería decir al escuchar a los demás."],["Entusiasmo","EN","Después de un día difícil, ¿qué les ayuda más a usted y a su pareja? Pregúntense si prefieren un consejo, que alguien los escuche o un rato a solas."],["Volatilidad","VO","Distinga los hechos de lo que teme que pueda ocurrir. Elija un primer paso sencillo que pueda dar ahora."]],"HM":["Sanguíneo / Colérico","Le resulta fácil iniciar una conversación. Cuando surge un contratiempo, la intensidad de su reacción depende de lo que esté en juego.",["Asertividad","AS","Pida una opinión crítica antes de dar por cerrado el debate."],["Entusiasmo","EN","Diga en una frase qué necesita y dé tiempo a la otra persona para responder."],["Volatilidad","VO","Antes de responder, haga una pausa y decida qué necesita atender primero."]],"LM":["Flemático / Melancólico","Suele escuchar antes de intervenir. Algunos cambios apenas le afectan. Asimilar otros le lleva más tiempo.",["Asertividad","AS","Envíe su propuesta antes de la reunión para que se tenga en cuenta."],["Entusiasmo","EN","Diga qué valora de la otra persona, aunque parezca evidente."],["Volatilidad","VO","Antes de responder, haga una pausa y decida qué necesita atender primero."]],"MM":["Sin un tipo dominante","Ningún tipo predomina. Piense en qué situaciones prefiere tomar la iniciativa y en cuáles le viene mejor observar.",["Asertividad","AS","En su próxima reunión, fíjese en cuándo interviene por primera vez y en cómo cambia lo que quería decir al escuchar a los demás."],["Entusiasmo","EN","Después de un día difícil, ¿qué les ayuda más a usted y a su pareja? Pregúntense si prefieren un consejo, que alguien los escuche o un rato a solas."],["Volatilidad","VO","Antes de responder, haga una pausa y decida qué necesita atender primero."]]},"middle":"Su puntuación en la escala «{axis}» está en la franja intermedia. Por eso su perfil combina dos temperamentos.","axes":["Extraversión","Estabilidad emocional"],"nextTitle":"¿Quiere conocerse mejor?","nextText":"Complete el test Big Five para conocer cinco rasgos de su personalidad y los dos aspectos de cada uno. Los resultados pueden ayudarle a reflexionar sobre estas preguntas."},{"scale":["No me describe nada","Más bien no","En parte sí, en parte no","Más bien sí","Me describe del todo"],"hint":"Indique hasta qué punto le describe cada afirmación. Responda pensando en cómo suele ser, no en cómo le gustaría ser. No hay respuestas correctas ni incorrectas.","step":"Paso {n} de {total}","count":"Respuestas: {n} de {total}","next":"Siguiente","back":"Atrás","items":{"VO1":"Me enojo con facilidad.","VO2":"Me disgusto con facilidad.","VO3":"Mi estado de ánimo cambia mucho.","VO4":"Mi ánimo sube y baja con facilidad.","VO5":"Me altero con facilidad.","VO6":"Me exalto con facilidad.","VO7":"Rara vez me irrito.","VO8":"Mantengo mis emociones bajo control.","VO9":"Rara vez pierdo la compostura.","VO10":"No es fácil irritarme.","WI1":"Me asaltan muchas dudas.","WI2":"Es fácil que me sienta bajo amenaza.","WI3":"Me preocupo por distintas cosas.","WI4":"Me desanimo con facilidad.","WI5":"Los acontecimientos me abruman.","WI6":"Me dan miedo muchas cosas.","WI7":"Rara vez siento tristeza.","WI8":"Me siento a gusto en mi propia piel.","WI9":"Rara vez tengo el ánimo decaído.","WI10":"No me avergüenzo con facilidad.","CO1":"Siento las emociones de los demás.","CO2":"Pregunto a los demás cómo están.","CO3":"Siento empatía por los sentimientos de los demás.","CO4":"Me intereso por lo que viven otras personas.","CO5":"Me gusta hacer cosas por los demás.","CO6":"Los problemas de los demás no me interesan.","CO7":"No me importan las necesidades de los demás.","CO8":"Los sentimientos de los demás me son indiferentes.","CO9":"No dedico tiempo a los demás.","CO10":"No tengo un lado tierno.","PO1":"Respeto la autoridad.","PO2":"Odio parecer demasiado insistente.","PO3":"Evito imponer mi voluntad a los demás.","PO4":"Rara vez presiono a la gente.","PO5":"Insulto a la gente.","PO6":"Creo que soy mejor que los demás.","PO7":"Me aprovecho de los demás.","PO8":"Busco el conflicto.","PO9":"Me encantan las discusiones acaloradas.","PO10":"Busco sobre todo mi propio beneficio.","IN1":"Cumplo mis planes.","IN2":"Termino lo que empiezo.","IN3":"Hago las cosas con rapidez.","IN4":"Siempre sé lo que estoy haciendo.","IN5":"Pierdo el tiempo.","IN6":"Me cuesta ponerme a trabajar.","IN7":"Echo a perder las cosas.","IN8":"No me concentro en lo que tengo entre manos.","IN9":"Aplazo las decisiones.","IN10":"Me distraigo con facilidad.","OR1":"Me gusta el orden.","OR2":"Mantengo las cosas ordenadas.","OR3":"Sigo un horario.","OR4":"Quiero que todo quede como debe ser.","OR5":"Me aseguro de que se cumplan las normas.","OR6":"Quiero que no se escape ningún detalle.","OR7":"Dejo mis cosas en cualquier sitio.","OR8":"No me molestan las personas desordenadas.","OR9":"No me molesta el desorden.","OR10":"No me gusta la rutina.","EN1":"Hago amigos con facilidad.","EN2":"Enseguida entro en confianza con la gente.","EN3":"Cuando algo me alegra, lo demuestro.","EN4":"Me divierto mucho.","EN5":"Me río mucho.","EN6":"Es difícil llegar a conocerme.","EN7":"Mantengo a los demás a distancia.","EN8":"Hablo poco de mí.","EN9":"Rara vez me contagio del entusiasmo general.","EN10":"No soy una persona muy entusiasta.","AS1":"Tomo el mando.","AS2":"Tengo una personalidad fuerte.","AS3":"Sé cautivar a la gente.","AS4":"Creo que sé liderar bien.","AS5":"Sé convencer a los demás para que hagan cosas.","AS6":"Soy quien actúa primero.","AS7":"No soy una persona asertiva.","AS8":"Me falta talento para influir en la gente.","AS9":"Espero a que otros tomen la iniciativa.","AS10":"Me guardo mis opiniones.","IT1":"Entiendo las cosas con rapidez.","IT2":"Puedo manejar mucha información.","IT3":"Me gusta resolver problemas complejos.","IT4":"Tengo un vocabulario amplio.","IT5":"Pienso con rapidez.","IT6":"Expreso mis ideas con claridad.","IT7":"Me cuesta entender las ideas abstractas.","IT8":"Evito las conversaciones filosóficas.","IT9":"Evito las lecturas difíciles.","IT10":"Aprendo las cosas despacio.","OP1":"Disfruto de la belleza de la naturaleza.","OP2":"Creo que el arte es importante.","OP3":"Me encanta reflexionar sobre las cosas.","OP4":"La música me absorbe por completo.","OP5":"Veo belleza en cosas en las que otros quizá no se fijan.","OP6":"Necesito una forma de expresar mi creatividad.","OP7":"No me gusta la poesía.","OP8":"Rara vez me pierdo en mis pensamientos.","OP9":"Rara vez sueño despierto/a.","OP10":"Rara vez me fijo en las emociones que transmiten los cuadros y las fotografías."},"traits":{"O":"Apertura a la experiencia","C":"Responsabilidad","E":"Extraversión","A":"Amabilidad","N":"Neuroticismo"},"aspectNames":{"EN":"Entusiasmo","AS":"Asertividad","VO":"Volatilidad","WI":"Retraimiento"}});
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindTemperamentGuide(cfg, lang, escape) {
+  const view = document.getElementById('tpVideo');
+  const about = document.getElementById('tp-home');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'temperament');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/temperament/es/1.2/","movie":"temperament.mp4","captions":"temperament.es.vtt","poster":"temperament-es-1.2.webp","duration":"1:20","watch":"Cómo hacer el test de temperamento","title":"Cómo hacer el test de temperamento","summary":"40 preguntas · 4 pasos","subtitleLanguage":"Español","loading":"Cargando el vídeo…","unavailable":"El vídeo no está disponible en este momento","alternative":"Ver sin YouTube","retry":"Volver a intentar"},"es",esc);
+})();
+
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

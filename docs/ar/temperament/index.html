@@ -1066,7 +1066,49 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#tpVideo .disc-film{max-width:none;margin:0 0 24px}#tp-home #tpVideo .disc-film h2{margin:0 0 12px}#tpVideo [hidden]{display:none}
+
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -1644,6 +1686,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <div><strong>الدموي / البلغمي</strong><span>الانبساط <bdi>50</bdi></span>
     <span>الاستقرار العاطفي <bdi>75</bdi></span></div></div><small>يبيّن الرقم كم شخصًا من كلّ 100 شخص حصل على درجة أدنى من درجتك.</small><p class="sample-read"><a href="mixed/#practical">كيف أعرف أيّ أنماط المزاج يغلب عليّ؟</a></p>
     </section>
+    <div id="tpVideo" class="no-print"></div>
     <h2>كيف تقرأ نتيجتك؟</h2><p>كلما اقتربت نقطتك من يمين الخريطة، زاد ميلك إلى بدء الحديث مع الآخرين. وكلما ارتفعت، زاد ميلك إلى الحفاظ على هدوئك تحت الضغط. لا يوجد موقع مثالي على الخريطة. يشمل النطاق الأوسط الدرجات من 36 إلى 64. إذا وقعت إحدى درجتَيك في هذا النطاق، فقد تجد في نفسك صفات نمطين متجاورين على الخريطة. وإذا وقعت فيه الدرجتان معًا، فلا يغلب نمط واحد.</p><p>يقيس اختبار العوامل الخمسة الكبرى ثلاث سمات إضافية هي الانفتاح على التجربة ويقظة الضمير والمقبولية. قد يتساوى شخصان في حبّ الاختلاط بالآخرين ويختلفان في طريقة تنظيم أسبوعهما وحلّ الخلافات وتجربة أفكار جديدة. إذا انتقلت إلى اختبار العوامل الخمسة الكبرى، فسنحتسب إجاباتك عن الأسئلة الأربعين، ولن يتبقّى لك سوى 60 سؤالًا. <a href="../big-five/">اختبار العوامل الخمسة الكبرى للشخصية (Big Five)</a></p>
     <h2>أنماط المزاج الأربعة</h2><div class="tp-types"><a class="tp-t-LH" href="phlegmatic/"><strong>البلغمي</strong><span>تميل إلى الاستماع قبل الحديث وتحافظ على هدوئك عند تغير الروتين.</span></a><a class="tp-t-HH" href="sanguine/"><strong>الدموي</strong><span>غالبًا ما تُضفي حيوية على الحوار وتتكيّف بسرعة عندما تتغيّر الخطط.</span></a><a class="tp-t-LL" href="melancholic/"><strong>السوداوي</strong><span>قد ترتاح أكثر في مجموعة صغيرة وتفكر طويلًا في حوار متوتر بعد انتهائه.</span></a><a class="tp-t-HL" href="choleric/"><strong>الصفراوي</strong><span>غالبًا ما تأخذ زمام المبادرة، وقد تنفعل إذا واجهت عائقًا.</span></a></div><h2>أنماط المزاج</h2><ul class="bf-arts tp-links"><li><a href="pdf/"><strong>PDF</strong><span aria-hidden="true">→</span></a></li><li><a href="what/"><strong>ما هو المزاج؟</strong><span aria-hidden="true">→</span></a></li><li><a href="types/"><strong>أنماط المزاج الأربعة</strong><span aria-hidden="true">→</span></a></li><li><a href="mixed/"><strong>المزاج المختلط</strong><span aria-hidden="true">→</span></a></li><li><a href="results/"><strong>كيف تقرأ نتيجتك؟</strong><span aria-hidden="true">→</span></a></li><li><a href="work/"><strong>في العمل</strong><span aria-hidden="true">→</span></a></li><li><a href="relationships/"><strong>في العلاقات</strong><span aria-hidden="true">→</span></a></li><li><a href="big-five/"><strong>العوامل الخمسة الكبرى</strong><span aria-hidden="true">→</span></a></li><li><a href="faq/"><strong>أسئلة شائعة</strong><span aria-hidden="true">→</span></a></li></ul>
     <p class="no-print"><a href="facilitator-kit/">حقيبة ميسّر ورشة أنماط المزاج</a></p>
@@ -2503,6 +2546,313 @@ function startTemperament(L,B) {
 }
 
 startTemperament({"nav":"أنماط المزاج","name":"اختبار أنماط المزاج","title":"اختبار المزاج المجاني في 40 سؤالًا لاكتشاف نمطك","description":"هل تميل إلى المزاج الدموي أم الصفراوي أم البلغمي أم السوداوي؟ اكتشف موقعك على الخريطة واحصل على نصائح تساعدك في العمل وفي علاقاتك بالآخرين وعند التعرّض للضغط.","lead":"عندما تتغير الخطط فجأة، هل تفضّل أن تتحدث مع أحد أم تفكر في الأمر بمفردك أولًا؟ تعرّف إلى طريقتك في التواصل وكيف تتعامل مع الضغط.","facts":["40 سؤالًا","4 خطوات","مجانًا، دون تسجيل"],"types":"أنماط المزاج الأربعة","privacy":"تبقى إجاباتك في متصفحك","footer":"40 سؤالًا · مجانًا، دون تسجيل","footPrivacy":"تبقى إجاباتك في متصفحك","aboutBody":"عندما تتغير الخطط فجأة، هل تفضّل أن تتحدث مع أحد أم تفكر في الأمر بمفردك أولًا؟ تعرّف إلى طريقتك في التواصل وكيف تتعامل مع الضغط.","aboutCarry":"إذا انتقلت إلى اختبار العوامل الخمسة الكبرى، فسنحتسب إجاباتك عن الأسئلة الأربعين، ولن يتبقّى لك سوى 60 سؤالًا.","typeList":[["الدموي","غالبًا ما تُضفي حيوية على الحوار وتتكيّف بسرعة عندما تتغيّر الخطط."],["الصفراوي","غالبًا ما تأخذ زمام المبادرة، وقد تنفعل إذا واجهت عائقًا."],["البلغمي","تميل إلى الاستماع قبل الحديث وتحافظ على هدوئك عند تغير الروتين."],["السوداوي","قد ترتاح أكثر في مجموعة صغيرة وتفكر طويلًا في حوار متوتر بعد انتهائه."]],"start":"ابدأ الاختبار","more":"كيف تقرأ نتيجتك؟","resultInfo":"كلما اقتربت نقطتك من يمين الخريطة، زاد ميلك إلى بدء الحديث مع الآخرين. وكلما ارتفعت، زاد ميلك إلى الحفاظ على هدوئك تحت الضغط. لا يوجد موقع مثالي على الخريطة. يشمل النطاق الأوسط الدرجات من 36 إلى 64. إذا وقعت إحدى درجتَيك في هذا النطاق، فقد تجد في نفسك صفات نمطين متجاورين على الخريطة. وإذا وقعت فيه الدرجتان معًا، فلا يغلب نمط واحد.","introNext":"يقيس اختبار العوامل الخمسة الكبرى ثلاث سمات إضافية هي الانفتاح على التجربة ويقظة الضمير والمقبولية. قد يتساوى شخصان في حبّ الاختلاط بالآخرين ويختلفان في طريقة تنظيم أسبوعهما وحلّ الخلافات وتجربة أفكار جديدة. إذا انتقلت إلى اختبار العوامل الخمسة الكبرى، فسنحتسب إجاباتك عن الأسئلة الأربعين، ولن يتبقّى لك سوى 60 سؤالًا.","method":"ما هو المزاج؟","methodText":"المقصود بالمزاج هنا طريقتك المعتادة في التعامل مع الآخرين والاستجابة للمواقف المختلفة، وهي تختلف عن حالتك المزاجية في لحظة معيّنة. نستخدم 40 عبارة من مقاييس جوانب العوامل الخمسة الكبرى (BFAS) لقياس الانبساط والعصابية. ولإظهار الاستقرار العاطفي على الخريطة نعكس اتجاه مقياس العصابية. نقارن درجاتك على نحو تقريبي بدرجات المشاركين الناطقين بالإنجليزية في دراسة Weisberg وDeYoung وHirsh عام 2011. والربط بين الدرجات وأنماط المزاج الأربعة اجتهاد منّا لم يُختبر بشكل مستقل. لا تستخدم النتيجة للتشخيص أو لاتخاذ قرار توظيف.","repeat":"إعادة الاختبار","resume":"متابعة ({n} من 40)","show":"عرض نتيجتي السابقة","fromFull":"عرض نمط مزاجي بناءً على نتيجتي في اختبار العوامل الخمسة الكبرى","saved":"نتيجتك في اختبار العوامل الخمسة الكبرى متاحة{date}","date":" · {date}","already":"أكملت اختبار العوامل الخمسة الكبرى.","alreadyText":"يقيس اختبار العوامل الخمسة الكبرى ثلاث سمات إضافية هي الانفتاح على التجربة ويقظة الضمير والمقبولية. قد يتساوى شخصان في حبّ الاختلاط بالآخرين ويختلفان في طريقة تنظيم أسبوعهما وحلّ الخلافات وتجربة أفكار جديدة.","fullLink":"عرض نتيجتي في اختبار العوامل الخمسة الكبرى","over":"أنماط المزاج","two":"المزاج المختلط","one":"أنماط المزاج","noStorage":"أبقِ علامة التبويب مفتوحة. قد تفقد تقدمك عند إعادة التحميل.","thisTab":"أبقِ علامة التبويب مفتوحة. قد تفقد تقدمك عند إعادة التحميل.","conflict":"لديك محاولة أخرى في اختبار العوامل الخمسة الكبرى. ستبقى إجاباتك فيها محفوظة.","separate":"اختبار العوامل الخمسة الكبرى للشخصية (Big Five)","stale":"تغيّرت الإجابات في علامة تبويب أخرى. أعد تحميل الصفحة.","retry":"تحديث","resetText":"إذا بدأت من جديد، فستفقد إجاباتك في هذه المحاولة. ويشمل ذلك إجاباتك عن الأسئلة الإضافية عند متابعة اختبار العوامل الخمسة الكبرى. وتظلّ أيّ نتيجة محفوظة سابقًا للاختبار الكامل متاحة لك.","confirm":"البدء من جديد","cancel":"السابق","allSame":"اخترت الإجابة نفسها للعبارات الأربعين، مع أنّ بعض العبارات يصف سلوكًا يناقض ما تصفه عبارات أخرى. لا يمكن عرض النتيجة إذا كانت جميع الإجابات متطابقة. راجع إجاباتك.","check":"مراجعة الإجابات","done":"عرض النتيجة","pause":"العودة إلى اختبار أنماط المزاج","cta":"متابعة اختبار العوامل الخمسة الكبرى","free":"مجانًا · عدد الأسئلة المتبقية {n}","big":"أجبت عن {n} من أصل 100 سؤال","again":"متابعة اختبار العوامل الخمسة الكبرى","nextQuestions":["متى أتحمل مسؤوليات تفوق طاقتي؟","هل أتنازل لتجنب الخلاف؟","هل أميل إلى التجديد أم إلى الأساليب المألوفة؟"],"scoresOnly":"تابع في علامة التبويب هذه لترى درجاتك في السمات الخمس. ستفقد إجاباتك إذا أغلقتها.","end":"أكملت اختبار العوامل الخمسة الكبرى.","allAnswered":"أجبت عن {n} من أصل 100 سؤال","heading":"العوامل الخمسة الكبرى","continueIntro":"احتسبنا إجاباتك عن الأسئلة الأربعين في اختبار أنماط المزاج. يضمّ هذا الجزء 60 سؤالًا إضافيًا.","continuing":"متابعة اختبار العوامل الخمسة الكبرى ({n}/100)","returnLink":"العودة إلى اختبار أنماط المزاج","notHere":"لم نجد في هذا المتصفح إجابات محفوظة لاختبار أنماط المزاج.","reminder":"احتسبنا إجاباتك عن الأسئلة الأربعين في اختبار أنماط المزاج. يضمّ هذا الجزء 60 سؤالًا إضافيًا.","miss":"أجب عن السؤال رقم {n}.","finish":"عرض النتيجة","full":"السمات الخمس","note":"يبيّن الرقم كم شخصًا من كلّ 100 شخص حصل على درجة أدنى من درجتك.","mapLabel":"{name}. الانبساط {x} · الاستقرار العاطفي {y}","zones":{"L":"مستوى منخفض","M":"مستوى متوسط","H":"مستوى مرتفع"},"why":"الانبساط {x} ({ex}) · الاستقرار العاطفي {y} ({st})","ex":{"L":"تحافظ على طاقتك باختيار صحبة عدد قليل من المقرّبين والاستمتاع بأحاديث عميقة وقضاء وقت بمفردك. لا تسعى إلى لفت الأنظار ولا تتعجّل الكلام، بل تفضّل أن تفكّر قبل أن تتحدّث.","M":"صحبة الآخرين تريحك، والخلوة كذلك. أحيانًا يكون دورك قيادة الحديث، وأحيانًا الاستماع، بحسب الموقف والأشخاص.","H":"تستمدّ طاقتك من لقاء الناس والمشاركة في الأنشطة. تتعرّف إلى الآخرين بسهولة، وتحبّ الحديث وتبادر إلى العمل. قد تملّ سريعًا إذا طال الصمت أو بقيت وحدك. ومن المفيد أن تتيح المجال لمن لا يبادرون إلى الكلام.","first":"EN","second":"AS"},"st":{"L":"تتأثّر بالضغوط بشدّة، فتقلق وتتردّد وقد يستغرق تجاوز المواقف المزعجة بعض الوقت. تساعدك هذه الحساسية على ملاحظة المخاطر مبكرًا، لكنها قد تستنزف طاقتك. من المفيد أن تعرف ما يعيد إليك توازنك ومع من يمكنك التحدّث عمّا يقلقك.","M":"تتفاعل مع الضغوط مثل معظم الناس. قد تشعر بالقلق أو الغضب، لكنك عادةً ما تستعيد توازنك بسرعة.","H":"تحافظ على هدوئك تحت الضغط، ونادرًا ما تقلق، وتستعيد توازنك بسرعة. وقد يدفعك هذا الهدوء أحيانًا إلى التقليل من شأن خطر حقيقي أو من شدّة ما يمرّ به الآخرون.","first":"VO","second":"WI"},"aspectCopy":{"EN":{"L":"تتحفّظ في البداية وتحتاج إلى وقت قبل أن تبوح بما في نفسك لعدد قليل من المقرّبين.","M":"تتعامل مع الآخرين بودّ، لكنك لا تفتح قلبك للجميع من أول لقاء.","H":"تألف الناس بسرعة وتعبّر عن فرحك بوضوح."},"AS":{"L":"تفضّل أن تترك القيادة للآخرين وأن تحتفظ برأيك لنفسك.","M":"تستطيع أن تبادر بالكلام وتقود المجموعة عند الحاجة.","H":"تتولّى زمام الأمور وتعرف كيف تحفّز الآخرين على اتّباعك."},"VO":{"L":"نادرًا ما تنزعج وتعرف كيف تتحكّم في مشاعرك.","M":"تنفعل أحيانًا، لكنك سرعان ما تستعيد هدوءك.","H":"تنزعج بسرعة ويتقلّب مزاجك بسهولة."},"WI":{"L":"نادرًا ما تقلق وتتقبّل الإخفاقات بهدوء.","M":"تشعر بالقلق من وقت إلى آخر، خصوصًا حين يشغل بالك أمر محدّد.","H":"كثيرًا ما تقلق وتساورك الشكوك، وقد تُصاب بالإحباط بسهولة."}},"profiles":{"HH":["الدموي","غالبًا ما تُضفي حيوية على الحوار وتتكيّف بسرعة عندما تتغيّر الخطط.",["الحزم","AS","قبل قبول مشروع جديد حدّد المهمة التي ستنهيها أولًا."],["الحماس","EN","بعد أن تحكي قصة اسأل الطرف الآخر عما لفت انتباهه فيها."],["سرعة الانفعال","VO","قبل أن تطمئن الفريق، دوّن شيئًا قد لا يسير كما تتوقع."]],"HL":["الصفراوي","غالبًا ما تأخذ زمام المبادرة، وقد تنفعل إذا واجهت عائقًا.",["الحزم","AS","قبل إنهاء النقاش، اسأل إن كان لدى أحد رأي مختلف."],["الحماس","EN","عبّر عن حاجتك بجملة واحدة ثم انتظر الرد."],["سرعة الانفعال","VO","اكتب مسودة لردّك ثم تمشَّ قليلًا قبل أن تعيد قراءتها."]],"LH":["البلغمي","تميل إلى الاستماع قبل الحديث وتحافظ على هدوئك عند تغير الروتين.",["الحزم","AS","أرسل مقترحك قبل الاجتماع حتى يتسنّى للفريق مناقشته."],["الحماس","EN","اذكر ما تقدّره في الطرف الآخر حتى لو بدا لك واضحًا."],["سرعة الانفعال","VO","إذا لاحظت أن أحد زملائك لم يشارك في النقاش، فاسأله إن كان يحتاج إلى مساعدة على التأقلم مع التغيير."]],"LL":["السوداوي","قد ترتاح أكثر في مجموعة صغيرة وتفكر طويلًا في حوار متوتر بعد انتهائه.",["الحزم","AS","اطلب جدول الاجتماع وجهّز نقطة تود طرحها."],["الحماس","EN","استوضح المقصود من الرد القصير قبل أن تفسره."],["سرعة الانفعال","VO","ميّز بين ما حدث فعلًا وما تخشى أن يحدث. حدّد خطوة صغيرة تستطيع اتخاذها الآن."]],"MH":["الدموي / البلغمي","عادةً ما تحافظ على هدوئك حين تتغير الخطط. أحيانًا تبدأ الحديث وأحيانًا تفضّل أن تستمع، بحسب من حولك.",["الحزم","AS","بعد اجتماعك المقبل، دوّن متى شاركت في النقاش للمرة الأولى وكيف أثّر ما سمعته من الآخرين في رأيك."],["الحماس","EN","اسأل شريكك عمّا يحتاج إليه بعد يوم شاق. هل يفضّل أن تقدّم له نصيحة، أم أن تستمع إليه، أم أن تترك له بعض الوقت بمفرده؟"],["سرعة الانفعال","VO","إذا لاحظت أن أحد زملائك لم يشارك في النقاش، فاسأله إن كان يحتاج إلى مساعدة على التأقلم مع التغيير."]],"ML":["الصفراوي / السوداوي","تلاحظ التوتر بسرعة. أحيانًا ترتاح حين تتحدث عن الأمر، وأحيانًا تحتاج إلى وقت بمفردك.",["الحزم","AS","بعد اجتماعك المقبل، دوّن متى شاركت في النقاش للمرة الأولى وكيف أثّر ما سمعته من الآخرين في رأيك."],["الحماس","EN","اسأل شريكك عمّا يحتاج إليه بعد يوم شاق. هل يفضّل أن تقدّم له نصيحة، أم أن تستمع إليه، أم أن تترك له بعض الوقت بمفرده؟"],["سرعة الانفعال","VO","ميّز بين ما حدث فعلًا وما تخشى أن يحدث. حدّد خطوة صغيرة تستطيع اتخاذها الآن."]],"HM":["الدموي / الصفراوي","يسهل عليك بدء الحديث مع الآخرين. وعند مواجهة عقبة، تختلف شدّة رد فعلك بحسب أهمية الأمر لك.",["الحزم","AS","قبل إنهاء النقاش، اسأل إن كان لدى أحد رأي مختلف."],["الحماس","EN","عبّر عن حاجتك بجملة واحدة ثم انتظر الرد."],["سرعة الانفعال","VO","تمهّل قبل أن تردّ واسأل نفسك ما الذي يحتاج إلى اهتمامك الآن."]],"LM":["البلغمي / السوداوي","غالبًا ما تستمع قبل أن تتحدث. تتقبّل بعض التغييرات بسهولة، بينما تحتاج إلى وقت لتتأقلم مع تغييرات أخرى.",["الحزم","AS","أرسل مقترحك قبل الاجتماع حتى يتسنّى للفريق مناقشته."],["الحماس","EN","اذكر ما تقدّره في الطرف الآخر حتى لو بدا لك واضحًا."],["سرعة الانفعال","VO","تمهّل قبل أن تردّ واسأل نفسك ما الذي يحتاج إلى اهتمامك الآن."]],"MM":["لا نمط سائد","لا يطغى نمط واحد على غيره. متى تفضّل أخذ زمام المبادرة ومتى ترتاح أكثر إلى مراقبة ما يحدث أولًا؟",["الحزم","AS","بعد اجتماعك المقبل، دوّن متى شاركت في النقاش للمرة الأولى وكيف أثّر ما سمعته من الآخرين في رأيك."],["الحماس","EN","اسأل شريكك عمّا يحتاج إليه بعد يوم شاق. هل يفضّل أن تقدّم له نصيحة، أم أن تستمع إليه، أم أن تترك له بعض الوقت بمفرده؟"],["سرعة الانفعال","VO","تمهّل قبل أن تردّ واسأل نفسك ما الذي يحتاج إلى اهتمامك الآن."]]},"middle":"تقع درجتك على مقياس «{axis}» في النطاق المتوسط، لذلك يجمع وصفك بين نمطين من المزاج.","axes":["الانبساط","الاستقرار العاطفي"],"nextTitle":"هل تودّ أن تعرف المزيد عن نفسك؟","nextText":"أكمل اختبار العوامل الخمسة الكبرى لتتعرّف إلى سمات شخصيتك الخمس وجوانبها العشرة. ستساعدك النتيجة على التفكير في هذه الأسئلة."},{"scale":["لا تنطبق عليّ إطلاقًا","تنطبق عليّ بدرجة قليلة","تنطبق عليّ بدرجة متوسطة","تنطبق عليّ بدرجة كبيرة","تنطبق عليّ تمامًا"],"hint":"حدّد مدى انطباق كلّ عبارة عليك. فكّر في صفاتك كما هي عادةً، لا كما تتمنّى أن تكون. لا توجد إجابات صحيحة أو خاطئة.","step":"الخطوة {n} من {total}","count":"الإجابات: {n} من {total}","next":"التالي","back":"السابق","items":{"VO1":"أغضب بسهولة.","VO2":"أتضايق بسهولة.","VO3":"يتقلّب مزاجي كثيرًا.","VO4":"يتقلّب مزاجي بسهولة من جيّد إلى سيّئ والعكس.","VO5":"أضطرب بسهولة.","VO6":"أنفعل بسهولة.","VO7":"نادرًا ما يغيظني شيء.","VO8":"أُبقي مشاعري تحت السيطرة.","VO9":"نادرًا ما أفقد رباطة جأشي.","VO10":"لا أنزعج بسهولة.","WI1":"تملؤني الشكوك.","WI2":"أشعر بالتهديد بسهولة.","WI3":"أقلق بشأن أمور مختلفة.","WI4":"تفتر عزيمتي بسهولة.","WI5":"أشعر بأنّ الأحداث تفوق قدرتي على التحمّل.","WI6":"أخاف من أشياء كثيرة.","WI7":"نادرًا ما أشعر بالحزن.","WI8":"أشعر بالراحة مع نفسي.","WI9":"نادرًا ما أشعر بالكآبة.","WI10":"لا أشعر بالحرج بسهولة.","CO1":"أحسّ بما يشعر به الآخرون.","CO2":"أسأل عن أحوال الآخرين.","CO3":"أتعاطف مع مشاعر الآخرين.","CO4":"أهتمّ بحياة الآخرين.","CO5":"يسعدني أن أفعل شيئًا من أجل الآخرين.","CO6":"لا تهمّني مشكلات الآخرين.","CO7":"لا أشغل نفسي باحتياجات الآخرين.","CO8":"لا أبالي بمشاعر الآخرين.","CO9":"لا أخصّص وقتًا للآخرين.","CO10":"اللين ليس من طبعي.","PO1":"أحترم أصحاب السلطة.","PO2":"أكره أن أبدو كمن يفرض نفسه على الآخرين.","PO3":"أتجنّب فرض إرادتي على الآخرين.","PO4":"نادرًا ما أضغط على الناس.","PO5":"أُهين الناس.","PO6":"أعتقد أنني أفضل من الآخرين.","PO7":"أستغلّ الآخرين.","PO8":"أسعى إلى الدخول في خلافات مع الآخرين.","PO9":"أحبّ المواجهات الحادّة.","PO10":"أسعى إلى تحقيق مصلحتي الشخصية.","IN1":"أنفّذ خططي.","IN2":"أُنهي ما أبدؤه.","IN3":"أُنجز المهام بسرعة.","IN4":"أعرف دائمًا ما أفعله.","IN5":"أضيّع وقتي.","IN6":"يصعب عليّ البدء في العمل.","IN7":"أُفسد الأمور.","IN8":"لا أُركّز على المهمّة التي أعمل عليها.","IN9":"أؤجّل اتخاذ القرارات.","IN10":"يتشتّت انتباهي بسهولة.","OR1":"أحبّ النظام.","OR2":"أُبقي أغراضي مرتّبة.","OR3":"ألتزم بجدول زمني.","OR4":"أريد أن يكون كل شيء كما ينبغي تمامًا.","OR5":"أحرص على أن تُحترم القواعد.","OR6":"أريد أن يحظى كلّ تفصيل بالاهتمام.","OR7":"أترك أغراضي متناثرة هنا وهناك.","OR8":"لا يزعجني الأشخاص غير المرتّبين.","OR9":"لا تزعجني الفوضى.","OR10":"لا أحبّ الروتين.","EN1":"أكوّن صداقات بسهولة.","EN2":"سرعان ما أشعر بالألفة مع الآخرين.","EN3":"أُظهر مشاعري حين أفرح.","EN4":"أستمتع بوقتي كثيرًا.","EN5":"أضحك كثيرًا.","EN6":"يصعب على الآخرين أن يعرفوني عن قرب.","EN7":"أُبقي مسافة بيني وبين الآخرين في تعاملي معهم.","EN8":"لا أتحدث عن نفسي إلا قليلًا.","EN9":"نادرًا ما تجرفني حماسة من حولي.","EN10":"لا أتحمّس كثيرًا للأشياء.","AS1":"أتولّى زمام الأمور.","AS2":"لديّ شخصية قوية.","AS3":"أعرف كيف أستحوذ على اهتمام الناس.","AS4":"أرى أنني أُحسن قيادة الآخرين.","AS5":"أستطيع إقناع الآخرين بأن يفعلوا ما أقترحه.","AS6":"أخطو الخطوة الأولى قبل الآخرين.","AS7":"ليست لديّ شخصية حازمة.","AS8":"تنقصني موهبة التأثير في الناس.","AS9":"أنتظر أن يأخذ الآخرون زمام المبادرة.","AS10":"أحتفظ بآرائي لنفسي.","IT1":"أفهم الأمور بسرعة.","IT2":"أستطيع التعامل مع كمّ كبير من المعلومات.","IT3":"أحبّ حلّ المشكلات المعقّدة.","IT4":"لديّ حصيلة لغوية غنية.","IT5":"أفكّر بسرعة.","IT6":"أصوغ أفكاري بوضوح.","IT7":"أجد صعوبة في فهم الأفكار المجرّدة.","IT8":"أتجنّب النقاشات الفلسفية.","IT9":"أتجنّب قراءة النصوص الصعبة.","IT10":"أتعلّم الأشياء ببطء.","OP1":"أستمتع بجمال الطبيعة.","OP2":"أؤمن بأهمية الفن.","OP3":"أحبّ التفكير العميق في الأمور.","OP4":"أندمج في الموسيقى بكلّ كياني.","OP5":"أرى الجمال في أشياء قد لا يلاحظها الآخرون.","OP6":"أحتاج إلى متنفَّس إبداعي.","OP7":"لا أحبّ الشعر.","OP8":"نادرًا ما أستغرق في أفكاري.","OP9":"نادرًا ما أسرح في أحلام اليقظة.","OP10":"نادرًا ما ألاحظ المشاعر التي تنقلها اللوحات والصور."},"traits":{"O":"الانفتاح على التجربة","C":"يقظة الضمير","E":"الانبساط","A":"المقبولية","N":"العصابية"},"aspectNames":{"EN":"الحماس","AS":"الحزم","VO":"سرعة الانفعال","WI":"القلق"}});
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindTemperamentGuide(cfg, lang, escape) {
+  const view = document.getElementById('tpVideo');
+  const about = document.getElementById('tp-home');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'temperament');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/temperament/ar/1.2/","movie":"temperament.mp4","captions":"temperament.ar.vtt","poster":"temperament-ar-1.2.webp","duration":"1:20","watch":"كيف تجري اختبار أنماط المزاج؟","title":"كيف تجري اختبار أنماط المزاج؟","summary":"40 سؤالًا · 4 خطوات","subtitleLanguage":"العربية","loading":"جارٍ تحميل الفيديو…","unavailable":"الفيديو غير متاح حاليًا","alternative":"مشاهدة من دون YouTube","retry":"حاول مرة أخرى"},"ar",esc);
+})();
+
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

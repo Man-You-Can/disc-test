@@ -1029,7 +1029,49 @@ body.has-consent{padding-bottom:160px}
 .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 .sources a:hover{border-bottom-color:var(--ink)}
 </style>
-<style>/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
+<style>.disc-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.disc-preview{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;min-width:0}
+.disc-preview .disc-film{max-width:none}
+.disc-intro .homeget{display:block;margin:0}
+.disc-intro .homeget h2{margin-bottom:12px}
+.disc-intro h1{-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+.disc-film{width:100%;max-width:680px;align-self:center;justify-self:center;min-width:0}
+.disc-film h2{font:600 clamp(17px,1.55vw,20px)/1.35 var(--font-body);letter-spacing:-.02em;margin:0 0 10px}
+.disc-film-stage{display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:#15171c;color:#fff;position:relative;border-radius:16px;overflow:hidden}
+.disc-film-stage :is(iframe,video,.disc-watch,.disc-watch img){position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.disc-watch{background:#fff5e0;padding:0;cursor:pointer;color:#fff}
+.disc-watch img{object-fit:cover}
+.disc-watch svg{position:absolute;width:14%;height:auto;max-width:72px;top:50%;left:54%;transform:translate(-50%,-50%);background:#191f2a;border:2px solid white;box-shadow:0 4px 18px #131c333b;border-radius:50%}
+.disc-watch span{position:absolute;bottom:5%;right:3%;padding:4px 8px;border-radius:6px;color:white;background:#1a202bea;font:600 14px/1.15 var(--font-body);font-variant-numeric:tabular-nums}
+.disc-watch:hover svg{background:#1d59bc}
+.disc-film-stage:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.disc-film-stage p{margin:0;padding:16px}
+.disc-film-stage.is-offline{aspect-ratio:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);line-height:1.55;padding:0 0 12px}
+.disc-film .link{min-height:40px;font-size:14px}
+@media(min-width:940px){
+  .disc-intro{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+  .disc-preview{grid-area:1/2/3/3}
+  .disc-intro:has(>.disc-preview){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:28px}
+  .disc-intro h1{font-size:clamp(26px,2.52vw,32px)}
+  .disc-intro .lead{font-size:17px}
+}
+@media(min-width:701px){
+  .disc-preview .hgbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:18px}
+}
+@media(max-width:700px){.disc-preview .hgcard .graph{display:none}}
+@media(max-width:600px){
+  .disc-intro,.disc-preview{gap:18px}
+  .disc-intro h1{font-size:clamp(20px,5.95vw,26px);margin-bottom:12px}
+  .disc-intro .lead{font-size:16px;margin-bottom:16px}
+  .disc-film-stage{border-radius:12px}
+  .disc-film h2{font-size:clamp(15px,4.35vw,18px);margin-bottom:8px}
+  .disc-watch span{font-size:12px}
+}
+@media print{.disc-intro{display:block}}
+
+#tpVideo .disc-film{max-width:none;margin:0 0 24px}#tp-home #tpVideo .disc-film h2{margin:0 0 12px}#tpVideo [hidden]{display:none}
+
+/* Тест «Большая пятёрка»: страница /<язык>/big-five/ (build.js, src/bigfive.js) — вводный блок, вопросы по шкале 1–5, результат. */
 #bfApp .bf-facts{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
 .bf-facts li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
 .bf-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 34px}
@@ -1607,6 +1649,7 @@ body:has(.sm-trail) #portrait-next{display:none}
     <div><strong>多血质 / 黏液质</strong><span>外向性 <bdi>50</bdi></span>
     <span>情绪稳定性 <bdi>75</bdi></span></div></div><small>这个数字表示，在参照群体中，每100人大约有多少人的得分比你低。</small><p class="sample-read"><a href="mixed/#practical">怎么判断自己更偏向哪种气质？</a></p>
     </section>
+    <div id="tpVideo" class="no-print"></div>
     <h2>如何解读测试结果</h2><p>图中的点越靠右，表示你越倾向于主动与人交流。点越靠上，表示你在压力下通常越能保持冷静。位置没有好坏之分。36到64分属于中间范围。如果只有一项得分在这个范围内，你可能兼具两种相邻气质的特点。如果两项得分都在这个范围内，就没有哪种气质明显占主导。</p><p>大五人格还包括开放性、尽责性和宜人性。即使两个人同样外向，也可能以不同的方式安排一周的任务、处理分歧或尝试新方法。如果继续做大五人格测试，系统会沿用这40道题的答案，你只需再答60道题。 <a href="../big-five/">大五人格测试（Big Five）</a></p>
     <h2>四种气质类型</h2><div class="tp-types"><a class="tp-t-LH" href="phlegmatic/"><strong>黏液质</strong><span>你通常先听后说，即使日常安排被打乱也比较沉稳。</span></a><a class="tp-t-HH" href="sanguine/"><strong>多血质</strong><span>你容易带动谈话气氛，计划改变时通常也能很快适应。</span></a><a class="tp-t-LL" href="melancholic/"><strong>抑郁质</strong><span>你可能更喜欢和少数几个人相处。经历一场气氛紧张的谈话后，你可能还会反复回想当时的情景。</span></a><a class="tp-t-HL" href="choleric/"><strong>胆汁质</strong><span>你常主动带头，遇到阻碍时反应可能比较强烈。</span></a></div><h2>气质</h2><ul class="bf-arts tp-links"><li><a href="pdf/"><strong>PDF</strong><span aria-hidden="true">→</span></a></li><li><a href="what/"><strong>什么是气质？</strong><span aria-hidden="true">→</span></a></li><li><a href="types/"><strong>四种气质类型</strong><span aria-hidden="true">→</span></a></li><li><a href="mixed/"><strong>混合气质</strong><span aria-hidden="true">→</span></a></li><li><a href="results/"><strong>如何解读测试结果</strong><span aria-hidden="true">→</span></a></li><li><a href="work/"><strong>工作中</strong><span aria-hidden="true">→</span></a></li><li><a href="relationships/"><strong>人际关系</strong><span aria-hidden="true">→</span></a></li><li><a href="big-five/"><strong>大五人格</strong><span aria-hidden="true">→</span></a></li><li><a href="faq/"><strong>常见问题</strong><span aria-hidden="true">→</span></a></li></ul>
     <p class="no-print"><a href="facilitator-kit/">气质工作坊引导师工具包</a></p>
@@ -2466,6 +2509,313 @@ function startTemperament(L,B) {
 }
 
 startTemperament({"nav":"气质","name":"气质类型测试","title":"免费气质类型测试｜40道题了解你更接近哪种气质","description":"你更接近多血质、胆汁质、黏液质还是抑郁质？回答40道题，查看气质分布图，了解自己在工作、人际交往和面对压力时的表现。","lead":"计划临时变了，你会马上找人商量，还是先自己想一想？你平时怎么和人相处、遇到压力时有什么反应，都能帮助你了解自己的气质。","facts":["40道题","4个步骤","免费，无需注册"],"types":"四种气质类型","privacy":"答案只保存在你的浏览器中","footer":"40道题 · 免费，无需注册","footPrivacy":"答案只保存在你的浏览器中","aboutBody":"计划临时变了，你会马上找人商量，还是先自己想一想？你平时怎么和人相处、遇到压力时有什么反应，都能帮助你了解自己的气质。","aboutCarry":"如果继续做大五人格测试，系统会沿用这40道题的答案，你只需再答60道题。","typeList":[["多血质","你容易带动谈话气氛，计划改变时通常也能很快适应。"],["胆汁质","你常主动带头，遇到阻碍时反应可能比较强烈。"],["黏液质","你通常先听后说，即使日常安排被打乱也比较沉稳。"],["抑郁质","你可能更喜欢和少数几个人相处。经历一场气氛紧张的谈话后，你可能还会反复回想当时的情景。"]],"start":"开始测试","more":"如何解读测试结果","resultInfo":"图中的点越靠右，表示你越倾向于主动与人交流。点越靠上，表示你在压力下通常越能保持冷静。位置没有好坏之分。36到64分属于中间范围。如果只有一项得分在这个范围内，你可能兼具两种相邻气质的特点。如果两项得分都在这个范围内，就没有哪种气质明显占主导。","introNext":"大五人格还包括开放性、尽责性和宜人性。即使两个人同样外向，也可能以不同的方式安排一周的任务、处理分歧或尝试新方法。如果继续做大五人格测试，系统会沿用这40道题的答案，你只需再答60道题。","method":"什么是气质？","methodText":"你是否经常主动和别人打交道，遇事时情绪反应有多强烈，都能反映出你的气质。我们从大五人格侧面量表（BFAS）中选取40道题，测量外向性和神经质。我们把神经质得分反向换算成图上的情绪稳定性得分。神经质得分越低，情绪稳定性得分就越高。我们将你的得分与 Weisberg、DeYoung 和 Hirsh（2011）研究中英语使用者的得分作比较，结果仅供参考。根据这两项得分判断你更接近哪种气质，是本站采用的解读方法，尚未经过独立验证。抑郁质不等于抑郁症。请勿将结果用于诊断或招聘筛选。","repeat":"重新测试","resume":"继续答题（{n}/40）","show":"查看我上次的结果","fromFull":"根据已有的大五人格结果查看我的气质","saved":"已保存你的大五人格测试结果{date}","date":" · {date}","already":"你已完成大五人格测试。","alreadyText":"大五人格还包括开放性、尽责性和宜人性。即使两个人同样外向，也可能以不同的方式安排一周的任务、处理分歧或尝试新方法。","fullLink":"查看我的大五人格结果","over":"气质","two":"混合气质","one":"气质","noStorage":"请不要关闭这个标签页。刷新页面可能会丢失答题进度。","thisTab":"请不要关闭这个标签页。刷新页面可能会丢失答题进度。","conflict":"你之前单独开始的大五人格测试已保留进度，可以随时接着做。","separate":"大五人格测试（Big Five）","stale":"另一个标签页更新了答案，请刷新页面。","retry":"刷新","resetText":"重新开始会清除本次测试的答案，包括接着做大五人格测试时填写的答案。已保存的大五人格测试结果仍可查看。","confirm":"重新开始","cancel":"返回","allSame":"40道题你都选了同一个选项。其中有些题目的意思正好相反，请再核对一下答案。","check":"检查答案","done":"查看结果","pause":"返回气质测试","cta":"继续大五人格测试","free":"免费 · 还剩{n}题","big":"已回答{n}题，共100题","again":"继续大五人格测试","nextQuestions":["什么时候我容易揽下太多事情？","我会为了避免争执而让步吗？","我更喜欢尝试新方法，还是按熟悉的方式做事？"],"scoresOnly":"请在这个标签页继续答题，完成后可查看五种特质的分数。关闭标签页后，答案将丢失。","end":"你已完成大五人格测试。","allAnswered":"已回答{n}题，共100题","heading":"大五人格","continueIntro":"气质测试的40道题已计入总进度。接下来是大五人格测试的第41至100题。","continuing":"继续大五人格测试 ({n}/100)","returnLink":"返回气质测试","notHere":"在这个浏览器中找不到你的气质测试答案。","reminder":"气质测试的40道题已计入总进度。接下来是大五人格测试的第41至100题。","miss":"请回答第{n}题。","finish":"查看结果","full":"五种特质","note":"这个数字表示，在参照群体中，每100人大约有多少人的得分比你低。","mapLabel":"{name}. 外向性 {x} · 情绪稳定性 {y}","zones":{"L":"低","M":"中等","H":"高"},"why":"外向性 {x} ({ex}) · 情绪稳定性 {y} ({st})","ex":{"L":"你会留意怎么分配自己的精力，更喜欢和少数人深入交谈，也喜欢独处。你不刻意引人注意，也不急着发言，通常会想清楚再开口。","M":"热闹的场合和独处的时光你都能享受。你可以主导谈话，也可以安静倾听，看场合和对象而定。","H":"和人交流、参加活动会让你充满活力。你很容易结识新朋友，喜欢聊天，也常常主动带头。一个人安静地待久了，你容易觉得闷。聊天时，记得也给平时话不多的人留些发言的机会。","first":"EN","second":"AS"},"st":{"L":"你对压力很敏感，容易担心、怀疑自己，遇到不顺心的事可能要很久才能缓过来。这份敏感能帮你及早发现风险，但也很耗精力。留意哪些事能帮你恢复状态，别把焦虑都憋在心里。","M":"你对压力的反应和大多数人一样：会担心、会生气，但通常很快就能恢复平静。","H":"你情绪稳定，能从容应对压力，很少焦虑，遇到挫折也能很快缓过来。不过，你有时会低估实际风险，或是忽略别人的担忧。","first":"VO","second":"WI"},"aspectCopy":{"EN":{"L":"比较内敛，慢慢才会向少数人敞开心扉。","M":"待人友好，但不会一下子对所有人敞开心扉。","H":"很快就能和别人熟悉起来，开心时也会自然地表现出来。"},"AS":{"L":"更愿意让别人带头，自己的看法常常不说出来。","M":"需要时，能站出来发言并带头。","H":"会主动担起领导责任，能带动别人。"},"VO":{"L":"很少烦躁，能控制住自己的情绪。","M":"偶尔会发火，但很快就能平复。","H":"容易烦躁，心情变化快。"},"WI":{"L":"很少焦虑，能平静地面对挫折。","M":"有事时会担心，但不会一直焦虑。","H":"常常担心、怀疑自己，也容易灰心。"}},"profiles":{"HH":["多血质","你容易带动谈话气氛，计划改变时通常也能很快适应。",["自我主张","AS","答应接手新项目前，先说清楚要完成手头的哪件事。"],["热情","EN","讲完自己的经历后，问问对方对哪一点印象最深。"],["情绪易变","VO","安慰团队之前，先写下一项可能被忽略的风险。"]],"HL":["胆汁质","你常主动带头，遇到阻碍时反应可能比较强烈。",["自我主张","AS","结束讨论前，问问大家有没有不同的看法。"],["热情","EN","用一句话说出你的需要，然后留出时间听对方回答。"],["情绪易变","VO","先写下回复，出去走一会儿，回来再读一遍。"]],"LH":["黏液质","你通常先听后说，即使日常安排被打乱也比较沉稳。",["自我主张","AS","会前把提议发给大家，方便开会时一起讨论。"],["热情","EN","就算你觉得对方早就知道，也不妨说说你欣赏对方哪些地方。"],["情绪易变","VO","问问一直没说话的同事，面对新安排，有没有什么需要帮忙的地方。"]],"LL":["抑郁质","你可能更喜欢和少数几个人相处。经历一场气氛紧张的谈话后，你可能还会反复回想当时的情景。",["自我主张","AS","提前要一份会议议程，想好一个准备在会上提出的要点。"],["热情","EN","收到简短的回复时，先问清对方的意思再下结论。"],["情绪易变","VO","把已经发生的事和你担心的事分开写下来，再想想眼下能先做哪一件小事。"]],"MH":["多血质 / 黏液质","计划改变时，你通常能保持冷静。跟不同的人相处时，你有时会主动开启话题，有时更愿意先听一听。",["自我主张","AS","下次开会后，记下自己何时发言、原本想说什么，以及听过别人意见后想法有何变化。"],["热情","EN","辛苦了一天，你希望对方给点建议、听你倾诉，还是让你独自静一静？也问问对方需要什么。"],["情绪易变","VO","问问一直没说话的同事，面对新安排，有没有什么需要帮忙的地方。"]],"ML":["胆汁质 / 抑郁质","气氛一紧张，你很快就能察觉。有时你想找人聊一聊，有时更想自己静一静。",["自我主张","AS","下次开会后，记下自己何时发言、原本想说什么，以及听过别人意见后想法有何变化。"],["热情","EN","辛苦了一天，你希望对方给点建议、听你倾诉，还是让你独自静一静？也问问对方需要什么。"],["情绪易变","VO","把已经发生的事和你担心的事分开写下来，再想想眼下能先做哪一件小事。"]],"HM":["多血质 / 胆汁质","你很容易和别人聊起来。遇到意外时，反应有多强往往取决于这件事对你有多重要。",["自我主张","AS","结束讨论前，问问大家有没有不同的看法。"],["热情","EN","用一句话说出你的需要，然后留出时间听对方回答。"],["情绪易变","VO","先停一下，想想现在最需要你处理的是什么。"]],"LM":["黏液质 / 抑郁质","你习惯先听别人说。有些变化你很快就能接受，有些则需要多花点时间来适应。",["自我主张","AS","会前把提议发给大家，方便开会时一起讨论。"],["热情","EN","就算你觉得对方早就知道，也不妨说说你欣赏对方哪些地方。"],["情绪易变","VO","先停一下，想想现在最需要你处理的是什么。"]],"MM":["没有主导类型","你的两项分数都在中间范围。想想自己在哪些场合喜欢主动带头，什么时候更愿意先看看情况。",["自我主张","AS","下次开会后，记下自己何时发言、原本想说什么，以及听过别人意见后想法有何变化。"],["热情","EN","辛苦了一天，你希望对方给点建议、听你倾诉，还是让你独自静一静？也问问对方需要什么。"],["情绪易变","VO","先停一下，想想现在最需要你处理的是什么。"]]},"middle":"你的“{axis}”得分处于中间区间，所以这份解读结合了两种气质的特点。","axes":["外向性","情绪稳定性"],"nextTitle":"想进一步了解自己吗？","nextText":"继续完成大五人格测试，看看自己在五种人格特质和十个侧面上的表现。结果可以帮你思考下面这些问题。"},{"scale":["完全不像我","不太像我","一半一半","比较像我","完全像我"],"hint":"请判断每条陈述在多大程度上符合你的实际情况。作答时请想想平时的自己，而不是理想中的自己。答案没有对错之分。","step":"第 {n} 页，共 {total} 页","count":"已作答：{n}/{total}","next":"下一页","back":"返回","items":{"VO1":"我很容易生气。","VO2":"我很容易心烦。","VO3":"我的心情常常会变。","VO4":"我是个情绪容易起伏的人。","VO5":"我很容易焦躁起来。","VO6":"我很容易激动起来。","VO7":"我很少感到烦躁。","VO8":"我会控制好自己的情绪。","VO9":"我很少失去冷静。","VO10":"我不容易被惹恼。","WI1":"我对很多事情都充满疑虑。","WI2":"我很容易感到受威胁。","WI3":"我会为各种事情担心。","WI4":"我很容易灰心。","WI5":"面对发生的事，我会觉得自己应付不过来。","WI6":"我害怕的东西很多。","WI7":"我很少感到闷闷不乐。","WI8":"做真实的自己时，我感到很自在。","WI9":"我很少感到情绪低落。","WI10":"我不容易感到难为情。","CO1":"我能感受到别人的情绪。","CO2":"我会主动问别人过得好不好。","CO3":"我能体谅别人的心情。","CO4":"我对别人的生活感兴趣。","CO5":"我喜欢为别人做些事情。","CO6":"我对别人的烦恼不感兴趣。","CO7":"别人的需要，我懒得去管。","CO8":"我对别人的感受漠不关心。","CO9":"我不会为别人腾出时间。","CO10":"我没有温柔的一面。","PO1":"我尊重权威。","PO2":"我很不喜欢让人觉得我在勉强别人。","PO3":"我避免把自己的意志强加给别人。","PO4":"我很少给别人施加压力。","PO5":"我会侮辱别人。","PO6":"我认为自己比别人强。","PO7":"我会利用别人。","PO8":"我会主动挑起冲突。","PO9":"我喜欢跟人争得面红耳赤。","PO10":"我做事是为了自己的利益。","IN1":"我会把自己的计划付诸实施。","IN2":"我做事有始有终。","IN3":"我办事很快。","IN4":"我总是清楚自己在做什么。","IN5":"我会浪费时间。","IN6":"我很难让自己着手做事。","IN7":"我会把事情搞砸。","IN8":"我没把心思放在手头的事情上。","IN9":"我会推迟做决定。","IN10":"我很容易分心。","OR1":"我喜欢凡事井井有条。","OR2":"我把东西收拾得整整齐齐。","OR3":"我按日程安排做事。","OR4":"我希望每件事都恰到好处。","OR5":"我会确保大家都遵守规则。","OR6":"我希望每个细节都处理到位。","OR7":"我随手乱放自己的东西。","OR8":"别人不够整洁，我也不介意。","OR9":"东西乱糟糟的，我也不介意。","OR10":"我不喜欢一成不变的例行事务。","EN1":"我很容易交到朋友。","EN2":"我和别人很快就能熟络起来。","EN3":"我开心时会表现出来。","EN4":"我常常玩得很开心。","EN5":"我经常笑。","EN6":"别人很难真正了解我。","EN7":"我和别人保持距离。","EN8":"我很少透露自己的事。","EN9":"我很少被热烈的气氛感染。","EN10":"我不是个很有热情的人。","AS1":"我会主动掌控局面。","AS2":"我的个性很强。","AS3":"我懂得怎样吸引住别人。","AS4":"我认为自己是个好的领导者。","AS5":"我能说服别人去做事。","AS6":"我常常第一个采取行动。","AS7":"我不是那种会主动表明自己立场的人。","AS8":"我缺乏影响别人的才能。","AS9":"我等别人来带头。","AS10":"我不轻易说出自己的看法。","IT1":"我很快就能理解各种事情。","IT2":"我能处理大量信息。","IT3":"我喜欢解决复杂的问题。","IT4":"我的词汇量很大。","IT5":"我思维敏捷。","IT6":"我能把想法表达得很清楚。","IT7":"我很难理解抽象的概念。","IT8":"我会避开有关哲学的讨论。","IT9":"我回避难读的书和文章。","IT10":"我学东西很慢。","OP1":"我喜欢欣赏大自然的美。","OP2":"我认为艺术很重要。","OP3":"我喜欢深入思考各种事情。","OP4":"我会深深沉浸在音乐中。","OP5":"我能在别人可能注意不到的事物中看到美。","OP6":"我需要通过创作来表达自己。","OP7":"我不喜欢诗歌。","OP8":"我很少陷入沉思。","OP9":"我很少做白日梦。","OP10":"我很少留意绘画和照片传达的情感。"},"traits":{"O":"开放性","C":"尽责性","E":"外向性","A":"宜人性","N":"神经质"},"aspectNames":{"EN":"热情","AS":"自我主张","VO":"情绪易变","WI":"退缩"}});
+
+;(function(){
+// DISC mounts in its intro. Other tests may provide a dedicated container.
+function bindDiscVideo(cfg) {
+  if (!window.AbortController) return;
+  const row = view.querySelector('.startrow');
+  const lead = view.querySelector(':scope > .lead');
+  if (!row || !lead) return;
+  const hero = document.createElement('div');
+  hero.className = 'disc-intro';
+  const copy = document.createElement('div');
+  const film = makeFilm(cfg, esc);
+  // Leave saved report offers above both columns at their full width.
+  const heading = view.querySelector(':scope > h1');
+  const first = heading && heading.nextElementSibling === lead ? view.querySelector('.eyebrow') || heading : lead;
+  const last = view.querySelector('#weekPasses') || row;
+  first.before(hero);
+  while (hero.nextElementSibling) {
+    const item = hero.nextElementSibling;
+    copy.appendChild(item);
+    if (item === last) break;
+  }
+  const benefits = view.querySelector(':scope > .homeget');
+  const sample = benefits && benefits.querySelector('.hgcard');
+  if (sample) {
+    // The sample and the video share one column and stay together on small screens.
+    const preview = document.createElement('div');
+    preview.className = 'disc-preview';
+    preview.append(sample, film);
+    hero.append(copy, preview, benefits);
+  } else {
+    // A returning visitor has their actual report above the intro instead of a sample.
+    hero.append(copy, film);
+  }
+
+  startFilm(cfg, film, view, L.lang, esc, 'disc');
+}
+
+function makeFilm(cfg, esc) {
+  const film = document.createElement('section');
+  film.className = 'disc-film no-print';
+  film.setAttribute('aria-labelledby','disc-film-title');
+  film.innerHTML = '<h2 id="disc-film-title">'+esc(cfg.title)+'</h2>'+
+    '<div class="disc-film-stage"></div>'+
+    '<button type="button" class="link" hidden>'+esc(cfg.alternative)+'</button>';
+  return film;
+}
+
+function startFilm(cfg, film, view, lang, esc, test) {
+  const stage = film.querySelector('.disc-film-stage');
+  const alternative = film.querySelector('.link');
+  function poster(play) {
+    stage.classList.remove('is-offline');
+    alternative.hidden = true;
+    stage.innerHTML = '<button type="button" class="disc-watch" aria-label="'+esc(cfg.watch+' · '+cfg.duration)+'">'+
+      '<img width="1120" height="630" src="'+esc(cfg.poster)+'" alt="">'+
+      '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M22 17.5q0-2 2-1l17 10.3q2 1.2 0 2.4L24 39.5q-2 1-2-1z"/></svg>'+
+      '<span>'+esc(cfg.duration)+'</span></button>';
+    stage.firstElementChild.onclick = play;
+  }
+  setup(false);
+
+  function setup(immediate) {
+    const route = new AbortController();
+    let mode = 'route', timer, backup, visibility, player, media, opened, prepared, requested;
+    let started = false, youtubeReady = false, wantsPlayback = false;
+    const active = name => mode === name && film.isConnected;
+    // Preparing an embed in view is not a request to watch the video.
+    function intent() {
+      if (opened != null) return;
+      opened = performance.now();
+      track('open');
+    }
+    function track(event, extra) {
+      if (window.discTrack) window.discTrack(test+'-video-'+event, Object.assign({lang:lang, player:mode},extra));
+    }
+    function dispose() {
+      clearTimeout(timer);
+      clearTimeout(backup);
+      if (visibility) visibility.disconnect();
+      route.abort();
+      if (player) { try { player.destroy(); } catch (_) {} player = null; }
+      if (media) {
+        media.pause(); media.removeAttribute('src'); media.load(); media = null;
+      }
+      stage.replaceChildren();
+    }
+    function close() {
+      if (mode === 'closed') return;
+      mode = 'closed';
+      dispose();
+      observer.disconnect();
+      window.removeEventListener('pagehide', close);
+      if (film.isConnected) poster(()=>setup(true));
+    }
+    // A test, a saved report or a new intro replaces the contents of #view.
+    const observer = new MutationObserver(()=>{ if (!film.isConnected) close(); });
+    observer.observe(view, {childList:true});
+    function playing() {
+      clearTimeout(timer);
+      if (started) return;
+      started = true;
+      const latency = requested ? Math.round(performance.now()-requested) : 0;
+      track('play',{openToPlayMs:Math.round(performance.now()-opened),waitMs:latency});
+    }
+    function offline(reason) {
+      if (!active('direct')) return;
+      track('error',{reason});
+      close();
+      stage.classList.add('is-offline');
+      stage.innerHTML = '<p role="status"><strong>'+esc(cfg.unavailable)+'</strong><br>'+esc(cfg.summary)+'</p><button class="link" type="button">'+esc(cfg.retry)+'</button>';
+      stage.querySelector('button').onclick = ()=>setup(true);
+    }
+    function direct() {
+      if (!active('route') && !active('youtube')) return;
+      mode = 'direct';
+      intent();
+      dispose();
+      stage.classList.remove('is-offline');
+      alternative.hidden = true;
+      started = false; requested = performance.now();
+      const video = media = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.poster = cfg.poster;
+      video.setAttribute('aria-label',cfg.title);
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.label = cfg.subtitleLanguage;
+      captions.srclang = lang;
+      captions.default = true;
+      captions.src = cfg.media+cfg.captions;
+      video.appendChild(captions);
+      const timeout = () => {
+        clearTimeout(timer);
+        timer = setTimeout(()=>offline('timeout'),15000);
+      };
+      video.onloadedmetadata = () => {
+        if (!active('direct')) return;
+        if (video.paused) clearTimeout(timer);
+        track('ready',{loadMs:Math.round(performance.now()-opened)});
+      };
+      video.onerror = () => offline('media');
+      video.onplay = () => { if (active('direct')) {requested = performance.now(); timeout();} };
+      video.onwaiting = () => { if (active('direct') && !video.paused) timeout(); };
+      video.onpause = () => { if (active('direct')) clearTimeout(timer); };
+      video.onplaying = () => { if (active('direct')) playing(); };
+      video.onended = () => { if (active('direct')) track('finish'); };
+      stage.replaceChildren(video);
+      // Mobile data saving can defer metadata until Play. An idle viewer is not a failure.
+      timer = setTimeout(()=>{
+        if (video.networkState === video.NETWORK_LOADING && !video.readyState) offline('timeout');
+      },15000);
+      video.src = cfg.media+cfg.movie;
+      // Set the initial mode just once. Play, pause and seeking respect the viewer's choice.
+      captions.track.mode = 'showing';
+      // Call play in the poster's click handler, without awaiting a route or metadata.
+      video.play().catch(err=>{
+        if (active('direct') && err.name === 'NotAllowedError') track('error',{reason:'play-blocked'});
+      });
+    }
+    function fallback(reason) {
+      if (!active('youtube')) return;
+      const frame = stage.querySelector('iframe');
+      // Some failed native Play attempts (e.g. error 150) never report BUFFERING.
+      const activated = youtubeReady && !requested && frame && document.activeElement === frame &&
+        navigator.userActivation && navigator.userActivation.isActive;
+      const play = reason === 'manual' || wantsPlayback || !!activated;
+      if (reason !== 'manual') track('error',{reason});
+      track('fallback',{reason,play});
+      if (play) {
+        direct();
+      } else {
+        // A failure while preparing YouTube must never start an unsolicited video.
+        mode = 'route';
+        clearTimeout(timer);
+        if (stage.querySelector('.disc-watch')) return;
+        dispose();
+        poster(direct);
+      }
+    }
+    function youtube() {
+      if (!active('route')) return;
+      mode = 'youtube';
+      timer = setTimeout(()=>fallback('load-timeout'),8000);
+      loadDiscYouTube().then(YT=>{
+        if (!active('youtube')) return;
+        // Don't replace a button between pointer-down and click, or under keyboard focus.
+        if (stage.querySelector('.disc-watch:is(:focus,:active)')) {
+          mode = 'route';
+          clearTimeout(timer);
+          return;
+        }
+        alternative.hidden = false;
+        const frame = document.createElement('div');
+        stage.replaceChildren(frame);
+        player = new YT.Player(frame,{
+          host:'https://www.youtube.com',
+          videoId:cfg.youtube,
+          playerVars:{autoplay:0,playsinline:1,rel:0,hl:lang,cc_lang_pref:lang,cc_load_policy:1,origin:location.origin},
+          events:{
+            onReady(e) {
+              if (!active('youtube')) return;
+              youtubeReady = true;
+              clearTimeout(timer);
+              e.target.getIframe().title = cfg.title;
+              track('ready',{loadMs:Math.round(performance.now()-prepared),preloaded:true});
+            },
+            onStateChange(e) {
+              if (!active('youtube')) return;
+              const state = YT.PlayerState;
+              if (e.data === state.BUFFERING || e.data === state.PLAYING) {
+                intent();
+                wantsPlayback = true;
+                if (!requested) requested = performance.now();
+                clearTimeout(timer);
+                if (e.data === state.PLAYING) playing();
+                else timer = setTimeout(()=>fallback('buffer-timeout'),12000);
+              } else if (e.data === state.PAUSED || e.data === state.ENDED) {
+                wantsPlayback = false;
+                clearTimeout(timer);
+                if (e.data === state.ENDED) track('finish');
+              }
+            },
+            onError(e) { fallback('youtube-'+e.data); }
+          }
+        });
+      }).catch(()=>fallback('api'));
+    }
+
+    alternative.onclick = () => fallback('manual');
+    window.addEventListener('pagehide', close);
+    // The video choice is independent of checkout routing.
+    function hint(host) {
+      return fetch('https://'+host+'.disc-test.org/video-route',{
+        credentials:'omit',signal:route.signal,referrerPolicy:'no-referrer'
+      }).then(r=>r.ok ? r.text() : Promise.reject()).then(text=>{
+        const choice = text.trim();
+        if (choice!=='direct' && choice!=='youtube') throw Error('Unknown video route');
+        return choice;
+      });
+    }
+    function choose(choice) {
+      if (!active('route') || route.signal.aborted) return;
+      clearTimeout(timer);
+      clearTimeout(backup);
+      route.abort();
+      if (choice === 'youtube') youtube();
+    }
+    function prepare() {
+      if (!active('route')) return;
+      prepared = performance.now();
+      backup = setTimeout(()=>{
+        if (active('route')) hint('api2').then(choose,()=>{});
+      },400);
+      timer = setTimeout(()=>choose('youtube'),2000);
+      hint('api1').then(choose,()=>{});
+    }
+    if (immediate) return direct();
+    // An early tap or a direct region uses the local poster and starts MP4 immediately.
+    // Once YouTube is embedded, its own Play button is the only one in the frame.
+    poster(direct);
+    if (!cfg.youtube) return;
+    if (!window.IntersectionObserver) return prepare();
+    // A clipped YouTube frame can take focus without starting on a mobile tap.
+    // Keep the playable poster until the whole player is in view.
+    visibility = new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].intersectionRatio < 0.99) return;
+      visibility.disconnect();
+      prepare();
+    },{threshold:0.99});
+    visibility.observe(stage);
+  }
+}
+var discYouTubeReady;
+function loadDiscYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!discYouTubeReady) discYouTubeReady = new Promise((resolve,reject)=>{
+    const script = document.createElement('script');
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    script.onerror = () => { discYouTubeReady = null; script.remove(); reject(); };
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+  return discYouTubeReady;
+}
+
+(function bindTemperamentGuide(cfg, lang, escape) {
+  const view = document.getElementById('tpVideo');
+  const about = document.getElementById('tp-home');
+  if (!view || !about || !window.AbortController) return;
+  function refresh() {
+    if (about.hidden) {
+      view.replaceChildren();
+    } else if (!view.firstChild) {
+      const film = makeFilm(cfg, escape);
+      view.appendChild(film);
+      startFilm(cfg, film, view, lang, escape, 'temperament');
+    }
+  }
+  new MutationObserver(refresh).observe(about, {attributes:true, attributeFilter:['hidden']});
+  refresh();
+})({"youtube":"","media":"https://storage.yandexcloud.net/selfmio-disc-test-video/temperament/zh/1.2/","movie":"temperament.mp4","captions":"temperament.zh.vtt","poster":"temperament-zh-1.2.webp","duration":"1:20","watch":"如何进行气质类型测试","title":"如何进行气质类型测试","summary":"40道题 · 4个步骤","subtitleLanguage":"简体中文","loading":"正在加载视频…","unavailable":"视频暂时无法播放","alternative":"不通过 YouTube 观看","retry":"重试"},"zh",esc);
+})();
+
 /* Первый блок теста в статье (#embedTest, с 2026-10-26; build.js → embedTest): выбор устроен как в тесте (по одному в каждой колонке).
    «Продолжить тест» кладёт ответ в disc.progress (как сам тест, только в браузере; на сервер ничего не уходит) с пометкой from — страница,
    откуда пришли, — и ведёт на главную с #test: там тест открывается на блоке 2, засчитываются старт и цели start / embed-start.

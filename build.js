@@ -2003,6 +2003,8 @@ for (const L of locales) {
       const fmtT = (str, v) => String(str).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
       if (C.temperament) {
         writeContentPage(L, 'temperament/', temperament.page(L, escFull, bigfiveCss));
+        const poster=require('./src/test-video/temperament')(L.lang)?.poster;
+        if (poster) fs.copyFileSync(path.join(SRC,'test-video',poster),path.join(OUT,pathOf(L.lang),'temperament',poster));
         const {pages,size}=paperFiles['temperament-test-'+L.lang+'.pdf'];
         const form=makePaper('temperament','../../',fmtT(B.paper.meta,{pages,size:fmtSize(size)}));
         for (const [slug, article] of temperament.guides(L, escFull, bigfiveCss, form))

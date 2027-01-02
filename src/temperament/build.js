@@ -29,6 +29,7 @@ function page(L, esc, bigfiveCss) {
   });
   const image=result.match(/<figure[\s\S]*?<\/figure>/)[0].replaceAll('tp-fade','tp-intro-fade').replaceAll('tp-pine','tp-intro-pine')
     .replaceAll('tp-land','tp-intro-land').replaceAll('tp-sky','tp-intro-sky').replaceAll('tp-mist','tp-intro-mist');
+  const video=require('../test-video/temperament')(L.lang);
   const content=`<section id="tp-home">
     <h1>${esc(t.name)}</h1>
     <div class="tp-invitation"><p class="lead">${esc(t.lead)}</p>${image}</div>
@@ -36,7 +37,7 @@ function page(L, esc, bigfiveCss) {
     <p id="tp-notice" class="small" role="status" hidden></p>
     <div id="tp-actions" class="tp-start"><button class="btn" id="tp-start" type="button" disabled>${esc(t.start)}</button></div>
     <p class="small" id="tp-privacy">${esc(t.privacy)}</p>
-    ${require('../test-guide').preview(L,'temperament',esc)}
+    ${require('../test-guide').preview(L,'temperament',esc)}${video ? '\n    '+video.html : ''}
     <h2>${esc(t.more)}</h2><p>${esc(t.resultInfo)}</p><p>${esc(t.introNext)} <a href="../big-five/">${esc(B.h1)}</a></p>
     ${guide(L).directory(t,esc)}
     ${L.content.hrKits ? `<p class="no-print"><a href="facilitator-kit/">${esc(L.content.hrKits.tempo.name)}</a></p>` : ''}
@@ -59,10 +60,10 @@ function page(L, esc, bigfiveCss) {
     application:{applicationCategory:'LifestyleApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}, privateInputs:true,noDate:true,
     freeTest:true,footer:t.footer,privacy:t.footPrivacy,
     title:t.title,description:t.description,crumbs:[{name:L.ui['nav.tests'],href:'../tests/',sub:'tests/'},{name:t.name}],
-    files:['build.js','result.html','result.css','flow.js','flow.css','result.js','start.js','guide.js','localize.js',L.lang==='ru'?'guide.ru.json':'lang/'+L.lang+'.json','guide.css'].map(x=>'src/temperament/'+x).concat('src/bigfive.js'),
-    testCopy:literal([items,scale,labels]),content,css:[bigfiveCss,read('result.css'),read('flow.css'),read('guide.css')].join('\n'),
+    files:['build.js','result.html','result.css','flow.js','flow.css','result.js','start.js','guide.js','localize.js',L.lang==='ru'?'guide.ru.json':'lang/'+L.lang+'.json','guide.css'].map(x=>'src/temperament/'+x).concat('src/bigfive.js',video?.files || []),
+    testCopy:literal([items,scale,labels]),content,css:[...(video ? [video.css] : []),bigfiveCss,read('result.css'),read('flow.css'),read('guide.css')].join('\n'),
     pageJs:[bf.toString(),read('flow.js'),read('result.js'),read('start.js'),
-      'startTemperament('+literal(labels)+','+literal(test)+');'].join('\n')};
+      'startTemperament('+literal(labels)+','+literal(test)+');',...(video ? [video.js] : [])].join('\n')};
 }
 function prepare(L) {
   require('./localize').localize(L);
