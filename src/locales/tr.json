@@ -468,7 +468,7 @@
       "nav": "Meslek seçimi",
       "name": "Mesleki ilgi testi",
       "title": "Ücretsiz mesleki ilgi testi ile meslekleri keşfedin",
-      "description": "Beş dakikada 30 etkinliği değerlendirin. Altı alandaki ilgi düzeyinizi ve üç meslek önerisini görün, kısa bir uygulama yapın. Ücretsiz, üyelik gerektirmez.",
+      "description": "Beş dakikada 30 etkinliği değerlendirin. Altı ilgi alanındaki puanlarınızı görün, üç mesleği tanıyın ve kısa bir alıştırmayı deneyin. Ücretsizdir, üyelik gerektirmez.",
       "home": {
         "name": "Mesleki ilgi testi",
         "text": "Hangi işleri yapmaktan keyif alırsınız? 5 dakikada 30 etkinliği değerlendirin, ilgi alanlarınızı bir araya getiren meslekleri keşfedin.",
@@ -478,15 +478,15 @@
         "text": "Hangi etkinliklerin size keyif verdiğini ve hangi mesleklerde bir araya geldiğini görün. Sonunda evde deneyebileceğiniz kısa bir görev sizi bekliyor.",
         "facts": [
           "30 soru · yaklaşık 5 dakika",
-          "6 ilgi alanı yönü",
-          "Ücretsiz, kayıt yok"
+          "6 ilgi alanı",
+          "Ücretsiz, kayıt gerekmez"
         ],
         "button": "Teste başla",
-        "more": "Bu nasıl çalışır",
+        "more": "Test nasıl işliyor?",
         "choose": "Bir meslek seçmek veya iş değiştirmek istiyorsanız mesleki ilgi testiyle başlayın. Sonuçlar, sevdiğiniz etkinliklerin hangi işlerde karşınıza çıkacağını gösterir."
       },
       "headline": "Nasıl bir iş yapmaktan keyif alırsınız?",
-      "lead": "30 etkinliğin her birine ne kadar ilgi duyduğunuzu belirtin. Sonuçta üç meslek önerisi ve 20 dakikalık bir uygulama sizi bekliyor.",
+      "lead": "30 etkinliğin her birine ne kadar ilgi duyduğunuzu belirtin. Sonunda üç meslek önerisi ve 20 dakikalık bir alıştırma sizi bekliyor.",
       "facts": [
         "30 soru",
         "5 dakika",
@@ -510,20 +510,20 @@
           "Test, John Holland’ın mesleki ilgi modeline (RIASEC) dayanır. Soruları, açıklamaları ve alıştırmaları kendimiz hazırladık. Bu dildeki sürümün geçerliliği henüz araştırılmadı."
         ],
         [
-          "Deneyimim yoksa nasıl cevap veririm?",
-          "Zamanın ve öğrenme imkânınız olduğunu hayal edin. Şu an başlangıç bilmediğinizi varsayarak, o işin size ne kadar ilginç geleceğini değerlendirin."
+          "Deneyimim yoksa nasıl yanıt vermeliyim?",
+          "Öğrenmek için zamanınız ve imkânınız olduğunu düşünün. Nereden başlayacağınızı henüz bilmeseniz bile etkinliğin kendisinin ne kadar ilginizi çektiğini değerlendirin."
         ],
         [
           "Puanlar nasıl hesaplanır?",
-          "Her etkinliğe 0 ile 4 arasında puan verirsiniz. Her alanda beş etkinlik olduğu için en yüksek puan 20’dir. İlk iki alanın puanı 10’u ve üçüncü alanın puanını geçiyorsa bu iki alan öne çıkar. Diğer durumlarda seçiminizi netleştirmeniz istenir."
+          "Her etkinliğe 0 ile 4 arasında puan verirsiniz. Her alanda beş etkinlik olduğu için en yüksek puan 20’dir. İlk iki alanın puanı 10’u ve üçüncü alanın puanını geçiyorsa bu iki alan öne çıkar. Diğer durumlarda seçiminizi netleştirmeniz istenir. Ücretsiz sonucunuzda üç meslek önerisi ve 20 dakikalık bir alıştırma yer alır."
         ],
         [
           "Sonuçtan ne öğrenebilirim?",
-          "Şu an sizi çeken işleri gösterir. Test yetenekleri ölçmez ve işi yapabileceğinizi belirlemez. Meslek seçmeden önce tipik bir görev deneyin ve bir uzmanla konuşun."
+          "Şu anda hangi etkinliklerin ilginizi çektiğini gösterir. Test yeteneklerinizi ölçmez veya bir işte başarılı olup olmayacağınızı belirlemez. Mesleğinizi seçmeden önce o mesleğe özgü bir görevi deneyin ve bu işi yapan biriyle konuşun."
         ],
         [
           "Cevaplarım nerede saklanıyor?",
-          "Testi geçerken ve ücretsiz sonucu görüntülerken cevaplar tarayıcınızda kalır. Ödeme yaparken rapor için isim, e-posta, cevaplar, seçilen alanlar ve süre verirsiniz. Sonuç istediğiniz zaman silinebilir."
+          "Testi çözerken ve ücretsiz sonucunuzu görüntülerken yanıtlarınız tarayıcınızda kalır. Sonucu e-postayla almak isterseniz e-posta adresiniz ve altı alanın toplam puanları bize iletilir. Ücretli raporu sipariş ettiğinizde adınızı, e-posta adresinizi, 30 yanıtınızı, seçtiğiniz alanları ve testi tamamladığınız zamanı bizimle paylaşırsınız. Sonucu istediğiniz zaman tarayıcınızdan silebilirsiniz."
         ],
         [
           "Kişisel rapor nasıl alınır?",
@@ -531,61 +531,61 @@
         ]
       ],
       "footer": "Meslek seçimi · 30 soru",
-      "privacy": "Ücretsiz sonuç tarayıcıda saklanır. PDF siparişi verdiğimizde rapor hazırlamak ve göndermek için verilerinizi alıyoruz.",
+      "privacy": "Ücretsiz sonuç tarayıcınızda saklanır. Sonucu e-postayla almak isterseniz e-posta adresiniz ve altı alanın toplam puanları bize iletilir. Rapor sipariş ettiğinizde raporu hazırlayıp göndermek için adınızı, e-posta adresinizi, 30 yanıtınızı, seçtiğiniz alanları ve testi tamamladığınız zamanı alırız.",
       "startOver": "Yeniden başla",
       "forget": "Cevapları sil",
       "confirm": "Bu cihazdaki kayıtlı cevapları ve sonucu silmek istiyor musunuz?",
-      "storageOff": "Tarayıcı depolama alanı kullanılamıyor. Sayfayı yenmeden testi geçin.",
-      "changed": "Cevaplar başka sekmede değişti. En son sürümü görmek için sayfayı yenileyin.",
+      "storageOff": "Tarayıcınız yanıtları kaydedemiyor. Sayfayı yenilemeden testi tamamlayın.",
+      "changed": "Yanıtlarınız başka bir sekmede değişti. Güncel yanıtları görmek için sayfayı yenileyin.",
       "reload": "Sayfayı yenile",
       "noscript": "Teste başlamak için tarayıcınızda JavaScript’i etkinleştirin.",
       "question": "Soru {n} / 30",
       "prompt": "Bu etkinlik ne kadar ilginizi çekiyor?",
-      "hint": "Henüz nasıl yapacağınızı bilmeseniz de bu etkinliği denemek isteyip istemediğinizi düşünün.",
+      "hint": "Henüz nasıl yapacağınızı bilmeseniz bile etkinliğin kendisine ne kadar ilgi duyduğunuzu değerlendirin.",
       "options": [
         "Hiç ilgimi çekmiyor",
         "Pek ilgimi çekmiyor",
         "Emin değilim",
-        "İlgimi çekiyor",
+        "Biraz ilgimi çekiyor",
         "Çok ilgimi çekiyor"
       ],
       "back": "Geri",
       "next": "İleri",
       "pause": "Ara ver",
       "modify": "Cevapları değiştir",
-      "review": "Değerlendirmeyi değiştirmek için bir aktivite seçin",
+      "review": "Puanınızı değiştirmek için bir etkinlik seçin",
       "return": "Sonuca geri dön",
       "summary": "Mesleki ilgi alanlarınız",
       "flat": "Tüm alanların puanı eşit",
       "many": "Birden fazla alan ilk sırada",
       "weak": "Henüz belirgin bir ilgi alanı yok",
-      "weakText": "Hiçbir alan 20 üzerinden 10'dan fazla puan alamadı. Belki aktiviteler arasında sizi ilgilendiren bir şey yoktu. Son bir ayda neyin keyifle yaptığınızı hatırlayın ve aşağıdaki alanlarla karşılaştırın.",
-      "flatText": "Bu yanıtlarla tek bir alan belirleyemiyoruz. Şu anda deneyim olmasa bile denemek istediğiniz şeyleri hatırlayın.",
-      "manyText": "Üç veya daha fazla alan aynı maksimum puanı aldı. Hangi iki alana daha yakından tanıkmak istersiniz?",
+      "weakText": "Hiçbir alandaki puanınız 20 üzerinden 10’u geçmedi. Belki de bu etkinlikler arasında sizi heyecanlandıran bir şey yoktu. Son bir ayda neleri keyifle yaptığınızı hatırlayın ve bunları aşağıdaki alanlarla karşılaştırın.",
+      "flatText": "Bu yanıtlara göre tek bir alan öne çıkmıyor. Henüz deneyiminiz olmasa bile neleri denemek istediğinizi düşünün.",
+      "manyText": "En az üç alan aynı puanla ilk sırayı paylaşıyor. Hangi iki alanı daha yakından tanımak istersiniz?",
       "scores": "İlgi profili",
       "scoreLabel": "/ 20",
-      "scoresNote": "Altı ilgi alanının her biri için beş etkinliğe verdiğiniz puanları topluyoruz. Her etkinlik 0 ile 4 arasında puanlanıyor. Toplam yükseldikçe ilginiz de artıyor. Test yeteneklerinizi ölçmüyor.",
+      "scoresNote": "Altı ilgi alanının her biri için beş etkinliğe verdiğiniz puanları topluyoruz. Her etkinlik 0 ile 4 arasında puanlanıyor. Yüksek puan, o alana daha fazla ilgi duyduğunuzu gösteriyor. Test yeteneklerinizi ölçmüyor.",
       "pairTitle": "Deneyebileceğiniz üç meslek",
-      "pairHint": "Bu mesleklerde iki ana ilginiz birleşmiştir.",
-      "tieHint": "İkinci sırayı birden fazla alan paylaşmaktadır. Birinci alana ek olarak bunlardan birini seçin.",
-      "anyHint": "Şu anda size en çok ilgi çeken iki alanı seçin.",
+      "pairHint": "Bu meslekler en çok ilgi duyduğunuz iki alanı bir araya getiriyor.",
+      "tieHint": "Birden fazla alan ikinci sırayı paylaşıyor. İlk alanla birleştirmek istediğiniz alanı bunların arasından seçin.",
+      "anyHint": "Şu anda en çok ilginizi çeken iki alanı seçin.",
       "select": [
         "İlk alan",
         "İkinci alan"
       ],
       "try": "20 dakikalık bir deneme",
-      "after": "Bittiğinde, yarın mutlu bir şekilde tekrarlamak istediğiniz görevin ne kadarını yaptığınızı kendinize sorun.",
+      "after": "Bitirdiğinizde kendinize şu soruyu sorun. Görevin hangi bölümünü yarın keyifle tekrarlardınız?",
       "bfEyebrow": "Ücretsiz test",
       "bfHeading": "Nasıl bir ortamda daha rahat çalışırsınız?",
-      "bfLead": "Seçtiğiniz meslekte sıradan bir günü düşünün. İnsanlarla ne kadar iletişim kurmak istersiniz? Planlar değiştiğinde ne hissedersiniz? Büyük Beşli testi, size uygun çalışma temposunu ve stresle nasıl başa çıktığınızı anlamanıza yardımcı olur.",
+      "bfLead": "Seçtiğiniz meslekte sıradan bir günü düşünün. İnsanlarla ne kadar iletişim kurmak istersiniz? Planlarınızı kolayca değiştirebilir misiniz? Büyük Beşli testi, size uygun çalışma temposunu ve stresle nasıl başa çıktığınızı anlamanıza yardımcı olur.",
       "bfButton": "Büyük Beşli testini çöz",
       "bfMeta": "100 yeni soru · yaklaşık 15 dakika · ücretsiz",
       "print": "PDF olarak kaydet",
       "groups": {
         "R": {
           "name": "Uygulamalı işler",
-          "brief": "Malzemeleri toplamak, onları tamir etmek ve işlemlerle uğraşmak.",
-          "detail": "Elinizden gelenle bir şeyi toplamak, denemek ve iyileştirmek istediğiniz somut bir sonuç görmek sizi mutlu eder. Kendi ellerinizle bir şeyi toplamak, deneyimlemek ve geliştirmek isteyeceğiniz görevleri arayın.",
+          "brief": "Parçaları birleştirmek, onarım yapmak ve malzemelerle çalışmak.",
+          "detail": "Emeğinizin somut sonucunu görmekten hoşlanıyorsunuz. Kendi ellerinizle bir şeyler yapıp bunları deneyebileceğiniz ve geliştirebileceğiniz görevler arayın.",
           "items": [
             "Teknik çizime bakarak bir maketin parçalarını birleştirmek",
             "Kalıba göre kumaş kesip çanta dikmek",
@@ -593,12 +593,12 @@
             "Toprağı hazırlayıp bitkileri başka bir yere dikmek",
             "Ses kayıt ekipmanını ayarlamak"
           ],
-          "title": "El yapımı işler yapmak"
+          "title": "Kendi ellerinizle bir şeyler yapmak"
         },
         "I": {
           "name": "Araştırma",
-          "brief": "Patronları bulmak ve varsayımları test etmek.",
-          "detail": "Henüz kesin cevabı olmayan sorulara ilgi duyuyorsunuz. Bilgileri karşılaştırıp açıklamaları doğrulamak gerektiren işlerde keyif alabilirsiniz.",
+          "brief": "Örüntüleri bulmak ve varsayımları sınamak.",
+          "detail": "Henüz kesin bir yanıtı olmayan sorular ilginizi çekiyor. Verileri karşılaştırıp olası açıklamaları sınadığınız bir işten keyif alabilirsiniz.",
           "items": [
             "Bir semtte havanın neden diğerine göre daha temiz olduğunu araştırmak",
             "Satışlardaki ani düşüşün nedenini verilerden bulmak",
@@ -606,27 +606,27 @@
             "Görgü tanıklarının anlattıklarını karşılaştırarak olayların sırasını belirlemek",
             "Bir uygulamanın güncellemeden sonra neden yavaşladığını araştırmak"
           ],
-          "title": "Cevapları bulmak"
+          "title": "Yanıt aramak"
         },
         "A": {
           "name": "Yaratıcılık",
-          "brief": "Görseller, hikayeler ve yeni çözümler üretmek.",
-          "detail": "Bir fikri kendi özgün yollarla ifade etmek ilginizi çekiyor. Birden fazla seçenek sunup en iyisini tamamlanmış bir ürüne dönüştürmek gerektiren görevlere bakabilirsiniz.",
+          "brief": "Görseller, hikâyeler ve yeni çözümler üretmek.",
+          "detail": "Bir fikri kendinize özgü bir şekilde ifade etmek hoşunuza gidiyor. Birkaç seçenek sunup en iyisini geliştirerek tamamlayabileceğiniz görevleri değerlendirin.",
           "items": [
-            "Sevdiğim bir kitap için kapak tasarlamak",
+            "En sevdiğim kitap için bir kapak tasarlamak",
             "Kısa bir video senaryosu yazmak",
             "Bir kafenin iç mekânı için renk ve malzeme seçmek",
-            "Bir oyun için ses efektleri hazırlamak",
+            "Bir oyunun ses tasarımını yapmak",
             "Bir şehrin tarihini sergide anlatmanın sıra dışı bir yolunu bulmak"
           ],
           "title": "Yeni şeyler yaratmak"
         },
         "S": {
           "name": "Başkalarına yardım",
-          "brief": "Bilgi vermek, desteklemek ve tecrübe paylaşmak.",
-          "detail": "Başkasının katılımı sayesinde yeni bir konuda anladığını veya yeni bir beceri kazandığını görmek sizin için önemlidir. Canlı geri bildirimle çalışmaya dikkat edin.",
+          "brief": "Anlatmak, destek olmak ve deneyim paylaşmak.",
+          "detail": "Birinin sizin yardımınızla bir konuyu kavradığını veya yeni bir beceri edindiğini görmek sizin için önemli. Doğrudan geri bildirim alabileceğiniz işleri değerlendirin.",
           "items": [
-            "İşe yeni başlayan birinin ilk gününe uyum sağlamasına yardımcı olmak",
+            "İşe yeni başlayan birinin ilk gününde iş ortamına alışmasına yardımcı olmak",
             "Zor bir konuyu bir öğrenciye basit bir örnekle anlatmak",
             "Kararından emin olamayan birini dinleyip seçeneklerini değerlendirmesine yardımcı olmak",
             "Yaşlı birine görüntülü arama yapmayı göstermek",
@@ -637,7 +637,7 @@
         "E": {
           "name": "Girişimcilik",
           "brief": "İnsanları bir araya getirmek ve fikirleri öne çıkarmak.",
-          "detail": "İnsanları ikna etmek ve kararlar vermek sizin için ilginçtir. Çok fazla iletişim kuracağınız ve fikirlerinizi savunan işlerde çalışmayı gözden geçirin.",
+          "detail": "İnsanları ikna etmek ve karar vermek ilginizi çekiyor. İş ortaklarıyla sık sık görüşüp kendi fikirlerinize destek bulabileceğiniz işleri değerlendirin.",
           "items": [
             "Bir iş ortağını yeni bir projeyi desteklemeye ikna etmek",
             "Küçük bir işletme kurmak için ekip oluşturmak",
@@ -645,12 +645,12 @@
             "Bir proje yarışmasında fikrimi sunmak",
             "Yeni bir ürünün ilk müşterilerini bulmak"
           ],
-          "title": "Fikirler öne sürmek"
+          "title": "Fikirlere destek bulmak"
         },
         "C": {
           "name": "Organizasyon",
           "brief": "Planlamak, kontrol etmek ve detaylara dikkat etmek.",
-          "detail": "Dağınık bilgileri anlaşılır bir sisteme dönüştürmeyi seviyor musunuz? Detaylara, planlı sıraya ve hassasiyete bağlı sonuçları bulmak istediğiniz görevleri arayın.",
+          "detail": "Dağınık bilgileri anlaşılır bir düzene koymayı seviyorsunuz. Sonucun titizliğe, iyi bir planlamaya ve ayrıntılara gösterilen özene bağlı olduğu görevler arayın.",
           "items": [
             "Herkesin uygun olduğu saatlere göre toplantı takvimi hazırlamak",
             "Fişlerdeki tutarlarla tablodaki harcamaları karşılaştırmak",
@@ -658,12 +658,12 @@
             "Sipariş listesinde eksik veya tekrarlanan kayıtları bulmak",
             "Başvuru sürecini adım adım anlatan bir kılavuz hazırlamak"
           ],
-          "title": "Sıvıya gelmek, düzenli hale getirmek"
+          "title": "Düzen kurmak"
         }
       },
       "pairs": {
         "RI": [
-          "Şeylerin nasıl çalıştığını anlamak",
+          "Nesnelerin nasıl çalıştığını anlamak",
           [
             "Test mühendisi",
             "Prototipi farklı yükler altında test eder ve arızanın nedenini bulur."
@@ -676,85 +676,85 @@
             "Kalite kontrol laborantı",
             "Malzeme örneklerini hazırlar, testler yapar ve sonuçları karşılaştırır."
           ],
-          "Kağıttan iki farklı şekilli köprü yapın. Her birinin kaç adet aynı parayı kaldırdığını kontrol edin. Bir detayı değiştirip deneyi tekrarlayın."
+          "Kâğıdı katlayarak farklı şekillerde iki köprü yapın. Aynı türden madeni paraları köprülerin üzerine teker teker koyun. Her köprü kaç tane madeni para taşıyabiliyor? Bir ayrıntıyı değiştirip deneyi tekrarlayın."
         ],
         "RA": [
-          "Fikir üretmek ve el yapımı yapmak",
+          "Tasarlamak ve kendi ellerinizle üretmek",
           [
             "Endüstriyel tasarımcı",
-            "Ürün formlarını tasarlar ve prototip üzerinde kullanımını kontrol eder."
+            "Bir ürünün biçimini tasarlar ve nasıl kullanıldığını maket üzerinde dener."
           ],
           [
-            "Dekoratör",
-            "Çekim veya sahne için taslaklar çizer ve dekorasyonları hazırlar."
+            "Sahne ve set dekoratörü",
+            "Film çekimleri veya tiyatro oyunları için eskizler çizer ve dekorları kurar."
           ],
           [
             "Seramik sanatçısı",
             "Sofra eşyaları tasarlar, kile biçim verir ve sır seçer."
           ],
-          "Büyük kağıt parçasından telefon standı yapın. Sabitliğini kontrol edin ve detek ekmeden şeklini nasıl değiştirebileceğinizi düşünün."
+          "Bir yaprak kâğıttan telefon standı yapın. Dengede durup durmadığını kontrol edin. Yeni bir parça eklemeden şeklini nasıl değiştirebilirsiniz?"
         ],
         "RS": [
-          "Pratikte insanlara yardım etmek",
+          "İnsanlara uygulamalı destek vermek",
           [
-            "Mesleki eğitim uzmanı",
+            "Mesleki eğitimde usta öğretici",
             "İş tekniklerini gösterir ve öğrencilere aletleri kullanmayı öğretir."
           ],
           [
             "Uyarlanmış beden eğitimi öğretmeni",
-            "İnsanın yeteneklerine uygun egzersizler seçer ve hareketleri gösterir."
+            "Egzersizleri kişinin yapabileceklerine göre seçer ve hareketlerin nasıl yapılacağını gösterir."
           ],
           [
             "Ortez teknisyeni",
             "Kişiye özel ortezler üretir ve nasıl kullanılacağını gösterir."
           ],
-          "Bilinen bir aleti seçin. Başkalarına basit bir görevi nasıl yapacağını gösterin, ardından kişiye tek başına tekrar etmesini sağlayın. Hangi aşamada yardım gerekti?"
+          "Kullanmayı bildiğiniz bir alet seçin. Birine bu aletle basit bir işin nasıl yapıldığını gösterin. Ardından aynı işi kendi başına yapmasını isteyin. Hangi aşamada yardıma ihtiyaç duydu?"
         ],
         "RE": [
-          "Fikirden hayata geçmeye kadar projeyi yönetmek",
+          "Bir projeyi fikir aşamasından uygulamaya kadar yönetmek",
           [
             "Atölye şefi",
-            "Siparişleri düzenler ve ustaların teknik sorunları çözmelerine yardımcı olur."
+            "Sipariş koşullarını müşterilerle görüşür ve ustaların teknik sorunları çözmesine yardımcı olur."
           ],
           [
             "Satış mühendisi",
-            "Müşteri için uygun ekipman seçip, nasıl çalıştığını gösterir."
+            "Müşterinin ihtiyacına uygun ekipmanı seçer ve nasıl çalıştığını gösterir."
           ],
           [
             "Fırın yöneticisi",
             "Üretimi planlar, vardiyadaki görevleri dağıtır ve müşterilerle siparişleri netleştirir."
           ],
-          "Örneğin, bir raf montajı yaptınız. Planı çıkarın, araçları seçin ve müşteriye iki çözüm seçeneği içeren kısa bir mesaj gönderin."
+          "Bir müşterinin sizden bir raf ünitesi kurmanızı istediğini düşünün. Kısa bir plan hazırlayın, gerekli aletleri seçin ve müşteriye iki seçenek sunan kısa bir teklif yazın."
         ],
         "RC": [
           "İşi düzenlemek ve kaliteyi denetlemek",
           [
             "Bakım teknisyeni",
-            "Mekanizmaları periyodik olarak kontrol eder, parçaları değiştirir ve çalışma defterini tutar."
+            "Makineleri bakım takvimine göre kontrol eder, parçaları değiştirir ve yaptığı işlemleri kaydeder."
           ],
           [
             "Depo ve lojistik uzmanı",
-            "Ürünleri depolama yerlerine dağıtır ve hareketlerini izler."
+            "Ürünleri depoda uygun yerlere yerleştirir ve stok hareketlerini takip eder."
           ],
           [
             "Kalite kontrol uzmanı",
-            "Giysileri kalıpla karşılaştırır ve dikiş kusurlarını kaydeder."
+            "Bitmiş giysilerin ölçülerini kalıpla karşılaştırır ve dikiş kusurlarını kaydeder."
           ],
-          "Sık kullandığınız beş nesneyi seçin. Durumlarını kontrol edin, temizlenmesi, onarılması veya değiştirilmesi gerekenleri ve bunu ne zaman yapmak gerektiğini bir tabloya dökün."
+          "Sık kullandığınız beş eşya seçin. Durumlarını kontrol edin. Hangisini ne zaman temizlemek, onarmak veya değiştirmek gerektiğini bir tabloya yazın."
         ],
         "IA": [
           "Keşfetmek ve yaratmak",
           [
             "Arayüz tasarımcısı",
-            "Kullanıcıların uygulamada nerede takıldığını gözlemleyip, daha anlaşılır ekran tasarımları üretir."
+            "Kullanıcıların uygulamada nerede takıldığını gözlemler ve daha anlaşılır bir ekran tasarlar."
           ],
           [
             "Bilim muhabiri",
-            "Gerçekleri kontrol eder ve karmaşık araştırmaları heyecan verici hikayelere dönüştürür."
+            "Araştırmalardaki bilgileri doğrular ve karmaşık konuları ilgi çekici hikâyelerle anlatır."
           ],
           [
             "Veri görselleştirme uzmanı",
-            "Sayılardaki desenleri arar ve grafiklerle haritalarla gösterir."
+            "Sayılardaki örüntüleri bulur ve bunları grafikler ve haritalar yardımıyla gösterir."
           ],
           "Kullanırken zorlandığınız bir uygulama ekranını düşünün. Kafanızı karıştıran üç ayrıntıyı not edin ve ekranı kâğıt üzerinde yeniden tasarlayın. Çizimi bir arkadaşınıza gösterin. Yardım almadan işlemi tamamlayabiliyor mu?"
         ],
@@ -762,103 +762,103 @@
           "İnsanları anlamak ve çözümler bulmak",
           [
             "Kullanıcı deneyimi araştırmacısı",
-            "Mülakatlar yapar, tekrarlayan zorlukları fark eder ve iyileştirme önerileri sunar."
+            "Kullanıcılarla görüşür, tekrarlanan sorunları belirler ve çözüm önerileri sunar."
           ],
           [
             "Eğitim programı geliştirme uzmanı",
-            "Öğrencilerin nerede kaybolduğunu araştırır ve farklı anlatım yolları seçer."
+            "Öğrencilerin konuyu takip etmekte nerede zorlandığını araştırır ve farklı anlatım yolları bulur."
           ],
           [
             "Kariyer danışmanı",
-            "Bir kişinin deneyimini analiz eder ve meslek gereksinimleriyle eşleştirir."
+            "Kişinin deneyimlerini gözden geçirmesine ve farklı mesleklerin gereklilikleriyle karşılaştırmasına yardımcı olur."
           ],
-          "Birine yeni bir şey öğrendiği son kez nasıl olduğunu sorun. Üç detay sorusu sorun, temel engeli bulun ve aşma yolunu önerin."
+          "Bir tanıdığınızdan en son yeni bir şey öğrenirken neler yaşadığını anlatmasını isteyin. Ayrıntıları öğrenmek için üç soru sorun, en büyük engeli belirleyin ve bunu aşmanın bir yolunu önerin."
         ],
         "IE": [
           "Veriye dayalı kararlar vermek",
           [
             "Ürün yöneticisi",
-            "Müşteri ihtiyaçları hipotezlerini test eder ve öncelikli geliştirilmesi gerekenleri belirler."
+            "Müşterilerin ihtiyaçlarıyla ilgili varsayımları sınar ve önce neyin geliştirileceğine karar verir."
           ],
           [
             "İşletme danışmanı",
-            "Şirketin zaman veya para kaybı yaptığını bulur ve değişim planını savunur."
+            "Şirketin nerede zaman veya para kaybettiğini belirler ve önerdiği değişiklikleri gerekçelendirir."
           ],
           [
             "Pazar araştırma analisti",
             "Rakipleri karşılaştırır ve yeni ürünün kimler için uygun olduğunu gerekçelendirir."
           ],
-          "Üç farklı teslimat hizmetini karşılaştırın. Müşteri için önemli bir kriter belirleyin. Hizmetlerden birinin sahibine iyileştirme önerin ve etkisini nasıl kontrol edileceğini açıklayın."
+          "Üç farklı teslimat hizmetini karşılaştırın. Müşteri için önemli bir kriter belirleyin. Bu hizmetlerden birini sunan firmaya bir iyileştirme önerin ve etkisinin nasıl ölçülebileceğini açıklayın."
         ],
         "IC": [
-          "Detaylarda desenler aramak",
+          "Ayrıntılardaki örüntüleri keşfetmek",
           [
             "Veri analisti",
-            "Temel rakamları kontrol eder, ilişkileri bulur ve raporlar hazırlar."
+            "Kaynak verileri kontrol eder, ilişkileri bulur ve raporlar hazırlar."
           ],
           [
             "Yazılım test uzmanı",
-            "Deneme senaryolarını hazırlar ve hataların hangi koşullarda ortaya çıktığını araştırır."
+            "Test senaryolarını hazırlar ve hataların hangi koşullarda ortaya çıktığını araştırır."
           ],
           [
             "Denetçi",
-            "Farklı kaynaklardaki kayıtları karşılaştırır ve tutarsızlıkların nedenlerini çözer."
+            "Farklı kaynaklardaki kayıtları karşılaştırır ve tutarsızlıkların nedenlerini araştırır."
           ],
-          "Arama formu için beş kontrol hazırlayın. Boş alan, yazım hatası ve aynı kelimenin farklı varyasyonlarını deneyin. Beklentilerinizle sonuçların nerede uyuşmadığını not edin."
+          "Bir web sitesinin arama kutusu için beş test senaryosu hazırlayın. Kutuyu boş bırakmayı, yazım hatası yapmayı ve aynı kelimenin farklı biçimlerini girmeyi deneyin. Hangi sonuçların beklentinizden farklı olduğunu not edin."
         ],
         "AS": [
-          "Görseller ve hikayelerle açıklamak",
+          "Görseller ve hikâyelerle anlatmak",
           [
             "Eğitim içeriği yazarı",
-            "Karmaşıkları, anlaşılır örnekler ve egzersizler dizisine dönüştürür."
+            "Karmaşık konuları anlaşılır örnekler ve alıştırmalarla adım adım açıklar."
           ],
           [
-            "Tasarım stüdyosu yöneticisi",
+            "Sanat atölyesi yöneticisi",
             "Etkinlikler tasarlar ve katılımcıların kendi ifade biçimlerini bulmalarına yardımcı olur."
           ],
           [
             "Müze eğitmeni",
             "Ziyaretçilerin koleksiyonu keşfetmelerine yardımcı olan geziler ve oyunlar oluşturur."
           ],
-          "Bilginiz olan bir konu seçin. Onu üç dakikada yeni başlayanlara anlatmak için bir benzetme, çizim ve küçük bir egzersiz hazırlayın."
+          "İyi bildiğiniz bir konuyu seçin. Konuyu yeni başlayan birine üç dakikada anlatmak için bir benzetme, bir çizim ve kısa bir alıştırma hazırlayın."
         ],
         "AE": [
-          "Yeni şeyler icat etmek ve kendinizi çekmek",
+          "Yeni fikirler üretmek ve başkalarına ilham vermek",
           [
             "Yaratıcı yapımcı",
-            "Proje fikrini oluşturur, ortakları arar ve ekibi toplar."
+            "Projenin ana fikrini geliştirir, iş ortakları arar ve ekibi kurar."
           ],
           [
             "Marka yöneticisi",
-            "Ürünün müşterilerde nasıl unutulmaz olacağını belirler ve tanıtımını düzenler."
+            "Ürünün müşterilerin aklında nasıl kalacağını belirler ve tanıtımını planlar."
           ],
           [
             "Sanat yönetmeni",
-            "Görsel stili belirler ve yaratıcı kararların anlamını ekip ve müşteriye açıklar."
+            "Görsel tarzı belirler ve yaratıcı kararların gerekçelerini ekibe ve müşteriye açıklar."
           ],
-          "Küçük bir şehir etkinliği tasarlayın. Ona bir isim verin, afişini hazırlayın ve potansiyel bir ortak için kısa bir konuşma yazın."
+          "Şehrinizde düzenlenebilecek küçük bir etkinlik düşünün. Bir ad bulun, afişini taslak olarak çizin ve olası bir iş ortağına hitaben bir dakikalık konuşma kaydedin."
         ],
         "AC": [
           "Karmaşık bilgileri şekillendirmek",
           [
             "Yayın tasarımcısı",
-            "Okunabilir bir sayfa sisteminde metni ve illüstrasyonları birleştirir."
+            "Metin ve görselleri sayfalara okumayı kolaylaştıracak şekilde yerleştirir."
           ],
           [
             "Teknik yazar",
-            "Talimatları oluşturur ve terimlerin ve adımların tutarlı olduğundan emin olur."
+            "Kullanım kılavuzları yazar, terimlerin ve işlem adımlarının tutarlı olmasını sağlar."
           ],
           [
             "Video editörü",
-            "Çekim parçalarını seçer, hikayeyi kurar ve saniyelere kadar ritmi ayarlar."
+            "Görüntüleri seçer, hikâyeyi kurgular ve kurgunun ritmini saniyesi saniyesine ayarlar."
           ],
-          "Uzun bir ilan veya tarif alın. Onu başlıklar, adımlar ve tek bir şemaya sahip bir sayfaya dönüştürün. Gerekli noktanın beş saniye içinde bulunabilir olup olmadığını kontrol edin."
+          "Uzun bir duyuru veya yemek tarifi seçin. Başlıklar, işlem adımları ve bir şema kullanarak metni tek sayfada düzenleyin. Aradığınız bilgiyi beş saniyede bulabiliyor musunuz?"
         ],
         "SE": [
           "Ortak bir amaç etrafında insanları birleştirmek",
           [
             "İş ortaklıkları yöneticisi",
-            "Her iki tarafın ilgi alanlarını belirler ve ortak projeler için anlaşma yapar."
+            "İki tarafın da beklentilerini öğrenir ve ortak projeler üzerinde anlaşmaya varır."
           ],
           [
             "İşe alım uzmanı",
@@ -866,31 +866,31 @@
           ],
           [
             "Gönüllü koordinatörü",
-            "Katılımcıları toplar, görevleri dağıtır ve ekibi destekler."
+            "Gönüllüleri projeye davet eder, görevleri dağıtır ve ekibi destekler."
           ],
-          "Mahalleniz için faydalı bir eylem planı oluşturun. Kimi ekibe davet edeceğinizi açıklayın ve bu kişilerin ilgi alanlarını dikkate alarak iki farklı davetiyeyi hazırlayın."
+          "Mahallenize yarar sağlayacak bir proje için kısa bir plan hazırlayın. Ekibe kimleri davet edeceğinizi belirtin ve bu kişilerin ilgi alanlarını dikkate alarak iki farklı davet metni yazın."
         ],
         "SC": [
-          "Başkalarına yardım düzenlemek",
+          "İnsanlara yönelik yardımı organize etmek",
           [
             "Eğitim koordinatörü",
-            "Programı hazırlar, öğrencileri rehberlik eder ve önemli aşamaları kaçırmalarını engeller."
+            "Eğitim programını hazırlar, öğrencilere rehberlik eder ve önemli aşamaları kaçırmamalarına yardımcı olur."
           ],
           [
             "Müşteri hizmetleri uzmanı",
-            "Şikayetleri çözmeye yardımcı olur ve hazır çözümler veritabanını günceller."
+            "Müşterilerin taleplerini yanıtlar ve sık karşılaşılan sorunların çözümlerini bilgi bankasına ekler."
           ],
           [
-            "Klinik yöneticisi",
-            "Randevuları düzenler ve ziyaretçilere işleyiş sırasını anlatır."
+            "Hasta kabul görevlisi",
+            "Randevu saatlerini ayarlar ve hastalara hangi adımları izlemeleri gerektiğini açıklar."
           ],
-          "Yarın ekibe yeni bir üye gelsin diye düşünün. İlk gün planı, gerekli iletişim bilgileri ve üç olası soruya cevap hazırlayın."
+          "Yarın ekibinize yeni birinin katılacağını düşünün. İlk gün için bir plan, iletişime geçmesi gereken kişilerin listesi ve sorabileceği üç soruya yanıt hazırlayın."
         ],
         "EC": [
           "Ekip çalışmasını yönetmek",
           [
             "Proje yöneticisi",
-            "Hedefleri tutar, görevleri dağıtır ve süre ve bütçe takibini yapar."
+            "Hedefleri ekiple birlikte belirler, görevleri dağıtır, takvimi ve bütçeyi takip eder."
           ],
           [
             "Satın alma yöneticisi",
@@ -898,42 +898,42 @@
           ],
           [
             "Etkinlik sorumlusu",
-            "Tedarikçileri toplar, programı hazırlar ve olay günü işlerini koordineler."
+            "Hizmet sağlayıcıları seçer, programı hazırlar ve etkinlik günü işleri koordine eder."
           ],
-          "On iki kişilik bir toplantı planlayın. Bütçeyi sınırlayın, görevleri dağıtın ve yerin son anda iptal etmesi durumunda yedek bir seçenek düşünün."
+          "On kişilik bir toplantı planlayın. Bir bütçe sınırı belirleyin, görevleri dağıtın ve toplantıdan bir gün önce mekân rezervasyonu iptal edilirse ne yapacağınızı düşünün."
         ]
       },
       "insights": {
-        "RI": "Pratikte doğrulanabilecek tahminler içeren görevler sizi çekiyor. Örneğin, bir cihazın neden arızalandığını araştırmak, parçayı değiştirmek ve tekrar test etmek.",
-        "RA": "Bir şeyin nasıl görüneceğini hayal edip sonra elinizle yapmayı seviyorsunuz. Tasarımın somut bir objeye dönüşmesini sağlayan işlere bakın.",
-        "RS": "İşle yardım etmeyi seviyorsunuz. Örneğin, birine yeni bir cihazı nasıl kullanacağını göstermek ve birlikte ilk sonucu elde etmek.",
-        "RE": "Bir şeyin nasıl çalıştığını anlamayı ve insanlarla anlaşmayı seviyorsunuz. İlk görüşmeden teslimata kadar sorumluluğu üstleneceğiniz teknik projelerle başlayabilirsiniz.",
-        "RC": "El işi ve hassasiyet önemli olan görevlere yakınınız. Örneğin, ekipmanı listeye göre kontrol etmek ve arızadan önce parçanın aşınmasını fark etmek.",
-        "IA": "Bir şeyin nasıl yapıldığını anlamayı ve bunu iyileştirmeyi seviyorsunuz. Soru sormak, tahminleri test etmek ve kendi yaratıcınızı kullanabileceğiniz işlere bakın.",
-        "IS": "Başkasının durumunu analiz edip belirli bir kişiye yardım etmeyi seviyorsunuz. Örneğin, bir öğrencinin bir konuyu neden öğrenebildiğini anlamak ve farklı bir anlatım yöntemi seçmek.",
-        "IE": "İnandırıcı kanıtlar bulmak ve kararları etkilemeyi seviyorsunuz. Bir fikri verilerle test edip ekibe bir eylem planı sunabileceğiniz görevlere bakın.",
-        "IC": "Bilgileri düzenlemeyi ve diğerlerinin kaçırdığı detayları fark etmeyi seviyorsunuz. Örneğin, birkaç dağınık kaydı inceleyerek sürecin neden arızalandığını anlamak.",
-        "AS": "İdeal fikirler üretmeyi ve paylaşmayı seviyor musun? Başkalarının yeni bir şeyi öğrenmesini kolaylaştırmada başarılı bir görsel, hikaye veya egzersiz kullanabileceğin görevleri düşün.",
-        "AE": "Yaratıcı çözümler üretmeyi ve bunları desteklemeye ikna etmeyi ilginç buluyor musun? Bir fikri sunup etrafında bir ekip oluşturabileceğin işlere bak.",
-        "AC": "Yaratıcılık ve net kuralların olduğu görevlere yakın hissediyor musun? Örneğin, karmaşık bir materyali anlaşılır bir dizi illüstrasyona dönüştürmek.",
-        "SE": "İnsanları bir araya getirme fırsatını seviyor musun? Farklı katılımcıların hedeflerini anlamak, rolleri uzlaştırmak ve projeyi birlikte tamamlamayı ilginç bulabilirsin.",
-        "SC": "İnsanlara yardım etmeyi ve detayları düşünmeyi seviyor musun? Örneğin, karmaşık bir proseduru anlaşılır bir eylem sırasına dönüştürüp yeni başlayanı ona göre rehberlik etmek.",
-        "EC": "Yaptırma ve iş organizasyonunu ilginç buluyor musun? Hedefi uzlaştırmak, kaynakları dağıtmak ve sonucu takip etmen gereken rolleri düşün."
+        "RI": "Varsayımlarınızı uygulamada sınayabileceğiniz işler ilginizi çekiyor. Örneğin bir cihazın neden düzgün çalışmadığını araştırabilir, bir parçayı değiştirip cihazı yeniden deneyebilirsiniz.",
+        "RA": "Bir nesnenin nasıl görüneceğini tasarlayıp onu kendi ellerinizle yapmaktan hoşlanıyorsunuz. Çizimlerin somut ürünlere dönüştüğü işleri değerlendirin.",
+        "RS": "İnsanlara bir şeyin nasıl yapıldığını göstererek yardım etmekten hoşlanıyorsunuz. Örneğin birine yeni bir cihazın kullanımını anlatıp ilk işlemi birlikte yapabilirsiniz.",
+        "RE": "Bir şeyin nasıl çalıştığını anlamayı ve insanlarla müzakere etmeyi seviyorsunuz. İlk görüşmeden teslime kadar sorumluluğunu üstleneceğiniz bir teknik projeyle başlayabilirsiniz.",
+        "RC": "El becerisi ve titizlik gerektiren işler size hitap ediyor. Örneğin bir kontrol listesiyle ekipmanı inceleyip aşınmış bir parçayı arızaya yol açmadan önce fark edebilirsiniz.",
+        "IA": "Bir şeyin nasıl çalıştığını anlamayı ve onu geliştirmenin yollarını aramayı seviyorsunuz. Soru sorabileceğiniz, varsayımlarınızı sınayabileceğiniz ve kendi çözümlerinizi geliştirebileceğiniz işleri değerlendirin.",
+        "IS": "Birinin yaşadığı zorluğu anlamak ve ona yardımcı olmak ilginizi çekiyor. Örneğin bir öğrencinin konuyu öğrenmekte neden zorlandığını araştırıp farklı bir anlatım yöntemi seçebilirsiniz.",
+        "IE": "İkna edici kanıtlar bulmayı ve kararlarda etkili olmayı seviyorsunuz. Bir fikri verilerle sınayıp ekibe bir eylem planı önerebileceğiniz görevleri değerlendirin.",
+        "IC": "Bilgileri düzenlemeyi ve başkalarının gözden kaçırdığı ayrıntıları fark etmeyi seviyorsunuz. Örneğin farklı kayıtlara bakarak bir süreçte neyin aksadığını bulabilirsiniz.",
+        "AS": "Fikir üretmeyi ve fikirlerinizi paylaşmayı seviyorsunuz. Bir görsel, hikâye veya alıştırmayla başkalarının yeni bir şey öğrenmesine yardımcı olabileceğiniz görevleri düşünün.",
+        "AE": "Alışılmadık çözümler üretmek ve başkalarını bu çözümleri desteklemeye ikna etmek ilginizi çekiyor. Bir fikir sunup bu fikri hayata geçirecek ekibi kurabileceğiniz işleri değerlendirin.",
+        "AC": "Kuralları açık olan ve yaratıcılığa da yer veren işler size hitap ediyor. Örneğin karmaşık bir konuyu bir dizi anlaşılır çizimle anlatabilirsiniz.",
+        "SE": "İnsanları bir araya getirmek ilginizi çekiyor. Katılımcıların hedeflerini öğrenmek, görev dağılımında anlaşmak ve projeyi birlikte tamamlamak hoşunuza gidebilir.",
+        "SC": "İnsanlara yardım etmeyi ve ayrıntıları düşünmeyi seviyorsunuz. Örneğin karmaşık bir işlemi anlaşılır adımlara ayırıp ilk kez deneyen birine yol gösterebilirsiniz.",
+        "EC": "Müzakere etmek ve işleri düzenlemek ilginizi çekiyor. Ortak bir hedef belirlemeniz, kaynakları dağıtmanız ve sonucu takip etmeniz gereken rolleri değerlendirin."
       },
       "reviewTitle": "Cevaplarınız",
-      "toJobs": "Meslekleri Görüntüle",
-      "singleText": "Kendi lider ilgi alanına ek olarak, denemek istediğin bir yön seç.",
-      "aboutBody": "Alanı değiştirmek mi istiyorsun yoksa ilk mesleği seçiyor musun? 30 görevi değerlendir ve ilgi alanlarının hangi işte birleştiğini gör.",
-      "aboutMethod": "Meslek seçimi testinde John Holland'ın profesyonel ilgi modeli kullanıyoruz. Sorular ve örnek görevler redaksiyon tarafından hazırlanmıştır.",
-      "pick": "Yönelimi Seç",
-      "yourChoice": "İki seçilen yöne göre örnekler.",
-      "once": "Bu sonuç için tek bir kombinasyon seçilebilir. Üç meslek ve bir görev göstereceğiz.",
-      "pickTitle": "Hangi ilgi alanlarını birleştirmek istiyorsun?",
-      "confirmPair": "Üç Meslek Göster",
+      "toJobs": "Meslekleri gör",
+      "singleText": "En çok ilgi duyduğunuz alanın yanına denemek istediğiniz bir alan daha seçin.",
+      "aboutBody": "Alan değiştirmek mi istiyorsunuz, yoksa ilk mesleğinizi mi seçiyorsunuz? 30 etkinliği değerlendirin ve hangi mesleklerin ilgi alanlarınızı bir araya getirdiğini görün.",
+      "aboutMethod": "Testte John Holland’ın mesleki ilgi modelini kullanıyoruz. Soruları ve örnek görevleri editörlerimiz hazırladı.",
+      "pick": "Bir alan seç",
+      "yourChoice": "Seçtiğiniz iki alana göre örnekler.",
+      "once": "Bu sonuç için yalnızca bir alan çifti seçebilirsiniz. Size üç meslek ve bir görev göstereceğiz.",
+      "pickTitle": "Hangi ilgi alanlarını birleştirmek istiyorsunuz?",
+      "confirmPair": "Üç mesleği göster",
       "report": {
         "name": "Kariyer profilim",
-        "eyebrow": "Kişisel Rapor · PDF, 16 sayfa",
-        "heading": "Hangi meslekten başlamak gerekir?",
+        "eyebrow": "Kişisel rapor · PDF, 16 sayfa",
+        "heading": "Önce hangi mesleği denemelisiniz?",
         "lead": "“Kariyer profilim” raporu sayesinde meslekleri günlük görevlerine göre karşılaştırabilir, hangi becerileri geliştireceğinize karar verebilirsiniz.",
         "benefits": [
           "İlginizi çekebilecek 15 meslek ve her biri için gerekçeler",
@@ -945,23 +945,23 @@
         "buy": "Raporu satın al · {price}",
         "regularLabel": "Normal fiyat",
         "note": "Tek seferlik satın alma · Abonelik yok",
-        "preview": "Örnek sayfa görüntüleyin",
+        "preview": "Örnek raporu incele",
         "previewTitle": "Rapor örneği",
         "exampleNote": "Elif Kaya'nın hayali profili",
         "samples": [
           "Kapak ve ilk öneri",
           "Elif Kaya'nın cevaplarının analizi",
-          "İki pozisyonun karşılaştırılması"
+          "İki iş ilanının karşılaştırması"
         ],
         "prev": "Önceki sayfa",
         "next": "Sonraki sayfa",
         "counter": "{i} / {total}",
         "zoom": "Sayfayı büyüt",
-        "fit": "Sayfayı küçült",
+        "fit": "Sayfayı ekrana sığdır",
         "close": "Kapat",
         "orderTitle": "Siparişiniz",
-        "orderTotal": "Ödeme",
-        "orderPreview": "Fatura hazırlığı önizlemesi",
+        "orderTotal": "Ödenecek tutar",
+        "orderPreview": "Sipariş formu önizlemesi",
         "orderNote": "Ödeme ve e-posta gönderimi devre dışı. Sipariş oluşturulmaz, para çekilmez.",
         "selection": "Seçilen ilgi alanları",
         "return": "Sonuca geri dön",
@@ -970,17 +970,17 @@
       "checkout": {
         "t0": "{price} tutarını öde",
         "t1": "Ödeme yapılamıyor",
-        "t2": "Şu anda sipariş verilemiyor. Daha sonra tekrar dene.",
-        "t3": "Fiyat bilgisi alınamadı. Sayfayı yenile ve tekrar dene.",
-        "t4": "Yerel görüntüleme. Banka bağlantısı kapalı.",
+        "t2": "Şu anda sipariş verilemiyor. Daha sonra tekrar deneyin.",
+        "t3": "Fiyat bilgisi alınamadı. Sayfayı yenileyip tekrar deneyin.",
+        "t4": "Yerel önizleme. Bankaya yönlendirme devre dışı.",
         "t5": "Kapak için bir isim girin.",
         "t6": "Adresler eşleşmiyor. Her iki alanı kontrol edin.",
-        "t7": "Siparişi geri almak için tarayıcıya veri kaydetme izni verin.",
-        "t8": "Sonuç değişti. Sayfayı yenile ve cevaplarını kontrol et.",
+        "t7": "Siparişinize geri dönebilmek için sitenin tarayıcınıza veri kaydetmesine izin verin.",
+        "t8": "Sonuç değişti. Sayfayı yenileyin ve yanıtlarınızı kontrol edin.",
         "t9": "Sipariş hazırlanıyor...",
-        "t10": "Fiyat değişti. Yeni tutarı kontrol et ve ödemeni onayla.",
-        "t11": "E-posta adresini kontrol et.",
-        "t12": "Kapak için ismi kontrol et.",
+        "t10": "Fiyat değişti. Yeni tutarı kontrol edin ve ödemeyi onaylayın.",
+        "t11": "E-posta adresinizi kontrol edin.",
+        "t12": "Kapakta yer alacak adı kontrol edin.",
         "t13": "Sonuç kontrol edilemedi. Sayfayı yenileyin.",
         "t14": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
         "t15": "Sipariş oluşturuluyor. Bir dakika bekleyip tekrar deneyin.",
@@ -988,54 +988,54 @@
         "t17": "Ödeme oluşturulamadı. Daha sonra tekrar deneyin.",
         "t18": "Ödemeye yönlendirilemediniz. Bağlantınızı kontrol edin ve tekrar deneyin.",
         "t19": "Sonuca geri dön",
-        "t20": "Teste",
+        "t20": "Teste dön",
         "t21": "Sipariş durumu görüntülenemiyor",
-        "t22": "Siparişi yapan tarayıcıda bu sayfayı açın. Para çekildiyse, rapor e-postasını bekleyin veya sipariş numarasını destek ekibine bildirin.",
+        "t22": "Bu sayfayı sipariş verdiğiniz tarayıcıda açın. Hesabınızdan para çekildiyse raporun e-postayla gelmesini bekleyin veya sipariş numaranızı destek ekibine bildirin.",
         "t23": "Banka onayı bekleniyor",
-        "t24": "Para zaten çekildiyseniz, siparişi tekrar ödemeyin. Durum bu sayfadan kontrol edilebilir.",
+        "t24": "Hesabınızdan para çekildiyse tekrar ödeme yapmayın. Ödeme durumunu bu sayfadan kontrol edebilirsiniz.",
         "t25": "Ödeme tamamlandı",
-        "t26": "PDF hazır. E-posta yolda olduğu için şimdi burada indirebilirsiniz.",
+        "t26": "PDF hazır. E-postayı beklerken dosyayı buradan indirebilirsiniz.",
         "t27": "Raporunuz hazırlanıyor. Sayfayı kapatırsanız bile e-posta adresinize gönderilecek.",
         "t28": "Rapor gönderildi",
-        "t29": "Gelen kutuyu ve 'Spam' klasörünü kontrol edin. E-posta yoksa, sipariş numarasını destek ekibine bildirin.",
+        "t29": "Gelen kutunuzu ve spam klasörünü kontrol edin. E-postayı bulamazsanız sipariş numaranızı destek ekibine bildirin.",
         "t30": "Ödeme iade edildi",
         "t31": "Bu sipariş için indirme yapılamıyor.",
         "t32": "Ödeme gerçekleşmedi",
-        "t33": "Banka durumunu kontrol edin. Çekiliş yoksa, sonucu tekrarlayıp ödeme yapabilirsiniz.",
+        "t33": "Ödeme durumunu bankanızdan kontrol edin. Hesabınızdan para çekilmediyse sonuca dönüp tekrar ödeme yapabilirsiniz.",
         "t34": "Ödeme durumu kontrol edilemedi",
-        "t35": "Para çekilirse tekrar ödeme yapmayın. Durumu bir dakika sonra güncelleyin.",
+        "t35": "Hesabınızdan para çekildiyse tekrar ödeme yapmayın. Bir dakika sonra ödeme durumunu yeniden kontrol edin.",
         "t36": "Kapak için isim",
         "t37": "Rapor için e-posta adresi",
-        "t38": "Adresi tekrarlayın",
+        "t38": "E-posta adresinizi tekrar girin",
         "t39": "Siparişimin işleme alınması, raporumun hazırlanması ve bana iletilmesi için adımın, e-posta adresimin, 30 yanıtımın, seçtiğim ilgi alanlarının ve testi tamamlama zamanımın işlenmesini kabul ediyorum.",
         "t40": "Gizlilik",
         "t41": "Siparişi ödediğinizde, sözleşme koşullarını kabul etmiş olursunuz.",
         "t42": "Sözleşme koşulları",
         "t43": "İade koşulları",
-        "t44": "Ödemeye geçin",
+        "t44": "Ödemeye geç",
         "t45": "Ödeme Prodamus üzerinden yapılır. Ödemeniz onaylandığında PDF dosyasını e-posta adresinize göndeririz.",
         "t46": "Kariyer profilim · sipariş",
         "t47": "Ödemeyi kontrol ediyoruz",
         "t48": "Tekrar kontrol et",
-        "t49": "Destek ile iletişime geçin",
+        "t49": "Destek ekibiyle iletişime geç",
         "t50": "Elif Kaya"
       },
       "sheet": {
-        "next": "Soru 16'dan devam etmek için sonraki sayfaya geçin.",
+        "next": "Sonraki sayfada 16. sorudan devam edin.",
         "last": "Tüm satırların doldurulduğunu kontrol edin. Ardından 3. sayfayı açın.",
         "s2": "Meslek seçimi",
-        "s3": "Her satırda bir rakam işaretleyin. Henüz yapamıyorsanız bile, o işe olan ilginizi değerlendirin.",
-        "s4": "Sonucu Nasıl Okunur",
-        "s5": "1. Puanları Toplayın",
-        "s6": "Her satırda belirtilen beş soruyu bulun. Numaralarına değerlerinizi yazın ve toplayın. Her toplam 0'dan 20'ye kadar olabilir.",
+        "s3": "Her satırda bir rakamı daire içine alın. Henüz nasıl yapacağınızı bilmeseniz bile etkinliğin kendisine duyduğunuz ilgiyi değerlendirin.",
+        "s4": "Sonuç nasıl yorumlanır?",
+        "s5": "1. Puanları toplayın",
+        "s6": "Her satırdaki beş soru numarasının altına ilgili soruya verdiğiniz puanı yazın. Satırdaki puanları toplayın. Her toplam 0 ile 20 arasında olmalıdır.",
         "s7": "Toplam",
-        "s8": "2. İki Yönü Seçin",
-        "s9": "Eğer en yüksek iki toplam 10'dan büyükse ve ikisi de üçüncüden yüksekse, bu yönleri işaretleyin. Tek bir lider 10'dan yüksekse onu tutun. Eğer ikinci sırayı birden fazla 10'dan yüksek puanlı yön paylaşıyorsa, bunlardan birini seçin. Kalan toplam 10'dan düşükse, herhangi bir ikinci yön seçin.",
-        "s10": "Eğer en üstte üç yönlendirme veya daha fazlası 10'dan yüksek puanla varsa, bunlardan iki tanesini seçin. Tüm ölçeklerde eşit puanlar varsa veya maksimum 10 dahil ise, denemek istediğiniz herhangi iki yönlendirme seçin.",
+        "s8": "2. İki ilgi alanı seçin",
+        "s9": "İlk iki alanın her biri 10’dan fazla puan aldıysa ve ikisi de üçüncü alanı geçtiyse bu iki alanı işaretleyin. Tek bir alan 10’un üzerinde puanla birinciyse onu seçin. İkinci sırayı 10’un üzerinde puanla paylaşan alanlardan birini seçin. Kalan alanların hiçbiri 10’u geçmiyorsa ikinci alanı dilediğiniz gibi seçin.",
+        "s10": "En az üç alan 10’un üzerinde puanla ilk sırayı paylaşıyorsa bunlardan ikisini seçin. Tüm puanlar eşitse ya da en yüksek puan 10 veya altındaysa denemek istediğiniz herhangi iki alanı seçin.",
         "s11": "Örneğin, araştırma ve yaratıcılık",
-        "s12": "Bilim gazetecliğinde bu ilgi alanlarını birleştirebilirsiniz. Bir haber seçin, kaynakta kontrol edin ve beş cümlede özetleyin. Ne tekrarlamak istersiniz?",
-        "s13": "3. Meslek Örneklerini İnceleyin",
-        "s14": "Online testi açın ve puanlarınızı sırayla taşıyın. Sonuçta üç meslek ve bir uygulama göreceksiniz. Puanlar, o işlere olan ilginizi yansıtır. Yetenekleri değerlendirmek için ayrı bir kontrol gerekir."
+        "s12": "Bilim gazeteciliği bu iki ilgi alanını birleştirir. Bir haber seçin, doğruluğunu ilk kaynaktan kontrol edin ve beş cümlede özetleyin. Hangi adımı tekrarlamak isterdiniz?",
+        "s13": "3. Meslek örneklerini inceleyin",
+        "s14": "Çevrimiçi testi açın ve puanlarınızı sırayla girin. Sonuçta üç meslek önerisi ve bir alıştırma göreceksiniz. Puanlar etkinliklere duyduğunuz ilgiyi gösterir. Becerilerinizi ayrıca değerlendirmeniz gerekir."
       }
     },
     "eqSearch": {
@@ -1101,7 +1101,7 @@
     "tests": {
       "paperTitle": "Yazdırılabilir test formları (PDF)",
       "careerWork": "Her gün hangi işleri severek yaparsınız? 30 etkinliği değerlendirip ilgi alanlarınızı bir araya getiren meslekleri keşfedin.",
-      "careerJobs": "İki iş teklifi arasında mı kaldınız? Her iki pozisyonun günlük görevlerini en çok keyif aldığınız etkinliklerle karşılaştırın.",
+      "careerJobs": "İki iş ilanı arasında mı kaldınız? Her iki pozisyonun günlük görevlerini en çok keyif aldığınız etkinliklerle karşılaştırın.",
       "title": "IQ, kişilik, kariyer ve ilişkiler üzerine 6 ücretsiz test",
       "description": "IQ testini çözün veya DISC tarzınızı, mizacınızı, Beş Büyük kişilik özelliğinizi, mesleki ilgi alanlarınızı ve bağlanma stilinizi keşfedin. Üyelik gerekmez.",
       "eyebrow": "Testler",
@@ -1346,14 +1346,14 @@
           "context": "BFAS maddelerini çevirdik ve bu haritayı hazırladık. Harita ve açıklaması ücretsizdir."
         },
         "career": {
-          "privacy": "Ücretsiz sonuç tarayıcınızda saklanır. Rapor sipariş ederseniz raporu hazırlayıp göndermek için gereken bilgileri alırız.",
+          "privacy": "Ücretsiz sonuç tarayıcınızda saklanır. Sonucu e-postayla almak isterseniz e-posta adresiniz ve altı alanın toplam puanları bize iletilir. Rapor sipariş ettiğinizde raporu hazırlayıp göndermek için adınızı, e-posta adresinizi, 30 yanıtınızı, seçtiğiniz alanları ve testi tamamladığınız zamanı alırız.",
           "title": "Yetişkinler için ücretsiz mesleki ilgi testi",
           "description": "Meslek değiştirmeyi mi düşünüyorsunuz? Üye olmadan ilgi alanlarınızla ilgili 30 soruyu yanıtlayın. Üç meslek önerisi ve 20 dakikalık bir alıştırma alın.",
           "heading": "Sonuçta hangi meslekleri görebilirim?",
           "example": "Diyelim ki verilerdeki örüntüleri bulmayı ve bulduklarınızı başkalarına nasıl anlatacağınızı düşünmeyi seviyorsunuz. Bu üç meslekte her iki ilgi alanınıza da yer var.",
           "question": "35 yaşında sıfırdan başlamadan nasıl meslek değiştirebilirim?",
           "answer": "Bir iş ilanı seçip daha önce yaptığınız işleri işaretleyin. Müşterilere bir uygulamanın kullanımını anlattıysanız sık sorulan bir soruyu kısa bir kılavuza dönüştürün. Böylece teknik yazarlığı deneyebilirsiniz.",
-          "context": "DISC Test ekibi soruları John Holland’ın mesleki ilgi modeline dayanarak hazırladı. Bu soru formunun geçerliliği henüz sınanmadı. Kişiye özel PDF raporu ayrıca satın alınabilir."
+          "context": "Selfmio ekibi soruları John Holland’ın mesleki ilgi modeline dayanarak hazırladı. Bu soru formunun geçerliliği henüz sınanmadı. Kişiye özel PDF raporu ayrıca satın alınabilir."
         },
         "attachment": {
           "title": "Romantik ilişkiler için ücretsiz bağlanma stili testi",
@@ -4915,9 +4915,9 @@
         "meta": "Bire bir görüşme 60 dakika, 4–12 kişilik grup çalışması 90 dakika",
         "paper": "19 sayfalık kılavuzda görüşme akışları, 6 görev kartı, 15 ilgi alanı eşleşmesi, 4 çalışma kâğıdı ve görev değişikliğiyle ilgili örnek bir görüşme bulunur.",
         "tool": "İki ilgi alanı seçip zamanlayıcıyı başlatın. Haftalık planı kişisel notlardan ayrı kaydedin.",
-        "terms": "Kariyer danışmanlığı ve grup çalışmaları için elektronik set, görevlerle ve çalışma kağıtlarıyla birlikte PDF rehber ve HTML dijital defter içerir. Danışmanlık hizmetleri ve kişisel raporlar ücret dahil değildir.",
-        "sample": "Giriş toplantısında yeni başlayanlar odaları karıştırıyor. Bir katılımcı üç grubun verilerini karşılaştırıyor, diğeri yeni başlangıç için doğru kapıyı bulmak için yardım ediyor. Hangi eylemi tekrarlamak istediniz?",
-        "try": "Her iki görevi sırayla deneyin. Devam etmek istediğiniz anı not edin. Çalışma ilginizi test etmek için bir haftalık küçük bir görev seçin.",
+        "terms": "Kariyer danışmanlığı ve grup çalışmaları için hazırlanan dijital sette görevler ve çalışma kâğıtları içeren bir PDF kılavuzu ile HTML biçiminde bir dijital çalışma defteri bulunur. Danışmanlık hizmetleri ve kişisel raporlar fiyata dâhil değildir.",
+        "sample": "Yeni katılımcılar salonları karıştırıyor. Bir çalışan nedenini anlamak için üç grubun verilerini karşılaştırıyor. Bir diğeri yeni gelenleri karşılayıp doğru salonu bulmalarına yardımcı oluyor. Hangi görevi yeniden yapmak isterdiniz?",
+        "try": "Her iki görevi de sırayla deneyin. Hangi anda devam etmek istediğinizi not edin. Bu ilginizi iş ortamında sınamak için önümüzdeki hafta yapabileceğiniz küçük bir görev seçin.",
         "name": "Mesleki İlgi Alanları Eğitmen Seti",
         "title": "Görev değişikliğinden önce iki deneme",
         "app": "Dijital çalışma defteri"

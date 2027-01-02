@@ -475,7 +475,7 @@
         "button": "Découvrir des métiers"
       },
       "catalog": {
-        "text": "Découvrez les activités qui vous plaisent et dans quelles professions elles s'articulent. À la fin, vous recevrez une petite tâche à essayer à la maison.",
+        "text": "Découvrez quelles activités vous plaisent et quels métiers les réunissent. À la fin du test, vous pourrez essayer un court exercice chez vous.",
         "facts": [
           "30 questions · environ 5 minutes",
           "6 domaines d'intérêt",
@@ -483,7 +483,7 @@
         ],
         "button": "Faire le test",
         "more": "Comment ça marche",
-        "choose": "Si vous choisissez une carrière ou souhaitez changer de travail, commencez par une orientation professionnelle. Le test aidera à lier vos passions aux tâches concrètes du métier."
+        "choose": "Vous cherchez votre premier métier ou vous envisagez de changer de travail ? Commencez par ce test d’orientation pour faire le lien entre ce que vous aimez et les tâches quotidiennes de différents métiers."
       },
       "headline": "Quel travail aimeriez-vous faire ?",
       "lead": "Indiquez à quel point chaque activité vous attire. Vous découvrirez trois métiers et un exercice de 20 minutes à essayer chez vous.",
@@ -503,11 +503,11 @@
       "how": "Comment fonctionne le test",
       "caption": "Pas d'inscription. Résultat immédiat.",
       "directions": "Six domaines d'intérêt",
-      "intro": "Un métier combine souvent plusieurs intérêts. Par exemple, un architecte conçoit l'aspect extérieur d'un bâtiment et maîtrise sa structure.",
+      "intro": "Un métier fait souvent appel à plusieurs centres d’intérêt. Un architecte, par exemple, imagine l’aspect d’un bâtiment et étudie sa structure.",
       "faq": [
         [
-          "Sur quelle base repose le test ?",
-          "Il s'appuie sur le modèle des intérêts professionnels de John Holland (RIASEC). Nous avons rédigé nos propres questions, descriptions et exercices pratiques. C'est un test autonome pour découvrir des métiers. Sa précision pour cette version linguistique n'a pas encore été étudiée."
+          "Sur quoi repose le test ?",
+          "Le test s’appuie sur le modèle des intérêts professionnels de John Holland (RIASEC). Nous avons créé nos propres questions, descriptions et exercices pratiques. Ce test indépendant permet de découvrir des métiers. La précision de la version française n’a pas encore été étudiée."
         ],
         [
           "Que faire si je n'ai pas d'expérience ?",
@@ -515,15 +515,15 @@
         ],
         [
           "Comment sont calculés les scores ?",
-          "Pour chaque une des cinq activités d'un domaine, vous pouvez obtenir de 0 à 4 points, soit un total de 20. Le test identifie deux intérêts dominants s'ils dépassent chacun 10 points et surpassent les autres. Si les scores ne donnent pas de réponse claire, vous pourrez préciser votre choix. Le résultat gratuit comprend trois métiers suggérés et un exercice de 20 minutes."
+          "Vous attribuez une note de 0 à 4 à chacune des cinq activités d’un domaine, pour un total de 20 points au maximum. Si deux domaines dépassent chacun 10 points et devancent tous les autres, le test les retient. Sinon, il vous demande de préciser votre choix. Le résultat gratuit comprend trois suggestions de métiers et un exercice de 20 minutes."
         ],
         [
           "Que peut-on apprendre du résultat ?",
-          "Il révèle les activités qui vous attirent actuellement. Le test ne mesure pas les compétences ni ne prédit si vous réussirez dans un travail. Avant de choisir un métier, essayez une tâche typique et parlez avec un professionnel."
+          "Le résultat indique quelles activités vous attirent aujourd’hui. Le test ne mesure pas vos aptitudes et ne prédit pas votre réussite professionnelle. Avant de choisir un métier, essayez une tâche courante et parlez à quelqu’un qui exerce ce métier."
         ],
         [
           "Où se trouvent mes réponses ?",
-          "Tandis que vous passez le test et consultez le résultat gratuit, vos réponses restent dans votre navigateur. Lors de l'achat du rapport payant, vous nous transmettez votre nom, votre adresse e-mail, vos réponses, les domaines sélectionnés et le temps passé. Vous pouvez supprimer le résultat de votre navigateur à tout moment."
+          "Vos réponses restent dans votre navigateur pour afficher le résultat gratuit. Si vous demandez à le recevoir par e-mail, nous recevons votre adresse e-mail et les scores des six domaines. Si vous achetez le rapport, nous recevons votre nom, votre adresse e-mail, vos 30 réponses, les domaines choisis et l’heure à laquelle vous avez terminé le test. Vous pouvez supprimer le résultat de votre navigateur à tout moment."
         ],
         [
           "Comment obtenir un rapport personnalisé ?",
@@ -531,52 +531,52 @@
         ]
       ],
       "footer": "Orientation professionnelle · 30 questions",
-      "privacy": "Le résultat gratuit est stocké dans votre navigateur. Lors de la commande du PDF, nous récupérons vos données pour préparer et envoyer le rapport.",
+      "privacy": "Vos réponses restent dans votre navigateur pour afficher le résultat gratuit. Si vous demandez à le recevoir par e-mail, nous recevons votre adresse e-mail et les scores des six domaines. Si vous achetez le rapport, nous recevons votre nom, votre adresse e-mail, vos 30 réponses, les domaines choisis et l’heure à laquelle vous avez terminé le test.",
       "startOver": "Recommencer",
-      "forget": "Supprimer",
+      "forget": "Supprimer mes réponses",
       "confirm": "Supprimer les réponses sauvegardées et le résultat sur cet appareil ?",
       "storageOff": "Le stockage du navigateur est indisponible. Passez le test sans recharger la page.",
       "changed": "Les réponses ont changé dans un autre onglet. Rafraîchissez la page pour voir la dernière version.",
       "reload": "Rafraîchir la page",
       "noscript": "Activez JavaScript dans votre navigateur pour passer le test.",
       "question": "Question {n} sur 30",
-      "prompt": "Cette activité vous intéresse-t-elle ?",
+      "prompt": "À quel point cette activité vous intéresse-t-elle ?",
       "hint": "Demandez-vous si vous aimeriez pratiquer cette activité, même si vous débutez.",
       "options": [
         "Pas du tout",
         "Pas vraiment",
         "Difficile à dire",
-        "Plutôt oui",
+        "Assez",
         "Beaucoup"
       ],
       "back": "Retour",
       "next": "Suivant",
-      "pause": "Reporter le test",
+      "pause": "Faire une pause",
       "modify": "Modifier les réponses",
-      "review": "Choisir une activité pour modifier le score",
+      "review": "Sélectionnez une activité pour modifier votre note",
       "return": "Retour au résultat",
       "summary": "Vos intérêts professionnels",
       "flat": "Tous les domaines ont obtenu le même score",
       "many": "Plusieurs domaines sont en tête",
       "weak": "Pas d'intérêt clairement défini",
       "weakText": "Aucun domaine n'a obtenu plus de 10 points sur 20. Il est possible qu'aucune activité ne vous ait vraiment intéressé. Rappelez-vous ce que vous avez aimé faire au cours du dernier mois et comparez avec les domaines ci-dessous.",
-      "flatText": "Ces réponses ne permettent pas d'identifier un domaine unique. Rappelez-vous ce que vous aimeriez essayer, même sans expérience.",
-      "manyText": "Trois domaines ou plus ont obtenu le même score maximal. Quels deux souhaitez-vous explorer davantage ?",
+      "flatText": "Aucun domaine ne se détache dans vos réponses. Pensez à ce que vous aimeriez essayer, même sans expérience.",
+      "manyText": "Au moins trois domaines sont à égalité en tête. Quels sont les deux que vous aimeriez explorer ?",
       "scores": "Profil d'intérêts",
       "scoreLabel": "sur 20",
       "scoresNote": "Pour chacun des six domaines, nous additionnons les notes de cinq activités, de 0 à 4 chacune. Plus le total est élevé, plus ces activités vous attirent. Le test ne mesure pas vos aptitudes.",
       "pairTitle": "Trois métiers à essayer",
       "pairHint": "Ces métiers combinent deux de vos principaux intérêts.",
       "tieHint": "Plusieurs domaines partagent la deuxième place. Choisissez-en un en plus du premier.",
-      "anyHint": "Choisissez deux domaines qui vous intéressent le plus pour le moment.",
+      "anyHint": "Choisissez les deux domaines qui vous intéressent le plus en ce moment.",
       "select": [
         "Premier domaine",
         "Deuxième domaine"
       ],
       "try": "Un exercice de 20 minutes",
-      "after": "Une fois fini, demandez-vous quelle partie de la tâche vous ferait plaisir de répéter demain.",
+      "after": "Une fois l’exercice terminé, demandez-vous quelle partie vous auriez plaisir à refaire demain.",
       "bfEyebrow": "Test gratuit",
-      "bfHeading": "Dans quelles conditions travaillez-vous mieux ?",
+      "bfHeading": "Dans quelles conditions vous sentez-vous le plus à l’aise au travail ?",
       "bfLead": "Imaginez une journée dans le métier qui vous attire. Avez-vous besoin de nombreux échanges ? Comment vivez-vous les changements de programme ? Le test Big Five vous aide à cerner le rythme de travail qui vous convient et vos réactions au stress.",
       "bfButton": "Passer le test Big Five",
       "bfMeta": "100 nouvelles questions · environ 15 minutes · gratuit",
@@ -584,7 +584,7 @@
       "groups": {
         "R": {
           "name": "Activités manuelles",
-          "brief": "Assembler, réparer et travailler avec des matériaux.",
+          "brief": "Assembler et réparer des objets, travailler différents matériaux.",
           "detail": "Vous aimez voir un résultat tangible. Cherchez des tâches où vous pouvez assembler, tester et améliorer quelque chose avec vos propres mains.",
           "items": [
             "Assembler une maquette en suivant un plan",
@@ -593,16 +593,16 @@
             "Préparer la terre et repiquer des plants",
             "Régler du matériel de prise de son"
           ],
-          "title": "Réaliser des projets faits main"
+          "title": "Travailler de ses mains"
         },
         "I": {
           "name": "Recherche",
-          "brief": "Repérer des motifs et vérifier des hypothèses",
-          "detail": "Vous attirent les questions sans réponse claire. Vous pourriez aimer comparer des faits et tester des explications.",
+          "brief": "Repérer des régularités et tester des hypothèses.",
+          "detail": "Les questions qui n’ont pas encore de réponse claire vous attirent. Vous pourriez aimer confronter des faits et tester différentes explications.",
           "items": [
             "Comprendre pourquoi l'air est plus pur dans un quartier que dans un autre",
-            "Trouver la cause d'une chute brutale des ventes dans les données",
-            "Vérifier expérimentalement comment la lumière affecte la croissance des plantes",
+            "Analyser les données pour comprendre une chute brutale des ventes",
+            "Faire une expérience pour voir comment la lumière agit sur la croissance des plantes",
             "Recouper des témoignages pour reconstituer le déroulement des faits",
             "Comprendre pourquoi une application ralentit après une mise à jour"
           ],
@@ -610,12 +610,12 @@
         },
         "A": {
           "name": "Créativité",
-          "brief": "Inventer des images, des histoires et de nouvelles solutions",
-          "detail": "Vous intéresse de trouver votre propre façon d'exprimer une idée. Regardez les tâches où l'on peut proposer plusieurs variantes et aboutir à la meilleure.",
+          "brief": "Créer des images, inventer des histoires et trouver des solutions originales.",
+          "detail": "Vous aimez trouver votre propre façon d’exprimer une idée. Cherchez des activités qui vous permettent de proposer plusieurs pistes et de mener la meilleure à son terme.",
           "items": [
             "Imaginer une nouvelle couverture pour votre livre préféré",
             "Écrire un court scénario pour une vidéo",
-            "Choisir les couleurs et matériaux pour l'aménagement d'un café",
+            "Choisir les couleurs et les matériaux pour aménager un café",
             "Créer la bande sonore d'un jeu",
             "Inventer une manière originale de présenter l'histoire d'une ville lors d'une exposition"
           ],
@@ -624,48 +624,48 @@
         "S": {
           "name": "Aide aux autres",
           "brief": "Expliquer, soutenir et partager son expérience.",
-          "detail": "Il est important de voir comment votre participation aide quelqu'un à comprendre ou à acquérir une nouvelle compétence. Prenez note de la communication avec des retours immédiats.",
+          "detail": "Vous aimez voir quelqu’un comprendre une notion ou acquérir une compétence grâce à votre aide. Privilégiez les activités où vous pouvez observer directement les réactions de la personne.",
           "items": [
-            "Aider un débutant à s'installer lors de sa première journée de travail",
+            "Aider un nouveau collègue à prendre ses repères le premier jour",
             "Expliquer un sujet complexe à un élève avec un exemple simple",
             "Écouter quelqu'un qui doute de son choix et l'aider à clarifier sa situation",
-            "Montrer à une personne âgée comment utiliser la visioconférence",
-            "Animer un atelier pour apprendre à négocier"
+            "Montrer à une personne âgée comment passer un appel vidéo",
+            "Animer un atelier où les participants apprennent à se mettre d’accord"
           ],
           "title": "Aider les gens"
         },
         "E": {
           "name": "Entrepreneuriat",
           "brief": "Rassembler des personnes et promouvoir des idées.",
-          "detail": "Vous avez intérêt à convaincre les gens et à prendre des décisions. Regardez du travail impliquant beaucoup de contacts avec des partenaires pour faire avancer vos projets.",
+          "detail": "Vous aimez convaincre et prendre des décisions. Cherchez des postes où vous échangez souvent avec des partenaires et défendez vos idées.",
           "items": [
             "Persuader un partenaire de soutenir un nouveau projet",
             "Recruter une équipe pour lancer une petite entreprise",
             "Négocier de meilleures conditions avec un fournisseur",
-            "Présenter sa propre idée lors d'un concours de projets",
+            "Présenter son idée à un concours de projets",
             "Trouver les premiers clients pour un nouveau produit"
           ],
           "title": "Promouvoir des idées"
         },
         "C": {
           "name": "Organisation",
-          "brief": "Planifier, vérifier et surveiller les détails.",
+          "brief": "Planifier, vérifier et veiller aux détails.",
           "detail": "Vous aimez transformer des informations dispersées en un système clair. Cherchez des tâches où la précision, l'ordre et l'attention aux détails déterminent le résultat global.",
           "items": [
-            "Établir un agenda de rendez-vous en tenant compte de la disponibilité de tous les participants",
-            "Comparer les dépenses sur les reçus avec les enregistrements dans un tableau",
+            "Planifier des réunions en tenant compte des disponibilités de chacun",
+            "Comparer les montants des reçus aux dépenses notées dans un tableau",
             "Classer les documents dans des dossiers pour qu'ils soient faciles à trouver",
-            "Vérifier la liste des commandes et repérer les manquants ou les doublons",
-            "Rédiger un manuel détaillé pour le traitement d'une demande"
+            "Vérifier une liste de commandes pour repérer les oublis ou les doublons",
+            "Rédiger un guide détaillé expliquant comment déposer une demande"
           ],
-          "title": "Organiser et planifier"
+          "title": "Mettre de l’ordre"
         }
       },
       "pairs": {
         "RI": [
           "Comprendre comment fonctionnent les choses",
           [
-            "Ingénieur de validation",
+            "Ingénieur d’essais",
             "Vérifie un prototype sous différentes charges et identifie la cause d'une panne."
           ],
           [
@@ -673,58 +673,58 @@
             "Compare des échantillons de tissu pour évaluer leur résistance au lavage et à l’étirement."
           ],
           [
-            "Technicien de contrôle qualité",
+            "Technicien de laboratoire en contrôle qualité",
             "Prépare des échantillons de matériaux, effectue des essais et compare les résultats."
           ],
-          "Construisez deux ponts en papier de formes différentes. Testez combien de pièces de monnaie identiques chacun peut supporter. Modifiez un élément et répérez l'expérience."
+          "Pliez du papier pour former deux ponts de formes différentes. Voyez combien de pièces de monnaie identiques chacun peut supporter. Modifiez un détail et recommencez l’expérience."
         ],
         "RA": [
           "Inventer et fabriquer soi-même",
           [
             "Designer industriel",
-            "Conçoit la forme d'un objet et vérifie sur maquette comment l'utiliser."
+            "Dessine la forme d’un objet et utilise une maquette pour en tester la prise en main."
           ],
           [
-            "Décorateur",
-            "Élabor des croquis et réalise les décors pour tournages ou représentations."
+            "Décorateur de cinéma et de théâtre",
+            "Dessine des croquis et monte les décors de films ou de spectacles."
           ],
           [
             "Céramiste",
             "Imagine des pièces de vaisselle, façonne l’argile et choisit les émaux."
           ],
-          "Fabrique un support pour téléphone en papier. Testez sa stabilité et imaginez comment le modifier sans ajouter de pièces."
+          "Fabriquez un support de téléphone avec une feuille de papier. Vérifiez sa stabilité et imaginez comment changer sa forme sans ajouter de pièces."
         ],
         "RS": [
           "Aider les autres en pratique",
           [
             "Maître d'apprentissage",
-            "Démonstrateur de techniques et assistant des apprentis dans l'usage des outils."
+            "Montre les gestes du métier et apprend aux élèves à se servir des outils."
           ],
           [
-            "Instructeur en éducation physique adaptée",
+            "Enseignant en activité physique adaptée",
             "Adapte les exercices aux capacités de la personne et montre les mouvements."
           ],
           [
             "Orthésiste",
             "Fabrique des orthèses sur mesure et apprend aux personnes à les utiliser."
           ],
-          "Choisissez un outil familier. Montrez à quelqu'un comment réaliser une tâche simple, puis laissez-le essayer seul. À quel moment avez-vous eu besoin d'aide ?"
+          "Choisissez un outil que vous connaissez bien. Montrez à quelqu’un comment s’en servir pour une tâche simple, puis laissez cette personne essayer seule. À quelle étape a-t-elle eu besoin d’aide ?"
         ],
         "RE": [
           "Diriger un projet de l'idée à la réalisation",
           [
             "Chef d'atelier",
-            "Négocier les commandes et aider les artisans à résoudre des problèmes techniques."
+            "Négocie les commandes et aide les artisans à résoudre des problèmes techniques."
           ],
           [
             "Ingénieur commercial",
-            "Adapte le matériel aux besoins du client et le démontre en action."
+            "Sélectionne le matériel adapté aux besoins du client et lui montre comment il fonctionne."
           ],
           [
             "Responsable de boulangerie",
-            "Planifie la production, répartit les tâches et convient des commandes avec les clients."
+            "Planifie la production, répartit les tâches dans l’équipe et définit les détails des commandes avec les clients."
           ],
-          "Imaginez que vous avez commandé l'assemblage d'un étagère. Élaborez un plan, choisissez les outils et rédigez une courte proposition au client avec deux solutions."
+          "Imaginez qu’un client vous demande de monter une étagère. Esquissez un plan, choisissez vos outils et rédigez une courte proposition présentant deux solutions au client."
         ],
         "RC": [
           "Organiser le travail et contrôler la qualité",
@@ -733,14 +733,14 @@
             "Vérifie les mécanismes selon le planning, remplace les pièces et tient un registre des travaux."
           ],
           [
-            "Spécialiste logistique d'entrepôt",
-            "Répartit les marchandises aux emplacements de stockage et surveille leur déplacement."
+            "Spécialiste de la logistique en entrepôt",
+            "Attribue une place à chaque produit dans l’entrepôt et suit les mouvements de stock."
           ],
           [
             "Contrôleur qualité",
-            "Compare les vêtements finis au patron et relève les défauts de couture."
+            "Compare les mesures des vêtements finis à celles du patron et relève les défauts de couture."
           ],
-          "Choisissez cinq objets que vous utilisez souvent. Vérifiez leur état et remplissez un tableau indiquant ce qu'il faut nettoyer, réparer ou remplacer, ainsi que le moment opportun."
+          "Choisissez cinq objets que vous utilisez souvent. Vérifiez leur état, puis dressez un tableau indiquant ce qu’il faut nettoyer, réparer ou remplacer et à quel moment."
         ],
         "IA": [
           "Explorer et créer",
@@ -754,7 +754,7 @@
           ],
           [
             "Spécialiste en visualisation de données",
-            "Découvre des motifs dans les chiffres et les présente sous forme de graphiques et cartes."
+            "Repère des tendances dans les données et les présente sous forme de graphiques et de cartes."
           ],
           "Repensez à un écran d’application où vous avez eu du mal à vous repérer. Relevez trois difficultés et dessinez votre version sur papier. Montrez-la à un proche et voyez s’il arrive à faire ce que vous aviez prévu sans votre aide."
         ],
@@ -766,7 +766,7 @@
           ],
           [
             "Ingénieur pédagogique",
-            "Étudie où les apprenants perdent le fil et adapte d'autres méthodes d'explication."
+            "Repère les moments où les élèves perdent le fil et cherche d’autres façons de leur expliquer le sujet."
           ],
           [
             "Conseiller en orientation",
@@ -786,12 +786,12 @@
           ],
           [
             "Analyste de marché",
-            "Compare les concurrents et justifie pour qui il faut lancer un nouveau produit."
+            "Compare les concurrents et explique quel public viser avec un nouveau produit et pourquoi."
           ],
           "Comparez trois services de livraison. Choisissez un critère important pour le client. Proposez une amélioration à la direction d'un service et expliquez comment vérifier son efficacité."
         ],
         "IC": [
-          "Repérer des motifs dans les détails",
+          "Repérer des régularités dans les détails",
           [
             "Analyste de données",
             "Vérifie les chiffres bruts, identifie les liens et rédige des rapports."
@@ -804,12 +804,12 @@
             "Auditeur",
             "Compare les enregistrements de sources différentes et analyse les causes des écarts."
           ],
-          "Rédigez cinq tests pour le formulaire de recherche du site. Essayez une ligne vide, une faute de frappe et diverses variantes d'un mot. Notez où les résultats divergent de vos attentes."
+          "Préparez cinq tests pour le moteur de recherche d’un site. Laissez le champ vide, faites une faute de frappe et essayez plusieurs formes d’un même mot. Notez les résultats qui ne correspondent pas à vos attentes."
         ],
         "AS": [
           "Expliquer par des images et des histoires",
           [
-            "Concepteur de cours en ligne",
+            "Concepteur de formations",
             "Transforme des contenus complexes en une série d'exemples et d'exercices clairs."
           ],
           [
@@ -820,13 +820,13 @@
             "Médiateur culturel dans un musée",
             "Crée des visites guidées et des jeux qui aident les visiteurs à découvrir l'exposition."
           ],
-          "Prenez un sujet dans lequel vous êtes fort. Inventez une métaphore, un dessin et un petit exercice pour l'expliquer à un débutant en trois minutes."
+          "Choisissez un sujet que vous maîtrisez. Imaginez une métaphore, faites un dessin et préparez un court exercice pour l’expliquer à un débutant en trois minutes."
         ],
         "AE": [
-          "Inventer du nouveau et captiver son public",
+          "Imaginer de nouvelles idées et rallier les autres à son projet",
           [
             "Producteur créatif",
-            "Conçoit le concept du projet, cherche des partenaires et rassemble l'équipe."
+            "Définit le concept du projet, recherche des partenaires et constitue une équipe."
           ],
           [
             "Responsable de marque",
@@ -836,13 +836,13 @@
             "Directeur artistique",
             "Définit le style visuel et explique à l'équipe et au client la signification des choix créatifs."
           ],
-          "Imaginez un événement urbain. Donnez-lui un nom, élaborez une affiche et rédigez un court discours pour un potentiel partenaire."
+          "Imaginez un petit événement dans votre ville. Donnez-lui un nom, esquissez une affiche et enregistrez un message d’une minute pour un partenaire potentiel."
         ],
         "AC": [
           "Donner une forme à des informations complexes",
           [
             "Graphiste d'édition",
-            "Rassemble le texte et les illustrations en un système de pages lisible."
+            "Agence les textes et les illustrations pour créer une mise en page agréable à lire."
           ],
           [
             "Rédacteur technique",
@@ -868,65 +868,65 @@
             "Coordinateur de bénévoles",
             "Recrute des participants, répartit les rôles et soutient l'équipe."
           ],
-          "Élaborez un projet utile pour votre quartier. Décrivez qui vous inviteriez dans l'équipe et rédigez deux invitations différentes en tenant compte de leurs intérêts."
+          "Imaginez un projet utile à votre quartier. Indiquez qui vous inviteriez à rejoindre l’équipe et rédigez deux invitations différentes, adaptées aux centres d’intérêt de ces personnes."
         ],
         "SC": [
           "Organiser l'aide aux autres",
           [
             "Coordinateur de formation",
-            "Établit l'emploi du temps, accompagne les apprenants et les aide à ne rien rater."
+            "Établit le calendrier, accompagne les participants et les aide à ne manquer aucune étape importante."
           ],
           [
             "Spécialiste du service client",
-            "Aide à résoudre les demandes et enrichit la base de solutions préétablies."
+            "Répond aux demandes des clients et enrichit la base de connaissances avec les solutions trouvées."
           ],
           [
             "Administrateur de clinique",
             "Coordonne les rendez-vous et explique aux visiteurs la marche à suivre."
           ],
-          "Imaginez qu'un nouveau membre rejoint l'équipe demain. Créez pour lui un plan de première journée, une liste de contacts utiles et des réponses à trois questions probables."
+          "Imaginez qu’une personne rejoigne votre équipe demain. Préparez le programme de sa première journée, une liste de contacts utiles et les réponses à trois questions qu’elle pourrait poser."
         ],
         "EC": [
           "Diriger le travail de l'équipe",
           [
             "Chef de projet",
-            "Aligne les objectifs, répartit les tâches et surveille les délais et le budget."
+            "Définit les objectifs avec l’équipe, répartit les tâches et veille au respect des délais et du budget."
           ],
           [
-            "Acheteur",
+            "Responsable des achats",
             "Compare les offres, négocie et contrôle les livraisons."
           ],
           [
             "Organisateur d'événements",
             "Recrute des prestataires, rédige le programme et coordonne les équipes le jour J."
           ],
-          "Planifiez une réunion pour dix personnes. Fixez un budget, répartissez les tâches et préparez un plan B au cas où la salle tombera en panne."
+          "Organisez une réunion pour dix personnes. Fixez un budget, répartissez les tâches et prévoyez une solution de repli au cas où la réservation de la salle serait annulée la veille."
         ]
       },
       "insights": {
-        "RI": "Vous êtes attiré par les problèmes que l'on peut résoudre en pratiquant. Par exemple, identifier pourquoi un appareil plante, le réparer et le tester à nouveau.",
-        "RA": "Vous aimez imaginer le design d'un objet puis le réaliser vous-même. Regardez vers les métiers où le croquis devient un produit tangible.",
-        "RS": "Vous aimez agir concrètement. Par exemple, montrer à quelqu'un comment utiliser un nouvel appareil et l'aider à obtenir son premier succès.",
-        "RE": "Vous êtes curieux de comprendre le fonctionnement des choses et de négocier avec les gens. Commencez par un projet technique dont vous êtes responsable de la conception à la livraison.",
-        "RC": "Vous appréciez les tâches combinant la main d'œuvre et la précision. Par exemple, vérifier un équipement selon une liste et repérer l'usure d'une pièce avant qu'elle ne casse.",
-        "IA": "Vous aimez comprendre comment fonctionne quelque chose et imaginer comment l'améliorer. Regardez vers les métiers où l'on peut poser des questions, tester des hypothèses et créer ses propres solutions.",
-        "IS": "Vous êtes attiré par les problèmes où il faut comprendre la situation d'autrui pour aider une personne précise. Par exemple, comprendre pourquoi un élève a du mal à maîtriser un sujet et adapter son explication.",
-        "IE": "Vous aimez trouver des preuves convaincantes et influencer les décisions. Regardez vers les tâches où vous pouvez vérifier une idée avec des données avant de proposer un plan d'action à l'équipe.",
-        "IC": "Vous aimez organiser l'information et repérer ce que les autres manquent. Par exemple, croiser plusieurs notes disjointes pour comprendre pourquoi un processus a échoué.",
+        "RI": "Vous aimez vérifier vos hypothèses en pratique. Vous pourriez, par exemple, chercher pourquoi un appareil fonctionne mal, remplacer une pièce et refaire un essai.",
+        "RA": "Vous aimez imaginer la forme d’un objet puis le fabriquer vous-même. Explorez les métiers où un croquis devient un objet réel.",
+        "RS": "Vous aimez apporter une aide concrète. Vous pourriez, par exemple, montrer à quelqu’un comment se servir d’un nouvel appareil et l’accompagner jusqu’à ce qu’il y arrive.",
+        "RE": "Vous aimez comprendre comment les choses fonctionnent et négocier avec les autres. Vous pourriez commencer par un projet technique dont vous auriez la responsabilité du premier rendez-vous à la livraison.",
+        "RC": "Vous aimez les tâches qui allient travail manuel et précision. Par exemple, vous pourriez suivre une liste de contrôle pour inspecter un équipement et repérer une pièce usée avant qu’elle ne casse.",
+        "IA": "Vous aimez comprendre comment une chose fonctionne et imaginer comment l’améliorer. Explorez les métiers où vous pouvez poser des questions, tester des hypothèses et créer vos propres solutions.",
+        "IS": "Vous aimez comprendre les difficultés d’une personne pour mieux l’aider. Vous pourriez chercher pourquoi un élève bute sur une notion et trouver une autre façon de la lui expliquer.",
+        "IE": "Vous aimez réunir des arguments solides et peser sur les décisions. Cherchez des activités où vous pouvez confronter une idée aux données avant de proposer un plan d’action à l’équipe.",
+        "IC": "Vous aimez organiser les informations et repérer ce qui échappe aux autres. Vous pourriez, par exemple, recouper des notes éparses pour comprendre pourquoi un processus a échoué.",
         "AS": "Vous aimez inventer et partager des idées. Pensez aux tâches où un bon exemple, une histoire ou un exercice aident quelqu'un à apprendre quelque chose de nouveau.",
-        "AE": "Vous êtes intéressé par l'invention de solutions originales et la conviction des autres à les soutenir. Regardez vers des postes où vous pourrez proposer une idée et rassembler une équipe autour d'elle.",
-        "AC": "Vous vous sentez proche des tâches mêlant créativité et règles claires. Par exemple, transformer un sujet complexe en une série d'illustrations compréhensibles.",
-        "SE": "Vous êtes attiré par l'opportunité de rassembler des gens. Vous pourriez être intéressé par comprendre les objectifs de différents participants, convenir des rôles et mener le projet à bien ensemble.",
-        "SC": "Vous aimez aider les gens et anticiper les détails. Par exemple, transformer une procédure confuse en une suite d'étapes claires et guider un débutant.",
-        "EC": "Vous aimez les négociations et l'organisation du travail. Regardez vers des rôles où il faut convenir d'un objectif, répartir les ressources et suivre le résultat."
+        "AE": "Vous aimez imaginer des solutions originales et convaincre les autres de les soutenir. Explorez les métiers où vous pouvez proposer une idée et réunir une équipe autour de ce projet.",
+        "AC": "Vous aimez les tâches qui laissent place à la créativité dans un cadre précis. Vous pourriez, par exemple, transformer un sujet complexe en une série d’illustrations faciles à comprendre.",
+        "SE": "Vous aimez rassembler les gens. Vous pourriez prendre plaisir à comprendre les objectifs de chacun, à répartir les rôles d’un commun accord et à mener le projet à bien ensemble.",
+        "SC": "Vous aimez aider les autres et soigner les détails. Vous pourriez décomposer une procédure compliquée en étapes simples et guider une personne qui débute.",
+        "EC": "Vous aimez négocier et organiser le travail. Cherchez des postes où vous devez vous mettre d’accord sur un objectif, répartir les ressources et suivre les résultats."
       },
       "reviewTitle": "Vos réponses",
       "toJobs": "Voir les métiers",
-      "singleText": "À votre intérêt principal, ajoutez une orientation qui vous intéresserait à essayer.",
-      "aboutBody": "Vous voulez changer de domaine ou choisir votre première profession ? Évaluez 30 activités et voyez dans quel travail vos intérêts se combinent.",
-      "aboutMethod": "Dans ce test d'orientation professionnelle, nous utilisons le modèle des intérêts professionnels de John Holland. Les questions et exemples ont été rédigés par la rédaction.",
-      "pick": "Choisissez une orientation",
-      "yourChoice": "Exemples pour deux orientations choisies.",
+      "singleText": "Choisissez un deuxième domaine à explorer en complément de votre principal centre d’intérêt.",
+      "aboutBody": "Vous envisagez de changer de voie ou cherchez votre premier métier ? Évaluez 30 activités pour découvrir quels métiers réunissent vos centres d’intérêt.",
+      "aboutMethod": "Ce test d’orientation professionnelle s’appuie sur le modèle des intérêts professionnels de John Holland. Notre équipe a conçu les questions et les exemples d’activités.",
+      "pick": "Choisissez un domaine",
+      "yourChoice": "Ces exemples associent les deux domaines que vous avez choisis.",
       "once": "Pour ce résultat, vous pouvez choisir une combinaison. Nous montrerons trois métiers et une activité.",
       "pickTitle": "Quels intérêts souhaitez-vous combiner ?",
       "confirmPair": "Afficher trois métiers",
@@ -937,7 +937,7 @@
         "lead": "Le rapport « Mon profil professionnel » vous permet de comparer le quotidien de plusieurs métiers et de repérer les compétences à développer.",
         "benefits": [
           "15 métiers expliqués, avec des pistes pour voir lesquels pourraient vous intéresser",
-          "3 exercices pratiques avec analyse des solutions pour tester différents rôles",
+          "3 exercices pratiques avec des solutions commentées pour essayer différents rôles",
           "Analyse de deux offres d'emploi et un plan sur 30 jours pour vérifier votre choix"
         ],
         "regular": 790,
@@ -956,13 +956,13 @@
         "prev": "Page précédente",
         "next": "Page suivante",
         "counter": "{i} sur {total}",
-        "zoom": "Zoomer la page",
-        "fit": "Réduire la page",
+        "zoom": "Agrandir la page",
+        "fit": "Afficher la page entière",
         "close": "Fermer",
         "orderTitle": "Votre commande",
         "orderTotal": "À payer",
         "orderPreview": "Aperçu du formulaire",
-        "orderNote": "Le paiement et l'envoi des lettres sont désactivés. La commande n'est pas créée et les fonds ne sont pas débités.",
+        "orderNote": "Le paiement et l’envoi d’e-mails sont désactivés. Aucune commande ne sera passée et votre compte ne sera pas débité.",
         "selection": "Intérêts sélectionnés",
         "return": "Retour au résultat",
         "demo": "Résultat de démonstration"
@@ -972,7 +972,7 @@
         "t1": "Le paiement n'est pas disponible.",
         "t2": "Impossible de passer commande actuellement. Réessayez plus tard.",
         "t3": "Impossible de récupérer le prix. Rafraîchissez la page pour réessayer.",
-        "t4": "Affichage local. La connexion bancaire est désactivée.",
+        "t4": "Aperçu local. La redirection vers le site de la banque est désactivée.",
         "t5": "Indiquez un nom pour la couverture.",
         "t6": "Les adresses ne correspondent pas. Vérifiez les deux champs.",
         "t7": "Pour revenir à la commande, autorisez le site à stocker des données dans le navigateur.",
@@ -981,61 +981,61 @@
         "t10": "Le prix a changé. Vérifiez le nouveau montant et confirmez le paiement.",
         "t11": "Vérifiez l'adresse e-mail.",
         "t12": "Vérifiez le nom pour la couverture.",
-        "t13": "Résultat non vérifié. Veuillez rafraîchir la page.",
+        "t13": "Impossible de vérifier votre résultat. Actualisez la page.",
         "t14": "Trop d'essais. Réessayez plus tard.",
         "t15": "La commande est déjà en cours. Réessayez dans une minute.",
         "t16": "Impossible de payer le rapport maintenant. Réessayez plus tard.",
-        "t17": "Échec de la création du paiement. Réessayez plus tard.",
-        "t18": "Impossible d'aller au paiement. Vérifiez votre connexion et réessayez.",
+        "t17": "Impossible de lancer le paiement. Réessayez plus tard.",
+        "t18": "Impossible d’ouvrir la page de paiement. Vérifiez votre connexion et réessayez.",
         "t19": "Retour au résultat",
-        "t20": "Au test",
+        "t20": "Retour au test",
         "t21": "Statut de la commande inaccessible",
-        "t22": "Ouvrez cette page dans le navigateur où vous avez passé la commande. Si l'argent a été débité, attendez le courriel avec le rapport ou contactez le support avec le numéro de commande.",
+        "t22": "Ouvrez cette page dans le navigateur utilisé pour la commande. Si votre compte a été débité, attendez de recevoir le rapport par e-mail ou contactez l’assistance en indiquant votre numéro de commande.",
         "t23": "En attente de confirmation bancaire",
-        "t24": "Si l'argent a déjà été débité, ne payez pas la commande à nouveau. Vous pouvez vérifier le statut sur cette page.",
+        "t24": "Si votre compte a déjà été débité, ne payez pas une deuxième fois. Vous pouvez vérifier l’état du paiement sur cette page.",
         "t25": "Paiement effectué",
-        "t26": "Le PDF est prêt. Vous pouvez le télécharger ici tant que le courriel est en cours de route.",
-        "t27": "Votre rapport est en préparation. Nous vous l'envoyerons par courriel, même si vous fermez la page.",
+        "t26": "Votre PDF est prêt. Vous pouvez le télécharger ici en attendant de recevoir l’e-mail.",
+        "t27": "Nous préparons votre rapport. Nous vous l’enverrons par e-mail même si vous fermez cette page.",
         "t28": "Rapport envoyé",
-        "t29": "Vérifiez vos courriels et le dossier « Spam ». Si vous ne recevez rien, contactez le support avec le numéro de commande.",
+        "t29": "Vérifiez votre boîte de réception et vos courriers indésirables. Si le message n’y figure pas, contactez l’assistance en indiquant votre numéro de commande.",
         "t30": "Paiement remboursé",
         "t31": "Le téléchargement n'est pas disponible pour cette commande.",
-        "t32": "Paiement échoué",
-        "t33": "Vérifiez le statut dans votre banque. Si aucun débit n'a été effectué, retournez au résultat et recommencez le paiement.",
+        "t32": "Échec du paiement",
+        "t33": "Vérifiez l’état du paiement auprès de votre banque. Si votre compte n’a pas été débité, revenez au résultat et réessayez de payer.",
         "t34": "Impossible de vérifier le paiement",
         "t35": "Si le montant a été débité, ne payez pas à nouveau. Mettez à jour le statut dans une minute.",
         "t36": "Nom pour la couverture",
         "t37": "Adresse e-mail pour le rapport",
-        "t38": "Répétez l'adresse",
-        "t39": "J'accepte le traitement de mon nom, de mon e-mail, des 30 réponses, des domaines sélectionnés et du temps de passage du test pour la commande, la préparation et l'envoi du rapport.",
+        "t38": "Confirmez votre adresse e-mail",
+        "t39": "J’accepte que mon nom, mon adresse e-mail, mes 30 réponses, les domaines d’intérêt choisis et l’heure à laquelle j’ai terminé le test soient utilisés pour traiter ma commande, préparer mon rapport et me l’envoyer.",
         "t40": "Confidentialité",
         "t41": "En payant la commande, vous acceptez les conditions de l'offre.",
         "t42": "Conditions de l'offre",
-        "t43": "Conditions de retour",
+        "t43": "Conditions de remboursement",
         "t44": "Payer",
         "t45": "Paiement via Prodamus. Une fois le paiement confirmé, vous recevrez le PDF par e-mail.",
         "t46": "Mon profil professionnel · commande",
         "t47": "Vérification du paiement",
         "t48": "Vérifier à nouveau",
-        "t49": "Contacter le support",
+        "t49": "Contacter l’assistance",
         "t50": "Anna Martin"
       },
       "sheet": {
         "next": "Continuez à la page suivante, question 16.",
         "last": "Vérifiez que toutes les lignes sont complètes, puis passez à la page 3.",
         "s2": "Orientation",
-        "s3": "Circulez un chiffre par ligne. Évaluez votre intérêt pour l'activité elle-même, même si vous ne la maîtrisez pas encore.",
+        "s3": "Entourez un chiffre par ligne. Évaluez votre intérêt pour l’activité elle-même, même si vous ne la maîtrisez pas encore.",
         "s4": "Comment lire les résultats",
         "s5": "1. Additionnez les scores",
         "s6": "Dans chaque ligne, repérez les cinq questions indiquées. Notez vos scores sous leurs numéros et additionnez-les. Chaque total peut aller de 0 à 20.",
         "s7": "Total",
         "s8": "2. Choisissez deux domaines",
-        "s9": "Si les deux plus hauts totaux dépassent 10 et sont supérieurs au troisième, cochez ces domaines. Si un seul leader dépasse 10, gardez-le. Si plusieurs domaines partagent la deuxième place avec un score supérieur à 10, en choisissez un. Si tous les autres totaux sont inférieurs ou égaux à 10, choisissez n'importe quel deuxième domaine.",
-        "s10": "Si trois domaines ou plus sont en première place avec un score supérieur à 10, choisissez-en deux. En cas d'égalité sur toutes les échelles ou d'un maximum d'au plus 10, choisissez n'importe quels deux domaines que vous souhaitez explorer.",
+        "s9": "Si les deux meilleurs scores dépassent 10 et sont supérieurs au troisième, entourez ces deux domaines. Si un seul arrive en tête avec plus de 10 points, gardez-le. Si plusieurs domaines sont deuxièmes à égalité avec plus de 10 points, choisissez-en un. Si tous les autres scores sont de 10 ou moins, choisissez librement le deuxième domaine.",
+        "s10": "Si trois domaines ou plus sont à égalité en tête avec plus de 10 points, choisissez-en deux. Si tous les scores sont identiques ou si le meilleur ne dépasse pas 10, choisissez librement deux domaines à explorer.",
         "s11": "Par exemple, la recherche et la créativité",
-        "s12": "Dans le journalisme scientifique, ces intérêts peuvent se combiner. Choisissez une actualité, vérifiez-la auprès de la source primaire et résumez-la en cinq phrases. Que souhaitez-vous répéter ?",
+        "s12": "Le journalisme scientifique associe ces deux intérêts. Choisissez une information récente, vérifiez-la à la source et résumez-la en cinq phrases. Quelle étape aimeriez-vous refaire ?",
         "s13": "3. Regardez des exemples de métiers",
-        "s14": "Ouvrez le test en ligne et transférez vos scores dans l'ordre. Vous verrez trois métiers et une tâche pratique. Les scores reflètent l'intérêt pour les activités. Une vérification séparée sera nécessaire pour évaluer les compétences."
+        "s14": "Reportez vos notes dans le test en ligne en suivant l’ordre des questions. Vous découvrirez trois métiers et un exercice pratique. Vos scores reflètent votre intérêt pour les activités. Vos compétences doivent être évaluées séparément."
       }
     },
     "eqSearch": {
@@ -1346,14 +1346,14 @@
           "context": "Nous avons traduit les affirmations du questionnaire BFAS et conçu la carte. La carte et son interprétation sont gratuites."
         },
         "career": {
-          "privacy": "Le résultat gratuit est enregistré dans votre navigateur. Si vous commandez un rapport, nous recevons les données nécessaires pour le préparer et vous l’envoyer.",
+          "privacy": "Vos réponses restent dans votre navigateur pour afficher le résultat gratuit. Si vous demandez à le recevoir par e-mail, nous recevons votre adresse e-mail et les scores des six domaines. Si vous achetez le rapport, nous recevons votre nom, votre adresse e-mail, vos 30 réponses, les domaines choisis et l’heure à laquelle vous avez terminé le test.",
           "title": "Test d’orientation professionnelle gratuit pour adultes",
           "description": "Envie de changer de métier ? Répondez à 30 questions sur vos centres d’intérêt, sans inscription. Découvrez trois métiers et un exercice de 20 minutes.",
           "heading": "Quels métiers le test peut-il me proposer ?",
           "example": "Imaginez que vous aimiez repérer des liens entre des données et trouver comment les expliquer aux autres. Ces trois métiers font appel à ces deux centres d’intérêt.",
           "question": "Comment se reconvertir à 35 ans sans repartir de zéro ?",
           "answer": "Prenez une offre d’emploi et relevez les tâches que vous avez déjà réalisées. Vous avez aidé des clients à utiliser une application ? Rédigez une fiche pratique à partir d’une question fréquente. Voilà une façon d’essayer la rédaction technique.",
-          "context": "L’équipe de DISC Test a conçu ce questionnaire à partir du modèle des intérêts professionnels de John Holland. Il n’a pas encore fait l’objet d’une validation. Le rapport PDF personnalisé est payant et facultatif."
+          "context": "L’équipe de Selfmio a conçu ce questionnaire à partir du modèle des intérêts professionnels de John Holland. Il n’a pas encore fait l’objet d’une validation. Le rapport PDF personnalisé est payant et facultatif."
         },
         "attachment": {
           "title": "Test gratuit du style d’attachement dans le couple",
@@ -4917,9 +4917,9 @@
         "meta": "60 minutes en entretien individuel ou 90 minutes en groupe de 4 à 12 personnes",
         "paper": "19 pages avec des déroulés de séance, 6 fiches d’activité, 15 combinaisons de centres d’intérêt, 4 feuilles de travail et un exemple d’entretien de mobilité.",
         "tool": "Choisissez deux centres d’intérêt, lancez le minuteur et enregistrez le plan de la semaine séparément des notes personnelles.",
-        "terms": "Le kit numérique pour les conseils de carrière et les séances de groupe comprend un guide avec des tâches et des feuilles de travail en PDF et un cahier numérique HTML. Les services de consultant et les rapports personnalisés ne sont pas inclus dans le prix.",
-        "sample": "À la réunion d'introduction, les nouveaux venus se perdent dans les salles. Un participant compare les données de trois groupes, l'autre aide le nouveau à trouver la bonne porte. Quelle action souhaitez-vous répéter ?",
-        "try": "Essayez les deux tâches successivement. Notez le moment où vous souhaitez continuer. Choisissez une petite tâche pour la semaine afin de vérifier votre intérêt pour le travail.",
+        "terms": "Ce kit numérique d’orientation professionnelle pour les entretiens et les séances en groupe comprend un guide PDF avec des exercices et des fiches de travail ainsi qu’un carnet numérique au format HTML. Le prix ne comprend ni les prestations de conseil ni les rapports personnalisés.",
+        "sample": "Les nouveaux arrivants se sont trompés de salle. Un collègue compare les données de trois groupes pour comprendre pourquoi. Un autre accueille les nouveaux et les guide vers la bonne salle. Laquelle de ces deux tâches aimeriez-vous refaire ?",
+        "try": "Essayez les deux tâches l’une après l’autre. Notez à quel moment vous avez eu envie de continuer. Choisissez une petite tâche à réaliser au travail cette semaine pour voir si elle vous intéresse.",
         "name": "Kit d’animation pour l’orientation professionnelle",
         "title": "Deux missions avant de changer de poste",
         "app": "Carnet numérique"

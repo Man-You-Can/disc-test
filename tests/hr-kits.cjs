@@ -95,7 +95,7 @@ async function run(){
    const [download]=await Promise.all([p.waitForEvent('download'),click('#ckGet')]);
    assert.equal(download.suggestedFilename(),file+'-'+l+'.zip');assert.deepEqual(record,{order,key});
    phase='refunded';await p.goto(back);
-   await p.waitForFunction(t=>document.getElementById('ckState').textContent===t,lang(l).content.bigfive.facilitatorKit.status.refunded);
+   await p.waitForFunction(t=>document.getElementById('ckState').textContent===t,(k==='tempo' && require('../src/temperament/copy').wording(lang(l)).shop?.status?.refunded) || lang(l).content.bigfive.facilitatorKit.status.refunded);
    assert(!await p.isVisible('#ckGet'));
    await p.goto(u+'?access=expired');assert(!await p.isVisible('#ckGet'));
   }

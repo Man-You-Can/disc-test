@@ -69,6 +69,8 @@ async function run(){
     await page.goto(home+sub);
     for(const width of widths){
       await page.setViewportSize({width,height:width<600?844:1060});
+      // Let responsive navigation finish handling matchMedia changes before opening the topic.
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
       await openTopic();
       await box.waitFor();
       await fit(width,sub);
@@ -97,6 +99,7 @@ async function run(){
   const stored=()=>page.evaluate(()=>localStorage.getItem('disc.career.interests.v2'));
   const prior=await stored();
   assert.equal(prior,'[0]');
+  await click('#ct-pause');
   await page.setViewportSize({width:360,height:800});
   for(const [,sub,label] of entries.slice(1)){
     await openTopic();
