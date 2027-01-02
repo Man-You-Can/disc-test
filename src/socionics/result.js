@@ -93,7 +93,7 @@ function socionicsResult(stage,d,scores,pay,code){
  pay.show('socionics',code);
  const scene=i=>{
    const {axis,scene,lines,heard}=u.dialogues[i],side=sides[axis];
-   const values=u.custom?.[id]?.[i]||[scene,d.axes[axis].notes[side],heard[side],lines[side]];
+   const values=u.custom?.[id]?.[i]||[scene,u.dialogues[i].intent[side],heard[side],lines[side]];
    ['situation','intent','heard','line'].forEach((key,k)=>q('#'+key).textContent=values[k]);
    all('[data-scene]').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
    q('#copy').classList.remove('ok');

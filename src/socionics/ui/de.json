@@ -1,76 +1,106 @@
 {
-  "nearest": "Ihr nächster Sozionik-Typ",
+  "nearest": "Der Sozionik-Typ, der am besten zu Ihnen passt",
   "why": "Warum dieser Typ?",
   "heard": "Wie Sie auf andere wirken",
   "friends": "Im Freundeskreis",
   "work": "Im Beruf",
-  "couple": "Zu zweit",
+  "couple": "In der Partnerschaft",
   "intent": "Was Sie meinen",
-  "taken": "Was ankommen kann",
+  "taken": "Was beim Gegenüber ankommen kann",
   "trySay": "So könnten Sie es sagen",
   "copyPhrase": "Satz kopieren",
   "copied": "Kopiert",
   "basisTitle": "Bericht zu Ihrem Testergebnis",
-  "basis": "Ihr Bericht berücksichtigt Ihren Typ {type} und Ihre Werte auf allen vier Skalen.",
+  "basis": "Ihr Sozionik-Typ ist {type}. Für Ihren persönlichen Bericht berücksichtigen wir außerdem Ihre Ergebnisse auf allen vier Skalen.",
   "pages": "6 Seiten",
-  "pitch": "Wie legen Sie im Chat eine Pause ein, ohne dass Ihr Schweigen wie eine Absage wirkt?",
+  "pitch": "Wie können Sie um eine Gesprächspause bitten, ohne dass es wie eine Absage klingt?",
   "situations": "4 Situationen und Ihre Reaktionen",
-  "phrases": "Sätze für Gespräche",
+  "phrases": "Formulierungsbeispiele für den Alltag",
   "tasks": "7 Übungen für die Woche",
   "buy": "Meinen Bericht für {price} kaufen",
   "once": "Einmalzahlung ohne Abo",
-  "preview": "Beispiel durchblättern",
+  "preview": "Beispielbericht durchblättern",
   "demo": "Dies ist ein Beispiel. Ihr Bericht beruht auf Ihren Antworten.",
   "report": "Ihr Testbericht",
   "inside": "Inhalt ansehen",
   "scales": "Ihre vier Skalen",
   "slight": "Leichte Tendenz",
-  "clarified": "Nach Ihrer Zusatzantwort",
-  "more": "Eine Rückfrage",
-  "choose": "Sie haben genau 16 Punkte. Wählen Sie, was eher zutrifft. Die Punktzahl bleibt gleich.",
-  "middle": "Bei 16 Punkten stellen wir eine Zusatzfrage. Die vier Präferenzen ergeben den am besten passenden Typ.",
+  "clarified": "Durch Ihre Antwort auf die Zusatzfrage geklärt",
+  "more": "Eine kurze Zusatzfrage",
+  "choose": "Auf dieser Skala haben Sie genau 16 Punkte erreicht. Wählen Sie die Aussage, die eher auf Sie zutrifft. Ihre Punktzahl bleibt gleich.",
+  "middle": "Bei genau 16 Punkten auf einer Skala stellen wir eine Zusatzfrage, um Ihre Präferenz zu klären. Ihre Punktzahl bleibt gleich. Aus den vier Präferenzen ergibt sich der Typ, der am besten zu Ihren Antworten passt.",
   "close": "Schließen",
-  "email": "Ihr Typ und vier Skalen",
+  "email": "Ihr Sozionik-Typ und Ihre Ergebnisse auf den vier Skalen",
   "dialogues": [
     {
       "axis": 2,
       "scene": "Zwei Freunde schlagen verschiedene Unterkünfte vor.",
       "lines": [
-        "Ich möchte wissen, ob alle gut hinkommen.",
-        "Vergleichen wir die Gesamtkosten mit Anfahrt."
+        "Mir ist wichtig, dass alle gut dorthin kommen.",
+        "Wollen wir die Gesamtkosten inklusive Anfahrt vergleichen?"
       ],
       "heard": [
         "Dir gefällt unsere Wahl nicht.",
         "Dir geht es nur ums Geld."
+      ],
+      "intent": [
+        "Ich möchte, dass alle die Unterkunft gut erreichen können.",
+        "Ich möchte beide Angebote nach denselben Kriterien vergleichen."
       ]
     },
     {
       "axis": 0,
       "scene": "Die Besprechung beginnt eine Stunde früher.",
       "lines": [
-        "Gib mir zehn Minuten für die wichtigsten Notizen.",
-        "Können wir erst reden und danach eine Liste machen?"
+        "Gib mir zehn Minuten, um das Wichtigste aufzuschreiben.",
+        "Können wir erst darüber sprechen und dann eine Liste machen?"
       ],
       "heard": [
         "Du willst nicht mitmachen.",
         "Du hast schon entschieden."
+      ],
+      "intent": [
+        "Ich brauche etwas Zeit, um meine Gedanken zu ordnen.",
+        "Ich möchte erst alle zu Wort kommen lassen, bevor wir die wichtigsten Punkte festhalten."
       ]
     },
     {
       "axis": 3,
       "scene": "Für das Picknick ist Regen angesagt.",
       "lines": [
-        "Reservieren wir jetzt einen Tisch drinnen.",
-        "Können wir morgen früh den Wetterbericht prüfen und bis neun entscheiden?"
+        "Wollen wir vorsichtshalber jetzt schon einen Tisch drinnen reservieren?",
+        "Können wir morgen früh noch mal nach dem Wetter schauen und uns bis neun entscheiden?"
       ],
       "heard": [
         "Du entscheidest für uns beide.",
         "Du willst mich nicht sehen."
+      ],
+      "intent": [
+        "Ich möchte sichergehen, dass wir uns auch bei Regen treffen können.",
+        "Ich würde gern mit dir picknicken, wenn das Wetter doch noch mitspielt."
       ]
     }
   ],
   "other": "Weitere Möglichkeiten",
   "compare": "Ihren Typ mit einem anderen vergleichen",
-  "withType": "Vergleichstyp wählen",
-  "seeScales": "Skalen ansehen"
+  "withType": "Anderen Typ auswählen",
+  "seeScales": "Skalen ansehen",
+  "choices": [
+    [
+      "Ich mache mir zuerst allein Notizen.",
+      "Ich spreche vorher mit jemandem darüber."
+    ],
+    [
+      "Ich probiere es gleich aus.",
+      "Ich stelle mir zuerst vor, was ich erreichen könnte."
+    ],
+    [
+      "Ich achte zuerst auf die Wünsche der Beteiligten.",
+      "Ich suche einen einheitlichen Maßstab für den Vergleich."
+    ],
+    [
+      "Ich plane den Tag im Voraus.",
+      "Ich entscheide mich erst am selben Morgen."
+    ]
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "nearest": "Tu sociotipo más cercano",
+  "nearest": "El tipo sociónico que más se ajusta a tus respuestas",
   "why": "¿Por qué este tipo?",
   "heard": "Cómo te interpretan",
   "friends": "Con amigos",
@@ -10,67 +10,97 @@
   "trySay": "Prueba a decirlo así",
   "copyPhrase": "Copiar frase",
   "copied": "Copiada",
-  "basisTitle": "Informe basado en tu test",
-  "basis": "Usaremos tu sociotipo {type} y tus puntuaciones en las cuatro escalas.",
+  "basisTitle": "Tu informe personal",
+  "basis": "Para preparar el informe usaremos tus puntuaciones en las cuatro escalas y tu tipo sociónico, {type}.",
   "pages": "6 páginas",
-  "pitch": "¿Cómo hacer una pausa en un chat sin que tu silencio parezca un rechazo?",
-  "situations": "4 situaciones y tus reacciones",
-  "phrases": "Frases para conversar",
-  "tasks": "7 ejercicios para la semana",
+  "pitch": "¿Cómo pedir una pausa en una conversación sin que parezca que estás diciendo que no?",
+  "situations": "4 situaciones y cómo sueles reaccionar",
+  "phrases": "Ejemplos de frases para el día a día",
+  "tasks": "7 ejercicios para una semana",
   "buy": "Comprar mi informe por {price}",
   "once": "Pago único sin suscripción",
   "preview": "Hojear un informe de ejemplo",
   "demo": "Es un ejemplo. Tu informe se basará en tus respuestas.",
-  "report": "Informe de tu test",
+  "report": "Tu informe de sociónica",
   "inside": "Ver contenido",
   "scales": "Tus cuatro escalas",
   "slight": "Ligera preferencia",
   "clarified": "Según tu respuesta adicional",
   "more": "Una pregunta más",
-  "choose": "Tienes justo 16 puntos. Elige lo que sueles hacer. La puntuación se mantiene.",
-  "middle": "Con 16 puntos hacemos otra pregunta. Las cuatro preferencias indican un único tipo más cercano.",
+  "choose": "Has obtenido 16 puntos en esta escala. Elige la opción que mejor te describa. Tu puntuación no cambiará.",
+  "middle": "Si obtienes 16 puntos en una escala, te hacemos una pregunta más para aclarar tu preferencia. Tu puntuación no cambia. Al combinar las cuatro preferencias, identificamos el tipo que mejor encaja con tus respuestas.",
   "close": "Cerrar",
-  "email": "Tu sociotipo y cuatro escalas",
+  "email": "Tu tipo sociónico y tus resultados en las cuatro escalas",
   "dialogues": [
     {
       "axis": 2,
       "scene": "Dos amigos proponen alojamientos distintos.",
       "lines": [
-        "Quiero comprobar si todos pueden llegar con facilidad.",
-        "Comparemos el coste total con el transporte."
+        "¿Miramos cómo llegaría cada uno a los dos sitios?",
+        "¿Comparamos el coste total, incluido el transporte?"
       ],
       "heard": [
         "No te gusta nuestra elección.",
         "Solo te importa el precio."
+      ],
+      "intent": [
+        "Quiero que a todos nos resulte fácil llegar.",
+        "Quiero comparar las dos opciones con el mismo criterio."
       ]
     },
     {
       "axis": 0,
-      "scene": "Adelantan una reunión una hora.",
+      "scene": "La reunión empieza una hora antes de lo previsto.",
       "lines": [
         "Dame diez minutos para anotar lo esencial.",
         "¿Lo hablamos ahora y luego hacemos una lista?"
       ],
       "heard": [
         "No quieres participar.",
-        "Ya lo has decidido."
+        "Quieres que te haga la lista."
+      ],
+      "intent": [
+        "Necesito unos minutos para ordenar mis ideas.",
+        "Hablarlo me ayuda a pensar."
       ]
     },
     {
       "axis": 3,
-      "scene": "Anuncian lluvia para el pícnic.",
+      "scene": "Se espera lluvia el día del pícnic.",
       "lines": [
-        "Reservemos ya una mesa dentro.",
+        "¿Y si reservamos ya una mesa en un restaurante, por si llueve?",
         "¿Miramos la previsión por la mañana y decidimos antes de las nueve?"
       ],
       "heard": [
-        "Decides por los dos.",
-        "No quieres verme."
+        "Ya has decidido por los dos.",
+        "No te apetece verme."
+      ],
+      "intent": [
+        "Quiero que tengamos un plan si llueve.",
+        "Prefiero esperar un poco para decidir."
       ]
     }
   ],
   "other": "Más opciones",
   "compare": "Compara tu tipo con otro",
   "withType": "Elige otro tipo",
-  "seeScales": "Ver las escalas"
+  "seeScales": "Ver las escalas",
+  "choices": [
+    [
+      "Prefiero tomar notas a solas.",
+      "Prefiero hablarlo antes con alguien."
+    ],
+    [
+      "Prefiero probarla enseguida.",
+      "Primero imagino qué podría llegar a hacer."
+    ],
+    [
+      "Pienso en lo que necesita cada persona.",
+      "Busco un criterio común para comparar las ofertas."
+    ],
+    [
+      "Prefiero hacer planes con antelación.",
+      "Prefiero decidir esa misma mañana."
+    ]
+  ]
 }

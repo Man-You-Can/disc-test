@@ -1,7 +1,7 @@
 {
-  "nearest": "Seu sociotipo mais próximo",
+  "nearest": "O tipo da sociônica que mais se aproxima das suas respostas",
   "why": "Por que este tipo?",
-  "heard": "Como os outros entendem você",
+  "heard": "Como os outros podem interpretar o que você diz",
   "friends": "Com amigos",
   "work": "No trabalho",
   "couple": "A dois",
@@ -10,67 +10,97 @@
   "trySay": "Experimente dizer assim",
   "copyPhrase": "Copiar frase",
   "copied": "Copiada",
-  "basisTitle": "Relatório com base no seu teste",
-  "basis": "Usamos seu sociotipo {type} e suas pontuações nas quatro escalas.",
+  "basisTitle": "Seu relatório individual",
+  "basis": "Seu tipo é {type}. Usamos esse resultado e suas pontuações nas quatro escalas para preparar o relatório.",
   "pages": "6 páginas",
-  "pitch": "Como pausar uma conversa por mensagem sem que o silêncio pareça uma recusa?",
-  "situations": "4 situações e suas reações",
-  "phrases": "Frases para conversar",
+  "pitch": "Como pedir um tempo na conversa sem dar a impressão de que você está dizendo não?",
+  "situations": "4 situações e como você costuma reagir",
+  "phrases": "Frases para usar no dia a dia",
   "tasks": "7 exercícios para a semana",
   "buy": "Comprar meu relatório por {price}",
   "once": "Pagamento único, sem assinatura",
-  "preview": "Folhear um exemplo",
-  "demo": "Este é um exemplo. Seu relatório usará suas respostas.",
-  "report": "Relatório do seu teste",
+  "preview": "Ver um exemplo de relatório",
+  "demo": "Este é um exemplo. Seu relatório será elaborado com base nas suas respostas.",
+  "report": "Seu relatório de sociônica",
   "inside": "Ver conteúdo",
   "scales": "Suas quatro escalas",
   "slight": "Leve preferência",
-  "clarified": "Pela resposta adicional",
+  "clarified": "Com base na sua resposta à pergunta extra",
   "more": "Mais uma pergunta",
-  "choose": "Você fez 16 pontos. Escolha o que mais combina com você. A pontuação não muda.",
-  "middle": "Com 16 pontos, fazemos uma pergunta extra. As quatro preferências indicam o tipo mais próximo.",
+  "choose": "Você fez 16 pontos nesta escala. Escolha a opção que mais combina com você. Sua pontuação não vai mudar.",
+  "middle": "Se você somar exatamente 16 pontos em uma escala, faremos mais uma pergunta para esclarecer sua preferência. Sua pontuação não muda. A combinação das quatro preferências indica o tipo que mais se aproxima das suas respostas.",
   "close": "Fechar",
-  "email": "Seu sociotipo e quatro escalas",
+  "email": "Seu tipo e seus resultados nas quatro escalas",
   "dialogues": [
     {
       "axis": 2,
-      "scene": "Dois amigos sugerem hospedagens diferentes.",
+      "scene": "Dois amigos sugerem lugares diferentes para se hospedar.",
       "lines": [
-        "Quero ver se todos conseguem chegar com facilidade.",
-        "Vamos comparar o custo total com transporte."
+        "Quero ver se todo mundo consegue chegar lá com facilidade.",
+        "Vamos comparar o custo total, incluindo o transporte?"
       ],
       "heard": [
         "Você não gostou da nossa escolha.",
         "Você só liga para o preço."
+      ],
+      "intent": [
+        "Quero que o lugar seja acessível para todos.",
+        "Quero comparar os gastos com base nos mesmos critérios."
       ]
     },
     {
       "axis": 0,
       "scene": "Adiantaram a reunião em uma hora.",
       "lines": [
-        "Me dê dez minutos para anotar o essencial.",
+        "Me dá dez minutos para anotar os pontos principais?",
         "Podemos conversar agora e depois fazer uma lista?"
       ],
       "heard": [
         "Você não quer participar.",
         "Você já decidiu."
+      ],
+      "intent": [
+        "Preciso de um tempo para organizar as ideias.",
+        "Quero ouvir o que todos têm a dizer antes de definir as prioridades."
       ]
     },
     {
       "axis": 3,
-      "scene": "A previsão é de chuva no piquenique.",
+      "scene": "A previsão é de chuva no dia do piquenique.",
       "lines": [
-        "Vamos reservar uma mesa em local coberto.",
+        "Que tal reservar uma mesa em um lugar coberto, por precaução?",
         "Podemos ver a previsão de manhã e decidir até as nove?"
       ],
       "heard": [
-        "Você decide por nós dois.",
+        "Você já decidiu por nós dois.",
         "Você não quer me ver."
+      ],
+      "intent": [
+        "Quero garantir que a gente tenha um plano se chover.",
+        "Quero que a gente vá ao piquenique se o tempo melhorar."
       ]
     }
   ],
   "other": "Mais opções",
-  "compare": "Compare seu tipo com outro",
+  "compare": "Comparar meu tipo com outro",
   "withType": "Escolha outro tipo",
-  "seeScales": "Ver escalas"
+  "seeScales": "Ver escalas",
+  "choices": [
+    [
+      "Prefiro anotar minhas ideias a sós.",
+      "Prefiro falar sobre o assunto com alguém."
+    ],
+    [
+      "Prefiro experimentar logo.",
+      "Primeiro imagino aonde posso chegar."
+    ],
+    [
+      "Penso nas necessidades de cada pessoa.",
+      "Procuro um critério comum para comparar as propostas."
+    ],
+    [
+      "Prefiro fazer planos com antecedência.",
+      "Prefiro decidir de manhã, no dia da folga."
+    ]
+  ]
 }

@@ -5,7 +5,7 @@ const prefix='socionics/', items=require('./items.json'),cube=require('./art');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 function card(L){
  const l=L.lang,d=get(l),common=require('../eq').read(L);
- return {test:'socionics',name:d.name,text:l==='ru'?'Четыре шкалы, ваш ближайший социотип и сравнение двух стилей общения.':d.lead,
+ return {test:'socionics',name:d.name,text:l==='ru'?'Узнайте, какой социотип вам ближе, посмотрите результаты по четырём шкалам и сравните два стиля общения.':d.lead,
   facts:[d.time,count(l),l==='ru'?'Бесплатно':common.free],button:common.start,more:d.method};
 }
 function nav(L,start){
@@ -25,7 +25,7 @@ function descriptor(l='ru'){
 }
 function pages(L,esc,endpoint,root){
  const l=L.lang,ru=l==='ru',d=get(l),{axes,profiles,products,note}=d,base='/'+root+prefix,all=[],a=card(L);
- const files=['index.js','items.json','copy.js','aliases.json','content.js','model.js','checkout.js','run.js','result.js','result.css','icons.json','ui/'+l+'.json','style.css','test.css','art.js',...(ru?[]:['lang/'+l+'.json'])].map(f=>'src/socionics/'+f);
+ const files=['index.js','items.json','copy.js','wording.json','aliases.json','content.js','model.js','checkout.js','run.js','result.js','result.css','icons.json','ui/'+l+'.json','style.css','test.css','art.js',...(ru?[]:['lang/'+l+'.json'])].map(f=>'src/socionics/'+f);
  const link=(href,text)=>'<a href="'+href+'">'+esc(text)+'</a>';
  const typeLabel=p=>'<bdi>'+esc(p.label)+'</bdi><span class="sc-full-name">'+esc(p.name)+'</span>';
  const typesLink=link(base+'types/',ru?'Все 16 социотипов':d.types),method=link(base+'method/',ru?'Как считаются баллы':d.method);
@@ -44,19 +44,19 @@ function pages(L,esc,endpoint,root){
  const select=(name,label,sel)=>'<label class="sc-picker">'+esc(label)+'<select class="ym-disable-keys" id="sc-'+name+'">'+profiles.map((p,i)=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+p.label+' · '+esc(p.name)+'</option>').join('')+'</select></label>';
  const intro='<div id="sc-intro"><div class="sc-hero"><div><div class="eyebrow">'+esc(a.facts.join(' · '))+'</div><h1>'+esc(a.name)+'</h1></div>'+cube+'</div>'+
  '<p class="lead">'+esc(d.lead)+'</p><div class="sc-controls"><button class="btn" type="button" id="sc-start">'+esc(ru?'Пройти бесплатно':a.button)+'</button><button class="sc-text" id="sc-resume" hidden>'+esc(d.resume)+'</button>'+link('#compare',d.compare)+'</div>'+
- '<p class="sc-fine">'+esc((ru?'Результат можно посмотреть и сохранить без почты. ':'')+note)+'</p><noscript>JavaScript · '+typesLink+'</noscript>'+
+ '<p class="sc-fine">'+esc((ru?'Результат можно посмотреть и сохранить без электронной почты. ':'')+note)+'</p><noscript>JavaScript · '+typesLink+'</noscript>'+
  '<section class="sc-box sc-tint"><div class="eyebrow">'+esc(d.example)+'</div>'+'<h2>'+typeLabel(profiles[15])+'</h2>'+text(profiles[15].about)+'<p><strong>'+esc(d.phrase)+'</strong><br><q>'+esc(profiles[15].phrase)+'</q></p></section>'+
  text(d.middle)+'<p>'+method+' · '+typesLink+'</p></div>';
  const panel=id=>'<section hidden id="sc-'+id+'" class="sc-box ym-hide-content" data-nosnippet></section>';
- const compare='<section id="compare">'+head(ru?'Как общаются два типа':d.compare)+text(ru?'Выберите два условных профиля. Здесь сравниваются типы, без имён и личных результатов. Порядок задаёт роли в разговоре.':d.compareIntro)+
+ const compare='<section id="compare">'+head(ru?'Сравнение двух стилей общения':d.compare)+text(ru?'Выберите два социотипа для сравнения. В примерах разговора первый участник начинает, второй отвечает. Указывать имена или передавать личные результаты не нужно.':d.compareIntro)+
  '<div class="sc-grid ym-hide-content sc-selects">'+select('first',ru?'Первый тип':'A',15)+select('second',ru?'Второй тип':'B',1)+'</div><div class="sc-controls"><button id="sc-compare" class="btn">'+esc(ru?'Сравнить бесплатно':d.compare+' · '+a.facts[2])+'</button></div><div class="ym-hide-content" id="sc-comparison" data-nosnippet aria-live="polite"></div>'+panel('socduo')+'</section>';
- add('',ru?'Тест по соционике онлайн — 16 социотипов':d.name+' — '+d.types,ru?'Пройдите 32 вопроса, узнайте свой социотип и сравните два стиля общения. Бесплатный результат без регистрации. Примеры личного и парного отчётов.':d.lead,
+ add('',ru?'Тест по соционике онлайн — 16 социотипов':d.name+' — '+d.types,ru?'Ответьте на 32 вопроса, узнайте свой социотип и сравните два стиля общения. Бесплатный результат без регистрации. Примеры личного и парного отчётов.':d.lead,
  panel('order')+'<div id="sc-personal"></div>'+intro+'<div hidden class="ym-hide-content" id="sc-stage" data-nosnippet></div>'+panel('socionics')+'<div id="sc-more">'+compare+
- '<section id="reports">'+head(d.reports)+(ru?text('Краткий результат с четырьмя шкалами можно бесплатно получить на почту. Подробные отчёты покупаются отдельно, без подписки.'):text(d.payment.deadline))+'<div class="sc-grid">'+reports+'</div></section></div>','socionics',
+ '<section id="reports">'+head(d.reports)+(ru?text('Краткий результат по четырём шкалам можно бесплатно получить по электронной почте. Каждый подробный отчёт оплачивается отдельно. Подписки нет.'):text(d.payment.deadline))+'<div class="sc-grid">'+reports+'</div></section></div>','socionics',
  {pageJs:js,privateInputs:true,freeTest:true,privacy:d.privacy,ldType:'WebApplication',application:{applicationCategory:'EducationalApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:d.payment.currency}}});
  const start='<a class="btn" href="'+base+'">'+esc(ru?'Пройти тест бесплатно':a.button)+'</a>';
  const how=ru?'Как устроен тест по соционике':d.short+' · '+d.method;
- add('method/',how,d.scoring,'<h1>'+esc(how)+'</h1><p class="lead">'+esc(ru?'Мы сравниваем ваши ответы по четырём парам предпочтений. У каждого полюса есть свои преимущества.':d.lead)+'</p>'+
+ add('method/',how,d.scoring,'<h1>'+esc(how)+'</h1><p class="lead">'+esc(ru?'Тест показывает, какой из двух подходов вам ближе по каждой из четырёх шкал. У обоих подходов есть свои преимущества.':d.lead)+'</p>'+
  axes.map(a=>head(a.title)+text(a.ask)+'<p><strong>'+esc(a.left)+'</strong> · '+esc(a.notes[0])+'</p><p><strong>'+esc(a.right)+'</strong> · '+esc(a.notes[1])+'</p>').join('')+
  head(ru?'От ответов к профилю':d.four)+text(d.scoring)+text(d.middle)+
  (ru?'':'<p><bdi dir="ltr">24, 25, 17, 23 → ILE</bdi> · '+esc(axes[2].title)+'</p>')+

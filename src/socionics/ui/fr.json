@@ -1,47 +1,51 @@
 {
-  "nearest": "Votre sociotype le plus proche",
+  "nearest": "Le type socionique qui vous correspond le mieux",
   "why": "Pourquoi ce type ?",
-  "heard": "Comment on vous comprend",
+  "heard": "Comment les autres peuvent interpréter vos propos",
   "friends": "Entre amis",
   "work": "Au travail",
   "couple": "En couple",
   "intent": "Ce que vous voulez dire",
   "taken": "Ce que l’autre peut entendre",
-  "trySay": "Essayez de dire",
+  "trySay": "Vous pourriez dire",
   "copyPhrase": "Copier la phrase",
   "copied": "Copiée",
-  "basisTitle": "Rapport basé sur votre test",
-  "basis": "Votre rapport tient compte de votre sociotype {type} et de vos scores sur les quatre axes.",
+  "basisTitle": "Votre rapport individuel",
+  "basis": "Nous préparons votre rapport à partir de vos scores sur les quatre axes et de votre type socionique, {type}.",
   "pages": "6 pages",
-  "pitch": "Comment faire une pause dans une discussion écrite sans que votre silence passe pour un refus ?",
+  "pitch": "Comment demander une pause dans une conversation sans donner l’impression de dire non ?",
   "situations": "4 situations et vos réactions",
-  "phrases": "Des phrases pour dialoguer",
+  "phrases": "Des exemples de phrases à utiliser au quotidien",
   "tasks": "7 exercices pour la semaine",
   "buy": "Acheter mon rapport pour {price}",
   "once": "Paiement unique, sans abonnement",
-  "preview": "Feuilleter un exemple",
-  "demo": "Ceci est un exemple. Votre rapport se fonde sur vos réponses.",
-  "report": "Rapport de votre test",
-  "inside": "Découvrir",
+  "preview": "Feuilleter un exemple de rapport",
+  "demo": "Ceci est un exemple. Votre rapport sera adapté à vos réponses.",
+  "report": "Votre rapport de socionique",
+  "inside": "Voir le contenu",
   "scales": "Vos quatre axes",
   "slight": "Légère préférence",
-  "clarified": "Selon votre réponse complémentaire",
-  "more": "Une précision",
-  "choose": "Votre score est de 16. Choisissez ce qui vous ressemble le plus. Le score reste inchangé.",
-  "middle": "À 16 points, une question précise votre choix. Les quatre préférences indiquent le type le plus proche.",
+  "clarified": "D’après votre réponse à la question complémentaire",
+  "more": "Une question pour préciser votre préférence",
+  "choose": "Vous avez obtenu 16 points sur cet axe. Choisissez la réponse qui vous ressemble le plus. Votre score ne changera pas.",
+  "middle": "Si vous obtenez 16 points sur un axe, une question complémentaire vous permet de préciser votre préférence sans modifier votre score. La combinaison des quatre préférences indique le type qui correspond le mieux à vos réponses.",
   "close": "Fermer",
-  "email": "Votre sociotype et vos quatre axes",
+  "email": "Votre type socionique et vos résultats sur les quatre axes",
   "dialogues": [
     {
       "axis": 2,
       "scene": "Deux amis proposent des hébergements différents.",
       "lines": [
-        "Je voudrais vérifier que tout le monde peut y aller facilement.",
-        "Comparons les coûts en incluant les transports."
+        "Je voudrais m’assurer que tout le monde pourra y aller facilement.",
+        "Et si on comparait les prix en comptant aussi le trajet ?"
       ],
       "heard": [
         "Notre choix ne te plaît pas.",
         "Seul le prix t’intéresse."
+      ],
+      "intent": [
+        "Je veux que le trajet soit simple pour tout le monde.",
+        "Je veux comparer les deux options sur la même base."
       ]
     },
     {
@@ -49,28 +53,54 @@
       "scene": "La réunion est avancée d’une heure.",
       "lines": [
         "Donne-moi dix minutes pour noter l’essentiel.",
-        "On en parle maintenant avant de faire une liste ?"
+        "On en parle maintenant et on fait la liste après ?"
       ],
       "heard": [
         "Tu ne veux pas participer.",
-        "Tu as déjà décidé."
+        "Tu veux que je fasse la liste à ta place."
+      ],
+      "intent": [
+        "J’ai besoin d’un moment pour organiser mes idées.",
+        "En parler m’aide à y voir plus clair."
       ]
     },
     {
       "axis": 3,
       "scene": "On annonce de la pluie pour le pique-nique.",
       "lines": [
-        "Réservons une table à l’intérieur.",
-        "On regarde la météo demain matin et on décide avant neuf heures ?"
+        "Et si on réservait dès maintenant une table à l’intérieur, au cas où ?",
+        "On regarde la météo demain matin et on se décide avant neuf heures ?"
       ],
       "heard": [
         "Tu décides pour nous deux.",
         "Tu ne veux pas me voir."
+      ],
+      "intent": [
+        "Je veux qu’on ait une solution de repli s’il pleut.",
+        "Je préfère attendre un peu pour voir si le temps s’améliore."
       ]
     }
   ],
   "other": "Pour aller plus loin",
   "compare": "Comparer votre type à un autre",
   "withType": "Choisir un autre type",
-  "seeScales": "Voir les axes"
+  "seeScales": "Voir les axes",
+  "choices": [
+    [
+      "Je préfère prendre des notes de mon côté.",
+      "Je préfère en parler à quelqu’un."
+    ],
+    [
+      "Je préfère l’essayer tout de suite.",
+      "J’imagine d’abord ce qu’elle pourrait m’apporter."
+    ],
+    [
+      "Je pense aux besoins de chacun.",
+      "Je cherche un critère commun pour comparer les offres."
+    ],
+    [
+      "Je préfère faire des projets à l’avance.",
+      "Je préfère me décider le matin même."
+    ]
+  ]
 }

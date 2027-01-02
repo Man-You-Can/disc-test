@@ -1,76 +1,106 @@
 {
-  "nearest": "Your closest socionics type",
+  "nearest": "Your closest match in socionics",
   "why": "Why this type?",
   "heard": "How you come across",
   "friends": "With friends",
   "work": "At work",
   "couple": "As a couple",
   "intent": "What you mean",
-  "taken": "What they may hear",
+  "taken": "What others might hear",
   "trySay": "Try saying this",
   "copyPhrase": "Copy phrase",
   "copied": "Copied",
-  "basisTitle": "Report based on your test results",
-  "basis": "We tailor the report to your type, {type}, and your scores on all four scales.",
+  "basisTitle": "Your personal report",
+  "basis": "Your four scores and your socionics type, {type}, form the basis of your report.",
   "pages": "6 pages",
-  "pitch": "How can you pause a chat without making it sound like a no?",
-  "situations": "4 situations and how you react",
+  "pitch": "How can you ask for time to think without sounding as if you’re saying no?",
+  "situations": "How you might respond in 4 everyday situations",
   "phrases": "Phrases for real conversations",
   "tasks": "7 exercises for the week",
-  "buy": "Buy my report for {price}",
+  "buy": "Get my report for {price}",
   "once": "One payment, no subscription",
   "preview": "Browse a sample report",
-  "demo": "This is a sample. Your report will reflect your answers.",
-  "report": "Your test report",
+  "demo": "This is a sample. Your own report will be based on your answers.",
+  "report": "Your personal report",
   "inside": "See inside",
   "scales": "Your four scales",
   "slight": "Slight preference",
   "clarified": "Based on your follow-up answer",
-  "more": "A quick follow-up",
-  "choose": "You scored exactly 16. Choose what usually fits better. Your score stays the same.",
-  "middle": "At 16 points we ask a follow-up question. The four preferences give one closest type.",
+  "more": "One more detail",
+  "choose": "You scored 16 on this scale. Choose the answer that sounds more like you. Your score will stay the same.",
+  "middle": "If you score 16 on a scale, a follow-up question helps identify your preference without changing your score. Your four preferences together point to the type that best matches your answers.",
   "close": "Close",
-  "email": "Your type and four scales",
+  "email": "Your type and scores on all four scales",
   "dialogues": [
     {
       "axis": 2,
-      "scene": "Two friends have found different places to stay.",
+      "scene": "You and your friends are choosing between two places to stay on a trip.",
       "lines": [
-        "I’d like to check that everyone can get there easily.",
-        "Let’s compare the total cost including transport."
+        "I like both. Can we check how easy it is for everyone to get there?",
+        "They both look good. Shall we compare the costs, including travel?"
       ],
       "heard": [
-        "You don’t like our choice.",
-        "Only the price matters to you."
+        "You don’t like the place we picked.",
+        "All you care about is the price."
+      ],
+      "intent": [
+        "I want everyone to be able to get there.",
+        "I want to compare the two options fairly."
       ]
     },
     {
       "axis": 0,
-      "scene": "A meeting is moved forward by an hour.",
+      "scene": "Your meeting is going to start an hour earlier than planned.",
       "lines": [
-        "Give me ten minutes to write down the essentials.",
-        "Can we talk it through now and then make a list?"
+        "Give me ten minutes to jot down the main points. I’ll be ready by then.",
+        "Can we talk it through for five minutes? Then I’ll make a list."
       ],
       "heard": [
         "You don’t want to take part.",
-        "You’ve already decided."
+        "You want me to come up with the list for you."
+      ],
+      "intent": [
+        "I want to get my thoughts in order.",
+        "I’d like to hear your ideas while I work out what I think."
       ]
     },
     {
       "axis": 3,
-      "scene": "Rain is forecast for the picnic.",
+      "scene": "You’ve planned a picnic together, but it might rain tomorrow.",
       "lines": [
-        "Let’s reserve a table indoors now.",
-        "Can we wait for the morning forecast and decide by nine?"
+        "I’d still like to see you. Shall we book a table indoors just in case?",
+        "I’d love to meet up. Can we check the forecast in the morning and decide by nine?"
       ],
       "heard": [
         "You’re deciding for both of us.",
-        "You don’t want to see me."
+        "You don’t really want to see me."
+      ],
+      "intent": [
+        "I want us to have a backup plan.",
+        "I want to keep our options open until we know what the weather will be like."
       ]
     }
   ],
-  "other": "What else you can do",
+  "other": "Explore your results",
   "compare": "Compare your type with another",
-  "withType": "Choose a type",
-  "seeScales": "View your scales"
+  "withType": "Choose a type to compare",
+  "seeScales": "View your scales",
+  "choices": [
+    [
+      "I’d make notes on my own first.",
+      "I’d talk it through with someone first."
+    ],
+    [
+      "I’d try it out straight away.",
+      "I’d picture where it might take me."
+    ],
+    [
+      "I’d think about what matters to each person.",
+      "I’d compare both offers using the same criteria."
+    ],
+    [
+      "I’d make a plan in advance.",
+      "I’d decide what to do that morning."
+    ]
+  ]
 }

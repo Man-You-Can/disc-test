@@ -1,76 +1,106 @@
 {
-  "nearest": "Najbliższy Ci socjotyp",
+  "nearest": "Najbliższy Ci typ socjoniczny",
   "why": "Dlaczego ten typ?",
   "heard": "Jak odbierają Cię inni",
   "friends": "Ze znajomymi",
   "work": "W pracy",
   "couple": "W związku",
   "intent": "Co masz na myśli",
-  "taken": "Co mogą usłyszeć inni",
+  "taken": "Jak inni mogą to zrozumieć",
   "trySay": "Spróbuj powiedzieć",
-  "copyPhrase": "Kopiuj zdanie",
+  "copyPhrase": "Kopiuj wypowiedź",
   "copied": "Skopiowano",
   "basisTitle": "Raport z Twojego testu",
-  "basis": "Uwzględnimy Twój socjotyp {type} i wyniki na wszystkich czterech skalach.",
+  "basis": "Twój typ socjoniczny to {type}. W raporcie uwzględnimy też Twoje wyniki na wszystkich czterech skalach.",
   "pages": "6 stron",
-  "pitch": "Jak zrobić przerwę w pisaniu, by cisza nie zabrzmiała jak odmowa?",
+  "pitch": "Jak poprosić o chwilę do namysłu, żeby druga osoba nie odebrała tego jako odmowy?",
   "situations": "4 sytuacje i Twoje reakcje",
-  "phrases": "Gotowe zdania do rozmowy",
+  "phrases": "Przykłady z codziennych rozmów",
   "tasks": "7 ćwiczeń na tydzień",
-  "buy": "Kup mój raport za {price}",
+  "buy": "Kup raport za {price}",
   "once": "Jednorazowa opłata bez subskrypcji",
   "preview": "Przejrzyj przykładowy raport",
-  "demo": "To przykład. Twój raport oprzemy na Twoich odpowiedziach.",
+  "demo": "To przykład. Twój raport przygotujemy na podstawie Twoich wyników.",
   "report": "Raport z testu",
   "inside": "Zajrzyj do środka",
-  "scales": "Twoje cztery skale",
+  "scales": "Wyniki na czterech skalach",
   "slight": "Lekka przewaga",
-  "clarified": "Według dodatkowej odpowiedzi",
+  "clarified": "Na podstawie odpowiedzi na dodatkowe pytanie",
   "more": "Dodatkowe pytanie",
-  "choose": "Masz dokładnie 16 punktów. Wybierz, co jest Ci bliższe. Wynik się nie zmieni.",
-  "middle": "Przy 16 punktach zadajemy dodatkowe pytanie. Cztery preferencje wskazują jeden najbliższy typ.",
+  "choose": "Na tej skali masz dokładnie 16 punktów. Wybierz odpowiedź, która lepiej Cię opisuje. Liczba punktów się nie zmieni.",
+  "middle": "Przy wyniku 16 punktów zadajemy dodatkowe pytanie. Odpowiedź wskazuje, który biegun jest Ci bliższy, ale nie zmienia liczby punktów. Na podstawie czterech preferencji określamy, który typ najlepiej pasuje do Twoich odpowiedzi.",
   "close": "Zamknij",
-  "email": "Twój socjotyp i cztery skale",
+  "email": "Twój typ socjoniczny i wyniki na czterech skalach",
   "dialogues": [
     {
       "axis": 2,
-      "scene": "Znajomi proponują dwa różne noclegi.",
+      "scene": "Znajomi znaleźli dwa różne miejsca na nocleg.",
       "lines": [
         "Chcę sprawdzić, czy każdy łatwo tam dojedzie.",
-        "Porównajmy koszty razem z dojazdem."
+        "Porównajmy całkowity koszt noclegu i dojazdu."
       ],
       "heard": [
         "Nie podoba Ci się nasz wybór.",
         "Liczy się dla Ciebie tylko cena."
+      ],
+      "intent": [
+        "Chcę, żeby każdy mógł wygodnie dojechać.",
+        "Chcę wiedzieć, ile w sumie zapłacimy."
       ]
     },
     {
       "axis": 0,
       "scene": "Spotkanie zacznie się godzinę wcześniej.",
       "lines": [
-        "Daj mi dziesięć minut na notatki.",
-        "Porozmawiamy teraz, a potem zrobimy listę?"
+        "Daj mi dziesięć minut, żeby zapisać najważniejsze rzeczy.",
+        "Możemy to teraz omówić, a potem zrobić listę?"
       ],
       "heard": [
         "Nie chcesz w tym uczestniczyć.",
         "Decyzja już zapadła."
+      ],
+      "intent": [
+        "Potrzebuję chwili, żeby uporządkować myśli.",
+        "Chcę wspólnie ustalić, co jest najważniejsze."
       ]
     },
     {
       "axis": 3,
-      "scene": "Na piknik zapowiadają deszcz.",
+      "scene": "W dniu pikniku ma padać.",
       "lines": [
-        "Zarezerwujmy stolik w środku.",
+        "Zarezerwujmy już teraz stolik w lokalu.",
         "Sprawdzimy rano prognozę i zdecydujemy do dziewiątej?"
       ],
       "heard": [
         "Decydujesz za nas oboje.",
         "Nie chcesz się ze mną spotkać."
+      ],
+      "intent": [
+        "Chcę mieć plan na wypadek deszczu.",
+        "Chcę dać nam szansę na piknik, jeśli pogoda się poprawi."
       ]
     }
   ],
   "other": "Co jeszcze możesz zrobić",
   "compare": "Porównaj swój typ z innym",
   "withType": "Wybierz drugi typ",
-  "seeScales": "Zobacz skale"
+  "seeScales": "Zobacz skale",
+  "choices": [
+    [
+      "Najpierw robię notatki.",
+      "Najpierw omawiam sprawę z kimś innym."
+    ],
+    [
+      "Od razu próbuję.",
+      "Najpierw wyobrażam sobie, co mogę dzięki temu zrobić."
+    ],
+    [
+      "Biorę pod uwagę potrzeby poszczególnych osób.",
+      "Kieruję się wspólnym kryterium oceny."
+    ],
+    [
+      "Planuję wolny dzień z wyprzedzeniem.",
+      "Dopiero rano decyduję, co zrobię."
+    ]
+  ]
 }

@@ -1,99 +1,99 @@
 {
   "count": "32 questions",
-  "compareIntro": "Choose two types in the order you want them to speak. You can compare them without entering names or sharing personal results.",
+  "compareIntro": "Choose two types to compare. In the sample conversations, A speaks first and B responds. You don’t need to give any names or share your own results.",
   "amounts": [
     6.99,
     8.99
   ],
   "short": "Socionics",
   "name": "Socionics test",
-  "lead": "How do you share ideas and reach decisions? Explore your preferences on four scales and compare two of the 16 socionics types.",
+  "lead": "How do you develop ideas, make decisions and adapt your plans? See which of the 16 socionics types best matches your answers, then compare any two types.",
   "question": "Which socionics type fits me best?",
   "types": "16 socionics types",
   "four": "Four scales",
   "copy": "Copy test link",
-  "copied": "Link copied without results",
+  "copied": "Test link copied. Your results aren’t included.",
   "time": "5–7 minutes",
   "choices": [
-    "Nothing like me",
-    "A little unlike me",
+    "Not at all like me",
+    "Mostly unlike me",
     "It depends",
     "Mostly like me",
     "Very much like me"
   ],
-  "hint": "How well does each statement describe your usual behaviour? Choose a number from 1 (nothing like me) to 5 (very much like me). Pick 3 if it depends.",
-  "note": "This pilot questionnaire is for reflection. Its scientific validity has yet to be established. It cannot predict compatibility.",
-  "scoring": "Each scale has eight items. Answers 1–5 score 0–4 points, in reverse order for four items per scale. Scores of 0–15 favour the first preference and 17–32 the second.",
-  "middle": "At 16 points we ask a follow-up question. The four preferences give one closest type.",
-  "limits": "Our independent questionnaire draws on Aušra Augustinavičiūtė’s typology. The thresholds have yet to be validated. We measure flexibility in planning and do not assess all Model A functions. Scores are not probabilities.",
-  "difference": "The following test uses different questions and scoring. Its types have no direct equivalents here.",
+  "hint": "How well does each statement describe you in everyday life? Choose a number from 1 (not at all like me) to 5 (very much like me). Choose 3 if it depends on the situation.",
+  "note": "This pilot questionnaire is for self-reflection. It hasn’t been scientifically validated and can’t predict how well two people will get along.",
+  "scoring": "Each scale has eight statements. For four of them, ratings of 1 to 5 score 0 to 4 points. The other four are scored in reverse. A total of 0–15 points suggests you lean towards the first of the two preferences on the scale. A total of 17–32 suggests you lean towards the second.",
+  "middle": "If you score 16 on a scale, a follow-up question helps identify your preference without changing your score. Your four preferences together point to the type that best matches your answers.",
+  "limits": "We based this questionnaire on Aušra Augustinavičiūtė’s typology. The scoring thresholds have yet to be validated. We look at how flexible you are when making plans and don’t assess all the functions in Model A. The scores are not probabilities.",
+  "difference": "The comparison highlights differences and similarities in how two types communicate. The 16 personality types test uses different questions and scoring rules, so you can’t translate a result from one test directly into the other.",
   "personal": "My communication style",
   "pair": "Finding common ground",
-  "personalDetail": "Six PDF pages with your four scales, phrases to try and a week of practice.",
-  "pairDetail": "Six PDF pages for two selected types with four conversations and a worksheet for agreements.",
-  "privacy": "Your answers stay in this tab. The free email uses only your email address and four scores with your type.",
-  "consent": "I agree to the use of my email and four scores with your type or two type codes to process my order and send the PDF.",
-  "retention": "We delete the result code 30 days after sending the report or 7 days after an unpaid order.",
-  "creation": "Software assembles the report from AI-assisted texts using four scores or two selected types.",
+  "personalDetail": "A six-page PDF with your scores on four scales, examples of what to say in everyday situations and a week of exercises.",
+  "pairDetail": "A six-page PDF for the two types you choose. It includes four conversations to try together and a worksheet to record what you agree on.",
+  "privacy": "Your individual answers stay in this tab. For the free summary or the personal report, we receive your email address and four scores with your type. For a report comparing two types, we receive your email address and the two type codes.",
+  "consent": "I agree to the use of my email address and results to process my order and send the PDF. For a personal report, this includes my four scores and type. For a comparison, it includes the two type codes I select.",
+  "retention": "We delete the result code 30 days after sending the report. If you don’t pay, we delete it 7 days after you place the order.",
+  "creation": "Our software uses your four scores and type or the two types you select to put together a report from text written with the help of AI.",
   "axes": [
     {
       "title": "Sharing ideas",
       "left": "Introversion",
       "right": "Extraversion",
       "notes": [
-        "You like to think things through alone first.",
-        "Talking helps you clarify a thought.",
-        "You alternate between private reflection and discussion."
+        "You like to think things through on your own first.",
+        "Talking things over helps you clarify your thoughts.",
+        "You alternate between thinking things through on your own and talking them over."
       ],
-      "ask": "A difficult conversation is coming up. Would you make notes or talk it through first?",
+      "ask": "How would you prepare for a difficult conversation?",
       "prompts": [
-        "How much time do you need to prepare alone?",
-        "Who could help you think out loud?"
+        "How much time would you like to think it over on your own?",
+        "Who could you talk it through with?"
       ]
     },
     {
-      "title": "Attention",
+      "title": "What you notice",
       "left": "Sensing",
       "right": "Intuition",
       "notes": [
         "A concrete example helps you get started.",
-        "A detail suggests many possibilities to you.",
+        "One detail can spark a whole range of ideas for you.",
         "You notice details and imagine what they could lead to."
       ],
-      "ask": "When trying a new hobby, do you start with a trial or picture where it could take you?",
+      "ask": "What would you do first if you were taking up a new hobby?",
       "prompts": [
-        "What would you like to try in person?",
-        "What outcome do you imagine?"
+        "What would you like to try for yourself?",
+        "Where do you imagine this could lead?"
       ]
     },
     {
-      "title": "Decisions",
+      "title": "Making decisions",
       "left": "Ethics",
       "right": "Logic",
       "notes": [
-        "You weigh the needs of the people involved.",
-        "You look for a consistent way to compare options.",
-        "Your choices balance individual circumstances and shared rules."
+        "You consider what matters to the people involved.",
+        "You look for a consistent way to compare your options.",
+        "You weigh individual circumstances alongside the rules that apply to everyone."
       ],
-      "ask": "Two offers look equally good. What breaks the tie, personal wishes or a common criterion?",
+      "ask": "If two offers seemed equally good, how would you choose between them?",
       "prompts": [
-        "Whose needs have we missed?",
-        "What rule should we apply to both offers?"
+        "Whose needs might we have overlooked?",
+        "What criteria should we use to compare the two offers?"
       ]
     },
     {
-      "title": "Planning",
+      "title": "Making plans",
       "left": "Structure",
       "right": "Flexibility",
       "notes": [
-        "A firm agreement helps you move forward.",
-        "You adjust plans as circumstances change.",
-        "You set a few commitments and leave room for change."
+        "You find it easier to get started once you’ve agreed on a plan.",
+        "You adjust your plans as circumstances change.",
+        "You settle a few details in advance and leave room for changes."
       ],
-      "ask": "For a day off, would you set a schedule or decide in the morning?",
+      "ask": "How would you decide what to do on your day off?",
       "prompts": [
-        "What should we settle today?",
-        "What can wait and until when?"
+        "What should we agree on today?",
+        "What can we decide later, and when will we need to decide?"
       ]
     }
   ],
@@ -102,9 +102,9 @@
       "slug": "esi",
       "code": "ESI",
       "name": "Ethical Sensing Introvert",
-      "about": "You express care by keeping promises.",
-      "example": "If you cannot collect a neighbour’s parcel, you check who else could help.",
-      "risk": "Unspoken expectations of reciprocity can become resentment.",
+      "about": "You show people you care by keeping your promises.",
+      "example": "If you can’t pick up a neighbour’s parcel as promised, you find someone else who can.",
+      "risk": "It’s easy to feel let down if you expect a favour in return without saying so.",
       "phrase": "I can help on Thursday. What can you take on?"
     },
     {
@@ -112,18 +112,18 @@
       "code": "SEI",
       "name": "Sensing Ethical Introvert",
       "about": "You notice tension and help people relax.",
-      "example": "When guests tire, you turn the music down and offer tea.",
-      "risk": "Your own need for rest may go unnoticed.",
+      "example": "When your guests start to look tired, you turn down the music and offer them tea.",
+      "risk": "While you’re looking after everyone else, people may not realise you need a break too.",
       "phrase": "I need a break too. Can we return to this in half an hour?"
     },
     {
       "slug": "lsi",
       "code": "LSI",
       "name": "Logical Sensing Introvert",
-      "about": "You make complex tasks easy to check.",
-      "example": "When moving, you label boxes by room and mark which to open first.",
-      "risk": "Detailed instructions may crowd out another approach.",
-      "phrase": "Here’s what matters at the end. How would you do it?"
+      "about": "You break complex tasks down into steps people can check.",
+      "example": "When moving house, you label boxes by room and mark the ones to open first.",
+      "risk": "Detailed instructions can make it harder for others to try a different approach.",
+      "phrase": "Here’s what we need to check at the end. How would you go about it?"
     },
     {
       "slug": "sli",
@@ -131,70 +131,70 @@
       "name": "Sensing Logical Introvert",
       "about": "You simplify tasks by changing one detail at a time.",
       "example": "You check the hinges before replacing a sticking door.",
-      "risk": "Others may not realise you are already working on it.",
+      "risk": "If you work quietly, others may not realise you’ve already started.",
       "phrase": "I’ll test two options and update you tonight."
     },
     {
       "slug": "eii",
       "code": "EII",
       "name": "Ethical Intuitive Introvert",
-      "about": "You help people recognise the values behind a choice.",
-      "example": "You ask a friend considering a new job when they felt proud at work.",
-      "risk": "Your plans can slip while you listen.",
-      "phrase": "I can listen now and pick this up on Saturday."
+      "about": "You help people work out which values matter to them when making a choice.",
+      "example": "When a friend is thinking about changing jobs, you ask which moments at work made them proud.",
+      "risk": "You can lose track of your own plans while listening to someone else.",
+      "phrase": "I’ve got time to listen now. Could we talk some more on Saturday?"
     },
     {
       "slug": "iei",
       "code": "IEI",
       "name": "Intuitive Ethical Introvert",
-      "about": "You sense when a difficult idea will be easier to hear.",
-      "example": "After an argument you bring the topic up on a walk.",
-      "risk": "A long pause can look like closure.",
+      "about": "You sense when someone is ready to talk about a difficult subject.",
+      "example": "After an argument, you bring up the subject again when you’re out for a walk.",
+      "risk": "If you wait too long, the other person may assume the matter is settled.",
       "phrase": "Let’s come back to this tomorrow after lunch."
     },
     {
       "slug": "lii",
       "code": "LII",
       "name": "Logical Intuitive Introvert",
-      "about": "You test whether a principle holds across cases.",
-      "example": "You compare phone plans for a typical month and one spent travelling.",
-      "risk": "Exceptions can obscure the original question.",
-      "phrase": "Let’s pick two key criteria and check the rest if it’s a tie."
+      "about": "You check whether the same principle works in different situations.",
+      "example": "You compare mobile plans for a typical month and for a month when you’re travelling.",
+      "risk": "Focusing on exceptions can make it easy to lose sight of the original question.",
+      "phrase": "Let’s compare the two things that matter most and check the rest if it’s a tie."
     },
     {
       "slug": "ili",
       "code": "ILI",
       "name": "Intuitive Logical Introvert",
-      "about": "You trace the consequences of a choice.",
-      "example": "A tight connection makes you check how a delay could affect the whole trip.",
+      "about": "You think ahead about the consequences of a decision.",
+      "example": "When you see a short gap between flights, you check how a delay could affect the rest of the trip.",
       "risk": "Listing risks can sound like a refusal.",
-      "phrase": "I’m in. Let’s find a backup flight."
+      "phrase": "I’m up for the trip. Let’s check when the next flight leaves in case we miss our connection."
     },
     {
       "slug": "ese",
       "code": "ESE",
       "name": "Ethical Sensing Extravert",
       "about": "You bring people together and notice what they need.",
-      "example": "Before booking a reunion you check who is bringing children.",
-      "risk": "A warm invitation can make it hard to decline.",
-      "phrase": "Drop in briefly or skip this one if you like."
+      "example": "Before booking a venue for a reunion, you check who’s bringing children.",
+      "risk": "People may find it hard to turn down an enthusiastic invitation.",
+      "phrase": "It’d be lovely to see you, even if you can only pop in. No worries if you can’t make it."
     },
     {
       "slug": "see",
       "code": "SEE",
       "name": "Sensing Ethical Extravert",
-      "about": "You negotiate quickly when an opportunity arises.",
-      "example": "A stall opens up at a fair and you invite a friend to share it.",
-      "risk": "The other person may still need time.",
+      "about": "You’re quick to make arrangements when an opportunity comes up.",
+      "example": "When a stall becomes available at a fair, you ask a friend to share it with you.",
+      "risk": "The other person may need more time to decide.",
       "phrase": "I can hold it until five. What else do you need to know?"
     },
     {
       "slug": "lse",
       "code": "LSE",
       "name": "Logical Sensing Extravert",
-      "about": "You turn a shared goal into a sequence of tasks.",
-      "example": "For a renovation you check measurements, costs and everyone’s availability.",
-      "risk": "A fast plan can overlook personal preferences.",
+      "about": "You turn a shared goal into a series of manageable tasks.",
+      "example": "Before renovating a room, you check the measurements, the cost of materials and when everyone can help.",
+      "risk": "If you organise things quickly, you may miss what others would prefer.",
       "phrase": "Which tasks would you like to swap?"
     },
     {
@@ -202,7 +202,7 @@
       "code": "SLE",
       "name": "Sensing Logical Extravert",
       "about": "You spot the main obstacle and act quickly.",
-      "example": "When an entrance closes you find another and redirect guests.",
+      "example": "When an entrance is closed, you find another way in and show guests where to go.",
       "risk": "Clear instructions can sound abrupt.",
       "phrase": "Can you meet the guests while I find the room?"
     },
@@ -211,18 +211,18 @@
       "code": "EIE",
       "name": "Ethical Intuitive Extravert",
       "about": "You help a group see why a project matters.",
-      "example": "You ask neighbours to picture a summer evening in the renovated courtyard.",
-      "risk": "Enthusiasm does not guarantee time to help.",
-      "phrase": "Who can try one small step, and by when?"
+      "example": "You ask neighbours to imagine a summer evening in the courtyard after it’s been renovated.",
+      "risk": "Someone who’s excited about a project may still have little time to help.",
+      "phrase": "What small step could each of us take, and by when?"
     },
     {
       "slug": "iee",
       "code": "IEE",
       "name": "Intuitive Ethical Extravert",
-      "about": "You connect people through a shared interest.",
-      "example": "You think of a blogger who needs photos when a friend takes up photography.",
+      "about": "You bring people together through shared interests.",
+      "example": "When a friend takes up photography, you think of a blogger who needs photos.",
       "risk": "An opportunity may not fit someone’s plans.",
-      "phrase": "Would you like to hear the idea before I introduce you?"
+      "phrase": "Can I tell you about an idea before I introduce you two?"
     },
     {
       "slug": "lie",
@@ -230,51 +230,51 @@
       "name": "Logical Intuitive Extravert",
       "about": "You find ways to test promising ideas quickly.",
       "example": "You run one trial class before building a whole course.",
-      "risk": "A new goal can distract from unfinished work.",
+      "risk": "A new goal can distract you from unfinished work.",
       "phrase": "What should we finish or pause before the next trial?"
     },
     {
       "slug": "ile",
       "code": "ILE",
       "name": "Intuitive Logical Extravert",
-      "about": "You discover unexpected connections by exploring ideas aloud.",
-      "example": "A discussion about storing tools becomes a plan for a neighbourhood lending library.",
-      "risk": "New options may obscure what was decided.",
-      "phrase": "Let’s try one option and write the others down for later."
+      "about": "You spot unexpected connections when you talk through ideas with others.",
+      "example": "A chat about storing tools gives you the idea of setting up a neighbourhood tool library.",
+      "risk": "As new ideas come up, people may lose track of what you’ve agreed on.",
+      "phrase": "Let’s try one idea and write the others down for later."
     }
   ],
   "questions": [
     "I like to discuss an idea while it is still taking shape.",
-    "When I get a new tool, I try it out first.",
-    "When friends disagree, I first find out who cares most about the decision.",
-    "I enjoy choosing the next stop as I travel.",
-    "What excites me about a new project is what it might become.",
+    "The first thing I do with a new tool is try it out.",
+    "When friends disagree, I first try to find out who the decision matters to most.",
+    "When I travel, I like to decide on my next stop along the way.",
+    "When I hear about a new project, I’m excited by what it could grow into.",
     "Before a meeting, I find it easier to form an opinion on my own.",
-    "I take on a big task more readily when the milestones are clear in advance.",
-    "In a dispute about expenses, I start with a rule that could work for everyone.",
-    "When a slot opens up in my schedule, I prefer to decide on the spot how to use it.",
-    "When choosing between two offers, I first decide how to compare them.",
+    "I’m more willing to take on a big task if I know the main steps in advance.",
+    "When people disagree about expenses, I start by looking for a rule that would work for everyone.",
+    "When I unexpectedly have some free time, I like to decide on the spot how to spend it.",
+    "When choosing between two offers, I first decide which criteria to use to compare them.",
     "After a busy day, I recharge best with a quiet activity on my own.",
-    "When teaching a new skill, I start by demonstrating a specific action.",
+    "When I teach someone a new skill, I start by showing them a specific step.",
     "Before giving advice, I try to understand how the person feels about the situation.",
     "Even for a weekend get-together, I prefer to agree on a time and place in advance.",
-    "When I hear about someone’s experience, I picture where else the idea might work.",
-    "In a new group, I usually introduce myself first.",
-    "In group discussions I prefer to listen first and speak towards the end.",
+    "When someone tells me about an experience, I imagine where else the same idea could work.",
+    "In a new group, I usually take the initiative to introduce myself.",
+    "In a group discussion, I prefer to listen first and speak towards the end.",
     "I readily rearrange tasks when an interesting opportunity comes up.",
     "I enjoy spotting patterns in events that seem unrelated.",
     "When assigning roles, I first consider who will feel comfortable working together.",
-    "When two accounts differ, I check exactly where they diverge.",
-    "In an unfamiliar apartment, I quickly notice how practical the layout is.",
-    "When an option suits me, I like to confirm it and move on.",
-    "Talking to others usually gives me energy when I am tackling a difficult task.",
-    "I focus more easily when I know what I aim to finish by the end of the day.",
-    "I often like to spend a free evening catching up with others.",
+    "When two people describe the same event differently, I check exactly where their accounts differ.",
+    "When I visit a flat for the first time, I quickly notice how practical the layout is.",
+    "Once I find an option I like, I prefer to settle on it and move on.",
+    "When I’m working on something difficult, talking to others usually gives me energy.",
+    "I find it easier to focus when I know what I want to finish by the end of the working day.",
+    "I often feel like spending a free evening catching up with friends.",
     "When asked to assess a result, I first check it against the original requirements.",
-    "When a change is coming, I can easily imagine several ways it might unfold.",
+    "When I know a change is coming, I can easily imagine several ways things might turn out.",
     "When a friend recommends a holiday spot, I ask what they saw and did there.",
-    "When discussing changes, I first notice shifts in other people’s moods.",
+    "When we discuss a change, the first thing I notice is how people’s moods shift.",
     "I prefer to draft something on my own before showing it to others.",
-    "When starting a creative project, I like to leave the outcome open."
+    "When I start a creative project, I like to leave the end result open."
   ]
 }
