@@ -2,8 +2,8 @@
   "meta": [
     "Kaygı testi",
     "Yetişkinler için ücretsiz GAD-7 anksiyete testi",
-    "Son iki haftada kaygı sizi ne sıklıkla etkiledi? Yedi soruyu yanıtlayın, puanınızı ve anlamını kayıt olmadan hemen görün.",
-    "7 soru · 18+"
+    "Son iki haftada ne sıklıkta kaygı duydunuz? Yedi soruyu yanıtlayın, ardından kaygının günlük yaşamınızı ne ölçüde zorlaştırdığını belirtin. Kaydolmadan puanınızı ve ne anlama geldiğini hemen öğrenin.",
+    "7 soru + 1 ek soru · 18+"
   ],
   "q": [
     "Son iki haftada aşağıdaki sorunlar sizi ne sıklıkta rahatsız etti?",
@@ -11,7 +11,7 @@
     "Endişeyi durduramamak ya da kontrol edememek",
     "Farklı konularda aşırı endişelenmek",
     "Gevşemekte zorlanmak",
-    "Yerinde duramayacak kadar huzursuz olmak",
+    "Sakin bir şekilde oturmakta zorlanacak kadar huzursuz olmak",
     "Kolayca sinirlenmek veya kızmak",
     "Korkunç bir şey olacak diye korkmak"
   ],
@@ -22,23 +22,23 @@
     "Neredeyse her gün"
   ],
   "impact": [
-    "Bu durum işinizi, ev işlerini ya da ilişkilerinizi ne kadar zorlaştırdı? Puana eklenmez.",
+    "Bu sorunlar çalışmanızı, ev işlerini yapmanızı ya da başkalarıyla iyi geçinmenizi ne kadar zorlaştırdı? Bu soruya verdiğiniz yanıt puanınızı etkilemez.",
     "Hiç",
     "Biraz",
     "Çok",
     "Aşırı"
   ],
   "levels": [
-    "Çok düşük kaygı belirtileri",
+    "Çok hafif kaygı belirtileri",
     "Hafif kaygı belirtileri",
-    "Orta düzey kaygı belirtileri",
+    "Orta düzeyde kaygı belirtileri",
     "Şiddetli kaygı belirtileri"
   ],
   "ui": [
     "Geri",
     "Sonucum",
     "Yeniden başla",
-    "Bir durumu incele",
+    "Durum seç",
     "Gerçek",
     "Varsayım",
     "Sonraki adım",
@@ -47,101 +47,101 @@
     "Notlarım",
     "İşe yaradı",
     "Hatırlatmalarım",
-    "Bu cihazda sakla",
+    "Notları ve işaretleri bu cihaza kaydet",
     "Notları sil",
-    "Defteri aç",
+    "Çalışma defterini aç",
     "PDF olarak kaydet",
     "Tüm notlar ve işaretler silinsin mi?",
-    "Başka örnek"
+    "Başka bir durum seç"
   ],
   "notes": [
-    "Yanıtlar ve notlar tarayıcınızda kalır. İstatistiklere yalnızca testin başlaması ve tamamlanması kaydedilir. Tarihi ve şifrelenmiş GAD-7 puanını ayrıca hesabınıza kaydedebilirsiniz. Parolayı yalnızca siz bilirsiniz.",
-    "Sonuç iki haftalık belirti sıklığını gösterir. Tanı koymaz ve kişiliğinizi tanımlamaz.",
-    "Kaygı sürerse veya günlük hayatı etkilerse bir sağlık uzmanına başvurun. Acil tehlikede yerel acil yardım hattını arayın.",
-    "Sonucu bir uzmanla görüşün. Yakın zamandan örnek vererek neyin zorlaştığını anlatın."
+    "Yanıtlarınız ve notlarınız tarayıcınızda kalır. İstatistikler için yalnızca testin başlangıcını ve tamamlanmasını kaydediyoruz. Dilerseniz test tarihini ve şifrelenmiş GAD-7 puanınızı ayrıca hesabınıza kaydedebilirsiniz. Parolayı yalnızca siz bilirsiniz.",
+    "Sonucunuz, son iki haftada belirtileri ne sıklıkta yaşadığınızı gösterir. Bu sonuç bir tanı değildir ve kişiliğinizi tanımlamaz.",
+    "Kaygınız devam ediyorsa veya günlük yaşamınızı zorlaştırıyorsa bir doktora ya da klinik psikoloğa başvurun. Yakın bir tehlike söz konusuysa bulunduğunuz yerdeki acil yardım hattını arayın.",
+    "Sonucunuzu bir uzmanla görüşün. Yakın zamanda yaşadığınız bir durumdan örnek vererek günlük hayatta neleri yapmakta daha çok zorlandığınızı anlatabilirsiniz."
   ],
   "scale": [
     "GAD-7 puanı ne anlama gelir?",
-    "Her yanıt 0 ile 3 puan arasındadır. Toplam 0–21 olur. 10 ve üstünde belirtileri bir uzmanla görüşmeniz önerilir.",
-    "Aynı puan neden farklı yorumlanır?",
-    "İki kişi 8 puan aldı. Biri taşınmadan önce birkaç gün kaygılandı. Diğeri önemli telefon görüşmelerini neredeyse her gün erteliyor. Süre ve etki önemlidir. Her puanda yardım isteyebilirsiniz.",
-    "GAD-7 temelinde Selfmio tarafından hazırlanmıştır. Bu sürümün bağımsız klinik doğrulaması yoktur."
+    "Her soru için 0 ile 3 arasında puan verilir. Yedi sorunun toplam puanı 0 ile 21 arasında değişir. Puanınız 10 veya üzerindeyse belirtileriniz hakkında bir uzmanla konuşmanız önerilir.",
+    "Aynı puanı alan kişilere neden farklı önerilerde bulunulabilir?",
+    "İki kişi de 8 puan aldı. Biri taşınmadan önce birkaç gün kaygılandı. Diğeri önemli telefon görüşmelerini neredeyse her gün erteliyor. Bir uzmanla konuşurken kaygının ne kadar sürdüğü ve günlük yaşamda neleri zorlaştırdığı önemlidir. Puanınız kaç olursa olsun yardım isteyebilirsiniz.",
+    "Selfmio bu soruları GAD-7’yi temel alarak hazırladı. Bu sürümün klinik geçerliliği bağımsız olarak değerlendirilmedi."
   ],
   "thought": [
-    "Fazla düşünmeyi nasıl azaltabilirim?",
-    "Bir kameranın göreceklerini yazın. Sonra kendi yorumunuzu ekleyin. Tek adımda neyi kontrol edebilirsiniz?",
-    "Size yakın durumu seçin. Kendi örneğinizi yazın, örneği kullanın veya boş bırakın.",
-    "Başka hangi açıklama mümkün?"
+    "Bir konuyu kafama takıp durmaktan nasıl vazgeçebilirim?",
+    "Olanları bir kameranın kaydedebileceği şekilde anlatın. Ardından bunların sizce ne anlama geldiğini yazın. Neyi tek bir adımda kontrol edebilirsiniz?",
+    "Size tanıdık gelen bir durum seçin. Kendi yaşadıklarınızı yazabilir, verilen örneği kullanabilir ya da alanı boş bırakabilirsiniz.",
+    "Bunun başka nasıl bir açıklaması olabilir?"
   ],
   "scenes": [
     [
-      "Konuşmayı tekrar düşünüyorum",
+      "Konuşma aklımdan çıkmıyor",
       "Toplantıda ne diyeceğimi unuttum.",
       "Herkes hazırlıksız olduğumu düşündü.",
-      "Yarın kısa bir açıklama göndereceğim."
+      "Yarın ne demek istediğimi iki cümleyle açıklayan bir mesaj göndereceğim."
     ],
     [
       "Kötü haber bekliyorum",
-      "Sonuçlar bir gün gecikti.",
-      "Mutlaka sorun var.",
-      "Ne zaman çıkacağını soracağım."
+      "Sonuçların dün açıklanması gerekiyordu ama hâlâ açıklanmadı.",
+      "Mutlaka bir sorun buldular.",
+      "Sonuçların ne zaman açıklanacağını soracağım."
     ],
     [
       "Yatınca zihnim susmuyor",
       "Yarın iki toplantım çakışıyor.",
       "İki ekibi de hayal kırıklığına uğratacağım.",
-      "Sabah kimden saat değişikliği isteyeceğimi yazacağım."
+      "Yarın sabah kime farklı bir toplantı saati önereceğimi şimdiden not edeceğim."
     ],
     [
-      "Yanıt bekliyorum",
+      "Bana yakın biri mesajıma yanıt vermiyor",
       "Mesajım iki saat önce okundu.",
       "Bana kızdı.",
-      "Her zamanki görüşmemizde gününü soracağım."
+      "Her zamanki saatimizde arayıp gününün nasıl geçtiğini soracağım."
     ],
     [
-      "Tekrar kontrol ediyorum",
-      "Rakamları aslıyla karşılaştırdım.",
-      "Dosyayı kapatırsam hatayı kaçırırım.",
-      "Yaptığım kontrolleri işaretleyeceğim."
+      "Yaptığım işi tekrar tekrar kontrol ediyorum",
+      "Rakamları asıl belgedeki rakamlarla karşılaştırdım.",
+      "Dosyayı şimdi kapatırsam bir hatayı gözden kaçıracağım.",
+      "Listedeki maddelerden kontrol ettiklerimi işaretleyeceğim."
     ],
     [
       "Para kaygısı",
-      "Cuma günü fatura ödenecek.",
-      "Bu ay para yetmeyecek.",
-      "Yarın tutarı bakiyem ve zorunlu giderlerle karşılaştıracağım."
+      "Faturamı en geç cuma günü ödemem gerekiyor.",
+      "Bu ay param kesinlikle yetmeyecek.",
+      "Yarın fatura tutarını hesabımdaki parayla karşılaştırıp zorunlu giderlerimi de hesaba katacağım."
     ]
   ],
   "sleep": [
     "Kaygı uyutmuyorsa ne yapabilirim?",
-    "Yatakta yarını planlıyorsanız akşam daha erken bir saatte yazmaya 10–15 dakika ayırın. Tekrarlayan bir düşünce seçin.",
+    "Yatağa girdiğinizde ertesi günü planlamaya başlıyorsanız akşamın daha erken bir saatinde not almak için 10–15 dakika ayırın. Aklınıza tekrar tekrar gelen bir düşünceyle başlayın.",
     "Yapabileceğim bir şey var mı?",
-    "Bir adım ve saat yazın. Bilgi eksikse ne zaman geleceğini not edin. Defteri kapatın. Düşünce geri gelirse ona zaman ayırdığınızı hatırlayın.",
+    "Yapabileceğiniz bir şey varsa neyi ne zaman yapacağınızı yazın. Daha fazla bilgiye ihtiyacınız varsa bu bilgiyi ne zaman alabileceğinizi not edin. Defteri kapatın. Aynı düşünce aklınıza tekrar gelirse ona zaten zaman ayırdığınızı hatırlayın.",
     "Hâlâ uyanıksam?",
-    "Uykuyu zorlamayın. Yatmak rahatsız ediyorsa kalkıp sakin bir şeyler okuyun. Uykunuz gelince dönün."
+    "Kendinizi uyumaya zorlamayın. Yatakta uyanık kalmak sizi rahatsız ediyorsa kalkıp sizi rahatlatan bir şeyler okuyun. Uykunuz gelince yatağa dönün."
   ],
   "book": [
     "Yedi sakin akşam",
-    "Kaygıyla çalışma defteri. İlk akşam ücretsiz. Altı durum, yedi uygulama, günlük ve kişisel hatırlatmalar. PDF sizde kalır, etkileşimli sürüm hesabınızda 30 gün açıktır.",
-    "Ödeme ve teslimat için e-posta ve sipariş bilgilerimin kullanılmasına izin veriyorum.",
-    "Bugünkü ihtiyacınızı seçin. Yararlı uygulamaları işaretleyerek hatırlatmalar oluşturun. PDF tüm seçenekleri içerir.",
-    "Somut bir iş var",
-    "Şimdilik varsayım",
+    "Kaygıyla başa çıkmaya yönelik bir çalışma defteri. İlk egzersizi altı durumdan dilediğinizi seçerek ücretsiz deneyebilirsiniz. Satın aldığınızda yedi egzersizin tamamına, bir günlüğe ve kişisel hatırlatma listenize erişebilirsiniz. PDF sizde kalır. Etkileşimli sürümü hesabınızdan 30 gün boyunca kullanabilirsiniz.",
+    "Ödemenin işleme alınması ve çalışma defterinin bana ulaştırılması için e-posta adresimin ve sipariş bilgilerimin işlenmesine izin veriyorum.",
+    "Bugün hangi durum üzerinde çalışmak istediğinizi seçin. Size yardımcı olan egzersizleri işaretleyerek kendi hatırlatma listenizi oluşturun. PDF’de tüm seçenekler yer alır.",
+    "Yapabileceğim somut bir şey var",
+    "Şimdilik sadece bir varsayım",
     "Bir dahaki sefere ne deneyebilirim?",
     "Oturum aç",
-    "Yararlı bir uygulamayı işaretleyin."
+    "Size yardımcı olan en az bir egzersizi işaretleyin."
   ],
   "first": [
-    "Gerçek mi varsayım mı?",
-    "Olanları ve çıkardığınız sonucu ayrı yazın. Bunu anlatan arkadaşınıza ne derdiniz?"
+    "Gerçek mi, varsayım mı?",
+    "Yaşananları ve bunlardan çıkardığınız sonucu ayrı ayrı yazın. Bir arkadaşınız size bu olayı anlatsaydı ona ne derdiniz?"
   ],
   "contents": [
-    "Gerçek mi varsayım mı?",
+    "Gerçek mi, varsayım mı?",
     "Bir iş seçin",
-    "Öngörüyü sınayın",
+    "Tahmininizi sınayın",
     "Kaygıya zaman ayırın",
-    "Açıklık isteyin",
-    "Günü kapatın",
-    "Hatırlatmalar oluşturun"
+    "Açıklama isteyin",
+    "Günü tamamlayın",
+    "Kendi hatırlatma listenizi oluşturun"
   ],
   "currency": "USD",
   "amount": 2.99

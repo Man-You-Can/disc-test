@@ -1,9 +1,9 @@
 {
   "meta": [
     "Tes kecemasan",
-    "Tes kecemasan GAD-7 gratis untuk dewasa",
-    "Seberapa sering kecemasan mengganggu Anda dalam dua minggu terakhir? Jawab tujuh pertanyaan dan langsung lihat skor serta artinya tanpa mendaftar.",
-    "7 pertanyaan · 18+"
+    "Tes kecemasan GAD-7 gratis untuk orang dewasa",
+    "Seberapa sering kecemasan mengganggu Anda dalam dua minggu terakhir? Jawab tujuh pertanyaan utama dan satu pertanyaan tambahan tentang dampaknya pada kehidupan sehari-hari. Skor dan penjelasannya bisa langsung Anda lihat tanpa mendaftar.",
+    "7 pertanyaan + 1 tambahan · 18+"
   ],
   "q": [
     "Dalam dua minggu terakhir, seberapa sering hal berikut mengganggu Anda?",
@@ -18,11 +18,11 @@
   "answers": [
     "Tidak pernah",
     "Beberapa hari",
-    "Lebih dari separuh hari",
+    "Lebih dari 7 hari",
     "Hampir setiap hari"
   ],
   "impact": [
-    "Seberapa sulit Anda bekerja, mengurus rumah atau bergaul karenanya? Jawaban ini tidak menambah skor.",
+    "Seberapa besar kesulitan yang Anda alami akibat masalah tersebut saat bekerja, mengurus rumah, atau berinteraksi dengan orang lain? Jawaban ini tidak memengaruhi skor Anda.",
     "Tidak sulit",
     "Agak sulit",
     "Sangat sulit",
@@ -37,8 +37,8 @@
   "ui": [
     "Kembali",
     "Hasil saya",
-    "Ulangi",
-    "Bahas situasi",
+    "Ulangi tes",
+    "Pilih situasi",
     "Fakta",
     "Dugaan",
     "Langkah berikutnya",
@@ -46,102 +46,102 @@
     "Malam",
     "Catatan saya",
     "Ini membantu",
-    "Pengingat saya",
-    "Simpan di perangkat ini",
-    "Hapus catatan",
+    "Panduan pribadi saya",
+    "Simpan catatan dan tanda centang di perangkat ini",
+    "Hapus catatan dan tanda centang",
     "Buka buku latihan",
     "Simpan sebagai PDF",
-    "Hapus semua catatan dan tanda?",
-    "Contoh lain"
+    "Hapus semua catatan dan tanda centang?",
+    "Pilih situasi lain"
   ],
   "notes": [
-    "Jawaban dan catatan tetap di browser Anda. Statistik hanya mencatat awal dan akhir tes. Anda bisa memilih untuk menyimpan tanggal dan skor GAD-7 terenkripsi di akun. Hanya Anda yang tahu kata sandinya.",
-    "Skor menunjukkan frekuensi gejala selama dua minggu. Skor tidak menetapkan diagnosis atau kepribadian.",
-    "Jika kecemasan menetap atau mengganggu keseharian, hubungi tenaga kesehatan. Saat ada bahaya langsung, hubungi layanan darurat setempat.",
-    "Bahas hasil dengan tenaga profesional. Berikan contoh kegiatan yang belakangan terasa sulit."
+    "Jawaban dan catatan Anda tetap berada di browser Anda. Untuk statistik, kami hanya mencatat apakah tes dimulai dan diselesaikan. Jika mau, Anda bisa menyimpan tanggal tes dan skor GAD-7 yang sudah dienkripsi di akun Anda. Hanya Anda yang tahu kata sandinya.",
+    "Skor ini menunjukkan seberapa sering Anda mengalami gejala dalam dua minggu terakhir. Skor ini tidak dapat digunakan untuk menegakkan diagnosis atau menilai kepribadian Anda.",
+    "Jika kecemasan berlanjut atau mengganggu kegiatan sehari-hari, konsultasikan dengan dokter atau psikolog klinis. Jika Anda sedang dalam bahaya, segera hubungi layanan darurat setempat.",
+    "Diskusikan hasil tes ini dengan tenaga kesehatan. Ceritakan satu kejadian baru-baru ini dan jelaskan kegiatan apa yang kini terasa lebih sulit bagi Anda."
   ],
   "scale": [
     "Apa arti skor GAD-7?",
-    "Setiap jawaban bernilai 0 sampai 3. Totalnya 0 sampai 21. Jika mencapai 10 atau lebih, sebaiknya bahas gejala dengan tenaga kesehatan.",
-    "Mengapa skor sama bisa berbeda arti?",
-    "Dua orang mendapat 8. Yang satu khawatir beberapa hari sebelum pindah rumah. Yang lain menunda telepon penting hampir setiap hari. Durasi dan dampak penting. Anda boleh mencari bantuan berapa pun skornya.",
-    "Versi Selfmio berdasarkan GAD-7. Belum ada validasi klinis independen untuk versi ini."
+    "Setiap jawaban pada tujuh pertanyaan pertama bernilai 0 hingga 3 poin. Skor total berkisar antara 0 dan 21. Jika skor Anda 10 atau lebih, sebaiknya diskusikan gejala yang Anda alami dengan tenaga kesehatan.",
+    "Mengapa dua orang dengan skor yang sama bisa mendapat saran yang berbeda?",
+    "Dua orang sama-sama mendapat skor 8. Orang pertama merasa khawatir selama beberapa hari menjelang pindah rumah. Orang kedua hampir setiap hari menunda menelepon seseorang untuk urusan penting. Saat berkonsultasi, ceritakan berapa lama kecemasan itu berlangsung dan apa saja yang terganggu karenanya. Berapa pun skor Anda, Anda bisa mencari bantuan.",
+    "Selfmio menyusun pertanyaan ini berdasarkan GAD-7. Versi ini belum menjalani validasi klinis independen."
   ],
   "thought": [
-    "Bagaimana mengurangi overthinking?",
-    "Tuliskan apa yang bisa direkam kamera. Tambahkan tafsiran Anda. Apa yang dapat diperiksa dengan satu tindakan?",
-    "Pilih situasi yang dekat. Tulis versi Anda, gunakan contoh atau biarkan kosong.",
+    "Bagaimana agar saya tidak terus memikirkan hal yang sama?",
+    "Tuliskan apa yang terjadi seolah-olah Anda melihat rekaman kamera. Lalu tuliskan apa arti kejadian itu menurut Anda. Apa yang bisa Anda pastikan dengan satu langkah?",
+    "Pilih situasi yang terasa akrab bagi Anda. Anda bisa menulis versi sendiri, memakai contoh yang tersedia, atau membiarkan kolomnya kosong.",
     "Apa penjelasan lainnya?"
   ],
   "scenes": [
     [
-      "Mengulang percakapan",
-      "Saya kehilangan arah saat berbicara di rapat.",
-      "Semua mengira saya tidak siap.",
-      "Besok saya kirim penjelasan singkat."
+      "Terus teringat percakapan tadi",
+      "Saat berbicara dalam rapat, saya tiba-tiba lupa apa yang ingin saya katakan.",
+      "Semua orang mengira saya belum siap.",
+      "Besok saya akan mengirim dua kalimat untuk memperjelas maksud saya."
     ],
     [
       "Takut kabar buruk",
-      "Hasil terlambat sehari.",
-      "Pasti ada masalah.",
-      "Saya akan menanyakan jadwalnya."
+      "Hasilnya seharusnya sudah keluar kemarin, tetapi sampai sekarang belum ada kabar.",
+      "Mereka pasti menemukan masalah.",
+      "Saya akan bertanya kepada petugas kapan hasilnya diperkirakan keluar."
     ],
     [
-      "Pikiran ramai sebelum tidur",
-      "Dua rapat besok bertabrakan.",
-      "Kedua tim akan kecewa.",
-      "Saya catat siapa yang bisa dimintai perubahan jadwal besok pagi."
+      "Pikiran tak kunjung tenang menjelang tidur",
+      "Jadwal dua rapat saya besok bentrok.",
+      "Saya akan mengecewakan kedua tim.",
+      "Saya akan mencatat siapa yang perlu saya hubungi besok pagi untuk membahas perubahan jadwal."
     ],
     [
-      "Menunggu balasan",
-      "Pesan dibaca dua jam lalu.",
+      "Menunggu balasan dari orang terdekat",
+      "Pesan saya sudah dibaca dua jam yang lalu.",
       "Dia marah kepada saya.",
-      "Saat menelepon seperti biasa saya akan menanyakan kabarnya."
+      "Saat kami berbicara di telepon seperti biasa, saya akan bertanya bagaimana harinya."
     ],
     [
-      "Memeriksa berulang kali",
-      "Angka sudah saya cocokkan dengan aslinya.",
-      "Kalau ditutup, ada kesalahan yang terlewat.",
-      "Saya tandai pemeriksaan yang selesai."
+      "Berulang kali memeriksa pekerjaan",
+      "Saya sudah mencocokkan angka-angka itu dengan dokumen asli.",
+      "Kalau saya menutup berkas ini sekarang, pasti ada kesalahan yang luput dari perhatian saya.",
+      "Saya akan mencentang setiap butir yang sudah saya periksa dalam daftar."
     ],
     [
       "Khawatir soal uang",
-      "Tagihan jatuh tempo Jumat.",
-      "Uang bulan ini tidak cukup.",
-      "Besok saya bandingkan jumlahnya dengan saldo dan kebutuhan pokok."
+      "Tagihan ini jatuh tempo pada hari Jumat.",
+      "Uang saya pasti tidak akan cukup bulan ini.",
+      "Besok saya akan memeriksa apakah saldo saya cukup untuk membayar tagihan ini dan menutup pengeluaran wajib lainnya."
     ]
   ],
   "sleep": [
-    "Bagaimana jika kecemasan membuat sulit tidur?",
-    "Jika Anda merencanakan besok di tempat tidur, luangkan 10–15 menit lebih awal untuk menulis. Pilih satu pikiran yang sering kembali.",
-    "Bisakah saya bertindak?",
-    "Catat langkah dan waktunya. Jika perlu informasi, tulis kapan akan tersedia. Tutup buku. Jika pikiran itu kembali, ingatkan diri bahwa Anda sudah menyediakan waktu.",
+    "Bagaimana jika saya sulit tidur karena cemas?",
+    "Jika Anda sering menyusun rencana untuk besok saat sudah berbaring, luangkan 10–15 menit pada awal malam untuk menulis. Mulailah dengan satu hal yang terus terlintas di benak Anda.",
+    "Apa yang bisa saya lakukan sekarang?",
+    "Jika ada yang bisa Anda lakukan, catat apa yang akan Anda lakukan dan kapan. Jika masih perlu informasi, tuliskan kapan Anda bisa mendapatkannya. Tutup buku catatan. Jika pikiran itu muncul lagi, ingatkan diri Anda bahwa Anda sudah menyisihkan waktu untuk memikirkannya.",
     "Masih terjaga?",
-    "Jangan memaksa tidur. Jika berbaring tidak nyaman, bangun dan baca sesuatu yang ringan. Kembali saat mengantuk."
+    "Jangan memaksa diri untuk tidur. Jika berbaring terasa tidak nyaman, bangunlah dan baca sesuatu yang ringan. Kembalilah ke tempat tidur saat Anda mulai mengantuk."
   ],
   "book": [
     "Tujuh malam tenang",
-    "Buku latihan menghadapi kekhawatiran. Malam pertama gratis. Enam situasi, tujuh latihan, jurnal dan pengingat pribadi. Simpan PDF dan gunakan versi interaktif di akun selama 30 hari.",
-    "Saya setuju email dan detail pesanan dipakai untuk pembayaran dan pengiriman buku latihan.",
-    "Pilih kebutuhan Anda. Tandai latihan yang membantu untuk membuat pengingat. PDF mencakup semua pilihan.",
-    "Ada tugas nyata",
-    "Masih dugaan",
-    "Apa yang bisa saya coba nanti?",
+    "Buku latihan ini membantu Anda menghadapi rasa khawatir. Pilih salah satu dari enam situasi dan coba latihan pertama secara gratis. Setelah membeli, Anda bisa mengakses ketujuh latihan dan jurnal serta menyusun panduan pribadi. PDF bisa Anda simpan seterusnya. Versi interaktif tersedia di akun Anda selama 30 hari.",
+    "Saya setuju alamat email dan rincian pesanan saya digunakan untuk memproses pembayaran dan mengirimkan buku latihan.",
+    "Pilih situasi yang sesuai dengan keadaan Anda saat ini. Tandai latihan yang membantu Anda untuk menyusun panduan pribadi. Semua pilihan latihan tersedia dalam PDF.",
+    "Ada yang bisa saya lakukan",
+    "Ini masih dugaan saya",
+    "Apa yang bisa saya coba lain kali?",
     "Masuk",
-    "Tandai satu latihan yang membantu."
+    "Tandai setidaknya satu latihan yang membantu Anda."
   ],
   "first": [
-    "Fakta atau dugaan",
-    "Pisahkan kejadian dari kesimpulan. Bayangkan teman menceritakannya. Apa tanggapan Anda?"
+    "Fakta atau dugaan?",
+    "Tuliskan apa yang terjadi dan kesimpulan yang Anda tarik secara terpisah. Bayangkan seorang teman menceritakan hal itu kepada Anda. Apa yang akan Anda katakan kepadanya?"
   ],
   "contents": [
-    "Fakta atau dugaan",
+    "Fakta atau dugaan?",
     "Pilih satu tugas",
     "Uji perkiraan",
-    "Jadwalkan waktu",
+    "Luangkan waktu untuk memikirkan kekhawatiran",
     "Minta kejelasan",
-    "Tutup hari",
-    "Susun pengingat"
+    "Akhiri hari dengan tenang",
+    "Susun panduan pribadi"
   ],
   "currency": "USD",
   "amount": 2.49

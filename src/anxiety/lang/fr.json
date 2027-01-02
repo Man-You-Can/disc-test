@@ -2,8 +2,8 @@
   "meta": [
     "Test d’anxiété",
     "Test d’anxiété GAD-7 gratuit pour adultes",
-    "À quelle fréquence l’anxiété vous a-t-elle gêné ces deux dernières semaines ? Répondez à sept questions pour obtenir votre score et son interprétation sans inscription.",
-    "7 questions · 18+"
+    "À quelle fréquence avez-vous ressenti de l’anxiété ces deux dernières semaines ? Répondez à sept questions, puis à une autre sur votre quotidien. Votre score est expliqué aussitôt, sans inscription.",
+    "7 questions + 1 sur le quotidien · 18+"
   ],
   "q": [
     "Ces deux dernières semaines, à quelle fréquence avez-vous été gêné par les difficultés suivantes ?",
@@ -22,7 +22,7 @@
     "Presque chaque jour"
   ],
   "impact": [
-    "Ces difficultés ont-elles compliqué le travail, les tâches à la maison ou les relations ? Cette réponse ne compte pas dans le score.",
+    "Dans quelle mesure ces difficultés vous ont-elles gêné dans votre travail, vos tâches ménagères ou vos relations avec les autres ? Votre réponse ne change pas votre score.",
     "Pas du tout",
     "Un peu",
     "Beaucoup",
@@ -38,7 +38,7 @@
     "Retour",
     "Mon résultat",
     "Recommencer",
-    "Explorer un exemple",
+    "Choisissez une situation",
     "Fait",
     "Hypothèse",
     "Prochaine étape",
@@ -48,100 +48,100 @@
     "Utile pour moi",
     "Mes repères",
     "Enregistrer sur cet appareil",
-    "Effacer les notes",
+    "Effacer les notes et tout décocher",
     "Ouvrir le carnet",
     "Enregistrer en PDF",
-    "Supprimer toutes les notes et les coches ?",
+    "Effacer toutes les notes et décocher les exercices ?",
     "Autre exemple"
   ],
   "notes": [
-    "Les réponses et les notes restent dans le navigateur. Les statistiques enregistrent uniquement le début et la fin du test. Vous pouvez choisir d’enregistrer la date et le score chiffré du GAD-7 dans votre compte. Vous seul connaissez le mot de passe.",
-    "Le score indique la fréquence des symptômes sur deux semaines. Il ne pose aucun diagnostic et ne définit pas votre personnalité.",
-    "Si l’anxiété persiste ou gêne votre quotidien, consultez un professionnel de santé. En cas de danger immédiat, appelez les secours locaux.",
-    "Parlez du résultat à un professionnel. Donnez un exemple récent de ce qui vous est devenu difficile."
+    "Vos réponses et vos notes restent dans votre navigateur. Pour nos statistiques, nous enregistrons uniquement le début et la fin du test. Vous pouvez choisir d’enregistrer dans votre compte la date du test et votre score au GAD-7. Ce score est enregistré sous forme chiffrée. Vous êtes la seule personne à connaître le mot de passe.",
+    "Votre score indique à quelle fréquence vous avez ressenti ces symptômes au cours des deux dernières semaines. Il ne constitue pas un diagnostic et ne définit pas votre personnalité.",
+    "Si l’anxiété persiste ou perturbe votre quotidien, consultez un médecin ou un psychologue clinicien. En cas de danger immédiat, appelez les services d’urgence de votre région.",
+    "Parlez de votre résultat à un professionnel de santé. Vous pouvez décrire une situation récente et expliquer ce que vous avez plus de mal à faire au quotidien."
   ],
   "scale": [
     "Comment interpréter le score GAD-7 ?",
-    "Chaque réponse vaut de 0 à 3 points. Le total va de 0 à 21. Dès 10 points, il est conseillé de parler des symptômes à un professionnel.",
-    "Pourquoi un même score peut-il avoir plusieurs sens ?",
-    "Deux personnes obtiennent 8. L’une s’est inquiétée quelques jours avant un déménagement. L’autre reporte des appels importants presque chaque jour. La durée et les conséquences comptent. Vous pouvez consulter quel que soit le score.",
-    "Formulation Selfmio inspirée du GAD-7. Cette version n’a pas fait l’objet d’une validation clinique indépendante."
+    "Chacune des sept réponses vaut de 0 à 3 points, pour un total de 0 à 21. À partir de 10 points, il est conseillé de parler de vos symptômes avec un professionnel de santé.",
+    "Pourquoi les conseils peuvent-ils varier à score égal ?",
+    "Deux personnes obtiennent chacune 8 points. L’une s’est inquiétée pendant quelques jours avant un déménagement. L’autre reporte des appels importants presque tous les jours. Quand vous parlez à un professionnel, il est utile de préciser depuis quand vous ressentez de l’anxiété et en quoi elle vous gêne. Vous pouvez demander de l’aide quel que soit votre score.",
+    "Selfmio a adapté la formulation des questions du GAD-7. Cette version n’a pas fait l’objet d’une validation clinique indépendante."
   ],
   "thought": [
     "Comment arrêter de ruminer ?",
-    "Décrivez ce que filmerait une caméra. Ajoutez le sens que vous lui donnez. Que pourriez-vous vérifier en une action ?",
-    "Choisissez une situation familière. Adaptez l’exemple ou laissez la case vide.",
+    "Décrivez ce qu’une caméra aurait filmé. Notez ensuite comment vous interprétez la scène. Que pourriez-vous vérifier en faisant une seule chose ?",
+    "Choisissez une situation qui vous est familière. Vous pouvez décrire votre propre expérience, reprendre l’exemple ou laisser les champs vides.",
     "Quelle autre explication est possible ?"
   ],
   "scenes": [
     [
-      "Je repense à une conversation",
+      "Je repense sans cesse à une conversation",
       "J’ai perdu le fil en réunion.",
-      "Tout le monde pense que j’ai improvisé.",
-      "Demain j’enverrai une courte précision."
+      "Tout le monde pense que je n’avais rien préparé.",
+      "Demain, j’enverrai un message de deux phrases pour préciser ce que je voulais dire."
     ],
     [
       "Je crains une mauvaise nouvelle",
       "Les résultats ont un jour de retard.",
       "On a dû trouver un problème.",
-      "Je demanderai la date prévue."
+      "Je demanderai à la personne chargée des résultats quand ils seront disponibles."
     ],
     [
       "Mes pensées s’emballent au coucher",
       "Deux réunions se chevauchent demain.",
       "Je vais décevoir les deux équipes.",
-      "Je note à qui demander un décalage demain matin."
+      "Je vais noter à qui je pourrai demander demain matin de décaler l’une des réunions."
     ],
     [
-      "J’attends une réponse",
+      "Un proche ne me répond pas",
       "Mon message a été lu il y a deux heures.",
       "On m’en veut.",
-      "Lors de notre appel habituel, je demanderai comment la journée s’est passée."
+      "J’attendrai l’heure de notre appel habituel pour lui demander comment s’est passée sa journée."
     ],
     [
-      "Je vérifie encore",
-      "J’ai comparé les chiffres à l’original.",
-      "Si je ferme le fichier, je vais manquer une erreur.",
-      "Je cocherai les vérifications faites."
+      "Je revérifie mon travail",
+      "J’ai comparé les chiffres avec ceux du document d’origine.",
+      "Si je ferme le fichier, je vais laisser passer une erreur.",
+      "Je cocherai sur ma liste les points déjà vérifiés."
     ],
     [
       "Je pense à l’argent",
       "Une facture est à régler vendredi.",
-      "Je manquerai d’argent ce mois-ci.",
-      "Demain je comparerai le montant à mon solde et aux dépenses essentielles."
+      "C’est sûr, je vais manquer d’argent ce mois-ci.",
+      "Demain, je vérifierai si j’ai assez d’argent sur mon compte pour régler la facture et couvrir mes dépenses essentielles."
     ]
   ],
   "sleep": [
     "Que faire si l’anxiété m’empêche de dormir ?",
-    "Si vous préparez votre journée au lit, réservez plutôt 10 à 15 minutes en début de soirée pour écrire. Partez d’une pensée récurrente.",
+    "Si vous avez tendance à planifier le lendemain une fois au lit, réservez 10 à 15 minutes en début de soirée pour écrire. Commencez par une pensée qui revient souvent.",
     "Puis-je agir ?",
-    "Notez une action et une heure. Si une information manque, indiquez quand elle arrivera. Fermez le carnet. Si la pensée revient, rappelez-vous que vous lui avez réservé du temps.",
-    "Et si je reste éveillé ?",
-    "Ne forcez pas le sommeil. Si rester au lit devient pénible, levez-vous et lisez au calme. Retournez vous coucher dès que le sommeil revient."
+    "Si vous pouvez agir, notez ce que vous allez faire et quand. S’il vous manque une information, indiquez quand vous pensez la recevoir. Fermez le carnet. Si la pensée revient, rappelez-vous que vous lui avez déjà réservé du temps.",
+    "Et si je n’arrive toujours pas à dormir ?",
+    "N’essayez pas de vous forcer à dormir. Si vous avez du mal à rester au lit sans dormir, levez-vous et choisissez une lecture apaisante. Retournez vous coucher quand vous aurez sommeil."
   ],
   "book": [
     "Sept soirées au calme",
-    "Carnet pour apprivoiser les inquiétudes. Premier soir gratuit. Six situations, sept exercices, journal et repères personnels. Gardez le PDF et accédez au carnet interactif dans votre compte pendant 30 jours.",
+    "Un carnet pour vous aider à gérer vos inquiétudes. Essayez gratuitement le premier exercice dans l’une des six situations de votre choix. L’achat comprend les sept séances, un journal et une fiche personnelle que vous créez au fil des exercices. Vous gardez le PDF et accédez à la version interactive depuis votre compte pendant 30 jours.",
     "J’accepte le traitement de mon adresse e-mail et des données de commande pour le paiement et la livraison du carnet.",
-    "Choisissez votre besoin du moment. Cochez les exercices utiles pour créer vos repères. Le PDF inclut toutes les options.",
-    "J’ai une tâche précise",
-    "C’est une hypothèse",
+    "Choisissez ce que vous souhaitez travailler aujourd’hui. Cochez « Utile pour moi » pour ajouter l’exercice à votre fiche personnelle. Vous la retrouverez dans l’onglet « Mes repères ». Le PDF contient toutes les variantes.",
+    "Je peux faire quelque chose de concret",
+    "Pour l’instant, ce n’est qu’une hypothèse",
     "Que tenter la prochaine fois ?",
     "Se connecter",
     "Cochez au moins un exercice utile."
   ],
   "first": [
     "Fait ou hypothèse",
-    "Séparez l’événement de votre conclusion. Imaginez qu’un proche vous raconte cela. Que lui diriez-vous ?"
+    "Notez ce qui s’est passé, puis, sur une autre ligne, la conclusion que vous en avez tirée. Imaginez qu’un proche vous raconte la même chose. Que lui diriez-vous ?"
   ],
   "contents": [
     "Fait ou hypothèse",
-    "Une seule tâche",
-    "Évaluer une prédiction",
-    "Réserver un créneau",
+    "Choisir une seule tâche",
+    "Mettre une prédiction à l’épreuve",
+    "Réserver un moment à ses inquiétudes",
     "Demander une précision",
     "Clore la journée",
-    "Garder vos repères"
+    "Créer sa fiche personnelle"
   ],
   "currency": "EUR",
   "amount": 6.99

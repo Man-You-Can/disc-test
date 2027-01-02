@@ -2,8 +2,8 @@
   "meta": [
     "Teste de ansiedade",
     "Teste de ansiedade GAD-7 grátis para adultos",
-    "Com que frequência a ansiedade afetou você nas últimas duas semanas? Responda a sete perguntas e veja na hora o que sua pontuação significa. Sem cadastro.",
-    "7 perguntas · 18+"
+    "Com que frequência você sentiu ansiedade nas últimas duas semanas? Responda a sete perguntas e a mais uma sobre sua rotina. Veja na hora sua pontuação e o que ela significa. Sem cadastro.",
+    "7 perguntas + 1 sobre a rotina · 18+"
   ],
   "q": [
     "Nas últimas duas semanas, com que frequência estes problemas incomodaram você?",
@@ -22,7 +22,7 @@
     "Quase todos os dias"
   ],
   "impact": [
-    "Quanto isso atrapalhou o trabalho, as tarefas de casa ou o convívio? Esta resposta não soma pontos.",
+    "Quanto esses problemas atrapalharam seu trabalho, as tarefas de casa ou o convívio com outras pessoas? Esta resposta não altera sua pontuação.",
     "Nada",
     "Um pouco",
     "Muito",
@@ -38,110 +38,110 @@
     "Voltar",
     "Meu resultado",
     "Refazer",
-    "Explorar uma situação",
+    "Escolha uma situação",
     "Fato",
     "Suposição",
     "Próximo passo",
     "Experimentar",
     "Noite",
-    "Minhas notas",
+    "Minhas anotações",
     "Foi útil",
-    "Meus lembretes",
+    "O que me ajuda",
     "Salvar neste dispositivo",
-    "Apagar notas",
+    "Apagar anotações e marcações",
     "Abrir caderno",
     "Salvar em PDF",
-    "Apagar todas as notas e marcações?",
+    "Apagar todas as anotações e desmarcar os exercícios?",
     "Outro exemplo"
   ],
   "notes": [
     "Respostas e anotações ficam no navegador. Apenas o início e o fim do teste entram nas estatísticas. Você pode optar por salvar a data e a pontuação criptografada do GAD-7 na conta. Só você sabe a senha.",
-    "O total reflete a frequência dos sintomas em duas semanas. Não dá um diagnóstico nem define sua personalidade.",
-    "Se a ansiedade persistir ou afetar sua rotina, procure um profissional de saúde. Em perigo imediato, ligue para a emergência local.",
-    "Converse com um profissional sobre o resultado. Leve um exemplo recente do que ficou difícil fazer."
+    "Sua pontuação indica com que frequência você teve sintomas nas últimas duas semanas. Ela não é um diagnóstico nem define sua personalidade.",
+    "Se a ansiedade persistir ou atrapalhar sua rotina, procure um médico ou um psicólogo clínico. Em caso de perigo imediato, ligue para o serviço de emergência da sua região.",
+    "Converse com um profissional de saúde sobre o resultado. Você pode contar o que aconteceu em uma situação recente e explicar quais tarefas do dia a dia ficaram mais difíceis."
   ],
   "scale": [
     "O que significa a pontuação do GAD-7?",
-    "Cada resposta vale de 0 a 3. A soma vai de 0 a 21. A partir de 10, vale discutir os sintomas com um profissional.",
-    "Por que o mesmo total pode ter sentidos diferentes?",
-    "Duas pessoas somam 8. Uma se preocupou por alguns dias com a mudança de casa. Outra adia ligações importantes quase todos os dias. A duração e o impacto contam. Você pode buscar ajuda com qualquer pontuação.",
-    "Texto da Selfmio baseado no GAD-7. Esta versão não passou por validação clínica independente."
+    "Cada uma das sete respostas vale de 0 a 3 pontos. A pontuação total vai de 0 a 21. Se você fizer 10 pontos ou mais, vale a pena conversar sobre seus sintomas com um profissional de saúde.",
+    "Por que duas pessoas com a mesma pontuação podem receber orientações diferentes?",
+    "Duas pessoas fizeram 8 pontos cada uma. Uma delas passou alguns dias se preocupando antes de se mudar de casa. A outra adia ligações importantes quase todos os dias. Ao conversar com um profissional, vale explicar há quanto tempo você sente ansiedade e como ela afeta sua rotina. Você pode pedir ajuda qualquer que seja sua pontuação.",
+    "A Selfmio adaptou a redação das perguntas do GAD-7. Esta versão não passou por validação clínica independente."
   ],
   "thought": [
     "Como parar de pensar demais?",
-    "Descreva o que uma câmera gravaria. Acrescente a interpretação que você deu. O que dá para verificar com uma ação?",
-    "Escolha uma situação. Escreva sua versão, use o exemplo ou deixe em branco.",
+    "Descreva o que uma câmera registraria. Depois, escreva o que você acha que isso significa. O que seria possível verificar com uma única ação?",
+    "Escolha uma situação que você conheça bem. Você pode escrever sua versão, usar o exemplo ou deixar os campos em branco.",
     "Que outra explicação existe?"
   ],
   "scenes": [
     [
-      "Repasso uma conversa",
+      "Não paro de pensar numa conversa",
       "Perdi o fio da conversa na reunião.",
-      "Todos acharam que eu improvisei.",
-      "Amanhã envio uma breve explicação."
+      "Todo mundo achou que eu não tinha me preparado.",
+      "Amanhã vou mandar uma mensagem de duas frases para esclarecer o que eu quis dizer."
     ],
     [
-      "Espero más notícias",
-      "Os resultados atrasaram um dia.",
-      "Devem ter achado um problema.",
-      "Vou perguntar quando vão sair."
+      "Tenho medo de receber uma notícia ruim",
+      "Os resultados deveriam ter saído ontem.",
+      "Com certeza encontraram algum problema.",
+      "Vou perguntar à pessoa responsável quando os resultados vão sair."
     ],
     [
-      "Minha mente acelera à noite",
+      "Minha cabeça não para na hora de dormir",
       "Amanhã tenho duas reuniões no mesmo horário.",
       "Vou decepcionar as duas equipes.",
-      "Vou anotar com quem falar de manhã para remarcar."
+      "Vou anotar com quem falar amanhã de manhã para remarcar uma das reuniões."
     ],
     [
-      "Espero uma resposta",
+      "Uma pessoa próxima não me responde",
       "A mensagem foi lida há duas horas.",
       "A pessoa ficou chateada comigo.",
-      "Vou perguntar como foi o dia na ligação de sempre."
+      "Vou esperar até a hora em que costumamos nos falar por telefone e perguntar como foi o dia."
     ],
     [
-      "Confiro tudo de novo",
+      "Confiro meu trabalho de novo",
       "Já comparei os valores com o original.",
-      "Se fechar o arquivo, um erro vai passar.",
-      "Vou marcar as verificações feitas."
+      "Se eu fechar o arquivo, vou deixar passar um erro.",
+      "Vou marcar na lista o que já conferi."
     ],
     [
-      "Penso nas contas",
-      "Uma conta vence sexta.",
+      "Estou com receio de que falte dinheiro",
+      "Tenho uma conta que vence na sexta-feira.",
       "Vai faltar dinheiro este mês.",
-      "Amanhã comparo o valor com meu saldo e gastos essenciais."
+      "Amanhã vou conferir se tenho saldo suficiente para pagar essa conta e cobrir as despesas essenciais."
     ]
   ],
   "sleep": [
     "E se a ansiedade me tirar o sono?",
-    "Se você planeja o dia seguinte na cama, reserve 10 a 15 minutos mais cedo para escrever. Escolha um pensamento recorrente.",
+    "Se você costuma planejar o dia seguinte na cama, reserve de 10 a 15 minutos no início da noite para escrever. Comece por um pensamento que sempre volta.",
     "Posso fazer algo?",
-    "Anote uma ação e um horário. Se faltam dados, registre quando devem chegar. Feche o caderno. Se o pensamento voltar, lembre que já reservou um horário.",
+    "Se houver algo que você possa fazer, anote o que vai fazer e quando. Se precisar de mais informações, registre quando espera recebê-las. Feche o caderno. Se o pensamento voltar, lembre-se de que você já reservou um tempo para ele.",
     "E se o sono não vier?",
-    "Não force o sono. Se ficar na cama incomodar, levante e leia algo tranquilo. Volte quando sentir sono."
+    "Não tente forçar o sono. Se ficar na cama sem dormir incomodar você, levante-se e leia algo tranquilo. Volte para a cama quando sentir sono."
   ],
   "book": [
     "Sete noites com calma",
-    "Caderno para lidar com preocupações. Primeira noite grátis. Seis situações, sete exercícios, diário e lembretes pessoais. Guarde o PDF e use a versão interativa na sua conta por 30 dias.",
+    "Um caderno para lidar com as preocupações. Experimente grátis o primeiro exercício em qualquer uma das seis situações. A compra inclui as sete sessões, um diário e um guia pessoal que você monta ao longo das atividades. O PDF fica com você. A versão interativa fica disponível na sua conta por 30 dias.",
     "Aceito o uso do meu e-mail e dos dados do pedido para pagamento e entrega do caderno.",
-    "Escolha o que precisa hoje. Marque o que ajudar para criar lembretes. O PDF inclui todas as opções.",
-    "Tenho uma tarefa",
-    "É uma suposição",
+    "Escolha o que você quer trabalhar hoje. Marque “Foi útil” para incluir o exercício no seu guia pessoal. Você encontra o guia na aba “O que me ajuda”. O PDF inclui todas as opções.",
+    "Tenho algo concreto para fazer",
+    "Por enquanto, é só uma suposição",
     "O que tentar da próxima vez?",
     "Entrar na conta",
     "Marque pelo menos um exercício útil."
   ],
   "first": [
     "Fato ou suposição",
-    "Separe o que aconteceu da sua conclusão. Imagine que um amigo contou essa história. O que diria a ele?"
+    "Escreva o que aconteceu e, em outra linha, a conclusão a que você chegou. Imagine que um amigo contou essa história a você. O que você diria a ele?"
   ],
   "contents": [
     "Fato ou suposição",
     "Escolha uma tarefa",
-    "Confira a previsão",
-    "Reserve um horário",
-    "Peça clareza",
+    "Teste sua previsão",
+    "Reserve um tempo para pensar nas preocupações",
+    "Peça esclarecimentos",
     "Encerre o dia",
-    "Crie seus lembretes"
+    "Monte seu guia pessoal"
   ],
   "currency": "USD",
   "amount": 2.99

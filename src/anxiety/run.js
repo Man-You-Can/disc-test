@@ -1,6 +1,7 @@
 'use strict';
 function mountAnxiety(d){
  const {ui:u,book:b,notes:n,product:p}=d;
+ const evening=i=>['ja','zh','zh-hant'].includes(p.lang)?'第'+i+u[8]:p.lang==='tr'?i+'. '+u[8]:u[8]+' '+i;
  const el=id=>document.getElementById(id);
  const intro=el('ax-intro'),run=el('ax-run'),exercise=el('ax-exercise'),info=el('ax-info');
  const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -60,7 +61,7 @@ function mountAnxiety(d){
  }
  function sample(i){
    exercise.hidden=false;
-   exercise.innerHTML='<div class="ax-box"><h2>'+esc(u[8])+' 1 · '+esc(d.first[0])+'</h2>'+example(i)+
+   exercise.innerHTML='<div class="ax-box"><h2>'+esc(evening(1))+' · '+esc(d.first[0])+'</h2>'+example(i)+
    '<aside class="ax-tip">'+esc(d.first[1])+'</aside>'+field('f'+i,d.thought[3])+field('a'+i,u[6])+
    '<div class="ax-actions">'+button('try',u[17])+button('print',u[15])+'</div></div>';
    if(!limited){checkout.show();el('ax-preview').hidden=true;el('ax-sample').hidden=true}
@@ -82,7 +83,7 @@ function mountAnxiety(d){
   intro.hidden=info.hidden=exercise.hidden=true;run.hidden=false;checkout.clear();renderDay();
  }
  function renderDay(){
-  const tabs='<div class="ax-tabs">'+book.map(([title],i)=>'<button type="button" data-ax="day'+i+'" title="'+esc(title)+'" aria-label="'+esc(u[8]+' '+(i+1)+' · '+title)+'" aria-pressed="'+(day===i)+'">'+(i+1)+(mem['ok'+i]?' ✓':'')+'</button>').join('')+button('day7',u[11],day===7)+'</div>';
+  const tabs='<div class="ax-tabs">'+book.map(([title],i)=>'<button type="button" data-ax="day'+i+'" title="'+esc(title)+'" aria-label="'+esc(evening(i+1)+' · '+title)+'" aria-pressed="'+(day===i)+'">'+(i+1)+(mem['ok'+i]?' ✓':'')+'</button>').join('')+button('day7',u[11],day===7)+'</div>';
   const branch=mem['route'+(day-1)]??mem.route??0;
   let body='';
   if(day===7){
@@ -90,14 +91,14 @@ function mountAnxiety(d){
     body='<h3>'+esc(u[11])+'</h3>'+(marked||para(b[8]))+field('card',b[6]);
   }else{
     const [title,task,a,c]=book[day];
-    body='<h3>'+esc(u[8])+' '+(day+1)+' · '+esc(title)+'</h3>'+
+    body='<h3>'+esc(evening(day+1))+' · '+esc(title)+'</h3>'+
       '<label class="ax-field">'+esc(u[3])+'<select id="ax-case">'+d.scenes.map((s,i)=>'<option value="'+i+'"'+(i===selected?' selected':'')+'>'+esc(s[0])+'</option>').join('')+'</select></label>'+
       '<aside class="ax-tip">'+example(selected)+para(book[0][selected+2])+'</aside>'+para(task)+
       (day?'<b>'+esc(branch?c:a)+'</b>':'')+
       field('m'+day,u[9])+
       '<label class="ax-check"><input type="checkbox" id="ax-helped"'+(mem['ok'+day]?' checked':'')+'>'+esc(u[10])+'</label>'+
       (day<6?'<fieldset><legend>'+esc(b[6])+'</legend>'+[0,1].map(i=>'<label class="ax-check"><input type="radio" name="branch" value="'+i+'"'+((mem['route'+day]??branch)===i?' checked':'')+'>'+esc(b[4+i])+'</label>').join('')+'</fieldset>':'')+
-      button('day'+(day+1),day===6?u[11]:u[8]+' '+(day+2),true);
+      button('day'+(day+1),day===6?u[11]:evening(day+2),true);
   }
   run.innerHTML='<div class="ax-box"><h2>'+esc(b[0])+'</h2>'+para(b[3])+tabs+body+
    '<label class="ax-check"><input type="checkbox" id="ax-keep"'+(persist?' checked':'')+'>'+esc(u[12])+'</label>'+
@@ -140,7 +141,7 @@ function mountAnxiety(d){
  if(hash==='#workbook'){
   const claim=read('sessionStorage','selfmio.workbook.open');
   intro.hidden=info.hidden=true;run.hidden=false;
-  const login=()=>{run.innerHTML=para(p.other)+'<a href="../portrait/">'+esc(b[7])+'</a>'};
+  const login=()=>{run.innerHTML=para(u[14])+'<a href="../portrait/">'+esc(b[7])+'</a>'};
   if(!claim?.sessionId||!claim.num){login();return}
   run.textContent=p.checking;
   // The account cookie belongs to the canonical API host, not a failover alias.

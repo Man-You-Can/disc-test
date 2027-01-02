@@ -1,9 +1,9 @@
 {
   "meta": [
-    "Test na lęk",
+    "Test poziomu lęku",
     "Bezpłatny test lęku GAD-7 dla dorosłych",
-    "Jak często w ostatnich dwóch tygodniach dokuczał Ci lęk? Odpowiedz na siedem pytań i od razu poznaj wynik z wyjaśnieniem. Bez rejestracji.",
-    "7 pytań · 18+"
+    "Jak często w ostatnich dwóch tygodniach dokuczał Ci lęk? Odpowiedz na siedem pytań, a potem określ, jak bardzo lęk utrudniał Ci codzienne życie. Wynik z wyjaśnieniem zobaczysz od razu, bez rejestracji.",
+    "7 pytań + 1 dodatkowe · 18+"
   ],
   "q": [
     "Jak często w ostatnich dwóch tygodniach dokuczały Ci te trudności?",
@@ -22,7 +22,7 @@
     "Prawie codziennie"
   ],
   "impact": [
-    "Jak bardzo utrudniło to pracę, zajęcia domowe lub relacje? Odpowiedź nie wpływa na wynik.",
+    "W jakim stopniu te trudności przeszkadzały Ci w pracy, wykonywaniu obowiązków domowych lub dogadywaniu się z innymi? Ta odpowiedź nie wpływa na liczbę punktów.",
     "Wcale",
     "Trochę",
     "Bardzo",
@@ -37,8 +37,8 @@
   "ui": [
     "Wstecz",
     "Mój wynik",
-    "Powtórz",
-    "Przeanalizuj sytuację",
+    "Rozwiąż test ponownie",
+    "Wybierz sytuację",
     "Fakt",
     "Przypuszczenie",
     "Następny krok",
@@ -47,101 +47,101 @@
     "Moje notatki",
     "To mi pomogło",
     "Moje wskazówki",
-    "Zapisz na tym urządzeniu",
+    "Zapisuj notatki i zaznaczenia na tym urządzeniu",
     "Usuń notatki",
-    "Otwórz zeszyt",
+    "Otwórz zeszyt ćwiczeń",
     "Zapisz jako PDF",
-    "Usunąć notatki i zaznaczenia?",
-    "Inny przykład"
+    "Usunąć wszystkie notatki i zaznaczenia?",
+    "Wybierz inną sytuację"
   ],
   "notes": [
     "Odpowiedzi i notatki pozostają w przeglądarce. Statystyki obejmują tylko rozpoczęcie i ukończenie testu. Możesz osobno zapisać na koncie datę i zaszyfrowany wynik GAD-7. Tylko Ty znasz hasło.",
-    "Wynik pokazuje częstość objawów w ciągu dwóch tygodni. Nie stanowi diagnozy ani opisu osobowości.",
-    "Jeśli lęk trwa lub utrudnia życie, skonsultuj się z lekarzem lub psychologiem. W razie nagłego zagrożenia dzwoń na lokalny numer alarmowy.",
-    "Omów wynik ze specjalistą. Podaj niedawny przykład tego, co sprawia Ci trudność."
+    "Wynik pokazuje, jak często w ostatnich dwóch tygodniach występowały u Ciebie objawy lęku. Nie stanowi diagnozy ani nie określa Twojej osobowości.",
+    "Jeśli lęk nie ustępuje lub utrudnia Ci codzienne życie, porozmawiaj z lekarzem lub psychologiem klinicznym. W razie bezpośredniego zagrożenia zadzwoń pod lokalny numer alarmowy.",
+    "Omów wynik ze specjalistą. Możesz opowiedzieć o niedawnej sytuacji i wyjaśnić, co w codziennym życiu sprawia Ci teraz większą trudność."
   ],
   "scale": [
     "Jak odczytać wynik GAD-7?",
-    "Każda odpowiedź daje od 0 do 3 punktów. Suma wynosi od 0 do 21. Przy 10 lub więcej punktach warto porozmawiać ze specjalistą.",
-    "Dlaczego ten sam wynik może oznaczać coś innego?",
-    "Dwie osoby mają po 8 punktów. Jedna martwiła się kilka dni przed przeprowadzką. Druga prawie codziennie odkłada ważne rozmowy. Liczy się czas i wpływ na życie. O pomoc możesz prosić zawsze.",
-    "Wersja Selfmio oparta na GAD-7. Brak niezależnej walidacji klinicznej tej wersji."
+    "Za każdą odpowiedź otrzymujesz od 0 do 3 punktów. Łącznie za siedem odpowiedzi możesz uzyskać od 0 do 21 punktów. Przy wyniku 10 punktów lub więcej warto porozmawiać o objawach ze specjalistą.",
+    "Dlaczego przy takim samym wyniku zalecenia mogą się różnić?",
+    "Dwie osoby uzyskały po 8 punktów. Jedna przez kilka dni martwiła się zbliżającą się przeprowadzką. Druga prawie codziennie odkłada wykonanie ważnych telefonów. W rozmowie ze specjalistą liczy się to, jak długo utrzymuje się lęk i w czym przeszkadza. O pomoc możesz poprosić niezależnie od wyniku.",
+    "Zespół Selfmio opracował pytania na podstawie skali GAD-7. Ta wersja nie przeszła niezależnej walidacji klinicznej."
   ],
   "thought": [
-    "Jak przestać wszystko analizować?",
-    "Opisz, co nagrałaby kamera. Dodaj własną interpretację. Co sprawdzisz jednym działaniem?",
+    "Jak przestać się nakręcać?",
+    "Opisz, co zarejestrowałaby kamera. Następnie zapisz, co Twoim zdaniem to oznacza. Co z tego możesz sprawdzić w jednym kroku?",
     "Wybierz znaną sytuację. Wpisz swoją wersję, skorzystaj z przykładu lub zostaw puste pole.",
     "Co jeszcze może to wyjaśniać?"
   ],
   "scenes": [
     [
-      "Wracam do rozmowy",
-      "Na spotkaniu urwał mi się wątek.",
-      "Wszyscy myślą, że zabrakło przygotowania.",
-      "Jutro wyślę krótkie wyjaśnienie."
+      "Wciąż wracam myślami do rozmowy",
+      "Podczas spotkania nagle wypadło mi z głowy, co chcę powiedzieć.",
+      "Wszyscy uznali, że zabrakło mi przygotowania.",
+      "Jutro w dwóch zdaniach wyjaśnię, o co mi chodziło."
     ],
     [
       "Boję się złych wieści",
-      "Wyniki spóźniają się o dzień.",
-      "Na pewno jest problem.",
-      "Zapytam o termin."
+      "Wyniki miały być wczoraj, ale wciąż ich nie ma.",
+      "Na pewno coś wykryli.",
+      "Zapytam, kiedy mogę się spodziewać wyników."
     ],
     [
       "Gonitwa myśli przed snem",
       "Jutro mam dwa spotkania naraz.",
       "Zawiodę oba zespoły.",
-      "Zapiszę, kogo rano poprosić o zmianę."
+      "Zapiszę, kogo rano poproszę o zmianę godziny spotkania."
     ],
     [
-      "Czekam na odpowiedź",
+      "Bliska osoba nie odpisuje",
       "Wiadomość odczytano dwie godziny temu.",
-      "Ktoś się na mnie gniewa.",
-      "Podczas zwykłej rozmowy zapytam o dzień."
+      "Ta osoba ma do mnie żal.",
+      "Zadzwonię o zwykłej porze i zapytam, jak minął dzień."
     ],
     [
-      "Sprawdzam ponownie",
-      "Liczby są już porównane z oryginałem.",
-      "Po zamknięciu pliku przeoczę błąd.",
-      "Zaznaczę wykonane kontrole."
+      "Znowu sprawdzam swoją pracę",
+      "Kwoty zostały już porównane z oryginałem.",
+      "Jeśli teraz zamknę plik, przeoczę błąd.",
+      "Odhaczę na liście sprawdzone już pozycje."
     ],
     [
       "Martwię się o pieniądze",
-      "Rachunek jest do piątku.",
-      "Zabraknie mi pieniędzy.",
-      "Jutro porównam kwotę z saldem i stałymi wydatkami."
+      "W piątek mija termin płatności rachunku.",
+      "W tym miesiącu na pewno zabraknie mi pieniędzy.",
+      "Jutro sprawdzę, czy na koncie wystarczy mi pieniędzy na ten rachunek i pozostałe niezbędne wydatki."
     ]
   ],
   "sleep": [
     "Co robić, gdy lęk utrudnia sen?",
-    "Jeśli w łóżku planujesz jutro, zarezerwuj wcześniej wieczorem 10–15 minut na notatki. Zacznij od powracającej myśli.",
+    "Jeśli po położeniu się do łóżka zaczynasz planować następny dzień, spróbuj poświęcić 10–15 minut na notatki wcześniej, na przykład po kolacji. Zacznij od jednej myśli, która wciąż do Ciebie wraca.",
     "Czy mogę coś zrobić?",
-    "Zapisz krok i godzinę. Jeśli brakuje informacji, zanotuj, kiedy nadejdą. Zamknij zeszyt. Gdy myśl wróci, przypomnij sobie o ustalonej porze.",
+    "Jeśli możesz coś zrobić, zapisz, co i kiedy zrobisz. Jeśli brakuje Ci informacji, zanotuj, kiedy możesz się ich spodziewać. Zamknij zeszyt. Gdy myśl wróci, przypomnij sobie, że masz już na nią wyznaczony czas.",
     "Nadal nie śpię. Co teraz?",
-    "Nie zmuszaj się do snu. Gdy leżenie męczy, wstań i poczytaj coś spokojnego. Wróć, gdy poczujesz senność."
+    "Nie próbuj zasnąć na siłę. Jeśli leżenie bez snu Cię męczy, wstań i poczytaj coś spokojnego. Wróć do łóżka, gdy poczujesz senność."
   ],
   "book": [
     "Siedem spokojnych wieczorów",
-    "Zeszyt pracy ze zmartwieniami. Pierwszy wieczór gratis. Sześć sytuacji, siedem ćwiczeń, dziennik i wskazówki. PDF zostaje u Ciebie, wersja interaktywna jest na koncie przez 30 dni.",
-    "Zgadzam się na użycie adresu e-mail i danych zamówienia do płatności i dostawy zeszytu.",
-    "Wybierz potrzebę. Zaznacz pomocne ćwiczenia, by zebrać wskazówki. PDF zawiera wszystkie warianty.",
+    "Zeszyt ćwiczeń, który pomaga radzić sobie ze zmartwieniami. Pierwsze ćwiczenie możesz wypróbować bezpłatnie w dowolnej z sześciu sytuacji. Po zakupie masz dostęp do wszystkich siedmiu ćwiczeń, dziennika i własnej listy wskazówek. Plik PDF zachowujesz na stałe. Z wersji interaktywnej możesz korzystać na swoim koncie przez 30 dni.",
+    "Zgadzam się na przetwarzanie mojego adresu e-mail i danych zamówienia w celu obsługi płatności i dostarczenia zeszytu ćwiczeń.",
+    "Wybierz sytuację, którą chcesz się dziś zająć. Zaznacz ćwiczenia, które Ci pomogły. W ten sposób stworzysz własną listę wskazówek. Plik PDF zawiera wszystkie warianty.",
     "Konkretne zadanie",
     "To przypuszczenie",
     "Co wypróbuję następnym razem?",
     "Zaloguj się",
-    "Zaznacz pomocne ćwiczenie."
+    "Zaznacz co najmniej jedno ćwiczenie, które Ci pomogło."
   ],
   "first": [
-    "Fakt czy domysł",
-    "Oddziel zdarzenie od wniosku. Co powiesz bliskiej osobie z taką historią?"
+    "Fakt czy przypuszczenie?",
+    "Zapisz osobno, co się stało i jakie wnioski Ci się nasunęły. Wyobraź sobie, że opowiada Ci o tym ktoś bliski. Co odpowiesz tej osobie?"
   ],
   "contents": [
-    "Fakt czy domysł",
-    "Jedno zadanie",
-    "Sprawdź prognozę",
-    "Czas na zmartwienia",
-    "Poproś o jasność",
+    "Fakt czy przypuszczenie?",
+    "Wybierz jedno zadanie",
+    "Sprawdź swoje przewidywania",
+    "Wyznacz czas na zmartwienia",
+    "Poproś o wyjaśnienie",
     "Zakończ dzień",
-    "Zbierz wskazówki"
+    "Stwórz własną listę wskazówek"
   ],
   "currency": "USD",
   "amount": 4.99

@@ -4,13 +4,14 @@ const prefix='anxiety/',read=l=>require('./lang/'+l+'.json');
 const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const safe=obj=>JSON.stringify(obj).replaceAll('<','\\u003c');
 const price=require('../types').price;
+const wording=require('./wording.json');
 function product(l){
  const {amount,book}=read(l),p=require('../enneagram').product(l);
- return {...p,regular:amount,consent:book[2],title:book[0],retention:undefined,returns:p.returns.replace('EN- / ED-','AW-').replace('К отчётам по эннеаграмме','К практикуму')};
+ return {...p,regular:amount,consent:book[2],title:book[0],retention:undefined,returns:p.returns.replace('EN- / ED-','AW-').replace('К отчётам по эннеаграмме','К практикуму'),...wording[l].buy};
 }
 function card(L){
  const d=read(L.lang),common=require('../eq').read(L);
- return {test:'anxiety',name:d.meta[0]+' GAD-7',text:d.meta[2],facts:[d.meta[3],common.free],button:common.start,more:d.scale[0]};
+ return {test:'anxiety',name:d.meta[0]+' GAD-7',text:d.meta[2],facts:[d.meta[3],common.free],button:wording[L.lang].start||common.start,more:d.scale[0]};
 }
 function catalog(L,t){
  const a=card(L),items=[...t.items,a],d=read(L.lang);
@@ -22,7 +23,7 @@ function catalog(L,t){
 const topics=d=>[['gad-7/',d.scale],['overthinking/',d.thought],['sleep/',d.sleep]];
 function nav(L,start){
  const d=read(L.lang);
- return ['anxiety',d.meta[0],[['anxiety',prefix,start],...topics(d).map(([s,x])=>['anxiety:'+s,prefix+s,x[0]])]];
+ return ['anxiety',d.meta[0],[['anxiety',prefix,wording[L.lang].start||start],...topics(d).map(([s,x])=>['anxiety:'+s,prefix+s,x[0]])]];
 }
 function art(){
  return '<svg class="ax-art" aria-hidden="true" viewBox="0 0 220 166" fill="none"><defs><clipPath id="ax-cut"><circle cx="110" cy="83" r="80"/></clipPath></defs><g clip-path="url(#ax-cut)"><path fill="#f3ede1" d="M20 0h180v166H20z"/><circle cx="127" cy="59" r="26" fill="#ecaa70"/><path fill="#abcac0" d="M0 69q43-22 104 17t116-17v100H0"/><path fill="#5b968b" d="M4 115q50 14 114-15t100 11v70H4"/><path fill="#235c59" d="M0 120q50-24 112 4t116 0v55H0"/><path stroke="#fff9eb" stroke-width="2.5" d="M73 40q7-2 12 4 5-7 11-7m-40 20q6-2 10 3 3-6 10-6"/></g></svg>';
@@ -30,7 +31,7 @@ function art(){
 function pages(L,e,endpoint,url){
  const l=L.lang,d=read(l),a=card(L),p=product(l),{meta:m,notes:n,book:b,ui:u,scale:s,thought:t,sleep:z}=d;
  const link=(href,label)=>'<a href="'+href+'">'+e(label)+'</a>',h=v=>'<h2>'+e(v)+'</h2>',para=v=>'<p>'+e(v)+'</p>';
- const files=['index.js','run.js','checkout.js','style.css','lang/'+l+'.json'].map(f=>'src/anxiety/'+f);
+ const files=['index.js','run.js','checkout.js','wording.json','style.css','lang/'+l+'.json'].map(f=>'src/anxiety/'+f);
  const common={files,css:source('style.css'),localAnswers:true,disableClickmap:true,freeTest:true,ogImage:url+prefix+'cover.png',ogAlt:m[1]};
  const test={name:m[0],href:'../',sub:prefix};
  const references=['https://pubmed.ncbi.nlm.nih.gov/16717171/','https://www.cochrane.org/evidence/CD015455_how-accurate-are-gad-7-and-gad-2-questionnaires-detecting-anxiety-disorders','https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/','https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/thought-record/','https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/','https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/'];
@@ -42,7 +43,7 @@ function pages(L,e,endpoint,url){
  const header=(title,intro)=>'<div class="ax-hero"><div><div class="eyebrow">'+e(m[3])+'</div><h1>'+e(title)+'</h1></div>'+art()+'</div><p class="lead">'+e(intro)+'</p>';
  const order=id=>'<section class="ax-box" id="ty-'+id+'" data-nosnippet hidden></section>';
  const result='<section id="ax-run" data-nosnippet hidden></section>';
- const {exercise:exampleLabel,example}=require('../result-copy')(l);
+ const {exercise:exampleLabel,example}={...require('../result-copy')(l),...wording[l]};
  const app=source('checkout.js')+'\n'+source('run.js')+'\nmountAnxiety('+safe({...d,exampleLabel,example,start:a.button,product:p,endpoint})+');';
  const content='<article class="ax" id="anxiety">'+order('order')+'<div id="ax-intro">'+header(m[1],m[2])+
  '<div class="ax-actions"><button type="button" class="btn" id="ax-start">'+e(a.button)+'</button>'+link('#try',u[3])+'</div><p class="ax-small">'+e(n[0])+'</p></div>'+result+
