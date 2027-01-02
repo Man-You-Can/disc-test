@@ -4,7 +4,7 @@ const prefix='enneagram/',read=l=>require('./lang/'+l+'.json');
 const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const safe=obj=>JSON.stringify(obj).replaceAll('<','\\u003c');
 const samples=l=>['personal','duo'].map(name=>'enneagram-'+name+'-'+l+'.pdf');
-const base=require('../types');
+const base=require('../types').shared;
 const product=l=>{
  const {m,u}=read(l);
  const q=base.product(l,read(l).amounts[0]);

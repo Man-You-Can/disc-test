@@ -1,5 +1,5 @@
 'use strict';
-const base=require('../types');
+const base=require('../types').shared;
 const read=l=>require('./lang/'+l+'.json');
 const count=l=>l==='ru'?'32 вопроса':read(l).count;
 const short=l=>l==='ru'?'Соционика':read(l).short;
