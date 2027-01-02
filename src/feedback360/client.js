@@ -203,7 +203,7 @@ function start(){
  locationState=null;
  business=false;
  const goals=Object.fromEntries(spec.goals.map((k,i)=>[k,t.goals[i]]));
- show(title()+box(`<p>${t.duration}</p><p>${t.minimum} ${t.rule}</p><p>${windowDates()}</p>${check('managed',t.managed)}<div class="fields">${select('goal',u.purpose,goals,'overview')}${select('form',t.self,forms,'specialist')}</div><p id="skills"></p><p>${Object.values(t.roles).join(' · ')}</p><p class="muted">${t.pilot}</p>`+
+ show(title()+box(`<p>${t.duration}</p><p>${t.minimum}</p><p>${windowDates()}</p>${check('managed',t.managed)}<div class="fields">${select('goal',u.purpose,goals,'overview')}${select('form',t.self,forms,'specialist')}</div><p id="skills"></p><p>${Object.values(t.roles).join(' · ')}</p><p class="muted">${t.pilot}</p>`+
   actions(button('begin',t.freeStart,true),button('account',u.history),`<a href="${base}example/">${t.example} · ${cfg.price}</a>`)),{
   begin:()=>{measure('self_start');quiz({form:val('form'),goal:val('goal'),answers:[],step:0})},account:list
  });
@@ -226,7 +226,7 @@ function quiz(d){
      (other?`<details><summary>${t.reviewAnswers}</summary>${items.map((it,j)=>{
        const v=d.answers.find(a=>a.id===it.id).value;
        return '<p>'+(j+1)+' · '+e(it.other)+' <b>'+e(v==='NA'?t.unseen:[t.never,t.rarely,t.sometimes,t.often,t.always][v-1])+'</b></p>';
-     }).join('')}</details>`:guest?'':consent()+select('pdfLang','PDF',names,lang))+
+     }).join('')}</details>`:guest?'':consent()+select('pdfLang',u.reportLanguage,names,lang))+
      actions(button('back',u.back),button('finish',guest?t.invitePeople:u.confirm,true),guest?button('mine',t.saveMine):'',guest?button('remove',u.delete):''))}
      ${other?'':brief(ownSummary(d.form,d.answers))}</div>`,{
      back:()=>{d.step--;quiz(d)},mine:()=>saveGuest(d),remove:()=>{put(store,null);start()},
@@ -266,7 +266,7 @@ function quiz(d){
 async function auth(next){
  account=await personal('me');
  if(!account.guest)return next();
- show(title()+box(input('email','Email','','email')+check('processing',t.processing)+actions(button('login',u.login,true))),{
+ show(title()+box(input('email',u.email,'','email')+check('processing',t.processing)+actions(button('login',u.login,true))),{
    login:async()=>{
      const email=val('email'),r=await personal('request',{email,consent:yes('processing')});
      show(box(`<p>${e(email)}</p>`+input('pin',u.pin)+actions(button('verify',u.confirm,true))),{
@@ -283,7 +283,7 @@ async function saveGuest(d,draft=false,inviteNext=false){
     actions(button('resume',u.next,true),button('change',u.logout),button('back',u.back))),{
    resume:()=>detail(open.id),change,back:()=>quiz(d)
  });
- return show(title()+box(input('name',u.name)+select('pdfLang','PDF',names,lang)+consent()+
+ return show(title()+box(input('name',u.name)+select('pdfLang',u.reportLanguage,names,lang)+consent()+
    actions(button('save',u.save,true),button('change',u.logout),button('back',u.back))),{
    change,back:()=>quiz(d),
    save:async()=>{
@@ -296,7 +296,7 @@ async function saveGuest(d,draft=false,inviteNext=false){
 }
 const rosterHtml=(list=[])=>`<div id="roster">${list.map((x,i)=>slot(x,i)).join('')}</div>`+button('add','+ '+u.invite);
 function slot(x={},i=0){
- return `<div class="fields slot">${input('addr'+i,'Email',x.email||'','email')}${select('role'+i,u.role,t.roles,x.role||'peers')}${select('lang'+i,u.language,names,x.lang||lang)}</div>`;
+ return `<div class="fields slot">${input('addr'+i,u.email,x.email||'','email')}${select('role'+i,u.role,t.roles,x.role||'peers')}${select('lang'+i,u.language,names,x.lang||lang)}</div>`;
 }
 const add=()=>$('#roster').insertAdjacentHTML('beforeend',slot({},document.querySelectorAll('.slot').length));
 const contacts=()=>Array.from(document.querySelectorAll('.slot'),(_,i)=>({email:val('addr'+i),role:val('role'+i),lang:val('lang'+i)}));
@@ -392,11 +392,11 @@ async function detail(id){
  }else if(c.state==='revoked'){body+=box(u.revoked+' · '+u.support)}else if(c.state!=='cancelled'){
    const r=await api('Result',{id});
    if(r.full){
-     body+=box(select('pdfLang','PDF',names,c.pdf_lang)+`<p>${u.valid} · ${date(r.until)}</p>`+actions(button('pdf',u.download,true),button('plan',t.choose)));
+     body+=box(select('pdfLang',u.reportLanguage,names,c.pdf_lang)+`<p>${u.valid} · ${date(r.until)}</p>`+actions(button('pdf',u.download,true),button('plan',t.choose)));
      body+=feedbackReport(t,r.result,{name:c.name,from:c.from_date,to:c.to_date,closed:c.closed,goal:c.goal});
      h.pdf=()=>fetchPdf({id,pdfLang:val('pdfLang')});
-     h.plan=()=>show(box(select('goal',u.purpose,Object.fromEntries(r.result.rows.map(x=>[x.id,t[x.id]])),c.plan?.goal)+input('meeting',u.time,c.plan?.meeting||'','date')+
-       check('day30',u.remind+' · 30',c.plan?.day30)+check('day90',u.again+' · 90',c.plan?.day90)+actions(button('save',u.save,true),button('back',u.back))),{
+     h.plan=()=>show(box(select('goal',u.purpose,Object.fromEntries(r.result.rows.map(x=>[x.id,t[x.id]])),c.plan?.goal)+input('meeting',u.meeting,c.plan?.meeting||'','date')+
+       check('day30',u.reminder.replace('{n}',30),c.plan?.day30)+check('day90',u.reminder.replace('{n}',90),c.plan?.day90)+actions(button('save',u.save,true),button('back',u.back))),{
          back:h.refresh,save:()=>mutate('Plan',{goal:val('goal'),meeting:val('meeting'),day30:yes('day30'),day90:yes('day90')})
        });
      if(!business){
@@ -415,7 +415,7 @@ async function detail(id){
      }
      const past=(await api('List')).items.filter(x=>x.state==='eligible'&&x.closed<c.closed);
      if(past.length){
-       body+=box(select('previous',u.history,Object.fromEntries(past.map(p=>[p.id,date(p.closed)])))+button('compare',u.again+' · Δ'));
+       body+=box(select('previous',u.history,Object.fromEntries(past.map(p=>[p.id,date(p.closed)])))+button('compare',u.compare+' · Δ'));
        h.compare=async()=>{
          const change=await api('Compare',{id,previous:val('previous')});
          show(box('<h2>'+date(change.from)+' → '+date(change.to)+'</h2><p>'+t.composition+'</p>'+
@@ -442,7 +442,7 @@ async function detail(id){
          (pending.payment_url?button('resumePay',u.pay):''));
        h.resumePay=()=>location.assign(pending.payment_url);
      }else if(r.canOrder){
-       body+=box(select('pdfLang','PDF',names,c.pdf_lang)+actions(button('quote',u.report+' · '+cfg.price,true)));
+       body+=box(select('pdfLang',u.reportLanguage,names,c.pdf_lang)+actions(button('quote',u.report+' · '+cfg.price,true)));
        h.quote=async()=>{
          const pdfLang=val('pdfLang'),quote=await api('Quote',{id,pdfLang});
          const go=x=>{if(x.order?.payment_url)location.assign(x.order.payment_url);else problem({code:'queued'})};
@@ -476,8 +476,8 @@ async function openReview(token){
  const v=await review('open',{token});put('invite',token);
  const details=`<h1>${e(v.name)}</h1><p>${e(v.org)} · ${t.roles[v.role]} · ${spec.forms[v.form]*3}</p><p>${date(v.from)} — ${date(v.to)}</p><p>${u.deadline} · ${date(v.due)}</p>`;
  const decline=async()=>{await review('decline',{token});put('invite',null);show(box(u.cancelled))};
- show(box(details+`<p>${v.role==='manager'?t.rule:t.mail.groupOnly}</p><p>${t.minimum}</p><details><summary>${u.preview}</summary><p>${e(t.items[0].other)}</p><p>${t.never} — ${t.always} · ${t.unseen}</p></details>`+consent()+(v.role==='manager'?check('recognized',t.identifiable):'')+(v.org?check('team',t.include)+disclosure(v):'')+
-   actions(button('accept',v.started?(v.addressed?u.notify:u.again):t.feedback,true),button('little',t.little),button('wrong',t.wrong),button('decline',t.decline),button('mute',t.mute))),{
+ show(box(details+`<p>${v.role==='manager'?u.managerNotice:t.mail.groupOnly}</p><p>${t.minimum}</p><details><summary>${u.preview}</summary><p>${e(t.items[0].other)}</p><p>${t.never} — ${t.always} · ${t.unseen}</p></details>`+consent()+(v.role==='manager'?check('recognized',t.identifiable):'')+(v.org?check('team',t.include)+disclosure(v):'')+
+   actions(button('accept',v.started?(v.addressed?u.resumeMail:u.start):t.feedback,true),button('little',t.little),button('wrong',t.wrong),button('decline',t.decline),button('mute',t.mute))),{
      decline,little:decline,wrong:()=>{
        if(!v.allowed?.length)return decline();
        show(box(details+select('correctRole',u.role,Object.fromEntries(v.allowed.map(k=>[k,t.roles[k]])))+
@@ -486,12 +486,12 @@ async function openReview(token){
            const next=await review('correct',{token,role:val('correctRole'),confirm:true});
            put('invite',null);
            if(next.token)return openReview(next.token);
-           show(box(u.success+' · '+u.email));
+           show(box(u.checkEmail));
          }
        });
      },mute:async()=>{await review('stopMail',{token});notice.textContent=u.success},
      accept:async()=>{
-       if(v.started&&v.addressed){await review('recover',{token,confirm:true});return show(box(u.success+' · '+u.email))}
+       if(v.started&&v.addressed){await review('recover',{token,confirm:true});return show(box(u.checkEmail))}
        if(v.started&&!confirm(u.delete+' · '+u.draft+'?'))return;
        const r=await review(v.started?'restart':'accept',{token,...permissions()});quiz({...r,step:0,answers:[]})
      }
@@ -516,7 +516,7 @@ async function library(){
      const file=await api('File',args);
      savePdf(file,args.pdfLang);
    };
-   return box(`<h2>${e(c.name)} · ${t[c.form]}</h2><p>${u.valid} · ${date(c.expires)}</p>`+select('l'+c.id,'PDF',names,c.pdf_lang)+button(c.id,u.download));
+   return box(`<h2>${e(c.name)} · ${t[c.form]}</h2><p>${u.valid} · ${date(c.expires)}</p>`+select('l'+c.id,u.reportLanguage,names,c.pdf_lang)+button(c.id,u.download));
  }).join('');
  show(title()+actions(button('back',u.back))+(body||box(u.empty)),h);
 }
@@ -694,8 +694,8 @@ async function projects(focus){
      inner+=actions(button('repeat'+project,u.again));h['repeat'+project]=()=>projectForm(r.expanded,p);
      inner+=actions(button(project,u.team));h[project]=async()=>{
        const s=await api('Team',{project,confirm:true});
-       const compare=s.prior.length?box(select('previous',u.history,Object.fromEntries(s.prior.map(x=>[x.id,x.title+' · '+date(x.created)])))+button('compare',u.again+' · Δ')):'';
-       show(actions(button('back',u.back),button('pdf',u.download,true))+select('pdfLang','PDF',names,p.lang)+compare+feedbackReport(t,s.result,{name:p.title,purpose:p.purpose,closed:s.closed,from:s.from,to:s.to}),{
+       const compare=s.prior.length?box(select('previous',u.history,Object.fromEntries(s.prior.map(x=>[x.id,x.title+' · '+date(x.created)])))+button('compare',u.compare+' · Δ')):'';
+       show(actions(button('back',u.back),button('pdf',u.download,true))+select('pdfLang',u.reportLanguage,names,p.lang)+compare+feedbackReport(t,s.result,{name:p.title,purpose:p.purpose,closed:s.closed,from:s.from,to:s.to}),{
          back:projects,pdf:()=>fetchPdf({project,pdfLang:val('pdfLang')}),
          compare:async()=>{
            const v=await api('TeamCompare',{project,previous:val('previous')});
@@ -718,7 +718,7 @@ async function resumeMatrix(project,edit){
  const person=staff[missing],existing=rows.find(r=>r.member===person.id);
  const omit=!assignment.group&&staff.length+remaining>1;
  const edits=rows.filter(r=>r.member!==person.id).map(r=>[r.member,staff.find(m=>m.id===r.member)?.name]);
- show(title()+box(`<h2>${e(person.name)} · ${missing+1} / ${staff.length}</h2><p>${t.minimum} ${t.rule}</p>`+
+ show(title()+box(`<h2>${e(person.name)} · ${missing+1} / ${staff.length}</h2><p>${t.minimum}</p>`+
    rosterHtml(existing?.roster||['peers','peers','peers','manager'].map(role=>({role})))+actions(button('next',u.next,true),omit?button('omit',t.omit):'',button('back',u.back))+
    (edits.length?select('row',u.edit,Object.fromEntries(edits))+button('edit',u.edit):'')),{
      add,back:projects,edit:()=>resumeMatrix(project,val('row')),
@@ -760,9 +760,9 @@ async function projectForm(expanded,prior={}){
  }
  const members=items.filter(m=>m.state==='active'||m.state==='invited');
  const managers=members.filter(m=>m.state==='active'&&['owner','hr'].includes(m.role));
- const responsible=Object.fromEntries([['',u.mine],...managers.map(m=>[m.id,m.name+' · '+m.email])]);
- show(title()+box(input('title',u.group,prior.title)+input('purpose',u.purpose,prior.purpose)+input('starts',u.start+' · '+zone,'','datetime-local')+input('due',u.deadline+' · '+zone,prior.due||'','datetime-local')+
-  select('form',t.title,forms,prior.form||'manager')+select('mode',u.role,{review:u.member+' → HR',hr:'HR',self:u.member},prior.mode||'review')+select('projectLanguage',u.team,names,prior.language||prior.lang||lang)+(expanded?check('expanded',t.named+' '+u.mine):'')+
+ const responsible=Object.fromEntries([['',u.me],...managers.map(m=>[m.id,m.name+' · '+m.email])]);
+ show(title()+box(input('title',u.projectName,prior.title)+input('purpose',u.purpose,prior.purpose)+input('starts',u.startDate+' · '+zone,'','datetime-local')+input('due',u.deadline+' · '+zone,prior.due||'','datetime-local')+
+  select('form',t.title,forms,prior.form||'manager')+select('mode',u.mode,{review:u.member+' → HR',hr:'HR',self:u.member},prior.mode||'review')+select('projectLanguage',u.reportLanguage,names,prior.language||prior.lang||lang)+(expanded?check('expanded',t.named+' '+u.me):'')+
   select('coordinator',t.coordinator,responsible,prior.coordinator)+select('invitation',t.invitation,{standard:t.mail.request,development:t.developmentInvite},prior.invitation)+
   '<p id="template"></p><p>'+t.batch+'</p>'+(prior.products?'<p>'+prior.products.map(k=>e(k==='F360'?t.title:u[k]||k)).join(' + ')+'</p>':check('combo','DISC Plus + Big Five Plus + IQ + '+t.title))+input('department',u.dept)+'<a href="'+root+'business/account/" target="_blank" rel="noopener">'+u.people+' ↗</a>'+members.map(m=>check('m'+m.id,m.name+' · '+m.email+' · '+(m.dept||''),prior.people?.includes(m.id))).join('')+actions(button('next',u.next,true),button('back',u.back))),{
    back:projects,next:async()=>{

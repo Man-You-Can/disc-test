@@ -36,11 +36,11 @@ function page({t,kind,root,urlOf,price,tiers}){
     <details class="tile" id="${skill}" ${i?'':'open'}><summary>${i+1}. ${t[skill]}</summary>${t.items.filter(x=>x.skill===skill).map(item=>`<div class="pair pair360"><p><b>${t.self}</b><br>${esc(item.self)}</p><p><b>${t.external}</b><br>${esc(item.other)}</p></div>`).join('')}</details>`).join('');
  }else if(kind==='method'){
   body=`<section class="tile"><h2>${s.calc}</h2><p>${s.formula}</p>${[[t.peers,4],[t.reports,3],[t.external,3.5],[t.self,4]].map(([label,n])=>`<div class="stat"><span>${label}</span><b>${n.toLocaleString(t.locale)}</b></div><div class="meter"><div style="width:${20*n}%;background:#2866bd"></div></div>`).join('')}
-  <p>${t.method}</p></section><h2>${t.how}</h2><p>${t.minimum} ${t.rule}</p><p>${t.accessNote}</p>
+  <p>${t.method}</p></section><h2>${t.how}</h2><p>${t.minimum}</p><p>${t.accessNote}</p>
   <section class="tile"><h2>${t.discussion}</h2><p>${s.action}</p>${['delegate','communication','initiative'].map(k=>'<p><b>'+t[k]+'</b> · '+esc(t.questions[k])+'</p>').join('')}</section>`;
  }else if(kind==='companies'){
-  body=`<section class="tile"><h2>1. ${t.ui.people}</h2><p>${s.setup}</p><p>${s.qLead}</p><p>${t.minimum} ${t.rule}</p></section>
-  <section class="tile"><h2>2. ${t.invitePeople}</h2><p>${t.duration} ${t.voluntary}</p><h3>${t.who}</h3><p>${t.accessNote} ${t.revokeNote}</p></section>
+  body=`<section class="tile"><h2>1. ${t.ui.people}</h2><p>${s.setup}</p><p>${s.qLead}</p><p>${t.minimum}</p></section>
+  <section class="tile"><h2>2. ${t.invitePeople}</h2><p>${t.duration} ${t.ui.voluntaryInfo}</p><h3>${t.who}</h3><p>${t.accessNote} ${t.revokeNote}</p></section>
   <section class="tile"><h2>3. ${t.ui.team}</h2><p>${s.follow}</p><p>${s.action}</p><p>${t.delegateQuestion}</p></section>
   <h2>${t.business} · ${t.ui.report}</h2>${tiers}<p>${t.ui.qty} · <bdi>3–1 000</bdi></p><p>${t.sales}</p>`;
  }

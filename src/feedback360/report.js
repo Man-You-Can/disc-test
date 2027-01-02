@@ -24,7 +24,7 @@ function feedbackReport(t,s,meta={}){
  const page=(heading,body,n)=>`<section class="sheet"><header><b>DISC</b> / ${t.title}${meta.brand?` · <bdi>${esc(String(meta.brand).slice(0,44))}</bdi>`:""}<span>${String(n).padStart(2,'0')}</span></header><h2>${heading}</h2>${body}</section>`;
  const cover=page(title,`<div class="cover"><div class="caption">${team?t.business:t[s.form]} · ${t.locale}</div>
    <h1><bdi>${esc(meta.name)}</bdi></h1><div>${date(meta.from)} — ${date(meta.to)}</div>
-   <p>${esc(meta.purpose)}</p><p>${sources}</p><p>${t.ui.share} · ${team?t.ui.hr+" / "+t.ui.owner:t.self}</p><div class="caption">${t.ui.completed} · ${date(meta.closed)} · ${s.version}</div></div>
+   <p>${esc(meta.purpose)}</p><p>${sources}</p><p>${t.ui.audience} · ${team?t.ui.hr+" / "+t.ui.owner:t.ui.recipient}</p><div class="caption">${t.ui.completed} · ${date(meta.closed)} · ${s.version}</div></div>
    <h3>${t.overview}</h3>${selected.map(r=>`<article><b>${label(r)} · Δ ${value(r.delta)}</b><p>${t[r.kind]} ${question(r)}</p></article>`).join('')}
    ${selected[0]?`<p><b>${t.choose}</b> · ${actions(selected[0])[0].action}</p>`:""}<p>${t.pilot}</p>`,1);
  let n=2,out=cover;
@@ -39,7 +39,7 @@ function feedbackReport(t,s,meta={}){
  for(let j=0;j<rows.length;j+=5){
    const part=rows.slice(j,j+5);
    out+=page(t.overview,`<p class="legend"><i class="me"></i> ${t.self}　<i class="them"></i> ${t.external}</p><p class="note">${groupLegend}</p>${axis}<div style="--groups:${roles.length}">${part.map(bar).join('')}</div>
-   <table><thead><tr><th>${t.ui.group}</th><th>${t.self}</th><th>${t.external}</th>${roles.map((k,i)=>`<th>${i+1}</th>`).join("")}<th>Δ</th></tr></thead><tbody>${part.map(r=>`<tr><th>${label(r)}</th><td>${value(r.self)}</td><td>${value(r.external)}</td>${roles.map(k=>`<td>${value(r.groups[k])}</td>`).join("")}<td>${value(r.delta)}</td></tr>`).join('')}</tbody></table>
+   <table><thead><tr><th>${t.ui.skill}</th><th>${t.self}</th><th>${t.external}</th>${roles.map((k,i)=>`<th>${i+1}</th>`).join("")}<th>Δ</th></tr></thead><tbody>${part.map(r=>`<tr><th>${label(r)}</th><td>${value(r.self)}</td><td>${value(r.external)}</td>${roles.map(k=>`<td>${value(r.groups[k])}</td>`).join("")}<td>${value(r.delta)}</td></tr>`).join('')}</tbody></table>
    <p class="note">${t.method} ${t.composition}</p>`,n++);
  }
  for(let j=0;j<rows.length;j+=3){
@@ -49,7 +49,7 @@ function feedbackReport(t,s,meta={}){
    <ul>${actions(r).map(x=>'<li>'+x.action+'</li>').join('')}</ul></article>`).join(''),n++);
  }
  if(selected.length)out+=page(t.choose,selected.map(r=>`<article><h3>${label(r)}</h3><p>${question(r)}</p>
-   <b>${actions(r)[0].action}</b><ol>${[t.first,t.second,t.third,t.fourth].map((x,i)=>`<li>${team?['1–15','16–45','46–75','76–90'][i]:t.week+' '+(i+1)} · ${x}${i===1?' — '+actions(r)[1].action:''}</li>`).join('')}</ol></article>`).join('')+
+   <b>${actions(r)[0].action}</b><ol>${[t.first,t.second,t.third,t.fourth].map((x,i)=>`<li>${team?['1–15','16–45','46–75','76–90'][i]:t.ui.weekLabel.replace('{n}',i+1)} · ${x}${i===1?' — '+actions(r)[1].action:''}</li>`).join('')}</ol></article>`).join('')+
    `<p><b>${team?t.checkIn:t.discussion}</b></p><p>${t.outcome}</p><p>${team?t.ui.team:t.choose} · <bdi>disc-test.org/${t.lang==='en'?'':t.lang+'/'}360-feedback/start/</bdi></p><p class="note">${t.pilot} · ${s.version}</p>`,n++);
  return `<div class="report360">${out}</div>`;
 }

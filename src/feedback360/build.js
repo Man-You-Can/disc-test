@@ -71,8 +71,8 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
      const example=kind==='example'?`${guide.intro}<div class="actions"><a class="btn" href="#personal">${t.personal}</a><a href="#team">${t.business}</a></div>`+
        [false,true].map(team=>`<div id="${team?'team':'personal'}">${sampleButton(team)}${report(t,sample(team),{name:team?'Studio 24':'Alex Chen',from:'2026-07-01',to:'2026-09-30',closed:'2026-10-07'})}</div>`).join(''):'';
      const mail=kind==='start'?Object.fromEntries(locales.map(l=>{
-       const {lang,dir,locale,roles,feedback,title,mail:labels,identifiable,voluntary,mute,decline,ui}=content(l.lang);
-       return [lang,{dir,locale,roles,feedback,title,minimum:labels.groupOnly,identifiable,voluntary,mute,decline,support:ui.support}];
+       const {lang,dir,locale,roles,feedback,title,mail:labels,mute,decline,ui}=content(l.lang);
+       return [lang,{dir,locale,roles,feedback,title,minimum:labels.groupOnly,identifiable:ui.managerNotice,voluntary:ui.voluntaryInfo,mute,decline,support:ui.support}];
      })):undefined;
      const source=require('../locales/'+L.lang+'.json');
      const context=kind==='start'?{disc:[...'DISC'].map(k=>source.keys[k]),bf:[...'OCEAN'].map(k=>source.content.bigfive.traits[k].name)}:undefined;
@@ -84,12 +84,12 @@ function build({OUT,locales,payEndpoint,pathOf,hls,urlOf,pages,accountHeader}){
      ${index?`<link rel="canonical" href="${urlOf(t.lang)+sub}">${alternatives(sub)}`:'<meta name="robots" content="noindex,nofollow">'}
      <link rel="stylesheet" href="/360-feedback/ui.css"></head>
      <body><script id="config" type="application/json">${JSON.stringify(conf).replaceAll('<','\\u003c')}</script>
-     <script src="/360-feedback/ui.js" defer></script>${header}<main class="f-main">
+     <script src="/360-feedback/ui.js?v=20270102" defer></script>${header}<main class="f-main">
      <div id="alert" role="alert"></div>${guide?.trail||''}<div id="view">${!kind?hero:example||guide?.article||u.loading}</div>${guide?.related||''}
      <details class="tile" id="terms"><summary>${t.terms} · pilot-1</summary><p>${t.accessNote}</p><p>${t.revokeNote}</p><p>${t.storage}</p><p>${t.sales}</p></details>
      ${guide?.opt||''}<footer><div><a href="${prefix}">${t.title}</a><a href="${personal}#account">${t.personal}</a><a href="${biz}">${t.business}</a><a href="${root}help/">${L.ui['nav.help']}</a><a href="${root}contact/">${u.support}</a></div>${socialLinks(L.lang).html}</footer>
      </main></body></html>`);
-     if(index)pages.push({lang:t.lang,sub,date:'2026-12-25'});
+     if(index)pages.push({lang:t.lang,sub,date:'2027-01-02'});
    }
    // Only the confirmed DISC thank-you screen can show this suggestion.
    // Keep the ordinary checkout byte-for-byte unchanged when the experiment is off.

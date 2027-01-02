@@ -53,5 +53,7 @@ module.exports=function content(lang){
  const needed='added offer dept leadKit DISC_PLUS BF_PLUS THINKING DISC BF CAREER ATTACHMENT home review waiting revoked time register people tasks results payments mine login email pin code name logout language zone assigned completed cancelled expired accept owner hr member role invite resend notify preview copy again state available reserved used expires assign buy topup history team archive request summary group groups purpose deadline from to plan required deficit draft remind confirm cancel back next save success loading empty retry refresh edit close start finish queued building ready failed download report share support delete send company qty quote unit total pay orders new paid refunded valid invalid session forbidden missing unavailable conflict price minimum duplicate uniform'.split(' ');
  t.ui=Object.fromEntries(needed.map(k=>[k,common[k]]));
  t.ui.pin=t.ui.pin.replace('8','4');
+ // Keep labels used by the assessment separate from their general cabinet meanings.
+ Object.assign(t.ui,require('./interface.json')[lang]);
  return t;
 };
